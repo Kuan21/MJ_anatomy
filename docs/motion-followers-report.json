@@ -2,17 +2,7 @@
  {
   "region": "spine",
   "belong": 2256,
-  "still": [
-   "PK-794 Right costal margin",
-   "PK-795 Right costal margin",
-   "PK-796 Right costal margin",
-   "PK-797 Right costal margin",
-   "PK-798 Left costal margin",
-   "PK-799 Left costal margin",
-   "PK-800 Left costal margin",
-   "PK-801 Left costal margin",
-   "PK-802 Jugular notch"
-  ],
+  "still": [],
   "flung": []
  },
  {
