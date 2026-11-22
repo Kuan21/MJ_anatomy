@@ -1,6 +1,7 @@
 // Bone landmarks named in the notes, marked as thin patches lifted 0.3 mm off the bone they belong to (so they can be searched, picked and quizzed), and the lung surface
 // features (fissures, lingula, cardiac notch, impressions and grooves left by neighbouring structures), marked on the lung lobes the same way.
 import {sub, add, mul, unit, len, lerp} from '../lib/paokao-util.mjs';
+import {posteriorBorder} from '../lib/bone-regions.mjs';
 
 const SIDES = [{w: 'Right', l: 'right', sx: -1, zh: '右', s: 'r'}, {w: 'Left', l: 'left', sx: 1, zh: '左', s: 'l'}];
 
@@ -42,12 +43,14 @@ export default function landmarks(U) {
     mark(S, 'styloid process of radius', '橈骨莖突', rad, disc(rad, U.extreme(rad, P(side, -.8, .1), {y: [.88, .93]}), .0070), ['Pointed lateral projection at the lower end of the radius', '橈骨下端外側的尖突'], ['Insertion of brachioradialis; the radial collateral ligament of the wrist attaches here', '肱橈肌的止點；腕橈側副韌帶附著於此'], {zhBone: '橈骨'});
     // The hip bone exists twice (BodyParts3D, shown in male mode; Human Reference Atlas, shown in female mode) and the two surfaces differ by up to 2 cm, so each
     // landmark is cut from each bone on its own: the male patch (sex 'male') with a female sibling (sex 'female'). Cut from both at once, it lay half on each.
+    // The spine of the ischium is the point of the posterior border between the two sciatic notches (scripts/lib/bone-regions.mjs posteriorBorder); the earlier
+    // extreme-point search in a fixed height band landed on the posterior inferior iliac spine above the greater sciatic notch.
     for (const sex of ['male', 'female']) {
       const bone = `${hip} @${sex}`, top = U.mesh(bone).hi[1], at = sex === 'female' ? female : male;
       at(S, 'iliac crest', '髂嵴', hip, U.patchWhere(bone, tr => tr.mid[1] > top - .0105 && tr.n[1] > -.2, .0003, p => p[1] > top - .016, .002), ['The curved upper border of the ilium, from the anterior to the posterior superior iliac spine', '髂骨彎曲的上緣，由髂前上棘延伸到髂後上棘'], ['Attachment of the abdominal wall muscles, latissimus dorsi and the fascia lata', '腹壁肌肉、背闊肌與闊筋膜的附著處'], {zhBone: '髖骨'});
       at(S, 'pubic tubercle', '恥骨結節', hip, disc(bone, U.extreme(bone, P(-side * .55, .35, 1), {y: [.84, .92]}), .0055), ['A small rounded projection on the upper border of the pubis, about 2 cm from the symphysis', '恥骨上緣、距恥骨聯合約 2 公分的小圓突'], ['Medial attachment of the inguinal ligament', '腹股溝韌帶的內側附著點'], {zhBone: '髖骨'});
       at(S, 'ischial tuberosity', '坐骨結節', hip, disc(bone, U.extreme(bone, P(0, -1, -.35), {y: [.82, .90]}), .0120), ['Thick roughened lower part of the ischium that bears the weight in sitting', '坐骨下方粗糙肥厚、坐姿時承重的部分'], ['Origin of the hamstrings; sacrotuberous ligament attaches here', '膕繩肌的起點；薦結節韌帶附著於此'], {zhBone: '髖骨'});
-      at(S, 'spine of ischium', '坐骨棘', hip, disc(bone, U.extreme(bone, P(-side * .25, -.1, -1), {y: [.90, .97], x: side < 0 ? [-.1, -.03] : [.03, .1]}), .0055), ['Pointed projection from the back of the ischium between the greater and lesser sciatic notches', '坐骨後緣、坐骨大切跡與小切跡之間的尖突'], ['Attachment of the sacrospinous ligament; the pudendal nerve and internal pudendal vessels wind round it', '薦棘韌帶的附著處；陰部神經與陰部內血管繞過此處'], {zhBone: '髖骨'});
+      at(S, 'spine of ischium', '坐骨棘', hip, disc(bone, posteriorBorder(U.mesh(bone), U.extreme(bone, P(0, -1, -.35), {y: [.82, .90]})).spine, .0055), ['Pointed projection from the back of the ischium between the greater and lesser sciatic notches', '坐骨後緣、坐骨大切跡與小切跡之間的尖突'], ['Attachment of the sacrospinous ligament; the pudendal nerve and internal pudendal vessels wind round it', '薦棘韌帶的附著處；陰部神經與陰部內血管繞過此處'], {zhBone: '髖骨'});
     }
     flush(S);
     mark(S, 'tibial tuberosity', '脛骨粗隆', tib, disc(tib, U.extreme(tib, P(0, .3, 1), {y: [.375, .445]}), .0100), ['Rough elevation on the front of the upper tibia', '脛骨上端前面的粗糙隆起'], ['Insertion of the patellar ligament', '髕韌帶的止點'], {zhBone: '脛骨'});

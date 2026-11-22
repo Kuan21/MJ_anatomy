@@ -118,33 +118,40 @@ const findings = [];
 const add = (kind, p, zone, problem, detail) => findings.push({kind, id: p.id, name: p.name, zone, problem, detail});
 const landmarks = atlas.parts.filter(p => p.kind === 'landmark');
 // Lines, crests, fossae and borders run along most of a bone by definition (iliac crest, superior nuchal line, infraspinous fossa): they may reach 90 % of the bone's largest side.
-const sizeLimit = p => /\b(?:line|crest|fossa|border)\b/i.test(p.name) ? .9 : SIZE_RATIO;
-const hostOf = p => { const hostName = PAOKAO[p.id]?.parent; return hostName && (p.sex === 'female' ? atlas.parts.find(q => q.name === hostName && q.sex === 'female' && !q.kind) : byName.get(hostName)); };
+// Regions of a bone or of the bony pelvis (the body or a ramus of a bone, a foramen and its margin, a wall, the brim, the greater pelvis) are as large as the part they name:
+// only the box of their bones bounds them (checked above).
+const sizeLimit = p => /\b(?:pelvis|pelvic|brim|inlet|outlet|wall|arch|ramus|foramen|foramina|notch|symphysis|joint|acetabulum|ala|body|margin)\b/i.test(p.name) ? 1.01 : /\b(?:line|crest|fossa|border|pecten)\b/i.test(p.name) ? .9 : SIZE_RATIO;
+const boneOf = (p, hostName) => hostName && (p.sex === 'female' ? atlas.parts.find(q => q.name === hostName && q.sex === 'female' && !q.kind) ?? byName.get(hostName) : byName.get(hostName));
+const hostOf = p => boneOf(p, PAOKAO[p.id]?.parent);
+// A region coloured across several bones (the pelvic brim on the sacrum and both hip bones) names them all (`hosts`): it is checked against their surfaces together.
+const hostsOf = p => { const names = PAOKAO[p.id]?.hosts ?? [PAOKAO[p.id]?.parent]; const list = names.map(n => boneOf(p, n)); return list.every(Boolean) ? list : null; };
 /** Problems of one landmark: [problem, detail]. `lm` is how it moves (the viewer's binding, or a forced one for the negative control). */
-function landmarkProblems(p, host, lm = mover(p)) {
-  const out = [], g = G(p), hg = G(host), S = surfaceIndex(hg.pos, hg.idx);
-  const off = pos => { let mx = 0; for (let i = 0; i < pos.length; i += 3) mx = Math.max(mx, S.distance([pos[i], pos[i + 1], pos[i + 2]], .05)); return mx * 1000; };
-  const rest = off(g.pos), [lo, hi] = boxOf(g.pos), [blo, bhi] = boxOf(hg.pos), t = SURFACE_MM / 1000;
+function landmarkProblems(p, host, lm = mover(p), hosts = [host]) {
+  const out = [], g = G(p), hgs = hosts.map(G), Ss = hgs.map(hg => surfaceIndex(hg.pos, hg.idx)), dist = (q, cap) => Math.min(...Ss.map(S => S.distance(q, cap)));
+  const off = pos => { let mx = 0; for (let i = 0; i < pos.length; i += 3) mx = Math.max(mx, dist([pos[i], pos[i + 1], pos[i + 2]], .05)); return mx * 1000; };
+  const rest = off(g.pos), [lo, hi] = boxOf(g.pos), boxes = hgs.map(hg => boxOf(hg.pos)), blo = [0, 1, 2].map(k => Math.min(...boxes.map(b => b[0][k]))), bhi = [0, 1, 2].map(k => Math.max(...boxes.map(b => b[1][k]))), t = SURFACE_MM / 1000;
+  const names = hosts.map(h => h.name).join('、');
   const outside = [0, 1, 2].some(k => lo[k] < blo[k] - t || hi[k] > bhi[k] + t), size = Math.max(...hi.map((v, k) => v - lo[k])) / Math.max(...bhi.map((v, k) => v - blo[k]));
-  if (rest > SURFACE_MM) out.push(['靜止時離開骨面', `最遠 ${rest === Infinity ? '> 50' : rest.toFixed(1)} mm（${host.name}）`]);
-  if (outside) out.push(['包圍盒超出所屬骨骼', host.name]);
+  if (rest > SURFACE_MM) out.push(['靜止時離開骨面', `最遠 ${rest === Infinity ? '> 50' : rest.toFixed(1)} mm（${names}）`]);
+  if (outside) out.push(['包圍盒超出所屬骨骼', names]);
   if (size > sizeLimit(p)) out.push(['尺寸過大', `最長邊為骨骼的 ${(size * 100).toFixed(0)}%（上限 ${sizeLimit(p) * 100}%）`]);
-  const bm = mover(host);
+  const bms = hosts.map(mover), bm = bms[0];
+  if (bms.some(b => (b?.kind ?? null) !== (bm?.kind ?? null) || (b?.key ?? null) !== (bm?.key ?? null))) { out.push(['關節動作時不跟所屬骨骼', `所屬骨骼（${names}）的動作不一致`]); return out; }
   if (!lm && !bm) return out;
   if (!lm || !bm || lm.kind !== bm.kind || lm.key !== bm.key) { out.push(['關節動作時不跟所屬骨骼', `標誌${lm ? '會動' : '不動'}、骨骼${bm ? '會動' : '不動'}`]); return out; }
   const bad = [];
   for (const {name, ctx} of poseSet(lm)) {
-    const bone = bm.apply(ctx), Sp = surfaceIndex(bone, hg.idx), pos = lm.apply(ctx); let mx = 0;
-    for (let i = 0; i < pos.length; i += 3) mx = Math.max(mx, Sp.distance([pos[i], pos[i + 1], pos[i + 2]], .5));
+    const Sp = bms.map((b, i) => surfaceIndex(b.apply(ctx), hgs[i].idx)), pos = lm.apply(ctx); let mx = 0;
+    for (let i = 0; i < pos.length; i += 3) mx = Math.max(mx, Math.min(...Sp.map(S => S.distance([pos[i], pos[i + 1], pos[i + 2]], .5))));
     mx *= 1000; if (mx > SURFACE_MM) bad.push(`${name} ${mx === Infinity ? '> 500' : mx.toFixed(0)} mm`);
   }
   if (bad.length) out.push(['關節動作時離開骨面', bad.join('；')]);
   return out;
 }
 for (const p of landmarks) {
-  const host = hostOf(p), zone = zoneOf(host ?? p);
-  if (!host) { add('landmark', p, zone, '找不到所屬骨骼', PAOKAO[p.id]?.parent ?? '—'); continue; }
-  for (const [problem, detail] of landmarkProblems(p, host)) add('landmark', p, zone, problem, detail);
+  const host = hostOf(p), hosts = hostsOf(p), zone = zoneOf(host ?? p);
+  if (!host || !hosts) { add('landmark', p, zone, '找不到所屬骨骼', (PAOKAO[p.id]?.hosts ?? [PAOKAO[p.id]?.parent]).join('、') || '—'); continue; }
+  for (const [problem, detail] of landmarkProblems(p, host, undefined, hosts)) add('landmark', p, zone, problem, detail);
 }
 // Negative control for landmarks: the left intertubercular groove bound the old way (soft tissue, the 'arm' profile of the upper-arm muscles) must be caught.
 const controlLandmark = (() => {

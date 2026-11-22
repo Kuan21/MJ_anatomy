@@ -1,13 +1,15 @@
 // Static (rest pose) stability checks. Each returns findings {check, id, name, measure, detail}; a smaller measure is better, 0 would be clean.
 //   fragments    a piece of a mesh that is a small part of it and lies away from the rest of the same mesh; a whole structure with nothing near it
 //   penetration  vessel, nerve or tendon wall inside a bone (depth by the nearest bone face; the bone meshes are coarse, so a tolerance applies)
-//   zfight       two different meshes with coincident, parallel faces (the pair draws as noise)
-//   cuts         an open boundary of a mesh with a long straight run (a plane or a box cut it open)
+//   zfight       two different meshes with coincident, parallel faces (the pair draws as noise); two surface marks are not a pair (they draw in order)
+//   cuts         an open boundary of a mesh with a long straight run (a plane or a box cut it open); surface marks (kind landmark / region) are exempt
 import fs from 'node:fs';
 import {TriGrid, pieces, boundaryChains, longestStraightRun} from './stability-geom.mjs';
 import {SOFT_TUBES, isCentral} from './stability-world.mjs';
 
 const mm = v => +(v * 1000).toFixed(1);
+/** A mark coloured on a bone or organ surface (kind 'landmark' or 'region'): an open patch lifted a fraction of a millimetre off the surface, drawn only when selected. */
+const isMark = p => p.part?.kind === 'landmark' || p.part?.kind === 'region';
 export const THRESHOLDS = {
   fragmentGap: .008,       // a piece this far (m) from the rest of its mesh is a fragment
   fragmentSize: .5,        // ... and not larger than this share of the main piece's diagonal
@@ -63,7 +65,8 @@ export function fragments(parts, log) {
 
 /** Vessel, nerve and tendon walls inside a bone. */
 export function penetration(parts, log) {
-  const bones = parts.filter(p => p.system === 'skeletal'), grid = new TriGrid(.008), names = new Map(bones.map(b => [b.id, b.name]));
+  // the bones themselves; a mark on a bone (a lifted patch) is not bone: a nerve lying on the bone passes through the mark, not into the bone (使用者 2026-11-21 批准)
+  const bones = parts.filter(p => p.system === 'skeletal' && !isMark(p)), grid = new TriGrid(.008), names = new Map(bones.map(b => [b.id, b.name]));
   for (const b of bones) { const g = b.load(); grid.add(b.id, g.positions, g.indices); }
   const out = [];
   for (const p of parts) {
@@ -124,6 +127,9 @@ export function zfight(parts, log) {
     const a = Math.floor(k / 100000), b = k % 100000;
     const ta = loaded[a].indices.length / 3, tb = loaded[b].indices.length / 3, share = Math.round(100 * n / Math.min(ta, tb));
     if (share < THRESHOLDS.zfightShare) continue;
+    // Two marks (kind landmark / region) are drawn without writing depth, in a fixed order (app/scene.tsx), so they cannot fight each other when both are shown;
+    // a mark against a bone, organ, muscle or vessel is still checked (使用者 2026-11-21 批准).
+    if (isMark(parts[a]) && isMark(parts[b])) continue;
     if (NEVER_TOGETHER.has(`${parts[a].id}|${parts[b].id}`) || NEVER_TOGETHER.has(`${parts[b].id}|${parts[a].id}`) || femaleMuscleCopy(parts[a], parts[b]) || femaleMuscleCopy(parts[b], parts[a])) continue;
     out.push({check: 'zfight', id: parts[a].id, name: parts[a].name, sub: parts[b].id, other: parts[b].name, measure: n, share, detail: `${n} faces (${share}% of the smaller mesh) coincide with ${parts[b].name}`});
   }
@@ -136,6 +142,10 @@ export function cuts(parts, log) {
   const out = [];
   for (const p of parts) {
     if (p.system === 'integumentary') continue;
+    // Marks coloured on a bone or organ surface (kind 'landmark' or 'region': the iliac crest, the pelvic brim, the trigone of the bladder) are open patches by design and their
+    // border is where the named area ends, not a cut through a structure (使用者 2026-11-21 批准). Only these marks are exempt: the bones, organs and muscles under them are
+    // checked as before, and whether a mark lies on its surface is checked by scripts/check-schematic-models.mjs (--only=landmarks), which has no exemption.
+    if (isMark(p)) continue;
     const g = p.load(); if (!g.indices.length) continue;
     const {chains, boundary} = boundaryChains(g.positions, g.indices); if (!boundary) continue;
     let best = null, runs = 0;
