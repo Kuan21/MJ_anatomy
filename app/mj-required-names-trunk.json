@@ -62,6 +62,7 @@
   {"id":"PP05-alias","kind":"synonym","status":"applied","entries":[{"en":"Inferior pubic ligament","zh":"恥骨下韌帶","enAliases":[],"zhAliases":["恥骨弓狀韌帶"]}],"display":"alias"},
   {"id":"AB07-rib11","kind":"synonym","status":"applied","entries":[{"en":"11th rib","zh":"第十一肋骨","enAliases":[],"zhAliases":["第 11 肋","第11肋","第十一肋"]}],"display":"alias"},
   {"id":"AB07-rib12","kind":"synonym","status":"applied","entries":[{"en":"12th rib","zh":"第十二肋骨","enAliases":[],"zhAliases":["第 12 肋","第12肋","第十二肋"]}],"display":"alias"},
-  {"id":"PP05-clitoris-body","kind":"synonym","status":"applied","entries":[{"en":"Body of clitoris","zh":"陰蒂體","enAliases":[],"zhAliases":["陰蒂海綿體"]}],"display":"alias"}
+  {"id":"PP05-clitoris-body","kind":"synonym","status":"applied","entries":[{"en":"Body of clitoris","zh":"陰蒂體","enAliases":[],"zhAliases":["陰蒂海綿體"]}],"display":"alias"},
+  {"id":"PP05-tubercle-iliac-crest","kind":"synonym","status":"applied","entries":[{"en":"Tubercle of iliac crest","zh":"髂脊結節","enAliases":[],"zhAliases":["髂嵴結節"]}],"display":"alias"}
  ]
 }
