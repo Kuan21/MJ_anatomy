@@ -53,6 +53,19 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await onlySkeleton();
   await run(TARGETS, 'male'); await run(ABDOMEN, 'both');
   if (TARGETS.some(t => want(t[0]))) { await pickSex('female'); await onlySkeleton(); await run(TARGETS, 'female'); }
+  // Hip flexion at its limit (120°, left leg): the marks on the pelvis stay with it (the fixed base), a mark on a leg bone (tibial tuberosity) goes with its bone.
+  if (tag !== 'before' && want('hip')) try {
+    await pickSex('male'); await onlySkeleton();
+    const ws = p.locator('.joint-workspace'); if ((await ws.getAttribute('open')) === null) await ws.locator('summary span').first().click();
+    await p.locator('.motion-enable-toggle input').check({timeout: 20000}); await sleep(1500);
+    await p.locator('.motion-region-picker button', {hasText: /^下肢$/}).first().click(); await sleep(2500);
+    const left = p.locator('.mj-motion-sides button', {hasText: /Left/}).first(); if (await left.count()) { await left.click(); await sleep(2500); }
+    const hip = async v => { await p.evaluate(v => { const el = [...document.querySelectorAll('input[aria-label$=" angle"]')].find(e => /髖屈曲/.test(e.getAttribute('aria-label'))); if (!el) throw new Error('no hip slider'); const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; set.call(el, String(v)); el.dispatchEvent(new Event('input', {bubbles: true})); el.dispatchEvent(new Event('change', {bubbles: true})); }, v); await sleep(8000); };
+    await hip(120);
+    const SIDE = [1, 0.1, 0.25];
+    await search('Left acetabulum'); await look([0.08, 0.9, 0], SIDE, 0.9); await shot('hip120-left-acetabulum');
+    await search('Left tibial tuberosity'); await look([0.08, 0.75, 0.15], SIDE, 1.1); await shot('hip120-left-tibial-tuberosity');
+  } catch (e) { console.log('target failed hip', e.message.slice(0, 200)); }
   console.log('page errors:', errors.length); errors.slice(0, 5).forEach(e => console.log(' ', e));
   await b.close(); console.log('done');
 })().catch(e => { console.log('FAIL', e.message.slice(0, 400)); process.exit(1); });
