@@ -73,6 +73,9 @@ function bind(id, s) {
   // A bone landmark on a bone of the shoulder girdle or arm moves rigidly with that bone (app/mj-motion.ts gives it the bone's transform). Bound as soft tissue
   // (the 'arm' and 'scapular' profiles of the muscles) the tubercles of the humerus were carried 10 to 26 cm off the bone when the elbow bent.
   if (s.kind === 'landmark' && hostWord && (side === 'left' || side === 'right')) { bindings.rigid[id] = {name: s.name, side, host: host.id, hostName: host.name}; return; }
+  // A landmark on the hip bones, sacrum or coccyx stays with the pelvis, the fixed base (no binding): bound by the region of its name (sciatic, obturator → lower limb) it was
+  // carried off by the leg in hip flexion while the bone stayed (scripts/check-schematic-models.mjs).
+  if (s.kind === 'landmark' && host && /^(?:(?:Left|Right) hip bone|Sacrum|Coccyx)$/.test(host.name)) return;
   // A landmark on a rib, costal cartilage or the sternum (costal margin, jugular notch) bends with the thoracic cage in trunk motion like the bone under it (app/biomechanics-v2/body-motion.ts blends those by height).
   if (s.kind === 'landmark' && host && /\b(rib|costal cartilage|sternum|manubrium|xiphoid)\b/i.test(host.name)) { bindings.trunkBlend[id] = {name: s.name, host: host.id, hostName: host.name}; return; }
   if ((region === 'upper-limb' || hostWord || axillaryBranch) && (side === 'left' || side === 'right')) {
