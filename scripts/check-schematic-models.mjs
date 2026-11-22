@@ -93,7 +93,7 @@ const boxOf = pos => { const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for 
 // A neighbour grid of every structure that is not skin, a serous shell, a vessel-end piece or a schematic structure itself (2 mm voxels; nerves of the nerve stream not included).
 const NB = .002, neighbours = new Map();
 for (const p of atlas.parts) {
-  if (p.system === 'integumentary' || p.system === 'serous' || p.schematic || p.stream === 'vessel-ends' || p.kind === 'landmark' || p.kind === 'surface') continue;
+  if (p.system === 'integumentary' || p.system === 'serous' || p.schematic || p.stream === 'vessel-ends' || p.kind === 'landmark' || p.kind === 'region' || p.kind === 'surface') continue;
   const {pos} = G(p);
   for (let i = 0; i < pos.length; i += 3) { const k = Math.floor(pos[i] / NB) + ',' + Math.floor(pos[i + 1] / NB) + ',' + Math.floor(pos[i + 2] / NB); const s = neighbours.get(k); if (!s) neighbours.set(k, [p.id]); else if (s.length < 4 && !s.includes(p.id)) s.push(p.id); }
 }
@@ -116,12 +116,15 @@ function farthestFromNeighbours(pos, self) {
 // ---- 1 + 3: bone landmarks
 const findings = [];
 const add = (kind, p, zone, problem, detail) => findings.push({kind, id: p.id, name: p.name, zone, problem, detail});
-const landmarks = atlas.parts.filter(p => p.kind === 'landmark');
+// bone landmarks and the marks coloured on an organ surface (kind 'region', scripts/paokao-structures/pelvis-organ-regions.mjs): each must lie on the part it is cut from
+const landmarks = atlas.parts.filter(p => p.kind === 'landmark' || p.kind === 'region');
 // Lines, crests, fossae and borders run along most of a bone by definition (iliac crest, superior nuchal line, infraspinous fossa): they may reach 90 % of the bone's largest side.
 // Regions of a bone or of the bony pelvis (the body or a ramus of a bone, a foramen and its margin, a wall, the brim, the greater pelvis) are as large as the part they name:
 // only the box of their bones bounds them (checked above).
-const sizeLimit = p => /\b(?:pelvis|pelvic|brim|inlet|outlet|wall|arch|ramus|foramen|foramina|notch|symphysis|joint|acetabulum|ala|body|margin)\b/i.test(p.name) ? 1.01 : /\b(?:line|crest|fossa|border|pecten)\b/i.test(p.name) ? .9 : SIZE_RATIO;
-const boneOf = (p, hostName) => hostName && (p.sex === 'female' ? atlas.parts.find(q => q.name === hostName && q.sex === 'female' && !q.kind) ?? byName.get(hostName) : byName.get(hostName));
+const sizeLimit = p => p.kind === 'region' ? 1.01 : /\b(?:pelvis|pelvic|brim|inlet|outlet|wall|arch|ramus|foramen|foramina|notch|symphysis|joint|acetabulum|ala|body|margin)\b/i.test(p.name) ? 1.01 : /\b(?:line|crest|fossa|border|pecten)\b/i.test(p.name) ? .9 : SIZE_RATIO;
+// the host: the female part of that name for a female mark, else the atlas part of that name (a schematic organ of a stream when the atlas has none, e.g. the glans of the clitoris)
+const anyPart = hostName => atlas.parts.find(q => q.name === hostName && q.kind !== 'landmark' && q.kind !== 'region');
+const boneOf = (p, hostName) => hostName && (p.sex === 'female' ? atlas.parts.find(q => q.name === hostName && q.sex === 'female' && !q.kind) ?? byName.get(hostName) ?? anyPart(hostName) : byName.get(hostName) ?? anyPart(hostName));
 const hostOf = p => boneOf(p, PAOKAO[p.id]?.parent);
 // A region coloured across several bones (the pelvic brim on the sacrum and both hip bones) names them all (`hosts`): it is checked against their surfaces together.
 const hostsOf = p => { const names = PAOKAO[p.id]?.hosts ?? [PAOKAO[p.id]?.parent]; const list = names.map(n => boneOf(p, n)); return list.every(Boolean) ? list : null; };

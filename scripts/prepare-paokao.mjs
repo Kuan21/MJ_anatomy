@@ -5,6 +5,8 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {createStream, simplify, weldByPosition} from './lib/stream-writer.mjs';
+import {islands} from './lib/bone-regions.mjs';
+import {merge} from './lib/paokao-util.mjs';
 import {buildAll} from './lib/paokao-build.mjs';
 import {quizModule} from './quiz-modules.mjs';
 import {expand, attachment, originLevel, bridge, TOLERANCE} from './lib/topology.mjs';
@@ -14,7 +16,7 @@ import {atlas as rawAtlas, geom as rawGeom} from './audit-vessel-ends.mjs';
 
 const root = new URL('../', import.meta.url), file = f => fileURLToPath(new URL(f, root));
 const out = new URL('public/models/stream/', root), dir = new URL('public/models/paokao/', root), manifest = new URL('paokao-stream.json.gz', dir);
-const inputs = ['scripts/prepare-paokao.mjs', 'scripts/lib/rln-groove.mjs', 'scripts/lib/nerve-corrections.mjs', 'scripts/lib/topology.mjs', 'scripts/lib/tube-tips.mjs', 'scripts/lib/paokao-vessel-tips.mjs', 'scripts/lib/vessel-tip-shape.mjs', 'scripts/audit-vessel-ends.mjs', 'scripts/topology-spec.mjs', 'app/biomechanics-v2/tissue-bindings.json', 'app/biomechanics-v2/body-bindings.json', 'app/mj-part-regions.ts', 'scripts/lib/paokao-build.mjs', 'scripts/lib/tendon-cut.mjs', 'scripts/lib/tendon-build.mjs', 'scripts/lib/tendon-set.mjs', 'scripts/tendon/upper-limb-cuts.mjs', 'scripts/tendon/lower-limb-cuts.mjs', 'scripts/data/zanatomy-upper-limb.json.gz', 'scripts/data/zanatomy-lower-limb.json.gz', 'scripts/paokao-structures/zanatomy-upper-limb.mjs', 'app/biomechanics-v2/tissue-bindings.json', 'scripts/lib/paokao-util.mjs', 'scripts/lib/paokao-world.mjs', 'scripts/lib/nerve-schematics.mjs', 'public/models/atlas.json', 'public/models/nerve-stream.json',
+const inputs = ['scripts/prepare-paokao.mjs', 'scripts/lib/bone-regions.mjs', 'scripts/lib/surface-marks.mjs', 'scripts/lib/rln-groove.mjs', 'scripts/lib/nerve-corrections.mjs', 'scripts/lib/topology.mjs', 'scripts/lib/tube-tips.mjs', 'scripts/lib/paokao-vessel-tips.mjs', 'scripts/lib/vessel-tip-shape.mjs', 'scripts/audit-vessel-ends.mjs', 'scripts/topology-spec.mjs', 'app/biomechanics-v2/tissue-bindings.json', 'app/biomechanics-v2/body-bindings.json', 'app/mj-part-regions.ts', 'scripts/lib/paokao-build.mjs', 'scripts/lib/tendon-cut.mjs', 'scripts/lib/tendon-build.mjs', 'scripts/lib/tendon-set.mjs', 'scripts/tendon/upper-limb-cuts.mjs', 'scripts/tendon/lower-limb-cuts.mjs', 'scripts/data/zanatomy-upper-limb.json.gz', 'scripts/data/zanatomy-lower-limb.json.gz', 'scripts/paokao-structures/zanatomy-upper-limb.mjs', 'app/biomechanics-v2/tissue-bindings.json', 'scripts/lib/paokao-util.mjs', 'scripts/lib/paokao-world.mjs', 'scripts/lib/nerve-schematics.mjs', 'public/models/atlas.json', 'public/models/nerve-stream.json',
   'public/models/supplement/supplement-stream.json.gz', 'public/models/serous/serous-stream.json.gz', ...fs.readdirSync(file('scripts/paokao-structures')).map(f => 'scripts/paokao-structures/' + f)];
 const hash = createHash('sha256').update(inputs.map(f => fs.readFileSync(file(f))).join('')).digest('hex'), stamp = file('work/paokao.stamp');
 try { if (fs.readFileSync(stamp, 'utf8') === hash && fs.existsSync(manifest) && fs.existsSync(file('app/mj-paokao.json')) && fs.existsSync(file('app/biomechanics-v2/paokao-bindings.json')) && fs.existsSync(file('app/biomechanics-v2/tendon-bindings.json'))) { console.log('Paokao structures: up to date.'); process.exit(0); } } catch {}
@@ -114,7 +116,10 @@ for (const s of built) {
   // Surface marks (scripts/paokao-structures/pelvis-regions.mjs …) give an absolute tolerance in metres (`errorAbs`): meshopt's error is relative to the mesh size, and a mark must stay
   // within a fraction of a millimetre of its bone; their borders may move by that tolerance too (a locked border keeps the refined outline and most of the triangles).
   if (s.errorAbs && indices.length / 3 > 60) { let lo = Infinity, hi = -Infinity, size = 0; for (let k = 0; k < 3; k++) { lo = Infinity; hi = -Infinity; for (let i = k; i < positions.length; i += 3) { lo = Math.min(lo, positions[i]); hi = Math.max(hi, positions[i]); } size = Math.max(size, hi - lo); }
-    const w = weldByPosition(positions, indices); ({positions, indices} = await simplify(w.positions, w.indices, 60, s.errorAbs / Math.max(.005, size), [])); }
+    const w = weldByPosition(positions, indices); ({positions, indices} = await simplify(w.positions, w.indices, 60, s.errorAbs / Math.max(.005, size), []));
+    // simplifying can leave a few triangles cut off from the patch: keep the patch (and any piece of it at least 30 triangles), drop the specks
+    ({positions, indices} = merge(islands({positions, indices})));
+  }
   else if (indices.length / 3 > cap) { const w = weldByPosition(positions, indices); ({positions, indices} = await simplify(w.positions, w.indices, cap, s.error ?? .003, ['LockBorder'])); }
   if (roundedPlans.has(s)) { positions = Float32Array.from(positions); roundedStats.tapered += applyFreeEnds(positions, indices, roundedPlans.get(s)); }
   bind(id, s);
