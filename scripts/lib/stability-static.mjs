@@ -5,7 +5,7 @@
 //   cuts         an open boundary of a mesh with a long straight run (a plane or a box cut it open); surface marks (kind landmark / region) are exempt
 import fs from 'node:fs';
 import {TriGrid, pieces, boundaryChains, longestStraightRun} from './stability-geom.mjs';
-import {SOFT_TUBES, isCentral} from './stability-world.mjs';
+import {SOFT_TUBES, isCentral, isHeadBoneMark} from './stability-world.mjs';
 
 const mm = v => +(v * 1000).toFixed(1);
 /** A mark coloured on a bone or organ surface (kind 'landmark' or 'region'): an open patch lifted a fraction of a millimetre off the surface, drawn only when selected. */
@@ -65,8 +65,9 @@ export function fragments(parts, log) {
 
 /** Vessel, nerve and tendon walls inside a bone. */
 export function penetration(parts, log) {
-  // the bones themselves; a mark on a bone (a lifted patch) is not bone: a nerve lying on the bone passes through the mark, not into the bone (使用者 2026-11-21 批准)
-  const bones = parts.filter(p => p.system === 'skeletal' && !isMark(p)), grid = new TriGrid(.008), names = new Map(bones.map(b => [b.id, b.name]));
+  // the bones themselves; a mark on a bone (a lifted patch: the skull and neck landmarks, the pelvic regions …) is not bone: a nerve lying on the bone passes through
+  // the mark, not into the bone (使用者 2026-11-21 批准; isHeadBoneMark of #433 is the head-and-neck subset of these marks)
+  const bones = parts.filter(p => p.system === 'skeletal' && !isMark(p) && !isHeadBoneMark(p)), grid = new TriGrid(.008), names = new Map(bones.map(b => [b.id, b.name]));
   for (const b of bones) { const g = b.load(); grid.add(b.id, g.positions, g.indices); }
   const out = [];
   for (const p of parts) {
