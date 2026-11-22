@@ -11,6 +11,7 @@
 //   middle rectal artery   anterior trunk of the internal iliac artery → medially above the pelvic floor → lower rectum
 //   inferior rectal artery internal pudendal artery (pudendal canal) → medially across the ischioanal fossa → anal canal and external anal sphincter
 //   inferior vesical       anterior trunk of the internal iliac artery → base of the bladder, seminal vesicle and prostate (male)
+//   deep circumflex iliac  lower end of the external iliac artery → behind the inguinal ligament to the anterior superior iliac spine → along the inner lip of the iliac crest
 import {sub, add, mul, unit, len, lerp, dot} from '../lib/paokao-util.mjs';
 import {closest} from '../lib/heart-geom.mjs';
 
@@ -119,6 +120,15 @@ export default function abdomenArteries(U, built = []) {
       const sv = `${S.w} seminal vesicle`, o = startOn(iia, [S.sx * .03, .95, -.035], []), t = wall(sv, [S.sx * .03, .885, -.03], .0008), t2 = wall('Prostate', [S.sx * .015, .865, -.015], .0008);
       artery(`${S.w} inferior vesical artery`, `${S.zh}下膀胱動脈`, iia, [{pts: [o, gap([sv, 'Urinary bladder'], lerp(o, t, .5), ['Rectum']), t, t2], r: [.0010, .0006]}],
         {origin: ['Anterior trunk of the internal iliac artery (male; in the female the vaginal artery takes its place)', '髂內動脈前幹（男性；女性由陰道動脈取代）'], course: ['Runs medially and down to the base of the bladder', '向內下走到膀胱底'], supply: ['The base of the bladder, the lower ureter, the seminal vesicle, the ductus deferens and the prostate', '膀胱底、輸尿管下段、精囊、輸精管與前列腺']}, {sex: 'male'});
+    }
+    // deep circumflex iliac: from the lower end of the external iliac artery, laterally behind the inguinal ligament to the anterior superior iliac spine, then back along the
+    // inner lip of the iliac crest (on the inner side of the ilium, above iliacus)
+    {
+      const eia = `${S.w} external iliac artery`, hip = `${S.w} hip bone`, low = U.extreme(eia, [0, -1, .3]), o = startOn(eia, add(low, [S.sx * .004, .008, 0]), []);
+      const asis = U.extreme(hip, [S.sx * .35, .25, 1]), inner = (k, y) => wall(hip, add(asis, [-S.sx * (.006 + k * .004), y, -.02 - k * .03]), .002);
+      const nearAsis = wall(hip, add(asis, [-S.sx * .008, -.004, -.004]), .002);
+      artery(`${S.w} deep circumflex iliac artery`, `${S.zh}深旋髂動脈`, eia, [{pts: [o, add(lerp(o, nearAsis, .4), [0, .004, -.004]), add(lerp(o, nearAsis, .75), [0, .003, -.006]), nearAsis, inner(.5, .004), inner(1, .007), inner(2, .012)], r: [.0012, .0007], samples: 36}],
+        {origin: ['Lower end of the external iliac artery, just above the inguinal ligament', '外髂動脈下端，腹股溝韌帶上方'], course: ['Runs laterally behind the inguinal ligament to the anterior superior iliac spine, then backwards along the inner side of the iliac crest', '在腹股溝韌帶後方向外上走到髂前上棘，再沿髂嵴內側向後走'], supply: ['The lower lateral abdominal wall muscles (an ascending branch between transversus abdominis and internal oblique), iliacus and the ilium', '下外側腹壁肌（升支走在腹橫肌與腹內斜肌之間）、髂肌與髂骨']});
     }
     // inferior rectal: from the internal pudendal artery in the pudendal canal, medially across the ischioanal fossa to the anal canal
     {
