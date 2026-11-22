@@ -1,8 +1,18 @@
 [
  {
   "region": "spine",
-  "belong": 2247,
-  "still": [],
+  "belong": 2256,
+  "still": [
+   "PK-794 Right costal margin",
+   "PK-795 Right costal margin",
+   "PK-796 Right costal margin",
+   "PK-797 Right costal margin",
+   "PK-798 Left costal margin",
+   "PK-799 Left costal margin",
+   "PK-800 Left costal margin",
+   "PK-801 Left costal margin",
+   "PK-802 Jugular notch"
+  ],
   "flung": []
  },
  {
@@ -13,25 +23,25 @@
  },
  {
   "region": "leftLeg",
-  "belong": 244,
+  "belong": 256,
   "still": [],
   "flung": []
  },
  {
   "region": "rightLeg",
-  "belong": 248,
+  "belong": 258,
   "still": [],
   "flung": []
  },
  {
   "region": "leftArm",
-  "belong": 303,
+  "belong": 304,
   "still": [],
   "flung": []
  },
  {
   "region": "rightArm",
-  "belong": 300,
+  "belong": 301,
   "still": [],
   "flung": []
  }
