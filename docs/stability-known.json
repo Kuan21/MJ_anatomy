@@ -3294,11 +3294,6 @@
    "measure": 5.3,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
-  "penetration|nerve:Suprascapular nerve.l.001|PK:Left infraspinous fossa": {
-   "name": "Suprascapular nerve.l",
-   "measure": 7.4,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
   "penetration|nerve:Suprascapular nerve.r.001|FJ3384": {
    "name": "Suprascapular nerve.r",
    "measure": 5.3,
