@@ -441,6 +441,15 @@
   "y": 0.953
  },
  {
+  "id": "PK-610",
+  "name": "Right tubercle of iliac crest",
+  "system": "skeletal",
+  "stream": "paokao",
+  "region": "trunk",
+  "side": "right",
+  "y": 1.011
+ },
+ {
   "id": "PK-611",
   "name": "Right tubercle of iliac crest",
   "system": "skeletal",
@@ -664,6 +673,15 @@
   "region": "trunk",
   "side": "left",
   "y": 0.954
+ },
+ {
+  "id": "PK-659",
+  "name": "Left tubercle of iliac crest",
+  "system": "skeletal",
+  "stream": "paokao",
+  "region": "trunk",
+  "side": "left",
+  "y": 1.011
  },
  {
   "id": "PK-660",
