@@ -6,9 +6,9 @@ import {ORGAN_IDS, type OrganId} from '../organ/organ-ids';
 import {organQuizRegion} from './organs';
 import type {EarLayer} from './ear';
 import type {EyeLayer} from './eye';
-import {abdomenSection, type TrunkLayer} from './trunk';
+import {abdomenSection, pelvisSection, type TrunkLayer} from './trunk';
 export type QuizSystem = 'skeletal' | 'muscular' | 'tendon' | 'nervous' | 'arterial' | 'venous' | 'cardiac' | 'respiratory' | 'brain' | 'headorgan' | 'ear' | 'eye' | 'trunkorgan' | 'joint' | 'space' | 'viscera';
-export type QuizRegionId = 'lower-limb' | 'upper-limb' | 'thorax' | 'back' | 'heart' | 'lung' | 'brain' | 'ear' | 'eye' | 'head-neck' | 'abdomen' | OrganId;
+export type QuizRegionId = 'lower-limb' | 'upper-limb' | 'thorax' | 'back' | 'heart' | 'lung' | 'brain' | 'ear' | 'eye' | 'head-neck' | 'abdomen' | 'pelvis' | OrganId;
 /** Section ids are region specific ('hip', 'thigh'… for the leg; 'shoulder', 'arm'… for the arm; 'cage', 'wall'… for the thorax). */
 export type QuizSection = string;
 export type QuizSide = 'right' | 'left' | 'both';
@@ -289,7 +289,7 @@ const ABDOMEN_SECTIONS: QuizSectionDef[] = [
   {id: 'wall', label: '腹壁與腹股溝', english: 'Abdominal wall and inguinal region', range: ABD_RANGE},
   {id: 'gut', label: '胃腸與腹膜', english: 'Stomach, intestines and peritoneum', range: ABD_RANGE},
   {id: 'hpbs', label: '肝、膽、胰、脾', english: 'Liver, biliary tract, pancreas and spleen', range: ABD_RANGE},
-  {id: 'retro', label: '腎、腎上腺與後腹壁', english: 'Kidneys, adrenal glands and posterior abdominal wall', range: ABD_RANGE},
+  {id: 'retro', label: '後腹壁、腎與腎上腺', english: 'Posterior abdominal wall, kidneys and adrenal glands', range: ABD_RANGE},
   {id: 'vessels', label: '腹部血管', english: 'Vessels of the abdomen', range: ABD_RANGE},
   {id: 'nerves', label: '腹部神經與神經叢', english: 'Nerves, ganglia and plexuses of the abdomen', range: ABD_RANGE},
   {id: 'bones', label: '腰椎、肋骨與骨盆骨', english: 'Lumbar vertebrae, ribs and hip bones', range: ABD_RANGE},
@@ -301,11 +301,29 @@ QUIZ_REGIONS.abdomen = {
   defaultView: 'front', defaultSide: 'both', systems: ['skeletal', 'muscular', 'nervous', 'arterial', 'venous', 'trunkorgan'],
   frame: {x: .2, z: [-.12, .14]}, sections: ABDOMEN_SECTIONS,
 };
+const PEL_RANGE: [number, number] = [.72, 1.06];
+const PELVIS_SECTIONS: QuizSectionDef[] = [
+  {id: 'all', label: '全部骨盆與會陰', english: 'Pelvis and perineum', range: PEL_RANGE},
+  {id: 'bones', label: '骨盆骨與韌帶', english: 'Pelvic bones and ligaments', range: PEL_RANGE},
+  {id: 'floor', label: '盆壁與盆底肌', english: 'Pelvic wall and pelvic floor muscles', range: PEL_RANGE},
+  {id: 'vessels', label: '盆腔血管', english: 'Vessels of the pelvis', range: PEL_RANGE},
+  {id: 'nerves', label: '盆腔神經', english: 'Nerves of the pelvis', range: PEL_RANGE},
+  {id: 'male', label: '男性生殖', english: 'Male genital organs', range: PEL_RANGE},
+  {id: 'female', label: '女性生殖', english: 'Female genital organs', range: PEL_RANGE},
+  {id: 'urinary', label: '泌尿、直腸與腹膜', english: 'Bladder, urethra, rectum and peritoneum', range: PEL_RANGE},
+];
+QUIZ_REGIONS.pelvis = {
+  id: 'pelvis', group: 'region', label: '骨盆與會陰', english: 'Pelvis and perineum', tag: '骨盆與會陰篇', file: 'quiz-pelvis.json', hash: '#/quiz/pelvis', atlasHash: '#/atlas/whole',
+  headline: ['看名稱，', '點出位置。'], description: ['由骨盆骨與韌帶、盆底肌、盆腔血管與神經，到男女生殖器官、泌尿與直腸，在 3D 模型上練習辨認。', '每答一題，立即顯示正確位置與資料卡。'],
+  scope: '採用現有圖譜的固定解剖姿勢，預設由前方觀看。題目只涵蓋主站骨盆與會陰已有模型的構造，模型沒有的構造（例如會陰膜、會陰體、陰囊、大小陰唇）不會出題。男性與女性的構造各自畫在對應性別的骨盆上：題目是男性構造（前列腺、精囊、睪丸、陰莖等）時畫男性骨盆，是女性構造（子宮、卵巢、陰道、陰蒂等）時畫女性骨盆，不會同時出現另一性別的構造；兩性共有的構造（髖骨、盆底肌、血管等）用男性骨盆。題目是較深層的內臟時，位於它前方的內臟變成淡淡的玻璃。',
+  defaultView: 'front', defaultSide: 'both', systems: ['skeletal', 'muscular', 'nervous', 'arterial', 'venous', 'joint', 'trunkorgan'],
+  frame: {x: .2, z: [-.1, .13]}, sections: PELVIS_SECTIONS,
+};
 for (const id of ORGAN_IDS) QUIZ_REGIONS[id] = organQuizRegion(id);
 export const QUIZ_REGION_IDS = Object.keys(QUIZ_REGIONS) as QuizRegionId[];
 /** Every region that exists in QUIZ_REGIONS right now (read at call time, so a region added to the data is picked up without any list to edit). */
 export const regionIds = () => Object.keys(QUIZ_REGIONS) as QuizRegionId[];
-const REGION_ORDER = ['head-neck', 'thorax', 'abdomen', 'back', 'upper-limb', 'lower-limb', 'heart', 'lung', 'brain', 'ear', 'eye'];
+const REGION_ORDER = ['head-neck', 'thorax', 'abdomen', 'pelvis', 'back', 'upper-limb', 'lower-limb', 'heart', 'lung', 'brain', 'ear', 'eye'];
 /** Regions in the order of the choosers: the known ones first (head and neck, trunk, limbs, organs), any new region after them. */
 export const orderedRegions = (): QuizRegionDef[] => regionIds().sort((a, b) => {const ia = REGION_ORDER.indexOf(a), ib = REGION_ORDER.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);}).map(id => QUIZ_REGIONS[id]);
 export const isQuizHub = (hash: string) => hash === '#/quiz' || hash === '#/quiz/';
@@ -322,7 +340,7 @@ export interface QuizStructure {
   sections: Exclude<QuizSection, 'all'>[];
   meshIds: string[];
   bounds: Bounds;
-  source: 'Organ detail' | 'Model package' | 'BodyParts3D' | 'Special regions' | 'Nervous supplement' | 'Lung surface areas' | 'Brain Project' | 'Ear atlas' | 'Eye atlas' | 'Z-Anatomy' | `Z-Anatomy / ${string}`;
+  source: 'Organ detail' | 'Model package' | 'Female organs' | 'Serous membranes' | 'BodyParts3D' | 'Special regions' | 'Nervous supplement' | 'Lung surface areas' | 'Brain Project' | 'Ear atlas' | 'Eye atlas' | 'Z-Anatomy' | `Z-Anatomy / ${string}`;
   /** Short bilingual description (heart quiz), shown on the answer card. */
   description?: {zh: string; en: string};
   /** Brain quiz: what lies in front of the structure (app/quiz/brain.ts), which decides what is drawn as glass while it is the question. */
@@ -331,6 +349,10 @@ export interface QuizStructure {
   cardFields?: {label: string; zh: string; en?: string}[];
   /** A limb space (system 'space') has no mesh of its own: it is drawn as the structures that bound it, form its floor or roof and pass through it (all of the same catalogue). */
   space?: QuizSpace;
+  /** Pelvis quiz: the sex whose pelvis the structure belongs to (absent = both). A question is drawn on the pelvis of the target's sex (male when the target belongs to both); structures of the other sex are not drawn. */
+  sex?: 'male' | 'female';
+  /** Pelvis quiz: the female copy of a structure the male atlas holds under the same name (hip bone, sacrum, bladder…): drawn in a female scene, never asked. */
+  contextOnly?: true;
   /** Abdomen and pelvis quizzes: the body system of the main site the structure's information card is read from (digestive, urinary, endocrine…); the quiz system is 'trunkorgan' for all of them. */
   cardSystem?: string;
   /** Other wordings of the structure's name that are right answers too (the names of the required-structure list when they differ from the model's, the model's own other spelling). */
@@ -608,10 +630,11 @@ export function lungSections(name: string): Exclude<QuizSection, 'all'>[] {
   return ['features'];
 }
 
-export function classifySections(region: QuizRegionId, name: string, bounds: Bounds, system?: QuizSystem): SectionList {
+export function classifySections(region: QuizRegionId, name: string, bounds: Bounds, system?: QuizSystem, sex?: 'male' | 'female'): SectionList {
   if (region === 'lung') return lungSections(name);
   if (region === 'head-neck') return [headNeckSection(cleanName(name), system ?? 'skeletal')];
   if (region === 'abdomen') return [abdomenSection(name, system ?? 'skeletal')];
+  if (region === 'pelvis') return [pelvisSection(name, system ?? 'skeletal', sex)];
   if ((system === 'joint' || system === 'space') && (region === 'lower-limb' || region === 'upper-limb')) return jointSections(region, bounds);
   if (region === 'back') return backSections(name, system);
   return region === 'upper-limb' ? upperSections(name, bounds) : region === 'thorax' ? thoraxSections(name, bounds, system) : lowerSections(name, bounds);
@@ -634,7 +657,7 @@ export function sceneStructures(catalogue: QuizCatalogue, target: QuizStructure,
     return catalogue.structures.filter(s => s.id === target.id || members.has(s.id) || (s.system !== 'space' && s.system !== 'joint' && (s.side === 'midline' || s.side === target.side)
       && [0, 1, 2].every(i => s.bounds[0][i] < hi[i] + SPACE_SCENE_MARGIN && s.bounds[1][i] > lo[i] - SPACE_SCENE_MARGIN)));
   }
-  const owners = target.system === 'tendon' ? ownerMuscleNames(target.name) : [];
+  const owners = target.system === 'tendon' ? ownerMuscleNames(target.name) : [], targetSex = target.sex ?? 'male';
   const range = (regionSections(catalogue.region).find(s => s.id === section) ?? regionSections(catalogue.region)[0]).range;
   // The target is always drawn: a mistake from the other side (錯題本 after the side setting changed) must still be answerable; the frame unions its bounds.
   return catalogue.structures.filter(s => s.id === target.id || (s.system === 'muscular' && owners.includes(s.name)) || ((side === 'both' || s.side === 'midline' || s.side === side)
@@ -642,7 +665,9 @@ export function sceneStructures(catalogue: QuizCatalogue, target: QuizStructure,
     && (section === 'all' || s.sections.includes(section)
       || (s.bounds[0][1] < range[1] && s.bounds[1][1] > range[0]))))
     // a structure that level 1 does not ask (availability) is drawn only when it is the question itself
-    .filter(s => s.id === target.id || askedAtLevel(s, 1));
+    .filter(s => s.id === target.id || askedAtLevel(s, 1) || (s.contextOnly && s.sex === targetSex))
+    // the pelvis quiz draws the pelvis of the target's sex only: no structure of the other sex is in the scene
+    .filter(s => !s.sex || s.sex === targetSex);
 }
 
 /** A reduced scene for the questions where nothing is picked (學習「認識」步驟、模擬考試): the target, every bone (when the target is not a bone) and the `count` structures nearest to the target.

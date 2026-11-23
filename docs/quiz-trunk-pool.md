@@ -156,310 +156,528 @@
 
 沒有出題的項目：
 
-- Esophagus（食道）
-- Fundus of stomach（胃底）
-- Lesser curvature of stomach（胃小彎）
-- Greater curvature of stomach（胃大彎）
-- Pylorus（幽門）
-- Duodenojejunal flexure（十二指腸空腸彎曲）
-- Cecum（盲腸）
-- Right colic flexure（右結腸彎曲）
-- Left colic flexure（左大腸彎）
-- Sigmoid colon（乙狀結腸）
-- Rectum（直腸）
-- Anus（肛門）
-- Liver（肝臟）
-- Bile duct (common bile duct)（膽管）
-- Portal triad（肝門三體）
-- Renal cortex（腎皮質）
-- Renal medulla（腎髓質）
-- Renal pyramid（腎錐體）
-- Renal column（腎柱）
-- Renal papilla（腎乳突）
-- Minor calyx（腎小盞）
-- Major calyx（腎大盞）
-- Renal pelvis（腎盂）
-- Renal sinus（腎竇）
-- Hilum of kidney（腎門）
-- Urinary bladder（膀胱）
-- Peritoneum（腹膜）
-- Parietal peritoneum（壁層腹膜）
-- Visceral peritoneum（臟層腹膜）
-- Peritoneal cavity（腹膜腔）
-- Greater sac（大囊）
-- Lesser sac (omental bursa)（小囊（網膜囊））
-- Omental foramen (epiploic foramen)（網膜孔）
-- Greater omentum（大網膜）
-- Lesser omentum（小網膜）
-- Hepatogastric ligament（肝胃韌帶）
-- Hepatoduodenal ligament（肝十二指腸韌帶）
-- Root of mesentery（腸繫膜根部）
-- Sigmoid mesocolon（乙狀結腸繫膜）
-- Median umbilical fold（正中臍襞）
-- Medial umbilical fold（內側臍襞）
-- Lateral umbilical fold（外側臍襞）
-- Falciform ligament（鐮狀韌帶）
-- Round ligament of liver（肝圓韌帶）
-- Median umbilical ligament（正中臍韌帶）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+- undefined（undefined）
+
+## 骨盆與會陰（Pelvis and perineum）
+
+可出題：147 個構造（左右分開計），去掉左右後 91 個名稱。不出題：25 項（逐項列在下方）。
+
+### 各區段 × 類別（格內為「構造數 / 去掉左右後的名稱數」）
+
+| 區段 | 骨 | 肌肉 | 神經 | 動脈 | 靜脈 | 韌帶與筋膜 | 關節 | 特殊空間與孔 | 器官結構 | 合計 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 骨盆骨與韌帶 | 12 / 7 | — | — | — | — | — | 19 / 12 | — | — | 31 / 19 |
+| 盆壁與盆底肌 | — | 13 / 7 | — | — | — | — | — | — | 1 / 1 | 14 / 8 |
+| 盆腔血管 | — | — | — | 11 / 6 | 17 / 10 | — | — | — | — | 28 / 16 |
+| 盆腔神經 | — | — | 12 / 6 | — | — | — | — | — | — | 12 / 6 |
+| 男性生殖 | — | — | — | — | — | — | — | — | 12 / 8 | 12 / 8 |
+| 女性生殖 | — | — | — | — | — | 15 / 8 | — | 2 / 2 | 25 / 17 | 42 / 27 |
+| 泌尿、直腸與腹膜 | — | — | — | — | — | 1 / 1 | — | — | 7 / 6 | 8 / 7 |
+| 全部 | 12 / 7 | 13 / 7 | 12 / 6 | 11 / 6 | 17 / 10 | 16 / 9 | 19 / 12 | 2 / 2 | 45 / 32 | 147 / 91 |
+
+### 各區段的構造
+
+**骨盆骨與韌帶（19）**：Anterior sacro-iliac ligament（薦髂前韌帶）；Coccyx（尾骨）；Hip bone（髖骨）；Iliac crest（髂脊）；Iliolumbar ligament（髂腰韌帶）；Inferior pubic ligament（恥骨下韌帶）；Intercornual ligament（角間韌帶）；Interosseous sacro-iliac ligament（薦髂骨間韌帶）；Interpubic disc（恥骨間盤）；Ischial tuberosity（坐骨粗隆）；Posterior sacro-iliac ligament（薦髂後韌帶）；Pubic symphysis（恥骨聯合）；Pubic tubercle（恥骨粗隆）；Sacrococcygeal symphysis（薦尾聯合）；Sacrospinous ligament（薦棘韌帶）；Sacrotuberous ligament（薦粗隆韌帶）；Sacrum（薦骨）；Spine of ischium（坐骨棘）；Superior pubic ligament（恥骨上韌帶）
+
+**盆壁與盆底肌（8）**：Coccygeus（尾骨肌）；External anal sphincter（肛門外括約肌）；Iliococcygeus（髂骨尾骨肌）；Obturator internus（閉孔內肌）；Piriformis（梨狀肌）；Pubococcygeus（恥骨尾骨肌）；Puborectalis（恥骨直腸肌）；Tendinous arch of levator ani（提肛肌腱弓）
+
+**盆腔血管（16）**：Deep dorsal vein of penis（陰莖深背靜脈）；Dorsal artery of penis（陰莖背動脈）；External iliac artery（外髂動脈）；External iliac vein（外髂靜脈）；Internal iliac artery（內髂動脈）；Internal iliac vein（內髂靜脈）；Internal pudendal artery（內陰動脈）；Internal pudendal vein（內陰靜脈）；Lateral sacral vein（外側薦靜脈）；Median sacral vein（正中薦靜脈）；Obturator vein（閉孔靜脈）；Superficial dorsal vein of penis（陰莖淺背靜脈）；Superior rectal artery（上直腸動脈）；Superior rectal vein（上直腸靜脈）；Uterine artery（子宮動脈）；Uterine vein（子宮靜脈）
+
+**盆腔神經（6）**：Anterior branch of obturator nerve（閉孔神經前支）；Nerve to obturator internus（閉孔內肌神經）；Nerve to piriformis muscle（梨狀肌神經）；Obturator nerve（閉孔神經）；Posterior branch of obturator nerve（閉孔神經後支）；Pudendal nerve（陰部神經）
+
+**男性生殖（8）**：Corpus cavernosum of penis（陰莖海綿體）；Corpus spongiosum of penis（尿道海綿體）；Deferent duct（輸精管）；Epididymis（副睪）；Glans penis（龜頭）；Prostate（前列腺）；Seminal vesicle（精囊）；Testis（睪丸）
+
+**女性生殖（27）**：Ampulla of uterine tube（輸卵管壺腹）；Body of clitoris（陰蒂體）；Body of uterus（子宮體）；Broad ligament of uterus（子宮闊韌帶）；Bulb of vestibule（前庭球）；Cardinal ligament of uterus（子宮主韌帶（子宮頸橫韌帶））；Cervicovaginal junction（子宮頸陰道交界）；Cervix of uterus（子宮頸）；Crus of clitoris（陰蒂腳）；Fimbriae of uterine tube（輸卵管繖）；Fundus of uterus（子宮底）；Glans of clitoris（陰蒂頭）；Greater vestibular gland（大前庭腺（巴氏腺））；Infundibulum of uterine tube（輸卵管漏斗）；Isthmus of uterine tube（輸卵管峽部）；Lower uterine segment（子宮下段）；Mesosalpinx（輸卵管繫膜）；Mesovarium（卵巢繫膜）；Ovarian ligament（卵巢韌帶）；Ovary（卵巢）；Rectouterine pouch（子宮直腸陷凹）；Round ligament of uterus（子宮圓韌帶）；Suspensory ligament of ovary（卵巢懸韌帶）；Uterine cornua（子宮角）；Uterosacral ligament（子宮骶韌帶）；Vagina（陰道）；Vesicouterine pouch（膀胱子宮陷凹）
+
+**泌尿、直腸與腹膜（7）**：Female urethra（女性尿道）；Pelvic peritoneum（盆腔腹膜）；Rectum（直腸）；Trigone of urinary bladder（膀胱三角）；Ureter（輸尿管）；Urethra（尿道）；Urinary bladder（膀胱）
+
+### 資料卡
+
+資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：58 / 147；部分欄位有資料：2；完全沒有資料：87。
+
+| 系統 | 構造數 | 欄位齊全 | 部分有資料 | 完全沒有資料 |
+| --- | --- | --- | --- | --- |
+| 骨骼 | 12 | 0 | 1 | 11 |
+| 肌肉 | 13 | 13 | 0 | 0 |
+| 神經 | 12 | 2 | 0 | 10 |
+| 動脈 | 11 | 4 | 1 | 6 |
+| 靜脈 | 17 | 0 | 0 | 17 |
+| 腹盆器官構造 | 63 | 39 | 0 | 24 |
+| 關節構造 | 19 | 0 | 0 | 19 |
+
+### 內臟的前後層次（前方的內臟變半透明）
+
+共 47 個構造有「層」的標記（前層：3、中層：43、深層：1）：題目是較深層的內臟時，位於它前方的內臟改為淡色半透明、不能被點選。
+
+### 名稱的其他接受寫法
+
+14 個構造另有可接受的寫法（來自必考清單的用詞，顯示名稱仍是主站的名稱）。
+
+### 不出題的構造（逐項）
+
+#### 肝實質、膽道樹、胰實質、腎內血管等器官內部構造：由器官詳細模式的 Quiz 出題，不在本區重複（0）
+
+沒有。
+
+#### 屬於其他區域（胸腔、背部、下肢）的 Quiz（24）
+
+- Left deep branch of superior gluteal artery（左上臀動脈深支） [left]
+- Left deep external pudendal artery（左陰部外深動脈） [left]
+- Left iliolumbar vein（左髂腰靜脈） [left]
+- Left inferior gluteal artery（左下臀動脈） [left]
+- Left inferior gluteal nerve（左下臀神經） [left]
+- Left inferior gluteal vein（左下臀靜脈） [left]
+- Left obturator externus（左閉孔外肌） [left]
+- Left superficial branch of superior gluteal artery（左上臀動脈淺支） [left]
+- Left superficial external pudendal artery（左陰部外淺動脈） [left]
+- Left superior gluteal artery（左上臀動脈） [left]
+- Left superior gluteal vein（左上臀靜脈） [left]
+- Right deep branch of superior gluteal artery（右上臀動脈深支） [right]
+- Right deep external pudendal artery（右陰部外深動脈） [right]
+- Right iliolumbar vein（右髂腰靜脈） [right]
+- Right inferior gluteal artery（右下臀動脈） [right]
+- Right inferior gluteal nerve（右下臀神經） [right]
+- Right inferior gluteal vein（右下臀靜脈） [right]
+- Right obturator externus（右閉孔外肌） [right]
+- Right superficial branch of superior gluteal artery（右上臀動脈淺支） [right]
+- Right superficial external pudendal artery（右陰部外淺動脈） [right]
+- Right superior gluteal artery（右上臀動脈） [right]
+- Right superior gluteal vein（右上臀靜脈） [right]
+- Sigmoid artery（乙狀結腸動脈）
+- Sigmoid vein（乙狀結腸靜脈）
+
+#### 沒有可核對的中文名（0）
+
+沒有。
+
+#### 另有左右分開的同名構造，這個沒有左右的副本不出題（1）
+
+- Superficial dorsal vein of penis（陰莖淺背靜脈）
+
+#### 同名或同中文名的另一構造無法分辨，打字作答會沒有唯一答案（0）
+
+沒有。
+
+### 必考清單的覆蓋
+
+必考清單要求 3D 的 169 項：本區出題 58 項；沒有出題 111 項（主站沒有該構造的模型，或屬器官詳細模式／其他區域的 Quiz；缺項記入 ROADMAP，考試後才做）。
+
+沒有出題的項目：
+
+- Pubis（恥骨）
+- Ilium（髂骨）
+- Ischium（坐骨）
+- Obturator membrane（閉孔膜）
 - Medial umbilical ligament（內側臍韌帶）
-- Esophageal branch of left gastric artery（左胃動脈食道支）
-- Short gastric arteries（短胃動脈）
-- Posterior gastric artery（後胃動脈）
-- Cystic artery（膽囊動脈）
-- Superior pancreaticoduodenal artery（上胰十二指腸動脈）
-- Supraduodenal artery（上十二指腸動脈）
-- Jejunal arteries（空腸動脈）
-- Superior rectal artery（上直腸動脈）
-- Superior suprarenal artery（上腎上腺動脈）
-- Gonadal artery（生殖腺動脈）
-- Ovarian artery（卵巢動脈）
-- Median sacral artery（正中薦動脈）
-- Internal iliac artery（內髂動脈）
-- External iliac artery（外髂動脈）
-- Deep circumflex iliac artery（深旋髂動脈）
-- Musculophrenic artery（肌膈動脈）
-- Superior phrenic artery（上膈動脈）
-- Pericardiacophrenic artery（心包膜膈動脈）
-- Cremasteric artery（提睪肌動脈）
-- Inferior vesical artery（下膀胱動脈）
-- Hepatic veins（肝靜脈）
-- Right gonadal vein（右生殖腺靜脈）
-- Left gonadal vein（左生殖腺靜脈）
-- Ovarian vein（卵巢靜脈）
-- Azygos vein（奇靜脈）
-- Hemiazygos vein（半奇靜脈）
-- Short gastric veins（短胃靜脈）
-- Cystic vein（膽囊靜脈）
-- Paraumbilical vein（臍旁靜脈）
-- Superior rectal vein（上直腸靜脈）
-- Middle rectal veins（中直腸靜脈）
-- Inferior rectal veins（下直腸靜脈）
-- Esophageal vein（食道靜脈）
-- Pampiniform venous plexus（蔓狀靜脈叢）
-- Superficial circumflex iliac vein（淺旋髂靜脈）
-- Deep circumflex iliac vein（深旋髂靜脈）
-- Thoracoepigastric vein（胸腹壁靜脈）
-- External iliac vein（外髂靜脈）
-- Femoral vein（股靜脈）
-- Internal thoracic vein（內胸靜脈）
-- Thoracic duct（胸管）
-- Cisterna chyli（乳糜池）
-- Intestinal trunk（腸幹）
-- Right lumbar trunk（右腰幹）
-- Left lumbar trunk（左腰幹）
-- Celiac nodes（腹腔淋巴結）
-- Superior mesenteric nodes（上腸繫膜淋巴結）
-- Inferior mesenteric nodes（下腸繫膜淋巴結）
-- Pre-aortic nodes（主動脈前淋巴結）
-- Para-aortic nodes（主動脈旁淋巴結）
-- Lateral aortic nodes（左右側主動脈淋巴結）
-- Lumbar nodes（腰淋巴結）
-- Common iliac nodes（總髂淋巴結）
-- External iliac nodes（外髂淋巴結）
-- Internal iliac nodes（內髂淋巴結）
-- Superficial inguinal nodes（淺腹股溝淋巴結）
-- Vagus nerve（迷走神經）
-- Anterior vagal trunk（前迷走神經幹）
-- Posterior vagal trunk（後迷走神經幹）
-- Phrenic nerve（膈神經）
-- Lumbar splanchnic nerves（腰內臟神經）
-- Pelvic splanchnic nerves（骨盆內臟神經）
-- Sympathetic trunk（交感神經幹）
-- Ganglion impar（奇神經節）
-- Hypogastric nerve（下腹神經）
-- Inferior mesenteric ganglion（下腸繫膜神經節）
-- Celiac plexus（腹腔叢）
-- Aortic plexus（主動脈叢）
-- Superior mesenteric plexus（上腸繫膜叢）
-- Intermesenteric plexus（中腸繫膜叢）
-- Inferior mesenteric plexus（下腸繫膜叢）
-- Renal plexus（腎神經叢）
-- Superior hypogastric plexus（上腹下神經叢）
-- Inferior hypogastric plexus（下腹下神經叢）
-- Lumbar plexus（腰神經叢）
-- Subcostal nerve（肋下神經）
-- Accessory obturator nerve（副閉孔神經）
-- Lumbosacral trunk（腰薦神經幹）
-- Intercostal nerves（肋間神經）
-- Cremaster（提睪肌）
-- Psoas minor（腰小肌）
-- Iliopsoas（髂腰肌）
-- Right crus of diaphragm（橫膈右腳）
-- Left crus of diaphragm（橫膈左腳）
-- Central tendon of diaphragm（橫膈中央肌腱）
-- Semilunar line (linea semilunaris)（半月線）
-- Tendinous intersections（腱劃）
-- Arcuate line（弓狀線）
-- External oblique aponeurosis（腹外斜肌腱膜）
-- Lacunar ligament（腔隙韌帶）
-- Iliopectineal ligament（髂恥韌帶）
-- Conjoint tendon（聯合肌腱）
-- Iliolumbar ligament（髂腰韌帶）
-- Median arcuate ligament（正中弓狀韌帶）
-- Medial arcuate ligament（內側弓狀韌帶）
-- Lateral arcuate ligament（外側弓狀韌帶）
-- Esophageal hiatus（食道裂孔）
-- Vena caval hiatus（腔靜脈裂孔）
-- Inguinal canal（腹股溝管）
-- Superficial inguinal ring（淺腹股溝環）
-- Deep inguinal ring（深腹股溝環）
+- Lateral ligament of bladder（膀胱外側韌帶）
+- Pelvic diaphragm（骨盆膈）
+- Levator ani（提肛肌）
+- Anococcygeal ligament（肛尾韌帶）
+- Puboanalis（恥骨肛門肌）
+- Puboperinealis（恥骨會陰肌）
+- Puboprostaticus (levator prostatae)（恥骨前列腺肌（提前列腺肌））
+- Pubovaginalis (sphincter vaginae)（恥骨陰道肌（陰道括約肌））
+- Perineal body（會陰體）
+- External urethral sphincter（尿道外括約肌）
+- Compressor urethrae（尿道壓迫肌）
+- Urethrovaginal sphincter（尿道陰道括約肌）
+- Perineal membrane（會陰膜）
+- Deep transverse perineal muscle（會陰深橫肌）
+- Bulbospongiosus（球海綿體肌）
+- Ischiocavernosus（坐骨海綿體肌）
+- Superficial transverse perineal muscle（會陰淺橫肌）
+- Bulb of penis（陰莖球）
+- Crus of penis（陰莖腳）
+- Penis（陰莖）
+- Suspensory ligament of penis（陰莖懸韌帶）
+- Fundiform ligament of penis（陰莖襻韌帶）
+- Paraurethral (Skene) glands（旁尿道腺）
+- Pudendum (vulva)（陰部（外陰））
+- Labia majora（大陰唇）
+- Labia minora（小陰唇）
+- Clitoris（陰蒂）
+- Median umbilical ligament（正中臍韌帶）
+- Puboprostatic ligament（恥骨前列腺韌帶）
+- Pubovesical ligament（恥骨膀胱韌帶）
+- Ejaculatory duct（射精管）
+- Bulbo-urethral (Cowper) gland（尿道球腺）
+- Tunica vaginalis（鞘膜）
 - Spermatic cord（精索）
-- Ductus deferens（輸精管）
-- Inguinal triangle (Hesselbach's triangle)（腹股溝三角）
-- Femoral canal（股管）
-- Femoral ring（股環）
-- Superficial fascia of abdomen（淺筋膜）
-- Camper's fascia（淺層脂肪層（Camper 氏筋膜））
-- Scarpa's fascia（深層膜性層（Scarpa 氏筋膜））
-- Deep fascia of abdomen（深筋膜）
-- Transversalis fascia（腹橫筋膜）
-- Thoracolumbar fascia（胸腰筋膜）
-- Renal fascia（腎筋膜）
-- Extraperitoneal fascia（腹膜外筋膜）
-- Internal spermatic fascia（內精筋膜）
-- External spermatic fascia（外精筋膜）
-- Cremasteric fascia（提睪肌筋膜）
-- Perirenal fat（腎圍脂肪層）
-- Pararenal fat（腎旁脂肪層）
-- Iliac crest（髂脊）
-- Anterior superior iliac spine（前上髂棘）
-- Iliac fossa（髂窩）
-- Pubic tubercle（恥骨結節）
-- Pubic crest（恥骨脊）
-- Pectineal line（恥骨線）
-- Iliopubic eminence（髂恥隆凸）
-- Xiphoid process（劍突）
-- Costal margin（肋弓）
-- Umbilicus（臍）
-- Pelvic inlet（骨盆入口）
-- Greater (false) pelvis（大骨盆（假骨盆））
-- True pelvis（真骨盆）
-- Pubic symphysis（恥骨聯合）
-- Intervertebral discs（椎間盤）
-- Costal cartilages（肋軟骨）
-- Jugular notch（頸靜脈切跡）
-- Tubercle of iliac crest（髂嵴結節）
-- Right hypochondriac region（右季肋區）
-- Epigastric region（上腹部（心窩區））
-- Left hypochondriac region（左季肋區）
-- Right lumbar region (flank)（右腰區）
-- Umbilical region（臍區）
-- Left lumbar region (flank)（左腰區）
-- Right inguinal region (groin)（右腹股溝區）
-- Hypogastric (pubic) region（下腹部（恥骨上區））
-- Left inguinal region (groin)（左腹股溝區）
-- Transpyloric plane (Addison's plane)（幽門平面）
-- Subcostal plane（肋下平面）
-- Transtubercular plane（結節間平面）
-- Transumbilical plane（臍平面）
-- Interspinous plane（棘間平面）
-- Aponeurosis of internal oblique（腹內斜肌腱膜）
-- Aponeurosis of transversus abdominis（腹橫肌腱膜）
-- Anterior wall of rectus sheath（腹直肌鞘前壁）
-- Posterior wall of rectus sheath（腹直肌鞘後壁）
-- Dartos fascia（肉膜）
-- Colles' fascia (superficial perineal fascia)（淺會陰筋膜（科利斯氏筋膜））
-- Fascia lata（闊筋膜）
-- Posterior intercostal arteries（後肋間動脈）
-- Thoracic aorta（胸主動脈）
-- Internal thoracic artery（內胸動脈）
-- Femoral artery（股動脈）
-- Lateral thoracic vein（外胸靜脈）
-- Axillary nodes（腋淋巴結）
-- Parasternal nodes（胸骨旁淋巴結）
-- Thoraco-abdominal nerves（胸腹神經）
-- Pectineal (Cooper's) ligament（恥骨梳韌帶）
-- Medial crus of superficial inguinal ring（淺腹股溝環內腳）
-- Lateral crus of superficial inguinal ring（淺腹股溝環外腳）
-- Tunica vaginalis（睪丸鞘膜）
-- Artery to ductus deferens（輸精管動脈）
-- Testis（睪丸）
-- Epididymis（副睪）
-- Round ligament of uterus（子宮圓韌帶）
-- Ovary（卵巢）
-- Ligament of ovary（卵巢韌帶）
-- Esophageal plexus（食道神經叢）
-- Cervical constriction of esophagus（食道頸部狹窄）
-- Thoracic (broncho-aortic) constriction of esophagus（食道胸部狹窄（支氣管主動脈狹窄））
-- Diaphragmatic (esophagogastric) constriction of esophagus（食道橫膈狹窄）
-- Abdominal esophagus（食道腹部）
-- Cricopharyngeus (upper esophageal sphincter)（環咽肌（上食道括約肌））
-- Lower esophageal sphincter（下食道括約肌）
-- Cardia (cardial orifice)（賁門）
-- Cardial notch（賁門切跡）
-- Body of stomach（胃體）
-- Pyloric antrum（幽門竇）
-- Pyloric canal（幽門管）
-- Pyloric sphincter（幽門括約肌）
-- Angular incisure (angular notch)（胃角切跡）
-- Gastric canal（胃管）
-- Esophagogastric junction (Z-line)（食道胃交界（Z 線））
-- Phrenico-esophageal ligament（橫膈食道韌帶）
-- Gastrosplenic ligament（胃脾韌帶）
-- Splenorenal (lienorenal) ligament（脾腎韌帶）
-- Phrenicocolic ligament（橫膈結腸韌帶）
-- Phrenicosplenic ligament（橫膈脾韌帶）
-- Splenocolic ligament（脾結腸韌帶）
-- Esophageal branch of left inferior phrenic artery（左下膈動脈食道支）
-- Posterior gastric veins（後胃靜脈）
-- Superior part of duodenum (duodenal cap)（十二指腸上部（十二指腸壺腹））
-- Descending part of duodenum（十二指腸降部）
-- Inferior (horizontal) part of duodenum（十二指腸下部（水平部））
-- Ascending part of duodenum（十二指腸升部）
-- Major duodenal papilla（大十二指腸乳突）
-- Minor duodenal papilla（小十二指腸乳突）
-- Hepatopancreatic ampulla (ampulla of Vater)（肝胰壺腹）
-- Sphincter of ampulla (sphincter of Oddi)（肝胰壺腹括約肌）
-- Suspensory ligament of duodenum (ligament of Treitz)（十二指腸懸韌帶（屈氏韌帶））
-- Paraduodenal fossa（十二指腸旁窩）
-- Ileocecal valve（迴盲瓣）
-- Diaphragmatic surface of liver（肝橫膈面）
-- Visceral surface of liver（肝臟面）
-- Subphrenic recess（膈下隱窩）
-- Hepatorenal recess (Morison's pouch)（肝腎隱窩）
-- Right lobe of liver（肝右葉）
-- Left lobe of liver（肝左葉）
-- Quadrate lobe of liver（肝方形葉）
-- Caudate lobe of liver（肝尾葉）
-- Porta hepatis（肝門）
-- Couinaud segments of liver（肝段（Couinaud 分段））
-- Ligamentum venosum（靜脈韌帶）
-- Coronary ligament of liver（肝冠狀韌帶）
-- Bare area of liver（肝裸區）
-- Right triangular ligament（右三角韌帶）
-- Left triangular ligament（左三角韌帶）
-- Calot's triangle (cystohepatic triangle)（膽囊三角（卡洛三角））
-- Fundus of gallbladder（膽囊底）
-- Body of gallbladder（膽囊體）
-- Neck of gallbladder（膽囊頸）
-- Head of pancreas（胰頭）
-- Uncinate process of pancreas（胰鉤突）
-- Neck of pancreas（胰頸）
-- Body of pancreas（胰體）
-- Tail of pancreas（胰尾）
-- Main pancreatic duct（主胰管）
-- Accessory pancreatic duct（副胰管）
-- Hilum of spleen (splenic hilum)（脾門）
-- Gastric surface of spleen（脾胃面）
-- Colic surface of spleen（脾結腸面）
-- Renal surface of spleen（脾腎面）
+- Pampiniform venous plexus（蔓狀靜脈叢）
+- Scrotum（陰囊）
+- Uterine tube（輸卵管）
+- Uterus（子宮）
+- Mammary gland（乳腺）
+- Sigmoid colon（乙狀結腸）
 - Anal canal（肛管）
-- Haustra of colon（結腸袋）
-- Omental (epiploic) appendices（腸脂垂）
-- Paracolic gutters（結腸旁溝）
+- Internal anal sphincter（肛門內括約肌）
+- Umbilical artery（臍動脈）
+- Superior vesical artery（上膀胱動脈）
+- Inferior vesical artery（下膀胱動脈）
+- Vaginal artery（陰道動脈）
+- Ovarian artery（卵巢動脈）
 - Middle rectal artery（中直腸動脈）
 - Inferior rectal artery（下直腸動脈）
-- Internal pudendal artery（內陰動脈）
-- Retroperitoneal space（腹膜後腔）
-- Preperitoneal (properitoneal) space（腹膜前腔）
-- Sternal part of diaphragm（橫膈胸骨部）
-- Costal part of diaphragm（橫膈肋骨部）
-- Lumbar part of diaphragm（橫膈腰部）
-- Ureteropelvic junction（腎盂輸尿管連接部）
-- Ureterovesical junction (entrance to bladder)（輸尿管膀胱連接部）
-- Pelvic brim（骨盆緣）
+- Median sacral artery（正中薦動脈）
+- Testicular artery（睪丸動脈）
+- Artery to ductus deferens（輸精管動脈）
+- Deep artery of penis (clitoris)（陰莖（陰蒂）深動脈）
+- Prostatic artery (see vessels)（前列腺動脈）
+- Abdominal aorta（腹主動脈）
+- Common iliac artery（總髂動脈）
+- Obturator artery（閉孔動脈）
+- Accessory obturator artery（副閉孔動脈）
+- Inferior gluteal artery（下臀動脈）
+- Superior gluteal artery（上臀動脈）
 - Iliolumbar artery（髂腰動脈）
-- Lumbar azygos vein（腰奇靜脈）
-- Lateral lumbar nodes（側腰淋巴結）
-- White ramus communicans（白交通支）
+- Lateral sacral artery（外側薦動脈）
+- Inferior epigastric artery（下腹壁動脈）
+- Superior epigastric artery（上腹壁動脈）
+- Deep circumflex iliac artery（深旋髂動脈）
+- Inferior mesenteric artery（下腸繫膜動脈）
+- Perineal artery（會陰動脈）
+- Artery to bulb of penis (vestibule)（尿道球動脈（前庭球動脈））
+- Dorsal artery of clitoris（陰蒂背動脈）
+- External spermatic (cremasteric) artery（外精索動脈（提睪肌動脈））
+- Common iliac vein（總髂靜脈）
+- Superior gluteal vein（上臀靜脈）
+- Inferior gluteal vein（下臀靜脈）
+- Middle rectal vein（中直腸靜脈）
+- Inferior rectal vein（下直腸靜脈）
+- Superior vesical vein（上膀胱靜脈）
+- Inferior vesical vein（下膀胱靜脈）
+- Vaginal vein（陰道靜脈）
+- Iliolumbar vein（髂腰靜脈）
+- Posterior scrotal (labial) arteries（後陰囊（陰唇）動脈）
+- Inferior epigastric vein（下腹壁靜脈）
+- Inferior vena cava（下腔靜脈）
+- Left renal vein（左腎靜脈）
+- Posterior scrotal (labial) veins（後陰囊（陰唇）靜脈）
+- Testicular vein（睪丸靜脈）
+- Lumbosacral trunk（腰薦神經幹）
+- Sacral plexus（薦神經叢）
+- Superior gluteal nerve（上臀神經）
+- Inferior gluteal nerve（下臀神經）
+- Inferior rectal nerve（下直腸神經）
+- Perineal nerve（會陰神經）
+- Posterior scrotal (labial) nerves（後陰囊（陰唇）神經）
+- Dorsal nerve of penis (clitoris)（陰莖（陰蒂）背神經）
+- Coccygeal plexus（尾神經叢）
+- Anococcygeal nerve（肛尾神經）
+- Sacral sympathetic trunk（薦交感神經幹）
+- Superior hypogastric plexus（上腹下神經叢）
+- Inferior hypogastric plexus（下腹下神經叢）
+- Hypogastric nerve（腹下神經）
+- Pelvic splanchnic nerves（骨盆內臟神經）
+- Pelvic plexus（骨盆神經叢）
+- Deep branch of perineal nerve（會陰神經深支）
+- Superficial branch of perineal nerve（會陰神經淺支）
+- Coccygeal nerve（尾神經）
+- Sciatic nerve（坐骨神經）
+- Genital branch of genitofemoral nerve（生殖股神經生殖支）
 

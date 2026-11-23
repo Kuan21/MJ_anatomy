@@ -123,3 +123,46 @@ export function trunkNameClashes<T extends TrunkNameItem>(items: T[]): Map<strin
   }
   return out;
 }
+
+/** Why a candidate of the pelvis and perineum is not asked (null = asked). The female copy of a pelvic structure the male atlas holds is context and is handled by the builder. */
+export function pelvisExclusion(name: string, system: QuizSystem): string | null {
+  void system;
+  if (PELVIS_OTHER_REGION.test(name)) return 'other-region';
+  return null;
+}
+/** Thigh, buttock and abdominal structures that the region bar also gives to the pelvis; they belong to the lower-limb, back or abdomen quizzes. */
+const PELVIS_OTHER_REGION = /obturator externus|gluteal|external pudendal|iliolumbar vein|^(?:left |right )?common iliac|sigmoid (?:artery|vein)/i;
+
+/** Sections of the pelvis and perineum quiz (one per structure). */
+export function pelvisSection(name: string, system: QuizSystem, sex?: string): string {
+  const n = plain(name);
+  if (system === 'skeletal' || system === 'joint') return 'bones';
+  if (system === 'nervous') return 'nerves';
+  if (system === 'arterial' || system === 'venous') return 'vessels';
+  if (system === 'muscular') return 'floor';
+  if (/sacrospinous|sacrotuberous|sacroiliac|pubic symphysis|ligament of head/.test(n)) return 'bones';
+  if (/levator ani|coccygeus|tendinous arch|pelvic floor|perineal membrane|perineal body|obturator/.test(n)) return 'floor';
+  if (/bladder|trigone|urethra|ureter|rectum|anal|anus|rectal|sigmoid|pelvic peritoneum|pouch/.test(n) && !/clitor|vestib|uter|vagin/.test(n)) return 'urinary';
+  if (sex === 'female' || /uter|ovar|vagin|clitor|vestib|labi|fimbria|mesosalpinx|mesovarium|broad ligament|cervi|cardinal/.test(n)) return 'female';
+  if (sex === 'male' || /prostat|seminal|deferent|testis|epididym|penis|penile|glans|cavernos|spongiosum|scrot|bulbo|cremaster/.test(n)) return 'male';
+  return 'urinary';
+}
+const PELVIS_DEPTH = (n: string): TrunkLayer | undefined => {
+  if (/bladder|trigone|pelvic peritoneum/.test(n)) return 'front';
+  if (/prostat|seminal|deferent|uter|ovar|vagin|fimbria|cervi|mesosalpinx|mesovarium|broad ligament|cardinal|round ligament|uterosacral|pouch|urethra|ureter/.test(n)) return 'middle';
+  if (/rectum|anal canal/.test(n)) return 'deep';
+  return undefined;
+};
+/** Depth of the pelvic organs seen from the front: the bladder in front, the genital organs between, the rectum behind (what lies in front of a deeper target is faint glass while it is the question). */
+export function pelvisLayerOf(name: string): TrunkLayer | undefined {
+  return PELVIS_DEPTH(plain(name));
+}
+
+/** Names of the nerves of the nerve overlay that the pelvis quiz asks. */
+export const PELVIS_NERVES: Record<string, {zh: string}> = {
+  'pudendal nerve': {zh: '陰部神經'},
+  'obturator nerve': {zh: '閉孔神經'},
+  'anterior branch of obturator nerve': {zh: '閉孔神經前支'},
+  'posterior branch of obturator nerve': {zh: '閉孔神經後支'},
+  'nerve to piriformis muscle': {zh: '梨狀肌神經'},
+};

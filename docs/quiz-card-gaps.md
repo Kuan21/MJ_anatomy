@@ -1005,6 +1005,85 @@
 - 腹直肌鞘（Rectus sheath）：缺 說明
 - 主動脈裂孔（Aortic hiatus）：缺 說明
 
+## 骨盆與會陰（Pelvis and perineum）
+
+### 骨骼：0 / 7 項資料完整
+
+- 髖骨（hip bone）：缺 主要標誌、相關關節、附著肌肉
+- 薦骨（Sacrum）：缺 附著肌肉
+- 髂脊（iliac crest）：缺 主要標誌、相關關節、附著肌肉
+- 恥骨粗隆（pubic tubercle）：缺 主要標誌、相關關節、附著肌肉
+- 坐骨粗隆（ischial tuberosity）：缺 主要標誌、相關關節、附著肌肉
+- 坐骨棘（spine of ischium）：缺 主要標誌、相關關節、附著肌肉
+- 尾骨（Coccyx）：缺 主要標誌、相關關節、附著肌肉
+
+### 肌肉：7 / 7 項資料完整
+
+（全部完整）
+
+### 神經：1 / 6 項資料完整
+
+- 閉孔內肌神經（nerve to obturator internus）：缺 來源、走向、主要分支、支配範圍
+- 閉孔神經後支（posterior branch of obturator nerve）：缺 來源、走向、主要分支、支配範圍
+- 閉孔神經前支（anterior branch of obturator nerve）：缺 來源、走向、主要分支、支配範圍
+- 梨狀肌神經（nerve to piriformis muscle）：缺 來源、走向、主要分支、支配範圍
+- 陰部神經（pudendal nerve）：缺 來源、走向、主要分支、支配範圍
+
+### 動脈：2 / 6 項資料完整
+
+- 陰莖背動脈（dorsal artery of penis）：缺 來源、走向、主要分支、供應範圍
+- 上直腸動脈（Superior rectal artery）：缺 主要分支
+- 內陰動脈（internal pudendal artery）：缺 來源、走向、主要分支、供應範圍
+- 子宮動脈（uterine artery）：缺 來源、走向、主要分支、供應範圍
+
+### 靜脈：0 / 10 項資料完整
+
+- 陰莖深背靜脈（Deep dorsal vein of penis）：缺 來源、走向、主要分支、引流範圍
+- 陰莖淺背靜脈（superficial dorsal vein of penis）：缺 來源、走向、主要分支、引流範圍
+- 內髂靜脈（internal iliac vein）：缺 來源、走向、主要分支、引流範圍
+- 外髂靜脈（external iliac vein）：缺 來源、走向、主要分支、引流範圍
+- 內陰靜脈（internal pudendal vein）：缺 來源、走向、主要分支、引流範圍
+- 外側薦靜脈（lateral sacral vein）：缺 來源、走向、主要分支、引流範圍
+- 閉孔靜脈（obturator vein）：缺 來源、走向、主要分支、引流範圍
+- 正中薦靜脈（Median sacral vein）：缺 來源、走向、主要分支、引流範圍
+- 上直腸靜脈（Superior rectal vein）：缺 來源、走向、主要分支、引流範圍
+- 子宮靜脈（uterine vein）：缺 來源、走向、主要分支、引流範圍
+
+### 腹盆器官構造：26 / 43 項資料完整
+
+- 提肛肌腱弓（Tendinous arch of levator ani）：缺 說明
+- 直腸（Rectum）：缺 說明
+- 陰莖海綿體（Corpus cavernosum of penis）：缺 說明
+- 尿道海綿體（Corpus spongiosum of penis）：缺 說明
+- 龜頭（Glans penis）：缺 說明
+- 輸精管（deferent duct）：缺 說明
+- 副睪（epididymis）：缺 說明
+- 精囊（seminal vesicle）：缺 說明
+- 睪丸（testis）：缺 說明
+- 前列腺（Prostate）：缺 說明
+- 尿道（Urethra）：缺 說明
+- 陰蒂頭（Glans of clitoris）：缺 說明
+- 陰蒂體（Body of clitoris）：缺 說明
+- 陰蒂腳（crus of clitoris）：缺 說明
+- 前庭球（bulb of vestibule）：缺 說明
+- 大前庭腺（巴氏腺）（greater vestibular gland）：缺 說明
+- 盆腔腹膜（Pelvic peritoneum）：缺 說明
+
+### 關節構造：0 / 12 項資料完整
+
+- 恥骨下韌帶（Inferior pubic ligament）：缺 所屬關節、附著與連結、功能
+- 恥骨間盤（Interpubic disc）：缺 所屬關節、附著與連結、功能
+- 恥骨上韌帶（Superior pubic ligament）：缺 所屬關節、附著與連結、功能
+- 恥骨聯合（Pubic symphysis）：缺 所屬關節、附著與連結、功能
+- 髂腰韌帶（iliolumbar ligament）：缺 所屬關節、附著與連結、功能
+- 薦棘韌帶（sacrospinous ligament）：缺 所屬關節、附著與連結、功能
+- 薦粗隆韌帶（sacrotuberous ligament）：缺 所屬關節、附著與連結、功能
+- 薦髂前韌帶（anterior sacro-iliac ligament）：缺 所屬關節、附著與連結、功能
+- 薦髂骨間韌帶（interosseous sacro-iliac ligament）：缺 所屬關節、附著與連結、功能
+- 薦髂後韌帶（posterior sacro-iliac ligament）：缺 所屬關節、附著與連結、功能
+- 薦尾聯合（Sacrococcygeal symphysis）：缺 所屬關節、附著與連結、功能
+- 角間韌帶（intercornual ligament）：缺 所屬關節、附著與連結、功能
+
 ## 胃（Stomach）
 
 ### 神經：7 / 7 項資料完整
