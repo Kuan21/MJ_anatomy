@@ -7,6 +7,8 @@ import {canonKey, requiredKeys, splitNames, zhKey} from './required-match.mjs';
 
 const root = new URL('../../', import.meta.url);
 const lc = s => s[0].toLowerCase() + s.slice(1);
+// the names table of the required lists (app/mj-required-names-trunk.json): a structure it renames is shown with the list's Chinese name
+const LIST_NAMES = new Map(JSON.parse(fs.readFileSync(new URL('app/mj-required-names-trunk.json', root), 'utf8')).rows.filter(r => r.display === 'renamed').flatMap(r => r.entries.map(e => [e.en.toLowerCase(), e.zh])));
 
 /** Chinese names the profile table has no (or an English) entry for. The model's own English name stays; only the Chinese is added here. */
 export const TRUNK_ZH = {
@@ -39,7 +41,7 @@ export async function trunkCandidates(region, {atlasParts, packageParts, femaleP
     let name = merge?.name ?? raw.replace(/^./, c => c.toUpperCase());
     if (side !== 'midline' && !/\b(left|right)\b/i.test(name)) name = `${side === 'left' ? 'Left' : 'Right'} ${lc(name)}`;
     const profile = structureProfile(name, part.system, {...part, name});
-    const zhRaw = merge?.chinese ?? TRUNK_ZH[name.toLowerCase().replace(/\b(left|right)\b/g, '').trim()] ?? part.chineseName ?? profile.chinese;
+    const zhRaw = merge?.chinese ?? LIST_NAMES.get(name.toLowerCase().replace(/\b(left|right)\b/g, '').replace(/\s+/g, ' ').trim()) ?? TRUNK_ZH[name.toLowerCase().replace(/\b(left|right)\b/g, '').trim()] ?? part.chineseName ?? profile.chinese;
     const chinese = zhRaw && !/[a-z]/i.test(zhRaw) ? (side !== 'midline' && !/^[左右]/.test(zhRaw) ? (side === 'left' ? '左' : '右') + zhRaw : zhRaw) : undefined;
     const male = matchesSex(part, 'male'), female = matchesSex(part, 'female'), sex = male && female ? undefined : male ? 'male' : female ? 'female' : null;
     if (sex === null) continue;
