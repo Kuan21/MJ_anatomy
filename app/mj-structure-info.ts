@@ -536,7 +536,10 @@ export function withBrainCard(p:StructureProfile,index:Map<string,BrainCardLite>
  return{...p,facts:note>=0?[...facts.slice(0,note),...added,...facts.slice(note)]:[...facts,...added]};
 }
 export function structureProfile(rawName:string,system:SystemId,part?:Part):StructureProfile{
- let p=withCardExtras(structureProfileRaw(rawName,system,part),[part?.name,rawName]);
+ // A surface mark (a landmark or region patch on a bone or organ) keeps its own card: the quiz card text of a structure that merely shares its name (the arcuate line of
+ // the rectus sheath for the arcuate line of the ilium; the pubic symphysis joint for its mark on the pubic bones) is not merged into it.
+ const mark=part&&['landmark','region'].includes(PAOKAO[part.id]?.kind??'');
+ let p=mark?structureProfileRaw(rawName,system,part):withCardExtras(structureProfileRaw(rawName,system,part),[part?.name,rawName]);
  const variant=system==='arterial'?ORIGIN_VARIANTS.find(v=>v.test.test((part?.name??rawName).trim())):undefined;
  if(variant&&p.facts){
   const origin:BilingualFact={labelEn:'Origin',labelZh:'來源',valueEn:variant.en,valueZh:variant.zh},at=p.facts.findIndex(f=>f.labelZh==='來源'||f.labelEn==='Origin');
