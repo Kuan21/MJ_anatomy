@@ -1273,7 +1273,7 @@ Object.assign(CARD_EXTRAS, {
     供應範圍: e('脾、胰體與胰尾、胃底與胃大彎左半', 'The spleen, body and tail of the pancreas, and the fundus and left part of the greater curvature of the stomach'),
   },
   'short gastric arteries': {
-    來源: e('脾動脈末端或其脾支發出的數條（常見約 4–5 條，有變異）細小動脈', 'Several small arteries (commonly about four to five, with variation) arising from the end of the splenic artery or its splenic branches'),
+    來源: e('脾動脈末端或其脾支發出的數條（約 2–5 條，有變異）細小動脈', 'Several small arteries (about two to five, with variation) arising from the end of the splenic artery or its splenic branches'),
     走向: e('在胃脾韌帶內向左上走，抵達胃底的大彎側', 'Run in the gastrosplenic ligament up to the greater-curvature side of the gastric fundus'),
     供應範圍: e('胃底與胃體上部的大彎側；與左胃動脈及左胃網膜動脈互相吻合', 'The fundus and upper greater-curvature side of the stomach, anastomosing with the left gastric and left gastro-omental arteries'),
   },
@@ -1283,7 +1283,7 @@ Object.assign(CARD_EXTRAS, {
     供應範圍: e('胃大彎左側部分的前後壁與大網膜', 'The front and back walls of the left part of the greater curvature of the stomach, and the greater omentum'),
   },
   'posterior gastric artery': {
-    來源: e('不一定存在；若有，多來自脾動脈，也可來自左胃動脈', 'Not always present; when it is, it usually comes from the splenic artery, and sometimes from the left gastric artery'),
+    來源: e('不一定存在；若有，通常來自脾動脈，少數來自左胃動脈', 'Not always present; when it is, it usually comes from the splenic artery and occasionally from the left gastric artery'),
     走向: e('在腹膜後沿小網膜囊後壁向上走，經胃膈韌帶到達胃底後壁', 'Ascends behind the peritoneum of the posterior wall of the lesser sac and reaches the back wall of the fundus through the gastrophrenic fold'),
     供應範圍: e('胃底與胃體上部的後壁', 'The back wall of the fundus and upper body of the stomach'),
   },
