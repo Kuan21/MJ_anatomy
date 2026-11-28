@@ -152,7 +152,7 @@
 
 ### 必考清單的覆蓋
 
-必考清單要求 3D 的 428 項：本區出題 122 項；沒有出題 306 項（主站沒有該構造的模型，或屬器官詳細模式／其他區域的 Quiz；缺項記入 ROADMAP，考試後才做）。
+必考清單要求 3D 的 431 項：本區出題 122 項；沒有出題 309 項（主站沒有該構造的模型，或屬器官詳細模式／其他區域的 Quiz；缺項記入 ROADMAP，考試後才做）。
 
 沒有出題的項目：
 
@@ -462,6 +462,9 @@
 - Lumbar azygos vein（腰奇靜脈）
 - Lateral lumbar nodes（側腰淋巴結）
 - White ramus communicans（白交通支）
+- Cremasteric vein（提睪肌靜脈）
+- Tunica albuginea of testis（睪丸白膜）
+- McBurney's point（麥氏點）
 
 ## 骨盆與會陰（Pelvis and perineum）
 
