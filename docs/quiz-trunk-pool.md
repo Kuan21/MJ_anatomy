@@ -492,13 +492,13 @@
 
 **男性生殖（8）**：Corpus cavernosum of penis（陰莖海綿體）；Corpus spongiosum of penis（尿道海綿體）；Deferent duct（輸精管）；Epididymis（副睪）；Glans penis（龜頭）；Prostate（前列腺）；Seminal vesicle（精囊）；Testis（睪丸）
 
-**女性生殖（27）**：Ampulla of uterine tube（輸卵管壺腹）；Body of clitoris（陰蒂體）；Body of uterus（子宮體）；Broad ligament of uterus（子宮闊韌帶）；Bulb of vestibule（前庭球）；Cardinal ligament of uterus（子宮主韌帶（子宮頸橫韌帶））；Cervicovaginal junction（子宮頸陰道交界）；Cervix of uterus（子宮頸）；Crus of clitoris（陰蒂腳）；Fimbriae of uterine tube（輸卵管繖）；Fundus of uterus（子宮底）；Glans of clitoris（陰蒂頭）；Greater vestibular gland（大前庭腺（巴氏腺））；Infundibulum of uterine tube（輸卵管漏斗）；Isthmus of uterine tube（輸卵管峽部）；Lower uterine segment（子宮下段）；Mesosalpinx（輸卵管繫膜）；Mesovarium（卵巢繫膜）；Ovarian ligament（卵巢韌帶）；Ovary（卵巢）；Rectouterine pouch（子宮直腸陷凹）；Round ligament of uterus（子宮圓韌帶）；Suspensory ligament of ovary（卵巢懸韌帶）；Uterine cornua（子宮角）；Uterosacral ligament（子宮骶韌帶）；Vagina（陰道）；Vesicouterine pouch（膀胱子宮陷凹）
+**女性生殖（27）**：Ampulla of uterine tube（輸卵管壺腹）；Body of clitoris（陰蒂體）；Body of uterus（子宮體）；Broad ligament of uterus（子宮闊韌帶）；Bulb of vestibule（前庭球）；Cardinal ligament of uterus（子宮主韌帶（子宮頸橫韌帶））；Cervicovaginal junction（子宮頸陰道交界）；Cervix of uterus（子宮頸）；Crus of clitoris（陰蒂腳）；Fimbriae of uterine tube（輸卵管繖）；Fundus of uterus（子宮底）；Glans of clitoris（陰蒂頭）；Greater vestibular gland（大前庭腺）；Infundibulum of uterine tube（輸卵管漏斗）；Isthmus of uterine tube（輸卵管峽部）；Lower uterine segment（子宮下段）；Mesosalpinx（輸卵管繫膜）；Mesovarium（卵巢繫膜）；Ovarian ligament（卵巢韌帶）；Ovary（卵巢）；Rectouterine pouch（子宮直腸陷凹）；Round ligament of uterus（子宮圓韌帶）；Suspensory ligament of ovary（卵巢懸韌帶）；Uterine cornua（子宮角）；Uterosacral ligament（子宮骶韌帶）；Vagina（陰道）；Vesicouterine pouch（膀胱子宮陷凹）
 
 **泌尿、直腸與腹膜（7）**：Female urethra（女性尿道）；Pelvic peritoneum（盆腔腹膜）；Rectum（直腸）；Trigone of urinary bladder（膀胱三角）；Ureter（輸尿管）；Urethra（尿道）；Urinary bladder（膀胱）
 
 ### 資料卡
 
-資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：58 / 147；部分欄位有資料：2；完全沒有資料：87。
+資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：60 / 147；部分欄位有資料：4；完全沒有資料：83。
 
 | 系統 | 構造數 | 欄位齊全 | 部分有資料 | 完全沒有資料 |
 | --- | --- | --- | --- | --- |
@@ -506,7 +506,7 @@
 | 肌肉 | 13 | 13 | 0 | 0 |
 | 神經 | 12 | 2 | 0 | 10 |
 | 動脈 | 11 | 4 | 1 | 6 |
-| 靜脈 | 17 | 0 | 0 | 17 |
+| 靜脈 | 17 | 2 | 2 | 13 |
 | 腹盆器官構造 | 63 | 39 | 0 | 24 |
 | 關節構造 | 19 | 0 | 0 | 19 |
 
