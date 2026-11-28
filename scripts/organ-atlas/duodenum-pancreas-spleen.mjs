@@ -62,8 +62,9 @@ export function build({atlasPart, nervePart, paokaoPart, writer}) {
     if (lo !== undefined) m = clipPlane(m.positions, m.indices, [0, -1, 0], -lo);
     if (hi !== undefined) m = clipPlane(m.positions, m.indices, [0, 1, 0], hi);
     // the diaphragm: only the crura and the arch between them over the aorta (median arcuate ligament). The part kept is bounded by one smooth curved surface, not by planes: up to
-    // y 1.13 at the sides, rising to 1.175 at the midline over the aorta, and not behind z -0.035. Box cuts used to keep the backs of the domes as flat-looking boards (user 2026-11-29).
-    if (key === 'Diaphragm') m = keepWhere(m, p => Math.min(1.13 + .045 * Math.exp(-(((p[0] - .008) / .018) ** 2)) - p[1], p[2] + .035));
+    // y 1.13 at the sides, rising to 1.175 at the midline over the aorta, not behind z -0.035 and within 45 mm of the aorta (the costal parts of the diaphragm also reach below 1.13,
+    // farther out; between them and the crura there is no mesh, so that limit cuts nothing). Box cuts used to keep the backs of the domes as flat-looking boards (user 2026-11-29).
+    if (key === 'Diaphragm') m = keepWhere(m, p => Math.min(1.13 + .045 * Math.exp(-(((p[0] - .008) / .018) ** 2)) - p[1], p[2] + .035, .045 - Math.abs(p[0] - .008)));
     // the transverse colon: only its left part, at the left colic flexure next to the spleen
     if (key === 'Transverse colon') m = clipPlane(m.positions, m.indices, [-1, 0, 0], -.03);
     meshes.set(key, weld(m.positions, m.indices, 1e-6));
