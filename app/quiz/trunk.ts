@@ -23,6 +23,9 @@ const OTHER_REGION = /^(?:descending aorta|thoracic duct)$|latissimus dorsi|^(?:
 
 /** Names of the abdomen pool that are the same structure under two names of the model (a trunk and the vessel itself, the old and new spelling): the second is drawn with the first. */
 export const TRUNK_MERGE: Record<string, {name: string; chinese?: string; midline?: true}> = {
+  // the model draws the superficial dorsal vein of the penis as one unsided mesh and a left and a right one: it is one unpaired vein, drawn as all three
+  'left superficial dorsal vein of penis': {name: 'Superficial dorsal vein of penis', midline: true},
+  'right superficial dorsal vein of penis': {name: 'Superficial dorsal vein of penis', midline: true},
   // the model names one mesh of the inferior vena cava "right"; it is the one unpaired vein
   'right inferior vena cava': {name: 'Inferior vena cava', midline: true},
   'celiac trunk': {name: 'Celiac artery'},

@@ -93,6 +93,11 @@ for (const id of regions) {
       else assert.ok(!scene.some(x => x.contextOnly), `${t.name}: the male scene has no female copy`);
     }
   }
+  // unpaired veins of the pelvis are one structure, never left and right (PP-06)
+  if (id === 'pelvis') for (const en of ['Superficial dorsal vein of penis', 'Deep dorsal vein of penis', 'Urethra', 'Median sacral vein']) {
+    const hits = catalogue.structures.filter(x => x.name.replace(/^(?:Left|Right) /, '') === en);
+    assert.ok(hits.length <= 1 && hits.every(x => x.side === 'midline' && x.name === en), `${en}: one midline structure`);
+  }
   // the exclusions all have a documented reason, and the report lists the asked structures by name
   assert.ok(report.excluded.every(e => TRUNK_EXCLUSION_REASONS[e.reason]), 'every exclusion has a documented reason');
   // the required-structure list: the quiz asks the structures that the site has, and counts what it does not

@@ -1015,7 +1015,7 @@
 ### 靜脈：1 / 10 項資料完整
 
 - 陰莖深背靜脈（Deep dorsal vein of penis）：缺 來源、走向、主要分支、引流範圍
-- 陰莖淺背靜脈（superficial dorsal vein of penis）：缺 來源、走向、主要分支、引流範圍
+- 陰莖淺背靜脈（Superficial dorsal vein of penis）：缺 來源、走向、主要分支、引流範圍
 - 內髂靜脈（internal iliac vein）：缺 來源、走向、主要分支、引流範圍
 - 內陰靜脈（internal pudendal vein）：缺 來源、走向、主要分支、引流範圍
 - 外側薦靜脈（lateral sacral vein）：缺 來源、走向、主要分支、引流範圍
