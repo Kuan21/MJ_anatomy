@@ -35,5 +35,8 @@ ok(female.some(p => /^Body of uterus$/i.test(p.name)) && !female.some(p => /^Pro
 const breast = parts.filter(p => /^(?:Left|Right) (?:mammary gland|adipose tissue of breast|lactiferous ducts|lactiferous sinuses|areola|nipple|suspensory ligament of breast)$/.test(p.name));
 ok(breast.length === 14, `${breast.length} breast structures (expected 14)`);
 ok(breast.every(p => !S.matchesSex(p, undefined) && !S.matchesSex(p, 'male') && S.matchesSex(p, 'female')), 'the breast must be drawn in female mode only');
+// 5. the sex switch lives in the reproductive row of the organ list, so that row must stay listed while no part of it is drawn (neutral view)
+import {readFileSync} from 'node:fs';
+ok(/activeSystems=SYSTEMS\.filter\(s=>counts\[s\.id\]>0\|\|\(s\.id==='reproductive'/.test(readFileSync('app/page.tsx', 'utf8')), 'the reproductive row (sex switch) is dropped from the organ list when the neutral view draws none of its parts');
 if (fails.length) { console.error(`FAIL sex neutral: ${fails.length} of ${checks} checks`); for (const f of [...new Set(fails)].slice(0, 12)) console.error('  ' + f); process.exit(1); }
 console.log(`PASS sex neutral: ${checks} checks (neutral ${neutral.length}, male ${male.length}, female ${female.length} parts drawn; 14 breast structures in female mode only).`);

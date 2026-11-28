@@ -155,7 +155,8 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
  const profileForConcept=(c:Concept)=>{const x=extraOf(c);if(x)return structureProfile(x.n,x.s);const p=c.elements.map(id=>parts.get(id)).find(Boolean);return p?structureProfile(c.name,p.system,p):undefined;};
  const profileForPart=(id:string)=>{const p=parts.get(id);return p?structureProfile(p.name,p.system,p):undefined;};
  const counts=useMemo(()=>Object.fromEntries(SYSTEMS.map(s=>[s.id,atlas?.parts.filter(p=>p.system===s.id&&matchesSex(p,state.sex)).length??0])),[atlas,state.sex]);
- const activeSystems=SYSTEMS.filter(s=>counts[s.id]>0);
+ // the reproductive row carries the sex switch, so it stays listed in the neutral view even though none of its parts are drawn there
+ const activeSystems=SYSTEMS.filter(s=>counts[s.id]>0||(s.id==='reproductive'&&!!atlas?.parts.some(p=>p.system==='reproductive')));
  const organSystems=activeSystems.filter(s=>ORGAN_SYSTEM_IDS.includes(s.id));
  const primarySystems=(()=>{const list=activeSystems.filter(s=>!ORGAN_SYSTEM_IDS.includes(s.id)),t=list.find(s=>s.id==='tendon');if(!t)return list;const rest=list.filter(s=>s!==t),i=rest.findIndex(s=>s.id==='muscular');rest.splice(i<0?rest.length:i+1,0,t);return rest;})();
  const serousRow=(l:typeof SEROUS_LAYERS[number])=>{const off=(state.hiddenSerous??[]).includes(l.key);return <label key={l.key} className="organ-sub-row"><span className="bn-stack"><span className="bn-en">{l.en}</span><small className="bn-zh">{l.zh}</small></span><Switch checked={state.visible.includes('serous')&&!off} onCheckedChange={()=>setState(v=>{const hidden=v.hiddenSerous??[];const vis=v.visible.includes('serous');const nowOff=hidden.includes(l.key);if(!vis)return{...v,visible:[...v.visible,'serous'],hiddenSerous:SEROUS_LAYERS.map(x=>x.key).filter(k=>k!==l.key)};return{...v,hiddenSerous:nowOff?hidden.filter(k=>k!==l.key):[...hidden,l.key]}})} aria-label={l.en}/></label>;};
