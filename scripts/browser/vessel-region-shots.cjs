@@ -22,7 +22,7 @@ const VIEWS=[
  // PR 479: the inferior gluteal and internal pudendal vessels and the internal iliac trunk (left and right, from the side), the left ascending lumbar vein above the right common iliac artery, the posterior division of the left renal artery (from behind)
  ['vs09-left',[0.03,0.90,-0.07],[1,0,0],0.13],['vs09-right',[-0.04,0.90,-0.06],[-1,0,0],0.13],['asc-lumbar',[-0.015,1.0,0.0],[0,0,1],0.14],['renal-post',[0.042,1.118,-0.014],[0,0,-1],0.09],
  // PR 479 (2026-11-28): the four connections the check report found: right testicular artery at the aorta (left renal vein in front), right superior gluteal artery / vein (from the right), left inferior gluteal artery / superior gluteal vein (from the left), tributary of the right hepatic vein
- ['vs10-testicular',[0.004,1.104,0.027],[0,0,1],0.075],['vs11-right-gluteal',[-0.033,0.935,-0.063],[-1,0,0],0.10],['vs12-left-gluteal',[0.029,0.941,-0.067],[1,0,0],0.10],['vs13-hepatic',[-0.015,1.239,0.019],[0,0,1],0.10],
+ ['vs10-testicular',[0.004,1.104,0.027],[0.35,0,1],0.12,'Right testicular artery'],['vs11-right-gluteal',[-0.033,0.935,-0.063],[-1,0,-0.3],0.14,'Right superior gluteal artery'],['vs12-left-gluteal',[0.029,0.941,-0.067],[1,0,-0.3],0.14,'Left inferior gluteal artery'],['vs13-hepatic',[-0.015,1.239,0.019],[0,0,1],0.13,'Posterior inferior segmental tributary of right hepatic vein'],
  ['pel-front-wide',[0,0.90,0.0],[0,0,1],0.50],['pel-front',[0.03,0.88,0.0],[0,0,1],0.28],['pel-left',[0,0.88,0.0],[1,0,0],0.32],['pel-top',[0,0.92,0.0],[0,1,0],0.36]];
 (async()=>{
  const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
@@ -31,7 +31,7 @@ const VIEWS=[
  await p.goto(`http://127.0.0.1:${port}${BASE}?mjview=1`);
  await p.waitForFunction(()=>document.querySelector('[data-testid=load-bar]')?.getAttribute('aria-valuenow')==='100',null,{timeout:3600000,polling:2000});
  await sleep(8000);
- if(!process.env.NOSYSTEMS)for(const name of [/Muscles/,/Connective/,...(process.env.HIDE?process.env.HIDE.split(',').map(x=>new RegExp(x)):[])]){await p.locator('.system-row',{hasText:name}).first().locator('button.system-name').click();await sleep(2500);}
+ if(!process.env.NOSYSTEMS)for(const name of [/Muscles/,/Connective/,...(process.env.HIDE?process.env.HIDE.split(',').map(x=>new RegExp(x)):[])]){{const b=p.locator('.system-row',{hasText:name}).first().locator('button.system-name');try{await b.click({timeout:15000});}catch{await b.evaluate(e=>e.click());}}await sleep(2500);}   // at iPad width the view tabs cover the first row: click the button itself then
  console.log('systems',await p.locator('.system-row.enabled').allTextContents().then(a=>a.map(t=>t.replace(/\s+/g,' ').slice(0,24)).join(' | ')));
  if(process.env.SELECT){ // select a structure through the search (the vessel and its end piece are selected together, the rest is faded)
   await p.getByRole('button',{name:'搜尋構造'}).click();await sleep(800);
@@ -39,8 +39,11 @@ const VIEWS=[
   await p.locator('[data-slot=combobox-item]').first().click();await sleep(3500);
   console.log('selected',process.env.SELECT);
  }
- for(const [n,t,d,r] of VIEWS){
+ for(const [n,t,d,r,sel] of VIEWS){
   if(want&&!want.has(n))continue;
+  if(sel){await p.getByRole('button',{name:'搜尋構造'}).click();await sleep(800);
+   await p.locator('.search-panel input[role=combobox]').first().fill(sel);await sleep(1200);
+   await p.locator('[data-slot=combobox-item]').first().click();await sleep(3500);console.log('selected',sel);}
   await p.evaluate(([t,d,r])=>window.__mjView.look(t,d,r),[t,d,r]);await sleep(3000);
   await p.screenshot({path:`${out}/${tag}-${n}.png`,timeout:240000});console.log('shot',n);
  }
