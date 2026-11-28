@@ -29,7 +29,7 @@ export const ORIGINS = {
   'occipital artery': {arc: 18, wall: [.8, .1, -.5]},
   'posterior auricular artery': {arc: 56, wall: [.3, .3, -.9]},
   'maxillary artery': {arc: 72, wall: [-.35, .05, .94]},
-  'superficial temporal artery': {arc: 75, wall: [.25, .95, -.15]},
+  'superficial temporal artery': {end: true},   // the continuation of the external carotid artery: starts on its last ring and closes its open end
 };
 
 const SOLIDS = S => ['Mandible', 'Hyoid bone', 'Thyroid cartilage', 'Cricoid cartilage', 'Occipital bone', `${S.w} temporal bone`, `${S.w} maxilla`, `${S.w} zygomatic bone`, `${S.w} nasal bone`, `${S.w} lacrimal bone`, `${S.w} palatine bone`, 'Sphenoid bone', 'Atlas', 'Axis', 'Third cervical vertebra'];
@@ -93,7 +93,12 @@ export function spline(P, step = STEP) {
   out.push(P[n - 1]); return out;
 }
 /** Radius along a path of n points: linear taper, and a rounded end (the last `cap` points shrink as a quarter circle). */
-const radiusAt = (r0, r1, n, i) => { const t = i / (n - 1), base = r0 + (r1 - r0) * t, cap = 4, k = n - 1 - i; return k < cap ? base * Math.sqrt(Math.max(0, 1 - ((cap - k) / cap) ** 2)) : base; };
+/** `flare` (optional, for a branch that continues the parent): {r, rings}: the first rings start at the parent's radius r and narrow to the branch's own taper over `rings` rings (smoothstep). */
+const radiusAt = (r0, r1, n, i, flare = null) => {
+  const t = i / (n - 1), cap = 4, k = n - 1 - i; let base = r0 + (r1 - r0) * t;
+  if (flare && i < flare.rings) { const u = i / flare.rings, w = u * u * (3 - 2 * u); base = flare.r * (1 - w) + base * w; }
+  return k < cap ? base * Math.sqrt(Math.max(0, 1 - ((cap - k) / cap) ** 2)) : base;
+};
 
 /** True when p lies inside the closed mesh: parity of the crossings of a ray (the stored normals of some bones are not reliable, so they are not used for this). */
 export function inside(mesh, p) {
@@ -113,11 +118,11 @@ export function signedDistance(mesh, p, near = .004) { const c = closest(mesh, p
 /** Distance from p to the bounding box of a mesh (0 inside): a cheap reason to skip a solid that is far away. */
 const boxDistance = (m, p) => Math.hypot(...[0, 1, 2].map(k => Math.max(m.lo[k] - p[k], 0, p[k] - m.hi[k])));
 
-export function relax(U, path, r0, r1, solids, {iterations = 60, fixed = 1, stepCap = .0005} = {}) {
+export function relax(U, path, r0, r1, solids, {iterations = 60, fixed = 1, stepCap = .0005, flare = null} = {}) {
   const meshes = solids.filter(n => U.has(n)).map(n => U.mesh(n)), n = path.length, P = path.map(p => [...p]);
   // each pass moves a point at most `stepCap` towards where it is clear of every solid (so a path never jumps over a thin feature), then smooths the path a little
   const push = (i, cap) => {
-    const need = radiusAt(r0, r1, n, i) + MARGIN;
+    const need = radiusAt(r0, r1, n, i, flare) + MARGIN;
     for (const m of meshes) {
       if (boxDistance(m, P[i]) >= need) continue;
       const c = closest(m, P[i]); if (!c || c.d >= need) continue;
@@ -144,14 +149,14 @@ export function evenly(P) {
 }
 
 /** Round tube with a varying radius and rounded ends, built on a transported frame. */
-export function roundTube(path, r0, r1, sides = SIDES_OF_TUBE) {
+export function roundTube(path, r0, r1, sides = SIDES_OF_TUBE, flare = null) {
   const n = path.length, positions = [], indices = [], norm = unit;
   let prevUp = null;
   for (let i = 0; i < n; i++) {
     const a = path[Math.max(0, i - 1)], b = path[Math.min(n - 1, i + 1)], tan = norm(sub(b, a));
     let up = prevUp ?? (Math.abs(tan[1]) < .9 ? [0, 1, 0] : [1, 0, 0]);
     const sd = norm(cross(tan, up)); up = norm(cross(sd, tan)); prevUp = up;
-    const r1s = radiusAt(r0, r1, n, i);
+    const r1s = radiusAt(r0, r1, n, i, flare);
     for (let j = 0; j < sides; j++) { const ang = j / sides * Math.PI * 2, c = Math.cos(ang) * r1s, s = Math.sin(ang) * r1s; positions.push(path[i][0] + sd[0] * c + up[0] * s, path[i][1] + sd[1] * c + up[1] * s, path[i][2] + sd[2] * c + up[2] * s); }
   }
   for (let i = 0; i < n - 1; i++) for (let j = 0; j < sides; j++) { const a = i * sides + j, b = i * sides + (j + 1) % sides, c = (i + 1) * sides + j, d = (i + 1) * sides + (j + 1) % sides; indices.push(a, c, b, b, c, d); }
@@ -162,9 +167,14 @@ export function roundTube(path, r0, r1, sides = SIDES_OF_TUBE) {
 
 /** Resolve the waypoints of one branch on one side to metres. Returns {origin, pts} where origin is the centre of the first ring. */
 export function resolve(U, S, def) {
-  const o = ORIGINS[def.key], ref = S.ref.at(o.arc / 1000), wall = unit(mirror(o.wall, S.sx));
+  const o = ORIGINS[def.key];
+  if (o.end) { const ref = S.ref.at(S.ref.length); return {origin: ref.c, parentRadius: ref.r, pts: resolvePts(U, S, def)}; }
+  const ref = S.ref.at(o.arc / 1000), wall = unit(mirror(o.wall, S.sx));
   const origin = add(ref.c, mul(wall, ref.r * .55));
-  const pts = def.pts.map(p => {
+  return {origin, pts: resolvePts(U, S, def)};
+}
+function resolvePts(U, S, def) {
+  return def.pts.map(p => {
     if (Array.isArray(p)) return mirror(p, S.sx).map(v => v / 1000);
     if (p.e !== undefined) { const q = S.ref.at(p.e / 1000); return add(q.c, mul(mirror(p.off, S.sx), .001)); }
     if (p.on) return U.onSurface(side(p.on, S), mirror(p.near, S.sx).map(v => v / 1000), p.off / 1000);
@@ -179,18 +189,19 @@ export function resolve(U, S, def) {
     }
     throw new Error('eca-branches: bad waypoint');
   });
-  return {origin, pts};
 }
 
 export default function ecaBranches(U) {
   const out = [];
   for (const S of SIDES) for (const def of BRANCHES) {
-    const {origin, pts} = resolve(U, S, def), r0 = def.r[0] / 1000, r1 = def.r[1] / 1000;
-    const dense = spline([origin, ...pts]); let path = relax(U, dense, r0, r1, SOLIDS(S));
-    if (def.even) path = relax(U, evenly(path), r0, r1, SOLIDS(S), {iterations: 0});   // equal spacing, then pushed clear of bone once more
+    const {origin, pts, parentRadius} = resolve(U, S, def), r0 = def.r[0] / 1000, r1 = def.r[1] / 1000;
+    const dense = spline([origin, ...pts]), flare = parentRadius ? {r: parentRadius, rings: 16} : null;
+    // a continuation keeps its first point and the direction of the parent's last stretch: the first two points stay where they are
+    let path = relax(U, dense, r0, r1, SOLIDS(S), {flare, fixed: flare ? 2 : 1});
+    if (def.even) path = relax(U, evenly(path), r0, r1, SOLIDS(S), {iterations: 0, flare});   // equal spacing, then pushed clear of bone once more
     out.push({
       name: `${S.w} ${def.en}`, zh: `${S.zh}${def.zh}`, system: 'arterial', kind: 'artery', parent: `External carotid artery.${S.s}`,
-      geometry: [roundTube(path, r0, r1)], cap: 1e9, card: def.card, refs: [],
+      geometry: [roundTube(path, r0, r1, SIDES_OF_TUBE, flare)], cap: 1e9, card: def.card, refs: [],
       note: ['Schematic vessel: its course follows the standard description, and it starts from the external carotid artery as drawn here; calibre and small twigs are typical values.', '示意血管：走向依標準解剖描述，由本站的頸外動脈處發出；管徑為典型值，未畫出細小分支。'],
     });
   }

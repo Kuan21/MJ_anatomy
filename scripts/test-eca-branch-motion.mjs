@@ -29,6 +29,8 @@ for (const rotation of [-60, -30, 0, 30, 60]) for (const flexion of [-35, 0, 40]
       // distance from the posed first ring to the posed artery axis (nearest ring centre, interpolated), against the artery radius there
       let best = Infinity, rr = 0; for (let r = 0; r < nR - 1; r++) { const a = centres[r], b = centres[r + 1], d = sub(b, a), t = Math.max(0, Math.min(1, ((c0[0] - a[0]) * d[0] + (c0[1] - a[1]) * d[1] + (c0[2] - a[2]) * d[2]) / (len(d) ** 2 || 1))), q = add(a, mul(d, t)), dist = len(sub(c0, q)); if (dist < best) { best = dist; rr = radii[r] * (1 - t) + radii[r + 1] * t; } }
       count++; worst = Math.max(worst, best / rr);
+      // a continuation (o.end) closes the open end of the artery: its first ring stays on the artery's last ring in every pose
+      if (o.end) { const gap = len(sub(c0, centres[nR - 1])); if (gap > .0003) failures.push(`${s.name} at flexion ${flexion}, rotation ${rotation}: first ring ${(gap * 1000).toFixed(2)} mm off the end of the artery`); }
       if (best > rr) failures.push(`${s.name} at flexion ${flexion}, rotation ${rotation}: first ring ${(best * 1000).toFixed(2)} mm from the artery axis (radius ${(rr * 1000).toFixed(2)} mm)`);
       // the branch is carried by the same soft field as everything around the neck, so it stretches with the tissue around it; only a tear (x1.8 or x0.6) fails
       const len0 = ringLen(bp, rings), len1 = ringLen(BP, rings); stretch.max = Math.max(stretch.max, len1 / len0); stretch.min = Math.min(stretch.min, len1 / len0);

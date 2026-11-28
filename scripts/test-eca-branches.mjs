@@ -27,7 +27,7 @@ for (const side of ['Left', 'Right']) for (const k of KEYS) {
 assert.equal(new Set(out.map(o => o.name)).size, 16, 'no duplicate names');
 
 // 2. height order of the origins along the external carotid artery (arc length from the bifurcation) and their relation to the hyoid bone
-const arcs = KEYS.map(k => ORIGINS[k].arc);
+const arcOf = k => ORIGINS[k].end ? ECA.left.length * 1000 : ORIGINS[k].arc, arcs = KEYS.map(arcOf);
 assert.ok(arcs[0] < arcs[1] && arcs[1] < arcs[2] && arcs[2] < arcs[3] && arcs[3] <= arcs[4] && arcs[4] < arcs[5] && arcs[5] < arcs[6] && arcs[6] < arcs[7] && arcs[7] <= ECA.left.length * 1000, 'origins in the order superior thyroid, ascending pharyngeal, lingual, facial, occipital, posterior auricular, then the two terminal branches at the end of the artery');
 const hy = U.V('Hyoid bone'), horn = {y: Math.max(...hy.filter(v => v[0] > .014).map(v => v[1]))};   // top of the left greater horn
 const near = (p, list) => Math.min(...list.map(v => len(sub(v, p))));
@@ -46,11 +46,18 @@ for (const side of ['Left', 'Right']) {
     const centres = Array.from({length: rings}, (_, r) => { const c = [0, 0, 0]; for (let j = 0; j < sides; j++) { const q = v(r * sides + j); c[0] += q[0] / sides; c[1] += q[1] / sides; c[2] += q[2] / sides; } return c; });
     const rad = Array.from({length: rings}, (_, r) => { let s2 = 0; for (let j = 0; j < sides; j++) s2 += len(sub(v(r * sides + j), centres[r])) / sides; return s2; });
     // 3. origin on the wall of the external carotid artery: centre of the first ring inside the lumen, between 0.4 and 1.0 of the radius from the axis; part of the first ring pokes out of the wall
+    if (ORIGINS[k].end) {
+      // the continuation of the artery: first ring on the artery's last ring, same radius, so the open end of the artery is closed
+      const ref = eca.at(eca.length);
+      check(len(sub(centres[0], ref.c)) < 1e-4, `${s.name}: first ring ${mm(len(sub(centres[0], ref.c)))} mm from the end of the external carotid artery`);
+      check(Math.abs(rad[0] - ref.r) < .0002, `${s.name}: first ring radius ${mm(rad[0])} mm, artery end ${mm(ref.r)} mm`);
+    } else {
     const ref = eca.at(ORIGINS[k].arc / 1000), dAxis = len(sub(centres[0], ref.c));
     check(dAxis <= ref.r && dAxis >= .4 * ref.r, `${s.name}: origin ${mm(dAxis)} mm from the axis of the external carotid artery (radius ${mm(ref.r)} mm)`);
     // the ring must lie under the wall (every vertex within 1.2 radius of the axis would be hidden; at least the far side reaches the wall)
     let maxOut = 0; for (let j = 0; j < sides; j++) maxOut = Math.max(maxOut, len(sub(v(j), ref.c)) - ref.r);
     check(maxOut > -.0006 && maxOut < .0012, `${s.name}: first ring reaches the wall (${mm(maxOut)} mm beyond it)`);
+    }
     // 4. hard structures: every vertex outside bones and cartilages, at least MARGIN/2 away (the wall of the tube itself)
     let minClear = Infinity, worst = '';
     for (const nm of ['Mandible', 'Hyoid bone', 'Thyroid cartilage', 'Cricoid cartilage', 'Occipital bone', `${side} temporal bone`, `${side} maxilla`, `${side} zygomatic bone`, `${side} nasal bone`, `${side} lacrimal bone`, 'Sphenoid bone', 'Atlas', 'Axis', 'Third cervical vertebra']) {
@@ -75,7 +82,7 @@ for (const side of ['Left', 'Right']) {
     for (let i = 0; i < n; i += 3) { const p = v(i); if (p[1] > 1.585 && Math.abs(p[0]) > .05) { const h = U.rayHit('Skin', [Math.sign(p[0]) * .2, p[1], p[2]], [-Math.sign(p[0]), 0, 0]); if (h) skinOver = Math.max(skinOver, Math.abs(p[0]) - Math.abs(h.point[0])); } else if (p[2] > .05) { const h = U.rayHit('Skin', [p[0], p[1], .4], [0, 0, -1]); if (h) skinOver = Math.max(skinOver, p[2] - h.point[2]); } else if (p[2] < -.04 && p[1] > 1.55) { const h = U.rayHit('Skin', [p[0], p[1], -.4], [0, 0, 1]); if (h) skinOver = Math.max(skinOver, h.point[2] - p[2]); } }
     check(skinOver < -.0004 || skinOver === -Infinity, `${s.name}: outside the skin by ${mm(skinOver)} mm`);
     const originY = centres[0][1], endC = centres[rings - 1];
-    rows.push({name: s.name, zh: s.zh, originArc: ORIGINS[k].arc, originY: mm(originY), endX: mm(endC[0]), endY: mm(endC[1]), endZ: mm(endC[2]), r0: mm(rad[0]), r1: mm(rad[rings - 6]), lenMm: mm(steps.reduce((a, b) => a + b, 0)), minBoneClear: mm(minClear), ica: mm(icaClear), ijv: mm(ijvClear), vagus: mm(vagClear), radiusStep: +ratio.toFixed(2), centreStep: +jump.toFixed(2), bendDeg: Math.round(bend), skin: skinOver === -Infinity ? '' : mm(skinOver)});
+    rows.push({name: s.name, zh: s.zh, originArc: Math.round(arcOf(k)), originY: mm(originY), endX: mm(endC[0]), endY: mm(endC[1]), endZ: mm(endC[2]), r0: mm(rad[0]), r1: mm(rad[rings - 6]), lenMm: mm(steps.reduce((a, b) => a + b, 0)), minBoneClear: mm(minClear), ica: mm(icaClear), ijv: mm(ijvClear), vagus: mm(vagClear), radiusStep: +ratio.toFixed(2), centreStep: +jump.toFixed(2), bendDeg: Math.round(bend), skin: skinOver === -Infinity ? '' : mm(skinOver)});
   }
   // origin heights: superior thyroid below the greater horn, lingual within 8 mm of the horn tip level, the rest above the lingual origin
   const y = Object.fromEntries(KEYS.map(k => [k, rows.find(r => r.name === `${side} ${k}`).originY]));
