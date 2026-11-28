@@ -20,10 +20,10 @@
 | 區 | 項目數 | 已有並在 Quiz | 已有但不在 Quiz | 沒有模型 | 摘要明確寫到 | 這次新增進清單 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 頭部 | 445 | 141 | 45 | 259 | 297 | 81 |
-| 頸部 | 106 | 59 | 5 | 42 | 106 | 47 |
+| 頸部 | 149 | 82 | 6 | 61 | 149 | 49 |
 | 腹部 | 280 | 127 | 11 | 142 | 152 | 3 |
 | 骨盆與會陰 | 168 | 47 | 12 | 109 | 111 | 38 |
-| 合計 | 999 | 374 | 73 | 552 | 666 | 169 |
+| 合計 | 1042 | 397 | 74 | 571 | 709 | 171 |
 
 ## 分級（只對「沒有模型」的項目；使用者 2026-11-28 定義）
 
@@ -35,10 +35,10 @@
 | 區 | 甲 | 乙 | 丙 | 合計（沒有模型） |
 | --- | --- | --- | --- | --- |
 | 頭部 | 20 | 76 | 163 | 259 |
-| 頸部 | 11 | 0 | 31 | 42 |
+| 頸部 | 17 | 0 | 44 | 61 |
 | 腹部 | 44 | 0 | 98 | 142 |
 | 骨盆與會陰 | 9 | 0 | 100 | 109 |
-| 合計 | 84 | 76 | 392 | 552 |
+| 合計 | 90 | 76 | 405 | 571 |
 
 ### 甲級完整清單（名稱＋負責）
 
@@ -75,6 +75,12 @@
 | 頸部 | Isthmus of thyroid gland | 甲狀腺峽部 | 頭頸模型 |
 | 頸部 | Pyramidal lobe of thyroid gland | 甲狀腺錐狀葉 | 頭頸模型 |
 | 頸部 | Parathyroid glands | 副甲狀腺 | 頭頸模型 |
+| 頸部 | Facial artery | 顏面動脈 | 頭頸模型 |
+| 頸部 | Palatine tonsil | 顎扁桃 | 頭頸模型 |
+| 頸部 | Lingual tonsil | 舌扁桃 | 頭頸模型 |
+| 頸部 | Pharyngeal tonsil | 咽扁桃 | 頭頸模型 |
+| 頸部 | Tubal tonsil | 咽鼓管扁桃 | 頭頸模型 |
+| 頸部 | Lingual artery | 舌動脈 | 頭頸模型 |
 | 腹部 | Lateral umbilical fold | 外側臍襞 | 腹部內臟 |
 | 腹部 | Medial umbilical fold | 內側臍襞 | 腹部內臟 |
 | 腹部 | Median umbilical fold | 正中臍襞 | 腹部內臟 |
@@ -162,7 +168,7 @@
 | 27 | Mental artery | 頦動脈 | 沒有模型 | 乙 | 示意模型 |  | 是 | 新增 RS-0992 |  |
 | 28 | Mental nerve | 頦神經 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0477 |  |
 | 29 | Mentalis | 頦肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0476 |  |
-| 30 | Platysma | 頸闊肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0636 |  |
+| 30 | Platysma | 頸闊肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0636 | 頭、頸兩部分都列 |
 | 31 | Trigeminal nerve | 三叉神經 | 已有並在 Quiz | — | — | 腦 | 是 | 原有 RS-0892 |  |
 | 32 | Ophthalmic nerve | 眼神經 | 已有並在 Quiz | — | — | 腦 | 是 | 原有 RS-0544 |  |
 | 33 | Maxillary nerve | 上頜神經 | 已有並在 Quiz | — | — | 腦 | 是 | 原有 RS-0458 |  |
@@ -179,7 +185,7 @@
 | 44 | Auriculotemporal nerve | 耳顳神經 | 沒有模型 | 乙 | 示意模型 |  | 是 | 原有 RS-0062 |  |
 | 45 | Transverse facial artery | 顏面橫動脈 | 沒有模型 | 乙 | 示意模型 |  | 是 | 原有 RS-0885 |  |
 | 46 | Superficial temporal artery | 淺顳動脈 | 沒有模型 | 甲 | 頭頸模型 |  | 是 | 原有 RS-0785 |  |
-| 47 | Facial artery | 顏面動脈 | 沒有模型 | 甲 | 頭頸模型 |  | 是 | 原有 RS-0232 |  |
+| 47 | Facial artery | 顏面動脈 | 沒有模型 | 甲 | 頭頸模型 |  | 是 | 原有 RS-0232 | 頭、頸兩部分都列 |
 | 48 | Inferior labial artery | 下唇動脈 | 沒有模型 | 乙 | 示意模型 |  | 是 | 原有 RS-0319 |  |
 | 49 | Superior labial artery | 上唇動脈 | 沒有模型 | 乙 | 示意模型 |  | 是 | 原有 RS-0798 |  |
 | 50 | Lateral nasal artery | 外側鼻動脈 | 沒有模型 | 乙 | 示意模型 |  | 是 | 原有 RS-0393 |  |
@@ -192,10 +198,10 @@
 | 57 | Posterior branch of retromandibular vein | 下頜後靜脈後支 | 沒有模型 | 乙 | 示意模型 |  | 是 | 新增 RS-1018 |  |
 | 58 | Facial vein | 顏面靜脈 | 沒有模型 | 乙 | 示意模型 |  | 是 | 原有 RS-0235 |  |
 | 59 | Common facial vein | 總顏面靜脈 | 沒有模型 | 乙 | 示意模型 |  | 是 | 原有 RS-0141 |  |
-| 60 | Internal jugular vein | 內頸靜脈 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0358 |  |
+| 60 | Internal jugular vein | 內頸靜脈 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0358 | 頭、頸兩部分都列 |
 | 61 | Angular vein | 內眥靜脈 | 沒有模型 | 乙 | 示意模型 |  | 是 | 原有 RS-0013 |  |
 | 62 | Posterior auricular vein | 耳後靜脈 | 沒有模型 | 乙 | 示意模型 |  | 是 | 原有 RS-0640 |  |
-| 63 | External jugular vein | 外頸靜脈 | 沒有模型 | 乙 | 示意模型 |  | 是 | 原有 RS-0223 |  |
+| 63 | External jugular vein | 外頸靜脈 | 沒有模型 | 乙 | 示意模型 |  | 是 | 原有 RS-0223 | 頭、頸兩部分都列 |
 | 64 | Parotid gland | 腮腺 | 沒有模型 | 甲 | 頭頸模型 |  | 是 | 原有 RS-0596 |  |
 | 65 | Zygomatic bone | 顴骨 | 已有並在 Quiz | — | — | 眼 | 是 | 原有 RS-0922 |  |
 | 66 | Mandible | 下頜骨 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0440 |  |
@@ -295,12 +301,12 @@
 | 160 | Geniculate ganglion | 膝狀神經節 | 沒有模型 | 乙 | 示意模型 |  | 是 | 原有 RS-0266 |  |
 | 161 | Foramen lacerum | 破裂孔 | 已有但不在 Quiz | — | — |  | 是 | 原有 RS-0247 |  |
 | 162 | Vestibulocochlear nerve | 前庭耳蝸神經 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0915 |  |
-| 163 | Glossopharyngeal nerve | 舌咽神經 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0273 |  |
-| 164 | Vagus nerve | 迷走神經 | 已有並在 Quiz | — | — | 腦 | 是 | 原有 RS-0904 |  |
-| 165 | Accessory nerve | 副神經 | 已有並在 Quiz | — | — | 背部 | 是 | 原有 RS-0003 |  |
+| 163 | Glossopharyngeal nerve | 舌咽神經 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0273 | 頭、頸兩部分都列 |
+| 164 | Vagus nerve | 迷走神經 | 已有並在 Quiz | — | — | 腦 | 是 | 原有 RS-0904 | 頭、頸兩部分都列 |
+| 165 | Accessory nerve | 副神經 | 已有並在 Quiz | — | — | 背部 | 是 | 原有 RS-0003 | 頭、頸兩部分都列 |
 | 166 | Spinal root of accessory nerve | 副神經脊髓根 | 沒有模型 | 乙 | 示意模型 |  | 是 | 新增 RS-1031 |  |
 | 167 | Foramen magnum | 枕骨大孔 | 已有但不在 Quiz | — | — |  | 是 | 原有 RS-0248 |  |
-| 168 | Hypoglossal nerve | 舌下神經 | 已有並在 Quiz | — | — | 腦 | 是 | 原有 RS-0305 |  |
+| 168 | Hypoglossal nerve | 舌下神經 | 已有並在 Quiz | — | — | 腦 | 是 | 原有 RS-0305 | 頭、頸兩部分都列 |
 | 169 | Hypoglossal canal | 舌下神經管 | 已有但不在 Quiz | — | — |  | 是 | 原有 RS-0304 |  |
 | 170 | Frontal lobe | 額葉 | 已有但不在 Quiz | — | — |  | 是 | 原有 RS-0260 |  |
 | 171 | Parietal lobe | 頂葉 | 已有但不在 Quiz | — | — |  | 是 | 原有 RS-0591 |  |
@@ -319,7 +325,7 @@
 | 184 | Midbrain | 中腦 | 已有並在 Quiz | — | — | 腦 | 是 | 原有 RS-0480 |  |
 | 185 | Pons | 橋腦 | 已有並在 Quiz | — | — | 腦 | 是 | 原有 RS-0637 |  |
 | 186 | Medulla oblongata | 延腦 | 已有並在 Quiz | — | — | 腦 | 是 | 原有 RS-0466 |  |
-| 187 | Vertebral artery | 椎動脈 | 已有並在 Quiz | — | — | 背部 | 是 | 原有 RS-0907 |  |
+| 187 | Vertebral artery | 椎動脈 | 已有並在 Quiz | — | — | 背部 | 是 | 原有 RS-0907 | 頭、頸兩部分都列 |
 | 188 | Posterior inferior cerebellar artery | 後下小腦動脈 | 已有並在 Quiz | — | — | 腦 | 是 | 原有 RS-0653 |  |
 | 189 | Anterior spinal artery | 脊髓前動脈 | 已有但不在 Quiz | — | — |  | 是 | 原有 RS-0035 |  |
 | 190 | Basilar artery | 基底動脈 | 已有並在 Quiz | — | — | 腦 | 是 | 原有 RS-0066 |  |
@@ -327,7 +333,7 @@
 | 192 | Superior cerebellar artery | 上小腦動脈 | 已有並在 Quiz | — | — | 腦 | 是 | 原有 RS-0789 |  |
 | 193 | Posterior cerebral artery | 後大腦動脈 | 已有並在 Quiz | — | — | 腦 | 是 | 原有 RS-0642 |  |
 | 194 | Posterior communicating artery | 後交通動脈 | 已有並在 Quiz | — | — | 腦 | 是 | 原有 RS-0646 |  |
-| 195 | Internal carotid artery | 內頸動脈 | 已有並在 Quiz | — | — | 腦 | 是 | 原有 RS-0356 |  |
+| 195 | Internal carotid artery | 內頸動脈 | 已有並在 Quiz | — | — | 腦 | 是 | 原有 RS-0356 | 頭、頸兩部分都列 |
 | 196 | Carotid canal | 頸動脈管 | 已有但不在 Quiz | — | — |  | 是 | 原有 RS-0088 |  |
 | 197 | Ophthalmic artery | 眼動脈 | 已有並在 Quiz | — | — | 腦 | 是 | 原有 RS-0543 |  |
 | 198 | Middle cerebral artery | 中大腦動脈 | 已有並在 Quiz | — | — | 腦 | 是 | 原有 RS-0481 |  |
@@ -389,45 +395,45 @@
 | 254 | Incisive foramen | 門齒孔 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0308 |  |
 | 255 | Hard palate | 硬顎 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0297 |  |
 | 256 | Soft palate | 軟顎 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0725 |  |
-| 257 | Levator veli palatini | 提顎帆肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0419 |  |
-| 258 | Tensor veli palatini | 張顎帆肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0854 |  |
+| 257 | Levator veli palatini | 提顎帆肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0419 | 頭、頸兩部分都列 |
+| 258 | Tensor veli palatini | 張顎帆肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0854 | 頭、頸兩部分都列 |
 | 259 | Palatoglossal arch | 顎舌弓 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0578 |  |
-| 260 | Palatoglossus | 顎舌肌 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0579 |  |
+| 260 | Palatoglossus | 顎舌肌 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0579 | 頭、頸兩部分都列 |
 | 261 | Palatopharyngeal arch | 顎咽弓 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0580 |  |
-| 262 | Palatopharyngeus | 顎咽肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0581 |  |
+| 262 | Palatopharyngeus | 顎咽肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0581 | 頭、頸兩部分都列 |
 | 263 | Uvula | 懸壅垂 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0902 | 僅資訊卡 |
-| 264 | Musculus uvulae | 懸壅垂肌 | 已有但不在 Quiz | — | — |  | 是 | 原有 RS-0903 |  |
-| 265 | Palatine tonsil | 顎扁桃 | 沒有模型 | 甲 | 頭頸模型 |  | 是 | 原有 RS-0577 |  |
-| 266 | Lingual tonsil | 舌扁桃 | 沒有模型 | 甲 | 頭頸模型 |  | 是 | 原有 RS-0425 |  |
-| 267 | Pharyngeal tonsil | 咽扁桃 | 沒有模型 | 甲 | 頭頸模型 |  | 是 | 原有 RS-0620 |  |
-| 268 | Tubal tonsil | 咽鼓管扁桃 | 沒有模型 | 甲 | 頭頸模型 |  | 是 | 原有 RS-0895 |  |
+| 264 | Musculus uvulae | 懸壅垂肌 | 已有但不在 Quiz | — | — |  | 是 | 原有 RS-0903 | 頭、頸兩部分都列 |
+| 265 | Palatine tonsil | 顎扁桃 | 沒有模型 | 甲 | 頭頸模型 |  | 是 | 原有 RS-0577 | 頭、頸兩部分都列 |
+| 266 | Lingual tonsil | 舌扁桃 | 沒有模型 | 甲 | 頭頸模型 |  | 是 | 原有 RS-0425 | 頭、頸兩部分都列 |
+| 267 | Pharyngeal tonsil | 咽扁桃 | 沒有模型 | 甲 | 頭頸模型 |  | 是 | 原有 RS-0620 | 頭、頸兩部分都列 |
+| 268 | Tubal tonsil | 咽鼓管扁桃 | 沒有模型 | 甲 | 頭頸模型 |  | 是 | 原有 RS-0895 | 頭、頸兩部分都列 |
 | 269 | Terminal sulcus of tongue | 舌界溝 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0857 |  |
 | 270 | Salpingopharyngeal fold | 咽鼓管咽襞 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0703 |  |
-| 271 | Salpingopharyngeus | 咽鼓管咽肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0704 |  |
-| 272 | Genioglossus | 頦舌肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0267 |  |
-| 273 | Geniohyoid | 頦舌骨肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0268 |  |
-| 274 | Mylohyoid | 下頜舌骨肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0499 |  |
-| 275 | Superior pharyngeal constrictor | 上咽縮肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0810 |  |
-| 276 | Middle pharyngeal constrictor | 中咽縮肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0485 |  |
-| 277 | Inferior pharyngeal constrictor | 下咽縮肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0330 |  |
-| 278 | Hyoglossus | 舌骨舌肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0302 |  |
-| 279 | Digastric | 二腹肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0190 |  |
-| 280 | Anterior belly of digastric | 二腹肌前腹 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0016 |  |
-| 281 | Posterior belly of digastric | 二腹肌後腹 | 沒有模型 | 丙 | — |  | 是 | 新增 RS-1017 |  |
-| 282 | Stylohyoid | 莖突舌骨肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0756 |  |
-| 283 | Styloglossus | 莖突舌肌 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0755 |  |
-| 284 | Stylopharyngeus | 莖突咽肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0762 |  |
-| 285 | Styloid process | 莖突 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0758 | 以中文名對到清單「Styloid process of temporal bone」 |
-| 286 | Lingual artery | 舌動脈 | 沒有模型 | 甲 | 頭頸模型 |  | 是 | 原有 RS-0421 |  |
-| 287 | Suprahyoid artery | 舌骨上動脈 | 沒有模型 | 乙 | 示意模型 |  | 是 | 新增 RS-1041 |  |
-| 288 | Dorsal lingual arteries | 舌背動脈 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0194 |  |
-| 289 | Sublingual artery | 舌下動脈 | 沒有模型 | 乙 | 示意模型 |  | 是 | 原有 RS-0768 |  |
-| 290 | Deep lingual artery | 舌深動脈 | 沒有模型 | 乙 | 示意模型 |  | 是 | 原有 RS-0178 |  |
+| 271 | Salpingopharyngeus | 咽鼓管咽肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0704 | 頭、頸兩部分都列 |
+| 272 | Genioglossus | 頦舌肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0267 | 頭、頸兩部分都列 |
+| 273 | Geniohyoid | 頦舌骨肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0268 | 頭、頸兩部分都列 |
+| 274 | Mylohyoid | 下頜舌骨肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0499 | 頭、頸兩部分都列 |
+| 275 | Superior pharyngeal constrictor | 上咽縮肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0810 | 頭、頸兩部分都列 |
+| 276 | Middle pharyngeal constrictor | 中咽縮肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0485 | 頭、頸兩部分都列 |
+| 277 | Inferior pharyngeal constrictor | 下咽縮肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0330 | 頭、頸兩部分都列 |
+| 278 | Hyoglossus | 舌骨舌肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0302 | 頭、頸兩部分都列 |
+| 279 | Digastric | 二腹肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0190 | 頭、頸兩部分都列 |
+| 280 | Anterior belly of digastric | 二腹肌前腹 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0016 | 頭、頸兩部分都列 |
+| 281 | Posterior belly of digastric | 二腹肌後腹 | 沒有模型 | 丙 | — |  | 是 | 新增 RS-1017 | 頭、頸兩部分都列 |
+| 282 | Stylohyoid | 莖突舌骨肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0756 | 頭、頸兩部分都列 |
+| 283 | Styloglossus | 莖突舌肌 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0755 | 頭、頸兩部分都列 |
+| 284 | Stylopharyngeus | 莖突咽肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0762 | 頭、頸兩部分都列 |
+| 285 | Styloid process | 莖突 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0758 | 頭、頸兩部分都列；以中文名對到清單「Styloid process of temporal bone」 |
+| 286 | Lingual artery | 舌動脈 | 沒有模型 | 甲 | 頭頸模型 |  | 是 | 原有 RS-0421 | 頭、頸兩部分都列 |
+| 287 | Suprahyoid artery | 舌骨上動脈 | 沒有模型 | 乙 | 示意模型 |  | 是 | 新增 RS-1041 | 頭、頸兩部分都列 |
+| 288 | Dorsal lingual arteries | 舌背動脈 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0194 | 頭、頸兩部分都列 |
+| 289 | Sublingual artery | 舌下動脈 | 沒有模型 | 乙 | 示意模型 |  | 是 | 原有 RS-0768 | 頭、頸兩部分都列 |
+| 290 | Deep lingual artery | 舌深動脈 | 沒有模型 | 乙 | 示意模型 |  | 是 | 原有 RS-0178 | 頭、頸兩部分都列 |
 | 291 | Sublingual gland | 舌下腺 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0770 |  |
-| 292 | Submandibular ganglion | 下頜下神經節 | 沒有模型 | 乙 | 示意模型 |  | 是 | 原有 RS-0773 |  |
-| 293 | Ansa cervicalis | 頸神經袢 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0015 |  |
-| 294 | Submandibular gland | 下頜下腺 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0774 |  |
-| 295 | Submandibular duct | 下頜下腺管 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0772 |  |
+| 292 | Submandibular ganglion | 下頜下神經節 | 沒有模型 | 乙 | 示意模型 |  | 是 | 原有 RS-0773 | 頭、頸兩部分都列 |
+| 293 | Ansa cervicalis | 頸神經袢 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0015 | 頭、頸兩部分都列 |
+| 294 | Submandibular gland | 下頜下腺 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0774 | 頭、頸兩部分都列 |
+| 295 | Submandibular duct | 下頜下腺管 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0772 | 頭、頸兩部分都列 |
 | 296 | Frenulum of tongue | 舌繫帶 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0422 | 以中文名對到清單「Lingual frenulum」 |
 | 297 | Torus tubarius | 咽鼓管圓枕 | 沒有模型 | 丙 | — |  | 是 | 新增 RS-1050 |  |
 | 298 | Parietal bone | 頂骨 | 已有並在 Quiz | — | — | 頭頸 | 否（只在骨學講義） | 原有 RS-0589 |  |
@@ -689,6 +695,49 @@
 | 104 | Retropharyngeal space | 咽後間隙 | 已有但不在 Quiz | — | — |  | 是 | 原有 RS-0694 |  |
 | 105 | Prevertebral fascia | 椎前筋膜 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0666 |  |
 | 106 | Pretracheal fascia | 氣管前筋膜 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0665 |  |
+| 107 | Platysma | 頸闊肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0636 | 頭、頸兩部分都列 |
+| 108 | Facial artery | 顏面動脈 | 沒有模型 | 甲 | 頭頸模型 |  | 是 | 原有 RS-0232 | 頭、頸兩部分都列 |
+| 109 | Internal jugular vein | 內頸靜脈 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0358 | 頭、頸兩部分都列 |
+| 110 | External jugular vein | 外頸靜脈 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0223 | 頭、頸兩部分都列 |
+| 111 | Glossopharyngeal nerve | 舌咽神經 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0273 | 頭、頸兩部分都列 |
+| 112 | Vagus nerve | 迷走神經 | 已有並在 Quiz | — | — | 腦 | 是 | 原有 RS-0904 | 頭、頸兩部分都列 |
+| 113 | Accessory nerve | 副神經 | 已有並在 Quiz | — | — | 背部 | 是 | 原有 RS-0003 | 頭、頸兩部分都列 |
+| 114 | Hypoglossal nerve | 舌下神經 | 已有並在 Quiz | — | — | 腦 | 是 | 原有 RS-0305 | 頭、頸兩部分都列 |
+| 115 | Vertebral artery | 椎動脈 | 已有並在 Quiz | — | — | 背部 | 是 | 原有 RS-0907 | 頭、頸兩部分都列 |
+| 116 | Internal carotid artery | 內頸動脈 | 已有並在 Quiz | — | — | 腦 | 是 | 原有 RS-0356 | 頭、頸兩部分都列 |
+| 117 | Levator veli palatini | 提顎帆肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0419 | 頭、頸兩部分都列 |
+| 118 | Tensor veli palatini | 張顎帆肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0854 | 頭、頸兩部分都列 |
+| 119 | Palatoglossus | 顎舌肌 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0579 | 頭、頸兩部分都列 |
+| 120 | Palatopharyngeus | 顎咽肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0581 | 頭、頸兩部分都列 |
+| 121 | Musculus uvulae | 懸壅垂肌 | 已有但不在 Quiz | — | — |  | 是 | 原有 RS-0903 | 頭、頸兩部分都列 |
+| 122 | Palatine tonsil | 顎扁桃 | 沒有模型 | 甲 | 頭頸模型 |  | 是 | 原有 RS-0577 | 頭、頸兩部分都列 |
+| 123 | Lingual tonsil | 舌扁桃 | 沒有模型 | 甲 | 頭頸模型 |  | 是 | 原有 RS-0425 | 頭、頸兩部分都列 |
+| 124 | Pharyngeal tonsil | 咽扁桃 | 沒有模型 | 甲 | 頭頸模型 |  | 是 | 原有 RS-0620 | 頭、頸兩部分都列 |
+| 125 | Tubal tonsil | 咽鼓管扁桃 | 沒有模型 | 甲 | 頭頸模型 |  | 是 | 原有 RS-0895 | 頭、頸兩部分都列 |
+| 126 | Salpingopharyngeus | 咽鼓管咽肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0704 | 頭、頸兩部分都列 |
+| 127 | Genioglossus | 頦舌肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0267 | 頭、頸兩部分都列 |
+| 128 | Geniohyoid | 頦舌骨肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0268 | 頭、頸兩部分都列 |
+| 129 | Mylohyoid | 下頜舌骨肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0499 | 頭、頸兩部分都列 |
+| 130 | Superior pharyngeal constrictor | 上咽縮肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0810 | 頭、頸兩部分都列 |
+| 131 | Middle pharyngeal constrictor | 中咽縮肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0485 | 頭、頸兩部分都列 |
+| 132 | Inferior pharyngeal constrictor | 下咽縮肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0330 | 頭、頸兩部分都列 |
+| 133 | Hyoglossus | 舌骨舌肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0302 | 頭、頸兩部分都列 |
+| 134 | Digastric | 二腹肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0190 | 頭、頸兩部分都列 |
+| 135 | Anterior belly of digastric | 二腹肌前腹 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0016 | 頭、頸兩部分都列 |
+| 136 | Posterior belly of digastric | 二腹肌後腹 | 沒有模型 | 丙 | — |  | 是 | 新增 RS-1017 | 頭、頸兩部分都列 |
+| 137 | Stylohyoid | 莖突舌骨肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0756 | 頭、頸兩部分都列 |
+| 138 | Styloglossus | 莖突舌肌 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0755 | 頭、頸兩部分都列 |
+| 139 | Stylopharyngeus | 莖突咽肌 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0762 | 頭、頸兩部分都列 |
+| 140 | Styloid process | 莖突 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0758 | 頭、頸兩部分都列；以中文名對到清單「Styloid process of temporal bone」 |
+| 141 | Lingual artery | 舌動脈 | 沒有模型 | 甲 | 頭頸模型 |  | 是 | 原有 RS-0421 | 頭、頸兩部分都列 |
+| 142 | Suprahyoid artery | 舌骨上動脈 | 沒有模型 | 丙 | — |  | 是 | 新增 RS-1041 | 頭、頸兩部分都列 |
+| 143 | Dorsal lingual arteries | 舌背動脈 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0194 | 頭、頸兩部分都列 |
+| 144 | Sublingual artery | 舌下動脈 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0768 | 頭、頸兩部分都列 |
+| 145 | Deep lingual artery | 舌深動脈 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0178 | 頭、頸兩部分都列 |
+| 146 | Submandibular ganglion | 下頜下神經節 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0773 | 頭、頸兩部分都列 |
+| 147 | Ansa cervicalis | 頸神經袢 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0015 | 頭、頸兩部分都列 |
+| 148 | Submandibular gland | 下頜下腺 | 已有並在 Quiz | — | — | 頭頸 | 是 | 原有 RS-0774 | 頭、頸兩部分都列 |
+| 149 | Submandibular duct | 下頜下腺管 | 沒有模型 | 丙 | — |  | 是 | 原有 RS-0772 | 頭、頸兩部分都列 |
 
 ## 腹部（腹壁、消化器官、後腹壁、腎）
 
