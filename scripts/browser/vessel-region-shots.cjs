@@ -23,6 +23,8 @@ const VIEWS=[
  ['vs09-left',[0.03,0.90,-0.07],[1,0,0],0.13],['vs09-right',[-0.04,0.90,-0.06],[-1,0,0],0.13],['asc-lumbar',[-0.015,1.0,0.0],[0,0,1],0.14],['renal-post',[0.042,1.118,-0.014],[0,0,-1],0.09],
  // PR 479 (2026-11-28): the four connections the check report found: right testicular artery at the aorta (left renal vein in front), right superior gluteal artery / vein (from the right), left inferior gluteal artery / superior gluteal vein (from the left), tributary of the right hepatic vein
  ['vs10-testicular',[0.004,1.104,0.027],[0.35,0,1],0.12,'Right testicular artery'],['vs11-right-gluteal',[-0.033,0.935,-0.063],[-1,0,-0.3],0.14,'Right superior gluteal artery'],['vs12-left-gluteal',[0.029,0.941,-0.067],[1,0,-0.3],0.14,'Left inferior gluteal artery'],['vs13-hepatic',[-0.015,1.239,0.019],[0,0,1],0.13,'Posterior inferior segmental tributary of right hepatic vein'],
+ // VS-14 (2026-11-28): the left external iliac vein at the groin, next to the left superficial epigastric vein
+ ['vs14-groin',[0.040,0.888,0.048],[0.4,0,1],0.12,'Left external iliac vein'],
  ['pel-front-wide',[0,0.90,0.0],[0,0,1],0.50],['pel-front',[0.03,0.88,0.0],[0,0,1],0.28],['pel-left',[0,0.88,0.0],[1,0,0],0.32],['pel-top',[0,0.92,0.0],[0,1,0],0.36]];
 (async()=>{
  const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
