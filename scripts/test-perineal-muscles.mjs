@@ -51,7 +51,7 @@ for (const sex of ['female', 'male']) {
       ok(p.system === 'muscular' && p.schematic === true && p.kind === 'muscle', `${label}: must be a schematic muscle (system ${p.system}, schematic ${p.schematic}, kind ${p.kind})`);
       const card = cards[p.id]; ok(!!card && card.origin?.length === 2 && card.insertion?.length === 2 && card.nerve?.length === 2 && card.action?.length === 2, `${label}: the data card needs origin, insertion, nerve and action in both languages`);
       const other_ = atlas.parts.find(q => q.name === name && q.sex === other); if (other_) { ok(S.matchesSex(p, sex) && !S.matchesSex(p, other), `${label}: drawn only in ${sex} mode`); ok(S.matchesSex(other_, other) && !S.matchesSex(other_, sex), `${label}: the ${other} muscle of the same name is drawn only in ${other} mode`); }
-      ok(S.matchesSex(p, sex) && !S.matchesSex(p, other) && (sex === 'male' ? S.matchesSex(p, undefined) : !S.matchesSex(p, undefined)), `${label}: display rule (male by default)`);
+      ok(S.matchesSex(p, sex) && !S.matchesSex(p, other) && !S.matchesSex(p, undefined), `${label}: display rule (neither sex chosen: not drawn)`);
       // side, size, midline
       let cx = 0, lo = [9, 9, 9], hi = [-9, -9, -9], cross = 0; for (let i = 0; i < P.length; i += 3) { cx += P[i] / (P.length / 3); for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], P[i + k]); hi[k] = Math.max(hi[k], P[i + k]); } if (P[i] * sx < -.001) cross++; }
       ok(cx * sx > .004, `${label}: centre at x ${(cx * 1000).toFixed(1)} mm is not on the ${side.toLowerCase()} side`);
