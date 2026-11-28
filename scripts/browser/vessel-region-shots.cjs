@@ -19,6 +19,8 @@ const VIEWS=[
  ['lumbar-back',[0,1.07,-0.03],[0,0,-1],0.22],['lumbar-front',[0,1.07,-0.01],[0,0,1],0.22],
  // the lumbar veins entering the ascending lumbar vein / inferior vena cava (use HIDE=Skeleton,Arteries,Nervous to see the veins alone)
  ['lumbar-veins-front',[0,1.075,0.0],[0,0,1],0.17],['lumbar-veins-back',[0,1.075,-0.02],[0,0,-1],0.19],['lumbar-veins-left',[0.03,1.075,-0.02],[1,0,0],0.19],
+ // PR 479: the inferior gluteal and internal pudendal vessels and the internal iliac trunk (left and right, from the side), the left ascending lumbar vein above the right common iliac artery, the posterior division of the left renal artery (from behind)
+ ['vs09-left',[0.03,0.90,-0.07],[1,0,0],0.13],['vs09-right',[-0.04,0.90,-0.06],[-1,0,0],0.13],['asc-lumbar',[-0.015,1.0,0.0],[0,0,1],0.14],['renal-post',[0.042,1.118,-0.014],[0,0,-1],0.09],
  ['pel-front-wide',[0,0.90,0.0],[0,0,1],0.50],['pel-front',[0.03,0.88,0.0],[0,0,1],0.28],['pel-left',[0,0.88,0.0],[1,0,0],0.32],['pel-top',[0,0.92,0.0],[0,1,0],0.36]];
 (async()=>{
  const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});

@@ -15,9 +15,11 @@ export const CONTACTS_FILE = 'work/vessel-contacts.json';
 /** Trees the registered vessel tree has no entries for. `peers`: every member is part of the same vessel or continues into the others (the segments of a hepatic vein; the superior and inferior epigastric arteries meet in the rectus sheath).
  *  `hub` + `spokes`: a spoke joins its hub (a branch joins its trunk) and two spokes NEVER join each other: the inferior gluteal and the internal pudendal vein each drain into the internal iliac vein, they do not join one another (check VS-09, 2026-11-21). */
 const FAMILIES = [
-  {peers: /hepatic/i},   // the hepatic veins and arteries
+  {peers: /hepatic artery/i},   // the hepatic arteries (common, proper, left, right and their segmental branches)
+  {hub: /inferior vena cava/i, spokes: /^(?:Right|Middle|Left) hepatic vein$/i},   // each hepatic vein drains into the vena cava, and two hepatic veins never join each other (check VS-13: a tributary of the right hepatic vein was joined to the middle hepatic vein); a tributary joins its own hepatic vein through its name
   {hub: /portal|superior mesenteric vein|inferior mesenteric vein|splenic vein/i, spokes: /gastric vein|ileal vein|jejunal vein|colic vein|sigmoid vein/i},   // the portal vein and the veins that drain into it
   {hub: /internal iliac/i, spokes: /gluteal|pudendal|obturator|vesical|middle rectal|uterine|vaginal|lateral sacral|iliolumbar|prostatic/i},   // the internal iliac vessel and its pelvic branches (not the external iliac)
+  {hub: /celiac (?:artery|trunk)/i, spokes: /left gastric artery|splenic artery|common hepatic artery/i},   // the branches of the celiac trunk (the registered tree has no entry for them), two of them never join each other
   {peers: /\brenal artery\b/i},   // the renal artery and its divisions and segmental branches (inside the kidney the branches arise from the divisions, which the registered tree does not list)
   {peers: /epigastric/i},
   {hub: /external iliac artery|femoral artery/i, spokes: /inferior epigastric/i},   // the inferior epigastric artery leaves the external iliac artery just above the groin, where the model switches to the femoral artery

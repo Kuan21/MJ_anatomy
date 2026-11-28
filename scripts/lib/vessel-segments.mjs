@@ -158,6 +158,10 @@ export async function analyse({regions = ['upper'], mode = 'after', V} = {}) {
         diameterRatio: nRadius ? +(Math.max(end.radius, nRadius) / Math.min(end.radius, nRadius)).toFixed(2) : null, dir: end.dir, radius: end.radius, capAt: end.at, tipAt: tip.at, target});
     }
   }
+  // a vessel has one proximal end: of the ends of a pelvic branch that face the internal iliac trunk only the nearest one is the junction, the others are distal ends in the muscle (not a gap)
+  const toTrunk = r => PELVIC_BRANCH.test(r.name) && /internal iliac/i.test(r.neighbour ?? '') && (r.kind === 'junction' || r.kind === 'end-to-end'), best = new Map();
+  for (const r of rows) if (toTrunk(r)) { const b = best.get(r.id); if (!b || r.gapMm < b.gapMm) best.set(r.id, r); }
+  for (let i = rows.length - 1; i >= 0; i--) { const r = rows[i]; if (!toTrunk(r)) continue; if (r === best.get(r.id)) r.proximal = true; else { rows.splice(i, 1); stats.terminal++; } }
   return {rows, stats, V};
 }
 export const GAP_FACTOR = .5;   // a gap is listed when it is larger than half the vessel's diameter
@@ -169,9 +173,9 @@ export function bridgeable(r) {
   if (r.sub === 'hand') return false;   // the hand and fingers have their own digit rig (finger motion): connectors there would not follow the phalanges, so those ends keep their original connector and are listed instead
   if (r.gapMm <= r.diameterMm * GAP_FACTOR) return false;
   if (r.kind === 'end-to-end') return r.tangentDeg <= 120 && r.gapMm <= adjacentMm(r.diameterMm);
-  // a pelvic branch whose trunk is the internal iliac vessel always joins it, however short the branch ends of the model are: the branches of the internal iliac vessel do not end in the muscle, and the trunk is the only
-  // vessel the relation rules leave for them (check VS-09, 2026-11-22: they used to be joined to a neighbouring branch instead)
-  if (PELVIC_BRANCH.test(r.name) && /internal iliac/i.test(r.neighbour ?? '')) return r.gapMm <= adjacentMm(r.diameterMm);
+  // the proximal end of a pelvic branch of the internal iliac vessel always joins the trunk, however far the model's branch stops from it (check VS-09, 2026-11-22: it used to be joined to a neighbouring branch instead);
+  // its other ends are the distal ends and are not joined (see the proximal ends in analyse: check VS-11/12, 2026-11-28: they were bridged to the trunk through the veins in between)
+  if (r.proximal) return r.gapMm <= adjacentMm(r.diameterMm);
   return (r.diameterMm > 3.6 || r.gapMm <= 1.5 * r.diameterMm + 1) && r.gapMm <= 2 + 3 * r.diameterMm;
 }
 const PELVIC_BRANCH = /gluteal|pudendal|obturator|vesical|middle rectal|uterine|vaginal|lateral sacral|iliolumbar|prostatic/i;

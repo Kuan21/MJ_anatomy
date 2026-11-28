@@ -10,10 +10,11 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {createStream} from './lib/stream-writer.mjs';
 import {tube} from './lib/nerve-schematics.mjs';
-import {auditEnds, atlas, geom, surfacePieces, Grid} from './audit-vessel-ends.mjs';
+import {auditEnds, atlas, geom, surfacePieces, Grid, NOT_VESSELS} from './audit-vessel-ends.mjs';
 import {weldSurface, endFrame as endFrameOf, bridgePath, sub, add, len, unit} from './lib/vessel-frames.mjs';
 import {loadFullAtlas, STREAMS} from './lib/full-atlas.mjs';
-import {loadVessels, analyse, bridgeable, regionTools} from './lib/vessel-segments.mjs';
+import {loadVessels, analyse, bridgeable, regionTools, pointInside} from './lib/vessel-segments.mjs';
+import {relationFor} from './lib/vessel-relation.mjs';
 import {planTips, tipKey, NECK_ROOT_ARM_RIG, PELVIC_VESSELS} from './lib/vessel-tip-plan.mjs';
 
 const root = new URL('../', import.meta.url), file = f => fileURLToPath(new URL(f, root));
@@ -71,6 +72,52 @@ function clearOfBone(path, radius, keepEnd = 2) {
     return q;
   });
 }
+// The far end of a connector or bridge ends inside the vessel it joins, never inside another vessel that happens to lie against it (check VS-10 and VS-11/12, 2026-11-28: a connector from the right testicular artery
+// to the aorta ended in the left renal vein, which crosses in front of the aorta; bridges of the superior gluteal artery ended in the veins beside the internal iliac artery). A point inside another vessel is moved
+// along the inward direction of the vessel it joins, deeper in 1 mm steps, to the first place that is clear of the other vessels.
+const relNames = new Map(atlas.parts.map(q => [q.id, q.name])), farRelation = await relationFor(id => relNames.get(id), atlas.parts.filter(q => q.system === 'arterial' || q.system === 'venous').map(q => q.name));
+const vesselParts = atlas.parts.filter(q => (q.system === 'arterial' || q.system === 'venous') && q.bounds && !NOT_VESSELS.test(q.name)), vesselGeo = new Map();   // the hepatovenous segments are liver tissue
+const strip = id => String(id).replace(/-END$/, '');
+function insideForeign(pt, ownId, joinId) {
+  for (const q of vesselParts) {
+    if (q.id === ownId || q.id === joinId || farRelation.rel(ownId, q.id) === 'yes') continue;   // a vessel of its own tree (the trunk, a branch) is no other vessel
+    const [lo, hi] = q.bounds; if (pt.some((v, k) => v < lo[k] - .0005 || v > hi[k] + .0005)) continue;
+    let g = vesselGeo.get(q.id); if (!g) vesselGeo.set(q.id, g = geom(q));
+    if (pointInside(pt, g)) return q;
+  }
+  return null;
+}
+/** The inward direction of a vessel at a wall point: from the wall point to the centre of the vertices within a radius that is wide enough for the vessel (the first radius whose direction leads into the vessel). */
+function inwardAt(id, w) {
+  const np = atlas.parts.find(q => q.id === id); if (!np) return null;
+  const g = geom(np);
+  for (const R of [.003, .006, .012, .02]) {
+    const c = [0, 0, 0]; let m = 0;
+    for (let j = 0; j < g.pos.length; j += 3) { const u = [g.pos[j], g.pos[j + 1], g.pos[j + 2]]; if (len(sub(u, w)) < R) { for (let k = 0; k < 3; k++) c[k] += u[k]; m++; } }
+    if (m < 3) continue;
+    const d = unit(sub(c.map(x => x / m), w)); if (pointInside(add(w, d, Math.min(.0015, R / 3)), g)) return d;
+  }
+  return null;
+}
+/** A joined vessel lies under another vessel at the nearest wall point (the left renal vein crosses in front of the aorta where the right testicular artery meets it): the nearest other wall point within 30 mm whose inside, 1.5 mm in, is clear. */
+function retarget(from, ownId, joinId) {
+  const jp = atlas.parts.find(q => q.id === strip(joinId)); if (!jp) return null;
+  const g = geom(jp), cand = [];
+  for (let j = 0; j < g.pos.length; j += 3) { const w = [g.pos[j], g.pos[j + 1], g.pos[j + 2]], d = len(sub(w, from)); if (d < .03) cand.push({d, w}); }
+  cand.sort((a, b) => a.d - b.d);
+  for (const c of cand.slice(0, 600)) { const inw = inwardAt(strip(joinId), c.w); if (!inw) continue; const p = add(c.w, inw, .0015); if (!insideForeign(p, strip(ownId), strip(joinId))) return {wall: c.w, inward: inw, point: p}; }
+  return null;
+}
+let farMoved = 0, farFree = 0; const farEnds = [];
+// only the abdomen and the pelvis (exam scope, 2026-11-28): the limbs and the chest keep their connectors until their own fix
+const farScope = (id, pt) => !limbIds.has(strip(id)) && pt[1] >= .78 && pt[1] <= 1.26;
+function clearFar(pt, ownId, joinId, wall, inward) {
+  if (!farScope(ownId, pt)) return pt;
+  const id = strip(ownId), jn = strip(joinId), f0 = insideForeign(pt, id, jn); if (!f0) return pt;
+  const jg = atlas.parts.find(q => q.id === jn), jgeo = jg && (vesselGeo.get(jn) ?? (vesselGeo.set(jn, geom(jg)), vesselGeo.get(jn)));
+  if (inward) for (const d of [.001, .002, .003, .004, .006, .008]) { const c = add(wall, inward, d); if (!insideForeign(c, id, jn) && (!jgeo || pointInside(c, jgeo))) { farMoved++; return c; } }
+  farFree++; return pt;
+}
 const RENAL_VESSELS = /^Right renal vein$/;   // the one connector that is closed to the vena cava after the renal hilum shift moved the vein (the left renal vein runs beside the pancreas: deeper there would touch it)
 for (const row of rows) {
   const frame = row.kind === 'joined' ? null : endFrame(row.id, row.at);
@@ -79,8 +126,13 @@ for (const row of rows) {
     const gap = row.toSameMm <= GAP_MM && row.closest, inTissue = row.toTissueMm <= 4;
     if (row.kind === 'dangling' && gap) {
       action = 'gap';
-      const d = row.toSameMm / 1000, target = row.closest, chord = unit(sub(target, row.at));
-      const bend = add(row.at, chord, d * .5), mid = add(bend, frame.dir, d * .18), through = add(target, chord, RENAL_VESSELS.test(row.name) ? .004 : .001);   // the right renal vein is shifted at the hilum while the vena cava stays (scripts/test-renal-hilum-shift.mjs): its connector to the cava ends 4 mm inside it, so the joint stays closed after the shift
+      let d = row.toSameMm / 1000, target = row.closest, chord = unit(sub(target, row.at)), through = add(target, chord, RENAL_VESSELS.test(row.name) ? .004 : .001);   // the right renal vein is shifted at the hilum while the vena cava stays (scripts/test-renal-hilum-shift.mjs): its connector to the cava ends 4 mm inside it, so the joint stays closed after the shift
+      if (row.nearestSame) {
+        const fixed = clearFar(through, row.id, row.nearestSame, target, inwardAt(strip(row.nearestSame), target));
+        if (farScope(row.id, fixed) && insideForeign(fixed, strip(row.id), strip(row.nearestSame))) { const rt = retarget(row.at, row.id, row.nearestSame); if (rt) { farFree--; farMoved++; target = rt.wall; d = len(sub(target, row.at)); chord = unit(sub(target, row.at)); through = rt.point; } else through = fixed; } else through = fixed;
+      }
+      farEnds.push({id: row.id, join: row.nearestSame, at: through});
+      const bend = add(row.at, chord, d * .5), mid = add(bend, frame.dir, d * .18);
       const gapPath = [add(row.at, frame.dir, -.0015), row.at, mid, through];   // the bend point of a pelvic connector leaves the bone as well
       piece(row.id, tube(PELVIC_VESSELS.test(row.name) ? clearOfBone(gapPath, frame.radius, 1) : gapPath, frame.radius * .95, frame.radius * .75, roundTip(row) ? 12 : 6, sides(row)), row.at, 'gap');
     } else if (frame.radius <= FADE_RADIUS) {
@@ -129,6 +181,8 @@ for (const r of planned) {
   const t = r.target; let to = r.kind === 'end-to-end' ? add(t.point, t.dir, -.001) : add(t.point, t.inward, Math.min(.0006 + t.radius * .5, .002));
   let moved = false;
   if (PELVIC_VESSELS.test(r.name)) { const out = targetOutOfBone(r, t, to); if (out) { to = out; moved = true; } }   // the trunk end lies in the bone: join the wall of the trunk where it is clear of it
+  to = clearFar(to, r.id, r.neighbourId, t.point, t.inward ?? inwardAt(strip(r.neighbourId), t.point));
+  farEnds.push({id: r.id, join: r.neighbourId, at: to});
   const travel = r.kind === 'end-to-end' && !moved ? t.dir.map(v => -v) : unit(sub(to, r.capAt));
   const r1 = r.kind === 'end-to-end' && !moved ? Math.min(t.radius, r.radius * 2.2) : r.radius * .85;
   const path = PELVIC_VESSELS.test(r.name) ? clearOfBone(bridgePath(r.capAt, r.dir, to, travel), r.radius) : bridgePath(r.capAt, r.dir, to, travel);   // pelvic vessels only: the bridges of the limbs keep their paths
@@ -140,7 +194,21 @@ for (const r of planned) {
   piece(r.id, tube(path, r.radius * .95, r1 * .97, samples, 12), r.tipAt, 'bridge'); bridged++;
   const hit = report.find(x => x.id === r.id && len(sub(x.at, r.tipAt)) < .004); if (hit) hit.action = 'bridge';
 }
-console.log(`Vessel ends: ${bridged} limb bridges planned from ${gapRows.length} adjacent-segment ends.`);
+console.log(`Vessel ends: ${bridged} limb bridges planned from ${gapRows.length} adjacent-segment ends; ${farMoved} connector ends moved off a vessel they do not join, ${farFree} could not be.`);
+// The far ends of the connectors and bridges are checked once more against every vessel that is known not to belong to the tree of their own vessel (scripts/test-connector-ends.mjs reads the result).
+{
+  const wrong = farEnds.filter(e => e.join && farScope(e.id, e.at)).map(e => {
+    for (const q of vesselParts) {
+      if (q.id === strip(e.id) || q.id === strip(e.join) || farRelation.rel(strip(e.id), q.id) !== 'no') continue;
+      const [lo, hi] = q.bounds; if (e.at.some((v, k) => v < lo[k] - .0005 || v > hi[k] + .0005)) continue;
+      let g = vesselGeo.get(q.id); if (!g) vesselGeo.set(q.id, g = geom(q));
+      if (pointInside(e.at, g)) return {id: strip(e.id), name: relNames.get(strip(e.id)), inside: q.id, insideName: q.name, at: e.at.map(v => +(v * 1e3).toFixed(1))};
+    }
+    return null;
+  }).filter(Boolean);
+  fs.mkdirSync(file('work/'), {recursive: true}); fs.writeFileSync(file('work/connector-ends.json'), JSON.stringify({checked: farEnds.length, wrong}));
+  console.log(`Vessel ends: ${farEnds.length} connector and bridge ends checked, ${wrong.length} inside a vessel of another tree.`);
+}
 // A vessel whose mesh lost a stretch in the segmentation and kept a small fragment of it, floating a few millimetres away from the rest (check VS-06: the posterior division of the left renal artery, a 22-triangle piece 11 mm
 // from the rest of the artery): a thin link tube from the fragment to the nearest point of the main piece makes it one vessel again. Only the vessels listed here; two separate vessels in one mesh (the lumbar veins) are not linked.
 const LINK_FRAGMENTS = /^Posterior division of left renal artery$/;

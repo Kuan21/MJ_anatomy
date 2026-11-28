@@ -4,11 +4,11 @@
 
 | 處理 | 數量 | 說明 |
 | --- | ---: | --- |
-| 原本已相連 | 3111 | 末端接到同類型的上游或分支血管，不處理 |
-| 補接（connector） | 503 | 12 mm 內有同類型血管，加一條細而彎的連接管，接回母血管 |
-| 樣條橋接（bridge） | 304 | 上肢與下肢：下一段血管距離大於本段管徑一半者，加一條口徑漸變的樣條連接管（半徑由本段漸變到下一段），取代簡單連接管 |
-| 漸細（fade） | 2856 | 半徑 1.8 mm 以下的小血管，真實解剖上止於肌肉、器官或筋膜；末端收成尖端，資料卡註明「末端逐漸變細，進入周圍組織」 |
-| 進入器官／其他（enters） | 3225 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
+| 原本已相連 | 3117 | 末端接到同類型的上游或分支血管，不處理 |
+| 補接（connector） | 500 | 12 mm 內有同類型血管，加一條細而彎的連接管，接回母血管 |
+| 樣條橋接（bridge） | 289 | 上肢與下肢：下一段血管距離大於本段管徑一半者，加一條口徑漸變的樣條連接管（半徑由本段漸變到下一段），取代簡單連接管 |
+| 漸細（fade） | 2864 | 半徑 1.8 mm 以下的小血管，真實解剖上止於肌肉、器官或筋膜；末端收成尖端，資料卡註明「末端逐漸變細，進入周圍組織」 |
+| 進入器官／其他（enters） | 3229 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
 
 ## 補接與未處理清單
 
@@ -340,8 +340,8 @@
 | Left superior ulnar collateral artery (FJ2374) | enters × 3 | 0 | 2.5 | 0.4 |
 | Left portal vein (FJ2404) | gap × 10 | 2.7 | 3.8 | 4.2 |
 | Left portal vein (FJ2404) | enters × 11 | 2.8 | 2.5 | 0.9 |
-| Middle hepatic vein (FJ2414) | gap × 15 | 3.1 | 2.6 | 4.4 |
-| Middle hepatic vein (FJ2414) | enters × 9 | 3 | 3.2 | 0.7 |
+| Middle hepatic vein (FJ2414) | gap × 14 | 3.1 | 2.6 | 4.4 |
+| Middle hepatic vein (FJ2414) | enters × 10 | 3 | 3.2 | 0.7 |
 | Left hepatic vein (FJ2415) | enters × 11 | 2.7 | 3.3 | 0.5 |
 | Left hepatic vein (FJ2415) | gap × 3 | 2.2 | 3.3 | 4.8 |
 | Right hepatic vein (FJ2416) | enters × 17 | 2.9 | 2.8 | 0.2 |
@@ -554,17 +554,16 @@
 | Anterior inferior segmental tributary of middle hepatic vein (FJ3086) | enters × 1 | 0 | 4.1 | 3 |
 | Anterior inferior segmental tributary of middle hepatic vein (FJ3086) | gap × 2 | 1.4 | 8.6 | 6.8 |
 | Trunk of left hepatic artery (FJ3095) | enters × 4 | 2.2 | 4.9 | 0.7 |
-| Lateral inferior segmental tributary of left hepatic vein (FJ3097) | gap × 2 | 2.3 | 5.3 | 5.7 |
+| Lateral inferior segmental tributary of left hepatic vein (FJ3097) | gap × 2 | 2.3 | 9.4 | 5.7 |
 | Lateral inferior segmental tributary of left hepatic vein (FJ3097) | enters × 2 | 2.3 | 3.2 | 2.3 |
 | Lateral inferior segmental tributary of left hepatic vein (FJ3099) | gap × 1 | 0.5 | 8 | 4.9 |
-| Medial superior segmental tributary of left hepatic vein (FJ3101) | gap × 1 | 0.4 | 4.1 | 7.4 |
 | Medial superior segmental tributary of left hepatic vein (FJ3101) | enters × 1 | 1.9 | 3 | 3.6 |
 | Trunk of left portal vein (FJ3102) | enters × 2 | 2.7 | 3.3 | 3.9 |
-| Posterior inferior segmental tributary of right hepatic vein (FJ3118) | gap × 5 | 2.7 | 3.7 | 5.4 |
-| Posterior inferior segmental tributary of right hepatic vein (FJ3118) | enters × 8 | 0 | 2.8 | 2.9 |
+| Posterior inferior segmental tributary of right hepatic vein (FJ3118) | enters × 9 | 2.5 | 2.8 | 2.9 |
+| Posterior inferior segmental tributary of right hepatic vein (FJ3118) | gap × 4 | 2.7 | 4.8 | 5.4 |
 | Posterior superior segmental tributary of right hepatic vein (FJ3119) | gap × 2 | 2.3 | 2.9 | 10.7 |
-| Posterior inferior segmental tributary of right hepatic vein (FJ3120) | gap × 4 | 1.6 | 4.9 | 4.7 |
-| Anterior superior segmental tributary of right hepatic vein (FJ3121) | enters × 1 | 0 | 3.7 | 7.5 |
+| Posterior inferior segmental tributary of right hepatic vein (FJ3120) | gap × 2 | 1.6 | 10.9 | 4.7 |
+| Anterior superior segmental tributary of right hepatic vein (FJ3121) | enters × 1 | 0 | 8.9 | 7.5 |
 | Anterior superior segmental tributary of right hepatic vein (FJ3121) | gap × 2 | 1.4 | 5.4 | 9.4 |
 | Lateral inferior segmental branch of left portal vein (FJ3125) | enters × 1 | 1.8 | 7.1 | 3.2 |
 | Lateral superior segmental branch of left portal vein (FJ3126) | enters × 1 | 2 | 8.4 | 0.4 |
@@ -629,8 +628,8 @@
 | Left inferior epigastric artery (FJ3511) | enters × 4 | 0 | 30.4 | 1.4 |
 | Left inferior epigastric vein (FJ3512) | enters × 8 | 0 | 32.2 | 0.1 |
 | Left inferior epigastric vein (FJ3512) | gap × 2 | 1.7 | 5.5 | 4 |
-| Left inferior gluteal vein (FJ3513) | gap × 2 | 1.5 | 8.6 | 4.6 |
-| Left inferior gluteal vein (FJ3513) | enters × 6 | 2 | 4.4 | 0.7 |
+| Left inferior gluteal vein (FJ3513) | gap × 3 | 1.5 | 8.6 | 4.4 |
+| Left inferior gluteal vein (FJ3513) | enters × 7 | 2.4 | 3.8 | 0.7 |
 | Left inferior phrenic artery (FJ3514) | gap × 1 | 1.8 | 6.5 | 5.3 |
 | Left inferior phrenic artery (FJ3514) | enters × 3 | 2.1 | 3.9 | 0.8 |
 | Left inferior phrenic artery (FJ3515) | enters × 2 | 0 | 5.5 | 0.7 |
@@ -683,8 +682,8 @@
 | Right inferior epigastric artery (FJ3604) | gap × 3 | 0.9 | 4.1 | 4.7 |
 | Right inferior epigastric vein (FJ3605) | enters × 14 | 0 | 13.5 | 0.1 |
 | Right inferior epigastric vein (FJ3605) | gap × 1 | 1.1 | 10 | 5.9 |
-| Right inferior gluteal vein (FJ3606) | gap × 5 | 2.7 | 4.6 | 6.1 |
-| Right inferior gluteal vein (FJ3606) | enters × 4 | 1.9 | 7.6 | 0.4 |
+| Right inferior gluteal vein (FJ3606) | gap × 6 | 2.7 | 3.7 | 6.1 |
+| Right inferior gluteal vein (FJ3606) | enters × 5 | 1.9 | 7.6 | 0.4 |
 | Right internal iliac vein (FJ3607) | gap × 1 | 1.9 | 5 | 14.6 |
 | Right internal iliac vein (FJ3609) | enters × 1 | 0 | 3.1 | 6.2 |
 | Right internal pudendal vein (FJ3610) | enters × 2 | 1.9 | 14.8 | 9 |
