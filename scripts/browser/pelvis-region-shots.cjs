@@ -47,7 +47,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const only = (process.env.ONLY || '').split(',').filter(Boolean), want = k => !only.length || only.includes(k);
   const run = async (list, sexTag) => { for (const [key, name, c, d, r] of list) { if (!want(key)) continue; try {
     if (tag !== 'before') await search(name); else { await p.mouse.move(5, 5); }
-    await look(c, d, r); await shot(`${sexTag}-${key}`);
+    await look(c, d, r);
+    // on a phone the card covers the lower half of the screen: let the viewer frame the picked mark (Focus)
+    if (vp === 'phone' && tag !== 'before') { const f = p.locator('.detail-sheet button', {hasText: /Focus/}).first(); if (await f.isVisible().catch(() => false)) { await f.click(); await sleep(4000); } }
+    await shot(`${sexTag}-${key}`);
     if (tag !== 'before') { const clr = p.locator('.detail-sheet button', {hasText: /Clear/}).first(); if (await clr.isVisible().catch(() => false)) { await clr.click(); await sleep(800); } }
   } catch (e) { console.log('target failed', key, e.message.slice(0, 200)); if (p.isClosed()) return; } } };
   await onlySkeleton();
@@ -64,7 +67,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await hip(120);
     const SIDE = [1, 0.1, 0.25];
     await search('Left acetabulum'); await look([0.08, 0.9, 0], SIDE, 0.9); await shot('hip120-left-acetabulum');
-    await search('Left tibial tuberosity'); await look([0.08, 0.75, 0.15], SIDE, 1.1); await shot('hip120-left-tibial-tuberosity');
+    // the flexed leg has left its rest position: let the viewer frame the picked bone (Focus) instead of a fixed camera
+    await search('Left tibial tuberosity'); { const f = p.locator('.detail-sheet button', {hasText: /Focus/}).first(); if (await f.isVisible().catch(() => false)) { await f.click(); await sleep(4000); } } await shot('hip120-left-tibial-tuberosity');
   } catch (e) { console.log('target failed hip', e.message.slice(0, 200)); }
   console.log('page errors:', errors.length); errors.slice(0, 5).forEach(e => console.log(' ', e));
   await b.close(); console.log('done');
