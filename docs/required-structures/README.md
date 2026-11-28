@@ -61,3 +61,5 @@ node scripts/test-required-structures.mjs              # 檔案格式與比對�
 「總清單」`docs/summary-checklist.md` 逐項列出名稱、狀態、分級與負責；分級是排工順序用的內部資料。
 
 `RS-0007` 的中文原寫「肺泡突」（錯誤用詞，網站沒有使用），2026-11-28 改為「齒槽突」。
+
+頭與頸的分法（2026-11-28）：`head-neck.json` 維持一個檔、不加 region 欄位（既有 id 與測試不變）；頭、頸的區分只寫在 `docs/summary-checklist.md` 的區欄，依第二次跑考摘要的第六部分（頭）與第七部分（頸）；兩部分都列的結構兩邊都放並都計數。
