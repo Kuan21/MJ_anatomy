@@ -45,7 +45,7 @@ export default function retropharyngealSpace(U) {
   const geometry = retropharyngealLayer(U);
   return [{
     name: 'Retropharyngeal space', zh: '咽後間隙', system: 'connective', kind: 'space', geometry: [geometry],
-    card: {origin: ['Front: the back wall of the pharynx (pharyngeal constrictors and raphe); behind: the prevertebral fascia over longus colli and longus capitis; sides: the carotid sheaths. From the base of the skull to about C6, where the pharynx becomes the oesophagus', '前：咽後壁（咽縮肌與咽縫）；後：頸長肌與頭長肌表面的椎前筋膜；兩側：頸動脈鞘；上起顱底，下到約第六頸椎（咽接食道處）'],
+    card: {origin: ['Lies between the pretracheal fascia (its buccopharyngeal part, covering the back wall of the pharynx) in front and the prevertebral fascia (with its alar layer, over longus colli and longus capitis) behind; the sides are closed by the carotid sheaths. From the base of the skull to about C6, where the pharynx becomes the oesophagus', '位於前方的氣管前筋膜（頰咽筋膜部分，覆於咽後壁）與後方的椎前筋膜（含翼狀筋膜層，覆於頸長肌與頭長肌）之間；兩側以頸動脈鞘為界；上起顱底，下到約第六頸椎（咽接食道處）'],
       course: ['A potential space behind the pharynx and in front of the vertebral column, drawn here as a thin schematic layer (about 2 mm), not as a measured thickness; nothing around it was moved', '位於咽後方、脊柱前方的潛在間隙；這裡畫成約 2 mm 的示意薄層，不代表實測厚度，周圍結構都沒有被移動'],
       supply: ['Filled with loose connective tissue that lets the pharynx slide on the vertebral column when swallowing and moving the neck; an infection here can spread downwards into the posterior mediastinum', '內含疏鬆結締組織，讓吞嚥與頸部活動時咽可以相對脊柱滑動；此處的感染可向下擴散到後縱隔']},
     refs: [],

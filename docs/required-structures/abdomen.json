@@ -5352,6 +5352,36 @@
    "source": "post",
    "order": 177,
    "region": "abdomen"
+  },
+  {
+   "id": "RS-A-0462",
+   "en": "Cremasteric vein",
+   "zh": "提睪肌靜脈",
+   "type": "vein",
+   "topics": [
+    "inguinal"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-A-0463",
+   "en": "Tunica albuginea of testis",
+   "zh": "睪丸白膜",
+   "type": "organ",
+   "topics": [
+    "inguinal"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-A-0464",
+   "en": "McBurney's point",
+   "zh": "麥氏點",
+   "type": "region",
+   "topics": [
+    "landmark"
+   ],
+   "expect3d": true
   }
  ]
 }
