@@ -1,10 +1,10 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1277,
+  "have": 1300,
   "findability": 0,
-  "missing": 1101,
-  "landmark": 225,
+  "missing": 1079,
+  "landmark": 224,
   "noise": 650
  },
  "lectures": [
@@ -4967,10 +4967,10 @@
     {
      "term": "urethral Glands",
      "zh": null,
-     "kind": "exact",
-     "model": "Urethra",
-     "source": "atlas",
-     "system": "urinary"
+     "kind": "contained",
+     "model": "External urethral sphincter",
+     "source": "paokao",
+     "system": "muscular"
     },
     {
      "term": "suspensory ligament",
@@ -14721,6 +14721,14 @@
      "system": "muscular"
     },
     {
+     "term": "Perineal body",
+     "zh": "近會陰體",
+     "kind": "exact",
+     "model": "Perineal body",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "Puborectalis m",
      "zh": null,
      "kind": "exact",
@@ -14919,6 +14927,14 @@
      "model": "Inferior mesenteric artery",
      "source": "atlas",
      "system": "arterial"
+    },
+    {
+     "term": "perineal a",
+     "zh": "會陰動脈",
+     "kind": "contained",
+     "model": "Perineal body",
+     "source": "paokao",
+     "system": "connective"
     },
     {
      "term": "Superior gluteal artery",
@@ -15175,6 +15191,14 @@
      "model": "Urethra",
      "source": "atlas",
      "system": "urinary"
+    },
+    {
+     "term": "external urethral sphincter",
+     "zh": "尿道外括約肌",
+     "kind": "exact",
+     "model": "External urethral sphincter",
+     "source": "paokao",
+     "system": "muscular"
     },
     {
      "term": "mesosalpinx",
@@ -15436,10 +15460,6 @@
      "zh": "下直腸動脈"
     },
     {
-     "term": "perineal a",
-     "zh": "會陰動脈"
-    },
-    {
      "term": "Iliolumbar artery",
      "zh": "髂腰動脈"
     },
@@ -15660,10 +15680,6 @@
      "zh": "硬膀胱鏡"
     },
     {
-     "term": "external urethral sphincter",
-     "zh": "尿道外括約肌"
-    },
-    {
      "term": "urethrovaginal sphincter",
      "zh": "尿道陰道括約肌"
     },
@@ -15776,10 +15792,6 @@
     {
      "term": "Urogenital hiatus",
      "zh": "泌尿生殖裂口"
-    },
-    {
-     "term": "Perineal body",
-     "zh": "近會陰體"
     },
     {
      "term": "Bladder body",
@@ -17777,6 +17789,14 @@
      "system": "nervous"
     },
     {
+     "term": "Perineal n",
+     "zh": "會陰神經",
+     "kind": "contained",
+     "model": "Perineal body",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "Pudendal n",
      "zh": "陰部神經",
      "kind": "exact",
@@ -17801,6 +17821,14 @@
      "system": "connective"
     },
     {
+     "term": "Perineal body",
+     "zh": "會陰體",
+     "kind": "exact",
+     "model": "Perineal body",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "Levator ani muscle",
      "zh": "提肛肌",
      "kind": "group",
@@ -17817,11 +17845,115 @@
      "system": "muscular"
     },
     {
+     "term": "Perineal membrane",
+     "zh": "會陰膜",
+     "kind": "exact",
+     "model": "Perineal membrane",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
+     "term": "Perineal muscles",
+     "zh": "會陰肌肉",
+     "kind": "contained",
+     "model": "Perineal body",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
+     "term": "Deep transverse perineal muscle",
+     "zh": "會陰深橫肌",
+     "kind": "exact",
+     "model": "Right deep transverse perineal muscle",
+     "source": "paokao",
+     "system": "muscular"
+    },
+    {
+     "term": "Deep transverse perineal m",
+     "zh": "會陰深橫肌",
+     "kind": "exact",
+     "model": "Right deep transverse perineal muscle",
+     "source": "paokao",
+     "system": "muscular"
+    },
+    {
+     "term": "External urethral sphincter m",
+     "zh": "環形的外尿道括約肌",
+     "kind": "exact",
+     "model": "External urethral sphincter",
+     "source": "paokao",
+     "system": "muscular"
+    },
+    {
+     "term": "Ischiocavernosus m",
+     "zh": "坐骨海綿體肌",
+     "kind": "exact",
+     "model": "Right ischiocavernosus",
+     "source": "paokao",
+     "system": "muscular"
+    },
+    {
+     "term": "Bulbospongiosus m",
+     "zh": "球海綿體肌",
+     "kind": "exact",
+     "model": "Right bulbospongiosus",
+     "source": "paokao",
+     "system": "muscular"
+    },
+    {
+     "term": "Perineal a",
+     "zh": "會陰動脈",
+     "kind": "contained",
+     "model": "Perineal body",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
+     "term": "Superficial transverse perineal m",
+     "zh": null,
+     "kind": "exact",
+     "model": "Right superficial transverse perineal muscle",
+     "source": "paokao",
+     "system": "muscular"
+    },
+    {
+     "term": "Deep perineal muscles",
+     "zh": null,
+     "kind": "contained",
+     "model": "Right deep transverse perineal muscle",
+     "source": "paokao",
+     "system": "muscular"
+    },
+    {
+     "term": "Superficial transverse perineal muscle",
+     "zh": "會陰淺橫肌",
+     "kind": "exact",
+     "model": "Right superficial transverse perineal muscle",
+     "source": "paokao",
+     "system": "muscular"
+    },
+    {
+     "term": "Bulbospongiosus muscle",
+     "zh": "球海綿體肌",
+     "kind": "exact",
+     "model": "Right bulbospongiosus",
+     "source": "paokao",
+     "system": "muscular"
+    },
+    {
      "term": "External anal sphincter muscle",
      "zh": "肛門外括約肌",
      "kind": "exact",
      "model": "External anal sphincter",
      "source": "atlas",
+     "system": "muscular"
+    },
+    {
+     "term": "External urethral sphincter muscle",
+     "zh": "尿道外括約肌",
+     "kind": "exact",
+     "model": "External urethral sphincter",
+     "source": "paokao",
      "system": "muscular"
     },
     {
@@ -17847,6 +17979,14 @@
      "model": "Suspensory ligament of left lens",
      "source": "atlas",
      "system": "connective"
+    },
+    {
+     "term": "Transverse perineal m",
+     "zh": "淺橫肌",
+     "kind": "contained",
+     "model": "Right superficial transverse perineal muscle",
+     "source": "paokao",
+     "system": "muscular"
     },
     {
      "term": "Sacrotuberous lig",
@@ -17879,6 +18019,14 @@
      "model": "Superior rectal vein",
      "source": "atlas",
      "system": "venous"
+    },
+    {
+     "term": "Perineal nerve",
+     "zh": "會陰神經",
+     "kind": "contained",
+     "model": "Perineal body",
+     "source": "paokao",
+     "system": "connective"
     },
     {
      "term": "Internal pudendal artery",
@@ -17935,6 +18083,14 @@
      "model": "Left inferior epigastric artery",
      "source": "atlas",
      "system": "arterial"
+    },
+    {
+     "term": "Deep transverse perineal muscles",
+     "zh": null,
+     "kind": "exact",
+     "model": "Right deep transverse perineal muscle",
+     "source": "paokao",
+     "system": "muscular"
     },
     {
      "term": "Anal valves",
@@ -18081,6 +18237,22 @@
      "system": "muscular"
     },
     {
+     "term": "perineal a./ v./ n",
+     "zh": "陰部神經的會陰分支",
+     "kind": "contained",
+     "model": "Perineal body",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
+     "term": "urethral sphincters",
+     "zh": "尿道外括約肌",
+     "kind": "contained",
+     "model": "External urethral sphincter",
+     "source": "paokao",
+     "system": "muscular"
+    },
+    {
      "term": "clitoris",
      "zh": "陰蒂",
      "kind": "contained",
@@ -18111,6 +18283,22 @@
      "model": "Left bulb of vestibule",
      "source": "paokao",
      "system": "reproductive"
+    },
+    {
+     "term": "bulb of the penis",
+     "zh": "陰莖球",
+     "kind": "exact",
+     "model": "Bulb of penis",
+     "source": "paokao",
+     "system": "reproductive"
+    },
+    {
+     "term": "bulbospongiosus",
+     "zh": "球海綿體肌",
+     "kind": "exact",
+     "model": "Right bulbospongiosus",
+     "source": "paokao",
+     "system": "muscular"
     },
     {
      "term": "corpus cavernosum penis",
@@ -18312,10 +18500,6 @@
      "zh": "首先分出下直腸神經"
     },
     {
-     "term": "Perineal n",
-     "zh": "會陰神經"
-    },
-    {
      "term": "Posterior scrotal n",
      "zh": null
     },
@@ -18392,20 +18576,12 @@
      "zh": "坐骨恥骨支"
     },
     {
-     "term": "Perineal membrane",
-     "zh": "會陰膜"
-    },
-    {
      "term": "Deep perineal pouch",
      "zh": "陷凹"
     },
     {
      "term": "superficial perineal pouch",
      "zh": "會陰淺陷凹"
-    },
-    {
-     "term": "Perineal muscles",
-     "zh": "會陰肌肉"
     },
     {
      "term": "Compressor urethrae muscle",
@@ -18416,20 +18592,8 @@
      "zh": "閉孔筋膜"
     },
     {
-     "term": "Deep transverse perineal muscle",
-     "zh": "會陰深橫肌"
-    },
-    {
      "term": "Bulbourethral glands",
      "zh": "尿道球腺"
-    },
-    {
-     "term": "Deep transverse perineal m",
-     "zh": "會陰深橫肌"
-    },
-    {
-     "term": "External urethral sphincter m",
-     "zh": "環形的外尿道括約肌"
     },
     {
      "term": "Compressor urethrae m",
@@ -18438,22 +18602,6 @@
     {
      "term": "Urethrovaginal sphincter m",
      "zh": "尿道陰道括約肌"
-    },
-    {
-     "term": "Ischiocavernosus m",
-     "zh": "坐骨海綿體肌"
-    },
-    {
-     "term": "Bulbospongiosus m",
-     "zh": "球海綿體肌"
-    },
-    {
-     "term": "Perineal a",
-     "zh": "會陰動脈"
-    },
-    {
-     "term": "Superficial transverse perineal m",
-     "zh": null
     },
     {
      "term": "Perineal branches",
@@ -18468,24 +18616,8 @@
      "zh": null
     },
     {
-     "term": "Deep perineal muscles",
-     "zh": null
-    },
-    {
-     "term": "Superficial transverse perineal muscle",
-     "zh": "會陰淺橫肌"
-    },
-    {
-     "term": "Bulbospongiosus muscle",
-     "zh": "球海綿體肌"
-    },
-    {
      "term": "Intermediate layer A",
      "zh": null
-    },
-    {
-     "term": "External urethral sphincter muscle",
-     "zh": "尿道外括約肌"
     },
     {
      "term": "Rectovesical septum",
@@ -18502,10 +18634,6 @@
     {
      "term": "Fundiform lig",
      "zh": null
-    },
-    {
-     "term": "Transverse perineal m",
-     "zh": "淺橫肌"
     },
     {
      "term": "anococcygeal lig",
@@ -18530,10 +18658,6 @@
     {
      "term": "labial a",
      "zh": null
-    },
-    {
-     "term": "Perineal nerve",
-     "zh": "會陰神經"
     },
     {
      "term": "labial n",
@@ -18629,10 +18753,6 @@
     },
     {
      "term": "sphincters C. Greater vestibular glands",
-     "zh": null
-    },
-    {
-     "term": "Deep transverse perineal muscles",
      "zh": null
     },
     {
@@ -18756,16 +18876,8 @@
      "zh": "膜狀尿道"
     },
     {
-     "term": "perineal a./ v./ n",
-     "zh": "陰部神經的會陰分支"
-    },
-    {
      "term": "perineal branches of internal pudendal vessels",
      "zh": "內陰動靜脈的會陰分支"
-    },
-    {
-     "term": "urethral sphincters",
-     "zh": "尿道外括約肌"
     },
     {
      "term": "episiotomy",
@@ -18810,14 +18922,6 @@
     {
      "term": "prepuce of the clitoris",
      "zh": "陰蒂包皮"
-    },
-    {
-     "term": "bulb of the penis",
-     "zh": "陰莖球"
-    },
-    {
-     "term": "bulbospongiosus",
-     "zh": "球海綿體肌"
     },
     {
      "term": "tunica albuginea",
@@ -18884,10 +18988,6 @@
     {
      "term": "Sacral hiatus",
      "zh": "尾神經從薦骨裂孔"
-    },
-    {
-     "term": "Perineal body",
-     "zh": "會陰體"
     },
     {
      "term": "urogenital hiatus",
