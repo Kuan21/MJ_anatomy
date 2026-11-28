@@ -40,7 +40,7 @@
     - 做得到：附一個 GIF，10 MB 以內、長度約 10 秒，示範一次完整操作。
     - 做不到：改為連續 4 張截圖，依序代表操作的開始、中段、結尾與一個特別狀態，每張註明是哪一步。
     - 上傳後刪除本機暫存，不佔硬碟空間。
-- **執行規則（使用者 2026-11-14）：** 同時最多 3 個 agent；**同一時間只准一個 agent 開瀏覽器載入頁面**，其他排隊，避免機器負載過高（用 `mkdir /tmp/claude-0/browser.lock` 取鎖、用完或失敗都 `rm -rf` 釋放；取不到就每 2 分鐘重試）。agent 超過 30 分鐘沒有進展就停掉，回報卡在哪裡再重新開始。完整檢查用 `npm run ci:local`（等同 CI 的 `check` 與 `build`）。
+- **執行規則（使用者 2026-11-14）：** 同時最多 3 個 agent；**同一個工作階段內，同一時間只准一個 agent 開瀏覽器載入頁面**（不同工作階段各自在獨立的雲端容器，不必互相排隊），其他排隊，避免機器負載過高（用 `mkdir /tmp/claude-0/browser.lock` 取鎖、用完或失敗都 `rm -rf` 釋放；取不到就每 2 分鐘重試）。agent 超過 30 分鐘沒有進展就停掉，回報卡在哪裡再重新開始。完整檢查用 `npm run ci:local`（等同 CI 的 `check` 與 `build`）。
 - **更新舊 PR 到最新 main：** 因為禁止 force push 與改寫歷史，一律把 main merge 進該 PR 分支（衝突先解決，生成檔以 repo 工具重新生成，不手改），不用 rebase。
 
 - **Cloudflare Pages（使用者 2026-11-17）：** 使用者已在 Cloudflare Pages 另開第二個網站（`mj-anatomy.pages.dev`），之後會加 Cloudflare Access 做邀請制。考試前 GitHub Pages 照舊是主要網站，部署流程不改。設定由使用者在 Cloudflare 介面管理：production branch 為 `main`、build 指令 `npm run build`、輸出資料夾 `dist`、`NODE_VERSION=24`、base 為 `/`（GitHub Pages 仍用 `--base /MJ_anatomy/`）；預覽分支不 build。**agent 不可修改 Cloudflare 設定，也不可為了 Cloudflare 改 `vite.config` 或 build 指令，需要時先問使用者。** 設定與考試後的步驟見 `docs/cloudflare-pages.md`。
@@ -117,7 +117,7 @@
 
 ### 本機驗證與檢查清單（使用者 2026-11-13 指示，長期規則）
 - **純文件 PR 免跑 `ci:local`（使用者 2026-11-21 批准，為了重工作槽塞車）：** 只改 `docs/` 裡面 `.md` 檔的 PR（登記表 `docs/registry/*.md` 與 `docs/WORK_REGISTRY.md`、核對報告 `docs/qa-report.md`、`docs/roadmap-updates/`、`docs/review-log/` 等），推送前不用跑 `ci:local`，交 GitHub CI 驗證（`build` 綠就照原本規則合併）；但至少先跑不吃 CPU 的 `node scripts/pr-docs.mjs check` 與 `npm run check:zh`。**只要有改程式、資料檔（`.json`、`.ts` 等）或模型，照舊要完整 `ci:local`**；PR 內混有這兩類時，以較嚴的為準。
-- **重工作槽優先次序（使用者 2026-11-21 批准）：** 重工作（`regen`、`ci:local`、`build`）只有一個槽（`/tmp/claude-0/heavy.lock`），排隊時依序：① 考試範圍模型 PR（器官詳細模式如十二指腸／胰／脾、會陰肌肉、骨盆與會陰區域標示）→ ② 名稱統一（#446 這類）→ ③ Quiz → ④ 腳本 → ⑤ 其他。同級先到先得；已經在跑的不中斷。優先次序只決定誰先取鎖，不降低任何檢查要求。
+- **重工作槽（使用者 2026-11-21 批准，2026-11-29 修訂）：** 每個工作階段是各自獨立的雲端容器（已查證：工作樹與程序互相看不到），`/tmp/claude-0/heavy.lock` 與 `browser.lock` 只在**同一工作階段內**的 agent 之間有效；**不再跨工作階段排隊或讓槽給其他階段**。每個工作階段內同一時間只跑一項重工作（`regen`、`ci:local`、`build`、截圖）；階段內排隊時依序：① 考試範圍模型 PR → ② 名稱統一 → ③ Quiz → ④ 腳本 → ⑤ 其他，同級先到先得，已經在跑的不中斷。優先次序只用於階段內部，不降低任何檢查要求。誤移除或遺留的鎖，只在確認沒有任何 `npm run`／`run-checks`／`ci-local` 程序後才可移除，並且只移除自己留下的。
 - **推送前必須在本機跑 `npm run ci:local` 並全部通過**：它讀 `.github/workflows/deploy-preview.yml` 的 `build` job，完全照 CI 的步驟與次序跑（`check`、`check:motion`、`check:vessels`、`check:vessels:accept`、`build --base /MJ_anatomy/`）。失敗時它會印出續跑指令（`npm run ci:local -- --from=N`）。
 - **截圖與 `npm run ci:local`（以及 `npm run check`、`check:motion`、`build`）不可同時跑**（使用者 2026-11-14 指示）：瀏覽器截圖與軟體繪圖會吃滿 CPU，`check:motion` 裡有計時測試（例如 `test-arm-collision` 的 25 ms 上限），搶 CPU 會讓它誤判失敗。一次只跑一項重工作；`ci:local` 跑的時候只做不吃 CPU 的事（讀程式碼、寫文件），截圖等它跑完再拍，反之亦然。計時測試單獨重跑能過、同時有負載才失敗時，是環境造成的，等負載消失後重跑，不要放寬測試門檻。
 - **提交前一定先跑 `npm run regen`**：一次過重新生成所有生成檔與自動文件（清單在 `scripts/checks/regen.txt`）。`check-stability --write` 只會縮小已知清單，遇到新增或變差會停下，要人工決定。
