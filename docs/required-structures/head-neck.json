@@ -10606,6 +10606,1414 @@
    ],
    "expect3d": true,
    "seed": "FOUND"
+  },
+  {
+   "id": "RS-0934",
+   "en": "Ala of vomer",
+   "zh": "犁骨翼",
+   "type": "landmark",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0935",
+   "en": "Alar part of nasalis",
+   "zh": "鼻肌翼部",
+   "type": "muscle",
+   "topics": [
+    "face-parotid-scalp"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0936",
+   "en": "Anterior branch of retromandibular vein",
+   "zh": "下頜後靜脈前支",
+   "type": "vein",
+   "topics": [
+    "temporal-infratemporal-tmj"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0937",
+   "en": "Anterior ethmoidal sinus",
+   "zh": "前篩竇",
+   "type": "sinus",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0938",
+   "en": "Anterior nasal spine",
+   "zh": "前鼻棘",
+   "type": "landmark",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0939",
+   "en": "Basilar part of occipital bone",
+   "zh": "枕骨基底部",
+   "type": "bone",
+   "topics": [
+    "face-parotid-scalp"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0940",
+   "en": "Body of mandible",
+   "zh": "下頜體",
+   "type": "bone",
+   "topics": [
+    "temporal-infratemporal-tmj"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0941",
+   "en": "Calcarine sulcus",
+   "zh": "距狀溝",
+   "type": "brain",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "FOUND"
+  },
+  {
+   "id": "RS-0942",
+   "en": "Canine eminence",
+   "zh": "犬齒隆起",
+   "type": "landmark",
+   "topics": [
+    "face-parotid-scalp"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0943",
+   "en": "Carotid groove",
+   "zh": "頸動脈溝",
+   "type": "landmark",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0944",
+   "en": "Cervicothoracic ganglion",
+   "zh": "頸胸神經節",
+   "type": "ganglion",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0945",
+   "en": "Clavicular head of sternocleidomastoid",
+   "zh": "胸鎖乳突肌鎖骨頭",
+   "type": "muscle",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0946",
+   "en": "Condylar fossa",
+   "zh": "髁窩",
+   "type": "landmark",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0947",
+   "en": "Conus elasticus",
+   "zh": "彈性圓錐",
+   "type": "ligament",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "FOUND"
+  },
+  {
+   "id": "RS-0948",
+   "en": "Cuneiform cartilage",
+   "zh": "楔狀軟骨",
+   "type": "cartilage",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "FOUND"
+  },
+  {
+   "id": "RS-0949",
+   "en": "Deep branch of transverse cervical artery",
+   "zh": "頸橫動脈深支",
+   "type": "artery",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0950",
+   "en": "Dens of axis",
+   "zh": "樞椎齒突",
+   "type": "bone",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0951",
+   "en": "Diencephalon",
+   "zh": "間腦",
+   "type": "brain",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0952",
+   "en": "Dorsal scapular nerve",
+   "zh": "肩胛背神經",
+   "type": "nerve",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "FOUND"
+  },
+  {
+   "id": "RS-0953",
+   "en": "External branch of superior laryngeal nerve",
+   "zh": "上喉神經外支",
+   "type": "nerve",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0954",
+   "en": "External occipital crest",
+   "zh": "枕外嵴",
+   "type": "landmark",
+   "topics": [
+    "face-parotid-scalp"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0955",
+   "en": "Fossa for lacrimal gland",
+   "zh": "淚腺窩",
+   "type": "landmark",
+   "topics": [
+    "eye-ear-oral"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0956",
+   "en": "Fossa for lacrimal sac",
+   "zh": "淚囊窩",
+   "type": "landmark",
+   "topics": [
+    "eye-ear-oral"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0957",
+   "en": "Frontal process of maxilla",
+   "zh": "上頜骨額突",
+   "type": "bone",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0958",
+   "en": "Frontal process of zygomatic bone",
+   "zh": "顴骨額突",
+   "type": "bone",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0959",
+   "en": "Groove for middle meningeal vessels",
+   "zh": "腦膜中血管溝",
+   "type": "landmark",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0960",
+   "en": "Groove for occipital artery",
+   "zh": "枕動脈溝",
+   "type": "landmark",
+   "topics": [
+    "face-parotid-scalp"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0961",
+   "en": "Groove for occipital sinus",
+   "zh": "枕竇溝",
+   "type": "landmark",
+   "topics": [
+    "face-parotid-scalp"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0962",
+   "en": "Groove for pharyngotympanic tube",
+   "zh": "咽鼓管溝",
+   "type": "landmark",
+   "topics": [
+    "eye-ear-oral"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0963",
+   "en": "Groove for superior petrosal sinus",
+   "zh": "上岩竇溝",
+   "type": "landmark",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0964",
+   "en": "Hiatus for greater petrosal nerve",
+   "zh": "大岩神經裂孔",
+   "type": "foramen",
+   "topics": [
+    "temporal-infratemporal-tmj"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0965",
+   "en": "Hiatus for lesser petrosal nerve",
+   "zh": "小岩神經裂孔",
+   "type": "foramen",
+   "topics": [
+    "temporal-infratemporal-tmj"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0966",
+   "en": "Hyoepiglottic ligament",
+   "zh": "舌骨會厭韌帶",
+   "type": "ligament",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "FOUND"
+  },
+  {
+   "id": "RS-0967",
+   "en": "Incisive fossa",
+   "zh": "門齒窩",
+   "type": "landmark",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0968",
+   "en": "Inferior belly of omohyoid",
+   "zh": "肩胛舌骨肌下腹",
+   "type": "muscle",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0969",
+   "en": "Inferior laryngeal nerve",
+   "zh": "下喉神經",
+   "type": "nerve",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0970",
+   "en": "Inferior root of ansa cervicalis",
+   "zh": "頸神經袢下根",
+   "type": "nerve",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0971",
+   "en": "Inferior trunk of brachial plexus",
+   "zh": "臂神經叢下幹",
+   "type": "nerve",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "FOUND"
+  },
+  {
+   "id": "RS-0972",
+   "en": "Inferior tympanic canaliculus",
+   "zh": "下鼓室小管",
+   "type": "foramen",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0973",
+   "en": "Insula",
+   "zh": "腦島",
+   "type": "brain",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "FOUND"
+  },
+  {
+   "id": "RS-0974",
+   "en": "Interalveolar septum",
+   "zh": "齒槽間隔",
+   "type": "landmark",
+   "topics": [
+    "temporal-infratemporal-tmj"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0975",
+   "en": "Internal branch of superior laryngeal nerve",
+   "zh": "上喉神經內支",
+   "type": "nerve",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0976",
+   "en": "Isthmus of thyroid gland",
+   "zh": "甲狀腺峽部",
+   "type": "gland",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0977",
+   "en": "Jugular fossa",
+   "zh": "頸靜脈窩",
+   "type": "landmark",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0978",
+   "en": "Jugum sphenoidale",
+   "zh": "蝶骨軛",
+   "type": "landmark",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0979",
+   "en": "Laryngeal ventricle",
+   "zh": "喉室",
+   "type": "space",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0980",
+   "en": "Lateral cricoarytenoid",
+   "zh": "環杓側肌",
+   "type": "muscle",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "FOUND"
+  },
+  {
+   "id": "RS-0981",
+   "en": "Lateral plate of pterygoid process",
+   "zh": "翼突外側板",
+   "type": "bone",
+   "topics": [
+    "temporal-infratemporal-tmj"
+   ],
+   "expect3d": true,
+   "seed": "FOUND"
+  },
+  {
+   "id": "RS-0982",
+   "en": "Lateral surface of lacrimal bone",
+   "zh": "淚骨外側面",
+   "type": "landmark",
+   "topics": [
+    "eye-ear-oral"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0983",
+   "en": "Long thoracic nerve",
+   "zh": "胸長神經",
+   "type": "nerve",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "FOUND"
+  },
+  {
+   "id": "RS-0984",
+   "en": "Longus capitis",
+   "zh": "頭長肌",
+   "type": "muscle",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "FOUND"
+  },
+  {
+   "id": "RS-0985",
+   "en": "Mandibular notch",
+   "zh": "下頜切跡",
+   "type": "landmark",
+   "topics": [
+    "temporal-infratemporal-tmj"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0986",
+   "en": "Mastoid angle of parietal bone",
+   "zh": "頂骨乳突角",
+   "type": "landmark",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0987",
+   "en": "Mastoid canaliculus",
+   "zh": "乳突小管",
+   "type": "foramen",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0988",
+   "en": "Mastoid notch",
+   "zh": "乳突切跡",
+   "type": "landmark",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0989",
+   "en": "Mastoid part of temporal bone",
+   "zh": "顳骨乳突部",
+   "type": "bone",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0990",
+   "en": "Maxillary process of zygomatic bone",
+   "zh": "顴骨上頜突",
+   "type": "bone",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0991",
+   "en": "Medial plate of pterygoid process",
+   "zh": "翼突內側板",
+   "type": "bone",
+   "topics": [
+    "temporal-infratemporal-tmj"
+   ],
+   "expect3d": true,
+   "seed": "FOUND"
+  },
+  {
+   "id": "RS-0992",
+   "en": "Mental artery",
+   "zh": "頦動脈",
+   "type": "artery",
+   "topics": [
+    "face-parotid-scalp"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0993",
+   "en": "Mental tubercle",
+   "zh": "頦結節",
+   "type": "landmark",
+   "topics": [
+    "face-parotid-scalp"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0994",
+   "en": "Middle cervical ganglion",
+   "zh": "中頸神經節",
+   "type": "ganglion",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0995",
+   "en": "Middle ethmoidal sinus",
+   "zh": "中篩竇",
+   "type": "sinus",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0996",
+   "en": "Middle trunk of brachial plexus",
+   "zh": "臂神經叢中幹",
+   "type": "nerve",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "FOUND"
+  },
+  {
+   "id": "RS-0997",
+   "en": "Mylohyoid groove",
+   "zh": "下頜舌骨肌溝",
+   "type": "landmark",
+   "topics": [
+    "eye-ear-oral"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0998",
+   "en": "Mylohyoid line",
+   "zh": "下頜舌骨肌線",
+   "type": "landmark",
+   "topics": [
+    "eye-ear-oral"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-0999",
+   "en": "Nasal foramen",
+   "zh": "鼻骨孔",
+   "type": "foramen",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1000",
+   "en": "Nasal mucosa",
+   "zh": "鼻黏膜",
+   "type": "oral",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1001",
+   "en": "Nerve to subclavius",
+   "zh": "鎖骨下肌神經",
+   "type": "nerve",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "FOUND"
+  },
+  {
+   "id": "RS-1002",
+   "en": "Oblique arytenoid",
+   "zh": "斜杓肌",
+   "type": "muscle",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "FOUND"
+  },
+  {
+   "id": "RS-1003",
+   "en": "Oblique line of mandible",
+   "zh": "下頜斜線",
+   "type": "landmark",
+   "topics": [
+    "eye-ear-oral"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1004",
+   "en": "Oblique line of thyroid cartilage",
+   "zh": "甲狀軟骨斜線",
+   "type": "landmark",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1005",
+   "en": "Occipital pole",
+   "zh": "枕極",
+   "type": "brain",
+   "topics": [
+    "face-parotid-scalp"
+   ],
+   "expect3d": true,
+   "seed": "FOUND"
+  },
+  {
+   "id": "RS-1006",
+   "en": "Opening of nasolacrimal duct",
+   "zh": "鼻淚管開口",
+   "type": "foramen",
+   "topics": [
+    "eye-ear-oral"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1007",
+   "en": "Orbital plate of ethmoid bone",
+   "zh": "篩骨眶板",
+   "type": "landmark",
+   "topics": [
+    "eye-ear-oral"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1008",
+   "en": "Orbital process of palatine bone",
+   "zh": "顎骨眼眶突",
+   "type": "landmark",
+   "topics": [
+    "eye-ear-oral"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1009",
+   "en": "Orbital surface of frontal bone",
+   "zh": "額骨眶面",
+   "type": "landmark",
+   "topics": [
+    "eye-ear-oral"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1010",
+   "en": "Orbital surface of greater wing of sphenoid bone",
+   "zh": "蝶骨大翼眶面",
+   "type": "landmark",
+   "topics": [
+    "eye-ear-oral"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1011",
+   "en": "Orbital surface of maxilla",
+   "zh": "上頜骨眶面",
+   "type": "landmark",
+   "topics": [
+    "eye-ear-oral"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1012",
+   "en": "Orbital surface of zygomatic bone",
+   "zh": "顴骨眶面",
+   "type": "landmark",
+   "topics": [
+    "eye-ear-oral"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1013",
+   "en": "Orbital tubercle",
+   "zh": "眶結節",
+   "type": "landmark",
+   "topics": [
+    "eye-ear-oral"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1014",
+   "en": "Palatomaxillary suture",
+   "zh": "顎上頜縫",
+   "type": "landmark",
+   "topics": [
+    "eye-ear-oral"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1015",
+   "en": "Parietal foramen",
+   "zh": "頂孔",
+   "type": "foramen",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1016",
+   "en": "Pharyngeal tubercle",
+   "zh": "咽結節",
+   "type": "landmark",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1017",
+   "en": "Posterior belly of digastric",
+   "zh": "二腹肌後腹",
+   "type": "muscle",
+   "topics": [
+    "eye-ear-oral"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1018",
+   "en": "Posterior branch of retromandibular vein",
+   "zh": "下頜後靜脈後支",
+   "type": "vein",
+   "topics": [
+    "temporal-infratemporal-tmj"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1019",
+   "en": "Posterior cricoarytenoid",
+   "zh": "環杓後肌",
+   "type": "muscle",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "FOUND"
+  },
+  {
+   "id": "RS-1020",
+   "en": "Posterior ethmoidal sinus",
+   "zh": "後篩竇",
+   "type": "sinus",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1021",
+   "en": "Posterior nasal spine",
+   "zh": "後鼻棘",
+   "type": "landmark",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1022",
+   "en": "Posterior scalene",
+   "zh": "後斜角肌",
+   "type": "muscle",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "FOUND"
+  },
+  {
+   "id": "RS-1023",
+   "en": "Pterygoid fossa",
+   "zh": "翼窩",
+   "type": "landmark",
+   "topics": [
+    "temporal-infratemporal-tmj"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1024",
+   "en": "Pterygopalatine nerve",
+   "zh": "翼顎神經",
+   "type": "nerve",
+   "topics": [
+    "temporal-infratemporal-tmj"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1025",
+   "en": "Pyramidal lobe of thyroid gland",
+   "zh": "甲狀腺錐狀葉",
+   "type": "gland",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1026",
+   "en": "Quadrangular membrane",
+   "zh": "方形膜",
+   "type": "ligament",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "FOUND"
+  },
+  {
+   "id": "RS-1027",
+   "en": "Rectus capitis anterior",
+   "zh": "頭前直肌",
+   "type": "muscle",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "FOUND"
+  },
+  {
+   "id": "RS-1028",
+   "en": "Rectus capitis lateralis",
+   "zh": "頭外側直肌",
+   "type": "muscle",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "FOUND"
+  },
+  {
+   "id": "RS-1029",
+   "en": "Roots of brachial plexus",
+   "zh": "臂神經叢根",
+   "type": "nerve",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "FOUND"
+  },
+  {
+   "id": "RS-1030",
+   "en": "Scaphoid fossa",
+   "zh": "舟狀窩",
+   "type": "landmark",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1031",
+   "en": "Spinal root of accessory nerve",
+   "zh": "副神經脊髓根",
+   "type": "nerve",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1032",
+   "en": "Sternal head of sternocleidomastoid",
+   "zh": "胸鎖乳突肌胸骨頭",
+   "type": "muscle",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1033",
+   "en": "Subclavius",
+   "zh": "鎖骨下肌",
+   "type": "muscle",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "FOUND"
+  },
+  {
+   "id": "RS-1034",
+   "en": "Sublingual fossa",
+   "zh": "舌下腺窩",
+   "type": "landmark",
+   "topics": [
+    "eye-ear-oral"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1035",
+   "en": "Submandibular fossa",
+   "zh": "下頜下腺窩",
+   "type": "landmark",
+   "topics": [
+    "eye-ear-oral"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1036",
+   "en": "Submental artery",
+   "zh": "頦下動脈",
+   "type": "artery",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1037",
+   "en": "Superficial branch of transverse cervical artery",
+   "zh": "頸橫動脈淺支",
+   "type": "artery",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1038",
+   "en": "Superior belly of omohyoid",
+   "zh": "肩胛舌骨肌上腹",
+   "type": "muscle",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1039",
+   "en": "Superior root of ansa cervicalis",
+   "zh": "頸神經袢上根",
+   "type": "nerve",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1040",
+   "en": "Superior trunk of brachial plexus",
+   "zh": "臂神經叢上幹",
+   "type": "nerve",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "FOUND"
+  },
+  {
+   "id": "RS-1041",
+   "en": "Suprahyoid artery",
+   "zh": "舌骨上動脈",
+   "type": "artery",
+   "topics": [
+    "eye-ear-oral"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1042",
+   "en": "Supramastoid crest",
+   "zh": "乳突上嵴",
+   "type": "landmark",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1043",
+   "en": "Suprameatal triangle",
+   "zh": "乳突上三角",
+   "type": "landmark",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1044",
+   "en": "Supraorbital notch",
+   "zh": "眶上切跡",
+   "type": "landmark",
+   "topics": [
+    "eye-ear-oral"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1045",
+   "en": "Suprascapular nerve",
+   "zh": "肩胛上神經",
+   "type": "nerve",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "FOUND"
+  },
+  {
+   "id": "RS-1046",
+   "en": "Supreme nuchal line",
+   "zh": "最上項線",
+   "type": "landmark",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1047",
+   "en": "Temporal process of zygomatic bone",
+   "zh": "顴骨顳突",
+   "type": "bone",
+   "topics": [
+    "temporal-infratemporal-tmj"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1048",
+   "en": "Thyroarytenoid",
+   "zh": "甲杓肌",
+   "type": "muscle",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "FOUND"
+  },
+  {
+   "id": "RS-1049",
+   "en": "Thyrohyoid membrane",
+   "zh": "甲狀舌骨膜",
+   "type": "ligament",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "FOUND"
+  },
+  {
+   "id": "RS-1050",
+   "en": "Torus tubarius",
+   "zh": "咽鼓管圓枕",
+   "type": "oral",
+   "topics": [
+    "eye-ear-oral"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1051",
+   "en": "Transverse arytenoid",
+   "zh": "橫杓肌",
+   "type": "muscle",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "FOUND"
+  },
+  {
+   "id": "RS-1052",
+   "en": "Transverse part of nasalis",
+   "zh": "鼻肌橫部",
+   "type": "muscle",
+   "topics": [
+    "face-parotid-scalp"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1053",
+   "en": "Trochlear fovea",
+   "zh": "滑車小凹",
+   "type": "landmark",
+   "topics": [
+    "eye-ear-oral"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1054",
+   "en": "Tympanic part of temporal bone",
+   "zh": "顳骨鼓部",
+   "type": "bone",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1055",
+   "en": "Vestibular fold",
+   "zh": "前庭襞",
+   "type": "oral",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1056",
+   "en": "Vestibular ligament",
+   "zh": "前庭韌帶",
+   "type": "ligament",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1057",
+   "en": "Vocal fold",
+   "zh": "聲帶襞",
+   "type": "oral",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1058",
+   "en": "Vocalis",
+   "zh": "聲帶肌",
+   "type": "muscle",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "FOUND"
+  },
+  {
+   "id": "RS-1059",
+   "en": "Vocal ligament",
+   "zh": "聲帶韌帶",
+   "type": "ligament",
+   "topics": [
+    "neck-pharynx-trachea-esophagus"
+   ],
+   "expect3d": true,
+   "seed": "FOUND"
+  },
+  {
+   "id": "RS-1060",
+   "en": "Zygomatic process of frontal bone",
+   "zh": "額骨顴突",
+   "type": "bone",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
+  },
+  {
+   "id": "RS-1061",
+   "en": "Zygomatic process of maxilla",
+   "zh": "上頜骨顴突",
+   "type": "bone",
+   "topics": [
+    "skull-meninges-brain-nose"
+   ],
+   "expect3d": true,
+   "seed": "MISSING"
   }
  ]
 }
