@@ -449,3 +449,7 @@ button.quiz-review-item:hover{background:#f4f7f9}
   .quiz-setup-bigcard>.quiz-start-row{justify-content:stretch}
   .quiz-setup-bigcard>.quiz-start-row .quiz-primary{width:100%}
 }
+@media(min-width:901px){
+  .quiz-setup-split .quiz-level-grid>button>.quiz-level-copy{grid-template-columns:1fr;row-gap:0}
+  .quiz-setup-split .quiz-level-grid>button>.quiz-level-copy>small{grid-column:auto}
+}
