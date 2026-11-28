@@ -239,7 +239,7 @@ const EAR_SECTIONS: QuizSectionDef[] = [
   {id: 'nerves', label: '耳內神經', english: 'Nerves of the ear', range: EAR_RANGE},
 ];
 QUIZ_REGIONS.ear = {
-  id: 'ear', label: '耳', english: 'Ear', tag: '耳篇', file: 'quiz-ear.json', hash: '#/quiz/ear', atlasHash: '#/organ/ear',
+  id: 'ear', group: 'organ', label: '耳', english: 'Ear', tag: '耳篇', file: 'quiz-ear.json', hash: '#/quiz/ear', atlasHash: '#/organ/ear',
   headline: ['看名稱，', '點出位置。'], description: ['由耳廓、鼓膜與三塊聽小骨，到骨性迷路、膜性迷路與耳內的神經，在 3D 耳模型上練習辨認。', '每答一題，立即顯示正確位置與資料卡。'],
   scope: '採用耳部詳細模型（右耳）。題目只涵蓋模型中真正有的網格：外耳道與耳咽管是示意管道、卵圓窗與圓窗是標在骨面上的色塊，都不出題；鼓室腔、鼓膜張肌、鐙骨肌、耳蝸管、內淋巴囊、前庭神經、前庭耳蝸神經與各神經節沒有網格，也不出題。題目是內層構造時，位於它外側的構造會變成淡淡的玻璃。',
   defaultView: 'side', defaultSide: 'right', systems: ['skeletal', 'nervous', 'ear'],
@@ -258,7 +258,7 @@ const EYE_SECTIONS: QuizSectionDef[] = [
   {id: 'lens', label: '水晶體與眼內液', english: 'Lens and ocular media', range: EYE_RANGE},
 ];
 QUIZ_REGIONS.eye = {
-  id: 'eye', label: '眼', english: 'Eye', tag: '眼篇', file: 'quiz-eye.json', hash: '#/quiz/eye', atlasHash: '#/organ/eye',
+  id: 'eye', group: 'organ', label: '眼', english: 'Eye', tag: '眼篇', file: 'quiz-eye.json', hash: '#/quiz/eye', atlasHash: '#/organ/eye',
   headline: ['看名稱，', '點出位置。'], description: ['由眼眶骨、眼瞼與淚器、眼外肌與眼眶神經，到眼球各層、水晶體與視覺路徑，在 3D 眼模型上練習辨認。', '每答一題，立即顯示正確位置與資料卡。'],
   scope: '採用眼部詳細模型（左側眼眶）。眼眶的孔、管與裂是標在骨面上的位置，題目以骨面上的一小片色塊表示。題目是較深層的構造時，位於它外側的構造會變成淡淡的玻璃；房水與玻璃體本身透明，除了自己是題目之外一律淡化。',
   defaultView: 'side', defaultSide: 'left', systems: ['skeletal', 'muscular', 'nervous', 'arterial', 'eye', 'brain'],
