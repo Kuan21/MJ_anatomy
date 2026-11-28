@@ -44,9 +44,16 @@ export const COPIED = [
   ['Cystic duct', 'atlas', 'FJ3080'], ['Main pancreatic duct', 'atlas', 'FJ1896'],
   // neighbouring organs (context) and the related muscle
   ['Stomach', 'atlas', 'FJ2564'], ['Gallbladder', 'atlas', 'FJ2817'], ['Left kidney', 'atlas', 'FJ3145'], ['Right kidney', 'atlas', 'FJ3147'], ['Jejunum', 'atlas', 'FJ2606'],
-  ['Transverse colon', 'atlas', 'FJ2572'], ['Diaphragm', 'atlas', 'FJ3131', 1.07, 1.2],
+  ['Transverse colon', 'atlas', 'FJ2572'], ['Diaphragm', 'atlas', 'FJ3131', 1.07],
 ];
 const CONTEXT = ['Stomach', 'Gallbladder', 'Left kidney', 'Right kidney', 'Jejunum', 'Transverse colon', 'Diaphragm', 'Cystic duct', 'Common hepatic duct', 'Bile duct', 'Main pancreatic duct'];
+
+/** The part of a mesh where the field is >= 0, cut along the zero level of the field (a smooth curved edge, not a plane). */
+const keepWhere = (m, f) => {
+  const n = m.indices.length / 3, cut = splitByField({positions: m.positions, indices: m.indices, zone: new Uint8Array(n), line: new Uint8Array(n)}, f), keep = [];
+  for (let t = 0; t < cut.indices.length; t += 3) { const c = [0, 1, 2].map(k => (cut.positions[cut.indices[t] * 3 + k] + cut.positions[cut.indices[t + 1] * 3 + k] + cut.positions[cut.indices[t + 2] * 3 + k]) / 3); if (f(c) >= 0) keep.push(cut.indices[t], cut.indices[t + 1], cut.indices[t + 2]); }
+  return {positions: cut.positions, indices: new Uint32Array(keep)};
+};
 
 export function build({atlasPart, nervePart, paokaoPart, writer}) {
   const src = {atlas: atlasPart, nerve: nervePart, paokao: paokaoPart}, meshes = new Map();
@@ -54,11 +61,20 @@ export function build({atlasPart, nervePart, paokaoPart, writer}) {
     let m = src[kind](sid);
     if (lo !== undefined) m = clipPlane(m.positions, m.indices, [0, -1, 0], -lo);
     if (hi !== undefined) m = clipPlane(m.positions, m.indices, [0, 1, 0], hi);
-    // the diaphragm: only the crura and the parts next to the aorta (the suspensory muscle of the duodenum arises from the right crus); the domes would cover everything
-    if (key === 'Diaphragm') { m = clipPlane(m.positions, m.indices, [1, 0, 0], .045); m = clipPlane(m.positions, m.indices, [-1, 0, 0], .045); m = clipPlane(m.positions, m.indices, [0, 0, 1], .03); }
+    // the diaphragm: only the crura and the arch between them over the aorta (median arcuate ligament). The part kept is bounded by one smooth curved surface, not by planes: up to
+    // y 1.13 at the sides, rising to 1.175 at the midline over the aorta, and not behind z -0.035. Box cuts used to keep the backs of the domes as flat-looking boards (user 2026-11-29).
+    if (key === 'Diaphragm') m = keepWhere(m, p => Math.min(1.13 + .045 * Math.exp(-(((p[0] - .008) / .018) ** 2)) - p[1], p[2] + .035));
     // the transverse colon: only its left part, at the left colic flexure next to the spleen
     if (key === 'Transverse colon') m = clipPlane(m.positions, m.indices, [-1, 0, 0], -.03);
     meshes.set(key, weld(m.positions, m.indices, 1e-6));
+  }
+  // the stomach: only its pyloric part (within 50 mm of where it meets the duodenum), so that the superior part of the duodenum is seen to continue from the pylorus instead of
+  // ending in the open, flat end of the duodenum model (user 2026-11-29)
+  {
+    const st = meshes.get('Stomach'), sv = verticesOf(st), dv = verticesOf(weld(...Object.values(atlasPart('FJ2573')), 1e-6));
+    let j = sv[0], jd = Infinity; for (const p of sv) { const d = D(p, nearest(dv, p)); if (d < jd) { jd = d; j = p; } }
+    const kept = keepWhere(st, p => .05 - D(p, j));
+    meshes.set('Stomach', weld(kept.positions, kept.indices, 1e-6));
   }
   // the atlas "common hepatic duct" runs on down to the duodenum: below the junction of the cystic duct it is the bile duct
   const chd = atlasPart('FJ3079'), cyst = verticesOf(meshes.get('Cystic duct')), chdV = verticesOf(weld(chd.positions, chd.indices, 1e-6));

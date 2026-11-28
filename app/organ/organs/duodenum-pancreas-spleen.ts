@@ -358,15 +358,16 @@ const parts: OrganPartDef[] = [
     note: b('It marks the boundary between the upper and lower gastrointestinal tract for bleeding.', '是臨床上區分上、下消化道出血的界線。'),
   }, {schematic: true, quizSystem: 'viscera'}),
   part('Diaphragm', 'Diaphragm (crura)', '橫膈（橫膈腳）', 'muscles', '#b8695c', {
-    loc: b('Only the crura and the parts next to the aorta are shown: the tendinous legs that anchor the diaphragm to the upper lumbar vertebrae.', '這裡只顯示橫膈腳與主動脈旁的部分，即把橫膈固定在上腰椎的腱性腳。'),
+    loc: b('Only the crura are shown, below the domes: the two muscular and tendinous legs that anchor the diaphragm to the front of the upper lumbar vertebrae.', '這裡只顯示圓頂下方的橫膈腳，即把橫膈固定在上腰椎前面的左右兩條肌性、腱性腳。'),
     rel: b('The aorta passes behind the median arcuate ligament between the crura; the celiac ganglia lie on the crura, and the suspensory muscle of the duodenum arises from the right crus.', '主動脈在兩側橫膈腳之間的正中弓狀韌帶後方通過；腹腔神經節位在橫膈腳上，十二指腸懸肌由右橫膈腳發出。'),
     nerve: b('Phrenic nerves (C3–C5).', '膈神經（C3–C5）。'),
   }, {opacity: .3, quiz: false}),
 
   // ---- neighbouring organs (context, not asked)
   part('Stomach', 'Stomach', '胃', 'context', '#d9a79b', {
+    loc: b('Only its pyloric part is shown here, where it continues into the duodenum; the whole stomach has its own detail mode.', '這裡只顯示接續十二指腸的幽門部；完整的胃見胃詳細模式。'),
     rel: b('It lies in front of the pancreas, separated by the lesser sac; the pylorus continues into the superior part of the duodenum.', '位於胰臟前方，中間隔著網膜囊；幽門接續十二指腸上部。'),
-  }, {opacity: .25, quiz: false}),
+  }, {opacity: .6, quiz: false}),
   part('Gallbladder', 'Gallbladder', '膽囊', 'context', '#7fae6a', {
     rel: b('Its neck lies just above the superior part of the duodenum; the cystic duct leaves it.', '膽囊頸就在十二指腸上部的上方；膽囊管由此發出。'),
   }, {opacity: .45, quiz: false}),
