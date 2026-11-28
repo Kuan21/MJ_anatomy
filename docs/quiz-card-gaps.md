@@ -891,7 +891,7 @@
 
 （全部完整）
 
-### 神經：7 / 15 項資料完整
+### 神經：7 / 18 項資料完整
 
 - 大內臟神經（greater splanchnic nerve）：缺 來源、走向、主要分支、支配範圍
 - 小內臟神經（lesser splanchnic nerve）：缺 來源、走向、主要分支、支配範圍
@@ -900,6 +900,9 @@
 - 主動脈腎神經節（aorticorenal ganglion）：缺 來源、走向、主要分支、支配範圍
 - 上腸繫膜神經節（superior mesenteric ganglion）：缺 來源、走向、主要分支、支配範圍
 - 腎神經節（renal ganglion）：缺 來源、走向、主要分支、支配範圍
+- 交感神經幹腰段（lumbar part of sympathetic trunk）：缺 來源、走向、主要分支、支配範圍
+- 薦交感神經幹（sacral sympathetic trunk）：缺 來源、走向、主要分支、支配範圍
+- 骨盆內臟神經（pelvic splanchnic nerves）：缺 來源、走向、主要分支、支配範圍
 - 髂腹股溝神經（ilio-inguinal nerve）：缺 來源、走向、主要分支、支配範圍
 
 ### 動脈：19 / 47 項資料完整
