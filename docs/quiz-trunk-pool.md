@@ -465,26 +465,26 @@
 
 ## 骨盆與會陰（Pelvis and perineum）
 
-可出題：147 個構造（左右分開計），去掉左右後 91 個名稱。不出題：25 項（逐項列在下方）。
+可出題：153 個構造（左右分開計），去掉左右後 94 個名稱。不出題：25 項（逐項列在下方）。
 
 ### 各區段 × 類別（格內為「構造數 / 去掉左右後的名稱數」）
 
 | 區段 | 骨 | 肌肉 | 神經 | 動脈 | 靜脈 | 韌帶與筋膜 | 關節 | 特殊空間與孔 | 器官結構 | 合計 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 骨盆骨與韌帶 | 12 / 7 | — | — | — | — | — | 19 / 12 | — | — | 31 / 19 |
-| 盆壁與盆底肌 | — | 13 / 7 | — | — | — | — | — | — | 1 / 1 | 14 / 8 |
+| 盆壁與盆底肌 | — | 19 / 10 | — | — | — | — | — | — | 1 / 1 | 20 / 11 |
 | 盆腔血管 | — | — | — | 11 / 6 | 17 / 10 | — | — | — | — | 28 / 16 |
 | 盆腔神經 | — | — | 12 / 6 | — | — | — | — | — | — | 12 / 6 |
 | 男性生殖 | — | — | — | — | — | — | — | — | 12 / 8 | 12 / 8 |
 | 女性生殖 | — | — | — | — | — | 15 / 8 | — | 2 / 2 | 25 / 17 | 42 / 27 |
 | 泌尿、直腸與腹膜 | — | — | — | — | — | 1 / 1 | — | — | 7 / 6 | 8 / 7 |
-| 全部 | 12 / 7 | 13 / 7 | 12 / 6 | 11 / 6 | 17 / 10 | 16 / 9 | 19 / 12 | 2 / 2 | 45 / 32 | 147 / 91 |
+| 全部 | 12 / 7 | 19 / 10 | 12 / 6 | 11 / 6 | 17 / 10 | 16 / 9 | 19 / 12 | 2 / 2 | 45 / 32 | 153 / 94 |
 
 ### 各區段的構造
 
 **骨盆骨與韌帶（19）**：Anterior sacro-iliac ligament（薦髂前韌帶）；Coccyx（尾骨）；Hip bone（髖骨）；Iliac crest（髂脊）；Iliolumbar ligament（髂腰韌帶）；Inferior pubic ligament（恥骨下韌帶）；Intercornual ligament（角間韌帶）；Interosseous sacro-iliac ligament（薦髂骨間韌帶）；Interpubic disc（恥骨間盤）；Ischial tuberosity（坐骨粗隆）；Posterior sacro-iliac ligament（薦髂後韌帶）；Pubic symphysis（恥骨聯合）；Pubic tubercle（恥骨粗隆）；Sacrococcygeal symphysis（薦尾聯合）；Sacrospinous ligament（薦棘韌帶）；Sacrotuberous ligament（薦粗隆韌帶）；Sacrum（薦骨）；Spine of ischium（坐骨棘）；Superior pubic ligament（恥骨上韌帶）
 
-**盆壁與盆底肌（8）**：Coccygeus（尾骨肌）；External anal sphincter（肛門外括約肌）；Iliococcygeus（髂骨尾骨肌）；Obturator internus（閉孔內肌）；Piriformis（梨狀肌）；Pubococcygeus（恥骨尾骨肌）；Puborectalis（恥骨直腸肌）；Tendinous arch of levator ani（提肛肌腱弓）
+**盆壁與盆底肌（11）**：Bulbospongiosus（球海綿體肌）；Coccygeus（尾骨肌）；External anal sphincter（肛門外括約肌）；Iliococcygeus（髂骨尾骨肌）；Ischiocavernosus（坐骨海綿體肌）；Obturator internus（閉孔內肌）；Piriformis（梨狀肌）；Pubococcygeus（恥骨尾骨肌）；Puborectalis（恥骨直腸肌）；Superficial transverse perineal muscle（會陰淺橫肌）；Tendinous arch of levator ani（提肛肌腱弓）
 
 **盆腔血管（16）**：Deep dorsal vein of penis（陰莖深背靜脈）；Dorsal artery of penis（陰莖背動脈）；External iliac artery（外髂動脈）；External iliac vein（外髂靜脈）；Internal iliac artery（內髂動脈）；Internal iliac vein（內髂靜脈）；Internal pudendal artery（內陰動脈）；Internal pudendal vein（內陰靜脈）；Lateral sacral vein（外側薦靜脈）；Median sacral vein（正中薦靜脈）；Obturator vein（閉孔靜脈）；Superficial dorsal vein of penis（陰莖淺背靜脈）；Superior rectal artery（上直腸動脈）；Superior rectal vein（上直腸靜脈）；Uterine artery（子宮動脈）；Uterine vein（子宮靜脈）
 
@@ -498,17 +498,17 @@
 
 ### 資料卡
 
-資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：60 / 147；部分欄位有資料：4；完全沒有資料：83。
+資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：63 / 153；部分欄位有資料：4；完全沒有資料：86。
 
 | 系統 | 構造數 | 欄位齊全 | 部分有資料 | 完全沒有資料 |
 | --- | --- | --- | --- | --- |
 | 骨骼 | 12 | 0 | 1 | 11 |
-| 肌肉 | 13 | 13 | 0 | 0 |
+| 肌肉 | 19 | 13 | 0 | 6 |
 | 神經 | 12 | 2 | 0 | 10 |
 | 動脈 | 11 | 4 | 1 | 6 |
 | 靜脈 | 17 | 2 | 2 | 13 |
 | 腹盆器官構造 | 63 | 39 | 0 | 24 |
-| 關節構造 | 19 | 0 | 0 | 19 |
+| 關節構造 | 19 | 3 | 0 | 16 |
 
 ### 內臟的前後層次（前方的內臟變半透明）
 
@@ -565,7 +565,7 @@
 
 ### 必考清單的覆蓋
 
-必考清單要求 3D 的 169 項：本區出題 58 項；沒有出題 111 項（主站沒有該構造的模型，或屬器官詳細模式／其他區域的 Quiz；缺項記入 ROADMAP，考試後才做）。
+必考清單要求 3D 的 169 項：本區出題 61 項；沒有出題 108 項（主站沒有該構造的模型，或屬器官詳細模式／其他區域的 Quiz；缺項記入 ROADMAP，考試後才做）。
 
 沒有出題的項目：
 
@@ -588,9 +588,6 @@
 - Urethrovaginal sphincter（尿道陰道括約肌）
 - Perineal membrane（會陰膜）
 - Deep transverse perineal muscle（會陰深橫肌）
-- Bulbospongiosus（球海綿體肌）
-- Ischiocavernosus（坐骨海綿體肌）
-- Superficial transverse perineal muscle（會陰淺橫肌）
 - Bulb of penis（陰莖球）
 - Crus of penis（陰莖腳）
 - Penis（陰莖）

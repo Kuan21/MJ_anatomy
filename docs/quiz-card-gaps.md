@@ -557,12 +557,10 @@
 - 升腰靜脈（ascending lumbar vein）：缺 主要分支
 - 枕下靜脈叢（suboccipital venous plexus）：缺 走向、主要分支
 
-### 關節構造：0 / 6 項資料完整
+### 關節構造：2 / 6 項資料完整
 
-- 前縱韌帶（Anterior longitudinal ligament）：缺 所屬關節、附著與連結、功能
 - 棘間韌帶（Interspinous ligaments）：缺 所屬關節、附著與連結、功能
 - 黃韌帶（Ligamenta flava）：缺 所屬關節、附著與連結、功能
-- 項韌帶（Nuchal ligament）：缺 所屬關節、附著與連結、功能
 - 後縱韌帶（Posterior longitudinal ligament）：缺 所屬關節、附著與連結、功能
 - 棘上韌帶（Supraspinous ligament）：缺 所屬關節、附著與連結、功能
 
@@ -993,9 +991,11 @@
 - 坐骨棘（spine of ischium）：缺 主要標誌、相關關節、附著肌肉
 - 尾骨（Coccyx）：缺 主要標誌、相關關節、附著肌肉
 
-### 肌肉：7 / 7 項資料完整
+### 肌肉：7 / 10 項資料完整
 
-（全部完整）
+- 坐骨海綿體肌（ischiocavernosus）：缺 起點、止點、作用、神經支配、血液供應
+- 球海綿體肌（bulbospongiosus）：缺 起點、止點、作用、神經支配、血液供應
+- 會陰淺橫肌（superficial transverse perineal muscle）：缺 起點、止點、作用、神經支配、血液供應
 
 ### 神經：1 / 6 項資料完整
 
@@ -1044,13 +1044,11 @@
 - 大前庭腺（greater vestibular gland）：缺 說明
 - 盆腔腹膜（Pelvic peritoneum）：缺 說明
 
-### 關節構造：0 / 12 項資料完整
+### 關節構造：2 / 12 項資料完整
 
 - 恥骨下韌帶（Inferior pubic ligament）：缺 所屬關節、附著與連結、功能
 - 恥骨間盤（Interpubic disc）：缺 所屬關節、附著與連結、功能
 - 恥骨上韌帶（Superior pubic ligament）：缺 所屬關節、附著與連結、功能
-- 恥骨聯合（Pubic symphysis）：缺 所屬關節、附著與連結、功能
-- 髂腰韌帶（iliolumbar ligament）：缺 所屬關節、附著與連結、功能
 - 薦棘韌帶（sacrospinous ligament）：缺 所屬關節、附著與連結、功能
 - 薦粗隆韌帶（sacrotuberous ligament）：缺 所屬關節、附著與連結、功能
 - 薦髂前韌帶（anterior sacro-iliac ligament）：缺 所屬關節、附著與連結、功能
