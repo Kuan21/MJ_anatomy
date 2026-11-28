@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1277,
+  "have": 1290,
   "findability": 0,
-  "missing": 1101,
+  "missing": 1088,
   "landmark": 225,
   "noise": 650
  },
@@ -311,9 +311,9 @@
     {
      "term": "Occipital a",
      "zh": null,
-     "kind": "contained",
-     "model": "Right lateral occipital artery",
-     "source": "atlas",
+     "kind": "exact",
+     "model": "Left occipital artery",
+     "source": "paokao",
      "system": "arterial"
     },
     {
@@ -11341,6 +11341,14 @@
      "system": "nervous"
     },
     {
+     "term": "Superficial temporal a",
+     "zh": "淺顳動脈",
+     "kind": "exact",
+     "model": "Left superficial temporal artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "External carotid artery",
      "zh": "外頸動脈",
      "kind": "exact",
@@ -11351,10 +11359,10 @@
     {
      "term": "maxillary a",
      "zh": null,
-     "kind": "contained",
-     "model": "Meningeal branch of maxillary nerve",
-     "source": "nerve",
-     "system": "nervous"
+     "kind": "exact",
+     "model": "Left maxillary artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "mandibular bone",
@@ -11485,12 +11493,20 @@
      "system": "muscular"
     },
     {
+     "term": "Superficial temporal artery",
+     "zh": "淺顳動脈",
+     "kind": "exact",
+     "model": "Left superficial temporal artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Maxillary artery",
      "zh": "上頷動脈",
-     "kind": "contained",
-     "model": "Meningeal branch of maxillary nerve",
-     "source": "nerve",
-     "system": "nervous"
+     "kind": "exact",
+     "model": "Left maxillary artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "Great auricular nerve",
@@ -11503,9 +11519,17 @@
     {
      "term": "Occipital artery",
      "zh": "分支包括枕動脈",
-     "kind": "contained",
-     "model": "Right lateral occipital artery",
-     "source": "atlas",
+     "kind": "exact",
+     "model": "Left occipital artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
+     "term": "Posterior auricular artery",
+     "zh": "耳後動脈",
+     "kind": "exact",
+     "model": "Left posterior auricular artery",
+     "source": "paokao",
      "system": "arterial"
     },
     {
@@ -11599,10 +11623,10 @@
     {
      "term": "part of the maxillary artery",
      "zh": null,
-     "kind": "contained",
-     "model": "Meningeal branch of maxillary nerve",
-     "source": "nerve",
-     "system": "nervous"
+     "kind": "exact",
+     "model": "Left maxillary artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "CN V C. Mandibular branch",
@@ -11804,10 +11828,6 @@
      "zh": "鼻外側動脈"
     },
     {
-     "term": "Superficial temporal a",
-     "zh": "淺顳動脈"
-    },
-    {
      "term": "External jugular v",
      "zh": "外頸靜脈"
     },
@@ -11852,20 +11872,12 @@
      "zh": null
     },
     {
-     "term": "Superficial temporal artery",
-     "zh": "淺顳動脈"
-    },
-    {
      "term": "Auriculotemporal nerve",
      "zh": "耳顳神經"
     },
     {
      "term": "Otic ganglion",
      "zh": null
-    },
-    {
-     "term": "Posterior auricular artery",
-     "zh": "耳後動脈"
     },
     {
      "term": "Supratrochlear artery",
@@ -12147,10 +12159,10 @@
     {
      "term": "maxillary artery",
      "zh": "上頷動脈",
-     "kind": "contained",
-     "model": "Meningeal branch of maxillary nerve",
-     "source": "nerve",
-     "system": "nervous"
+     "kind": "exact",
+     "model": "Left maxillary artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "mandibular nerve",
@@ -12417,6 +12429,14 @@
      "system": "arterial"
     },
     {
+     "term": "superficial temporal a",
+     "zh": "另一分支為淺顳動脈",
+     "kind": "exact",
+     "model": "Left superficial temporal artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "madibular foramen",
      "zh": "頷孔",
      "kind": "exact",
@@ -12531,10 +12551,10 @@
     {
      "term": "part of the maxillary artery",
      "zh": null,
-     "kind": "contained",
-     "model": "Meningeal branch of maxillary nerve",
-     "source": "nerve",
-     "system": "nervous"
+     "kind": "exact",
+     "model": "Left maxillary artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "Ophthalmic nerve",
@@ -12719,6 +12739,14 @@
      "model": "Stylomandibular ligament",
      "source": "joints",
      "system": "connective"
+    },
+    {
+     "term": "superficial temporal artery",
+     "zh": "淺顳動脈",
+     "kind": "exact",
+     "model": "Left superficial temporal artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "medial pterygoid m",
@@ -13012,10 +13040,6 @@
      "zh": "小岩神經"
     },
     {
-     "term": "superficial temporal a",
-     "zh": "另一分支為淺顳動脈"
-    },
-    {
      "term": "deep auricular a",
      "zh": null
     },
@@ -13182,10 +13206,6 @@
     {
      "term": "synovial joint",
      "zh": "屬於滑關節"
-    },
-    {
-     "term": "superficial temporal artery",
-     "zh": "淺顳動脈"
     },
     {
      "term": "auriculotemporal n",
@@ -13567,9 +13587,9 @@
     {
      "term": "Occipital a",
      "zh": "枕動脈",
-     "kind": "contained",
-     "model": "Right lateral occipital artery",
-     "source": "atlas",
+     "kind": "exact",
+     "model": "Left occipital artery",
+     "source": "paokao",
      "system": "arterial"
     },
     {
@@ -13823,10 +13843,10 @@
     {
      "term": "Lingual a",
      "zh": null,
-     "kind": "contained",
-     "model": "Lingual gyrus",
-     "source": "brain",
-     "system": "nervous"
+     "kind": "exact",
+     "model": "Left lingual artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "Sternohyoid m",
@@ -13859,6 +13879,14 @@
      "model": "Deep part of right masseter",
      "source": "facial",
      "system": "muscular"
+    },
+    {
+     "term": "Superior thyroid a",
+     "zh": "上甲狀腺動脈",
+     "kind": "exact",
+     "model": "Left superior thyroid artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "Hypoglossal n",
@@ -14183,10 +14211,10 @@
     {
      "term": "lingual a./ v",
      "zh": "靜脈",
-     "kind": "contained",
-     "model": "Lingual gyrus",
-     "source": "brain",
-     "system": "nervous"
+     "kind": "exact",
+     "model": "Left lingual artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "vagus n., cn x",
@@ -14290,10 +14318,6 @@
     {
      "term": "Middle Scalene m",
      "zh": "中斜角肌"
-    },
-    {
-     "term": "Superior thyroid a",
-     "zh": "上甲狀腺動脈"
     },
     {
      "term": "Superior laryngeal a",
@@ -16289,11 +16313,27 @@
      "system": "cardiac"
     },
     {
+     "term": "Posterior auricular a",
+     "zh": "後耳動脈",
+     "kind": "exact",
+     "model": "Left posterior auricular artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
+     "term": "Superficial temporal a",
+     "zh": "淺顳動脈",
+     "kind": "exact",
+     "model": "Left superficial temporal artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Occipital a",
      "zh": "枕動脈",
-     "kind": "contained",
-     "model": "Right lateral occipital artery",
-     "source": "atlas",
+     "kind": "exact",
+     "model": "Left occipital artery",
+     "source": "paokao",
      "system": "arterial"
     },
     {
@@ -16662,14 +16702,6 @@
     {
      "term": "Tympanic membrane",
      "zh": "鼓膜"
-    },
-    {
-     "term": "Posterior auricular a",
-     "zh": "後耳動脈"
-    },
-    {
-     "term": "Superficial temporal a",
-     "zh": "淺顳動脈"
     },
     {
      "term": "Auriculotemporal n",
@@ -17817,6 +17849,54 @@
      "system": "muscular"
     },
     {
+     "term": "Perineal muscles",
+     "zh": "會陰肌肉",
+     "kind": "contained",
+     "model": "Right superficial transverse perineal muscle",
+     "source": "paokao",
+     "system": "muscular"
+    },
+    {
+     "term": "Ischiocavernosus m",
+     "zh": "坐骨海綿體肌",
+     "kind": "exact",
+     "model": "Right ischiocavernosus",
+     "source": "paokao",
+     "system": "muscular"
+    },
+    {
+     "term": "Bulbospongiosus m",
+     "zh": "球海綿體肌",
+     "kind": "exact",
+     "model": "Right bulbospongiosus",
+     "source": "paokao",
+     "system": "muscular"
+    },
+    {
+     "term": "Superficial transverse perineal m",
+     "zh": null,
+     "kind": "exact",
+     "model": "Right superficial transverse perineal muscle",
+     "source": "paokao",
+     "system": "muscular"
+    },
+    {
+     "term": "Superficial transverse perineal muscle",
+     "zh": "會陰淺橫肌",
+     "kind": "exact",
+     "model": "Right superficial transverse perineal muscle",
+     "source": "paokao",
+     "system": "muscular"
+    },
+    {
+     "term": "Bulbospongiosus muscle",
+     "zh": "球海綿體肌",
+     "kind": "exact",
+     "model": "Right bulbospongiosus",
+     "source": "paokao",
+     "system": "muscular"
+    },
+    {
      "term": "External anal sphincter muscle",
      "zh": "肛門外括約肌",
      "kind": "exact",
@@ -17847,6 +17927,14 @@
      "model": "Suspensory ligament of left lens",
      "source": "atlas",
      "system": "connective"
+    },
+    {
+     "term": "Transverse perineal m",
+     "zh": "淺橫肌",
+     "kind": "contained",
+     "model": "Right superficial transverse perineal muscle",
+     "source": "paokao",
+     "system": "muscular"
     },
     {
      "term": "Sacrotuberous lig",
@@ -18111,6 +18199,14 @@
      "model": "Left bulb of vestibule",
      "source": "paokao",
      "system": "reproductive"
+    },
+    {
+     "term": "bulbospongiosus",
+     "zh": "球海綿體肌",
+     "kind": "exact",
+     "model": "Right bulbospongiosus",
+     "source": "paokao",
+     "system": "muscular"
     },
     {
      "term": "corpus cavernosum penis",
@@ -18404,10 +18500,6 @@
      "zh": "會陰淺陷凹"
     },
     {
-     "term": "Perineal muscles",
-     "zh": "會陰肌肉"
-    },
-    {
      "term": "Compressor urethrae muscle",
      "zh": "生是尿道壓迫肌"
     },
@@ -18440,20 +18532,8 @@
      "zh": "尿道陰道括約肌"
     },
     {
-     "term": "Ischiocavernosus m",
-     "zh": "坐骨海綿體肌"
-    },
-    {
-     "term": "Bulbospongiosus m",
-     "zh": "球海綿體肌"
-    },
-    {
      "term": "Perineal a",
      "zh": "會陰動脈"
-    },
-    {
-     "term": "Superficial transverse perineal m",
-     "zh": null
     },
     {
      "term": "Perineal branches",
@@ -18470,14 +18550,6 @@
     {
      "term": "Deep perineal muscles",
      "zh": null
-    },
-    {
-     "term": "Superficial transverse perineal muscle",
-     "zh": "會陰淺橫肌"
-    },
-    {
-     "term": "Bulbospongiosus muscle",
-     "zh": "球海綿體肌"
     },
     {
      "term": "Intermediate layer A",
@@ -18502,10 +18574,6 @@
     {
      "term": "Fundiform lig",
      "zh": null
-    },
-    {
-     "term": "Transverse perineal m",
-     "zh": "淺橫肌"
     },
     {
      "term": "anococcygeal lig",
@@ -18814,10 +18882,6 @@
     {
      "term": "bulb of the penis",
      "zh": "陰莖球"
-    },
-    {
-     "term": "bulbospongiosus",
-     "zh": "球海綿體肌"
     },
     {
      "term": "tunica albuginea",

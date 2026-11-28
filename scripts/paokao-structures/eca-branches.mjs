@@ -1,4 +1,5 @@
-// Branches of the external carotid artery (batch A): superior thyroid, ascending pharyngeal, lingual, facial, occipital and posterior auricular arteries, left and right.
+// Branches of the external carotid artery: superior thyroid, ascending pharyngeal, lingual, facial, occipital and posterior auricular arteries (batch A) and the two terminal branches,
+// maxillary and superficial temporal arteries (batch B), left and right.
 // The atlas has the external carotid artery as one tube and none of its branches. Each branch here is a round tube with wall thickness, schematic: its course follows the standard
 // anatomical descriptions (Gray's Anatomy 1918, OpenStax Anatomy and Physiology) and is placed on landmarks measured on this atlas.
 //
@@ -9,6 +10,7 @@
 //   {e: arc, off: [dx, dy, dz]}     external carotid centre line at `arc` mm plus an offset
 //   {on: 'Mesh', near: [x,y,z], off}  point on the surface of an atlas mesh nearest to `near`, moved `off` mm outwards ('%' stands for Left/Right)
 //   {skin: [x, y], depth, dir}      under the skin: dir 'front' (+z) or 'back' (-z), `depth` mm below the skin surface
+//   {side: [y, z], depth}           under the skin on the side of the head (ray from the side towards the midline), `depth` mm below the skin surface
 // Hard structures (bones, laryngeal cartilages) are never entered: the path is pushed out of them (wall clearance MARGIN), then smoothed, and the pushing is repeated.
 import {sub, add, mul, unit, len, dot, cross} from '../lib/paokao-util.mjs';
 import {closest} from '../lib/heart-geom.mjs';
@@ -26,9 +28,11 @@ export const ORIGINS = {
   'facial artery': {arc: 17, wall: [.1, .4, .9]},
   'occipital artery': {arc: 18, wall: [.8, .1, -.5]},
   'posterior auricular artery': {arc: 56, wall: [.3, .3, -.9]},
+  'maxillary artery': {arc: 72, wall: [-.35, .05, .94]},
+  'superficial temporal artery': {arc: 75, wall: [.25, .95, -.15]},
 };
 
-const SOLIDS = S => ['Mandible', 'Hyoid bone', 'Thyroid cartilage', 'Cricoid cartilage', 'Occipital bone', `${S.w} temporal bone`, `${S.w} maxilla`, `${S.w} zygomatic bone`, `${S.w} nasal bone`, `${S.w} lacrimal bone`, `${S.w} palatine bone`, 'Atlas', 'Axis', 'Third cervical vertebra'];
+const SOLIDS = S => ['Mandible', 'Hyoid bone', 'Thyroid cartilage', 'Cricoid cartilage', 'Occipital bone', `${S.w} temporal bone`, `${S.w} maxilla`, `${S.w} zygomatic bone`, `${S.w} nasal bone`, `${S.w} lacrimal bone`, `${S.w} palatine bone`, 'Sphenoid bone', 'Atlas', 'Axis', 'Third cervical vertebra'];
 
 /** Branch specs: name, Chinese name, radii (mm) at the origin and at the end, the waypoints after the origin and the card text. */
 export const BRANCHES = [
@@ -64,6 +68,16 @@ export const BRANCHES = [
     card: {origin: ['Back of the external carotid artery, above the digastric and stylohyoid muscles, within the parotid gland region', '頸外動脈後面，二腹肌與莖突舌骨肌上方，靠近腮腺區'],
       course: ['Runs up and backward along the styloid process and over the mastoid process into the groove behind the auricle', '沿莖突向上後行，越過乳突，進入耳廓後方的溝'],
       supply: ['Skin behind the ear and over the mastoid, the auricle and the scalp above it', '耳後與乳突部皮膚、耳廓及其上方頭皮']}},
+  {key: 'maxillary artery', en: 'maxillary artery', zh: '上頷動脈', r: [1.6, 1.0], even: true,
+    pts: [[46.5, 1566.8, -7], [42, 1567, -3.5], [37.5, 1567.5, 0.5], [34, 1568, 6], [32.5, 1568.5, 12], [31.5, 1569.5, 19], [28.5, 1570.5, 26], [25.5, 1570.5, 30]],
+    card: {origin: ['The larger terminal branch of the external carotid artery, behind the neck of the mandible within the parotid gland', '頸外動脈較大的終支，在腮腺內、下頜頸後方發出'],
+      course: ['Runs forward deep to the neck of the mandible, crosses the infratemporal fossa beside the lateral pterygoid muscle and enters the pterygopalatine fossa through the pterygomaxillary fissure', '在下頜頸深面向前，經顳下窩、外翼肌旁，穿過翼上頜裂進入翼腭窩'],
+      supply: ['Its three parts supply the dura (middle meningeal artery), the lower teeth (inferior alveolar artery), the muscles of mastication, the upper teeth, the nasal cavity and the palate', '三段分支分布到硬腦膜（中腦膜動脈）、下排牙齒（下齒槽動脈）、咀嚼肌、上排牙齒、鼻腔與顎']}},
+  {key: 'superficial temporal artery', en: 'superficial temporal artery', zh: '淺顳動脈', r: [1.4, .7],
+    pts: [[51, 1575, -12], [55, 1580, -12.5], {side: [1589, -11], depth: 6}, {side: [1600, -9], depth: 3.5}, {side: [1615, -7], depth: 3.5}, {side: [1630, -4], depth: 3.5}],
+    card: {origin: ['The smaller terminal branch of the external carotid artery, behind the neck of the mandible within the parotid gland', '頸外動脈較小的終支，在腮腺內、下頜頸後方發出'],
+      course: ['Ascends in front of the ear, crosses the posterior root of the zygomatic arch under the skin, and divides above it into frontal and parietal branches in the temple', '在耳前上行，於皮下越過顴弓後根，在其上方的顳部分成額支與頂支'],
+      supply: ['Scalp of the temple and the side of the head, the parotid gland and the face (transverse facial artery)', '顳部與頭側頭皮、腮腺與面部（經橫面動脈）']}},
 ];
 
 const mirror = (p, sx) => [p[0] * sx, p[1], p[2]];
@@ -121,6 +135,14 @@ export function relax(U, path, r0, r1, solids, {iterations = 60, fixed = 1, step
   return P;
 }
 
+/** The same polyline resampled at equal arc-length steps (the pushing out of bone can bunch points on one stretch and spread them on the next). */
+export function evenly(P) {
+  const arc = [0]; for (let i = 1; i < P.length; i++) arc.push(arc[i - 1] + len(sub(P[i], P[i - 1])));
+  const n = P.length, total = arc[n - 1], out = [P[0]]; let j = 0;
+  for (let k = 1; k < n - 1; k++) { const t = total * k / (n - 1); while (j < n - 2 && arc[j + 1] < t) j++; const f = (t - arc[j]) / ((arc[j + 1] - arc[j]) || 1); out.push(add(mul(P[j], 1 - f), mul(P[j + 1], f))); }
+  out.push(P[n - 1]); return out;
+}
+
 /** Round tube with a varying radius and rounded ends, built on a transported frame. */
 export function roundTube(path, r0, r1, sides = SIDES_OF_TUBE) {
   const n = path.length, positions = [], indices = [], norm = unit;
@@ -151,6 +173,10 @@ export function resolve(U, S, def) {
       const h = U.rayHit('Skin', o2, d); if (!h) throw new Error(`eca-branches: no skin at ${JSON.stringify(p)}`);
       return p.dir === 'back' ? [h.point[0], h.point[1], h.point[2] + p.depth / 1000] : [h.point[0], h.point[1], h.point[2] - p.depth / 1000];
     }
+    if (p.side) {
+      const [y, z] = [p.side[0] / 1000, p.side[1] / 1000], h = U.rayHit('Skin', [.2 * S.sx, y, z], [-S.sx, 0, 0]); if (!h) throw new Error(`eca-branches: no skin at ${JSON.stringify(p)}`);
+      return [h.point[0] - S.sx * p.depth / 1000, h.point[1], h.point[2]];
+    }
     throw new Error('eca-branches: bad waypoint');
   });
   return {origin, pts};
@@ -160,7 +186,8 @@ export default function ecaBranches(U) {
   const out = [];
   for (const S of SIDES) for (const def of BRANCHES) {
     const {origin, pts} = resolve(U, S, def), r0 = def.r[0] / 1000, r1 = def.r[1] / 1000;
-    const dense = spline([origin, ...pts]), path = relax(U, dense, r0, r1, SOLIDS(S));
+    const dense = spline([origin, ...pts]); let path = relax(U, dense, r0, r1, SOLIDS(S));
+    if (def.even) path = relax(U, evenly(path), r0, r1, SOLIDS(S), {iterations: 0});   // equal spacing, then pushed clear of bone once more
     out.push({
       name: `${S.w} ${def.en}`, zh: `${S.zh}${def.zh}`, system: 'arterial', kind: 'artery', parent: `External carotid artery.${S.s}`,
       geometry: [roundTube(path, r0, r1)], cap: 1e9, card: def.card, refs: [],

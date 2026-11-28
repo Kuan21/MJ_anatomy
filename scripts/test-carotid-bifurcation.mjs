@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import zlib from 'node:zlib';
 import {quizModule} from './quiz-modules.mjs';
 import {measureAll, measureSide, info, SIDES} from './lib/carotid-measure.mjs';
-const {smoothCarotids, junctionPairs, stitchNormals, raiseBifurcation, RAISE, COMMON_BLEND, BRANCH_BLEND} = await quizModule('app/biomechanics-v2/carotid-bifurcation.ts');
+const {smoothCarotids, junctionPairs, stitchNormals, raiseBifurcation, RAISE, COMMON_BLEND, BRANCH_BLEND, RAMUS_LATERAL, RAMUS_BACK} = await quizModule('app/biomechanics-v2/carotid-bifurcation.ts');
 const load = () => JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('../public/models/neck-vessels.json.gz', import.meta.url))));
 const atlasJson = JSON.parse(fs.readFileSync(new URL('../public/models/atlas.json', import.meta.url), 'utf8'));
 const thyroidTop = atlasJson.parts.find(p => p.name === 'Thyroid cartilage').bounds[1][1];
@@ -48,7 +48,9 @@ for (const [side, c, i, e] of SIDES) {
     const pa = get(after, n).positions, pb = get(before, n).positions, rings = pa.length / 36;
     assert.equal(pa.length, pb.length); assert.deepEqual(get(after, n).indices, get(before, n).indices, 'same triangles');
     for (let j = 16; j < rings; j++) assert.ok(Math.abs(info(get(after, n), j).r / info(get(before, n), j).r - 1) < 1e-4, `${n}: radius of ring ${j} changed`);
-    assert.deepEqual(pa.slice(-36), pb.slice(-36), `${n}: distal end moved`);
+    // distal end: the internal carotid stays where it is; the external carotid moves only by the full ramus offset (clearRamus: laterally and backward, held to the end of the tube)
+    const lat = n === e ? (n.endsWith('.l') ? 1 : -1) * RAMUS_LATERAL : 0, back = n === e ? RAMUS_BACK : 0;
+    assert.ok(pa.slice(-36).every((x, k) => Math.abs(x - pb[pb.length - 36 + k] - [lat, 0, -back][k % 3]) < 1e-7), `${n}: distal end moved`);
     const pairs = junctionPairs(get(after, c).positions, pa); assert.ok(pairs.length >= 7, `${n}: ${pairs.length} seam vertices`);
     const na = {array: Float32Array.from(get(after, c).positions, () => 0)}, nb = {array: Float32Array.from(pa, () => 0)}; for (const [x, y] of pairs) { na.array[x * 3 + 1] = 1; nb.array[y * 3] = 1; }
     stitchNormals(na, nb, pairs); for (const [x, y] of pairs) assert.ok(Math.abs(na.array[x * 3] - nb.array[y * 3]) < 1e-9 && Math.abs(Math.hypot(na.array[x * 3], na.array[x * 3 + 1]) - 1) < 1e-6, 'seam normals match');

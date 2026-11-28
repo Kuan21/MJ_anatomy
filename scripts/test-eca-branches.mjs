@@ -1,4 +1,4 @@
-// External carotid artery branches (batch A, scripts/paokao-structures/eca-branches.mjs): count and names, origin on the artery wall, height order of the origins, clearance from bones and
+// External carotid artery branches (batches A and B, scripts/paokao-structures/eca-branches.mjs): count and names, origin on the artery wall, height order of the origins, clearance from bones and
 // laryngeal cartilages, clearance from the internal carotid artery and the internal jugular vein (reported for the vagus nerve), smoothness of every tube, nothing outside the skin.
 // Prints a table (mm) so the numbers can go into docs/eca-branches.md; fails on a rule that the model must satisfy.   node scripts/test-eca-branches.mjs [--table]
 import assert from 'node:assert/strict';
@@ -9,14 +9,14 @@ import {loadNeckVessels, centreLine, externalCarotid} from './lib/eca-reference.
 import ecaBranches, {ORIGINS, MARGIN, signedDistance} from './paokao-structures/eca-branches.mjs';
 
 const w = loadWorld({paokao: false}), U = makeUtil(w), ECA = await externalCarotid(), vessels = await loadNeckVessels(), out = ecaBranches(U);
-const KEYS = ['superior thyroid artery', 'ascending pharyngeal artery', 'lingual artery', 'facial artery', 'occipital artery', 'posterior auricular artery'];
-const ZH = {'superior thyroid artery': '甲狀腺上動脈', 'ascending pharyngeal artery': '咽升動脈', 'lingual artery': '舌動脈', 'facial artery': '顏面動脈', 'occipital artery': '枕動脈', 'posterior auricular artery': '耳後動脈'};
+const KEYS = ['superior thyroid artery', 'ascending pharyngeal artery', 'lingual artery', 'facial artery', 'occipital artery', 'posterior auricular artery', 'maxillary artery', 'superficial temporal artery'];
+const ZH = {'superior thyroid artery': '甲狀腺上動脈', 'ascending pharyngeal artery': '咽升動脈', 'lingual artery': '舌動脈', 'facial artery': '顏面動脈', 'occipital artery': '枕動脈', 'posterior auricular artery': '耳後動脈', 'maxillary artery': '上頷動脈', 'superficial temporal artery': '淺顳動脈'};
 const table = process.argv.includes('--table'), rows = [], failures = [];
 const check = (ok, msg) => { if (!ok) failures.push(msg); };
 const mm = x => +(x * 1000).toFixed(1);
 
 // 1. count and names: six per side, English with Left/Right, Chinese with 左/右, no Latin, no codes
-assert.equal(out.length, 12, 'six branches on each side');
+assert.equal(out.length, 16, 'eight branches on each side');
 for (const side of ['Left', 'Right']) for (const k of KEYS) {
   const s = out.find(o => o.name === `${side} ${k}`); assert.ok(s, `${side} ${k} exists`);
   assert.equal(s.zh, `${side === 'Left' ? '左' : '右'}${ZH[k]}`);
@@ -24,11 +24,11 @@ for (const side of ['Left', 'Right']) for (const k of KEYS) {
   assert.equal(s.system, 'arterial'); assert.ok(s.card.origin && s.card.course && s.card.supply, 'card has origin, course and supply');
   assert.ok(s.refs.length === 0, 'no invented reference numbers');
 }
-assert.equal(new Set(out.map(o => o.name)).size, 12, 'no duplicate names');
+assert.equal(new Set(out.map(o => o.name)).size, 16, 'no duplicate names');
 
 // 2. height order of the origins along the external carotid artery (arc length from the bifurcation) and their relation to the hyoid bone
 const arcs = KEYS.map(k => ORIGINS[k].arc);
-assert.ok(arcs[0] < arcs[1] && arcs[1] < arcs[2] && arcs[2] < arcs[3] && arcs[3] <= arcs[4] && arcs[4] < arcs[5], 'origins in the order superior thyroid, ascending pharyngeal, lingual, facial, occipital, posterior auricular');
+assert.ok(arcs[0] < arcs[1] && arcs[1] < arcs[2] && arcs[2] < arcs[3] && arcs[3] <= arcs[4] && arcs[4] < arcs[5] && arcs[5] < arcs[6] && arcs[6] < arcs[7] && arcs[7] <= ECA.left.length * 1000, 'origins in the order superior thyroid, ascending pharyngeal, lingual, facial, occipital, posterior auricular, then the two terminal branches at the end of the artery');
 const hy = U.V('Hyoid bone'), horn = {y: Math.max(...hy.filter(v => v[0] > .014).map(v => v[1]))};   // top of the left greater horn
 const near = (p, list) => Math.min(...list.map(v => len(sub(v, p))));
 
@@ -53,7 +53,7 @@ for (const side of ['Left', 'Right']) {
     check(maxOut > -.0006 && maxOut < .0012, `${s.name}: first ring reaches the wall (${mm(maxOut)} mm beyond it)`);
     // 4. hard structures: every vertex outside bones and cartilages, at least MARGIN/2 away (the wall of the tube itself)
     let minClear = Infinity, worst = '';
-    for (const nm of ['Mandible', 'Hyoid bone', 'Thyroid cartilage', 'Cricoid cartilage', 'Occipital bone', `${side} temporal bone`, `${side} maxilla`, `${side} zygomatic bone`, `${side} nasal bone`, `${side} lacrimal bone`, 'Atlas', 'Axis', 'Third cervical vertebra']) {
+    for (const nm of ['Mandible', 'Hyoid bone', 'Thyroid cartilage', 'Cricoid cartilage', 'Occipital bone', `${side} temporal bone`, `${side} maxilla`, `${side} zygomatic bone`, `${side} nasal bone`, `${side} lacrimal bone`, 'Sphenoid bone', 'Atlas', 'Axis', 'Third cervical vertebra']) {
       if (!U.has(nm)) continue; const m = U.mesh(nm);
       for (let i = 0; i < n; i += 2) { const d = signedDistance(m, v(i)); if (d < minClear) { minClear = d; worst = nm; } }
     }
@@ -72,7 +72,7 @@ for (const side of ['Left', 'Right']) {
     let bend = 0; for (let r = 6; r < rings - 6; r++) { const a = unit(sub(centres[r], centres[r - 6])), b = unit(sub(centres[r + 6], centres[r])); bend = Math.max(bend, Math.acos(Math.max(-1, Math.min(1, dot(a, b)))) * 180 / Math.PI); }
     // 7. not outside the skin: vertices in front of the face and behind the head are below the skin surface seen from the front/back
     let skinOver = -Infinity;
-    for (let i = 0; i < n; i += 3) { const p = v(i); if (p[2] > .05) { const h = U.rayHit('Skin', [p[0], p[1], .4], [0, 0, -1]); if (h) skinOver = Math.max(skinOver, p[2] - h.point[2]); } else if (p[2] < -.04 && p[1] > 1.55) { const h = U.rayHit('Skin', [p[0], p[1], -.4], [0, 0, 1]); if (h) skinOver = Math.max(skinOver, h.point[2] - p[2]); } }
+    for (let i = 0; i < n; i += 3) { const p = v(i); if (p[1] > 1.585 && Math.abs(p[0]) > .05) { const h = U.rayHit('Skin', [Math.sign(p[0]) * .2, p[1], p[2]], [-Math.sign(p[0]), 0, 0]); if (h) skinOver = Math.max(skinOver, Math.abs(p[0]) - Math.abs(h.point[0])); } else if (p[2] > .05) { const h = U.rayHit('Skin', [p[0], p[1], .4], [0, 0, -1]); if (h) skinOver = Math.max(skinOver, p[2] - h.point[2]); } else if (p[2] < -.04 && p[1] > 1.55) { const h = U.rayHit('Skin', [p[0], p[1], -.4], [0, 0, 1]); if (h) skinOver = Math.max(skinOver, h.point[2] - p[2]); } }
     check(skinOver < -.0004 || skinOver === -Infinity, `${s.name}: outside the skin by ${mm(skinOver)} mm`);
     const originY = centres[0][1], endC = centres[rings - 1];
     rows.push({name: s.name, zh: s.zh, originArc: ORIGINS[k].arc, originY: mm(originY), endX: mm(endC[0]), endY: mm(endC[1]), endZ: mm(endC[2]), r0: mm(rad[0]), r1: mm(rad[rings - 6]), lenMm: mm(steps.reduce((a, b) => a + b, 0)), minBoneClear: mm(minClear), ica: mm(icaClear), ijv: mm(ijvClear), vagus: mm(vagClear), radiusStep: +ratio.toFixed(2), centreStep: +jump.toFixed(2), bendDeg: Math.round(bend), skin: skinOver === -Infinity ? '' : mm(skinOver)});
@@ -84,4 +84,4 @@ for (const side of ['Left', 'Right']) {
 }
 if (table) console.table(rows);
 if (failures.length) { console.log(failures.join('\n')); process.exit(1); }
-console.log(`ECA branches: ${out.length} tubes (6 per side); origins on the artery wall, clear of bone and cartilage (smallest wall clearance ${Math.min(...rows.map(r => r.minBoneClear))} mm), not through the internal carotid artery or the internal jugular vein, smooth, inside the skin.`);
+console.log(`ECA branches: ${out.length} tubes (8 per side); origins on the artery wall, clear of bone and cartilage (smallest wall clearance ${Math.min(...rows.map(r => r.minBoneClear))} mm), not through the internal carotid artery or the internal jugular vein, smooth, inside the skin.`);

@@ -6,10 +6,10 @@ import {quizModule} from './quiz-modules.mjs';
 import {info, SIDES} from './lib/carotid-measure.mjs';
 import {loadVessels, separation} from './measure-carotid-separation.mjs';
 const M = await quizModule('app/biomechanics-v2/carotid-bifurcation.ts');
-const {SEP_MM, SEP_END, SEP_FULL, separationAt, raiseBifurcation, smoothBifurcation} = M;
+const {SEP_MM, SEP_END, SEP_FULL, separationAt, raiseBifurcation, smoothBifurcation, clearRamus} = M;
 const source = await loadVessels(true), now = await loadVessels(false, M);
-/** the state before HN-21b: raise and rebuild, no extra separation */
-const old = await loadVessels(true); for (const [, c, i, e] of SIDES) { const by = n => old.find(v => v.name === n); raiseBifurcation(by(c), by(i), by(e)); smoothBifurcation(by(c), by(i), by(e)); }
+/** the state before HN-21b: raise and rebuild, no extra separation (the later shift of the upper end clear of the ramus, clearRamus, is applied to both so that only HN-21b is compared) */
+const old = await loadVessels(true); for (const [side, c, i, e] of SIDES) { const by = n => old.find(v => v.name === n); raiseBifurcation(by(c), by(i), by(e)); smoothBifurcation(by(c), by(i), by(e)); clearRamus(by(e), side === 'left' ? 1 : -1); }
 const get = (vs, n) => vs.find(v => v.name === n), ringsN = v => v.positions.length / 36;
 const dN = separation(now), d0 = separation(old);
 const rules = (sep, side) => { const sign = side === 'left' ? 1 : -1, err = [];
