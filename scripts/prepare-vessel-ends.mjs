@@ -78,15 +78,26 @@ function clearOfBone(path, radius, keepEnd = 2) {
 const relNames = new Map(atlas.parts.map(q => [q.id, q.name])), farRelation = await relationFor(id => relNames.get(id), atlas.parts.filter(q => q.system === 'arterial' || q.system === 'venous').map(q => q.name));
 const vesselParts = atlas.parts.filter(q => (q.system === 'arterial' || q.system === 'venous') && q.bounds && !NOT_VESSELS.test(q.name)), vesselGeo = new Map();   // the hepatovenous segments are liver tissue
 const strip = id => String(id).replace(/-END$/, '');
-function insideForeign(pt, ownId, joinId) {
+// "inside" is judged by two measures, because the vessel meshes are not all closed surfaces (the ray test is unreliable there): the point lies inside the mesh, or within FAR_MARGIN of its surface (check VS-14, 2026-11-28:
+// an end 0.5 mm from the left superficial epigastric vein, in a crowded place at the groin, read as joined to it).
+const FAR_MARGIN = .0005, vesselGrid = new Grid();
+for (const q of vesselParts) { const g = vesselGeoOf(q); for (let i = 0; i < g.idx.length; i += 3) { const t = [0, 1, 2].map(k => [g.pos[g.idx[i + k] * 3], g.pos[g.idx[i + k] * 3 + 1], g.pos[g.idx[i + k] * 3 + 2]]); const y = (t[0][1] + t[1][1] + t[2][1]) / 3; if (y > .72 && y < 1.32) vesselGrid.add(q.id, t[0], t[1], t[2]); } }
+function vesselGeoOf(q) { let g = vesselGeo.get(q.id); if (!g) vesselGeo.set(q.id, g = geom(q)); return g; }
+const skipCache = new Map();
+/** The vessel that the point lies in or against, among the vessels of other trees (only = 'foreign': every vessel that is not of the own tree; 'no': only those known not to be of it), else null. */
+function foreignAt(pt, ownId, joinId, only = 'foreign') {
+  const k = ownId + '|' + only; let skip = skipCache.get(k);
+  if (!skip) { skip = new Set([ownId, ownId + '-END']); for (const q of vesselParts) { const r = farRelation.rel(ownId, q.id); if (only === 'no' ? r !== 'no' : r === 'yes') skip.add(q.id); } skipCache.set(k, skip); }
+  const sk = new Set(skip); sk.add(joinId); sk.add(joinId + '-END');
+  const near = vesselGrid.nearest(pt, FAR_MARGIN, sk); if (near.tag && near.d < FAR_MARGIN) return vesselParts.find(q => q.id === near.tag);
   for (const q of vesselParts) {
-    if (q.id === ownId || q.id === joinId || farRelation.rel(ownId, q.id) === 'yes') continue;   // a vessel of its own tree (the trunk, a branch) is no other vessel
-    const [lo, hi] = q.bounds; if (pt.some((v, k) => v < lo[k] - .0005 || v > hi[k] + .0005)) continue;
-    let g = vesselGeo.get(q.id); if (!g) vesselGeo.set(q.id, g = geom(q));
-    if (pointInside(pt, g)) return q;
+    if (sk.has(q.id)) continue;
+    const [lo, hi] = q.bounds; if (pt.some((v, i) => v < lo[i] - .0005 || v > hi[i] + .0005)) continue;
+    if (pointInside(pt, vesselGeoOf(q))) return q;
   }
   return null;
 }
+const insideForeign = (pt, ownId, joinId) => foreignAt(pt, ownId, joinId, 'foreign');
 /** The inward direction of a vessel at a wall point: from the wall point to the centre of the vertices within a radius that is wide enough for the vessel (the first radius whose direction leads into the vessel). */
 function inwardAt(id, w) {
   const np = atlas.parts.find(q => q.id === id); if (!np) return null;
@@ -108,7 +119,7 @@ function retarget(from, ownId, joinId) {
   for (const c of cand.slice(0, 600)) { const inw = inwardAt(strip(joinId), c.w); if (!inw) continue; const p = add(c.w, inw, .0015); if (!insideForeign(p, strip(ownId), strip(joinId))) return {wall: c.w, inward: inw, point: p}; }
   return null;
 }
-let farMoved = 0, farFree = 0; const farEnds = [];
+let farMoved = 0, farFree = 0, farBlocked = 0; const farEnds = [];
 // only the abdomen and the pelvis (exam scope, 2026-11-28): the limbs and the chest keep their connectors until their own fix
 const farScope = (id, pt) => !limbIds.has(strip(id)) && pt[1] >= .78 && pt[1] <= 1.26;
 function clearFar(pt, ownId, joinId, wall, inward) {
@@ -124,18 +135,25 @@ for (const row of rows) {
   let action = row.kind === 'joined' ? 'joined' : 'enters';
   if (frame) {
     const gap = row.toSameMm <= GAP_MM && row.closest, inTissue = row.toTissueMm <= 4;
+    let built = false;
     if (row.kind === 'dangling' && gap) {
-      action = 'gap';
       let d = row.toSameMm / 1000, target = row.closest, chord = unit(sub(target, row.at)), through = add(target, chord, RENAL_VESSELS.test(row.name) ? .004 : .001);   // the right renal vein is shifted at the hilum while the vena cava stays (scripts/test-renal-hilum-shift.mjs): its connector to the cava ends 4 mm inside it, so the joint stays closed after the shift
       if (row.nearestSame) {
         const fixed = clearFar(through, row.id, row.nearestSame, target, inwardAt(strip(row.nearestSame), target));
         if (farScope(row.id, fixed) && insideForeign(fixed, strip(row.id), strip(row.nearestSame))) { const rt = retarget(row.at, row.id, row.nearestSame); if (rt) { farFree--; farMoved++; target = rt.wall; d = len(sub(target, row.at)); chord = unit(sub(target, row.at)); through = rt.point; } else through = fixed; } else through = fixed;
       }
+      // no place of the joined vessel is free of the vessels around it (the left external iliac vein at the groin, between the superior and the superficial epigastric vein, check VS-14, 2026-11-28): no connector, the end stays free
+      const blocked = row.nearestSame && farScope(row.id, through) && insideForeign(through, strip(row.id), strip(row.nearestSame));
+      if (blocked) farBlocked++;
+      else {
+      action = 'gap';
       farEnds.push({id: row.id, join: row.nearestSame, at: through});
       const bend = add(row.at, chord, d * .5), mid = add(bend, frame.dir, d * .18);
       const gapPath = [add(row.at, frame.dir, -.0015), row.at, mid, through];   // the bend point of a pelvic connector leaves the bone as well
-      piece(row.id, tube(PELVIC_VESSELS.test(row.name) ? clearOfBone(gapPath, frame.radius, 1) : gapPath, frame.radius * .95, frame.radius * .75, roundTip(row) ? 12 : 6, sides(row)), row.at, 'gap');
-    } else if (frame.radius <= FADE_RADIUS) {
+      piece(row.id, tube(PELVIC_VESSELS.test(row.name) ? clearOfBone(gapPath, frame.radius, 1) : gapPath, frame.radius * .95, frame.radius * .75, roundTip(row) ? 12 : 6, sides(row)), row.at, 'gap'); built = true;
+      }
+    }
+    if (built) { /* the connector is the end */ } else if (frame.radius <= FADE_RADIUS) {
       action = 'fade';
       if (shapedTips.has(row)) { /* the vessel's own mesh narrows to a rounded tip (scripts/prepare-model-stream.mjs): no cone beyond the end */ } else {
       const L = Math.min(.008, .003 + 3 * frame.radius);
@@ -194,17 +212,12 @@ for (const r of planned) {
   piece(r.id, tube(path, r.radius * .95, r1 * .97, samples, 12), r.tipAt, 'bridge'); bridged++;
   const hit = report.find(x => x.id === r.id && len(sub(x.at, r.tipAt)) < .004); if (hit) hit.action = 'bridge';
 }
-console.log(`Vessel ends: ${bridged} limb bridges planned from ${gapRows.length} adjacent-segment ends; ${farMoved} connector ends moved off a vessel they do not join, ${farFree} could not be.`);
+console.log(`Vessel ends: ${bridged} limb bridges planned from ${gapRows.length} adjacent-segment ends; ${farMoved} connector ends moved off a vessel they do not join, ${farBlocked} connectors left out where no free place was found.`);
 // The far ends of the connectors and bridges are checked once more against every vessel that is known not to belong to the tree of their own vessel (scripts/test-connector-ends.mjs reads the result).
 {
   const wrong = farEnds.filter(e => e.join && farScope(e.id, e.at)).map(e => {
-    for (const q of vesselParts) {
-      if (q.id === strip(e.id) || q.id === strip(e.join) || farRelation.rel(strip(e.id), q.id) !== 'no') continue;
-      const [lo, hi] = q.bounds; if (e.at.some((v, k) => v < lo[k] - .0005 || v > hi[k] + .0005)) continue;
-      let g = vesselGeo.get(q.id); if (!g) vesselGeo.set(q.id, g = geom(q));
-      if (pointInside(e.at, g)) return {id: strip(e.id), name: relNames.get(strip(e.id)), inside: q.id, insideName: q.name, at: e.at.map(v => +(v * 1e3).toFixed(1))};
-    }
-    return null;
+    const q = foreignAt(e.at, strip(e.id), strip(e.join), 'no');
+    return q ? {id: strip(e.id), name: relNames.get(strip(e.id)), inside: q.id, insideName: q.name, at: e.at.map(v => +(v * 1e3).toFixed(1))} : null;
   }).filter(Boolean);
   fs.mkdirSync(file('work/'), {recursive: true}); fs.writeFileSync(file('work/connector-ends.json'), JSON.stringify({checked: farEnds.length, wrong}));
   console.log(`Vessel ends: ${farEnds.length} connector and bridge ends checked, ${wrong.length} inside a vessel of another tree.`);
