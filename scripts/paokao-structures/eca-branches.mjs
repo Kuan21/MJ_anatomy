@@ -36,12 +36,12 @@ const SOLIDS = S => ['Mandible', 'Hyoid bone', 'Thyroid cartilage', 'Cricoid car
 
 /** Branch specs: name, Chinese name, radii (mm) at the origin and at the end, the waypoints after the origin and the card text. */
 export const BRANCHES = [
-  {key: 'superior thyroid artery', en: 'superior thyroid artery', zh: '甲狀腺上動脈', r: [1.25, .7],
+  {key: 'superior thyroid artery', en: 'superior thyroid artery', zh: '上甲狀腺動脈', r: [1.25, .7],
     pts: [[35.6, 1497, 3], [32.5, 1494, 12], [27, 1490, 16], [23, 1482, 13], [21, 1475, 12.5]],
     card: {origin: ['External carotid artery, just above the carotid bifurcation and below the greater horn of the hyoid bone', '頸外動脈起始段，頸動脈分叉稍上方、舌骨大角下方'],
       course: ['Arches forward and downwards beside the thyroid cartilage, under the infrahyoid muscles, to the upper pole of the thyroid gland', '向前下呈弧形，沿甲狀軟骨外側、在舌骨下肌群深面行至甲狀腺上極'],
       supply: ['Upper part of the thyroid gland; gives the superior laryngeal artery to the larynx', '甲狀腺上部；並發出上喉動脈供應喉部']}},
-  {key: 'ascending pharyngeal artery', en: 'ascending pharyngeal artery', zh: '咽升動脈', r: [.95, .5],
+  {key: 'ascending pharyngeal artery', en: 'ascending pharyngeal artery', zh: '升咽動脈', r: [.95, .5],
     pts: [[27.5, 1506, -4.5], [24.5, 1520, -6], [22.5, 1538, -7], [20.5, 1553, -8]],
     card: {origin: ['Medial (deep) side of the external carotid artery, close to its beginning', '頸外動脈內側（深側），靠近起始處'],
       course: ['Ascends on the side wall of the pharynx, medial to the internal carotid artery, towards the base of the skull', '沿咽側壁上行，位於頸內動脈內側，朝顱底走'],
@@ -63,7 +63,7 @@ export const BRANCHES = [
     card: {origin: ['Back of the external carotid artery, at about the level of the facial artery', '頸外動脈後面，約與顏面動脈同高'],
       course: ['Runs backward along the lower border of the posterior belly of digastric, in the groove medial to the mastoid process, then up through the neck muscles into the scalp at the back of the head', '沿二腹肌後腹下緣向後，經乳突內側的溝，穿過頸部肌肉上行入後頭部頭皮'],
       supply: ['Scalp of the back of the head, sternocleidomastoid and the muscles at the back of the neck', '後頭部頭皮、胸鎖乳突肌與後頸肌群']}},
-  {key: 'posterior auricular artery', en: 'posterior auricular artery', zh: '耳後動脈', r: [1.0, .5],
+  {key: 'posterior auricular artery', en: 'posterior auricular artery', zh: '後耳動脈', r: [1.0, .5],
     pts: [[44.5, 1558, -12.5], {on: '% temporal bone', near: [52, 1566, -18], off: 2.2}, {on: '% temporal bone', near: [57, 1575, -24], off: 2.2}, {on: '% temporal bone', near: [60, 1584, -28], off: 2.2}],
     card: {origin: ['Back of the external carotid artery, above the digastric and stylohyoid muscles, within the parotid gland region', '頸外動脈後面，二腹肌與莖突舌骨肌上方，靠近腮腺區'],
       course: ['Runs up and backward along the styloid process and over the mastoid process into the groove behind the auricle', '沿莖突向上後行，越過乳突，進入耳廓後方的溝'],

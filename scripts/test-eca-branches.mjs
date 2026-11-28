@@ -10,7 +10,7 @@ import ecaBranches, {ORIGINS, MARGIN, signedDistance} from './paokao-structures/
 
 const w = loadWorld({paokao: false}), U = makeUtil(w), ECA = await externalCarotid(), vessels = await loadNeckVessels(), out = ecaBranches(U);
 const KEYS = ['superior thyroid artery', 'ascending pharyngeal artery', 'lingual artery', 'facial artery', 'occipital artery', 'posterior auricular artery', 'maxillary artery', 'superficial temporal artery'];
-const ZH = {'superior thyroid artery': '甲狀腺上動脈', 'ascending pharyngeal artery': '咽升動脈', 'lingual artery': '舌動脈', 'facial artery': '顏面動脈', 'occipital artery': '枕動脈', 'posterior auricular artery': '耳後動脈', 'maxillary artery': '上頜動脈', 'superficial temporal artery': '淺顳動脈'};
+const ZH = {'superior thyroid artery': '上甲狀腺動脈', 'ascending pharyngeal artery': '升咽動脈', 'lingual artery': '舌動脈', 'facial artery': '顏面動脈', 'occipital artery': '枕動脈', 'posterior auricular artery': '後耳動脈', 'maxillary artery': '上頜動脈', 'superficial temporal artery': '淺顳動脈'};
 const table = process.argv.includes('--table'), rows = [], failures = [];
 const check = (ok, msg) => { if (!ok) failures.push(msg); };
 const mm = x => +(x * 1000).toFixed(1);
