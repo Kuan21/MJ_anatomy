@@ -42,42 +42,42 @@
    "worstOpeningMm": 2.4
   },
   "hip flexion 90": {
-   "pairs": 318,
+   "pairs": 314,
    "exceptions": 11,
    "worstOpeningMm": 43.7
   },
   "knee flexion 90": {
-   "pairs": 318,
+   "pairs": 314,
    "exceptions": 2,
    "worstOpeningMm": 5.5
   },
   "hip flexion 120 + knee 130 (limit)": {
-   "pairs": 318,
+   "pairs": 314,
    "exceptions": 17,
    "worstOpeningMm": 57.9
   },
   "hip extension -20 (limit)": {
-   "pairs": 318,
+   "pairs": 314,
    "exceptions": 7,
    "worstOpeningMm": 10.4
   },
   "ankle dorsiflexion 20 (limit)": {
-   "pairs": 318,
+   "pairs": 314,
    "exceptions": 0,
    "worstOpeningMm": 0
   },
   "ankle plantar flexion -30 (limit)": {
-   "pairs": 318,
+   "pairs": 314,
    "exceptions": 0,
    "worstOpeningMm": 1.7
   },
   "hip abduction 35 (limit)": {
-   "pairs": 318,
+   "pairs": 314,
    "exceptions": 7,
    "worstOpeningMm": 5.8
   },
   "hip rotation 20 (limit)": {
-   "pairs": 318,
+   "pairs": 314,
    "exceptions": 8,
    "worstOpeningMm": 8.7
   }
@@ -182,7 +182,7 @@
   "hip flexion 90|left|FJ2099|FJ2122|end-to-end": 45.1,
   "hip flexion 90|left|FJ2099|FJ3484|end-to-end": 26.4,
   "hip flexion 90|left|FJ2188|FJ2099|junction": 26.4,
-  "hip flexion 90|left|PKC:Left femoral artery|FJ3511|end-to-end": 16,
+  "hip flexion 90|left|PKC:Left femoral artery|FJ3511|end-to-end": 15.8,
   "hip flexion 90|right|FJ2195|FJ2057|junction": 21.8,
   "hip flexion 90|right|FJ2201|FJ2135|junction": 25.9,
   "hip flexion 90|right|FJ2203|FJ3567|junction": 29.7,
@@ -196,7 +196,7 @@
   "hip flexion 120 + knee 130 (limit)|left|FJ2099|FJ3484|end-to-end": 42.7,
   "hip flexion 120 + knee 130 (limit)|left|FJ2124|FJ2097|end-to-end": 8.4,
   "hip flexion 120 + knee 130 (limit)|left|FJ2188|FJ2099|junction": 26.9,
-  "hip flexion 120 + knee 130 (limit)|left|PKC:Left femoral artery|FJ3511|end-to-end": 20.6,
+  "hip flexion 120 + knee 130 (limit)|left|PKC:Left femoral artery|FJ3511|end-to-end": 20.5,
   "hip flexion 120 + knee 130 (limit)|right|FJ2057|FJ2131|end-to-end": 1.2,
   "hip flexion 120 + knee 130 (limit)|right|FJ2132|FJ2182|end-to-end": 1.1,
   "hip flexion 120 + knee 130 (limit)|right|FJ2195|FJ2057|junction": 25.6,
@@ -206,19 +206,19 @@
   "hip extension -20 (limit)|left|FJ2099|FJ2122|junction": 7.9,
   "hip extension -20 (limit)|left|FJ2099|FJ2122|end-to-end": 9.2,
   "hip extension -20 (limit)|left|FJ2099|FJ3484|end-to-end": 10.4,
-  "hip extension -20 (limit)|left|PKC:Left femoral artery|FJ3511|end-to-end": 2.3,
+  "hip extension -20 (limit)|left|PKC:Left femoral artery|FJ3511|end-to-end": 2.1,
   "hip extension -20 (limit)|right|FJ2203|FJ3567|junction": 5.2,
   "hip abduction 35 (limit)|left|FJ2099|FJ3484|junction": 4.8,
   "hip abduction 35 (limit)|left|FJ2099|FJ2122|junction": 3.6,
   "hip abduction 35 (limit)|left|FJ2099|FJ2122|end-to-end": 5.4,
   "hip abduction 35 (limit)|left|FJ2099|FJ3484|end-to-end": 5.8,
-  "hip abduction 35 (limit)|left|PKC:Left femoral artery|FJ3511|end-to-end": 3.1,
+  "hip abduction 35 (limit)|left|PKC:Left femoral artery|FJ3511|end-to-end": 2.9,
   "hip abduction 35 (limit)|right|FJ2203|FJ3567|junction": 2.6,
   "hip rotation 20 (limit)|left|FJ2099|FJ3484|junction": 9.8,
   "hip rotation 20 (limit)|left|FJ2099|FJ2122|junction": 5.2,
   "hip rotation 20 (limit)|left|FJ2099|FJ2122|end-to-end": 10.1,
   "hip rotation 20 (limit)|left|FJ2188|FJ2099|junction": 25.6,
-  "hip rotation 20 (limit)|left|PKC:Left femoral artery|FJ3511|end-to-end": 2.5,
+  "hip rotation 20 (limit)|left|PKC:Left femoral artery|FJ3511|end-to-end": 2.3,
   "hip rotation 20 (limit)|right|FJ2201|FJ2135|junction": 27.8,
   "hip rotation 20 (limit)|right|FJ2203|FJ3567|junction": 7.8
  }

@@ -12,14 +12,14 @@
 | elbow flexion 140 (limit) | 327 | 1 | 2.7 |
 | wrist flexion 80 (limit) | 327 | 0 | 0.3 |
 | wrist flexion -70 (limit) | 327 | 8 | 2.4 |
-| hip flexion 90 | 318 | 11 | 43.7 |
-| knee flexion 90 | 318 | 2 | 5.5 |
-| hip flexion 120 + knee 130 (limit) | 318 | 17 | 57.9 |
-| hip extension -20 (limit) | 318 | 7 | 10.4 |
-| ankle dorsiflexion 20 (limit) | 318 | 0 | 0 |
-| ankle plantar flexion -30 (limit) | 318 | 0 | 1.7 |
-| hip abduction 35 (limit) | 318 | 7 | 5.8 |
-| hip rotation 20 (limit) | 318 | 8 | 8.7 |
+| hip flexion 90 | 314 | 11 | 43.7 |
+| knee flexion 90 | 314 | 2 | 5.5 |
+| hip flexion 120 + knee 130 (limit) | 314 | 17 | 57.9 |
+| hip extension -20 (limit) | 314 | 7 | 10.4 |
+| ankle dorsiflexion 20 (limit) | 314 | 0 | 0 |
+| ankle plantar flexion -30 (limit) | 314 | 0 | 1.7 |
+| hip abduction 35 (limit) | 314 | 7 | 5.8 |
+| hip rotation 20 (limit) | 314 | 8 | 8.7 |
 
 連接管背端與所屬血管分離超過 2 mm 的組合：8 個。
 
@@ -134,8 +134,8 @@
 | Right lateral circumflex femoral vein (FJ2201) → Right deep femoral vein (FJ2135) | right | 24.77 | 25.9 | 4.23 |  |
 | Right ascending and transverse branches of lateral circumflex femoral artery (FJ2195) → Descending branch of right lateral circumflex femoral artery (FJ2057) | right | 20.07 | 21.8 | 4.12 |  |
 | Right ascending and transverse branches of lateral circumflex femoral artery (FJ2195) → Descending branch of right lateral circumflex femoral artery (FJ2057) | right | 17.98 | 19.6 | 4.3 |  |
-| Left femoral artery (PKC-317) → Left inferior epigastric artery (FJ3511) | left | 0 | 16 | 1.12 | 未綁定：the next segment；下一段在trunk |
-| Left femoral artery (PKC-317) → Left inferior epigastric artery (FJ3511) | left | 0 | 16 | 1.12 | 未綁定：the next segment；下一段在trunk |
+| Left femoral artery (PKC-317) → Left inferior epigastric artery (FJ3511) | left | 0 | 15.8 | 1.12 | 未綁定：the next segment；下一段在trunk |
+| Left femoral artery (PKC-317) → Left inferior epigastric artery (FJ3511) | left | 0 | 15.8 | 1.12 | 未綁定：the next segment；下一段在trunk |
 
 ## knee flexion 90（2 個例外）
 
@@ -157,9 +157,9 @@
 | Right lateral circumflex femoral vein (FJ2201) → Right deep femoral vein (FJ2135) | right | 24.77 | 26.3 | 4.23 |  |
 | Right ascending and transverse branches of lateral circumflex femoral artery (FJ2195) → Descending branch of right lateral circumflex femoral artery (FJ2057) | right | 24.14 | 25.6 | 3.92 |  |
 | Right ascending and transverse branches of lateral circumflex femoral artery (FJ2195) → Descending branch of right lateral circumflex femoral artery (FJ2057) | right | 20.07 | 22.7 | 4.12 |  |
-| Left femoral artery (PKC-317) → Left inferior epigastric artery (FJ3511) | left | 0 | 20.6 | 1.12 | 未綁定：the next segment；下一段在trunk |
-| Left femoral artery (PKC-317) → Left inferior epigastric artery (FJ3511) | left | 0 | 20.6 | 1.12 | 未綁定：the next segment；下一段在trunk |
 | Right ascending and transverse branches of lateral circumflex femoral artery (FJ2195) → Descending branch of right lateral circumflex femoral artery (FJ2057) | right | 17.98 | 20.6 | 4.3 |  |
+| Left femoral artery (PKC-317) → Left inferior epigastric artery (FJ3511) | left | 0 | 20.5 | 1.12 | 未綁定：the next segment；下一段在trunk |
+| Left femoral artery (PKC-317) → Left inferior epigastric artery (FJ3511) | left | 0 | 20.5 | 1.12 | 未綁定：the next segment；下一段在trunk |
 | Left medial superior genicular artery (FJ2083) → Left anterior tibial recurrent artery (FJ2066) | left | 9.79 | 12 | 1.93 |  |
 | Left genicular vein (FJ2124) → Left anterior tibial vein (FJ2097) | left | 0.06 | 8.4 | 1.64 |  |
 | Left descending genicular artery (FJ2069) → Left anterior tibial recurrent artery (FJ2066) | left | 0 | 1.3 | 1.26 |  |
@@ -175,8 +175,8 @@
 | Left deep femoral vein (FJ2099) → Left superficial epigastric vein (FJ2122) | left | 0.65 | 7.9 | 4.35 | 未綁定：the next segment；下一段在trunk |
 | Left deep femoral vein (FJ2099) → Left external iliac vein (FJ3484) | left | 1.98 | 6.3 | 5.36 | 未綁定：the next segment；下一段在trunk |
 | Set of perforating arteries (FJ2203) → Right external iliac artery (FJ3567) | right | 1.42 | 5.2 | 4.91 | 未綁定：the next segment；下一段在trunk |
-| Left femoral artery (PKC-317) → Left inferior epigastric artery (FJ3511) | left | 0 | 2.3 | 1.12 | 未綁定：the next segment；下一段在trunk |
-| Left femoral artery (PKC-317) → Left inferior epigastric artery (FJ3511) | left | 0 | 2.3 | 1.12 | 未綁定：the next segment；下一段在trunk |
+| Left femoral artery (PKC-317) → Left inferior epigastric artery (FJ3511) | left | 0 | 2.1 | 1.12 | 未綁定：the next segment；下一段在trunk |
+| Left femoral artery (PKC-317) → Left inferior epigastric artery (FJ3511) | left | 0 | 2.1 | 1.12 | 未綁定：the next segment；下一段在trunk |
 
 ## hip abduction 35 (limit)（7 個例外）
 
@@ -186,8 +186,8 @@
 | Left deep femoral vein (FJ2099) → Left superficial epigastric vein (FJ2122) | left | 1.37 | 5.4 | 4.86 | 未綁定：the next segment；下一段在trunk |
 | Left deep femoral vein (FJ2099) → Left external iliac vein (FJ3484) | left | 1.98 | 4.8 | 5.36 | 未綁定：the next segment；下一段在trunk |
 | Left deep femoral vein (FJ2099) → Left superficial epigastric vein (FJ2122) | left | 0.65 | 3.6 | 4.35 | 未綁定：the next segment；下一段在trunk |
-| Left femoral artery (PKC-317) → Left inferior epigastric artery (FJ3511) | left | 0 | 3.1 | 1.12 | 未綁定：the next segment；下一段在trunk |
-| Left femoral artery (PKC-317) → Left inferior epigastric artery (FJ3511) | left | 0 | 3.1 | 1.12 | 未綁定：the next segment；下一段在trunk |
+| Left femoral artery (PKC-317) → Left inferior epigastric artery (FJ3511) | left | 0 | 2.9 | 1.12 | 未綁定：the next segment；下一段在trunk |
+| Left femoral artery (PKC-317) → Left inferior epigastric artery (FJ3511) | left | 0 | 2.9 | 1.12 | 未綁定：the next segment；下一段在trunk |
 | Set of perforating arteries (FJ2203) → Right external iliac artery (FJ3567) | right | 1.42 | 2.6 | 4.91 | 未綁定：the next segment；下一段在trunk |
 
 ## hip rotation 20 (limit)（8 個例外）
@@ -200,5 +200,5 @@
 | Left deep femoral vein (FJ2099) → Left external iliac vein (FJ3484) | left | 1.98 | 9.8 | 5.36 | 未綁定：the next segment；下一段在trunk |
 | Set of perforating arteries (FJ2203) → Right external iliac artery (FJ3567) | right | 1.42 | 7.8 | 4.91 | 未綁定：the next segment；下一段在trunk |
 | Left deep femoral vein (FJ2099) → Left superficial epigastric vein (FJ2122) | left | 0.65 | 5.2 | 4.35 | 未綁定：the next segment；下一段在trunk |
-| Left femoral artery (PKC-317) → Left inferior epigastric artery (FJ3511) | left | 0 | 2.5 | 1.12 | 未綁定：the next segment；下一段在trunk |
-| Left femoral artery (PKC-317) → Left inferior epigastric artery (FJ3511) | left | 0 | 2.5 | 1.12 | 未綁定：the next segment；下一段在trunk |
+| Left femoral artery (PKC-317) → Left inferior epigastric artery (FJ3511) | left | 0 | 2.3 | 1.12 | 未綁定：the next segment；下一段在trunk |
+| Left femoral artery (PKC-317) → Left inferior epigastric artery (FJ3511) | left | 0 | 2.3 | 1.12 | 未綁定：the next segment；下一段在trunk |

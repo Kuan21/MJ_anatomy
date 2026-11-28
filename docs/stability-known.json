@@ -2274,16 +2274,6 @@
    "measure": 7.6,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
-  "penetration|PK:Left superior gluteal artery-END|FJ3288": {
-   "name": "Left superior gluteal artery",
-   "measure": 5.2,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|PK:Left superior gluteal artery-END|FJ3393": {
-   "name": "Left superior gluteal artery",
-   "measure": 2.9,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
   "penetration|PK:Left superior gluteal artery|FJ3288": {
    "name": "Left superior gluteal artery",
    "measure": 4.7,
