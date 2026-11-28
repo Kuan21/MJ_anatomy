@@ -6,10 +6,10 @@
 
 | 類別 | 不重複詞數 | 意思 |
 |---|---|---|
-| 一、已有 | 1300 | 模型有，而且可以用搜尋／圖層揀到 |
+| 一、已有 | 1285 | 模型有，而且可以用搜尋／圖層揀到 |
 | 二、模型有但 UI 搵唔到 | 0 | 模型有幾何，但搜尋唔到（見下面清單；已修好者會喺「修復」一節列明） |
-| 三、模型冇 | 1079 | 交俾第 2 部分補模型 |
-| 骨性標誌 | 224 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
+| 三、模型冇 | 1093 | 交俾第 2 部分補模型 |
+| 骨性標誌 | 225 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
 | 雜訊（已略去） | 650 | 唔係解剖結構 |
 
 ## 闊背肌（Latissimus dorsi）點解搵唔到
@@ -974,7 +974,7 @@
 
 ## 骨盆會陰 I　`解剖_1110`
 
-已有 88　·　UI 搵唔到 0　·　模型冇 121　·　骨標誌 17　·　雜訊 33
+已有 85　·　UI 搵唔到 0　·　模型冇 123　·　骨標誌 18　·　雜訊 33
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -1025,6 +1025,7 @@
 - Tubal br. of ovarian a（卵巢動脈的輸卵管支）
 - Prostatic branch（前列腺支）
 - inferior rectal a（下直腸動脈）
+- perineal a（會陰動脈）
 - Iliolumbar artery（髂腰動脈）
 - Lumbosacral trunk（腰薦神經幹）
 - Nutrient artery
@@ -1080,6 +1081,7 @@
 - curvatura prepubica（恥骨前彎）
 - urinary catheterization（導尿）
 - rigid cystoscopy（硬膀胱鏡）
+- external urethral sphincter（尿道外括約肌）
 - urethrovaginal sphincter（尿道陰道括約肌）
 - compressor urethra（尿道壓迫肌）
 - flexura sacralis（直腸薦曲）
@@ -1248,7 +1250,7 @@
 
 ## 骨盆會陰 II　`解剖_1201`
 
-已有 89　·　UI 搵唔到 0　·　模型冇 156　·　骨標誌 25　·　雜訊 54
+已有 75　·　UI 搵唔到 0　·　模型冇 169　·　骨標誌 26　·　雜訊 54
 
 **三、模型冇**
 
@@ -1289,6 +1291,7 @@
 - Somatic nerves（非自主神經）
 - Lumbosacral trunk（腰薦神經幹）
 - Inferior rectal n（首先分出下直腸神經）
+- Perineal n（會陰神經）
 - Posterior scrotal n
 - Posterior labial n
 - Coccygeal plexus（尾神經叢）
@@ -1308,17 +1311,24 @@
 - Urogenital triangle（可分為泌尿生殖三角）
 - Anal triangle（肛門三角）
 - Ischiopubic rami（坐骨恥骨支）
+- Perineal membrane（會陰膜）
 - Deep perineal pouch（陷凹）
 - superficial perineal pouch（會陰淺陷凹）
 - Compressor urethrae muscle（生是尿道壓迫肌）
 - Obturator fascia（閉孔筋膜）
+- Deep transverse perineal muscle（會陰深橫肌）
 - Bulbourethral glands（尿道球腺）
+- Deep transverse perineal m（會陰深橫肌）
+- External urethral sphincter m（環形的外尿道括約肌）
 - Compressor urethrae m（兩條斜走的尿道壓迫肌）
 - Urethrovaginal sphincter m（尿道陰道括約肌）
+- Perineal a（會陰動脈）
 - Perineal branches
 - Perineal branches of pudendal n（陰部神經的會陰分支）
 - Superior fascia Deep perineal muscles
+- Deep perineal muscles
 - Intermediate layer A
+- External urethral sphincter muscle（尿道外括約肌）
 - Rectovesical septum（直腸膀胱隔膜）
 - Rectovaginal septum（直腸陰道隔膜）
 - Paraurethral gland
@@ -1329,6 +1339,7 @@
 - Inf. rectal n（下直腸神經）
 - bodies of pubic bones（恥骨體）
 - labial a
+- Perineal nerve（會陰神經）
 - labial n
 - Median sacral artery
 - Inferior vesical artery
@@ -1353,6 +1364,7 @@
 - Sacral lymph nodes
 - Hypogastric nerve
 - sphincters C. Greater vestibular glands
+- Deep transverse perineal muscles
 - If the pudendal nerve
 - contained inside the deep fascia
 - The inferior rectal artery
@@ -1383,7 +1395,9 @@
 - pelvic diaphragm（骨盆膈膜）
 - roof of perineum（骨盆膈膜是會陰的頂部）
 - membranous urethra（膜狀尿道）
+- perineal a./ v./ n（陰部神經的會陰分支）
 - perineal branches of internal pudendal vessels（內陰動靜脈的會陰分支）
+- urethral sphincters（尿道外括約肌）
 - episiotomy（外陰切開術）
 - pudendum/vulva（外陰）
 - mons pubis（陰阜）
@@ -1395,6 +1409,7 @@
 - frenulum of the labia minora/ fourchette（小陰唇繫帶）
 - frenulum of the clitoris（陰蒂繫帶）
 - prepuce of the clitoris（陰蒂包皮）
+- bulb of the penis（陰莖球）
 - tunica albuginea（白膜）
 - suspension of the penis（陰莖韌帶）
 - int. anal sphincter（肛門內括約肌）

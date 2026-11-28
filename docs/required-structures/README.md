@@ -48,3 +48,18 @@ node scripts/test-required-structures.mjs              # 檔案格式與比對�
 - `member`：清單用的是總稱（例如肋骨、犬齒），網站是逐一繪製各成員。只算作「已有」，**不會**加成可接受的答案。
 
 不確定的別名不要加；先在 PR 說明列給使用者決定。顯示名稱不因別名而改動。
+
+## 其他清單檔（2026-11-28）
+
+| 檔案 | 內容 |
+|---|---|
+| `abdomen.json`、`aliases-abdomen.json`、`known-gaps-abdomen.json` | 腹部必備結構（id 前綴 `RS-A-`），由 `scripts/check-required-abdomen.mjs` 檢查 |
+| `pelvis-perineum.json`、`known-gaps-pelvis.json` | 骨盆與會陰必備結構（id 前綴 `RS-P-`，topic `pelvis-perineum`），只收第二次考試的整理資料補進來的名稱；由 `scripts/check-required-pelvis.mjs` 檢查（`scripts/checks/check.d/20261128-required-pelvis.txt`）。`pelvis-perineum-genital-list.md` 是較早的主清單，沒有改動 |
+
+規則同上：新缺口會失敗，已知缺口只減不增。新增名稱的缺口用 `--write --adopt` 一次納入，要在 PR 說明寫明新增了幾項。
+
+「總清單」`docs/summary-checklist.md` 逐項列出名稱、狀態、分級與負責；分級是排工順序用的內部資料。
+
+`RS-0007` 的中文原寫「肺泡突」（錯誤用詞，網站沒有使用），2026-11-28 改為「齒槽突」。
+
+頭與頸的分法（2026-11-28）：`head-neck.json` 維持一個檔、不加 region 欄位（既有 id 與測試不變）；頭、頸的區分只寫在 `docs/summary-checklist.md` 的區欄，依第二次考試的整理資料的第六部分（頭）與第七部分（頸）；兩部分都列的結構兩邊都放並都計數。
