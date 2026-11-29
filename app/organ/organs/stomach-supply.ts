@@ -79,14 +79,14 @@ export const SUPPLY_PARTS: OrganPartDef[] = [
     fn: b('It supplies the upper greater curvature and the adjacent walls of the stomach.', '供應胃大彎上部及相鄰的胃壁。'),
   }, {quizSystem: 'arterial'}),
   art('Short gastric arteries', 'Short gastric arteries', '短胃動脈', {
-    loc: b('Four to six small branches from the end of the splenic artery or from its terminal branches at the splenic hilum.', '約四到六條小分支，起自脾門處的脾動脈末端或其末梢分支。'),
+    loc: b('Several small branches (commonly about four or five; the number varies) from the end of the splenic artery or from its terminal branches at the splenic hilum. Four are shown here.', '數條小分支（常見約四到五條，條數有個體差異），起自脾門處的脾動脈末端或其末梢分支；這裡顯示四條。'),
     course: b('They run a short way in the gastrosplenic ligament and reach the fundus and the upper part of the greater curvature, where they join the left gastric and left gastro-omental arteries.', '在胃脾韌帶內走很短一段，到達胃底與大彎上部，並與左胃動脈、左胃網膜動脈吻合。'),
     rel: b('The short gastric veins run with them toward the splenic hilum.', '短胃靜脈與它們一起朝脾門走。'),
     fn: b('They supply the fundus, which has no other large artery of its own.', '供應胃底，這一區沒有其他較大的專屬動脈。'),
     note: b('Schematic model: the course follows the usual description and the end points are placed on the model surface.', '示意模型：走向依一般描述，起止點放在模型的表面上。'),
   }, {quizSystem: 'arterial', schematic: true}),
   art('Posterior gastric artery', 'Posterior gastric artery', '後胃動脈', {
-    loc: b('A small, inconstant branch of the middle part of the splenic artery.', '脾動脈中段發出的小分支，並非每個人都有。'),
+    loc: b('A small branch that is not always present; it usually arises from the middle part of the splenic artery, sometimes from the left gastric artery. Shown here from the splenic artery.', '不一定存在的小分支；通常起自脾動脈中段，有時起自左胃動脈。這裡顯示起自脾動脈的情形。'),
     course: b('It climbs behind the lesser sac, in the fold between the stomach and the diaphragm, to the back wall of the fundus.', '在網膜囊後方、胃與橫膈之間的皺褶內向上爬，到達胃底的後壁。'),
     rel: b('It lies behind the lesser sac, in the peritoneal fold between the stomach and the diaphragm, and its vein runs with it.', '位於網膜囊後方、胃與橫膈之間的腹膜皺褶內，靜脈與它同行。'),
     fn: b('It supplies the back wall of the fundus and the cardia region.', '供應胃底後壁與賁門區。'),
