@@ -29,6 +29,7 @@ assert.deepEqual(chunkSizes(0, 8), []);
 let lessonCount = 0, structureCount = 0;
 const empty = [];
 for (const [id, def] of Object.entries(QUIZ_REGIONS)) {
+  if (def.view) continue; // 頭 and 頸 are views of the head-and-neck bank: their questions are checked once, under head-neck
   const catalogue = catalogueOf(def);
   for (const side of ['both', 'right', 'left']) for (const section of def.sections) {
     // structures whose availability leaves the guided lessons out (the decussation of the superior cerebellar peduncles: level 3 only) are legitimately in NO lesson, so the lessons cover the pool minus them

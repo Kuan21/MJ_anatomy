@@ -122,6 +122,7 @@ const summary = [], spaceReport = [];
 // node scripts/prepare-quiz.mjs --region=abdomen builds one region only (local use while working on it)
 const onlyRegion = process.argv.find(a => a.startsWith('--region='))?.slice(9);
 for (const region of Object.keys(QUIZ_REGIONS)) {
+  if (QUIZ_REGIONS[region].view) continue; // 頭 and 頸 read the head-neck bank
   if (onlyRegion && region !== onlyRegion) continue;
   const def = QUIZ_REGIONS[region], short = def.file.replace(/^quiz-|\.json$/g, '');
   const items = [], structures = new Map(), hnExcluded = [];

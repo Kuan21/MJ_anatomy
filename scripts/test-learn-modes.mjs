@@ -96,7 +96,7 @@ try {
   };
   const learn = await hrefs('app/quiz/learn-hub.tsx');
   assert.ok(learn.some(([id, href]) => id === FAKE && href === `#/learn/${FAKE}`), 'the learning hub lists the new region');
-  for (const id of regionIds().filter(i => i !== FAKE)) assert.ok(learn.some(([p]) => p === id) , `${id} is in the learning hub`);
+  for (const id of regionIds().filter(i => i !== FAKE && !QUIZ_REGIONS[i].hidden)) assert.ok(learn.some(([p]) => p === id) , `${id} is in the learning hub`);
 } finally { delete QUIZ_REGIONS[FAKE]; }
 assert.ok(!regionIds().includes(FAKE));
 
