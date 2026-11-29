@@ -834,20 +834,20 @@
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明
-- 下顎第一恆大臼齒（lower first secondary molar tooth）：缺 說明
-- 下顎第一恆小臼齒（lower first secondary premolar tooth）：缺 說明
-- 下顎第二恆大臼齒（lower second secondary molar tooth）：缺 說明
-- 下顎第二恆小臼齒（lower second secondary premolar tooth）：缺 說明
-- 下顎恆中切齒（lower central secondary incisor tooth）：缺 說明
-- 下顎恆側切齒（lower lateral secondary incisor tooth）：缺 說明
-- 下顎恆犬齒（lower secondary canine tooth）：缺 說明
-- 上顎第一恆大臼齒（upper first secondary molar tooth）：缺 說明
-- 上顎第一恆小臼齒（upper first secondary premolar tooth）：缺 說明
-- 上顎第二恆大臼齒（upper second secondary molar tooth）：缺 說明
-- 上顎第二恆小臼齒（upper second secondary premolar tooth）：缺 說明
-- 上顎恆中切齒（upper central secondary incisor tooth）：缺 說明
-- 上顎恆側切齒（upper lateral secondary incisor tooth）：缺 說明
-- 上顎恆犬齒（upper secondary canine tooth）：缺 說明
+- 下排第一顆臼齒（first lower molar tooth）：缺 說明
+- 下排第一顆前臼齒（first lower premolar tooth）：缺 說明
+- 下排第二顆臼齒（second lower molar tooth）：缺 說明
+- 下排第二顆前臼齒（second lower premolar tooth）：缺 說明
+- 下排中門齒（lower central incisor tooth）：缺 說明
+- 下排側門齒（lower lateral incisor tooth）：缺 說明
+- 下排犬齒（lower canine tooth）：缺 說明
+- 上排第一顆臼齒（first upper molar tooth）：缺 說明
+- 上排第一顆前臼齒（first upper premolar tooth）：缺 說明
+- 上排第二顆臼齒（second upper molar tooth）：缺 說明
+- 上排第二顆前臼齒（second upper premolar tooth）：缺 說明
+- 上排中門齒（upper central incisor tooth）：缺 說明
+- 上排側門齒（upper lateral incisor tooth）：缺 說明
+- 上排犬齒（upper canine tooth）：缺 說明
 - 外直肌制止韌帶（Check ligament of left lateral rectus）：缺 說明
 - 睫狀冠（corona ciliaris）：缺 說明
 - 內直肌制止韌帶（Check ligament of left medial rectus）：缺 說明
@@ -968,20 +968,20 @@
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明
-- 下顎第一恆大臼齒（lower first secondary molar tooth）：缺 說明
-- 下顎第一恆小臼齒（lower first secondary premolar tooth）：缺 說明
-- 下顎第二恆大臼齒（lower second secondary molar tooth）：缺 說明
-- 下顎第二恆小臼齒（lower second secondary premolar tooth）：缺 說明
-- 下顎恆中切齒（lower central secondary incisor tooth）：缺 說明
-- 下顎恆側切齒（lower lateral secondary incisor tooth）：缺 說明
-- 下顎恆犬齒（lower secondary canine tooth）：缺 說明
-- 上顎第一恆大臼齒（upper first secondary molar tooth）：缺 說明
-- 上顎第一恆小臼齒（upper first secondary premolar tooth）：缺 說明
-- 上顎第二恆大臼齒（upper second secondary molar tooth）：缺 說明
-- 上顎第二恆小臼齒（upper second secondary premolar tooth）：缺 說明
-- 上顎恆中切齒（upper central secondary incisor tooth）：缺 說明
-- 上顎恆側切齒（upper lateral secondary incisor tooth）：缺 說明
-- 上顎恆犬齒（upper secondary canine tooth）：缺 說明
+- 下排第一顆臼齒（first lower molar tooth）：缺 說明
+- 下排第一顆前臼齒（first lower premolar tooth）：缺 說明
+- 下排第二顆臼齒（second lower molar tooth）：缺 說明
+- 下排第二顆前臼齒（second lower premolar tooth）：缺 說明
+- 下排中門齒（lower central incisor tooth）：缺 說明
+- 下排側門齒（lower lateral incisor tooth）：缺 說明
+- 下排犬齒（lower canine tooth）：缺 說明
+- 上排第一顆臼齒（first upper molar tooth）：缺 說明
+- 上排第一顆前臼齒（first upper premolar tooth）：缺 說明
+- 上排第二顆臼齒（second upper molar tooth）：缺 說明
+- 上排第二顆前臼齒（second upper premolar tooth）：缺 說明
+- 上排中門齒（upper central incisor tooth）：缺 說明
+- 上排側門齒（upper lateral incisor tooth）：缺 說明
+- 上排犬齒（upper canine tooth）：缺 說明
 - 外直肌制止韌帶（Check ligament of left lateral rectus）：缺 說明
 - 睫狀冠（corona ciliaris）：缺 說明
 - 內直肌制止韌帶（Check ligament of left medial rectus）：缺 說明
