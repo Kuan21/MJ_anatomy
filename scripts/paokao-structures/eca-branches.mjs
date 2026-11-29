@@ -31,8 +31,9 @@ export const ORIGINS = {
   'maxillary artery': {arc: 72, wall: [-.35, .05, .94]},
   'superficial temporal artery': {end: true},   // the continuation of the external carotid artery: starts on its last ring and closes its open end
   // branches of branches: {from} leaves the wall of the named branch at the point of it nearest to the first waypoint; {fromEnd} continues the named branch from its last ring
-  'inferior labial artery': {from: 'facial artery'},
-  'superior labial artery': {from: 'facial artery'},
+  // the labial arteries leave the facial artery at an acute angle: the origin is `back` mm upstream (towards the external carotid) of the point of the facial artery nearest to the first waypoint
+  'inferior labial artery': {from: 'facial artery', back: 5},
+  'superior labial artery': {from: 'facial artery', back: 5},
   'lateral nasal artery': {from: 'facial artery'},
   'angular artery': {fromEnd: 'facial artery'},
   'frontal branch of superficial temporal artery': {fromEnd: 'superficial temporal artery'},
@@ -93,12 +94,14 @@ export const BRANCHES = [
       course: ['Ascends in front of the ear, crosses the posterior root of the zygomatic arch under the skin, and divides above it into frontal and parietal branches in the temple', '在耳前上行，於皮下越過顴弓後根，在其上方的顳部分成額支與頂支'],
       supply: ['Scalp of the temple and the side of the head, the parotid gland and the face (transverse facial artery)', '顳部與頭側頭皮、腮腺與面部（經橫面動脈）']}},
   {key: 'inferior labial artery', en: 'inferior labial artery', zh: '下唇動脈', r: [.75, .5],
-    pts: [{skin: [29, 1526], depth: 4, dir: 'front'}, {skin: [21, 1527.5], depth: 4, dir: 'front'}, {skin: [12, 1528], depth: 4, dir: 'front'}, {skin: [5, 1528], depth: 4, dir: 'front'}, {skin: [-1, 1528], depth: 4, dir: 'front'}],
+    // curved along the lower lip just inside its free margin (lowest in the midline, rising towards the angle of the mouth), crossing the midline by 1 mm to meet its partner
+    pts: [{skin: [31.5, 1531], depth: 4, dir: 'front'}, {skin: [26, 1533.5], depth: 4, dir: 'front'}, {skin: [20, 1534], depth: 4, dir: 'front'}, {skin: [13.5, 1533], depth: 4, dir: 'front'}, {skin: [7, 1532], depth: 4, dir: 'front'}, {skin: [-1, 1531.5], depth: 4, dir: 'front'}],
     card: {origin: ['Facial artery, near the angle of the mouth', '顏面動脈，靠近口角處'],
       course: ['Runs medially in the lower lip, between the orbicularis oris and the lining of the lip, to meet its partner of the other side near the midline', '在下唇內向內側走，位於口輪匝肌與唇黏膜之間，在中線附近與對側同名動脈相接'],
       supply: ['Lower lip and the skin and muscles around it', '下唇及其周圍的皮膚與肌肉']}},
   {key: 'superior labial artery', en: 'superior labial artery', zh: '上唇動脈', r: [.8, .5],
-    pts: [{skin: [29, 1540], depth: 4, dir: 'front'}, {skin: [21, 1542.5], depth: 4, dir: 'front'}, {skin: [12, 1543.5], depth: 4, dir: 'front'}, {skin: [5, 1543.5], depth: 4, dir: 'front'}, {skin: [-1, 1543.5], depth: 4, dir: 'front'}],
+    // curved along the upper lip just inside its free margin, crossing the midline by 1 mm to meet its partner
+    pts: [{skin: [30.5, 1538.5], depth: 4, dir: 'front'}, {skin: [25, 1538], depth: 4, dir: 'front'}, {skin: [19, 1539], depth: 4, dir: 'front'}, {skin: [12.5, 1540.2], depth: 4, dir: 'front'}, {skin: [6, 1540.8], depth: 4, dir: 'front'}, {skin: [-1, 1540.8], depth: 4, dir: 'front'}],
     card: {origin: ['Facial artery, near the angle of the mouth (above the inferior labial artery)', '顏面動脈，靠近口角處（下唇動脈上方）'],
       course: ['Runs medially in the upper lip, between the orbicularis oris and the lining of the lip, to meet its partner of the other side near the midline; gives a small branch to the nasal septum', '在上唇內向內側走，位於口輪匝肌與唇黏膜之間，在中線附近與對側同名動脈相接；並分出細支到鼻中隔'],
       supply: ['Upper lip, the front of the nasal septum and the ala of the nose', '上唇、鼻中隔前部與鼻翼']}},
@@ -217,7 +220,10 @@ export function resolve(U, S, def, built = {}) {
   if (o.from) {
     const b = built[o.from]; let i = 0, best = Infinity;
     for (let k = 8; k < b.path.length - 8; k++) { const d = len(sub(b.path[k], pts[0])); if (d < best) { best = d; i = k; } }
-    return {origin: add(b.path[i], mul(unit(sub(pts[0], b.path[i])), b.radius(i) * .55)), pts, parentIndex: i};
+    if (o.back) { let a = 0; while (i > 8 && a < o.back / 1000) { a += len(sub(b.path[i], b.path[i - 1])); i--; } }
+    // the first ring sits inside the parent, moved towards the branch across the parent's axis (the part of the direction to the first waypoint that is square to the parent)
+    const tg = unit(sub(b.path[i + 1], b.path[i - 1])), to = sub(pts[0], b.path[i]), across = o.back ? unit(sub(to, mul(tg, dot(to, tg)))) : unit(to);   // (lateral nasal artery: as before)
+    return {origin: add(b.path[i], mul(across, b.radius(i) * .55)), pts, parentIndex: i};
   }
   const ref = S.ref.at(o.arc / 1000), wall = unit(mirror(o.wall, S.sx));
   return {origin: add(ref.c, mul(wall, ref.r * .55)), pts};
