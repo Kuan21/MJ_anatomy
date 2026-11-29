@@ -2203,3 +2203,128 @@ Object.assign(CARD_EXTRAS, {
  },
 });
 // ===== AB-A4 end =====
+// ===== CA1 begin: abdominal wall, inguinal region, scrotal coverings of the testis, mesenteric arcades, bile duct and peritoneal spaces (card batch CA1). Standard anatomy only; a field we are not sure of stays out. =====
+CARD_EXTRAS['tendinous intersection'] = CARD_EXTRAS['tendinous intersections'];
+CARD_EXTRAS['semilunar line'] = CARD_EXTRAS['semilunar line (linea semilunaris)'];
+CARD_EXTRAS['hepatopancreatic ampulla'] = CARD_EXTRAS['hepatopancreatic ampulla (ampulla of vater)'];
+CARD_EXTRAS['sphincter of the hepatopancreatic ampulla'] = CARD_EXTRAS['sphincter of ampulla (sphincter of oddi)'];
+CARD_EXTRAS['cystohepatic triangle'] = CARD_EXTRAS["calot's triangle (cystohepatic triangle)"];
+Object.assign(CARD_EXTRAS, {
+ 'urachus': {
+ 位置: e('從膀胱頂向上走到臍的細長纖維索，長約 5 公分，位於腹壁深層的腹膜外間隙，在腹橫筋膜與腹膜之間，沿腹前壁中線上行', 'A slender fibrous cord running from the apex of the bladder up to the umbilicus, about 5 cm long, in the extraperitoneal space of the lower abdominal wall, between the transversalis fascia and the peritoneum, along the midline'),
+ 組成: e('胚胎期尿囊的殘餘，出生後管腔閉塞成纖維索，成為臍正中韌帶；內部有時殘留上皮細胞的痕跡', 'The remnant of the embryonic allantois, whose lumen closes after birth to leave a fibrous cord, the median umbilical ligament; traces of epithelium may remain inside'),
+ 毗鄰: e('位於左、右臍內側韌帶（閉鎖的臍動脈）之間；使腹膜在其表面隆起成臍正中皺襞', 'Lies between the two medial umbilical ligaments (the obliterated umbilical arteries); it lifts the peritoneum into the median umbilical fold'),
+ 作用: e('出生後沒有功能，只是胚胎構造的遺跡；若管腔未閉可形成臍尿管瘻、囊腫或竇道，造成臍部漏尿或感染', 'It has no function after birth and is only an embryonic remnant; if the lumen stays open it can form a patent urachus, cyst or sinus, causing urine leakage or infection at the umbilicus'),
+ },
+ 'cremasteric artery': {
+ 來源: e('通常為下腹壁動脈的分支，在腹股溝深環附近發出', 'Usually a branch of the inferior epigastric artery, arising near the deep inguinal ring'),
+ 走向: e('隨精索經腹股溝管下行，走在提睪肌筋膜內，貼著提睪肌的肌束，進入陰囊', 'Descends with the spermatic cord through the inguinal canal, running within the cremasteric fascia among the fibres of cremaster into the scrotum'),
+ 主要分支: e('分支到提睪肌與提睪肌筋膜；與睪丸動脈及輸精管動脈互相吻合', 'Branches to the cremaster muscle and cremasteric fascia; it anastomoses with the testicular artery and the artery to the ductus deferens'),
+ 供應範圍: e('提睪肌、提睪肌筋膜與精索的被膜；經吻合與睪丸動脈共同構成睪丸的側支循環', 'The cremaster muscle, cremasteric fascia and coverings of the spermatic cord; through its anastomoses it contributes to the collateral supply of the testis'),
+ },
+ 'cremasteric vein': {
+ 來源: e('由提睪肌與提睪肌筋膜的小靜脈匯成，與提睪肌動脈伴行', 'Formed from small veins of the cremaster muscle and cremasteric fascia, accompanying the cremasteric artery'),
+ 走向: e('隨精索上行經腹股溝管，到腹股溝深環附近', 'Ascends with the spermatic cord through the inguinal canal to the region of the deep inguinal ring'),
+ 主要分支: e('沒有明顯的主要分支，與蔓狀靜脈叢之間有交通支', 'No notable named tributaries; it has communications with the pampiniform plexus'),
+ 引流範圍: e('提睪肌、提睪肌筋膜與精索被膜；主要匯入下腹壁靜脈', 'The cremaster muscle, cremasteric fascia and coverings of the spermatic cord; it drains mainly into the inferior epigastric vein'),
+ },
+ 'tunica vaginalis': {
+ 位置: e('由腹膜鞘突遺留下來的漿膜囊，包在睪丸與附睪前外側；分壁層與臟層，兩層在睪丸後緣（血管神經進入處）相接', 'A serous sac left from the processus vaginalis of the peritoneum, enclosing the front and sides of the testis and epididymis; it has parietal and visceral layers that meet at the posterior border of the testis, where vessels and nerves enter'),
+ 毗鄰: e('壁層貼著精索內筋膜，臟層貼著睪丸白膜與附睪；兩層之間是含少量漿液的潛在腔隙', 'The parietal layer lies against the internal spermatic fascia and the visceral layer against the tunica albuginea and epididymis; the potential cavity between them holds a little serous fluid'),
+ 作用: e('潤滑兩層表面，讓睪丸能在陰囊內滑動；鞘突未閉或液體積聚可造成先天性疝或睪丸鞘膜積水', 'Lubricates the two surfaces so that the testis can move within the scrotum; a patent processus vaginalis or collected fluid gives a congenital hernia or hydrocele of the testis'),
+ },
+ 'visceral layer of tunica vaginalis': {
+ 位置: e('緊貼睪丸白膜表面，也覆蓋附睪的大部分，在睪丸後緣處折返成壁層', 'Closely applied to the surface of the tunica albuginea and covering most of the epididymis; it turns back into the parietal layer at the posterior border of the testis'),
+ 毗鄰: e('外側隔著鞘膜腔與壁層相對；睪丸與附睪之間形成附睪竇', 'Faces the parietal layer across the cavity of the tunica vaginalis; between the testis and epididymis it forms the sinus of the epididymis'),
+ 作用: e('漿膜的光滑表面，與壁層相互滑動以減少摩擦；睪丸後緣沒有它覆蓋，血管與神經由此進出', 'A smooth serous surface that glides on the parietal layer to reduce friction; the posterior border of the testis is uncovered by it and is where vessels and nerves enter and leave'),
+ },
+ 'parietal layer of tunica vaginalis': {
+ 位置: e('貼附於精索內筋膜內面，範圍較臟層廣，向上可延伸到精索下端與睪丸上方', 'Lines the inner surface of the internal spermatic fascia and extends more widely than the visceral layer, upward over the lower end of the spermatic cord and above the testis'),
+ 毗鄰: e('外側依序為精索內筋膜、提睪肌與提睪肌筋膜、精索外筋膜、肉膜與陰囊皮膚；內側隔著鞘膜腔與臟層相對', 'Its outer coverings are the internal spermatic fascia, the cremaster muscle and cremasteric fascia, the external spermatic fascia, dartos and scrotal skin; it faces the visceral layer across the cavity'),
+ 作用: e('構成鞘膜腔的外壁；鞘膜積水時液體積聚在壁層與臟層之間', 'Forms the outer wall of the cavity of the tunica vaginalis; in a hydrocele fluid collects between the parietal and visceral layers'),
+ },
+ 'tunica albuginea of testis': {
+ 附著: e('包在睪丸外面的緻密纖維囊，外面覆有睪丸鞘膜臟層，後緣增厚並向內伸入睪丸成睪丸縱隔', 'The dense fibrous capsule of the testis, covered by the visceral layer of the tunica vaginalis; along the posterior border it thickens and projects inward as the mediastinum testis'),
+ 毗鄰: e('內面是含血管的疏鬆結締組織；由縱隔向四周發出纖維隔，把睪丸分成約 200 至 300 個錐形小葉', 'Its inner surface is lined by vascular loose connective tissue; fibrous septa pass from the mediastinum to divide the testis into about 200 to 300 conical lobules'),
+ 作用: e('保護並維持睪丸的形狀，並提供生精小管的支架；包膜堅韌，睪丸腫脹或扭轉時因不易擴張而疼痛劇烈', 'Protects the testis and keeps its shape, supporting the seminiferous tubules; the tough capsule does not stretch easily, so swelling or torsion is very painful'),
+ },
+ 'seminiferous tubule': {
+ 位置: e('位於睪丸小葉內，每個小葉有一至數條，高度彎曲盤繞', 'Within the lobules of the testis, one to several in each lobule, tightly coiled'),
+ 組成: e('管壁由生精上皮構成，含各階段的生殖細胞與支持細胞（Sertoli 細胞）；管間的間質中有間質細胞（Leydig 細胞）分泌睪固酮；末端變直成直小管，通往睪丸網', 'The wall is a germinal epithelium containing germ cells at all stages and supporting Sertoli cells, with Leydig cells in the interstitium secreting testosterone; the ends straighten into the straight tubules leading to the rete testis'),
+ 毗鄰: e('外周被睪丸白膜發出的纖維隔包圍；直小管在縱隔處進入睪丸網', 'Surrounded by the septa from the tunica albuginea; the straight tubules enter the rete testis in the mediastinum'),
+ 血液供應: e('睪丸動脈（來自腹主動脈），並與輸精管動脈和提睪肌動脈吻合', 'The testicular artery (from the abdominal aorta), with anastomoses from the artery to the ductus deferens and the cremasteric artery'),
+ 神經支配: e('睪丸神經叢（交感神經與內臟感覺纖維）', 'The testicular plexus (sympathetic and visceral sensory fibres)'),
+ 作用: e('進行精子生成，並由支持細胞供應養分與形成血睪障壁；溫度須略低於體溫，所以睪丸位於陰囊內', 'The site of spermatogenesis, with Sertoli cells nourishing the germ cells and forming the blood-testis barrier; it needs a temperature slightly below body temperature, which is why the testis lies in the scrotum'),
+ },
+ 'superficial fascia of abdomen': {
+ 組成: e('位於皮膚下方的皮下組織，分兩層：淺層為含脂肪的坎珀筋膜，深層為較薄的膜性層斯卡帕筋膜；膜性層在臍以下才明顯，中線與白線、恥骨聯合相連', 'The subcutaneous tissue under the skin in two layers: a superficial fatty layer (Camper) and a deeper thin membranous layer (Scarpa) that is distinct below the umbilicus and attached to the linea alba and pubic symphysis in the midline'),
+ 毗鄰: e('深面是腹部深筋膜與腹外斜肌及其腱膜；膜性層向下在腹股溝韌帶下方約一指寬處與大腿闊筋膜相連，向內下延續為陰莖與陰囊的肉膜及會陰淺筋膜（柯利斯筋膜）', 'Deep to it lie the deep fascia of the abdomen and external oblique with its aponeurosis; the membranous layer fuses with the fascia lata about a finger-breadth below the inguinal ligament and continues down and medially as the dartos of the penis and scrotum and the superficial perineal fascia (Colles)'),
+ 作用: e('儲存脂肪與保溫，並使皮膚能在深層結構上滑動；其附著方式決定液體的蔓延：尿道破裂時尿液可由會陰上行到下腹壁，但不會進入大腿', 'Stores fat and insulates, and lets the skin glide over deeper structures; its attachments direct fluid spread: urine from a torn urethra can pass from the perineum up into the lower abdominal wall but not into the thigh'),
+ },
+ 'deep fascia of abdomen': {
+ 附著: e('覆蓋腹外斜肌外面與其腱膜的一層薄結締組織膜，向上續接胸部的胸筋膜，向下連於腹股溝韌帶與大腿闊筋膜', 'A thin connective-tissue membrane over the outer surface of external oblique and its aponeurosis, continuous above with the pectoral fascia and below attached to the inguinal ligament and continuous with the fascia lata'),
+ 毗鄰: e('淺面是淺筋膜的膜性層，深面直接貼著腹外斜肌；與腹橫筋膜是不同的層次，兩者之間隔著腹壁三層肌肉', 'Superficial to it is the membranous layer of the superficial fascia, and deep to it lies external oblique; it is distinct from the transversalis fascia, from which it is separated by the three flat muscles of the wall'),
+ 作用: e('覆蓋在腹外斜肌與其腱膜外面，十分薄，常不能單獨分離；腹壁各層肌肉之間另有各自的薄層筋膜', 'A very thin layer over the outer surface of external oblique and its aponeurosis that is often not separable on its own; each of the muscle layers of the wall has its own thin investing fascia'),
+ },
+ 'parietal peritoneum': {
+ 附著: e('襯在腹腔與骨盆腔內壁的漿膜，外側貼著腹橫筋膜並隔著一層腹膜外脂肪；向下進入骨盆，向上覆蓋橫膈下面', 'The serous membrane lining the walls of the abdominal and pelvic cavities, lying against the transversalis fascia with a layer of extraperitoneal fat between; it passes down into the pelvis and covers the underside of the diaphragm'),
+ 毗鄰: e('在腹前壁內面形成臍正中、臍內側與臍外側皺襞（下腹壁血管在外側皺襞內）；向器官表面反折成臟層腹膜，兩層之間是腹膜腔', 'On the inner surface of the anterior abdominal wall it forms the median, medial and lateral umbilical folds (the inferior epigastric vessels lie in the lateral fold); it reflects onto organs as the visceral peritoneum, and the space between the layers is the peritoneal cavity'),
+ 作用: e('分泌少量漿液潤滑腹腔；由體神經（肋間神經、肋下神經與腰神經）支配，所以疼痛定位明確，例如闌尾炎波及壁層腹膜時痛點轉到右下腹；橫膈部分由膈神經支配', 'Secretes a little serous fluid to lubricate the cavity; it is supplied by somatic nerves (intercostal, subcostal and lumbar), so its pain is well localised, as when appendicitis reaches it and the pain shifts to the right lower abdomen; the diaphragmatic part is supplied by the phrenic nerve'),
+ },
+ 'inguinal triangle': {
+ 位置: e('位於下腹壁內面的三角形區域，在腹股溝管深環的內側，也稱海氏三角（Hesselbach 三角）', 'A triangular area on the inner surface of the lower abdominal wall, medial to the deep inguinal ring, also called Hesselbach triangle'),
+ 邊界: e('外側為下腹壁動脈與靜脈，內側為腹直肌外緣，下方為腹股溝韌帶；底部由腹橫筋膜與其內側的聯合腱構成', 'Laterally the inferior epigastric vessels, medially the lateral border of rectus abdominis, below the inguinal ligament; the floor is formed by the transversalis fascia reinforced medially by the conjoint tendon'),
+ 內容物: e('沒有重要結構通過；其淺面有精索（或子宮圓韌帶）及髂腹股溝神經橫過下部，深面（腹腔面）是腹膜；內側有臍內側皺襞，外側有臍外側皺襞（內有下腹壁血管）', 'No important structure passes through it; the spermatic cord (or round ligament) and the ilioinguinal nerve cross its lower part in front, the peritoneum lies behind it, with the medial umbilical fold at its medial side and the lateral umbilical fold (containing the inferior epigastric vessels) laterally'),
+ 臨床意義: e('此處腹壁較薄弱，腹腔內容物由此向前突出，不經過深環而直接頂出腹壁，稱直接腹股溝疝，位於下腹壁血管的內側（間接疝則在其外側經深環進入）', 'The wall is relatively weak here; abdominal contents push straight forward without passing through the deep ring, a direct inguinal hernia, medial to the inferior epigastric vessels (an indirect hernia enters lateral to them through the deep ring)'),
+ },
+ 'femoral canal': {
+ 位置: e('股鞘最內側的小腔室，長約 1 至 2 公分，由股環向下延伸到隱靜脈裂孔附近，位於股靜脈的內側', 'The most medial compartment of the femoral sheath, about 1 to 2 cm long, extending down from the femoral ring toward the saphenous opening, medial to the femoral vein'),
+ 邊界: e('上口為股環：前方是腹股溝韌帶，後方是恥骨梳韌帶與恥骨肌筋膜，內側是腔隙韌帶，外側是股靜脈；管壁由股鞘構成', 'The upper opening is the femoral ring: the inguinal ligament in front, the pectineal ligament and pectineal fascia behind, the lacunar ligament medially and the femoral vein laterally; the walls are formed by the femoral sheath'),
+ 內容物: e('疏鬆的脂肪、淋巴管與一個深腹股溝淋巴結（克洛凱淋巴結）；沒有血管或神經', 'Loose fat, lymphatic vessels and a deep inguinal lymph node (node of Cloquet); no vessels or nerves'),
+ 臨床意義: e('是股疝的出口：腸管或網膜由股環擠入此管，疝囊位於恥骨粗隆的外下方；股環邊緣堅硬，容易發生嵌頓與絞窄，女性較常見', 'The route of a femoral hernia: bowel or omentum is pushed into the canal through the femoral ring, with the sac appearing below and lateral to the pubic tubercle; the rigid margins of the ring make incarceration and strangulation likely, and it is commoner in women'),
+ },
+ "mcburney's point": {
+ 位置: e('體表投影的標誌點，在右髂前上棘與臍的連線上，距髂前上棘約三分之一處（外三分之一與內三分之二交界）', 'A surface landmark on the line from the right anterior superior iliac spine to the umbilicus, about one-third of the way from the spine (junction of the lateral third and medial two-thirds)'),
+ 毗鄰: e('不是解剖構造，只是依上述兩個標誌定出的體表點；闌尾尖端的位置多變（盲腸後位、骨盆位等），所以此點只是壓痛的大致參考，不一定正對闌尾基部。其下由淺入深依序為皮膚、淺筋膜、腹外斜肌腱膜、腹內斜肌、腹橫肌、腹橫筋膜、腹膜外脂肪與壁層腹膜；深面通常對著盲腸與闌尾附近', 'It is not an anatomical structure but a surface point fixed from the two landmarks above; the tip of the appendix lies in many positions (retrocaecal, pelvic and others), so the point is only a rough guide and may not lie exactly over the base. Beneath it, from superficial to deep, lie skin, superficial fascia, the external oblique aponeurosis, internal oblique, transversus abdominis, transversalis fascia, extraperitoneal fat and parietal peritoneum; deep to these is usually the region of the caecum and appendix'),
+ 臨床意義: e('急性闌尾炎的壓痛點：發炎波及壁層腹膜後，疼痛由臍周轉移並固定在此；手術切口（格子切口）也常選在此處附近', 'The point of tenderness in acute appendicitis: once inflammation reaches the parietal peritoneum the pain shifts from the umbilical region and settles here; the gridiron incision is also placed near it'),
+ },
+ 'arterial arcades': {
+ 來源: e('由上腸繫膜動脈發出的空腸動脈與迴腸動脈的分支，在腸繫膜內互相吻合而成', 'Formed in the mesentery by anastomosis of branches of the jejunal and ileal arteries, which come from the superior mesenteric artery'),
+ 走向: e('空腸與迴腸動脈各分成上、下支，與相鄰動脈的分支相連成弓形環；空腸多為一至兩層弓，迴腸愈往末端層數愈多（三至五層）', 'Each jejunal and ileal artery divides into ascending and descending branches that join neighbouring branches in loops; the jejunum has one or two tiers of arcades, the ileum more (three to five) toward its end'),
+ 主要分支: e('由弓發出直血管，到達腸壁', 'The vasa recta, which pass from the arcades to the intestinal wall'),
+ 供應範圍: e('空腸與迴腸；弓的吻合使單一動脈受阻時仍有側支血流', 'The jejunum and ileum; the anastomoses keep collateral flow when a single artery is blocked'),
+ },
+ 'vasa recta': {
+ 來源: e('由腸繫膜內的動脈弓發出的終末小動脈（結腸則由邊緣動脈發出）', 'Terminal small arteries given off from the arcades in the mesentery (in the colon, from the marginal artery)'),
+ 走向: e('由動脈弓發出後筆直走向腸壁，經繫膜緣進入，交替分向腸的前面與後面，再包繞腸壁', 'Run straight from the arcades to the mesenteric border of the gut and pass alternately to its anterior and posterior surfaces, then encircle the wall'),
+ 主要分支: e('在腸壁內發出細小分支，相互之間吻合很少', 'Give small branches within the wall, with few anastomoses between them'),
+ 供應範圍: e('空腸與迴腸壁（或結腸壁）；空腸的直血管較長，迴腸的較短而且弓的層數多；一支受阻時該段腸壁容易缺血壞死', 'The wall of the jejunum and ileum (or colon); those of the jejunum are longer and those of the ileum shorter, with more tiers of arcades; blockage of one threatens infarction of that segment of wall'),
+ },
+ 'common bile duct': {
+ 位置: e('由膽囊管與總肝管匯合而成，長約七公分，先走在肝十二指腸韌帶游離緣內，再經十二指腸上部後方與胰頭後面，最後穿入十二指腸降部壁，多數與主胰管匯合成肝胰壺腹，少數兩管分別開口', 'Formed by the union of the cystic and common hepatic ducts, about 7 cm long; it runs first in the free edge of the hepatoduodenal ligament, then behind the first part of the duodenum and the head of the pancreas, and finally enters the wall of the descending duodenum; in most people it joins the main pancreatic duct to form the hepatopancreatic ampulla, while in a few the two ducts open separately'),
+ 組成: e('分為四段：十二指腸上部以上（上段）、十二指腸後方（後段）、胰頭內或胰頭後溝（胰段）與十二指腸壁內（壁內段）；管壁為單層柱狀上皮與纖維肌層', 'Four parts: above the duodenum (supraduodenal), behind it (retroduodenal), in or behind the pancreatic head (pancreatic) and within the duodenal wall (intramural); the wall has a simple columnar lining and a fibromuscular layer'),
+ 毗鄰: e('在肝十二指腸韌帶內位於肝固有動脈的右側與門靜脈的前方；後方為門靜脈與下腔靜脈；末端與主胰管匯合成肝胰壺腹', 'In the hepatoduodenal ligament it lies to the right of the proper hepatic artery and in front of the portal vein, with the inferior vena cava further behind; its end joins the main pancreatic duct at the hepatopancreatic ampulla'),
+ 血液供應: e('膽囊動脈、肝右動脈、後上胰十二指腸動脈與胃十二指腸動脈的小分支，沿管壁左右兩側縱行', 'Small branches of the cystic, right hepatic, posterior superior pancreaticoduodenal and gastroduodenal arteries, running along its two sides'),
+ 神經支配: e('腹腔叢的交感纖維與迷走神經的副交感纖維', 'Sympathetic fibres from the celiac plexus and parasympathetic fibres from the vagus nerve'),
+ 作用: e('把肝與膽囊的膽汁輸入十二指腸；膽結石或胰頭腫瘤阻塞會造成黃疸', 'Carries bile from the liver and gallbladder into the duodenum; obstruction by a gallstone or a tumour of the pancreatic head causes jaundice'),
+ },
+ 'omental foramen': {
+ 位置: e('連通網膜囊與大腹膜腔的狹窄開口，位於肝十二指腸韌帶游離緣的後方，約在第 12 胸椎至第 1 腰椎高度', 'The narrow opening joining the lesser sac to the greater sac, behind the free edge of the hepatoduodenal ligament, at about the level of T12 to L1'),
+ 邊界: e('前界為肝十二指腸韌帶游離緣（內有總膽管、肝固有動脈與門靜脈）；後界為覆有腹膜的下腔靜脈；上界為肝尾葉；下界為十二指腸上部', 'In front, the free edge of the hepatoduodenal ligament (containing the common bile duct, proper hepatic artery and portal vein); behind, the peritoneum-covered inferior vena cava; above, the caudate lobe of the liver; below, the first part of the duodenum'),
+ 內容物: e('只是一個開口，沒有結構穿過；大小約可容納一根手指', 'It is an opening only, with no structure passing through; it admits about one finger'),
+ 臨床意義: e('手術時以手指伸入此孔、壓迫前方的肝十二指腸韌帶，可暫時阻斷肝動脈與門靜脈血流；腸管也可能經此孔形成內疝', 'At surgery a finger placed in the foramen and thumb in front compress the hepatoduodenal ligament to control hepatic arterial and portal flow temporarily; bowel may also herniate through it as an internal hernia'),
+ },
+ 'lesser sac': {
+ 位置: e('位於小網膜與胃的後方、胰與左腎的前方的腹膜囊，是腹膜腔的一個憩室，即網膜囊（小囊）', 'A peritoneal pouch behind the lesser omentum and stomach and in front of the pancreas and left kidney, a diverticulum of the peritoneal cavity, also called the omental bursa'),
+ 邊界: e('前壁為小網膜、胃後壁與胃結腸韌帶；後壁為覆蓋胰、左腎、左腎上腺與橫膈的腹膜；上方為肝尾葉與橫膈；左側為脾與胃脾韌帶、脾腎韌帶；下方延伸到大網膜內', 'Anterior wall: lesser omentum, back of the stomach and gastrocolic ligament; posterior wall: peritoneum over the pancreas, left kidney, left suprarenal gland and diaphragm; above, the caudate lobe and diaphragm; on the left, the spleen with the gastrosplenic and splenorenal ligaments; below, it extends into the greater omentum'),
+ 內容物: e('只有潛在腔隙與少量漿液；有上隱窩、脾隱窩與下隱窩；僅經網膜孔通向大腹膜腔', 'Only a potential space with a little serous fluid; it has superior, splenic and inferior recesses and communicates with the greater sac only through the omental foramen'),
+ 臨床意義: e('胃後壁潰瘍穿孔的內容物先流入此囊；胰臟炎的液體可積聚形成胰臟假性囊腫；囊內的感染不易經腹腔檢查發現', 'The contents of a perforated posterior gastric ulcer first enter this sac, fluid from pancreatitis can collect to form a pancreatic pseudocyst, and infection here is easily missed on routine abdominal exploration'),
+ },
+ 'greater sac': {
+ 位置: e('腹膜腔的主要部分，除網膜囊以外的所有腹膜腔，由橫膈下方一直延伸到骨盆', 'The main part of the peritoneal cavity, everything other than the lesser sac, extending from beneath the diaphragm to the pelvis'),
+ 邊界: e('外壁為壁層腹膜，內壁為臟層腹膜；橫結腸及其繫膜把它分成結腸上與結腸下兩個區；經網膜孔與網膜囊相通', 'Its outer wall is parietal peritoneum and its inner wall visceral peritoneum; the transverse colon and its mesocolon divide it into supracolic and infracolic compartments; it communicates with the lesser sac through the omental foramen'),
+ 內容物: e('腹腔內位器官突入其中，腔內只有少量漿液；主要的凹陷有肝腎隱窩（莫里森囊）、結腸旁溝，以及骨盆的直腸膀胱陷凹（男）或子宮直腸陷凹（女）', 'Intraperitoneal organs bulge into it, and the cavity itself holds only a little serous fluid; the main recesses are the hepatorenal recess (Morison pouch), the paracolic gutters and, in the pelvis, the rectovesical pouch (male) or rectouterine pouch (female)'),
+ 臨床意義: e('腹膜炎、膿液或血液會沿結腸旁溝與各間隙擴散；男性腹膜腔是封閉的，女性則經輸卵管與外界相通；平臥時液體最先積在肝腎隱窩（莫里森囊），直立時積在骨盆的直腸膀胱陷凹（男）或子宮直腸陷凹（女）', 'Peritonitis, pus or blood spreads along the paracolic gutters and recesses; the male cavity is closed, while in women it communicates with the exterior through the uterine tubes; fluid collects first in the hepatorenal recess (Morison pouch) when supine and in the pelvic rectovesical or rectouterine pouch when upright'),
+ },
+});
+// ===== CA1 end =====
