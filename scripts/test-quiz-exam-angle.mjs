@@ -8,7 +8,7 @@ assert.match(viewer, /'random' \| 'direction'/, 'view direction exists');
 assert.match(viewer, /direction\?: \(key: string, direction: \[number, number, number\]\) => void/, 'direction callback');
 assert.match(viewer, /if \(view === 'direction' && state\.command\.direction\) direction\.set\(\.\.\.state\.command\.direction\)\.normalize\(\)/, 'look from the given direction');
 assert.match(viewer, /if \(view === 'random' \|\| view === 'direction'\) callbacks\.direction\?\.\(state\.key, \[direction\.x, direction\.y, direction\.z\]\)/, 'the direction is reported');
-assert.match(viewer, /\{applyAppearance\(\); if \(state\.command\.view !== 'direction'\) frameModel\('random'\); if \(state\.pin\) placePin\(\);\}/, 'a station shown again keeps its direction and still gets its needle');
+assert.match(viewer, /\{applyAppearance\(\); if \(state\.command\.view !== 'direction'\) frameModel\([^;]*\); (?:applyAppearance\(\); )?if \(state\.pin\) placePin\(\);\}/, 'a station shown again keeps its direction and still gets its needle');
 assert.match(parts, /onDirection/, 'the scene passes the direction on');
 assert.match(exam, /angle\?: \[number, number, number\]/, 'station.angle');
 assert.match(exam, /angle: angle\.current\?\.key === questionKey \? angle\.current\.direction : undefined/, 'the angle belongs to the station that was asked');

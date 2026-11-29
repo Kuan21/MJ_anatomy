@@ -12,6 +12,8 @@ export function displaySystem(part:Part):SystemId{
  const n=part.name.toLowerCase();
  // BodyParts3D's "hepatovenous segments" are the liver tissue itself (the parts of the liver drained by each hepatic vein), not veins.
  if(/hepatovenous segment/.test(n))return 'digestive';
+ // A nerve plexus named after an artery (periarterial plexus) is a nerve plexus, not an artery; venous plexuses stay veins.
+ if(/plexus/.test(n)&&!/vein|venous/.test(n))return 'nervous';
  if(/artery|arterial/.test(n))return 'arterial';
  if(/vein|venous/.test(n))return 'venous';
  if(/nerve|plexus|ganglion|neural/.test(n))return 'nervous';
