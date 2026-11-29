@@ -5,7 +5,7 @@
 
 ## 目前狀態
 - 專案處於**穩定期**（2026-11-08 起）：暫停新功能，只修顯示錯誤；所有 PR 都要使用者人工審核，不可自行 merge。
-- main 最新：#537（29ddd63c）。本分支已合併 main 到 #537（2026-11-30 第一百三十八次）。
+- main 最新：#536（a5bfe459）。本分支已合併 main 到 #536（2026-11-30 第一百三十九次）。
 - **main 已經有中心線連續性檢查**（#281、#328：`scripts/check-centerlines.mjs`、基準 `docs/centerline-known.json` 57 條，已在 `npm run check` 內）。本分支的 `check-centreline-continuity.mjs` 是另一套做法，見「待我決定」。
 - 開放 PR（下列是 2026-11-11 的清單；本機沒有 `gh`，之後沒有再查，main 已合併到 #338，清單很可能已過時）：
   - #223 心臟腔內構造與標籤（部分完成）
@@ -726,6 +726,11 @@
   - `git fetch` 後 main 再前進到 #537（29ddd63c，中間有 #530 Quiz 初始放大、#515 牙齒名稱、#532／#533 資訊卡、#535 核對報告、#537 登記表）；`git merge-tree` 確認沒有衝突後合併。
   - 新進的腳本（`test-quiz-initial-zoom`、`test-quiz-exam-angle`、`prepare-quiz`、`test-required-names`）沒有 `URL(...).pathname` 寫法；`test-quiz-initial-zoom` 本機通過。`work/`、`supplement-stream.json.gz` 仍缺。
   - 本機通過：七個 `test-centreline-*`、`check-no-notes`。其餘仍等「待我決定」。
+
+- 2026-11-30（第一百三十九次）：合併 main，沒有改程式、模型、解剖內容或網站。
+  - `git fetch` 後 main 由 #537 前進到 #536（a5bfe459，資訊卡方位修正：外側薦動脈、舌骨上支、喉上神經）；`git merge-tree` 確認沒有衝突後合併（3 個檔，沒有改到 `scripts/`）。
+  - `work/`、`supplement-stream.json.gz` 仍缺。
+  - 本機通過：七個 `test-centreline-*`（211 步中的第 152–158 步）、`check-no-notes`。其餘仍等「待我決定」。
 
 ## 進行中／等審核
 - S2 A–G、S3、S4、S6 相關工作都已有 PR（見上），等使用者審核。
