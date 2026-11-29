@@ -15,7 +15,7 @@ import {SPACES} from '../mj-spaces';
 import {SPACE_OPENING_MARGIN, openingView} from './spaces';
 import {QUIZ_REGIONS, QUIZ_SYSTEMS, focusStructures, ownerMuscleNames, regionSections, sceneStructures, type QuizCatalogue, type SceneFocus, type QuizSection, type QuizSide, type QuizStructure} from './catalogue';
 
-export type QuizView = 'front' | 'back' | 'side' | 'medial' | 'top' | 'bottom' | 'fit' | 'answer' | 'space' | 'random';
+export type QuizView = 'front' | 'back' | 'side' | 'medial' | 'top' | 'bottom' | 'fit' | 'answer' | 'space' | 'random' | 'direction';
 export interface QuizViewState {
   key: string;
   target: QuizStructure;
@@ -26,7 +26,8 @@ export interface QuizViewState {
   hidden: string[];
   context: boolean;
   peeling: boolean;
-  command: {id: number; view: QuizView};
+  /** `direction` (view 'direction'): look at the target from this direction (from the target towards the camera); the mock exam review uses the direction a station was asked from. */
+  command: {id: number; view: QuizView; direction?: [number, number, number]};
   /** Levels 2 and 3 (學習關卡, 看結構寫名稱): the target is painted violet with a glowing outline, nothing can be picked, and the camera chooses a random view where the target can be seen. */
   mode?: 'find' | 'name';
   /** Level 2: how clear the surrounding structures are (0 faint … 1 solid). */
@@ -57,6 +58,8 @@ interface Callbacks {
   pick: (id: string) => void;
   miss: () => void;
   keyboard: (message: string) => void;
+  /** The direction the camera now looks from (from the model towards the camera), after a random opening view or a 換角度: the mock exam keeps it with the station. */
+  direction?: (key: string, direction: [number, number, number]) => void;
 }
 type AnatomyMesh = T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>;
 /** Correct / wrong feedback colours: deep, opaque and outlined so they read on the light stage and on red muscle alike. */
@@ -449,6 +452,7 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
     if (view !== 'answer' && view !== 'space') box.union(new T.Box3(new T.Vector3().fromArray(state.target.bounds[0]), new T.Vector3().fromArray(state.target.bounds[1])));
     let direction = camera.position.clone().sub(controls.target).normalize();
     if (view === 'random') direction = state.lesson ? lessonDirection(box, state.lesson) : chooseDirection(box);
+    if (view === 'direction' && state.command.direction) direction.set(...state.command.direction).normalize();
     if (view === 'front') direction.set(0, .04, 1).normalize();
     if (view === 'back') direction.set(0, .04, -1).normalize();
     // lung quiz: the inner (mediastinal) face of the lung the question is about; a structure on both sides follows the side chosen on the setup page
@@ -466,6 +470,7 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
     controls.target.copy(box.getCenter(new T.Vector3()));
     camera.position.copy(controls.target).addScaledVector(direction, framingDistance(box, direction, camera.fov, camera.aspect, .86, .86, region.frame.minDistance));
     controls.update(); dirty = true;
+    if (view === 'random' || view === 'direction') callbacks.direction?.(state.key, [direction.x, direction.y, direction.z]);
   };
 
   /** Packages arrive one after another: the look of the scene is brought up to date once per short while, not after every package (each update repaints the whole scene). */
@@ -519,7 +524,7 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
         mark('shown');
         callbacks.shown?.(next.key, true);
         // Level 2 opens each question from a random direction, chosen once the structures are in the scene so the target can be tested for visibility.
-        if (state.mode === 'name' && state.command.id === commandAtQuestion) {applyAppearance(); frameModel('random'); if (state.pin) placePin();}
+        if (state.mode === 'name' && state.command.id === commandAtQuestion) {applyAppearance(); if (state.command.view !== 'direction') frameModel('random'); if (state.pin) placePin();}
       };
       const complete = () => {mark('complete'); applyAppearance(); ready = true; callbacks.ready(next.key, true); dirty = true; startPrefetch(next);};
       callbacks.shown?.(next.key, false);
