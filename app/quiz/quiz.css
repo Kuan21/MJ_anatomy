@@ -388,6 +388,10 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .exam-station-row.is-wrong,.exam-station-row.is-close{border-color:#e8b9b4;background:#fdf5f4}
 .exam-station-row p{margin:4px 0 0;font-size:12px;color:var(--quiz-muted)}
 .exam-app .quiz-name-actions .quiz-primary{white-space:nowrap;width:100%}
+.exam-station-item{margin-bottom:6px}.exam-station-item .exam-station-row{margin-bottom:0}
+.quiz-app .exam-review-angle{margin-top:6px;min-height:36px;padding:0 12px;border:1px solid var(--quiz-line);border-radius:8px;background:#fff;font-size:12px;font-weight:600}
+.exam-review-stage{position:relative;height:min(52vh,360px);margin-top:6px;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#cbd2d6 0%,#cbd2d6 58%,#dfe4e7 100%);isolation:isolate}
+.exam-review-caption{position:absolute;left:0;right:0;bottom:0;margin:0;padding:6px 12px;font-size:12px;color:#2f4452;background:rgba(255,255,255,.78)}
 @media(max-width:700px){
   .is-exam .quiz-question-card{max-height:48%;padding:12px 18px}
   .is-exam .quiz-target-hidden,.is-exam .exam-note{display:none}
@@ -419,3 +423,51 @@ button.quiz-review-item:hover{background:#f4f7f9}
   .quiz-app .quiz-intro{padding-top:0;margin-bottom:26px}
 }
 @media(max-width:560px){.quiz-region-group .quiz-setup-regions{grid-template-columns:1fr}}
+
+/* Setup, mock exam and learn pages: a heading across the page, then one white card (settings left, scope right, start at the bottom right); stacked on an iPad in portrait and on a phone */
+.quiz-setup-wide{display:block;max-width:1200px;margin:0 auto;padding:44px 42px 70px}
+.quiz-intro-wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;padding-top:0;margin-bottom:30px;max-width:none}
+.quiz-intro-wide>.quiz-kicker{grid-column:1/-1}
+.quiz-intro-wide>h1{grid-column:1;grid-row:2 / span 4;align-self:center;margin:6px 0}
+.quiz-intro-wide>p,.quiz-intro-wide>ul{grid-column:2;margin-top:0}
+.quiz-intro-wide>.quiz-scope{max-width:none;margin-bottom:0}
+.quiz-intro-wide>.exam-rules{margin-top:0}
+.quiz-hub-intro.quiz-intro-wide{max-width:none}
+.quiz-setup-bigcard{padding:32px;border-radius:24px}
+.quiz-setup-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.quiz-setup-split>.quiz-setup-options{margin-top:0;padding-right:36px}
+.quiz-setup-split>.quiz-setup-scope{padding-left:36px;border-left:1px solid var(--quiz-line);min-width:0}
+.quiz-setup-bigcard>.quiz-start-row{display:flex;align-items:center;justify-content:flex-end;gap:18px;margin-top:22px;padding-top:20px;border-top:1px solid var(--quiz-line)}
+.quiz-setup-bigcard>.quiz-start-row .quiz-primary{width:auto;min-width:230px;justify-content:space-between}
+.quiz-setup-bigcard>.quiz-start-row>p{margin:0;font-size:12px;color:var(--quiz-muted)}
+.quiz-hub-regions.quiz-setup-bigcard{margin-top:0}
+@media(max-width:900px){
+  .quiz-app .quiz-setup-wide{padding:26px 20px 38px}
+  .quiz-intro-wide{grid-template-columns:1fr}
+  .quiz-intro-wide>h1{grid-row:auto}
+  .quiz-intro-wide>p,.quiz-intro-wide>ul{grid-column:1}
+  .quiz-setup-bigcard{padding:20px;border-radius:20px}
+  .quiz-setup-split{grid-template-columns:1fr}
+  .quiz-setup-split>.quiz-setup-options{padding-right:0;padding-bottom:6px}
+  .quiz-setup-split>.quiz-setup-scope{padding-left:0;border-left:0;border-top:1px solid var(--quiz-line);padding-top:22px}
+  .quiz-setup-bigcard>.quiz-start-row{justify-content:stretch}
+  .quiz-setup-bigcard>.quiz-start-row .quiz-primary{width:100%}
+}
+@media(min-width:901px){
+  .quiz-setup-split .quiz-level-grid>button>.quiz-level-copy{grid-template-columns:1fr;row-gap:0}
+  .quiz-setup-split .quiz-level-grid>button>.quiz-level-copy>small{grid-column:auto}
+}
+
+/* Setup and mock exam: the settings sit on the grey page; only the scope (right half) is in the white card, with the start button at its bottom right */
+.quiz-setup-split{gap:40px;align-items:start}
+.quiz-setup-split>.quiz-setup-options{padding:0 0 6px}
+.quiz-setup-scopecard{padding:28px;border-radius:24px;min-width:0}
+.quiz-setup-scopecard>.quiz-start-row{display:flex;align-items:center;justify-content:flex-end;gap:18px;margin-top:22px;padding-top:20px;border-top:1px solid var(--quiz-line)}
+.quiz-setup-scopecard>.quiz-start-row .quiz-primary{width:auto;min-width:230px;justify-content:space-between}
+.quiz-setup-scopecard>.quiz-start-row>p{margin:0;font-size:12px;color:var(--quiz-muted)}
+@media(max-width:900px){
+  .quiz-setup-split{gap:24px}
+  .quiz-setup-scopecard{padding:20px;border-radius:20px}
+  .quiz-setup-scopecard>.quiz-start-row{justify-content:stretch}
+  .quiz-setup-scopecard>.quiz-start-row .quiz-primary{width:100%}
+}
