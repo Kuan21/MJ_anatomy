@@ -1,7 +1,7 @@
 // Screenshots of an organ detail mode (#/organ/<organ>): organ (region colours on and off), arteries, veins, nerves, overview from the front and back, one structure selected, a section. Takes a production build
 // served by `vite preview`; take /tmp/claude-0/heavy.lock and /tmp/claude-0/browser.lock yourself first.
 // usage: node organ-detail-shots.cjs <organ> <port> <outDir> <label> [desktop|mobile|tablet] [search term] [more terms to select, comma-separated]   (BASE_PATH=/MJ_anatomy/ when the build used --base)
-// Each extra term is searched, chosen and shot on its own (9-<n>-<term>.png), from the front, with the organ preset.
+// Each extra term is searched, chosen and shot on its own (9-<n>-<term>.png), from the front, with the organ preset; with TOP_TOO=1 also from above (9-<n>-<term>-top.png).
 const {chromium} = require('playwright'); const fs = require('fs');
 const [organ = 'stomach', port = '4173', out = '/tmp/organ-shots', label = 'run', size = 'desktop', term = 'splenic artery', more = ''] = process.argv.slice(2);
 fs.mkdirSync(out, {recursive: true});
@@ -36,6 +36,7 @@ const viewport = size === 'mobile' ? {width: 390, height: 844} : size === 'table
     k++; await preset('器官'); await view('前');
     await p.locator('.organ-search input').fill(t); await p.waitForTimeout(1000);
     await click(p.locator('.organ-results .organ-part-row button').first()); await p.waitForTimeout(2000); await shot(`9-${k}-${t.replace(/\W+/g, '-').toLowerCase()}`);
+    if (process.env.TOP_TOO) { await view('上'); await p.waitForTimeout(1500); await shot(`9-${k}-${t.replace(/\W+/g, '-').toLowerCase()}-top`); await view('前'); }
     await click(p.locator('.organ-actions button', {hasText: /Clear/})); await p.locator('.organ-search input').fill('');
   }
   await b.close();

@@ -15,7 +15,7 @@
 | 眼 | 7 / 7 | 7 / 7 | — | 18 / 18 | 1 / 1 | — | 4 / 4 | — | 7 / 7 | 35 / 35 | 79 / 79 |
 | 頭頸 | 36 / 36 | 168 / 168 | — | 88 / 88 | 16 / 16 | 2 / 2 | 22 / 22 | 12 / 12 | 2 / 2 | 89 / 89 | 435 / 435 |
 | 腹部 | 27 / 27 | 17 / 17 | — | 30 / 30 | 58 / 58 | 44 / 44 | 7 / 7 | — | 1 / 1 | 26 / 26 | 210 / 210 |
+| 骨盆與會陰 | 12 / 12 | 19 / 19 | — | 12 / 12 | 11 / 11 | 16 / 16 | 16 / 16 | 19 / 19 | 2 / 2 | 45 / 45 | 152 / 152 |
 | 胃 | — | — | — | 10 / 10 | 11 / 11 | 9 / 9 | — | — | — | 12 / 12 | 42 / 42 |
-| 十二指腸、胰、脾 | — | — | — | 13 / 13 | 19 / 19 | 9 / 9 | — | — | — | 24 / 24 | 65 / 65 |
 
-共比對 3201 種「部位區段 × 類別 × 左右側」組合，第一級、第二級與第三級題目相同；唯一的例外是 availability 旗標限制的構造（Decussation of superior cerebellar peduncles（腦，只開放第三級）；不入另一級的題庫與學習關卡）。
+共比對 3201 種「部位區段 × 類別 × 左右側」組合，第一級、第二級與第三級題目相同；唯一的例外是 availability 旗標限制的構造（Decussation of superior cerebellar peduncles（腦，只開放第三級）；Right iliac crest（骨盆與會陰，只開放第級）；Right pubic tubercle（骨盆與會陰，只開放第級）；Right ischial tuberosity（骨盆與會陰，只開放第級）；Right spine of ischium（骨盆與會陰，只開放第級）；Left iliac crest（骨盆與會陰，只開放第級）；Left pubic tubercle（骨盆與會陰，只開放第級）；Left ischial tuberosity（骨盆與會陰，只開放第級）；Left spine of ischium（骨盆與會陰，只開放第級）；Right ischiocavernosus（骨盆與會陰，只開放第級）；Right bulbospongiosus（骨盆與會陰，只開放第級）；Right superficial transverse perineal muscle（骨盆與會陰，只開放第級）；Left ischiocavernosus（骨盆與會陰，只開放第級）；Left bulbospongiosus（骨盆與會陰，只開放第級）；Left superficial transverse perineal muscle（骨盆與會陰，只開放第級）；Left hip bone（骨盆與會陰，只開放第級）；Right hip bone（骨盆與會陰，只開放第級）；Sacrum（骨盆與會陰，只開放第級）；Urinary bladder（骨盆與會陰，只開放第級）；Right ureter（骨盆與會陰，只開放第級）；Left ureter（骨盆與會陰，只開放第級）；Left iliococcygeus（骨盆與會陰，只開放第級）；Left pubococcygeus（骨盆與會陰，只開放第級）；Left puborectalis（骨盆與會陰，只開放第級）；Right iliococcygeus（骨盆與會陰，只開放第級）；Right pubococcygeus（骨盆與會陰，只開放第級）；Right puborectalis（骨盆與會陰，只開放第級）；不入另一級的題庫與學習關卡）。

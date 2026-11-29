@@ -10,7 +10,8 @@
 | 上肢 | 96 | 6 |
 | 胸腔 | 6 | 0 |
 | 背部 | 6 | 0 |
-| 骨盆／頭頸／其他（部位尚未開放） | 0 | 25 |
+| 骨盆與會陰 | 19 | 0 |
+| 頭頸／其他（部位尚未開放） | 0 | 6 |
 
 ## 不出題：不是關節構造（脂肪墊、關節囊繫帶、肋間膜、閉孔膜、方形膜）（6 種，12 個構造）
 
@@ -29,21 +30,6 @@
 - Articular capsules of metatarsophalangeal joints（蹠趾關節囊） [left/right]，lower-limb
 - Articular capsules of proximal interphalangeal joints（近端指間關節囊） [left/right]，upper-limb
 - Articular capsules of proximal interphalangeal joints of foot（足近端趾間關節囊） [left/right]，lower-limb
-
-## 不出題：所屬部位（骨盆與其他尚未開放的部位）尚未開放測驗（12 種，19 個構造）
-
-- Anterior sacro-iliac ligament（薦髂前韌帶） [left/right]，pelvis
-- Iliolumbar ligament（髂腰韌帶） [left/right]，pelvis
-- Inferior pubic ligament（恥骨下韌帶） [midline]，pelvis
-- Intercornual ligament（角間韌帶） [left/right]，pelvis
-- Interosseous sacro-iliac ligament（薦髂骨間韌帶） [left/right]，pelvis
-- Interpubic disc（恥骨間盤） [midline]，pelvis
-- Posterior sacro-iliac ligament（薦髂後韌帶） [left/right]，pelvis
-- Pubic symphysis（恥骨聯合） [midline]，pelvis
-- Sacrococcygeal symphysis（薦尾聯合） [midline]，pelvis
-- Sacrospinous ligament（薦棘韌帶） [left/right]，pelvis
-- Sacrotuberous ligament（薦粗隆韌帶） [left/right]，pelvis
-- Superior pubic ligament（恥骨上韌帶） [midline]，pelvis
 
 ## 不出題：圖譜已有同名構造（屬其他系統），不重複出題（1 種，2 個構造）
 
@@ -184,3 +170,18 @@
 - Nuchal ligament（項韌帶） [midline]
 - Posterior longitudinal ligament（後縱韌帶） [midline]
 - Supraspinous ligament（棘上韌帶） [midline]
+
+### 骨盆與會陰（12 種，19 個構造）
+
+- Anterior sacro-iliac ligament（薦髂前韌帶） [left/right]
+- Iliolumbar ligament（髂腰韌帶） [left/right]
+- Inferior pubic ligament（恥骨下韌帶） [midline]
+- Intercornual ligament（角間韌帶） [left/right]
+- Interosseous sacro-iliac ligament（薦髂骨間韌帶） [left/right]
+- Interpubic disc（恥骨間盤） [midline]
+- Posterior sacro-iliac ligament（薦髂後韌帶） [left/right]
+- Pubic symphysis（恥骨聯合） [midline]
+- Sacrococcygeal symphysis（薦尾聯合） [midline]
+- Sacrospinous ligament（薦棘韌帶） [left/right]
+- Sacrotuberous ligament（薦粗隆韌帶） [left/right]
+- Superior pubic ligament（恥骨上韌帶） [midline]

@@ -18,6 +18,9 @@ for (const id of ['abdomen', 'pelvis']) {
   const reportFile = `.sites-runtime/quiz-${id}-report.json`;
   if (!fs.existsSync(reportFile) || !QUIZ_REGIONS[id]) continue;
   const report = JSON.parse(fs.readFileSync(reportFile, 'utf8')), catalogue = JSON.parse(fs.readFileSync(`public/models/${QUIZ_REGIONS[id].file}`, 'utf8'));
+  // the female copies drawn in a female scene are context, not questions
+  catalogue.structures = catalogue.structures.filter(s => !s.contextOnly);
+  report.asked = report.asked.filter(x => !x.contextOnly);
   assert.equal(catalogue.structures.length, report.asked.length, `${id}: catalogue and report disagree on the number of asked structures`);
   asked += catalogue.structures.length; excluded += report.excluded.length;
   const sections = QUIZ_REGIONS[id].sections.filter(s => s.id !== 'all'), cats = QUIZ_CATEGORIES.filter(c => catalogue.structures.some(s => categoryOf(s) === c.id));
@@ -56,9 +59,8 @@ for (const id of ['abdomen', 'pelvis']) {
   }
   assert.ok(report.excluded.every(e => reasons[e.reason]), `${id}: an exclusion has no documented reason`);
   if (report.requiredCoverage) {
-    const required = JSON.parse(fs.readFileSync(`docs/required-structures/${id}.json`, 'utf8')).structures.filter(r => r.expect3d), byId = new Map(required.map(r => [r.id, r]));
     lines.push('### 必考清單的覆蓋', '', `必考清單要求 3D 的 ${report.requiredCoverage.required} 項：本區出題 ${report.requiredCoverage.asked.length} 項；沒有出題 ${report.requiredCoverage.notAsked.length} 項（主站沒有該構造的模型，或屬器官詳細模式／其他區域的 Quiz；缺項記入 ROADMAP，考試後才做）。`, '',
-      '沒有出題的項目：', '', ...report.requiredCoverage.notAsked.map(i => `- ${byId.get(i).en}（${byId.get(i).zh}）`), '');
+      '沒有出題的項目：', '', ...report.requiredCoverage.notAsked.map(x => `- ${x.en}（${x.zh}）`), '');
   }
 }
 const text = lines.join('\n') + '\n', file = 'docs/quiz-trunk-pool.md';
