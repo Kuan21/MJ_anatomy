@@ -9,6 +9,8 @@ export const NAME_EXAMPLE: Partial<Record<QuizRegionId, [string, string]>> = {
   'lower-limb': ['Sartorius', '縫匠肌'],
   'upper-limb': ['Supraspinatus', '棘上肌'],
   thorax: ['Azygos vein', '奇靜脈'],
+  abdomen: ['Spleen', '脾臟'],
+  pelvis: ['Piriformis', '梨狀肌'],
   back: ['Semispinalis capitis', '頭半棘肌'],
   heart: ['Bicuspid valve', '二尖瓣'],
   lung: ['Lingula of left lung', '左肺舌葉'],
