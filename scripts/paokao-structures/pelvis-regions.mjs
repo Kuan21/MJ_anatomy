@@ -340,7 +340,7 @@ export default function pelvisRegions(U) {
   // 2026-11-29: 加示意細線補空隙); each is its own part flagged `bridge`, with both ends on the bone (scripts/check-schematic-models.mjs checks the ends)
   const thor = (name, zh, parent, hosts, geometry, card, bridges = []) => { const list = split(geometry, parent); if (!list.length) throw new Error(`abdominal landmark ${name}: empty patch`);
     out.push({name, zh, system: 'skeletal', kind: 'landmark', parent: list[0].parent, geometry: [list[0].geometry], errorAbs: geometry.errAbs ?? .0004, card, refs: [],
-      siblings: [...list.slice(1).map(x => ({geometry: [x.geometry], parent: x.parent})), ...bridges.map(b => ({geometry: [b.geometry], parent: b.parent, bridge: true}))]}); };
+      siblings: [...list.slice(1).map(x => ({geometry: [x.geometry], parent: x.parent})), ...bridges.map(b => ({geometry: [b.geometry], parent: b.parent, hosts: b.hosts, bridge: true}))]}); };
   for (const S of SIDES) {
     const sx = S.sx, cart = `${S.w} seventh costal cartilage`, ribs = ['eighth', 'ninth', 'tenth'].map(n => `${S.w} ${n} rib`), cp = pointsOf(M(cart));
     // the inferior border of the 7th costal cartilage, from the xiphisternal joint down and out to the 7th rib, then the free anterior ends of ribs 8 to 10
@@ -357,7 +357,7 @@ export default function pelvisRegions(U) {
       const back = extremeOf(endPts, unit(sub(mul(endPts.reduce(add, [0, 0, 0]), 1 / endPts.length), tip)));
       return smoothLine(lowerBorder(endPts, tip, back, .0025, [0, 0, .5]), 2, 2).map(p => U.onSurface(r, p, 0)); });
     const ends = [line[line.length - 1], ...ribLines.map(l => l[0])], hostOf = [cart, ...ribs];
-    const bridges = ends.slice(0, -1).map((a, i) => { const b = ends[i + 1], m = add(mul(add(a, b), .5), mul(unit([sx, -.2, .5]), .003)); return {geometry: U.tube([a, m, b], .0006, .0006, 16, 8), parent: hostOf[i]}; });
+    const bridges = ends.slice(0, -1).map((a, i) => { const b = ends[i + 1], m = add(mul(add(a, b), .5), mul(unit([sx, -.2, .5]), .003)); return {geometry: U.tube([a, m, b], .0006, .0006, 16, 8), parent: hostOf[i], hosts: [hostOf[i], hostOf[i + 1]]}; });
     thor(`${S.w} costal margin`, `${S.zh}肋弓`, cart, [cart, ...ribs], (() => { const parts = [patch([cart], near(line, W), LIFT.line, THIN), ...ribs.map((r, i) => patch([r], near(ribLines[i], W), LIFT.line, THIN))]; const g = merge(parts); g.pieces = parts.flatMap(x => x.pieces); return g; })(),
       card('7th costal cartilage and the anterior ends of ribs 8 to 10', '第 7 肋軟骨與第 8–10 肋前端', ['The lower border of the thoracic cage in front, formed by the costal cartilages of ribs 7 to 10 rising to the xiphisternal joint (this model has no costal cartilages for ribs 8 to 10: the lower border of the 7th cartilage and of the anterior ends of ribs 8 to 10 are coloured, joined across the gaps by thin schematic lines)', '胸廓前下緣，由第 7–10 肋的肋軟骨向上連到劍胸結合構成（本模型沒有第 8–10 肋軟骨：著色第 7 肋軟骨下緣與第 8–10 肋前端下緣，其間以示意細線相連）'],
         ['Attachment of the diaphragm, transversus abdominis and the rectus sheath; the two margins meet at the infrasternal angle; the gallbladder fundus lies where the right margin crosses the linea semilunaris', '膈、腹橫肌與腹直肌鞘附著；兩側肋弓相交成胸骨下角；右肋弓與半月線交點為膽囊底體表位置']), bridges);
