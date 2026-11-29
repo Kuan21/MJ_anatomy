@@ -2203,6 +2203,922 @@ Object.assign(CARD_EXTRAS, {
  },
 });
 // ===== AB-A4 end =====
+
+// ===== CP1 begin: male internal genital organs and penile erectile bodies, and the first 21 neck cards (card batch CP1). Standard anatomy only; a field we are not sure of stays out. =====
+Object.assign(CARD_EXTRAS, {
+  'seminal vesicle': {
+    位置: e('男性骨盆內，位於膀胱底的後方、直腸的前方，在輸精管壺腹的外側；左右各一，斜向上外', 'In the male pelvis behind the base of the urinary bladder and in front of the rectum, lateral to the ampulla of the ductus deferens; one on each side, slanting upward and outward'),
+    組成: e('一條彎曲盤繞的腺管，外面有結締組織包成囊狀，展開約 10 公分；管壁含平滑肌，黏膜皺褶多；下端的排泄管與同側輸精管末端會合成射精管', 'A single coiled glandular tube bound by connective tissue into a sac-like gland, about 10 cm long when unravelled, with smooth muscle in its wall and a heavily folded lining; its excretory duct joins the end of the ductus deferens of the same side to form the ejaculatory duct'),
+    毗鄰: e('前方是膀胱底，後方隔著直腸膀胱筋膜（狄氏筋膜）與直腸相對；上端被直腸膀胱陷凹的腹膜覆蓋；內側是輸精管壺腹，下方接前列腺底；輸尿管在其上端的外側經過，輸精管在此由上方跨過輸尿管前方', 'The base of the bladder lies in front; behind, the rectovesical fascia (Denonvilliers fascia) separates it from the rectum, and its upper end is covered by peritoneum of the rectovesical pouch; the ampulla of the ductus deferens is medial and the base of the prostate lies below; the ureter passes lateral to its upper end, where the ductus deferens crosses in front of the ureter'),
+    血液供應: e('膀胱下動脈與直腸中動脈的分支；靜脈注入膀胱前列腺靜脈叢，再入內髂靜脈', 'Branches of the inferior vesical and middle rectal arteries; veins drain to the vesicoprostatic plexus and then the internal iliac vein'),
+    神經支配: e('來自下腹下神經叢（骨盆神經叢）；交感神經在射精時使平滑肌收縮', 'From the inferior hypogastric (pelvic) plexus; sympathetic fibres make the smooth muscle contract at ejaculation'),
+    作用: e('分泌鹼性、含果糖的黏稠液體，占精液體積的大部分，供精子營養與活動；精囊並不貯存精子', 'Secretes the alkaline, fructose-rich fluid that forms most of the volume of semen and nourishes the sperm; it does not store sperm'),
+  },
+  'prostate': {
+    位置: e('男性骨盆內，位於膀胱頸下方、環繞尿道起始段（前列腺尿道）；底朝上貼著膀胱頸，尖朝下接骨盆底的尿生殖膈，形如栗子，約 3 × 4 × 2 公分', 'In the male pelvis just below the neck of the bladder, surrounding the first part of the urethra (the prostatic urethra); the base faces up against the bladder neck and the apex rests on the pelvic floor (urogenital diaphragm); chestnut-shaped, about 3 × 4 × 2 cm'),
+    組成: e('腺體與纖維肌肉組織各半，外面包有纖維性的被囊；分成前、中、後與兩側葉；後方有兩條射精管斜向穿過，開口於前列腺尿道的精阜', 'Half glandular and half fibromuscular tissue inside a fibrous capsule; described as anterior, middle, posterior and two lateral lobes; the two ejaculatory ducts pass obliquely through its posterior part and open on the seminal colliculus of the prostatic urethra'),
+    毗鄰: e('前方隔著含靜脈叢的恥骨後間隙對向恥骨聯合；後方隔著直腸膀胱筋膜緊貼直腸前壁，可由肛門指診摸到後面；上方是膀胱與精囊；下方與兩側有肛提肌的前列腺提肌部包繞', 'In front, the retropubic space with its venous plexus separates it from the pubic symphysis; behind, the rectovesical fascia separates it from the front wall of the rectum, so its back surface can be felt on rectal examination; the bladder and seminal vesicles lie above, and the prostatic part of levator ani wraps its lower and lateral aspects'),
+    血液供應: e('膀胱下動脈為主，並有直腸中動脈與內陰動脈的分支；靜脈注入前列腺靜脈叢，再入內髂靜脈', 'Mainly the inferior vesical artery, with branches of the middle rectal and internal pudendal arteries; veins drain to the prostatic venous plexus and then the internal iliac vein'),
+    神經支配: e('下腹下神經叢發出的前列腺神經叢；交感神經促使射精時腺體與肌肉收縮，副交感神經來自骨盆內臟神經（S2–S4）', 'Prostatic plexus from the inferior hypogastric plexus; sympathetic fibres cause contraction of the gland and its muscle at ejaculation, and parasympathetic fibres come from the pelvic splanchnic nerves (S2–S4)'),
+    作用: e('分泌稀薄、微酸的乳白色液體（含檸檬酸、酸性磷酸酶與前列腺特異抗原），約占精液的三成，有助精子活動與精液液化；環繞尿道的肌肉組織在射精時封住膀胱頸', 'Secretes a thin, milky, slightly acid fluid (containing citric acid, acid phosphatase and prostate-specific antigen) that makes up about a third of semen and aids sperm motility and liquefaction; its muscular tissue around the urethra closes the bladder neck at ejaculation'),
+  },
+  'ductus deferens': {
+    位置: e('始於副睪尾，經精索上行穿過腹股溝管，由深腹股溝環進入骨盆，跨過髂外血管，沿骨盆側壁向後，在輸尿管前方跨過，再轉到膀胱後方、精囊內側', 'Starts at the tail of the epididymis, ascends in the spermatic cord through the inguinal canal, enters the pelvis at the deep inguinal ring, crosses the external iliac vessels, runs back along the pelvic side wall, crosses in front of the ureter and then passes behind the bladder, medial to the seminal vesicle'),
+    組成: e('長約 45 公分的肌性管道，管壁厚、管腔窄，摸起來像堅硬的繩索；接近膀胱底處膨大成輸精管壺腹，末端與精囊的排泄管會合成射精管', 'A muscular tube about 45 cm long with a thick wall and narrow lumen, feeling like a firm cord; near the base of the bladder it widens into the ampulla, and its end joins the duct of the seminal vesicle to form the ejaculatory duct'),
+    毗鄰: e('在精索內位於其他成分的後方；在骨盆內由外向內跨過輸尿管的前方，壺腹位於膀胱底後面、直腸前方，外側是精囊', 'In the spermatic cord it lies behind the other contents; in the pelvis it crosses in front of the ureter, and the ampulla lies on the back of the bladder in front of the rectum, medial to the seminal vesicle'),
+    血液供應: e('輸精管動脈（多由膀胱下動脈或臍動脈發出），與睪丸動脈互相吻合；靜脈入蔓狀靜脈叢與膀胱靜脈叢', 'The artery to the ductus deferens (usually from the inferior vesical or umbilical artery), which anastomoses with the testicular artery; veins drain to the pampiniform and vesical plexuses'),
+    神經支配: e('骨盆神經叢的交感神經纖維，使管壁平滑肌收縮', 'Sympathetic fibres from the pelvic plexus, which make the smooth muscle of the wall contract'),
+    作用: e('以強力的蠕動把成熟的精子由副睪送往射精管；輸精管結紮即切斷此管而達到絕育', 'Carries mature sperm from the epididymis to the ejaculatory duct by strong peristalsis; vasectomy cuts this tube to cause sterility'),
+  },
+  'epididymis': {
+    位置: e('貼在睪丸的後外側緣，位於陰囊內；分為上端膨大的頭、中段的體與下端的尾，尾部向上轉成輸精管', 'Lies along the posterolateral border of the testis inside the scrotum; it has an enlarged head at the top, a body and a tail below, which turns upward as the ductus deferens'),
+    組成: e('一條高度盤曲的單一細管，拉直約 6 公尺，包在結締組織內；管壁襯有帶靜纖毛的假複層柱狀上皮，外有平滑肌', 'A single, highly coiled fine tube about 6 m long when straightened, bound in connective tissue; its wall is lined with pseudostratified columnar epithelium bearing stereocilia and has smooth muscle outside'),
+    毗鄰: e('頭部以十餘條輸出小管連到睪丸網；體部與睪丸之間隔著睪丸鞘膜的副睪竇；外面被睪丸鞘膜覆蓋，後內側緣有輸精管上行', 'The head is connected to the rete testis by about a dozen efferent ductules; the sinus of the epididymis (a cleft of the tunica vaginalis) lies between the body and the testis; it is covered by the tunica vaginalis, and the ductus deferens ascends on its posteromedial side'),
+    血液供應: e('睪丸動脈與輸精管動脈的分支；靜脈入蔓狀靜脈叢', 'Branches of the testicular artery and the artery to the ductus deferens; veins drain to the pampiniform plexus'),
+    神經支配: e('睪丸神經叢的交感纖維（約 T10–T11，可到 L1），並有骨盆神經叢的纖維；痛覺牽涉到臍周與下腹部', 'Sympathetic fibres of the testicular plexus (about T10–T11, up to L1) and fibres of the pelvic plexus; pain can be referred to the periumbilical region and lower abdomen'),
+    作用: e('讓精子在此成熟、獲得活動力並暫時貯存，同時吸收睪丸液；精子在副睪內約停留十餘天', 'Where sperm mature and gain motility and are stored for a time, with reabsorption of testicular fluid; sperm spend roughly a couple of weeks in it'),
+  },
+  'testis': {
+    位置: e('陰囊內左右各一，呈卵圓形；通常左側位置略低；成人長約 4.5 至 5 公分，胚胎期由腹腔後壁下降經腹股溝管入陰囊', 'One in each side of the scrotum, oval in shape, the left usually hanging a little lower; about 4.5–5 cm long in the adult; it descends in the fetus from the back wall of the abdomen through the inguinal canal into the scrotum'),
+    組成: e('外包堅韌的白膜；白膜向內伸入把睪丸分成約 250 個小葉，內有盤曲的生精小管，匯合成睪丸網；小管之間的間質細胞分泌睪固酮', 'Wrapped in a tough tunica albuginea that sends septa inward to divide it into about 250 lobules containing coiled seminiferous tubules, which merge into the rete testis; interstitial cells between the tubules secrete testosterone'),
+    毗鄰: e('前面與兩側被睪丸鞘膜臟層覆蓋；副睪貼在後外側緣；上端有精索進出；陰囊肉膜與提睪肌包在最外面', 'The front and sides are covered by the visceral layer of the tunica vaginalis; the epididymis lies along the posterolateral border and the spermatic cord leaves at the upper end; the dartos and cremaster coverings surround it'),
+    血液供應: e('睪丸動脈（起自腹主動脈，約在 L2 高度），並有提睪肌動脈與輸精管動脈的吻合支；靜脈匯成蔓狀靜脈叢，再合成睪丸靜脈', 'The testicular artery (from the abdominal aorta at about L2), with anastomoses from the cremasteric artery and the artery to the ductus deferens; veins form the pampiniform plexus, which merges into the testicular vein'),
+    神經支配: e('睪丸神經叢的交感纖維（約 T10–T11，可到 L1）；痛覺沿相同節段上傳，睪丸疼痛可牽涉到臍周與下腹部', 'Sympathetic fibres of the testicular plexus (about T10–T11, up to L1); pain fibres travel back along the same segments, so testicular pain can be referred to the periumbilical region and lower abdomen'),
+    作用: e('在生精小管內製造精子，並由間質細胞分泌睪固酮；陰囊使睪丸維持比體溫低的溫度，才能正常生精', 'Produces sperm in the seminiferous tubules and, through its interstitial cells, secretes testosterone; the scrotum keeps the testis below body temperature, which sperm production needs'),
+  },
+  'corpus cavernosum of penis': {
+    位置: e('陰莖背側的左右一對圓柱形勃起組織，從陰莖根部的陰莖腳沿陰莖體延伸到龜頭後方', 'The paired cylinders of erectile tissue on the dorsal side of the penis, running from the crura at the root of the penis along the shaft to just behind the glans'),
+    組成: e('外包堅厚的白膜，內部是海綿狀的血竇；兩側在中線互相貼合，中央各有陰莖深動脈通過；後端分開成陰莖腳，附著於坐骨恥骨支', 'Enclosed in a thick tunica albuginea and filled with spongy vascular spaces; the two bodies lie together in the midline, each with a deep artery of the penis in its centre, and posteriorly separate as the crura, attached to the ischiopubic rami'),
+    毗鄰: e('腹側的溝內容納尿道海綿體；陰莖腳外面有坐骨海綿體肌覆蓋；背側有陰莖背動脈、背靜脈與背神經', 'A groove on the underside holds the corpus spongiosum; the crura are covered by ischiocavernosus; the dorsal vessels and dorsal nerve of the penis run along the upper surface'),
+    血液供應: e('陰莖深動脈（內陰動脈的分支），螺旋狀動脈使血竇充盈；靜脈由深背靜脈與海綿體靜脈引流', 'The deep artery of the penis (a branch of the internal pudendal artery), whose coiled helicine branches fill the sinuses; veins drain through the deep dorsal and cavernous veins'),
+    神經支配: e('勃起由骨盆內臟神經（副交感，S2–S4）經海綿體神經控制；感覺來自陰部神經的陰莖背神經', 'Erection is controlled by parasympathetic fibres from the pelvic splanchnic nerves (S2–S4) through the cavernous nerves; sensation comes from the dorsal nerve of the penis, a branch of the pudendal nerve'),
+    作用: e('勃起時血液灌滿血竇而變硬挺直，使陰莖能進入陰道', 'Fills with blood in erection, making the penis rigid so that it can enter the vagina'),
+  },
+  'corpus spongiosum of penis': {
+    位置: e('位於陰莖腹側正中、兩個陰莖海綿體下方的溝內，單一一條；後端膨大成陰莖球，前端膨大成龜頭', 'A single body in the midline of the underside of the penis, lying in the groove below the two corpora cavernosa; it expands behind as the bulb of the penis and in front as the glans'),
+    組成: e('勃起組織，白膜比陰莖海綿體薄；尿道貫穿其全長（在陰莖球處偏向背側，進入球的上面）', 'Erectile tissue with a thinner tunica albuginea than the corpora cavernosa; the urethra runs through its whole length (at the bulb it lies toward the dorsal side, entering the upper surface of the bulb)'),
+    毗鄰: e('陰莖球附著於會陰膜下面，外面覆有球海綿體肌；背側緊貼兩個陰莖海綿體', 'The bulb is attached to the lower surface of the perineal membrane and covered by bulbospongiosus; its upper surface lies against the two corpora cavernosa'),
+    血液供應: e('陰莖球動脈與尿道動脈（內陰動脈的分支）', 'The artery of the bulb and the urethral artery, branches of the internal pudendal artery'),
+    神經支配: e('勃起由海綿體神經（副交感，S2–S4）控制；感覺由陰部神經的分支負責', 'Erection is controlled by the cavernous nerves (parasympathetic, S2–S4); sensation is carried by branches of the pudendal nerve'),
+    作用: e('勃起時比陰莖海綿體柔軟，使尿道保持通暢，讓精液能通過；並形成龜頭', 'Remains softer than the corpora cavernosa in erection so that the urethra stays open for semen to pass, and forms the glans'),
+  },
+  'glans penis': {
+    位置: e('陰莖最前端的圓錐形膨大，由尿道海綿體的前端擴大形成，帽狀覆蓋兩個陰莖海綿體的前端', 'The conical expanded tip of the penis, formed by the enlarged front end of the corpus spongiosum, capping the ends of the two corpora cavernosa'),
+    組成: e('勃起組織，表面覆有薄而富含感覺神經末梢的皮膚；後緣隆起成冠，其後方是冠狀溝；腹側有繫帶，尖端有尿道外口', 'Erectile tissue covered by thin skin rich in sensory nerve endings; the corona forms the rear margin, with the coronal sulcus behind it; there is a frenulum on the underside and the external urethral orifice opens at the tip'),
+    毗鄰: e('包皮在未切除時蓋住龜頭；冠狀溝把龜頭與陰莖體分開', 'The prepuce covers it when not circumcised; the coronal sulcus separates it from the shaft'),
+    血液供應: e('陰莖背動脈與尿道動脈（內陰動脈的分支）', 'The dorsal artery of the penis and the urethral artery, branches of the internal pudendal artery'),
+    神經支配: e('陰莖背神經（陰部神經的分支），感覺極為敏銳', 'The dorsal nerve of the penis, a branch of the pudendal nerve; sensation is very acute'),
+    作用: e('是陰莖感覺最敏銳的部位，尿道外口開在尖端，尿與精液由此排出', 'The most sensitive part of the penis, with the external urethral orifice at its tip, through which urine and semen leave'),
+  },
+  'superior horn of thyroid cartilage': {
+    位置: e('甲狀軟骨板後緣向上延伸的細長突起，每側一個，位於舌骨大角的下方，約在第四頸椎高度', 'The slender process rising from the back border of each lamina of the thyroid cartilage, lying below the greater horn of the hyoid bone at about the level of C4'),
+    組成: e('透明軟骨；末端稍向內彎，頂端圓鈍', 'Hyaline cartilage; the tip curves slightly inward and ends bluntly'),
+    毗鄰: e('尖端以外側甲狀舌骨韌帶連到舌骨大角；鄰近的後緣有顎咽肌、莖突咽肌與咽縮肌的纖維附著；上喉動脈與上喉神經內支在其前方穿過甲狀舌骨膜', 'Its tip is joined to the greater horn of the hyoid by the lateral thyrohyoid ligament; fibres of palatopharyngeus, stylopharyngeus and the pharyngeal constrictors attach near its back border; the superior laryngeal artery and the internal branch of the superior laryngeal nerve pierce the thyrohyoid membrane in front of it'),
+    作用: e('把喉懸吊在舌骨下方，使吞嚥時喉與舌骨一同升降', 'Suspends the larynx from the hyoid so the two rise and fall together in swallowing'),
+  },
+  'oblique line of thyroid cartilage': {
+    位置: e('甲狀軟骨板外表面由上結節斜向前下、延伸到下結節的一條隆起線；是甲狀軟骨板外面的表面區域，每側一條', 'A raised line on the outer surface of each lamina of the thyroid cartilage, running obliquely downward and forward from the superior tubercle to the inferior tubercle; a surface region on the outer face of the lamina'),
+    組成: e('軟骨表面的線狀隆起，是肌肉與筋膜的附著線', 'A linear ridge on the cartilage surface that serves as a line of muscle and fascial attachment'),
+    毗鄰: e('線上附著胸骨甲狀肌與甲狀舌骨肌；下咽縮肌的甲咽部也起自此線及其後方的區域', 'Sternothyroid and thyrohyoid attach to the line, and the thyropharyngeal part of the inferior constrictor arises from it and from the area behind it'),
+    作用: e('是胸骨甲狀肌與甲狀舌骨肌共同的附著線：前者向下拉喉，後者在舌骨固定時向上拉喉，使喉在吞嚥與發聲時升降', 'The common line of attachment of sternothyroid, which pulls the larynx down, and thyrohyoid, which raises it when the hyoid is fixed, so that the larynx moves up and down in swallowing and voice production'),
+  },
+  'vestibular ligament': {
+    附著: e('前端附於甲狀軟骨內面交角處、會厭軟骨附著點的下方，後端附於杓狀軟骨前外側面；是四邊膜下緣游離而增厚的部分', 'Attached in front to the inner surface of the thyroid angle just below the epiglottis and behind to the anterolateral surface of the arytenoid cartilage; the thickened free lower edge of the quadrangular membrane'),
+    毗鄰: e('位於前庭襞（假聲帶）內，在聲帶韌帶的上方；兩者之間是喉室', 'Lies inside the vestibular fold (false vocal cord), above the vocal ligament, with the laryngeal ventricle between the two'),
+    作用: e('支撐前庭襞，使其向喉腔突出；前庭襞不參與發聲，但可在咳嗽與用力時閉合以保護氣道', 'Supports the vestibular fold and keeps it projecting into the laryngeal cavity; the fold does not produce voice but can close in coughing and straining to protect the airway'),
+  },
+  'dens of axis': {
+    主要標誌: e('從樞椎椎體上面向上突出的齒狀突起（齒突），高約 1.5 公分，位於寰椎前弓的後方、寰椎橫韌帶的前方；前面有與前弓相接的關節面，後面有與橫韌帶相接的小面，尖端是齒突尖', 'The tooth-like process rising from the upper surface of the body of the axis, about 1.5 cm high, behind the anterior arch of the atlas and in front of its transverse ligament; the front carries a facet for the anterior arch, the back a facet for the transverse ligament, and the tip is the apex of the dens'),
+    相關關節: e('寰軸正中關節（與寰椎前弓的前面小關節面，以及後面的寰椎橫韌帶）；是頭帶著寰椎左右旋轉的支點', 'The median atlanto-axial joint (with the anterior arch of the atlas in front and the transverse ligament of the atlas behind); it is the pivot about which the head turns with the atlas'),
+    附著肌肉: e('沒有肌肉直接附著；附著的是韌帶：尖端有齒突尖韌帶與兩條翼狀韌帶（連到枕骨髁），後方有寰椎十字韌帶的橫韌帶', 'No muscle attaches directly; ligaments attach instead: the apical ligament and the two alar ligaments (to the occipital condyles) at the tip and the transverse ligament of the cruciate ligament behind'),
+  },
+  'superior belly of omohyoid': {
+    起點: e('中間腱：位於頸部深處，約在環狀軟骨高度，由頸深筋膜形成的帶懸吊並連到鎖骨', 'The intermediate tendon, deep in the neck at about the level of the cricoid cartilage, held by a band of deep cervical fascia connected to the clavicle'),
+    止點: e('舌骨體下緣外側部，位於胸骨舌骨肌止點的外側', 'The lower border of the body of the hyoid bone, lateral to the insertion of sternohyoid'),
+    作用: e('下壓並向後拉舌骨，吞嚥或說話後使舌骨回位；並使頸深筋膜繃緊，幫助維持頸內靜脈通暢', 'Depresses and retracts the hyoid bone, returning it to place after swallowing or speaking, and tenses the deep cervical fascia, which helps keep the internal jugular vein open'),
+    神經支配: e('頸神經袢的分支，主要來自上根（C1）', 'Branches of the ansa cervicalis, mainly from its superior root (C1)'),
+    血液供應: e('甲狀腺上、下動脈的分支，另有舌動脈與頸橫動脈的小支', 'Branches of the superior and inferior thyroid arteries, with small twigs from the lingual and transverse cervical arteries'),
+  },
+  'inferior belly of omohyoid': {
+    起點: e('肩胛骨上緣、肩胛上切跡附近，並有肩胛上橫韌帶的一部分纖維', 'The upper border of the scapula near the suprascapular notch, with some fibres from the superior transverse scapular ligament'),
+    止點: e('中間腱（在胸鎖乳突肌後方，以筋膜帶繫於鎖骨）', 'The intermediate tendon (behind sternocleidomastoid, held to the clavicle by a band of fascia)'),
+    作用: e('斜向內上方橫越頸後三角下部，與上腹共同下壓舌骨；是肩胛鎖骨三角（鎖骨上三角）的上界，並使頸深筋膜繃緊', 'Passes forward and upward across the lower part of the posterior triangle and, with the superior belly, depresses the hyoid; it forms the upper boundary of the omoclavicular (subclavian) triangle and tenses the deep cervical fascia'),
+    神經支配: e('頸神經袢（C1–C3）的分支', 'Branches of the ansa cervicalis (C1–C3)'),
+    血液供應: e('甲狀腺上、下動脈的分支，另有舌動脈與頸橫動脈的小支', 'Branches of the superior and inferior thyroid arteries, with small twigs from the lingual and transverse cervical arteries'),
+  },
+  'transverse cervical nerve': {
+    來源: e('頸叢皮支，由第二、第三頸神經前支（C2–C3）組成', 'A cutaneous branch of the cervical plexus formed from the anterior rami of C2 and C3'),
+    走向: e('由胸鎖乳突肌後緣中點附近穿出，向前橫越胸鎖乳突肌的淺面，在頸外靜脈深面分成上行支與下行支', 'Emerges near the middle of the posterior border of sternocleidomastoid, runs forward across the muscle, deep to the external jugular vein, and divides into ascending and descending branches'),
+    主要分支: e('上行支與下行支；上行支與面神經頸支吻合', 'Ascending and descending branches; the ascending branches join the facial nerve at its cervical branch'),
+    支配範圍: e('頸前外側部的皮膚，由下頜骨下緣到胸骨上方', 'The skin of the front and side of the neck, from the lower border of the mandible to the top of the sternum'),
+  },
+  'supraclavicular nerves': {
+    來源: e('頸叢皮支，起自第三、第四頸神經前支（C3–C4）', 'Cutaneous branches of the cervical plexus from the anterior rami of C3 and C4'),
+    走向: e('合成一條共幹，由胸鎖乳突肌後緣中點附近穿出，向下經頸闊肌深面進入頸後三角，在鎖骨上方分成內側、中間與外側三組支', 'Emerge together near the middle of the posterior border of sternocleidomastoid, descend through the posterior triangle under platysma and divide above the clavicle into medial, intermediate and lateral groups'),
+    主要分支: e('內側、中間與外側鎖骨上神經，越過鎖骨淺面分布到胸壁與肩', 'Medial, intermediate and lateral supraclavicular nerves, which cross the clavicle to reach the chest wall and shoulder'),
+    支配範圍: e('頸下部、鎖骨區與胸壁上部（到第二肋附近）以及肩部上方的皮膚', 'The skin of the lower neck, the clavicular region, the upper chest wall (down to about the second rib) and the top of the shoulder'),
+  },
+  'superior root of ansa cervicalis': {
+    來源: e('第一頸神經（C1）的纖維，先隨舌下神經走，在其越過枕動脈起點的彎曲處離開', 'Fibres of the first cervical nerve (C1) that travel with the hypoglossal nerve and leave it at its bend around the origin of the occipital artery'),
+    走向: e('沿頸總動脈的淺面或鞘內向下行，在頸部中段與下根會合，構成頸神經袢', 'Descends on the front of the common carotid artery, on or within its sheath, and in the middle of the neck joins the inferior root to form the ansa cervicalis'),
+    主要分支: e('發出分支到肩胛舌骨肌上腹，並向下與下根相接成袢', 'Gives a branch to the superior belly of omohyoid and continues down to join the inferior root'),
+    支配範圍: e('肩胛舌骨肌上腹，並經頸神經袢支配胸骨舌骨肌與胸骨甲狀肌', 'The superior belly of omohyoid and, through the ansa cervicalis, sternohyoid and sternothyroid'),
+  },
+  'inferior root of ansa cervicalis': {
+    來源: e('頸叢，由第二、第三頸神經（C2–C3）的纖維合成', 'The cervical plexus, from fibres of C2 and C3'),
+    走向: e('繞過頸內靜脈的外側（偶在其前方或後方）向下前行，在頸部中段於頸動脈鞘前方與上根合成頸神經袢', 'Winds around the lateral side of the internal jugular vein (occasionally in front of or behind it) and passes forward and down to join the superior root in front of the carotid sheath in the middle of the neck'),
+    主要分支: e('頸神經袢發出分支到肩胛舌骨肌、胸骨舌骨肌與胸骨甲狀肌', 'The ansa cervicalis gives branches to omohyoid, sternohyoid and sternothyroid'),
+    支配範圍: e('肩胛舌骨肌下腹，並與上根合力支配舌骨下肌群（甲狀舌骨肌除外）', 'The inferior belly of omohyoid, and with the superior root the infrahyoid muscles other than thyrohyoid'),
+  },
+  'inferior laryngeal nerve': {
+    來源: e('喉返神經的終末部：喉返神經在氣管食道溝內上行，到達環甲關節後方、下咽縮肌下緣處進入喉，此後稱為下喉神經', 'The terminal part of the recurrent laryngeal nerve: after the recurrent nerve ascends in the groove between trachea and oesophagus and enters the larynx behind the cricothyroid joint under the lower border of the inferior constrictor, it is called the inferior laryngeal nerve'),
+    走向: e('喉返神經：右側勾繞右鎖骨下動脈，左側勾繞主動脈弓，在氣管食道溝內上行；其終末部即下喉神經，進入喉後分成前支與後支，後支與喉上神經內支吻合（加倫吻合）', 'The recurrent laryngeal nerve loops under the right subclavian artery on the right and under the aortic arch on the left and ascends in the groove between trachea and oesophagus; its terminal part is the inferior laryngeal nerve, which divides in the larynx into anterior and posterior branches, the posterior joining the internal branch of the superior laryngeal nerve (communication of Galen)'),
+    主要分支: e('前支與後支，另有與喉上神經內支相連的交通支', 'Anterior and posterior branches, with a communicating branch to the internal branch of the superior laryngeal nerve'),
+    支配範圍: e('運動：除環甲肌外的所有喉內肌；感覺：聲帶以下的喉黏膜；損傷會造成聲音沙啞與聲帶麻痺', 'Motor: all the intrinsic muscles of the larynx except cricothyroid; sensory: the laryngeal mucosa below the vocal folds; injury causes hoarseness and vocal fold paralysis'),
+  },
+  'superior laryngeal nerve': {
+    來源: e('迷走神經，由下（結狀）神經節附近發出', 'The vagus nerve, arising near its inferior (nodose) ganglion'),
+    走向: e('在頸內動脈內側、咽側壁後方下行，約在舌骨大角高度分成內支與外支', 'Descends medial to the internal carotid artery along the side of the pharynx and divides at about the level of the greater horn of the hyoid bone into internal and external branches'),
+    主要分支: e('內支（感覺，穿甲狀舌骨膜）與外支（運動，到環甲肌）', 'Internal branch (sensory, piercing the thyrohyoid membrane) and external branch (motor, to cricothyroid)'),
+    支配範圍: e('運動：環甲肌與下咽縮肌的一部分；感覺：聲帶以上的喉黏膜、會厭與舌根後部', 'Motor: cricothyroid and part of the inferior constrictor; sensory: the laryngeal mucosa above the vocal folds, the epiglottis and the back of the tongue base'),
+  },
+  'external branch of superior laryngeal nerve': {
+    來源: e('喉上神經在舌骨大角高度分出的較細終支', 'The smaller terminal branch of the superior laryngeal nerve, given off at about the level of the greater horn of the hyoid'),
+    走向: e('沿咽下縮肌的外面、胸骨甲狀肌深面下行，與甲狀腺上動脈伴行並靠近甲狀腺上極，最後到達環甲肌', 'Runs down on the outer surface of the inferior constrictor, deep to sternothyroid, accompanying the superior thyroid artery near the upper pole of the thyroid gland, to reach cricothyroid'),
+    主要分支: e('到環甲肌的運動支，並分支到下咽縮肌', 'A motor branch to cricothyroid and twigs to the inferior constrictor'),
+    支配範圍: e('環甲肌（拉緊聲帶）與下咽縮肌的一部分；甲狀腺切除時損傷會使音調降低、不易發高音', 'Cricothyroid (which tenses the vocal folds) and part of the inferior constrictor; injury in thyroid surgery lowers the pitch of the voice and makes high notes hard'),
+  },
+  'internal branch of superior laryngeal nerve': {
+    來源: e('喉上神經在舌骨大角高度分出的較粗終支', 'The larger terminal branch of the superior laryngeal nerve, given off at about the level of the greater horn of the hyoid'),
+    走向: e('與上喉動脈一同穿過甲狀舌骨膜進入喉，在梨狀隱窩的黏膜下向後下行', 'Pierces the thyrohyoid membrane with the superior laryngeal artery to enter the larynx and runs back and down beneath the mucosa of the piriform fossa'),
+    主要分支: e('上支、下支，其中下支與下喉神經後支吻合', 'Upper and lower branches, the lower of which joins the posterior branch of the inferior laryngeal nerve'),
+    支配範圍: e('感覺：聲帶以上的喉黏膜、會厭與舌根後部的黏膜；是咳嗽反射的傳入支', 'Sensory: the mucosa of the larynx above the vocal folds, the epiglottis and the back of the tongue base; it is the afferent limb of the cough reflex'),
+  },
+  'superior cervical ganglion': {
+    來源: e('頸部交感神經幹最上端的神經節，也是最大的一個；節前纖維來自胸髓上段側角（T1–T2），經交感神經幹上行到此換神經元', 'The uppermost and largest ganglion of the cervical sympathetic trunk; preganglionic fibres come from the lateral horn of the upper thoracic cord (T1–T2) and ascend in the sympathetic trunk to synapse here'),
+    走向: e('約長 2.5 公分，位於第二、三頸椎橫突前方、頭長肌前面；前方是頸內動脈，外側是頸內靜脈（兩者在頸動脈鞘內），迷走神經與舌下神經在其前外側；節後纖維循動脈或隨頸神經上行下行', 'About 2.5 cm long, in front of the transverse processes of C2 and C3 and in front of longus capitis; the internal carotid artery lies in front and the internal jugular vein lateral to it (both in the carotid sheath), with the vagus and hypoglossal nerves anterolateral; postganglionic fibres travel along arteries or with the cervical nerves'),
+    主要分支: e('頸內動脈神經叢、頸外動脈神經叢、灰交通支（到 C1–C4）、上心神經與咽支', 'Internal and external carotid plexuses, grey rami communicantes (to C1–C4), the superior cardiac nerve and pharyngeal branches'),
+    支配範圍: e('頭頸部的汗腺、豎毛肌與血管平滑肌，瞳孔開大肌與上瞼板肌；損傷會造成霍納氏症候群', 'Sweat glands, arrector pili muscles and vascular smooth muscle of the head and neck, dilator pupillae and the superior tarsal muscle; injury causes Horner syndrome'),
+  },
+  'middle cervical ganglion': {
+    來源: e('頸部交感神經幹上最小的神經節，常缺或與其他神經節融合；節前纖維來自胸髓上段側角（T1–T2）', 'The smallest ganglion of the cervical sympathetic trunk, often absent or fused with a neighbour; preganglionic fibres come from the lateral horn of the upper thoracic cord (T1–T2)'),
+    走向: e('約在第六頸椎高度（環狀軟骨處），靠近甲狀腺下動脈；位於頸動脈鞘後方、頸長肌前面；下方以鎖骨下襻（繞鎖骨下動脈的神經索）與頸胸神經節相連', 'At about the level of C6 (the cricoid cartilage), close to the inferior thyroid artery, behind the carotid sheath and in front of longus colli; below, it is joined to the cervicothoracic ganglion by the ansa subclavia, a nerve loop around the subclavian artery'),
+    主要分支: e('灰交通支（到 C5–C6）、中心神經，以及到甲狀腺與咽的分支', 'Grey rami communicantes (to C5–C6), the middle cardiac nerve and branches to the thyroid gland and pharynx'),
+    支配範圍: e('心臟（經中心神經）、甲狀腺與咽的血管與腺體，以及頸部相應節段的皮膚汗腺與血管', 'The heart (through the middle cardiac nerve), the vessels and glands of the thyroid and pharynx, and the sweat glands and vessels of the corresponding cervical segments'),
+  },
+  'cervicothoracic ganglion': {
+    來源: e('多數人由下頸神經節與第一胸神經節合併而成（星狀神經節）；節前纖維來自胸髓上段側角', 'In most people formed by fusion of the inferior cervical and first thoracic ganglia (the stellate ganglion); preganglionic fibres come from the lateral horn of the upper thoracic cord'),
+    走向: e('位於第七頸椎橫突與第一肋頸前方，在椎動脈起點的後方，下方貼近胸膜頂；前方是鎖骨下動脈第一段，後方與下方是第一肋頸，外側是肺尖；以鎖骨下襻與中頸神經節相連', 'In front of the transverse process of C7 and the neck of the first rib, behind the origin of the vertebral artery and close above the cupula of the pleura; the first part of the subclavian artery lies in front, the neck of the first rib behind and below, and the apex of the lung laterally; it is linked to the middle ganglion by the ansa subclavia'),
+    主要分支: e('灰交通支（到 C7、C8 與 T1）、下心神經與椎動脈周圍神經叢', 'Grey rami communicantes (to C7, C8 and T1), the inferior cardiac nerve and the plexus around the vertebral artery'),
+    支配範圍: e('上肢與心臟的交感神經大多經此；阻斷此神經節可治療頭頸與上肢的某些疼痛', 'Much of the sympathetic supply of the upper limb and heart passes through it; blocking it can relieve some head, neck and arm pain'),
+  },
+  'anterior jugular vein': {
+    來源: e('起於舌骨附近，由頦下區的淺靜脈匯合而成', 'Begins near the hyoid bone from the union of small superficial veins of the submental region'),
+    走向: e('在頸前部淺筋膜內、靠近中線下行；在胸骨上方轉向外側進入胸骨上間隙，再穿到胸鎖乳突肌深面，注入頸外靜脈或鎖骨下靜脈', 'Descends in the superficial fascia of the front of the neck near the midline, turns laterally above the sternum into the suprasternal space and passes behind sternocleidomastoid to end in the external jugular or subclavian vein'),
+    主要分支: e('左右兩條前頸靜脈在胸骨上間隙以頸靜脈弓橫向相連；偶有喉與甲狀腺的小靜脈注入', 'The two anterior jugular veins are linked across the suprasternal space by the jugular venous arch; small laryngeal and thyroid veins occasionally drain into it'),
+    引流範圍: e('頸前部淺層的皮膚與肌肉，以及喉與甲狀腺的小靜脈', 'The superficial skin and muscle of the front of the neck, with small veins from the larynx and thyroid gland'),
+  },
+  'ascending cervical artery': {
+    來源: e('多由甲狀腺下動脈在其轉向內側處發出，也可直接起自甲狀頸動脈幹', 'Usually from the inferior thyroid artery near its medial turn, sometimes directly from the thyrocervical trunk'),
+    走向: e('沿前斜角肌的內側緣，在膈神經內側、頸椎橫突前結節的前方上行', 'Ascends along the medial border of scalenus anterior, medial to the phrenic nerve, in front of the anterior tubercles of the cervical transverse processes'),
+    主要分支: e('頸椎前肌的肌支與脊髓支（經椎間孔入椎管）', 'Muscular branches and spinal branches that enter the vertebral canal through the intervertebral foramina'),
+    供應範圍: e('頸深部肌肉（如頭長肌、頸長肌與斜角肌）、脊髓與其被膜；與椎動脈、枕動脈及咽升動脈的分支吻合', 'The deep neck muscles (such as longus capitis, longus colli and the scalenes), the spinal cord and its coverings; it anastomoses with branches of the vertebral, occipital and ascending pharyngeal arteries'),
+  },
+  'superficial branch of transverse cervical artery': {
+    來源: e('頸橫動脈（起自甲狀頸動脈幹）在頸後三角內的分支，為其上行支', 'A branch of the transverse cervical artery (from the thyrocervical trunk) in the posterior triangle; its ascending branch'),
+    走向: e('由頸橫動脈分出後向上、向後行，經斜方肌深面進入該肌', 'Passes upward and backward from the transverse cervical artery to the deep surface of trapezius'),
+    主要分支: e('斜方肌支，並與枕動脈降支吻合', 'Branches to trapezius, anastomosing with the descending branch of the occipital artery'),
+    供應範圍: e('斜方肌與周圍的頸後軟組織', 'Trapezius and the nearby soft tissue of the back of the neck'),
+  },
+  'deep branch of transverse cervical artery': {
+    來源: e('頸橫動脈在斜方肌深面的分支，為其降支；當肩胛背動脈由頸橫動脈發出時，深支即肩胛背動脈', 'A branch of the transverse cervical artery under trapezius, its descending branch; when the dorsal scapular artery arises from the transverse cervical artery, the deep branch is the dorsal scapular artery'),
+    走向: e('在提肩胛肌深面、菱形肌前方，沿肩胛骨內側緣向下行', 'Runs down along the medial border of the scapula, deep to levator scapulae and in front of the rhomboids'),
+    主要分支: e('菱形肌支與肩胛骨周圍的小支，並與肩胛上動脈、旋肩胛動脈吻合', 'Branches to the rhomboids and small twigs around the scapula, anastomosing with the suprascapular and circumflex scapular arteries'),
+    供應範圍: e('菱形肌、提肩胛肌與肩胛骨內側緣周圍的肌肉', 'The rhomboids, levator scapulae and the muscles around the medial border of the scapula'),
+  },
+});
+CARD_EXTRAS['deferent duct'] = CARD_EXTRAS['ductus deferens'];
+// ===== CP1 end =====
+// ===== CN2 begin: neck class-C cards 22-41 (arteries of the larynx, floor of mouth and tonsil, cervical fasciae, external jugular vein, tongue and suprahyoid muscles, styloid process, submandibular ganglion and duct, ansa cervicalis). Standard anatomy only. =====
+Object.assign(CARD_EXTRAS, {
+  'superior laryngeal artery': {
+    來源: e('甲狀腺上動脈（外頸動脈的分支）在舌骨下方附近發出的小分支', 'A small branch of the superior thyroid artery (itself a branch of the external carotid) given off near the hyoid bone'),
+    走向: e('向前內下行，伴隨喉內神經一同穿過甲狀舌骨膜，進入喉內', 'Runs forward, medially and downward and, together with the internal laryngeal nerve, pierces the thyrohyoid membrane to enter the larynx'),
+    主要分支: e('進入喉內後分成供應黏膜與喉內肌的細支，並與下喉動脈（甲狀腺下動脈的分支）相吻合', 'Inside the larynx it divides into fine branches to the mucosa and the intrinsic muscles, and anastomoses with the inferior laryngeal artery (a branch of the inferior thyroid artery)'),
+    供應範圍: e('喉內黏膜（以聲帶以上為主）、喉內肌與會厭', 'The mucosa of the larynx (mainly above the vocal folds), the intrinsic laryngeal muscles and the epiglottis'),
+  },
+  'cricothyroid artery': {
+    來源: e('甲狀腺上動脈走向甲狀腺上極途中發出的細小分支', 'A slender branch of the superior thyroid artery, given off on its way to the upper pole of the thyroid gland'),
+    走向: e('沿環甲肌表面向內下行，橫越環甲膜前面，在中線與對側同名動脈相吻合', 'Runs medially and downward over the surface of cricothyroid across the front of the cricothyroid membrane, where it anastomoses in the midline with the artery of the opposite side'),
+    主要分支: e('沒有重要的命名分支，只發出供應環甲肌與環甲膜的細支', 'No named branches of note; it gives only small twigs to cricothyroid and the cricothyroid membrane'),
+    供應範圍: e('環甲肌與環甲膜附近的喉前部結構', 'Cricothyroid and the structures at the front of the larynx around the cricothyroid membrane'),
+  },
+  'submental artery': {
+    來源: e('顏面動脈在頸部、繞過頜下腺深面後於下頜骨下緣附近發出的最大頸部分支', 'The largest cervical branch of the facial artery, given off near the lower border of the mandible after the facial artery has passed deep to the submandibular gland'),
+    走向: e('沿下頜舌骨肌表面、在二腹肌前腹深面向前行，到下頜骨頦部後繞過下頜骨下緣上行至下唇與頦部', 'Runs forward on the surface of mylohyoid, deep to the anterior belly of digastric, and on reaching the chin curves over the lower border of the mandible to the lower lip and chin'),
+    主要分支: e('下頜舌骨肌與二腹肌前腹的肌支、供應頜下腺的腺支，以及頦部皮支；與舌下動脈相吻合', 'Muscular branches to mylohyoid and the anterior belly of digastric, glandular branches to the submandibular gland and cutaneous branches to the chin; it anastomoses with the sublingual artery'),
+    供應範圍: e('下頜舌骨肌、二腹肌前腹、頜下腺、頦部與下唇的皮膚與肌肉', 'Mylohyoid, the anterior belly of digastric, the submandibular gland, and the skin and muscles of the chin and lower lip'),
+  },
+  'tonsillar branch of facial artery': {
+    來源: e('顏面動脈在頸部、近升顎動脈起始處發出的分支', 'A branch of the facial artery in the neck, arising near the origin of the ascending palatine artery'),
+    走向: e('沿咽側壁向上，經過莖突舌肌與內翼肌之間，穿過上咽縮肌到達扁桃體', 'Ascends along the side wall of the pharynx between styloglossus and medial pterygoid, then pierces the superior constrictor to reach the tonsil'),
+    主要分支: e('扁桃體的細支與延伸到舌根的細支', 'Fine branches within the tonsil and to the root of the tongue'),
+    供應範圍: e('顎扁桃與舌根', 'The palatine tonsil and the root of the tongue'),
+  },
+  'ascending palatine artery': {
+    來源: e('顏面動脈在頸部、靠近起始處發出的分支，有時起自咽升動脈（變異）', 'A branch of the facial artery in the neck close to its origin; it sometimes arises from the ascending pharyngeal artery (a variant)'),
+    走向: e('沿咽側壁在莖突舌肌與莖突咽肌之間上行，越過上咽縮肌上緣，沿提顎帆肌走向軟顎', 'Ascends along the side wall of the pharynx between styloglossus and stylopharyngeus, passes over the upper border of the superior constrictor and runs along levator veli palatini toward the soft palate'),
+    主要分支: e('咽支與顎支；顎支在軟顎與對側及降顎動脈（上頜動脈的分支）吻合', 'Pharyngeal and palatine branches; the palatine branch anastomoses in the soft palate with its fellow of the opposite side and with the descending palatine artery (from the maxillary artery)'),
+    供應範圍: e('軟顎、上咽縮肌、咽鼓管與顎扁桃', 'The soft palate, the superior constrictor, the pharyngotympanic tube and the palatine tonsil'),
+  },
+  'prevertebral fascia': {
+    附著: e('包被頸椎前方的椎前肌（頸長肌、頭長肌）與深層頸肌，上方附著於顱底，向下約到第 3 胸椎、與前縱韌帶融合，向外側續為覆蓋斜角肌與頸後三角底部的筋膜，並延伸為腋鞘', 'Encloses the prevertebral muscles (longus colli and longus capitis) and the deep neck muscles in front of the cervical vertebrae; above it is attached to the base of the skull, below it extends to about the level of T3 and fuses with the anterior longitudinal ligament, and laterally it continues over the scalene muscles and the floor of the posterior triangle and extends as the axillary sheath'),
+    毗鄰: e('由後向前依序為椎前筋膜、危險間隙、翼狀筋膜（椎前筋膜前方的一層）、咽後間隙，再往前是頰咽筋膜（臟層筋膜的一部分）；危險間隙位於翼狀筋膜與椎前筋膜之間；外側為頸動脈鞘，頸交感神經幹貼在其前面', 'From behind forward: the prevertebral fascia, the danger space, the alar fascia (a layer of the prevertebral fascia in front of it), the retropharyngeal space, and then the buccopharyngeal fascia (part of the visceral fascia); the danger space lies between the alar fascia and the prevertebral fascia; the carotid sheath is lateral and the cervical sympathetic trunk lies on its front surface'),
+    作用: e('形成脊柱與椎前肌的筋膜鞘；其前層（翼狀筋膜）構成咽後間隙的後界；使頸部感染不易直接侵入脊柱與椎前肌，並引導膿液沿筋膜平面向上下擴散', 'Forms the fascial sheath of the spine and prevertebral muscles; its anterior layer (the alar fascia) forms the posterior boundary of the retropharyngeal space; it keeps neck infection from spreading directly to the spine and prevertebral muscles and guides pus along its planes upward and downward'),
+  },
+  'pretracheal fascia': {
+    附著: e('臟層筋膜的前部：肌層部上方附著舌骨，臟層部附著甲狀軟骨與環狀軟骨，向下進入胸腔，與心包的纖維層相續；包裹甲狀腺、氣管與食道，覆蓋咽肌外面的後部為頰咽筋膜', 'The front part of the visceral fascia: its muscular part is attached above to the hyoid bone and its visceral part to the thyroid and cricoid cartilages; it passes down into the thorax and merges with the fibrous pericardium; it wraps the thyroid gland, trachea and oesophagus, and its posterior part covering the outer surface of the pharyngeal muscles is the buccopharyngeal fascia'),
+    毗鄰: e('前方（淺面）為舌骨下肌群，被其肌層部包住；後方為咽後間隙（以頰咽筋膜為前界、翼狀筋膜為後界）與椎前筋膜；兩側與頸動脈鞘相連', 'In front (superficially) are the infrahyoid muscles, enclosed by its muscular part; behind lie the retropharyngeal space (bounded in front by the buccopharyngeal fascia and behind by the alar fascia) and the prevertebral fascia; at the sides it blends with the carotid sheath'),
+    作用: e('形成頸部臟器（甲狀腺、喉、氣管、咽、食道）共用的筋膜鞘，吞嚥時讓它們能隨喉上下移動；感染可沿此層向下進入前縱膈（受心包纖維層限制）', 'Forms a common fascial sheath for the neck viscera (thyroid gland, larynx, trachea, pharynx and oesophagus), letting them move up and down with the larynx during swallowing; infection can pass along it down into the anterior mediastinum (limited by the fibrous pericardium)'),
+  },
+  'external jugular vein': {
+    來源: e('下頜後靜脈後支與耳後靜脈在腮腺下緣、下頜角後方匯合而成', 'Formed behind the angle of the mandible, at the lower border of the parotid gland, by the union of the posterior division of the retromandibular vein and the posterior auricular vein'),
+    走向: e('在頸闊肌深面、胸鎖乳突肌淺面斜向下後行，約在鎖骨上方 2–3 公分、胸鎖乳突肌後緣處穿過深筋膜，注入鎖骨下靜脈', 'Runs obliquely downward and backward deep to platysma and superficial to sternocleidomastoid, pierces the deep fascia at the posterior border of sternocleidomastoid about 2–3 cm above the clavicle and opens into the subclavian vein'),
+    主要分支: e('後外頸靜脈、頸橫靜脈、肩胛上靜脈與前頸靜脈', 'The posterior external jugular, transverse cervical, suprascapular and anterior jugular veins'),
+    引流範圍: e('頭皮與顏面的淺層、耳後區與頸部淺層結構的血液', 'Blood from the superficial parts of the scalp and face, the area behind the ear and the superficial structures of the neck'),
+  },
+  'palatoglossus': {
+    起點: e('軟顎口腔面的顎腱膜', 'The palatine aponeurosis on the oral surface of the soft palate'),
+    止點: e('舌的側緣，纖維與舌橫肌相混', 'The side of the tongue, where its fibres mingle with the transverse muscle of the tongue'),
+    作用: e('抬高舌後部並拉下軟顎使兩者靠近，縮窄口咽峽；構成顎舌弓（咽峽前柱），協助吞嚥的口腔期', 'Elevates the back of the tongue and draws the soft palate down toward it, narrowing the oropharyngeal isthmus; it forms the palatoglossal arch (anterior pillar of the fauces) and helps in the oral phase of swallowing'),
+    神經支配: e('咽神經叢（迷走神經咽支，含來自顱根副神經的纖維）；是少數不由舌下神經支配的舌肌', 'The pharyngeal plexus (pharyngeal branch of the vagus, carrying cranial accessory fibres); one of the few tongue muscles not supplied by the hypoglossal nerve'),
+    血液供應: e('升顎動脈與舌背動脈的分支', 'Branches of the ascending palatine artery and the dorsal lingual arteries'),
+  },
+  'anterior belly of digastric': {
+    起點: e('下頜骨下緣內側、靠近中線的二腹肌窩', 'The digastric fossa on the inner side of the lower border of the mandible, near the midline'),
+    止點: e('向後下經中間腱連到舌骨體與大角交界處，並續接後腹', 'Runs backward and downward to the intermediate tendon at the junction of the body and greater horn of the hyoid bone, continuing into the posterior belly'),
+    作用: e('舌骨固定時下壓下頜、協助張口；下頜固定時上提舌骨，用於吞嚥與說話', 'Depresses the mandible and helps open the mouth when the hyoid is fixed; elevates the hyoid when the mandible is fixed, as in swallowing and speaking'),
+    神經支配: e('下頜神經（三叉神經第三支）的下頜舌骨肌神經', 'The nerve to mylohyoid, from the mandibular division of the trigeminal nerve'),
+    血液供應: e('頦下動脈（顏面動脈的分支）', 'The submental artery (a branch of the facial artery)'),
+  },
+  'posterior belly of digastric': {
+    起點: e('顳骨乳突內側的乳突切跡', 'The mastoid notch on the medial side of the mastoid process of the temporal bone'),
+    止點: e('向前下行，以中間腱連到舌骨體與大角交界處，並續接前腹', 'Runs forward and downward to the intermediate tendon at the junction of the body and greater horn of the hyoid bone, continuing into the anterior belly'),
+    作用: e('向後上提舌骨，與前腹合作可下壓下頜、協助張口，也在吞嚥時固定舌骨', 'Draws the hyoid back and up; with the anterior belly it depresses the mandible to help open the mouth, and it steadies the hyoid in swallowing'),
+    神經支配: e('顏面神經（第七對腦神經）的二腹肌支', 'The digastric branch of the facial nerve (cranial nerve VII)'),
+    血液供應: e('枕動脈與後耳動脈', 'The occipital and posterior auricular arteries'),
+  },
+  'styloglossus': {
+    起點: e('莖突前緣近尖端處與莖突下頜韌帶', 'The front of the styloid process near its tip, and the stylomandibular ligament'),
+    止點: e('舌側緣，沿舌側向前走到舌尖，前部纖維與舌骨舌肌交錯', 'The side of the tongue, running forward along its edge toward the tip, where its fibres interlace with hyoglossus'),
+    作用: e('向後上拉舌，使舌縮回並抬高，協助吞嚥時把食團推向咽部', 'Draws the tongue back and up, retracting and elevating it and helping to push the food bolus toward the pharynx in swallowing'),
+    神經支配: e('舌下神經（第十二對腦神經）', 'The hypoglossal nerve (cranial nerve XII)'),
+    血液供應: e('舌動脈（舌背動脈等分支）', 'The lingual artery (including the dorsal lingual arteries)'),
+  },
+  'styloid process of temporal bone': {
+    主要標誌: e('顳骨下面細長的尖形突起，位於乳突前內側、莖乳孔（顏面神經出顱處）的前方，向前下傾斜；長度因人而異，位於外頸動脈與內頸動脈之間，根部被鼓室部包住', 'A slender pointed process on the underside of the temporal bone, in front of and medial to the mastoid process and in front of the stylomastoid foramen (where the facial nerve leaves the skull), directed forward and downward; its length varies, it lies between the external and internal carotid arteries, and its root is sheathed by the tympanic part'),
+    相關關節: e('不形成關節；以莖突舌骨韌帶連到舌骨小角、莖突下頜韌帶連到下頜角，作為舌骨與下頜的懸吊點', 'It forms no joint; the stylohyoid ligament to the lesser horn of the hyoid and the stylomandibular ligament to the angle of the mandible make it a suspension point for the hyoid and mandible'),
+    附著肌肉: e('莖突舌肌、莖突舌骨肌與莖突咽肌', 'Styloglossus, stylohyoid and stylopharyngeus'),
+  },
+  'suprahyoid artery': {
+    來源: e('舌動脈第一段在舌骨舌肌後緣之前、舌骨大角上方發出的細小分支', 'A slender branch of the lingual artery given off from its first part, in front of the posterior border of hyoglossus and above the greater horn of the hyoid bone'),
+    走向: e('沿舌骨體上緣向內行，在中線與對側同名動脈相吻合', 'Runs medially along the upper border of the body of the hyoid bone and anastomoses in the midline with the artery of the opposite side'),
+    主要分支: e('沒有重要的命名分支，只發出細支到附著於舌骨上緣的肌肉', 'No named branches of note; it gives small twigs to the muscles attached to the upper border of the hyoid'),
+    供應範圍: e('附著於舌骨上緣的舌骨上肌群與舌肌附著處', 'The suprahyoid muscles and tongue muscles attached along the upper border of the hyoid bone'),
+  },
+  'dorsal lingual arteries': {
+    來源: e('舌動脈在舌骨舌肌深面發出，通常有兩三條小支', 'Usually two or three small branches of the lingual artery, given off deep to hyoglossus'),
+    走向: e('在舌骨舌肌深面向上，到達舌背後部', 'Ascend deep to hyoglossus to the back of the dorsum of the tongue'),
+    主要分支: e('供應舌根、軟顎、扁桃體與會厭前方的細支，並與對側同名動脈相吻合', 'Small branches to the root of the tongue, soft palate, tonsil and the area in front of the epiglottis, anastomosing with those of the opposite side'),
+    供應範圍: e('舌根與舌背後部的黏膜，並供應顎扁桃、軟顎與會厭', 'The mucosa of the root and back of the dorsum of the tongue, together with the palatine tonsil, soft palate and epiglottis'),
+  },
+  'sublingual artery': {
+    來源: e('舌動脈在舌骨舌肌前緣附近發出的分支', 'A branch of the lingual artery given off near the anterior border of hyoglossus'),
+    走向: e('在頦舌肌與下頜舌骨肌之間前行至舌下腺與口腔底', 'Runs forward between genioglossus and mylohyoid to the sublingual gland and the floor of the mouth'),
+    主要分支: e('供應舌下腺、下頜舌骨肌與口腔底黏膜的分支，並與頦下動脈相吻合', 'Branches to the sublingual gland, mylohyoid and the mucosa of the floor of the mouth, anastomosing with the submental artery'),
+    供應範圍: e('舌下腺、口腔底黏膜、下頜舌側牙齦與下頜舌骨肌', 'The sublingual gland, the mucosa of the floor of the mouth, the lingual gingiva of the mandible and mylohyoid'),
+  },
+  'deep lingual artery': {
+    來源: e('舌動脈的終末段，越過舌骨舌肌前緣後繼續向前上行', 'The terminal part of the lingual artery, continuing forward and upward after passing the anterior border of hyoglossus'),
+    走向: e('在舌下面、頦舌肌與下縱肌之間迂曲向前，到達舌尖；在舌下面舌繫帶兩側黏膜下可見', 'Runs a tortuous course forward on the underside of the tongue, between genioglossus and the inferior longitudinal muscle, to the tip; it can be seen beneath the mucosa on either side of the frenulum'),
+    主要分支: e('沿途發出細小的肌支，在舌尖與對側同名動脈相吻合', 'Gives off small muscular twigs and anastomoses at the tip with its fellow of the opposite side'),
+    供應範圍: e('舌體前部的肌肉與下面黏膜', 'The muscle and the underlying mucosa of the front part of the body of the tongue'),
+  },
+  'submandibular ganglion': {
+    來源: e('節前副交感纖維起自腦橋的上泌涎核，經顏面神經的鼓索，再隨舌神經到此換元；感覺纖維來自舌神經，交感纖維來自顏面動脈周圍的神經叢，兩者都不在此換元', 'Preganglionic parasympathetic fibres arise from the superior salivatory nucleus in the pons and travel in the chorda tympani of the facial nerve and then with the lingual nerve to synapse here; sensory fibres come from the lingual nerve and sympathetic fibres from the plexus around the facial artery, and neither synapses here'),
+    走向: e('一個小神經節，位於舌骨舌肌表面、頜下腺深部上方，以細支懸吊在舌神經下方', 'A small ganglion lying on the surface of hyoglossus above the deep part of the submandibular gland, suspended from the lingual nerve by short filaments'),
+    主要分支: e('節後副交感纖維由短支進入頜下腺，並有細支到舌下腺與口腔底黏膜；部分纖維回到舌神經', 'Postganglionic parasympathetic fibres pass by short twigs into the submandibular gland, with further twigs to the sublingual gland and the mucosa of the floor of the mouth; some fibres return to the lingual nerve'),
+    支配範圍: e('促進頜下腺與舌下腺分泌唾液，並使腺體血管擴張', 'Stimulates secretion of saliva from the submandibular and sublingual glands and dilates their blood vessels'),
+  },
+  'ansa cervicalis': {
+    來源: e('由第 1 至第 3 頸神經前支構成：上根來自第 1 頸神經纖維，先隨舌下神經行走，再離開成為下降支；下根來自第 2、3 頸神經', 'Formed from the anterior rami of C1 to C3: the superior root carries C1 fibres that travel with the hypoglossal nerve and then leave it as the descending branch, and the inferior root comes from C2 and C3'),
+    走向: e('位於頸動脈鞘的前面或淺層，上根沿鞘向下，下根自外側或後方繞到鞘前與上根相接，約在肩胛舌骨肌中間腱高度或其下方形成袢狀', 'Lies on the front or superficial surface of the carotid sheath: the superior root descends along the sheath, and the inferior root curves round from the side or behind to meet it in front, forming a loop at or below the level of the intermediate tendon of omohyoid'),
+    主要分支: e('到胸骨舌骨肌、胸骨甲狀肌與肩胛舌骨肌（上腹與下腹）的肌支', 'Muscular branches to sternohyoid, sternothyroid and omohyoid (both bellies)'),
+    支配範圍: e('舌骨下肌群中的胸骨舌骨肌、胸骨甲狀肌與肩胛舌骨肌；甲狀舌骨肌與頦舌骨肌由隨舌下神經走行的第 1 頸神經纖維支配，不經過頸神經袢', 'Sternohyoid, sternothyroid and omohyoid of the infrahyoid group; thyrohyoid and geniohyoid are supplied by C1 fibres running with the hypoglossal nerve and do not receive them through the ansa'),
+  },
+  'submandibular duct': {
+    位置: e('起自頜下腺深部，在下頜舌骨肌後緣處轉向前上，沿口腔底向前行，開口於舌繫帶兩旁的舌下阜', 'Arises from the deep part of the submandibular gland, turns forward and upward round the posterior border of mylohyoid, and runs along the floor of the mouth to open on the sublingual caruncle at the side of the frenulum'),
+    組成: e('約 5 公分長的管道，先行於下頜舌骨肌與舌骨舌肌之間，再行於舌下腺與頦舌肌之間', 'A duct about 5 cm long, running first between mylohyoid and hyoglossus and then between the sublingual gland and genioglossus'),
+    毗鄰: e('舌神經先在其外側，之後從其下方繞到內側；舌下神經及其伴行靜脈位於其下方', 'The lingual nerve lies first on its lateral side and then crosses below it to its medial side; the hypoglossal nerve and its accompanying vein lie below it'),
+    作用: e('把頜下腺分泌的唾液送入口腔底', 'Carries saliva from the submandibular gland to the floor of the mouth'),
+  },
+});
+CARD_EXTRAS['styloid process']=CARD_EXTRAS['styloid process of temporal bone'];
+CARD_EXTRAS['dorsal lingual artery']=CARD_EXTRAS['dorsal lingual arteries'];
+// ===== CN2 end =====
+// ===== CP2 begin: pelvis and perineum — autonomic and perineal nerves, pelvic and perineal arteries (card batch CP2). Standard anatomy only; a field we are not sure of stays out. =====
+Object.assign(CARD_EXTRAS, {
+  'hypogastric nerve': {
+    來源: e('上腹下神經叢（位於第 5 腰椎與薦骨岬前方）向下分成左右兩支，即左右腹下神經，主要攜帶來自下位胸髓與上位腰髓的交感纖維', 'The superior hypogastric plexus, in front of L5 and the sacral promontory, divides into right and left hypogastric nerves, which carry mainly sympathetic fibres from the lower thoracic and upper lumbar cord'),
+    走向: e('左右各一，沿薦骨前面兩側、直腸後外側向下，位於內髂血管內側，在直腸兩側注入同側的下腹下神經叢', 'One on each side, it descends posterolateral to the rectum, in front of the sacrum and medial to the internal iliac vessels, and ends in the inferior hypogastric plexus beside the rectum'),
+    主要分支: e('沒有獨立命名的分支；纖維在下腹下神經叢中與骨盆內臟神經混合，再隨神經叢發出的分支分布到各骨盆器官', 'No separately named branches; its fibres mix with the pelvic splanchnic nerves in the inferior hypogastric plexus and are distributed with the plexus branches to the pelvic organs'),
+    支配範圍: e('以交感作用為主：使膀胱頸、內尿道括約肌與男性輸精管、精囊、前列腺的平滑肌收縮（參與射精），女性使子宮與陰道的血管收縮，並使骨盆血管收縮；也帶有骨盆內臟的部分傳入纖維', 'Mainly sympathetic: it contracts the bladder neck and internal urethral sphincter and the smooth muscle of the ductus deferens, seminal vesicle and prostate (taking part in ejaculation) in women constricts the vessels of the uterus and vagina, and constricts pelvic vessels; it also carries some visceral afferent fibres from the pelvic organs'),
+  },
+  'pelvic splanchnic nerves': {
+    來源: e('第 2 至第 4 薦神經（S2–S4）的前支，含薦部副交感的節前纖維；不經過交感神經幹', 'The anterior rami of S2–S4, carrying the sacral parasympathetic preganglionic fibres; they do not pass through the sympathetic trunk'),
+    走向: e('由前薦孔穿出後向前外側進入骨盆，加入同側下腹下神經叢；部分纖維再沿腹下神經上行，供應後腸的下段', 'After leaving the anterior sacral foramina they pass forward and laterally into the pelvis and join the inferior hypogastric plexus; some fibres ascend through the hypogastric nerves to the lower hindgut'),
+    主要分支: e('在下腹下神經叢中與交感纖維混合，經其分支到達膀胱、直腸、子宮與陰道、前列腺、陰莖與陰蒂的海綿體神經；副交感節後神經元位於器官壁內或附近', 'They mix with sympathetic fibres in the inferior hypogastric plexus and reach the bladder, rectum, uterus and vagina, prostate and the cavernous nerves of the penis and clitoris; the postganglionic parasympathetic neurons lie in or near the organ walls'),
+    支配範圍: e('使膀胱逼尿肌收縮、內括約肌放鬆而排尿，促進降結腸、乙狀結腸與直腸的蠕動與排便，並引起陰莖與陰蒂勃起；也傳導骨盆內臟的牽張感覺，以及腹膜以下的骨盆內臟（如子宮頸、膀胱下部、直腸）的疼痛感覺', 'They contract the detrusor and relax the internal sphincter for micturition, promote peristalsis of the descending and sigmoid colon and rectum for defaecation, and cause erection of the penis and clitoris; they also carry stretch sensation from the pelvic organs and pain from the pelvic organs below the peritoneum (such as the cervix, lower bladder and rectum)'),
+  },
+  'sacral splanchnic nerves': {
+    來源: e('自骨盆部交感神經幹的薦神經節發出；含自上方沿交感神經幹下行的節前纖維，以及薦神經節發出的節後纖維', 'Arise from the sacral ganglia of the pelvic part of the sympathetic trunk; they carry preganglionic fibres descending in the trunk and postganglionic fibres from the sacral ganglia'),
+    走向: e('由交感神經幹內側發出，沿薦骨前方向前內側走，加入同側的下腹下神經叢', 'They leave the medial side of the trunk, pass forward and medially in front of the sacrum and join the inferior hypogastric plexus on the same side'),
+    主要分支: e('細小的纖維束，沒有獨立命名的分支；進入下腹下神經叢後隨其分支分布', 'Fine bundles without separately named branches; once in the inferior hypogastric plexus they are distributed with its branches'),
+    支配範圍: e('提供骨盆內臟與骨盆血管的交感支配，與腹下神經的作用相同；也攜帶部分內臟傳入纖維', 'They give the pelvic organs and pelvic vessels their sympathetic supply, acting like the hypogastric nerves, and also carry some visceral afferent fibres'),
+  },
+  'periarterial plexus': {
+    來源: e('來自鄰近的交感神經節與自主神經叢；骨盆部主要由下腹下神經叢的分支延伸而來', 'Derived from neighbouring sympathetic ganglia and autonomic plexuses; in the pelvis it extends mainly from branches of the inferior hypogastric plexus'),
+    走向: e('以細小的纖維網包繞動脈外膜，沿動脈走行並隨其分支分布；在骨盆中環繞內髂動脈及其分支', 'A fine network of fibres surrounds the outer wall of an artery, follows its course and extends along its branches; in the pelvis it surrounds the internal iliac artery and its branches'),
+    主要分支: e('沒有命名的分支；依所圍繞的動脈稱為某動脈周壁神經叢，例如子宮、膀胱、直腸方面的神經叢', 'No named branches; it is named after the artery it surrounds, for example the uterine, vesical or rectal plexuses'),
+    支配範圍: e('以交感節後纖維為主，調節動脈平滑肌的張力（血管收縮）；沿動脈分布的纖維也可繼續到達該動脈供應的器官', 'Mainly sympathetic postganglionic fibres controlling the tone of the arterial smooth muscle (vasoconstriction); fibres following the artery may continue to the organ it supplies'),
+  },
+  'inferior rectal nerve': {
+    來源: e('陰部神經（S2–S4），在陰部神經通過閉孔筋膜鞘（陰部管）時發出；有時直接起自薦神經叢', 'The pudendal nerve (S2–S4), given off as it runs through the pudendal canal; it sometimes arises directly from the sacral plexus'),
+    走向: e('向內側橫過坐骨肛門窩，與下直腸動脈伴行，到達肛管與肛門周圍', 'Crosses the ischioanal fossa medially with the inferior rectal artery to reach the anal canal and the perianal region'),
+    主要分支: e('肌支（到肛門外括約肌）、皮支（肛門周圍皮膚）、肛管齒狀線以下黏膜的分支，並與會陰神經及後陰囊（陰唇）神經有交通支', 'Muscular branches to the external anal sphincter, cutaneous branches to the perianal skin, branches to the anal canal below the pectinate line, and communications with the perineal nerve and the posterior scrotal (labial) nerves'),
+    支配範圍: e('運動支配肛門外括約肌；感覺支配肛管下部（齒狀線以下）與肛門周圍皮膚', 'Motor to the external anal sphincter; sensory to the lower anal canal (below the pectinate line) and the perianal skin'),
+  },
+  'perineal nerve': {
+    來源: e('陰部神經（S2–S4）在陰部管前端的終支之一，另一終支是陰莖（陰蒂）背神經', 'One of the terminal branches of the pudendal nerve (S2–S4) at the front of the pudendal canal; the other is the dorsal nerve of the penis (clitoris)'),
+    走向: e('在內陰血管下方向前，在會陰前部分成淺支與深支', 'Passes forward below the internal pudendal vessels and divides in the anterior perineum into superficial and deep branches'),
+    主要分支: e('淺支：男性分出後陰囊神經，女性分出後陰唇神經；深支：到球海綿體肌、坐骨海綿體肌、會陰淺與深橫肌、尿道括約肌，並發出到陰莖球（女性為前庭球）的分支', 'Superficial branches: the posterior scrotal nerves in men and the posterior labial nerves in women; deep branches: to bulbospongiosus, ischiocavernosus, the superficial and deep transverse perineal muscles and the urethral sphincter, with a branch to the bulb of the penis (bulb of the vestibule in women)'),
+    支配範圍: e('運動支配會陰淺層與深層肌肉；感覺支配陰囊或大小陰唇的後部皮膚，以及陰莖球與前庭球', 'Motor to the superficial and deep perineal muscles; sensory to the posterior skin of the scrotum or of the labia, and to the bulb of the penis or vestibule'),
+  },
+  'ganglion impar': {
+    來源: e('左右交感神經幹在尾端會合而成的單一神經節，是交感神經幹的終末', 'The single ganglion formed where the right and left sympathetic trunks meet at their lower ends, the termination of the trunks'),
+    走向: e('位於薦尾關節處的尾骨前方、中線位置；上接左右兩側交感神經幹的最下一個薦神經節；位置常有變異（約在第 5 薦椎至第 1 尾椎前方）', 'Lies in the midline in front of the sacrococcygeal junction or the coccyx, continuous above with the lowest sacral ganglia of both trunks; its level varies, usually in front of S5 to Co1'),
+    主要分支: e('灰交通支到尾神經與下位薦神經，並有細小分支支配骨盆底、直腸末段與肛管', 'Grey rami communicantes to the coccygeal and lower sacral nerves, and fine branches to the pelvic floor, lower rectum and anal canal'),
+    支配範圍: e('提供會陰、肛管下部、尿道與陰道遠端等處的交感與內臟感覺傳導；會陰區疼痛時可對此神經節做阻斷治療', 'Conducts sympathetic and visceral sensory fibres for the perineum, lower anal canal, urethra and distal vagina; it is a target for blocks in perineal pain'),
+  },
+  'posterior scrotal nerve': {
+    來源: e('會陰神經的淺支，屬陰部神經系統（S2–S4）', 'The superficial branch of the perineal nerve, part of the pudendal nerve system (S2–S4)'),
+    走向: e('從會陰淺隙向前，與後陰囊動脈伴行，到達陰囊後部的皮膚', 'Runs forward from the superficial perineal pouch with the posterior scrotal artery to the skin of the back of the scrotum'),
+    主要分支: e('通常分為內側與外側兩支，與前方的髂腹股溝神經與生殖股神經分支、後方的下直腸神經，以及股後皮神經的會陰支有交通', 'Usually a medial and a lateral branch, communicating with the ilioinguinal and genitofemoral branches in front and with the inferior rectal nerve and the perineal branch of the posterior femoral cutaneous nerve behind'),
+    支配範圍: e('感覺支配陰囊後部皮膚（男性）；女性相對應的是後陰唇神經', 'Sensory to the skin of the back of the scrotum in men; in women the equivalent is the posterior labial nerve'),
+  },
+  'posterior labial nerve': {
+    來源: e('會陰神經的淺支，屬陰部神經系統（S2–S4）；是男性後陰囊神經的對應神經', 'The superficial branch of the perineal nerve, part of the pudendal nerve system (S2–S4); the counterpart of the posterior scrotal nerve in men'),
+    走向: e('從會陰淺隙向前，與後陰唇動脈伴行，到達大陰唇與小陰唇的後部', 'Runs forward from the superficial perineal pouch with the posterior labial artery to the back of the labia majora and minora'),
+    主要分支: e('通常分為內側與外側皮支，與前方髂腹股溝神經的陰唇前支及下直腸神經有交通', 'Usually medial and lateral cutaneous branches, communicating with the anterior labial branches of the ilioinguinal nerve and with the inferior rectal nerve'),
+    支配範圍: e('感覺支配大陰唇、小陰唇後部的皮膚', 'Sensory to the skin of the posterior labia majora and minora'),
+  },
+  'dorsal nerve of clitoris': {
+    來源: e('陰部神經（S2–S4）在陰部管前端的終支之一，是男性陰莖背神經的對應神經', 'One of the terminal branches of the pudendal nerve (S2–S4) at the front of the pudendal canal; the counterpart of the dorsal nerve of the penis in men'),
+    走向: e('先在會陰深隙內（會陰膜上方）沿坐骨恥骨枝向前，再經恥骨聯合下方、恥骨弓下韌帶與會陰橫韌帶之間到達陰蒂背側，沿背側前行，位於陰蒂背動脈的外側，到達陰蒂頭', 'It first runs in the deep perineal pouch above the perineal membrane along the ischiopubic ramus, then passes below the pubic symphysis between the arcuate pubic ligament and the transverse perineal ligament to the dorsum of the clitoris and runs forward lateral to the dorsal artery to the glans'),
+    主要分支: e('沿途發出小分支到陰蒂體與包皮，終末在陰蒂頭分成細支', 'Small branches to the body and prepuce of the clitoris, ending in fine branches in the glans'),
+    支配範圍: e('感覺支配陰蒂頭、陰蒂包皮與陰蒂體，是陰蒂的主要感覺神經', 'Sensory to the glans, prepuce and body of the clitoris; the main sensory nerve of the clitoris'),
+  },
+  'umbilical artery': {
+    來源: e('內髂動脈前幹；胎兒時期是內髂動脈的延續，成對', 'The anterior division of the internal iliac artery; in the fetus it is the continuation of the internal iliac artery, one on each side'),
+    走向: e('沿骨盆側壁向前下，經膀胱側面向前上，沿腹前壁內面上行到臍部；出生後遠端閉鎖成纖維索，近端仍通暢', 'Runs forward and downward along the pelvic side wall, passes the side of the bladder and ascends on the inner surface of the anterior abdominal wall to the umbilicus; after birth the distal part closes into a fibrous cord while the proximal part stays open'),
+    主要分支: e('通暢的近段發出上膀胱動脈（有時也發出到輸精管的動脈）；閉鎖的遠段無分支', 'The patent proximal part gives the superior vesical artery (and sometimes the artery to the ductus deferens); the closed distal part has no branches'),
+    供應範圍: e('胎兒時把缺氧血液送往胎盤；出生後近段透過上膀胱動脈營養膀胱頂部，遠段成為內側臍韌帶', 'In the fetus it carries deoxygenated blood to the placenta; after birth the proximal part supplies the upper bladder through the superior vesical artery and the distal part becomes the medial umbilical ligament'),
+  },
+  'occluded part of umbilical artery': {
+    來源: e('臍動脈的遠段，從最遠端的上膀胱動脈分出處以遠開始，出生後閉鎖', 'The distal part of the umbilical artery, beginning distal to the origin of the last superior vesical artery and closing after birth'),
+    走向: e('成為纖維索（內側臍韌帶），從膀胱尖旁沿腹前壁內面上行到臍，在腹膜下抬起內側臍襞；位於正中臍韌帶（臍尿管殘跡）的外側、下腹壁血管所成外側臍襞的內側', 'Becomes a fibrous cord (the medial umbilical ligament) rising from beside the apex of the bladder along the inner surface of the anterior abdominal wall to the umbilicus and raising the medial umbilical fold under the peritoneum; it lies lateral to the median umbilical ligament (urachal remnant) and medial to the lateral umbilical fold made by the inferior epigastric vessels'),
+    主要分支: e('沒有分支', 'No branches'),
+    供應範圍: e('已無血流，不供應任何組織；是胎兒循環的殘跡', 'No longer carries blood and supplies no tissue; a remnant of the fetal circulation'),
+  },
+  'patent part of umbilical artery': {
+    來源: e('內髂動脈前幹的起始段，是臍動脈出生後仍有血流的近段', 'The initial part, from the anterior division of the internal iliac artery, of the umbilical artery that remains open after birth'),
+    走向: e('沿骨盆側壁向前下，到膀胱側面，在最遠端的上膀胱動脈分出後轉為閉鎖的內側臍韌帶', 'Runs forward and downward along the pelvic side wall to the side of the bladder and, distal to the origin of the last superior vesical artery, passes into the closed medial umbilical ligament'),
+    主要分支: e('上膀胱動脈（常數支），有時還有到輸精管的動脈', 'The superior vesical arteries (often several) and sometimes the artery to the ductus deferens'),
+    供應範圍: e('由上膀胱動脈營養膀胱頂部與輸尿管下端，由輸精管動脈供應輸精管', 'Through the superior vesical arteries it supplies the upper bladder and the lower end of the ureter, and through the artery to the ductus deferens it supplies that duct'),
+  },
+  'superior vesical artery': {
+    來源: e('臍動脈的通暢近段，常有數支', 'The patent proximal part of the umbilical artery, often as several branches'),
+    走向: e('由骨盆側壁向前內側走，到膀胱的上部與側面，並分布於該處', 'Passes forward and medially from the pelvic side wall to the upper part and side of the bladder, where it ends in its branches'),
+    主要分支: e('膀胱上部的小支；男性可發出輸精管動脈（也可起自下膀胱動脈）；並有支到輸尿管下端', 'Small branches to the upper bladder; in men it may give the artery to the ductus deferens (which may also come from the inferior vesical artery), and it sends twigs to the lower ureter'),
+    供應範圍: e('膀胱頂部與上部側壁、輸尿管下端，在男性還可供應輸精管', 'The dome and upper side wall of the bladder, the lower ureter and, in men, the ductus deferens'),
+  },
+  'accessory obturator artery': {
+    來源: e('變異動脈：常由下腹壁動脈的恥骨支發出，也可起自外髂動脈，代替或補充閉孔動脈', 'A variant artery, often arising from the pubic branch of the inferior epigastric artery or from the external iliac artery, replacing or supplementing the obturator artery'),
+    走向: e('沿恥骨上枝的後面（有時靠近股環或腔隙韌帶旁）下行到閉孔；它（或下腹壁動脈恥骨支）與閉孔動脈恥骨支之間的吻合通道（動脈或靜脈）稱為死亡冠', 'Descends behind the superior pubic ramus (sometimes close to the femoral ring or lacunar ligament) to the obturator foramen; the communicating channel between it (or the pubic branch of the inferior epigastric artery) and the pubic branch of the obturator artery, artery or vein, is the corona mortis'),
+    主要分支: e('與閉孔動脈的恥骨支相吻合，並有小支到恥骨與鄰近肌肉', 'Anastomoses with the pubic branch of the obturator artery and gives small branches to the pubis and adjacent muscles'),
+    供應範圍: e('恥骨周圍與閉孔區的肌肉與骨；有此變異時，疝氣修補或骨盆手術需避免損傷此動脈', 'The pubic region and the muscles and bone around the obturator foramen; when present it must be avoided in hernia repair and pelvic surgery'),
+  },
+  'vaginal artery': {
+    來源: e('內髂動脈前幹，相當於男性的下膀胱動脈；也可起自子宮動脈', 'The anterior division of the internal iliac artery, the counterpart of the inferior vesical artery in men; it may also arise from the uterine artery'),
+    走向: e('沿骨盆側壁向前內下，到達陰道側壁，在陰道前後面形成縱向的動脈網', 'Runs forward, medially and downward along the pelvic side wall to the side of the vagina and forms longitudinal arterial networks on its front and back'),
+    主要分支: e('陰道支（與子宮動脈的子宮頸陰道支吻合，形成陰道前後的縱行動脈）、到膀胱底與尿道、直腸下部的小支', 'Vaginal branches (anastomosing with the cervicovaginal branch of the uterine artery to form the longitudinal arteries on the front and back of the vagina) and small branches to the base of the bladder, the urethra and the lower rectum'),
+    供應範圍: e('陰道中下部、膀胱底、尿道與直腸下部的鄰近部分', 'The middle and lower vagina and neighbouring parts of the bladder base, urethra and lower rectum'),
+  },
+  'inferior vesical artery': {
+    來源: e('內髂動脈前幹（男性）；女性由陰道動脈取代', 'The anterior division of the internal iliac artery in men; in women it is replaced by the vaginal artery'),
+    走向: e('沿骨盆側壁向前內下，到達膀胱底、前列腺與精囊的側面', 'Runs forward, medially and downward along the pelvic side wall to the side of the bladder base, prostate and seminal vesicle'),
+    主要分支: e('膀胱支、前列腺支、精囊與輸精管支（也可由上膀胱動脈發出）、輸尿管下端支', 'Vesical, prostatic, seminal vesicle and ductus deferens branches (the last may also come from the superior vesical artery) and branches to the lower ureter'),
+    供應範圍: e('膀胱底、前列腺、精囊、輸精管與輸尿管下端', 'The bladder base, prostate, seminal vesicle, ductus deferens and lower ureter'),
+  },
+  'middle rectal artery': {
+    來源: e('內髂動脈前幹；常與下膀胱動脈（女性為陰道動脈）或內陰動脈共同起始', 'The anterior division of the internal iliac artery, often with the inferior vesical (vaginal in women) or internal pudendal artery'),
+    走向: e('沿骨盆底向內，到達直腸下段的側壁，貫穿直腸肌層', 'Runs medially on the pelvic floor to the side of the lower rectum and penetrates its muscular wall'),
+    主要分支: e('直腸支；男性另有支到前列腺與精囊，女性另有支到陰道', 'Rectal branches; in men also branches to the prostate and seminal vesicle, in women to the vagina'),
+    供應範圍: e('直腸下段的肌層與黏膜，並與上直腸動脈、下直腸動脈吻合', 'The muscle layer and mucosa of the lower rectum, anastomosing with the superior and inferior rectal arteries'),
+  },
+  'iliolumbar artery': {
+    來源: e('內髂動脈後幹的第一條分支', 'The first branch of the posterior division of the internal iliac artery'),
+    走向: e('向上行於閉孔神經與外髂血管後方，在腰大肌深面向上外側，到髂窩處分為腰支與髂支', 'Ascends behind the obturator nerve and external iliac vessels and deep to psoas major, passing upward and laterally, and divides into lumbar and iliac branches at the iliac fossa'),
+    主要分支: e('腰支（供應腰大肌與腰方肌，並發出脊髓支經第 5 腰椎與第 1 薦椎之間的椎間孔進入椎管）；髂支（供應髂肌與髂骨，與深旋髂動脈吻合）', 'A lumbar branch (to psoas major and quadratus lumborum, with a spinal branch entering the vertebral canal between L5 and S1) and an iliac branch (to iliacus and the ilium, anastomosing with the deep circumflex iliac artery)'),
+    供應範圍: e('腰大肌、腰方肌、髂肌、髂骨與腰薦部的馬尾神經根', 'Psoas major, quadratus lumborum, iliacus, the ilium and the cauda equina roots at the lumbosacral level'),
+  },
+  'lateral sacral artery': {
+    來源: e('內髂動脈後幹，常分為上、下兩支', 'The posterior division of the internal iliac artery, often as superior and inferior branches'),
+    走向: e('沿薦骨骨盆面向下，位於前薦孔的外側，在薦神經根的前方；與正中薦動脈有吻合', 'Descends on the pelvic surface of the sacrum lateral to the anterior sacral foramina and in front of the sacral nerve roots, and anastomoses with the median sacral artery'),
+    主要分支: e('脊髓支（經前薦孔進入薦管，再由後薦孔穿出供應薦骨後方的肌肉與皮膚）', 'Spinal branches that enter the sacral canal through the anterior sacral foramina and leave through the posterior foramina to the muscles and skin behind the sacrum'),
+    供應範圍: e('薦管內的神經根與脊膜、梨狀肌、薦骨後方的肌肉與皮膚', 'The nerve roots and meninges in the sacral canal, piriformis and the muscles and skin behind the sacrum'),
+  },
+  'inferior rectal artery': {
+    來源: e('內陰動脈，在陰部管內發出', 'The internal pudendal artery, given off in the pudendal canal'),
+    走向: e('向內側橫過坐骨肛門窩，與下直腸神經伴行，到肛管下部與肛門周圍', 'Crosses the ischioanal fossa medially with the inferior rectal nerve to the lower anal canal and the perianal region'),
+    主要分支: e('肛門外括約肌與提肛肌的分支，以及到會陰皮膚與後陰囊（陰唇）的小支', 'Branches to the external anal sphincter and levator ani and small branches to the perineal skin and the posterior scrotum (labia)'),
+    供應範圍: e('肛管下部、肛門外括約肌與肛門周圍皮膚；與中直腸動脈、上直腸動脈相吻合', 'The lower anal canal, external anal sphincter and perianal skin, anastomosing with the middle and superior rectal arteries'),
+  },
+  'perineal artery': {
+    來源: e('內陰動脈，在陰部管前端發出', 'The internal pudendal artery, given off at the front of the pudendal canal'),
+    走向: e('向前經會陰淺隙至陰囊或大陰唇，通常越過會陰淺橫肌', 'Runs forward through the superficial perineal pouch to the scrotum or labia majora, usually crossing the superficial transverse perineal muscle'),
+    主要分支: e('會陰橫動脈，以及後陰囊動脈（女性為後陰唇動脈）', 'The transverse perineal artery and the posterior scrotal arteries (posterior labial arteries in women)'),
+    供應範圍: e('會陰淺層肌肉（球海綿體肌、坐骨海綿體肌、會陰淺橫肌）與陰囊或陰唇的後部皮膚', 'The superficial perineal muscles (bulbospongiosus, ischiocavernosus, superficial transverse perineal) and the skin of the posterior scrotum or labia'),
+  },
+  'posterior scrotal artery': {
+    來源: e('會陰動脈（內陰動脈系統），男性', 'The perineal artery (internal pudendal system), in men'),
+    走向: e('由會陰淺隙向前，與後陰囊神經伴行，到達陰囊後部', 'Runs forward from the superficial perineal pouch with the posterior scrotal nerve to the back of the scrotum'),
+    主要分支: e('陰囊後部皮膚與肉膜的小支；與前方外陰動脈的前陰囊支相吻合', 'Small branches to the skin and dartos of the posterior scrotum, anastomosing with the anterior scrotal branches of the external pudendal arteries'),
+    供應範圍: e('陰囊後部的皮膚與肉膜；女性相對應的是後陰唇動脈', 'The skin and dartos of the posterior scrotum; in women the equivalent is the posterior labial artery'),
+  },
+  'posterior labial artery': {
+    來源: e('會陰動脈（內陰動脈系統），是男性後陰囊動脈的對應動脈', 'The perineal artery (internal pudendal system); the counterpart of the posterior scrotal artery in men'),
+    走向: e('由會陰淺隙向前，與後陰唇神經伴行，到達大陰唇與小陰唇的後部', 'Runs forward from the superficial perineal pouch with the posterior labial nerve to the back of the labia majora and minora'),
+    主要分支: e('大陰唇與小陰唇的小支；與前方外陰動脈的前陰唇支相吻合', 'Small branches to the labia majora and minora, anastomosing with the anterior labial branches of the external pudendal arteries'),
+    供應範圍: e('大陰唇、小陰唇後部的皮膚與皮下組織', 'The skin and subcutaneous tissue of the posterior labia majora and minora'),
+  },
+  'dorsal artery of clitoris': {
+    來源: e('內陰動脈的終支之一，在會陰深隙內發出', 'One of the terminal branches of the internal pudendal artery, given off in the deep perineal pouch'),
+    走向: e('先在會陰深隙內（會陰膜上方）沿坐骨恥骨枝向前，再經恥骨聯合下方、恥骨弓下韌帶與會陰橫韌帶之間到達陰蒂背側，沿背側前行，位於陰蒂背神經的內側，到達陰蒂頭', 'It first runs in the deep perineal pouch above the perineal membrane along the ischiopubic ramus, then passes below the pubic symphysis between the arcuate pubic ligament and the transverse perineal ligament to the dorsum of the clitoris and runs forward medial to the dorsal nerve to the glans'),
+    主要分支: e('到陰蒂體與包皮的小支，終末在陰蒂頭分支', 'Small branches to the body and prepuce of the clitoris, ending in branches in the glans'),
+    供應範圍: e('陰蒂頭、陰蒂包皮與陰蒂體表面；男性相對應的是陰莖背動脈', 'The glans, prepuce and surface of the body of the clitoris; the counterpart in men is the dorsal artery of the penis'),
+  },
+  'deep artery of clitoris': {
+    來源: e('內陰動脈的終支之一，是男性陰莖深動脈的對應動脈', 'One of the terminal branches of the internal pudendal artery; the counterpart of the deep artery of the penis in men'),
+    走向: e('穿過會陰膜進入陰蒂腳，沿陰蒂海綿體的中央向前', 'Pierces the perineal membrane, enters the crus of the clitoris and runs forward through the centre of the corpus cavernosum'),
+    主要分支: e('螺旋動脈（細小的分支，開口於海綿體的血竇）', 'Helicine arteries, fine branches opening into the cavernous sinusoids'),
+    供應範圍: e('陰蒂海綿體的勃起組織；其血流增加時引起陰蒂勃起', 'The erectile tissue of the clitoral corpus cavernosum; increased flow produces clitoral erection'),
+  },
+});
+// ===== CP2 end =====
+// ===== CP3 begin: pelvis and perineum cards, part 3 (canals, organ parts, ligaments, openings) =====
+Object.assign(CARD_EXTRAS, {
+ 'urogenital triangle': {
+ 位置: e('會陰的前半部，位於兩側坐骨粗隆連線的前方，呈三角形', 'The anterior half of the perineum, a triangle lying in front of a line joining the two ischial tuberosities'),
+ 邊界: e('前方為恥骨聯合下緣與恥骨弓，兩側為坐骨恥骨支與坐骨粗隆，後方為兩側坐骨粗隆的連線（其後為肛門三角）；深面是會陰深陷凹（位於會陰膜上方），淺面是會陰膜以下的會陰淺陷凹，最外層是皮膚與淺筋膜', 'Bounded in front by the lower border of the pubic symphysis and the pubic arch, on each side by the ischiopubic ramus and ischial tuberosity, and behind by the line between the ischial tuberosities (the anal triangle lies behind it); in layers, the deep perineal pouch lies deepest (above the perineal membrane), the superficial perineal pouch lies below the perineal membrane, and skin and superficial fascia form the outermost layer'),
+ 內容物: e('男性：陰莖根部（球海綿體肌、坐骨海綿體肌覆蓋的陰莖球與陰莖腳）、會陰淺橫肌、膜性尿道與尿道外括約肌；女性：陰蒂腳、前庭球、大前庭腺、尿道與陰道下段、陰道口與尿道外口。內陰動脈、陰部神經的分支沿坐骨恥骨支走行', 'In men the root of the penis (bulb and crura covered by bulbospongiosus and ischiocavernosus), superficial transverse perineal muscle, and the membranous urethra with its sphincter; in women the crura of the clitoris, bulbs of the vestibule, greater vestibular glands, lower urethra and vagina, with the vaginal opening and external urethral orifice. Branches of the internal pudendal artery and pudendal nerve run along the ischiopubic ramus'),
+ 臨床意義: e('尿道球部或海綿體部尿道破裂時，尿液與血液沿會陰淺陷凹擴散，可到陰囊、陰莖與下腹壁，卻被限制不進入大腿與肛門三角', 'When the bulbar or spongy urethra ruptures, urine and blood spread through the superficial perineal space to the scrotum, penis and lower abdominal wall, but are held back from the thigh and the anal triangle'),
+ },
+ 'obturator canal': {
+ 位置: e('骨盆前外側壁、閉孔膜的前上角，是骨盆通向大腿內側的短通道，長約 2–3 公分，由後外上方斜向前內下方', 'At the anterosuperior corner of the obturator membrane in the anterolateral pelvic wall, a short passage about 2–3 cm long running obliquely forward, medially and down from the pelvis to the medial thigh'),
+ 邊界: e('上外側為恥骨上支下面的閉孔溝；下內側為閉孔膜上緣，並有閉孔內肌與閉孔外肌的上緣貼近', 'Bounded above and laterally by the obturator groove on the underside of the superior pubic ramus, and below and medially by the upper edge of the obturator membrane with the upper edges of obturator internus and externus beside it'),
+ 內容物: e('閉孔神經、閉孔動脈與閉孔靜脈，神經位於血管的上方', 'The obturator nerve, artery and vein, the nerve lying above the vessels'),
+ 臨床意義: e('閉孔疝的腸管可由此通道脫出，壓迫閉孔神經而引起大腿內側疼痛；骨盆骨折或腫瘤也可傷及通過此處的神經與血管', 'An obturator hernia can pass through this canal and press on the obturator nerve, causing pain in the medial thigh; pelvic fractures or tumours can also injure the nerve and vessels that pass through it'),
+ },
+ 'prostatic urethra': {
+ 位置: e('尿道穿過前列腺的一段，長約 3 公分，上接膀胱的尿道內口，下續膜性尿道；是男性尿道最寬、最能擴張的部分', 'The part of the male urethra that runs through the prostate, about 3 cm long, continuous above with the internal urethral orifice of the bladder and below with the membranous urethra; it is the widest and most dilatable part'),
+ 組成: e('後壁中線有縱行的尿道嵴，中段隆起成精阜；精阜中央有小的前列腺囊開口，兩側各有一個射精管開口；精阜兩旁的凹溝為尿道竇，有前列腺導管開口。內襯移行上皮', 'The midline of the back wall carries a longitudinal urethral crest, swollen in its middle as the seminal colliculus; the small opening of the prostatic utricle lies at its centre with an ejaculatory duct opening on each side, and the grooves on either side (prostatic sinuses) receive the prostatic ducts. Lined by transitional epithelium'),
+ 毗鄰: e('前方為前列腺前部（肌纖維基質），後方為前列腺後葉，射精管由後上方斜行進入；前列腺增生時此段被壓窄而造成排尿困難', 'The anterior, fibromuscular part of the prostate lies in front and the posterior part behind, with the ejaculatory ducts entering obliquely from above and behind; in prostatic enlargement this segment is narrowed and urination becomes difficult'),
+ 血液供應: e('下膀胱動脈與中直腸動脈的前列腺支', 'Prostatic branches of the inferior vesical and middle rectal arteries'),
+ 神經支配: e('前列腺神經叢（下腹下神經叢的延續），含交感神經與來自骨盆內臟神經的副交感神經', 'The prostatic plexus, a continuation of the inferior hypogastric plexus, carrying sympathetic fibres and parasympathetic fibres from the pelvic splanchnic nerves'),
+ 作用: e('輸送尿液；射精時接收來自射精管的精子與精囊液，以及前列腺液', 'Conveys urine, and during ejaculation receives sperm and seminal vesicle fluid from the ejaculatory ducts together with prostatic fluid'),
+ },
+ 'membranous urethra': {
+ 位置: e('尿道穿過會陰膜與會陰深陷凹的一段，長約 1–2 公分，是男性尿道最短、除外口外最窄的部分，位置較固定', 'The short part of the male urethra that pierces the perineal membrane and deep perineal space, about 1–2 cm long; it is the shortest part and, apart from the external orifice, the narrowest, and it is relatively fixed'),
+ 組成: e('管壁被尿道外括約肌（骨骼肌，受意志控制）環繞；內襯複層或偽複層柱狀上皮', 'Its wall is surrounded by the urethral sphincter, a voluntary skeletal muscle; lined by stratified or pseudostratified columnar epithelium'),
+ 毗鄰: e('上方接前列腺尖，下方續接尿道海綿體的陰莖球；後外側有尿道球腺，其導管向下穿過會陰膜開口於海綿體部尿道的起始部', 'The apex of the prostate lies above it and the bulb of the spongy urethra continues below; the bulbourethral glands lie behind and to the side, and their ducts pass down through the perineal membrane to open into the beginning of the spongy urethra'),
+ 血液供應: e('下膀胱動脈與前列腺動脈的分支，以及內陰動脈的分支（含尿道球動脈）', 'Branches of the inferior vesical and prostatic arteries, and branches of the internal pudendal artery including the artery of the bulb of the penis'),
+ 神經支配: e('尿道外括約肌由陰部神經的會陰神經支配，可隨意控制排尿；管壁黏膜的自主神經來自前列腺神經叢', 'The urethral sphincter is supplied by the perineal branch of the pudendal nerve and allows voluntary control of urination; autonomic fibres to the wall come from the prostatic plexus'),
+ 作用: e('輸送尿液，並以尿道外括約肌控制排尿；骨盆骨折時此段最容易撕裂（騎跨傷則多傷及球部尿道）', 'Conveys urine and, through the external urethral sphincter, controls voiding; this part is the one most often torn in pelvic fractures (straddle injuries usually rupture the bulbar urethra instead)'),
+ },
+ 'spongy urethra': {
+ 位置: e('尿道穿行於尿道海綿體內的一段，是男性尿道最長的部分，約 15 公分；起於會陰膜下方的陰莖球，經陰莖體，止於龜頭尖端的尿道外口', 'The part of the male urethra that runs inside the corpus spongiosum, the longest part at about 15 cm; it begins in the bulb below the perineal membrane, passes through the shaft of the penis and ends at the external urethral orifice at the tip of the glans'),
+ 組成: e('起始處（球部）管腔擴大，尿道球腺管開口於此；龜頭內管腔再度擴大成舟狀窩；管壁有許多黏液性的尿道腺開口。上皮自柱狀漸轉為近末端的複層鱗狀上皮', 'The first part (bulbar urethra) is dilated and receives the ducts of the bulbourethral glands; the lumen widens again in the glans as the navicular fossa; many openings of mucous urethral glands lie in the wall. The epithelium changes from columnar to stratified squamous near the end'),
+ 毗鄰: e('尿道位於尿道海綿體中央；尿道海綿體嵌在左右陰莖海綿體腹側（下方）的溝內，兩者被陰莖深筋膜共同包裹', 'The urethra runs through the centre of the corpus spongiosum, which lies in the groove on the ventral (lower) surface of the two corpora cavernosa; all are enclosed in penile deep fascia'),
+ 血液供應: e('內陰動脈的分支：尿道球動脈、尿道動脈與陰莖背動脈', 'Branches of the internal pudendal artery: the artery of the bulb, the urethral artery and the dorsal artery of the penis'),
+ 神經支配: e('陰部神經的分支（會陰神經與陰莖背神經）傳導感覺；自主神經來自前列腺神經叢', 'Sensation travels in branches of the pudendal nerve (perineal nerve and dorsal nerve of the penis); autonomic fibres come from the prostatic plexus'),
+ 作用: e('輸送尿液與精液至體外；尿道海綿體可防止勃起時尿道被壓閉', 'Carries urine and semen to the exterior; the corpus spongiosum keeps it open during erection'),
+ },
+ 'ampulla of ductus deferens': {
+ 位置: e('輸精管終末段的梭形膨大，長約 4 公分，位於膀胱底的後面，輸尿管的上方與內側，沿精囊內側斜向下內', 'The spindle-shaped dilated end of the ductus deferens, about 4 cm long, lying on the back of the bladder base above and medial to the ureter and running down and medially along the inner side of the seminal vesicle'),
+ 組成: e('管腔比輸精管其他部分寬大，黏膜呈蜂窩狀的皺襞，並有小的側囊；下端變窄，與精囊的排泄管匯合形成射精管', 'The lumen is wider than elsewhere in the duct, with a honeycomb of mucosal folds and small side pouches; its lower end narrows and joins the duct of the seminal vesicle to form the ejaculatory duct'),
+ 毗鄰: e('後方是直腸，中間隔著直腸膀胱筋膜；兩側壺腹之間的三角區位於膀胱底，其上方有直腸膀胱陷凹的腹膜', 'The rectum lies behind, separated by the rectovesical fascia; the triangular area between the two ampullae lies on the bladder base, with the peritoneum of the rectovesical pouch above it'),
+ 血液供應: e('輸精管動脈，常源自上膀胱動脈或下膀胱動脈', 'The artery to the ductus deferens, often arising from the superior or inferior vesical artery'),
+ 神經支配: e('下腹下神經叢（含交感神經）', 'The inferior hypogastric plexus, mainly sympathetic fibres'),
+ 作用: e('暫時儲存精子，射精時藉平滑肌收縮將精子送入射精管', 'Stores sperm temporarily and, at ejaculation, propels them into the ejaculatory duct by contraction of its smooth muscle'),
+ },
+ 'ejaculatory duct': {
+ 位置: e('由輸精管壺腹與精囊排泄管在膀胱底後方匯合而成，長約 2 公分，向前下斜穿前列腺後部，開口於前列腺部尿道的精阜', 'Formed behind the bladder base by the union of the ampulla of the ductus deferens and the duct of the seminal vesicle, about 2 cm long, running obliquely forward and down through the posterior part of the prostate to open on the seminal colliculus of the prostatic urethra'),
+ 組成: e('管壁薄，管腔由近端向開口逐漸變細；左右各一條，開口位於前列腺囊口的兩側', 'A thin-walled duct whose lumen narrows toward its opening; there is one on each side, opening beside the mouth of the prostatic utricle'),
+ 毗鄰: e('穿行於前列腺的中央區（在尿道後方）；前列腺增大或發炎可以壓迫此管', 'Runs through the central zone of the prostate, behind the urethra; prostatic enlargement or inflammation can compress it'),
+ 血液供應: e('輸精管動脈與下膀胱動脈的分支', 'Branches of the artery to the ductus deferens and the inferior vesical artery'),
+ 神經支配: e('前列腺神經叢的交感神經，射精時使管壁平滑肌收縮', 'Sympathetic fibres of the prostatic plexus, which make the wall contract at ejaculation'),
+ 作用: e('射精時將精子與精囊液排入前列腺尿道', 'Delivers sperm and seminal vesicle fluid into the prostatic urethra at ejaculation'),
+ },
+ 'anal canal': {
+ 位置: e('消化道的最末段，長約 3–4 公分；上端在直腸穿過骨盆底處（肛直腸環，恥骨直腸肌繞過之處），向下後方斜行，終於肛門', 'The terminal part of the gut, about 3–4 cm long; it begins where the rectum passes through the pelvic floor (the anorectal ring, where puborectalis loops around it), runs down and backward and ends at the anus'),
+ 組成: e('齒狀線把肛管分為上、下兩段。上段黏膜為柱狀上皮，有肛柱、肛瓣與肛竇；下段為複層鱗狀上皮，與皮膚相續。管壁外有肛門內括約肌（平滑肌，不隨意）與肛門外括約肌（骨骼肌，隨意），並被提肛肌的恥骨直腸肌環繞', 'The pectinate (dentate) line divides the canal into upper and lower parts. The upper part has columnar mucosa with anal columns, valves and sinuses; the lower part is lined by stratified squamous epithelium continuous with skin. Around the wall lie the internal anal sphincter (smooth muscle, involuntary) and the external anal sphincter (skeletal muscle, voluntary), with puborectalis of levator ani looping behind'),
+ 毗鄰: e('前方在男性為會陰體、陰莖球與膜性尿道，再往上是前列腺，在女性為會陰體與陰道下段；後方是肛尾韌帶；兩側是坐骨肛門窩', 'In front are the perineal body and, in men, the bulb of the penis and the membranous urethra with the prostate higher up, or in women the lower vagina; behind is the anococcygeal ligament; on each side is the ischioanal fossa'),
+ 血液供應: e('齒狀線以上由上直腸動脈供應，靜脈經上直腸靜脈回流至門靜脈系統；齒狀線以下由下直腸動脈（內陰動脈的分支）供應，靜脈經下直腸靜脈回流至腔靜脈系統；兩者在此相互吻合。淋巴：齒狀線以上入髂內淋巴結，以下入腹股溝淺淋巴結', 'Above the pectinate line by the superior rectal artery, with venous drainage through the superior rectal vein to the portal system; below the line by the inferior rectal artery (from the internal pudendal artery), draining through the inferior rectal veins to the caval system; the two territories anastomose here. Lymph: the internal iliac nodes above the pectinate line and the superficial inguinal nodes below it'),
+ 神經支配: e('齒狀線以上為自主神經（下腹下神經叢），對牽拉有感覺、對痛與觸不敏感；齒狀線以下由下直腸神經（陰部神經的分支）支配，對痛、溫、觸敏感；肛門外括約肌由下直腸神經與會陰神經支配', 'Above the line the supply is autonomic (inferior hypogastric plexus), sensitive to stretch but insensitive to pain and touch; below the line the inferior rectal nerve (from the pudendal nerve) supplies the skin, sensitive to pain, temperature and touch; the external anal sphincter is supplied by the inferior rectal and perineal nerves'),
+ 作用: e('平時由括約肌維持閉合以保持自制；排便時括約肌鬆弛、肛管擴張，使糞便排出', 'Kept closed by its sphincters for continence and relaxes and widens for defecation'),
+ },
+ 'anal sinuses': {
+ 位置: e('齒狀線上方、相鄰肛柱下端之間的小凹陷，每個凹陷的下緣由一片肛瓣圍成，開口朝向肛管上方', 'Small pockets in the mucosa just above the pectinate line between the lower ends of neighbouring anal columns, each floored by an anal valve and opening upward into the lumen'),
+ 組成: e('由肛柱與肛瓣圍成的黏膜凹袋；肛腺的導管開口於肛竇底部，分泌黏液', 'Mucosal recesses bounded by the anal columns and valves; the ducts of the anal glands open at their depth and secrete mucus'),
+ 毗鄰: e('位於肛管上、下段交界處，肛腺可延伸入肛門內括約肌甚至肌間隙', 'Lie at the junction of the upper and lower parts of the anal canal; the anal glands can extend into the internal sphincter or the intersphincteric space'),
+ 血液供應: e('位於齒狀線，主要由上直腸動脈的終末支供應，並與下直腸動脈吻合', 'At the pectinate line, supplied mainly by terminal branches of the superior rectal artery and anastomosing with the inferior rectal artery'),
+ 神經支配: e('齒狀線附近的自主神經與下直腸神經分布交界；上方部分對痛不敏感', 'Lies where the autonomic supply above meets the inferior rectal nerve supply below; the part above the line is insensitive to pain'),
+ 作用: e('排出肛腺黏液以潤滑糞便通過；糞便或異物阻塞肛竇可引起肛腺感染，進而形成肛周膿瘍或肛瘻', 'Discharge the mucus of the anal glands to lubricate the passage of stool; blockage by stool or debris can infect the anal glands and lead to a perianal abscess or anal fistula'),
+ },
+ 'anal columns': {
+ 位置: e('肛管上段黏膜上的縱行皺襞，約 6–10 條，由肛直腸交界向下延伸到齒狀線', 'Longitudinal mucosal folds in the upper part of the anal canal, about 6–10 in number, running from the anorectal junction down to the pectinate line'),
+ 組成: e('黏膜皺襞，內含上直腸動脈終末支與直腸靜脈叢（內痔叢）的分支；相鄰兩柱之間有淺溝，下端彼此以肛瓣相連', 'Mucosal folds containing terminal branches of the superior rectal artery and tributaries of the internal rectal venous plexus; shallow grooves lie between neighbouring columns, and their lower ends are joined by the anal valves'),
+ 毗鄰: e('下端平齊齒狀線，肛竇位於柱間下端；其深面是肛門內括約肌', 'Their lower ends reach the pectinate line with the anal sinuses between them; the internal anal sphincter lies deep to them'),
+ 血液供應: e('上直腸動脈的終末支，靜脈血回流至上直腸靜脈而入門靜脈系統', 'Terminal branches of the superior rectal artery, with venous blood draining by the superior rectal vein into the portal system'),
+ 神經支配: e('下腹下神經叢的自主神經；因位於齒狀線以上，對痛不敏感', 'Autonomic fibres from the inferior hypogastric plexus; being above the pectinate line they are insensitive to pain'),
+ 作用: e('黏膜皺襞使肛管關閉時能緊密閉合、擴張時展平；內痔多發生於柱內的靜脈叢', 'The folds let the anal canal close tightly and flatten when it dilates; internal haemorrhoids arise from the venous plexus within the columns'),
+ },
+ 'anal valves': {
+ 位置: e('相鄰肛柱下端之間的半月形黏膜小皺襞，排成一圈，其下緣連成齒狀線', 'Small semilunar mucosal folds joining the lower ends of adjacent anal columns, set in a ring whose lower margins form the pectinate line'),
+ 組成: e('由肛柱下端的黏膜連接而成，凹面朝上，與肛柱共同圍成肛竇', 'Formed by mucosa linking the lower ends of the columns, concave upward, and together with the columns they bound the anal sinuses'),
+ 毗鄰: e('上方是肛竇與肛柱，下方為肛梳（肛管下段的光滑區，上覆複層鱗狀上皮）', 'The anal sinuses and columns lie above them, and below is the pecten, the smooth zone of the lower anal canal lined by stratified squamous epithelium'),
+ 血液供應: e('位於齒狀線，上直腸動脈與下直腸動脈的吻合處', 'At the pectinate line, where the superior and inferior rectal arteries anastomose'),
+ 神經支配: e('齒狀線上方為自主神經，下方為下直腸神經，因此分屬兩種感覺分布', 'The autonomic supply lies above the line and the inferior rectal nerve below it, so they mark the boundary between two sensory territories'),
+ 作用: e('標示肛管上、下段的分界；齒狀線上下的動脈、靜脈、淋巴與神經分布不同，也是區分內痔與外痔的標誌', 'Mark the boundary between the upper and lower parts of the anal canal; the pectinate line separates the arterial, venous, lymphatic and nerve territories above and below it and distinguishes internal from external haemorrhoids'),
+ },
+ 'uterine tube': {
+ 位置: e('由子宮底兩側的子宮角向外延伸，位於闊韌帶上緣內（輸卵管繫膜），長約 10 公分，弧形繞過卵巢，末端開口於腹膜腔', 'Extends laterally from the uterine horn on each side of the fundus within the upper margin of the broad ligament (mesosalpinx), about 10 cm long, arching over the ovary and opening at its end into the peritoneal cavity'),
+ 組成: e('由內而外分四部：子宮部（穿過子宮壁）、峽部（短而窄、管壁厚）、壺腹部（最寬最長，受精常在此發生）、漏斗部（末端呈漏斗狀，有輸卵管繖與腹腔口）', 'In four parts from medial to lateral: the uterine part (within the uterine wall), the isthmus (short, narrow, thick-walled), the ampulla (widest and longest, where fertilisation usually occurs) and the infundibulum (funnel-shaped, with fimbriae and the abdominal ostium)'),
+ 毗鄰: e('下方是卵巢，輸卵管繖貼附其表面；漏斗部以腹腔口連通腹腔，故女性的腹腔與外界經輸卵管、子宮與陰道相通', 'The ovary lies below and the fimbriae rest against it; the infundibulum opens into the peritoneal cavity through the abdominal ostium, so the peritoneal cavity communicates with the exterior through the tube, uterus and vagina'),
+ 血液供應: e('子宮動脈的輸卵管支與卵巢動脈的分支，兩者在輸卵管繫膜內吻合', 'Tubal branches of the uterine artery and branches of the ovarian artery, which anastomose in the mesosalpinx'),
+ 神經支配: e('卵巢神經叢與子宮陰道神經叢（自主神經）；痛覺經交感神經傳入，約在 T10–L2 脊髓節段；近子宮端另有骨盆內臟神經（S2–S4）的副交感分布', 'The ovarian and uterovaginal plexuses (autonomic); pain fibres travel with sympathetic nerves to about T10–L2, and near the uterine end there is also a parasympathetic supply from the pelvic splanchnic nerves (S2–S4)'),
+ 作用: e('捕捉排出的卵子，並以纖毛擺動與管壁蠕動將卵或受精卵送向子宮；受精卵若停留於輸卵管內著床即為子宮外孕，最常發生在壺腹部', 'Collects the released oocyte and moves the oocyte or zygote toward the uterus by ciliary beating and wall contractions; implantation of an embryo within the tube is an ectopic pregnancy, most often in the ampulla'),
+ },
+ 'anterior vaginal fornix': {
+ 位置: e('陰道上端環繞子宮頸的環形隱窩的前部，位於子宮頸陰道部的前方，是四個穹窿中最淺的', 'The front part of the circular recess around the cervix at the top of the vagina, lying in front of the vaginal part of the cervix; it is the shallowest of the fornices'),
+ 組成: e('陰道壁（黏膜、肌層與外膜）在子宮頸周圍反折形成的凹隙', 'A recess formed where the vaginal wall (mucosa, muscle and adventitia) folds around the cervix'),
+ 毗鄰: e('前方隔著陰道壁，與膀胱底及子宮頸膀胱部相鄰；兩側穹窿的外側有輸尿管與子宮動脈經過', 'In front, the vaginal wall separates it from the base of the bladder and the vesical part of the cervix; the ureter and uterine artery pass lateral to the lateral fornices'),
+ 血液供應: e('陰道動脈與子宮動脈的子宮頸陰道支', 'The vaginal artery and the cervicovaginal branches of the uterine artery'),
+ 神經支配: e('子宮陰道神經叢（自主神經）；上段陰道對觸痛不敏感', 'The uterovaginal plexus (autonomic); the upper vagina is insensitive to touch and pain'),
+ 作用: e('容納子宮頸並使其能活動；經此可觸診子宮頸前方與膀胱側的情況', 'Accommodates the cervix and allows it to move; the cervix and the region toward the bladder can be palpated through it'),
+ },
+ 'posterior vaginal fornix': {
+ 位置: e('陰道上端環繞子宮頸的環形隱窩的後部，位於子宮頸陰道部的後方，是四個穹窿中最深的', 'The back part of the circular recess around the cervix at the top of the vagina, lying behind the vaginal part of the cervix; it is the deepest of the fornices'),
+ 組成: e('陰道壁在子宮頸後方反折形成的凹隙，壁薄', 'A thin-walled recess formed where the vaginal wall folds behind the cervix'),
+ 毗鄰: e('後方隔著陰道後壁與子宮直腸陷凹（道格拉斯陷凹）的腹膜相鄰，後者是女性站坐時腹膜腔最低處，下方才是直腸', 'Behind it the thin vaginal wall separates it from the peritoneum of the rectouterine pouch (pouch of Douglas), the lowest part of the peritoneal cavity in the standing or sitting position, with the rectum lying below and behind'),
+ 血液供應: e('陰道動脈與子宮動脈的子宮頸陰道支', 'The vaginal artery and the cervicovaginal branches of the uterine artery'),
+ 神經支配: e('子宮陰道神經叢（自主神經）；對觸痛不敏感', 'The uterovaginal plexus (autonomic); insensitive to touch and pain'),
+ 作用: e('容納子宮頸；可經此穿刺或切開，進入子宮直腸陷凹引流膿液、血液或取出積液，也可由此觸診陷凹的病變', 'Accommodates the cervix; the rectouterine pouch can be needled or opened through it to drain pus or blood, and disease in the pouch can be felt through it'),
+ },
+ 'mesometrium': {
+ 附著: e('闊韌帶最寬大的部分，位於子宮體與子宮頸的兩側；內側附於子宮側緣，外側連到骨盆側壁，上方是輸卵管繫膜，後方連著卵巢繫膜，下緣向下與子宮旁組織與子宮頸橫韌帶相續', 'The broadest part of the broad ligament, on each side of the body and cervix of the uterus; medially it attaches to the lateral border of the uterus, laterally it reaches the pelvic side wall, the mesosalpinx lies above it and the mesovarium is attached behind it, and below it blends into the parametrium and the transverse cervical ligament'),
+ 毗鄰: e('兩層腹膜之間含子宮動脈與子宮靜脈、子宮圓韌帶、神經與淋巴管及疏鬆結締組織。輸尿管走在基底的結締組織（子宮旁組織）內，在子宮頸旁約 2 公分處由子宮動脈的下方經過', 'Between its two peritoneal layers lie the uterine artery and vein, the round ligament of the uterus, nerves, lymphatics and loose connective tissue. The ureter runs in the connective tissue of the base (the parametrium) and passes beneath the uterine artery about 2 cm from the cervix'),
+ 作用: e('把子宮連於骨盆側壁並承載其血管與神經；使子宮可隨膀胱與直腸的充盈而前後移動；子宮切除時，輸尿管與子宮動脈的位置關係需特別留意', 'Connects the uterus to the pelvic side wall and carries its vessels and nerves, while permitting the uterus to move as the bladder and rectum fill; in hysterectomy the relation of the ureter to the uterine artery here must be respected'),
+ },
+ 'fundiform ligament of penis': {
+ 附著: e('起自下腹壁的白線與下腹壁淺筋膜深層（膜層），分為左右兩束環繞陰莖根部，在陰莖下方會合並與陰囊的肉膜肌相續', 'Arises from the linea alba and the deep (membranous) layer of the superficial fascia of the lower abdominal wall, splits into two bands that pass around each side of the root of the penis, and joins below it with the dartos of the scrotum'),
+ 毗鄰: e('位於陰莖懸韌帶的淺面（前方）；屬淺層結構，為皮下的纖維與彈性組織', 'Lies superficial to (in front of) the suspensory ligament of the penis as a subcutaneous band of fibrous and elastic tissue'),
+ 作用: e('如吊帶般環繞並支持陰莖根部，使陰莖保持在恥骨聯合前方的位置', 'Acts like a sling around the root of the penis, supporting it in front of the pubic symphysis'),
+ },
+ 'suspensory ligament of penis': {
+ 附著: e('起自恥骨聯合的前面，呈三角形向下扇形展開，附著於陰莖根部兩側的陰莖深筋膜', 'Arises from the front of the pubic symphysis and fans out in a triangle below to attach to the penile deep fascia at the sides of its root'),
+ 毗鄰: e('位於陰莖襻韌帶的深面（後方）；陰莖深背靜脈、背動脈與背神經在其下方進入陰莖背面', 'Lies deep to (behind) the fundiform ligament; the deep dorsal vein, dorsal arteries and dorsal nerves of the penis pass below it onto the dorsum'),
+ 作用: e('把陰莖根部固定在恥骨聯合前面，勃起時維持陰莖向前上方的角度；若被切斷，陰莖勃起時的角度會下垂', 'Fixes the root of the penis to the front of the pubic symphysis and keeps the erect penis directed forward and upward; if it is divided, the erect penis hangs at a lower angle'),
+ },
+ 'scrotum': {
+ 位置: e('陰莖根部之下、會陰前方的皮膚囊袋，位於恥骨聯合前下方，被中隔分為左右兩室，各容納一側的睪丸、副睪與精索下段', 'A skin pouch below the root of the penis in front of the perineum, lying in front of and below the pubic symphysis and divided by a septum into two compartments, each holding a testis, an epididymis and the lower part of the spermatic cord'),
+ 組成: e('由外而內：皮膚、肉膜肌（含平滑肌，在中線形成陰囊中隔）、外精筋膜、提睪肌與其筋膜、內精筋膜，最內是睪丸鞘膜', 'From outside in: skin, dartos (containing smooth muscle, forming the scrotal septum in the midline), external spermatic fascia, cremaster muscle with its fascia, internal spermatic fascia, and finally the tunica vaginalis of the testis'),
+ 毗鄰: e('前上方與腹壁及陰莖相接，後方是會陰，兩側貼近大腿內側；左睪丸通常略低於右側', 'It is continuous with the abdominal wall and penis above and in front, the perineum lies behind it and the medial thighs at each side; the left testis usually hangs a little lower than the right'),
+ 血液供應: e('前部：外陰部動脈（股動脈的分支）；後部：後陰囊動脈（內陰動脈的分支）；睪丸提肌動脈（下腹壁動脈的分支）供應提睪肌與其筋膜', 'The anterior part by external pudendal arteries (from the femoral artery), the posterior part by posterior scrotal arteries (from the internal pudendal artery), with the cremasteric artery (from the inferior epigastric artery) supplying the cremaster and its fascia'),
+ 神經支配: e('前部：髂腹股溝神經與生殖股神經的生殖支（L1–L2）；後部：後陰囊神經（陰部神經的分支）與股後皮神經的會陰支（S2–S3）', 'The front by the ilioinguinal nerve and the genital branch of the genitofemoral nerve (L1–L2); the back by posterior scrotal nerves (from the pudendal nerve) and the perineal branch of the posterior femoral cutaneous nerve (S2–S3)'),
+ 作用: e('保護睪丸，並藉肉膜肌與提睪肌的收縮或鬆弛，調節睪丸與身體的距離，使溫度比體核低約 2–3 °C，有利精子生成', 'Protects the testes and, by contraction or relaxation of dartos and cremaster, adjusts how close they lie to the body to keep them about 2–3 °C below core temperature, which favours sperm production'),
+ },
+ 'vaginal opening': {
+ 位置: e('位於前庭的後部，尿道外口的後方、會陰體的前方，兩側是小陰唇', 'In the posterior part of the vestibule behind the external urethral orifice and in front of the perineal body, with the labia minora at either side'),
+ 組成: e('開口周圍有陰道冠；陰道冠破裂後留下不規則的陰道冠殘痕，環繞開口', 'Surrounded by the hymen; once the hymen has torn, irregular remnants (carunculae) remain around the opening'),
+ 毗鄰: e('前方是尿道外口；兩側後外方是大前庭腺導管的開口；兩側深面是前庭球；後方為陰唇繫帶與會陰體', 'The external urethral orifice is in front, the openings of the greater vestibular gland ducts lie behind and to either side, the bulbs of the vestibule lie deep at each side, and the frenulum of the labia and perineal body are behind'),
+ 血液供應: e('內陰動脈的分支（後陰唇動脈、前庭球動脈）與陰道動脈的下端', 'Branches of the internal pudendal artery (posterior labial arteries, artery of the bulb of the vestibule) and the lower end of the vaginal artery'),
+ 神經支配: e('陰部神經的分支（會陰神經的陰唇後神經），感覺敏銳；上段陰道則為自主神經分布', 'Branches of the pudendal nerve (posterior labial nerves from the perineal nerve), sensitive to touch; the upper vagina has an autonomic supply instead'),
+ 作用: e('是月經、性交與分娩時胎兒通過的出口；分娩時常在此處施行會陰切開以擴大出口', 'The outlet for menstrual flow, the passage for intercourse and for the baby at birth; an episiotomy is often made here during delivery to widen the outlet'),
+ },
+ 'external urethral orifice': {
+ 位置: e('女性：位於前庭，陰蒂頭後下方約 2–3 公分、陰道口前方，兩側有旁尿道腺的開口；男性：位於龜頭尖端的矢狀裂縫', 'In women it lies in the vestibule about 2–3 cm below and behind the glans of the clitoris and in front of the vaginal opening, with the openings of the paraurethral ducts beside it; in men it is the sagittal slit at the tip of the glans of the penis'),
+ 組成: e('尿道末端的開口，周圍黏膜與皮膚相續；男性的開口是整條尿道最窄的部位', 'The opening at the end of the urethra, with mucosa continuous with the surrounding skin; in men it is the narrowest part of the whole urethra'),
+ 毗鄰: e('女性：前方是陰蒂，後方是陰道口，兩側是小陰唇；男性：開口後方緊接尿道的舟狀窩', 'In women the clitoris is in front, the vaginal opening behind and the labia minora at the sides; in men the navicular fossa of the urethra lies immediately behind the opening'),
+ 血液供應: e('內陰動脈系的分支（女性為後陰唇動脈與尿道動脈；男性為陰莖背動脈與尿道動脈）', 'Branches of the internal pudendal artery system (in women the posterior labial arteries and the urethral artery, in men the dorsal artery of the penis and the urethral artery)'),
+ 神經支配: e('陰部神經的分支（女性為陰蒂背神經與陰唇後神經；男性為陰莖背神經），感覺敏銳', 'Branches of the pudendal nerve (in women the dorsal nerve of the clitoris and posterior labial nerves, in men the dorsal nerve of the penis), highly sensitive'),
+ 作用: e('排尿的出口，在男性同時是精液排出的出口；女性尿道短、外口靠近陰道口與肛門，容易受細菌上行感染', 'The exit for urine, and in men also for semen; the female urethra is short and its orifice lies close to the vaginal opening and anus, so ascending bacterial infection is common'),
+ },
+ 'opening of paraurethral ducts': {
+ 位置: e('女性前庭的尿道外口兩側各有一個極小的開口', 'In women, a very small opening on each side of the external urethral orifice in the vestibule'),
+ 組成: e('是旁尿道腺（斯基恩腺）的導管開口；旁尿道腺位於尿道下段的壁內，在胚胎發生上與男性前列腺相對應', 'The openings of the ducts of the paraurethral glands (Skene glands), which lie in the wall of the lower urethra and correspond in embryonic origin to the male prostate'),
+ 毗鄰: e('緊貼尿道外口，前方是陰蒂頭，後方是陰道口與大前庭腺導管開口的前內側', 'Immediately beside the external urethral orifice, with the glans of the clitoris in front and the vaginal opening behind, and in front of and medial to the openings of the greater vestibular ducts'),
+ 血液供應: e('內陰動脈的分支（陰蒂背動脈與後陰唇動脈）', 'Branches of the internal pudendal artery (dorsal artery of the clitoris and posterior labial arteries)'),
+ 神經支配: e('陰部神經的分支（陰蒂背神經與陰唇後神經）', 'Branches of the pudendal nerve (dorsal nerve of the clitoris and posterior labial nerves)'),
+ 作用: e('分泌黏液，潤滑前庭與尿道口；導管阻塞可形成旁尿道腺囊腫，感染則造成旁尿道腺炎', 'Release mucus that moistens the vestibule and urethral orifice; blockage can form a paraurethral cyst and infection causes paraurethral gland inflammation'),
+ },
+ 'opening of greater vestibular gland': {
+ 位置: e('前庭兩側、陰道口後外方，位於陰道冠與小陰唇之間的溝內，約在時鐘的 4 點與 8 點位置', 'In the vestibule on each side behind and lateral to the vaginal opening, in the groove between the hymen and the labium minus, roughly at the 4 and 8 o\'clock positions'),
+ 組成: e('是大前庭腺導管（長約 2 公分）的開口；腺體本身位於前庭球後端的後方、會陰淺陷凹內', 'The opening of the duct (about 2 cm long) of the greater vestibular gland, the gland itself lying behind the posterior end of the bulb of the vestibule in the superficial perineal space'),
+ 毗鄰: e('位於陰道口與陰道冠（或陰道冠殘痕）外側，前方是前庭球，後方是陰唇繫帶', 'Lies outside the hymen or its remnants beside the vaginal opening, with the bulb of the vestibule in front and the frenulum of the labia behind'),
+ 血液供應: e('內陰動脈的分支（前庭球動脈與後陰唇動脈）', 'Branches of the internal pudendal artery (artery of the bulb of the vestibule and posterior labial arteries)'),
+ 神經支配: e('陰部神經的分支（陰唇後神經）', 'Branches of the pudendal nerve (posterior labial nerves)'),
+ 作用: e('性興奮時分泌黏液，潤滑陰道口與前庭；導管阻塞可形成大前庭腺囊腫，感染則成膿瘍', 'Release mucus during sexual arousal to lubricate the vaginal opening and vestibule; duct blockage can form a vestibular gland cyst and infection leads to an abscess'),
+ },
+});
+CARD_EXTRAS['vaginal orifice'] = CARD_EXTRAS['vaginal opening'];
+CARD_EXTRAS['anterior fornix'] = CARD_EXTRAS['anterior vaginal fornix'];
+CARD_EXTRAS['posterior fornix'] = CARD_EXTRAS['posterior vaginal fornix'];
+// ===== CP3 end =====
+// ===== CP4 begin =====
+Object.assign(CARD_EXTRAS, {
+  'ilium': {
+    主要標誌: e('髖骨最上方、最大的一塊，分為構成髖臼上部的髂骨體與向上展開的髂骨翼；翼的內面凹成髂窩，上緣為髂脊，前後各有上、下兩個髂棘，後下方有坐骨大切跡；外面有臀前線、臀後線與臀下線，內面後部有耳狀面與髂粗隆，前下方有弓狀線', 'The uppermost and largest part of the hip bone, made of a body that forms the upper part of the acetabulum and a flaring wing; the inner surface of the wing is hollowed into the iliac fossa, the upper border is the iliac crest, with superior and inferior iliac spines at the front and back and the greater sciatic notch below the back; the outer surface bears the anterior, posterior and inferior gluteal lines, and the inner surface has the auricular surface and iliac tuberosity behind and the arcuate line in front and below'),
+    相關關節: e('髂骨體參與髖關節（髖臼）；耳狀面與薦骨形成薦髂關節；髂骨體與坐骨體、恥骨體在髖臼處原為 Y 形軟骨，青春期後癒合；髂腰韌帶、薦髂前韌帶與薦髂後韌帶、腹股溝韌帶都附著於髂骨', 'The body takes part in the hip joint (acetabulum); the auricular surface forms the sacroiliac joint with the sacrum; the ilium, ischium and pubis meet at the acetabulum in a Y-shaped cartilage that ossifies after puberty; the iliolumbar, anterior and posterior sacro-iliac and inguinal ligaments all attach to it'),
+    附著肌肉: e('髂脊：腹外斜肌、腹內斜肌、腹橫肌、闊背肌、腰方肌、豎脊肌；髂窩：髂肌；外面：臀大肌、臀中肌、臀小肌、闊筋膜張肌；前緣的髂棘：縫匠肌、股直肌', 'Iliac crest: external oblique, internal oblique, transversus abdominis, latissimus dorsi, quadratus lumborum and erector spinae; iliac fossa: iliacus; outer surface: gluteus maximus, medius and minimus and tensor fasciae latae; the iliac spines at the front: sartorius and rectus femoris'),
+  },
+  'ischium': {
+    主要標誌: e('髖骨後下方的一塊，由構成髖臼後下部的坐骨體與向前內上方延伸的坐骨枝組成；後緣有坐骨棘，棘上方為坐骨大切跡，下方為坐骨小切跡，體與枝轉折處的粗大隆起為坐骨粗隆；坐骨枝與恥骨下枝相接，共同圍成閉孔的後下緣', 'The posteroinferior part of the hip bone, made of a body that forms the lower back part of the acetabulum and a ramus that runs forward and upward; the ischial spine projects from the back border with the greater sciatic notch above it and the lesser sciatic notch below, the large ischial tuberosity lies at the turn between body and ramus, and the ramus joins the inferior pubic ramus to bound the obturator foramen below and behind'),
+    相關關節: e('坐骨體參與髖關節（髖臼）；坐骨枝與恥骨下枝在兒童期以軟骨相連，約八歲前後骨化癒合；薦棘韌帶附於坐骨棘，薦粗隆韌帶附於坐骨粗隆，閉孔膜附於閉孔邊緣', 'The body takes part in the hip joint (acetabulum); the ramus is joined to the inferior pubic ramus by cartilage in childhood and fuses at about eight years; the sacrospinous ligament attaches to the ischial spine, the sacrotuberous ligament to the ischial tuberosity and the obturator membrane to the margin of the obturator foramen'),
+    附著肌肉: e('坐骨粗隆：半腱肌、股二頭肌長頭、半膜肌、大收肌（後部）、下孖肌；粗隆外側部：方形股肌；坐骨棘：上孖肌、尾骨肌與肛提肌；閉孔邊緣：閉孔內肌、閉孔外肌；坐骨枝：坐骨海綿體肌、會陰深橫肌', 'Ischial tuberosity: semitendinosus, long head of biceps femoris, semimembranosus, the hamstring part of adductor magnus and inferior gemellus; its lateral part: quadratus femoris; ischial spine: superior gemellus, coccygeus and levator ani; margin of the obturator foramen: obturator internus and externus; ramus: ischiocavernosus and deep transverse perineal muscle'),
+  },
+  'pubis': {
+    主要標誌: e('髖骨前下方的一塊，由構成髖臼前部的恥骨上枝、位於中線旁的恥骨體與向下後外方延伸的恥骨下枝組成；上枝上緣為恥骨梳線，體上緣為恥骨脊，脊的外側端為恥骨粗隆，體的內側面為與對側相接的聯合面；上、下枝與坐骨共同圍成閉孔', 'The anteroinferior part of the hip bone, made of the superior ramus that forms the front of the acetabulum, the body beside the midline and the inferior ramus that runs backward and outward; the upper border of the superior ramus is the pecten pubis, the upper border of the body is the pubic crest ending laterally in the pubic tubercle, and the medial surface of the body is the symphyseal surface meeting its fellow; the rami and the ischium bound the obturator foramen'),
+    相關關節: e('左右恥骨體構成恥骨聯合（軟骨聯合）；上枝參與髖臼前部（髖關節），在髂恥隆凸處與髂骨相接；下枝與坐骨枝癒合；腹股溝韌帶內側端附於恥骨粗隆，恥骨梳韌帶沿恥骨梳線走行', 'The two pubic bodies form the pubic symphysis (a cartilaginous joint); the superior ramus takes part in the front of the acetabulum (hip joint) and meets the ilium at the iliopubic eminence; the inferior ramus fuses with the ischial ramus; the inguinal ligament attaches medially to the pubic tubercle and the pectineal ligament runs along the pecten pubis'),
+    附著肌肉: e('腹直肌、錐狀肌、聯合肌腱（恥骨脊與恥骨梳線內側）；恥骨肌（恥骨梳線）；長收肌、短收肌、股薄肌、大收肌（體與下枝前面）；閉孔外肌、閉孔內肌（閉孔邊緣）；恥骨直腸肌與恥骨尾骨肌（體後面）', 'Rectus abdominis, pyramidalis and the conjoint tendon (pubic crest and medial pecten); pectineus (pecten pubis); adductor longus, adductor brevis, gracilis and adductor magnus (front of body and inferior ramus); obturator externus and internus (margin of the foramen); puborectalis and pubococcygeus (back of the body)'),
+  },
+  'obturator foramen': {
+    主要標誌: e('位於髖骨前下方、髖臼下內側的大孔，前上方為恥骨體與上、下枝，後方與下方為坐骨體與坐骨枝；男性多呈卵圓形，女性較呈三角形；孔大部分被閉孔膜封閉，僅上緣留有閉孔管，供閉孔神經與血管通過', 'The large opening in the lower front of the hip bone, below and medial to the acetabulum, bounded in front and above by the pubic body and rami and behind and below by the ischial body and ramus; usually oval in men and more triangular in women; most of it is closed by the obturator membrane, leaving the obturator canal at its upper edge for the obturator nerve and vessels'),
+    相關關節: e('不構成關節；閉孔膜是張在孔緣的纖維膜，閉孔嵴與閉孔溝在其上緣形成閉孔管；孔旁有髖關節（外側）與恥骨聯合（前內側）', 'It is not a joint; the obturator membrane is a fibrous sheet stretched across the margin, and the obturator crest and groove at the upper edge form the obturator canal; the hip joint lies lateral to it and the pubic symphysis anteromedially'),
+    附著肌肉: e('閉孔內肌起自孔緣與閉孔膜內面，閉孔外肌起自孔緣與閉孔膜外面；兩肌夾著閉孔膜，閉孔神經與血管由閉孔管穿出至大腿內側', 'Obturator internus arises from the margin and the inner surface of the membrane, obturator externus from the margin and the outer surface; the two muscles sandwich the membrane, and the obturator nerve and vessels leave through the canal to the medial thigh'),
+  },
+  'iliac fossa': {
+    主要標誌: e('髂骨翼內面光滑而淺凹的大區域，上界為髂脊內唇，下界為弓狀線，前下方止於髂前下棘，後方以髂粗隆與耳狀面為界；右側髂窩前面有盲腸，左側有乙狀結腸，髂肌貼附其上，表面覆有髂筋膜', 'The large smooth shallow hollow on the inner surface of the iliac wing, bounded above by the inner lip of the iliac crest, below by the arcuate line, ending in front at the anterior inferior iliac spine and behind at the iliac tuberosity and auricular surface; the cecum lies in front of the right fossa and the sigmoid colon in front of the left, iliacus lies on the bone, covered by the iliac fascia'),
+    相關關節: e('不構成關節；後下方鄰近薦髂關節，髂腰韌帶附於髂脊內唇後部；前下方有髖關節囊與髂腰肌下方的滑液囊', 'It is not an articular surface; the sacroiliac joint lies behind and below it, the iliolumbar ligament attaches to the posterior inner lip of the crest, and the hip joint capsule and the iliopsoas bursa lie in front and below'),
+    附著肌肉: e('髂肌起自髂窩上三分之二與髂脊內唇，與腰大肌合稱髂腰肌，向下通過腹股溝韌帶深面止於股骨小轉子；腰方肌止於髂脊內唇後部', 'Iliacus arises from the upper two thirds of the fossa and the inner lip of the crest and joins psoas major as iliopsoas, passing under the inguinal ligament to the lesser trochanter; quadratus lumborum is attached to the posterior inner lip of the crest'),
+  },
+  'arcuate line of ilium': {
+    主要標誌: e('髂骨內面圓鈍的斜行稜線，從耳狀面前下角向前下走到髂恥隆凸，是髂窩與骨盆面（方形區）的分界；向前與恥骨梳線相連，兩者合稱界線，圍成骨盆入口的外側緣', 'A rounded oblique ridge on the inner surface of the ilium running from the front lower corner of the auricular surface forward and downward to the iliopubic eminence; it separates the iliac fossa from the pelvic surface (quadrilateral area) and continues into the pecten pubis, the two forming the linea terminalis that makes up the side of the pelvic inlet'),
+    相關關節: e('後端起於薦髂關節前下角；向前在髂恥隆凸處接上枝的恥骨梳線；構成真假骨盆的分界，不構成關節', 'It begins at the front lower corner of the sacroiliac joint and joins the pecten pubis of the superior ramus at the iliopubic eminence; it divides the true from the false pelvis and is not a joint'),
+    附著肌肉: e('沒有肌肉大面積附著；上方髂窩為髂肌起點，下方的骨盆面為閉孔內肌部分起點；髂筋膜與骨盆壁筋膜在此相接', 'No muscle attaches over a large area; the iliac fossa above gives origin to iliacus, the pelvic surface below to part of obturator internus, and the iliac fascia meets the pelvic wall fascia here'),
+  },
+  'tubercle of iliac crest': {
+    主要標誌: e('髂脊外唇上、約在前上髂棘後方五公分的寬鈍隆起，是髂脊向外突出最明顯的位置；體表可摸到，約與第 5 腰椎高度相當；兩側髂脊最高點的連線約在第 4 腰椎高度，與結節的水平不同，兩者都可作為腰部定位的參考', 'A broad blunt prominence on the outer lip of the iliac crest about five centimetres behind the anterior superior iliac spine, where the crest projects farthest outward; palpable on the surface, at about the level of L5; the line joining the highest points of the two crests lies at about L4, a different level from the tubercle, and both serve as references for lumbar levels'),
+    相關關節: e('不構成關節；位於髂脊中前部，後方為髂腰韌帶附著的髂脊內唇後段，與薦髂關節不直接相接', 'Not a joint; it lies on the middle-front part of the crest, and the iliolumbar ligament attaches behind it on the posterior inner lip, so it does not touch the sacroiliac joint'),
+    附著肌肉: e('髂脊外唇附著腹外斜肌（前部）、闊背肌（後部）與闊筋膜張肌；闊筋膜也附於此唇；結節附近是這些附著的分界', 'The outer lip of the crest gives attachment to external oblique (front part), latissimus dorsi (back part) and tensor fasciae latae, and the fascia lata also attaches to the lip; the tubercle lies near the boundary of these attachments'),
+  },
+  'anterior superior iliac spine': {
+    主要標誌: e('髂脊前端圓鈍的突起，位於髂骨前緣上方，是腹股溝外側的骨性標誌，體表容易摸到；其下方有一個淺切跡，再往下為髂前下棘；外股皮神經從其內側附近穿出至大腿', 'The rounded projection at the front end of the iliac crest at the top of the anterior border of the ilium, an easily palpated bony landmark on the lateral side of the groin; a shallow notch lies below it, then the anterior inferior iliac spine, and the lateral femoral cutaneous nerve passes close to its medial side'),
+    相關關節: e('不構成關節；腹股溝韌帶外側端附於此，向內止於恥骨粗隆；與恥骨聯合上緣的連線的中點為股動脈的定位參考', 'Not a joint; the lateral end of the inguinal ligament attaches here and runs to the pubic tubercle, and the midpoint between it and the pubic symphysis is the surface guide to the femoral artery'),
+    附著肌肉: e('縫匠肌（起於前上髂棘與其下切跡上部）、闊筋膜張肌（起於其後方的髂脊外唇與附近）；腹外斜肌止於鄰近的髂脊前部，腹內斜肌與腹橫肌起於髂脊前三分之二', 'Sartorius (from the spine and the upper part of the notch below it) and tensor fasciae latae (from the outer lip of the crest just behind it); external oblique inserts on, and internal oblique and transversus abdominis arise from, the anterior part of the crest nearby'),
+  },
+  'anterior inferior iliac spine': {
+    主要標誌: e('髂骨前緣上、位於前上髂棘下方、髖臼上緣上方的圓鈍突起，比前上髂棘小；其內側有一道淺溝容納髂腰肌，下方接近髖臼，位置較深而不易摸到', 'A blunt projection on the front border of the ilium below the anterior superior iliac spine and above the rim of the acetabulum, smaller than the superior spine; a shallow groove medial to it holds iliopsoas, and it lies deep and is hard to palpate'),
+    相關關節: e('髂股韌帶的上端附於其下方（髖關節前方最強韌的韌帶）；髖關節囊附著於其下方的髖臼上緣', 'The upper end of the iliofemoral ligament (the strongest ligament on the front of the hip) attaches below it; the capsule of the hip joint is attached to the acetabular rim just beneath it'),
+    附著肌肉: e('股直肌直頭起自髂前下棘；反折頭起自其下方髖臼上方的溝，兩頭共同形成股直肌肌腱；髂肌下部纖維靠近其內側', 'The straight head of rectus femoris arises from it, and the reflected head arises from the groove above the acetabulum below it; the two heads form the tendon of rectus femoris, and the lower fibres of iliacus lie close on its medial side'),
+  },
+  'posterior superior iliac spine': {
+    主要標誌: e('髂脊後端的圓鈍突起，位於薦骨第二後孔的高度；體表在臀部上方形成一個皮膚凹陷（薦窩），兩側凹陷連線大約通過第二薦椎，可作為薦髂關節的體表標誌；髂骨後緣向下接髂後下棘，其間有一個淺切跡', 'The blunt projection at the back end of the iliac crest at about the level of the second sacral posterior foramen; on the surface it produces a skin dimple above the buttock, and the line joining the two dimples passes about the second sacral vertebra and marks the sacroiliac joint; the back border of the ilium continues down to the posterior inferior spine with a shallow notch between them'),
+    相關關節: e('位於薦髂關節的後方外側；薦髂後韌帶（短、長兩束）與骨間薦髂韌帶附著於其周圍，把髂骨緊緊固定於薦骨', 'It lies behind and lateral to the sacroiliac joint; the short and long posterior sacro-iliac ligaments and the interosseous sacro-iliac ligament attach around it and bind the ilium firmly to the sacrum'),
+    附著肌肉: e('多裂肌（薦骨後面至髂後上棘）、豎脊肌（總腱附於髂脊後部）與臀大肌（起自臀後線後方的髂骨與薦粗隆韌帶）；胸腰筋膜也附於其周圍', 'Multifidus (from the back of the sacrum to the posterior superior spine), erector spinae (common tendon on the posterior crest) and gluteus maximus (from the ilium behind the posterior gluteal line and the sacrotuberous ligament); the thoracolumbar fascia also attaches nearby'),
+  },
+  'posterior inferior iliac spine': {
+    主要標誌: e('髂骨後緣上、位於髂後上棘下方的小突起，是耳狀面後下端的標誌；其下方是坐骨大切跡的上端；體表摸不到', 'The small projection on the back border of the ilium below the posterior superior iliac spine, marking the lower back end of the auricular surface; the greater sciatic notch begins below it, and it cannot be felt on the surface'),
+    相關關節: e('位於薦髂關節後下方；薦髂後韌帶與骨間薦髂韌帶的下部附著在附近的髂骨粗糙面；坐骨大切跡經薦棘韌帶封閉成坐骨大孔', 'It lies behind and below the sacroiliac joint; the lower parts of the posterior and interosseous sacro-iliac ligaments attach to the rough bone nearby, and the greater sciatic notch is converted into the greater sciatic foramen by the sacrospinous ligament'),
+    附著肌肉: e('本身沒有主要肌肉起點；後方鄰近臀大肌的起點區，前下方的梨狀肌穿過坐骨大孔', 'It is not a major muscle origin; the origin of gluteus maximus lies close behind it and piriformis passes through the greater sciatic foramen just in front and below'),
+  },
+  'auricular surface of ilium': {
+    主要標誌: e('髂骨內面後部、髂窩後下方的耳形關節面，朝向後內，表面粗糙，表面覆有纖維軟骨；上界與後上方為髂粗隆，前下端接弓狀線，下端接坐骨大切跡', 'The ear-shaped articular surface on the back of the inner ilium behind and below the iliac fossa, facing backward and medially, rough and covered with fibrocartilage; the iliac tuberosity lies above and behind it, the arcuate line begins at its front lower end and the greater sciatic notch lies at its lower end'),
+    相關關節: e('與薦骨耳狀面構成薦髂關節，前下部為滑液關節，後上部由骨間薦髂韌帶連成韌帶聯合；表面起伏相互咬合，活動範圍很小，由薦髂前、後韌帶與骨間韌帶，並由薦棘韌帶與薦粗隆韌帶加強', 'It forms the sacroiliac joint with the auricular surface of the sacrum: a synovial joint in its front and lower part and a ligamentous union by the interosseous ligament in its back and upper part; the surfaces interlock and move very little, reinforced by the anterior, posterior and interosseous sacro-iliac ligaments and by the sacrospinous and sacrotuberous ligaments'),
+    附著肌肉: e('關節面本身沒有肌肉附著；鄰近的髂窩為髂肌起點，前方的骨盆面有梨狀肌經過但不附於此', 'No muscle is attached to the articular surface itself; the neighbouring iliac fossa gives origin to iliacus, and piriformis passes in front on the pelvic wall without attaching here'),
+  },
+  'iliac tuberosity': {
+    主要標誌: e('髂骨內面耳狀面後上方的粗糙隆起，表面凹凸不平，是骨間薦髂韌帶的附著區；前下方是耳狀面，上方鄰近髂脊內唇與髂窩', 'The rough raised area on the inner ilium behind and above the auricular surface, with an uneven surface where the interosseous sacro-iliac ligament attaches; the auricular surface lies in front and below, and the inner lip of the crest and the iliac fossa lie above'),
+    相關關節: e('骨間薦髂韌帶（薦髂關節最強韌的韌帶）附著於此，並連至薦骨粗隆；髂腰韌帶附於其上方的髂脊內唇後部', 'The interosseous sacro-iliac ligament, the strongest ligament of the sacroiliac joint, attaches here and joins the sacral tuberosity; the iliolumbar ligament attaches to the posterior inner lip of the crest above it'),
+    附著肌肉: e('本身以韌帶附著為主；鄰近的髂脊內唇後部有腰方肌止點（連同髂腰韌帶），髂窩上部有髂肌起點', 'Mainly a ligament attachment; nearby, the posterior inner lip of the crest gives attachment to quadratus lumborum (with the iliolumbar ligament) and the upper iliac fossa gives origin to iliacus'),
+  },
+  'iliopubic eminence': {
+    主要標誌: e('髂骨與恥骨上枝在髖臼前內側相接處的粗糙隆起，是髂骨弓狀線與恥骨梳線相連的位置，也是髂骨與恥骨在此處癒合的痕跡；外上方鄰近髂前下棘，後外側鄰近髖臼前壁，其前方有髂腰肌溝', 'The rough elevation where the ilium and superior pubic ramus meet at the anteromedial side of the acetabulum, where the arcuate line meets the pecten pubis and a mark of the fusion of the ilium and pubis; the anterior inferior iliac spine lies superolateral to it, the front wall of the acetabulum posterolateral to it, and the groove for iliopsoas in front'),
+    相關關節: e('髂恥韌帶（髂恥弓）附於此，把腹股溝韌帶下的空間分成外側的肌肉間隙與內側的血管間隙；與髖臼前壁相鄰，不構成關節', 'The iliopectineal ligament (arch) attaches here and divides the space under the inguinal ligament into a lateral muscular lacuna and a medial vascular lacuna; it lies beside the front wall of the acetabulum and is not a joint'),
+    附著肌肉: e('腰小肌肌腱止於髂恥隆凸與恥骨梳線（此肌常缺如）；髂肌與腰大肌在其前方的溝中通過', 'The tendon of psoas minor (often absent) inserts on the eminence and the pecten pubis; iliacus and psoas major pass over it in the groove in front'),
+  },
+  'anterior gluteal line': {
+    主要標誌: e('髂骨外面的弧形稜線，起自髂脊外唇中段（約前上髂棘後方四公分），向後下方走到坐骨大切跡上部；位於臀後線與臀下線之間，是臀中肌與臀小肌起點的分界', 'The curved ridge on the outer surface of the ilium starting from the middle of the outer lip of the crest (about four centimetres behind the anterior superior spine) and running backward and down to the upper part of the greater sciatic notch; it lies between the posterior and inferior gluteal lines and separates the origins of gluteus medius and minimus'),
+    相關關節: e('不構成關節；其下方髂骨體為髖臼上部，髖關節在其深側下方', 'Not a joint; below it the body of the ilium forms the upper part of the acetabulum, and the hip joint lies deep and below'),
+    附著肌肉: e('臀中肌起於臀前線上方、臀後線前方的髂骨外面；臀小肌起於其下方、臀前線與臀下線之間的外面', 'Gluteus medius arises from the outer ilium above this line and in front of the posterior gluteal line; gluteus minimus arises from the outer surface below it, between this line and the inferior gluteal line'),
+  },
+  'posterior gluteal line': {
+    主要標誌: e('髂骨外面最靠後的臀線，起自髂脊外唇、約髂後上棘前方五公分處，向下略彎走向坐骨大切跡上端附近；是臀中肌與臀大肌起點的分界', 'The most posterior of the gluteal lines on the outer ilium, starting from the outer lip of the crest about five centimetres in front of the posterior superior spine and curving down toward the upper end of the greater sciatic notch; it separates the origins of gluteus medius and gluteus maximus'),
+    相關關節: e('不構成關節；其後方髂骨粗糙區靠近薦髂關節與薦髂後韌帶', 'Not a joint; the rough area of ilium behind it lies close to the sacroiliac joint and the posterior sacro-iliac ligament'),
+    附著肌肉: e('臀大肌起於其後方的髂骨外面（連同髂脊後部、薦骨後面與薦粗隆韌帶）；臀中肌起於其前方的髂骨外面', 'Gluteus maximus arises from the outer ilium behind it (with the posterior crest, the back of the sacrum and the sacrotuberous ligament); gluteus medius arises from the outer ilium in front of it'),
+  },
+  'inferior gluteal line': {
+    主要標誌: e('髂骨外面最下方的臀線，起自髂前下棘上方，彎向後方到坐骨大切跡上部；是臀小肌起點的下界，線下方的骨面較平，通向髖臼上方', 'The lowest gluteal line on the outer ilium, beginning above the anterior inferior iliac spine and arching backward to the upper part of the greater sciatic notch; it forms the lower limit of the origin of gluteus minimus, and the smoother bone below leads toward the acetabulum'),
+    相關關節: e('其下方的髂骨體構成髖臼上緣，髖關節囊附著在附近；股直肌反折頭起自線下方髖臼上的溝', 'The body of the ilium below it forms the upper rim of the acetabulum and the capsule of the hip joint attaches nearby; the reflected head of rectus femoris arises from a groove above the acetabulum below the line'),
+    附著肌肉: e('臀小肌起於其上方、臀前線與本線之間的髂骨外面；線下方的髖臼上方溝有股直肌反折頭', 'Gluteus minimus arises from the outer ilium above it, between the anterior gluteal line and this line; the groove above the acetabulum below it gives origin to the reflected head of rectus femoris'),
+  },
+  'body of pubis': {
+    主要標誌: e('恥骨位於中線旁的扁厚部分，向外上連恥骨上枝、向下後連恥骨下枝；上緣為恥骨脊，脊的外側端為恥骨粗隆；內側面為恥骨聯合面，前面粗糙，後面光滑並朝向骨盆，與膀胱相鄰', 'The flattened thick part of the pubis beside the midline, continuing upward and outward as the superior ramus and downward and backward as the inferior ramus; its upper border is the pubic crest ending laterally in the pubic tubercle, its medial face is the symphyseal surface, and its front surface is rough while the back surface is smooth, faces the pelvis and lies next to the bladder'),
+    相關關節: e('左右恥骨體在中線構成恥骨聯合（軟骨聯合），由恥骨上韌帶與恥骨下韌帶加固；與髂骨、坐骨在髖臼處原有 Y 形軟骨相接', 'The two bodies form the pubic symphysis at the midline (a cartilaginous joint) strengthened by the superior and inferior pubic ligaments; it meets the ilium and ischium at the acetabulum in the Y-shaped cartilage of the young pelvis'),
+    附著肌肉: e('前面：長收肌、短收肌、股薄肌與閉孔外肌；上緣：腹直肌與錐狀肌；後面：恥骨直腸肌、恥骨尾骨肌（肛提肌）與閉孔內肌', 'Front surface: adductor longus, adductor brevis, gracilis and obturator externus; upper border: rectus abdominis and pyramidalis; back surface: puborectalis and pubococcygeus (levator ani) and obturator internus'),
+  },
+  'symphyseal surface of pubis': {
+    主要標誌: e('恥骨體內側的橢圓形粗糙面，表面有橫向的嵴與溝，覆有一層透明軟骨，與對側的聯合面隔著恥骨間盤相對；上緣為恥骨脊，下緣連至恥骨下枝，前後緣略隆起', 'The oval rough area on the medial side of the pubic body with transverse ridges and furrows, covered by a layer of hyaline cartilage and facing its fellow across the interpubic disc; the pubic crest is its upper border, the inferior ramus continues from its lower end, and its front and back edges are slightly raised'),
+    相關關節: e('構成恥骨聯合（軟骨聯合），中間為纖維軟骨的恥骨間盤；上方有恥骨上韌帶、下方有恥骨下韌帶加固；妊娠期荷爾蒙使聯合稍微鬆動', 'It forms the pubic symphysis (a cartilaginous joint) with the fibrocartilaginous interpubic disc between the two faces, strengthened by the superior pubic ligament above and the inferior pubic ligament below; the joint loosens slightly in pregnancy under hormonal influence'),
+    附著肌肉: e('關節面本身沒有肌肉附著；前方有腹直肌、錐狀肌與腹外斜肌腱膜的纖維交織，周圍的恥骨體上有長收肌、股薄肌附著', 'No muscle attaches to the articular surface itself; in front, fibres of rectus abdominis, pyramidalis and the external oblique aponeurosis interlace, and adductor longus and gracilis attach to the surrounding body'),
+  },
+  'pubic crest': {
+    主要標誌: e('恥骨體上緣的粗糙稜線，從外側的恥骨粗隆向內延伸到恥骨聯合面上緣；外側接恥骨梳線，內側端靠近中線，是體表恥骨聯合上方可摸到的骨緣', 'The rough ridge along the upper border of the pubic body running from the pubic tubercle laterally to the upper edge of the symphyseal surface medially; the pecten pubis continues from it laterally, and its medial end near the midline can be felt above the pubic symphysis'),
+    相關關節: e('位於恥骨聯合上方；恥骨上韌帶沿其上緣走行，腹股溝韌帶附於其外側端的恥骨粗隆，腔隙韌帶向外延伸至恥骨梳線', 'It lies above the pubic symphysis; the superior pubic ligament runs along its upper edge, the inguinal ligament attaches to the pubic tubercle at its lateral end, and the lacunar ligament extends laterally to the pecten pubis'),
+    附著肌肉: e('腹直肌（外側腱起自恥骨脊，內側腱交織於恥骨聯合前方）、錐狀肌；腹內斜肌與腹橫肌的聯合肌腱附於恥骨脊與恥骨梳線內側', 'Rectus abdominis (its lateral tendon from the crest and its medial tendon interlacing in front of the symphysis) and pyramidalis; the conjoint tendon of internal oblique and transversus abdominis attaches to the crest and the medial part of the pecten'),
+  },
+  'superior pubic ramus': {
+    主要標誌: e('恥骨自體部向外上、後方伸出的一段，連到髖臼前部並與髂骨在髂恥隆凸處會合；上面為恥骨梳線，內側端連恥骨體（上緣有恥骨脊與恥骨粗隆），下面有閉孔溝與閉孔嵴，構成閉孔上緣', 'The part of the pubis passing from the body outward, upward and backward to the front of the acetabulum, meeting the ilium at the iliopubic eminence; its upper surface is the pecten pubis, its medial end joins the body (with the pubic crest and tubercle on its upper border), and its lower surface carries the obturator groove and crest, forming the upper border of the obturator foramen'),
+    相關關節: e('外側端參與髖臼前部（髖關節），並在髂恥隆凸與髂骨相接；內側經恥骨體連到恥骨聯合；恥骨梳韌帶沿其上緣走行，恥股韌帶附於其下面', 'Its outer end takes part in the front of the acetabulum (hip joint) and meets the ilium at the iliopubic eminence; medially it continues through the body to the pubic symphysis; the pectineal ligament runs along its upper edge and the pubofemoral ligament attaches to its lower surface'),
+    附著肌肉: e('恥骨肌（恥骨梳線）；腰小肌肌腱止於恥骨梳線；閉孔外肌與閉孔內肌起於其下面的閉孔邊緣；腹內斜肌與腹橫肌的聯合肌腱附著於其內側的梳線', 'Pectineus (pecten pubis); the tendon of psoas minor inserts on the pecten; obturator externus and internus arise from the margin of the obturator foramen below it; the conjoint tendon of internal oblique and transversus abdominis attaches to the medial part of the pecten'),
+  },
+  'pecten pubis': {
+    主要標誌: e('恥骨上枝上面的銳利稜線，從髂恥隆凸向內前延伸到恥骨粗隆；與髂骨弓狀線相連成界線，構成骨盆入口外側緣的前段，並是骨盆緣的一部分', 'The sharp ridge on the upper surface of the superior pubic ramus running from the iliopubic eminence inward and forward to the pubic tubercle; it continues the arcuate line of the ilium into the linea terminalis, forming the front part of the side of the pelvic inlet'),
+    相關關節: e('恥骨梳韌帶（庫柏韌帶）沿其全長附著，腔隙韌帶由腹股溝韌帶內側端反折附於其內側段；不構成關節', 'The pectineal (Cooper) ligament is attached along its length, and the lacunar ligament reflects from the medial end of the inguinal ligament onto its medial part; it is not a joint'),
+    附著肌肉: e('恥骨肌起於梳線及其前方的骨面；腰小肌肌腱止於其上；腹內斜肌與腹橫肌的聯合肌腱附於其內側段', 'Pectineus arises from the ridge and the bone in front of it; the tendon of psoas minor inserts on it; the conjoint tendon of internal oblique and transversus abdominis attaches to its medial part'),
+  },
+  'obturator crest': {
+    主要標誌: e('恥骨上枝下面的銳利稜線，從恥骨粗隆延伸到髖臼切跡，形成閉孔上緣的前緣；其後方是閉孔溝，兩者合組閉孔上緣的骨性結構', 'The sharp ridge on the lower surface of the superior pubic ramus running from the pubic tubercle to the acetabular notch, forming the front margin of the upper edge of the obturator foramen; the obturator groove lies behind it, and together they make the bony upper edge of the foramen'),
+    相關關節: e('恥股韌帶起自閉孔嵴與恥骨上枝，向外下融入髖關節囊前下部；閉孔膜附於閉孔邊緣', 'The pubofemoral ligament arises from the crest and the superior pubic ramus and blends with the front lower part of the hip joint capsule; the obturator membrane attaches to the margin of the foramen'),
+    附著肌肉: e('閉孔外肌起於閉孔邊緣的外面（含此嵴）；閉孔內肌起於邊緣內面；恥骨肌不附於此，位於其上方的梳線', 'Obturator externus arises from the outer side of the margin (including this crest) and obturator internus from the inner side; pectineus does not attach here but to the pecten above'),
+  },
+  'obturator groove': {
+    主要標誌: e('恥骨上枝下面、閉孔嵴後方的斜行淺溝，由外上方斜向內下方；溝與閉孔膜的上緣以及閉孔內、外肌共同圍成閉孔管，閉孔神經與閉孔血管經此離開骨盆', 'The shallow oblique groove on the lower surface of the superior pubic ramus behind the obturator crest, running from upper outer to lower inner; with the upper edge of the obturator membrane and the obturator muscles it forms the obturator canal through which the obturator nerve and vessels leave the pelvis'),
+    相關關節: e('不構成關節；閉孔膜的上緣附於溝的邊緣，圍成閉孔管；位於髖關節前內側下方', 'Not a joint; the upper edge of the obturator membrane attaches to the margin of the groove and completes the canal, which lies below and medial to the front of the hip joint'),
+    附著肌肉: e('閉孔內肌與閉孔外肌夾著閉孔膜，在管口兩側包住神經血管；閉孔神經在管內或出管後不久分為前、後支；前支供應長收肌、短收肌與股薄肌，後支供應閉孔外肌與大收肌的收肌部', 'Obturator internus and externus lie on either side of the membrane and enclose the canal; the obturator nerve divides within or just beyond the canal into anterior and posterior branches; the anterior supplies adductor longus, adductor brevis and gracilis, the posterior supplies obturator externus and the adductor part of adductor magnus'),
+  },
+  'inferior pubic ramus': {
+    主要標誌: e('恥骨體向下、向後、向外延伸的扁細部分，與坐骨枝相接成坐骨恥骨枝，圍成閉孔的前下緣；左右恥骨下枝在恥骨聯合下方構成恥骨弓，女性的恥骨弓角度較寬', 'The thin flat part of the pubis running downward, backward and outward from the body, joining the ischial ramus to form the ischiopubic ramus and bounding the lower front of the obturator foramen; the two inferior rami form the subpubic arch below the pubic symphysis, wider in women'),
+    相關關節: e('與坐骨枝在兒童期以軟骨相連，約八歲前後骨化癒合；上端經恥骨體連到恥骨聯合；恥骨下韌帶沿恥骨弓下緣連接左右下枝；會陰膜附於其下緣', 'It is joined to the ischial ramus by cartilage in childhood, fusing at about eight years; its upper end continues through the body to the pubic symphysis; the inferior pubic ligament joins the two rami along the arch and the perineal membrane attaches to its lower border'),
+    附著肌肉: e('股薄肌（體與下枝）、短收肌、長收肌與大收肌（收肌部）；閉孔外肌與閉孔內肌（閉孔邊緣）；會陰深橫肌與尿道括約肌（下緣與內面）', 'Gracilis (body and inferior ramus), adductor brevis, adductor longus and the adductor part of adductor magnus; obturator externus and internus (margin of the foramen); the deep transverse perineal muscle and urethral sphincter (lower border and inner surface)'),
+  },
+});
+// ===== CP4 end =====
+// ===== CP5 begin: hip bone notches, ischial rami, acetabulum, sacral landmarks and pelvic brim (card batch CP5). Standard anatomy only; a field we are not sure of stays out. =====
+Object.assign(CARD_EXTRAS, {
+ 'greater sciatic notch': {
+  主要標誌: e('髂骨後緣在髂後下棘下方與坐骨棘之間的寬大凹陷，下端止於坐骨棘；被薦棘韌帶與薦粗隆韌帶封成坐骨大孔，梨狀肌穿過此孔，把它分成梨狀肌上孔與下孔；臀上、臀下血管與神經、坐骨神經、陰部神經與陰部內血管、閉孔內肌神經、股方肌神經與股後皮神經都由此孔離開骨盆進入臀部', 'A broad concavity of the posterior border of the hip bone between the posterior inferior iliac spine and the ischial spine, ending at the ischial spine; the sacrospinous and sacrotuberous ligaments close it into the greater sciatic foramen, which piriformis crosses and divides into suprapiriform and infrapiriform parts; the superior and inferior gluteal vessels and nerves, sciatic nerve, pudendal nerve and internal pudendal vessels, nerves to obturator internus and quadratus femoris and the posterior femoral cutaneous nerve leave the pelvis through it into the gluteal region'),
+  相關關節: e('無直接關節；位於薦髂關節下方，其下界由薦棘韌帶與薦粗隆韌帶連到薦骨', 'No joint of its own; it lies below the sacroiliac joint and the sacrospinous and sacrotuberous ligaments link its lower boundary to the sacrum'),
+  附著肌肉: e('切跡本身沒有肌肉起止；梨狀肌經坐骨大孔穿出骨盆，止於股骨大轉子', 'No muscle arises or inserts on the notch itself; piriformis passes out of the pelvis through the greater sciatic foramen to the greater trochanter of the femur'),
+ },
+ 'lesser sciatic notch': {
+  主要標誌: e('坐骨棘與坐骨粗隆之間的淺凹陷，表面覆有軟骨，閉孔內肌肌腱在此轉彎；被薦棘韌帶與薦粗隆韌帶封成坐骨小孔，閉孔內肌肌腱、閉孔內肌神經、陰部神經與陰部內血管經此往來於臀部與會陰（坐骨肛門窩）之間', 'A shallow concavity between the ischial spine and the ischial tuberosity, lined with cartilage, where the tendon of obturator internus turns; the sacrospinous and sacrotuberous ligaments close it into the lesser sciatic foramen, through which the obturator internus tendon, the nerve to obturator internus, the pudendal nerve and the internal pudendal vessels pass between the gluteal region and the perineum (ischioanal fossa)'),
+  相關關節: e('無直接關節', 'No direct joint'),
+  附著肌肉: e('切跡本身沒有肌肉起點；閉孔內肌肌腱滑過此處轉向外側止於股骨大轉子，上、下孖肌附於該肌腱兩側', 'No muscle arises from the notch; the tendon of obturator internus glides over it and turns laterally to the greater trochanter, with the superior and inferior gemelli lying along its edges'),
+ },
+ 'ramus of ischium': {
+  主要標誌: e('坐骨粗隆向前上方延伸的扁平骨條，在前方與恥骨下枝會合；構成閉孔下緣與恥骨弓的一部分；內面有會陰膜與陰莖腳（陰蒂腳）附著，並朝向坐骨肛門窩的前份', 'A flat bar of bone running forward and upward from the ischial tuberosity to meet the inferior pubic ramus in front; it forms the lower border of the obturator foramen and part of the pubic arch, with the perineal membrane and the crus of the penis or clitoris attached to its inner surface, which faces the anterior part of the ischioanal fossa'),
+  相關關節: e('兒童時期與恥骨下枝以坐骨恥骨軟骨結合相接，約 7 至 8 歲癒合，個體差異大；成人已融合，無活動關節', 'In childhood it joins the inferior pubic ramus at the ischiopubic synchondrosis, which fuses at about 7 to 8 years, with wide individual variation; in adults it is fused and has no mobile joint'),
+  附著肌肉: e('閉孔外肌與閉孔內肌（分別起自外面與內面的閉孔緣）、大收肌（坐骨部）、坐骨海綿體肌、會陰淺橫肌；會陰深橫肌附於坐骨恥骨枝內面', 'Obturator externus and obturator internus (from the outer and inner surfaces beside the obturator margin), the ischial part of adductor magnus, ischiocavernosus and superficial transverse perineal muscle; deep transverse perineal muscle attaches to the inner surface of the ischiopubic ramus'),
+ },
+ 'ischiopubic ramus': {
+  主要標誌: e('坐骨枝與恥骨下枝癒合而成的骨條，構成閉孔下緣與恥骨弓的側緣，兩側合圍成恥骨弓，弓下的夾角男性較小、女性較大；下緣粗糙翻出，是會陰膜、會陰淺筋膜與闊筋膜的附著處，內面承接陰莖腳或陰蒂腳', 'The bar formed where the ramus of the ischium fuses with the inferior pubic ramus; it makes the lower border of the obturator foramen and the side of the pubic arch, the two together enclosing the pubic arch, whose subpubic angle is smaller in males and larger in females; its everted lower edge gives attachment to the perineal membrane and to the superficial perineal and fascia lata layers, and its inner surface carries the crus of the penis or clitoris'),
+  相關關節: e('內側端靠近恥骨聯合；兒童時期坐骨與恥骨之間為坐骨恥骨軟骨結合，成人已癒合', 'Its medial end lies near the pubic symphysis; in childhood the ischium and pubis are joined by the ischiopubic synchondrosis, which is fused in adults'),
+  附著肌肉: e('閉孔外肌與閉孔內肌、大收肌、短收肌與股薄肌（靠近恥骨端）、坐骨海綿體肌、會陰淺橫肌與會陰深橫肌', 'Obturator externus and obturator internus, adductor magnus, adductor brevis and gracilis (near the pubic end), ischiocavernosus and the superficial and deep transverse perineal muscles'),
+ },
+ 'acetabulum': {
+  主要標誌: e('髖骨外側面的深杯狀窩，由髂骨（約五分之二）、坐骨（約五分之二）與恥骨（約五分之一）共同組成，三骨以 Y 形軟骨在青春期末癒合；開口朝向外側、前方與下方；由髖臼月狀面、髖臼窩、髖臼緣與髖臼切跡組成，上緣至頂部是承受體重的最厚處', 'The deep cup on the outer surface of the hip bone, formed by the ilium (about two fifths), the ischium (about two fifths) and the pubis (about one fifth), which fuse at the Y-shaped triradiate cartilage by the end of adolescence; it faces laterally, forward and downward and consists of the lunate surface, acetabular fossa, margin and notch, with the thickest, weight-bearing part at its roof'),
+  相關關節: e('髖關節（與股骨頭），為球窩關節', 'Hip joint with the head of the femur, a ball-and-socket joint'),
+  附著肌肉: e('股直肌反折頭附著在髖臼上方的溝；髖臼窩與緣上主要是關節囊、髖臼唇與股骨頭韌帶，沒有其他肌肉起點', 'The reflected head of rectus femoris attaches to the groove above the acetabulum; the fossa and margin carry the joint capsule, the labrum and the ligament of the head of the femur, with no other muscle origin'),
+ },
+ 'acetabular fossa': {
+  主要標誌: e('髖臼中央粗糙的凹陷，沒有關節軟骨，位於月狀面圍成的區域內，底部骨質薄；內有脂肪墊，並有股骨頭韌帶附著；髖臼窩內側面朝骨盆腔，隔著閉孔內肌，因此此處骨折可使股骨頭向骨盆內陷', 'A roughened, non-articular depression in the centre of the acetabulum, surrounded by the lunate surface, with a thin bony floor; it holds a fat pad and the attachment of the ligament of the head of the femur, and its inner surface faces the pelvic cavity behind obturator internus, so a fracture here can let the femoral head sink into the pelvis'),
+  相關關節: e('屬髖關節的非關節部分，不與股骨頭形成關節面接觸', 'The non-articular part of the hip joint; it makes no articular contact with the femoral head'),
+  附著肌肉: e('無肌肉附著；髖臼窩內只有股骨頭韌帶與脂肪墊，骨盆腔面為閉孔內肌', 'No muscle attaches here; it holds only the ligament of the head of the femur and the fat pad, and obturator internus covers its pelvic surface'),
+ },
+ 'acetabular margin': {
+  主要標誌: e('圍繞髖臼的骨性邊緣，上方與後方較高而厚，前下方較低，下方在髖臼切跡處中斷；整個邊緣有髖臼唇附著，使窩加深，髖關節囊附著於其外側', 'The bony rim surrounding the acetabulum, higher and thicker above and behind, lower in front and below, and interrupted below at the acetabular notch; the acetabular labrum attaches around it to deepen the socket and the hip joint capsule attaches just outside it'),
+  相關關節: e('髖關節（髖臼唇與關節囊附著於此）', 'Hip joint; the labrum and capsule attach here'),
+  附著肌肉: e('股直肌反折頭附著於緣上方的髖臼上溝；其餘邊緣為髖臼唇、關節囊與髂股韌帶、恥股韌帶、坐股韌帶附著，沒有其他肌肉起點', 'The reflected head of rectus femoris attaches to the supra-acetabular groove above the margin; the rest of the rim carries the labrum, capsule and the iliofemoral, pubofemoral and ischiofemoral ligaments, with no other muscle origin'),
+ },
+ 'acetabular notch': {
+  主要標誌: e('髖臼緣下方的缺口，位於坐骨與恥骨之間，向內與髖臼窩相通；缺口上方架有髖臼橫韌帶，把它封成孔道，閉孔動脈的髖臼支由此進入髖臼窩，供應股骨頭韌帶與窩內脂肪', 'The gap in the lower acetabular margin between the ischium and the pubis, continuous with the acetabular fossa; the transverse acetabular ligament bridges it into a tunnel through which the acetabular branch of the obturator artery enters the fossa to supply the ligament of the head of the femur and the fat pad'),
+  相關關節: e('髖關節；髖臼橫韌帶與髖臼唇在此連成完整的環', 'Hip joint; the transverse acetabular ligament completes the ring of the labrum across it'),
+  附著肌肉: e('無肌肉起止；髖臼橫韌帶與關節囊附著於此', 'No muscle arises or inserts here; the transverse acetabular ligament and the joint capsule attach to it'),
+ },
+ 'lunate surface of acetabulum': {
+  主要標誌: e('髖臼內覆有透明軟骨的新月形（馬蹄形）關節面，環繞髖臼窩，上方最寬厚，是承受體重的主要面，下方在髖臼切跡處開口；與股骨頭的球面相吻合', 'The crescent or horseshoe-shaped articular surface of the acetabulum, covered with hyaline cartilage and curving around the acetabular fossa; it is widest and thickest above where it bears weight, open below at the acetabular notch, and matches the spherical head of the femur'),
+  相關關節: e('髖關節（與股骨頭形成關節面）', 'Hip joint; it articulates with the head of the femur'),
+  附著肌肉: e('無肌肉附著；是純粹的關節軟骨面', 'No muscle attaches; it is purely an articular cartilage surface'),
+ },
+ 'sacral promontory': {
+  主要標誌: e('第 1 薦椎椎體前上緣向前突出的隆起，與第 5 腰椎形成腰薦角；是骨盆入口緣的後端，也是骨盆測量的標誌，產科對角徑從此量到恥骨聯合下緣；前方有總髂動脈與總髂靜脈（左總髂靜脈較靠近）、上腹下神經叢與正中薦動脈', 'The forward projecting upper front edge of the body of the first sacral vertebra, forming the lumbosacral angle with the fifth lumbar vertebra; it is the posterior end of the pelvic brim and a landmark for pelvic measurements, the obstetric diagonal conjugate being measured from it to the lower border of the pubic symphysis; in front of it lie the common iliac artery and vein (the left common iliac vein lying closer), the superior hypogastric plexus and the median sacral artery'),
+  相關關節: e('腰薦關節（第 5 腰椎與第 1 薦椎之間的椎間盤）', 'Lumbosacral joint (the intervertebral disc between L5 and S1)'),
+  附著肌肉: e('無直接肌肉起止；前縱韌帶附著於此', 'No direct muscle origin or insertion; the anterior longitudinal ligament attaches here'),
+ },
+ 'ala of sacrum': {
+  主要標誌: e('薦骨底兩側向外展開的翼狀部，由第 1 薦椎橫突與肋突癒合而成；上面平滑，前方有腰薦神經幹（L4、L5）越過，上方有腰薦韌帶從第 5 腰椎橫突連到翼；外側緣連到薦髂關節面', 'The wing-like part spreading out on each side of the base of the sacrum, formed by the fused transverse and costal elements of the first sacral vertebra; its upper surface is smooth, the lumbosacral trunk (L4 and L5) crosses in front of it, the lumbosacral ligament runs to it from the transverse process of L5 above, and its lateral border continues into the sacroiliac surface'),
+  相關關節: e('薦髂關節（外側以耳狀面與髂骨相接）；上方藉腰薦韌帶連到第 5 腰椎橫突', 'Sacroiliac joint (its lateral side meets the ilium at the auricular surface); above, the lumbosacral ligament links it to the transverse process of L5'),
+  附著肌肉: e('髂肌的一部分起自薦骨翼（及鄰近韌帶）', 'Part of iliacus arises from the ala of the sacrum (and neighbouring ligaments)'),
+ },
+ 'auricular surface of sacrum': {
+  主要標誌: e('薦骨外側面、第 1 至第 3 薦椎節段的耳形粗糙面，表面有高低起伏的隆線與凹陷，和髂骨耳狀面互相嵌合；位於薦骨翼外側緣，後方緊鄰薦骨粗隆', 'The ear-shaped rough area on the lateral surface of the sacrum at the level of the first to third sacral segments, with ridges and hollows that interlock with the auricular surface of the ilium; it lies on the lateral edge of the ala, directly in front of the sacral tuberosity'),
+  相關關節: e('薦髂關節（滑液關節，與髂骨耳狀面相對；後方為韌帶性連接）', 'Sacroiliac joint (a synovial joint opposite the auricular surface of the ilium, with a ligamentous union behind)'),
+  附著肌肉: e('無直接肌肉起止；周圍有薦髂前韌帶、骨間薦髂韌帶與薦髂後韌帶附著', 'No direct muscle origin or insertion; the anterior, interosseous and posterior sacroiliac ligaments attach around it'),
+ },
+ 'sacral tuberosity': {
+  主要標誌: e('薦骨後外側的粗糙隆起區，在薦外側嵴外側、耳狀面後方；表面粗糙凹凸，是骨間薦髂韌帶的附著處，與髂骨的髂粗隆相對', 'The rough raised area on the back of the lateral sacrum, lateral to the lateral sacral crest and behind the auricular surface; its uneven surface gives attachment to the interosseous sacroiliac ligament and faces the iliac tuberosity'),
+  相關關節: e('薦髂關節的韌帶性部分（骨間薦髂韌帶連接薦骨與髂骨）', 'The ligamentous part of the sacroiliac joint (the interosseous sacroiliac ligament joins sacrum to ilium)'),
+  附著肌肉: e('無直接肌肉起止；附著的是骨間與薦髂後韌帶，多裂肌起於內側的薦骨後面', 'No direct muscle origin or insertion; it carries the interosseous and posterior sacroiliac ligaments, and multifidus arises from the back of the sacrum medial to it'),
+ },
+ 'sacral canal': {
+  主要標誌: e('脊椎管在薦骨內的延續，上段呈三角形，向下變扁，終於薦管裂孔；內有馬尾（S1–S5 與尾神經根）、終絲、硬膜外脂肪與靜脈叢，硬脊膜囊約在第 2 薦椎高度終止；經椎間孔分別與薦前孔、薦後孔相通', 'The continuation of the vertebral canal through the sacrum, triangular above and flattening below, ending at the sacral hiatus; it holds the cauda equina (the S1–S5 and coccygeal nerve roots), the filum terminale, epidural fat and the venous plexus, the dural sac ending about the level of S2, and it communicates through intervertebral foramina with the anterior and posterior sacral foramina'),
+  相關關節: e('無關節；上端與腰椎管相連，下端經薦尾後韌帶封閉', 'No joint; above it continues into the lumbar vertebral canal and below it is closed by the posterior sacrococcygeal ligament'),
+  附著肌肉: e('無直接肌肉起止；管壁上有黃韌帶的延續與後縱韌帶附著', 'No direct muscle origin or insertion; the canal wall carries continuations of the ligamentum flavum and the posterior longitudinal ligament'),
+ },
+ 'anterior sacral foramina': {
+  主要標誌: e('薦骨盆面上、癒合椎體外側兩側各四個孔（共八個），由上而下逐漸變小；通過第 1 至第 4 薦神經前支與外側薦動脈的脊髓支，孔間由橫線分隔；外側的薦骨面是梨狀肌的起點，前方有薦交感神經幹沿孔內側下行', 'Four holes on each side (eight in all) on the pelvic surface of the sacrum, lateral to the fused vertebral bodies and decreasing in size downward; they transmit the anterior rami of S1 to S4 and spinal branches of the lateral sacral arteries, are separated by transverse ridges, with piriformis arising lateral to them and the sacral sympathetic trunk running down medial to them'),
+  相關關節: e('無關節；薦椎椎間孔在此開向前方', 'No joint; they are the front openings of the sacral intervertebral foramina'),
+  附著肌肉: e('梨狀肌（起自第 2 至第 4 薦前孔之間與外側的薦骨前面）', 'Piriformis (arises from the front of the sacrum between and lateral to the second to fourth anterior foramina)'),
+ },
+ 'posterior sacral foramina': {
+  主要標誌: e('薦骨背面、薦中間嵴與薦外側嵴之間每側四個孔（共八個），比薦前孔小，由上而下漸小；通過第 1 至第 4 薦神經後支與外側薦動脈的後支，各孔與薦管相通', 'Four holes on each side (eight in all) on the back of the sacrum between the intermediate and lateral sacral crests, smaller than the anterior foramina and decreasing downward; they transmit the posterior rami of S1 to S4 and the posterior branches of the lateral sacral arteries, and each communicates with the sacral canal'),
+  相關關節: e('無關節', 'No joint'),
+  附著肌肉: e('多裂肌與豎脊肌起自孔周圍的薦骨後面；臀大肌起自薦骨下部後面與尾骨側緣（在薦後孔下方、外側），不是起自孔周圍', 'Multifidus and erector spinae arise from the back of the sacrum around the foramina; gluteus maximus arises from the back of the lower sacrum and the side of the coccyx, below and lateral to the posterior foramina, not from around the foramina'),
+ },
+ 'median sacral crest': {
+  主要標誌: e('薦骨背面正中的隆線，由第 1 至第 3 或第 4 薦椎棘突癒合而成，表面有三至四個結節，是腰椎棘突的延續；向下止於薦管裂孔上緣，兩側為薦中間嵴', 'The midline ridge on the back of the sacrum formed by the fused spinous processes of the first three or four sacral vertebrae, with three or four tubercles, continuing the lumbar spinous processes; it ends at the upper edge of the sacral hiatus and the intermediate sacral crests lie on either side'),
+  相關關節: e('無關節（棘突已癒合）；與第 5 腰椎棘突之間為棘上與棘間韌帶', 'No joint (the spinous processes are fused); it is linked to the L5 spinous process by supraspinous and interspinous ligaments'),
+  附著肌肉: e('豎脊肌腱膜與多裂肌（共同起點）、胸腰筋膜（連帶闊背肌腱膜）', 'The erector spinae aponeurosis and multifidus (common origin) and the thoracolumbar fascia (with the aponeurosis of latissimus dorsi)'),
+ },
+ 'intermediate sacral crest': {
+  主要標誌: e('薦中間嵴是薦骨背面、正中嵴外側的一對斷續隆線，由各薦椎的關節突癒合而成；內側鄰薦正中嵴，外側隔著薦後孔，上端為薦骨上關節突，下端延伸成薦角', 'A pair of interrupted ridges on the back of the sacrum lateral to the median crest, formed by the fused articular processes of the sacral vertebrae; medially lies the median sacral crest, laterally the posterior sacral foramina, the upper end bearing the superior articular process and the lower end extending into the sacral cornu'),
+  相關關節: e('上端的上關節突與第 5 腰椎下關節突構成腰薦關節突關節', 'Its upper end (the superior articular process) forms the lumbosacral facet joint with the inferior articular process of L5'),
+  附著肌肉: e('多裂肌', 'Multifidus'),
+ },
+ 'lateral sacral crest': {
+  主要標誌: e('薦骨背面最外側的一列結節，由各薦椎橫突尖癒合而成，位於薦後孔外側；是薦粗隆韌帶與薦髂後韌帶的附著帶，下端連到薦骨下外側角', 'The outermost row of tubercles on the back of the sacrum, formed by the fused tips of the transverse processes of the sacral vertebrae lateral to the posterior sacral foramina; it gives attachment to the sacrotuberous and posterior sacroiliac ligaments, and ends below at the inferolateral angle of the sacrum'),
+  相關關節: e('無直接關節；以薦髂後韌帶與薦髂關節的韌帶部相連', 'No direct joint; the posterior sacroiliac ligaments link it with the ligamentous part of the sacroiliac joint'),
+  附著肌肉: e('臀大肌起自薦骨下部後面與尾骨側緣（在薦外側嵴下方、外側）；此嵴以韌帶附著為主，沒有其他主要肌肉起點', 'Gluteus maximus arises from the back of the lower sacrum and the side of the coccyx, below and lateral to the lateral crest; ligaments are the main attachments on the crest itself, with no other major muscle origin'),
+ },
+ 'sacral hiatus': {
+  主要標誌: e('薦管下端的開口，因第 5（有時第 4）薦椎椎弓板沒有癒合而形成，呈倒 V 形或倒 U 形；上方頂點約在第 4 薦椎（變異大，約 S3–S4），兩側為薦角，被薦尾後淺韌帶封閉；第 5 薦神經、尾神經與終絲由此穿出；可在尾骨尖上方約 4–5 公分處的臀溝上端摸到，與兩個髂後上棘大致構成等邊三角形（僅供定位參考），是尾端硬膜外麻醉的穿刺點', 'The opening at the lower end of the sacral canal, left where the laminae of S5 (and sometimes S4) fail to fuse, shaped like an inverted V or U with its apex about the level of S4 (variable, roughly S3 to S4) and the sacral cornua at its sides, closed by the superficial posterior sacrococcygeal ligament; the fifth sacral and coccygeal nerves and the filum terminale emerge through it; it can be felt at the top of the natal cleft about 4 to 5 cm above the tip of the coccyx, forms roughly an equilateral triangle with the two posterior superior iliac spines (a rough guide only), and is the entry point for caudal epidural anaesthesia'),
+  相關關節: e('無關節；以薦尾後淺韌帶封閉，下方連到薦尾關節', 'No joint; it is closed by the superficial posterior sacrococcygeal ligament and lies just above the sacrococcygeal joint'),
+  附著肌肉: e('無直接肌肉起止；薦尾後淺韌帶附著於其邊緣', 'No direct muscle origin or insertion; the superficial posterior sacrococcygeal ligament attaches to its margins'),
+ },
+ 'sacral cornu': {
+  主要標誌: e('第 5 薦椎下關節突向下伸出的一對小突起，位於薦管裂孔兩側，是定位裂孔的主要觸摸標誌；經薦尾外側韌帶（連接薦角與尾骨角）連到尾骨角，第 5 薦神經由兩者之間穿出', 'A pair of small projections that hang down from the inferior articular processes of the fifth sacral vertebra on either side of the sacral hiatus, the main palpable landmark for finding the hiatus; the lateral sacrococcygeal ligament (joining the sacral and coccygeal cornua) ties them to the coccygeal cornua, and the fifth sacral nerve leaves between the two'),
+  相關關節: e('薦尾關節（與尾骨角相連，由韌帶連接）', 'Sacrococcygeal joint (joined to the coccygeal cornu by a ligament)'),
+  附著肌肉: e('無直接肌肉起止；附著薦尾外側韌帶與薦尾後韌帶', 'No direct muscle origin or insertion; the lateral and posterior sacrococcygeal ligaments attach to it'),
+ },
+ 'transverse ridges of sacrum': {
+  主要標誌: e('薦骨盆面上常見四條橫行的隆線，位於癒合的薦椎椎體之間，標示相鄰薦椎原本椎間盤的位置（約 18 歲後開始癒合，約 25–30 歲完成）；各線外端對著薦前孔，把前方的薦骨面分成四個節段', 'Usually four transverse ridges on the pelvic surface of the sacrum between the fused vertebral bodies, marking the sites of the original intervertebral discs (fusion beginning after about 18 years and complete by about 25 to 30); their outer ends reach the anterior sacral foramina and divide the pelvic surface into segments'),
+  相關關節: e('原為薦椎之間的椎間盤，成年後骨化癒合，薦骨成為單一骨塊', 'Formerly the intervertebral discs between the sacral vertebrae, which ossify in adulthood so the sacrum becomes a single bone'),
+  附著肌肉: e('無直接肌肉起止；前方鄰接直腸與骨盆筋膜，梨狀肌起點在其外側', 'No direct muscle origin or insertion; the rectum and pelvic fascia lie in front, and the piriformis origin lies lateral to them'),
+ },
+ 'superior articular process of sacrum': {
+  主要標誌: e('第 1 薦椎椎弓向上突出的一對關節突，位於薦管後方兩側，關節面朝向後方並稍偏內側，與第 5 腰椎的下關節突相對；是薦中間嵴的上端，外側連到薦骨翼', 'The paired articular processes projecting upward from the arch of the first sacral vertebra on either side behind the sacral canal; the facets face backward and a little medially to meet the inferior articular processes of L5, and the process forms the upper end of the intermediate sacral crest and merges laterally with the ala'),
+  相關關節: e('腰薦關節突關節（與第 5 腰椎下關節突）', 'Lumbosacral zygapophyseal (facet) joint with the inferior articular process of L5'),
+  附著肌肉: e('多裂肌（起自其附近的薦骨後面）', 'Multifidus (arises from the back of the sacrum nearby)'),
+ },
+ 'apex of sacrum': {
+  主要標誌: e('薦骨下端狹窄的尖端，由第 5 薦椎構成，常隨年齡與尾骨發生骨性癒合，下面有橢圓形關節面朝向尾骨；兩側為薦角與薦管裂孔下端', 'The narrow lower end of the sacrum, formed by the fifth sacral vertebra, often fusing bony with the coccyx with age, with an oval facet on its lower surface facing the coccyx; the sacral cornua and the lower end of the sacral hiatus lie at its sides'),
+  相關關節: e('薦尾關節（與尾骨第 1 節之間的纖維軟骨聯合）', 'Sacrococcygeal joint (a fibrocartilaginous symphysis with the first coccygeal segment)'),
+  附著肌肉: e('無直接肌肉起止；薦尾前、後與外側韌帶附著；尾骨肌與提肛肌附於其下方的尾骨', 'No direct muscle origin or insertion; the anterior, posterior and lateral sacrococcygeal ligaments attach, and coccygeus and levator ani attach to the coccyx just below'),
+ },
+ 'base of sacrum': {
+  主要標誌: e('薦骨的上面，即第 1 薦椎的上面，中央是橢圓形的椎體上面，後方為薦管入口與一對上關節突，兩側為薦骨翼；前緣突出為薦骨岬；與第 5 腰椎形成腰薦角，向前傾斜', 'The upper surface of the sacrum, the top of the first sacral vertebra, with the oval upper surface of the body in the centre, the opening of the sacral canal and the paired superior articular processes behind, and the alae at the sides; its front edge projects as the sacral promontory and it slopes forward at the lumbosacral angle with L5'),
+  相關關節: e('腰薦關節（與第 5 腰椎之間的椎間盤）與兩側腰薦關節突關節；外側連到薦髂關節', 'Lumbosacral joint (the disc between L5 and S1) and the paired lumbosacral facet joints; laterally it continues into the sacroiliac joint'),
+  附著肌肉: e('無肌肉起止；前縱韌帶附著於中央', 'No muscle arises or inserts here; the anterior longitudinal ligament attaches centrally'),
+ },
+ 'pelvic brim': {
+  主要標誌: e('分隔上方大骨盆與下方小骨盆的連續骨性環線，也是骨盆入口的邊界，由後向前依序為薦骨岬、薦骨翼前緣、髂骨弓狀線、恥骨梳線、恥骨嵴，終於恥骨聯合上緣；骨盆入口緣的前後最短徑（產科結合徑）約 10.5–11 公分，解剖（真）結合徑約 11–12 公分；輸尿管在總髂動脈分岔處附近越過入口緣，卵巢血管亦越過', 'The continuous bony ring that separates the greater (false) pelvis above from the lesser (true) pelvis below and bounds the pelvic inlet, running from behind forward along the sacral promontory, the front of the ala of the sacrum, the arcuate line of the ilium, the pecten pubis (pectineal line) and the pubic crest to the upper edge of the pubic symphysis; its shortest front-to-back diameter (the obstetric conjugate) is about 10.5 to 11 cm and the anatomical (true) conjugate about 11 to 12 cm, and the ureter crosses it near the bifurcation of the common iliac artery, as do the ovarian vessels'),
+  相關關節: e('薦髂關節與恥骨聯合都位於入口緣上（分別在後方與前端）', 'The sacroiliac joints and the pubic symphysis lie on the brim, at its back and front respectively'),
+  附著肌肉: e('恥骨肌（起自恥骨梳段）；其餘部分沒有直接肌肉起止，腰大肌與髂肌越過入口緣外側往下肢走', 'Pectineus (arises from the pecten of the pubis); elsewhere there is no direct muscle origin or insertion, and psoas major and iliacus cross the lateral part of the brim on their way to the lower limb'),
+ },
+});
+// ===== CP5 end =====
 // ===== CA1 begin: abdominal wall, inguinal region, scrotal coverings of the testis, mesenteric arcades, bile duct and peritoneal spaces (card batch CA1). Standard anatomy only; a field we are not sure of stays out. =====
 CARD_EXTRAS['tendinous intersection'] = CARD_EXTRAS['tendinous intersections'];
 CARD_EXTRAS['semilunar line'] = CARD_EXTRAS['semilunar line (linea semilunaris)'];
