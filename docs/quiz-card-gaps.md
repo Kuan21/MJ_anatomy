@@ -981,7 +981,7 @@
 
 ## 骨盆與會陰（Pelvis and perineum）
 
-### 骨骼：0 / 7 項資料完整
+### 骨骼：3 / 11 項資料完整
 
 - 髖骨（hip bone）：缺 主要標誌、相關關節、附著肌肉
 - 薦骨（Sacrum）：缺 附著肌肉
@@ -989,6 +989,7 @@
 - 恥骨粗隆（pubic tubercle）：缺 主要標誌、相關關節、附著肌肉
 - 坐骨粗隆（ischial tuberosity）：缺 主要標誌、相關關節、附著肌肉
 - 坐骨棘（spine of ischium）：缺 主要標誌、相關關節、附著肌肉
+- 閉孔管（obturator canal）：缺 主要標誌、相關關節、附著肌肉
 - 尾骨（Coccyx）：缺 主要標誌、相關關節、附著肌肉
 
 ### 肌肉：7 / 10 項資料完整
@@ -1036,7 +1037,7 @@
 - 大前庭腺（greater vestibular gland）：缺 說明
 - 盆腔腹膜（Pelvic peritoneum）：缺 說明
 
-### 關節構造：2 / 12 項資料完整
+### 關節構造：1 / 11 項資料完整
 
 - 恥骨下韌帶（Inferior pubic ligament）：缺 所屬關節、附著與連結、功能
 - 恥骨間盤（Interpubic disc）：缺 所屬關節、附著與連結、功能
