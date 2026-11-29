@@ -2273,7 +2273,7 @@ Object.assign(CARD_EXTRAS, {
   'superior horn of thyroid cartilage': {
     位置: e('甲狀軟骨板後緣向上延伸的細長突起，每側一個，位於舌骨大角的下方，約在第四頸椎高度', 'The slender process rising from the back border of each lamina of the thyroid cartilage, lying below the greater horn of the hyoid bone at about the level of C4'),
     組成: e('透明軟骨；末端稍向內彎，頂端圓鈍', 'Hyaline cartilage; the tip curves slightly inward and ends bluntly'),
-    毗鄰: e('尖端以外側甲狀舌骨韌帶連到舌骨大角；鄰近的後緣有腭咽肌、莖突咽肌與咽縮肌的纖維附著；上喉動脈與上喉神經內支在其前方穿過甲狀舌骨膜', 'Its tip is joined to the greater horn of the hyoid by the lateral thyrohyoid ligament; fibres of palatopharyngeus, stylopharyngeus and the pharyngeal constrictors attach near its back border; the superior laryngeal artery and the internal branch of the superior laryngeal nerve pierce the thyrohyoid membrane in front of it'),
+    毗鄰: e('尖端以外側甲狀舌骨韌帶連到舌骨大角；鄰近的後緣有顎咽肌、莖突咽肌與咽縮肌的纖維附著；上喉動脈與上喉神經內支在其前方穿過甲狀舌骨膜', 'Its tip is joined to the greater horn of the hyoid by the lateral thyrohyoid ligament; fibres of palatopharyngeus, stylopharyngeus and the pharyngeal constrictors attach near its back border; the superior laryngeal artery and the internal branch of the superior laryngeal nerve pierce the thyrohyoid membrane in front of it'),
     作用: e('把喉懸吊在舌骨下方，使吞嚥時喉與舌骨一同升降', 'Suspends the larynx from the hyoid so the two rise and fall together in swallowing'),
   },
   'oblique line of thyroid cartilage': {
