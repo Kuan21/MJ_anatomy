@@ -2203,3 +2203,137 @@ Object.assign(CARD_EXTRAS, {
  },
 });
 // ===== AB-A4 end =====
+// ===== CP5 begin: hip bone notches, ischial rami, acetabulum, sacral landmarks and pelvic brim (card batch CP5). Standard anatomy only; a field we are not sure of stays out. =====
+Object.assign(CARD_EXTRAS, {
+ 'greater sciatic notch': {
+  主要標誌: e('髂骨後緣在髂後下棘下方與坐骨棘之間的寬大凹陷，下端止於坐骨棘；被薦棘韌帶與薦粗隆韌帶封成坐骨大孔，梨狀肌穿過此孔，把它分成梨狀肌上孔與下孔；臀上、臀下血管與神經、坐骨神經、陰部神經與陰部內血管、閉孔內肌神經、股方肌神經與股後皮神經都由此孔離開骨盆進入臀部', 'A broad concavity of the posterior border of the hip bone between the posterior inferior iliac spine and the ischial spine, ending at the ischial spine; the sacrospinous and sacrotuberous ligaments close it into the greater sciatic foramen, which piriformis crosses and divides into suprapiriform and infrapiriform parts; the superior and inferior gluteal vessels and nerves, sciatic nerve, pudendal nerve and internal pudendal vessels, nerves to obturator internus and quadratus femoris and the posterior femoral cutaneous nerve leave the pelvis through it into the gluteal region'),
+  相關關節: e('無直接關節；位於薦髂關節下方，其下界由薦棘韌帶與薦粗隆韌帶連到薦骨', 'No joint of its own; it lies below the sacroiliac joint and the sacrospinous and sacrotuberous ligaments link its lower boundary to the sacrum'),
+  附著肌肉: e('切跡本身沒有肌肉起止；梨狀肌經坐骨大孔穿出骨盆，止於股骨大轉子', 'No muscle arises or inserts on the notch itself; piriformis passes out of the pelvis through the greater sciatic foramen to the greater trochanter of the femur'),
+ },
+ 'lesser sciatic notch': {
+  主要標誌: e('坐骨棘與坐骨粗隆之間的淺凹陷，表面覆有軟骨，閉孔內肌肌腱在此轉彎；被薦棘韌帶與薦粗隆韌帶封成坐骨小孔，閉孔內肌肌腱、閉孔內肌神經、陰部神經與陰部內血管經此往來於臀部與會陰（坐骨肛門窩）之間', 'A shallow concavity between the ischial spine and the ischial tuberosity, lined with cartilage, where the tendon of obturator internus turns; the sacrospinous and sacrotuberous ligaments close it into the lesser sciatic foramen, through which the obturator internus tendon, the nerve to obturator internus, the pudendal nerve and the internal pudendal vessels pass between the gluteal region and the perineum (ischioanal fossa)'),
+  相關關節: e('無直接關節', 'No direct joint'),
+  附著肌肉: e('切跡本身沒有肌肉起點；閉孔內肌肌腱滑過此處轉向外側止於股骨大轉子，上、下孖肌附於該肌腱兩側', 'No muscle arises from the notch; the tendon of obturator internus glides over it and turns laterally to the greater trochanter, with the superior and inferior gemelli lying along its edges'),
+ },
+ 'ramus of ischium': {
+  主要標誌: e('坐骨粗隆向前上方延伸的扁平骨條，在前方與恥骨下枝會合；構成閉孔下緣與恥骨弓的一部分；內面有會陰膜與陰莖腳（陰蒂腳）附著，並朝向坐骨肛門窩的前份', 'A flat bar of bone running forward and upward from the ischial tuberosity to meet the inferior pubic ramus in front; it forms the lower border of the obturator foramen and part of the pubic arch, with the perineal membrane and the crus of the penis or clitoris attached to its inner surface, which faces the anterior part of the ischioanal fossa'),
+  相關關節: e('兒童時期與恥骨下枝以坐骨恥骨軟骨結合相接，約 7 至 8 歲癒合，個體差異大；成人已融合，無活動關節', 'In childhood it joins the inferior pubic ramus at the ischiopubic synchondrosis, which fuses at about 7 to 8 years, with wide individual variation; in adults it is fused and has no mobile joint'),
+  附著肌肉: e('閉孔外肌與閉孔內肌（分別起自外面與內面的閉孔緣）、大收肌（坐骨部）、坐骨海綿體肌、會陰淺橫肌；會陰深橫肌附於坐骨恥骨枝內面', 'Obturator externus and obturator internus (from the outer and inner surfaces beside the obturator margin), the ischial part of adductor magnus, ischiocavernosus and superficial transverse perineal muscle; deep transverse perineal muscle attaches to the inner surface of the ischiopubic ramus'),
+ },
+ 'ischiopubic ramus': {
+  主要標誌: e('坐骨枝與恥骨下枝癒合而成的骨條，構成閉孔下緣與恥骨弓的側緣，兩側合圍成恥骨弓，弓下的夾角男性較小、女性較大；下緣粗糙翻出，是會陰膜、會陰淺筋膜與闊筋膜的附著處，內面承接陰莖腳或陰蒂腳', 'The bar formed where the ramus of the ischium fuses with the inferior pubic ramus; it makes the lower border of the obturator foramen and the side of the pubic arch, the two together enclosing the pubic arch, whose subpubic angle is smaller in males and larger in females; its everted lower edge gives attachment to the perineal membrane and to the superficial perineal and fascia lata layers, and its inner surface carries the crus of the penis or clitoris'),
+  相關關節: e('內側端靠近恥骨聯合；兒童時期坐骨與恥骨之間為坐骨恥骨軟骨結合，成人已癒合', 'Its medial end lies near the pubic symphysis; in childhood the ischium and pubis are joined by the ischiopubic synchondrosis, which is fused in adults'),
+  附著肌肉: e('閉孔外肌與閉孔內肌、大收肌、短收肌與股薄肌（靠近恥骨端）、坐骨海綿體肌、會陰淺橫肌與會陰深橫肌', 'Obturator externus and obturator internus, adductor magnus, adductor brevis and gracilis (near the pubic end), ischiocavernosus and the superficial and deep transverse perineal muscles'),
+ },
+ 'acetabulum': {
+  主要標誌: e('髖骨外側面的深杯狀窩，由髂骨（約五分之二）、坐骨（約五分之二）與恥骨（約五分之一）共同組成，三骨以 Y 形軟骨在青春期末癒合；開口朝向外側、前方與下方；由髖臼月狀面、髖臼窩、髖臼緣與髖臼切跡組成，上緣至頂部是承受體重的最厚處', 'The deep cup on the outer surface of the hip bone, formed by the ilium (about two fifths), the ischium (about two fifths) and the pubis (about one fifth), which fuse at the Y-shaped triradiate cartilage by the end of adolescence; it faces laterally, forward and downward and consists of the lunate surface, acetabular fossa, margin and notch, with the thickest, weight-bearing part at its roof'),
+  相關關節: e('髖關節（與股骨頭），為球窩關節', 'Hip joint with the head of the femur, a ball-and-socket joint'),
+  附著肌肉: e('股直肌反折頭附著在髖臼上方的溝；髖臼窩與緣上主要是關節囊、髖臼唇與股骨頭韌帶，沒有其他肌肉起點', 'The reflected head of rectus femoris attaches to the groove above the acetabulum; the fossa and margin carry the joint capsule, the labrum and the ligament of the head of the femur, with no other muscle origin'),
+ },
+ 'acetabular fossa': {
+  主要標誌: e('髖臼中央粗糙的凹陷，沒有關節軟骨，位於月狀面圍成的區域內，底部骨質薄；內有脂肪墊，並有股骨頭韌帶附著；髖臼窩內側面朝骨盆腔，隔著閉孔內肌，因此此處骨折可使股骨頭向骨盆內陷', 'A roughened, non-articular depression in the centre of the acetabulum, surrounded by the lunate surface, with a thin bony floor; it holds a fat pad and the attachment of the ligament of the head of the femur, and its inner surface faces the pelvic cavity behind obturator internus, so a fracture here can let the femoral head sink into the pelvis'),
+  相關關節: e('屬髖關節的非關節部分，不與股骨頭形成關節面接觸', 'The non-articular part of the hip joint; it makes no articular contact with the femoral head'),
+  附著肌肉: e('無肌肉附著；髖臼窩內只有股骨頭韌帶與脂肪墊，骨盆腔面為閉孔內肌', 'No muscle attaches here; it holds only the ligament of the head of the femur and the fat pad, and obturator internus covers its pelvic surface'),
+ },
+ 'acetabular margin': {
+  主要標誌: e('圍繞髖臼的骨性邊緣，上方與後方較高而厚，前下方較低，下方在髖臼切跡處中斷；整個邊緣有髖臼唇附著，使窩加深，髖關節囊附著於其外側', 'The bony rim surrounding the acetabulum, higher and thicker above and behind, lower in front and below, and interrupted below at the acetabular notch; the acetabular labrum attaches around it to deepen the socket and the hip joint capsule attaches just outside it'),
+  相關關節: e('髖關節（髖臼唇與關節囊附著於此）', 'Hip joint; the labrum and capsule attach here'),
+  附著肌肉: e('股直肌反折頭附著於緣上方的髖臼上溝；其餘邊緣為髖臼唇、關節囊與髂股韌帶、恥股韌帶、坐股韌帶附著，沒有其他肌肉起點', 'The reflected head of rectus femoris attaches to the supra-acetabular groove above the margin; the rest of the rim carries the labrum, capsule and the iliofemoral, pubofemoral and ischiofemoral ligaments, with no other muscle origin'),
+ },
+ 'acetabular notch': {
+  主要標誌: e('髖臼緣下方的缺口，位於坐骨與恥骨之間，向內與髖臼窩相通；缺口上方架有髖臼橫韌帶，把它封成孔道，閉孔動脈的髖臼支由此進入髖臼窩，供應股骨頭韌帶與窩內脂肪', 'The gap in the lower acetabular margin between the ischium and the pubis, continuous with the acetabular fossa; the transverse acetabular ligament bridges it into a tunnel through which the acetabular branch of the obturator artery enters the fossa to supply the ligament of the head of the femur and the fat pad'),
+  相關關節: e('髖關節；髖臼橫韌帶與髖臼唇在此連成完整的環', 'Hip joint; the transverse acetabular ligament completes the ring of the labrum across it'),
+  附著肌肉: e('無肌肉起止；髖臼橫韌帶與關節囊附著於此', 'No muscle arises or inserts here; the transverse acetabular ligament and the joint capsule attach to it'),
+ },
+ 'lunate surface of acetabulum': {
+  主要標誌: e('髖臼內覆有透明軟骨的新月形（馬蹄形）關節面，環繞髖臼窩，上方最寬厚，是承受體重的主要面，下方在髖臼切跡處開口；與股骨頭的球面相吻合', 'The crescent or horseshoe-shaped articular surface of the acetabulum, covered with hyaline cartilage and curving around the acetabular fossa; it is widest and thickest above where it bears weight, open below at the acetabular notch, and matches the spherical head of the femur'),
+  相關關節: e('髖關節（與股骨頭形成關節面）', 'Hip joint; it articulates with the head of the femur'),
+  附著肌肉: e('無肌肉附著；是純粹的關節軟骨面', 'No muscle attaches; it is purely an articular cartilage surface'),
+ },
+ 'sacral promontory': {
+  主要標誌: e('第 1 薦椎椎體前上緣向前突出的隆起，與第 5 腰椎形成腰薦角；是骨盆入口緣的後端，也是骨盆測量的標誌，產科對角徑從此量到恥骨聯合下緣；前方有總髂動脈與總髂靜脈（左總髂靜脈較靠近）、上腹下神經叢與正中薦動脈', 'The forward projecting upper front edge of the body of the first sacral vertebra, forming the lumbosacral angle with the fifth lumbar vertebra; it is the posterior end of the pelvic brim and a landmark for pelvic measurements, the obstetric diagonal conjugate being measured from it to the lower border of the pubic symphysis; in front of it lie the common iliac artery and vein (the left common iliac vein lying closer), the superior hypogastric plexus and the median sacral artery'),
+  相關關節: e('腰薦關節（第 5 腰椎與第 1 薦椎之間的椎間盤）', 'Lumbosacral joint (the intervertebral disc between L5 and S1)'),
+  附著肌肉: e('無直接肌肉起止；前縱韌帶附著於此', 'No direct muscle origin or insertion; the anterior longitudinal ligament attaches here'),
+ },
+ 'ala of sacrum': {
+  主要標誌: e('薦骨底兩側向外展開的翼狀部，由第 1 薦椎橫突與肋突癒合而成；上面平滑，前方有腰薦神經幹（L4、L5）越過，上方有腰薦韌帶從第 5 腰椎橫突連到翼；外側緣連到薦髂關節面', 'The wing-like part spreading out on each side of the base of the sacrum, formed by the fused transverse and costal elements of the first sacral vertebra; its upper surface is smooth, the lumbosacral trunk (L4 and L5) crosses in front of it, the lumbosacral ligament runs to it from the transverse process of L5 above, and its lateral border continues into the sacroiliac surface'),
+  相關關節: e('薦髂關節（外側以耳狀面與髂骨相接）；上方藉腰薦韌帶連到第 5 腰椎橫突', 'Sacroiliac joint (its lateral side meets the ilium at the auricular surface); above, the lumbosacral ligament links it to the transverse process of L5'),
+  附著肌肉: e('髂肌的一部分起自薦骨翼（及鄰近韌帶）', 'Part of iliacus arises from the ala of the sacrum (and neighbouring ligaments)'),
+ },
+ 'auricular surface of sacrum': {
+  主要標誌: e('薦骨外側面、第 1 至第 3 薦椎節段的耳形粗糙面，表面有高低起伏的隆線與凹陷，和髂骨耳狀面互相嵌合；位於薦骨翼外側緣，後方緊鄰薦骨粗隆', 'The ear-shaped rough area on the lateral surface of the sacrum at the level of the first to third sacral segments, with ridges and hollows that interlock with the auricular surface of the ilium; it lies on the lateral edge of the ala, directly in front of the sacral tuberosity'),
+  相關關節: e('薦髂關節（滑液關節，與髂骨耳狀面相對；後方為韌帶性連接）', 'Sacroiliac joint (a synovial joint opposite the auricular surface of the ilium, with a ligamentous union behind)'),
+  附著肌肉: e('無直接肌肉起止；周圍有薦髂前韌帶、骨間薦髂韌帶與薦髂後韌帶附著', 'No direct muscle origin or insertion; the anterior, interosseous and posterior sacroiliac ligaments attach around it'),
+ },
+ 'sacral tuberosity': {
+  主要標誌: e('薦骨後外側的粗糙隆起區，在薦外側嵴外側、耳狀面後方；表面粗糙凹凸，是骨間薦髂韌帶的附著處，與髂骨的髂粗隆相對', 'The rough raised area on the back of the lateral sacrum, lateral to the lateral sacral crest and behind the auricular surface; its uneven surface gives attachment to the interosseous sacroiliac ligament and faces the iliac tuberosity'),
+  相關關節: e('薦髂關節的韌帶性部分（骨間薦髂韌帶連接薦骨與髂骨）', 'The ligamentous part of the sacroiliac joint (the interosseous sacroiliac ligament joins sacrum to ilium)'),
+  附著肌肉: e('無直接肌肉起止；附著的是骨間與薦髂後韌帶，多裂肌起於內側的薦骨後面', 'No direct muscle origin or insertion; it carries the interosseous and posterior sacroiliac ligaments, and multifidus arises from the back of the sacrum medial to it'),
+ },
+ 'sacral canal': {
+  主要標誌: e('脊椎管在薦骨內的延續，上段呈三角形，向下變扁，終於薦管裂孔；內有馬尾（S1–S5 與尾神經根）、終絲、硬膜外脂肪與靜脈叢，硬脊膜囊約在第 2 薦椎高度終止；經椎間孔分別與薦前孔、薦後孔相通', 'The continuation of the vertebral canal through the sacrum, triangular above and flattening below, ending at the sacral hiatus; it holds the cauda equina (the S1–S5 and coccygeal nerve roots), the filum terminale, epidural fat and the venous plexus, the dural sac ending about the level of S2, and it communicates through intervertebral foramina with the anterior and posterior sacral foramina'),
+  相關關節: e('無關節；上端與腰椎管相連，下端經薦尾後韌帶封閉', 'No joint; above it continues into the lumbar vertebral canal and below it is closed by the posterior sacrococcygeal ligament'),
+  附著肌肉: e('無直接肌肉起止；管壁上有黃韌帶的延續與後縱韌帶附著', 'No direct muscle origin or insertion; the canal wall carries continuations of the ligamentum flavum and the posterior longitudinal ligament'),
+ },
+ 'anterior sacral foramina': {
+  主要標誌: e('薦骨盆面上、癒合椎體外側兩側各四個孔（共八個），由上而下逐漸變小；通過第 1 至第 4 薦神經前支與外側薦動脈的脊髓支，孔間由橫線分隔；外側的薦骨面是梨狀肌的起點，前方有薦交感神經幹沿孔內側下行', 'Four holes on each side (eight in all) on the pelvic surface of the sacrum, lateral to the fused vertebral bodies and decreasing in size downward; they transmit the anterior rami of S1 to S4 and spinal branches of the lateral sacral arteries, are separated by transverse ridges, with piriformis arising lateral to them and the sacral sympathetic trunk running down medial to them'),
+  相關關節: e('無關節；薦椎椎間孔在此開向前方', 'No joint; they are the front openings of the sacral intervertebral foramina'),
+  附著肌肉: e('梨狀肌（起自第 2 至第 4 薦前孔之間與外側的薦骨前面）', 'Piriformis (arises from the front of the sacrum between and lateral to the second to fourth anterior foramina)'),
+ },
+ 'posterior sacral foramina': {
+  主要標誌: e('薦骨背面、薦中間嵴與薦外側嵴之間每側四個孔（共八個），比薦前孔小，由上而下漸小；通過第 1 至第 4 薦神經後支與外側薦動脈的後支，各孔與薦管相通', 'Four holes on each side (eight in all) on the back of the sacrum between the intermediate and lateral sacral crests, smaller than the anterior foramina and decreasing downward; they transmit the posterior rami of S1 to S4 and the posterior branches of the lateral sacral arteries, and each communicates with the sacral canal'),
+  相關關節: e('無關節', 'No joint'),
+  附著肌肉: e('多裂肌與豎脊肌起自孔周圍的薦骨後面；臀大肌起自薦骨下部後面與尾骨側緣（在薦後孔下方、外側），不是起自孔周圍', 'Multifidus and erector spinae arise from the back of the sacrum around the foramina; gluteus maximus arises from the back of the lower sacrum and the side of the coccyx, below and lateral to the posterior foramina, not from around the foramina'),
+ },
+ 'median sacral crest': {
+  主要標誌: e('薦骨背面正中的隆線，由第 1 至第 3 或第 4 薦椎棘突癒合而成，表面有三至四個結節，是腰椎棘突的延續；向下止於薦管裂孔上緣，兩側為薦中間嵴', 'The midline ridge on the back of the sacrum formed by the fused spinous processes of the first three or four sacral vertebrae, with three or four tubercles, continuing the lumbar spinous processes; it ends at the upper edge of the sacral hiatus and the intermediate sacral crests lie on either side'),
+  相關關節: e('無關節（棘突已癒合）；與第 5 腰椎棘突之間為棘上與棘間韌帶', 'No joint (the spinous processes are fused); it is linked to the L5 spinous process by supraspinous and interspinous ligaments'),
+  附著肌肉: e('豎脊肌腱膜與多裂肌（共同起點）、胸腰筋膜（連帶闊背肌腱膜）', 'The erector spinae aponeurosis and multifidus (common origin) and the thoracolumbar fascia (with the aponeurosis of latissimus dorsi)'),
+ },
+ 'intermediate sacral crest': {
+  主要標誌: e('薦中間嵴是薦骨背面、正中嵴外側的一對斷續隆線，由各薦椎的關節突癒合而成；內側鄰薦正中嵴，外側隔著薦後孔，上端為薦骨上關節突，下端延伸成薦角', 'A pair of interrupted ridges on the back of the sacrum lateral to the median crest, formed by the fused articular processes of the sacral vertebrae; medially lies the median sacral crest, laterally the posterior sacral foramina, the upper end bearing the superior articular process and the lower end extending into the sacral cornu'),
+  相關關節: e('上端的上關節突與第 5 腰椎下關節突構成腰薦關節突關節', 'Its upper end (the superior articular process) forms the lumbosacral facet joint with the inferior articular process of L5'),
+  附著肌肉: e('多裂肌', 'Multifidus'),
+ },
+ 'lateral sacral crest': {
+  主要標誌: e('薦骨背面最外側的一列結節，由各薦椎橫突尖癒合而成，位於薦後孔外側；是薦粗隆韌帶與薦髂後韌帶的附著帶，下端連到薦骨下外側角', 'The outermost row of tubercles on the back of the sacrum, formed by the fused tips of the transverse processes of the sacral vertebrae lateral to the posterior sacral foramina; it gives attachment to the sacrotuberous and posterior sacroiliac ligaments, and ends below at the inferolateral angle of the sacrum'),
+  相關關節: e('無直接關節；以薦髂後韌帶與薦髂關節的韌帶部相連', 'No direct joint; the posterior sacroiliac ligaments link it with the ligamentous part of the sacroiliac joint'),
+  附著肌肉: e('臀大肌起自薦骨下部後面與尾骨側緣（在薦外側嵴下方、外側）；此嵴以韌帶附著為主，沒有其他主要肌肉起點', 'Gluteus maximus arises from the back of the lower sacrum and the side of the coccyx, below and lateral to the lateral crest; ligaments are the main attachments on the crest itself, with no other major muscle origin'),
+ },
+ 'sacral hiatus': {
+  主要標誌: e('薦管下端的開口，因第 5（有時第 4）薦椎椎弓板沒有癒合而形成，呈倒 V 形或倒 U 形；上方頂點約在第 4 薦椎（變異大，約 S3–S4），兩側為薦角，被薦尾後淺韌帶封閉；第 5 薦神經、尾神經與終絲由此穿出；可在尾骨尖上方約 4–5 公分處的臀溝上端摸到，與兩個髂後上棘大致構成等邊三角形（僅供定位參考），是尾端硬膜外麻醉的穿刺點', 'The opening at the lower end of the sacral canal, left where the laminae of S5 (and sometimes S4) fail to fuse, shaped like an inverted V or U with its apex about the level of S4 (variable, roughly S3 to S4) and the sacral cornua at its sides, closed by the superficial posterior sacrococcygeal ligament; the fifth sacral and coccygeal nerves and the filum terminale emerge through it; it can be felt at the top of the natal cleft about 4 to 5 cm above the tip of the coccyx, forms roughly an equilateral triangle with the two posterior superior iliac spines (a rough guide only), and is the entry point for caudal epidural anaesthesia'),
+  相關關節: e('無關節；以薦尾後淺韌帶封閉，下方連到薦尾關節', 'No joint; it is closed by the superficial posterior sacrococcygeal ligament and lies just above the sacrococcygeal joint'),
+  附著肌肉: e('無直接肌肉起止；薦尾後淺韌帶附著於其邊緣', 'No direct muscle origin or insertion; the superficial posterior sacrococcygeal ligament attaches to its margins'),
+ },
+ 'sacral cornu': {
+  主要標誌: e('第 5 薦椎下關節突向下伸出的一對小突起，位於薦管裂孔兩側，是定位裂孔的主要觸摸標誌；經薦尾外側韌帶（連接薦角與尾骨角）連到尾骨角，第 5 薦神經由兩者之間穿出', 'A pair of small projections that hang down from the inferior articular processes of the fifth sacral vertebra on either side of the sacral hiatus, the main palpable landmark for finding the hiatus; the lateral sacrococcygeal ligament (joining the sacral and coccygeal cornua) ties them to the coccygeal cornua, and the fifth sacral nerve leaves between the two'),
+  相關關節: e('薦尾關節（與尾骨角相連，由韌帶連接）', 'Sacrococcygeal joint (joined to the coccygeal cornu by a ligament)'),
+  附著肌肉: e('無直接肌肉起止；附著薦尾外側韌帶與薦尾後韌帶', 'No direct muscle origin or insertion; the lateral and posterior sacrococcygeal ligaments attach to it'),
+ },
+ 'transverse ridges of sacrum': {
+  主要標誌: e('薦骨盆面上常見四條橫行的隆線，位於癒合的薦椎椎體之間，標示相鄰薦椎原本椎間盤的位置（約 18 歲後開始癒合，約 25–30 歲完成）；各線外端對著薦前孔，把前方的薦骨面分成四個節段', 'Usually four transverse ridges on the pelvic surface of the sacrum between the fused vertebral bodies, marking the sites of the original intervertebral discs (fusion beginning after about 18 years and complete by about 25 to 30); their outer ends reach the anterior sacral foramina and divide the pelvic surface into segments'),
+  相關關節: e('原為薦椎之間的椎間盤，成年後骨化癒合，薦骨成為單一骨塊', 'Formerly the intervertebral discs between the sacral vertebrae, which ossify in adulthood so the sacrum becomes a single bone'),
+  附著肌肉: e('無直接肌肉起止；前方鄰接直腸與骨盆筋膜，梨狀肌起點在其外側', 'No direct muscle origin or insertion; the rectum and pelvic fascia lie in front, and the piriformis origin lies lateral to them'),
+ },
+ 'superior articular process of sacrum': {
+  主要標誌: e('第 1 薦椎椎弓向上突出的一對關節突，位於薦管後方兩側，關節面朝向後方並稍偏內側，與第 5 腰椎的下關節突相對；是薦中間嵴的上端，外側連到薦骨翼', 'The paired articular processes projecting upward from the arch of the first sacral vertebra on either side behind the sacral canal; the facets face backward and a little medially to meet the inferior articular processes of L5, and the process forms the upper end of the intermediate sacral crest and merges laterally with the ala'),
+  相關關節: e('腰薦關節突關節（與第 5 腰椎下關節突）', 'Lumbosacral zygapophyseal (facet) joint with the inferior articular process of L5'),
+  附著肌肉: e('多裂肌（起自其附近的薦骨後面）', 'Multifidus (arises from the back of the sacrum nearby)'),
+ },
+ 'apex of sacrum': {
+  主要標誌: e('薦骨下端狹窄的尖端，由第 5 薦椎構成，常隨年齡與尾骨發生骨性癒合，下面有橢圓形關節面朝向尾骨；兩側為薦角與薦管裂孔下端', 'The narrow lower end of the sacrum, formed by the fifth sacral vertebra, often fusing bony with the coccyx with age, with an oval facet on its lower surface facing the coccyx; the sacral cornua and the lower end of the sacral hiatus lie at its sides'),
+  相關關節: e('薦尾關節（與尾骨第 1 節之間的纖維軟骨聯合）', 'Sacrococcygeal joint (a fibrocartilaginous symphysis with the first coccygeal segment)'),
+  附著肌肉: e('無直接肌肉起止；薦尾前、後與外側韌帶附著；尾骨肌與提肛肌附於其下方的尾骨', 'No direct muscle origin or insertion; the anterior, posterior and lateral sacrococcygeal ligaments attach, and coccygeus and levator ani attach to the coccyx just below'),
+ },
+ 'base of sacrum': {
+  主要標誌: e('薦骨的上面，即第 1 薦椎的上面，中央是橢圓形的椎體上面，後方為薦管入口與一對上關節突，兩側為薦骨翼；前緣突出為薦骨岬；與第 5 腰椎形成腰薦角，向前傾斜', 'The upper surface of the sacrum, the top of the first sacral vertebra, with the oval upper surface of the body in the centre, the opening of the sacral canal and the paired superior articular processes behind, and the alae at the sides; its front edge projects as the sacral promontory and it slopes forward at the lumbosacral angle with L5'),
+  相關關節: e('腰薦關節（與第 5 腰椎之間的椎間盤）與兩側腰薦關節突關節；外側連到薦髂關節', 'Lumbosacral joint (the disc between L5 and S1) and the paired lumbosacral facet joints; laterally it continues into the sacroiliac joint'),
+  附著肌肉: e('無肌肉起止；前縱韌帶附著於中央', 'No muscle arises or inserts here; the anterior longitudinal ligament attaches centrally'),
+ },
+ 'pelvic brim': {
+  主要標誌: e('分隔上方大骨盆與下方小骨盆的連續骨性環線，也是骨盆入口的邊界，由後向前依序為薦骨岬、薦骨翼前緣、髂骨弓狀線、恥骨梳線、恥骨嵴，終於恥骨聯合上緣；骨盆入口緣的前後最短徑（產科結合徑）約 10.5–11 公分，解剖（真）結合徑約 11–12 公分；輸尿管在總髂動脈分岔處附近越過入口緣，卵巢血管亦越過', 'The continuous bony ring that separates the greater (false) pelvis above from the lesser (true) pelvis below and bounds the pelvic inlet, running from behind forward along the sacral promontory, the front of the ala of the sacrum, the arcuate line of the ilium, the pecten pubis (pectineal line) and the pubic crest to the upper edge of the pubic symphysis; its shortest front-to-back diameter (the obstetric conjugate) is about 10.5 to 11 cm and the anatomical (true) conjugate about 11 to 12 cm, and the ureter crosses it near the bifurcation of the common iliac artery, as do the ovarian vessels'),
+  相關關節: e('薦髂關節與恥骨聯合都位於入口緣上（分別在後方與前端）', 'The sacroiliac joints and the pubic symphysis lie on the brim, at its back and front respectively'),
+  附著肌肉: e('恥骨肌（起自恥骨梳段）；其餘部分沒有直接肌肉起止，腰大肌與髂肌越過入口緣外側往下肢走', 'Pectineus (arises from the pecten of the pubis); elsewhere there is no direct muscle origin or insertion, and psoas major and iliacus cross the lateral part of the brim on their way to the lower limb'),
+ },
+});
+// ===== CP5 end =====
