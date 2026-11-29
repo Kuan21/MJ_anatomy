@@ -13,7 +13,7 @@ const required = new Map(JSON.parse(fs.readFileSync(new URL('docs/required-struc
 const rows = JSON.parse(fs.readFileSync(new URL('app/mj-required-names.json', root), 'utf8')).rows;
 const names = rows.map(r => r.entries[0]), aliasOnly = new Set(rows.filter(r => r.display === 'alias').map(r => r.entries[0].en));
 const all = names;
-assert.equal(all.length, 33, 'HN-11 structures');
+assert.equal(all.length, 47, 'HN-11 structures (33) and the teeth of HN-39 (14)');
 for (const n of all) {
   const want = required.get(n.en.toLowerCase());
   if (want && !aliasOnly.has(n.en)) assert.equal(n.zh, want, `${n.en}: shown name equals the required list`);

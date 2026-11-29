@@ -1078,20 +1078,20 @@
 |---|---|---|
 | Gingiva of upper jaw | 台灣解剖學名詞（程式內建對照表） | 上顎牙齦 |
 | Gingiva of lower jaw | 台灣解剖學名詞（程式內建對照表） | 下顎牙齦 |
-| lower first secondary molar tooth | 台灣解剖學名詞（程式內建對照表） | 下顎第一恆大臼齒 |
-| lower first secondary premolar tooth | 台灣解剖學名詞（程式內建對照表） | 下顎第一恆小臼齒 |
-| lower second secondary molar tooth | 台灣解剖學名詞（程式內建對照表） | 下顎第二恆大臼齒 |
-| lower second secondary premolar tooth | 台灣解剖學名詞（程式內建對照表） | 下顎第二恆小臼齒 |
-| lower central secondary incisor tooth | 台灣解剖學名詞（程式內建對照表） | 下顎恆中切齒 |
-| lower lateral secondary incisor tooth | 台灣解剖學名詞（程式內建對照表） | 下顎恆側切齒 |
-| lower secondary canine tooth | 台灣解剖學名詞（程式內建對照表） | 下顎恆犬齒 |
-| upper first secondary molar tooth | 台灣解剖學名詞（程式內建對照表） | 上顎第一恆大臼齒 |
-| upper first secondary premolar tooth | 台灣解剖學名詞（程式內建對照表） | 上顎第一恆小臼齒 |
-| upper second secondary molar tooth | 台灣解剖學名詞（程式內建對照表） | 上顎第二恆大臼齒 |
-| upper second secondary premolar tooth | 台灣解剖學名詞（程式內建對照表） | 上顎第二恆小臼齒 |
-| upper central secondary incisor tooth | 台灣解剖學名詞（程式內建對照表） | 上顎恆中切齒 |
-| upper lateral secondary incisor tooth | 台灣解剖學名詞（程式內建對照表） | 上顎恆側切齒 |
-| upper secondary canine tooth | 台灣解剖學名詞（程式內建對照表） | 上顎恆犬齒 |
+| lower first secondary molar tooth | 台灣解剖學名詞（程式內建對照表） | 下排第一顆臼齒 |
+| lower first secondary premolar tooth | 台灣解剖學名詞（程式內建對照表） | 下排第一顆前臼齒 |
+| lower second secondary molar tooth | 台灣解剖學名詞（程式內建對照表） | 下排第二顆臼齒 |
+| lower second secondary premolar tooth | 台灣解剖學名詞（程式內建對照表） | 下排第二顆前臼齒 |
+| lower central secondary incisor tooth | 台灣解剖學名詞（程式內建對照表） | 下排中門齒 |
+| lower lateral secondary incisor tooth | 台灣解剖學名詞（程式內建對照表） | 下排側門齒 |
+| lower secondary canine tooth | 台灣解剖學名詞（程式內建對照表） | 下排犬齒 |
+| upper first secondary molar tooth | 台灣解剖學名詞（程式內建對照表） | 上排第一顆臼齒 |
+| upper first secondary premolar tooth | 台灣解剖學名詞（程式內建對照表） | 上排第一顆前臼齒 |
+| upper second secondary molar tooth | 台灣解剖學名詞（程式內建對照表） | 上排第二顆臼齒 |
+| upper second secondary premolar tooth | 台灣解剖學名詞（程式內建對照表） | 上排第二顆前臼齒 |
+| upper central secondary incisor tooth | 台灣解剖學名詞（程式內建對照表） | 上排中門齒 |
+| upper lateral secondary incisor tooth | 台灣解剖學名詞（程式內建對照表） | 上排側門齒 |
+| upper secondary canine tooth | 台灣解剖學名詞（程式內建對照表） | 上排犬齒 |
 | Anterior chamber of eyeball | 台灣解剖學名詞（程式內建對照表） | 眼前房 |
 | anterior ethmoidal nerve | 台灣解剖學名詞（程式內建對照表） | 前篩神經 |
 | Check ligament of lateral rectus | 台灣解剖學名詞（程式內建對照表） | 外直肌制止韌帶 |
