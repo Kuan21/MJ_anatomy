@@ -30,7 +30,9 @@ import {LUNG_CATEGORIES,LUNG_CATEGORY,lungCategoryOf,type LungCategoryKey} from 
 import {buildSearchIndex,type SearchEntry,type SearchSource} from './mj-search';
 import SearchPanel from './search-panel';
 import {normalizeAtlasSystems} from './mj-system-classifier';
-import {anatomicalRegion,anatomicalSide,partsInRegion,topRegionParts} from './mj-part-regions';
+import {anatomicalRegion,anatomicalSide,partsInRegion,topRegionParts,setHeadNeckNames} from './mj-part-regions';
+import HEADNECK_PART from './quiz/headneck-part.json';
+setHeadNeckNames(n=>{const k=(HEADNECK_PART as Record<string,'h'|'n'|'b'>)[n];return k==='h'?'head':k==='n'?'neck':k==='b'?'both':undefined;});
 import {REGION_BAR,regionDef,buildRegionIndex,regionMembers,regionVisible,regionDirection,regionZoom,regionNerveFilter,quizHrefFor,type RegionKey} from './mj-region-bar';
 import {resolveArmCollision} from './mj-arm-collision';
 import {HAND_PRESETS} from './mj-hand-presets';
@@ -55,9 +57,9 @@ import {serousLayerKey} from './mj-serous';
 import {FACIAL_MUSCLE_LAYERS,matchesFacialMuscleLayer,type FacialMuscleLayer} from './mj-facial-layers';
 const LowerLimbFlow=lazy(()=>import('../components/FlowAnimation/LowerLimbFlow'));
 const UpperLimbFlow=lazy(()=>import('../components/FlowAnimation/UpperLimbFlow'));
-type TopRegion='whole'|'upper'|'lower'|'head'|'organs'|'chest'|'back'|'abdomen'|'pelvis'|'gluteal';
+type TopRegion='whole'|'upper'|'lower'|'head'|'neck'|'organs'|'chest'|'back'|'abdomen'|'pelvis'|'gluteal';
 /** regions focused by the region-bar membership (the limbs keep their own views and joint motion) */
-const GENERIC_REGIONS:TopRegion[]=['head','chest','back','abdomen','pelvis','gluteal'];
+const GENERIC_REGIONS:TopRegion[]=['head','neck','chest','back','abdomen','pelvis','gluteal'];
 type UpperMotionAction='shoulderFlexion'|'shoulderAbduction'|'elbowFlexion'|'forearmRotation'|'wristExtension';
 const UPPER_MOTION_ACTIONS:{id:UpperMotionAction;label:string}[]=[
  {id:'shoulderFlexion',label:'肩前舉'},
@@ -131,7 +133,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
  const motionPoseRef=useRef<MotionPose>(NEUTRAL_POSE);motionPoseRef.current=motionPose;
  const motionTargetRef=useRef<MotionPose>(NEUTRAL_POSE),smoothMotionFrame=useRef<number|null>(null);
  const motionInputSide=useRef<'both'|Side>('both');
- useEffect(()=>{if(state.bodyMotion)setTopRegion(state.bodyMotion.region==='head'?'head':state.bodyMotion.region==='spine'?'whole':'lower');},[state.bodyMotion?.region]);
+ useEffect(()=>{if(state.bodyMotion)setTopRegion(state.bodyMotion.region==='head'?'neck':state.bodyMotion.region==='spine'?'whole':'lower');},[state.bodyMotion?.region]);
  useEffect(()=>{
   const abort=new AbortController();setProgress(0);setError('');setAtlas(null);setLoadStatus(null);setChosen(null);setExternalNerve(null);setDetails(false);setState({...initial,visible:DEFAULT_VISIBLE});
   const readJson=async(path:string)=>JSON.parse(new TextDecoder().decode(await fetchModelBuffer(`${import.meta.env.BASE_URL}models/${path}`,0,false,abort.signal)));
@@ -254,7 +256,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
  // A special region (axillary fossa, carpal tunnel …) found by search or opened from a card is shown the way the dissection panel shows it: its boundaries and contents highlighted near the region, nothing drawn for the space itself.
  const spaceOfParts=(ids:string[])=>{const p=ids.length?parts.get(ids[0]):undefined;return p?SPACES.find(d=>new RegExp(`^(?:left |right )?${d.part}$`,'i').test(p.name)&&p.system!=='muscular'):undefined;};
  // In the 頭部 tab the scene is clipped at the clavicles: a structure picked from search below that line would be flown to but not drawn, so the view goes back to 全身 first.
- const leaveHeadFor=(ids:string[])=>{if(topRegion!=='head')return;if(ids.some(id=>{const p=parts.get(id);return p&&anatomicalRegion(p)!=='head-neck';}))selectTop('whole');};
+ const leaveHeadFor=(ids:string[])=>{if(topRegion!=='head'&&topRegion!=='neck')return;if(ids.some(id=>{const p=parts.get(id);return p&&anatomicalRegion(p)!=='head-neck';}))selectTop('whole');};
  // On a phone the right workspace (dissection panel with the region's boundaries and contents) is hidden until its button is pressed: a special region picked from search opens it (P2-13).
  const showWorkspaceOnPhone=()=>{if(typeof window!=='undefined'&&window.matchMedia?.('(max-width:767px)').matches)setMobileMotionOpen(true);};
  const choose=(c:Concept)=>{if(c.id.startsWith('space:')){const d=SPACES.find(x=>c.id===`space:${x.id}`);if(d){setRightTool('dissection');setPanel(null);setDetails(false);showWorkspaceOnPhone();pickSpaceRef.current(d);return;}}const x=extraOf(c);if(x){chooseExtra(x);return;}const sp=spaceOfParts(c.elements);if(sp){setRightTool('dissection');setPanel(null);setDetails(false);showWorkspaceOnPhone();pickSpaceRef.current(sp);return;}setExternalNerve(null);setChosen(c);setState(s=>selectOnly(s,c.elements));setDetails(true);setPanel(null);};
@@ -356,7 +358,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
  const pullMotion=(value:number)=>applyMotionPose({...motionTargetRef.current,[upperActionKey]:value});
  useEffect(()=>()=>{if(smoothMotionFrame.current!==null)cancelAnimationFrame(smoothMotionFrame.current);},[]);
  const bodyRigs=useMemo(()=>atlas?{head:makeBodyRig(atlas,'head'),spine:makeBodyRig(atlas,'spine'),leftLeg:makeBodyRig(atlas,'leftLeg'),rightLeg:makeBodyRig(atlas,'rightLeg')}:null,[atlas]);
- const topFocusIds=(next:TopRegion)=>atlas?topRegionParts(atlas.parts,next as 'whole'|'upper'|'lower'|'head'|'organs',ORGAN_SYSTEM_IDS):undefined;
+ const topFocusIds=(next:TopRegion)=>atlas?topRegionParts(atlas.parts,next as 'whole'|'upper'|'lower'|'head'|'neck'|'organs',ORGAN_SYSTEM_IDS):undefined;
  const selectTop=(next:TopRegion)=>{
   setMicroAtlas(null);if(!atlas||!bodyRigs)return;
   if(smoothMotionFrame.current!==null){cancelAnimationFrame(smoothMotionFrame.current);smoothMotionFrame.current=null;}requestedPose.current=null;
@@ -393,7 +395,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
   const allSerous=SEROUS_LAYERS.map(l=>l.key) as string[];
   setState(s=>({...s,
    focusParts:set.focus,cameraFocusParts:set.camera,cameraFocusDir:regionDirection(key,sub),cameraFocusScale:regionZoom(key,sub),cameraFocusNonce:(s.cameraFocusNonce??0)+1,
-   fadedParts:set.faded.length?set.faded:undefined,nerveFilter:key==='head'?undefined:regionNerveFilter(key,sub),lungOpacity:undefined,
+   fadedParts:set.faded.length?set.faded:undefined,nerveFilter:key==='head'||key==='neck'?undefined:regionNerveFilter(key,sub),lungOpacity:undefined,
    visible:changed?regionVisible(key,sub):s.visible,hiddenSerous:changed?allSerous:s.hiddenSerous,
    hiddenParts:breastIds,selected:[],isolate:false,explode:0,rotate:false,bodyMotion:undefined,partTransforms:undefined,
    depthFilter:'all',muscleLayer:'all',muscleRegion:undefined,faceMuscleLayer:'all',reset:s.reset}));
@@ -411,7 +413,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
  /** a region button of the bar */
  const chooseRegion=(key:RegionKey)=>{
   if(key==='whole'){backToWhole();return;}
-  if(key==='upper'||key==='lower'||key==='head'){selectTop(key as TopRegion);return;}
+  if(key==='upper'||key==='lower'||key==='head'||key==='neck'){selectTop(key as TopRegion);return;}
   applyRegion(key,regionDef(key).subs?.[0]?.id,'both');
  };
  // The body-surface layer (skin) is skinned over the same limb segment chain, so it stays available while a limb moves.
@@ -625,7 +627,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
     {!motionEnabled&&<div className="motion-lock-note">關節已鎖定。勾選「啟用活動」後，才可以拖動模型或調整關節角度。</div>}
     <details className="joint-guide"><summary>關節類型</summary><div className="joint-guide-list">{JOINT_TYPES.map(j=><div className="joint-guide-row" key={j.id}><div><strong>{j.zh} · {j.en}</strong><span>{j.axis}</span></div><small>{j.upperLimbExamples}</small><p>{j.movements}</p></div>)}</div></details>
     <div className="joint-surface-row"><label className="joint-surface-toggle"><input type="checkbox" checked={state.jointSurfaces!==false} onChange={e=>setState(s=>({...s,jointSurfaces:e.target.checked,visible:e.target.checked&&!s.visible.includes('connective')?[...s.visible,'connective']:s.visible}))}/>關節軟骨面</label><button type="button" className="joint-info-button" aria-expanded={jointInfoOpen} aria-controls="joint-info" aria-label="關節軟骨面說明" title="說明" onClick={()=>setJointInfoOpen(v=>!v)}><Info size={14}/></button></div>{jointInfoOpen&&<small id="joint-info" className="joint-surface-note" role="note">藍綠色為軟骨面、盂唇與關節盤，淡色半透明為關節囊；軟骨面依來源標記配準，厚度非實測。</small>}
-    <div className="mj-motion-sides motion-region-picker" role="group" aria-label="動作區域"><Button variant="ghost" aria-pressed={state.bodyMotion?.region==='head'} onClick={()=>changeBody('head',{...BODY_NEUTRAL},true)}>頭頸</Button><Button variant="ghost" aria-pressed={!state.bodyMotion&&topRegion==='upper'} onClick={enterUpperMotion}>上肢</Button><Button variant="ghost" aria-pressed={state.bodyMotion?.region==='spine'} onClick={()=>changeBody('spine',{...BODY_NEUTRAL},true)}>軀幹</Button><Button variant="ghost" aria-pressed={topRegion==='lower'} onClick={enterLowerMotion}>下肢</Button></div>
+    <div className="mj-motion-sides motion-region-picker" role="group" aria-label="動作區域"><Button variant="ghost" aria-pressed={state.bodyMotion?.region==='head'} title="頭部點頭、轉頭等動作屬頸關節，在這裡操作" onClick={()=>changeBody('head',{...BODY_NEUTRAL},true)}>頸</Button><Button variant="ghost" aria-pressed={!state.bodyMotion&&topRegion==='upper'} onClick={enterUpperMotion}>上肢</Button><Button variant="ghost" aria-pressed={state.bodyMotion?.region==='spine'} onClick={()=>changeBody('spine',{...BODY_NEUTRAL},true)}>軀幹</Button><Button variant="ghost" aria-pressed={topRegion==='lower'} onClick={enterLowerMotion}>下肢</Button></div>
     {state.bodyMotion?<BodyControls region={state.bodyMotion.region} pose={state.bodyMotion.pose} onChange={changeBody} onBoth={()=>applySide('both')} onInspect={inspectMotionStructure} disabled={!motionEnabled}/>:topRegion==='lower'?<BodyControls region={studySide==='left'?'leftLeg':'rightLeg'} pose={BODY_NEUTRAL} onChange={changeBody} onBoth={()=>applySide('both')} onInspect={inspectMotionStructure} disabled={!motionEnabled}/>:topRegion==='head'?<BodyControls region="head" pose={BODY_NEUTRAL} onChange={changeBody} onInspect={inspectMotionStructure} disabled={!motionEnabled}/>:topRegion==='whole'?<small className="mj-motion-note">請在上方選擇動作區域：頭頸、上肢、軀幹或下肢。</small>:<section className="mj-motion-lab glass" aria-label="Upper limb motion lab">
     <div className="mj-motion-head"><div><strong>{studySide==='both'?'雙側上肢':studySide==='right'?'右上肢':'左上肢'}</strong></div><Button variant="ghost" disabled={!motionEnabled} onClick={neutralMotion}>復位</Button></div>
     <div className="mj-motion-sides"><Button variant="ghost" disabled={!motionEnabled} aria-pressed={studySide==='both'} onClick={enterUpperMotion}>Both｜雙側</Button><Button variant="ghost" disabled={!motionEnabled} aria-pressed={studySide==='left'} onClick={()=>activateMotionSide('left')}>Left｜左側</Button><Button variant="ghost" disabled={!motionEnabled} aria-pressed={studySide==='right'} onClick={()=>activateMotionSide('right')}>Right｜右側</Button></div>

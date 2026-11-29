@@ -154,17 +154,34 @@ export const partsInRegion=(parts:Part[],region:AnatomicalRegion)=>parts.filter(
 
 /** The body-surface layer is skinned over the same limb segment chain, so a limb view keeps it available (it is still off until the layer is switched on). */
 const skinIds=(parts:Part[])=>parts.filter(p=>p.system==='integumentary'&&p.name==='Skin').map(p=>p.id);
-export function topRegionParts(parts:Part[],region:'whole'|'upper'|'lower'|'head'|'organs',organSystems:readonly string[]=[]):string[]|undefined{
+/**
+ * Head or neck? A structure of the head-and-neck region belongs to the head, the neck or both (a structure that both parts of the course summary name is shown in both). The names come from
+ * app/quiz/headneck-part.json (scripts/build-headneck-parts.mjs, built from the head and neck parts of the summary checklist); a structure the list does not name follows its subregion, and a
+ * structure above the collarbones that is not in the head-and-neck region at all (the root of the neck) is the neck's.
+ */
+export type HeadNeckKind='head'|'neck'|'both';
+/** The names the course summary files under the head, the neck or both (app/quiz/headneck-part.json); the main page registers them, a script that does not has the subregion rule only. */
+let listedPart:(lowerName:string)=>HeadNeckKind|undefined=()=>undefined;
+export const setHeadNeckNames=(f:(lowerName:string)=>HeadNeckKind|undefined)=>{listedPart=f;};
+export function headNeckPartOf(part:Part):HeadNeckKind{
+ const listed=listedPart(part.name.toLowerCase().replace(/\b(left|right)\b/g,'').replace(/\s+/g,' ').trim());
+ if(listed)return listed;
+ if(anatomicalRegion(part)!=='head-neck')return 'neck';
+ return anatomicalSubregion(part)==='neck'?'neck':'head';
+}
+export function topRegionParts(parts:Part[],region:'whole'|'upper'|'lower'|'head'|'neck'|'organs',organSystems:readonly string[]=[]):string[]|undefined{
  if(region==='whole')return undefined;
  if(region==='organs')return parts.filter(p=>organSystems.includes(p.system)).map(p=>p.id);
  if(region==='upper')return [...partsInRegion(parts,'upper-limb'),...skinIds(parts)];
  if(region==='lower')return [...partsInRegion(parts,'lower-limb'),...skinIds(parts)];
- // Top-level 頭部 shows only what lies above the collarbones (a structure is shown whole or not at all; nothing is cut at that level); Motion 頭頸 uses only head-neck.
+ // Top-level 頭 and 頸 show only what lies above the collarbones, split into the head and the neck (a structure is shown whole or not at all; nothing is cut at that level); Motion 頭頸 uses only head-neck.
  const level=clavicleLevel(parts);
  return parts.filter(p=>{
   if(isMotionQuarantined(p))return false;
   const r=anatomicalRegion(p),[,y]=partCenter(p);
-  return r==='head-neck'||y>=level;
+  if(!(r==='head-neck'||y>=level))return false;
+  const k=headNeckPartOf(p);
+  return k==='both'||k===region;
  }).map(p=>p.id);
 }
 /** Height of the collarbones (mean centre of both clavicles): the lower limit of the head view. */

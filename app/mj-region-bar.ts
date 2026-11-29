@@ -9,14 +9,15 @@ import {anatomicalRegion,anatomicalSide,clavicleLevel,isMotionQuarantined,partCe
  * data file: name patterns first, then a height band for names that occur in more than one place (segmental arteries of the lung and the
  * kidney). The full list per region is written to REVIEW_LOG.md / docs/region-members.md by `node scripts/list-region-members.mjs`.
  */
-export type RegionKey='whole'|'head'|'upper'|'chest'|'back'|'abdomen'|'pelvis'|'gluteal'|'lower';
+export type RegionKey='whole'|'head'|'neck'|'upper'|'chest'|'back'|'abdomen'|'pelvis'|'gluteal'|'lower';
 export type Side='left'|'right';
 export interface RegionSub{id:string;label:string;en:string}
 export interface RegionDef{key:RegionKey;label:string;en:string;/** left / right choice */paired:boolean;/** depth choices of a body cavity; the first is the default */subs?:RegionSub[]}
 
 export const REGION_BAR:RegionDef[]=[
  {key:'whole',label:'全身',en:'Whole body',paired:false},
- {key:'head',label:'頭頸',en:'Head & neck',paired:true},
+ {key:'head',label:'頭',en:'Head',paired:true},
+ {key:'neck',label:'頸',en:'Neck',paired:true},
  {key:'upper',label:'上肢',en:'Upper limb',paired:true},
  {key:'chest',label:'胸腔',en:'Thorax',paired:true,subs:[{id:'mediastinum',label:'縱隔與心臟',en:'Mediastinum & heart'},{id:'wall',label:'胸壁',en:'Chest wall'},{id:'lung',label:'肺與胸膜',en:'Lungs & pleura'}]},
  {key:'back',label:'背部',en:'Back',paired:true},
@@ -138,9 +139,9 @@ export function regionMembers(index:RegionIndex,parts:Part[],key:RegionKey,sub:s
  if(key==='whole')return empty;
  const internal=(key==='chest'&&sub!=='wall')||(key==='abdomen'&&sub!=='wall')||(key==='pelvis'&&sub==='organs');
  let ids:string[];
- if(key==='head')ids=topRegionParts(parts,'head')??[];
+ if(key==='head'||key==='neck')ids=topRegionParts(parts,key)??[];
  else{const tag=tagOf(key,sub);ids=parts.filter(p=>!!tag&&index.tags.get(p.id)?.has(tag)).map(p=>p.id);}
- const wantSkin=!internal&&(key==='head'||key==='back'||key==='gluteal'||(key==='chest'&&sub==='wall')||(key==='abdomen'&&sub==='wall')||(key==='pelvis'&&sub!=='organs'));
+ const wantSkin=!internal&&(key==='head'||key==='neck'||key==='back'||key==='gluteal'||(key==='chest'&&sub==='wall')||(key==='abdomen'&&sub==='wall')||(key==='pelvis'&&sub!=='organs'));
  const keep:string[]=[],other:string[]=[],opposite:Side=side==='left'?'right':'left';
  for(const id of ids){
   const p=index.byId.get(id);if(!p)continue;
@@ -211,6 +212,6 @@ export function quizHrefFor(key:RegionKey,sub?:string):string{
  if(key==='back')return '#/quiz/back';
  if(key==='abdomen')return '#/quiz/abdomen';
  if(key==='pelvis')return '#/quiz/pelvis';
- if(key==='head')return '#/quiz/head-neck';
+ if(key==='head'||key==='neck')return '#/quiz/head-neck';
  return '#/quiz';
 }

@@ -12,10 +12,13 @@ for (const f of ['mj-part-regions', 'mj-region-bar']) {
   fs.writeFileSync(fileURLToPath(new URL(`${f}.mjs`, tmp)), ts.transpileModule(src, {compilerOptions: {module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022}}).outputText.replace(/from '\.\/([\w-]+)'/g, "from './$1.mjs'"));
 }
 const bar = await import(new URL('mj-region-bar.mjs', tmp));
+// the main page registers the names of the course summary (head, neck, both) before it opens a region
+const regionsModule = await import(new URL('mj-part-regions.mjs', tmp)), NAMES = JSON.parse(fs.readFileSync(fileURLToPath(new URL('app/quiz/headneck-part.json', root)), 'utf8'));
+regionsModule.setHeadNeckNames(n => ({h: 'head', n: 'neck', b: 'both'})[NAMES[n]]);
 const {atlas} = loadFullAtlas(), parts = atlas.parts, index = bar.buildRegionIndex(parts);
 
-assert.deepEqual(bar.REGION_BAR.map(r => r.label), ['全身', '頭頸', '上肢', '胸腔', '背部', '腹腔', '骨盆與會陰', '臀區', '下肢']);
-assert.deepEqual(bar.REGION_BAR.filter(r => r.paired).map(r => r.label), ['頭頸', '上肢', '胸腔', '背部', '臀區', '下肢']);
+assert.deepEqual(bar.REGION_BAR.map(r => r.label), ['全身', '頭', '頸', '上肢', '胸腔', '背部', '腹腔', '骨盆與會陰', '臀區', '下肢']);
+assert.deepEqual(bar.REGION_BAR.filter(r => r.paired).map(r => r.label), ['頭', '頸', '上肢', '胸腔', '背部', '臀區', '下肢']);
 assert.deepEqual(bar.regionDef('chest').subs.map(s => s.label).sort(), ['縱隔與心臟', '胸壁', '肺與胸膜'].sort());
 assert.deepEqual(bar.regionDef('abdomen').subs.map(s => s.label).sort(), ['後腹壁（腎、大血管）', '腹壁', '腹腔器官'].sort());
 assert.deepEqual(bar.regionDef('pelvis').subs.map(s => s.label).sort(), ['會陰', '骨盆器官', '骨盆壁'].sort());
@@ -55,7 +58,7 @@ inAll(/latissimus dorsi/i, [['back'], ['chest', 'wall'], ['upper']]);
 assert.ok(has(names('upper'), /latissimus dorsi/i), 'latissimus dorsi is in the upper limb');
 
 // sides: a side keeps its own structures and the midline ones; the other side moves to `other`
-for (const [key, sub] of [['chest', 'wall'], ['back'], ['gluteal'], ['head']]) {
+for (const [key, sub] of [['chest', 'wall'], ['back'], ['gluteal'], ['head'], ['neck']]) {
   const l = names(key, sub, 'left'), r = names(key, sub, 'right'), both = names(key, sub);
   assert.ok(l.other.length > 0 && r.other.length > 0, `${key} has two sides`);
   assert.equal(new Set([...l.focus, ...l.other]).size, new Set(both.focus).size, `${key}: left + other = both`);
@@ -67,6 +70,15 @@ assert.ok(has(names('chest', 'mediastinum', 'left'), /Ascending aorta/), 'midlin
 // every region has structures and the nerve rules exist
 for (const r of bar.REGION_BAR.filter(r => r.key !== 'whole')) for (const sub of r.subs ? r.subs.map(s => s.id) : [undefined]) {
   assert.ok(names(r.key, sub).focus.length > 20, `${r.key}/${sub} is not empty`);
-  if (!['head', 'upper', 'lower'].includes(r.key)) assert.ok(bar.regionNerveFilter(r.key, sub)('x intercostal nerves.l.001') || bar.regionNerveFilter(r.key, sub)('sciatic nerve.l.001') || bar.regionNerveFilter(r.key, sub)('vagus nerve (x).l.001') || bar.regionNerveFilter(r.key, sub)('pudendal nerve.l.001') || bar.regionNerveFilter(r.key, sub)('Spinal nerve') || bar.regionNerveFilter(r.key, sub)('hypogastric') || bar.regionNerveFilter(r.key, sub)('splanchnic'), `nerve rule for ${r.key}/${sub}`);
+  if (!['head', 'neck', 'upper', 'lower'].includes(r.key)) assert.ok(bar.regionNerveFilter(r.key, sub)('x intercostal nerves.l.001') || bar.regionNerveFilter(r.key, sub)('sciatic nerve.l.001') || bar.regionNerveFilter(r.key, sub)('vagus nerve (x).l.001') || bar.regionNerveFilter(r.key, sub)('pudendal nerve.l.001') || bar.regionNerveFilter(r.key, sub)('Spinal nerve') || bar.regionNerveFilter(r.key, sub)('hypogastric') || bar.regionNerveFilter(r.key, sub)('splanchnic'), `nerve rule for ${r.key}/${sub}`);
+}
+// 頭 and 頸: the two halves of the old head-and-neck button; a structure the course summary lists in both parts is in both
+{
+  const h = names('head'), n = names('neck'), hs = new Set(h.focus), ns = new Set(n.focus);
+  assert.ok(hs.size > 100 && ns.size > 40, `head ${hs.size}, neck ${ns.size}`);
+  assert.ok(has(n, /sternocleidomastoid/i) && !has(h, /sternocleidomastoid/i), 'a neck muscle is in the neck only');
+  assert.ok(has(h, /\bfrontalis|mandible$|^Left masseter|masseter/i) && !has(n, /\bfrontalis/i), 'a head structure is in the head only');
+  assert.ok(has(h, /digastric/i) && has(n, /digastric/i), 'a structure of both parts is in both');
+  assert.ok(has(n, /^Hyoid bone$/i) && !has(h, /^Hyoid bone$/i), 'the hyoid bone is the neck\'s');
 }
 console.log('region bar: ok');
