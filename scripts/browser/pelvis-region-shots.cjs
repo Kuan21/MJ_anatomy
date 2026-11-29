@@ -37,13 +37,13 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   };
   const FRONT = [0, 0.25, 1], TOP = [0, 1, 0.35], INSIDE_L = [-1, 0.45, 0.25], LAT_L = [1, -0.1, 0.35], BELOW = [0, -1, 0.35], BACK = [0, 0.15, -1], C = [0, 0.93, -0.03];
   const TARGETS = [
-    ['brim', 'Pelvic brim', C, TOP, 0.75], ['greater-pelvis', 'Greater pelvis', C, FRONT, 0.8], ['lesser-pelvis', 'Lesser pelvis', C, TOP, 0.75],
-    ['obturator-foramen', 'Left obturator foramen', [0.06, 0.88, 0], LAT_L, 0.45], ['acetabulum', 'Left acetabulum', [0.08, 0.9, -0.02], LAT_L, 0.45],
+    ['brim', 'Pelvic brim', C, TOP, 0.75], ['brim-above', 'Pelvic brim', [0, 0.95, -0.03], [0, 1, 0.25], 0.6], ['greater-pelvis', 'Greater pelvis', C, FRONT, 0.8], ['lesser-pelvis', 'Lesser pelvis', C, TOP, 0.75],
+    ['obturator-foramen', 'Left obturator foramen', [0.06, 0.88, 0.01], [0.6, -0.3, 1], 0.35], ['acetabulum', 'Left acetabulum', [0.08, 0.9, -0.02], LAT_L, 0.45],
     ['pubic-arch', 'Pubic arch', [0, 0.86, 0.01], BELOW, 0.55], ['sacro-iliac-joint', 'Left sacro-iliac joint', [0.04, 0.96, -0.07], INSIDE_L, 0.5],
-    ['greater-sciatic-notch', 'Left greater sciatic notch', [0.06, 0.93, -0.08], LAT_L, 0.5], ['anterior-sacral-foramina', 'Anterior sacral foramina', [0, 0.94, -0.06], FRONT, 0.45],
+    ['greater-sciatic-notch', 'Left greater sciatic notch', [0.06, 0.93, -0.08], [0.8, 0.15, -1], 0.35], ['anterior-sacral-foramina', 'Anterior sacral foramina', [0, 0.94, -0.06], FRONT, 0.45],
     ['superior-pubic-ramus', 'Left superior pubic ramus', [0.04, 0.89, 0.02], [0.5, 0.3, 1], 0.45], ['ASIS', 'Left anterior superior iliac spine', [0.11, 0.97, 0.02], [0.5, 0.2, 1], 0.5],
   ];
-  const ABDOMEN = [['costal-margin', 'Left costal margin', [0.05, 1.21, 0.1], [0.2, -0.2, 1], 0.6], ['jugular-notch', 'Jugular notch', [0, 1.39, 0.06], [0, 0.4, 1], 0.35]];
+  const ABDOMEN = [['costal-margin', 'Left costal margin', [0.05, 1.21, 0.1], [0.2, -0.2, 1], 0.6], ['costal-margin-right', 'Right costal margin', [-0.05, 1.21, 0.1], [-0.2, -0.2, 1], 0.6], ['jugular-notch', 'Jugular notch', [0, 1.39, 0.06], [0, 0.4, 1], 0.35]];
   const only = (process.env.ONLY || '').split(',').filter(Boolean), want = k => !only.length || only.includes(k);
   const run = async (list, sexTag) => { for (const [key, name, c, d, r] of list) { if (!want(key)) continue; try {
     if (tag !== 'before') await search(name); else { await p.mouse.move(5, 5); }
