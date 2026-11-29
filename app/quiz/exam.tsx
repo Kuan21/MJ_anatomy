@@ -67,8 +67,8 @@ export default function ExamPage() {
       <ModeNav current="exam"/>
       <span className="quiz-header-tag">最高難度</span>
     </header>
-    <div className="quiz-setup-content">
-      <section className="quiz-intro">
+    <div className="quiz-setup-content quiz-setup-wide">
+      <section className="quiz-intro quiz-intro-wide">
         <div className="quiz-kicker"><Target size={15}/> MOCK EXAM</div>
         <h1 tabIndex={-1}>模擬考試</h1>
         <p>每一站在 3D 模型上插著一根針，指住一個構造，要在時間內寫出它的名稱（中文或英文都可以），左右成對的構造要連左右一起答對。</p>
@@ -80,22 +80,28 @@ export default function ExamPage() {
         </ul>
         <p className="quiz-scope">想先準備？到<a href="#/learn">學習</a>走關卡，或用 <a href="#/quiz">Quiz</a> 自選範圍檢測。</p>
       </section>
-      <section className="quiz-setup-card" aria-label="設定模擬考試">
-        <fieldset><legend><b>01</b> 範圍 <small>可多選區域與區段；選了整區，區內所有構造都在題庫裡</small></legend>
-          <RegionPicker regions={setup.regions} open={open} setOpen={setOpen} onRegion={id => update({regions: toggleRegionIn(setup.regions, id)})} onSection={(id, sec) => update({regions: toggleSectionIn(setup.regions, id, sec)})}/>
-        </fieldset>
-        <fieldset><legend><b>02</b> 內容類型 <small>預設全部</small></legend>
+      <div className="quiz-setup-split">
+        <div className="quiz-setup-options" aria-label="考試設定">
+        <fieldset><legend>內容類型 <small>預設全部</small></legend>
           <CategoryPicker value={setup.categories} onChange={categories => update({categories})} count={() => null}/>
         </fieldset>
         <div className="quiz-options-row">
-          <fieldset><legend><b>03</b> 題數（站數）</legend><input className="exam-number" type="number" inputMode="numeric" min={EXAM_LIMITS.count[0]} max={EXAM_LIMITS.count[1]} value={setup.count} aria-label="題數" onChange={e => update({count: Math.round(Number(e.target.value)) || 0})} onBlur={() => update({count: Math.min(EXAM_LIMITS.count[1], Math.max(EXAM_LIMITS.count[0], setup.count || EXAM_DEFAULTS.count))})}/><small className="exam-hint">預設 {EXAM_DEFAULTS.count} 題</small></fieldset>
-          <fieldset><legend><b>04</b> 每題秒數</legend><input className="exam-number" type="number" inputMode="numeric" min={EXAM_LIMITS.seconds[0]} max={EXAM_LIMITS.seconds[1]} value={setup.seconds} aria-label="每題秒數" onChange={e => update({seconds: Math.round(Number(e.target.value)) || 0})} onBlur={() => update({seconds: Math.min(EXAM_LIMITS.seconds[1], Math.max(EXAM_LIMITS.seconds[0], setup.seconds || EXAM_DEFAULTS.seconds))})}/><small className="exam-hint">預設 {EXAM_DEFAULTS.seconds} 秒</small></fieldset>
+          <fieldset><legend>題數（站數）</legend><input className="exam-number" type="number" inputMode="numeric" min={EXAM_LIMITS.count[0]} max={EXAM_LIMITS.count[1]} value={setup.count} aria-label="題數" onChange={e => update({count: Math.round(Number(e.target.value)) || 0})} onBlur={() => update({count: Math.min(EXAM_LIMITS.count[1], Math.max(EXAM_LIMITS.count[0], setup.count || EXAM_DEFAULTS.count))})}/><small className="exam-hint">預設 {EXAM_DEFAULTS.count} 題</small></fieldset>
+          <fieldset><legend>每題秒數</legend><input className="exam-number" type="number" inputMode="numeric" min={EXAM_LIMITS.seconds[0]} max={EXAM_LIMITS.seconds[1]} value={setup.seconds} aria-label="每題秒數" onChange={e => update({seconds: Math.round(Number(e.target.value)) || 0})} onBlur={() => update({seconds: Math.min(EXAM_LIMITS.seconds[1], Math.max(EXAM_LIMITS.seconds[0], setup.seconds || EXAM_DEFAULTS.seconds))})}/><small className="exam-hint">預設 {EXAM_DEFAULTS.seconds} 秒</small></fieldset>
         </div>
         <label className="quiz-context-toggle setup-remember"><input type="checkbox" checked={setup.remember} onChange={e => update({remember: e.target.checked})}/>記住這次的設定</label>
+        </div>
+      <section className="quiz-setup-card quiz-setup-scopecard" aria-label="設定模擬考試">
+        <div className="quiz-setup-scope">
+        <fieldset><legend>範圍 <small>可多選區域與區段；選了整區，區內所有構造都在題庫裡</small></legend>
+          <RegionPicker regions={setup.regions} open={open} setOpen={setOpen} onRegion={id => update({regions: toggleRegionIn(setup.regions, id)})} onSection={(id, sec) => update({regions: toggleSectionIn(setup.regions, id, sec)})}/>
+        </fieldset>
         {problem && <div className="quiz-error" role="alert">{problem}</div>}
         <p className="quiz-pool-note" role="status">{chosen.length ? `已選 ${chosen.length} 個區域，共 ${setup.count} 題，每題 ${setup.seconds} 秒（約 ${clock(setup.count * setup.seconds)}）` : '請先選擇至少一個區域。'}</p>
+        </div>
         <div className="quiz-start-row"><button data-slot="quiz-button" className="quiz-primary" disabled={!chosen.length || !setup.categories.length || phase === 'loading'} onClick={() => void begin()}>{phase === 'loading' ? (prep.total ? `準備考試 ${prep.done} / ${prep.total}` : '正在準備題庫…') : '開始考試'} <ArrowRight size={18}/></button></div>
       </section>
+      </div>
     </div>
   </main>;
 }
