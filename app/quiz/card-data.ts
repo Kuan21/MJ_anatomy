@@ -2203,3 +2203,130 @@ Object.assign(CARD_EXTRAS, {
  },
 });
 // ===== AB-A4 end =====
+// ===== CN2 begin: neck class-C cards 22-41 (arteries of the larynx, floor of mouth and tonsil, cervical fasciae, external jugular vein, tongue and suprahyoid muscles, styloid process, submandibular ganglion and duct, ansa cervicalis). Standard anatomy only. =====
+Object.assign(CARD_EXTRAS, {
+  'superior laryngeal artery': {
+    來源: e('甲狀腺上動脈（外頸動脈的分支）在舌骨下方附近發出的小分支', 'A small branch of the superior thyroid artery (itself a branch of the external carotid) given off near the hyoid bone'),
+    走向: e('向前內下行，伴隨喉內神經一同穿過甲狀舌骨膜，進入喉內', 'Runs forward, medially and downward and, together with the internal laryngeal nerve, pierces the thyrohyoid membrane to enter the larynx'),
+    主要分支: e('進入喉內後分成供應黏膜與喉內肌的細支，並與下喉動脈（甲狀腺下動脈的分支）相吻合', 'Inside the larynx it divides into fine branches to the mucosa and the intrinsic muscles, and anastomoses with the inferior laryngeal artery (a branch of the inferior thyroid artery)'),
+    供應範圍: e('喉內黏膜（以聲帶以上為主）、喉內肌與會厭', 'The mucosa of the larynx (mainly above the vocal folds), the intrinsic laryngeal muscles and the epiglottis'),
+  },
+  'cricothyroid artery': {
+    來源: e('甲狀腺上動脈走向甲狀腺上極途中發出的細小分支', 'A slender branch of the superior thyroid artery, given off on its way to the upper pole of the thyroid gland'),
+    走向: e('沿環甲肌表面向內下行，橫越環甲膜前面，在中線與對側同名動脈相吻合', 'Runs medially and downward over the surface of cricothyroid across the front of the cricothyroid membrane, where it anastomoses in the midline with the artery of the opposite side'),
+    主要分支: e('沒有重要的命名分支，只發出供應環甲肌與環甲膜的細支', 'No named branches of note; it gives only small twigs to cricothyroid and the cricothyroid membrane'),
+    供應範圍: e('環甲肌與環甲膜附近的喉前部結構', 'Cricothyroid and the structures at the front of the larynx around the cricothyroid membrane'),
+  },
+  'submental artery': {
+    來源: e('顏面動脈在頸部、繞過頜下腺深面後於下頜骨下緣附近發出的最大頸部分支', 'The largest cervical branch of the facial artery, given off near the lower border of the mandible after the facial artery has passed deep to the submandibular gland'),
+    走向: e('沿下頜舌骨肌表面、在二腹肌前腹深面向前行，到下頜骨頦部後繞過下頜骨下緣上行至下唇與頦部', 'Runs forward on the surface of mylohyoid, deep to the anterior belly of digastric, and on reaching the chin curves over the lower border of the mandible to the lower lip and chin'),
+    主要分支: e('下頜舌骨肌與二腹肌前腹的肌支、供應頜下腺的腺支，以及頦部皮支；與舌下動脈相吻合', 'Muscular branches to mylohyoid and the anterior belly of digastric, glandular branches to the submandibular gland and cutaneous branches to the chin; it anastomoses with the sublingual artery'),
+    供應範圍: e('下頜舌骨肌、二腹肌前腹、頜下腺、頦部與下唇的皮膚與肌肉', 'Mylohyoid, the anterior belly of digastric, the submandibular gland, and the skin and muscles of the chin and lower lip'),
+  },
+  'tonsillar branch of facial artery': {
+    來源: e('顏面動脈在頸部、近升顎動脈起始處發出的分支', 'A branch of the facial artery in the neck, arising near the origin of the ascending palatine artery'),
+    走向: e('沿咽側壁向上，經過莖突舌肌與內翼肌之間，穿過上咽縮肌到達扁桃體', 'Ascends along the side wall of the pharynx between styloglossus and medial pterygoid, then pierces the superior constrictor to reach the tonsil'),
+    主要分支: e('扁桃體的細支與延伸到舌根的細支', 'Fine branches within the tonsil and to the root of the tongue'),
+    供應範圍: e('顎扁桃與舌根', 'The palatine tonsil and the root of the tongue'),
+  },
+  'ascending palatine artery': {
+    來源: e('顏面動脈在頸部、靠近起始處發出的分支，有時起自咽升動脈（變異）', 'A branch of the facial artery in the neck close to its origin; it sometimes arises from the ascending pharyngeal artery (a variant)'),
+    走向: e('沿咽側壁在莖突舌肌與莖突咽肌之間上行，越過上咽縮肌上緣，沿提顎帆肌走向軟顎', 'Ascends along the side wall of the pharynx between styloglossus and stylopharyngeus, passes over the upper border of the superior constrictor and runs along levator veli palatini toward the soft palate'),
+    主要分支: e('咽支與顎支；顎支在軟顎與對側及降顎動脈（上頜動脈的分支）吻合', 'Pharyngeal and palatine branches; the palatine branch anastomoses in the soft palate with its fellow of the opposite side and with the descending palatine artery (from the maxillary artery)'),
+    供應範圍: e('軟顎、上咽縮肌、咽鼓管與顎扁桃', 'The soft palate, the superior constrictor, the pharyngotympanic tube and the palatine tonsil'),
+  },
+  'prevertebral fascia': {
+    附著: e('包被頸椎前方的椎前肌（頸長肌、頭長肌）與深層頸肌，上方附著於顱底，向下約到第 3 胸椎、與前縱韌帶融合，向外側續為覆蓋斜角肌與頸後三角底部的筋膜，並延伸為腋鞘', 'Encloses the prevertebral muscles (longus colli and longus capitis) and the deep neck muscles in front of the cervical vertebrae; above it is attached to the base of the skull, below it extends to about the level of T3 and fuses with the anterior longitudinal ligament, and laterally it continues over the scalene muscles and the floor of the posterior triangle and extends as the axillary sheath'),
+    毗鄰: e('由後向前依序為椎前筋膜、危險間隙、翼狀筋膜（椎前筋膜前方的一層）、咽後間隙，再往前是頰咽筋膜（臟層筋膜的一部分）；危險間隙位於翼狀筋膜與椎前筋膜之間；外側為頸動脈鞘，頸交感神經幹貼在其前面', 'From behind forward: the prevertebral fascia, the danger space, the alar fascia (a layer of the prevertebral fascia in front of it), the retropharyngeal space, and then the buccopharyngeal fascia (part of the visceral fascia); the danger space lies between the alar fascia and the prevertebral fascia; the carotid sheath is lateral and the cervical sympathetic trunk lies on its front surface'),
+    作用: e('形成脊柱與椎前肌的筋膜鞘；其前層（翼狀筋膜）構成咽後間隙的後界；使頸部感染不易直接侵入脊柱與椎前肌，並引導膿液沿筋膜平面向上下擴散', 'Forms the fascial sheath of the spine and prevertebral muscles; its anterior layer (the alar fascia) forms the posterior boundary of the retropharyngeal space; it keeps neck infection from spreading directly to the spine and prevertebral muscles and guides pus along its planes upward and downward'),
+  },
+  'pretracheal fascia': {
+    附著: e('臟層筋膜的前部：肌層部上方附著舌骨，臟層部附著甲狀軟骨與環狀軟骨，向下進入胸腔，與心包的纖維層相續；包裹甲狀腺、氣管與食道，覆蓋咽肌外面的後部為頰咽筋膜', 'The front part of the visceral fascia: its muscular part is attached above to the hyoid bone and its visceral part to the thyroid and cricoid cartilages; it passes down into the thorax and merges with the fibrous pericardium; it wraps the thyroid gland, trachea and oesophagus, and its posterior part covering the outer surface of the pharyngeal muscles is the buccopharyngeal fascia'),
+    毗鄰: e('前方（淺面）為舌骨下肌群，被其肌層部包住；後方為咽後間隙（以頰咽筋膜為前界、翼狀筋膜為後界）與椎前筋膜；兩側與頸動脈鞘相連', 'In front (superficially) are the infrahyoid muscles, enclosed by its muscular part; behind lie the retropharyngeal space (bounded in front by the buccopharyngeal fascia and behind by the alar fascia) and the prevertebral fascia; at the sides it blends with the carotid sheath'),
+    作用: e('形成頸部臟器（甲狀腺、喉、氣管、咽、食道）共用的筋膜鞘，吞嚥時讓它們能隨喉上下移動；感染可沿此層向下進入前縱膈（受心包纖維層限制）', 'Forms a common fascial sheath for the neck viscera (thyroid gland, larynx, trachea, pharynx and oesophagus), letting them move up and down with the larynx during swallowing; infection can pass along it down into the anterior mediastinum (limited by the fibrous pericardium)'),
+  },
+  'external jugular vein': {
+    來源: e('下頜後靜脈後支與耳後靜脈在腮腺下緣、下頜角後方匯合而成', 'Formed behind the angle of the mandible, at the lower border of the parotid gland, by the union of the posterior division of the retromandibular vein and the posterior auricular vein'),
+    走向: e('在頸闊肌深面、胸鎖乳突肌淺面斜向下後行，約在鎖骨上方 2–3 公分、胸鎖乳突肌後緣處穿過深筋膜，注入鎖骨下靜脈', 'Runs obliquely downward and backward deep to platysma and superficial to sternocleidomastoid, pierces the deep fascia at the posterior border of sternocleidomastoid about 2–3 cm above the clavicle and opens into the subclavian vein'),
+    主要分支: e('後外頸靜脈、頸橫靜脈、肩胛上靜脈與前頸靜脈', 'The posterior external jugular, transverse cervical, suprascapular and anterior jugular veins'),
+    引流範圍: e('頭皮與顏面的淺層、耳後區與頸部淺層結構的血液', 'Blood from the superficial parts of the scalp and face, the area behind the ear and the superficial structures of the neck'),
+  },
+  'palatoglossus': {
+    起點: e('軟顎口腔面的顎腱膜', 'The palatine aponeurosis on the oral surface of the soft palate'),
+    止點: e('舌的側緣，纖維與舌橫肌相混', 'The side of the tongue, where its fibres mingle with the transverse muscle of the tongue'),
+    作用: e('抬高舌後部並拉下軟顎使兩者靠近，縮窄口咽峽；構成顎舌弓（咽峽前柱），協助吞嚥的口腔期', 'Elevates the back of the tongue and draws the soft palate down toward it, narrowing the oropharyngeal isthmus; it forms the palatoglossal arch (anterior pillar of the fauces) and helps in the oral phase of swallowing'),
+    神經支配: e('咽神經叢（迷走神經咽支，含來自顱根副神經的纖維）；是少數不由舌下神經支配的舌肌', 'The pharyngeal plexus (pharyngeal branch of the vagus, carrying cranial accessory fibres); one of the few tongue muscles not supplied by the hypoglossal nerve'),
+    血液供應: e('升顎動脈與舌背動脈的分支', 'Branches of the ascending palatine artery and the dorsal lingual arteries'),
+  },
+  'anterior belly of digastric': {
+    起點: e('下頜骨下緣內側、靠近中線的二腹肌窩', 'The digastric fossa on the inner side of the lower border of the mandible, near the midline'),
+    止點: e('向後下經中間腱連到舌骨體與大角交界處，並續接後腹', 'Runs backward and downward to the intermediate tendon at the junction of the body and greater horn of the hyoid bone, continuing into the posterior belly'),
+    作用: e('舌骨固定時下壓下頜、協助張口；下頜固定時上提舌骨，用於吞嚥與說話', 'Depresses the mandible and helps open the mouth when the hyoid is fixed; elevates the hyoid when the mandible is fixed, as in swallowing and speaking'),
+    神經支配: e('下頜神經（三叉神經第三支）的下頜舌骨肌神經', 'The nerve to mylohyoid, from the mandibular division of the trigeminal nerve'),
+    血液供應: e('頦下動脈（顏面動脈的分支）', 'The submental artery (a branch of the facial artery)'),
+  },
+  'posterior belly of digastric': {
+    起點: e('顳骨乳突內側的乳突切跡', 'The mastoid notch on the medial side of the mastoid process of the temporal bone'),
+    止點: e('向前下行，以中間腱連到舌骨體與大角交界處，並續接前腹', 'Runs forward and downward to the intermediate tendon at the junction of the body and greater horn of the hyoid bone, continuing into the anterior belly'),
+    作用: e('向後上提舌骨，與前腹合作可下壓下頜、協助張口，也在吞嚥時固定舌骨', 'Draws the hyoid back and up; with the anterior belly it depresses the mandible to help open the mouth, and it steadies the hyoid in swallowing'),
+    神經支配: e('顏面神經（第七對腦神經）的二腹肌支', 'The digastric branch of the facial nerve (cranial nerve VII)'),
+    血液供應: e('枕動脈與後耳動脈', 'The occipital and posterior auricular arteries'),
+  },
+  'styloglossus': {
+    起點: e('莖突前緣近尖端處與莖突下頜韌帶', 'The front of the styloid process near its tip, and the stylomandibular ligament'),
+    止點: e('舌側緣，沿舌側向前走到舌尖，前部纖維與舌骨舌肌交錯', 'The side of the tongue, running forward along its edge toward the tip, where its fibres interlace with hyoglossus'),
+    作用: e('向後上拉舌，使舌縮回並抬高，協助吞嚥時把食團推向咽部', 'Draws the tongue back and up, retracting and elevating it and helping to push the food bolus toward the pharynx in swallowing'),
+    神經支配: e('舌下神經（第十二對腦神經）', 'The hypoglossal nerve (cranial nerve XII)'),
+    血液供應: e('舌動脈（舌背動脈等分支）', 'The lingual artery (including the dorsal lingual arteries)'),
+  },
+  'styloid process of temporal bone': {
+    主要標誌: e('顳骨下面細長的尖形突起，位於乳突前內側、莖乳孔（顏面神經出顱處）的前方，向前下傾斜；長度因人而異，位於外頸動脈與內頸動脈之間，根部被鼓室部包住', 'A slender pointed process on the underside of the temporal bone, in front of and medial to the mastoid process and in front of the stylomastoid foramen (where the facial nerve leaves the skull), directed forward and downward; its length varies, it lies between the external and internal carotid arteries, and its root is sheathed by the tympanic part'),
+    相關關節: e('不形成關節；以莖突舌骨韌帶連到舌骨小角、莖突下頜韌帶連到下頜角，作為舌骨與下頜的懸吊點', 'It forms no joint; the stylohyoid ligament to the lesser horn of the hyoid and the stylomandibular ligament to the angle of the mandible make it a suspension point for the hyoid and mandible'),
+    附著肌肉: e('莖突舌肌、莖突舌骨肌與莖突咽肌', 'Styloglossus, stylohyoid and stylopharyngeus'),
+  },
+  'suprahyoid artery': {
+    來源: e('舌動脈第一段在舌骨舌肌後緣之前、舌骨大角上方發出的細小分支', 'A slender branch of the lingual artery given off from its first part, in front of the posterior border of hyoglossus and above the greater horn of the hyoid bone'),
+    走向: e('沿舌骨體上緣向內行，在中線與對側同名動脈相吻合', 'Runs medially along the upper border of the body of the hyoid bone and anastomoses in the midline with the artery of the opposite side'),
+    主要分支: e('沒有重要的命名分支，只發出細支到附著於舌骨上緣的肌肉', 'No named branches of note; it gives small twigs to the muscles attached to the upper border of the hyoid'),
+    供應範圍: e('附著於舌骨上緣的舌骨上肌群與舌肌附著處', 'The suprahyoid muscles and tongue muscles attached along the upper border of the hyoid bone'),
+  },
+  'dorsal lingual arteries': {
+    來源: e('舌動脈在舌骨舌肌深面發出，通常有兩三條小支', 'Usually two or three small branches of the lingual artery, given off deep to hyoglossus'),
+    走向: e('在舌骨舌肌深面向上，到達舌背後部', 'Ascend deep to hyoglossus to the back of the dorsum of the tongue'),
+    主要分支: e('供應舌根、軟顎、扁桃體與會厭前方的細支，並與對側同名動脈相吻合', 'Small branches to the root of the tongue, soft palate, tonsil and the area in front of the epiglottis, anastomosing with those of the opposite side'),
+    供應範圍: e('舌根與舌背後部的黏膜，並供應顎扁桃、軟顎與會厭', 'The mucosa of the root and back of the dorsum of the tongue, together with the palatine tonsil, soft palate and epiglottis'),
+  },
+  'sublingual artery': {
+    來源: e('舌動脈在舌骨舌肌前緣附近發出的分支', 'A branch of the lingual artery given off near the anterior border of hyoglossus'),
+    走向: e('在頦舌肌與下頜舌骨肌之間前行至舌下腺與口腔底', 'Runs forward between genioglossus and mylohyoid to the sublingual gland and the floor of the mouth'),
+    主要分支: e('供應舌下腺、下頜舌骨肌與口腔底黏膜的分支，並與頦下動脈相吻合', 'Branches to the sublingual gland, mylohyoid and the mucosa of the floor of the mouth, anastomosing with the submental artery'),
+    供應範圍: e('舌下腺、口腔底黏膜、下頜舌側牙齦與下頜舌骨肌', 'The sublingual gland, the mucosa of the floor of the mouth, the lingual gingiva of the mandible and mylohyoid'),
+  },
+  'deep lingual artery': {
+    來源: e('舌動脈的終末段，越過舌骨舌肌前緣後繼續向前上行', 'The terminal part of the lingual artery, continuing forward and upward after passing the anterior border of hyoglossus'),
+    走向: e('在舌下面、頦舌肌與下縱肌之間迂曲向前，到達舌尖；在舌下面舌繫帶兩側黏膜下可見', 'Runs a tortuous course forward on the underside of the tongue, between genioglossus and the inferior longitudinal muscle, to the tip; it can be seen beneath the mucosa on either side of the frenulum'),
+    主要分支: e('沿途發出細小的肌支，在舌尖與對側同名動脈相吻合', 'Gives off small muscular twigs and anastomoses at the tip with its fellow of the opposite side'),
+    供應範圍: e('舌體前部的肌肉與下面黏膜', 'The muscle and the underlying mucosa of the front part of the body of the tongue'),
+  },
+  'submandibular ganglion': {
+    來源: e('節前副交感纖維起自腦橋的上泌涎核，經顏面神經的鼓索，再隨舌神經到此換元；感覺纖維來自舌神經，交感纖維來自顏面動脈周圍的神經叢，兩者都不在此換元', 'Preganglionic parasympathetic fibres arise from the superior salivatory nucleus in the pons and travel in the chorda tympani of the facial nerve and then with the lingual nerve to synapse here; sensory fibres come from the lingual nerve and sympathetic fibres from the plexus around the facial artery, and neither synapses here'),
+    走向: e('一個小神經節，位於舌骨舌肌表面、頜下腺深部上方，以細支懸吊在舌神經下方', 'A small ganglion lying on the surface of hyoglossus above the deep part of the submandibular gland, suspended from the lingual nerve by short filaments'),
+    主要分支: e('節後副交感纖維由短支進入頜下腺，並有細支到舌下腺與口腔底黏膜；部分纖維回到舌神經', 'Postganglionic parasympathetic fibres pass by short twigs into the submandibular gland, with further twigs to the sublingual gland and the mucosa of the floor of the mouth; some fibres return to the lingual nerve'),
+    支配範圍: e('促進頜下腺與舌下腺分泌唾液，並使腺體血管擴張', 'Stimulates secretion of saliva from the submandibular and sublingual glands and dilates their blood vessels'),
+  },
+  'ansa cervicalis': {
+    來源: e('由第 1 至第 3 頸神經前支構成：上根來自第 1 頸神經纖維，先隨舌下神經行走，再離開成為下降支；下根來自第 2、3 頸神經', 'Formed from the anterior rami of C1 to C3: the superior root carries C1 fibres that travel with the hypoglossal nerve and then leave it as the descending branch, and the inferior root comes from C2 and C3'),
+    走向: e('位於頸動脈鞘的前面或淺層，上根沿鞘向下，下根自外側或後方繞到鞘前與上根相接，約在肩胛舌骨肌中間腱高度或其下方形成袢狀', 'Lies on the front or superficial surface of the carotid sheath: the superior root descends along the sheath, and the inferior root curves round from the side or behind to meet it in front, forming a loop at or below the level of the intermediate tendon of omohyoid'),
+    主要分支: e('到胸骨舌骨肌、胸骨甲狀肌與肩胛舌骨肌（上腹與下腹）的肌支', 'Muscular branches to sternohyoid, sternothyroid and omohyoid (both bellies)'),
+    支配範圍: e('舌骨下肌群中的胸骨舌骨肌、胸骨甲狀肌與肩胛舌骨肌；甲狀舌骨肌與頦舌骨肌由隨舌下神經走行的第 1 頸神經纖維支配，不經過頸神經袢', 'Sternohyoid, sternothyroid and omohyoid of the infrahyoid group; thyrohyoid and geniohyoid are supplied by C1 fibres running with the hypoglossal nerve and do not receive them through the ansa'),
+  },
+  'submandibular duct': {
+    位置: e('起自頜下腺深部，在下頜舌骨肌後緣處轉向前上，沿口腔底向前行，開口於舌繫帶兩旁的舌下阜', 'Arises from the deep part of the submandibular gland, turns forward and upward round the posterior border of mylohyoid, and runs along the floor of the mouth to open on the sublingual caruncle at the side of the frenulum'),
+    組成: e('約 5 公分長的管道，先行於下頜舌骨肌與舌骨舌肌之間，再行於舌下腺與頦舌肌之間', 'A duct about 5 cm long, running first between mylohyoid and hyoglossus and then between the sublingual gland and genioglossus'),
+    毗鄰: e('舌神經先在其外側，之後從其下方繞到內側；舌下神經及其伴行靜脈位於其下方', 'The lingual nerve lies first on its lateral side and then crosses below it to its medial side; the hypoglossal nerve and its accompanying vein lie below it'),
+    作用: e('把頜下腺分泌的唾液送入口腔底', 'Carries saliva from the submandibular gland to the floor of the mouth'),
+  },
+});
+CARD_EXTRAS['styloid process']=CARD_EXTRAS['styloid process of temporal bone'];
+CARD_EXTRAS['dorsal lingual artery']=CARD_EXTRAS['dorsal lingual arteries'];
+// ===== CN2 end =====
