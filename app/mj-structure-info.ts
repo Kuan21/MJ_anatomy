@@ -267,12 +267,13 @@ function chineseNameBase(name:string,system:SystemId){
  if(metatarsal){const ord:{[k:string]:string}={first:'第一',second:'第二',third:'第三',fourth:'第四',fifth:'第五'};return side+ord[metatarsal[1].toLowerCase()]+'蹠骨';}
  const rib=/^(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth)\s+rib$/i.exec(base);
  if(rib){const ord:{[k:string]:string}={first:'第一',second:'第二',third:'第三',fourth:'第四',fifth:'第五',sixth:'第六',seventh:'第七',eighth:'第八',ninth:'第九',tenth:'第十',eleventh:'第十一',twelfth:'第十二'};return side+ord[rib[1].toLowerCase()]+'肋骨';}
- const tooth=/^(upper|lower)\s+(first|second)\s+secondary\s+(molar|premolar)\s+tooth$/i.exec(base);
- if(tooth){const jaw=tooth[1].toLowerCase()==='upper'?'上顎':'下顎',ord=tooth[2].toLowerCase()==='first'?'第一':'第二',kind=tooth[3].toLowerCase()==='molar'?'大臼齒':'小臼齒';return side+jaw+ord+'恆'+kind;}
- const incisor=/^(upper|lower)\s+(central|lateral)\s+secondary\s+incisor\s+tooth$/i.exec(base);
- if(incisor){const jaw=incisor[1].toLowerCase()==='upper'?'上顎':'下顎',pos=incisor[2].toLowerCase()==='central'?'中切齒':'側切齒';return side+jaw+'恆'+pos;}
- const canine=/^(upper|lower)\s+secondary\s+canine\s+tooth$/i.exec(base);
- if(canine){const jaw=canine[1].toLowerCase()==='upper'?'上顎':'下顎';return side+jaw+'恆犬齒';}
+ const toothNew=/^(first|second)\s+(upper|lower)\s+(molar|premolar)\s+tooth$/i.exec(base);   // the shown English name (HN-39) maps to the same Chinese name
+ const tooth=toothNew?[toothNew[0],toothNew[2],toothNew[1],toothNew[3]]:/^(upper|lower)\s+(first|second)\s+secondary\s+(molar|premolar)\s+tooth$/i.exec(base);
+ if(tooth){const row=tooth[1].toLowerCase()==='upper'?'上排':'下排',ord=tooth[2].toLowerCase()==='first'?'第一顆':'第二顆',kind=tooth[3].toLowerCase()==='molar'?'臼齒':'前臼齒';return side+row+ord+kind;}   // HN-39: the required-list wording (上排第二顆臼齒); the earlier 上顎第二恆大臼齒 is an alias (app/mj-required-names.json)
+ const incisor=/^(upper|lower)\s+(central|lateral)\s+(?:secondary\s+)?incisor\s+tooth$/i.exec(base);
+ if(incisor){const row=incisor[1].toLowerCase()==='upper'?'上排':'下排',pos=incisor[2].toLowerCase()==='central'?'中門齒':'側門齒';return side+row+pos;}
+ const canine=/^(upper|lower)\s+(?:secondary\s+)?canine\s+tooth$/i.exec(base);
+ if(canine){const row=canine[1].toLowerCase()==='upper'?'上排':'下排';return side+row+'犬齒';}
 
  if(/\bnerve\b/i.test(base)){
   let x=norm(base);
