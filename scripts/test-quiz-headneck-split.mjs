@@ -42,3 +42,12 @@ assert.ok(bank.structures.every(s => inPart(s, 'head') || inPart(s, 'neck')));
 // a setup remembered before the split
 assert.deepEqual(splitHeadNeckChoice({'head-neck': ['all'], thorax: ['wall']}), [['head', ['all']], ['neck', ['all']], ['thorax', ['wall']]]);
 console.log(`Head / neck split: ${h.size} asked in the head, ${n.size} in the neck, ${both.length} in both (of ${all.size}).`);
+// the head-and-neck rules: the arteries of the head and neck are asked (only the brain's arteries stay in the brain quiz), the fasciae of the neck are in the neck, a nerve plexus is not an artery
+const {headNeckSystem, headNeckSection} = await quizModule('app/quiz/headneck.ts');
+const {displaySystem} = await quizModule('app/mj-system-classifier.ts');
+for (const name of ['facial artery', 'lingual artery', 'superior thyroid artery', 'occipital artery', 'maxillary artery', 'superficial temporal artery', 'angular artery', 'central retinal artery']) assert.deepEqual(headNeckSystem(name, 'arterial'), {system: 'arterial'}, `${name} is asked`);
+for (const name of ['anterior communicating artery', 'lateral occipital artery', 'anterior temporal artery', 'middle cerebral artery', 'basilar artery', 'artery of central sulcus']) assert.ok('exclusion' in headNeckSystem(name, 'arterial'), `${name} is the brain's`);
+assert.equal(headNeckSection('pretracheal fascia', 'headorgan'), 'neck'); assert.equal(headNeckSection('thyrohyoid membrane', 'headorgan'), 'oral');
+assert.equal(displaySystem({name: 'Periarterial plexus', system: 'arterial'}), 'nervous'); assert.equal(displaySystem({name: 'Pterygoid venous plexus', system: 'venous'}), 'venous'); assert.equal(displaySystem({name: 'Facial artery', system: 'arterial'}), 'arterial');
+for (const s of bank.structures.filter(s => s.system === 'arterial')) assert.ok(!/cerebr|cerebell|basilar|communicating/i.test(s.name), `${s.name} is not an artery of the brain`);
+console.log('Head and neck rules: arteries, neck fasciae and nerve plexuses classified.');
