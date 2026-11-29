@@ -36,22 +36,24 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     console.log('picked', name, '->', await title());
   };
   // camera directions: front, back, left side, from below and in front (lithotomy: the perineum faces the viewer), from inside the pelvis on the left
-  const FRONT = [0, 0.15, 1], BACK = [0, 0.15, -1], SIDE_L = [1, 0.05, 0.1], LITHO = [0, -0.75, 0.65], INSIDE_L = [-1, 0.35, 0.45], OBL = [0.6, 0.15, 1];
+  const ABOVE = [0.15, 0.75, 0.65], FRONT = [0, 0.15, 1], BACK = [0, 0.15, -1], SIDE_L = [1, 0.05, 0.1], LITHO = [0, -0.75, 0.65], INSIDE_L = [-1, 0.35, 0.45], OBL = [0.6, 0.15, 1];
   const TARGETS = [
     ['lumbar-plexus-front', 'Left lumbar plexus', [0.03, 1.05, -0.02], FRONT, 0.55], ['lumbar-plexus-side', 'Left lumbar plexus', [0.03, 1.05, -0.03], SIDE_L, 0.55],
-    ['lumbosacral-trunk', 'Left lumbosacral trunk', [0.03, 0.98, -0.04], OBL, 0.45], ['sacral-plexus-front', 'Left sacral plexus', [0.03, 0.94, -0.06], INSIDE_L, 0.45],
-    ['sacral-plexus-back', 'Left sacral plexus', [0.05, 0.93, -0.08], BACK, 0.5], ['superior-gluteal-nerve', 'Left superior gluteal nerve', [0.06, 0.94, -0.09], BACK, 0.45],
+    ['lumbosacral-trunk', 'Left lumbosacral trunk', [0.03, 0.98, -0.04], OBL, 0.45], ['sacral-plexus-front', 'Left sacral plexus', [0.03, 0.94, -0.06], ABOVE, 0.35],
+    ['sacral-plexus-back', 'Left sacral plexus', [0.05, 0.93, -0.08], BACK, 0.5], ['superior-gluteal-nerve', 'Left superior gluteal nerve', [0.06, 0.94, -0.09], [0.45, 0.2, -1], 0.32],
     ['sympathetic-lumbar', 'Left lumbar part of sympathetic trunk', [0.02, 1.04, 0], FRONT, 0.6], ['sympathetic-sacral', 'Left sacral sympathetic trunk', [0.01, 0.93, -0.05], FRONT, 0.45],
-    ['superior-hypogastric', 'Superior hypogastric plexus', [0, 0.99, 0.01], FRONT, 0.4], ['inferior-hypogastric', 'Left inferior hypogastric plexus', [0.02, 0.9, -0.03], LITHO, 0.45],
-    ['pelvic-splanchnic', 'Left pelvic splanchnic nerves', [0.02, 0.92, -0.05], INSIDE_L, 0.4], ['subcostal', 'Left subcostal nerve', [0.08, 1.08, -0.02], SIDE_L, 0.6],
+    ['superior-hypogastric', 'Superior hypogastric plexus', [0, 0.99, 0.01], FRONT, 0.4], ['inferior-hypogastric', 'Left inferior hypogastric plexus', [0.02, 0.91, -0.04], ABOVE, 0.32], ['lithotomy', 'Left inferior hypogastric plexus', [0.01, 0.88, -0.03], LITHO, 0.4],
+    ['pelvic-splanchnic', 'Left pelvic splanchnic nerves', [0.02, 0.92, -0.05], ABOVE, 0.32], ['subcostal', 'Left subcostal nerve', [0.08, 1.08, -0.02], SIDE_L, 0.6],
     ['accessory-obturator', 'Left accessory obturator nerve', [0.04, 0.96, 0], FRONT, 0.5], ['ilio-inguinal', 'Left ilio-inguinal nerve', [0.06, 1.0, 0], FRONT, 0.6],
   ];
+  const FOCUS = new Set(['inferior-hypogastric', 'pelvic-splanchnic']);
   const only = (process.env.ONLY || '').split(',').filter(Boolean), want = k => !only.length || only.includes(k);
   await onlySkeleton();
   for (const [key, name, c, d, r] of TARGETS) { if (!want(key)) continue; try {
     if (tag !== 'before') await search(name); else await p.mouse.move(5, 5);
     await look(c, d, r);
-    if (vp === 'phone' && tag !== 'before') { const f = p.locator('.detail-sheet button', {hasText: /Focus/}).first(); if (await f.isVisible().catch(() => false)) { await f.click(); await sleep(4000); } }
+    // small networks deep in the pelvis (and every target on a phone, where the card covers half the screen): let the viewer frame the picked structure (Focus)
+    if ((vp === 'phone' || FOCUS.has(key)) && tag !== 'before') { const f = p.locator('.detail-sheet button', {hasText: /Focus/}).first(); if (await f.isVisible().catch(() => false)) { await f.click(); await sleep(4000); } }
     await shot(key);
     if (tag !== 'before') { const clr = p.locator('.detail-sheet button', {hasText: /Clear/}).first(); if (await clr.isVisible().catch(() => false)) { await clr.click(); await sleep(800); } }
   } catch (e) { console.log('target failed', key, e.message.slice(0, 200)); if (p.isClosed()) break; } }
