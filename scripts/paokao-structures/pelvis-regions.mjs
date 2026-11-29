@@ -194,7 +194,9 @@ export default function pelvisRegions(U) {
       }
       const rimLine = rimBins.filter(Boolean).map(v => v.p);
       const rimSmooth = smoothLine([...rimLine.slice(-3), ...rimLine, ...rimLine.slice(0, 3)], 1, 2).slice(3, 3 + rimLine.length).map(p => U.onSurface(hb, p, 0));
-      const margin = near([...rimSmooth, rimSmooth[0]], W);
+      // a 2.2 mm tube round that line takes the edge of the hole on both faces too, so the margin is seen from in front and from behind (on the inner wall alone it
+      // was hidden in the views of the hip bone)
+      const margin = near([...rimSmooth, rimSmooth[0]], .0022);
       emit(sex, {name: nm('obturator foramen'), zh: zz('閉孔'), parent, geometry: patch([hb], margin, LIFT.rim, THIN),
         card: hipCard(S, ['The large opening of the hip bone between the pubis and the ischium, below the acetabulum; the coloured band is its bony margin', '髖骨上恥骨與坐骨之間、髖臼下方的大孔；著色帶為其骨緣'], ['Closed by the obturator membrane except at the obturator canal; obturator internus and externus arise around it', '除閉孔管外由閉孔膜封閉；閉孔內、外肌起於其周圍'])});
       emit(sex, {name: nm('obturator canal'), zh: zz('閉孔管'), parent, geometry: patch([hb], all(margin, sector(55, 125), ball(add(k.O, mul(o2, .015)), .03)), LIFT.band, THIN),
