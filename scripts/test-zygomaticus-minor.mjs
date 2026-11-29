@@ -19,6 +19,17 @@ function axis(V, side) {
   const t = V.map(p => p.reduce((s, x, k) => s + (x - c[k]) * v[k], 0)), lo = Math.min(...t), hi = Math.max(...t), end = sel => { const S = V.filter((_, i) => sel(t[i])); return [0, 1, 2].map(k => S.reduce((s, p) => s + p[k], 0) / S.length); };
   return {dir: v, length: hi - lo, medial: end(x => x < lo + .004), lateral: end(x => x > hi - .004)};
 }
+/** largest distance (front view: x, y only) of the centres of 10 slices along the long axis from the line through the end slices, metres: how much the strap bends */
+function bow(V) {
+  V = V.map(p => [p[0], p[1], 0]); const c = [0, 1, 2].map(k => V.reduce((s, p) => s + p[k], 0) / V.length), C = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+  for (const p of V) { const q = p.map((x, k) => x - c[k]); for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) C[a][b] += q[a] * q[b]; }
+  let v = [1, 0, 0]; for (let it = 0; it < 80; it++) { const m = [0, 1, 2].map(a => C[a][0] * v[0] + C[a][1] * v[1] + C[a][2] * v[2]), l = Math.hypot(...m); v = m.map(x => x / l); }
+  const t = V.map(p => p.reduce((s, x, k) => s + (x - c[k]) * v[k], 0)), lo = Math.min(...t), hi = Math.max(...t), B = 10, cs = [];
+  for (let b = 0; b < B; b++) { const S = V.filter((_, i) => Math.min(B - 1, Math.floor((t[i] - lo) / (hi - lo) * B)) === b); cs.push([0, 1, 2].map(k => S.reduce((s, p) => s + p[k], 0) / S.length)); }
+  const a = cs[0], dd = cs[B - 1].map((x, k) => x - a[k]), L = Math.hypot(...dd); let mx = 0;
+  for (const q of cs) { const w = q.map((x, k) => x - a[k]), tt = w.reduce((s, x, k) => s + x * dd[k], 0) / L; mx = Math.max(mx, Math.hypot(...w.map((x, k) => x - dd[k] * tt / L))); }
+  return mx;
+}
 const rules = (minor, major, lls, side) => {
   const err = [], ratio = minor.length / major.length, angle = Math.acos(Math.min(1, Math.abs(minor.dir.reduce((s, x, k) => s + x * major.dir[k], 0)))) * 180 / Math.PI, sx = x => x * side;
   if (!(ratio > .4 && ratio < .65)) err.push(`length ${(minor.length * 1e3).toFixed(1)} mm is ${(ratio * 100).toFixed(0)}% of zygomaticus major`);
@@ -38,7 +49,10 @@ for (const [S, side] of [['Left', 1], ['Right', -1]]) {
   let inside = 0; const V = verts(`${S} zygomaticus minor`);
   for (const p of V) for (const m of bones) { const c = closest(m, p); if (!c || c.d > .004) continue; let k = 0, o = p; for (let g = 0; g < 64; g++) { const h = ray(m, o, [.0123, 1, .0071]); if (!h) break; k++; o = h.point.map((x, a) => x + [.0123, 1, .0071][a] * 1e-6); } if (k % 2) inside++; }
   assert.equal(inside, 0, `${S}: ${inside} vertices inside the zygomatic bone or the maxilla`);
+  // a straight strap in the front view (the source piece bends like an S, about 6 mm)
+  const b1 = bow(V), b0 = bow(src(`${S} zygomaticus minor`));
+  assert.ok(b1 < .0025, `${S}: the strap bends ${(b1 * 1e3).toFixed(1)} mm in the front view`); assert.ok(b0 > .004, `${S}: reverse test, the source piece bends ${(b0 * 1e3).toFixed(1)} mm`);
   out[S] = minor;
 }
 for (const k of ['medial', 'lateral']) assert.ok(Math.hypot(out.Left[k][0] + out.Right[k][0], out.Left[k][1] - out.Right[k][1], out.Left[k][2] - out.Right[k][2]) < .0015, `${k} ends are not mirror images`);
-console.log(`Zygomaticus minor: ${(out.Left.length * 1e3).toFixed(1)} mm (about half of zygomaticus major), parallel to it, from the zygomatic bone to the lateral upper lip short of the ala, outside the bones, left and right mirror images; the source piece fails (reverse test).`);
+console.log(`Zygomaticus minor: ${(out.Left.length * 1e3).toFixed(1)} mm (about half of zygomaticus major), parallel to it and straight in the front view, from the zygomatic bone to the lateral upper lip short of the ala, outside the bones, left and right mirror images; the source piece fails (reverse test).`);

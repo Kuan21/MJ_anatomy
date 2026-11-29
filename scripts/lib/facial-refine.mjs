@@ -18,8 +18,8 @@ export const REFINED_NAMES = ['Right frontalis', 'Left frontalis', 'Right occipi
 /** Zygomaticus minor (user 2026-11-29): the source piece is 53 mm long, runs almost horizontally from beside the origin of zygomaticus major (near the zygomatic arch) to beside the ala of the nose.
  * It is a short muscle, about half as long as zygomaticus major: it arises from the lateral surface of the body of the zygomatic bone, in front of and medial to zygomaticus major, runs parallel to it
  * on its upper medial side, obliquely down and medially, and ends in the lateral part of the upper lip (next to levator labii superioris, blending with orbicularis oris), short of the ala.
- * The piece is carried along its own long axis onto that line: each vertex keeps its place along the axis (as a fraction) and its offset across it (rotated with the axis), so the cross-section, the
- * vertex count and the triangles stay as in the source. Left side, millimetres; the right side is the mirror image (x negated). INSERTION and ORIGIN are the centres of the two ends.
+ * The piece is carried along its own long axis onto that line: each vertex keeps its place along the axis (as a fraction) and its offset across it (rotated with the axis), the S-bend of the
+ * source centre line is taken out (a straight strap) and the strap follows the face over the bone; the cross-section, the vertex count and the triangles stay as in the source. Left side, millimetres; the right side is the mirror image (x negated). INSERTION and ORIGIN are the centres of the two ends.
  * Checked against the public sources named in CLAUDE.md (Gray's Anatomy 1918, OpenStax) for position only; the final check is the user's. */
 export const ZYG_MINOR = {ORIGIN: [44, 1583, 56], INSERTION: [26, 1557, 68]};
 
@@ -166,12 +166,19 @@ export function refineZygomaticusMinor(positions, side, bonesOfSide = []) {
   // rotation taking the old axis onto the new one (Rodrigues)
   const cr = [ax[1] * nd[2] - ax[2] * nd[1], ax[2] * nd[0] - ax[0] * nd[2], ax[0] * nd[1] - ax[1] * nd[0]], sn = Math.hypot(...cr), cs = ax[0] * nd[0] + ax[1] * nd[1] + ax[2] * nd[2];
   const rot = q => { if (sn < 1e-9) return q; const k = cr.map(x => x / sn), kq = k[0] * q[0] + k[1] * q[1] + k[2] * q[2], kx = [k[1] * q[2] - k[2] * q[1], k[2] * q[0] - k[0] * q[2], k[0] * q[1] - k[1] * q[0]]; return [0, 1, 2].map(a => q[a] * cs + kx[a] * sn + k[a] * kq * (1 - cs)); };
-  for (let i = 0; i < n; i++) {
-    const f = (t[i] - lo) / (hi - lo), onAxis = c.map((x, k) => x + ax[k] * t[i]), off = rot(v(i).map((x, k) => x - onAxis[k]));
-    for (let k = 0; k < 3; k++) P[i * 3 + k] = I[k] + d[k] * f + off[k];
-  }
-  // the deep face of the moved piece follows the bone: a vertex less than CLEAR in front of the front surface of the zygomatic bone or the maxilla (height fields) is moved forward, at most 1.5 mm
+  // the source piece bends like an S; the muscle is a straight strap: the mean offset of each slice along the axis (its centre line) is taken out, so only the cross-section is kept
+  const BINS = 24, fr = Array.from({length: n}, (_, i) => (t[i] - lo) / (hi - lo)), offs = Array.from({length: n}, (_, i) => { const onAxis = c.map((x, k) => x + ax[k] * t[i]); return rot(v(i).map((x, k) => x - onAxis[k])); });
+  const sum = Array.from({length: BINS}, () => [0, 0, 0, 0]); for (let i = 0; i < n; i++) { const b = Math.min(BINS - 1, Math.floor(fr[i] * BINS)); for (let k = 0; k < 3; k++) sum[b][k] += offs[i][k]; sum[b][3]++; }
+  const mean = [0, 1, 2].map(k => gaussian(sum.map(q => q[3] ? q[k] / q[3] : NaN), 1.5));
+  const centreAt = u => { const x = Math.min(BINS - 1, Math.max(0, u * BINS - .5)), b = Math.min(BINS - 2, Math.floor(x)), w = x - b; return [0, 1, 2].map(k => mean[k][b] * (1 - w) + mean[k][b + 1] * w); };
+  for (let i = 0; i < n; i++) { const m = centreAt(fr[i]); for (let k = 0; k < 3; k++) P[i * 3 + k] = I[k] + d[k] * fr[i] + offs[i][k] - m[k]; }
+  // the straight strap follows the face: its centre line is carried forward or back so that its height over the front of the zygomatic bone and maxilla changes evenly from one end to the other
   const CLEAR = .0006, fields = bonesOfSide.map(b => surfaceField(b, 'front', {x: side > 0 ? [0, .09] : [-.09, 0], y: [1.53, 1.62]}));
+  const boneZ = (x, y) => { let z = NaN; for (const fz of fields) { const q = fz(x, y); if (Number.isFinite(q)) z = Number.isFinite(z) ? Math.max(z, q) : q; } return z; };
+  const line = u => [0, 1, 2].map(k => I[k] + d[k] * u), h = u => { const p = line(u); return p[2] - boneZ(p[0], p[1]); };
+  const h0 = h(.04), h1 = h(.96);
+  if (Number.isFinite(h0) && Number.isFinite(h1)) for (let i = 0; i < n; i++) { const u = fr[i], p = line(u), hb = h(u); if (Number.isFinite(hb)) P[i * 3 + 2] += (h0 + (h1 - h0) * u) - hb; }
+  // the deep face of the moved piece follows the bone: a vertex less than CLEAR in front of the front surface of the zygomatic bone or the maxilla (height fields) is moved forward, at most 1.5 mm
   for (let i = 0; i < n; i++) { const x = P[i * 3], y = P[i * 3 + 1]; let need = -Infinity;
     for (const fz of fields) { const z = fz(x, y); if (Number.isFinite(z)) need = Math.max(need, z + CLEAR - P[i * 3 + 2]); }
     if (need > 0) P[i * 3 + 2] += Math.min(need, .0015); }
