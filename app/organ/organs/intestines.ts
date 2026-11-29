@@ -53,7 +53,7 @@ const parts: OrganPartDef[] = [
   part('Rectum', 'Rectum', '直腸', 'organs', '#c98a70', {
     loc: b('The part of the large intestine in the pelvis from the end of the sigmoid colon (about S3) to the anorectal junction, where it turns down and back as the anal canal.', '位於骨盆內的大腸，由乙狀結腸末端（約第三薦椎）到肛管直腸交界，在此向下向後轉成肛管。'),
     rel: b('It follows the curve of the sacrum and has no taeniae, haustra or omental appendices; the puborectalis muscle slings round its lower end.', '沿著薦骨彎曲走，沒有結腸帶、結腸袋與腸脂垂；恥骨直腸肌在下端繞成吊帶。'),
-    blood: b('Superior rectal artery (from the inferior mesenteric), middle and inferior rectal arteries (from the internal iliac and internal pudendal).', '上直腸動脈（來自下腸繫膜動脈）、中直腸動脈與下直腸動脈（來自髂內動脈與陰部內動脈）。'),
+    blood: b('Superior rectal artery (from the inferior mesenteric), middle and inferior rectal arteries (from the internal iliac and internal pudendal).', '上直腸動脈（來自下腸繫膜動脈）、中直腸動脈與下直腸動脈（來自內髂動脈與內陰動脈）。'),
     fn: b('Stores faeces until defaecation.', '在排便前暫存糞便。'),
     links: ['Anal canal', 'Anus'],
   }),
@@ -369,12 +369,12 @@ const parts: OrganPartDef[] = [
     fn: b('Supports the left colic flexure and closes the top of the left paracolic gutter.', '支持左結腸彎曲，並封住左結腸旁溝的上端。'),
   }),
   note('Middle rectal veins', 'Middle rectal veins', '中直腸靜脈', {
-    course: b('Drain the lower rectum to the internal iliac veins.', '引流直腸下段，注入髂內靜脈。'),
+    course: b('Drain the lower rectum to the internal iliac veins.', '引流直腸下段，注入內髂靜脈。'),
     rel: b('They join the superior and inferior rectal veins in the rectal plexus.', '在直腸靜脈叢內與上、下直腸靜脈相接。'),
     note: b('Their model is part of the missing-vessel work and is not in this package yet.', '它們的模型屬於缺的血管分支工作，尚未放進這個器官包。'),
   }),
   note('Inferior rectal veins', 'Inferior rectal veins', '下直腸靜脈', {
-    course: b('Drain the anal canal below the pectinate line to the internal pudendal veins.', '引流齒狀線以下的肛管，注入陰部內靜脈。'),
+    course: b('Drain the anal canal below the pectinate line to the internal pudendal veins.', '引流齒狀線以下的肛管，注入內陰靜脈。'),
     rel: b('They form an anastomosis with the superior rectal vein (portal-systemic).', '與上直腸靜脈相接（門體吻合）。'),
     note: b('Their model is part of the missing-vessel work and is not in this package yet.', '它們的模型屬於缺的血管分支工作，尚未放進這個器官包。'),
   }),
