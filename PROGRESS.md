@@ -5,7 +5,7 @@
 
 ## 目前狀態
 - 專案處於**穩定期**（2026-11-08 起）：暫停新功能，只修顯示錯誤；所有 PR 都要使用者人工審核，不可自行 merge。
-- main 最新：#513（4f3c6d22）。本分支已合併 main 到 #513（2026-11-29 第一百三十六次）。
+- main 最新：#525（70b6baa8）。本分支已合併 main 到 #525（2026-11-29 第一百三十七次）。
 - **main 已經有中心線連續性檢查**（#281、#328：`scripts/check-centerlines.mjs`、基準 `docs/centerline-known.json` 57 條，已在 `npm run check` 內）。本分支的 `check-centreline-continuity.mjs` 是另一套做法，見「待我決定」。
 - 開放 PR（下列是 2026-11-11 的清單；本機沒有 `gh`，之後沒有再查，main 已合併到 #338，清單很可能已過時）：
   - #223 心臟腔內構造與標籤（部分完成）
@@ -715,6 +715,11 @@
   - `git fetch` 後 main 由 #505 前進到 #513（4f3c6d22，精囊與男性生殖器官資訊卡、頸部丙級第 1 批）；`git merge-tree` 確認沒有衝突後合併（5 個檔，沒有改到 `scripts/`）。
   - `work/`、`supplement-stream.json.gz` 仍缺。
   - 本機通過：七個 `test-centreline-*`、`check-no-notes`。其餘仍等「待我決定」。
+
+- 2026-11-29（第一百三十七次）：合併 main，沒有改程式、模型、解剖內容或網站。
+  - `git fetch` 後 main 由 #513 前進到 #525（70b6baa8，資訊卡合併批：頸部、骨盆與會陰、腹部、頭部 H1）；`git merge-tree` 確認沒有衝突後合併（12 個檔，沒有改到 `scripts/`）。
+  - `work/`、`supplement-stream.json.gz` 仍缺。
+  - 本機通過：七個 `test-centreline-*`（208 步中的第 152–158 步）、`check-no-notes`。其餘仍等「待我決定」。
 
 ## 進行中／等審核
 - S2 A–G、S3、S4、S6 相關工作都已有 PR（見上），等使用者審核。
