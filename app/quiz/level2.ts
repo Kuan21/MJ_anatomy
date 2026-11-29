@@ -15,7 +15,8 @@ export function exclusionOf(structure: QuizStructure, counts: Map<string, number
 }
 export function nameCounts(catalogue: QuizCatalogue) {
   const counts = new Map<string, number>();
-  for (const s of catalogue.structures) {const key = identity(s); counts.set(key, (counts.get(key) ?? 0) + 1);}
+  // the female copy of a pelvic structure (contextOnly) is the same structure as the male one drawn on the female pelvis, not a second answer
+  for (const s of catalogue.structures) if (!s.contextOnly) {const key = identity(s); counts.set(key, (counts.get(key) ?? 0) + 1);}
   return counts;
 }
 export function namingPool(catalogue: QuizCatalogue, settings: QuizSettings): QuizStructure[] {
