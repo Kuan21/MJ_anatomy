@@ -80,8 +80,7 @@ export default function ExamPage() {
         </ul>
         <p className="quiz-scope">想先準備？到<a href="#/learn">學習</a>走關卡，或用 <a href="#/quiz">Quiz</a> 自選範圍檢測。</p>
       </section>
-      <section className="quiz-setup-card quiz-setup-bigcard" aria-label="設定模擬考試">
-        <div className="quiz-setup-split">
+      <div className="quiz-setup-split">
         <div className="quiz-setup-options" aria-label="考試設定">
         <fieldset><legend>內容類型 <small>預設全部</small></legend>
           <CategoryPicker value={setup.categories} onChange={categories => update({categories})} count={() => null}/>
@@ -92,6 +91,7 @@ export default function ExamPage() {
         </div>
         <label className="quiz-context-toggle setup-remember"><input type="checkbox" checked={setup.remember} onChange={e => update({remember: e.target.checked})}/>記住這次的設定</label>
         </div>
+      <section className="quiz-setup-card quiz-setup-scopecard" aria-label="設定模擬考試">
         <div className="quiz-setup-scope">
         <fieldset><legend>範圍 <small>可多選區域與區段；選了整區，區內所有構造都在題庫裡</small></legend>
           <RegionPicker regions={setup.regions} open={open} setOpen={setOpen} onRegion={id => update({regions: toggleRegionIn(setup.regions, id)})} onSection={(id, sec) => update({regions: toggleSectionIn(setup.regions, id, sec)})}/>
@@ -99,9 +99,9 @@ export default function ExamPage() {
         {problem && <div className="quiz-error" role="alert">{problem}</div>}
         <p className="quiz-pool-note" role="status">{chosen.length ? `已選 ${chosen.length} 個區域，共 ${setup.count} 題，每題 ${setup.seconds} 秒（約 ${clock(setup.count * setup.seconds)}）` : '請先選擇至少一個區域。'}</p>
         </div>
-        </div>
         <div className="quiz-start-row"><button data-slot="quiz-button" className="quiz-primary" disabled={!chosen.length || !setup.categories.length || phase === 'loading'} onClick={() => void begin()}>{phase === 'loading' ? (prep.total ? `準備考試 ${prep.done} / ${prep.total}` : '正在準備題庫…') : '開始考試'} <ArrowRight size={18}/></button></div>
       </section>
+      </div>
     </div>
   </main>;
 }
