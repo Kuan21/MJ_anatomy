@@ -2338,7 +2338,7 @@ Object.assign(CARD_EXTRAS, {
   },
   'superior laryngeal nerve': {
     來源: e('迷走神經，由下（結狀）神經節附近發出', 'The vagus nerve, arising near its inferior (nodose) ganglion'),
-    走向: e('在頸內動脈內側、咽側壁後方下行，約在舌骨大角高度分成內支與外支', 'Descends medial to the internal carotid artery along the side of the pharynx and divides at about the level of the greater horn of the hyoid bone into internal and external branches'),
+    走向: e('沿咽側壁、在頸內動脈後內側下行，約在舌骨大角高度分成內支與外支', 'Descends along the side of the pharynx, behind and medial to the internal carotid artery, and divides at about the level of the greater horn of the hyoid bone into internal and external branches'),
     主要分支: e('內支（感覺，穿甲狀舌骨膜）與外支（運動，到環甲肌）', 'Internal branch (sensory, piercing the thyrohyoid membrane) and external branch (motor, to cricothyroid)'),
     支配範圍: e('運動：環甲肌與下咽縮肌的一部分；感覺：聲帶以上的喉黏膜、會厭與舌根後部', 'Motor: cricothyroid and part of the inferior constrictor; sensory: the laryngeal mucosa above the vocal folds, the epiglottis and the back of the tongue base'),
   },
@@ -2481,7 +2481,7 @@ Object.assign(CARD_EXTRAS, {
     附著肌肉: e('莖突舌肌、莖突舌骨肌與莖突咽肌', 'Styloglossus, stylohyoid and stylopharyngeus'),
   },
   'suprahyoid artery': {
-    來源: e('舌動脈第一段在舌骨舌肌後緣之前、舌骨大角上方發出的細小分支', 'A slender branch of the lingual artery given off from its first part, in front of the posterior border of hyoglossus and above the greater horn of the hyoid bone'),
+    來源: e('舌動脈第一段在舌骨舌肌後緣之後、舌骨大角上方發出的細小分支', 'A slender branch of the lingual artery given off from its first part, behind the posterior border of hyoglossus and above the greater horn of the hyoid bone'),
     走向: e('沿舌骨體上緣向內行，在中線與對側同名動脈相吻合', 'Runs medially along the upper border of the body of the hyoid bone and anastomoses in the midline with the artery of the opposite side'),
     主要分支: e('沒有重要的命名分支，只發出細支到附著於舌骨上緣的肌肉', 'No named branches of note; it gives small twigs to the muscles attached to the upper border of the hyoid'),
     供應範圍: e('附著於舌骨上緣的舌骨上肌群與舌肌附著處', 'The suprahyoid muscles and tongue muscles attached along the upper border of the hyoid bone'),
@@ -2644,7 +2644,7 @@ Object.assign(CARD_EXTRAS, {
   },
   'lateral sacral artery': {
     來源: e('內髂動脈後幹，常分為上、下兩支', 'The posterior division of the internal iliac artery, often as superior and inferior branches'),
-    走向: e('沿薦骨骨盆面向下，位於前薦孔的外側，在薦神經根的前方；與正中薦動脈有吻合', 'Descends on the pelvic surface of the sacrum lateral to the anterior sacral foramina and in front of the sacral nerve roots, and anastomoses with the median sacral artery'),
+    走向: e('沿薦骨骨盆面向下，位於前薦孔的內側，在薦神經根的前方；與正中薦動脈有吻合', 'Descends on the pelvic surface of the sacrum medial to the anterior sacral foramina and in front of the sacral nerve roots, and anastomoses with the median sacral artery'),
     主要分支: e('脊髓支（經前薦孔進入薦管，再由後薦孔穿出供應薦骨後方的肌肉與皮膚）', 'Spinal branches that enter the sacral canal through the anterior sacral foramina and leave through the posterior foramina to the muscles and skin behind the sacrum'),
     供應範圍: e('薦管內的神經根與脊膜、梨狀肌、薦骨後方的肌肉與皮膚', 'The nerve roots and meninges in the sacral canal, piriformis and the muscles and skin behind the sacrum'),
   },
