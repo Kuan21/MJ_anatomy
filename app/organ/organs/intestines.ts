@@ -101,7 +101,7 @@ const parts: OrganPartDef[] = [
     blood: b('Above the pectinate line the superior rectal vessels (portal drainage); below it the inferior rectal vessels (systemic drainage).', '齒狀線以上由上直腸血管供應（回流到門靜脈）；以下由下直腸血管供應（回流到體循環）。'),
     nerve: b('Above the pectinate line autonomic (painless); below it the inferior rectal nerves (painful).', '齒狀線以上為自主神經（不痛）；以下為下直腸神經（會痛）。'),
   }, {mark: zone('Rectum', 2), schematic: true}),
-  part('Haustra of colon', 'Haustra of colon', '結腸袋', 'marks', '#2f3437', {
+  part('Haustra of colon', 'Haustra of colon', '結腸袋', 'marks', '#b39ddb', {
     loc: b('The sacculations of the colon wall between the taeniae, separated by semilunar folds. Marked here on the bulges of the colon model.', '結腸帶之間管壁的袋狀膨出，彼此以半月皺襞分隔。這裡標示在結腸模型的膨出處。'),
     rel: b('They are absent from the rectum and appendix; on X-ray their folds cross only part of the lumen, unlike the circular folds of the small intestine.', '直腸與闌尾沒有結腸袋；X 光上其皺襞只橫過部分管腔，與小腸的環狀皺襞不同。'),
     fn: b('They form because the taeniae are shorter than the colon wall.', '因結腸帶比管壁短，管壁被收縮成袋狀。'),
@@ -145,7 +145,7 @@ const parts: OrganPartDef[] = [
     contents: b('The jejunal and ileal vessels with their arcades and vasa recta, lymph nodes, nerves and fat.', '空腸與迴腸的血管（含動脈弓與直血管）、淋巴結、神經與脂肪。'),
     rel: b('Its root is only about 15 cm long, while its intestinal border is about 6 m.', '根部只有約 15 公分長，連小腸的一緣卻長約 6 公尺。'),
   }, {opacity: .35, quizSystem: 'viscera'}),
-  part('Root of mesentery', 'Root of mesentery', '腸繫膜根部', 'peritoneum', '#a08050', {
+  part('Root of mesentery', 'Root of mesentery', '腸繫膜根部', 'peritoneum', '#b39ddb', {
     loc: b('The attachment of the mesentery to the posterior abdominal wall, running obliquely from the duodenojejunal flexure (left of L2) to the right sacroiliac joint. Marked here along the back border of the mesentery.', '小腸繫膜附著在後腹壁上的部分，由十二指腸空腸彎曲（第二腰椎左側）斜向右下到右薦髂關節。這裡沿繫膜後緣標示。'),
     rel: b('It crosses the inferior part of the duodenum, aorta, inferior vena cava, right ureter and right psoas major.', '越過十二指腸下部、主動脈、下腔靜脈、右輸尿管與右腰大肌。'),
     contents: b('The superior mesenteric vessels enter the mesentery here.', '上腸繫膜動靜脈由此進入小腸繫膜。'),
