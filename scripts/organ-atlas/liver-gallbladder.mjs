@@ -32,7 +32,7 @@ const MERGED = {
 const COPIED = [
   ['Abdominal aorta', 'FJ1932', 1.12, 1.205], ['Celiac trunk', 'FJ3421'], ['Common hepatic artery', 'FJ3078'], ['Hepatic artery proper', 'FJ3081'], ['Gastroduodenal artery', 'FJ3432'],
   ['Hepatic portal vein', 'FJ3082'], ['Right hepatic duct', 'FJ3123'], ['Left hepatic duct', 'FJ3096'], ['Cystic duct', 'FJ3080'],
-  ['Stomach', 'FJ2564'], ['Duodenum', 'FJ2573', 1.12], ['Right kidney', 'FJ3147'], ['Diaphragm', 'FJ3131', 1.12],
+  ['Stomach', 'FJ2564'], ['Duodenum', 'FJ2573'], ['Right kidney', 'FJ3147'], ['Diaphragm', 'FJ3131', 1.12],
 ];
 const CONTEXT = ['Stomach', 'Duodenum', 'Right kidney', 'Diaphragm', 'Cystic duct', 'Common hepatic duct', 'Bile duct', 'Right hepatic duct', 'Left hepatic duct', 'Intrahepatic bile ducts'];
 

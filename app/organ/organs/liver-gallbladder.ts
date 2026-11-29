@@ -359,7 +359,7 @@ const parts: OrganPartDef[] = [
     rel: b('It leaves a gastric impression on the visceral surface of the left lobe; the lesser omentum joins them.', '在左葉臟面留下胃壓跡；兩者以小網膜相連。'),
     fn: b('Stores and churns food.', '暫存並攪拌食物。'),
   }, {opacity: .3, quiz: false}),
-  part('Duodenum', 'Duodenum (upper part)', '十二指腸（上段）', 'context', '#d9b48f', {
+  part('Duodenum', 'Duodenum', '十二指腸', 'context', '#d9b48f', {
     loc: b('Below the quadrate lobe and the gallbladder.', '位在方形葉與膽囊下方。'),
     rel: b('The bile duct passes behind its first part.', '膽管經它的第一部後方。'),
     fn: b('Receives bile from the bile duct.', '接收由膽管送來的膽汁。'),
