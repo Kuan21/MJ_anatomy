@@ -10,17 +10,30 @@
 import {readGlb, weld, loopSubdivide, clipPlane} from '../lib/organ-mesh.mjs';
 import {registerSurface} from '../lib/surface-register.mjs';
 import {add, sub, mul, lerp, len, unit, cross, verticesOf, merge, tubeThrough} from '../lib/organ-supply.mjs';
+import {quizModule} from '../quiz-modules.mjs';
+
+// The hilum order of the atlas vessels (front to back: renal vein, renal artery, renal pelvis) is the load-time shift of the main atlas (app/biomechanics-v2/renal-hilum-shift.ts); the vessels and the
+// ureter of this package get the same shift, so the two views agree and the pelvis built below leaves the hilum behind the artery.
+const {shiftHilumPart} = await quizModule('app/biomechanics-v2/renal-hilum-shift.ts');
 
 export const id = 'kidney';
 const SOURCES = {
   L: {url: 'https://cdn.humanatlas.io/digital-objects/ref-organ/kidney-male-left/v1.3/assets/3d-vh-m-kidney-l.glb', sha: '1e9f54281652d0b05c9ae54a06380a41a8d9c62c1036829180750995b1730fac', atlas: 'FJ3145', ureter: 'FJ3144', adrenal: 'FJ3129'},
   R: {url: 'https://cdn.humanatlas.io/digital-objects/ref-organ/kidney-male-right/v1.3/assets/3d-vh-m-kidney-r.glb', sha: 'f23bac3f62fd050b689bdee86bb8a20bff6997e830cb508c847f74c03c6a964b', atlas: 'FJ3147', ureter: 'FJ3146', adrenal: 'FJ3130'},
 };
+// Renal vessels of the atlas per side: [key suffix, ids]. The source meshes are cut into pieces (trunk, divisions, branches); pieces of one name are merged into one mesh.
+const VESSELS = {
+  L: [['renal artery', ['FJ2046', 'FJ3476']], ['anterior division of renal artery', ['FJ3458', 'FJ3459', 'FJ3460', 'FJ3461', 'FJ3462', 'FJ3463']], ['posterior division of renal artery', ['FJ3473', 'FJ3474', 'FJ3475']],
+    ['superior segmental artery', ['FJ2052']], ['inferior segmental artery', ['FJ2049']], ['posterior segmental artery', ['FJ2053', 'FJ2054']], ['ureteric branch of renal artery', ['FJ3481']], ['renal vein', ['FJ3477', 'FJ3478']]],
+  R: [['renal artery', ['FJ2038', 'FJ3576']], ['anterior division of renal artery', ['FJ3558', 'FJ3559', 'FJ3560', 'FJ3561', 'FJ3562', 'FJ3563']], ['posterior division of renal artery', ['FJ3573', 'FJ3574', 'FJ3575']],
+    ['superior segmental artery', ['FJ2042']], ['inferior segmental artery', ['FJ2043']], ['posterior segmental artery', ['FJ2045']], ['ureteric branch of renal artery', ['FJ3581', 'FJ3582']], ['renal vein', ['FJ3577', 'FJ3578']]],
+};
 const mean = P => { const c = [0, 0, 0], n = P.length / 3; for (let i = 0; i < P.length; i += 3) for (let k = 0; k < 3; k++) c[k] += P[i + k] / n; return c; };
 const cat = list => merge(list.map(m => ({positions: m.positions, indices: m.indices})));
 const near = (P, target, pick) => { let best = null, bd = pick > 0 ? -Infinity : Infinity; for (let i = 0; i < P.length; i += 3) { const p = [P[i], P[i + 1], P[i + 2]], d = len(sub(p, target)); if (pick > 0 ? d > bd : d < bd) { bd = d; best = p; } } return best; };
 
 export async function build({atlasPart, writer, download}) {
+  const shifted = id => { const m = atlasPart(id), pos = Float32Array.from(m.positions); shiftHilumPart(id, pos); return {positions: pos, indices: m.indices}; };
   const stats = {};
   for (const [side, S] of Object.entries(SOURCES)) {
     const name = side === 'L' ? 'Left' : 'Right';
@@ -47,7 +60,7 @@ export async function build({atlasPart, writer, download}) {
     const groups = [order.slice(-3), order.slice(3, -3), order.slice(0, 3)];   // upper, middle, lower (by height; the middle group takes the rest)
     const minor = [], major = [], junction = [];
     // the pelvis leaves through the hilum: from the middle of the sinus out along the hilum direction, then down to the top of the ureter
-    const ureter = atlasPart(S.ureter), uTop = verticesOf(ureter).reduce((b, p) => p[1] > b[1] ? p : b);
+    const ureter = shifted(S.ureter), uTop = verticesOf(ureter).reduce((b, p) => p[1] > b[1] ? p : b);
     const uCen = (() => { const top4 = verticesOf(ureter).filter(p => p[1] > uTop[1] - .004); return [0, 1, 2].map(k => top4.reduce((s, p) => s + p[k], 0) / top4.length); })();
     const P0 = add(S0, mul(toHilum, .016));   // the pelvis inside the hilum
     groups.forEach((grp, gi) => {
@@ -66,6 +79,8 @@ export async function build({atlasPart, writer, download}) {
     // ---- context: the ureter (from the pelvis down), the suprarenal gland ----
     const ut = clipPlane(ureter.positions, ureter.indices, [0, -1, 0], -(uTop[1] - .09));
     part(`${name} ureter`, ut); const adr = atlasPart(S.adrenal); part(`${name} suprarenal gland`, adr);
+    // ---- renal artery and vein (atlas meshes, with the hilum order of the main atlas) ----
+    for (const [suffix, ids] of VESSELS[side]) part(`${name} ${suffix}`, cat(ids.map(shifted)));
     stats[side] = {...reg.report, pyramids: pyr.length, papillae: pap.length, minorCalyces: minor.length, majorCalyces: major.length, pelvisMm: +(len(sub(P0, uCen)) * 1000).toFixed(1)};
   }
   return {stats};
