@@ -11,7 +11,7 @@ import {fileURLToPath} from 'node:url';
 import {createStream} from './lib/stream-writer.mjs';
 import {tube} from './lib/nerve-schematics.mjs';
 import {auditEnds, atlas, geom, surfacePieces, Grid, NOT_VESSELS, triDist} from './audit-vessel-ends.mjs';
-import {groinPlans, cutBeyondPlane, nearRemoved} from './lib/groin-weld.mjs';
+import {groinPlans, cutBeyondPlane, nearRemoved, centreLine} from './lib/groin-weld.mjs';
 import {weldSurface, endFrame as endFrameOf, bridgePath, sub, add, len, unit} from './lib/vessel-frames.mjs';
 import {loadFullAtlas, STREAMS} from './lib/full-atlas.mjs';
 import {loadVessels, analyse, bridgeable, regionTools, pointInside} from './lib/vessel-segments.mjs';
@@ -139,12 +139,34 @@ function clearFar(pt, ownId, joinId, wall, inward) {
 }
 // The path of the groin weld of an external iliac vessel (the same path the weld tube is built along): memoised. A connector whose target would lie on the cut-off tail or at the flat top of the femoral vessel joins this path instead.
 const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], weldCache = new Map();
+// The femoral vessel as it is drawn (the stream step smooths the limb vessels: its surface differs from the source mesh by a millimetre or two, and the source mesh has a ring every 17 mm), so the weld follows the centre line of the
+// delivered mesh, not the straight axis of the source mesh, which leaves the lumen a few millimetres further down (the end of the tube stood out of the vessel there).
+const shippedStream = JSON.parse(fs.readFileSync(file('public/models/atlas-stream.json'), 'utf8')), shippedBuf = new Map();
+function shippedPositions(id) {
+  const p = shippedStream.parts.find(q => q.id === id), url = shippedStream.chunks[p.chunk].url;
+  if (!shippedBuf.has(url)) shippedBuf.set(url, fs.readFileSync(file('public' + url)));
+  const b = shippedBuf.get(url);
+  if (p.pq) { const q = new Uint16Array(b.buffer, b.byteOffset + p.positions, p.vertexCount * 3); return Float32Array.from(q, (v, i) => p.pq[i % 3] + v * p.pq[3 + i % 3]); }
+  return new Float32Array(b.buffer.slice(b.byteOffset + p.positions, b.byteOffset + p.positions + p.vertexCount * 12));
+}
+// The veins keep the straight axis of the source mesh (their weld and roots passed every check in that form); the arteries follow the centre line (the femoral artery bends and the straight axis left its lumen).
+const VEIN_STRAIGHT = /vein/i;
 function weldOf(plan) {
-  if (!weldCache.has(plan.iId)) {
+  if (!weldCache.has(plan.iId) && VEIN_STRAIGHT.test(plan.iName)) {
     const ip = parts.get(plan.iId), fp = parts.get(plan.fId), rF = plan.rF;
     let Bin = add(plan.F0, plan.af, -1.2 * rF);
     for (let t = 1.2 * rF; t <= .03 && foreignAt(Bin, ip.id, fp.id, 'foreign'); t += .001) Bin = add(plan.F0, plan.af, -t);
-    weldCache.set(plan.iId, {Bin, path: bridgePath(plan.rim.c, plan.rim.axis, Bin, plan.af.map(x => -x), {n: 9, back: Math.max(.003, plan.rim.r * .6), over: .001})});
+    weldCache.set(plan.iId, {Bin, path: bridgePath(plan.rim.c, plan.rim.axis, Bin, plan.af.map(x => -x), {n: 9, back: Math.max(.003, plan.rim.r * .6), over: .001}), cl: centreLine(shippedPositions(plan.fId), plan.F0, plan.af, rF, 30, .0015), straight: true});
+  }
+  if (!weldCache.has(plan.iId)) {
+    const ip = parts.get(plan.iId), fp = parts.get(plan.fId), rF = plan.rF;
+    const cl = centreLine(shippedPositions(plan.fId), plan.F0, plan.af, rF, 30, .0015);
+    let k1 = cl.findIndex(q => q.s >= 1.2 * rF); if (k1 < 1) k1 = Math.min(3, cl.length - 1);
+    let kB = k1; while (kB < cl.length - 1 && cl[kB].s < .035 && foreignAt(cl[kB].c, ip.id, fp.id, 'foreign')) kB++;
+    const dirAt = k => unit(sub(cl[Math.min(k + 1, cl.length - 1)].c, cl[Math.max(k - 1, 0)].c)), Bin = cl[kB].c;
+    const head = bridgePath(plan.rim.c, plan.rim.axis, cl[k1].c, dirAt(k1), {n: 8, back: Math.max(.003, plan.rim.r * .6), over: 0}).slice(0, -1), path = [...head, ...cl.slice(k1 + 1, kB + 1).map(q => q.c)];
+    const headLen = head.slice(1).reduce((a, q, k) => a + len(sub(q, head[k])), 0), total = path.slice(1).reduce((a, q, k) => a + len(sub(q, path[k])), 0);
+    weldCache.set(plan.iId, {Bin, path, cl, kB, uHead: headLen / total, dirEnd: dirAt(kB)});
   }
   return weldCache.get(plan.iId);
 }
@@ -248,26 +270,28 @@ const groinReport = [];
   const meshDistance = (g, p) => { let m = Infinity; const P = g.pos, I = g.idx; for (let t = 0; t < I.length; t += 3) { const d = triDist(p, [P[I[t] * 3], P[I[t] * 3 + 1], P[I[t] * 3 + 2]], [P[I[t + 1] * 3], P[I[t + 1] * 3 + 1], P[I[t + 1] * 3 + 2]], [P[I[t + 2] * 3], P[I[t + 2] * 3 + 1], P[I[t + 2] * 3 + 2]]); if (d < m) m = d; } return m; };
   for (const plan of groinByIliac.values()) {
     const ip = parts.get(plan.iId), fp = parts.get(plan.fId), fg = geom(fp), rF = plan.rF, rimR = plan.rim.r;
-    const {Bin, path} = weldOf(plan);   // the end of the weld is a point on the femoral axis, below the top ring, that is clear of the vessels of other trees (the connector-end test)
+    const {Bin, path, uHead, straight} = weldOf(plan);   // the end of the weld is a point on the femoral axis, below the top ring, that is clear of the vessels of other trees (the connector-end test)
     const info = {pair: plan.iName + ' > ' + plan.fName, from: plan.rim.c.map(v => +(v * 1e3).toFixed(1)), to: Bin.map(v => +(v * 1e3).toFixed(1)), rimRadiusMm: +(rimR * 1e3).toFixed(1), femoralRadiusMm: +(rF * 1e3).toFixed(1), removedTriangles: plan.removedTriangles, branches: []};
     // the vessel meshes overlap at the groin, so a tube that crosses another vessel on its way is only reported; the end must be clear
     const bad = foreignAt(Bin, ip.id, fp.id, 'foreign');
     if (bad) { groinReport.push({...info, status: 'not built: the end of the weld lies in ' + bad.name + ' (' + bad.id + ')'}); continue; }
     info.crosses = [...new Set(path.map(q => foreignAt(q, ip.id, fp.id, 'foreign')).filter(Boolean).map(q => q.name))];
     const weldLen = path.slice(1).reduce((a, q, k) => a + len(sub(q, path[k])), 0);
-    piece(fp.id, tube(path, rimR * 1.04, rF * 1.04, Math.max(16, Math.ceil(weldLen * 1e3 / 1.2)), 12), plan.rim.c, 'bridge'); farEnds.push({id: ip.id, join: fp.id, at: Bin});   // the piece belongs to the femoral vessel: the end part of the iliac vessel already holds its upstream connectors, 90 mm away (stability check: detached piece)
+    piece(fp.id, tube(path, straight ? rimR * 1.04 : u => u <= uHead ? rimR * 1.04 + (rF * 1.04 - rimR * 1.04) * (u / uHead) : rF * 1.04 + (rF * .92 - rF * 1.04) * ((u - uHead) / (1 - uHead)), straight ? rF * 1.04 : 0, Math.max(16, Math.ceil(weldLen * 1e3 / 1.2)), 12), plan.rim.c, 'bridge'); farEnds.push({id: ip.id, join: fp.id, at: Bin});   // the piece belongs to the femoral vessel: the end part of the iliac vessel already holds its upstream connectors, 90 mm away (stability check: detached piece)
     info.lengthMm = +(weldLen * 1e3).toFixed(1); info.status = 'built';
     // branches that were joined to the tail and now stand free
     for (const row of rows) {
-      if (row.id === ip.id || row.id === fp.id || row.nearestSame !== ip.id || row.kind !== 'joined') continue;
-      if (!nearRemoved(plan, row.at, .004)) continue;
+      if (row.id === ip.id || row.id === fp.id || row.kind !== 'joined') continue;
+      if (row.nearestSame !== ip.id || !nearRemoved(plan, row.at, .004)) continue;
       const frame = endFrame(row.id, row.at), touch = Math.min(.0015, (frame?.radius ?? .0015) * .9);   // the continuity audit lists a gap larger than half the diameter
       if (keptDistance(plan, row.at) <= touch || meshDistance(fg, row.at) <= touch) continue;   // still touching what is left of the iliac vessel or the femoral vessel: nothing to join
-      const t = Math.max(rF, Math.min(.06, dot3(sub(row.at, plan.F0), plan.af.map(x => -x)))), target0 = add(plan.F0, plan.af, -t), toward = unit(sub(target0, row.at)), target = len(sub(target0, row.at)) < .0032 ? add(row.at, toward, .0032) : target0;   // a root shorter than 2.5 mm is not counted as a connector by the continuity audit: it runs at least 3.2 mm, into the femoral lumen
-      const rs = frame?.radius ?? .0015, bpath = bridgePath(row.at, frame?.dir ?? toward, target, toward, {n: 8, back: .0015, over: .001}), badB = foreignAt(target, row.id, fp.id, 'foreign'), name = parts.get(row.id).name;
-      if (badB) { info.branches.push({id: row.id, name, status: 'not built: the end of the root lies in ' + badB.name + ' (' + badB.id + ')'}); continue; }
+      const {cl} = weldOf(plan), order = cl.map((q, k) => ({k, d: len(sub(q.c, row.at))})).filter(q => cl[q.k].s >= 1.5 * rF || q.k >= 1).sort((a, b) => a.d - b.d);   // the root ends on the centre line of the femoral vessel (a cap stays inside the lumen)
+      let target = null, toward = null; for (const q of order.slice(0, 12)) { const c = cl[q.k].c; if (len(sub(c, row.at)) >= .0032 && !foreignAt(c, row.id, fp.id, 'foreign')) { target = c; toward = unit(sub(c, row.at)); break; } }   // a root shorter than 2.5 mm is not counted as a connector by the continuity audit: it runs at least 3.2 mm
+      const rs = frame?.radius ?? .0015, name = parts.get(row.id).name;
+      if (!target) { info.branches.push({id: row.id, name, status: 'not built: no point of the femoral centre line is clear of other vessels'}); continue; }
+      const bpath = bridgePath(row.at, frame?.dir ?? toward, target, toward, {n: 8, back: .0015, over: .0005});
       const rlen = bpath.slice(1).reduce((a, q, k) => a + len(sub(q, bpath[k])), 0);
-      piece(row.id, tube(bpath, rs, Math.max(rs, rF * .85), Math.max(16, Math.ceil(rlen * 1e3 / 1.2)), 12), row.at, 'bridge'); farEnds.push({id: row.id, join: fp.id, at: target});
+      piece(row.id, tube(bpath, rs, Math.min(Math.max(rs, rF * .7), rF * .8), Math.max(16, Math.ceil(rlen * 1e3 / 1.2)), 12), row.at, 'bridge'); farEnds.push({id: row.id, join: fp.id, at: target});
       info.branches.push({id: row.id, name, status: 'built', lengthMm: +(rlen * 1e3).toFixed(1), radiusMm: +(rs * 1e3).toFixed(1)});
     }
     groinReport.push(info);

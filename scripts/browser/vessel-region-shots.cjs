@@ -27,7 +27,11 @@ const VIEWS=[
  ['vs14-groin',[0.040,0.888,0.048],[0.4,0,1],0.12,'Left external iliac vein'],
  // the external iliac to femoral joints at the inguinal ligament (2026-11-29): the iliac vessel is selected; wide = 0.15 m, close = 0.07 m, the same angle for before and after
  ['gj-L-artery-wide',[0.052,0.900,0.025],[0.3,0,1],0.15,'Left external iliac artery'],['gj-L-artery-close',[0.052,0.905,0.020],[0.3,0,1],0.07,'Left external iliac artery'],['gj-R-artery-wide',[-0.050,0.900,0.025],[-0.3,0,1],0.15,'Right external iliac artery'],['gj-R-artery-close',[-0.050,0.906,0.016],[-0.3,0,1],0.07,'Right external iliac artery'],
+ ['gj-R-art-perf',[-0.050,0.903,0.020],[-0.3,0,1],0.07,'Set of perforating arteries'],['gj-R-art-epi',[-0.050,0.903,0.020],[-0.3,0,1],0.07,'Right inferior epigastric artery'],
  ['gj-L-vein-wide',[0.040,0.890,0.040],[0.3,0,1],0.15,'Left external iliac vein'],['gj-L-vein-close',[0.038,0.887,0.040],[0.3,0,1],0.07,'Left external iliac vein'],['gj-R-vein-wide',[-0.040,0.890,0.040],[-0.3,0,1],0.15,'Right external iliac vein'],['gj-R-vein-close',[-0.038,0.885,0.036],[-0.3,0,1],0.07,'Right external iliac vein'],
+ // the pelvic wall and the perineum (2026-11-29): internal iliac trunk and tributaries, internal pudendal vessels; wall = from the front-left / front-right above, perineum = from below
+ ['pw-L',[0.025,0.935,-0.06],[0.7,0.2,0.7],0.16],['pw-R',[-0.025,0.935,-0.06],[-0.7,0.2,0.7],0.16],['pw-L-side',[0.025,0.93,-0.06],[1,0.1,0],0.16],['pw-R-side',[-0.025,0.93,-0.06],[-1,0.1,0],0.16],
+ ['peri-below',[0,0.86,-0.02],[0,-1,0.3],0.20],['peri-L',[0.03,0.87,-0.04],[0.8,-0.5,0.3],0.16],['peri-R',[-0.03,0.87,-0.04],[-0.8,-0.5,0.3],0.16],['pud-top-L',[0.03,0.945,-0.05],[0.8,0.3,0.5],0.09],['pud-top-R',[-0.03,0.945,-0.05],[-0.8,0.3,0.5],0.09],
  ['pel-front-wide',[0,0.90,0.0],[0,0,1],0.50],['pel-front',[0.03,0.88,0.0],[0,0,1],0.28],['pel-left',[0,0.88,0.0],[1,0,0],0.32],['pel-top',[0,0.92,0.0],[0,1,0],0.36]];
 (async()=>{
  const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});

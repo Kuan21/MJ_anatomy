@@ -98,3 +98,21 @@ export function pointTriangleDistance(p, a, b, c) {
 }
 /** Whether a point lies within `within` metres of the removed part of an external iliac mesh (its triangles), for deciding which ends and targets belonged to the tail. */
 export const nearRemoved = (plan, p, within) => plan.status === 'ok' && plan.removedTris.some(t => pointTriangleDistance(p, t[0], t[1], t[2]) < within);
+
+/** The centre line of a vessel mesh from its top ring downwards (`step` metres at a time, `n` steps): the femoral vessel bends, so a straight line down its first 22 mm leaves the lumen further down. Each point is the lateral mean
+ *  of the vertices within 4 mm along the local axis (coarse meshes have a ring every 3 to 4 mm, so a thinner slice can be empty), the axis is the direction between the last two points. radius = mean distance of those vertices to the line.
+ *  Returns [{c, r, s}] (s = arc length from the top ring); stops where fewer than 6 vertices are near. */
+export function centreLine(positions, F0, af, rF, n = 40, step = .0015) {
+  const V = vertsOf(positions), out = [{c: F0, r: rF, s: 0}]; let a = af.map(x => -x), c = F0;
+  for (let k = 1; k <= n; k++) {
+    let p = add(c, a, step), win = [];
+    for (let it = 0; it < 3; it++) {
+      win = V.filter(v => { const d = sub(v, p); return Math.abs(dot(d, a)) < .004 && len(d) < rF * 3 + .004; }); if (win.length < 6) break;
+      const m = mean(win), d = sub(m, p), ax = dot(d, a); p = add(p, [d[0] - ax * a[0], d[1] - ax * a[1], d[2] - ax * a[2]]);
+    }
+    if (win.length < 6) break;
+    const r = win.reduce((q, v) => { const d = sub(v, p), ax = dot(d, a); return q + len([d[0] - ax * a[0], d[1] - ax * a[1], d[2] - ax * a[2]]); }, 0) / win.length;
+    a = unit(add(a, unit(sub(p, c)), 1)); out.push({c: p, r, s: out[k - 1].s + len(sub(p, c))}); c = p;
+  }
+  return out;
+}
