@@ -6,9 +6,9 @@
 
 | 類別 | 不重複詞數 | 意思 |
 |---|---|---|
-| 一、已有 | 1290 | 模型有，而且可以用搜尋／圖層揀到 |
+| 一、已有 | 1285 | 模型有，而且可以用搜尋／圖層揀到 |
 | 二、模型有但 UI 搵唔到 | 0 | 模型有幾何，但搜尋唔到（見下面清單；已修好者會喺「修復」一節列明） |
-| 三、模型冇 | 1088 | 交俾第 2 部分補模型 |
+| 三、模型冇 | 1093 | 交俾第 2 部分補模型 |
 | 骨性標誌 | 225 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
 | 雜訊（已略去） | 650 | 唔係解剖結構 |
 
@@ -678,7 +678,7 @@
 
 ## 頭部 I（顏面、腮腺、頭皮）　`解剖_0929`
 
-已有 90　·　UI 搵唔到 0　·　模型冇 66　·　骨標誌 7　·　雜訊 35
+已有 87　·　UI 搵唔到 0　·　模型冇 69　·　骨標誌 7　·　雜訊 35
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -695,6 +695,7 @@
 - Inferior labial a（下唇動脈）
 - Superior labial a（上唇動脈）
 - Lateral nasal a（鼻外側動脈）
+- Superficial temporal a（淺顳動脈）
 - External jugular v（外頸靜脈）
 - supratrochlear v（滑車上靜脈）
 - Lateral nasal v（走一路收集鼻外側靜脈）
@@ -706,8 +707,10 @@
 - Posterior auricular vein（耳後靜脈）
 - External jugular vein（外頸靜脈）
 - Danger Triangle
+- Superficial temporal artery（淺顳動脈）
 - Auriculotemporal nerve（耳顳神經）
 - Otic ganglion
+- Posterior auricular artery（耳後動脈）
 - Supratrochlear artery（滑車上動脈）
 - likely to be damaged A
 - division of the trigeminal nerve
@@ -755,7 +758,7 @@
 
 ## 頭部 II　`解剖_1013`
 
-已有 111　·　UI 搵唔到 0　·　模型冇 116　·　骨標誌 20　·　雜訊 57
+已有 109　·　UI 搵唔到 0　·　模型冇 118　·　骨標誌 20　·　雜訊 57
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -777,6 +780,7 @@
 - Middle meningeal artery（中腦膜動脈）
 - Tympanic plexus（鼓室神經叢）
 - Lesser petrosal nerve（小岩神經）
+- superficial temporal a（另一分支為淺顳動脈）
 - deep auricular a
 - anterior tympanic a
 - middle meningeal a
@@ -819,6 +823,7 @@
 - Descending palatine artery
 - Branches of the maxillary artery
 - synovial joint（屬於滑關節）
+- superficial temporal artery（淺顳動脈）
 - auriculotemporal n（主要以耳顳神經）
 - infrahyoid m
 - deepest in the parotid gland
@@ -882,7 +887,7 @@
 
 ## 頸部 II　`解剖_1020`
 
-已有 90　·　UI 搵唔到 0　·　模型冇 69　·　骨標誌 16　·　雜訊 45
+已有 89　·　UI 搵唔到 0　·　模型冇 70　·　骨標誌 16　·　雜訊 45
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -911,6 +916,7 @@
 - External jugular v（外頸靜脈）
 - Supraclavicular n（鎖骨上神經）
 - Middle Scalene m（中斜角肌）
+- Superior thyroid a（上甲狀腺動脈）
 - Superior laryngeal a（上喉動脈）
 - Spinal accessory n（副神經）
 - Ansa cervicalis Superior root
@@ -1103,7 +1109,7 @@
 
 ## 頭部 IV　`解剖_1117`
 
-已有 97　·　UI 搵唔到 0　·　模型冇 69　·　骨標誌 10　·　雜訊 20
+已有 95　·　UI 搵唔到 0　·　模型冇 71　·　骨標誌 10　·　雜訊 20
 
 **三、模型冇**
 
@@ -1122,6 +1128,8 @@
 - Ophthalmic vein（眼靜脈）
 - Ceruminous gland（含有耵聹腺）
 - Tympanic membrane（鼓膜）
+- Posterior auricular a（後耳動脈）
+- Superficial temporal a（淺顳動脈）
 - Auriculotemporal n（耳顳神經）
 - Superior tarsal muscle
 - statements regarding the ophthalmic nerve
