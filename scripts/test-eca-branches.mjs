@@ -2,6 +2,7 @@
 // laryngeal cartilages, clearance from the internal carotid artery and the internal jugular vein (reported for the vagus nerve), smoothness of every tube, nothing outside the skin.
 // Prints a table (mm) so the numbers can go into docs/eca-branches.md; fails on a rule that the model must satisfy.   node scripts/test-eca-branches.mjs [--table]
 import assert from 'node:assert/strict';
+import {quizModule} from './quiz-modules.mjs';
 import {loadWorld} from './lib/paokao-world.mjs';
 import {makeUtil, sub, add, mul, unit, len, dot} from './lib/paokao-util.mjs';
 import {closest} from './lib/heart-geom.mjs';
@@ -97,6 +98,10 @@ for (const side of ['Left', 'Right']) {
   check(y['superior thyroid artery'] < y['lingual artery'] && y['ascending pharyngeal artery'] < y['lingual artery'] && y['lingual artery'] < y['facial artery'] && y['facial artery'] <= y['occipital artery'] + 3 && y['occipital artery'] < y['posterior auricular artery'], `${side}: origin heights ${JSON.stringify(y)}`);
   check(Math.abs(y['lingual artery'] - horn.y * 1000) < 14, `${side}: lingual origin ${y['lingual artery']} mm vs top of the greater horn ${mm(horn.y)} mm`);
 }
+// the labial arteries of the face are shared anatomy: the female-only name rule (labia, labium) must not hide them in male mode
+{ const {matchesSex} = await quizModule('app/mj-sex.ts');
+  for (const s of out.filter(o => /labial/.test(o.name))) { const part = {name: s.name, system: 'arterial'}; check(matchesSex(part, 'male') && matchesSex(part, 'female'), `${s.name}: hidden in one of the sex modes`); }
+  check(!matchesSex({name: 'Left labium majus', system: 'reproductive'}, 'male'), 'labium majus must stay female only'); }
 if (table) console.table(rows);
 if (failures.length) { console.log(failures.join('\n')); process.exit(1); }
 console.log(`ECA branches: ${out.length} tubes (14 per side: 8 from the external carotid artery, 6 from its branches); origins on the artery wall, clear of bone and cartilage (smallest wall clearance ${Math.min(...rows.map(r => r.minBoneClear))} mm), not through the internal carotid artery or the internal jugular vein, smooth, inside the skin.`);

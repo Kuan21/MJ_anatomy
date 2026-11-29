@@ -60,11 +60,11 @@ export const BRANCHES = [
       course: ['Loops upward above the greater horn of the hyoid, then runs forward deep to hyoglossus into the tongue', '先在舌骨大角上方向上彎，再沿舌骨舌肌深面向前進入舌'],
       supply: ['Tongue, floor of the mouth and the sublingual gland', '舌、口腔底與舌下腺']}},
   {key: 'facial artery', en: 'facial artery', zh: '顏面動脈', r: [1.5, .9], even: true,
-    // over the lower border of the mandible at the front of masseter, then tortuous (alternating bends of 2 to 3 mm) and shallow (3.5 to 4.5 mm under the skin), obliquely towards a point about
+    // over the lower border of the mandible at the front of masseter, then tortuous (alternating bends of 3 to 4 mm) and shallow (3.5 to 4.5 mm under the skin), obliquely towards a point about
     // 8 to 10 mm lateral to the angle of the mouth, clear of the teeth; then up beside the nose to the side of the ala, where it gives the lateral nasal artery and goes on as the angular artery
     pts: [[33.5, 1521, 5], [30, 1527, 10], [23, 1530, 22], [22.5, 1522, 36],
-      {on: 'Mandible', near: [36, 1500, 40], off: 2.4}, {skin: [39, 1508], depth: 4.5, dir: 'front'}, {skin: [35, 1514], depth: 4.5, dir: 'front'}, {skin: [38, 1520], depth: 4, dir: 'front'},
-      {skin: [34, 1527], depth: 4, dir: 'front'}, {skin: [35.5, 1534], depth: 4, dir: 'front'}, {skin: [31, 1541], depth: 4, dir: 'front'}, {skin: [29, 1548], depth: 4, dir: 'front'},
+      {on: 'Mandible', near: [36, 1500, 40], off: 2.4}, {skin: [40, 1508], depth: 4.5, dir: 'front'}, {skin: [34, 1514], depth: 4.5, dir: 'front'}, {skin: [39.5, 1520], depth: 4, dir: 'front'},
+      {skin: [33, 1527], depth: 4, dir: 'front'}, {skin: [37, 1534], depth: 4, dir: 'front'}, {skin: [30.5, 1541], depth: 4, dir: 'front'}, {skin: [29, 1548], depth: 4, dir: 'front'},
       {skin: [25, 1553], depth: 3.5, dir: 'front'}, {skin: [23.5, 1559], depth: 3.5, dir: 'front'}, {skin: [21, 1564], depth: 3.5, dir: 'front'}],
     card: {origin: ['External carotid artery, just above the lingual artery', '頸外動脈，舌動脈起點稍上方'],
       course: ['Passes deep to the posterior belly of digastric and the submandibular gland, turns over the lower border of the mandible at the front of masseter, then runs a tortuous oblique course towards the angle of the mouth, superficial and lateral to the teeth, and up beside the nose; it ends as the angular artery at the medial angle of the eye', '經二腹肌後腹與下頜下腺深面，在咬肌前緣繞過下頜骨下緣，迂曲地斜向口角（在牙齒外側、較淺處），再沿鼻旁上行；終支為角動脈，到內眼角'],
