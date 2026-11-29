@@ -1,6 +1,6 @@
 # Quiz：腹部、骨盆與會陰
 
-Quiz、學習關卡與模擬考試的「腹部」區域（`#/quiz/abdomen`，骨盆與會陰區域隨後以同一做法加入）。第一級（點出位置）、第三級（寫出名稱）、學習關卡與模擬考試共用同一份題庫 `public/models/quiz-abdomen.json`，由 `scripts/prepare-quiz.mjs` 產生，規則在 `app/quiz/trunk.ts`，名稱比對在 `scripts/lib/trunk-quiz-source.mjs`。
+Quiz、學習關卡與模擬考試的「腹部」區域（`#/quiz/abdomen`）與「骨盆與會陰」區域（`#/quiz/pelvis`）。第一級（點出位置）、第三級（寫出名稱）、學習關卡與模擬考試共用同一份題庫 `public/models/quiz-abdomen.json`、`quiz-pelvis.json`，由 `scripts/prepare-quiz.mjs` 產生，規則在 `app/quiz/trunk.ts`，名稱比對在 `scripts/lib/trunk-quiz-source.mjs`。
 
 ## 題庫範圍
 
@@ -28,3 +28,15 @@ Quiz、學習關卡與模擬考試的「腹部」區域（`#/quiz/abdomen`，骨
 ## 檢查
 
 `scripts/test-quiz-trunk.mjs`：每個區段與類別都有題目、每個構造有網格與唯一區段、中英文名都有、沒有重複、沒有一個名稱對兩個構造、沒有筆記字樣與廣東話、資料卡欄位有文字、深層內臟被前層遮住的規則、每個區段與系統都可成題。`scripts/report-quiz-trunk.mjs --check`：`docs/quiz-trunk-pool.md`（可出題構造、排除清單、必考清單覆蓋）與題庫一致。
+
+## 骨盆與會陰
+
+同一套做法（`pelvisExclusion`、`pelvisSection`、`pelvisLayerOf`）。來源除了腹部用的圖譜與補充構造，還有骨性標誌、內陰動脈與前庭球等課程整理包的構造、女性生殖器官包、盆腔腹膜與陷凹，以及骨盆的關節組織（薦髂韌帶、薦棘與薦粗隆韌帶、恥骨聯合等）。區段：骨盆骨與韌帶、盆壁與盆底肌、盆腔血管、盆腔神經、男性生殖、女性生殖、泌尿與直腸與腹膜。
+
+### 男女性別
+
+主站的骨盆有男、女兩套（男性用 BodyParts3D，女性用 Human Reference Atlas 的女性器官與女性髖骨、薦骨、膀胱、輸尿管）。題庫每個構造有 `sex`（只屬男性、只屬女性，沒有則兩性共有）：
+
+- 男性構造（前列腺、精囊、睪丸、陰莖等）的題目只畫男性骨盆；女性構造（子宮、卵巢、陰道、陰蒂、前庭球等）的題目只畫女性骨盆。任何一題都不會同時出現另一性別的構造。
+- 兩性共有的構造（髖骨、盆底肌、血管、神經等）只出一次，用男性骨盆。
+- 女性版本的髖骨、薦骨、膀胱、輸尿管、盆底肌與骨性標誌，名稱與男性版本相同，是同一構造畫在女性骨盆上：它們標記 `contextOnly`，只在女性構造的題目裡作為背景畫出，不會被出題、也不進學習關卡與模擬考試。
