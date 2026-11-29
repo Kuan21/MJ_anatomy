@@ -176,8 +176,10 @@ export function refineZygomaticusMinor(positions, side, bonesOfSide = []) {
   const CLEAR = .0006, fields = bonesOfSide.map(b => surfaceField(b, 'front', {x: side > 0 ? [0, .09] : [-.09, 0], y: [1.53, 1.62]}));
   const boneZ = (x, y) => { let z = NaN; for (const fz of fields) { const q = fz(x, y); if (Number.isFinite(q)) z = Number.isFinite(z) ? Math.max(z, q) : q; } return z; };
   const line = u => [0, 1, 2].map(k => I[k] + d[k] * u), h = u => { const p = line(u); return p[2] - boneZ(p[0], p[1]); };
-  const h0 = h(.04), h1 = h(.96);
-  if (Number.isFinite(h0) && Number.isFinite(h1)) for (let i = 0; i < n; i++) { const u = fr[i], p = line(u), hb = h(u); if (Number.isFinite(hb)) P[i * 3 + 2] += (h0 + (h1 - h0) * u) - hb; }
+  // sampled along the strap and smoothed (the zygomatic bone and the maxilla meet at a step in the height fields; an unsmoothed shift would crease the muscle there)
+  const S = 32, hs = gaussian(Array.from({length: S + 1}, (_, j) => h(j / S)), 3), h0 = hs[1], h1 = hs[S - 1];
+  const hAt = u => { const x = Math.min(S, Math.max(0, u * S)), j = Math.min(S - 1, Math.floor(x)), w = x - j; return hs[j] * (1 - w) + hs[j + 1] * w; };
+  if (Number.isFinite(h0) && Number.isFinite(h1)) for (let i = 0; i < n; i++) { const u = fr[i], hb = hAt(u); if (Number.isFinite(hb)) P[i * 3 + 2] += (h0 + (h1 - h0) * u) - hb; }
   // the deep face of the moved piece follows the bone: a vertex less than CLEAR in front of the front surface of the zygomatic bone or the maxilla (height fields) is moved forward, at most 1.5 mm
   for (let i = 0; i < n; i++) { const x = P[i * 3], y = P[i * 3 + 1]; let need = -Infinity;
     for (const fz of fields) { const z = fz(x, y); if (Number.isFinite(z)) need = Math.max(need, z + CLEAR - P[i * 3 + 2]); }
