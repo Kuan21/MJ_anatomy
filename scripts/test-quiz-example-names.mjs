@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));   // .pathname gives /C:/… on Windows
 const src = fs.readFileSync(root + 'app/quiz/name-example.ts', 'utf8');
-const files = {'lower-limb': 'quiz-lower', 'upper-limb': 'quiz-upper', thorax: 'quiz-thorax', back: 'quiz-back', heart: 'quiz-heart', lung: 'quiz-lung', brain: 'quiz-brain', 'head-neck': 'quiz-head-neck', ear: 'quiz-ear', stomach: 'quiz-stomach'};
+const files = {head: 'quiz-head-neck', neck: 'quiz-head-neck', 'lower-limb': 'quiz-lower', 'upper-limb': 'quiz-upper', thorax: 'quiz-thorax', back: 'quiz-back', heart: 'quiz-heart', lung: 'quiz-lung', brain: 'quiz-brain', 'head-neck': 'quiz-head-neck', ear: 'quiz-ear', stomach: 'quiz-stomach'};
 let n = 0;
 for (const m of src.matchAll(/^\s*'?([a-z-]+)'?:\s*\['([^']+)',\s*'([^']+)'\]/gm)) {
   const [, region, en, zh] = m, file = root + `public/models/${files[region] ?? 'quiz-' + region}.json`;
@@ -15,5 +15,5 @@ for (const m of src.matchAll(/^\s*'?([a-z-]+)'?:\s*\['([^']+)',\s*'([^']+)'\]/gm
   assert.ok(names.some(([, c]) => c.includes(zh)), `${region}: "${zh}" is a structure of the region`);
   n++;
 }
-assert.ok(n >= 10, 'at least the ten regions have an example');
+assert.ok(n >= 12, 'at least the twelve regions have an example');
 console.log(`quiz example names: ${n} regions`);

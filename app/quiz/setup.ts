@@ -1,3 +1,4 @@
+import {splitHeadNeckChoice} from './headneck-part';
 import {QUIZ_CATEGORIES, QUIZ_REGIONS, orderedRegions, questionPool, regionIds, type QuizCatalogue, type QuizCategory, type QuizRegionId, type QuizSettings, type QuizSide} from './catalogue';
 import {namingPool} from './level2';
 import {defaultStore, type Store} from './lesson-progress';
@@ -32,7 +33,7 @@ export function loadSetup(store: Store | null = defaultStore()): QuizSetup {
     const v = JSON.parse(raw) as Partial<QuizSetup>;
     const known = new Set<string>(regionIds());
     const regions: Record<string, string[]> = {};
-    for (const [id, sections] of Object.entries(v.regions ?? {})) if (known.has(id) && Array.isArray(sections)) {
+    for (const [id, sections] of splitHeadNeckChoice(v.regions)) if (known.has(id) && Array.isArray(sections)) {
       const valid = new Set(QUIZ_REGIONS[id as QuizRegionId].sections.map(s => s.id));
       const keep = sections.filter(x => typeof x === 'string' && valid.has(x));
       regions[id] = keep.length ? keep : ['all'];

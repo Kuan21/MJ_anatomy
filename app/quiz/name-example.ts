@@ -16,6 +16,8 @@ export const NAME_EXAMPLE: Partial<Record<QuizRegionId, [string, string]>> = {
   lung: ['Lingula of left lung', '左肺舌葉'],
   brain: ['Hippocampus', '海馬'],
   'head-neck': ['Masseter', '咬肌'],
+  head: ['Masseter', '咬肌'],
+  neck: ['Sternocleidomastoid', '胸鎖乳突肌'],
   ear: ['Tympanic membrane', '鼓膜'],
   stomach: ['Pyloric antrum', '幽門竇'],
 };

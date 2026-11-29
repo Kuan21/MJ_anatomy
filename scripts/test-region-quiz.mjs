@@ -98,7 +98,8 @@ const expected = {
 }
 let total = 0;
 for (const regionId of Object.keys(QUIZ_REGIONS)) {
-  const def = QUIZ_REGIONS[regionId], catalogue = JSON.parse(fs.readFileSync('public/models/' + def.file));
+  const def = QUIZ_REGIONS[regionId]; if (def.view) continue; // 頭 and 頸 are views of the head-and-neck bank: their questions are checked once, under head-neck
+  const catalogue = JSON.parse(fs.readFileSync('public/models/' + def.file));
   assert.equal(catalogue.region ?? 'lower-limb', regionId);
   assert.equal(regionOfHash(def.hash), regionId);
   const regionSystems = (def.systems ?? QUIZ_SYSTEMS.filter(s => s.id !== 'cardiac' && s.id !== 'respiratory' && s.id !== 'brain' && s.id !== 'headorgan' && s.id !== 'ear' && s.id !== 'viscera' && s.id !== 'eye' && s.id !== 'trunkorgan').map(s => s.id)).map(id => QUIZ_SYSTEMS.find(s => s.id === id));
