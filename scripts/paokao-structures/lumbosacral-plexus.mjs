@@ -73,8 +73,9 @@ export default function lumbosacralPlexus(U) {
       const wall = [[.13, 1.075, .0], [.13, 1.07, .03], [.115, 1.06, .06], [.08, 1.035, .085]].map(([x, y, z]) => U.onSurface(ta, P(sx * x, y, z), -.002));
       const sub12 = [t12, ...ribPts, ...wall];
       tubeSpec(`${S.w} subcostal nerve`, `${S.zh}肋下神經`, [{pts: sub12, r: [.0015, .0010], samples: 44}], nerveCard(['Anterior ramus of T12', '第十二胸神經前支'], ['Runs along the lower border of the 12th rib, in front of quadratus lumborum, then between transversus abdominis and internal oblique forwards in the abdominal wall (schematic model)', '沿第十二肋下緣、腰方肌前方走行，再於腹橫肌與腹內斜肌之間向前（示意模型）'], ['Supplies the lowest part of the anterior abdominal wall muscles and the skin over the anterior gluteal region and above the inguinal ligament', '支配前腹壁最下部的肌肉，以及臀前區與腹股溝韌帶上方的皮膚']));
-      const pecten = U.onSurface(`${S.w} hip bone @male`, P(sx * .05, .905, .02), .004), pec = `${S.w} pectineus`;
-      const aon = [ramusEnd(2), add(lerp(ramusEnd(2), ramusEnd(3), .5), P(sx * .006, 0, .004)), U.onSurface(`${S.w} psoas major`, P(sx * .03, .98, .0), .002), pecten, U.onSurface(pec, add(pecten, P(sx * .005, -.02, .012)), .0015)];
+      const pecten = U.onSurface(`${S.w} hip bone @male`, P(sx * .045, .905, .015), .004), pec = `${S.w} pectineus`;
+      // down the medial border of psoas and behind the external iliac vessels to the pecten
+      const aon = [ramusEnd(2), add(lerp(ramusEnd(2), ramusEnd(3), .5), P(sx * .006, 0, .004)), U.onSurface(`${S.w} psoas major`, P(sx * .026, .975, -.02), .002), P(sx * .042, .935, -.028), pecten, U.onSurface(pec, add(pecten, P(-sx * .004, -.02, .008)), .0015)];
       tubeSpec(`${S.w} accessory obturator nerve`, `${S.zh}副閉孔神經`, [{pts: aon, r: [.0011, .0009], samples: 36}], nerveCard(['Anterior rami of L3–L4 (present in about one person in ten)', '第三、四腰神經前支（約十人中一人有）'], ['Descends along the medial border of psoas and passes over the superior pubic ramus, behind pectineus, instead of through the obturator canal (schematic model)', '沿腰大肌內側緣下行，越過上恥骨枝至恥骨肌後方，而非經閉孔管（示意模型）'], ['Supplies pectineus and the hip joint; joins the obturator nerve', '支配恥骨肌與髖關節；與閉孔神經相連']));
     }
     // ---------- lumbosacral trunk: part of L4 and all of L5, down over the ala of the sacrum to join the sacral plexus
