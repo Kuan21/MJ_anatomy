@@ -12,9 +12,9 @@ const BASE=process.env.BASE||'/';const sleep=ms=>new Promise(r=>setTimeout(r,ms)
  await p.waitForFunction(()=>document.querySelector('[data-testid=load-bar]')?.getAttribute('aria-valuenow')==='100',null,{timeout:3600000,polling:2000});await sleep(8000);
  const nav='.region-bar',btn=t=>p.locator(`${nav} button`,{hasText:new RegExp('^'+t+'$')}).first();
  const real=async loc=>{const bx=await loc.boundingBox();await p.mouse.click(bx.x+bx.width/2,bx.y+bx.height/2);};
- await real(btn('骨盆與會陰'));await sleep(3000);await real(btn('骨盆壁'));await sleep(8000);await p.mouse.move(5,5);
+ await real(btn('骨盆與會陰'));await sleep(3000);await real(btn(process.env.SUB||'骨盆壁'));await sleep(8000);await p.mouse.move(5,5);
  await p.screenshot({path:`${out}/view.png`});console.log('view');
- const title=()=>p.evaluate(()=>{const e=document.querySelector('.info-card h1, .info-card h2, [data-testid=info-title], .selection-card h2, aside h2, aside h1');return e?e.textContent.trim():null;});
+ const title=()=>p.evaluate(()=>[...document.querySelectorAll('h1,h2,h3,[class*=title]')].map(e=>e.textContent.trim()).filter(t=>/artery|vein|nerve|muscle|ligament|plexus|bone|ilium|sacrum/i.test(t)&&t.length<80).slice(0,4).join(' | '));
  for(const pt of pts){const [x,y]=pt.split(',').map(Number);await p.mouse.click(x,y);await sleep(4000);
   const t=await title();await p.screenshot({path:`${out}/pick-${x}-${y}.png`});console.log('pick',x,y,'->',t);
   await p.keyboard.press('Escape');await sleep(1500);}
