@@ -389,7 +389,7 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .exam-station-row p{margin:4px 0 0;font-size:12px;color:var(--quiz-muted)}
 .exam-app .quiz-name-actions .quiz-primary{white-space:nowrap;width:100%}
 .exam-station-item{margin-bottom:6px}.exam-station-item .exam-station-row{margin-bottom:0}
-.quiz-app .exam-review-angle{margin-top:6px;min-height:36px;padding:0 12px;border:1px solid var(--quiz-line);border-radius:8px;background:#fff;font-size:12px;font-weight:600}
+.quiz-app .exam-review-angle{margin-top:6px;min-height:44px;padding:0 16px;border:1px solid var(--quiz-line);border-radius:8px;background:#fff;font-size:12px;font-weight:600}
 .exam-review-stage{position:relative;height:min(52vh,360px);margin-top:6px;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#cbd2d6 0%,#cbd2d6 58%,#dfe4e7 100%);isolation:isolate}
 .exam-review-caption{position:absolute;left:0;right:0;bottom:0;margin:0;padding:6px 12px;font-size:12px;color:#2f4452;background:rgba(255,255,255,.78)}
 @media(max-width:700px){
@@ -426,12 +426,11 @@ button.quiz-review-item:hover{background:#f4f7f9}
 
 /* Setup, mock exam and learn pages: a heading across the page, then one white card (settings left, scope right, start at the bottom right); stacked on an iPad in portrait and on a phone */
 .quiz-setup-wide{display:block;max-width:1200px;margin:0 auto;padding:44px 42px 70px}
-.quiz-intro-wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;padding-top:0;margin-bottom:30px;max-width:none}
-.quiz-intro-wide>.quiz-kicker{grid-column:1/-1}
-.quiz-intro-wide>h1{grid-column:1;grid-row:2 / span 4;align-self:center;margin:6px 0}
-.quiz-intro-wide>p,.quiz-intro-wide>ul{grid-column:2;margin-top:0}
-.quiz-intro-wide>.quiz-scope{max-width:none;margin-bottom:0}
-.quiz-intro-wide>.exam-rules{margin-top:0}
+.quiz-intro-wide{display:block;padding-top:0;margin-bottom:26px;max-width:none}
+.quiz-intro-wide>h1{margin:8px 0 10px}
+.quiz-intro-wide>p,.quiz-intro-wide>ul{max-width:none;margin:0 0 6px;font-size:13px;line-height:1.7}
+.quiz-intro-wide>.quiz-scope{max-width:none;margin-bottom:0;font-size:12px}
+.quiz-intro-wide>.exam-rules{margin:0 0 6px;padding-left:18px;font-size:12px;line-height:1.7}
 .quiz-hub-intro.quiz-intro-wide{max-width:none}
 .quiz-setup-bigcard{padding:32px;border-radius:24px}
 .quiz-setup-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
@@ -443,9 +442,6 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .quiz-hub-regions.quiz-setup-bigcard{margin-top:0}
 @media(max-width:900px){
   .quiz-app .quiz-setup-wide{padding:26px 20px 38px}
-  .quiz-intro-wide{grid-template-columns:1fr}
-  .quiz-intro-wide>h1{grid-row:auto}
-  .quiz-intro-wide>p,.quiz-intro-wide>ul{grid-column:1}
   .quiz-setup-bigcard{padding:20px;border-radius:20px}
   .quiz-setup-split{grid-template-columns:1fr}
   .quiz-setup-split>.quiz-setup-options{padding-right:0;padding-bottom:6px}
@@ -470,4 +466,17 @@ button.quiz-review-item:hover{background:#f4f7f9}
   .quiz-setup-scopecard{padding:20px;border-radius:20px}
   .quiz-setup-scopecard>.quiz-start-row{justify-content:stretch}
   .quiz-setup-scopecard>.quiz-start-row .quiz-primary{width:100%}
+}
+/* Setup and mock exam, side by side: the settings column is tightened and stretched to the height of the scope card, so its last line (記住設定) ends level with the card's bottom edge */
+@media(min-width:901px){
+  .quiz-setup-split{align-items:stretch}
+  .quiz-setup-split>.quiz-setup-options{display:flex;flex-direction:column;justify-content:space-between;padding:0}
+  .quiz-setup-options fieldset{margin-bottom:10px}
+  .quiz-setup-options legend{margin-bottom:8px}
+  .quiz-setup-options .quiz-system-grid{gap:6px}
+  .quiz-setup-options .quiz-system-grid>button{min-height:46px;padding:6px 10px}
+  .quiz-setup-options .quiz-level-grid>button{min-height:60px;padding:8px 13px}
+  .quiz-setup-options .setup-remember{margin:0}
+  .quiz-setup-options .setup-custom{margin-top:6px}
+  .quiz-setup-options .quiz-category-tools{margin-top:2px}
 }
