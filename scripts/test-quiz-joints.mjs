@@ -11,7 +11,7 @@ const {structureCard} = await quizModule('app/quiz/card.ts');
 const {JOINT_EXCLUSION_REASONS, jointKey} = await quizModule('app/quiz/joints.ts');
 
 const report = JSON.parse(fs.readFileSync('.sites-runtime/quiz-joints-report.json', 'utf8'));
-const asked = new Set(['lower-limb', 'upper-limb', 'thorax', 'back', 'head-neck']);
+const asked = new Set(['lower-limb', 'upper-limb', 'thorax', 'back', 'head-neck', 'pelvis']);
 assert.ok(QUIZ_CATEGORIES.some(c => c.id === 'joint' && c.label === '關節' && c.english === 'Joints'), 'category joint is missing');
 const doc = fs.readFileSync('docs/quiz-joints.md', 'utf8');
 for (const [reason, text] of Object.entries(JOINT_EXCLUSION_REASONS)) assert.ok(doc.includes(text), `docs/quiz-joints.md does not state the reason "${reason}": ${text}`);
@@ -53,20 +53,20 @@ const inCatalogue = (region, c) => JSON.parse(fs.readFileSync(`public/models/${Q
 for (const c of report) {
   if (c.reason) {
     assert.ok(JOINT_EXCLUSION_REASONS[c.reason], `${c.name}: undocumented reason ${c.reason}`);
-    if (c.reason === 'region-missing') assert.ok(['pelvis', 'trunk-other'].includes(c.region), `${c.name}: region-missing for ${c.region}`);
+    if (c.reason === 'region-missing') assert.ok(['trunk-other'].includes(c.region), `${c.name}: region-missing for ${c.region}`);
     if (asked.has(c.region)) assert.ok(!inCatalogue(c.region, c), `${c.name}: excluded (${c.reason}) but present in ${c.region}`);
   } else assert.ok(asked.has(c.region) && inCatalogue(c.region, c), `${c.name}: not excluded but missing from ${c.region}`);
 }
 assert.ok(!report.some(c => c.reason === 'region-missing' && asked.has(c.region)));
 
 // docs/quiz-joints-pool.md
-const regionLabel = {'lower-limb': '下肢', 'upper-limb': '上肢', thorax: '胸腔', back: '背部'};
+const regionLabel = {'lower-limb': '下肢', 'upper-limb': '上肢', thorax: '胸腔', back: '背部', pelvis: '骨盆與會陰'};
 const group = rows => {const m = new Map(); for (const r of rows) {const k = r.base; (m.get(k) ?? m.set(k, []).get(k)).push(r);} return [...m.values()];};
 const label = rows => `${rows[0].base}${rows[0].chinese ? `（${rows[0].chinese.replace(/^[左右]/, '')}）` : ''} [${[...new Set(rows.map(r => r.side))].join('/')}]`;
 const lines = ['# Quiz 關節題庫範圍（關節 Joints）', '', '此檔由 `node scripts/test-quiz-joints.mjs --write` 產生，請勿手改。規則見 `docs/quiz-joints.md`。以「構造」計（左右各算一個）。', '',
   '## 各部位題數', '', '| 部位 | 關節構造（可出題） | 不出題 |', '| --- | --- | --- |',
   ...Object.entries(regionLabel).map(([r, l]) => `| ${l} | ${counts[r]} | ${report.filter(c => c.reason && c.region === r).length} |`),
-  `| 骨盆／頭頸／其他（部位尚未開放） | 0 | ${report.filter(c => !asked.has(c.region)).length} |`, ''];
+  `| 頭頸／其他（部位尚未開放） | 0 | ${report.filter(c => !asked.has(c.region)).length} |`, ''];
 for (const [reason, text] of Object.entries(JOINT_EXCLUSION_REASONS)) {
   const rows = report.filter(c => c.reason === reason), groups = group(rows);
   if (!groups.length) continue;
