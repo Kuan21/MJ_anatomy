@@ -1295,18 +1295,10 @@
 - 上直腸靜脈（Superior rectal vein）：缺 主要分支
 - 子宮靜脈（uterine vein）：缺 來源、走向、主要分支、引流範圍
 
-### 腹盆器官構造：26 / 43 項資料完整
+### 腹盆器官構造：34 / 43 項資料完整
 
 - 提肛肌腱弓（Tendinous arch of levator ani）：缺 說明
 - 直腸（Rectum）：缺 說明
-- 陰莖海綿體（Corpus cavernosum of penis）：缺 說明
-- 尿道海綿體（Corpus spongiosum of penis）：缺 說明
-- 龜頭（Glans penis）：缺 說明
-- 輸精管（deferent duct）：缺 說明
-- 副睪（epididymis）：缺 說明
-- 精囊（seminal vesicle）：缺 說明
-- 睪丸（testis）：缺 說明
-- 前列腺（Prostate）：缺 說明
 - 尿道（Urethra）：缺 說明
 - 陰蒂頭（Glans of clitoris）：缺 說明
 - 陰蒂體（Body of clitoris）：缺 說明

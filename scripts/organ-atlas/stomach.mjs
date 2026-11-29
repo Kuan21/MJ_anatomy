@@ -2,7 +2,7 @@
 // its regions are marked on that surface (triangle labels, no new meshes). The abdominal oesophagus and the first part of the duodenum come from the same atlas as context.
 //   zone channel : 1 cardia, 2 fundus, 3 body, 4 pyloric antrum, 5 pyloric canal      (a partition of the stomach surface)
 //   line channel : 1 lesser curvature, 2 greater curvature, 3 angular incisure, 5 cardial notch (thin term lines, see below), 4 pyloric sphincter band (6, 7: overlaps)
-import {weld, loopSubdivide, graphOf, dijkstra, compact, clipPlane, distToPolyline, smoothPolyline} from '../lib/organ-mesh.mjs';
+import {weld, loopSubdivide, graphOf, dijkstra, compact, clipPlane, distToPolyline, smoothPolyline, vertexNormals} from '../lib/organ-mesh.mjs';
 import {buildSupply} from './stomach-supply.mjs';
 
 export const id = 'stomach';
@@ -19,8 +19,11 @@ export function build({atlasPart, nervePart, paokaoPart, writer}) {
   const cardiaPt = bestE[1], pylorusPt = bestD[1];
   const s = loopSubdivide(w.positions, w.indices, 3), adj = graphOf(s.positions, s.indices), n = s.positions.length / 3;
   const c0 = nearest(s, cardiaPt), p0 = nearest(s, pylorusPt);
-  // lesser curvature: the shortest way over the surface from cardia to pylorus
-  const fromC = dijkstra(adj, [c0]), lesser = []; for (let v = p0; v >= 0; v = fromC.prev[v]) lesser.push(v); lesser.reverse();
+  // lesser curvature: the way from cardia to pylorus along the right, concave border of the stomach, where the front and back walls meet (the surface faces neither forwards nor
+  // backwards). The shortest way over the surface ran over the back wall for most of its length and could not be seen from the front (user 2026-11-28); a step is made cheap where the
+  // surface normal has no front-back component, so the path keeps to the border.
+  const N = vertexNormals(s.positions, s.indices), facing = v => N[v * 3 + 2];
+  const fromC = dijkstra(adj, [c0], (a, b, len) => len * (.05 + 2 * ((facing(a) + facing(b)) / 2) ** 2)), lesser = []; for (let v = p0; v >= 0; v = fromC.prev[v]) lesser.push(v); lesser.reverse();
   const arc = [0]; for (let i = 1; i < lesser.length; i++) arc.push(arc[i - 1] + D(pt(s, lesser[i - 1]), pt(s, lesser[i])));
   const lesserLen = arc.at(-1);
   const dl = dijkstra(adj, lesser), dMax = Math.max(...dl.dist);
@@ -31,12 +34,14 @@ export function build({atlasPart, nervePart, paokaoPart, writer}) {
   { let far = c0, fd = -1; for (let v = 0; v < n; v++) if (D(pos(v), pos(c0)) < .015 && D(pos(v), pos(c0)) > .011 && dl.dist[v] > fd) { fd = dl.dist[v]; far = v; } apex = far; }
   const ridge = dijkstra(adj, [p0], (a, b, len) => len * (.02 + Math.pow(1 - (dl.dist[a] + dl.dist[b]) / 2 / dMax, 2)));
   const greater = []; for (let v = apex; v >= 0; v = ridge.prev[v]) greater.push(v);
-  // angular incisure: the sharpest bend of the lesser curvature in its lower part
+  // angular incisure: the notch of the lesser curvature seen from the front, i.e. its sharpest bend in the front view (x and y only), in its middle part. The border also runs
+  // forwards from the cardia to the body (the body lies in front of the cardia); that stretch hardly moves in the front view, so the bend is measured only over steps that do.
   const at = f => { let i = lesser.findIndex((_, k) => arc[k] >= f * lesserLen); return i < 0 ? lesser.length - 1 : i; };
   let incisure = at(.6), bestTurn = -1; const win = .09 * lesserLen;
-  for (let i = at(.45); i < at(.92); i++) { const a = lesser.findIndex((_, k) => arc[k] >= arc[i] - win), b = lesser.findIndex((_, k) => arc[k] >= arc[i] + win);
-    if (a < 0 || b < 0) continue; const u = pos(lesser[i]).map((x, k) => x - pos(lesser[a])[k]), v = pos(lesser[b]).map((x, k) => x - pos(lesser[i])[k]);
-    const cos = (u[0] * v[0] + u[1] * v[1] + u[2] * v[2]) / (Math.hypot(...u) * Math.hypot(...v) || 1), turn = Math.acos(Math.max(-1, Math.min(1, cos))); if (turn > bestTurn) { bestTurn = turn; incisure = i; } }
+  for (let i = at(.45); i < at(.75); i++) { const a = lesser.findIndex((_, k) => arc[k] >= arc[i] - win), b = lesser.findIndex((_, k) => arc[k] >= arc[i] + win);
+    if (a < 0 || b < 0) continue; const u = [0, 1].map(k => pos(lesser[i])[k] - pos(lesser[a])[k]), v = [0, 1].map(k => pos(lesser[b])[k] - pos(lesser[i])[k]);
+    if (Math.hypot(...u) < .004 || Math.hypot(...v) < .004) continue;
+    const cos = (u[0] * v[0] + u[1] * v[1]) / (Math.hypot(...u) * Math.hypot(...v)), turn = Math.acos(Math.max(-1, Math.min(1, cos))); if (turn > bestTurn) { bestTurn = turn; incisure = i; } }
   const aiV = lesser[incisure], ai = pos(aiV);
   // zones: smooth boundaries (planes and spheres, not mesh-edge distances)
   const cardiaP = pos(c0), pylorusP = pos(p0), cardiaR = .015, canalLen = .026, sphincterLen = .009;
