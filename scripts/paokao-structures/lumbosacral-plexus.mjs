@@ -84,7 +84,7 @@ export default function lumbosacralPlexus(U) {
     const lst = [L[3], add(L[3], P(sx * .014, -.012, .010)), add(lerp(L[4], ala, .45), P(sx * .006, 0, .004)), add(ala, P(0, 0, .004)), near(nv('Sciatic nerve'), sciTop)];
     tubeSpec(`${S.w} lumbosacral trunk`, `${S.zh}腰薦神經幹`, [{pts: lst, r: [.0022, .0024], samples: 30}, {pts: curve(L[4], lst[2], mul(forward, .3)), r: [.0021, .0021], samples: 14}],
       nerveCard(['Part of the anterior ramus of L4 joined by the anterior ramus of L5', 'L4 前支的一部分與 L5 前支合成'], ['Descends over the ala of the sacrum, medial to psoas and the obturator nerve, into the pelvis to join S1 in the sacral plexus (schematic model)', '越過薦骨翼、在腰大肌與閉孔神經內側下行入骨盆，與 S1 合入薦神經叢（示意模型）'],
-        ['Carries the L4–L5 fibres of the sciatic, superior and inferior gluteal nerves; compressed by a fetal head or a pelvic mass (foot drop)', '攜帶坐骨神經、臀上與臀下神經的 L4–L5 纖維；胎頭或盆腔腫塊壓迫時可致垂足']));
+        ['Carries the L4–L5 fibres of the sciatic, superior and inferior gluteal nerves; compressed by a fetal head or a pelvic mass (foot drop)', '攜帶坐骨神經、臀上與下臀神經的 L4–L5 纖維；胎頭或盆腔腫塊壓迫時可致垂足']));
     // ---------- sacral plexus: S1–S4 anterior rami from the anterior sacral foramina to the sciatic, pudendal and posterior femoral cutaneous nerves, with the trunk
     const F = sacralForamina(sx), sci = nv('Sciatic nerve'), pud = nv('Pudendal nerve'), pfcn = nv('Posterior femoral cutaneous nerve'), sg = nv('Superior gluteal nerve');
     const out2 = (p, dx = .012) => add(p, P(sx * dx, -.006, .010));
@@ -100,7 +100,7 @@ export default function lumbosacralPlexus(U) {
     sacralTubes.push({pts: sgPath, r: [.0013, .0012], samples: 16});
     if (F[0]) sacralTubes.push({pts: curve(out2(F[0]), sgPath[2], P(0, .002, .002)), r: [.0013, .0012], samples: 14});
     tubeSpec(`${S.w} sacral plexus`, `${S.zh}薦神經叢`, sacralTubes, nerveCard(['Lumbosacral trunk (L4–L5) and the anterior rami of S1–S4, on the front of piriformis', '腰薦神經幹（L4–L5）與第一至第四薦神經前支，位於梨狀肌前面'],
-      ['The rami leave the anterior sacral foramina and converge towards the greater sciatic foramen: L4–S3 form the sciatic nerve, L4–S1 the superior gluteal nerve, L5–S2 the inferior gluteal nerve, S1–S3 the posterior femoral cutaneous nerve and S2–S4 the pudendal nerve (schematic model: the rami and roots are drawn; the nerves are those of the atlas)', '各前支出前薦孔，向坐骨大孔匯聚：L4–S3 成坐骨神經，L4–S1 臀上神經，L5–S2 臀下神經，S1–S3 股後皮神經，S2–S4 陰部神經（示意模型：畫出前支與神經根；各神經為圖譜原有）'],
+      ['The rami leave the anterior sacral foramina and converge towards the greater sciatic foramen: L4–S3 form the sciatic nerve, L4–S1 the superior gluteal nerve, L5–S2 the inferior gluteal nerve, S1–S3 the posterior femoral cutaneous nerve and S2–S4 the pudendal nerve (schematic model: the rami and roots are drawn; the nerves are those of the atlas)', '各前支出前薦孔，向坐骨大孔匯聚：L4–S3 成坐骨神經，L4–S1 上臀神經，L5–S2 下臀神經，S1–S3 股後皮神經，S2–S4 陰部神經（示意模型：畫出前支與神經根；各神經為圖譜原有）'],
       ['Supplies the buttock, the back of the thigh, the leg and foot and the perineum; the pelvic splanchnic nerves (S2–S4) leave it for the pelvic viscera', '支配臀部、大腿後側、小腿與足部及會陰；骨盆內臟神經（S2–S4）由此發出至盆腔臟器']));
     // ---------- sympathetic trunk: lumbar part on the front and side of the lumbar bodies, sacral part medial to the anterior sacral foramina, to the ganglion impar
     const trunkEnd = top(nv('Sympathetic trunk'), [0, -1, 0]);
@@ -144,7 +144,7 @@ export default function lumbosacralPlexus(U) {
     const pts = [-1, 0, 1].map(k => U.onSurface(LUMBAR[4], P(k * .008, y + .006 - Math.abs(k) * .004, .02), .003));
     const down = [-1, 1].map(k => U.onSurface(LUMBAR[4], P(k * .006, l5.lo[1] + .004, .02), .003));
     tubeSpec('Superior hypogastric plexus', '上腹下神經叢', [{pts, r: [.0015, .0015], samples: 16}, {pts: [pts[0], pts[1], pts[2]].map((p, k) => add(p, P(0, -.006, 0))), r: [.0011, .0011], samples: 14}, {pts: [pts[1], down[0]], r: [.0011, .001], samples: 8}, {pts: [pts[1], down[1]], r: [.0011, .001], samples: 8}],
-      nerveCard(['Continuation of the aortic plexus below the aortic bifurcation, with the lumbar splanchnic nerves', '腹主動脈分叉以下主動脈叢的延續，並接受腰內臟神經'], ['Lies in front of L5 and the sacral promontory between the common iliac arteries and divides into the right and left hypogastric nerves (schematic model)', '位於 L5 與薦骨岬前方、兩側髂總動脈之間，分為左右腹下神經（示意模型）'], ['Presacral neurectomy for pelvic pain; injured in aortic and rectal surgery (retrograde ejaculation)', '盆腔痛可作薦前神經切除；主動脈與直腸手術損傷可致逆行射精']), {parent: LUMBAR[4]});
+      nerveCard(['Continuation of the aortic plexus below the aortic bifurcation, with the lumbar splanchnic nerves', '腹主動脈分叉以下主動脈叢的延續，並接受腰內臟神經'], ['Lies in front of L5 and the sacral promontory between the common iliac arteries and divides into the right and left hypogastric nerves (schematic model)', '位於 L5 與薦骨岬前方、兩側總髂動脈之間，分為左右腹下神經（示意模型）'], ['Presacral neurectomy for pelvic pain; injured in aortic and rectal surgery (retrograde ejaculation)', '盆腔痛可作薦前神經切除；主動脈與直腸手術損傷可致逆行射精']), {parent: LUMBAR[4]});
   }
   // Keep every tube out of the bones it runs beside (the stability check counts a nerve wall 2 mm or more inside a bone): sample each tube's path as the tube builder does, move
   // any point that is inside (or within its radius plus 1 mm of) a vertebra, disc, the sacrum (both versions) or the 12th rib out along the surface normal, smooth, and repeat;
