@@ -152,9 +152,23 @@ function landmarkProblems(p, host, lm = mover(p), hosts = [host]) {
   if (bad.length) out.push(['關節動作時離開骨面', bad.join('；')]);
   return out;
 }
+/** A bridge (a thin schematic line that joins the patches of one mark across a gap where the atlas has no bone: the costal margin between the 7th cartilage and
+ * the ends of ribs 8 to 10, 使用者 2026-11-29) is not a surface patch: instead both of its ends must lie on the mark's bones and it must move like them. */
+function bridgeProblems(p, hosts) {
+  const out = [], g = G(p), hgs = hosts.map(G), Ss = hgs.map(hg => surfaceIndex(hg.pos, hg.idx)), dist = q => Math.min(...Ss.map(S => S.distance(q, .05)));
+  const V = []; for (let i = 0; i < g.pos.length; i += 3) V.push([g.pos[i], g.pos[i + 1], g.pos[i + 2]]);
+  const c = V.reduce((a, v) => a.map((x, k) => x + v[k] / V.length), [0, 0, 0]), far = from => V.reduce((a, v) => Math.hypot(...v.map((x, k) => x - from[k])) > Math.hypot(...a.map((x, k) => x - from[k])) ? v : a);
+  const e1 = far(c), e2 = far(e1);
+  for (const e of [e1, e2]) { const ring = V.filter(v => Math.hypot(...v.map((x, k) => x - e[k])) < .002), d = Math.min(...ring.map(dist)) * 1000; if (d > SURFACE_MM) out.push(['示意連線的端點離開骨面', `${d.toFixed(1)} mm（${hosts.map(h => h.name).join('、')}）`]); }
+  const lm = mover(p), bm = mover(hosts[0]);
+  if ((lm?.kind ?? null) !== (bm?.kind ?? null) || (lm?.key ?? null) !== (bm?.key ?? null)) out.push(['關節動作時不跟所屬骨骼', `示意連線${lm ? '會動' : '不動'}、骨骼${bm ? '會動' : '不動'}`]);
+  return out;
+}
+let bridgeCount = 0;
 for (const p of landmarks) {
   const host = hostOf(p), hosts = hostsOf(p), zone = zoneOf(host ?? p);
   if (!host || !hosts) { add('landmark', p, zone, '找不到所屬骨骼', (PAOKAO[p.id]?.hosts ?? [PAOKAO[p.id]?.parent]).join('、') || '—'); continue; }
+  if (PAOKAO[p.id]?.bridge) { bridgeCount++; for (const [problem, detail] of bridgeProblems(p, hosts)) add('landmark', p, zone, problem, detail); continue; }
   for (const [problem, detail] of landmarkProblems(p, host, undefined, hosts)) add('landmark', p, zone, problem, detail);
 }
 // Negative control for landmarks: the left intertubercular groove bound the old way (soft tissue, the 'arm' profile of the upper-arm muscles) must be caught.
@@ -169,7 +183,7 @@ if (onlyLandmarks) {
   const list = findings.filter(f => f.kind === 'landmark');
   for (const f of list) console.error(`  ${f.name} (${f.id}): ${f.problem} ${f.detail}`);
   if (!controlLandmark) { console.error(`Negative control passed (the check is broken): ${NEGATIVE.landmark} bound as soft tissue`); process.exit(1); }
-  console.log(`Bone landmarks: ${landmarks.length} checked at rest and at the joint poses (limits included): ${list.length} problems; negative control (${NEGATIVE.landmark} bound as soft tissue) caught.`);
+  console.log(`Bone landmarks: ${landmarks.length} checked (${bridgeCount} schematic bridges by their ends) at rest and at the joint poses (limits included): ${list.length} problems; negative control (${NEGATIVE.landmark} bound as soft tissue) caught.`);
   process.exit(list.length ? 1 : 0);
 }
 
