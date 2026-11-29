@@ -22,6 +22,7 @@ import ligamentsLowerLimb from '../paokao-structures/ligaments-lower-limb.mjs';
 
 import perinealMuscles from '../paokao-structures/perineal-muscles.mjs';
 import perinealDeep from '../paokao-structures/perineal-deep.mjs';
+import crusPenis from '../paokao-structures/crus-penis.mjs';
 import headBoneLandmarks from '../paokao-structures/head-bone-landmarks.mjs';
 import occipitalAponeurosis from '../paokao-structures/occipital-aponeurosis.mjs';
 import neckLymphatics from '../paokao-structures/neck-lymphatics.mjs';
@@ -33,6 +34,7 @@ export function buildAll() {
   const lateSpecs = [...lungs(U, 'late'), ...tendonsUpperLimb(U, w), ...zanatomyUpperLimb(), ...ligamentsUpperLimb(U), ...tendonsLowerLimb(), ...zanatomyLowerLimb(U), ...ligamentsLowerLimb(U), ...occipitalAponeurosis(U, w), ...neckLymphatics(U), ...headBoneLandmarks(U), ...retropharyngealSpace(U)], late = [];
   lateSpecs.push(...perinealMuscles(U, specs));   // the clitoral complex is built by now; last in the list, so that the ids of every earlier structure stay as they are (some code files name them)
   lateSpecs.push(...perinealDeep(U, specs));   // after the muscles: last in the list, ids of everything before stay as they are
+  lateSpecs.push(...crusPenis(U));   // last again: ids of everything before stay as they are
   for (const s of [...specs, ...lateSpecs]) {
     const pieces = [];
     for (const t of s.tubes ?? []) pieces.push(U.tube(t.pts, t.r[0], t.r[1] ?? t.r[0], t.samples ?? 24, t.sides ?? 12));
