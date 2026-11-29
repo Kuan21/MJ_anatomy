@@ -34,6 +34,7 @@ const nerves = JSON.parse(fs.readFileSync('public/models/nerve-stream.json'));
 const nerveMeshes = new Map(nerves.chunks.flatMap(c => c.meshes.map(m => [m.name, {mesh: m, chunk: c}])));
 const heart = JSON.parse(gunzipSync(fs.readFileSync('public/models/heart/heart-detail.json.gz')));
 const paokao = JSON.parse(gunzipSync(fs.readFileSync('public/models/paokao/paokao-stream.json.gz')));
+const femaleStream = JSON.parse(gunzipSync(fs.readFileSync('public/models/female/female-stream.json.gz'))), serousStream = JSON.parse(gunzipSync(fs.readFileSync('public/models/serous/serous-stream.json.gz')));
 const buffers = new Map();
 const read = (file, gzip = false) => {if (!buffers.has(file)) buffers.set(file, gzip ? gunzipSync(fs.readFileSync(file)) : fs.readFileSync(file)); return buffers.get(file);};
 
@@ -50,6 +51,11 @@ const checkChinese = (label, zh) => {
 };
 
 const expected = {
+  pelvis: {
+    count: [100, 220],
+    names: ['Hip bone', 'Piriformis', 'Obturator internus', 'Coccygeus', 'Iliococcygeus', 'Puborectalis', 'Internal iliac artery', 'Internal iliac vein', 'Seminal vesicle', 'Testis', 'Ovary', 'Uterine artery', 'Clitoris'.replace('Clitoris', 'Crus of clitoris'), 'Pudendal nerve', 'Sacrospinous ligament'],
+    plain: ['Prostate', 'Rectum', 'Urinary bladder', 'Sacrum', 'Vagina', 'Urethra', 'Female urethra', 'Body of uterus', 'Pubic symphysis', 'Glans penis'],
+  },
   abdomen: {
     count: [170, 240],
     names: ['Kidney', 'Adrenal gland', 'Ureter', 'Psoas major', 'Iliacus', 'Quadratus lumborum', 'Rectus abdominis', 'External oblique', 'Renal artery', 'Renal vein', 'Twelfth rib', 'Celiac ganglion', 'Greater splanchnic nerve', 'Iliohypogastric nerve', 'Genitofemoral nerve'],
@@ -127,6 +133,12 @@ for (const regionId of Object.keys(QUIZ_REGIONS)) {
         const original = read('public' + atlas.chunks[source.chunk].url);
         assert.deepEqual(positions, original.subarray(source.positions, source.positions + source.vertexCount * 12), 'Unchanged original position data');
         assert.deepEqual(indices, original.subarray(source.indices, source.indices + source.indexCount * 4), 'Unchanged source triangles');
+      } else if (structure.source === 'Female organs' || structure.source === 'Serous membranes') {
+        // the pelvis quiz copies meshes of the female-organ and serous packages as they are
+        const stream = structure.source === 'Female organs' ? femaleStream : serousStream, part = stream.parts.find(p => p.id === mesh.id); assert.ok(part, mesh.id);
+        const original = read('public' + stream.chunks[part.chunk].url);
+        assert.deepEqual(positions, original.subarray(part.positions, part.positions + part.vertexCount * 12), 'Unchanged package position data');
+        assert.deepEqual(indices, original.subarray(part.indices, part.indices + part.indexCount * 4), 'Unchanged package triangles');
       } else if (structure.source === 'Model package') {
         // the abdomen quiz copies meshes of the course-summary package (nerve ganglia, splanchnic nerves, sheaths, spaces) as they are
         const part = paokao.parts.find(p => p.id === mesh.id); assert.ok(part, mesh.id);
@@ -174,7 +186,7 @@ for (const regionId of Object.keys(QUIZ_REGIONS)) {
     assert.ok((s.sections.length || (regionId === 'lung' && /^(?:upper|middle|lower) lobe of/i.test(s.name))) && s.sections.every(id => sectionIds.has(id) && id !== 'all'), `${s.name}: valid sections ${s.sections}`);
     assert.ok(['left', 'right', 'midline'].includes(s.side));
     // organ detail quizzes (stomach, …) are midline organs
-    if (regionId !== 'thorax' && regionId !== 'back' && regionId !== 'heart' && regionId !== 'lung' && regionId !== 'brain' && regionId !== 'ear' && regionId !== 'eye' && regionId !== 'head-neck' && regionId !== 'abdomen' && !ORGAN_IDS.includes(regionId)) assert.notEqual(s.side, 'midline');
+    if (regionId !== 'thorax' && regionId !== 'back' && regionId !== 'heart' && regionId !== 'lung' && regionId !== 'brain' && regionId !== 'ear' && regionId !== 'eye' && regionId !== 'head-neck' && regionId !== 'abdomen' && regionId !== 'pelvis' && !ORGAN_IDS.includes(regionId)) assert.notEqual(s.side, 'midline');
     // Every answer shows 中文名 + English name, Taiwan terminology.
     checkChinese(`${regionId} ${s.name}`, s.chinese);
     assert.ok(/[A-Za-z]/.test(s.name), 'English name present');
