@@ -1,0 +1,386 @@
+{
+ "version": 1,
+ "kind": "names-only",
+ "structures": [
+  {
+   "id": "RS-P-0001",
+   "en": "Sacral splanchnic nerves",
+   "zh": "薦內臟神經",
+   "type": "nerve",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0002",
+   "en": "Nerve to obturator internus",
+   "zh": "閉孔內肌神經",
+   "type": "nerve",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0003",
+   "en": "Posterior labial nerve",
+   "zh": "後陰唇神經",
+   "type": "nerve",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0004",
+   "en": "Dorsal nerve of clitoris",
+   "zh": "陰蒂背神經",
+   "type": "nerve",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0005",
+   "en": "Patent part of umbilical artery",
+   "zh": "臍動脈開放部",
+   "type": "artery",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0006",
+   "en": "Posterior labial artery",
+   "zh": "後陰唇動脈",
+   "type": "artery",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0007",
+   "en": "Deep artery of clitoris",
+   "zh": "陰蒂深動脈",
+   "type": "artery",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0008",
+   "en": "Membranous urethra",
+   "zh": "膜性尿道",
+   "type": "organ",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0009",
+   "en": "Opening of paraurethral ducts",
+   "zh": "旁尿道腺開口",
+   "type": "opening",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0010",
+   "en": "Opening of greater vestibular gland",
+   "zh": "大前庭腺開口",
+   "type": "opening",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0011",
+   "en": "Arcuate line of ilium",
+   "zh": "髂骨弓狀線",
+   "type": "bone",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0012",
+   "en": "Anterior inferior iliac spine",
+   "zh": "髂前下棘",
+   "type": "bone",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0013",
+   "en": "Posterior superior iliac spine",
+   "zh": "髂後上棘",
+   "type": "bone",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0014",
+   "en": "Posterior inferior iliac spine",
+   "zh": "髂後下棘",
+   "type": "bone",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0015",
+   "en": "Auricular surface of ilium",
+   "zh": "髂骨耳狀面",
+   "type": "bone",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0016",
+   "en": "Iliac tuberosity",
+   "zh": "髂粗隆",
+   "type": "bone",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0017",
+   "en": "Anterior gluteal line",
+   "zh": "臀前線",
+   "type": "bone",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0018",
+   "en": "Posterior gluteal line",
+   "zh": "臀後線",
+   "type": "bone",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0019",
+   "en": "Inferior gluteal line",
+   "zh": "臀下線",
+   "type": "bone",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0020",
+   "en": "Symphyseal surface of pubis",
+   "zh": "恥骨聯合面",
+   "type": "bone",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0021",
+   "en": "Obturator crest",
+   "zh": "閉孔嵴",
+   "type": "bone",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0022",
+   "en": "Obturator groove",
+   "zh": "閉孔溝",
+   "type": "bone",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0023",
+   "en": "Lesser sciatic notch",
+   "zh": "坐骨小切跡",
+   "type": "bone",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0024",
+   "en": "Acetabular fossa",
+   "zh": "髖臼窩",
+   "type": "bone",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0025",
+   "en": "Acetabular margin",
+   "zh": "髖臼緣",
+   "type": "bone",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0026",
+   "en": "Acetabular notch",
+   "zh": "髖臼切跡",
+   "type": "bone",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0027",
+   "en": "Lunate surface of acetabulum",
+   "zh": "髖臼月狀面",
+   "type": "bone",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0028",
+   "en": "Auricular surface of sacrum",
+   "zh": "薦骨耳狀面",
+   "type": "bone",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0029",
+   "en": "Sacral tuberosity",
+   "zh": "薦骨粗隆",
+   "type": "bone",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0030",
+   "en": "Sacral canal",
+   "zh": "薦管",
+   "type": "bone",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0031",
+   "en": "Median sacral crest",
+   "zh": "薦正中嵴",
+   "type": "bone",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0032",
+   "en": "Intermediate sacral crest",
+   "zh": "薦中間嵴",
+   "type": "bone",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0033",
+   "en": "Lateral sacral crest",
+   "zh": "薦外側嵴",
+   "type": "bone",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0034",
+   "en": "Sacral cornu",
+   "zh": "薦角",
+   "type": "bone",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0035",
+   "en": "Transverse ridges of sacrum",
+   "zh": "薦骨橫線",
+   "type": "bone",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0036",
+   "en": "Superior articular process of sacrum",
+   "zh": "薦骨上關節突",
+   "type": "bone",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0037",
+   "en": "Apex of sacrum",
+   "zh": "薦骨尖",
+   "type": "bone",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  },
+  {
+   "id": "RS-P-0038",
+   "en": "Base of sacrum",
+   "zh": "薦骨底",
+   "type": "bone",
+   "topics": [
+    "pelvis-perineum"
+   ],
+   "expect3d": true
+  }
+ ]
+}

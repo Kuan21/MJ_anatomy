@@ -1273,7 +1273,7 @@ Object.assign(CARD_EXTRAS, {
     供應範圍: e('脾、胰體與胰尾、胃底與胃大彎左半', 'The spleen, body and tail of the pancreas, and the fundus and left part of the greater curvature of the stomach'),
   },
   'short gastric arteries': {
-    來源: e('脾動脈末端或其脾支發出的數條（約五至七條）細小動脈', 'Several (about five to seven) small arteries arising from the end of the splenic artery or its splenic branches'),
+    來源: e('脾動脈末端或其脾支發出的數條（約 2–5 條，有變異）細小動脈', 'Several small arteries (about two to five, with variation) arising from the end of the splenic artery or its splenic branches'),
     走向: e('在胃脾韌帶內向左上走，抵達胃底的大彎側', 'Run in the gastrosplenic ligament up to the greater-curvature side of the gastric fundus'),
     供應範圍: e('胃底與胃體上部的大彎側；與左胃動脈及左胃網膜動脈互相吻合', 'The fundus and upper greater-curvature side of the stomach, anastomosing with the left gastric and left gastro-omental arteries'),
   },
@@ -1283,7 +1283,7 @@ Object.assign(CARD_EXTRAS, {
     供應範圍: e('胃大彎左側部分的前後壁與大網膜', 'The front and back walls of the left part of the greater curvature of the stomach, and the greater omentum'),
   },
   'posterior gastric artery': {
-    來源: e('脾動脈的小分支，不一定存在（出現率各報告不一）', 'A small branch of the splenic artery that is not always present (reported frequency varies)'),
+    來源: e('不一定存在；若有，通常來自脾動脈，少數來自左胃動脈', 'Not always present; when it is, it usually comes from the splenic artery and occasionally from the left gastric artery'),
     走向: e('在腹膜後沿小網膜囊後壁向上走，經胃膈韌帶到達胃底後壁', 'Ascends behind the peritoneum of the posterior wall of the lesser sac and reaches the back wall of the fundus through the gastrophrenic fold'),
     供應範圍: e('胃底與胃體上部的後壁', 'The back wall of the fundus and upper body of the stomach'),
   },
@@ -1730,7 +1730,7 @@ Object.assign(CARD_EXTRAS, {
   },
   'ilioinguinal nerve': {
     來源: e('第一腰神經（L1）的前支，與髂腹下神經常由 L1 同一幹分出', 'Ventral ramus of L1, often arising from the same L1 trunk as the iliohypogastric nerve'),
-    走向: e('由腰大肌外緣、髂腹下神經下方穿出，越過腰方肌與髂肌，在髂前上棘附近穿過腹橫肌，再穿腹內斜肌進入腹股溝管，在精索（女性為子宮圓韌帶）的前方通過，經淺腹股溝環穿出', 'Emerges from the lateral border of psoas major below the iliohypogastric nerve, crosses quadratus lumborum and iliacus, pierces transversus abdominis near the anterior superior iliac spine, then internal oblique, enters the inguinal canal in front of the spermatic cord (the round ligament in women) and leaves through the superficial inguinal ring'),
+    走向: e('由腰大肌外緣、髂腹下神經下方穿出，越過腰方肌與髂肌，沿側腹壁在髂前上棘附近穿過腹橫肌，走在腹內斜肌與腹橫肌之間，再進入腹股溝管；它走在精索（女性為子宮圓韌帶）的前外側，不在精索內，經淺腹股溝環穿出', 'Emerges from the lateral border of psoas major below the iliohypogastric nerve, crosses quadratus lumborum and iliacus, runs along the lateral abdominal wall, pierces transversus abdominis near the anterior superior iliac spine and runs between it and internal oblique, then enters the inguinal canal; it lies in front of and lateral to the spermatic cord (round ligament in women) rather than inside it, and leaves through the superficial inguinal ring'),
     主要分支: e('肌支與皮支；皮支為陰囊前支（女性為陰唇前支）與大腿內側上部的感覺支', 'Muscular and cutaneous branches; the cutaneous branches are the anterior scrotal (labial in women) nerves and a branch to the upper medial thigh'),
     支配範圍: e('運動支配腹內斜肌與腹橫肌的下部；感覺支配陰莖根部與陰囊前部（女性為陰阜與大陰唇）以及大腿內側上部皮膚', 'Motor to the lower parts of internal oblique and transversus abdominis; sensory to the skin of the root of the penis and front of the scrotum (the mons pubis and labium majus in women) and the upper medial thigh'),
   },
@@ -2082,9 +2082,9 @@ Object.assign(CARD_EXTRAS, {
  作用: e('把兩側側腹肌的拉力傳到中線並固定左右腹直肌鞘，維持腹前壁的完整；中線幾乎沒有血管與神經穿過，是腹部正中切口的常用路徑', 'Transmits the pull of the lateral abdominal muscles of both sides to the midline and anchors the two rectus sheaths, keeping the front wall intact; few vessels and nerves cross the midline, so it is the usual route for a midline incision'),
  },
  'semilunar line (linea semilunaris)': {
- 附著: e('腹直肌外側緣處一條向外凸的弧形淺溝，自第 9 肋軟骨尖端向下延伸到恥骨粗隆；是腹橫肌肌腹移行為腱膜的位置', 'A shallow curved groove, convex outward, along the lateral border of rectus abdominis running from the tip of the ninth costal cartilage down to the pubic tubercle; it marks where the muscle fibres of transversus abdominis turn into aponeurosis'),
+ 附著: e('沿腹直肌外側緣、略向外凸的淺弧形溝，自第 9 肋軟骨尖端向下延伸到恥骨粗隆；是腹直肌鞘的外側緣，腹外斜肌、腹內斜肌與腹橫肌三層側腹肌的腱膜在此會合，並參與構成腹直肌鞘', 'A shallow curved groove, convex outward, along the lateral border of rectus abdominis, running from the tip of the ninth costal cartilage down to the pubic tubercle; it marks the lateral edge of the rectus sheath, where the aponeuroses of the three flat abdominal muscles (external oblique, internal oblique and transversus abdominis) meet and contribute to the sheath'),
  毗鄰: e('內側是腹直肌及其肌鞘，外側是腹橫肌的肌性部分，淺面為腹外斜肌與腹內斜肌的腱膜或肌腹', 'Medial to it lie rectus abdominis and its sheath, lateral to it the muscular part of transversus abdominis, with the aponeurosis or muscle of the two oblique muscles in front'),
- 作用: e('標示腹直肌鞘外側界與側腹肌肌肉部和腱膜部的交界；此線附近腹壁較薄弱，是半月線疝的發生處', 'Marks the lateral limit of the rectus sheath and the junction of muscular and aponeurotic parts of the flat muscles; the wall is relatively weak here and it is the site of semilunar-line hernias (Spigelian hernias)'),
+ 作用: e('標示腹直肌鞘的外側界，三層側腹肌的腱膜在此會合；此線與腹直肌外緣之間的腱膜部分較薄弱，是半月線疝的發生處', 'Marks the lateral limit of the rectus sheath, where the aponeuroses of the three flat muscles meet; the aponeurotic wall between this line and the lateral edge of rectus abdominis is relatively weak and is the site of semilunar-line hernias (Spigelian hernias)'),
  },
  'tendinous intersections': {
  附著: e('腹直肌肌腹內的橫行纖維帶，通常有三條（約在劍突、臍與兩者之間的高度），有時臍下另有第 4 條；牢固附於腹直肌鞘前層', 'Transverse fibrous bands within the belly of rectus abdominis, usually three (near the level of the xiphoid process, at the umbilicus and between the two), sometimes with a fourth below the umbilicus; they are firmly fixed to the anterior layer of the rectus sheath'),
