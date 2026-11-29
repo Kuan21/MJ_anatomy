@@ -2232,8 +2232,8 @@ Object.assign(CARD_EXTRAS, {
   'inferior rectal nerve': {
     來源: e('陰部神經（S2–S4），在陰部神經通過閉孔筋膜鞘（陰部管）時發出；有時直接起自薦神經叢', 'The pudendal nerve (S2–S4), given off as it runs through the pudendal canal; it sometimes arises directly from the sacral plexus'),
     走向: e('向內側橫過坐骨肛門窩，與下直腸動脈伴行，到達肛管與肛門周圍', 'Crosses the ischioanal fossa medially with the inferior rectal artery to reach the anal canal and the perianal region'),
-    主要分支: e('肌支（到外肛門括約肌）、皮支（肛門周圍皮膚）、肛管齒狀線以下黏膜的分支，並與會陰神經及後陰囊（陰唇）神經有交通支', 'Muscular branches to the external anal sphincter, cutaneous branches to the perianal skin, branches to the anal canal below the pectinate line, and communications with the perineal nerve and the posterior scrotal (labial) nerves'),
-    支配範圍: e('運動支配外肛門括約肌；感覺支配肛管下部（齒狀線以下）與肛門周圍皮膚', 'Motor to the external anal sphincter; sensory to the lower anal canal (below the pectinate line) and the perianal skin'),
+    主要分支: e('肌支（到肛門外括約肌）、皮支（肛門周圍皮膚）、肛管齒狀線以下黏膜的分支，並與會陰神經及後陰囊（陰唇）神經有交通支', 'Muscular branches to the external anal sphincter, cutaneous branches to the perianal skin, branches to the anal canal below the pectinate line, and communications with the perineal nerve and the posterior scrotal (labial) nerves'),
+    支配範圍: e('運動支配肛門外括約肌；感覺支配肛管下部（齒狀線以下）與肛門周圍皮膚', 'Motor to the external anal sphincter; sensory to the lower anal canal (below the pectinate line) and the perianal skin'),
   },
   'perineal nerve': {
     來源: e('陰部神經（S2–S4）在陰部管前端的終支之一，另一終支是陰莖（陰蒂）背神經', 'One of the terminal branches of the pudendal nerve (S2–S4) at the front of the pudendal canal; the other is the dorsal nerve of the penis (clitoris)'),
@@ -2328,8 +2328,8 @@ Object.assign(CARD_EXTRAS, {
   'inferior rectal artery': {
     來源: e('內陰動脈，在陰部管內發出', 'The internal pudendal artery, given off in the pudendal canal'),
     走向: e('向內側橫過坐骨肛門窩，與下直腸神經伴行，到肛管下部與肛門周圍', 'Crosses the ischioanal fossa medially with the inferior rectal nerve to the lower anal canal and the perianal region'),
-    主要分支: e('外肛門括約肌與提肛肌的分支，以及到會陰皮膚與後陰囊（陰唇）的小支', 'Branches to the external anal sphincter and levator ani and small branches to the perineal skin and the posterior scrotum (labia)'),
-    供應範圍: e('肛管下部、外肛門括約肌與肛門周圍皮膚；與中直腸動脈、上直腸動脈相吻合', 'The lower anal canal, external anal sphincter and perianal skin, anastomosing with the middle and superior rectal arteries'),
+    主要分支: e('肛門外括約肌與提肛肌的分支，以及到會陰皮膚與後陰囊（陰唇）的小支', 'Branches to the external anal sphincter and levator ani and small branches to the perineal skin and the posterior scrotum (labia)'),
+    供應範圍: e('肛管下部、肛門外括約肌與肛門周圍皮膚；與中直腸動脈、上直腸動脈相吻合', 'The lower anal canal, external anal sphincter and perianal skin, anastomosing with the middle and superior rectal arteries'),
   },
   'perineal artery': {
     來源: e('內陰動脈，在陰部管前端發出', 'The internal pudendal artery, given off at the front of the pudendal canal'),
