@@ -2203,3 +2203,114 @@ Object.assign(CARD_EXTRAS, {
  },
 });
 // ===== AB-A4 end =====
+
+// ===== CA2 begin: abdominal grade-C items: colon wall features, sigmoid colon, splenic ligaments, duodenal fossae, small-bowel mucosa, pancreatic islets, splenic hilum, diaphragm crus, central tendon and hiatuses (card batch CA2). Standard anatomy only; a field we are not sure of stays out. =====
+Object.assign(CARD_EXTRAS, {
+  'taenia coli': {
+    位置: e('結腸壁外層縱走肌聚成的三條帶狀縱紋，由闌尾根部起沿結腸全長向下延伸，到乙狀結腸與直腸交界處散開，續成直腸連續的縱走肌層', 'Three ribbon-like bands formed by the gathered outer longitudinal muscle of the colon, running from the base of the appendix along the whole colon and spreading out at the rectosigmoid junction into the continuous longitudinal muscle layer of the rectum'),
+    組成: e('分為繫膜帶（附繫膜處）、網膜帶（橫結腸處附大網膜處）與游離帶三條；結腸壁其餘部分的縱走肌很薄，因此三條帶是縱向肌力的主要來源，且比結腸本身短，使腸壁皺縮成結腸袋', 'Named the mesocolic band (where the mesocolon attaches), the omental band (where the omentum attaches on the transverse colon) and the free band; the rest of the colonic wall has only a thin longitudinal layer, so these bands carry most of the longitudinal muscle, and because they are shorter than the colon itself they gather the wall into haustra'),
+    毗鄰: e('三條帶在闌尾根部匯合，是術中尋找闌尾的標誌；脂垂多沿游離帶與網膜帶排列', 'The three bands converge at the base of the appendix, which makes them a guide to finding the appendix at surgery; omental appendices lie mostly along the free and omental bands'),
+    作用: e('以縱向收縮縮短結腸，與環肌配合推動內容物，並形成結腸袋；手術時可作為辨認結腸的標誌', 'Shortens the colon by longitudinal contraction, works with the circular muscle to move contents and produces the haustra; they serve as a landmark for recognising the colon at surgery'),
+  },
+  'haustra': {
+    位置: e('結腸（盲腸至乙狀結腸）腸壁向外膨出的連串囊袋，在直腸沒有', 'The row of outpouchings of the colonic wall from the caecum to the sigmoid colon; the rectum has none'),
+    組成: e('由結腸帶比腸管短、使腸壁皺縮而成；腸腔內相鄰兩袋之間隔著半月狀皺襞，皺襞由黏膜、黏膜下層與部分環肌構成；袋的位置會隨蠕動而改變', 'Produced because the taeniae are shorter than the colon and gather its wall; inside the lumen adjacent pouches are separated by semilunar folds made of mucosa, submucosa and part of the circular muscle; the pouches shift position with peristalsis'),
+    毗鄰: e('外表面可見相鄰兩袋間的橫溝，與腸脂垂、結腸帶一起是在手術與影像上分辨大腸和小腸的特徵', 'The transverse grooves between pouches show on the outer surface and, with the omental appendices and taeniae, distinguish large bowel from small bowel at surgery and on imaging'),
+    作用: e('分節收縮，使內容物在袋與袋之間緩慢移動並吸收水分與電解質；鋇劑灌腸時呈袋狀陰影，慢性發炎或腸道失去張力時可消失', 'Allow segmental contraction so that contents move slowly from pouch to pouch while water and electrolytes are absorbed; they give a pouched outline on barium enema and may be lost in chronic inflammation or atony'),
+  },
+  'omental appendices': {
+    位置: e('沿結腸（主要為橫結腸與乙狀結腸）游離帶與網膜帶分布的小型腹膜袋，盲腸、闌尾與直腸沒有', 'Small peritoneal pouches distributed along the free and omental bands of the colon, mainly the transverse and sigmoid parts; the caecum, appendix and rectum have none'),
+    組成: e('腹膜包裹脂肪組織形成的指狀或葉狀小突起，長約數公分，內有細小血管；為漿膜下脂肪的延伸', 'Finger- or leaf-like projections of peritoneum filled with fat, a few centimetres long, with small vessels inside; extensions of the subserosal fat'),
+    毗鄰: e('多附在結腸帶旁，長於乙狀結腸處；以細蒂連於腸壁，因此可以扭轉', 'Attached close to the taeniae and longest on the sigmoid colon; their narrow stalks allow them to twist'),
+    血液供應: e('來自結腸邊緣動脈的直血管分支', 'Vasa recta from the marginal artery of the colon'),
+    作用: e('功能不明確，可能提供脂肪貯存與墊襯；扭轉或梗塞時會造成急性腹痛，須與闌尾炎等區別', 'Function is uncertain, perhaps fat storage and cushioning; twisting or infarction causes acute abdominal pain that must be told apart from appendicitis and similar conditions'),
+  },
+  'right colic flexure': {
+    位置: e('升結腸與橫結腸之間的轉彎處，位於右上腹，貼在肝右葉下面、右腎下部的前方', 'The bend between the ascending and transverse colon in the right upper abdomen, lying under the right lobe of the liver in front of the lower part of the right kidney'),
+    組成: e('有完整腸壁的腸管轉彎處，腸壁含黏膜、黏膜下層、肌層與漿膜；轉彎後橫結腸進入有繫膜的腹膜內位，升結腸段多為後腹膜位，只有前面與兩側有腹膜覆蓋', 'A bend of bowel with a complete wall of mucosa, submucosa, muscle and serosa; the ascending colon is retroperitoneal with peritoneum on its front and sides, while the transverse colon beyond the bend is intraperitoneal with a mesentery'),
+    毗鄰: e('上方與前方為肝右葉，內側有十二指腸降部與膽囊；後方為右腎；以肝結腸韌帶連於肝，位置比左側的結腸左曲低且靠前', 'Above and in front lie the right lobe of the liver, medially the descending part of the duodenum and the gallbladder, and behind it the right kidney; it is tethered to the liver by the hepatocolic ligament and lies lower and more anterior than the left colic flexure'),
+    血液供應: e('右結腸動脈與中結腸動脈的分支（來自上腸繫膜動脈），靜脈回流到上腸繫膜靜脈', 'Branches of the right colic and middle colic arteries (from the superior mesenteric artery), with venous return to the superior mesenteric vein'),
+    神經支配: e('經上腸繫膜神經叢的交感與副交感（迷走神經）纖維', 'Sympathetic and parasympathetic (vagal) fibres through the superior mesenteric plexus'),
+    作用: e('是中腸衍生的升結腸與橫結腸的交接處，內容物在此改為向左橫行；手術中右半結腸切除須處理此處與肝結腸韌帶', 'The junction of the ascending and transverse colon, where contents turn to run leftward; right hemicolectomy must deal with this bend and the hepatocolic ligament'),
+  },
+  'sigmoid colon': {
+    位置: e('大腸介於降結腸與直腸之間的 S 形一段，長約 40 公分（個體差異大），起自左髂窩的骨盆入口緣，沿骨盆彎曲，約至第 3 薦椎高度續成直腸', 'The S-shaped part of the large bowel between the descending colon and the rectum, about 40 cm long but variable; it begins at the pelvic brim in the left iliac fossa, loops through the pelvis and becomes the rectum at about the level of S3'),
+    組成: e('腸壁構造同其他結腸段；結腸帶在下端逐漸變寬，散開成直腸連續的縱走肌層；以乙狀結腸繫膜懸吊於後腹壁，屬腹膜內位，所以活動度大，也易扭轉', 'The wall has the same layers as the rest of the colon, and the taeniae widen and spread out into the continuous longitudinal muscle of the rectum; it hangs from the posterior abdominal wall by the sigmoid mesocolon, an intraperitoneal segment that is mobile and can twist'),
+    毗鄰: e('乙狀結腸繫膜根呈倒 V 形，左輸尿管與左總髂動脈分叉處在繫膜根後方；男性蓋在膀胱上方，女性鄰子宮與膀胱；後方為薦骨，下端續成直腸；常與迴腸袢相鄰', 'The root of the sigmoid mesocolon is an inverted V with the left ureter and the bifurcation of the left common iliac artery behind it; in men it lies over the bladder, in women beside the uterus and bladder, with the sacrum behind and the rectum continuing from its lower end; loops of ileum are often alongside'),
+    血液供應: e('乙狀結腸動脈（來自腸繫膜下動脈），直腸乙狀結腸交界處有上直腸動脈的分支；靜脈經腸繫膜下靜脈回流至門靜脈系統', 'Sigmoid arteries from the inferior mesenteric artery, with branches of the superior rectal artery at the rectosigmoid junction; veins drain by the inferior mesenteric vein to the portal system'),
+    神經支配: e('交感神經經腰內臟神經與腸繫膜下神經叢；副交感神經來自骨盆內臟神經（S2–S4）', 'Sympathetic supply through lumbar splanchnic nerves and the inferior mesenteric plexus; parasympathetic supply from the pelvic splanchnic nerves (S2–S4)'),
+    作用: e('暫時貯存並使糞便水分被吸收後排向直腸；常見憩室炎與乙狀結腸扭轉的好發部位', 'Stores faeces and finishes absorbing water before passing them to the rectum; a common site of diverticulitis and of volvulus'),
+  },
+  'gastrosplenic ligament': {
+    附著: e('由胃大彎上部與胃底的左緣連到脾門，是大網膜上段向左延伸的腹膜雙層，由胚胎的背側胃繫膜演變而來', 'A double layer of peritoneum running from the upper part of the greater curvature and the fundus to the hilum of the spleen, the leftward upper continuation of the greater omentum and derived from the embryonic dorsal mesogastrium'),
+    毗鄰: e('內含短胃動脈、短胃靜脈與胃網膜左血管；後方為小網膜囊，下方連續為胃結腸韌帶，外側與脾腎韌帶共同圍住脾門', 'Contains the short gastric vessels and the left gastro-omental vessels; the lesser sac lies behind it, the gastrocolic ligament continues below it, and with the splenorenal ligament it encloses the splenic hilum'),
+    作用: e('把脾連於胃並承載其血管；構成網膜囊左側的前界。切除脾或胃時須結紮其中血管，脾外傷或手術牽拉可撕裂短胃血管', 'Connects the spleen to the stomach and carries their vessels; it forms the anterior part of the left boundary of the lesser sac. Its vessels must be ligated in splenectomy or gastrectomy, and traction on it can tear the short gastric vessels'),
+  },
+  'phrenicosplenic ligament': {
+    附著: e('由脾門上部（臟面）連到橫膈的腹膜皺褶，在後方與脾腎韌帶相連，常視為脾腎韌帶向上延伸的一部分；各來源描述略有不同', 'A peritoneal fold from the upper part of the splenic hilum (visceral surface) to the diaphragm; it is continuous behind with the splenorenal ligament and is often regarded as the upward extension of that ligament; described slightly differently in different sources'),
+    毗鄰: e('內側鄰脾腎韌帶與脾門，前方有胃脾韌帶，下方有膈結腸韌帶托住脾下端；其內血管很少', 'Medially it is continuous with the splenorenal ligament and splenic hilum, with the gastrosplenic ligament in front, and the phrenicocolic ligament lies below, supporting the lower pole; it contains few vessels'),
+    作用: e('把脾固定在左側橫膈下，限制其活動；脾切除時須先切開這類腹膜附著才能把脾游離', 'Anchors the spleen to the diaphragm on the left and limits its movement; these peritoneal attachments must be divided to mobilize the spleen in splenectomy'),
+  },
+  'paraduodenal fossa': {
+    位置: e('十二指腸空腸彎曲附近的腹膜隱窩，以十二指腸升部左側的十二指腸旁隱窩為主；其上、下另有上、下十二指腸隱窩', 'A peritoneal recess near the duodenojejunal flexure, chiefly the paraduodenal fossa to the left of the ascending duodenum; the superior and inferior duodenal recesses lie above and below the flexure'),
+    邊界: e('十二指腸旁隱窩的前緣是含腸繫膜下靜脈與左結腸動脈升支的腹膜皺褶（十二指腸旁皺襞），後方為後腹壁壁層腹膜；上、下十二指腸隱窩分別在十二指腸空腸彎曲上下，由上、下十二指腸皺襞形成', 'The front of the paraduodenal fossa is a peritoneal fold (paraduodenal fold) containing the inferior mesenteric vein and the ascending branch of the left colic artery, with the posterior abdominal wall peritoneum behind; the superior and inferior duodenal recesses lie above and below the flexure and are formed by the superior and inferior duodenal folds'),
+    內容物: e('平時是空的凹陷，沒有固定內容物；皺襞內含腸繫膜下靜脈與左結腸動脈升支', 'Normally an empty pocket with no fixed contents; the fold contains the inferior mesenteric vein and the ascending branch of the left colic artery'),
+    臨床意義: e('小腸袢可鑽入隱窩造成內疝（十二指腸旁疝），其中以左側十二指腸旁疝較常見；手術切開皺襞時須避免傷到腸繫膜下靜脈', 'Loops of small bowel can slip into the recess and form an internal hernia (paraduodenal hernia), the left-sided type being the more common; the inferior mesenteric vein must be protected when the fold is incised'),
+  },
+  'circular folds': {
+    位置: e('小腸黏膜向腔內凸出的環形或半環形皺褶，自十二指腸降部起始附近（幽門下數公分）開始，在空腸上段最密最高，向迴腸逐漸變低變疏，到迴腸遠端消失', 'Circular or semicircular ridges of the small-bowel lining that begin in the duodenum a few centimetres below the pylorus, are tallest and most closely packed in the upper jejunum, become lower and sparser through the ileum and are absent in the distal ileum'),
+    組成: e('由黏膜與黏膜下層向腔內摺起而成，不含肌層；表面覆有絨毛，皺襞屬永久性，不會因腸腔脹大而展平', 'Folds of mucosa and submucosa without muscle; their surface carries villi, and they are permanent, so they do not flatten when the bowel is distended'),
+    作用: e('增加小腸黏膜表面積約三倍並可能使食糜前進較慢，有助於吸收；影像上呈羽毛狀（空腸）皺襞，可用來分辨空腸與迴腸', 'Increase the absorptive surface area about threefold and may slow the passage of chyme; on imaging they give the feathery jejunal pattern that helps distinguish jejunum from ileum'),
+  },
+  "peyer's patches": {
+    位置: e('位於迴腸（尤其末端）的黏膜與黏膜下層，在對著腸繫膜的對側（腸繫膜對側緣），長軸與腸管平行', 'In the mucosa and submucosa of the ileum, especially the terminal part, on the side opposite the mesenteric attachment (the antimesenteric border), with the long axis parallel to the bowel'),
+    組成: e('由聚集的淋巴濾泡組成的卵圓形斑塊，長約數公分，約有數十個；表面的上皮含 M 細胞，把腸腔抗原送到下方免疫細胞，此處沒有絨毛', 'Oval plaques of aggregated lymphoid follicles a few centimetres long and numbering a few dozen; the overlying epithelium contains M cells that carry antigens from the lumen to the immune cells beneath, and the surface has no villi'),
+    作用: e('是腸道相關淋巴組織，負責監測腸腔抗原並啟動黏膜免疫反應（分泌 IgA）；傷寒時此處發炎潰瘍，可造成出血或穿孔', 'Gut-associated lymphoid tissue that samples luminal antigens and starts mucosal immune responses (IgA secretion); in typhoid fever these patches ulcerate and may bleed or perforate'),
+  },
+  'pancreatic islets': {
+    位置: e('散布在胰實質內的內分泌細胞團，總數約一百萬個，在胰尾較多', 'Clusters of endocrine cells scattered through the pancreatic tissue, about a million in all, most numerous in the tail'),
+    組成: e('由 α 細胞（分泌升糖素）、β 細胞（分泌胰島素，占大多數）、δ 細胞（分泌體抑素）與 PP 細胞（分泌胰多肽）組成；周圍是胰腺泡的外分泌組織', 'Made up of alpha cells (glucagon), beta cells (insulin, the majority), delta cells (somatostatin) and PP cells (pancreatic polypeptide), surrounded by the exocrine acini of the pancreas'),
+    血液供應: e('每個胰島有豐富的有孔微血管網，血液來自胰背動脈、胰下動脈與胰十二指腸動脈的分支，激素直接進入血液', 'Each islet has a rich net of fenestrated capillaries supplied by branches of the dorsal pancreatic, inferior pancreatic and pancreaticoduodenal arteries, so the hormones pass straight into the blood'),
+    神經支配: e('交感神經與副交感（迷走神經）纖維，調節激素分泌', 'Sympathetic and parasympathetic (vagal) fibres that modulate hormone release'),
+    作用: e('調節血糖：胰島素降低血糖、升糖素升高血糖，體抑素抑制兩者；β 細胞被破壞造成第 1 型糖尿病', 'Regulate blood glucose: insulin lowers it, glucagon raises it and somatostatin restrains both; destruction of beta cells causes type 1 diabetes'),
+  },
+  'hilum of spleen': {
+    位置: e('脾臟臟面（面向內側）中部的凹陷區，介於胃面與腎面之間，是脾血管出入的地方', 'The depressed area in the middle of the visceral (medial) surface of the spleen, between the gastric and renal impressions, where the splenic vessels enter and leave'),
+    組成: e('脾動脈分成的數支分支由此入脾，脾靜脈的屬支由此出脾；也有淋巴管與脾神經叢的纖維進出', 'Branches of the splenic artery enter here and tributaries of the splenic vein leave, together with lymphatics and fibres of the splenic plexus'),
+    毗鄰: e('胃脾韌帶與脾腎韌帶在此附著；脾腎韌帶內有脾血管與胰尾，胰尾可抵達或靠近脾門，手術時易被誤傷', 'The gastrosplenic and splenorenal ligaments attach here; the splenorenal ligament carries the splenic vessels and the tail of the pancreas, which may reach or lie near the splenic hilum and can be injured in surgery'),
+    作用: e('脾的血管門戶；脾切除時須在此結紮脾血管，同時避免傷及胰尾', 'The gateway for the splenic vessels; they are ligated here in splenectomy while the pancreatic tail is protected'),
+  },
+  'left crus of diaphragm': {
+    起點: e('第 1、2 腰椎椎體的前面與其間的椎間盤（右腳則起自第 1 至 3 腰椎，較長較粗）', 'The front of the bodies of L1 and L2 and the disc between them (the right crus arises from L1 to L3 and is longer and thicker)'),
+    止點: e('肌束向上、向前，止於橫膈中心腱的後緣；左右腳內側緣之間由正中弓狀韌帶連接，圍成主動脈裂孔的前緣', 'Fibres pass up and forward to the back of the central tendon; the medial margins of the two crura are joined by the median arcuate ligament, which forms the front of the aortic hiatus'),
+    作用: e('是橫膈腰部的一部分，收縮時協助下拉中心腱使胸腔擴大（吸氣），並與右膈腳、正中弓狀韌帶共同圍成主動脈裂孔', 'Part of the lumbar portion of the diaphragm; contraction helps draw the central tendon down to enlarge the thorax in inspiration, and with the right crus and the median arcuate ligament it bounds the aortic hiatus'),
+    神經支配: e('運動為膈神經；周邊部感覺由下位肋間神經與肋下神經', 'Motor supply from the phrenic nerve; sensation from the peripheral part by the lower intercostal and subcostal nerves'),
+    血液供應: e('主要為下膈動脈；膈的其他部分另有肌膈動脈、心包膜膈動脈與上膈動脈的分支', 'Mainly the inferior phrenic artery; other parts of the diaphragm also receive branches of the musculophrenic, pericardiacophrenic and superior phrenic arteries'),
+  },
+  'central tendon of diaphragm': {
+    附著: e('橫膈中央的腱性部分，形似三葉草，分前（中）、右、左三葉；橫膈所有肌束（胸骨部、肋部、腰部）都止於此', 'The aponeurotic centre of the diaphragm, shaped like a three-leaf clover with anterior (central), right and left leaflets; the sternal, costal and lumbar muscle fibres of the diaphragm all insert into it'),
+    毗鄰: e('上面與纖維性心包癒合，心臟位於其上；下面接肝；腔靜脈孔位在右葉與中葉交界處，下腔靜脈壁與其黏著', 'Its upper surface is fused with the fibrous pericardium, so the heart rests on it, and the liver lies below it; the vena caval hiatus is at the junction of the right and central leaflets, where the wall of the inferior vena cava adheres to the tendon'),
+    作用: e('橫膈各肌束的共同止點；吸氣時肌束牽引中心腱略向下，增大胸腔垂直徑，胸內壓下降與腹內壓上升有助於靜脈回流', 'The common insertion of the diaphragmatic muscle bundles; in inspiration the fibres draw it slightly downward, enlarging the thorax vertically, and the fall in intrathoracic pressure with the rise in intra-abdominal pressure helps venous return'),
+  },
+  'esophageal hiatus': {
+    位置: e('橫膈肌性部分的橢圓形開口，位於中線稍偏左，約在第 10 胸椎高度，在主動脈裂孔的前上方', 'An oval opening in the muscular part of the diaphragm, slightly left of the midline at about the level of T10, in front of and above the aortic hiatus'),
+    邊界: e('由右膈腳的肌束分成左右兩束環繞食道並交叉而成，各側與前、後緣均為肌束；位置在正中弓狀韌帶（主動脈裂孔前緣）的前上方', 'Formed by right-crus fibres that split into two bundles which encircle the oesophagus and cross; muscle bounds it on all sides, and it lies in front of and above the median arcuate ligament (the front of the aortic hiatus)'),
+    內容物: e('食道、前、後迷走神經幹，以及左胃動脈的食道支與伴行的靜脈與淋巴管；食道周圍有膈食道膜（膈食道韌帶）把食道固定在開口上', 'The oesophagus, the anterior and posterior vagal trunks, and the oesophageal branches of the left gastric vessels with accompanying lymphatics; the phrenico-oesophageal membrane ties the oesophagus to the opening'),
+    臨床意義: e('裂孔鬆弛或擴大時，胃的一部分可疝入胸腔，形成食道裂孔疝（滑動型最常見，也有食道旁型）；常見症狀為胃食道逆流', 'If the hiatus is lax or enlarged part of the stomach can herniate into the chest as a hiatus hernia (the sliding type is the most common, and there is also a paraoesophageal type); a common symptom is gastro-oesophageal reflux'),
+  },
+  'vena caval hiatus': {
+    位置: e('橫膈中心腱內的四邊形開口，位於中線右側，約在第 8 胸椎高度，是橫膈三個大開口中最高、最靠前的一個', 'A quadrilateral opening in the central tendon to the right of the midline at about the level of T8, the highest and most anterior of the three large openings of the diaphragm'),
+    邊界: e('位於中心腱右葉與中葉的交界，周圍全是腱性纖維，所以不受肌肉收縮縮窄', 'Lies at the junction of the right and central leaflets of the central tendon and is bounded entirely by tendinous fibres, so muscle contraction does not narrow it'),
+    內容物: e('下腔靜脈（其壁與開口邊緣黏著）、右膈神經的分支，以及少量淋巴管', 'The inferior vena cava, whose wall is adherent to the margin, branches of the right phrenic nerve and a few lymphatics'),
+    臨床意義: e('腱性邊界使下腔靜脈穿過時管腔不被肌肉收縮壓縮；肝腎腫瘤的癌栓可沿下腔靜脈向上延伸，經此孔到右心房', 'The tendinous margin keeps the inferior vena cava from being squeezed by muscular contraction; tumour thrombus from liver or kidney cancers can extend up the vein through this opening toward the right atrium'),
+  },
+});
+CARD_EXTRAS['inferior part of duodenum'] = CARD_EXTRAS['inferior (horizontal) part of duodenum'];
+CARD_EXTRAS['suspensory ligament of duodenum'] = CARD_EXTRAS['suspensory ligament of duodenum (ligament of treitz)'];
+CARD_EXTRAS['taeniae coli'] = CARD_EXTRAS['taenia coli'];
+CARD_EXTRAS['haustra of colon'] = CARD_EXTRAS['haustra'];
+CARD_EXTRAS['omental (epiploic) appendices'] = CARD_EXTRAS['omental appendices'];
+CARD_EXTRAS['plicae circulares'] = CARD_EXTRAS['circular folds'];
+CARD_EXTRAS['pancreatic islets (islets of langerhans)'] = CARD_EXTRAS['pancreatic islets'];
+CARD_EXTRAS['hilum of spleen (splenic hilum)'] = CARD_EXTRAS['hilum of spleen'];
+// ===== CA2 end =====
