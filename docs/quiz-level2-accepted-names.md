@@ -1,7 +1,7 @@
 # Quiz 第三級額外接受的答案
 
 此檔由 `node scripts/report-quiz-accepted-names.mjs` 產生，請勿手改。除了構造自己的英文名、中文名、括號內別名與同義詞表（`app/quiz/synonyms.ts`，列在 REVIEW_LOG）之外，第三級與學習關卡還接受下列寫法；群名只算「接近」並列入錯題。左右兩側同一規則，只列一側。
-合計 277 個構造有額外接受的寫法。
+合計 263 個構造有額外接受的寫法。
 
 
 ## 下肢（lower）：40 個構造
@@ -247,24 +247,10 @@
 | Inferior branch of oculomotor nerve | 動眼神經下支 | inferior division of oculomotor nerve |  |
 | Superior orbital fissure | 上眶裂 | 眶上裂 |  |
 
-## 頭頸（head-neck）：52 個構造
+## 頭頸（head-neck）：38 個構造
 
 | 題目 | 中文 | 也接受 | 只算接近 |
 | --- | --- | --- | --- |
-| Left lower first secondary molar tooth | 左下顎第一恆大臼齒 | Left lower first permanent molar tooth |  |
-| Left lower first secondary premolar tooth | 左下顎第一恆小臼齒 | Left lower first permanent premolar tooth |  |
-| Left lower second secondary molar tooth | 左下顎第二恆大臼齒 | Left lower second permanent molar tooth |  |
-| Left lower second secondary premolar tooth | 左下顎第二恆小臼齒 | Left lower second permanent premolar tooth |  |
-| Left lower central secondary incisor tooth | 左下顎恆中切齒 | Left lower central permanent incisor tooth |  |
-| Left lower lateral secondary incisor tooth | 左下顎恆側切齒 | Left lower lateral permanent incisor tooth |  |
-| Left lower secondary canine tooth | 左下顎恆犬齒 | Left lower permanent canine tooth |  |
-| Left upper first secondary molar tooth | 左上顎第一恆大臼齒 | Left upper first permanent molar tooth |  |
-| Left upper first secondary premolar tooth | 左上顎第一恆小臼齒 | Left upper first permanent premolar tooth |  |
-| Left upper second secondary molar tooth | 左上顎第二恆大臼齒 | Left upper second permanent molar tooth |  |
-| Left upper second secondary premolar tooth | 左上顎第二恆小臼齒 | Left upper second permanent premolar tooth |  |
-| Left upper central secondary incisor tooth | 左上顎恆中切齒 | Left upper central permanent incisor tooth |  |
-| Left upper lateral secondary incisor tooth | 左上顎恆側切齒 | Left upper lateral permanent incisor tooth |  |
-| Left upper secondary canine tooth | 左上顎恆犬齒 | Left upper permanent canine tooth |  |
 | Anterior chamber of left eyeball | 左眼前房 | anterior chamber |  |
 | Inferior branch of left oculomotor nerve | 左動眼神經下支 | inferior division of oculomotor nerve |  |
 | Superior branch of left oculomotor nerve | 左動眼神經上支 | superior division of oculomotor nerve |  |

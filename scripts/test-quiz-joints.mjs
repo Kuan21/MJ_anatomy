@@ -18,6 +18,7 @@ for (const [reason, text] of Object.entries(JOINT_EXCLUSION_REASONS)) assert.ok(
 
 const counts = {}, problems = [];
 for (const [region, def] of Object.entries(QUIZ_REGIONS)) {
+  if (def.view) continue; // 頭 and 頸 are views of the head-and-neck bank: their questions are checked once, under head-neck
   const catalogue = JSON.parse(fs.readFileSync(`public/models/${def.file}`, 'utf8')), dup = nameCounts(catalogue);
   const joints = catalogue.structures.filter(s => s.system === 'joint');
   counts[region] = joints.length;

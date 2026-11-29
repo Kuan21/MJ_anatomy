@@ -8,7 +8,7 @@ import type {EarLayer} from './ear';
 import type {EyeLayer} from './eye';
 import {abdomenSection, pelvisSection, type TrunkLayer} from './trunk';
 export type QuizSystem = 'skeletal' | 'muscular' | 'tendon' | 'nervous' | 'arterial' | 'venous' | 'cardiac' | 'respiratory' | 'brain' | 'headorgan' | 'ear' | 'eye' | 'trunkorgan' | 'joint' | 'space' | 'viscera';
-export type QuizRegionId = 'lower-limb' | 'upper-limb' | 'thorax' | 'back' | 'heart' | 'lung' | 'brain' | 'ear' | 'eye' | 'head-neck' | 'abdomen' | 'pelvis' | OrganId;
+export type QuizRegionId = 'lower-limb' | 'upper-limb' | 'thorax' | 'back' | 'heart' | 'lung' | 'brain' | 'ear' | 'eye' | 'head-neck' | 'head' | 'neck' | 'abdomen' | 'pelvis' | OrganId;
 /** Section ids are region specific ('hip', 'thigh'… for the leg; 'shoulder', 'arm'… for the arm; 'cage', 'wall'… for the thorax). */
 export type QuizSection = string;
 export type QuizSide = 'right' | 'left' | 'both';
@@ -49,6 +49,10 @@ export interface QuizRegionDef {
   id: QuizRegionId;
   /** The group of the chooser of every mode: 'organ' regions are listed under Organs, 'region' (or omitted) ones under Body regions. */
   group?: 'region' | 'organ';
+  /** Not listed in the choosers (the question bank behind the views below). */
+  hidden?: boolean;
+  /** A view of another region's question bank: the same file, only the structures of one part asked (頭 and 頸 of the head-and-neck bank, app/quiz/headneck-part.ts). */
+  view?: {of: QuizRegionId; part: 'head' | 'neck'};
   label: string;
   english: string;
   /** Header tag, catalogue file and route. */
@@ -283,6 +287,19 @@ QUIZ_REGIONS['head-neck'] = {
   defaultView: 'front', defaultSide: 'right', systems: ['skeletal', 'muscular', 'nervous', 'arterial', 'venous', 'headorgan', 'joint', 'space'],
   frame: {x: .11, z: [-.12, .1]}, sections: HEAD_NECK_SECTIONS,
 };
+// 頭 and 頸: two ranges over the head-and-neck bank (the setup, learning and exam pages list these two; 'head-neck' stays as the bank, hidden from the choosers).
+QUIZ_REGIONS['head-neck'].hidden = true;
+const HEAD_SECTION_IDS = ['all', 'skull', 'face', 'orbit', 'oral', 'nerves', 'vessels'], NECK_SECTION_IDS = ['all', 'cervical', 'neck', 'oral', 'nerves', 'vessels'];
+QUIZ_REGIONS.head = {
+  ...QUIZ_REGIONS['head-neck'], id: 'head', hidden: false, view: {of: 'head-neck', part: 'head'}, label: '頭', english: 'Head', tag: '頭篇', hash: '#/quiz/head',
+  description: ['由顱骨、面部肌肉、眼與眼眶，到口、鼻與頭部的腦神經與血管，在 3D 模型上練習辨認。', '每答一題，立即顯示正確位置與資料卡。'],
+  sections: HEAD_NECK_SECTIONS.filter(x => HEAD_SECTION_IDS.includes(x.id)).map(x => x.id === 'all' ? {...x, label: '全部頭', english: 'Head'} : x.id === 'oral' ? {...x, label: '口與鼻', english: 'Mouth and nose'} : x.id === 'nerves' ? {...x, label: '腦神經', english: 'Cranial nerves'} : x.id === 'vessels' ? {...x, label: '頭部血管', english: 'Vessels of the head'} : x),
+};
+QUIZ_REGIONS.neck = {
+  ...QUIZ_REGIONS['head-neck'], id: 'neck', hidden: false, view: {of: 'head-neck', part: 'neck'}, label: '頸', english: 'Neck', tag: '頸篇', hash: '#/quiz/neck',
+  description: ['由頸椎與舌骨、頸部肌肉、咽與喉，到頸神經與頸部血管，在 3D 模型上練習辨認。', '每答一題，立即顯示正確位置與資料卡。'],
+  sections: HEAD_NECK_SECTIONS.filter(x => NECK_SECTION_IDS.includes(x.id)).map(x => x.id === 'all' ? {...x, label: '全部頸', english: 'Neck'} : x.id === 'oral' ? {...x, label: '咽與喉', english: 'Pharynx and larynx'} : x.id === 'nerves' ? {...x, label: '頸部神經', english: 'Nerves of the neck'} : x.id === 'vessels' ? {...x, label: '頸部血管', english: 'Vessels of the neck'} : x),
+};
 const ABD_RANGE: [number, number] = [.86, 1.31];
 const ABDOMEN_SECTIONS: QuizSectionDef[] = [
   {id: 'all', label: '全部腹部', english: 'Abdomen', range: ABD_RANGE},
@@ -323,9 +340,9 @@ for (const id of ORGAN_IDS) QUIZ_REGIONS[id] = organQuizRegion(id);
 export const QUIZ_REGION_IDS = Object.keys(QUIZ_REGIONS) as QuizRegionId[];
 /** Every region that exists in QUIZ_REGIONS right now (read at call time, so a region added to the data is picked up without any list to edit). */
 export const regionIds = () => Object.keys(QUIZ_REGIONS) as QuizRegionId[];
-const REGION_ORDER = ['head-neck', 'thorax', 'abdomen', 'pelvis', 'back', 'upper-limb', 'lower-limb', 'brain', 'eye', 'ear', 'heart', 'lung', 'stomach', 'kidney'];
+const REGION_ORDER = ['head', 'neck', 'head-neck', 'thorax', 'abdomen', 'pelvis', 'back', 'upper-limb', 'lower-limb', 'brain', 'eye', 'ear', 'heart', 'lung', 'stomach', 'kidney'];
 /** Regions in the order of the choosers: the known ones first (head and neck, trunk, limbs, organs), any new region after them. */
-export const orderedRegions = (): QuizRegionDef[] => regionIds().sort((a, b) => {const ia = REGION_ORDER.indexOf(a), ib = REGION_ORDER.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);}).map(id => QUIZ_REGIONS[id]);
+export const orderedRegions = (): QuizRegionDef[] => regionIds().filter(id => !QUIZ_REGIONS[id].hidden).sort((a, b) => {const ia = REGION_ORDER.indexOf(a), ib = REGION_ORDER.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);}).map(id => QUIZ_REGIONS[id]);
 /** The two groups of the region choosers (setup, mock exam, learn): body regions and organs. A region added to the data lands in its group by itself; unknown ids come after the listed ones. */
 export const regionGroups = (): {id: 'region' | 'organ'; label: string; english: string; regions: QuizRegionDef[]}[] => {
   const all = orderedRegions();
@@ -358,6 +375,8 @@ export interface QuizStructure {
   sex?: 'male' | 'female';
   /** Pelvis quiz: the female copy of a structure the male atlas holds under the same name (hip bone, sacrum, bladder…): drawn in a female scene, never asked. */
   contextOnly?: true;
+  /** A view region (頭 / 頸): a structure of the other part, drawn as context and never asked. */
+  viewOnly?: true;
   /** Abdomen and pelvis quizzes: the body system of the main site the structure's information card is read from (digestive, urinary, endocrine…); the quiz system is 'trunkorgan' for all of them. */
   cardSystem?: string;
   /** Other wordings of the structure's name that are right answers too (the names of the required-structure list when they differ from the model's, the model's own other spelling). */
@@ -670,7 +689,7 @@ export function sceneStructures(catalogue: QuizCatalogue, target: QuizStructure,
     && (section === 'all' || s.sections.includes(section)
       || (s.bounds[0][1] < range[1] && s.bounds[1][1] > range[0]))))
     // a structure that level 1 does not ask (availability) is drawn only when it is the question itself
-    .filter(s => s.id === target.id || askedAtLevel(s, 1) || (s.contextOnly && s.sex === targetSex))
+    .filter(s => s.id === target.id || askedAtLevel(s, 1) || s.viewOnly || (s.contextOnly && s.sex === targetSex))
     // the pelvis quiz draws the pelvis of the target's sex only: no structure of the other sex is in the scene
     .filter(s => !s.sex || s.sex === targetSex);
 }
