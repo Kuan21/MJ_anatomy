@@ -6,6 +6,7 @@ const {QUIZ_REGIONS} = await quizModule('app/quiz/catalogue.ts');
 const {zhAnatomy} = await quizModule('app/mj-zh-anatomy.ts');
 const rows = new Map(), counts = {};
 for (const [id, def] of Object.entries(QUIZ_REGIONS)) {
+  if (def.view) continue; // 頭 and 頸 are views of the head-and-neck bank: their questions are checked once, under head-neck
   const catalogue = JSON.parse(fs.readFileSync(`public/models/${def.file}`));
   counts[id] = {total: catalogue.structures.length, check: 0};
   for (const s of catalogue.structures) {

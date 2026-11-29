@@ -111,9 +111,9 @@ function normalizeBase(input:string,system:SystemId){
  // Atlases label foot/hand intrinsics with numeric ordinals (1st, 2nd, ...).
  base=ordinalize(base);
 
- // Tooth terminology: "secondary" in the source atlas corresponds to the
- // permanent dentition terminology used in the clinical atlas.
- base=base.replace(/\bsecondary\b/gi,'permanent');
+ // Teeth follow the required-structure list ("Second upper molar tooth"); the source
+ // atlas word "secondary" (permanent dentition) is dropped (HN-39).
+ base=toothName(base)??base.replace(/\bsecondary\b/gi,'permanent');
 
  // Keep region qualifiers readable without changing anatomical identity.
  base=base.replace(/\bnavicular bone of foot\b/gi,'navicular bone');
@@ -125,6 +125,18 @@ function normalizeBase(input:string,system:SystemId){
  // normalization only; it never merges or changes source anatomy IDs.
  if(system==='muscular'&&/^external abdominal oblique$/i.test(base))return base;
  return base;
+}
+
+/** HN-39: the teeth of the source atlas ("upper second secondary molar tooth") in the wording of the required-structure list
+ * ("second upper molar tooth"); null for any other name. Input and output have no side word. */
+export function toothName(base:string):string|null{
+ const m=/^(upper|lower)\s+(first|second)\s+secondary\s+(molar|premolar)\s+tooth$/i.exec(base.trim());
+ if(m)return `${m[2].toLowerCase()} ${m[1].toLowerCase()} ${m[3].toLowerCase()} tooth`;
+ const i=/^(upper|lower)\s+(central|lateral)\s+secondary\s+incisor\s+tooth$/i.exec(base.trim());
+ if(i)return `${i[1].toLowerCase()} ${i[2].toLowerCase()} incisor tooth`;
+ const c=/^(upper|lower)\s+secondary\s+canine\s+tooth$/i.exec(base.trim());
+ if(c)return `${c[1].toLowerCase()} canine tooth`;
+ return null;
 }
 
 export function displayEnglishName(name:string,system:SystemId){

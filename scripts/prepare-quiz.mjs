@@ -16,6 +16,7 @@ const output = new URL('stream/', models);
 fs.mkdirSync(output, {recursive: true});
 const {normalizeAtlasSystems} = await quizModule('app/mj-system-classifier.ts');
 const {anatomicalRegion, anatomicalSide, correctedPartName} = await quizModule('app/mj-part-regions.ts');
+const {toothName} = await quizModule('app/mj-display-terminology.ts');
 const {structureProfile, paokaoZh} = await quizModule('app/mj-structure-info.ts');
 const {namingOverride, applyZhFixes} = await quizModule('app/mj-naming.ts');
 const {SPACES} = await quizModule('app/mj-spaces.ts');
@@ -122,6 +123,7 @@ const summary = [], spaceReport = [];
 // node scripts/prepare-quiz.mjs --region=abdomen builds one region only (local use while working on it)
 const onlyRegion = process.argv.find(a => a.startsWith('--region='))?.slice(9);
 for (const region of Object.keys(QUIZ_REGIONS)) {
+  if (QUIZ_REGIONS[region].view) continue; // 頭 and 頸 read the head-neck bank
   if (onlyRegion && region !== onlyRegion) continue;
   const def = QUIZ_REGIONS[region], short = def.file.replace(/^quiz-|\.json$/g, '');
   const items = [], structures = new Map(), hnExcluded = [];
@@ -348,6 +350,7 @@ for (const region of Object.keys(QUIZ_REGIONS)) {
       if (side === 'midline' && /^(?:short ciliary nerve|set of (?:anterior|posterior) cervical intertransversarii)$/.test(key)) side = cx > .012 ? 'left' : cx < -.012 ? 'right' : 'midline';
       let name = raw;
       if (side !== 'midline' && !/\b(left|right)\b/i.test(name)) name = `${side === 'left' ? 'Left' : 'Right'} ${lc(name)}`;
+      name = name.replace(/^(Left|Right) (.+)$/, (m, sd, b) => toothName(b) ? `${sd} ${toothName(b)}` : m);   // HN-39: teeth in the required-list wording (the source wording is an accepted alias)
       const decision = headNeckSystem(raw, part.system), excluded = reason => hnExcluded.push({name, chinese: undefined, atlasSystem: part.system, side, reason});
       if ('exclusion' in decision) {excluded(decision.exclusion); continue;}
       if (decision.system === 'nervous' && streamKeys.has(key)) {excluded('duplicate-source'); continue;}
