@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1290,
+  "have": 1296,
   "findability": 0,
-  "missing": 1088,
+  "missing": 1082,
   "landmark": 225,
   "noise": 650
  },
@@ -11333,12 +11333,36 @@
      "system": "muscular"
     },
     {
+     "term": "Inferior labial a",
+     "zh": "下唇動脈",
+     "kind": "exact",
+     "model": "Left inferior labial artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
+     "term": "Superior labial a",
+     "zh": "上唇動脈",
+     "kind": "exact",
+     "model": "Left superior labial artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
+     "term": "Lateral nasal a",
+     "zh": "鼻外側動脈",
+     "kind": "exact",
+     "model": "Left lateral nasal artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Angular a",
      "zh": "角動脈",
-     "kind": "contained",
-     "model": "Left angular gyrus",
-     "source": "atlas",
-     "system": "nervous"
+     "kind": "exact",
+     "model": "Left angular artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "Superficial temporal a",
@@ -11427,6 +11451,14 @@
      "model": "Left angular gyrus",
      "source": "atlas",
      "system": "nervous"
+    },
+    {
+     "term": "Superficial temporal vein",
+     "zh": "淺顳靜脈",
+     "kind": "contained",
+     "model": "Left frontal branch of superficial temporal artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "Maxillary vein",
@@ -11816,18 +11848,6 @@
      "zh": "邊緣下頷支"
     },
     {
-     "term": "Inferior labial a",
-     "zh": "下唇動脈"
-    },
-    {
-     "term": "Superior labial a",
-     "zh": "上唇動脈"
-    },
-    {
-     "term": "Lateral nasal a",
-     "zh": "鼻外側動脈"
-    },
-    {
      "term": "External jugular v",
      "zh": "外頸靜脈"
     },
@@ -11854,10 +11874,6 @@
     {
      "term": "Superior ophthalmic vein",
      "zh": "上眼靜脈"
-    },
-    {
-     "term": "Superficial temporal vein",
-     "zh": "淺顳靜脈"
     },
     {
      "term": "Posterior auricular vein",
@@ -12885,6 +12901,14 @@
      "system": "skeletal"
     },
     {
+     "term": "superficial temporal vessels",
+     "zh": "淺顳靜脈",
+     "kind": "contained",
+     "model": "Left frontal branch of superficial temporal artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "muscles of mastication",
      "zh": "咀嚼肌",
      "kind": "group",
@@ -13362,10 +13386,6 @@
     {
      "term": "tympani C. Superior cervical ganglion",
      "zh": null
-    },
-    {
-     "term": "superficial temporal vessels",
-     "zh": "淺顳靜脈"
     },
     {
      "term": "deep temporal artery/vein",
@@ -17969,6 +17989,14 @@
      "system": "venous"
     },
     {
+     "term": "labial a",
+     "zh": null,
+     "kind": "contained",
+     "model": "Left inferior labial artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Internal pudendal artery",
      "zh": null,
      "kind": "exact",
@@ -18594,10 +18622,6 @@
     {
      "term": "bodies of pubic bones",
      "zh": "恥骨體"
-    },
-    {
-     "term": "labial a",
-     "zh": null
     },
     {
      "term": "Perineal nerve",

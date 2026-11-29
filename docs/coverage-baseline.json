@@ -18,7 +18,7 @@
   "urinary": 6
  },
  "searchExtras": 540,
- "have": 1290,
+ "have": 1296,
  "missing": [
   "a-p axis",
   "abdomen pei-ling hsieh",
@@ -400,7 +400,6 @@
   "inferior division of oculomotor n",
   "inferior hypogastric plexus",
   "inferior interosseous a",
-  "inferior labial a",
   "inferior labial v",
   "inferior laryngeal nerve",
   "inferior left costal cartilage",
@@ -482,7 +481,6 @@
   "jugular lymphatic trunks",
   "kegel exercise",
   "labia majora",
-  "labial a",
   "labial n",
   "labium major",
   "labium minora",
@@ -509,7 +507,6 @@
   "lateral intermuscular septum",
   "lateral malleoli foot region bones",
   "lateral malleoli foot region muscles",
-  "lateral nasal a",
   "lateral nasal v",
   "left atrioventricular orifice",
   "left colic flexure",
@@ -962,8 +959,6 @@
   "superficial palmaer br",
   "superficial palmaer br. of radial a",
   "superficial perineal pouch",
-  "superficial temporal vein",
-  "superficial temporal vessels",
   "superficial/extrinsic",
   "superior alveolar artery",
   "superior and inferior vesical veins",
@@ -974,7 +969,6 @@
   "superior hypogastric plexus",
   "superior hypogastric plexus, shp",
   "superior intercostol a. subclavian a",
-  "superior labial a",
   "superior labial v",
   "superior laryngeal a",
   "superior mesenteric a., sma",
@@ -1121,12 +1115,12 @@
   "Med_Abdomen_I_20250519_14ba0910260399815d92ca495866ae39": 48,
   "heart-115醫中上課_bc42d7386f0985d8632eb5dd2feacf1f": 62,
   "解剖_0908-3": 55,
-  "解剖_0929": 90,
-  "解剖_1013": 111,
+  "解剖_0929": 94,
+  "解剖_1013": 112,
   "解剖_1020": 90,
   "解剖_1110": 85,
   "解剖_1117": 97,
   "解剖_1124-2_頸III_": 57,
-  "解剖_1201": 75
+  "解剖_1201": 76
  }
 }
