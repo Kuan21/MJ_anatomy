@@ -991,11 +991,13 @@
 - 坐骨棘（spine of ischium）：缺 主要標誌、相關關節、附著肌肉
 - 尾骨（Coccyx）：缺 主要標誌、相關關節、附著肌肉
 
-### 肌肉：7 / 10 項資料完整
+### 肌肉：7 / 12 項資料完整
 
 - 坐骨海綿體肌（ischiocavernosus）：缺 起點、止點、作用、神經支配、血液供應
 - 球海綿體肌（bulbospongiosus）：缺 起點、止點、作用、神經支配、血液供應
 - 會陰淺橫肌（superficial transverse perineal muscle）：缺 起點、止點、作用、神經支配、血液供應
+- 尿道外括約肌（External urethral sphincter）：缺 起點、止點、作用、神經支配、血液供應
+- 會陰深橫肌（deep transverse perineal muscle）：缺 起點、止點、作用、神經支配、血液供應
 
 ### 神經：1 / 6 項資料完整
 
@@ -1024,24 +1026,18 @@
 - 上直腸靜脈（Superior rectal vein）：缺 主要分支
 - 子宮靜脈（uterine vein）：缺 來源、走向、主要分支、引流範圍
 
-### 腹盆器官構造：26 / 43 項資料完整
+### 腹盆器官構造：34 / 45 項資料完整
 
 - 提肛肌腱弓（Tendinous arch of levator ani）：缺 說明
 - 直腸（Rectum）：缺 說明
-- 陰莖海綿體（Corpus cavernosum of penis）：缺 說明
-- 尿道海綿體（Corpus spongiosum of penis）：缺 說明
-- 龜頭（Glans penis）：缺 說明
-- 輸精管（deferent duct）：缺 說明
-- 副睪（epididymis）：缺 說明
-- 精囊（seminal vesicle）：缺 說明
-- 睪丸（testis）：缺 說明
-- 前列腺（Prostate）：缺 說明
 - 尿道（Urethra）：缺 說明
 - 陰蒂頭（Glans of clitoris）：缺 說明
 - 陰蒂體（Body of clitoris）：缺 說明
 - 陰蒂腳（crus of clitoris）：缺 說明
 - 前庭球（bulb of vestibule）：缺 說明
 - 大前庭腺（greater vestibular gland）：缺 說明
+- 會陰膜（Perineal membrane）：缺 說明
+- 會陰體（Perineal body）：缺 說明
 - 盆腔腹膜（Pelvic peritoneum）：缺 說明
 
 ### 關節構造：2 / 12 項資料完整
