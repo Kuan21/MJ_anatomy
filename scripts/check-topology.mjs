@@ -4,15 +4,28 @@ import fs from 'node:fs';
 import {loadWorld} from './lib/paokao-world.mjs';
 import {makeUtil} from './lib/paokao-util.mjs';
 import {expand, attachment, originLevel, TOLERANCE} from './lib/topology.mjs';
+import {isGroinPair, groinPlans, GROIN_PAIRS} from './lib/groin-weld.mjs';
 import {ARTERIES, VEINS, NERVES} from './topology-spec.mjs';
 
 const w = loadWorld({paokao: true}), U = makeUtil(w), problems = [], rows = [];
+// The external iliac vessel runs on past the top of the femoral vessel in the atlas; the stream cuts that tail and joins the two with a tapered tube (scripts/lib/groin-weld.mjs). A pair that does not touch in the
+// source is held to that join instead: the plan must find the femoral top and the part to cut, and the tube must be a short one.
+const GROIN_MAX_TUBE = .045;
+let groin = null;
+const groinProblem = rel => {
+  groin ??= groinPlans(w.entries.filter(e => (e.system === 'arterial' || e.system === 'venous') && GROIN_PAIRS.some(g => g.includes(e.name))).map(e => ({id: e.id, name: e.name})), id => w.entries.find(e => e.id === id).load());
+  const plan = groin.find(g => g.iName === rel.parent && g.fName === rel.child);
+  if (!plan || plan.status !== 'ok') return `${rel.child} does not touch ${rel.parent} and the groin join cannot be planned (${plan?.status ?? 'no plan'})`;
+  const d = Math.hypot(...plan.rim.c.map((x, i) => x - plan.F0[i]));
+  return d > GROIN_MAX_TUBE ? `${rel.child}: the groin join would be ${(d * 1000).toFixed(0)} mm long` : null;
+};
 for (const rel of [...expand(ARTERIES, 'artery'), ...expand(VEINS, 'vein'), ...expand(NERVES, 'nerve')]) {
   const r = rel;
   const att = attachment(U, w, r);
   if (att.missing) { problems.push(`${rel.child}: no mesh named ${att.missing}`); continue; }
   const level = originLevel(U, w, r);
-  if (att.gap > TOLERANCE) problems.push(`${rel.child} does not touch ${rel.parent}: ${(att.gap * 1000).toFixed(1)} mm apart`);
+  if (att.gap > TOLERANCE && isGroinPair(rel.child, rel.parent)) { const bad = groinProblem(rel); if (bad) problems.push(bad); }
+  else if (att.gap > TOLERANCE) problems.push(`${rel.child} does not touch ${rel.parent}: ${(att.gap * 1000).toFixed(1)} mm apart`);
   else if (level != null && att.point[1] < level - (r.rule.originBelow.tolMm ?? 12) / 1000) problems.push(`${rel.child} leaves ${rel.parent} ${((level - att.point[1]) * 1000).toFixed(0)} mm below where it should (just under ${r.rule.originBelow.mesh.replace('%', rel.side.w)})`);
   rows.push(rel.child);
 }

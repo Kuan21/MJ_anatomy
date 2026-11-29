@@ -149,7 +149,7 @@ function weldOf(plan) {
   return weldCache.get(plan.iId);
 }
 /** The groin plan whose cut-off tail or femoral top a connector target lies at, else null. */
-const groinPlanAt = (row) => { if (!row.closest) return null; for (const plan of groinByIliac.values()) if (row.id !== plan.iId && row.id !== plan.fId && (nearRemoved(plan, row.closest, .004) || len(sub(row.closest, plan.F0)) < .006)) return plan; return null; };
+const groinPlanAt = (row) => { if (!row.closest) return null; for (const plan of groinByIliac.values()) if (row.id !== plan.iId && row.id !== plan.fId && (nearRemoved(plan, row.closest, .0015) || len(sub(row.closest, plan.F0)) < .006)) return plan; return null; };
 /** The point of a polyline nearest to p. */
 const nearestOnPath = (path, p) => { let best = null; for (let k = 1; k < path.length; k++) { const a = path[k - 1], ab = sub(path[k], a), l2 = ab[0] * ab[0] + ab[1] * ab[1] + ab[2] * ab[2] || 1, t = Math.max(0, Math.min(1, dot3(sub(p, a), ab) / l2)), q = add(a, ab, t), d = len(sub(p, q)); if (!best || d < best.d) best = {d, q}; } return best.q; };
 const RENAL_VESSELS = /^Right renal vein$/;   // the one connector that is closed to the vena cava after the renal hilum shift moved the vein (the left renal vein runs beside the pancreas: deeper there would touch it)

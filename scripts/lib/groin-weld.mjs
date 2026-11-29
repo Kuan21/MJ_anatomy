@@ -9,6 +9,8 @@ export const GROIN_PAIRS = [
   ['Left external iliac artery', 'Left femoral artery'], ['Right external iliac artery', 'Right femoral artery'],
   ['Left external iliac vein', 'Left femoral vein'], ['Right external iliac vein', 'Right femoral vein'],
 ];
+/** The topology rules name the pair child -> parent (femoral -> external iliac): the pairs the weld joins. */
+export const isGroinPair = (child, parent) => GROIN_PAIRS.some(([i, f]) => i === parent && f === child);
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], add = (a, b, s = 1) => [a[0] + b[0] * s, a[1] + b[1] * s, a[2] + b[2] * s], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const len = a => Math.hypot(a[0], a[1], a[2]), unit = a => { const l = len(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
 const mean = pts => { const c = [0, 0, 0]; for (const v of pts) { c[0] += v[0]; c[1] += v[1]; c[2] += v[2]; } return [c[0] / pts.length, c[1] / pts.length, c[2] / pts.length]; };
@@ -51,9 +53,9 @@ export function cutBeyondPlane(positions, indices, normals, n, d, nStride = 3) {
       outIdx.push(m);
     }
   }
-  const removedPts = []; for (const tri of removed) for (const v of tri) removedPts.push([P[v * 3], P[v * 3 + 1], P[v * 3 + 2]]);
+  const removedPts = [], removedTris = []; for (const tri of removed) { const t = tri.map(v => [P[v * 3], P[v * 3 + 1], P[v * 3 + 2]]); removedTris.push(t); for (const v of t) removedPts.push(v); }
   const rimPts = [...rimV].filter(v => used.has(v)).map(v => [P[v * 3], P[v * 3 + 1], P[v * 3 + 2]]);
-  return {positions: Float32Array.from(outPos), indices: Uint32Array.from(outIdx), normals: normals ? Int16Array.from(outNormals) : null, removedTriangles: removed.length, removedPts, rimPts};
+  return {positions: Float32Array.from(outPos), indices: Uint32Array.from(outIdx), normals: normals ? Int16Array.from(outNormals) : null, removedTriangles: removed.length, removedPts, removedTris, rimPts};
 }
 
 /** For each of the four pairs: ids, the femoral top ring (centre F0, axis `af` pointing up, radius rF) and the cut plane, or `status` when the pair cannot be planned.
@@ -78,10 +80,21 @@ export function groinPlans(parts, load) {
     const slab = keptV.filter(v => { const a = dot(sub(v, Rc0), ar); return a < .001 && a > -.008 && len(sub(v, Rc0)) < .016; });
     const Rc = slab.length >= 4 ? add(mean(slab), ar, dot(sub(Rc0, mean(slab)), ar)) : Rc0, perp = slab.map(v => { const d = sub(v, Rc), a = dot(d, ar); return len([d[0] - a * ar[0], d[1] - a * ar[1], d[2] - a * ar[2]]); }).sort((x, y) => x - y);
     const rimR = perp.length >= 4 ? perp[Math.floor(perp.length / 2)] : rimR0;
-    plans.push({iName, fName, iId: ip.id, fId: fp.id, status: 'ok', F0, af, rF, rim: {c: Rc, r: rimR, axis: ar, n: cut.rimPts.length, raggedRadius: rimR0}, plane: {n: af, d}, removedTriangles: cut.removedTriangles, removedPts: cut.removedPts});
+    plans.push({iName, fName, iId: ip.id, fId: fp.id, status: 'ok', F0, af, rF, rim: {c: Rc, r: rimR, axis: ar, n: cut.rimPts.length, raggedRadius: rimR0}, plane: {n: af, d}, removedTriangles: cut.removedTriangles, removedPts: cut.removedPts, removedTris: cut.removedTris});
   }
   return plans;
 }
 
-/** Nearest distance from a point to the removed part (its vertices), for deciding which ends belonged to the tail. */
-export const nearRemoved = (plan, p, within) => plan.status === 'ok' && plan.removedPts.some(v => len(sub(v, p)) < within);
+/** Distance from a point to the closest point of a triangle. */
+export function pointTriangleDistance(p, a, b, c) {
+  const ab = sub(b, a), ac = sub(c, a), ap = sub(p, a), d1 = dot(ab, ap), d2 = dot(ac, ap);
+  if (d1 <= 0 && d2 <= 0) return len(ap);
+  const bp = sub(p, b), d3 = dot(ab, bp), d4 = dot(ac, bp); if (d3 >= 0 && d4 <= d3) return len(bp);
+  const vc = d1 * d4 - d3 * d2; if (vc <= 0 && d1 >= 0 && d3 <= 0) return len(sub(p, add(a, ab, d1 / (d1 - d3))));
+  const cp = sub(p, c), d5 = dot(ab, cp), d6 = dot(ac, cp); if (d6 >= 0 && d5 <= d6) return len(cp);
+  const vb = d5 * d2 - d1 * d6; if (vb <= 0 && d2 >= 0 && d6 <= 0) return len(sub(p, add(a, ac, d2 / (d2 - d6))));
+  const va = d3 * d6 - d5 * d4; if (va <= 0 && d4 - d3 >= 0 && d5 - d6 >= 0) return len(sub(p, add(b, sub(c, b), (d4 - d3) / ((d4 - d3) + (d5 - d6)))));
+  const den = 1 / (va + vb + vc); return len(sub(p, add(add(a, ab, vb * den), ac, vc * den)));
+}
+/** Whether a point lies within `within` metres of the removed part of an external iliac mesh (its triangles), for deciding which ends and targets belonged to the tail. */
+export const nearRemoved = (plan, p, within) => plan.status === 'ok' && plan.removedTris.some(t => pointTriangleDistance(p, t[0], t[1], t[2]) < within);

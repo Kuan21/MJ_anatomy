@@ -8,6 +8,7 @@ import {createStream, simplify, weldByPosition} from './lib/stream-writer.mjs';
 import {buildAll} from './lib/paokao-build.mjs';
 import {quizModule} from './quiz-modules.mjs';
 import {expand, attachment, originLevel, bridge, TOLERANCE} from './lib/topology.mjs';
+import {isGroinPair} from './lib/groin-weld.mjs';
 import {ARTERIES, VEINS} from './topology-spec.mjs';
 import {planFreeEnds, applyFreeEnds} from './lib/paokao-vessel-tips.mjs';
 import {atlas as rawAtlas, geom as rawGeom} from './audit-vessel-ends.mjs';
@@ -30,6 +31,8 @@ for (const rel of [...expand(ARTERIES, 'artery'), ...expand(VEINS, 'vein')]) {
   if (att.missing) { topology.push({...rel, status: 'mesh missing: ' + att.missing}); continue; }
   const level = originLevel(U, w, rel), needs = att.gap > TOLERANCE || (level != null && att.point[1] < level - (rel.rule.originBelow.tolMm ?? 12) / 1000);
   const row = {child: rel.child, parent: rel.parent, gapMm: +(att.gap * 1000).toFixed(1), status: needs ? 'fixed' : 'ok'};
+  // the external iliac vessel runs on past the top of the femoral vessel in the atlas; the stream cuts that tail and joins the two with a tapered tube (scripts/lib/groin-weld.mjs), so a connector here would stand beside it
+  if (needs && isGroinPair(rel.child, rel.parent)) { row.status = 'groin weld'; topology.push(row); continue; }
   if (needs) {
     if (created.has(rel.child)) throw new Error(`topology: new structure ${rel.child} does not touch ${rel.parent} (${row.gapMm} mm)`);
     const b = bridge(U, w, rel, att); if (!b) continue;
