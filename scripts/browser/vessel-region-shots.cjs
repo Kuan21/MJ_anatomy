@@ -25,6 +25,9 @@ const VIEWS=[
  ['vs10-testicular',[0.004,1.104,0.027],[0.35,0,1],0.12,'Right testicular artery'],['vs11-right-gluteal',[-0.033,0.935,-0.063],[-1,0,-0.3],0.14,'Right superior gluteal artery'],['vs12-left-gluteal',[0.029,0.941,-0.067],[1,0,-0.3],0.14,'Left inferior gluteal artery'],['vs13-hepatic',[-0.015,1.239,0.019],[0,0,1],0.13,'Posterior inferior segmental tributary of right hepatic vein'],
  // VS-14 (2026-11-28): the left external iliac vein at the groin, next to the left superficial epigastric vein
  ['vs14-groin',[0.040,0.888,0.048],[0.4,0,1],0.12,'Left external iliac vein'],
+ // the external iliac to femoral joints at the inguinal ligament (2026-11-29): the iliac vessel is selected; wide = 0.15 m, close = 0.07 m, the same angle for before and after
+ ['gj-L-artery-wide',[0.052,0.900,0.025],[0.3,0,1],0.15,'Left external iliac artery'],['gj-L-artery-close',[0.052,0.905,0.020],[0.3,0,1],0.07,'Left external iliac artery'],['gj-R-artery-wide',[-0.050,0.900,0.025],[-0.3,0,1],0.15,'Right external iliac artery'],['gj-R-artery-close',[-0.050,0.906,0.016],[-0.3,0,1],0.07,'Right external iliac artery'],
+ ['gj-L-vein-wide',[0.040,0.890,0.040],[0.3,0,1],0.15,'Left external iliac vein'],['gj-L-vein-close',[0.038,0.887,0.040],[0.3,0,1],0.07,'Left external iliac vein'],['gj-R-vein-wide',[-0.040,0.890,0.040],[-0.3,0,1],0.15,'Right external iliac vein'],['gj-R-vein-close',[-0.038,0.885,0.036],[-0.3,0,1],0.07,'Right external iliac vein'],
  ['pel-front-wide',[0,0.90,0.0],[0,0,1],0.50],['pel-front',[0.03,0.88,0.0],[0,0,1],0.28],['pel-left',[0,0.88,0.0],[1,0,0],0.32],['pel-top',[0,0.92,0.0],[0,1,0],0.36]];
 (async()=>{
  const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});

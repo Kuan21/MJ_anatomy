@@ -137,6 +137,21 @@ function clearFar(pt, ownId, joinId, wall, inward) {
   if (inward) for (const d of [.001, .002, .003, .004, .006, .008]) { const c = add(wall, inward, d); if (!insideForeign(c, id, jn) && (!jgeo || pointInside(c, jgeo))) { farMoved++; return c; } }
   farFree++; return pt;
 }
+// The path of the groin weld of an external iliac vessel (the same path the weld tube is built along): memoised. A connector whose target would lie on the cut-off tail or at the flat top of the femoral vessel joins this path instead.
+const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], weldCache = new Map();
+function weldOf(plan) {
+  if (!weldCache.has(plan.iId)) {
+    const ip = parts.get(plan.iId), fp = parts.get(plan.fId), rF = plan.rF;
+    let Bin = add(plan.F0, plan.af, -1.2 * rF);
+    for (let t = 1.2 * rF; t <= .03 && foreignAt(Bin, ip.id, fp.id, 'foreign'); t += .001) Bin = add(plan.F0, plan.af, -t);
+    weldCache.set(plan.iId, {Bin, path: bridgePath(plan.rim.c, plan.rim.axis, Bin, plan.af.map(x => -x), {n: 9, back: Math.max(.003, plan.rim.r * .6), over: .001})});
+  }
+  return weldCache.get(plan.iId);
+}
+/** The groin plan whose cut-off tail or femoral top a connector target lies at, else null. */
+const groinPlanAt = (row) => { if (!row.closest) return null; for (const plan of groinByIliac.values()) if (row.id !== plan.iId && row.id !== plan.fId && (nearRemoved(plan, row.closest, .004) || len(sub(row.closest, plan.F0)) < .006)) return plan; return null; };
+/** The point of a polyline nearest to p. */
+const nearestOnPath = (path, p) => { let best = null; for (let k = 1; k < path.length; k++) { const a = path[k - 1], ab = sub(path[k], a), l2 = ab[0] * ab[0] + ab[1] * ab[1] + ab[2] * ab[2] || 1, t = Math.max(0, Math.min(1, dot3(sub(p, a), ab) / l2)), q = add(a, ab, t), d = len(sub(p, q)); if (!best || d < best.d) best = {d, q}; } return best.q; };
 const RENAL_VESSELS = /^Right renal vein$/;   // the one connector that is closed to the vena cava after the renal hilum shift moved the vein (the left renal vein runs beside the pancreas: deeper there would touch it)
 for (const row of rows) {
   if (onRemovedTail(row.id, row.at)) continue;   // the end was on the tail of an external iliac vessel that the stream step cut off
@@ -146,7 +161,9 @@ for (const row of rows) {
     const gap = row.toSameMm <= GAP_MM && row.closest, inTissue = row.toTissueMm <= 4;
     let built = false;
     if (row.kind === 'dangling' && gap) {
-      let d = row.toSameMm / 1000, target = row.closest, chord = unit(sub(target, row.at)), through = add(target, chord, RENAL_VESSELS.test(row.name) ? .004 : .001);   // the right renal vein is shifted at the hilum while the vena cava stays (scripts/test-renal-hilum-shift.mjs): its connector to the cava ends 4 mm inside it, so the joint stays closed after the shift
+      let d = row.toSameMm / 1000, target = row.closest, groinPlan = groinPlanAt(row);
+      if (groinPlan) target = nearestOnPath(weldOf(groinPlan).path.slice(1, -1), row.at), d = len(sub(target, row.at));   // the target was on the tail that is cut off, or at the flat femoral top: join the groin weld instead
+      let chord = unit(sub(target, row.at)), through = add(target, chord, RENAL_VESSELS.test(row.name) ? .004 : .001);   // the right renal vein is shifted at the hilum while the vena cava stays (scripts/test-renal-hilum-shift.mjs): its connector to the cava ends 4 mm inside it, so the joint stays closed after the shift
       if (row.nearestSame) {
         const fixed = clearFar(through, row.id, row.nearestSame, target, inwardAt(strip(row.nearestSame), target));
         if (farScope(row.id, fixed) && insideForeign(fixed, strip(row.id), strip(row.nearestSame))) { const rt = retarget(row.at, row.id, row.nearestSame); if (rt) { farFree--; farMoved++; target = rt.wall; d = len(sub(target, row.at)); chord = unit(sub(target, row.at)); through = rt.point; } else through = fixed; } else through = fixed;
@@ -226,15 +243,12 @@ console.log(`Vessel ends: ${bridged} limb bridges planned from ${gapRows.length}
 // to the top ring of the femoral mesh along their own axes, its width changing gradually from the width of the iliac vessel to the width of the femoral vessel (no step, no bulge, no neck), so the two meshes meet with no gap
 // and the flat femoral top ends inside the tube. A branch that was joined to the tail (the superficial epigastric artery) gets a root tube of its own from the femoral axis, tapering from the femoral width to its own.
 // Every point of both tubes must be clear of the vessels of other trees (0.5 mm, the connector-end test); where it is not, no tube is built and the pair is reported.
-const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], groinReport = [];
+const groinReport = [];
 {
   const meshDistance = (g, p) => { let m = Infinity; const P = g.pos, I = g.idx; for (let t = 0; t < I.length; t += 3) { const d = triDist(p, [P[I[t] * 3], P[I[t] * 3 + 1], P[I[t] * 3 + 2]], [P[I[t + 1] * 3], P[I[t + 1] * 3 + 1], P[I[t + 1] * 3 + 2]], [P[I[t + 2] * 3], P[I[t + 2] * 3 + 1], P[I[t + 2] * 3 + 2]]); if (d < m) m = d; } return m; };
   for (const plan of groinByIliac.values()) {
     const ip = parts.get(plan.iId), fp = parts.get(plan.fId), fg = geom(fp), rF = plan.rF, rimR = plan.rim.r;
-    // the end of the weld: a point on the femoral axis, below the top ring, that is clear of the vessels of other trees (the connector-end test); the first one from 1.2 radii down
-    let Bin = add(plan.F0, plan.af, -1.2 * rF);
-    for (let t = 1.2 * rF; t <= .03 && foreignAt(Bin, ip.id, fp.id, 'foreign'); t += .001) Bin = add(plan.F0, plan.af, -t);
-    const path = bridgePath(plan.rim.c, plan.rim.axis, Bin, plan.af.map(x => -x), {n: 9, back: Math.max(.003, rimR * .6), over: .001});
+    const {Bin, path} = weldOf(plan);   // the end of the weld is a point on the femoral axis, below the top ring, that is clear of the vessels of other trees (the connector-end test)
     const info = {pair: plan.iName + ' > ' + plan.fName, from: plan.rim.c.map(v => +(v * 1e3).toFixed(1)), to: Bin.map(v => +(v * 1e3).toFixed(1)), rimRadiusMm: +(rimR * 1e3).toFixed(1), femoralRadiusMm: +(rF * 1e3).toFixed(1), removedTriangles: plan.removedTriangles, branches: []};
     // the vessel meshes overlap at the groin, so a tube that crosses another vessel on its way is only reported; the end must be clear
     const bad = foreignAt(Bin, ip.id, fp.id, 'foreign');
