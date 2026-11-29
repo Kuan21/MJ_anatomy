@@ -14,7 +14,7 @@ import {fetchCatalogue} from './use-catalogue';
 import {preloadQuestions, type QuizView} from './viewer';
 import './quiz.css';
 
-interface Station {question: ExamQuestion; typed: string; side: 'left' | 'right' | null; result: 'correct' | 'close' | 'wrong' | 'blank'; seconds: number}
+interface Station {question: ExamQuestion; typed: string; side: 'left' | 'right' | null; result: 'correct' | 'close' | 'wrong' | 'blank'; seconds: number; /** The direction the station was asked from (from the model towards the camera, after any 換角度): the result page shows the station again from it. */ angle?: [number, number, number]}
 const TIER: Record<Difficulty, string> = {easy: '簡單', medium: '中等', hard: '困難'};
 type Phase = 'setup' | 'loading' | 'running' | 'result';
 /** Decoded bytes of model data the exam keeps in memory before it starts (about 140 MB); a longer exam brings the stations beyond this in while the earlier ones are answered. */
@@ -60,7 +60,7 @@ export default function ExamPage() {
   };
 
   if (phase === 'running') return <ExamRun catalogues={catalogues} questions={questions} seconds={seconds} onFinish={finish} onQuit={() => setPhase('setup')}/>;
-  if (phase === 'result') return <ExamResult stations={stations} planned={questions.length} elapsed={elapsed} seconds={seconds} onAgain={() => void begin()} onSetup={() => setPhase('setup')}/>;
+  if (phase === 'result') return <ExamResult catalogues={catalogues} stations={stations} planned={questions.length} elapsed={elapsed} seconds={seconds} onAgain={() => void begin()} onSetup={() => setPhase('setup')}/>;
   return <main className="quiz-app quiz-setup-page exam-setup-page" lang="zh-Hant">
     <header className="quiz-header">
       <a className="quiz-back" href="#/" aria-label="返回圖譜"><ArrowLeft size={18}/><span>返回圖譜</span></a>
@@ -110,7 +110,7 @@ function ExamRun({catalogues, questions, seconds, onFinish, onQuit}: {catalogues
   const [index, setIndex] = useState(0), [typed, setTyped] = useState(''), [side, setSide] = useState<'left' | 'right' | null>(null), [left, setLeft] = useState(seconds);
   const [readiness, setReadiness] = useState({key: '', ready: false}), [load, setLoad] = useState({loaded: 0, total: 0}), [error, setError] = useState(''), [sceneRetry, setSceneRetry] = useState(0);
   const [command, setCommand] = useState<{id: number; view: QuizView}>({id: 0, view: 'front'}), [message, setMessage] = useState(''), [slow, setSlow] = useState(false);
-  const done = useRef<Station[]>([]), startedAt = useRef(0), runStart = useRef(performance.now()), submitted = useRef(false), input = useRef<HTMLInputElement>(null);
+  const angle = useRef<{key: string; direction: [number, number, number]} | null>(null), done = useRef<Station[]>([]), startedAt = useRef(0), runStart = useRef(performance.now()), submitted = useRef(false), input = useRef<HTMLInputElement>(null);
   const question = questions[index], target = question.structure, catalogue = catalogues[question.region]!;
   const questionKey = `${index}:${target.id}`, ready = readiness.key === questionKey && readiness.ready && !error;
   const paired = needsSide(target), category = QUIZ_CATEGORIES.find(c => c.id === categoryOf(target));
@@ -123,7 +123,7 @@ function ExamRun({catalogues, questions, seconds, onFinish, onQuit}: {catalogues
     const {typed: text, side: chosenSide} = latest.current, answer = withSide(text, paired ? chosenSide : null);
     const spent = startedAt.current ? (performance.now() - startedAt.current) / 1000 : 0;
     const verdict = answer ? judgeName(answer, target, {language: 'any', needSide: paired}, related) : {result: 'wrong' as const};
-    const station: Station = {question, typed: text.trim(), side: paired ? chosenSide : null, result: !text.trim() ? 'blank' : verdict.result, seconds: Math.min(seconds, Math.round(spent))};
+    const station: Station = {question, typed: text.trim(), side: paired ? chosenSide : null, result: !text.trim() ? 'blank' : verdict.result, seconds: Math.min(seconds, Math.round(spent)), angle: angle.current?.key === questionKey ? angle.current.direction : undefined};
     done.current = [...done.current, station];
     if (index + 1 >= questions.length) onFinish(done.current, (performance.now() - runStart.current) / 1000);
     else {setIndex(index + 1); setTyped(''); setSide(null); setLeft(seconds); setMessage(''); setError(''); startedAt.current = 0;}
@@ -155,7 +155,7 @@ function ExamRun({catalogues, questions, seconds, onFinish, onQuit}: {catalogues
     <div className="quiz-play-layout is-naming is-exam">
       <section className="quiz-stage" aria-label="3D 模型，針指住的構造是題目">
         <QuizScene key={`${question.region}:${sceneRetry}`} catalogue={catalogue} view={{key: questionKey, target, section: 'all', side: 'both', answered: false, pickedId: null, hidden: [], context: true, peeling: false, command, mode: 'name', clarity: .7, only: false, highlightIds: [], pin: true, focus: EXAM_FOCUS, next: questions[index + 1] && catalogues[questions[index + 1].region] ? {catalogue: catalogues[questions[index + 1].region]!, target: questions[index + 1].structure, focus: EXAM_FOCUS} : undefined}}
-          onReady={(key, value) => setReadiness({key, ready: value})} onProgress={(loaded, total) => setLoad({loaded, total})} onError={setError} onPick={() => {}} onMessage={setMessage}/>
+          onReady={(key, value) => setReadiness({key, ready: value})} onDirection={(key, direction) => {angle.current = {key, direction};}} onProgress={(loaded, total) => setLoad({loaded, total})} onError={setError} onPick={() => {}} onMessage={setMessage}/>
         <div className="quiz-stage-caption"><span>紅色的針指住的構造是哪一個？</span></div>
         <div className="quiz-view-buttons" aria-label="模型視角"><button data-slot="quiz-button" onClick={() => setCommand(c => ({id: c.id + 1, view: 'random'}))}>換角度</button></div>
         {!ready && !error && slow && <div className="quiz-loading" role="status"><span className="quiz-spinner"/><strong>載入這一站的模型</strong><small>倒數尚未開始 · {load.loaded} / {load.total || '…'}</small></div>}
@@ -179,10 +179,12 @@ function ExamRun({catalogues, questions, seconds, onFinish, onQuit}: {catalogues
   </main>;
 }
 
-function ExamResult({stations, planned, elapsed, seconds, onAgain, onSetup}: {stations: Station[]; planned: number; elapsed: number; seconds: number; onAgain: () => void; onSetup: () => void}) {
+function ExamResult({catalogues, stations, planned, elapsed, seconds, onAgain, onSetup}: {catalogues: Partial<Record<QuizRegionId, QuizCatalogue>>; stations: Station[]; planned: number; elapsed: number; seconds: number; onAgain: () => void; onSetup: () => void}) {
   const correct = stations.filter(s => s.result === 'correct').length, byRegion = new Map<QuizRegionId, Station[]>();
   for (const st of stations) byRegion.set(st.question.region, [...(byRegion.get(st.question.region) ?? []), st]);
   const wrong = (st: Station) => st.result !== 'correct';
+  // the station shown again from the direction it was asked from (one at a time: each is a 3D scene)
+  const [open, setOpen] = useState<number | null>(null), [reviewReady, setReviewReady] = useState({key: '', ready: false}), [reviewError, setReviewError] = useState('');
   return <main className="quiz-app exam-result" lang="zh-Hant">
     <header className="quiz-header"><a className="quiz-back" href="#/"><ArrowLeft size={18}/><span>返回圖譜</span></a><ModeNav current="exam"/><span className="quiz-header-tag">成績</span></header>
     <section className="quiz-summary exam-summary" aria-label="考試成績">
@@ -198,11 +200,20 @@ function ExamResult({stations, planned, elapsed, seconds, onAgain, onSetup}: {st
         {stations.map((st, i) => {
           const s: QuizStructure = st.question.structure, label = {correct: '答對', close: '接近', wrong: '答錯', blank: '未作答'}[st.result];
           const mine = [st.side ? (st.side === 'left' ? '左' : '右') : '', st.typed].filter(Boolean).join(' ') || '（空白）';
-          return <div key={i} className={`quiz-review-item exam-station-row is-${st.result === 'correct' ? 'correct' : st.result === 'close' ? 'close' : 'wrong'}`}>
-            <span className="quiz-review-dot"/>
-            <div><b>{i + 1}. <span className="bn-en" lang="en">{s.name}</span> {s.chinese && <small className="bn-zh" lang="zh-Hant">{s.chinese}</small>} <em>{label}</em></b>
-              <p>你的答案：{mine} · {QUIZ_REGIONS[st.question.region].label} · {TIER[st.question.difficulty]} · {st.seconds} 秒</p></div>
-            {st.result === 'correct' ? <Check size={16}/> : <AlertCircle size={16}/>}
+          const catalogue = catalogues[st.question.region], reviewKey = `review:${i}:${s.id}`, showing = open === i && !!st.angle && !!catalogue;
+          return <div key={i} className="exam-station-item">
+            <div className={`quiz-review-item exam-station-row is-${st.result === 'correct' ? 'correct' : st.result === 'close' ? 'close' : 'wrong'}`}>
+              <span className="quiz-review-dot"/>
+              <div><b>{i + 1}. <span className="bn-en" lang="en">{s.name}</span> {s.chinese && <small className="bn-zh" lang="zh-Hant">{s.chinese}</small>} <em>{label}</em></b>
+                <p>你的答案：{mine} · {QUIZ_REGIONS[st.question.region].label} · {TIER[st.question.difficulty]} · {st.seconds} 秒</p>
+                {st.angle && catalogue && <button data-slot="quiz-button" className="quiz-quiet exam-review-angle" aria-expanded={showing} onClick={() => {setOpen(showing ? null : i); setReviewReady({key: '', ready: false}); setReviewError('');}}>{showing ? '收起角度' : '重看出題角度'}</button>}</div>
+              {st.result === 'correct' ? <Check size={16}/> : <AlertCircle size={16}/>}
+            </div>
+            {showing && <div className="exam-review-stage" role="group" aria-label={`第 ${i + 1} 站出題時的畫面`}>
+              <QuizScene key={reviewKey} catalogue={catalogue!} view={{key: reviewKey, target: s, section: 'all', side: 'both', answered: false, pickedId: null, hidden: [], context: true, peeling: false, command: {id: 1, view: 'direction', direction: st.angle}, mode: 'name', clarity: .7, only: false, highlightIds: [], pin: true, focus: EXAM_FOCUS}}
+                onReady={(key, value) => setReviewReady({key, ready: value})} onProgress={() => {}} onError={setReviewError} onPick={() => {}} onMessage={() => {}}/>
+              <p className="exam-review-caption">{reviewError || (reviewReady.key === reviewKey && reviewReady.ready ? `紅色的針指住的是：${s.name}${s.chinese ? `（${s.chinese}）` : ''}` : '載入這一站的模型…')}</p>
+            </div>}
           </div>;
         })}
       </div>
