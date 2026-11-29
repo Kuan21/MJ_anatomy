@@ -1,3 +1,4 @@
+import {splitHeadNeckChoice} from './headneck-part';
 import {QUIZ_CATEGORIES, QUIZ_REGIONS, regionIds, type QuizCategory, type QuizRegionId} from './catalogue';
 import {defaultStore, type Store} from './lesson-progress';
 
@@ -14,7 +15,7 @@ export function loadExamSetup(store: Store | null = defaultStore()): ExamSetup {
   try {
     const raw = store?.getItem(KEY); if (!raw) return base;
     const v = JSON.parse(raw) as Partial<ExamSetup>, known = new Set<string>(regionIds()), regions: Record<string, string[]> = {};
-    for (const [id, sections] of Object.entries(v.regions ?? {})) if (known.has(id) && Array.isArray(sections)) {
+    for (const [id, sections] of splitHeadNeckChoice(v.regions)) if (known.has(id) && Array.isArray(sections)) {
       const valid = new Set(QUIZ_REGIONS[id as QuizRegionId].sections.map(s => s.id)), keep = sections.filter(x => typeof x === 'string' && valid.has(x));
       regions[id] = keep.length ? keep : ['all'];
     }

@@ -20,6 +20,7 @@ for (const [reason, text] of Object.entries(SPACE_EXCLUSION_REASONS)) assert.ok(
 
 const problems = [], counts = {}, catalogues = {};
 for (const [region, def] of Object.entries(QUIZ_REGIONS)) {
+  if (def.view) continue; // 頭 and 頸 are views of the head-and-neck bank: their questions are checked once, under head-neck
   const catalogue = JSON.parse(fs.readFileSync(`public/models/${def.file}`, 'utf8')), dup = nameCounts(catalogue), byId = new Map(catalogue.structures.map(s => [s.id, s]));
   catalogues[region] = catalogue;
   const spaces = catalogue.structures.filter(s => s.system === 'space');

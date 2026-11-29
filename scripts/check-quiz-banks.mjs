@@ -14,6 +14,7 @@ const problems = [];
 const rows = [], flagged = [];
 let combos = 0;
 for (const [id, def] of Object.entries(QUIZ_REGIONS)) {
+  if (def.view) continue; // 頭 and 頸 are views of the head-and-neck bank: their questions are checked once, under head-neck
   const catalogue = JSON.parse(fs.readFileSync(`public/models/${def.file}`, 'utf8')), counts = nameCounts(catalogue);
   const row = {id, label: def.label, cells: {}};
   for (const s of catalogue.structures) if (s.availability) flagged.push(`${s.name}（${def.label}，只開放第${s.availability.levels.map(l => l === 1 ? '一' : '三').join('、')}級）`);

@@ -1,10 +1,10 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1304,
+  "have": 1300,
   "findability": 0,
-  "missing": 1083,
-  "landmark": 216,
+  "missing": 1079,
+  "landmark": 224,
   "noise": 650
  },
  "lectures": [
@@ -4967,10 +4967,10 @@
     {
      "term": "urethral Glands",
      "zh": null,
-     "kind": "exact",
-     "model": "Urethra",
-     "source": "atlas",
-     "system": "urinary"
+     "kind": "contained",
+     "model": "External urethral sphincter",
+     "source": "paokao",
+     "system": "muscular"
     },
     {
      "term": "suspensory ligament",
@@ -6613,14 +6613,6 @@
      "system": "connective"
     },
     {
-     "term": "Pectineal line",
-     "zh": "恥骨線",
-     "kind": "exact",
-     "model": "Right pectineal line",
-     "source": "paokao",
-     "system": "skeletal"
-    },
-    {
      "term": "Femoral nerve",
      "zh": "股神經",
      "kind": "exact",
@@ -6640,9 +6632,9 @@
      "term": "Arcuate ligaments",
      "zh": "弓狀韌帶",
      "kind": "contained",
-     "model": "Right arcuate line",
-     "source": "paokao",
-     "system": "skeletal"
+     "model": "Arcuate popliteal ligament",
+     "source": "joints",
+     "system": "connective"
     },
     {
      "term": "Central tendon",
@@ -7397,14 +7389,6 @@
      "system": "muscular"
     },
     {
-     "term": "iliopubic eminence",
-     "zh": "髂恥隆凸",
-     "kind": "exact",
-     "model": "Right iliopubic eminence",
-     "source": "paokao",
-     "system": "skeletal"
-    },
-    {
      "term": "diaphragm",
      "zh": "橫隔",
      "kind": "exact",
@@ -7475,14 +7459,6 @@
      "model": "Left ureter",
      "source": "atlas",
      "system": "urinary"
-    },
-    {
-     "term": "pelvic brim",
-     "zh": "骨盆緣",
-     "kind": "exact",
-     "model": "Pelvic brim",
-     "source": "paokao",
-     "system": "skeletal"
     },
     {
      "term": "apical",
@@ -7972,6 +7948,10 @@
      "zh": "腎盂輸尿管連接部"
     },
     {
+     "term": "pelvic brim",
+     "zh": "骨盆緣"
+    },
+    {
      "term": "entrance to bladder",
      "zh": "膀胱開口"
     },
@@ -8150,6 +8130,10 @@
    ],
    "landmark": [
     {
+     "term": "Pectineal line",
+     "zh": "恥骨線"
+    },
+    {
      "term": "Vena caval hiatus",
      "zh": "靜脈孔"
     },
@@ -8164,6 +8148,10 @@
     {
      "term": "inguinal canal",
      "zh": "側邊進入腹股溝"
+    },
+    {
+     "term": "iliopubic eminence",
+     "zh": "髂恥隆凸"
     }
    ],
    "noise": 33
@@ -8172,22 +8160,6 @@
    "file": "Anatomy_Lower_Limb_Lin_CH_Part_I_bones_and_gluteal_region_bb15ebc7f24f0b132626748650ed9648_2",
    "lecture": "下肢 I（骨、臀部）",
    "have": [
-    {
-     "term": "Greater sciatic foramen",
-     "zh": null,
-     "kind": "exact",
-     "model": "Right greater sciatic foramen",
-     "source": "paokao",
-     "system": "skeletal"
-    },
-    {
-     "term": "pubis Bones",
-     "zh": null,
-     "kind": "contained",
-     "model": "Right body of pubis",
-     "source": "paokao",
-     "system": "skeletal"
-    },
     {
      "term": "adductor magnus m",
      "zh": null,
@@ -8421,14 +8393,6 @@
      "system": "muscular"
     },
     {
-     "term": "artery to the sciatic nerve",
-     "zh": null,
-     "kind": "contained",
-     "model": "Right greater sciatic notch",
-     "source": "paokao",
-     "system": "skeletal"
-    },
-    {
      "term": "Tibial n",
      "zh": null,
      "kind": "exact",
@@ -8569,6 +8533,10 @@
     },
     {
      "term": "pubs ischium Gluteal ligaments",
+     "zh": null
+    },
+    {
+     "term": "pubis Bones",
      "zh": null
     },
     {
@@ -8716,6 +8684,10 @@
      "zh": null
     },
     {
+     "term": "artery to the sciatic nerve",
+     "zh": null
+    },
+    {
      "term": "innervates hip joint",
      "zh": null
     },
@@ -8751,6 +8723,10 @@
     },
     {
      "term": "pubis ilium Body",
+     "zh": null
+    },
+    {
+     "term": "Greater sciatic foramen",
      "zh": null
     },
     {
@@ -8973,22 +8949,6 @@
      "system": "connective"
     },
     {
-     "term": "pubic crest",
-     "zh": null,
-     "kind": "exact",
-     "model": "Right pubic crest",
-     "source": "paokao",
-     "system": "skeletal"
-    },
-    {
-     "term": "pectineal line",
-     "zh": null,
-     "kind": "exact",
-     "model": "Right pectineal line",
-     "source": "paokao",
-     "system": "skeletal"
-    },
-    {
      "term": "superior epigastric v",
      "zh": null,
      "kind": "exact",
@@ -9187,14 +9147,6 @@
      "model": "Ilio-inguinal nerve",
      "source": "nerve",
      "system": "nervous"
-    },
-    {
-     "term": "arcuate line",
-     "zh": null,
-     "kind": "exact",
-     "model": "Right arcuate line",
-     "source": "paokao",
-     "system": "skeletal"
     },
     {
      "term": "Round lig",
@@ -9550,7 +9502,19 @@
      "zh": null
     },
     {
+     "term": "pubic crest",
+     "zh": null
+    },
+    {
+     "term": "pectineal line",
+     "zh": null
+    },
+    {
      "term": "skin over the xiphoid process",
+     "zh": null
+    },
+    {
+     "term": "arcuate line",
      "zh": null
     },
     {
@@ -10481,14 +10445,6 @@
      "system": "connective"
     },
     {
-     "term": "Jugular notch",
-     "zh": "頸靜脈切跡",
-     "kind": "exact",
-     "model": "Jugular notch",
-     "source": "paokao",
-     "system": "skeletal"
-    },
-    {
      "term": "superior costotransverse ligament",
      "zh": null,
      "kind": "specific",
@@ -10753,14 +10709,6 @@
      "system": "reproductive"
     },
     {
-     "term": "costal margins",
-     "zh": "肋緣",
-     "kind": "exact",
-     "model": "Right costal margin",
-     "source": "paokao",
-     "system": "skeletal"
-    },
-    {
      "term": "thoracic vertebrae",
      "zh": "胸椎",
      "kind": "contained",
@@ -10781,8 +10729,8 @@
      "zh": "屬於軟骨聯合關節",
      "kind": "contained",
      "model": "Pubic symphysis",
-     "source": "paokao",
-     "system": "skeletal"
+     "source": "joints",
+     "system": "connective"
     }
    ],
    "findability": [],
@@ -10972,6 +10920,10 @@
      "zh": "浮肋"
     },
     {
+     "term": "costal margins",
+     "zh": "肋緣"
+    },
+    {
      "term": "typical ribs",
      "zh": "典型肋骨"
     },
@@ -11036,6 +10988,10 @@
     {
      "term": "Scalene tubercle",
      "zh": "溝間以斜角肌節結"
+    },
+    {
+     "term": "Jugular notch",
+     "zh": "頸靜脈切跡"
     },
     {
      "term": "Clavicular notch",
@@ -14629,30 +14585,6 @@
    "lecture": "骨盆會陰 I",
    "have": [
     {
-     "term": "Arcuate line",
-     "zh": null,
-     "kind": "exact",
-     "model": "Right arcuate line",
-     "source": "paokao",
-     "system": "skeletal"
-    },
-    {
-     "term": "Pectineal line",
-     "zh": null,
-     "kind": "exact",
-     "model": "Right pectineal line",
-     "source": "paokao",
-     "system": "skeletal"
-    },
-    {
-     "term": "Pubic arch",
-     "zh": "恥骨下角",
-     "kind": "exact",
-     "model": "Pubic arch",
-     "source": "paokao",
-     "system": "skeletal"
-    },
-    {
      "term": "Ischial tuberosity",
      "zh": null,
      "kind": "exact",
@@ -14667,14 +14599,6 @@
      "model": "Sacrotuberous ligament",
      "source": "joints",
      "system": "connective"
-    },
-    {
-     "term": "Sacro-iliac joint",
-     "zh": "薦髂關節",
-     "kind": "exact",
-     "model": "Right sacro-iliac joint",
-     "source": "paokao",
-     "system": "skeletal"
     },
     {
      "term": "Ant. sacro-iliac lig",
@@ -14731,14 +14655,6 @@
      "model": "Obturator membrane",
      "source": "joints",
      "system": "connective"
-    },
-    {
-     "term": "Obturator canal",
-     "zh": "上有閉孔管",
-     "kind": "exact",
-     "model": "Right obturator canal",
-     "source": "paokao",
-     "system": "skeletal"
     },
     {
      "term": "Hip bone",
@@ -14803,6 +14719,14 @@
      "model": "Left coccygeus",
      "source": "atlas",
      "system": "muscular"
+    },
+    {
+     "term": "Perineal body",
+     "zh": "近會陰體",
+     "kind": "exact",
+     "model": "Perineal body",
+     "source": "paokao",
+     "system": "connective"
     },
     {
      "term": "Puborectalis m",
@@ -15005,6 +14929,14 @@
      "system": "arterial"
     },
     {
+     "term": "perineal a",
+     "zh": "會陰動脈",
+     "kind": "contained",
+     "model": "Perineal body",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "Superior gluteal artery",
      "zh": "上臀動脈",
      "kind": "exact",
@@ -15051,14 +14983,6 @@
      "model": "Superior rectal artery",
      "source": "atlas",
      "system": "arterial"
-    },
-    {
-     "term": "The greater sciatic notch",
-     "zh": null,
-     "kind": "exact",
-     "model": "Right greater sciatic notch",
-     "source": "paokao",
-     "system": "skeletal"
     },
     {
      "term": "Internal pudendal artery",
@@ -15141,36 +15065,12 @@
      "system": "muscular"
     },
     {
-     "term": "pelvis",
-     "zh": "骨盆",
-     "kind": "contained",
-     "model": "Greater pelvis",
-     "source": "paokao",
-     "system": "skeletal"
-    },
-    {
      "term": "pubic symphysis",
      "zh": "恥骨聯合",
      "kind": "exact",
      "model": "Pubic symphysis",
-     "source": "paokao",
-     "system": "skeletal"
-    },
-    {
-     "term": "pelvic outlet",
-     "zh": "骨盆出口",
-     "kind": "exact",
-     "model": "Pelvic outlet",
-     "source": "paokao",
-     "system": "skeletal"
-    },
-    {
-     "term": "pelvic inlet",
-     "zh": "骨盆入口",
-     "kind": "exact",
-     "model": "Pelvic inlet",
-     "source": "paokao",
-     "system": "skeletal"
+     "source": "joints",
+     "system": "connective"
     },
     {
      "term": "ureters",
@@ -15293,6 +15193,14 @@
      "system": "urinary"
     },
     {
+     "term": "external urethral sphincter",
+     "zh": "尿道外括約肌",
+     "kind": "exact",
+     "model": "External urethral sphincter",
+     "source": "paokao",
+     "system": "muscular"
+    },
+    {
      "term": "mesosalpinx",
      "zh": "分別為輸卵管繫膜",
      "kind": "exact",
@@ -15386,6 +15294,14 @@
     {
      "term": "Viscera of Pelvic cavity",
      "zh": "骨盆內臟器"
+    },
+    {
+     "term": "Pubic arch",
+     "zh": "恥骨下角"
+    },
+    {
+     "term": "Sacro-iliac joint",
+     "zh": "薦髂關節"
     },
     {
      "term": "Synovial joint",
@@ -15544,10 +15460,6 @@
      "zh": "下直腸動脈"
     },
     {
-     "term": "perineal a",
-     "zh": "會陰動脈"
-    },
-    {
      "term": "Iliolumbar artery",
      "zh": "髂腰動脈"
     },
@@ -15652,8 +15564,20 @@
      "zh": null
     },
     {
+     "term": "pelvis",
+     "zh": "骨盆"
+    },
+    {
      "term": "pelvic brim/inlet",
      "zh": "入口"
+    },
+    {
+     "term": "pelvic outlet",
+     "zh": "骨盆出口"
+    },
+    {
+     "term": "pelvic inlet",
+     "zh": "骨盆入口"
     },
     {
      "term": "pelvic diaphragm",
@@ -15756,10 +15680,6 @@
      "zh": "硬膀胱鏡"
     },
     {
-     "term": "external urethral sphincter",
-     "zh": "尿道外括約肌"
-    },
-    {
      "term": "urethrovaginal sphincter",
      "zh": "尿道陰道括約肌"
     },
@@ -15858,12 +15778,20 @@
    ],
    "landmark": [
     {
-     "term": "Urogenital hiatus",
-     "zh": "泌尿生殖裂口"
+     "term": "Arcuate line",
+     "zh": null
     },
     {
-     "term": "Perineal body",
-     "zh": "近會陰體"
+     "term": "Pectineal line",
+     "zh": null
+    },
+    {
+     "term": "Obturator canal",
+     "zh": "上有閉孔管"
+    },
+    {
+     "term": "Urogenital hiatus",
+     "zh": "泌尿生殖裂口"
     },
     {
      "term": "Bladder body",
@@ -15895,6 +15823,10 @@
     },
     {
      "term": "fundus and neck",
+     "zh": null
+    },
+    {
+     "term": "The greater sciatic notch",
      "zh": null
     },
     {
@@ -17857,12 +17789,12 @@
      "system": "nervous"
     },
     {
-     "term": "Sacral hiatus",
-     "zh": "尾神經從薦骨裂孔",
-     "kind": "exact",
-     "model": "Sacral hiatus",
+     "term": "Perineal n",
+     "zh": "會陰神經",
+     "kind": "contained",
+     "model": "Perineal body",
      "source": "paokao",
-     "system": "skeletal"
+     "system": "connective"
     },
     {
      "term": "Pudendal n",
@@ -17881,19 +17813,19 @@
      "system": "nervous"
     },
     {
-     "term": "Ischiopubic rami",
-     "zh": "坐骨恥骨支",
-     "kind": "exact",
-     "model": "Right ischiopubic ramus",
-     "source": "paokao",
-     "system": "skeletal"
-    },
-    {
      "term": "Sacrotuberous ligaments",
      "zh": "薦結節韌帶",
      "kind": "exact",
      "model": "Sacrotuberous ligament",
      "source": "joints",
+     "system": "connective"
+    },
+    {
+     "term": "Perineal body",
+     "zh": "會陰體",
+     "kind": "exact",
+     "model": "Perineal body",
+     "source": "paokao",
      "system": "connective"
     },
     {
@@ -17913,10 +17845,42 @@
      "system": "muscular"
     },
     {
+     "term": "Perineal membrane",
+     "zh": "會陰膜",
+     "kind": "exact",
+     "model": "Perineal membrane",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "Perineal muscles",
      "zh": "會陰肌肉",
      "kind": "contained",
-     "model": "Right superficial transverse perineal muscle",
+     "model": "Perineal body",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
+     "term": "Deep transverse perineal muscle",
+     "zh": "會陰深橫肌",
+     "kind": "exact",
+     "model": "Right deep transverse perineal muscle",
+     "source": "paokao",
+     "system": "muscular"
+    },
+    {
+     "term": "Deep transverse perineal m",
+     "zh": "會陰深橫肌",
+     "kind": "exact",
+     "model": "Right deep transverse perineal muscle",
+     "source": "paokao",
+     "system": "muscular"
+    },
+    {
+     "term": "External urethral sphincter m",
+     "zh": "環形的外尿道括約肌",
+     "kind": "exact",
+     "model": "External urethral sphincter",
      "source": "paokao",
      "system": "muscular"
     },
@@ -17937,10 +17901,26 @@
      "system": "muscular"
     },
     {
+     "term": "Perineal a",
+     "zh": "會陰動脈",
+     "kind": "contained",
+     "model": "Perineal body",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "Superficial transverse perineal m",
      "zh": null,
      "kind": "exact",
      "model": "Right superficial transverse perineal muscle",
+     "source": "paokao",
+     "system": "muscular"
+    },
+    {
+     "term": "Deep perineal muscles",
+     "zh": null,
+     "kind": "contained",
+     "model": "Right deep transverse perineal muscle",
      "source": "paokao",
      "system": "muscular"
     },
@@ -17966,6 +17946,14 @@
      "kind": "exact",
      "model": "External anal sphincter",
      "source": "atlas",
+     "system": "muscular"
+    },
+    {
+     "term": "External urethral sphincter muscle",
+     "zh": "尿道外括約肌",
+     "kind": "exact",
+     "model": "External urethral sphincter",
+     "source": "paokao",
      "system": "muscular"
     },
     {
@@ -18033,6 +18021,14 @@
      "system": "venous"
     },
     {
+     "term": "Perineal nerve",
+     "zh": "會陰神經",
+     "kind": "contained",
+     "model": "Perineal body",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "Internal pudendal artery",
      "zh": null,
      "kind": "exact",
@@ -18087,6 +18083,14 @@
      "model": "Left inferior epigastric artery",
      "source": "atlas",
      "system": "arterial"
+    },
+    {
+     "term": "Deep transverse perineal muscles",
+     "zh": null,
+     "kind": "exact",
+     "model": "Right deep transverse perineal muscle",
+     "source": "paokao",
+     "system": "muscular"
     },
     {
      "term": "Anal valves",
@@ -18197,8 +18201,8 @@
      "zh": "恥骨聯合",
      "kind": "exact",
      "model": "Pubic symphysis",
-     "source": "paokao",
-     "system": "skeletal"
+     "source": "joints",
+     "system": "connective"
     },
     {
      "term": "ischial tuberosities",
@@ -18233,6 +18237,22 @@
      "system": "muscular"
     },
     {
+     "term": "perineal a./ v./ n",
+     "zh": "陰部神經的會陰分支",
+     "kind": "contained",
+     "model": "Perineal body",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
+     "term": "urethral sphincters",
+     "zh": "尿道外括約肌",
+     "kind": "contained",
+     "model": "External urethral sphincter",
+     "source": "paokao",
+     "system": "muscular"
+    },
+    {
      "term": "clitoris",
      "zh": "陰蒂",
      "kind": "contained",
@@ -18261,6 +18281,14 @@
      "zh": "前庭球",
      "kind": "exact",
      "model": "Left bulb of vestibule",
+     "source": "paokao",
+     "system": "reproductive"
+    },
+    {
+     "term": "bulb of the penis",
+     "zh": "陰莖球",
+     "kind": "exact",
+     "model": "Bulb of penis",
      "source": "paokao",
      "system": "reproductive"
     },
@@ -18472,10 +18500,6 @@
      "zh": "首先分出下直腸神經"
     },
     {
-     "term": "Perineal n",
-     "zh": "會陰神經"
-    },
-    {
      "term": "Posterior scrotal n",
      "zh": null
     },
@@ -18548,8 +18572,8 @@
      "zh": "肛門三角"
     },
     {
-     "term": "Perineal membrane",
-     "zh": "會陰膜"
+     "term": "Ischiopubic rami",
+     "zh": "坐骨恥骨支"
     },
     {
      "term": "Deep perineal pouch",
@@ -18568,20 +18592,8 @@
      "zh": "閉孔筋膜"
     },
     {
-     "term": "Deep transverse perineal muscle",
-     "zh": "會陰深橫肌"
-    },
-    {
      "term": "Bulbourethral glands",
      "zh": "尿道球腺"
-    },
-    {
-     "term": "Deep transverse perineal m",
-     "zh": "會陰深橫肌"
-    },
-    {
-     "term": "External urethral sphincter m",
-     "zh": "環形的外尿道括約肌"
     },
     {
      "term": "Compressor urethrae m",
@@ -18590,10 +18602,6 @@
     {
      "term": "Urethrovaginal sphincter m",
      "zh": "尿道陰道括約肌"
-    },
-    {
-     "term": "Perineal a",
-     "zh": "會陰動脈"
     },
     {
      "term": "Perineal branches",
@@ -18608,16 +18616,8 @@
      "zh": null
     },
     {
-     "term": "Deep perineal muscles",
-     "zh": null
-    },
-    {
      "term": "Intermediate layer A",
      "zh": null
-    },
-    {
-     "term": "External urethral sphincter muscle",
-     "zh": "尿道外括約肌"
     },
     {
      "term": "Rectovesical septum",
@@ -18658,10 +18658,6 @@
     {
      "term": "labial a",
      "zh": null
-    },
-    {
-     "term": "Perineal nerve",
-     "zh": "會陰神經"
     },
     {
      "term": "labial n",
@@ -18757,10 +18753,6 @@
     },
     {
      "term": "sphincters C. Greater vestibular glands",
-     "zh": null
-    },
-    {
-     "term": "Deep transverse perineal muscles",
      "zh": null
     },
     {
@@ -18884,16 +18876,8 @@
      "zh": "膜狀尿道"
     },
     {
-     "term": "perineal a./ v./ n",
-     "zh": "陰部神經的會陰分支"
-    },
-    {
      "term": "perineal branches of internal pudendal vessels",
      "zh": "內陰動靜脈的會陰分支"
-    },
-    {
-     "term": "urethral sphincters",
-     "zh": "尿道外括約肌"
     },
     {
      "term": "episiotomy",
@@ -18938,10 +18922,6 @@
     {
      "term": "prepuce of the clitoris",
      "zh": "陰蒂包皮"
-    },
-    {
-     "term": "bulb of the penis",
-     "zh": "陰莖球"
     },
     {
      "term": "tunica albuginea",
@@ -19006,8 +18986,8 @@
      "zh": "肛管"
     },
     {
-     "term": "Perineal body",
-     "zh": "會陰體"
+     "term": "Sacral hiatus",
+     "zh": "尾神經從薦骨裂孔"
     },
     {
      "term": "urogenital hiatus",

@@ -2,7 +2,7 @@
 
 此檔由 `node scripts/report-quiz-headneck.mjs` 產生，請勿手改（排除與分組由 `scripts/prepare-quiz.mjs` 依 `app/quiz/headneck.ts` 的規則決定；說明見 `docs/quiz-head-neck.md`）。來源是主站已有的頭頸構造（圖譜、面部與補充肌肉、神經疊圖、頸部血管、關節組織），沒有新增或修改任何 3D 模型。腦的構造不在這裡（有獨立的「腦」Quiz）。
 
-可出題：435 個構造（左右分開計），去掉左右後 237 個名稱。不出題：253 項（逐項列在下方，原因見各小節）。
+可出題：440 個構造（左右分開計），去掉左右後 240 個名稱。不出題：248 項（逐項列在下方，原因見各小節）。
 
 ## 各區段 × 類別（格內為「構造數 / 去掉左右後的名稱數」）
 
@@ -14,22 +14,22 @@
 | 頸部肌肉 | — | 65 / 33 | — | — | — | — | — | 2 / 1 | — | 67 / 34 |
 | 眼與眼眶 | — | 14 / 7 | — | — | — | 6 / 3 | — | — | 36 / 18 | 56 / 28 |
 | 口、鼻、咽與喉 | — | 38 / 20 | — | — | — | 13 / 9 | 2 / 1 | — | 53 / 31 | 106 / 61 |
-| 腦神經與頸神經 | — | — | 88 / 44 | — | — | — | — | — | — | 88 / 44 |
-| 頭頸血管 | — | — | — | 16 / 8 | 2 / 1 | — | — | — | — | 18 / 9 |
-| 全部頭頸 | 36 / 28 | 168 / 86 | 88 / 44 | 16 / 8 | 2 / 1 | 22 / 14 | 12 / 6 | 2 / 1 | 89 / 49 | 435 / 237 |
+| 腦神經與頸神經 | — | — | 89 / 45 | — | — | — | — | — | — | 89 / 45 |
+| 頭頸血管 | — | — | — | 20 / 10 | 2 / 1 | — | — | — | — | 22 / 11 |
+| 全部頭頸 | 36 / 28 | 168 / 86 | 89 / 45 | 20 / 10 | 2 / 1 | 22 / 14 | 12 / 6 | 2 / 1 | 89 / 49 | 440 / 240 |
 
 類別對照：顱骨、頸椎、舌骨與鼻甲 → 骨；面部、咀嚼、頸部、眼外、咽喉與舌肌 → 肌肉；腦神經與頸神經 → 神經；動脈、靜脈 → 動脈、靜脈；顳顎關節的關節囊、關節盤與韌帶 → 關節；莖突舌骨韌帶、甲狀舌骨膜、聲帶韌帶、咽縫、帽狀腱膜與眼的制止韌帶等 → 韌帶與筋膜；眼球與淚器、舌、牙與牙齦、唾液腺、喉軟骨、鼻軟骨、會厭、氣管 → 器官結構；枕下三角 → 特殊空間與孔。沿用現有類別，沒有新增類別。
 
 ## 資料卡
 
-資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：253 / 435；部分欄位有資料：125；完全沒有資料：57。完整的缺漏清單在 `docs/quiz-card-gaps.md`。
+資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：253 / 440；部分欄位有資料：125；完全沒有資料：62。完整的缺漏清單在 `docs/quiz-card-gaps.md`。
 
 | 系統 | 構造數 | 欄位齊全 | 部分有資料 | 完全沒有資料 |
 | --- | --- | --- | --- | --- |
 | 骨骼 | 36 | 1 | 29 | 6 |
 | 肌肉 | 168 | 156 | 12 | 0 |
-| 神經 | 88 | 2 | 82 | 4 |
-| 動脈 | 16 | 14 | 2 | 0 |
+| 神經 | 89 | 2 | 82 | 5 |
+| 動脈 | 20 | 14 | 2 | 4 |
 | 靜脈 | 2 | 2 | 0 | 0 |
 | 頭頸器官構造 | 111 | 66 | 0 | 45 |
 | 關節構造 | 12 | 10 | 0 | 2 |
@@ -37,11 +37,11 @@
 
 ## 眼球內部構造（外層變半透明）
 
-共 20 個構造有「層」的標記：題目是眼球內部的構造時，同一側外層的鞏膜與角膜（以及更外一層的構造）改為淡色半透明、不能被點選，其他題目不變。規則：`app/quiz/headneck.ts` 的 `coversHeadNeckTarget`。
+共 21 個構造有「層」的標記：題目是眼球內部的構造時，同一側外層的鞏膜與角膜（以及更外一層的構造）改為淡色半透明、不能被點選，其他題目不變。規則：`app/quiz/headneck.ts` 的 `coversHeadNeckTarget`。
 
 ## 不出題的構造（逐項）
 
-### 腦的構造（腦回、核團、腦室、白質纖維束、腦幹、小腦、腦膜、腦動脈與腦垂體、松果體）：已有獨立的「腦」Quiz 區域，這裡不重複（199）
+### 腦的構造（腦回、核團、腦室、白質纖維束、腦幹、小腦、腦膜、腦動脈與腦垂體、松果體）：已有獨立的「腦」Quiz 區域，這裡不重複（194）
 
 - Anterior commissure
 - Anterior communicating artery
@@ -71,7 +71,6 @@
 - Central canal of spinal cord
 - Cerebellum
 - Cerebral aqueduct
-- Choroid plexus of cerebral hemisphere
 - Commissure of fornix of forebrain
 - Corpus callosum
 - Fourth ventricle
@@ -94,7 +93,6 @@
 - Left angular gyrus [left]
 - Left anterior cerebral artery [left]
 - Left anterior choroidal artery [left]
-- Left anterior parietal artery [left]
 - Left anterior temporal artery [left]
 - Left callosomarginal artery [left]
 - Left caudate nucleus [left]
@@ -126,7 +124,6 @@
 - Left posterior communicating artery [left]
 - Left posterior inferior cerebellar artery [left]
 - Left posterior medial choroidal artery [left]
-- Left posterior parietal artery [left]
 - Left precentral gyrus [left]
 - Left prefrontal artery [left]
 - Left putamen [left]
@@ -179,7 +176,6 @@
 - Right angular gyrus [right]
 - Right anterior cerebral artery [right]
 - Right anterior choroidal artery [right]
-- Right anterior parietal artery [right]
 - Right anterior temporal artery [right]
 - Right callosomarginal artery [right]
 - Right caudate nucleus [right]
@@ -211,7 +207,6 @@
 - Right posterior communicating artery [right]
 - Right posterior inferior cerebellar artery [right]
 - Right posterior medial choroidal artery [right]
-- Right posterior parietal artery [right]
 - Right precentral gyrus [right]
 - Right prefrontal artery [right]
 - Right putamen [right]
