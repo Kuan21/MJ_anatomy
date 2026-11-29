@@ -58,6 +58,20 @@
   {"id":"HN28-30","kind":"synonym","status":"applied","entries":[{"en":"Temporomandibular ligament","zh":"顳下頜韌帶","enAliases":[],"zhAliases":["顳顎韌帶"]}],"display":"renamed"},
   {"id":"HN28-31","kind":"synonym","status":"applied","entries":[{"en":"Triticeal cartilage","zh":"麥粒軟骨","enAliases":["Triticeous cartilage"],"zhAliases":["小麥軟骨"]}],"display":"renamed"},
   {"id":"HN28-32","kind":"synonym","status":"applied","entries":[{"en":"Arachnoid mater","zh":"蛛網膜","enAliases":[],"zhAliases":["蜘蛛膜"]}],"display":"alias"},
-  {"id":"HN28-33","kind":"synonym","status":"applied","entries":[{"en":"Subarachnoid space","zh":"蛛網膜下腔","enAliases":[],"zhAliases":["蜘蛛膜下腔"]}],"display":"alias"}
+  {"id":"HN28-33","kind":"synonym","status":"applied","entries":[{"en":"Subarachnoid space","zh":"蛛網膜下腔","enAliases":[],"zhAliases":["蜘蛛膜下腔"]}],"display":"alias"},
+  {"id":"HN39-1","kind":"synonym","status":"applied","entries":[{"en":"First upper molar tooth","zh":"上排第一顆臼齒","enAliases":["Upper first secondary molar tooth","Upper first permanent molar tooth"],"zhAliases":["上顎第一恆大臼齒"]}],"display":"renamed"},
+  {"id":"HN39-2","kind":"synonym","status":"applied","entries":[{"en":"First upper premolar tooth","zh":"上排第一顆前臼齒","enAliases":["Upper first secondary premolar tooth","Upper first permanent premolar tooth"],"zhAliases":["上顎第一恆小臼齒"]}],"display":"renamed"},
+  {"id":"HN39-3","kind":"synonym","status":"applied","entries":[{"en":"Second upper molar tooth","zh":"上排第二顆臼齒","enAliases":["Upper second secondary molar tooth","Upper second permanent molar tooth"],"zhAliases":["上顎第二恆大臼齒"]}],"display":"renamed"},
+  {"id":"HN39-4","kind":"synonym","status":"applied","entries":[{"en":"Second upper premolar tooth","zh":"上排第二顆前臼齒","enAliases":["Upper second secondary premolar tooth","Upper second permanent premolar tooth"],"zhAliases":["上顎第二恆小臼齒"]}],"display":"renamed"},
+  {"id":"HN39-5","kind":"synonym","status":"applied","entries":[{"en":"Upper central incisor tooth","zh":"上排中門齒","enAliases":["Upper central secondary incisor tooth","Upper central permanent incisor tooth"],"zhAliases":["上顎恆中切齒"]}],"display":"renamed"},
+  {"id":"HN39-6","kind":"synonym","status":"applied","entries":[{"en":"Upper lateral incisor tooth","zh":"上排側門齒","enAliases":["Upper lateral secondary incisor tooth","Upper lateral permanent incisor tooth"],"zhAliases":["上顎恆側切齒"]}],"display":"renamed"},
+  {"id":"HN39-7","kind":"synonym","status":"applied","entries":[{"en":"Upper canine tooth","zh":"上排犬齒","enAliases":["Upper secondary canine tooth","Upper permanent canine tooth"],"zhAliases":["上顎恆犬齒"]}],"display":"renamed"},
+  {"id":"HN39-8","kind":"synonym","status":"applied","entries":[{"en":"First lower molar tooth","zh":"下排第一顆臼齒","enAliases":["Lower first secondary molar tooth","Lower first permanent molar tooth"],"zhAliases":["下顎第一恆大臼齒"]}],"display":"renamed"},
+  {"id":"HN39-9","kind":"synonym","status":"applied","entries":[{"en":"First lower premolar tooth","zh":"下排第一顆前臼齒","enAliases":["Lower first secondary premolar tooth","Lower first permanent premolar tooth"],"zhAliases":["下顎第一恆小臼齒"]}],"display":"renamed"},
+  {"id":"HN39-10","kind":"synonym","status":"applied","entries":[{"en":"Second lower molar tooth","zh":"下排第二顆臼齒","enAliases":["Lower second secondary molar tooth","Lower second permanent molar tooth"],"zhAliases":["下顎第二恆大臼齒"]}],"display":"renamed"},
+  {"id":"HN39-11","kind":"synonym","status":"applied","entries":[{"en":"Second lower premolar tooth","zh":"下排第二顆前臼齒","enAliases":["Lower second secondary premolar tooth","Lower second permanent premolar tooth"],"zhAliases":["下顎第二恆小臼齒"]}],"display":"renamed"},
+  {"id":"HN39-12","kind":"synonym","status":"applied","entries":[{"en":"Lower central incisor tooth","zh":"下排中門齒","enAliases":["Lower central secondary incisor tooth","Lower central permanent incisor tooth"],"zhAliases":["下顎恆中切齒"]}],"display":"renamed"},
+  {"id":"HN39-13","kind":"synonym","status":"applied","entries":[{"en":"Lower lateral incisor tooth","zh":"下排側門齒","enAliases":["Lower lateral secondary incisor tooth","Lower lateral permanent incisor tooth"],"zhAliases":["下顎恆側切齒"]}],"display":"renamed"},
+  {"id":"HN39-14","kind":"synonym","status":"applied","entries":[{"en":"Lower canine tooth","zh":"下排犬齒","enAliases":["Lower secondary canine tooth","Lower permanent canine tooth"],"zhAliases":["下顎恆犬齒"]}],"display":"renamed"}
  ]
 }
