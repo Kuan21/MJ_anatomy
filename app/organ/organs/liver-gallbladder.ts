@@ -80,22 +80,22 @@ const parts: OrganPartDef[] = [
     rel: b('It lies directly against the diaphragm, bounded by the upper and lower layers of the coronary ligament, which meet at the right triangular ligament.', '直接貼著橫膈，四周以冠狀韌帶上、下兩層為界，兩層在右三角韌帶處會合。'),
     note: b('Here the liver is joined to the diaphragm by connective tissue only, so infection can spread from the liver to the chest without entering the peritoneal cavity.', '這裡肝與橫膈之間只有結締組織，所以感染可不經腹膜腔直接由肝擴散到胸腔。'),
   }, {mark: line('Liver', 2), schematic: true}),
-  part('Coronary ligament of liver', 'Coronary ligament of liver', '肝冠狀韌帶', 'marks', '#3d6e8f', {
+  part('Coronary ligament of liver', 'Coronary ligament of liver', '肝冠狀韌帶', 'marks', '#b39ddb', {
     loc: b('The reflection of peritoneum from the diaphragm to the back of the liver, in an upper and a lower layer around the bare area. Marked here along the border of the bare area.', '腹膜由橫膈反折到肝後方的部分，分上、下兩層圍住裸區。這裡沿裸區邊緣標示。'),
     rel: b('Its two layers meet at the right triangular ligament; on the left they lead to the left triangular ligament.', '兩層在右側會合成右三角韌帶；左側延續到左三角韌帶。'),
     fn: b('It holds the back of the liver to the diaphragm.', '把肝的後方固定在橫膈上。'),
   }, {mark: line('Liver', 3), schematic: true, term: true}),
-  part('Right triangular ligament', 'Right triangular ligament', '右三角韌帶', 'marks', '#c83aa0', {
+  part('Right triangular ligament', 'Right triangular ligament', '右三角韌帶', 'marks', '#b39ddb', {
     loc: b('The right end of the bare area, where the upper and lower layers of the coronary ligament meet, joining the right lobe to the diaphragm. Marked here at that point.', '裸區的右端，冠狀韌帶上、下兩層會合處，把右葉連到橫膈。這裡標示在該處。'),
     rel: b('It lies above the right kidney and the hepatorenal recess.', '位在右腎與肝腎隱窩的上方。'),
     fn: b('Fixes the right lobe to the diaphragm.', '把右葉固定在橫膈上。'),
   }, {mark: line('Liver', 4), schematic: true, term: true}),
-  part('Left triangular ligament', 'Left triangular ligament', '左三角韌帶', 'marks', '#2ab0b0', {
+  part('Left triangular ligament', 'Left triangular ligament', '左三角韌帶', 'marks', '#b39ddb', {
     loc: b('A fold of peritoneum from the back of the tip of the left lobe to the diaphragm, in front of the oesophageal opening. Marked here on the back of the tip.', '由左葉尖端後方連到橫膈的腹膜皺襞，位在食道裂孔前方。這裡標示在左葉尖端後方。'),
     rel: b('It continues to the right as the upper layer of the coronary ligament and the falciform ligament.', '向右延續為冠狀韌帶上層與鐮狀韌帶。'),
     fn: b('Fixes the left lobe to the diaphragm.', '把左葉固定在橫膈上。'),
   }, {mark: line('Liver', 5), schematic: true, term: true}),
-  part('Falciform ligament', 'Falciform ligament', '鐮狀韌帶', 'marks', '#e6e6e6', {
+  part('Falciform ligament', 'Falciform ligament', '鐮狀韌帶', 'marks', '#b39ddb', {
     loc: b('A sickle-shaped double fold of peritoneum from the anterior abdominal wall and the diaphragm to the front and upper surface of the liver. Marked here along its attachment to the liver.', '由前腹壁與橫膈連到肝前上面的鐮刀形雙層腹膜皺襞。這裡沿它在肝上的附著線標示。'),
     contents: b('Its free lower edge contains the round ligament of the liver and the small paraumbilical veins.', '下方游離緣內有肝圓韌帶與細小的臍旁靜脈。'),
     rel: b('It divides the anatomical right and left lobes on the diaphragmatic surface; above, its two layers separate into the coronary and left triangular ligaments.', '在橫膈面上分隔解剖學的左、右葉；向上兩層分開成冠狀韌帶與左三角韌帶。'),
