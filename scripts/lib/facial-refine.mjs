@@ -5,6 +5,7 @@
 // (so the pair is symmetric), and every vertex that moves along the skull is carried along the bone surface so the muscle keeps its distance from the bone.
 // The warps are deterministic: running prepare-facial again gives the same bytes. The shapes below are schematic outlines; the final anatomical check is the user's.
 import fs from 'node:fs';
+import {meshOf, closest, ray} from './heart-geom.mjs';
 
 /** Outline numbers (metres). Frontalis: the upper edge becomes one arc across the midline (top Y0 in the midline, falling to the temple), rounded at the corners. */
 export const FRONTALIS = {Y0: 1.6815, A: .057, HC: .0155, POW: 4, DEPTH: .025, BIN: .0015, SIGMA: 2, TOOTH: .003, EDGE_SIGMA: .003};
@@ -12,7 +13,15 @@ export const FRONTALIS = {Y0: 1.6815, A: .057, HC: .0155, POW: 4, DEPTH: .025, B
 export const OCCIPITALIS = {INNER: .0153, ROUND: .012, WIDTH: .02, TOOTH: .003, EDGE_SIGMA: .003};
 /** The epicranial aponeurosis (supplement catalogue, FMA46768): its lower front edge follows the same arc, 3 mm under the frontalis arc, so that the muscle and the sheet meet along one line. */
 export const GALEA = {FMA: 'FMA46768', OVERLAP: .003, EXTRA: .0025, DEPTH: .02, FRONT_Z: .02};
-export const REFINED_NAMES = ['Right frontalis', 'Left frontalis', 'Right occipitalis', 'Left occipitalis'];
+export const REFINED_NAMES = ['Right frontalis', 'Left frontalis', 'Right occipitalis', 'Left occipitalis', 'Right zygomaticus minor', 'Left zygomaticus minor'];
+
+/** Zygomaticus minor (user 2026-11-29): the source piece is 53 mm long, runs almost horizontally from beside the origin of zygomaticus major (near the zygomatic arch) to beside the ala of the nose.
+ * It is a short muscle, about half as long as zygomaticus major: it arises from the lateral surface of the body of the zygomatic bone, in front of and medial to zygomaticus major, runs parallel to it
+ * on its upper medial side, obliquely down and medially, and ends in the lateral part of the upper lip (next to levator labii superioris, blending with orbicularis oris), short of the ala.
+ * The piece is carried along its own long axis onto that line: each vertex keeps its place along the axis (as a fraction) and its offset across it (rotated with the axis), so the cross-section, the
+ * vertex count and the triangles stay as in the source. Left side, millimetres; the right side is the mirror image (x negated). INSERTION and ORIGIN are the centres of the two ends.
+ * Checked against the public sources named in CLAUDE.md (Gray's Anatomy 1918, OpenStax) for position only; the final check is the user's. */
+export const ZYG_MINOR = {ORIGIN: [44, 1583, 56], INSERTION: [26, 1557, 68]};
 
 const smooth01 = t => { const c = Math.min(1, Math.max(0, t)); return c * c * (3 - 2 * c); };
 
@@ -143,9 +152,40 @@ export function refineGalea(positions, bone) {
   return P;
 }
 
-/** Refine one named piece; returns {positions, normals} or null when the piece is not one of the four. */
+/** Zygomaticus minor onto the line ZYG_MINOR (see there). side: 1 left, -1 right. */
+export function refineZygomaticusMinor(positions, side, bonesOfSide = []) {
+  const P = new Float32Array(positions), n = P.length / 3, v = i => [P[i * 3], P[i * 3 + 1], P[i * 3 + 2]];
+  const c = [0, 0, 0]; for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) c[k] += P[i * 3 + k] / n;
+  // long axis: principal direction of the vertices (power iteration on the covariance), pointing from the medial (insertion) end to the lateral (origin) end
+  const C = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]; for (let i = 0; i < n; i++) { const q = v(i).map((x, k) => x - c[k]); for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) C[a][b] += q[a] * q[b]; }
+  let ax = [1, 0, 0]; for (let it = 0; it < 80; it++) { const m = [0, 1, 2].map(a => C[a][0] * ax[0] + C[a][1] * ax[1] + C[a][2] * ax[2]), l = Math.hypot(...m); ax = m.map(x => x / l); }
+  if (ax[0] * side < 0) ax = ax.map(x => -x);
+  const t = Array.from({length: n}, (_, i) => v(i).reduce((s, x, k) => s + (x - c[k]) * ax[k], 0)), lo = Math.min(...t), hi = Math.max(...t);
+  const mm = p => [p[0] * side / 1000, p[1] / 1000, p[2] / 1000], I = mm(ZYG_MINOR.INSERTION), O = mm(ZYG_MINOR.ORIGIN);
+  const d = O.map((x, k) => x - I[k]), L = Math.hypot(...d), nd = d.map(x => x / L);
+  // rotation taking the old axis onto the new one (Rodrigues)
+  const cr = [ax[1] * nd[2] - ax[2] * nd[1], ax[2] * nd[0] - ax[0] * nd[2], ax[0] * nd[1] - ax[1] * nd[0]], sn = Math.hypot(...cr), cs = ax[0] * nd[0] + ax[1] * nd[1] + ax[2] * nd[2];
+  const rot = q => { if (sn < 1e-9) return q; const k = cr.map(x => x / sn), kq = k[0] * q[0] + k[1] * q[1] + k[2] * q[2], kx = [k[1] * q[2] - k[2] * q[1], k[2] * q[0] - k[0] * q[2], k[0] * q[1] - k[1] * q[0]]; return [0, 1, 2].map(a => q[a] * cs + kx[a] * sn + k[a] * kq * (1 - cs)); };
+  for (let i = 0; i < n; i++) {
+    const f = (t[i] - lo) / (hi - lo), onAxis = c.map((x, k) => x + ax[k] * t[i]), off = rot(v(i).map((x, k) => x - onAxis[k]));
+    for (let k = 0; k < 3; k++) P[i * 3 + k] = I[k] + d[k] * f + off[k];
+  }
+  // the deep face of the moved piece follows the bone: a vertex less than CLEAR in front of the front surface of the zygomatic bone or the maxilla (height fields) is moved forward, at most 1.5 mm
+  const CLEAR = .0006, fields = bonesOfSide.map(b => surfaceField(b, 'front', {x: side > 0 ? [0, .09] : [-.09, 0], y: [1.53, 1.62]}));
+  for (let i = 0; i < n; i++) { const x = P[i * 3], y = P[i * 3 + 1]; let need = -Infinity;
+    for (const fz of fields) { const z = fz(x, y); if (Number.isFinite(z)) need = Math.max(need, z + CLEAR - P[i * 3 + 2]); }
+    if (need > 0) P[i * 3 + 2] += Math.min(need, .0015); }
+  // a vertex still inside a bone (on the lateral face of the zygomatic bone the front height field does not reach) is put CLEAR outside the nearest bone surface (inside: odd number of ray crossings)
+  const meshes = bonesOfSide.map(b => meshOf(b.positions, b.indices)), crossings = (m, p) => { let k = 0, o = p; for (let g = 0; g < 64; g++) { const h = ray(m, o, [.0123, 1, .0071]); if (!h) break; k++; o = h.point.map((x, a) => x + [.0123, 1, .0071][a] * 1e-6); } return k; };
+  for (let pass = 0; pass < 3; pass++) for (let i = 0; i < n; i++) { const p = [P[i * 3], P[i * 3 + 1], P[i * 3 + 2]];   // three passes: a vertex pushed out of one bone at the suture may land in the other
+    for (const m of meshes) { const c = closest(m, p); if (!c || c.d > .004 || crossings(m, p) % 2 === 0) continue;
+      const dir = [0, 1, 2].map(a => c.point[a] - p[a]), l = Math.hypot(...dir) || 1; for (let a = 0; a < 3; a++) P[i * 3 + a] = p[a] = c.point[a] + dir[a] / l * CLEAR; } }
+  return P;
+}
+
+/** Refine one named piece; returns {positions, normals} or null when the piece is not one of the refined ones. */
 export function refinePiece(name, positions, indices, bones) {
   const side = /^Left /.test(name) ? 1 : -1;
-  let P; if (/frontalis$/.test(name)) P = refineFrontalis(positions, side, bones.frontal); else if (/occipitalis$/.test(name)) P = refineOccipitalis(positions, side, bones.occipital); else return null;
+  let P; if (/frontalis$/.test(name)) P = refineFrontalis(positions, side, bones.frontal); else if (/occipitalis$/.test(name)) P = refineOccipitalis(positions, side, bones.occipital); else if (/zygomaticus minor$/.test(name)) P = refineZygomaticusMinor(positions, side, side > 0 ? bones.left : bones.right); else return null;
   return {positions: P, normals: vertexNormals(P, indices)};
 }
