@@ -30,9 +30,17 @@ export const ORIGINS = {
   'posterior auricular artery': {arc: 56, wall: [.3, .3, -.9]},
   'maxillary artery': {arc: 72, wall: [-.35, .05, .94]},
   'superficial temporal artery': {end: true},   // the continuation of the external carotid artery: starts on its last ring and closes its open end
+  // branches of branches: {from} leaves the wall of the named branch at the point of it nearest to the first waypoint; {fromEnd} continues the named branch from its last ring
+  'inferior labial artery': {from: 'facial artery'},
+  'superior labial artery': {from: 'facial artery'},
+  'lateral nasal artery': {from: 'facial artery'},
+  'angular artery': {fromEnd: 'facial artery'},
+  'frontal branch of superficial temporal artery': {fromEnd: 'superficial temporal artery'},
+  'parietal branch of superficial temporal artery': {fromEnd: 'superficial temporal artery'},
 };
 
-const SOLIDS = S => ['Mandible', 'Hyoid bone', 'Thyroid cartilage', 'Cricoid cartilage', 'Occipital bone', `${S.w} temporal bone`, `${S.w} maxilla`, `${S.w} zygomatic bone`, `${S.w} nasal bone`, `${S.w} lacrimal bone`, `${S.w} palatine bone`, 'Sphenoid bone', 'Atlas', 'Axis', 'Third cervical vertebra'];
+const TEETH = ['upper', 'lower'].flatMap(j => [`${j} first secondary molar tooth`, `${j} second secondary molar tooth`, `${j} first secondary premolar tooth`, `${j} second secondary premolar tooth`, `${j} central secondary incisor tooth`, `${j} lateral secondary incisor tooth`, `${j} secondary canine tooth`]);
+const SOLIDS = S => [...TEETH.map(t => `${S.w} ${t}`), 'Mandible', 'Hyoid bone', 'Thyroid cartilage', 'Cricoid cartilage', 'Occipital bone', `${S.w} temporal bone`, `${S.w} maxilla`, `${S.w} zygomatic bone`, `${S.w} nasal bone`, `${S.w} lacrimal bone`, `${S.w} palatine bone`, 'Sphenoid bone', 'Atlas', 'Axis', 'Third cervical vertebra'];
 
 /** Branch specs: name, Chinese name, radii (mm) at the origin and at the end, the waypoints after the origin and the card text. */
 export const BRANCHES = [
@@ -51,11 +59,15 @@ export const BRANCHES = [
     card: {origin: ['Front of the external carotid artery, at about the level of the greater horn of the hyoid bone', '頸外動脈前面，約在舌骨大角高度'],
       course: ['Loops upward above the greater horn of the hyoid, then runs forward deep to hyoglossus into the tongue', '先在舌骨大角上方向上彎，再沿舌骨舌肌深面向前進入舌'],
       supply: ['Tongue, floor of the mouth and the sublingual gland', '舌、口腔底與舌下腺']}},
-  {key: 'facial artery', en: 'facial artery', zh: '顏面動脈', r: [1.6, .7],
+  {key: 'facial artery', en: 'facial artery', zh: '顏面動脈', r: [1.5, .9], even: true,
+    // over the lower border of the mandible at the front of masseter, then tortuous (alternating bends of 2 to 3 mm) and shallow (3.5 to 4.5 mm under the skin), obliquely towards a point about
+    // 8 to 10 mm lateral to the angle of the mouth, clear of the teeth; then up beside the nose to the side of the ala, where it gives the lateral nasal artery and goes on as the angular artery
     pts: [[33.5, 1521, 5], [30, 1527, 10], [23, 1530, 22], [22.5, 1522, 36],
-      {on: 'Mandible', near: [20, 1504, 46], off: 2.4}, {skin: [27, 1520], depth: 8, dir: 'front'}, {skin: [28, 1535], depth: 7, dir: 'front'}, {skin: [21, 1553], depth: 7, dir: 'front'}, {skin: [16, 1571], depth: 7, dir: 'front'}, {skin: [15, 1586], depth: 6, dir: 'front'}],
+      {on: 'Mandible', near: [36, 1500, 40], off: 2.4}, {skin: [39, 1508], depth: 4.5, dir: 'front'}, {skin: [35, 1514], depth: 4.5, dir: 'front'}, {skin: [38, 1520], depth: 4, dir: 'front'},
+      {skin: [34, 1527], depth: 4, dir: 'front'}, {skin: [35.5, 1534], depth: 4, dir: 'front'}, {skin: [31, 1541], depth: 4, dir: 'front'}, {skin: [29, 1548], depth: 4, dir: 'front'},
+      {skin: [25, 1553], depth: 3.5, dir: 'front'}, {skin: [23.5, 1559], depth: 3.5, dir: 'front'}, {skin: [21, 1564], depth: 3.5, dir: 'front'}],
     card: {origin: ['External carotid artery, just above the lingual artery', '頸外動脈，舌動脈起點稍上方'],
-      course: ['Passes deep to the posterior belly of digastric and the submandibular gland, turns over the lower border of the mandible at the front of masseter, then climbs the face beside the mouth and nose to the medial angle of the eye', '經二腹肌後腹與下頜下腺深面，在咬肌前緣繞過下頜骨下緣，沿口與鼻旁上行至內眼角'],
+      course: ['Passes deep to the posterior belly of digastric and the submandibular gland, turns over the lower border of the mandible at the front of masseter, then runs a tortuous oblique course towards the angle of the mouth, superficial and lateral to the teeth, and up beside the nose; it ends as the angular artery at the medial angle of the eye', '經二腹肌後腹與下頜下腺深面，在咬肌前緣繞過下頜骨下緣，迂曲地斜向口角（在牙齒外側、較淺處），再沿鼻旁上行；終支為角動脈，到內眼角'],
       supply: ['Submandibular gland, tonsil, lips, nose and the face', '下頜下腺、扁桃體、唇、鼻與面部']}},
   {key: 'occipital artery', en: 'occipital artery', zh: '枕動脈', r: [1.25, .6],
     pts: [[40, 1521, -5.5], [42, 1530, -10], [42, 1541, -14], [43, 1553, -24], [40, 1557, -40], [38, 1558.5, -60], [37, 1563, -72], {skin: [36, 1572], depth: 4.5, dir: 'back'},
@@ -68,16 +80,48 @@ export const BRANCHES = [
     card: {origin: ['Back of the external carotid artery, above the digastric and stylohyoid muscles, within the parotid gland region', '頸外動脈後面，二腹肌與莖突舌骨肌上方，靠近腮腺區'],
       course: ['Runs up and backward along the styloid process and over the mastoid process into the groove behind the auricle', '沿莖突向上後行，越過乳突，進入耳廓後方的溝'],
       supply: ['Skin behind the ear and over the mastoid, the auricle and the scalp above it', '耳後與乳突部皮膚、耳廓及其上方頭皮']}},
-  {key: 'maxillary artery', en: 'maxillary artery', zh: '上頜動脈', r: [1.6, 1.0], even: true,
+  {key: 'maxillary artery', en: 'maxillary artery', zh: '上頜動脈', r: [1.35, .95], even: true,
     pts: [[46.5, 1566.8, -7], [42, 1567, -3.5], [37.5, 1567.5, 0.5], [34, 1568, 6], [32.5, 1568.5, 12], [31.5, 1569.5, 19], [28.5, 1570.5, 26], [25.5, 1570.5, 30]],
     card: {origin: ['The larger terminal branch of the external carotid artery, behind the neck of the mandible within the parotid gland', '頸外動脈較大的終支，在腮腺內、下頜頸後方發出'],
       course: ['Runs forward deep to the neck of the mandible, crosses the infratemporal fossa beside the lateral pterygoid muscle and enters the pterygopalatine fossa through the pterygomaxillary fissure', '在下頜頸深面向前，經顳下窩、外翼肌旁，穿過翼上頜裂進入翼顎窩'],
       supply: ['Its three parts supply the dura (middle meningeal artery), the lower teeth (inferior alveolar artery), the muscles of mastication, the upper teeth, the nasal cavity and the palate', '三段分支分布到硬腦膜（中腦膜動脈）、下排牙齒（下齒槽動脈）、咀嚼肌、上排牙齒、鼻腔與顎']}},
-  {key: 'superficial temporal artery', en: 'superficial temporal artery', zh: '淺顳動脈', r: [1.4, .7],
-    pts: [[51, 1575, -12], [55, 1580, -12.5], {side: [1589, -11], depth: 6}, {side: [1600, -9], depth: 3.5}, {side: [1615, -7], depth: 3.5}, {side: [1630, -4], depth: 3.5}],
+  {key: 'superficial temporal artery', en: 'superficial temporal artery', zh: '淺顳動脈', r: [1.05, .85],
+    // from the end of the external carotid artery behind the neck of the mandible, up and laterally behind the condyle, then in front of the tragus over the posterior root of the zygomatic arch,
+    // and up under the skin of the temple to where it divides (frontal and parietal branches below)
+    pts: [[52.5, 1575, -9], [56.5, 1579.5, -5.5], {side: [1585, -1], depth: 5}, {side: [1592, 0], depth: 4}, {side: [1601, 0.5], depth: 3.5}, {side: [1611, 1], depth: 3.5}],
     card: {origin: ['The smaller terminal branch of the external carotid artery, behind the neck of the mandible within the parotid gland', '頸外動脈較小的終支，在腮腺內、下頜頸後方發出'],
       course: ['Ascends in front of the ear, crosses the posterior root of the zygomatic arch under the skin, and divides above it into frontal and parietal branches in the temple', '在耳前上行，於皮下越過顴弓後根，在其上方的顳部分成額支與頂支'],
       supply: ['Scalp of the temple and the side of the head, the parotid gland and the face (transverse facial artery)', '顳部與頭側頭皮、腮腺與面部（經橫面動脈）']}},
+  {key: 'inferior labial artery', en: 'inferior labial artery', zh: '下唇動脈', r: [.75, .5],
+    pts: [{skin: [29, 1526], depth: 4, dir: 'front'}, {skin: [21, 1527.5], depth: 4, dir: 'front'}, {skin: [12, 1528], depth: 4, dir: 'front'}, {skin: [5, 1528], depth: 4, dir: 'front'}, {skin: [.4, 1528], depth: 4, dir: 'front'}],
+    card: {origin: ['Facial artery, near the angle of the mouth', '顏面動脈，靠近口角處'],
+      course: ['Runs medially in the lower lip, between the orbicularis oris and the lining of the lip, to meet its partner of the other side near the midline', '在下唇內向內側走，位於口輪匝肌與唇黏膜之間，在中線附近與對側同名動脈相接'],
+      supply: ['Lower lip and the skin and muscles around it', '下唇及其周圍的皮膚與肌肉']}},
+  {key: 'superior labial artery', en: 'superior labial artery', zh: '上唇動脈', r: [.8, .5],
+    pts: [{skin: [29, 1540], depth: 4, dir: 'front'}, {skin: [21, 1542.5], depth: 4, dir: 'front'}, {skin: [12, 1543.5], depth: 4, dir: 'front'}, {skin: [5, 1543.5], depth: 4, dir: 'front'}, {skin: [.4, 1543.5], depth: 4, dir: 'front'}],
+    card: {origin: ['Facial artery, near the angle of the mouth (above the inferior labial artery)', '顏面動脈，靠近口角處（下唇動脈上方）'],
+      course: ['Runs medially in the upper lip, between the orbicularis oris and the lining of the lip, to meet its partner of the other side near the midline; gives a small branch to the nasal septum', '在上唇內向內側走，位於口輪匝肌與唇黏膜之間，在中線附近與對側同名動脈相接；並分出細支到鼻中隔'],
+      supply: ['Upper lip, the front of the nasal septum and the ala of the nose', '上唇、鼻中隔前部與鼻翼']}},
+  {key: 'lateral nasal artery', en: 'lateral nasal artery', zh: '鼻外側動脈', r: [.6, .4],
+    pts: [{skin: [17.5, 1565], depth: 3.6, dir: 'front'}, {skin: [14.5, 1567], depth: 3.6, dir: 'front'}, {skin: [11.5, 1570], depth: 3.5, dir: 'front'}],
+    card: {origin: ['Facial artery, beside the ala of the nose', '顏面動脈，在鼻翼旁'],
+      course: ['Runs medially onto the side of the nose', '向內側走到鼻的側面'],
+      supply: ['Ala and side of the nose', '鼻翼與鼻側面']}},
+  {key: 'angular artery', en: 'angular artery', zh: '角動脈', r: [.7, .45],
+    pts: [{skin: [19.5, 1569], depth: 3.5, dir: 'front'}, {skin: [17.5, 1575], depth: 3.5, dir: 'front'}, {skin: [16, 1581], depth: 3.5, dir: 'front'}, {skin: [15, 1587], depth: 3, dir: 'front'}],
+    card: {origin: ['The end of the facial artery, at the side of the nose', '顏面動脈的終支，在鼻側'],
+      course: ['Ascends along the side of the nose to the medial angle of the eye', '沿鼻側上行到內眼角'],
+      supply: ['Side of the nose and the lower eyelid; joins branches of the ophthalmic artery at the medial angle of the eye', '鼻側與下眼瞼；在內眼角與眼動脈的分支相接']}},
+  {key: 'frontal branch of superficial temporal artery', en: 'frontal branch of superficial temporal artery', zh: '淺顳動脈額支', r: [.75, .45],
+    pts: [{side: [1619, 7], depth: 3.5}, {side: [1627, 16], depth: 3.5}, {side: [1636, 25], depth: 3.5}, {side: [1645, 33], depth: 3.5}],
+    card: {origin: ['Superficial temporal artery, in the temple above the zygomatic arch', '淺顳動脈，在顴弓上方的顳部'],
+      course: ['Runs up and forward under the skin of the temple towards the forehead', '在顳部皮下向前上走向前額'],
+      supply: ['Skin and muscles of the forehead and the front of the scalp', '前額與頭皮前部的皮膚與肌肉']}},
+  {key: 'parietal branch of superficial temporal artery', en: 'parietal branch of superficial temporal artery', zh: '淺顳動脈頂支', r: [.75, .45],
+    pts: [{side: [1621, -1], depth: 3.5}, {side: [1633, -4], depth: 3.5}, {side: [1646, -8], depth: 3.5}, {side: [1659, -12], depth: 3.5}],
+    card: {origin: ['Superficial temporal artery, in the temple above the zygomatic arch', '淺顳動脈，在顴弓上方的顳部'],
+      course: ['Runs up and slightly backward under the skin of the side of the head', '在頭側皮下向上、略向後走'],
+      supply: ['Skin of the side of the head (parietal region)', '頭側（頂部）的皮膚']}},
 ];
 
 const mirror = (p, sx) => [p[0] * sx, p[1], p[2]];
@@ -166,12 +210,17 @@ export function roundTube(path, r0, r1, sides = SIDES_OF_TUBE, flare = null) {
 }
 
 /** Resolve the waypoints of one branch on one side to metres. Returns {origin, pts} where origin is the centre of the first ring. */
-export function resolve(U, S, def) {
-  const o = ORIGINS[def.key];
-  if (o.end) { const ref = S.ref.at(S.ref.length); return {origin: ref.c, parentRadius: ref.r, pts: resolvePts(U, S, def)}; }
+export function resolve(U, S, def, built = {}) {
+  const o = ORIGINS[def.key], pts = resolvePts(U, S, def);
+  if (o.end) { const ref = S.ref.at(S.ref.length); return {origin: ref.c, parentRadius: ref.r, pts}; }
+  if (o.fromEnd) { const b = built[o.fromEnd], i = b.path.length - 5; return {origin: b.path[i], parentRadius: b.radius(i), pts, parentIndex: i}; }   // the last ring before the rounded end
+  if (o.from) {
+    const b = built[o.from]; let i = 0, best = Infinity;
+    for (let k = 8; k < b.path.length - 8; k++) { const d = len(sub(b.path[k], pts[0])); if (d < best) { best = d; i = k; } }
+    return {origin: add(b.path[i], mul(unit(sub(pts[0], b.path[i])), b.radius(i) * .55)), pts, parentIndex: i};
+  }
   const ref = S.ref.at(o.arc / 1000), wall = unit(mirror(o.wall, S.sx));
-  const origin = add(ref.c, mul(wall, ref.r * .55));
-  return {origin, pts: resolvePts(U, S, def)};
+  return {origin: add(ref.c, mul(wall, ref.r * .55)), pts};
 }
 function resolvePts(U, S, def) {
   return def.pts.map(p => {
@@ -193,17 +242,22 @@ function resolvePts(U, S, def) {
 
 export default function ecaBranches(U) {
   const out = [];
-  for (const S of SIDES) for (const def of BRANCHES) {
-    const {origin, pts, parentRadius} = resolve(U, S, def), r0 = def.r[0] / 1000, r1 = def.r[1] / 1000;
-    const dense = spline([origin, ...pts]), flare = parentRadius ? {r: parentRadius, rings: 16} : null;
-    // a continuation keeps its first point and the direction of the parent's last stretch: the first two points stay where they are
-    let path = relax(U, dense, r0, r1, SOLIDS(S), {flare, fixed: flare ? 2 : 1});
-    if (def.even) path = relax(U, evenly(path), r0, r1, SOLIDS(S), {iterations: 0, flare});   // equal spacing, then pushed clear of bone once more
-    out.push({
-      name: `${S.w} ${def.en}`, zh: `${S.zh}${def.zh}`, system: 'arterial', kind: 'artery', parent: `External carotid artery.${S.s}`,
-      geometry: [roundTube(path, r0, r1, SIDES_OF_TUBE, flare)], cap: 1e9, card: def.card, refs: [],
-      note: ['Schematic vessel: its course follows the standard description, and it starts from the external carotid artery as drawn here; calibre and small twigs are typical values.', '示意血管：走向依標準解剖描述，由本站的頸外動脈處發出；管徑為典型值，未畫出細小分支。'],
-    });
+  for (const S of SIDES) {
+    const built = {};
+    for (const def of BRANCHES) {
+      const {origin, pts, parentRadius} = resolve(U, S, def, built), r0 = def.r[0] / 1000, r1 = def.r[1] / 1000;
+      const dense = spline([origin, ...pts]), flare = parentRadius ? {r: parentRadius, rings: 16} : null;
+      // a continuation keeps its first point and the direction of the parent's last stretch: the first two points stay where they are
+      let path = relax(U, dense, r0, r1, SOLIDS(S), {flare, fixed: flare ? 2 : 1});
+      if (def.even) path = relax(U, evenly(path), r0, r1, SOLIDS(S), {iterations: 0, flare});   // equal spacing, then pushed clear of bone once more
+      const n = path.length;
+      built[def.key] = {path, radius: i => radiusAt(r0, r1, n, i, flare)};
+      out.push({
+        name: `${S.w} ${def.en}`, zh: `${S.zh}${def.zh}`, system: 'arterial', kind: 'artery', parent: `External carotid artery.${S.s}`,
+        geometry: [roundTube(path, r0, r1, SIDES_OF_TUBE, flare)], cap: 1e9, card: def.card, refs: [],
+        note: ['Schematic vessel: its course follows the standard description, and it starts from the external carotid artery or its branch as drawn here; calibre and the smallest twigs are typical values.', '示意血管：走向依標準解剖描述，由本站的頸外動脈或其分支發出；管徑為典型值，最細小的分支未畫出。'],
+      });
+    }
   }
   return out;
 }

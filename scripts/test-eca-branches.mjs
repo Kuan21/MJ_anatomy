@@ -9,14 +9,15 @@ import {loadNeckVessels, centreLine, externalCarotid} from './lib/eca-reference.
 import ecaBranches, {ORIGINS, MARGIN, signedDistance} from './paokao-structures/eca-branches.mjs';
 
 const w = loadWorld({paokao: false}), U = makeUtil(w), ECA = await externalCarotid(), vessels = await loadNeckVessels(), out = ecaBranches(U);
-const KEYS = ['superior thyroid artery', 'ascending pharyngeal artery', 'lingual artery', 'facial artery', 'occipital artery', 'posterior auricular artery', 'maxillary artery', 'superficial temporal artery'];
-const ZH = {'superior thyroid artery': '上甲狀腺動脈', 'ascending pharyngeal artery': '升咽動脈', 'lingual artery': '舌動脈', 'facial artery': '顏面動脈', 'occipital artery': '枕動脈', 'posterior auricular artery': '後耳動脈', 'maxillary artery': '上頜動脈', 'superficial temporal artery': '淺顳動脈'};
+const ECA_KEYS = ['superior thyroid artery', 'ascending pharyngeal artery', 'lingual artery', 'facial artery', 'occipital artery', 'posterior auricular artery', 'maxillary artery', 'superficial temporal artery'];
+const KEYS = [...ECA_KEYS, 'inferior labial artery', 'superior labial artery', 'lateral nasal artery', 'angular artery', 'frontal branch of superficial temporal artery', 'parietal branch of superficial temporal artery'];
+const ZH = {'superior thyroid artery': '上甲狀腺動脈', 'ascending pharyngeal artery': '升咽動脈', 'lingual artery': '舌動脈', 'facial artery': '顏面動脈', 'occipital artery': '枕動脈', 'posterior auricular artery': '後耳動脈', 'maxillary artery': '上頜動脈', 'superficial temporal artery': '淺顳動脈', 'inferior labial artery': '下唇動脈', 'superior labial artery': '上唇動脈', 'lateral nasal artery': '鼻外側動脈', 'angular artery': '角動脈', 'frontal branch of superficial temporal artery': '淺顳動脈額支', 'parietal branch of superficial temporal artery': '淺顳動脈頂支'};
 const table = process.argv.includes('--table'), rows = [], failures = [];
 const check = (ok, msg) => { if (!ok) failures.push(msg); };
 const mm = x => +(x * 1000).toFixed(1);
 
 // 1. count and names: six per side, English with Left/Right, Chinese with 左/右, no Latin, no codes
-assert.equal(out.length, 16, 'eight branches on each side');
+assert.equal(out.length, 28, 'eight branches of the external carotid artery and six branches of those on each side');
 for (const side of ['Left', 'Right']) for (const k of KEYS) {
   const s = out.find(o => o.name === `${side} ${k}`); assert.ok(s, `${side} ${k} exists`);
   assert.equal(s.zh, `${side === 'Left' ? '左' : '右'}${ZH[k]}`);
@@ -24,10 +25,10 @@ for (const side of ['Left', 'Right']) for (const k of KEYS) {
   assert.equal(s.system, 'arterial'); assert.ok(s.card.origin && s.card.course && s.card.supply, 'card has origin, course and supply');
   assert.ok(s.refs.length === 0, 'no invented reference numbers');
 }
-assert.equal(new Set(out.map(o => o.name)).size, 16, 'no duplicate names');
+assert.equal(new Set(out.map(o => o.name)).size, 28, 'no duplicate names');
 
 // 2. height order of the origins along the external carotid artery (arc length from the bifurcation) and their relation to the hyoid bone
-const arcOf = k => ORIGINS[k].end ? ECA.left.length * 1000 : ORIGINS[k].arc, arcs = KEYS.map(arcOf);
+const arcOf = k => ORIGINS[k].end ? ECA.left.length * 1000 : ORIGINS[k].arc ?? 0, arcs = ECA_KEYS.map(arcOf);
 assert.ok(arcs[0] < arcs[1] && arcs[1] < arcs[2] && arcs[2] < arcs[3] && arcs[3] <= arcs[4] && arcs[4] < arcs[5] && arcs[5] < arcs[6] && arcs[6] < arcs[7] && arcs[7] <= ECA.left.length * 1000, 'origins in the order superior thyroid, ascending pharyngeal, lingual, facial, occipital, posterior auricular, then the two terminal branches at the end of the artery');
 const hy = U.V('Hyoid bone'), horn = {y: Math.max(...hy.filter(v => v[0] > .014).map(v => v[1]))};   // top of the left greater horn
 const near = (p, list) => Math.min(...list.map(v => len(sub(v, p))));
@@ -46,7 +47,14 @@ for (const side of ['Left', 'Right']) {
     const centres = Array.from({length: rings}, (_, r) => { const c = [0, 0, 0]; for (let j = 0; j < sides; j++) { const q = v(r * sides + j); c[0] += q[0] / sides; c[1] += q[1] / sides; c[2] += q[2] / sides; } return c; });
     const rad = Array.from({length: rings}, (_, r) => { let s2 = 0; for (let j = 0; j < sides; j++) s2 += len(sub(v(r * sides + j), centres[r])) / sides; return s2; });
     // 3. origin on the wall of the external carotid artery: centre of the first ring inside the lumen, between 0.4 and 1.0 of the radius from the axis; part of the first ring pokes out of the wall
-    if (ORIGINS[k].end) {
+    const O = ORIGINS[k], parentOf = key => out.find(o => o.name === `${side} ${key}`);
+    const ringsOf = g => { const Q = g.geometry[0].positions, m = (Q.length / 3 - 2) / sides, cs = [], rs = []; for (let r = 0; r < m; r++) { const c = [0, 0, 0]; for (let j = 0; j < sides; j++) for (let a = 0; a < 3; a++) c[a] += Q[(r * sides + j) * 3 + a] / sides; cs.push(c); let t = 0; for (let j = 0; j < sides; j++) t += len(sub([Q[(r * sides + j) * 3], Q[(r * sides + j) * 3 + 1], Q[(r * sides + j) * 3 + 2]], c)) / sides; rs.push(t); } return {cs, rs}; };
+    if (O.from || O.fromEnd) {
+      // a branch of a branch: the first ring lies inside the parent (from: within the parent's radius of its axis; fromEnd: on the parent's ring before its rounded end, same radius)
+      const P0 = ringsOf(parentOf(O.from ?? O.fromEnd));
+      if (O.fromEnd) { const i = P0.cs.length - 5; check(len(sub(centres[0], P0.cs[i])) < 1e-4 && Math.abs(rad[0] - P0.rs[i]) < .00015, `${s.name}: does not continue the end of the ${O.fromEnd}`); }
+      else { let best = Infinity, rr = 0; P0.cs.forEach((c, i) => { const d = len(sub(centres[0], c)); if (d < best) { best = d; rr = P0.rs[i]; } }); check(best <= rr && best >= .3 * rr && rad[0] < rr, `${s.name}: origin ${mm(best)} mm from the axis of the ${O.from} (radius ${mm(rr)} mm, branch ${mm(rad[0])} mm)`); }
+    } else if (O.end) {
       // the continuation of the artery: first ring on the artery's last ring, same radius, so the open end of the artery is closed
       const ref = eca.at(eca.length);
       check(len(sub(centres[0], ref.c)) < 1e-4, `${s.name}: first ring ${mm(len(sub(centres[0], ref.c)))} mm from the end of the external carotid artery`);
@@ -60,7 +68,7 @@ for (const side of ['Left', 'Right']) {
     }
     // 4. hard structures: every vertex outside bones and cartilages, at least MARGIN/2 away (the wall of the tube itself)
     let minClear = Infinity, worst = '';
-    for (const nm of ['Mandible', 'Hyoid bone', 'Thyroid cartilage', 'Cricoid cartilage', 'Occipital bone', `${side} temporal bone`, `${side} maxilla`, `${side} zygomatic bone`, `${side} nasal bone`, `${side} lacrimal bone`, 'Sphenoid bone', 'Atlas', 'Axis', 'Third cervical vertebra']) {
+    for (const nm of ['Mandible', 'Hyoid bone', 'Thyroid cartilage', 'Cricoid cartilage', 'Occipital bone', `${side} temporal bone`, `${side} maxilla`, `${side} zygomatic bone`, `${side} nasal bone`, `${side} lacrimal bone`, 'Sphenoid bone', ...['upper', 'lower'].flatMap(j => [`${j} first secondary molar tooth`, `${j} second secondary molar tooth`, `${j} first secondary premolar tooth`, `${j} second secondary premolar tooth`, `${j} central secondary incisor tooth`, `${j} lateral secondary incisor tooth`, `${j} secondary canine tooth`]).map(t => `${side} ${t}`), 'Atlas', 'Axis', 'Third cervical vertebra']) {
       if (!U.has(nm)) continue; const m = U.mesh(nm);
       for (let i = 0; i < n; i += 2) { const d = signedDistance(m, v(i)); if (d < minClear) { minClear = d; worst = nm; } }
     }
@@ -85,10 +93,10 @@ for (const side of ['Left', 'Right']) {
     rows.push({name: s.name, zh: s.zh, originArc: Math.round(arcOf(k)), originY: mm(originY), endX: mm(endC[0]), endY: mm(endC[1]), endZ: mm(endC[2]), r0: mm(rad[0]), r1: mm(rad[rings - 6]), lenMm: mm(steps.reduce((a, b) => a + b, 0)), minBoneClear: mm(minClear), ica: mm(icaClear), ijv: mm(ijvClear), vagus: mm(vagClear), radiusStep: +ratio.toFixed(2), centreStep: +jump.toFixed(2), bendDeg: Math.round(bend), skin: skinOver === -Infinity ? '' : mm(skinOver)});
   }
   // origin heights: superior thyroid below the greater horn, lingual within 8 mm of the horn tip level, the rest above the lingual origin
-  const y = Object.fromEntries(KEYS.map(k => [k, rows.find(r => r.name === `${side} ${k}`).originY]));
+  const y = Object.fromEntries(ECA_KEYS.map(k => [k, rows.find(r => r.name === `${side} ${k}`).originY]));
   check(y['superior thyroid artery'] < y['lingual artery'] && y['ascending pharyngeal artery'] < y['lingual artery'] && y['lingual artery'] < y['facial artery'] && y['facial artery'] <= y['occipital artery'] + 3 && y['occipital artery'] < y['posterior auricular artery'], `${side}: origin heights ${JSON.stringify(y)}`);
   check(Math.abs(y['lingual artery'] - horn.y * 1000) < 14, `${side}: lingual origin ${y['lingual artery']} mm vs top of the greater horn ${mm(horn.y)} mm`);
 }
 if (table) console.table(rows);
 if (failures.length) { console.log(failures.join('\n')); process.exit(1); }
-console.log(`ECA branches: ${out.length} tubes (8 per side); origins on the artery wall, clear of bone and cartilage (smallest wall clearance ${Math.min(...rows.map(r => r.minBoneClear))} mm), not through the internal carotid artery or the internal jugular vein, smooth, inside the skin.`);
+console.log(`ECA branches: ${out.length} tubes (14 per side: 8 from the external carotid artery, 6 from its branches); origins on the artery wall, clear of bone and cartilage (smallest wall clearance ${Math.min(...rows.map(r => r.minBoneClear))} mm), not through the internal carotid artery or the internal jugular vein, smooth, inside the skin.`);

@@ -26,6 +26,17 @@ for (const rotation of [-60, -30, 0, 30, 60]) for (const flexion of [-35, 0, 40]
     for (const [key, o] of Object.entries(ORIGINS)) {
       const s = out.find(x => x.name === `${side} ${key}`), bp = new Float32Array(s.geometry[0].positions), BP = posed(s.name, bp, built), rings = (bp.length / 3 - 2) / RING;
       const c0 = ringCentre(BP, 0), start0 = ringCentre(bp, 0);
+      if (o.from || o.fromEnd) {
+        // a branch of a branch: checked against the posed parent tube (the same soft field moves both)
+        const ps = out.find(x => x.name === `${side} ${o.from ?? o.fromEnd}`), pp = new Float32Array(ps.geometry[0].positions), PP = posed(ps.name, pp, built), pr = (pp.length / 3 - 2) / RING;
+        const pc = Array.from({length: pr}, (_, r) => ringCentre(PP, r)), prad = pc.map((c, r) => ringRadius(PP, r, c));
+        let best = Infinity, rr = 0; pc.forEach((c, r) => { const d = len(sub(c0, c)); if (d < best) { best = d; rr = prad[r]; } });
+        count++; worst = Math.max(worst, best / rr);
+        if (o.fromEnd ? len(sub(c0, pc[pr - 5])) > .0003 : best > rr) failures.push(`${s.name} at flexion ${flexion}, rotation ${rotation}: first ring ${(best * 1000).toFixed(2)} mm from the ${o.from ?? o.fromEnd} (radius ${(rr * 1000).toFixed(2)} mm)`);
+        const len0 = ringLen(bp, rings), len1 = ringLen(BP, rings); stretch.max = Math.max(stretch.max, len1 / len0); stretch.min = Math.min(stretch.min, len1 / len0);
+        if (len1 / len0 > 1.8 || len1 / len0 < .6) failures.push(`${s.name} at flexion ${flexion}, rotation ${rotation}: length changed x${(len1 / len0).toFixed(2)}`);
+        continue;
+      }
       // distance from the posed first ring to the posed artery axis (nearest ring centre, interpolated), against the artery radius there
       let best = Infinity, rr = 0; for (let r = 0; r < nR - 1; r++) { const a = centres[r], b = centres[r + 1], d = sub(b, a), t = Math.max(0, Math.min(1, ((c0[0] - a[0]) * d[0] + (c0[1] - a[1]) * d[1] + (c0[2] - a[2]) * d[2]) / (len(d) ** 2 || 1))), q = add(a, mul(d, t)), dist = len(sub(c0, q)); if (dist < best) { best = dist; rr = radii[r] * (1 - t) + radii[r + 1] * t; } }
       count++; worst = Math.max(worst, best / rr);
