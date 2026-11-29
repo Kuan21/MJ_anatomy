@@ -2203,3 +2203,163 @@ Object.assign(CARD_EXTRAS, {
  },
 });
 // ===== AB-A4 end =====
+// ===== CP2 begin: pelvis and perineum — autonomic and perineal nerves, pelvic and perineal arteries (card batch CP2). Standard anatomy only; a field we are not sure of stays out. =====
+Object.assign(CARD_EXTRAS, {
+  'hypogastric nerve': {
+    來源: e('上腹下神經叢（位於第 5 腰椎與薦骨岬前方）向下分成左右兩支，即左右腹下神經，主要攜帶來自下位胸髓與上位腰髓的交感纖維', 'The superior hypogastric plexus, in front of L5 and the sacral promontory, divides into right and left hypogastric nerves, which carry mainly sympathetic fibres from the lower thoracic and upper lumbar cord'),
+    走向: e('左右各一，沿薦骨前面兩側、直腸後外側向下，位於內髂血管內側，在直腸兩側注入同側的下腹下神經叢', 'One on each side, it descends posterolateral to the rectum, in front of the sacrum and medial to the internal iliac vessels, and ends in the inferior hypogastric plexus beside the rectum'),
+    主要分支: e('沒有獨立命名的分支；纖維在下腹下神經叢中與骨盆內臟神經混合，再隨神經叢發出的分支分布到各骨盆器官', 'No separately named branches; its fibres mix with the pelvic splanchnic nerves in the inferior hypogastric plexus and are distributed with the plexus branches to the pelvic organs'),
+    支配範圍: e('以交感作用為主：使膀胱頸、內尿道括約肌與男性輸精管、精囊、前列腺的平滑肌收縮（參與射精），女性使子宮與陰道的血管收縮，並使骨盆血管收縮；也帶有骨盆內臟的部分傳入纖維', 'Mainly sympathetic: it contracts the bladder neck and internal urethral sphincter and the smooth muscle of the ductus deferens, seminal vesicle and prostate (taking part in ejaculation) in women constricts the vessels of the uterus and vagina, and constricts pelvic vessels; it also carries some visceral afferent fibres from the pelvic organs'),
+  },
+  'pelvic splanchnic nerves': {
+    來源: e('第 2 至第 4 薦神經（S2–S4）的前支，含薦部副交感的節前纖維；不經過交感神經幹', 'The anterior rami of S2–S4, carrying the sacral parasympathetic preganglionic fibres; they do not pass through the sympathetic trunk'),
+    走向: e('由前薦孔穿出後向前外側進入骨盆，加入同側下腹下神經叢；部分纖維再沿腹下神經上行，供應後腸的下段', 'After leaving the anterior sacral foramina they pass forward and laterally into the pelvis and join the inferior hypogastric plexus; some fibres ascend through the hypogastric nerves to the lower hindgut'),
+    主要分支: e('在下腹下神經叢中與交感纖維混合，經其分支到達膀胱、直腸、子宮與陰道、前列腺、陰莖與陰蒂的海綿體神經；副交感節後神經元位於器官壁內或附近', 'They mix with sympathetic fibres in the inferior hypogastric plexus and reach the bladder, rectum, uterus and vagina, prostate and the cavernous nerves of the penis and clitoris; the postganglionic parasympathetic neurons lie in or near the organ walls'),
+    支配範圍: e('使膀胱逼尿肌收縮、內括約肌放鬆而排尿，促進降結腸、乙狀結腸與直腸的蠕動與排便，並引起陰莖與陰蒂勃起；也傳導骨盆內臟的牽張感覺，以及腹膜以下的骨盆內臟（如子宮頸、膀胱下部、直腸）的疼痛感覺', 'They contract the detrusor and relax the internal sphincter for micturition, promote peristalsis of the descending and sigmoid colon and rectum for defaecation, and cause erection of the penis and clitoris; they also carry stretch sensation from the pelvic organs and pain from the pelvic organs below the peritoneum (such as the cervix, lower bladder and rectum)'),
+  },
+  'sacral splanchnic nerves': {
+    來源: e('自骨盆部交感神經幹的薦神經節發出；含自上方沿交感神經幹下行的節前纖維，以及薦神經節發出的節後纖維', 'Arise from the sacral ganglia of the pelvic part of the sympathetic trunk; they carry preganglionic fibres descending in the trunk and postganglionic fibres from the sacral ganglia'),
+    走向: e('由交感神經幹內側發出，沿薦骨前方向前內側走，加入同側的下腹下神經叢', 'They leave the medial side of the trunk, pass forward and medially in front of the sacrum and join the inferior hypogastric plexus on the same side'),
+    主要分支: e('細小的纖維束，沒有獨立命名的分支；進入下腹下神經叢後隨其分支分布', 'Fine bundles without separately named branches; once in the inferior hypogastric plexus they are distributed with its branches'),
+    支配範圍: e('提供骨盆內臟與骨盆血管的交感支配，與腹下神經的作用相同；也攜帶部分內臟傳入纖維', 'They give the pelvic organs and pelvic vessels their sympathetic supply, acting like the hypogastric nerves, and also carry some visceral afferent fibres'),
+  },
+  'periarterial plexus': {
+    來源: e('來自鄰近的交感神經節與自主神經叢；骨盆部主要由下腹下神經叢的分支延伸而來', 'Derived from neighbouring sympathetic ganglia and autonomic plexuses; in the pelvis it extends mainly from branches of the inferior hypogastric plexus'),
+    走向: e('以細小的纖維網包繞動脈外膜，沿動脈走行並隨其分支分布；在骨盆中環繞內髂動脈及其分支', 'A fine network of fibres surrounds the outer wall of an artery, follows its course and extends along its branches; in the pelvis it surrounds the internal iliac artery and its branches'),
+    主要分支: e('沒有命名的分支；依所圍繞的動脈稱為某動脈周壁神經叢，例如子宮、膀胱、直腸方面的神經叢', 'No named branches; it is named after the artery it surrounds, for example the uterine, vesical or rectal plexuses'),
+    支配範圍: e('以交感節後纖維為主，調節動脈平滑肌的張力（血管收縮）；沿動脈分布的纖維也可繼續到達該動脈供應的器官', 'Mainly sympathetic postganglionic fibres controlling the tone of the arterial smooth muscle (vasoconstriction); fibres following the artery may continue to the organ it supplies'),
+  },
+  'inferior rectal nerve': {
+    來源: e('陰部神經（S2–S4），在陰部神經通過閉孔筋膜鞘（陰部管）時發出；有時直接起自薦神經叢', 'The pudendal nerve (S2–S4), given off as it runs through the pudendal canal; it sometimes arises directly from the sacral plexus'),
+    走向: e('向內側橫過坐骨肛門窩，與下直腸動脈伴行，到達肛管與肛門周圍', 'Crosses the ischioanal fossa medially with the inferior rectal artery to reach the anal canal and the perianal region'),
+    主要分支: e('肌支（到外肛門括約肌）、皮支（肛門周圍皮膚）、肛管齒狀線以下黏膜的分支，並與會陰神經及後陰囊（陰唇）神經有交通支', 'Muscular branches to the external anal sphincter, cutaneous branches to the perianal skin, branches to the anal canal below the pectinate line, and communications with the perineal nerve and the posterior scrotal (labial) nerves'),
+    支配範圍: e('運動支配外肛門括約肌；感覺支配肛管下部（齒狀線以下）與肛門周圍皮膚', 'Motor to the external anal sphincter; sensory to the lower anal canal (below the pectinate line) and the perianal skin'),
+  },
+  'perineal nerve': {
+    來源: e('陰部神經（S2–S4）在陰部管前端的終支之一，另一終支是陰莖（陰蒂）背神經', 'One of the terminal branches of the pudendal nerve (S2–S4) at the front of the pudendal canal; the other is the dorsal nerve of the penis (clitoris)'),
+    走向: e('在內陰血管下方向前，在會陰前部分成淺支與深支', 'Passes forward below the internal pudendal vessels and divides in the anterior perineum into superficial and deep branches'),
+    主要分支: e('淺支：男性分出後陰囊神經，女性分出後陰唇神經；深支：到球海綿體肌、坐骨海綿體肌、會陰淺與深橫肌、尿道括約肌，並發出到陰莖球（女性為前庭球）的分支', 'Superficial branches: the posterior scrotal nerves in men and the posterior labial nerves in women; deep branches: to bulbospongiosus, ischiocavernosus, the superficial and deep transverse perineal muscles and the urethral sphincter, with a branch to the bulb of the penis (bulb of the vestibule in women)'),
+    支配範圍: e('運動支配會陰淺層與深層肌肉；感覺支配陰囊或大小陰唇的後部皮膚，以及陰莖球與前庭球', 'Motor to the superficial and deep perineal muscles; sensory to the posterior skin of the scrotum or of the labia, and to the bulb of the penis or vestibule'),
+  },
+  'ganglion impar': {
+    來源: e('左右交感神經幹在尾端會合而成的單一神經節，是交感神經幹的終末', 'The single ganglion formed where the right and left sympathetic trunks meet at their lower ends, the termination of the trunks'),
+    走向: e('位於薦尾關節處的尾骨前方、中線位置；上接左右兩側交感神經幹的最下一個薦神經節；位置常有變異（約在第 5 薦椎至第 1 尾椎前方）', 'Lies in the midline in front of the sacrococcygeal junction or the coccyx, continuous above with the lowest sacral ganglia of both trunks; its level varies, usually in front of S5 to Co1'),
+    主要分支: e('灰交通支到尾神經與下位薦神經，並有細小分支支配骨盆底、直腸末段與肛管', 'Grey rami communicantes to the coccygeal and lower sacral nerves, and fine branches to the pelvic floor, lower rectum and anal canal'),
+    支配範圍: e('提供會陰、肛管下部、尿道與陰道遠端等處的交感與內臟感覺傳導；會陰區疼痛時可對此神經節做阻斷治療', 'Conducts sympathetic and visceral sensory fibres for the perineum, lower anal canal, urethra and distal vagina; it is a target for blocks in perineal pain'),
+  },
+  'posterior scrotal nerve': {
+    來源: e('會陰神經的淺支，屬陰部神經系統（S2–S4）', 'The superficial branch of the perineal nerve, part of the pudendal nerve system (S2–S4)'),
+    走向: e('從會陰淺隙向前，與後陰囊動脈伴行，到達陰囊後部的皮膚', 'Runs forward from the superficial perineal pouch with the posterior scrotal artery to the skin of the back of the scrotum'),
+    主要分支: e('通常分為內側與外側兩支，與前方的髂腹股溝神經與生殖股神經分支、後方的下直腸神經，以及股後皮神經的會陰支有交通', 'Usually a medial and a lateral branch, communicating with the ilioinguinal and genitofemoral branches in front and with the inferior rectal nerve and the perineal branch of the posterior femoral cutaneous nerve behind'),
+    支配範圍: e('感覺支配陰囊後部皮膚（男性）；女性相對應的是後陰唇神經', 'Sensory to the skin of the back of the scrotum in men; in women the equivalent is the posterior labial nerve'),
+  },
+  'posterior labial nerve': {
+    來源: e('會陰神經的淺支，屬陰部神經系統（S2–S4）；是男性後陰囊神經的對應神經', 'The superficial branch of the perineal nerve, part of the pudendal nerve system (S2–S4); the counterpart of the posterior scrotal nerve in men'),
+    走向: e('從會陰淺隙向前，與後陰唇動脈伴行，到達大陰唇與小陰唇的後部', 'Runs forward from the superficial perineal pouch with the posterior labial artery to the back of the labia majora and minora'),
+    主要分支: e('通常分為內側與外側皮支，與前方髂腹股溝神經的陰唇前支及下直腸神經有交通', 'Usually medial and lateral cutaneous branches, communicating with the anterior labial branches of the ilioinguinal nerve and with the inferior rectal nerve'),
+    支配範圍: e('感覺支配大陰唇、小陰唇後部的皮膚', 'Sensory to the skin of the posterior labia majora and minora'),
+  },
+  'dorsal nerve of clitoris': {
+    來源: e('陰部神經（S2–S4）在陰部管前端的終支之一，是男性陰莖背神經的對應神經', 'One of the terminal branches of the pudendal nerve (S2–S4) at the front of the pudendal canal; the counterpart of the dorsal nerve of the penis in men'),
+    走向: e('先在會陰深隙內（會陰膜上方）沿坐骨恥骨枝向前，再經恥骨聯合下方、恥骨弓下韌帶與會陰橫韌帶之間到達陰蒂背側，沿背側前行，位於陰蒂背動脈的外側，到達陰蒂頭', 'It first runs in the deep perineal pouch above the perineal membrane along the ischiopubic ramus, then passes below the pubic symphysis between the arcuate pubic ligament and the transverse perineal ligament to the dorsum of the clitoris and runs forward lateral to the dorsal artery to the glans'),
+    主要分支: e('沿途發出小分支到陰蒂體與包皮，終末在陰蒂頭分成細支', 'Small branches to the body and prepuce of the clitoris, ending in fine branches in the glans'),
+    支配範圍: e('感覺支配陰蒂頭、陰蒂包皮與陰蒂體，是陰蒂的主要感覺神經', 'Sensory to the glans, prepuce and body of the clitoris; the main sensory nerve of the clitoris'),
+  },
+  'umbilical artery': {
+    來源: e('內髂動脈前幹；胎兒時期是內髂動脈的延續，成對', 'The anterior division of the internal iliac artery; in the fetus it is the continuation of the internal iliac artery, one on each side'),
+    走向: e('沿骨盆側壁向前下，經膀胱側面向前上，沿腹前壁內面上行到臍部；出生後遠端閉鎖成纖維索，近端仍通暢', 'Runs forward and downward along the pelvic side wall, passes the side of the bladder and ascends on the inner surface of the anterior abdominal wall to the umbilicus; after birth the distal part closes into a fibrous cord while the proximal part stays open'),
+    主要分支: e('通暢的近段發出上膀胱動脈（有時也發出到輸精管的動脈）；閉鎖的遠段無分支', 'The patent proximal part gives the superior vesical artery (and sometimes the artery to the ductus deferens); the closed distal part has no branches'),
+    供應範圍: e('胎兒時把缺氧血液送往胎盤；出生後近段透過上膀胱動脈營養膀胱頂部，遠段成為內側臍韌帶', 'In the fetus it carries deoxygenated blood to the placenta; after birth the proximal part supplies the upper bladder through the superior vesical artery and the distal part becomes the medial umbilical ligament'),
+  },
+  'occluded part of umbilical artery': {
+    來源: e('臍動脈的遠段，從最遠端的上膀胱動脈分出處以遠開始，出生後閉鎖', 'The distal part of the umbilical artery, beginning distal to the origin of the last superior vesical artery and closing after birth'),
+    走向: e('成為纖維索（內側臍韌帶），從膀胱尖旁沿腹前壁內面上行到臍，在腹膜下抬起內側臍襞；位於正中臍韌帶（臍尿管殘跡）的外側、下腹壁血管所成外側臍襞的內側', 'Becomes a fibrous cord (the medial umbilical ligament) rising from beside the apex of the bladder along the inner surface of the anterior abdominal wall to the umbilicus and raising the medial umbilical fold under the peritoneum; it lies lateral to the median umbilical ligament (urachal remnant) and medial to the lateral umbilical fold made by the inferior epigastric vessels'),
+    主要分支: e('沒有分支', 'No branches'),
+    供應範圍: e('已無血流，不供應任何組織；是胎兒循環的殘跡', 'No longer carries blood and supplies no tissue; a remnant of the fetal circulation'),
+  },
+  'patent part of umbilical artery': {
+    來源: e('內髂動脈前幹的起始段，是臍動脈出生後仍有血流的近段', 'The initial part, from the anterior division of the internal iliac artery, of the umbilical artery that remains open after birth'),
+    走向: e('沿骨盆側壁向前下，到膀胱側面，在最遠端的上膀胱動脈分出後轉為閉鎖的內側臍韌帶', 'Runs forward and downward along the pelvic side wall to the side of the bladder and, distal to the origin of the last superior vesical artery, passes into the closed medial umbilical ligament'),
+    主要分支: e('上膀胱動脈（常數支），有時還有到輸精管的動脈', 'The superior vesical arteries (often several) and sometimes the artery to the ductus deferens'),
+    供應範圍: e('由上膀胱動脈營養膀胱頂部與輸尿管下端，由輸精管動脈供應輸精管', 'Through the superior vesical arteries it supplies the upper bladder and the lower end of the ureter, and through the artery to the ductus deferens it supplies that duct'),
+  },
+  'superior vesical artery': {
+    來源: e('臍動脈的通暢近段，常有數支', 'The patent proximal part of the umbilical artery, often as several branches'),
+    走向: e('由骨盆側壁向前內側走，到膀胱的上部與側面，並分布於該處', 'Passes forward and medially from the pelvic side wall to the upper part and side of the bladder, where it ends in its branches'),
+    主要分支: e('膀胱上部的小支；男性可發出輸精管動脈（也可起自下膀胱動脈）；並有支到輸尿管下端', 'Small branches to the upper bladder; in men it may give the artery to the ductus deferens (which may also come from the inferior vesical artery), and it sends twigs to the lower ureter'),
+    供應範圍: e('膀胱頂部與上部側壁、輸尿管下端，在男性還可供應輸精管', 'The dome and upper side wall of the bladder, the lower ureter and, in men, the ductus deferens'),
+  },
+  'accessory obturator artery': {
+    來源: e('變異動脈：常由下腹壁動脈的恥骨支發出，也可起自外髂動脈，代替或補充閉孔動脈', 'A variant artery, often arising from the pubic branch of the inferior epigastric artery or from the external iliac artery, replacing or supplementing the obturator artery'),
+    走向: e('沿恥骨上枝的後面（有時靠近股環或腔隙韌帶旁）下行到閉孔；它（或下腹壁動脈恥骨支）與閉孔動脈恥骨支之間的吻合通道（動脈或靜脈）稱為死亡冠', 'Descends behind the superior pubic ramus (sometimes close to the femoral ring or lacunar ligament) to the obturator foramen; the communicating channel between it (or the pubic branch of the inferior epigastric artery) and the pubic branch of the obturator artery, artery or vein, is the corona mortis'),
+    主要分支: e('與閉孔動脈的恥骨支相吻合，並有小支到恥骨與鄰近肌肉', 'Anastomoses with the pubic branch of the obturator artery and gives small branches to the pubis and adjacent muscles'),
+    供應範圍: e('恥骨周圍與閉孔區的肌肉與骨；有此變異時，疝氣修補或骨盆手術需避免損傷此動脈', 'The pubic region and the muscles and bone around the obturator foramen; when present it must be avoided in hernia repair and pelvic surgery'),
+  },
+  'vaginal artery': {
+    來源: e('內髂動脈前幹，相當於男性的下膀胱動脈；也可起自子宮動脈', 'The anterior division of the internal iliac artery, the counterpart of the inferior vesical artery in men; it may also arise from the uterine artery'),
+    走向: e('沿骨盆側壁向前內下，到達陰道側壁，在陰道前後面形成縱向的動脈網', 'Runs forward, medially and downward along the pelvic side wall to the side of the vagina and forms longitudinal arterial networks on its front and back'),
+    主要分支: e('陰道支（與子宮動脈的子宮頸陰道支吻合，形成陰道前後的縱行動脈）、到膀胱底與尿道、直腸下部的小支', 'Vaginal branches (anastomosing with the cervicovaginal branch of the uterine artery to form the longitudinal arteries on the front and back of the vagina) and small branches to the base of the bladder, the urethra and the lower rectum'),
+    供應範圍: e('陰道中下部、膀胱底、尿道與直腸下部的鄰近部分', 'The middle and lower vagina and neighbouring parts of the bladder base, urethra and lower rectum'),
+  },
+  'inferior vesical artery': {
+    來源: e('內髂動脈前幹（男性）；女性由陰道動脈取代', 'The anterior division of the internal iliac artery in men; in women it is replaced by the vaginal artery'),
+    走向: e('沿骨盆側壁向前內下，到達膀胱底、前列腺與精囊的側面', 'Runs forward, medially and downward along the pelvic side wall to the side of the bladder base, prostate and seminal vesicle'),
+    主要分支: e('膀胱支、前列腺支、精囊與輸精管支（也可由上膀胱動脈發出）、輸尿管下端支', 'Vesical, prostatic, seminal vesicle and ductus deferens branches (the last may also come from the superior vesical artery) and branches to the lower ureter'),
+    供應範圍: e('膀胱底、前列腺、精囊、輸精管與輸尿管下端', 'The bladder base, prostate, seminal vesicle, ductus deferens and lower ureter'),
+  },
+  'middle rectal artery': {
+    來源: e('內髂動脈前幹；常與下膀胱動脈（女性為陰道動脈）或內陰動脈共同起始', 'The anterior division of the internal iliac artery, often with the inferior vesical (vaginal in women) or internal pudendal artery'),
+    走向: e('沿骨盆底向內，到達直腸下段的側壁，貫穿直腸肌層', 'Runs medially on the pelvic floor to the side of the lower rectum and penetrates its muscular wall'),
+    主要分支: e('直腸支；男性另有支到前列腺與精囊，女性另有支到陰道', 'Rectal branches; in men also branches to the prostate and seminal vesicle, in women to the vagina'),
+    供應範圍: e('直腸下段的肌層與黏膜，並與上直腸動脈、下直腸動脈吻合', 'The muscle layer and mucosa of the lower rectum, anastomosing with the superior and inferior rectal arteries'),
+  },
+  'iliolumbar artery': {
+    來源: e('內髂動脈後幹的第一條分支', 'The first branch of the posterior division of the internal iliac artery'),
+    走向: e('向上行於閉孔神經與外髂血管後方，在腰大肌深面向上外側，到髂窩處分為腰支與髂支', 'Ascends behind the obturator nerve and external iliac vessels and deep to psoas major, passing upward and laterally, and divides into lumbar and iliac branches at the iliac fossa'),
+    主要分支: e('腰支（供應腰大肌與腰方肌，並發出脊髓支經第 5 腰椎與第 1 薦椎之間的椎間孔進入椎管）；髂支（供應髂肌與髂骨，與深旋髂動脈吻合）', 'A lumbar branch (to psoas major and quadratus lumborum, with a spinal branch entering the vertebral canal between L5 and S1) and an iliac branch (to iliacus and the ilium, anastomosing with the deep circumflex iliac artery)'),
+    供應範圍: e('腰大肌、腰方肌、髂肌、髂骨與腰薦部的馬尾神經根', 'Psoas major, quadratus lumborum, iliacus, the ilium and the cauda equina roots at the lumbosacral level'),
+  },
+  'lateral sacral artery': {
+    來源: e('內髂動脈後幹，常分為上、下兩支', 'The posterior division of the internal iliac artery, often as superior and inferior branches'),
+    走向: e('沿薦骨骨盆面向下，位於前薦孔的外側，在薦神經根的前方；與正中薦動脈有吻合', 'Descends on the pelvic surface of the sacrum lateral to the anterior sacral foramina and in front of the sacral nerve roots, and anastomoses with the median sacral artery'),
+    主要分支: e('脊髓支（經前薦孔進入薦管，再由後薦孔穿出供應薦骨後方的肌肉與皮膚）', 'Spinal branches that enter the sacral canal through the anterior sacral foramina and leave through the posterior foramina to the muscles and skin behind the sacrum'),
+    供應範圍: e('薦管內的神經根與脊膜、梨狀肌、薦骨後方的肌肉與皮膚', 'The nerve roots and meninges in the sacral canal, piriformis and the muscles and skin behind the sacrum'),
+  },
+  'inferior rectal artery': {
+    來源: e('內陰動脈，在陰部管內發出', 'The internal pudendal artery, given off in the pudendal canal'),
+    走向: e('向內側橫過坐骨肛門窩，與下直腸神經伴行，到肛管下部與肛門周圍', 'Crosses the ischioanal fossa medially with the inferior rectal nerve to the lower anal canal and the perianal region'),
+    主要分支: e('外肛門括約肌與提肛肌的分支，以及到會陰皮膚與後陰囊（陰唇）的小支', 'Branches to the external anal sphincter and levator ani and small branches to the perineal skin and the posterior scrotum (labia)'),
+    供應範圍: e('肛管下部、外肛門括約肌與肛門周圍皮膚；與中直腸動脈、上直腸動脈相吻合', 'The lower anal canal, external anal sphincter and perianal skin, anastomosing with the middle and superior rectal arteries'),
+  },
+  'perineal artery': {
+    來源: e('內陰動脈，在陰部管前端發出', 'The internal pudendal artery, given off at the front of the pudendal canal'),
+    走向: e('向前經會陰淺隙至陰囊或大陰唇，通常越過會陰淺橫肌', 'Runs forward through the superficial perineal pouch to the scrotum or labia majora, usually crossing the superficial transverse perineal muscle'),
+    主要分支: e('會陰橫動脈，以及後陰囊動脈（女性為後陰唇動脈）', 'The transverse perineal artery and the posterior scrotal arteries (posterior labial arteries in women)'),
+    供應範圍: e('會陰淺層肌肉（球海綿體肌、坐骨海綿體肌、會陰淺橫肌）與陰囊或陰唇的後部皮膚', 'The superficial perineal muscles (bulbospongiosus, ischiocavernosus, superficial transverse perineal) and the skin of the posterior scrotum or labia'),
+  },
+  'posterior scrotal artery': {
+    來源: e('會陰動脈（內陰動脈系統），男性', 'The perineal artery (internal pudendal system), in men'),
+    走向: e('由會陰淺隙向前，與後陰囊神經伴行，到達陰囊後部', 'Runs forward from the superficial perineal pouch with the posterior scrotal nerve to the back of the scrotum'),
+    主要分支: e('陰囊後部皮膚與肉膜的小支；與前方外陰動脈的前陰囊支相吻合', 'Small branches to the skin and dartos of the posterior scrotum, anastomosing with the anterior scrotal branches of the external pudendal arteries'),
+    供應範圍: e('陰囊後部的皮膚與肉膜；女性相對應的是後陰唇動脈', 'The skin and dartos of the posterior scrotum; in women the equivalent is the posterior labial artery'),
+  },
+  'posterior labial artery': {
+    來源: e('會陰動脈（內陰動脈系統），是男性後陰囊動脈的對應動脈', 'The perineal artery (internal pudendal system); the counterpart of the posterior scrotal artery in men'),
+    走向: e('由會陰淺隙向前，與後陰唇神經伴行，到達大陰唇與小陰唇的後部', 'Runs forward from the superficial perineal pouch with the posterior labial nerve to the back of the labia majora and minora'),
+    主要分支: e('大陰唇與小陰唇的小支；與前方外陰動脈的前陰唇支相吻合', 'Small branches to the labia majora and minora, anastomosing with the anterior labial branches of the external pudendal arteries'),
+    供應範圍: e('大陰唇、小陰唇後部的皮膚與皮下組織', 'The skin and subcutaneous tissue of the posterior labia majora and minora'),
+  },
+  'dorsal artery of clitoris': {
+    來源: e('內陰動脈的終支之一，在會陰深隙內發出', 'One of the terminal branches of the internal pudendal artery, given off in the deep perineal pouch'),
+    走向: e('先在會陰深隙內（會陰膜上方）沿坐骨恥骨枝向前，再經恥骨聯合下方、恥骨弓下韌帶與會陰橫韌帶之間到達陰蒂背側，沿背側前行，位於陰蒂背神經的內側，到達陰蒂頭', 'It first runs in the deep perineal pouch above the perineal membrane along the ischiopubic ramus, then passes below the pubic symphysis between the arcuate pubic ligament and the transverse perineal ligament to the dorsum of the clitoris and runs forward medial to the dorsal nerve to the glans'),
+    主要分支: e('到陰蒂體與包皮的小支，終末在陰蒂頭分支', 'Small branches to the body and prepuce of the clitoris, ending in branches in the glans'),
+    供應範圍: e('陰蒂頭、陰蒂包皮與陰蒂體表面；男性相對應的是陰莖背動脈', 'The glans, prepuce and surface of the body of the clitoris; the counterpart in men is the dorsal artery of the penis'),
+  },
+  'deep artery of clitoris': {
+    來源: e('內陰動脈的終支之一，是男性陰莖深動脈的對應動脈', 'One of the terminal branches of the internal pudendal artery; the counterpart of the deep artery of the penis in men'),
+    走向: e('穿過會陰膜進入陰蒂腳，沿陰蒂海綿體的中央向前', 'Pierces the perineal membrane, enters the crus of the clitoris and runs forward through the centre of the corpus cavernosum'),
+    主要分支: e('螺旋動脈（細小的分支，開口於海綿體的血竇）', 'Helicine arteries, fine branches opening into the cavernous sinusoids'),
+    供應範圍: e('陰蒂海綿體的勃起組織；其血流增加時引起陰蒂勃起', 'The erectile tissue of the clitoral corpus cavernosum; increased flow produces clitoral erection'),
+  },
+});
+// ===== CP2 end =====
