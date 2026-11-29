@@ -8,7 +8,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const L=[0.045,1.56,0.0],R=[-0.045,1.56,0.0];
 const VIEWS=[
  ['left-side',L,[1,0,0],0.26],['left-close',[0.045,1.566,0.0],[1,0.05,0.25],0.11],['front',[0,1.56,0.02],[0,0,1],0.3],
- ['back',[0,1.56,-0.03],[0,0,-1],0.3],['top',[0,1.58,0],[0,1,0.12],0.3],['right-side',R,[-1,0,0],0.26],['left-below',[0.035,1.55,0.01],[0.55,-0.75,0.35],0.13]];
+ ['back',[0,1.56,-0.03],[0,0,-1],0.3],['top',[0,1.58,0],[0,1,0.12],0.3],['right-side',R,[-1,0,0],0.26],['left-below',[0.035,1.55,0.01],[0.55,-0.75,0.35],0.13],['face-front',[0.02,1.548,0.06],[0.25,0,1],0.13],['left-temple',[0.055,1.6,-0.005],[1,0.1,0.15],0.14]];
 (async()=>{
  const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
  const ctx=await b.newContext({viewport:SIZE,deviceScaleFactor:vp==='ipad'?2:1,colorScheme:'light',hasTouch:vp==='ipad'});const p=await ctx.newPage();p.setDefaultTimeout(240000);
