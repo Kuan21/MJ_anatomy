@@ -10,7 +10,8 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {createStream} from './lib/stream-writer.mjs';
 import {tube} from './lib/nerve-schematics.mjs';
-import {auditEnds, atlas, geom, surfacePieces, Grid, NOT_VESSELS} from './audit-vessel-ends.mjs';
+import {auditEnds, atlas, geom, surfacePieces, Grid, NOT_VESSELS, triDist} from './audit-vessel-ends.mjs';
+import {groinPlans, cutBeyondPlane, nearRemoved} from './lib/groin-weld.mjs';
 import {weldSurface, endFrame as endFrameOf, bridgePath, sub, add, len, unit} from './lib/vessel-frames.mjs';
 import {loadFullAtlas, STREAMS} from './lib/full-atlas.mjs';
 import {loadVessels, analyse, bridgeable, regionTools, pointInside} from './lib/vessel-segments.mjs';
@@ -19,7 +20,7 @@ import {planTips, tipKey, NECK_ROOT_ARM_RIG, PELVIC_VESSELS} from './lib/vessel-
 
 const root = new URL('../', import.meta.url), file = f => fileURLToPath(new URL(f, root));
 const stamp = file('work/vessel-ends.stamp'), out = new URL('public/models/stream/', root), manifest = file('public/models/vessel-ends/vessel-ends-stream.json.gz');
-const inputs = ['scripts/prepare-vessel-ends.mjs', 'scripts/lib/vessel-tip-plan.mjs', 'scripts/lib/vessel-relation.mjs', 'app/mj-vessel-parents.json', 'scripts/lib/vessel-tip-shape.mjs', 'scripts/audit-vessel-ends.mjs', 'scripts/lib/nerve-schematics.mjs', 'scripts/lib/vessel-frames.mjs', 'scripts/lib/vessel-segments.mjs', 'scripts/lib/tube-tips.mjs', 'scripts/lib/region-entry.ts', 'app/mj-part-regions.ts', 'public/models/atlas.json', 'public/models/atlas-stream.json', 'app/anatomy-source-overrides.json', ...STREAMS.filter(s => !s.startsWith('vessel-ends')).map(s => 'public/models/' + s)];
+const inputs = ['scripts/prepare-vessel-ends.mjs', 'scripts/lib/groin-weld.mjs', 'scripts/lib/vessel-tip-plan.mjs', 'scripts/lib/vessel-relation.mjs', 'app/mj-vessel-parents.json', 'scripts/lib/vessel-tip-shape.mjs', 'scripts/audit-vessel-ends.mjs', 'scripts/lib/nerve-schematics.mjs', 'scripts/lib/vessel-frames.mjs', 'scripts/lib/vessel-segments.mjs', 'scripts/lib/tube-tips.mjs', 'scripts/lib/region-entry.ts', 'app/mj-part-regions.ts', 'public/models/atlas.json', 'public/models/atlas-stream.json', 'app/anatomy-source-overrides.json', ...STREAMS.filter(s => !s.startsWith('vessel-ends')).map(s => 'public/models/' + s)];
 const hash = createHash('sha256').update(inputs.map(f => fs.readFileSync(file(f))).join('')).digest('hex');
 try { if (fs.readFileSync(stamp, 'utf8') === hash && fs.existsSync(manifest)) { console.log('Vessel ends: up to date.'); process.exit(0); } } catch {}
 
@@ -35,6 +36,13 @@ function surface(id) {
 }
 const endFrame = (id, tip) => endFrameOf(surface(id), tip);
 
+// The groin plans (scripts/lib/groin-weld.mjs): the tail of each external iliac mesh beyond the femoral top is cut off in the stream step, so the ends that lay on it do not exist any more.
+const groinPlanList = (process.env.MJ_NO_GROIN ? [] : groinPlans(atlas.parts.filter(q => q.system === 'arterial' || q.system === 'venous').map(q => ({id: q.id, name: q.name})), id => { const g = geom(parts.get(id)); return {positions: g.pos, indices: g.idx}; })).filter(q => q.status === 'ok');
+const groinByIliac = new Map(groinPlanList.map(q => { const g = geom(parts.get(q.iId)), kept = cutBeyondPlane(g.pos, g.idx, null, q.plane.n, q.plane.d); return [q.iId, {...q, kept}]; }));
+/** Distance from a point to the mesh that is left of an external iliac vessel after the cut. */
+const keptDistance = (plan, p) => { const P = plan.kept.positions, I = plan.kept.indices; let m = Infinity; for (let t = 0; t < I.length; t += 3) { const d = triDist(p, [P[I[t] * 3], P[I[t] * 3 + 1], P[I[t] * 3 + 2]], [P[I[t + 1] * 3], P[I[t + 1] * 3 + 1], P[I[t + 1] * 3 + 2]], [P[I[t + 2] * 3], P[I[t + 2] * 3 + 1], P[I[t + 2] * 3 + 2]]); if (d < m) m = d; } return m; };
+/** An end of an external iliac vessel that lay on the cut-off tail: it does not exist in the shipped mesh. */
+const onRemovedTail = (id, at) => { const plan = groinByIliac.get(id); return !!plan && keptDistance(plan, at) > .0015; };
 const report = [];
 const pieces = [];   // {id, tip, action, geometry}
 const piece = (id, geometry, tip, action) => pieces.push({id, tip, action, geometry});
@@ -131,6 +139,7 @@ function clearFar(pt, ownId, joinId, wall, inward) {
 }
 const RENAL_VESSELS = /^Right renal vein$/;   // the one connector that is closed to the vena cava after the renal hilum shift moved the vein (the left renal vein runs beside the pancreas: deeper there would touch it)
 for (const row of rows) {
+  if (onRemovedTail(row.id, row.at)) continue;   // the end was on the tail of an external iliac vessel that the stream step cut off
   const frame = row.kind === 'joined' ? null : endFrame(row.id, row.at);
   let action = row.kind === 'joined' ? 'joined' : 'enters';
   if (frame) {
@@ -189,7 +198,7 @@ function targetOutOfBone(r, t, to) {
   }
   return best?.to ?? null;
 }
-const planned = gapRows.filter(bridgeable), mutual = new Set();
+const planned = gapRows.filter(bridgeable).filter(r => !onRemovedTail(r.id, r.capAt)), mutual = new Set();
 let bridged = 0;
 for (const r of planned) {
   if (r.kind === 'end-to-end') { // two ends facing each other would get two tubes: keep one
@@ -213,6 +222,45 @@ for (const r of planned) {
   const hit = report.find(x => x.id === r.id && len(sub(x.at, r.tipAt)) < .004); if (hit) hit.action = 'bridge';
 }
 console.log(`Vessel ends: ${bridged} limb bridges planned from ${gapRows.length} adjacent-segment ends; ${farMoved} connector ends moved off a vessel they do not join, ${farBlocked} connectors left out where no free place was found.`);
+// Groin weld (2026-11-29, user decision; scripts/lib/groin-weld.mjs): the tail of each external iliac vessel beyond the top of the femoral vessel is cut off in the stream step. A short tube joins the cut rim of the iliac mesh
+// to the top ring of the femoral mesh along their own axes, its width changing gradually from the width of the iliac vessel to the width of the femoral vessel (no step, no bulge, no neck), so the two meshes meet with no gap
+// and the flat femoral top ends inside the tube. A branch that was joined to the tail (the superficial epigastric artery) gets a root tube of its own from the femoral axis, tapering from the femoral width to its own.
+// Every point of both tubes must be clear of the vessels of other trees (0.5 mm, the connector-end test); where it is not, no tube is built and the pair is reported.
+const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], groinReport = [];
+{
+  const meshDistance = (g, p) => { let m = Infinity; const P = g.pos, I = g.idx; for (let t = 0; t < I.length; t += 3) { const d = triDist(p, [P[I[t] * 3], P[I[t] * 3 + 1], P[I[t] * 3 + 2]], [P[I[t + 1] * 3], P[I[t + 1] * 3 + 1], P[I[t + 1] * 3 + 2]], [P[I[t + 2] * 3], P[I[t + 2] * 3 + 1], P[I[t + 2] * 3 + 2]]); if (d < m) m = d; } return m; };
+  for (const plan of groinByIliac.values()) {
+    const ip = parts.get(plan.iId), fp = parts.get(plan.fId), fg = geom(fp), rF = plan.rF, rimR = plan.rim.r;
+    // the end of the weld: a point on the femoral axis, below the top ring, that is clear of the vessels of other trees (the connector-end test); the first one from 1.2 radii down
+    let Bin = add(plan.F0, plan.af, -1.2 * rF);
+    for (let t = 1.2 * rF; t <= .03 && foreignAt(Bin, ip.id, fp.id, 'foreign'); t += .001) Bin = add(plan.F0, plan.af, -t);
+    const path = bridgePath(plan.rim.c, plan.rim.axis, Bin, plan.af.map(x => -x), {n: 9, back: Math.max(.003, rimR * .6), over: .001});
+    const info = {pair: plan.iName + ' > ' + plan.fName, from: plan.rim.c.map(v => +(v * 1e3).toFixed(1)), to: Bin.map(v => +(v * 1e3).toFixed(1)), rimRadiusMm: +(rimR * 1e3).toFixed(1), femoralRadiusMm: +(rF * 1e3).toFixed(1), removedTriangles: plan.removedTriangles, branches: []};
+    // the vessel meshes overlap at the groin, so a tube that crosses another vessel on its way is only reported; the end must be clear
+    const bad = foreignAt(Bin, ip.id, fp.id, 'foreign');
+    if (bad) { groinReport.push({...info, status: 'not built: the end of the weld lies in ' + bad.name + ' (' + bad.id + ')'}); continue; }
+    info.crosses = [...new Set(path.map(q => foreignAt(q, ip.id, fp.id, 'foreign')).filter(Boolean).map(q => q.name))];
+    const weldLen = path.slice(1).reduce((a, q, k) => a + len(sub(q, path[k])), 0);
+    piece(fp.id, tube(path, rimR * 1.04, rF * 1.04, Math.max(16, Math.ceil(weldLen * 1e3 / 1.2)), 12), plan.rim.c, 'bridge'); farEnds.push({id: ip.id, join: fp.id, at: Bin});   // the piece belongs to the femoral vessel: the end part of the iliac vessel already holds its upstream connectors, 90 mm away (stability check: detached piece)
+    info.lengthMm = +(weldLen * 1e3).toFixed(1); info.status = 'built';
+    // branches that were joined to the tail and now stand free
+    for (const row of rows) {
+      if (row.id === ip.id || row.id === fp.id || row.nearestSame !== ip.id || row.kind !== 'joined') continue;
+      if (!nearRemoved(plan, row.at, .004)) continue;
+      const frame = endFrame(row.id, row.at), touch = Math.min(.0015, (frame?.radius ?? .0015) * .9);   // the continuity audit lists a gap larger than half the diameter
+      if (keptDistance(plan, row.at) <= touch || meshDistance(fg, row.at) <= touch) continue;   // still touching what is left of the iliac vessel or the femoral vessel: nothing to join
+      const t = Math.max(rF, Math.min(.06, dot3(sub(row.at, plan.F0), plan.af.map(x => -x)))), target0 = add(plan.F0, plan.af, -t), toward = unit(sub(target0, row.at)), target = len(sub(target0, row.at)) < .0032 ? add(row.at, toward, .0032) : target0;   // a root shorter than 2.5 mm is not counted as a connector by the continuity audit: it runs at least 3.2 mm, into the femoral lumen
+      const rs = frame?.radius ?? .0015, bpath = bridgePath(row.at, frame?.dir ?? toward, target, toward, {n: 8, back: .0015, over: .001}), badB = foreignAt(target, row.id, fp.id, 'foreign'), name = parts.get(row.id).name;
+      if (badB) { info.branches.push({id: row.id, name, status: 'not built: the end of the root lies in ' + badB.name + ' (' + badB.id + ')'}); continue; }
+      const rlen = bpath.slice(1).reduce((a, q, k) => a + len(sub(q, bpath[k])), 0);
+      piece(row.id, tube(bpath, rs, Math.max(rs, rF * .85), Math.max(16, Math.ceil(rlen * 1e3 / 1.2)), 12), row.at, 'bridge'); farEnds.push({id: row.id, join: fp.id, at: target});
+      info.branches.push({id: row.id, name, status: 'built', lengthMm: +(rlen * 1e3).toFixed(1), radiusMm: +(rs * 1e3).toFixed(1)});
+    }
+    groinReport.push(info);
+  }
+  console.log('Groin weld: ' + groinReport.map(r => `${r.pair}: ${r.status}${r.status === 'built' ? ` (${r.lengthMm} mm, r ${r.rimRadiusMm}>${r.femoralRadiusMm} mm; ${r.branches.map(b => b.name + ' ' + b.status).join(', ') || 'no branches to join'})` : ''}`).join('; '));
+  fs.mkdirSync(file('work/'), {recursive: true}); fs.writeFileSync(file('work/groin-weld.json'), JSON.stringify(groinReport));
+}
 // The far ends of the connectors and bridges are checked once more against every vessel that is known not to belong to the tree of their own vessel (scripts/test-connector-ends.mjs reads the result).
 {
   const wrong = farEnds.filter(e => e.join && farScope(e.id, e.at)).map(e => {

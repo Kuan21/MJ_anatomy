@@ -1,14 +1,14 @@
 # 血管末端審核
 
-共檢查 9999 個血管末端（動脈與靜脈；每個血管網格的各分支尖端）。
+共檢查 9976 個血管末端（動脈與靜脈；每個血管網格的各分支尖端）。
 
 | 處理 | 數量 | 說明 |
 | --- | ---: | --- |
-| 原本已相連 | 3117 | 末端接到同類型的上游或分支血管，不處理 |
-| 補接（connector） | 499 | 12 mm 內有同類型血管，加一條細而彎的連接管，接回母血管 |
+| 原本已相連 | 3106 | 末端接到同類型的上游或分支血管，不處理 |
+| 補接（connector） | 497 | 12 mm 內有同類型血管，加一條細而彎的連接管，接回母血管 |
 | 樣條橋接（bridge） | 289 | 上肢與下肢：下一段血管距離大於本段管徑一半者，加一條口徑漸變的樣條連接管（半徑由本段漸變到下一段），取代簡單連接管 |
-| 漸細（fade） | 2865 | 半徑 1.8 mm 以下的小血管，真實解剖上止於肌肉、器官或筋膜；末端收成尖端，資料卡註明「末端逐漸變細，進入周圍組織」 |
-| 進入器官／其他（enters） | 3229 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
+| 漸細（fade） | 2864 | 半徑 1.8 mm 以下的小血管，真實解剖上止於肌肉、器官或筋膜；末端收成尖端，資料卡註明「末端逐漸變細，進入周圍組織」 |
+| 進入器官／其他（enters） | 3220 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
 
 ## 補接與未處理清單
 
@@ -592,7 +592,7 @@
 | Left common iliac artery (FJ3464) | enters × 4 | 0 | 3.4 | 5.7 |
 | Left common iliac vein (FJ3465) | enters × 9 | 0 | 3.7 | 1 |
 | Left external iliac artery (FJ3466) | gap × 1 | 2.6 | 3 | 13.5 |
-| Left external iliac artery (FJ3466) | enters × 27 | 2.2 | 3.1 | 0.1 |
+| Left external iliac artery (FJ3466) | enters × 19 | 2.1 | 3.1 | 0.4 |
 | Left internal iliac artery (FJ3468) | enters × 7 | 2.2 | 16.1 | 1.4 |
 | Left internal iliac artery (FJ3468) | gap × 1 | 2 | 2.7 | 10.5 |
 | Left internal iliac vein (FJ3469) | enters × 3 | 0 | 3.3 | 1.3 |
@@ -651,9 +651,9 @@
 | Right common carotid artery (FJ3564) | enters × 7 | 2.6 | 6.6 | 0 |
 | Right common iliac artery (FJ3565) | enters × 9 | 1.9 | 2.5 | 3.2 |
 | Right common iliac vein (FJ3566) | enters × 6 | 0 | 2.8 | 5.9 |
-| Right external iliac artery (FJ3567) | enters × 18 | 2.4 | 2.9 | 0.4 |
-| Right external iliac vein (FJ3568) | gap × 3 | 2.4 | 2.6 | 4.8 |
+| Right external iliac artery (FJ3567) | enters × 17 | 2.4 | 2.9 | 0.4 |
 | Right external iliac vein (FJ3568) | enters × 31 | 2.5 | 3.6 | 1 |
+| Right external iliac vein (FJ3568) | gap × 1 | 2.4 | 11.4 | 4.8 |
 | Right internal iliac artery (FJ3569) | enters × 4 | 2.4 | 7.9 | 1.1 |
 | Right internal iliac vein (FJ3570) | enters × 3 | 0 | 3.9 | 0.6 |
 | Right internal iliac vein (FJ3571) | enters × 2 | 1.9 | 13 | 0.2 |
