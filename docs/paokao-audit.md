@@ -794,7 +794,6 @@
 | Left posterior ulnar recurrent artery | Left ulnar artery | 21.6 | 加連接管 |
 | Right arteria radialis indicis | Right radial artery | 28.9 | 加連接管 |
 | Left arteria radialis indicis | Left radial artery | 28.7 | 加連接管 |
-| Left femoral artery | Left external iliac artery | 3 | 加連接管 |
 | Right lateral circumflex femoral artery | Right deep femoral artery | 19.9 | 加連接管 |
 | Left lateral circumflex femoral artery | Left deep femoral artery | 24.2 | 加連接管 |
 | Right deep palmar venous arch | Right radial vein | 11.9 | 加連接管 |

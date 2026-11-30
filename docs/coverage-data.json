@@ -1,10 +1,10 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1296,
+  "have": 1300,
   "findability": 0,
-  "missing": 1082,
-  "landmark": 225,
+  "missing": 1079,
+  "landmark": 224,
   "noise": 650
  },
  "lectures": [
@@ -311,9 +311,9 @@
     {
      "term": "Occipital a",
      "zh": null,
-     "kind": "exact",
-     "model": "Left occipital artery",
-     "source": "paokao",
+     "kind": "contained",
+     "model": "Right lateral occipital artery",
+     "source": "atlas",
      "system": "arterial"
     },
     {
@@ -4967,10 +4967,10 @@
     {
      "term": "urethral Glands",
      "zh": null,
-     "kind": "exact",
-     "model": "Urethra",
-     "source": "atlas",
-     "system": "urinary"
+     "kind": "contained",
+     "model": "External urethral sphincter",
+     "source": "paokao",
+     "system": "muscular"
     },
     {
      "term": "suspensory ligament",
@@ -11333,44 +11333,12 @@
      "system": "muscular"
     },
     {
-     "term": "Inferior labial a",
-     "zh": "下唇動脈",
-     "kind": "exact",
-     "model": "Left inferior labial artery",
-     "source": "paokao",
-     "system": "arterial"
-    },
-    {
-     "term": "Superior labial a",
-     "zh": "上唇動脈",
-     "kind": "exact",
-     "model": "Left superior labial artery",
-     "source": "paokao",
-     "system": "arterial"
-    },
-    {
-     "term": "Lateral nasal a",
-     "zh": "鼻外側動脈",
-     "kind": "exact",
-     "model": "Left lateral nasal artery",
-     "source": "paokao",
-     "system": "arterial"
-    },
-    {
      "term": "Angular a",
      "zh": "角動脈",
-     "kind": "exact",
-     "model": "Left angular artery",
-     "source": "paokao",
-     "system": "arterial"
-    },
-    {
-     "term": "Superficial temporal a",
-     "zh": "淺顳動脈",
-     "kind": "exact",
-     "model": "Left superficial temporal artery",
-     "source": "paokao",
-     "system": "arterial"
+     "kind": "contained",
+     "model": "Left angular gyrus",
+     "source": "atlas",
+     "system": "nervous"
     },
     {
      "term": "External carotid artery",
@@ -11383,10 +11351,10 @@
     {
      "term": "maxillary a",
      "zh": null,
-     "kind": "exact",
-     "model": "Left maxillary artery",
-     "source": "paokao",
-     "system": "arterial"
+     "kind": "contained",
+     "model": "Meningeal branch of maxillary nerve",
+     "source": "nerve",
+     "system": "nervous"
     },
     {
      "term": "mandibular bone",
@@ -11453,14 +11421,6 @@
      "system": "nervous"
     },
     {
-     "term": "Superficial temporal vein",
-     "zh": "淺顳靜脈",
-     "kind": "contained",
-     "model": "Left frontal branch of superficial temporal artery",
-     "source": "paokao",
-     "system": "arterial"
-    },
-    {
      "term": "Maxillary vein",
      "zh": "上頷靜脈",
      "kind": "contained",
@@ -11525,20 +11485,12 @@
      "system": "muscular"
     },
     {
-     "term": "Superficial temporal artery",
-     "zh": "淺顳動脈",
-     "kind": "exact",
-     "model": "Left superficial temporal artery",
-     "source": "paokao",
-     "system": "arterial"
-    },
-    {
      "term": "Maxillary artery",
      "zh": "上頷動脈",
-     "kind": "exact",
-     "model": "Left maxillary artery",
-     "source": "paokao",
-     "system": "arterial"
+     "kind": "contained",
+     "model": "Meningeal branch of maxillary nerve",
+     "source": "nerve",
+     "system": "nervous"
     },
     {
      "term": "Great auricular nerve",
@@ -11551,17 +11503,9 @@
     {
      "term": "Occipital artery",
      "zh": "分支包括枕動脈",
-     "kind": "exact",
-     "model": "Left occipital artery",
-     "source": "paokao",
-     "system": "arterial"
-    },
-    {
-     "term": "Posterior auricular artery",
-     "zh": "耳後動脈",
-     "kind": "exact",
-     "model": "Left posterior auricular artery",
-     "source": "paokao",
+     "kind": "contained",
+     "model": "Right lateral occipital artery",
+     "source": "atlas",
      "system": "arterial"
     },
     {
@@ -11655,10 +11599,10 @@
     {
      "term": "part of the maxillary artery",
      "zh": null,
-     "kind": "exact",
-     "model": "Left maxillary artery",
-     "source": "paokao",
-     "system": "arterial"
+     "kind": "contained",
+     "model": "Meningeal branch of maxillary nerve",
+     "source": "nerve",
+     "system": "nervous"
     },
     {
      "term": "CN V C. Mandibular branch",
@@ -11848,6 +11792,22 @@
      "zh": "邊緣下頷支"
     },
     {
+     "term": "Inferior labial a",
+     "zh": "下唇動脈"
+    },
+    {
+     "term": "Superior labial a",
+     "zh": "上唇動脈"
+    },
+    {
+     "term": "Lateral nasal a",
+     "zh": "鼻外側動脈"
+    },
+    {
+     "term": "Superficial temporal a",
+     "zh": "淺顳動脈"
+    },
+    {
      "term": "External jugular v",
      "zh": "外頸靜脈"
     },
@@ -11876,6 +11836,10 @@
      "zh": "上眼靜脈"
     },
     {
+     "term": "Superficial temporal vein",
+     "zh": "淺顳靜脈"
+    },
+    {
      "term": "Posterior auricular vein",
      "zh": "耳後靜脈"
     },
@@ -11888,12 +11852,20 @@
      "zh": null
     },
     {
+     "term": "Superficial temporal artery",
+     "zh": "淺顳動脈"
+    },
+    {
      "term": "Auriculotemporal nerve",
      "zh": "耳顳神經"
     },
     {
      "term": "Otic ganglion",
      "zh": null
+    },
+    {
+     "term": "Posterior auricular artery",
+     "zh": "耳後動脈"
     },
     {
      "term": "Supratrochlear artery",
@@ -12175,10 +12147,10 @@
     {
      "term": "maxillary artery",
      "zh": "上頷動脈",
-     "kind": "exact",
-     "model": "Left maxillary artery",
-     "source": "paokao",
-     "system": "arterial"
+     "kind": "contained",
+     "model": "Meningeal branch of maxillary nerve",
+     "source": "nerve",
+     "system": "nervous"
     },
     {
      "term": "mandibular nerve",
@@ -12445,14 +12417,6 @@
      "system": "arterial"
     },
     {
-     "term": "superficial temporal a",
-     "zh": "另一分支為淺顳動脈",
-     "kind": "exact",
-     "model": "Left superficial temporal artery",
-     "source": "paokao",
-     "system": "arterial"
-    },
-    {
      "term": "madibular foramen",
      "zh": "頷孔",
      "kind": "exact",
@@ -12567,10 +12531,10 @@
     {
      "term": "part of the maxillary artery",
      "zh": null,
-     "kind": "exact",
-     "model": "Left maxillary artery",
-     "source": "paokao",
-     "system": "arterial"
+     "kind": "contained",
+     "model": "Meningeal branch of maxillary nerve",
+     "source": "nerve",
+     "system": "nervous"
     },
     {
      "term": "Ophthalmic nerve",
@@ -12757,14 +12721,6 @@
      "system": "connective"
     },
     {
-     "term": "superficial temporal artery",
-     "zh": "淺顳動脈",
-     "kind": "exact",
-     "model": "Left superficial temporal artery",
-     "source": "paokao",
-     "system": "arterial"
-    },
-    {
      "term": "medial pterygoid m",
      "zh": null,
      "kind": "exact",
@@ -12899,14 +12855,6 @@
      "model": "Left temporal bone",
      "source": "atlas",
      "system": "skeletal"
-    },
-    {
-     "term": "superficial temporal vessels",
-     "zh": "淺顳靜脈",
-     "kind": "contained",
-     "model": "Left frontal branch of superficial temporal artery",
-     "source": "paokao",
-     "system": "arterial"
     },
     {
      "term": "muscles of mastication",
@@ -13062,6 +13010,10 @@
     {
      "term": "Lesser petrosal nerve",
      "zh": "小岩神經"
+    },
+    {
+     "term": "superficial temporal a",
+     "zh": "另一分支為淺顳動脈"
     },
     {
      "term": "deep auricular a",
@@ -13232,6 +13184,10 @@
      "zh": "屬於滑關節"
     },
     {
+     "term": "superficial temporal artery",
+     "zh": "淺顳動脈"
+    },
+    {
      "term": "auriculotemporal n",
      "zh": "主要以耳顳神經"
     },
@@ -13386,6 +13342,10 @@
     {
      "term": "tympani C. Superior cervical ganglion",
      "zh": null
+    },
+    {
+     "term": "superficial temporal vessels",
+     "zh": "淺顳靜脈"
     },
     {
      "term": "deep temporal artery/vein",
@@ -13607,9 +13567,9 @@
     {
      "term": "Occipital a",
      "zh": "枕動脈",
-     "kind": "exact",
-     "model": "Left occipital artery",
-     "source": "paokao",
+     "kind": "contained",
+     "model": "Right lateral occipital artery",
+     "source": "atlas",
      "system": "arterial"
     },
     {
@@ -13863,10 +13823,10 @@
     {
      "term": "Lingual a",
      "zh": null,
-     "kind": "exact",
-     "model": "Left lingual artery",
-     "source": "paokao",
-     "system": "arterial"
+     "kind": "contained",
+     "model": "Lingual gyrus",
+     "source": "brain",
+     "system": "nervous"
     },
     {
      "term": "Sternohyoid m",
@@ -13899,14 +13859,6 @@
      "model": "Deep part of right masseter",
      "source": "facial",
      "system": "muscular"
-    },
-    {
-     "term": "Superior thyroid a",
-     "zh": "上甲狀腺動脈",
-     "kind": "exact",
-     "model": "Left superior thyroid artery",
-     "source": "paokao",
-     "system": "arterial"
     },
     {
      "term": "Hypoglossal n",
@@ -14231,10 +14183,10 @@
     {
      "term": "lingual a./ v",
      "zh": "靜脈",
-     "kind": "exact",
-     "model": "Left lingual artery",
-     "source": "paokao",
-     "system": "arterial"
+     "kind": "contained",
+     "model": "Lingual gyrus",
+     "source": "brain",
+     "system": "nervous"
     },
     {
      "term": "vagus n., cn x",
@@ -14338,6 +14290,10 @@
     {
      "term": "Middle Scalene m",
      "zh": "中斜角肌"
+    },
+    {
+     "term": "Superior thyroid a",
+     "zh": "上甲狀腺動脈"
     },
     {
      "term": "Superior laryngeal a",
@@ -14765,6 +14721,14 @@
      "system": "muscular"
     },
     {
+     "term": "Perineal body",
+     "zh": "近會陰體",
+     "kind": "exact",
+     "model": "Perineal body",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "Puborectalis m",
      "zh": null,
      "kind": "exact",
@@ -14963,6 +14927,14 @@
      "model": "Inferior mesenteric artery",
      "source": "atlas",
      "system": "arterial"
+    },
+    {
+     "term": "perineal a",
+     "zh": "會陰動脈",
+     "kind": "contained",
+     "model": "Perineal body",
+     "source": "paokao",
+     "system": "connective"
     },
     {
      "term": "Superior gluteal artery",
@@ -15219,6 +15191,14 @@
      "model": "Urethra",
      "source": "atlas",
      "system": "urinary"
+    },
+    {
+     "term": "external urethral sphincter",
+     "zh": "尿道外括約肌",
+     "kind": "exact",
+     "model": "External urethral sphincter",
+     "source": "paokao",
+     "system": "muscular"
     },
     {
      "term": "mesosalpinx",
@@ -15480,10 +15460,6 @@
      "zh": "下直腸動脈"
     },
     {
-     "term": "perineal a",
-     "zh": "會陰動脈"
-    },
-    {
      "term": "Iliolumbar artery",
      "zh": "髂腰動脈"
     },
@@ -15704,10 +15680,6 @@
      "zh": "硬膀胱鏡"
     },
     {
-     "term": "external urethral sphincter",
-     "zh": "尿道外括約肌"
-    },
-    {
      "term": "urethrovaginal sphincter",
      "zh": "尿道陰道括約肌"
     },
@@ -15820,10 +15792,6 @@
     {
      "term": "Urogenital hiatus",
      "zh": "泌尿生殖裂口"
-    },
-    {
-     "term": "Perineal body",
-     "zh": "近會陰體"
     },
     {
      "term": "Bladder body",
@@ -16333,27 +16301,11 @@
      "system": "cardiac"
     },
     {
-     "term": "Posterior auricular a",
-     "zh": "後耳動脈",
-     "kind": "exact",
-     "model": "Left posterior auricular artery",
-     "source": "paokao",
-     "system": "arterial"
-    },
-    {
-     "term": "Superficial temporal a",
-     "zh": "淺顳動脈",
-     "kind": "exact",
-     "model": "Left superficial temporal artery",
-     "source": "paokao",
-     "system": "arterial"
-    },
-    {
      "term": "Occipital a",
      "zh": "枕動脈",
-     "kind": "exact",
-     "model": "Left occipital artery",
-     "source": "paokao",
+     "kind": "contained",
+     "model": "Right lateral occipital artery",
+     "source": "atlas",
      "system": "arterial"
     },
     {
@@ -16722,6 +16674,14 @@
     {
      "term": "Tympanic membrane",
      "zh": "鼓膜"
+    },
+    {
+     "term": "Posterior auricular a",
+     "zh": "後耳動脈"
+    },
+    {
+     "term": "Superficial temporal a",
+     "zh": "淺顳動脈"
     },
     {
      "term": "Auriculotemporal n",
@@ -17829,6 +17789,14 @@
      "system": "nervous"
     },
     {
+     "term": "Perineal n",
+     "zh": "會陰神經",
+     "kind": "contained",
+     "model": "Perineal body",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "Pudendal n",
      "zh": "陰部神經",
      "kind": "exact",
@@ -17853,6 +17821,14 @@
      "system": "connective"
     },
     {
+     "term": "Perineal body",
+     "zh": "會陰體",
+     "kind": "exact",
+     "model": "Perineal body",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "Levator ani muscle",
      "zh": "提肛肌",
      "kind": "group",
@@ -17869,10 +17845,42 @@
      "system": "muscular"
     },
     {
+     "term": "Perineal membrane",
+     "zh": "會陰膜",
+     "kind": "exact",
+     "model": "Perineal membrane",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "Perineal muscles",
      "zh": "會陰肌肉",
      "kind": "contained",
-     "model": "Right superficial transverse perineal muscle",
+     "model": "Perineal body",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
+     "term": "Deep transverse perineal muscle",
+     "zh": "會陰深橫肌",
+     "kind": "exact",
+     "model": "Right deep transverse perineal muscle",
+     "source": "paokao",
+     "system": "muscular"
+    },
+    {
+     "term": "Deep transverse perineal m",
+     "zh": "會陰深橫肌",
+     "kind": "exact",
+     "model": "Right deep transverse perineal muscle",
+     "source": "paokao",
+     "system": "muscular"
+    },
+    {
+     "term": "External urethral sphincter m",
+     "zh": "環形的外尿道括約肌",
+     "kind": "exact",
+     "model": "External urethral sphincter",
      "source": "paokao",
      "system": "muscular"
     },
@@ -17893,10 +17901,26 @@
      "system": "muscular"
     },
     {
+     "term": "Perineal a",
+     "zh": "會陰動脈",
+     "kind": "contained",
+     "model": "Perineal body",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "Superficial transverse perineal m",
      "zh": null,
      "kind": "exact",
      "model": "Right superficial transverse perineal muscle",
+     "source": "paokao",
+     "system": "muscular"
+    },
+    {
+     "term": "Deep perineal muscles",
+     "zh": null,
+     "kind": "contained",
+     "model": "Right deep transverse perineal muscle",
      "source": "paokao",
      "system": "muscular"
     },
@@ -17922,6 +17946,14 @@
      "kind": "exact",
      "model": "External anal sphincter",
      "source": "atlas",
+     "system": "muscular"
+    },
+    {
+     "term": "External urethral sphincter muscle",
+     "zh": "尿道外括約肌",
+     "kind": "exact",
+     "model": "External urethral sphincter",
+     "source": "paokao",
      "system": "muscular"
     },
     {
@@ -17989,12 +18021,12 @@
      "system": "venous"
     },
     {
-     "term": "labial a",
-     "zh": null,
+     "term": "Perineal nerve",
+     "zh": "會陰神經",
      "kind": "contained",
-     "model": "Left inferior labial artery",
+     "model": "Perineal body",
      "source": "paokao",
-     "system": "arterial"
+     "system": "connective"
     },
     {
      "term": "Internal pudendal artery",
@@ -18051,6 +18083,14 @@
      "model": "Left inferior epigastric artery",
      "source": "atlas",
      "system": "arterial"
+    },
+    {
+     "term": "Deep transverse perineal muscles",
+     "zh": null,
+     "kind": "exact",
+     "model": "Right deep transverse perineal muscle",
+     "source": "paokao",
+     "system": "muscular"
     },
     {
      "term": "Anal valves",
@@ -18197,6 +18237,22 @@
      "system": "muscular"
     },
     {
+     "term": "perineal a./ v./ n",
+     "zh": "陰部神經的會陰分支",
+     "kind": "contained",
+     "model": "Perineal body",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
+     "term": "urethral sphincters",
+     "zh": "尿道外括約肌",
+     "kind": "contained",
+     "model": "External urethral sphincter",
+     "source": "paokao",
+     "system": "muscular"
+    },
+    {
      "term": "clitoris",
      "zh": "陰蒂",
      "kind": "contained",
@@ -18225,6 +18281,14 @@
      "zh": "前庭球",
      "kind": "exact",
      "model": "Left bulb of vestibule",
+     "source": "paokao",
+     "system": "reproductive"
+    },
+    {
+     "term": "bulb of the penis",
+     "zh": "陰莖球",
+     "kind": "exact",
+     "model": "Bulb of penis",
      "source": "paokao",
      "system": "reproductive"
     },
@@ -18436,10 +18500,6 @@
      "zh": "首先分出下直腸神經"
     },
     {
-     "term": "Perineal n",
-     "zh": "會陰神經"
-    },
-    {
      "term": "Posterior scrotal n",
      "zh": null
     },
@@ -18516,10 +18576,6 @@
      "zh": "坐骨恥骨支"
     },
     {
-     "term": "Perineal membrane",
-     "zh": "會陰膜"
-    },
-    {
      "term": "Deep perineal pouch",
      "zh": "陷凹"
     },
@@ -18536,20 +18592,8 @@
      "zh": "閉孔筋膜"
     },
     {
-     "term": "Deep transverse perineal muscle",
-     "zh": "會陰深橫肌"
-    },
-    {
      "term": "Bulbourethral glands",
      "zh": "尿道球腺"
-    },
-    {
-     "term": "Deep transverse perineal m",
-     "zh": "會陰深橫肌"
-    },
-    {
-     "term": "External urethral sphincter m",
-     "zh": "環形的外尿道括約肌"
     },
     {
      "term": "Compressor urethrae m",
@@ -18558,10 +18602,6 @@
     {
      "term": "Urethrovaginal sphincter m",
      "zh": "尿道陰道括約肌"
-    },
-    {
-     "term": "Perineal a",
-     "zh": "會陰動脈"
     },
     {
      "term": "Perineal branches",
@@ -18576,16 +18616,8 @@
      "zh": null
     },
     {
-     "term": "Deep perineal muscles",
-     "zh": null
-    },
-    {
      "term": "Intermediate layer A",
      "zh": null
-    },
-    {
-     "term": "External urethral sphincter muscle",
-     "zh": "尿道外括約肌"
     },
     {
      "term": "Rectovesical septum",
@@ -18624,8 +18656,8 @@
      "zh": "恥骨體"
     },
     {
-     "term": "Perineal nerve",
-     "zh": "會陰神經"
+     "term": "labial a",
+     "zh": null
     },
     {
      "term": "labial n",
@@ -18721,10 +18753,6 @@
     },
     {
      "term": "sphincters C. Greater vestibular glands",
-     "zh": null
-    },
-    {
-     "term": "Deep transverse perineal muscles",
      "zh": null
     },
     {
@@ -18848,16 +18876,8 @@
      "zh": "膜狀尿道"
     },
     {
-     "term": "perineal a./ v./ n",
-     "zh": "陰部神經的會陰分支"
-    },
-    {
      "term": "perineal branches of internal pudendal vessels",
      "zh": "內陰動靜脈的會陰分支"
-    },
-    {
-     "term": "urethral sphincters",
-     "zh": "尿道外括約肌"
     },
     {
      "term": "episiotomy",
@@ -18902,10 +18922,6 @@
     {
      "term": "prepuce of the clitoris",
      "zh": "陰蒂包皮"
-    },
-    {
-     "term": "bulb of the penis",
-     "zh": "陰莖球"
     },
     {
      "term": "tunica albuginea",
@@ -18972,10 +18988,6 @@
     {
      "term": "Sacral hiatus",
      "zh": "尾神經從薦骨裂孔"
-    },
-    {
-     "term": "Perineal body",
-     "zh": "會陰體"
     },
     {
      "term": "urogenital hiatus",

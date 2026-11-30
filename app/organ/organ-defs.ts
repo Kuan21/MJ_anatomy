@@ -4,6 +4,9 @@ import type {OrganId} from './organ-ids';
 export async function loadOrganDef(id: OrganId): Promise<OrganDef> {
   switch (id) {
     case 'stomach': return (await import('./organs/stomach')).STOMACH;
+    case 'kidney': return (await import('./organs/kidney')).KIDNEY;
+    case 'duodenum-pancreas-spleen': return (await import('./organs/duodenum-pancreas-spleen')).DUODENUM_PANCREAS_SPLEEN;
+    case 'liver-gallbladder': return (await import('./organs/liver-gallbladder')).LIVER_GALLBLADDER;
   }
 }
 export type {OrganId};
