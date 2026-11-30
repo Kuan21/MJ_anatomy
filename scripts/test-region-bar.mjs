@@ -64,6 +64,16 @@ for (const [key, sub] of [['chest', 'wall'], ['back'], ['gluteal'], ['head']]) {
 assert.ok(has(names('chest', 'lung', 'left'), /Upper lobe of left lung/i) && !has(names('chest', 'lung', 'left'), /Upper lobe of right lung/i), 'left lung only');
 assert.ok(has(names('chest', 'mediastinum', 'left'), /Ascending aorta/), 'midline structures stay when one side is chosen');
 
+// context trunks (2026-11-29): the common iliac vessels are drawn faded in the pelvic wall and the internal iliac vessels in the perineum, so the vessels that leave them do not seem to end in a flat cut; they are not members of the region
+for (const [sub, re, member] of [['wall', /^(?:Left|Right) common iliac (?:artery|vein)$/, /internal iliac artery/i], ['perineum', /^(?:Left|Right) internal iliac (?:artery|vein)$/, /internal pudendal artery/i]]) {
+  const s = names('pelvis', sub), ctx = s.focus.filter(id => re.test(index.byId.get(id).name));
+  assert.ok(ctx.length >= 4 && ctx.every(id => s.faded.includes(id)), `pelvis/${sub}: the trunks are drawn faded (${ctx.length})`);
+  assert.ok(ctx.every(id => !index.tags.get(id)?.has(`pelvis/${sub}`)), `pelvis/${sub}: the trunks are context, not members`);
+  assert.deepEqual([...ctx].sort(), [...s.context].sort(), `pelvis/${sub}: context lists exactly the trunks`);
+  assert.ok(!ctx.some(id => s.camera.includes(id)), `pelvis/${sub}: the trunks do not frame the camera`);
+  assert.ok(has(s, member), `pelvis/${sub}: the vessels that leave the trunks are members`);
+}
+
 // every region has structures and the nerve rules exist
 for (const r of bar.REGION_BAR.filter(r => r.key !== 'whole')) for (const sub of r.subs ? r.subs.map(s => s.id) : [undefined]) {
   assert.ok(names(r.key, sub).focus.length > 20, `${r.key}/${sub} is not empty`);
