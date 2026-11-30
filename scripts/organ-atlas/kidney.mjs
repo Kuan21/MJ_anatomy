@@ -33,7 +33,14 @@ const cat = list => merge(list.map(m => ({positions: m.positions, indices: m.ind
 const near = (P, target, pick) => { let best = null, bd = pick > 0 ? -Infinity : Infinity; for (let i = 0; i < P.length; i += 3) { const p = [P[i], P[i + 1], P[i + 2]], d = len(sub(p, target)); if (pick > 0 ? d > bd : d < bd) { bd = d; best = p; } } return best; };
 
 export async function build({atlasPart, writer, download}) {
-  const shifted = id => { const m = atlasPart(id), pos = Float32Array.from(m.positions); shiftHilumPart(id, pos); return {positions: pos, indices: m.indices}; };
+  // where the vessels cross the trunks: in the atlas the left renal vein runs through the front-to-back range of the aorta and the right renal artery only partly behind the inferior vena cava, so in this
+  // package a smooth bump (full across the trunk, easing out over 12 mm on either side) lifts the left renal vein 31 mm forwards over the aorta and takes the right renal artery 9 mm backwards behind the vena cava
+  const ring = (m, y0, y1) => { const V = []; for (let i = 0; i < m.positions.length; i += 3) if (m.positions[i + 1] > y0 && m.positions[i + 1] < y1) V.push([m.positions[i], m.positions[i + 2]]); const c = [0, 1].map(k => V.reduce((t, v) => t + v[k], 0) / V.length); return {x: c[0], r: Math.max(...V.map(v => Math.hypot(v[0] - c[0], v[1] - c[1])))}; };
+  const aortaRing = ring(atlasPart('FJ1932'), 1.10, 1.14), ivcRing = ring(atlasPart('FJ3659'), 1.10, 1.14), ease = t => { const u = Math.min(1, Math.max(0, t)); return u * u * u * (u * (u * 6 - 15) + 10); };
+  const crossing = {FJ3477: [aortaRing, .031], FJ3478: [aortaRing, .031], FJ2038: [ivcRing, -.009], FJ3576: [ivcRing, -.009]};
+  const shifted = id => { const m = atlasPart(id), pos = Float32Array.from(m.positions); shiftHilumPart(id, pos);
+    const cr = crossing[id]; if (cr) for (let i = 0; i < pos.length; i += 3) pos[i + 2] += cr[1] * ease(1 - (Math.abs(pos[i] - cr[0].x) - cr[0].r) / .012);
+    return {positions: pos, indices: m.indices}; };
   const stats = {};
   for (const [side, S] of Object.entries(SOURCES)) {
     const name = side === 'L' ? 'Left' : 'Right';
@@ -83,5 +90,9 @@ export async function build({atlasPart, writer, download}) {
     for (const [suffix, ids] of VESSELS[side]) part(`${name} ${suffix}`, cat(ids.map(shifted)));
     stats[side] = {...reg.report, pyramids: pyr.length, papillae: pap.length, minorCalyces: minor.length, majorCalyces: major.length, pelvisMm: +(len(sub(P0, uCen)) * 1000).toFixed(1)};
   }
+  // the trunks the renal vessels belong to, as faint context: the abdominal aorta (the renal arteries leave it) and the inferior vena cava (the renal veins enter it), 5 cm above and below the
+  // renal vessels (y 1.07 to 1.17 m); the left renal vein crosses in front of the aorta, the right renal artery passes behind the vena cava
+  const band = m => { const up = clipPlane(m.positions, m.indices, [0, 1, 0], 1.17); return clipPlane(up.positions, up.indices, [0, -1, 0], -1.07); };
+  { const a = band(atlasPart('FJ1932')), v = band(atlasPart('FJ3659')), wa = weld(a.positions, a.indices, 1e-6), wv = weld(v.positions, v.indices, 1e-6); writer.addMesh('Abdominal aorta', wa.positions, wa.indices, {}); writer.addMesh('Inferior vena cava', wv.positions, wv.indices, {}); }
   return {stats};
 }

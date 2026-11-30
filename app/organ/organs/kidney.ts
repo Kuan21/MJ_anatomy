@@ -7,6 +7,7 @@ const groups: OrganGroupDef[] = [
   {id: 'medulla', en: 'Renal medulla: pyramids and papillae', zh: '腎髓質：錐體與乳頭', layer: 4, on: true},
   {id: 'collecting', en: 'Calyces and renal pelvis', zh: '腎盞與腎盂', layer: 3, on: true},
   {id: 'sinus', en: 'Renal sinus', zh: '腎竇', layer: 2, on: false},
+  {id: 'trunks', en: 'Aorta and inferior vena cava', zh: '腹主動脈與下腔靜脈', layer: 0, on: false},
   {id: 'veins', en: 'Renal veins', zh: '腎靜脈', layer: 0, on: false},
   {id: 'arteries', en: 'Renal arteries', zh: '腎動脈', layer: 1, on: false},
   {id: 'context', en: 'Ureter and suprarenal gland', zh: '輸尿管與腎上腺', layer: 1, on: true},
@@ -195,19 +196,31 @@ const vessels: OrganPartDef[] = [
   })),
 ];
 
-const ALL_PARTS: OrganPartDef[] = [...parts.filter(p => p.group !== 'context' && p.group !== 'info'), ...vessels, ...parts.filter(p => p.group === 'context' || p.group === 'info')];
+const trunks: OrganPartDef[] = [
+  {key: 'Abdominal aorta', en: 'Abdominal aorta', zh: '腹主動脈', group: 'trunks', color: '#b03a2e', opacity: .3, side: 'midline', quiz: false,
+    card: {loc: {en: 'The aorta in front of the vertebral column at about L1–L2, the vessel from which each renal artery leaves at a right angle just below the superior mesenteric artery; shown faintly, only for orientation.', zh: '在第 1、2 腰椎高度位於脊柱前方的主動脈；左右腎動脈在上腸繫膜動脈起點稍下方，各自由它的側壁成直角發出；以淡色顯示，只作定位。'},
+      rel: {en: 'The left renal vein crosses in front of it, just below the origin of the superior mesenteric artery, and the right renal artery passes behind the inferior vena cava to reach the right kidney.', zh: '左腎靜脈從它的前方越過（在上腸繫膜動脈起點稍下方），右腎動脈從下腔靜脈後方通過，到達右腎。'},
+      fn: {en: 'Trunk of the renal arteries.', zh: '腎動脈的主幹。'}, links: ['Left renal artery', 'Right renal artery']},
+  },
+  {key: 'Inferior vena cava', en: 'Inferior vena cava', zh: '下腔靜脈', group: 'trunks', color: '#2e6fb0', opacity: .3, side: 'midline', quiz: false,
+    card: {loc: {en: 'The great vein on the right of the aorta, which receives the renal veins at about L1–L2; shown faintly, only for orientation.', zh: '位於主動脈右側的大靜脈，約在第 1、2 腰椎高度接受腎靜脈；以淡色顯示，只作定位。'},
+      rel: {en: 'The right renal artery passes behind it; the left renal vein, which is longer, crosses in front of the aorta before it enters.', zh: '右腎動脈從它後方通過；較長的左腎靜脈越過主動脈前方後才注入它。'},
+      fn: {en: 'Trunk of the renal veins.', zh: '腎靜脈的主幹。'}, links: ['Left renal vein', 'Right renal vein']},
+  },
+];
+const ALL_PARTS: OrganPartDef[] = [...parts.filter(p => p.group !== 'context' && p.group !== 'info'), ...vessels, ...trunks, ...parts.filter(p => p.group === 'context' || p.group === 'info')];
 
 export const KIDNEY: OrganDef = {
   id: 'kidney', zh: '腎', en: 'Kidney', manifest: 'models/organ/kidney/kidney.json', groups, parts: ALL_PARTS, coreGroups: ['wall', 'cortex', 'medulla', 'collecting', 'sinus'], glassGroups: ['wall', 'cortex'],
   presets: [
     {id: 'organ', en: 'Organ', zh: '器官', show: ['wall', 'cortex', 'medulla', 'collecting', 'context', 'info']},
     {id: 'inside', en: 'Inside', zh: '內部', show: ['medulla', 'collecting', 'sinus'], ghost: ['wall']},
-    {id: 'vessels', en: 'Vessels', zh: '血管', show: ['arteries', 'veins'], ghost: ['wall']},
-    {id: 'hilum', en: 'Hilum', zh: '腎門', show: ['veins', 'arteries', 'collecting'], ghost: ['wall']},
-    {id: 'overview', en: 'Overview', zh: '全部', show: ['wall', 'cortex', 'medulla', 'collecting', 'sinus', 'arteries', 'veins', 'context', 'info'], glass: true},
+    {id: 'vessels', en: 'Vessels', zh: '血管', show: ['arteries', 'veins', 'trunks'], ghost: ['wall']},
+    {id: 'hilum', en: 'Hilum', zh: '腎門', show: ['veins', 'arteries', 'collecting', 'trunks'], ghost: ['wall']},
+    {id: 'overview', en: 'Overview', zh: '全部', show: ['wall', 'cortex', 'medulla', 'collecting', 'sinus', 'arteries', 'veins', 'trunks', 'context', 'info'], glass: true},
   ],
 
-  peelNote: '由外而內：腎靜脈 → 腎動脈與輸尿管、腎上腺 → 腎竇 → 腎盞與腎盂 → 髓質（錐體與乳頭） → 皮質與腎柱 → 腎表面。',
+  peelNote: '由外而內：腹主動脈與下腔靜脈 → 腎靜脈 → 腎動脈與輸尿管、腎上腺 → 腎竇 → 腎盞與腎盂 → 髓質（錐體與乳頭） → 皮質與腎柱 → 腎表面。',
   scope: ['腎的表面、皮質、腎柱、錐體、乳頭與腎竇由參考圖譜的腎模型重新對位到圖譜腎臟後修改而成（已修改）；對位後外表面與圖譜腎的平均距離約 0.3 毫米，內部構造隨之移動。',
     '腎小盞、腎大盞與腎盂是依一般描述沿著乳頭與輸尿管端點畫成的連續示意管（示意模型）；腎盂輸尿管連接部是腎盂管上的細帶，點選時才顯示。',
     '腎動脈、腎動脈前支與後支、節段動脈、輸尿管支與腎靜脈是圖譜既有的模型，腎門內由前向後依序為腎靜脈、腎動脈、腎盂（與主圖譜相同的位置調整）；葉間動脈以下的血管沒有模型，只在資訊卡說明。',
