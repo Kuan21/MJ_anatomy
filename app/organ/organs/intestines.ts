@@ -171,14 +171,14 @@ const parts: OrganPartDef[] = [
     course: b('From the aorta at L1, behind the neck of the pancreas, down in front of the duodenum into the root of the mesentery and on to the right iliac fossa.', '在第一腰椎由主動脈發出，經胰頸後方、十二指腸前方下行入小腸繫膜根，再到右髂窩。'),
     rel: b('Jejunal and ileal branches leave its left side; the middle colic, right colic and ileocolic arteries its right side.', '左側發出空腸與迴腸動脈；右側發出中結腸、右結腸與迴結腸動脈。'),
     fn: b('Supplies the midgut, from the major duodenal papilla to about two thirds along the transverse colon.', '供應中腸，從大十二指腸乳突到橫結腸約三分之二處。'),
-  }),
+  }, {opacity: .35, quiz: false}),
   art('Jejunal arteries', '空腸動脈', {
-    course: b('Branches of the left side of the superior mesenteric artery that run in the mesentery, join in one or two rows of arcades and end in long vasa recta. Built here as schematic tubes.', '上腸繫膜動脈左側的分支，走在小腸繫膜內，連成一至兩排動脈弓，末端是長的直血管。這裡是示意管。'),
+    course: b('Branches of the left side of the superior mesenteric artery that run in the mesentery, join in one or two rows of large arcades and end in long vasa recta to the mesenteric border. Built here as schematic tubes.', '上腸繫膜動脈左側的分支，走在小腸繫膜內，連成一至兩排較大的動脈弓，再由弓發出較長的直小動脈到腸的繫膜緣。這裡是示意管。'),
     rel: b('They lie in the upper, left part of the mesentery.', '位在小腸繫膜的左上部。'),
     fn: b('They supply the jejunum.', '負責供應空腸的血液。'),
   }, {schematic: true}),
   art('Ileal arteries', '迴腸動脈', {
-    course: b('Branches of the superior mesenteric artery to the ileum, forming three to five rows of arcades with short vasa recta. One comes from the atlas; the others are schematic tubes.', '上腸繫膜動脈到迴腸的分支，形成三至五排動脈弓，直血管短。一條來自圖譜，其餘是示意管。'),
+    course: b('Branches of the left side of the superior mesenteric artery to the ileum. They join in three to five rows of small arcades and end in short vasa recta to the mesenteric border. One stem comes from the atlas; the rest, the arcades and the vasa recta are schematic tubes.', '上腸繫膜動脈左側到迴腸的分支，連成三至五排較小的動脈弓，再由弓發出較短的直小動脈到腸的繫膜緣。其中一條主幹取自圖譜，其餘主幹、動脈弓與直小動脈是示意管。'),
     rel: b('They lie in the lower part of the mesentery, with more fat around them.', '位在小腸繫膜下部，周圍脂肪較多。'),
     fn: b('They supply the ileum.', '負責供應迴腸的血液。'),
   }, {schematic: true}),
@@ -221,7 +221,7 @@ const parts: OrganPartDef[] = [
     course: b('From the front of the aorta at L3, behind the inferior part of the duodenum, down and to the left; it ends as the superior rectal artery.', '在第三腰椎由主動脈前壁發出，經十二指腸下部後方向左下走，終於上直腸動脈。'),
     rel: b('The inferior mesenteric ganglion and plexus surround its root.', '根部有下腸繫膜神經節與神經叢包圍。'),
     fn: b('Supplies the hindgut: the last third of the transverse colon to the upper anal canal.', '供應後腸：橫結腸後三分之一到肛管上段。'),
-  }),
+  }, {opacity: .35, quiz: false}),
   art('Left colic artery', '左結腸動脈', {
     course: b('The first branch of the inferior mesenteric artery; it runs to the left behind the peritoneum and divides into ascending and descending branches.', '下腸繫膜動脈的第一條分支，在腹膜後向左走，分成升支與降支。'),
     rel: b('It crosses the left ureter and gonadal vessels.', '越過左輸尿管與左生殖腺血管。'),
@@ -243,12 +243,22 @@ const parts: OrganPartDef[] = [
     course: b('Runs up on the right of the superior mesenteric artery in the root of the mesentery and ends behind the neck of the pancreas by joining the splenic vein.', '在小腸繫膜根內、上腸繫膜動脈右側上行，在胰頸後方與脾靜脈會合而終。'),
     rel: b('Its tributaries follow the branches of the artery.', '屬支與動脈分支同行。'),
     fn: b('Drains the midgut.', '引流中腸的靜脈血。'),
-  }),
+  }, {opacity: .35, quiz: false}),
   portal('Inferior mesenteric vein', '下腸繫膜靜脈', {
     course: b('Continues up from the superior rectal vein, left of the duodenojejunal flexure, and usually ends in the splenic vein behind the pancreas.', '由上直腸靜脈向上延續，經十二指腸空腸彎曲左側，通常在胰後方注入脾靜脈。'),
     rel: b('It does not run with its artery in its upper part.', '上段不與其動脈同行。'),
     fn: b('Drains the hindgut.', '引流後腸的靜脈血。'),
-  }),
+  }, {opacity: .35, quiz: false}),
+  portal('Splenic vein', '脾靜脈', {
+    loc: b('Shown here only as the trunk the mesenteric veins drain into.', '這裡只作為腸繫膜靜脈匯入的主幹顯示。'),
+    course: b('From the splenic hilum it runs to the right behind the pancreas and joins the superior mesenteric vein behind the neck of the pancreas to form the hepatic portal vein; the inferior mesenteric vein usually opens into it.', '由脾門向右走在胰後方，在胰頸後方與上腸繫膜靜脈會合成肝門靜脈；下腸繫膜靜脈通常注入它。'),
+    rel: b('It lies on the back of the body of the pancreas, below the splenic artery.', '位在胰體後面、脾動脈下方。'),
+  }, {opacity: .35, quiz: false}),
+  portal('Hepatic portal vein', '肝門靜脈', {
+    loc: b('Only its first part is shown, where it begins.', '這裡只顯示起始的一段。'),
+    course: b('Formed behind the neck of the pancreas by the union of the superior mesenteric and splenic veins; it ascends to the porta hepatis.', '在胰頸後方由上腸繫膜靜脈與脾靜脈會合而成，向上到肝門。'),
+    fn: b('Carries the blood from the gut, spleen and pancreas to the liver.', '把來自腸、脾與胰的血送到肝。'),
+  }, {opacity: .35, quiz: false}),
   portal('Ileocolic vein', '迴結腸靜脈', {
     course: b('Accompanies the ileocolic artery and drains into the superior mesenteric vein.', '伴隨迴結腸動脈，注入上腸繫膜靜脈。'),
     rel: b('It receives the appendicular vein.', '接收闌尾靜脈。'),

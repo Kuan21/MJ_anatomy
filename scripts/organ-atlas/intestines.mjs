@@ -6,7 +6,7 @@
 //           6 and 7 where a haustrum lies in it), 4 ileocaecal valve (marked on the outer wall where the ileum enters). Haustra and the root of the mesentery show only when chosen.
 //   Rectum  zone 1 rectum, 2 anal canal (the lowest 35 mm, within the anal sphincters); line 1 anus (the lower opening).
 //   Mesentery line 1 root of the mesentery (the border along the back wall of the abdomen).
-// Built by us (schematic): omental (epiploic) appendices along the taeniae, jejunal and ileal arteries from the superior mesenteric artery, the inferior mesenteric ganglion and the
+// Built by us (schematic): omental (epiploic) appendices along the taeniae, jejunal and ileal arteries with their arcades and vasa recta from the superior mesenteric artery, the inferior mesenteric ganglion and the
 // intermesenteric and inferior mesenteric plexuses.
 import {weld, loopSubdivide, graphOf, dijkstra, clipPlane, vertexNormals, smoothPolyline} from '../lib/organ-mesh.mjs';
 import {add, sub, mul, lerp, len, unit, cross, verticesOf, nearest, merge, tubeThrough} from '../lib/organ-supply.mjs';
@@ -28,7 +28,7 @@ const COPIED = [
   ['Ileocecal junction', 'FJ2599'], ['Appendix', 'FJ2565'], ['Mesoappendix', 'FJ3397'], ['Transverse mesocolon', 'FJ3398'],
   ['Abdominal aorta', 'FJ1932', .95, 1.15], ['Superior mesenteric artery', 'FJ3644'], ['Middle colic artery', 'FJ3542'], ['Right colic artery', 'FJ3590'], ['Appendicular artery', 'FJ3410'],
   ['Anterior cecal artery', 'FJ3406'], ['Posterior cecal artery', 'FJ3553'], ['Marginal artery of colon', 'FJ3534'], ['Inferior mesenteric artery', 'FJ3442'], ['Sigmoid arteries', 'FJ3638'],
-  ['Superior rectal artery', 'FJ3656'], ['Superior mesenteric vein', 'FJ3647', .95, 1.13], ['Inferior mesenteric vein', 'FJ3443', .9, 1.13], ['Middle colic vein', 'FJ3543'], ['Right colic vein', 'FJ3591'],
+  ['Superior rectal artery', 'FJ3656'], ['Superior mesenteric vein', 'FJ3647', .95], ['Inferior mesenteric vein', 'FJ3443', .9], ['Splenic vein', 'FJ3641'], ['Hepatic portal vein', 'FJ3082', 1.1, 1.17], ['Middle colic vein', 'FJ3543'], ['Right colic vein', 'FJ3591'],
   ['Ileal veins', 'FJ3438'], ['Sigmoid veins', 'FJ3639'], ['Superior rectal vein', 'FJ3657'],
 ];
 
@@ -114,12 +114,40 @@ export function build({atlasPart, paokaoPart, writer}) {
   }
   meshes.set('Omental appendices', merge(tags));
 
-  // ---- jejunal and ileal arteries: from the left side of the superior mesenteric artery to the loops, in the mesentery (schematic); the atlas has one ileal artery, kept
-  const sma = V('Superior mesenteric artery'), smaAt = y => sma.reduce((b, p) => Math.abs(p[1] - y) < Math.abs(b[1] - y) ? p : b);
-  const loops = (ids, n) => { const cs = ids.map(i => centroid(verticesOf(W(atlasPart(i))))); const step = Math.max(1, Math.floor(cs.length / n)); return cs.filter((_, k) => k % step === 0).slice(0, n); };
-  const branches = (targets, wall) => targets.map(c => { const s0 = smaAt(Math.max(Math.min(c[1], Math.max(...sma.map(p => p[1])) - .01), Math.min(...sma.map(p => p[1])) + .01)), wv = verticesOf(meshes.get(wall)), end = wv.reduce((b, p) => D(p, s0) < D(b, s0) ? p : b); return tubeThrough([s0, add(lerp(s0, end, .5), [0, 0, .006]), end], .0009, .0006, 8, 8); });
-  meshes.set('Jejunal arteries', merge(branches(loops(JEJUNUM, 6), 'Jejunum')));
-  meshes.set('Ileal arteries', merge([...branches(loops(ILEUM, 6), 'Ileum'), W(atlasPart('FJ3437'))]));
+  // ---- jejunal and ileal arteries (schematic, user 2026-11-30): stems from the left side of the superior mesenteric artery run in the mesentery towards the loops; neighbouring
+  // stems are joined by rows of arcades; vasa recta run straight from the last row to the mesenteric border of the gut. Jejunum: few stems, one or two rows of large arcades and
+  // long vasa recta. Ileum: more stems, up to five rows of small arcades and short vasa recta. Each stem ends on the mesenteric side of its loop (the gut point nearest the artery).
+  const sma = V('Superior mesenteric artery'), smaY = sma.map(p => p[1]), smaHi = Math.max(...smaY) - .01, smaLo = Math.min(...smaY) + .01;
+  // the atlas artery carries some of its branches: follow its trunk down from the origin (3 mm steps, staying within 8 mm of the step above) and take points on its left side
+  const trunk = []; { let c = centroid(sma.filter(p => p[1] > Math.max(...smaY) - .006));
+    for (let y = c[1]; y > Math.min(...smaY); y -= .003) { const ring = sma.filter(p => Math.abs(p[1] - y) < .002 && Math.hypot(p[0] - c[0], p[2] - c[2]) < .008); if (!ring.length) break; c = centroid(ring); trunk.push(c); } }
+  const smaAt = y => { const c = trunk.reduce((b, p) => Math.abs(p[1] - y) < Math.abs(b[1] - y) ? p : b), ring = sma.filter(p => Math.abs(p[1] - c[1]) < .002 && Math.hypot(p[0] - c[0], p[2] - c[2]) < .008);
+    return ring.length ? ring.reduce((b, p) => p[0] > b[0] ? p : b) : c; };
+  const nearestOf = (pts, q) => pts.reduce((b, p) => D(p, q) < D(b, q) ? p : b);
+  // stems leave the artery one below the other (the jejunal ones from its upper half, the ileal ones from its lower half) and go to their loops in the same order (highest loop
+  // first), so neighbouring stems never cross and the arcades between them form clean rows
+  const arterySystem = (ids, wall, {stems, tiers, bulge, recta, from, other = []}) => {
+    const step = Math.max(1, Math.floor(ids.length / stems)), picked = ids.filter((_, k) => k % step === 0).slice(0, stems), wallV = verticesOf(meshes.get(wall));
+    const loopsV = picked.map(id => verticesOf(W(atlasPart(id)))).sort((p, q) => centroid(q)[1] - centroid(p)[1]);
+    const paths = loopsV.map((pv, k) => { const y = lerp([0, from[0], 0], [0, from[1], 0], loopsV.length > 1 ? k / (loopsV.length - 1) : .5)[1], s0 = smaAt(lerp(trunk.at(-1)[1] + .005, trunk[0][1] - .01, y)), wn = nearestOf(pv, s0);
+      const f = t => add(lerp(s0, wn, t), [0, 0, .004 * Math.sin(Math.PI * t)]); f.dir = unit(sub(wn, s0)); return f; });
+    const last = tiers.at(-1), tubes = [];
+    for (const path of paths) tubes.push(tubeThrough([0, .25, .5, .75, 1].map(f => path(f * last)), .0011, .0008, 8, 10));
+    for (const t of tiers) for (let i = 0; i + 1 < paths.length; i++) {
+      // each arcade bows away from the artery, towards the gut, by a fraction of the gap between its two stems, so the rows nest like arches
+      const a = paths[i](t), b = paths[i + 1](t), out = unit(add(paths[i].dir, paths[i + 1].dir)), h = bulge * D(a, b), arc = f => add(lerp(a, b, f), mul(out, h * Math.sin(Math.PI * f)));
+      tubes.push(tubeThrough([0, .2, .4, .6, .8, 1].map(arc), .0007, .0007, 6, 8));
+    }
+    // vasa recta: from points along each arc of the last row (and the stem ends) straight to the nearest gut wall
+    for (let i = 0; i + 1 < paths.length; i++) for (let k = 0; k <= recta; k++) {
+      const a = paths[i](last), b = paths[i + 1](last), out = unit(add(paths[i].dir, paths[i + 1].dir)), f = k / recta;
+      const q = add(lerp(a, b, f), mul(out, bulge * D(a, b) * Math.sin(Math.PI * f))), w = nearestOf(wallV, q);
+      tubes.push(tubeThrough([q, lerp(q, w, .5), add(w, mul(unit(sub(q, w)), -.0004))], .0004, .00035, 4, 6));
+    }
+    return merge([...tubes, ...other]);
+  };
+  meshes.set('Jejunal arteries', arterySystem(JEJUNUM, 'Jejunum', {stems: 5, tiers: [.3, .45], bulge: .45, recta: 4, from: [.95, .55]}));
+  meshes.set('Ileal arteries', arterySystem(ILEUM, 'Ileum', {stems: 6, tiers: [.5, .58, .66, .74, .8], bulge: .2, recta: 3, from: [.5, .05], other: [W(atlasPart('FJ3437'))]}));
 
   // ---- nerves: superior mesenteric plexus along the start of the artery; intermesenteric plexus on the front of the aorta down to the inferior mesenteric artery, where the
   // inferior mesenteric ganglion lies; inferior mesenteric plexus along the start of that artery (all schematic)
