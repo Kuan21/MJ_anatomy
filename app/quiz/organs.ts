@@ -32,7 +32,7 @@ export const ORGAN_QUIZ: Record<OrganId, OrganQuiz> = {
     label: '腎上腺', english: 'Adrenal gland', tag: '腎上腺篇', blurb: '腎上腺的前面、後面與腎面，皮質的球狀帶、束狀帶、網狀帶與髓質，以及腎上腺的動脈與靜脈',
     scope: '採用腎上腺詳細模型（左右兩側，解剖姿勢，由前方觀看）。腎上腺外表面與三個面是圖譜的腎上腺模型；皮質三個帶與髓質是畫在腺體內部的示意層，厚度依腺體各處厚度的比例畫出；血管取自圖譜。被膜、皮質與上腎上腺動脈只有資訊卡。',
     systems: ['viscera', 'arterial', 'venous'], frame: {x: .13, z: [-.06, .08], organ: true},
-    sections: [section('all', '全部腎上腺', 'Adrenal gland'), section('wall', '腎上腺（整體）', 'Adrenal gland (whole organ)'), section('surfaces', '前面、後面與腎面', 'Surfaces'), section('cortex', '皮質的三個帶', 'Zones of the cortex'), section('medulla', '髓質', 'Medulla'), section('arteries', '動脈', 'Arteries'), section('veins', '靜脈', 'Veins')],
+    sections: [section('all', '全部腎上腺', 'Adrenal gland'), section('surfaces', '前面、後面與腎面', 'Surfaces'), section('cortex', '皮質的三個帶', 'Zones of the cortex'), section('medulla', '髓質', 'Medulla'), section('arteries', '動脈', 'Arteries'), section('veins', '靜脈', 'Veins')],
   },
 };
 export const organQuizRegion = (id: OrganId): QuizRegionDef => {
