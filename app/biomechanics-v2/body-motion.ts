@@ -43,7 +43,9 @@ export function makeBodyRig(atlas:Atlas,region:BodyRegion):BodyRig{
   const focusIds=atlas.parts.filter(p=>{const c=center(p);return c.y>=minY&&c.y<=maxY&&Math.abs(c.x)<.48;}).map(p=>p.id);
   const framePartIds=Array.from({length:vertebrae.length},()=>[] as string[]);
   vertebrae.forEach((p,i)=>framePartIds[i].push(p.id));
-  const blendPartIds=atlas.parts.filter(p=>(p.system==='skeletal'&&/(rib|sternum|manubrium|xiphoid)/i.test(p.name))||/intervertebral/i.test(p.name)).map(p=>({id:p.id,y:center(p).y})).filter(x=>x.y>=minY&&x.y<=maxY);
+  // marks on the ribs, costal cartilages and sternum (costal margin, jugular notch: paokao bindings.trunkBlend) blend with the bone under them
+  const trunkBlend=new Set(Object.keys((paokaoBindings as {trunkBlend?:Record<string,unknown>}).trunkBlend??{}));
+  const blendPartIds=atlas.parts.filter(p=>(p.system==='skeletal'&&/(rib|sternum|manubrium|xiphoid)/i.test(p.name))||/intervertebral/i.test(p.name)||trunkBlend.has(p.id)).map(p=>({id:p.id,y:center(p).y})).filter(x=>x.y>=minY&&x.y<=maxY);
   // Everything anatomically suspended from the upper thorax must inherit the
   // final thoracic frame during trunk motion. Otherwise the ribs bend while
   // the shoulder girdle, arms and head remain behind in world space.

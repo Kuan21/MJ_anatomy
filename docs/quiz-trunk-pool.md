@@ -468,24 +468,24 @@
 
 ## 骨盆與會陰（Pelvis and perineum）
 
-可出題：157 個構造（左右分開計），去掉左右後 98 個名稱。不出題：24 項（逐項列在下方）。
+可出題：163 個構造（左右分開計），去掉左右後 101 個名稱。不出題：24 項（逐項列在下方）。
 
 ### 各區段 × 類別（格內為「構造數 / 去掉左右後的名稱數」）
 
 | 區段 | 骨 | 肌肉 | 神經 | 動脈 | 靜脈 | 韌帶與筋膜 | 關節 | 特殊空間與孔 | 器官結構 | 合計 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 骨盆骨與韌帶 | 12 / 7 | — | — | — | — | — | 19 / 12 | — | — | 31 / 19 |
+| 骨盆骨與韌帶 | 15 / 9 | — | — | — | — | — | 18 / 11 | 4 / 2 | — | 37 / 22 |
 | 盆壁與盆底肌 | — | 22 / 12 | — | — | — | 1 / 1 | — | — | 2 / 2 | 25 / 15 |
 | 盆腔血管 | — | — | — | 11 / 6 | 16 / 10 | — | — | — | — | 27 / 16 |
 | 盆腔神經 | — | — | 12 / 6 | — | — | — | — | — | — | 12 / 6 |
 | 男性生殖 | — | — | — | — | — | — | — | — | 12 / 8 | 12 / 8 |
 | 女性生殖 | — | — | — | — | — | 15 / 8 | — | 2 / 2 | 25 / 17 | 42 / 27 |
 | 泌尿、直腸與腹膜 | — | — | — | — | — | 1 / 1 | — | — | 7 / 6 | 8 / 7 |
-| 全部 | 12 / 7 | 22 / 12 | 12 / 6 | 11 / 6 | 16 / 10 | 17 / 10 | 19 / 12 | 2 / 2 | 46 / 33 | 157 / 98 |
+| 全部 | 15 / 9 | 22 / 12 | 12 / 6 | 11 / 6 | 16 / 10 | 17 / 10 | 18 / 11 | 6 / 4 | 46 / 33 | 163 / 101 |
 
 ### 各區段的構造
 
-**骨盆骨與韌帶（19）**：Anterior sacro-iliac ligament（薦髂前韌帶）；Coccyx（尾骨）；Hip bone（髖骨）；Iliac crest（髂脊）；Iliolumbar ligament（髂腰韌帶）；Inferior pubic ligament（恥骨下韌帶）；Intercornual ligament（角間韌帶）；Interosseous sacro-iliac ligament（薦髂骨間韌帶）；Interpubic disc（恥骨間盤）；Ischial tuberosity（坐骨粗隆）；Posterior sacro-iliac ligament（薦髂後韌帶）；Pubic symphysis（恥骨聯合）；Pubic tubercle（恥骨粗隆）；Sacrococcygeal symphysis（薦尾聯合）；Sacrospinous ligament（薦棘韌帶）；Sacrotuberous ligament（薦粗隆韌帶）；Sacrum（薦骨）；Spine of ischium（坐骨棘）；Superior pubic ligament（恥骨上韌帶）
+**骨盆骨與韌帶（22）**：Anterior sacro-iliac ligament（薦髂前韌帶）；Coccyx（尾骨）；Hip bone（髖骨）；Iliac crest（髂脊）；Iliolumbar ligament（髂腰韌帶）；Inferior pubic ligament（恥骨下韌帶）；Intercornual ligament（角間韌帶）；Interosseous sacro-iliac ligament（薦髂骨間韌帶）；Interpubic disc（恥骨間盤）；Ischial tuberosity（坐骨粗隆）；Obturator canal（閉孔管）；Obturator foramen（閉孔）；Posterior sacro-iliac ligament（薦髂後韌帶）；Pubic symphysis（恥骨聯合）；Pubic tubercle（恥骨粗隆）；Sacrococcygeal symphysis（薦尾聯合）；Sacrospinous ligament（薦棘韌帶）；Sacrotuberous ligament（薦粗隆韌帶）；Sacrum（薦骨）；Spine of ischium（坐骨棘）；Superior pubic ligament（恥骨上韌帶）；Tubercle of iliac crest（髂脊結節）
 
 **盆壁與盆底肌（15）**：Bulbospongiosus（球海綿體肌）；Coccygeus（尾骨肌）；Deep transverse perineal muscle（會陰深橫肌）；External anal sphincter（肛門外括約肌）；External urethral sphincter（尿道外括約肌）；Iliococcygeus（髂骨尾骨肌）；Ischiocavernosus（坐骨海綿體肌）；Obturator internus（閉孔內肌）；Perineal body（會陰體）；Perineal membrane（會陰膜）；Piriformis（梨狀肌）；Pubococcygeus（恥骨尾骨肌）；Puborectalis（恥骨直腸肌）；Superficial transverse perineal muscle（會陰淺橫肌）；Tendinous arch of levator ani（提肛肌腱弓）
 
@@ -501,17 +501,17 @@
 
 ### 資料卡
 
-資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：75 / 157；部分欄位有資料：4；完全沒有資料：78。
+資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：79 / 163；部分欄位有資料：6；完全沒有資料：78。
 
 | 系統 | 構造數 | 欄位齊全 | 部分有資料 | 完全沒有資料 |
 | --- | --- | --- | --- | --- |
-| 骨骼 | 12 | 0 | 1 | 11 |
+| 骨骼 | 19 | 5 | 3 | 11 |
 | 肌肉 | 22 | 13 | 0 | 9 |
 | 神經 | 12 | 2 | 0 | 10 |
 | 動脈 | 11 | 4 | 1 | 6 |
 | 靜脈 | 16 | 2 | 2 | 12 |
 | 腹盆器官構造 | 65 | 51 | 0 | 14 |
-| 關節構造 | 19 | 3 | 0 | 16 |
+| 關節構造 | 18 | 2 | 0 | 16 |
 
 ### 內臟的前後層次（前方的內臟變半透明）
 

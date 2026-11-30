@@ -513,14 +513,15 @@ export default function AnatomyScene({atlas,state,onSelect,onClear,onLabelPick,o
    [/^rectum$/i,'rectum','#c7a27c',undefined,'digestive']
   ];
   const pelvicTone=(p:{name:string;system:string})=>PELVIC_TONES.find(t=>t[4]===p.system&&t[0].test(p.name));
-  // The bone each landmark patch lies on (the `parent` of its data card, built by scripts/paokao-structures/landmarks.mjs).
+  // The bone or organ each surface mark lies on (the `parent` of the data card of that part: scripts/paokao-structures/landmarks.mjs, pelvis-regions.mjs, pelvis-organ-regions.mjs).
+  // Read per part: a mark spanning several bones has one part per bone, each with its own parent.
   const landmarkHost=new Map<string,(typeof atlas.parts)[number]>();
-  {const parentName=new Map<string,string>();for(const c of Object.values(paokaoCards as Record<string,{name:string;kind?:string;parent?:string}>))if(c.kind==='landmark'&&c.parent)parentName.set(c.name,c.parent);
+  {const cards=paokaoCards as Record<string,{name:string;kind?:string;parent?:string}>,isMark=(k?:string)=>k==='landmark'||k==='region';
    const byName=new Map<string,(typeof atlas.parts)[number]>();for(const q of atlas.parts)if(!byName.has(q.name))byName.set(q.name,q);
-   for(const lm of atlas.parts){if((lm as {kind?:string}).kind!=='landmark')continue;const hostName=parentName.get(lm.name)??'';
-    // a female landmark (hip bone, female mode) belongs to the female bone of that name
+   for(const lm of atlas.parts){if(!isMark((lm as {kind?:string}).kind))continue;const hostName=cards[lm.id]?.parent??'';
+    // a female mark (hip bone, female bladder …) belongs to the female part of that name
     const host=lm.sex==='female'?atlas.parts.find(q=>q.name===hostName&&q.sex==='female'&&!(q as {kind?:string}).kind)??byName.get(hostName):byName.get(hostName);if(host)landmarkHost.set(lm.id,host);}}
-  const shellOf=(p:{name:string;system:string;kind?:string})=>p.system==='serous'&&PERITONEUM_KEYS.includes(serousLayerKey(p.name))?'serous:peritoneum':pelvicTone(p)?'pelvic:'+pelvicTone(p)![1]:p.kind==='space'||p.kind==='sheath'?'connective:space':/^(aponeurosis of epicranius|nuchal origin of trapezius)$/i.test(p.name)?'connective:galea':/^thoracolumbar fascia$/i.test(p.name)?'connective:fascia-dense':p.kind==='aponeurosis'?'connective:aponeurosis':p.kind==='fascia'?'connective:fascia':p.kind==='fascia-dense'?'connective:fascia-dense':p.kind==='surface'?'respiratory:mark':p.kind==='landmark'?'skeletal:mark':isShellSurface(p.name)?p.system+':shell':p.system;
+  const shellOf=(p:{name:string;system:string;kind?:string})=>p.system==='serous'&&PERITONEUM_KEYS.includes(serousLayerKey(p.name))?'serous:peritoneum':pelvicTone(p)?'pelvic:'+pelvicTone(p)![1]:p.kind==='space'||p.kind==='sheath'?'connective:space':/^(aponeurosis of epicranius|nuchal origin of trapezius)$/i.test(p.name)?'connective:galea':/^thoracolumbar fascia$/i.test(p.name)?'connective:fascia-dense':p.kind==='aponeurosis'?'connective:aponeurosis':p.kind==='fascia'?'connective:fascia':p.kind==='fascia-dense'?'connective:fascia-dense':p.kind==='surface'?'respiratory:mark':p.kind==='landmark'?'skeletal:mark':p.kind==='region'?'region:mark':isShellSurface(p.name)?p.system+':shell':p.system;
   // The lung lobes: one pink, one material for every lobe. Matte (roughness 1, weak reflections of the room) because a glossy surface turned the upper lobes, which face the key light, into pure white glare;
   // closed meshes seen from outside, so front faces only (the back faces drawn through a see-through lobe made it patchy).
   {const lungMat=materialFor('respiratory',.32);lungMat.color.set('#c98f8a');lungMat.roughness=1;lungMat.metalness=0;lungMat.envMapIntensity=.35;lungMat.side=T.FrontSide;mats.set('respiratory:shell',lungMat);}mats.set('serous:shell',materialFor('serous',.28));
@@ -534,7 +535,11 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
   // they show only when selected or hovered, and the lobes stay one colour.
   {const mark=materialFor('respiratory');mark.color.set('#c98f8a');mark.roughness=1;mark.metalness=0;mark.envMapIntensity=.35;mark.side=T.FrontSide;mark.polygonOffset=true;mark.polygonOffsetFactor=0;mark.polygonOffsetUnits=-4;mark.depthWrite=false;mark.userData.mjDecal=true;mark.userData.mjLungMark=true;mats.set('respiratory:mark',mark);}
   // Bone landmarks (tuberosities, tubercles, crests …) are patches lifted 0.3 mm off their bone and drawn in the bone colour: they get the same polygon offset as the lung marks, otherwise they fight the bone underneath and show as dotted, net-like patches.
-  {const mark=materialFor('skeletal');mark.polygonOffset=true;mark.polygonOffsetFactor=-2;mark.polygonOffsetUnits=-2;mark.userData.mjDecal=true;mats.set('skeletal:mark',mark);}
+  // They write no depth and are drawn after the anatomy in a fixed order (renderOrder 2, part order inside the batch): two marks on the same place (the pelvic brim and the
+  // arcuate line on it) then draw one over the other instead of fighting (scripts/lib/stability-static.mjs skips mark–mark pairs for this reason).
+  {const mark=materialFor('skeletal');mark.polygonOffset=true;mark.polygonOffsetFactor=-2;mark.polygonOffsetUnits=-2;mark.depthWrite=false;mark.userData.mjDecal=true;mats.set('skeletal:mark',mark);}
+  // Marks on an organ surface (kind 'region': the apex of the bladder, the pectinate line …) are drawn like the bone marks, in their organ's system colour.
+  {const mark=materialFor('urinary');mark.polygonOffset=true;mark.polygonOffsetFactor=-2;mark.polygonOffsetUnits=-2;mark.depthWrite=false;mark.userData.mjDecal=true;mats.set('region:mark',mark);}
   const renderBatches:{mesh:T.Mesh;fade:T.Mesh;parts:{index:number;offset:number;geometry:T.BufferGeometry}[];mask:string}[]=[];
   // Faded parts (the other side of a limb, the rib cage in the lung view, whatever hides a focused structure) are drawn by a twin of each batch with a see-through material: a smooth 30 % blend, not a dot pattern.
   const fadeMats=new Map<T.Material,T.MeshStandardMaterial>();
@@ -731,7 +736,7 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
     const parts:{index:number;offset:number;geometry:T.BufferGeometry}[]=[];
     for(const g of gs){const index=g.getAttribute('partIndex').getX(0),pick=pendingPickers.get(index)!;pick.userData.mergedGeometry=geometry;pick.userData.mergedOffset=vertexOffset;parts.push({index,offset:vertexOffset,geometry:g});vertexOffset+=g.getAttribute('position').count;g.deleteAttribute('partIndex');g.deleteAttribute('motionWeight');g.deleteAttribute('edgeD');pickers[index]=pick;}
     geometry.index!.setUsage(T.DynamicDrawUsage);for(const key of ['position','normal'])(geometry.getAttribute(key) as T.BufferAttribute).setUsage(T.DynamicDrawUsage);
-    const mesh=new T.Mesh(geometry,material);mesh.frustumCulled=false;if(system==='respiratory:mark')mesh.renderOrder=2;scene.add(mesh);
+    const mesh=new T.Mesh(geometry,material);mesh.frustumCulled=false;if(system==='respiratory:mark')mesh.renderOrder=2;if(system==='skeletal:mark'||system==='region:mark')mesh.renderOrder=2;scene.add(mesh);
     const fadeGeometry=new T.BufferGeometry();for(const name of Object.keys(geometry.attributes))fadeGeometry.setAttribute(name,geometry.getAttribute(name));fadeGeometry.setIndex(new T.BufferAttribute(new Uint32Array(geometry.index!.array.length),1).setUsage(T.DynamicDrawUsage));geometries.push(fadeGeometry);
     const fade=new T.Mesh(fadeGeometry,fadeMatFor(material));fade.frustumCulled=false;fade.renderOrder=-1;fade.visible=false;scene.add(fade);renderBatches.push({mesh,fade,parts,mask:'pending'});});
    for(const [i,pick] of pendingPickers)if((!workerAvailable&&tissueBindings[atlas.parts[i].id])||(atlas.parts[i].system==='connective'&&anatomicalRegion(atlas.parts[i])==='upper-limb'))warmBindings.push(pick);
@@ -1245,7 +1250,7 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
    const occluders:{mesh:T.Mesh;box:T.Box3}[]=[];
    for(let i=0;i<atlas.parts.length;i++){
     const p=atlas.parts[i],pick=pickers[i];
-    if(!pick||wanted.has(p.id)||data[i*4+3]<.5||selectedData[i*4+2]>0||p.kind==='surface'||p.kind==='landmark'||p.system==='serous')continue;
+    if(!pick||wanted.has(p.id)||data[i*4+3]<.5||selectedData[i*4+2]>0||p.kind==='surface'||p.kind==='landmark'||p.kind==='region'||p.system==='serous')continue;
     const mesh=pickTarget(i,pick);occluders.push({mesh,box:new T.Box3().copy(mesh.geometry.boundingBox??bounds[i]).applyMatrix4(mesh.matrixWorld)});
    }
    const eye=camera.position,ray=new T.Raycaster(),dir=new T.Vector3(),box=new T.Box3();
@@ -1359,7 +1364,7 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
     const isVisible=(p:(typeof atlas.parts)[number]):boolean=>{
      if(amount<.01&&cervicalVessels.replaced.has(p.id))return false;
      // A bone landmark (coracoid process, tubercle, crest …) is a patch drawn on its bone: when the bone is not shown (another region, another layer) the patch would hang in the air as a beige wedge, so it follows its bone.
-     if((p as {kind?:string}).kind==='landmark'&&!selection.has(p.id)){const host=landmarkHost.get(p.id);if(host!==undefined&&!isVisible(host))return false;}
+     if(((p as {kind?:string}).kind==='landmark'||(p as {kind?:string}).kind==='region')&&!selection.has(p.id)){const host=landmarkHost.get(p.id);if(host!==undefined&&!isVisible(host))return false;}
      // A space (axillary fossa, carpal tunnel, quadrangular space …) is not a solid: its boundaries and contents are highlighted by the dissection panel, so the placeholder volume is never drawn as a plate or box.
      if((p as {kind?:string}).kind==='space')return false;
      // A schematic sheath (axillary, femoral) is a thin tube drawn translucent: with the arm raised it folds into a grey arch above the shoulder, so it is only drawn when it is picked (from the dissection panel).
@@ -1372,7 +1377,7 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
      const replacedBrain=!lungLobe&&brainLoaded&&(legacyBrainParenchyma.test(p.name)||intracranialLegacy);
      // A selected structure overrides the region, depth and layer filters, never a system switch that is off: the switches of the left panel decide what is drawn in every mode.
      // ... nor the sex shown: a picked hip-bone landmark has a male and a female copy (one concept), and only the copy on the bone that is drawn may show.
-     if(selection.has(p.id)&&visible.has(p.system)&&((p as {kind?:string}).kind!=='landmark'||matchesSex(p,s.sex))&&!replacedBrain&&(!cranialVaultVisible||!intracranial.test(p.name)||s.isolate))return true;
+     if(selection.has(p.id)&&visible.has(p.system)&&(((p as {kind?:string}).kind!=='landmark'&&(p as {kind?:string}).kind!=='region')||matchesSex(p,s.sex))&&!replacedBrain&&(!cranialVaultVisible||!intracranial.test(p.name)||s.isolate))return true;
      // the muscle of a selected tendon stays on screen (faded) as a reference, whatever the filters say, as long as Muscles is switched on
      if(refMuscles.has(p.id))return visible.has('muscular');
      if(!baseVisible(p))return false;
@@ -1458,7 +1463,7 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
      if(!s.cameraFocusRange&&wanted.size<=12){const eye=focusPosition,size=box.getSize(new T.Vector3()),samples=[center,...[[-1,-1,-1],[1,1,1],[-1,1,1],[1,-1,-1],[1,-1,1]].map(([a,b,c])=>new T.Vector3(center.x+a*size.x*.35,center.y+b*size.y*.35,center.z+c*size.z*.35))];
       const ray=new T.Raycaster(),hits=new Set<string>(),box3=new T.Box3(),dirv=new T.Vector3();
       for(const target of samples){dirv.copy(target).sub(eye);const dist=dirv.length();if(dist<1e-4)continue;dirv.normalize();ray.set(eye,dirv);ray.far=dist-.004;
-       atlas.parts.forEach((p,i)=>{const mesh=pickers[i];if(!mesh||wanted.has(p.id)||data[i*4+3]<.5||p.system==='integumentary'||(p as {kind?:string}).kind==='surface'||(p as {kind?:string}).kind==='landmark'||hits.has(p.id))return;box3.copy(mesh.geometry.boundingBox??bounds[i]).applyMatrix4(mesh.matrixWorld);if(!ray.ray.intersectsBox(box3))return;if(ray.intersectObject(mesh,false).length)hits.add(p.id);});}
+       atlas.parts.forEach((p,i)=>{const mesh=pickers[i];if(!mesh||wanted.has(p.id)||data[i*4+3]<.5||p.system==='integumentary'||(p as {kind?:string}).kind==='surface'||(p as {kind?:string}).kind==='landmark'||(p as {kind?:string}).kind==='region'||hits.has(p.id))return;box3.copy(mesh.geometry.boundingBox??bounds[i]).applyMatrix4(mesh.matrixWorld);if(!ray.ray.intersectsBox(box3))return;if(ray.intersectObject(mesh,false).length)hits.add(p.id);});}
       autoFade=hits.size?hits:null;autoFadeDirty=true;}
     }
     // the nerve streams in after its layer is switched on: keep trying while packages are still loading (up to about half a minute) until its mesh exists;

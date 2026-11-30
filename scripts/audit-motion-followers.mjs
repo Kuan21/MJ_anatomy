@@ -29,5 +29,12 @@ const tally = {}; for (const r of rows) { const k = `${r.stream}/${r.system}/${r
 console.log(`${rows.length} of ${parts.length} parts are moved by no rule`); console.table(tally);
 if (process.argv.includes('--check')) {
   if (stuck.length) { console.log(stuck.slice(0, 40).map(r => `${r.id} ${r.name} (${r.system}, ${r.region})`).join('\n')); console.error(`${stuck.length} structures are moved by no motion rule (docs/motion-unfollowed.json); bind them or list them in docs/motion-static-allowed.json`); process.exit(1); }
+  // A mark coloured on a bone (kind landmark / region) may stay still only when its bone does: the hip bones, the sacrum and the coccyx (the fixed base). A mark on the femur,
+  // a vertebra or any other moving bone must follow its bone's rule, whatever the static list says (使用者 2026-11-22).
+  const cards = JSON.parse(fs.readFileSync(file('app/mj-paokao.json'), 'utf8')), byId = new Map(parts.map(p => [p.id, p]));
+  const marks = rows.filter(r => { const k = byId.get(r.id)?.kind; return k === 'landmark' || k === 'region'; }), hosts = {};
+  const offPelvis = marks.filter(r => { const h = cards[r.id]?.parent ?? '(none)'; hosts[h] = (hosts[h] || 0) + 1; return !/^(?:(?:Left|Right) hip bone|Sacrum|Coccyx)$/.test(h); });
+  console.log(`static marks by host bone: ${Object.entries(hosts).map(([h, n]) => `${h} ${n}`).join(', ')}`);
+  if (offPelvis.length) { console.log(offPelvis.map(r => `${r.id} ${r.name} on ${cards[r.id]?.parent ?? '(no host)'}`).join('\n')); console.error(`${offPelvis.length} marks on a bone other than the pelvis are left still; bind them to their bone`); process.exit(1); }
   console.log('PASS motion followers audit: every structure is moved by a rule or listed as static on purpose');
 }
