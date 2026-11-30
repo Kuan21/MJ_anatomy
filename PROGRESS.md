@@ -5,7 +5,7 @@
 
 ## 目前狀態
 - 專案處於**穩定期**（2026-11-08 起）：暫停新功能，只修顯示錯誤；所有 PR 都要使用者人工審核，不可自行 merge。
-- main 最新：#536（a5bfe459）。本分支已合併 main 到 #536（2026-11-30 第一百三十九次）。
+- main 最新：#543（fe246c05）。本分支已合併 main 到 #543（2026-11-30 第一百四十次）。
 - **main 已經有中心線連續性檢查**（#281、#328：`scripts/check-centerlines.mjs`、基準 `docs/centerline-known.json` 57 條，已在 `npm run check` 內）。本分支的 `check-centreline-continuity.mjs` 是另一套做法，見「待我決定」。
 - 開放 PR（下列是 2026-11-11 的清單；本機沒有 `gh`，之後沒有再查，main 已合併到 #338，清單很可能已過時）：
   - #223 心臟腔內構造與標籤（部分完成）
@@ -731,6 +731,13 @@
   - `git fetch` 後 main 由 #537 前進到 #536（a5bfe459，資訊卡方位修正：外側薦動脈、舌骨上支、喉上神經）；`git merge-tree` 確認沒有衝突後合併（3 個檔，沒有改到 `scripts/`）。
   - `work/`、`supplement-stream.json.gz` 仍缺。
   - 本機通過：七個 `test-centreline-*`（211 步中的第 152–158 步）、`check-no-notes`。其餘仍等「待我決定」。
+
+- 2026-11-30（第一百四十次）：合併 main，修一個腳本的 Windows 路徑，沒有改模型、解剖內容或網站。
+  - 上一次排程在本機已合併 main 到 #516、#502，但沒有推送也沒有更新本檔；這次一併推送。
+  - `git fetch` 後 main 再前進到 #543（fe246c05，中間有 #538 Quiz 版面、#514 腎詳細模式、#539 登記表、#528 顴小肌、#523 肝膽詳細模式、#479 血管連接規則、#543 文件）；`git merge-tree` 確認沒有衝突後合併。
+  - #516 新增的 `scripts/build-headneck-parts.mjs` 用了 `URL(...).pathname`，在 Windows 讀不到檔；改用 `fileURLToPath`（Linux 行為不變）。本機重跑後 `app/quiz/headneck-part.json` 內容與 main 完全相同（只差換行字元，已還原，不提交）。
+  - `work/`、`supplement-stream.json.gz` 仍缺。
+  - 本機通過：七個 `test-centreline-*`、`check-no-notes`、`check:zh`。其餘仍等「待我決定」。
 
 ## 進行中／等審核
 - S2 A–G、S3、S4、S6 相關工作都已有 PR（見上），等使用者審核。

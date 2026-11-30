@@ -1,8 +1,9 @@
 // Builds app/quiz/headneck-part.json: for each name of the head part (第六部分) and the neck part (第七部分) of docs/summary-checklist.md, whether the structure belongs to the head (h), the neck (n) or both (b).
 // Names only. Run it again when the checklist changes: node scripts/build-headneck-parts.mjs
 import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
-const root = new URL('../', import.meta.url).pathname;
+const root = fileURLToPath(new URL('../', import.meta.url));
 const text = fs.readFileSync(root + 'docs/summary-checklist.md', 'utf8');
 const section = (title) => {
   const start = text.indexOf(`## ${title}`); if (start < 0) throw Error(`no section ${title}`);
