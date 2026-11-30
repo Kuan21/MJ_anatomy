@@ -7,13 +7,19 @@ import type {QuizRegionDef, QuizSectionDef} from './catalogue';
  */
 const WIDE: [number, number] = [0, 2];
 const section = (id: string, label: string, english: string): QuizSectionDef => ({id, label, english, range: WIDE});
-interface OrganQuiz {label: string; english: string; tag: string; blurb: string; scope: string; frame: QuizRegionDef['frame']; sections: QuizSectionDef[]}
+interface OrganQuiz {label: string; english: string; tag: string; blurb: string; scope: string; frame: QuizRegionDef['frame']; sections: QuizSectionDef[]; /** quiz systems of the organ (default: the structures, arteries, veins and nerves of the supply groups) */ systems?: QuizRegionDef['systems']}
 export const ORGAN_QUIZ: Record<OrganId, OrganQuiz> = {
   stomach: {
     label: '胃', english: 'Stomach', tag: '胃篇', blurb: '胃的分區（賁門、胃底、胃體、幽門竇、幽門管）、大小彎、胃角切跡、幽門括約肌、相連的食道與十二指腸，以及胃的動脈、靜脈（含門靜脈屬支）與神經',
     scope: '採用胃詳細模型（解剖姿勢，由前方觀看）。胃的分區與彎、切跡、括約肌都是標示在同一個胃模型表面上的位置，邊界為示意；短胃動脈與靜脈、後胃動脈與靜脈、前迷走神經幹、胃前支、腹腔叢是依一般描述畫成的示意管。問血管與神經時，胃壁與相鄰器官會變成半透明；肌層、皺襞、胃管與淋巴結沒有模型，不出題。',
     frame: {x: .13, z: [-.04, .11], organ: true},
     sections: [section('all', '全部胃', 'Stomach'), section('zones', '胃的分區', 'Regions of the stomach'), section('lines', '彎、切跡與括約肌', 'Curvatures, notches and sphincter'), section('arteries', '動脈', 'Arteries'), section('veins', '靜脈（含門靜脈屬支）', 'Veins and portal tributaries'), section('nerves', '神經', 'Nerves'), section('context', '相連的消化管', 'Neighbouring parts of the gut tube')],
+  },
+  kidney: {
+    label: '腎', english: 'Kidney', tag: '腎篇', blurb: '腎的皮質、腎柱、錐體、乳頭、腎小盞、腎大盞、腎盂、腎竇與腎盂輸尿管連接部',
+    scope: '採用腎詳細模型（左右兩側，解剖姿勢，由前方觀看）。腎表面、皮質、腎柱、錐體、乳頭與腎竇由參考圖譜的腎模型對位到圖譜腎後修改而成；腎小盞、腎大盞與腎盂是依一般描述畫成的連續示意管；腎盂輸尿管連接部是腎盂管上的細帶。被膜、腎門與髓質只有資訊卡，輸尿管與腎上腺只作相鄰構造顯示。',
+    systems: ['viscera'], frame: {x: .13, z: [-.06, .08], organ: true},
+    sections: [section('all', '全部腎', 'Kidney'), section('wall', '腎（整體）', 'Kidney (whole organ)'), section('cortex', '皮質與腎柱', 'Cortex and columns'), section('medulla', '錐體與乳頭', 'Pyramids and papillae'), section('collecting', '腎盞與腎盂', 'Calyces and renal pelvis'), section('sinus', '腎竇', 'Renal sinus')],
   },
   'duodenum-pancreas-spleen': {
     label: '十二指腸、胰、脾', english: 'Duodenum, pancreas and spleen', tag: '十二指腸胰脾篇',
@@ -22,12 +28,19 @@ export const ORGAN_QUIZ: Record<OrganId, OrganQuiz> = {
     frame: {x: .13, z: [-.04, .11]},
     sections: [section('all', '全部', 'All'), section('zones', '各部分與各面', 'Parts and surfaces'), section('marks', '乳突、彎曲與脾門', 'Papillae, flexure and hilum'), section('ducts', '膽管與胰管', 'Bile and pancreatic ducts'), section('arteries', '動脈', 'Arteries'), section('veins', '靜脈（含門靜脈屬支）', 'Veins and portal tributaries'), section('nerves', '神經', 'Nerves'), section('muscles', '相關肌肉與韌帶', 'Related muscles and ligaments')],
   },
+  'liver-gallbladder': {
+    label: '肝、膽囊與膽道', english: 'Liver, gallbladder and biliary tract', tag: '肝膽篇',
+    blurb: '肝的四葉、肝門、裸區與韌帶、膽囊各部、肝內外膽管，以及肝的動脈、門靜脈、肝靜脈與神經',
+    scope: '採用肝、膽囊與膽道的詳細模型（解剖姿勢，由前方觀看）。肝葉、膽囊各部、肝門、裸區與韌帶附著處都是標示在同一個器官模型表面上的位置，邊界為示意；肝圓韌帶、靜脈韌帶、膽囊動脈、膽囊靜脈與肝叢是依一般描述畫成的示意索或示意管。',
+    frame: {x: .15, z: [-.06, .12]},
+    sections: [section('all', '全部', 'All'), section('zones', '肝葉與膽囊各部', 'Lobes and parts'), section('marks', '肝門、裸區與腹膜附著', 'Porta hepatis, bare area and peritoneal attachments'), section('ligaments', '肝的韌帶', 'Ligaments of the liver'), section('ducts', '膽管', 'Bile ducts'), section('arteries', '動脈', 'Arteries'), section('veins', '靜脈', 'Veins'), section('nerves', '神經', 'Nerves')],
+  },
 };
 export const organQuizRegion = (id: OrganId): QuizRegionDef => {
   const o = ORGAN_QUIZ[id];
   return {id, group: 'organ', label: o.label, english: o.english, tag: o.tag, file: `quiz-${id}.json`, hash: `#/quiz/${id}`, atlasHash: `#/organ/${id}`,
     headline: ['看名稱，', '點出位置。'], description: [`在 3D ${o.label}模型上練習辨認：${o.blurb}。`, '每答一題，立即顯示正確位置與資料卡。'],
-    scope: o.scope, defaultView: 'front', defaultSide: 'both', systems: ['viscera', 'arterial', 'venous', 'nervous'], frame: o.frame, sections: o.sections};
+    scope: o.scope, defaultView: 'front', defaultSide: 'both', systems: o.systems ?? ['viscera', 'arterial', 'venous', 'nervous'], frame: o.frame, sections: o.sections};
 };
 
 /** While a vessel or nerve of an organ is the question, the organ's own structures (wall markings, neighbouring organs) are drawn as faint glass so the target is in view. */
