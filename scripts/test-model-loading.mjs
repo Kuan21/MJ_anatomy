@@ -107,6 +107,18 @@ for(let i=0;i<atlas.parts.length;i++){
   for(let k=0;k<3;k++){let lo=Infinity,hi=-Infinity;for(let v=k;v<pos.length;v+=3){lo=Math.min(lo,pos[v]);hi=Math.max(hi,pos[v]);}assert.ok(lo>=before.bounds[0][k]-.002&&hi<=before.bounds[1][k]+.002,`${before.name}: repaired sheet left its source bounds`);}
   assert.ok(idx.every(v=>v<after.vertexCount),`${before.name}: index out of range`);assert.ok(after.indexCount>0&&after.indexCount<=before.indexCount,`${before.name}: repaired triangle count`);continue;
  }
+ if(after.groinCut){
+  // an external iliac vessel cut at the top of the femoral vessel (scripts/lib/groin-weld.mjs): only the four external iliac vessels, and the delivered mesh is a part of the source mesh:
+  // fewer vertices and triangles, every delivered vertex is a vertex of the source (within the quantisation step), every index is valid, and the bounds stay inside the source's
+  assert.match(before.name,/^(?:Left|Right) external iliac (?:artery|vein)$/,`${before.name}: only the external iliac vessels are cut`);
+  assert.ok(after.vertexCount<before.vertexCount&&after.indexCount<before.indexCount&&after.indexCount>0,`${before.name}: cut triangle count`);
+  const d=delivered[after.chunk],s=sourceBuffers[before.chunk],pos=positionsOf(d,after),idx=indicesOf(d,after),srcPos=new Float32Array(s.buffer.slice(s.byteOffset+before.positions,s.byteOffset+before.positions+before.vertexCount*12));
+  assert.ok(idx.every(v=>v<after.vertexCount),`${before.name}: index out of range`);
+  const key=(x,y,z)=>`${Math.round(x*2e4)},${Math.round(y*2e4)},${Math.round(z*2e4)}`,known=new Set();for(let v=0;v<srcPos.length;v+=3)for(const dx of[-1,0,1])for(const dy of[-1,0,1])for(const dz of[-1,0,1])known.add(`${Math.round(srcPos[v]*2e4)+dx},${Math.round(srcPos[v+1]*2e4)+dy},${Math.round(srcPos[v+2]*2e4)+dz}`);
+  for(let v=0;v<pos.length;v+=3)assert.ok(known.has(key(pos[v],pos[v+1],pos[v+2])),`${before.name}: a vertex that is not in the source mesh`);
+  for(let k=0;k<3;k++){let lo=Infinity,hi=-Infinity;for(let v=k;v<pos.length;v+=3){lo=Math.min(lo,pos[v]);hi=Math.max(hi,pos[v]);}assert.ok(lo>=before.bounds[0][k]-1e-4&&hi<=before.bounds[1][k]+1e-4,`${before.name}: cut vessel left its source bounds`);}
+  continue;
+ }
  assert.equal(after.vertexCount,before.vertexCount);assert.equal(after.indexCount,before.indexCount);
  // compact encoding (P2-01): the decoded geometry is the source geometry — indices identical, positions within the quantisation step (exact when the part keeps Float32), normals within 0.01°
  {const d=delivered[after.chunk],s=sourceBuffers[before.chunk];

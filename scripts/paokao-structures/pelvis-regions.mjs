@@ -99,10 +99,19 @@ export default function pelvisRegions(U) {
       const k = Math.floor((th + Math.PI) / (2 * Math.PI) * BINS) % BINS, l = Math.round((d + .024) / .001);
       if (!cells[k][l] || rho < cells[k][l].rho) cells[k][l] = {p, rho, d, bone: b};
     }
-    const brimPick = cells.map(col => {
+    // On the sacrum the wall below the brim curves back under the ala, so the rule above lands on the pelvic surface 2 cm below the ridge (hidden under the ala when
+    // seen from above). There the brim is the ridge itself (the promontory and the anterior margin of the ala): per angle, the sacral point highest along the inlet
+    // normal while still innermost (largest d - rho / 2: the top of the ala lies farther out, the pelvic surface lower down).
+    const ridge = new Array(BINS).fill(null);
+    for (const p of surfaceSamples(M(sacrum), .0012)) {
+      const {th, rho, d} = polar(p); if (d < -.03 || d > .03 || rho < .02) continue;
+      const k = Math.floor((th + Math.PI) / (2 * Math.PI) * BINS) % BINS, sc = d - rho / 2;
+      if (!ridge[k] || sc > ridge[k].sc) ridge[k] = {p, rho, d, bone: sacrum, sc};
+    }
+    const brimPick = cells.map((col, k) => {
       const have = col.filter(Boolean); if (!have.length) return null;
       const min = Math.min(...have.map(c => c.rho));
-      for (let l = LEVELS - 1; l >= 0; l--) if (col[l] && col[l].rho <= min + .004) return col[l];
+      for (let l = LEVELS - 1; l >= 0; l--) if (col[l] && col[l].rho <= min + .004) return col[l].bone === sacrum && ridge[k] ? ridge[k] : col[l];
       return null;
     });
     // smooth the ring (radius and height as functions of the angle), then put it back on the nearest bone
@@ -174,8 +183,20 @@ export default function pelvisRegions(U) {
       // foramen, canal, acetabulum
       const rim = p => .003 - k.PO.holeDistance(k.hole, p, .006);
       // the margin of the foramen as a line: the edge of the hole on the face of the bone seen along the foramen
-      const seenO = p => { const [x, y] = k.PO.toCell(p); return -dot(p, k.PO.f) < k.PO.depthAt(x, y)[0] + .001; };
-      const margin = p => seenO(p) ? .0012 - k.PO.holeDistance(k.hole, p, .004) : -.002;
+      // the margin all round: seen along the foramen, per 4° around the centre of the hole, the bone point nearest that centre (the inner edge of the rim, front or
+      // back face alike), smoothed into a closed line (the edge seen on the front face alone gave only the lower half: the upper margin, under the obturator groove,
+      // faces away from that view)
+      const hc = [k.hole.cx, k.hole.cy], rimBins = new Array(90).fill(null);
+      for (const p of surfaceSamples(M(hb), .001)) {
+        if (k.PO.holeDistance(k.hole, p, .008) > .004) continue;
+        const [x, y] = k.PO.toCell(p), dx = x - hc[0], dy = y - hc[1], r2 = dx * dx + dy * dy, bin = Math.floor((Math.atan2(dy, dx) + Math.PI) / (2 * Math.PI) * 90) % 90;
+        if (!rimBins[bin] || r2 < rimBins[bin].r2) rimBins[bin] = {p, r2};
+      }
+      const rimLine = rimBins.filter(Boolean).map(v => v.p);
+      const rimSmooth = smoothLine([...rimLine.slice(-3), ...rimLine, ...rimLine.slice(0, 3)], 1, 2).slice(3, 3 + rimLine.length).map(p => U.onSurface(hb, p, 0));
+      // a 2.2 mm tube round that line takes the edge of the hole on both faces too, so the margin is seen from in front and from behind (on the inner wall alone it
+      // was hidden in the views of the hip bone)
+      const margin = near([...rimSmooth, rimSmooth[0]], .0022);
       emit(sex, {name: nm('obturator foramen'), zh: zz('閉孔'), parent, geometry: patch([hb], margin, LIFT.rim, THIN),
         card: hipCard(S, ['The large opening of the hip bone between the pubis and the ischium, below the acetabulum; the coloured band is its bony margin', '髖骨上恥骨與坐骨之間、髖臼下方的大孔；著色帶為其骨緣'], ['Closed by the obturator membrane except at the obturator canal; obturator internus and externus arise around it', '除閉孔管外由閉孔膜封閉；閉孔內、外肌起於其周圍'])});
       emit(sex, {name: nm('obturator canal'), zh: zz('閉孔管'), parent, geometry: patch([hb], all(margin, sector(55, 125), ball(add(k.O, mul(o2, .015)), .03)), LIFT.band, THIN),
@@ -238,8 +259,11 @@ export default function pelvisRegions(U) {
       card: card('pelvis', '骨盆', ['The lower opening of the lesser pelvis, diamond-shaped: the pubic arch in front, the ischial tuberosities at the sides and the tip of the coccyx behind, with the sacrotuberous ligaments (not modelled) between them', '小骨盆的下口，呈菱形：前為恥骨弓，兩側為坐骨粗隆，後為尾骨尖，其間為薦粗隆韌帶（未建模）'], ['Closed by the pelvic floor and the perineum; its diameters matter in childbirth', '由骨盆底與會陰封閉；其徑線與分娩相關'])});
     // brim and inlet: the ring on all three bones
     const ringField = r => p => r - polylineDistance(closed, p);
+    // on the sacrum the brim is the sharp anterior edge of the ala and the promontory: a 1.5 mm line on the edge is hardly seen from above, so there the line also
+    // takes the upward-facing side of the edge, up to 2 mm from it
+    const brimLine = (p, n, b) => { const d = polylineDistance(closed, p); return Math.max(W - d, b === sacrum && n && dot(n, inlet.n) > .3 ? .002 - d : -1); };
     const hostsAll = ['Sacrum', 'Left hip bone', 'Right hip bone'];
-    emit(sex, {name: 'Pelvic brim', zh: '骨盆邊緣', parent: 'Sacrum', hosts: hostsAll, geometry: patch(brimBones, ringField(W), LIFT.line, THIN),
+    emit(sex, {name: 'Pelvic brim', zh: '骨盆邊緣', parent: 'Sacrum', hosts: hostsAll, geometry: patch(brimBones, brimLine, LIFT.line, THIN),
       card: card('sacrum and hip bones', '薦骨與兩側髖骨', ['The ring of bone dividing the greater from the lesser pelvis (linea terminalis): sacral promontory, anterior margin of the alae of the sacrum, arcuate lines, pecten pubis, pubic crests and the upper border of the symphysis', '分隔大、小骨盆的骨環（界線）：薦骨岬、薦骨翼前緣、弓狀線、恥骨梳、恥骨脊與恥骨聯合上緣'], ['Bounds the pelvic inlet', '圍成骨盆入口'])});
     emit(sex, {name: 'Pelvic inlet', zh: '骨盆入口', parent: 'Sacrum', hosts: hostsAll, geometry: patch(brimBones, all(ringField(.0022), p => .0005 - above(p)), LIFT.band, THIN),
       card: card('sacrum and hip bones', '薦骨與兩側髖骨', ['The upper opening of the lesser pelvis, bounded all round by the pelvic brim (coloured here as the bony margin that encircles it)', '小骨盆的上口，四周由骨盆邊緣圍成（此處以環繞的骨緣著色）'], ['Its shape (heart-shaped in the male, oval and wider in the female) and diameters matter in childbirth; the head of the fetus engages here', '形狀（男性心形，女性橢圓較寬）與徑線和分娩相關；胎頭於此入盆'])});
@@ -314,19 +338,31 @@ export default function pelvisRegions(U) {
       card: card(sex === 'female' ? 'coccyx' : 'coccyx (part of the sacrum mesh in this model)', '尾骨', ['The lowest point of the coccyx', '尾骨的最下端'], ['The posterior point of the pelvic outlet; attachment of the anococcygeal body and external anal sphincter', '骨盆出口的後點；肛尾體與肛門外括約肌附著'])});
   }
   // ---------- landmarks of the abdominal wall on the thoracic cage (one set of bones for both sexes)
-  const thor = (name, zh, parent, hosts, geometry, card) => { const list = split(geometry, parent); if (!list.length) throw new Error(`abdominal landmark ${name}: empty patch`);
-    out.push({name, zh, system: 'skeletal', kind: 'landmark', parent: list[0].parent, geometry: [list[0].geometry], errorAbs: geometry.errAbs ?? .0004, card, refs: [], siblings: list.slice(1).map(x => ({geometry: [x.geometry], parent: x.parent}))}); };
+  // `bridges`: thin schematic lines that join the patches of one mark across a gap where the atlas has no bone (the costal cartilages of ribs 8 to 10; 使用者
+  // 2026-11-29: 加示意細線補空隙); each is its own part flagged `bridge`, with both ends on the bone (scripts/check-schematic-models.mjs checks the ends)
+  const thor = (name, zh, parent, hosts, geometry, card, bridges = []) => { const list = split(geometry, parent); if (!list.length) throw new Error(`abdominal landmark ${name}: empty patch`);
+    out.push({name, zh, system: 'skeletal', kind: 'landmark', parent: list[0].parent, geometry: [list[0].geometry], errorAbs: geometry.errAbs ?? .0004, card, refs: [],
+      siblings: [...list.slice(1).map(x => ({geometry: [x.geometry], parent: x.parent})), ...bridges.map(b => ({geometry: [b.geometry], parent: b.parent, hosts: b.hosts, bridge: true}))]}); };
   for (const S of SIDES) {
     const sx = S.sx, cart = `${S.w} seventh costal cartilage`, ribs = ['eighth', 'ninth', 'tenth'].map(n => `${S.w} ${n} rib`), cp = pointsOf(M(cart));
     // the inferior border of the 7th costal cartilage, from the xiphisternal joint down and out to the 7th rib, then the free anterior ends of ribs 8 to 10
     const med = extremeOf(cp, unit([-sx, .6, .3])), latE = extremeOf(cp, unit([sx, -.7, 0])), e = unit(sub(latE, med)), down = unit(sub([0, -1, 0], mul(e, -e[1])));
-    const border = [];
-    for (let i = 0; i <= 14; i++) { const q = add(med, mul(sub(latE, med), i / 14)), sl = cp.filter(p => Math.abs(dot(sub(p, q), e)) < .004); if (sl.length) border.push(extremeOf(sl, down)); }
-    const line = smoothLine(border, 1, 1).map(p => U.onSurface(cart, p, 0));
-    const tips = ribs.map(r => extremeOf(pointsOf(M(r)), unit([-sx * .6, -.2, 1])));
-    thor(`${S.w} costal margin`, `${S.zh}肋弓`, cart, [cart, ...ribs], (() => { const parts = [patch([cart], near(line, W), LIFT.line, THIN), ...ribs.map((r, i) => patch([r], ball(tips[i], .004), LIFT.line))]; const g = merge(parts); g.pieces = parts.flatMap(x => x.pieces); return g; })(),
-      card('7th costal cartilage and the anterior ends of ribs 8 to 10', '第 7 肋軟骨與第 8–10 肋前端', ['The lower border of the thoracic cage in front, formed by the costal cartilages of ribs 7 to 10 rising to the xiphisternal joint (ribs 8 to 10 end free in this model; their anterior ends are coloured)', '胸廓前下緣，由第 7–10 肋的肋軟骨向上連到劍胸結合構成（本模型第 8–10 肋前端游離，著色其前端）'],
-        ['Attachment of the diaphragm, transversus abdominis and the rectus sheath; the two margins meet at the infrasternal angle; the gallbladder fundus lies where the right margin crosses the linea semilunaris', '膈、腹橫肌與腹直肌鞘附著；兩側肋弓相交成胸骨下角；右肋弓與半月線交點為膽囊底體表位置']));
+    // the lower border along the whole cartilage: in thin slices across its length (every 2.5 mm), the lowest point (perpendicular to the cartilage)
+    // (`lean` tilts the choice towards the front, so the line keeps to the front-lower edge instead of jumping between the front and back corners of a slice)
+    const lowerBorder = (pts, a, b, step = .0025, lean = [0, 0, 0]) => { const ax = unit(sub(b, a)), dn = unit(add(sub([0, -1, 0], mul(ax, -ax[1])), lean)), n = Math.max(2, Math.round(len(sub(b, a)) / step)), out = [];
+      for (let i = 0; i <= n; i++) { const q = add(a, mul(sub(b, a), i / n)), sl = pts.filter(p => Math.abs(dot(sub(p, q), ax)) < step * .8); if (sl.length) out.push(extremeOf(sl, dn)); } return out; };
+    const line = smoothLine(lowerBorder(cp, med, latE, .0025, [0, 0, .5]), 3, 3).map(p => U.onSurface(cart, p, 0));
+    // Ribs 8 to 10 end free at the side in this atlas (their costal cartilages are not modelled), stacked under the lateral end of the 7th cartilage: the margin goes
+    // from the 7th cartilage down across their ends. On each rib the lower border of its last 1.5 cm is coloured; thin schematic lines join the 7th cartilage to the
+    // end of rib 8, rib 8 to rib 9 and rib 9 to rib 10 where the cartilages would be (使用者 2026-11-29: 加示意細線補空隙).
+    const ribLines = ribs.map(r => { const rp = pointsOf(M(r)), tip = extremeOf(rp, unit([-sx * .6, -.2, 1])), endPts = rp.filter(p => len(sub(p, tip)) < .016);
+      const back = extremeOf(endPts, unit(sub(mul(endPts.reduce(add, [0, 0, 0]), 1 / endPts.length), tip)));
+      return smoothLine(lowerBorder(endPts, tip, back, .0025, [0, 0, .5]), 2, 2).map(p => U.onSurface(r, p, 0)); });
+    const ends = [line[line.length - 1], ...ribLines.map(l => l[0])], hostOf = [cart, ...ribs];
+    const bridges = ends.slice(0, -1).map((a, i) => { const b = ends[i + 1], m = add(mul(add(a, b), .5), mul(unit([sx, -.2, .5]), .003)); return {geometry: U.tube([a, m, b], .0006, .0006, 16, 8), parent: hostOf[i], hosts: [hostOf[i], hostOf[i + 1]]}; });
+    thor(`${S.w} costal margin`, `${S.zh}肋弓`, cart, [cart, ...ribs], (() => { const parts = [patch([cart], near(line, W), LIFT.line, THIN), ...ribs.map((r, i) => patch([r], near(ribLines[i], W), LIFT.line, THIN))]; const g = merge(parts); g.pieces = parts.flatMap(x => x.pieces); return g; })(),
+      card('7th costal cartilage and the anterior ends of ribs 8 to 10', '第 7 肋軟骨與第 8–10 肋前端', ['The lower border of the thoracic cage in front, formed by the costal cartilages of ribs 7 to 10 rising to the xiphisternal joint (this model has no costal cartilages for ribs 8 to 10: the lower border of the 7th cartilage and of the anterior ends of ribs 8 to 10 are coloured, joined across the gaps by thin schematic lines)', '胸廓前下緣，由第 7–10 肋的肋軟骨向上連到劍胸結合構成（本模型沒有第 8–10 肋軟骨：著色第 7 肋軟骨下緣與第 8–10 肋前端下緣，其間以示意細線相連）'],
+        ['Attachment of the diaphragm, transversus abdominis and the rectus sheath; the two margins meet at the infrasternal angle; the gallbladder fundus lies where the right margin crosses the linea semilunaris', '膈、腹橫肌與腹直肌鞘附著；兩側肋弓相交成胸骨下角；右肋弓與半月線交點為膽囊底體表位置']), bridges);
   }
   {
     const man = 'Manubrium', mp = pointsOf(M(man)), notch = extremeOf(mp, [0, 1, .15], p => Math.abs(p[0]) < .004);

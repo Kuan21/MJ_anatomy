@@ -12,6 +12,7 @@ import {planCuts} from './lib/tendon-set.mjs';
 import {planTips} from './lib/vessel-tip-plan.mjs';
 import {shapeVesselTips,refreshNormals,boundsOf} from './lib/vessel-tip-shape.mjs';
 import {tipKey} from './lib/vessel-tip-plan.mjs';
+import {groinPlans,cutBeyondPlane} from './lib/groin-weld.mjs';
 const {anatomicalRegion}=await quizModule('app/mj-part-regions.ts');
 const {encodeOctNormals,quantisePositions}=await quizModule('app/stream-geometry.ts');
 let exactParts=0;
@@ -39,6 +40,10 @@ let cutMuscles=0,reshapedMuscles=0;
 const tipPlan=process.env.MJ_NO_TIP_SHAPE?{tapers:[],flares:[],buried:[],keep:new Set()}:await planTips(),tapersBy=new Map(),flaresBy=new Map();
 for(const t of tipPlan.tapers)(tapersBy.get(t.id)??tapersBy.set(t.id,[]).get(t.id)).push(t);
 for(const t of tipPlan.flares)(flaresBy.get(t.id)??flaresBy.set(t.id,[]).get(t.id)).push(t);
+// The external iliac vessels run on past the top of the femoral vessels (scripts/lib/groin-weld.mjs): the part beyond the femoral top is cut off here, scripts/prepare-vessel-ends.mjs joins the cut end to the femoral vessel.
+const rawGeometry=id=>{const part=atlas.parts.find(q=>q.id===id),b=originals[part.chunk];return{positions:new Float32Array(b.buffer.slice(b.byteOffset+part.positions,b.byteOffset+part.positions+part.vertexCount*12)),indices:new Uint32Array(b.buffer.slice(b.byteOffset+part.indices,b.byteOffset+part.indices+part.indexCount*4))};};
+const groinBy=new Map((process.env.MJ_NO_GROIN?[]:groinPlans(atlas.parts.filter(q=>q.system==='arterial'||q.system==='venous').map(q=>({id:q.id,name:q.name})),rawGeometry)).filter(q=>q.status==='ok').map(q=>[q.iId,q]));
+let groinCut=0;
 const chunks=[];let slices=[],bytes=0;
 const append=data=>{const padding=(4-bytes%4)%4;if(padding){slices.push(Buffer.alloc(padding));bytes+=padding;}const start=bytes;slices.push(data);bytes+=data.length;return start;};
 const flush=()=>{
@@ -50,6 +55,11 @@ const flush=()=>{
 for(const part of atlas.parts){
  const source=originals[part.chunk];let positions=source.subarray(part.positions,part.positions+part.vertexCount*12),normals=source.subarray(part.normals,part.normals+part.vertexCount*6),indices=source.subarray(part.indices,part.indices+part.indexCount*4);
  const belly=bellies.get(part.id);
+ if(groinBy.has(part.id)&&!belly){
+  const plan=groinBy.get(part.id),f32=new Float32Array(positions.buffer.slice(positions.byteOffset,positions.byteOffset+positions.length)),u32=new Uint32Array(indices.buffer.slice(indices.byteOffset,indices.byteOffset+indices.length)),n16=new Int16Array(normals.buffer.slice(normals.byteOffset,normals.byteOffset+normals.length));
+  const c=cutBeyondPlane(f32,u32,n16,plan.plane.n,plan.plane.d,3);
+  positions=Buffer.from(c.positions.buffer);normals=Buffer.from(c.normals.buffer);indices=Buffer.from(c.indices.buffer);part.vertexCount=c.positions.length/3;part.indexCount=c.indices.length;part.bounds=boundsOf(c.positions);part.groinCut=true;groinCut++;
+ }
  if(belly){positions=Buffer.from(belly.positions.buffer,belly.positions.byteOffset,belly.positions.byteLength);normals=Buffer.from(belly.normals.buffer,belly.normals.byteOffset,belly.normals.byteLength);indices=Buffer.from(belly.indices.buffer,belly.indices.byteOffset,belly.indices.byteLength);part.vertexCount=belly.positions.length/3;part.indexCount=belly.indices.length;if(belly.bounds){part.bounds=belly.bounds;part.reshaped=true;reshapedMuscles++;}else{part.tendonCut=true;cutMuscles++;}}
  else if(LARYNX_REPAIR.has(part.id)&&!hashBound.has(part.id)&&!hashBound.has(part.name)){
   // thin laryngeal sheets: loose shreds dropped, crumpled surface smoothed (scripts/lib/larynx-repair.mjs)
@@ -95,5 +105,6 @@ console.log(`${exactParts} parts keep exact Float32 positions (motion data fitte
  const grouped={};for(const [id,at] of [...roundedTips,...tipPlan.buried.map(b=>[b.id,b.row.at])])(grouped[id]??=[]).push(at.map(v=>+v.toFixed(5)));
  fs.mkdirSync(new URL('../work/',import.meta.url),{recursive:true});fs.writeFileSync(new URL('../work/vessel-tip-plan.json',import.meta.url),JSON.stringify(grouped));
 }
+console.log(`Groin: ${groinCut} external iliac vessels cut at the top of the femoral vessel (${[...groinBy.values()].map(q=>q.iName+' '+q.removedTriangles+' triangles').join(', ')}).`);
 console.log(`Vessel tips shaped in their own meshes: ${shapedTapers}/${tipPlan.tapers.length} tapers, ${shapedFlares}/${tipPlan.flares.length} junction flares (applied/planned); ${tipPlan.buried.length} candidate ends are not ends (the vessel carries on past them: no cone, no taper); ${unshaped.length} taper(s) found no wall to narrow and keep the old end.`);
 console.log(`Prepared ${chunks.length} immutable packages; ${atlas.parts.length} tissues (${smoothedParts} limb vessels smoothed, ${triangles} triangles), ${(chunks.reduce((sum,c)=>sum+c.gzipBytes,0)/1e6).toFixed(1)} MB compressed.`);

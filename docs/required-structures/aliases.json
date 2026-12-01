@@ -18,7 +18,7 @@
   },
   {
    "id": "RS-0086",
-   "site": "Upper permanent canine tooth",
+   "site": "Upper canine tooth",
    "kind": "member"
   },
   {
@@ -73,7 +73,7 @@
   },
   {
    "id": "RS-0310",
-   "site": "Upper central permanent incisor tooth",
+   "site": "Upper central incisor tooth",
    "kind": "member"
   },
   {
@@ -103,7 +103,7 @@
   },
   {
    "id": "RS-0498",
-   "site": "Upper first permanent molar tooth",
+   "site": "First upper molar tooth",
    "kind": "member"
   },
   {
@@ -128,7 +128,7 @@
   },
   {
    "id": "RS-0608",
-   "site": "Upper first permanent molar tooth",
+   "site": "First upper molar tooth",
    "kind": "member"
   },
   {
@@ -143,12 +143,12 @@
   },
   {
    "id": "RS-0663",
-   "site": "Upper first permanent premolar tooth",
+   "site": "First upper premolar tooth",
    "kind": "member"
   },
   {
    "id": "RS-0664",
-   "site": "Upper first permanent premolar tooth",
+   "site": "First upper premolar tooth",
    "kind": "member"
   },
   {
@@ -163,7 +163,7 @@
   },
   {
    "id": "RS-0711",
-   "site": "Upper second permanent molar tooth",
+   "site": "Second upper molar tooth",
    "kind": "member"
   },
   {

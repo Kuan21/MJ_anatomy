@@ -15,7 +15,7 @@ import {SPACES} from '../mj-spaces';
 import {SPACE_OPENING_MARGIN, openingView} from './spaces';
 import {QUIZ_REGIONS, QUIZ_SYSTEMS, focusStructures, ownerMuscleNames, regionSections, sceneStructures, type QuizCatalogue, type SceneFocus, type QuizSection, type QuizSide, type QuizStructure} from './catalogue';
 
-export type QuizView = 'front' | 'back' | 'side' | 'medial' | 'top' | 'bottom' | 'fit' | 'answer' | 'space' | 'random';
+export type QuizView = 'front' | 'back' | 'side' | 'medial' | 'top' | 'bottom' | 'fit' | 'answer' | 'space' | 'random' | 'direction' | 'know';
 export interface QuizViewState {
   key: string;
   target: QuizStructure;
@@ -26,7 +26,8 @@ export interface QuizViewState {
   hidden: string[];
   context: boolean;
   peeling: boolean;
-  command: {id: number; view: QuizView};
+  /** `direction` (view 'direction'): look at the target from this direction (from the target towards the camera); the mock exam review uses the direction a station was asked from. */
+  command: {id: number; view: QuizView; direction?: [number, number, number]};
   /** Levels 2 and 3 (學習關卡, 看結構寫名稱): the target is painted violet with a glowing outline, nothing can be picked, and the camera chooses a random view where the target can be seen. */
   mode?: 'find' | 'name';
   /** Level 2: how clear the surrounding structures are (0 faint … 1 solid). */
@@ -37,6 +38,8 @@ export interface QuizViewState {
   highlightIds?: string[];
   /** Level 2 (學習關卡): the opening view is deterministic (the same seed always gives the same direction); `apart` makes it a clearly different direction from the one the seed gives without it (round 3). */
   lesson?: {seed: string; apart: boolean};
+  /** 學習「認識」: the camera opens zoomed on the target itself (from a direction where most of it is seen) and whatever stands in front of it is drawn as faint glass. Every other step and mode opens on the region or section, never on the answer. */
+  zoom?: 'target';
   /** Mock exam: the target is not painted; a thin needle is stuck into a point of its surface that can be seen from the opening view (mode 'name'). */
   pin?: boolean;
   /** Show the model as soon as the target and the bones around it are in (`shown`), and bring in the rest in the background: `ready` (the question can be answered) then follows
@@ -57,6 +60,8 @@ interface Callbacks {
   pick: (id: string) => void;
   miss: () => void;
   keyboard: (message: string) => void;
+  /** The direction the camera now looks from (from the model towards the camera), after a random opening view or a 換角度: the mock exam keeps it with the station. */
+  direction?: (key: string, direction: [number, number, number]) => void;
 }
 type AnatomyMesh = T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>;
 /** Correct / wrong feedback colours: deep, opaque and outlined so they read on the light stage and on red muscle alike. */
@@ -293,6 +298,21 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
   // Head-and-neck quiz: the outer coats of the eyeball are glass while a part inside the same eye is the question (app/quiz/headneck.ts).
   const isCover = (structure: QuizStructure) => !!state && coversTarget(catalogue.region, state.target, structure);
   const BRAIN_GLASS = .09;
+  /** 學習「認識」 (zoom 'target'): the structures that stand between the camera and the target, found from the opening view; drawn as faint glass like the covers of the other regions. */
+  const autoGlass = new Set<string>();
+  const computeAutoGlass = () => {
+    autoGlass.clear();
+    if (!state || state.zoom !== 'target') return;
+    scene.updateMatrixWorld(true); camera.updateMatrixWorld(true);
+    const points = samplePoints(48), eye = camera.position.clone();
+    const occluders = [...meshes.values()].filter(m => !targetIds.has(m.userData.structureId));
+    for (const p of points) {
+      const to = p.clone().sub(eye), len = to.length();
+      raycaster.set(eye, to.normalize()); raycaster.far = len - .0005;
+      for (const hit of raycaster.intersectObjects(occluders, false)) autoGlass.add(hit.object.userData.structureId);
+    }
+    raycaster.far = Infinity;
+  };
   /** The exam needle: a thin shaft whose tip touches the surface and a round head; removed and made again for every question. */
   let pin: T.Group | undefined;
   const clearPin = () => {if (pin) {scene.remove(pin); pin.traverse(o => {const m = o as T.Mesh; m.geometry?.dispose(); (m.material as T.Material | undefined)?.dispose();}); pin = undefined; dirty = true;}};
@@ -346,7 +366,7 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
       // The emissive term keeps the light and shade of the surface: the violet is a tint, not a flat fill.
       material.emissive.set(lit ? fill : '#000000');
       material.emissiveIntensity = naming && isTarget ? .16 : isNeighbour ? .06 : isAnswer || isWrong ? .08 : 0;
-      const glass = isCover(structure) && !isNeighbour;
+      const glass = (isCover(structure) || autoGlass.has(structure.id)) && !isNeighbour;
       material.opacity = glass ? BRAIN_GLASS : naming ? (isNeighbour ? (hidesTarget(mesh) ? .5 : 1) : isTarget ? 1 : isContext ? .06 + .34 * clarity : .12 + .6 * clarity)
         : isAnswer && space ? 1 : isAnswer || isWrong ? .85 : isContext ? .2 : state.answered ? .16 : 1;
       // The highlight of a space member is strongest near the space (see setSpaceFade); the question itself (nothing answered yet in level 1) shows the members like any other structure.
@@ -382,7 +402,7 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
   };
 
   /** Level 2: a random direction from which at least half of the target can be seen. Points on the target are tested with rays from the camera; only solid structures hide it. */
-  const chooseDirection = (box: T.Box3, random: () => number = Math.random, avoid?: T.Vector3): T.Vector3 => {
+  const chooseDirection = (box: T.Box3, random: () => number = Math.random, avoid?: T.Vector3, bestSeen = false): T.Vector3 => {
     scene.updateMatrixWorld(true);
     const points = samplePoints(48);
     const centre = box.getCenter(new T.Vector3()), size = box.getSize(new T.Vector3()).length() * .75 + .05;
@@ -411,7 +431,7 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
     let best = directions[0], bestScore = -1;
     for (const dir of directions) {
       const score = fraction(dir);
-      if (score >= .5) return dir;
+      if (score >= .5 && !bestSeen) return dir;
       if (score > bestScore) {best = dir; bestScore = score;}
     }
     return best;
@@ -440,7 +460,8 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
     const section = state.section === 'all' ? state.target.sections[0] : state.section;
     const range = (regionSections(catalogue.region).find(s => s.id === section) ?? regionSections(catalogue.region)[0]).range;
     const wide = region.frame.x, minX = state.side === 'left' ? -.01 : -wide, maxX = state.side === 'right' ? .01 : wide;
-    const box = view === 'answer' || view === 'space'
+    const zoomed = state.zoom === 'target' && (view === 'random' || view === 'know');
+    const box = view === 'answer' || view === 'space' || zoomed
       ? new T.Box3(new T.Vector3().fromArray(state.target.bounds[0]), new T.Vector3().fromArray(state.target.bounds[1])).expandByScalar(view === 'space' ? SPACE_OPENING_MARGIN : .015)
       : region.frame.box ? new T.Box3(new T.Vector3().fromArray(region.frame.box[0]), new T.Vector3().fromArray(region.frame.box[1]))
       : region.frame.organ ? organBox()
@@ -448,7 +469,9 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
     // A structure spanning two sections must still be entirely in the frame.
     if (view !== 'answer' && view !== 'space') box.union(new T.Box3(new T.Vector3().fromArray(state.target.bounds[0]), new T.Vector3().fromArray(state.target.bounds[1])));
     let direction = camera.position.clone().sub(controls.target).normalize();
+    if (view === 'know') direction = chooseDirection(box, seededRandom(state.lesson?.seed ?? state.target.id), undefined, true);
     if (view === 'random') direction = state.lesson ? lessonDirection(box, state.lesson) : chooseDirection(box);
+    if (view === 'direction' && state.command.direction) direction.set(...state.command.direction).normalize();
     if (view === 'front') direction.set(0, .04, 1).normalize();
     if (view === 'back') direction.set(0, .04, -1).normalize();
     // lung quiz: the inner (mediastinal) face of the lung the question is about; a structure on both sides follows the side chosen on the setup page
@@ -466,6 +489,8 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
     controls.target.copy(box.getCenter(new T.Vector3()));
     camera.position.copy(controls.target).addScaledVector(direction, framingDistance(box, direction, camera.fov, camera.aspect, .86, .86, region.frame.minDistance));
     controls.update(); dirty = true;
+    if (zoomed) computeAutoGlass();
+    if (view === 'random' || view === 'direction') callbacks.direction?.(state.key, [direction.x, direction.y, direction.z]);
   };
 
   /** Packages arrive one after another: the look of the scene is brought up to date once per short while, not after every package (each update repaints the whole scene). */
@@ -503,7 +528,7 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
     allowed = new Set(questionScene(catalogue, next.target, next.section, next.side, next.mode === 'name' ? next.focus : undefined).map(s => s.id));
     targetIds = new Set([next.target.id, ...(next.target.space?.members.map(m => m.id) ?? [])]);
     if (changedQuestion) {
-      clearPin(); prefetching.abort(); ready = false; keyboardId = undefined; commandAtQuestion = next.command.id;
+      autoGlass.clear(); clearPin(); prefetching.abort(); ready = false; keyboardId = undefined; commandAtQuestion = next.command.id;
       callbacks.ready(next.key, false);
       callbacks.error('');
       const ticket = ++request; mark('update');
@@ -519,7 +544,7 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
         mark('shown');
         callbacks.shown?.(next.key, true);
         // Level 2 opens each question from a random direction, chosen once the structures are in the scene so the target can be tested for visibility.
-        if (state.mode === 'name' && state.command.id === commandAtQuestion) {applyAppearance(); frameModel('random'); if (state.pin) placePin();}
+        if (state.mode === 'name' && state.command.id === commandAtQuestion) {applyAppearance(); if (state.command.view !== 'direction') frameModel(state.zoom === 'target' ? 'know' : 'random'); applyAppearance(); if (state.pin) placePin();}
       };
       const complete = () => {mark('complete'); applyAppearance(); ready = true; callbacks.ready(next.key, true); dirty = true; startPrefetch(next);};
       callbacks.shown?.(next.key, false);
