@@ -1,11 +1,11 @@
 # PROGRESS（自動排程交接檔）
 
-最後更新：2026-11-30。分支：`claude/local-auto`（不推 main、不刪檔）。
+最後更新：2026-12-01。分支：`claude/local-auto`（不推 main、不刪檔）。
 依據：`ROADMAP.md`「穩定期」、`CLAUDE.md`、`git log`、開放 PR 清單。
 
 ## 目前狀態
 - 專案處於**穩定期**（2026-11-08 起）：暫停新功能，只修顯示錯誤；所有 PR 都要使用者人工審核，不可自行 merge。
-- main 最新：#543（fe246c05）。本分支已合併 main 到 #543（2026-11-30 第一百四十次）。
+- main 最新：#498（f7ce912c）。本分支已合併 main 到 #498（2026-12-01 第一百四十一次）。
 - **main 已經有中心線連續性檢查**（#281、#328：`scripts/check-centerlines.mjs`、基準 `docs/centerline-known.json` 57 條，已在 `npm run check` 內）。本分支的 `check-centreline-continuity.mjs` 是另一套做法，見「待我決定」。
 - 開放 PR（下列是 2026-11-11 的清單；本機沒有 `gh`，之後沒有再查，main 已合併到 #338，清單很可能已過時）：
   - #223 心臟腔內構造與標籤（部分完成）
@@ -738,6 +738,11 @@
   - #516 新增的 `scripts/build-headneck-parts.mjs` 用了 `URL(...).pathname`，在 Windows 讀不到檔；改用 `fileURLToPath`（Linux 行為不變）。本機重跑後 `app/quiz/headneck-part.json` 內容與 main 完全相同（只差換行字元，已還原，不提交）。
   - `work/`、`supplement-stream.json.gz` 仍缺。
   - 本機通過：七個 `test-centreline-*`、`check-no-notes`、`check:zh`。其餘仍等「待我決定」。
+
+- 2026-12-01（第一百四十一次）：推送先前已在本機合併的 main，沒有改程式、模型、解剖內容或網站。
+  - 上一次排程在本機已合併 main 到 #498（f7ce912c，骨盆區域標示：閉孔緣、骨盆入口、肋緣），但沒有推送也沒有更新本檔；這次一併推送（本分支比遠端多 40 個 commit，全部來自 main 與上次的路徑修正）。
+  - `git fetch` 後 main 仍在 #498，不需要再合併；`scripts/` 與 `app/` 內沒有新的 `URL(...).pathname` 寫法；`work/`、`supplement-stream.json.gz` 仍缺。
+  - 本機通過：七個 `test-centreline-*`、`check-no-notes`、`check:zh`（370 個檔）。其餘仍等「待我決定」。
 
 ## 進行中／等審核
 - S2 A–G、S3、S4、S6 相關工作都已有 PR（見上），等使用者審核。
