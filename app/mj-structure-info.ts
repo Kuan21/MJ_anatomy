@@ -507,7 +507,8 @@ function withCardExtras(p:StructureProfile,names:(string|undefined)[]):Structure
  const facts=[...p.facts],added:BilingualFact[]=[];
  for(const [label,v] of Object.entries(extra)){
   const fact:BilingualFact={labelEn:EXTRA_LABEL_EN[label]??label,labelZh:label,valueEn:v.en??'',valueZh:v.zh};
-  const at=facts.findIndex(f=>f.labelZh===label||(f.labelEn===fact.labelEn&&label!=='所屬關節'));
+  // the quiz text's 來源 of a nerve is the 神經根 field of a schematic nerve card: it replaces it rather than saying the origin twice
+  const at=facts.findIndex(f=>f.labelZh===label||(f.labelEn===fact.labelEn&&label!=='所屬關節')||(label==='來源'&&f.labelZh==='神經根'));
   if(at>=0)facts[at]=fact;else added.push(fact);
  }
  const note=facts.findIndex(f=>f.labelZh==='模型'||f.labelZh==='模型末端');

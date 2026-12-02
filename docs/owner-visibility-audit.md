@@ -72,33 +72,33 @@
 
 ## 腹腔 → 後腹壁（腎、大血管）
 
-開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon、urinary、endocrine、lymphatic、digestive；區域內血管與神經 133 個網格。
+開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon、urinary、endocrine、lymphatic、digestive；區域內血管與神經 139 個網格。
 
 - 關閉消化：隨之消失的血管與神經 0 個網格（沒有；此區域沒有歸屬於它的血管或神經）
 - 關閉泌尿：隨之消失的血管與神經 14 個網格：Inferior segmental branch of renal artery ×4；Posterior segmental branch of renal artery ×5；Superior segmental branch of renal artery ×3；anterior segmental artery ×2
 - 關閉淋巴：隨之消失的血管與神經 0 個網格（沒有；此區域沒有歸屬於它的血管或神經）
 - 關閉內分泌：隨之消失的血管與神經 0 個網格（沒有；此區域沒有歸屬於它的血管或神經）
-- 全部器官關閉：仍顯示 118 個網格（經過、沿著的構造）：Abdominal aorta；Anterior division of renal artery ×13；Ascending lumbar vein；Descending aorta；Inferior phrenic vein ×6；Inferior vena cava ×3；Lumbar artery ×2；Lumbar vein ×2；Median sacral vein ×2；Posterior division of renal artery ×8；Superior phrenic vein ×8；Trunk of renal artery ×2；Ureteric segment of renal artery ×3；aorticorenal ganglion ×2；ascending lumbar vein ×3；celiac ganglion ×2；common iliac artery ×2；common iliac vein ×2；greater splanchnic nerve ×2；iliolumbar vein ×4；inferior phrenic artery ×17；inferior suprarenal artery ×3；least splanchnic nerve ×2；lesser splanchnic nerve ×2；middle suprarenal artery ×2；renal artery ×2；renal ganglion ×2；renal vein ×6；superior mesenteric ganglion ×2；superior phrenic artery ×2；suprarenal vein ×2；testicular artery ×4；testicular vein ×3
+- 全部器官關閉：仍顯示 124 個網格（經過、沿著的構造）：Abdominal aorta；Anterior division of renal artery ×13；Ascending lumbar vein；Descending aorta；Inferior phrenic vein ×6；Inferior vena cava ×3；Lumbar artery ×2；Lumbar vein ×2；Median sacral vein ×2；Posterior division of renal artery ×8；Superior phrenic vein ×8；Trunk of renal artery ×2；Ureteric segment of renal artery ×3；aorticorenal ganglion ×2；ascending lumbar vein ×3；celiac ganglion ×2；common iliac artery ×2；common iliac vein ×2；greater splanchnic nerve ×2；iliolumbar vein ×4；inferior phrenic artery ×17；inferior suprarenal artery ×3；least splanchnic nerve ×2；lesser splanchnic nerve ×2；lumbar part of sympathetic trunk ×2；middle suprarenal artery ×2；pelvic splanchnic nerves ×2；renal artery ×2；renal ganglion ×2；renal vein ×6；sacral sympathetic trunk ×2；superior mesenteric ganglion ×2；superior phrenic artery ×2；suprarenal vein ×2；testicular artery ×4；testicular vein ×3
 - 肌肉關閉：肌腱、腱鞘與掌腱膜（跟著肌肉的）0 個網格；其餘結締組織中肌腱樣、筋膜樣、韌帶樣構造 5 個網格：Intervertebral disk of fifth lumbar vertebra；Intervertebral disk of first lumbar vertebra；Intervertebral disk of fourth lumbar vertebra；Intervertebral disk of second lumbar vertebra；Intervertebral disk of third lumbar vertebra
 
 ## 骨盆與會陰 → 骨盆器官
 
-開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon、urinary、reproductive、digestive、serous；區域內血管與神經 9 個網格。
+開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon、urinary、reproductive、digestive、serous；區域內血管與神經 14 個網格。
 
 - 關閉消化：隨之消失的血管與神經 5 個網格：Sigmoid artery ×2；Sigmoid vein；Superior rectal artery；Superior rectal vein
 - 關閉泌尿：隨之消失的血管與神經 0 個網格（沒有；此區域沒有歸屬於它的血管或神經）
 - 關閉生殖：隨之消失的血管與神經 4 個網格：uterine artery ×2；uterine vein ×2
 - 關閉漿膜：隨之消失的血管與神經 0 個網格（沒有；此區域沒有歸屬於它的血管或神經）
-- 全部器官關閉：仍顯示 0 個網格（經過、沿著的構造）：無
+- 全部器官關閉：仍顯示 5 個網格（經過、沿著的構造）：Superior hypogastric plexus；hypogastric nerve ×2；inferior hypogastric plexus ×2
 - 肌肉關閉：肌腱、腱鞘與掌腱膜（跟著肌肉的）0 個網格；其餘結締組織中肌腱樣、筋膜樣、韌帶樣構造 2 個網格：Tendinous arch of levator ani ×2
 
 ## 骨盆與會陰 → 骨盆壁
 
-開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon、urinary、reproductive；區域內血管與神經 58 個網格。
+開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon、urinary、reproductive；區域內血管與神經 64 個網格。
 
 - 關閉泌尿：隨之消失的血管與神經 0 個網格（沒有；此區域沒有歸屬於它的血管或神經）
 - 關閉生殖：隨之消失的血管與神經 0 個網格（沒有；此區域沒有歸屬於它的血管或神經）
-- 全部器官關閉：仍顯示 58 個網格（經過、沿著的構造）：Median sacral vein ×2；common iliac artery ×2；common iliac vein ×2；deep branch of superior gluteal artery ×2；external iliac artery ×3；external iliac vein ×6；iliolumbar vein ×4；inferior gluteal artery ×2；inferior gluteal nerve ×2；inferior gluteal vein ×4；internal iliac artery ×3；internal iliac vein ×10；lateral sacral vein ×3；nerve to obturator internus ×2；obturator vein ×4；superficial branch of superior gluteal artery ×2；superior gluteal artery ×2；superior gluteal vein ×3
+- 全部器官關閉：仍顯示 64 個網格（經過、沿著的構造）：Median sacral vein ×2；accessory obturator nerve ×2；common iliac artery ×2；common iliac vein ×2；deep branch of superior gluteal artery ×2；external iliac artery ×3；external iliac vein ×6；iliolumbar vein ×4；inferior gluteal artery ×2；inferior gluteal nerve ×2；inferior gluteal vein ×4；internal iliac artery ×3；internal iliac vein ×10；lateral sacral vein ×3；lumbosacral trunk ×2；nerve to obturator internus ×2；obturator vein ×4；sacral plexus ×2；superficial branch of superior gluteal artery ×2；superior gluteal artery ×2；superior gluteal vein ×3
 - 肌肉關閉：肌腱、腱鞘與掌腱膜（跟著肌肉的）0 個網格；其餘結締組織中肌腱樣、筋膜樣、韌帶樣構造 2 個網格：Tendinous arch of levator ani ×2
 
 ## 骨盆與會陰 → 會陰
@@ -113,15 +113,15 @@
 
 ## 臀區
 
-開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon；區域內血管與神經 29 個網格。
+開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon；區域內血管與神經 31 個網格。
 
-- 全部器官關閉：仍顯示 29 個網格（經過、沿著的構造）：deep branch of superior gluteal artery ×2；inferior gluteal artery ×2；inferior gluteal nerve ×2；inferior gluteal vein ×4；internal pudendal artery ×2；internal pudendal vein ×4；nerve to obturator internus ×2；obturator vein ×4；superficial branch of superior gluteal artery ×2；superior gluteal artery ×2；superior gluteal vein ×3
+- 全部器官關閉：仍顯示 31 個網格（經過、沿著的構造）：accessory obturator nerve ×2；deep branch of superior gluteal artery ×2；inferior gluteal artery ×2；inferior gluteal nerve ×2；inferior gluteal vein ×4；internal pudendal artery ×2；internal pudendal vein ×4；nerve to obturator internus ×2；obturator vein ×4；superficial branch of superior gluteal artery ×2；superior gluteal artery ×2；superior gluteal vein ×3
 - 肌肉關閉：肌腱、腱鞘與掌腱膜（跟著肌肉的）0 個網格；其餘結締組織中肌腱樣、筋膜樣、韌帶樣構造 0 個網格
 
 ## 下肢
 
-開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon；區域內血管與神經 252 個網格。
+開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon；區域內血管與神經 254 個網格。
 
-- 全部器官關閉：仍顯示 252 個網格（經過、沿著的構造）：Descending branch of lateral circumflex femoral artery ×4；Distal perforating artery ×2；Dorsal digital artery of foot ×2；Dorsal venous arch of foot ×6；Plantar metatarsal artery ×3；Plantar metatarsal vein ×2；Plantar venous arch of foot ×4；Set of common plantar digital arteries ×2；Set of dorsal digital veins ×2；Set of perforating arteries ×6；Set of perforating veins ×5；Set of plantar digital arteries proper ×3；Set of plantar digital veins ×3；Tributary of plantar venous arch ×6；anterior lateral malleolar artery ×2；anterior medial malleolar artery ×2；anterior tibial artery ×4；anterior tibial recurrent artery ×4；anterior tibial vein ×8；arcuate artery ×4；articular branch of descending genicular artery ×2；ascending and transverse branches of lateral circumflex femoral artery ×4；circumflex fibular artery ×2；deep branch of superior gluteal artery ×2；deep femoral artery ×4；deep femoral vein ×4；deep plantar artery ×3；descending genicular artery ×4；dorsal metatarsal vein ×3；dorsalis pedis artery ×4；femoral artery ×4；femoral vein ×4；fibular artery ×2；fibular vein ×7；genicular vein ×15；great saphenous vein ×2；inferior gluteal artery ×2；inferior gluteal nerve ×2；inferior gluteal vein ×4；inferior lateral genicular artery ×4；inferior medial genicular artery ×4；lateral branch of deep fibular nerve ×2；lateral circumflex femoral artery ×5；lateral circumflex femoral vein ×4；lateral dorsal cutaneous nerve ×2；lateral plantar artery ×4；lateral plantar vein ×2；lateral superior genicular artery ×4；lateral sural cutaneous nerve ×2；lateral tarsal artery ×4；medial branch of deep fibular nerve ×2；medial circumflex femoral artery ×4；medial circumflex femoral vein ×4；medial plantar artery ×4；medial superior genicular artery ×4；middle genicular artery ×4；nerve to obturator internus ×2；nerve to vastus medialis ×2；obturator vein ×4；perforating branch of deep femoral artery ×2；plantar arch ×3；popliteal artery ×4；popliteal vein ×4；posterior tibial artery ×4；posterior tibial vein ×4；saphenous branch of descending genicular artery ×2；small saphenous vein ×4；superficial branch of superior gluteal artery ×2；superficial medial plantar artery ×3；superior gluteal artery ×2；superior gluteal vein ×3
+- 全部器官關閉：仍顯示 254 個網格（經過、沿著的構造）：Descending branch of lateral circumflex femoral artery ×4；Distal perforating artery ×2；Dorsal digital artery of foot ×2；Dorsal venous arch of foot ×6；Plantar metatarsal artery ×3；Plantar metatarsal vein ×2；Plantar venous arch of foot ×4；Set of common plantar digital arteries ×2；Set of dorsal digital veins ×2；Set of perforating arteries ×6；Set of perforating veins ×5；Set of plantar digital arteries proper ×3；Set of plantar digital veins ×3；Tributary of plantar venous arch ×6；accessory obturator nerve ×2；anterior lateral malleolar artery ×2；anterior medial malleolar artery ×2；anterior tibial artery ×4；anterior tibial recurrent artery ×4；anterior tibial vein ×8；arcuate artery ×4；articular branch of descending genicular artery ×2；ascending and transverse branches of lateral circumflex femoral artery ×4；circumflex fibular artery ×2；deep branch of superior gluteal artery ×2；deep femoral artery ×4；deep femoral vein ×4；deep plantar artery ×3；descending genicular artery ×4；dorsal metatarsal vein ×3；dorsalis pedis artery ×4；femoral artery ×4；femoral vein ×4；fibular artery ×2；fibular vein ×7；genicular vein ×15；great saphenous vein ×2；inferior gluteal artery ×2；inferior gluteal nerve ×2；inferior gluteal vein ×4；inferior lateral genicular artery ×4；inferior medial genicular artery ×4；lateral branch of deep fibular nerve ×2；lateral circumflex femoral artery ×5；lateral circumflex femoral vein ×4；lateral dorsal cutaneous nerve ×2；lateral plantar artery ×4；lateral plantar vein ×2；lateral superior genicular artery ×4；lateral sural cutaneous nerve ×2；lateral tarsal artery ×4；medial branch of deep fibular nerve ×2；medial circumflex femoral artery ×4；medial circumflex femoral vein ×4；medial plantar artery ×4；medial superior genicular artery ×4；middle genicular artery ×4；nerve to obturator internus ×2；nerve to vastus medialis ×2；obturator vein ×4；perforating branch of deep femoral artery ×2；plantar arch ×3；popliteal artery ×4；popliteal vein ×4；posterior tibial artery ×4；posterior tibial vein ×4；saphenous branch of descending genicular artery ×2；small saphenous vein ×4；superficial branch of superior gluteal artery ×2；superficial medial plantar artery ×3；superior gluteal artery ×2；superior gluteal vein ×3
 - 肌肉關閉：肌腱、腱鞘與掌腱膜（跟著肌肉的）0 個網格；其餘結締組織中肌腱樣、筋膜樣、韌帶樣構造 38 個網格：Interosseous membrane of leg ×2；anterior talofibular ligament ×2；anterior tibiotalar ligament ×2；calcaneofibular ligament ×2；femoral sheath ×2；fibular collateral ligament ×2；flexor retinaculum of ankle ×2；inferior extensor retinaculum of foot ×2；inferior fibular retinaculum ×2；lateral patellar retinaculum ×2；long plantar ligament ×2；medial patellar retinaculum ×2；patellar ligament ×2；plantar aponeurosis ×2；plantar calcaneonavicular ligament ×2；posterior talofibular ligament ×2；superior extensor retinaculum of foot ×2；superior fibular retinaculum ×2；tendinous arch of soleus ×2
 
