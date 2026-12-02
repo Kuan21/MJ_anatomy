@@ -1,6 +1,6 @@
 # PROGRESS（自動排程交接檔）
 
-最後更新：2026-12-01。分支：`claude/local-auto`（不推 main、不刪檔）。
+最後更新：2026-12-02。分支：`claude/local-auto`（不推 main、不刪檔）。
 依據：`ROADMAP.md`「穩定期」、`CLAUDE.md`、`git log`、開放 PR 清單。
 
 ## 目前狀態
@@ -742,6 +742,11 @@
 - 2026-12-01（第一百四十一次）：推送先前已在本機合併的 main，沒有改程式、模型、解剖內容或網站。
   - 上一次排程在本機已合併 main 到 #498（f7ce912c，骨盆區域標示：閉孔緣、骨盆入口、肋緣），但沒有推送也沒有更新本檔；這次一併推送（本分支比遠端多 40 個 commit，全部來自 main 與上次的路徑修正）。
   - `git fetch` 後 main 仍在 #498，不需要再合併；`scripts/` 與 `app/` 內沒有新的 `URL(...).pathname` 寫法；`work/`、`supplement-stream.json.gz` 仍缺。
+  - 本機通過：七個 `test-centreline-*`、`check-no-notes`、`check:zh`（370 個檔）。其餘仍等「待我決定」。
+
+- 2026-12-02（第一百四十二次）：只查狀態，沒有改程式、模型、解剖內容或網站。
+  - `git fetch` 後 main 仍在 #498（f7ce912c），本分支已含全部 main 的 commit，也與遠端同步，不需要合併；`work/`、`supplement-stream.json.gz` 仍缺。
+  - 工作目錄裡的 `package-lock.json`（npm 只調換 `license` 欄位位置）與四個 `scripts/_diag-*.mjs`（2026-11-13／14 的診斷用腳本）是先前留下的未提交檔，這次不提交也不刪除。
   - 本機通過：七個 `test-centreline-*`、`check-no-notes`、`check:zh`（370 個檔）。其餘仍等「待我決定」。
 
 ## 進行中／等審核
