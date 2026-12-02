@@ -1,11 +1,11 @@
 # PROGRESS（自動排程交接檔）
 
-最後更新：2026-12-02。分支：`claude/local-auto`（不推 main、不刪檔）。
+最後更新：2026-12-03。分支：`claude/local-auto`（不推 main、不刪檔）。
 依據：`ROADMAP.md`「穩定期」、`CLAUDE.md`、`git log`、開放 PR 清單。
 
 ## 目前狀態
 - 專案處於**穩定期**（2026-11-08 起）：暫停新功能，只修顯示錯誤；所有 PR 都要使用者人工審核，不可自行 merge。
-- main 最新：#498（f7ce912c）。本分支已合併 main 到 #498（2026-12-01 第一百四十一次）。
+- main 最新：#529（2d08cd7b）。本分支已合併 main 到 #529（2026-12-03 第一百四十三次推送）。
 - **main 已經有中心線連續性檢查**（#281、#328：`scripts/check-centerlines.mjs`、基準 `docs/centerline-known.json` 57 條，已在 `npm run check` 內）。本分支的 `check-centreline-continuity.mjs` 是另一套做法，見「待我決定」。
 - 開放 PR（下列是 2026-11-11 的清單；本機沒有 `gh`，之後沒有再查，main 已合併到 #338，清單很可能已過時）：
   - #223 心臟腔內構造與標籤（部分完成）
@@ -747,6 +747,11 @@
 - 2026-12-02（第一百四十二次）：只查狀態，沒有改程式、模型、解剖內容或網站。
   - `git fetch` 後 main 仍在 #498（f7ce912c），本分支已含全部 main 的 commit，也與遠端同步，不需要合併；`work/`、`supplement-stream.json.gz` 仍缺。
   - 工作目錄裡的 `package-lock.json`（npm 只調換 `license` 欄位位置）與四個 `scripts/_diag-*.mjs`（2026-11-13／14 的診斷用腳本）是先前留下的未提交檔，這次不提交也不刪除。
+  - 本機通過：七個 `test-centreline-*`、`check-no-notes`、`check:zh`（370 個檔）。其餘仍等「待我決定」。
+
+- 2026-12-03（第一百四十三次）：推送先前已在本機合併的 main，沒有改程式、模型、解剖內容或網站。
+  - 上一次排程在本機已合併 main 到 #529（2d08cd7b，腰薦神經叢），但沒有推送也沒有更新本檔；這次一併推送。
+  - `git fetch` 後 main 仍在 #529，不需要再合併。#529 新進的腳本（`lumbosacral-plexus.mjs`、`paokao-build.mjs`、`check-cards.mjs`、`browser/plexus-shots.cjs`）沒有 `URL(...).pathname` 讀檔寫法；`work/`、`supplement-stream.json.gz` 仍缺。
   - 本機通過：七個 `test-centreline-*`、`check-no-notes`、`check:zh`（370 個檔）。其餘仍等「待我決定」。
 
 ## 進行中／等審核
