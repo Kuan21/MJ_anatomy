@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import {quizModule} from './quiz-modules.mjs';
 const {normalizeAtlasSystems} = await quizModule('app/mj-system-classifier.ts');
-const {structureProfile} = await quizModule('app/mj-structure-info.ts');
+const {structureProfile, cardExtraFor} = await quizModule('app/mj-structure-info.ts');
 const {correctedPartName} = await quizModule('app/mj-part-regions.ts');
 const atlas = normalizeAtlasSystems(JSON.parse(fs.readFileSync(new URL('../public/models/atlas.json', import.meta.url), 'utf8')));
 const FAMILY = {Muscle: ['muscular', 'cardiac'], Nerve: ['nervous'], Bone: ['skeletal'], Vein: ['venous']};
@@ -21,7 +21,10 @@ for (const p of atlas.parts) {
   for (const part of stream.parts) {
     const card = cards[part.id]; if (!card || !LABELS[card.kind]) continue;
     const profile = structureProfile(card.name, part.system, part), got = profile.facts.map(f => f.labelZh);
-    const extra = got.filter(l => !LABELS[card.kind].includes(l) && l !== '模型末端'), empty = profile.facts.filter(f => !f.valueEn || !f.valueZh).map(f => f.labelZh);
+    // a field of the structure's own quiz card text (app/quiz/card-data.ts, the text the main card and the quiz share) is its own, not borrowed: the lumbar plexus card
+    // there lists 來源 and 主要分支 (a surface mark never takes that text: app/mj-structure-info.ts isSurfaceMark)
+    const own = cardExtraFor(card.name) ?? {};
+    const extra = got.filter(l => !LABELS[card.kind].includes(l) && l !== '模型末端' && !(l in own)), empty = profile.facts.filter(f => !f.valueEn || !f.valueZh).map(f => f.labelZh);
     if (extra.length || empty.length) bad.push(`${part.id} ${card.name} (${card.kind}) has fields ${got.join('／')}${empty.length ? '; empty: ' + empty.join('／') : ''}`);
     if (card.kind === 'landmark' && !(got.includes('所在骨骼') && got.includes('描述'))) bad.push(`${part.id} ${card.name} must show its bone and a description`);
     if (card.kind === 'muscle' && got.length !== 4) bad.push(`${part.id} ${card.name} must show origin, insertion, innervation and action`);

@@ -24,14 +24,14 @@ const SYS = {skeletal: '骨', muscular: '肌肉', arterial: '動脈', venous: '�
 function list(key, sub) {
   const set = bar.regionMembers(index, parts, key, sub, 'both');
   const groups = new Map();
-  for (const id of set.focus) {
+  for (const id of set.focus.filter(i => !set.context.includes(i))) {   // the faded context trunks are not members
     const p = index.byId.get(id), k = p.system + '|' + base(p.name).toLowerCase();
     const g = groups.get(k) || {system: p.system, name: base(p.name), n: 0};
     g.n++; groups.set(k, g);
   }
   const bySystem = new Map();
   for (const g of groups.values()) { if (!bySystem.has(g.system)) bySystem.set(g.system, []); bySystem.get(g.system).push(g); }
-  return {count: set.focus.length, names: groups.size, faded: set.faded.length, bySystem};
+  return {count: set.focus.length - set.context.length, names: groups.size, faded: set.faded.length - set.context.length, bySystem};
 }
 const defs = bar.REGION_BAR.filter(r => r.key !== 'whole');
 let md = '# 區域歸屬清單（頂部區域列）\n\n由 `node scripts/list-region-members.mjs` 產生，規則在 `app/mj-region-bar.ts`。左右合併、同名多段以「×數量」表示。**需人工審核**：這份清單是依名稱與位置高度的規則分的，請特別核對背部、臀區、骨盆與會陰的邊界。\n\n';
