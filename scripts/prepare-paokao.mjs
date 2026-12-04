@@ -5,16 +5,19 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {createStream, simplify, weldByPosition} from './lib/stream-writer.mjs';
+import {islands} from './lib/bone-regions.mjs';
+import {merge} from './lib/paokao-util.mjs';
 import {buildAll} from './lib/paokao-build.mjs';
 import {quizModule} from './quiz-modules.mjs';
 import {expand, attachment, originLevel, bridge, TOLERANCE} from './lib/topology.mjs';
+import {isGroinPair} from './lib/groin-weld.mjs';
 import {ARTERIES, VEINS} from './topology-spec.mjs';
 import {planFreeEnds, applyFreeEnds} from './lib/paokao-vessel-tips.mjs';
 import {atlas as rawAtlas, geom as rawGeom} from './audit-vessel-ends.mjs';
 
 const root = new URL('../', import.meta.url), file = f => fileURLToPath(new URL(f, root));
 const out = new URL('public/models/stream/', root), dir = new URL('public/models/paokao/', root), manifest = new URL('paokao-stream.json.gz', dir);
-const inputs = ['scripts/prepare-paokao.mjs', 'scripts/lib/rln-groove.mjs', 'scripts/lib/nerve-corrections.mjs', 'scripts/lib/topology.mjs', 'scripts/lib/tube-tips.mjs', 'scripts/lib/paokao-vessel-tips.mjs', 'scripts/lib/vessel-tip-shape.mjs', 'scripts/audit-vessel-ends.mjs', 'scripts/topology-spec.mjs', 'app/biomechanics-v2/tissue-bindings.json', 'app/biomechanics-v2/body-bindings.json', 'app/mj-part-regions.ts', 'scripts/lib/paokao-build.mjs', 'scripts/lib/tendon-cut.mjs', 'scripts/lib/tendon-build.mjs', 'scripts/lib/tendon-set.mjs', 'scripts/tendon/upper-limb-cuts.mjs', 'scripts/tendon/lower-limb-cuts.mjs', 'scripts/data/zanatomy-upper-limb.json.gz', 'scripts/data/zanatomy-lower-limb.json.gz', 'scripts/paokao-structures/zanatomy-upper-limb.mjs', 'app/biomechanics-v2/tissue-bindings.json', 'scripts/lib/paokao-util.mjs', 'scripts/lib/paokao-world.mjs', 'scripts/lib/nerve-schematics.mjs', 'public/models/atlas.json', 'public/models/nerve-stream.json',
+const inputs = ['scripts/prepare-paokao.mjs', 'scripts/lib/bone-regions.mjs', 'scripts/lib/surface-marks.mjs', 'scripts/lib/rln-groove.mjs', 'scripts/lib/nerve-corrections.mjs', 'scripts/lib/topology.mjs', 'scripts/lib/tube-tips.mjs', 'scripts/lib/paokao-vessel-tips.mjs', 'scripts/lib/vessel-tip-shape.mjs', 'scripts/audit-vessel-ends.mjs', 'scripts/topology-spec.mjs', 'app/biomechanics-v2/tissue-bindings.json', 'app/biomechanics-v2/body-bindings.json', 'app/mj-part-regions.ts', 'scripts/lib/paokao-build.mjs', 'scripts/lib/tendon-cut.mjs', 'scripts/lib/tendon-build.mjs', 'scripts/lib/tendon-set.mjs', 'scripts/tendon/upper-limb-cuts.mjs', 'scripts/tendon/lower-limb-cuts.mjs', 'scripts/data/zanatomy-upper-limb.json.gz', 'scripts/data/zanatomy-lower-limb.json.gz', 'scripts/paokao-structures/zanatomy-upper-limb.mjs', 'app/biomechanics-v2/tissue-bindings.json', 'scripts/lib/paokao-util.mjs', 'scripts/lib/paokao-world.mjs', 'scripts/lib/nerve-schematics.mjs', 'public/models/atlas.json', 'public/models/nerve-stream.json',
   'public/models/supplement/supplement-stream.json.gz', 'public/models/serous/serous-stream.json.gz', ...fs.readdirSync(file('scripts/paokao-structures')).map(f => 'scripts/paokao-structures/' + f)];
 const hash = createHash('sha256').update(inputs.map(f => fs.readFileSync(file(f))).join('')).digest('hex'), stamp = file('work/paokao.stamp');
 try { if (fs.readFileSync(stamp, 'utf8') === hash && fs.existsSync(manifest) && fs.existsSync(file('app/mj-paokao.json')) && fs.existsSync(file('app/biomechanics-v2/paokao-bindings.json')) && fs.existsSync(file('app/biomechanics-v2/tendon-bindings.json'))) { console.log('Paokao structures: up to date.'); process.exit(0); } } catch {}
@@ -30,6 +33,8 @@ for (const rel of [...expand(ARTERIES, 'artery'), ...expand(VEINS, 'vein')]) {
   if (att.missing) { topology.push({...rel, status: 'mesh missing: ' + att.missing}); continue; }
   const level = originLevel(U, w, rel), needs = att.gap > TOLERANCE || (level != null && att.point[1] < level - (rel.rule.originBelow.tolMm ?? 12) / 1000);
   const row = {child: rel.child, parent: rel.parent, gapMm: +(att.gap * 1000).toFixed(1), status: needs ? 'fixed' : 'ok'};
+  // the external iliac vessel runs on past the top of the femoral vessel in the atlas; the stream cuts that tail and joins the two with a tapered tube (scripts/lib/groin-weld.mjs), so a connector here would stand beside it
+  if (needs && isGroinPair(rel.child, rel.parent)) { row.status = 'groin weld'; topology.push(row); continue; }
   if (needs) {
     if (created.has(rel.child)) throw new Error(`topology: new structure ${rel.child} does not touch ${rel.parent} (${row.gapMm} mm)`);
     const b = bridge(U, w, rel, att); if (!b) continue;
@@ -50,7 +55,7 @@ fs.writeFileSync(file('docs/topology-report.json'), JSON.stringify(topology, nul
 const {anatomicalRegion, anatomicalSide, anatomicalSubregion} = await quizModule('app/mj-part-regions.ts');
 const tissueJson = JSON.parse(fs.readFileSync(file('app/biomechanics-v2/tissue-bindings.json'), 'utf8')), bodyJson = JSON.parse(fs.readFileSync(file('app/biomechanics-v2/body-bindings.json'), 'utf8'));
 const atlasParts = JSON.parse(fs.readFileSync(file('public/models/atlas.json'), 'utf8')).parts, atlasByName = new Map(atlasParts.map(p => [p.name, p]));
-const bindings = {tissue: {}, body: {}, rigid: {}};
+const bindings = {tissue: {}, body: {}, rigid: {}, trunkBlend: {}};
 const boundsOf = g => { const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let i = 0; i < g.positions.length; i += 3) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], g.positions[i + k]); hi[k] = Math.max(hi[k], g.positions[i + k]); } return [lo, hi]; };
 const ARM_PROFILE = {humerus: 'arm', scapula: 'scapular', clavicle: 'clavicular', radius: 'forearm', ulna: 'forearm'};
 function bind(id, s) {
@@ -71,6 +76,11 @@ function bind(id, s) {
   // A bone landmark on a bone of the shoulder girdle or arm moves rigidly with that bone (app/mj-motion.ts gives it the bone's transform). Bound as soft tissue
   // (the 'arm' and 'scapular' profiles of the muscles) the tubercles of the humerus were carried 10 to 26 cm off the bone when the elbow bent.
   if (s.kind === 'landmark' && hostWord && (side === 'left' || side === 'right')) { bindings.rigid[id] = {name: s.name, side, host: host.id, hostName: host.name}; return; }
+  // A landmark on the hip bones, sacrum or coccyx stays with the pelvis, the fixed base (no binding): bound by the region of its name (sciatic, obturator → lower limb) it was
+  // carried off by the leg in hip flexion while the bone stayed (scripts/check-schematic-models.mjs).
+  if (s.kind === 'landmark' && host && /^(?:(?:Left|Right) hip bone|Sacrum|Coccyx)$/.test(host.name)) return;
+  // A landmark on a rib, costal cartilage or the sternum (costal margin, jugular notch) bends with the thoracic cage in trunk motion like the bone under it (app/biomechanics-v2/body-motion.ts blends those by height).
+  if (s.kind === 'landmark' && host && /\b(rib|costal cartilage|sternum|manubrium|xiphoid)\b/i.test(host.name)) { bindings.trunkBlend[id] = {name: s.name, host: host.id, hostName: host.name}; return; }
   if ((region === 'upper-limb' || hostWord || axillaryBranch) && (side === 'left' || side === 'right')) {
     bindings.tissue[id] = {name: s.name, side, profile: ARM_PROFILE[hostWord] ?? 'path'};
   } else if (region === 'lower-limb' && (side === 'left' || side === 'right')) {
@@ -111,13 +121,20 @@ for (const s of built) {
   // Surface patches come out of a locally refined bone mesh with thousands of coplanar triangles: weld, then collapse the flat interior but keep the outline.
   let {positions, indices} = s.geometry;
   const cap = s.cap ?? (['fascia', 'fascia-dense', 'sheath', 'aponeurosis'].includes(s.kind) ? 2500 : 700);
-  if (indices.length / 3 > cap) { const w = weldByPosition(positions, indices); ({positions, indices} = await simplify(w.positions, w.indices, cap, s.error ?? .003, ['LockBorder'])); }
+  // Surface marks (scripts/paokao-structures/pelvis-regions.mjs …) give an absolute tolerance in metres (`errorAbs`): meshopt's error is relative to the mesh size, and a mark must stay
+  // within a fraction of a millimetre of its bone; their borders may move by that tolerance too (a locked border keeps the refined outline and most of the triangles).
+  if (s.errorAbs && indices.length / 3 > 60) { let lo = Infinity, hi = -Infinity, size = 0; for (let k = 0; k < 3; k++) { lo = Infinity; hi = -Infinity; for (let i = k; i < positions.length; i += 3) { lo = Math.min(lo, positions[i]); hi = Math.max(hi, positions[i]); } size = Math.max(size, hi - lo); }
+    const w = weldByPosition(positions, indices); ({positions, indices} = await simplify(w.positions, w.indices, 60, s.errorAbs / Math.max(.005, size), []));
+    // simplifying can leave a few triangles cut off from the patch: keep the patch (and any piece of it at least 30 triangles), drop the specks
+    ({positions, indices} = merge(islands({positions, indices})));
+  }
+  else if (indices.length / 3 > cap) { const w = weldByPosition(positions, indices); ({positions, indices} = await simplify(w.positions, w.indices, cap, s.error ?? .003, ['LockBorder'])); }
   if (roundedPlans.has(s)) { positions = Float32Array.from(positions); roundedStats.tapered += applyFreeEnds(positions, indices, roundedPlans.get(s)); }
   bind(id, s);
   if (!s.sibling) firstId.set(s.name, id);
   stream.add({id, conceptId: s.connector ? s.concept : s.sibling ? firstId.get(s.name) : id, name: s.name, system: s.system, schematic: !s.connector && !s.model, kind: s.kind, ...(s.model ? {model: s.model} : {}), ...(s.sex ? {sex: s.sex} : {})}, positions, indices);
   if (s.connector) continue;
-  cards[id] = {lung: s.card?.lung, name: s.name, zh: s.zh, system: s.system, kind: s.kind, model: s.model, origin: s.card?.origin, course: s.card?.course, supply: s.card?.supply, insertion: s.card?.insertion, nerve: s.card?.nerve, action: s.card?.action, extra: s.card?.extra, note: s.note, refs: s.refs, parent: s.parent};
+  cards[id] = {lung: s.card?.lung, name: s.name, zh: s.zh, system: s.system, kind: s.kind, model: s.model, origin: s.card?.origin, course: s.card?.course, supply: s.card?.supply, insertion: s.card?.insertion, nerve: s.card?.nerve, action: s.card?.action, extra: s.card?.extra, note: s.note, refs: s.refs, parent: s.parent, ...(s.hosts ? {hosts: s.hosts} : {}), ...(s.bridge ? {bridge: true} : {})};
 }
 const info = stream.finish({source: 'Generated for this atlas from standard anatomical descriptions of each structure, placed on landmarks measured on the atlas meshes', license: 'Generated by this project; no third-party geometry', attribution: 'Schematic structures built for this atlas by scripts/prepare-paokao.mjs.'}, manifest);
 fs.writeFileSync(file('app/biomechanics-v2/paokao-bindings.json'), JSON.stringify(bindings));

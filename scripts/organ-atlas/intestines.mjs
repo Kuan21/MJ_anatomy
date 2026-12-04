@@ -129,7 +129,11 @@ export function build({atlasPart, paokaoPart, writer}) {
   const arterySystem = (ids, wall, {stems, tiers, bulge, recta, from, other = []}) => {
     const step = Math.max(1, Math.floor(ids.length / stems)), picked = ids.filter((_, k) => k % step === 0).slice(0, stems), wallV = verticesOf(meshes.get(wall));
     const loopsV = picked.map(id => verticesOf(W(atlasPart(id)))).sort((p, q) => centroid(q)[1] - centroid(p)[1]);
-    const paths = loopsV.map((pv, k) => { const y = lerp([0, from[0], 0], [0, from[1], 0], loopsV.length > 1 ? k / (loopsV.length - 1) : .5)[1], s0 = smaAt(lerp(trunk.at(-1)[1] + .005, trunk[0][1] - .01, y)), wn = nearestOf(pv, s0);
+    const trunkBottom = trunk.at(-1)[1] + .005, trunkTop = trunk[0][1] - .01;
+    const paths = loopsV.map((pv, k) => {
+      const fraction = loopsV.length > 1 ? k / (loopsV.length - 1) : .5;
+      const heightFraction = from[0] + (from[1] - from[0]) * fraction;
+      const s0 = smaAt(trunkBottom + (trunkTop - trunkBottom) * heightFraction), wn = nearestOf(pv, s0);
       const f = t => add(lerp(s0, wn, t), [0, 0, .004 * Math.sin(Math.PI * t)]); f.dir = unit(sub(wn, s0)); return f; });
     const last = tiers.at(-1), tubes = [];
     for (const path of paths) tubes.push(tubeThrough([0, .25, .5, .75, 1].map(f => path(f * last)), .0011, .0008, 8, 10));

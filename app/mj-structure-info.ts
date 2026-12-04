@@ -433,7 +433,7 @@ const LOBES:Record<string,{loc:[string,string];seg:[string,string];bound:[string
  'upper lobe of left lung':{loc:['Upper part of the left lung, above and in front of the oblique fissure, including the lingula','左肺上部，斜裂之前上方，含舌葉'],seg:['Apicoposterior, anterior, superior lingular and inferior lingular segments','尖後段、前段、上舌段、下舌段'],bound:['Oblique fissure behind; cardiac notch on the front edge','後方以斜裂為界；前緣有心切跡']},
  'lower lobe of left lung':{loc:['Lower and back part of the left lung, behind the oblique fissure; its base rests on the diaphragm','左肺後下部，斜裂之後；底部貼在橫膈上'],seg:['Superior, anteromedial basal, lateral basal and posterior basal segments','上段、前內基底段、外側基底段、後基底段'],bound:['Oblique fissure in front','前方以斜裂為界']},
 };
-const KIND_LABEL:Record<string,[string,string]>={artery:['Artery','動脈'],vein:['Vein','靜脈'],nerve:['Nerve','神經'],vessel:['Lymphatic vessel','淋巴管'],ligament:['Ligament','韌帶'],tendon:['Tendon','肌腱'],fascia:['Fascia','筋膜'],'fascia-dense':['Fascia','筋膜'],retinaculum:['Retinaculum','支持帶'],aponeurosis:['Aponeurosis','腱膜'],membrane:['Membrane','膜'],sheath:['Sheath','鞘'],ganglion:['Ganglion','神經節'],plexus:['Plexus','神經叢'],space:['Space','間隙'],landmark:['Bone landmark','骨性標誌'],muscle:['Muscle','肌肉'],surface:['Surface mark','表面標記'],gland:['Gland','腺體'],organ:['Organ','器官']};
+const KIND_LABEL:Record<string,[string,string]>={artery:['Artery','動脈'],vein:['Vein','靜脈'],nerve:['Nerve','神經'],vessel:['Lymphatic vessel','淋巴管'],ligament:['Ligament','韌帶'],tendon:['Tendon','肌腱'],fascia:['Fascia','筋膜'],'fascia-dense':['Fascia','筋膜'],retinaculum:['Retinaculum','支持帶'],aponeurosis:['Aponeurosis','腱膜'],membrane:['Membrane','膜'],sheath:['Sheath','鞘'],ganglion:['Ganglion','神經節'],plexus:['Plexus','神經叢'],space:['Space','間隙'],landmark:['Bone landmark','骨性標誌'],region:['Organ part','器官部位'],muscle:['Muscle','肌肉'],surface:['Surface mark','表面標記'],gland:['Gland','腺體'],organ:['Organ','器官']};
 const SCHEMATIC_NOTE_ZH2='示意模型：公開人體圖譜（BodyParts3D、Z-Anatomy）沒有此構造的三維模型，這裡依教科書走行與位置以簡化形態繪製；粗細、彎曲與分支僅供辨認方向，不是實測形狀。';
 const SCHEMATIC_NOTE_EN2='Schematic model: neither BodyParts3D nor Z-Anatomy has a 3D model of this structure. It is drawn in simplified form from the textbook course and position; calibre, curvature and branching are for orientation only, not measured.';
 function paokaoProfile(rawName:string,system:SystemId,part?:Part):StructureProfile{
@@ -464,6 +464,7 @@ function paokaoProfile(rawName:string,system:SystemId,part?:Part):StructureProfi
  }
  else if(k==='nerve'||k==='ganglion'||k==='plexus'){L(k==='nerve'?'Nerve roots':'Origin',k==='nerve'?'神經根':'來源',card.origin);L('Course','走向',card.course);L('Supply','支配範圍',card.supply);}
  else if(k==='organ'||k==='gland'||k==='surface'){L('Location','位置',card.origin);L('Structure and relations','構造／毗鄰關係',card.course);L('Blood supply and nerves','血液供應／神經',card.supply);}
+ else if(k==='region'){L('Organ','所在器官',card.origin);L('Description','描述',card.course);L('Related structures','相關構造',card.supply);}
  else if(k==='landmark'){
   // Bone, description, then what is attached to it and what lies next to it. The card holds one sentence group about the role; its parts that speak of an origin, insertion or attachment become Attachments, the rest Related structures.
   L('Bone','所在骨骼',card.origin);L('Description','描述',card.course);
@@ -506,7 +507,8 @@ function withCardExtras(p:StructureProfile,names:(string|undefined)[]):Structure
  const facts=[...p.facts],added:BilingualFact[]=[];
  for(const [label,v] of Object.entries(extra)){
   const fact:BilingualFact={labelEn:EXTRA_LABEL_EN[label]??label,labelZh:label,valueEn:v.en??'',valueZh:v.zh};
-  const at=facts.findIndex(f=>f.labelZh===label||(f.labelEn===fact.labelEn&&label!=='所屬關節'));
+  // the quiz text's 來源 of a nerve is the 神經根 field of a schematic nerve card: it replaces it rather than saying the origin twice
+  const at=facts.findIndex(f=>f.labelZh===label||(f.labelEn===fact.labelEn&&label!=='所屬關節')||(label==='來源'&&f.labelZh==='神經根'));
   if(at>=0)facts[at]=fact;else added.push(fact);
  }
  const note=facts.findIndex(f=>f.labelZh==='模型'||f.labelZh==='模型末端');
@@ -535,8 +537,12 @@ export function withBrainCard(p:StructureProfile,index:Map<string,BrainCardLite>
  const facts=[...p.facts],note=facts.findIndex(f=>f.labelZh==='模型'||f.labelZh==='模型末端');
  return{...p,facts:note>=0?[...facts.slice(0,note),...added,...facts.slice(note)]:[...facts,...added]};
 }
+/** A landmark or region patch on a bone or organ surface (scripts/paokao-structures/pelvis-regions.mjs …): it keeps its own card. */
+export function isSurfaceMark(part?:{id:string}):boolean{return!!part&&['landmark','region'].includes(PAOKAO[part.id]?.kind??'');}
 export function structureProfile(rawName:string,system:SystemId,part?:Part):StructureProfile{
- let p=withCardExtras(structureProfileRaw(rawName,system,part),[part?.name,rawName]);
+ // A surface mark (a landmark or region patch on a bone or organ) keeps its own card: the quiz card text of a structure that merely shares its name (the arcuate line of
+ // the rectus sheath for the arcuate line of the ilium; the pubic symphysis joint for its mark on the pubic bones) is not merged into it.
+ let p=isSurfaceMark(part)?structureProfileRaw(rawName,system,part):withCardExtras(structureProfileRaw(rawName,system,part),[part?.name,rawName]);
  const variant=system==='arterial'?ORIGIN_VARIANTS.find(v=>v.test.test((part?.name??rawName).trim())):undefined;
  if(variant&&p.facts){
   const origin:BilingualFact={labelEn:'Origin',labelZh:'來源',valueEn:variant.en,valueZh:variant.zh},at=p.facts.findIndex(f=>f.labelZh==='來源'||f.labelEn==='Origin');

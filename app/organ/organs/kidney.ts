@@ -7,6 +7,9 @@ const groups: OrganGroupDef[] = [
   {id: 'medulla', en: 'Renal medulla: pyramids and papillae', zh: '腎髓質：錐體與乳頭', layer: 4, on: true},
   {id: 'collecting', en: 'Calyces and renal pelvis', zh: '腎盞與腎盂', layer: 3, on: true},
   {id: 'sinus', en: 'Renal sinus', zh: '腎竇', layer: 2, on: false},
+  {id: 'trunks', en: 'Aorta and inferior vena cava', zh: '腹主動脈與下腔靜脈', layer: 0, on: false},
+  {id: 'veins', en: 'Renal veins', zh: '腎靜脈', layer: 0, on: false},
+  {id: 'arteries', en: 'Renal arteries', zh: '腎動脈', layer: 1, on: false},
   {id: 'context', en: 'Ureter and suprarenal gland', zh: '輸尿管與腎上腺', layer: 1, on: true},
   {id: 'info', en: 'Capsule, hilum and medulla (card only)', zh: '被膜、腎門與髓質（只有資訊卡）', layer: -1, on: true},
 ];
@@ -150,16 +153,76 @@ const parts: OrganPartDef[] = [
   },
 ];
 
+const arteryCard = (course: [string, string], rel: [string, string], fn: [string, string]): OrganCard => ({course: {en: course[0], zh: course[1]}, rel: {en: rel[0], zh: rel[1]}, blood: {en: 'A branch of the abdominal aorta (the renal artery arises at about L1–L2, below the superior mesenteric artery); each kidney receives about a fifth of the cardiac output.', zh: '腹主動脈的分支（腎動脈約在第 1、2 腰椎處，於上腸繫膜動脈起點下方發出）；兩腎合計接受約五分之一的心輸出量。'}, nerve: kidneyNerve, fn: {en: fn[0], zh: fn[1]}});
+const hilumOrder: [string, string] = ['At the hilum the order from front to back is renal vein, renal artery, renal pelvis.', '在腎門由前向後依序是腎靜脈、腎動脈、腎盂。'];
+const vessels: OrganPartDef[] = [
+  ...pair(s => ({key: `${s.w} renal artery`, ...side(s, 'renal artery', '腎動脈'), group: 'arteries', color: '#c0392b', side: s.side, quizSystem: 'arterial' as const,
+    card: arteryCard(['Leaves the aorta at the side, runs outwards behind the renal vein and divides at the hilum into an anterior and a posterior division. ' + (s.side === 'right' ? 'The right artery is longer: it passes behind the inferior vena cava.' : 'The left artery is shorter and passes behind the left renal vein.'), '由主動脈側壁發出，在腎靜脈後方向外走，到腎門分成前支與後支。' + (s.side === 'right' ? '右腎動脈較長，從下腔靜脈後方通過。' : '左腎動脈較短，從左腎靜脈後方通過。')],
+      hilumOrder, ['Brings blood to the kidney; the first branches (inferior suprarenal and ureteric) are given off before and at the hilum.', '把血液送到腎；下腎上腺動脈與輸尿管支在腎門前後發出。']),
+  })),
+  ...pair(s => ({key: `${s.w} anterior division of renal artery`, ...side(s, 'anterior division of renal artery', '腎動脈前支'), group: 'arteries', color: '#d65a4a', side: s.side, quizSystem: 'arterial' as const,
+    card: arteryCard(['The larger of the two divisions; it passes in front of the renal pelvis and gives the superior, anterior superior, anterior inferior and inferior segmental arteries.', '兩支中較粗的一支，經腎盂前方，發出上段、上前段、下前段與下段動脈。'],
+      ['It lies between the renal vein (in front) and the renal pelvis (behind).', '位於腎靜脈（前）與腎盂（後）之間。'], ['Supplies most of the kidney: the anterior part and both poles.', '供應腎的大部分：前部與上下兩極。']),
+  })),
+  ...pair(s => ({key: `${s.w} posterior division of renal artery`, ...side(s, 'posterior division of renal artery', '腎動脈後支'), group: 'arteries', color: '#a93226', side: s.side, quizSystem: 'arterial' as const,
+    card: arteryCard(['The smaller division; it runs behind the renal pelvis and becomes the posterior segmental artery.', '較細的一支，經腎盂後方，延續為後段動脈。'],
+      ['It lies behind the renal pelvis.', '位於腎盂後方。'], ['Supplies the middle part of the posterior surface.', '供應腎後面中段。']),
+  })),
+  ...pair(s => ({key: `${s.w} superior segmental artery`, ...side(s, 'superior segmental artery', '上節段動脈'), group: 'arteries', color: '#e0705f', side: s.side, quizSystem: 'arterial' as const,
+    card: arteryCard(['A segmental branch of the anterior division that goes to the upper pole; segmental arteries are end arteries, with no anastomoses between segments.', '腎動脈前支的節段分支，走向上極；節段動脈是終動脈，各節段之間沒有吻合。'],
+      ['It enters the sinus above the renal pelvis and the major calyx of the upper pole.', '在腎盂與上大盞上方進入腎竇。'], ['Supplies the upper (superior) segment of the kidney.', '供應腎的上節段。']),
+  })),
+  ...pair(s => ({key: `${s.w} inferior segmental artery`, ...side(s, 'inferior segmental artery', '下節段動脈'), group: 'arteries', color: '#e0705f', side: s.side, quizSystem: 'arterial' as const,
+    card: arteryCard(['A segmental branch of the anterior division that goes to the lower pole; it is an end artery.', '腎動脈前支的節段分支，走向下極，是終動脈。'],
+      ['It enters the sinus below the renal pelvis; it can give the ureteric branch.', '在腎盂下方進入腎竇，可發出輸尿管支。'], ['Supplies the lower (inferior) segment of the kidney.', '供應腎的下節段。']),
+  })),
+  ...pair(s => ({key: `${s.w} posterior segmental artery`, ...side(s, 'posterior segmental artery', '後節段動脈'), group: 'arteries', color: '#b8483a', side: s.side, quizSystem: 'arterial' as const,
+    card: arteryCard(['The continuation of the posterior division; it runs behind the renal pelvis and supplies the posterior segment. It is an end artery.', '腎動脈後支的延續，經腎盂後方，供應後節段，是終動脈。'],
+      ['A relatively avascular plane lies between the territories of the anterior and posterior divisions, a little behind the lateral border; surgeons use it for incisions into the kidney.', '前支與後支供應區之間在外側緣稍後方有相對少血管的面，腎切開時常沿此面進入。'], ['Supplies the posterior segment of the kidney.', '供應腎的後節段。']),
+  })),
+  ...pair(s => ({key: `${s.w} ureteric branch of renal artery`, ...side(s, 'ureteric branch of renal artery', '腎動脈輸尿管支'), group: 'arteries', color: '#cf6a58', side: s.side, quizSystem: 'arterial' as const,
+    card: arteryCard(['A small branch from the renal artery (or a segmental artery) that runs down along the upper ureter and anastomoses with the gonadal and common iliac branches.', '從腎動脈（或節段動脈）發出的小分支，沿輸尿管上段下行，與生殖腺動脈及總髂動脈的分支吻合。'],
+      ['It reaches the ureter in the fat behind the renal pelvis.', '在腎盂後方的脂肪中到達輸尿管。'], ['Supplies the renal pelvis and the upper ureter.', '供應腎盂與輸尿管上段。']),
+  })),
+  ...pair(s => ({key: `${s.w} renal vein`, ...side(s, 'renal vein', '腎靜脈'), group: 'veins', color: '#2e6fb0', side: s.side, quizSystem: 'venous' as const,
+    card: {
+      course: {en: 'Leaves the hilum in front of the renal artery and runs medially to the inferior vena cava. ' + (s.side === 'left' ? 'The left vein is longer (about 7.5 cm): it passes in front of the aorta just below the superior mesenteric artery and receives the left suprarenal, inferior phrenic and gonadal veins.' : 'The right vein is short (about 2.5 cm) and has no tributaries of this kind; the right gonadal vein enters the inferior vena cava directly.'),
+        zh: '由腎門在腎動脈前方離開，向內走入下腔靜脈。' + (s.side === 'left' ? '左腎靜脈較長（約 7.5 公分），在上腸繫膜動脈起點稍下方越過主動脈前方，並接受左腎上腺靜脈、下膈靜脈與生殖腺靜脈。' : '右腎靜脈很短（約 2.5 公分），沒有這類屬支，右生殖腺靜脈直接注入下腔靜脈。')},
+      rel: {en: hilumOrder[0], zh: hilumOrder[1]},
+      blood: {en: 'Drains the kidney through the interlobar, arcuate and interlobular veins, which have the same names as the arteries.', zh: '腎的血液經葉間靜脈、弓狀靜脈與小葉間靜脈回流，名稱與動脈相對應。'},
+      nerve: kidneyNerve,
+      fn: {en: 'Returns the filtered blood to the inferior vena cava. A raised pressure here causes varicocele on the left side, because the left testicular vein enters it at a right angle.', zh: '把過濾後的血液送回下腔靜脈；這裡壓力升高時，左側生殖腺靜脈以直角注入，因此左側容易出現精索靜脈曲張。'},
+      links: [`${s.w} renal artery`, `${s.w} kidney`]},
+  })),
+];
+
+const trunks: OrganPartDef[] = [
+  {key: 'Abdominal aorta', en: 'Abdominal aorta', zh: '腹主動脈', group: 'trunks', color: '#b03a2e', opacity: .3, side: 'midline', quiz: false,
+    card: {loc: {en: 'The aorta in front of the vertebral column at about L1–L2, the vessel from which each renal artery leaves at a right angle just below the superior mesenteric artery; shown faintly, only for orientation.', zh: '在第 1、2 腰椎高度位於脊柱前方的主動脈；左右腎動脈在上腸繫膜動脈起點稍下方，各自由它的側壁成直角發出；以淡色顯示，只作定位。'},
+      rel: {en: 'The left renal vein crosses in front of it, just below the origin of the superior mesenteric artery, and the right renal artery passes behind the inferior vena cava to reach the right kidney.', zh: '左腎靜脈從它的前方越過（在上腸繫膜動脈起點稍下方），右腎動脈從下腔靜脈後方通過，到達右腎。'},
+      fn: {en: 'Trunk of the renal arteries.', zh: '腎動脈的主幹。'}, links: ['Left renal artery', 'Right renal artery']},
+  },
+  {key: 'Inferior vena cava', en: 'Inferior vena cava', zh: '下腔靜脈', group: 'trunks', color: '#2e6fb0', opacity: .3, side: 'midline', quiz: false,
+    card: {loc: {en: 'The great vein on the right of the aorta, which receives the renal veins at about L1–L2; shown faintly, only for orientation.', zh: '位於主動脈右側的大靜脈，約在第 1、2 腰椎高度接受腎靜脈；以淡色顯示，只作定位。'},
+      rel: {en: 'The right renal artery passes behind it; the left renal vein, which is longer, crosses in front of the aorta before it enters.', zh: '右腎動脈從它後方通過；較長的左腎靜脈越過主動脈前方後才注入它。'},
+      fn: {en: 'Trunk of the renal veins.', zh: '腎靜脈的主幹。'}, links: ['Left renal vein', 'Right renal vein']},
+  },
+];
+const ALL_PARTS: OrganPartDef[] = [...parts.filter(p => p.group !== 'context' && p.group !== 'info'), ...vessels, ...trunks, ...parts.filter(p => p.group === 'context' || p.group === 'info')];
+
 export const KIDNEY: OrganDef = {
-  id: 'kidney', zh: '腎', en: 'Kidney', manifest: 'models/organ/kidney/kidney.json', groups, parts, coreGroups: ['wall', 'cortex', 'medulla', 'collecting', 'sinus'], glassGroups: ['wall', 'cortex'],
+  id: 'kidney', zh: '腎', en: 'Kidney', manifest: 'models/organ/kidney/kidney.json', groups, parts: ALL_PARTS, coreGroups: ['wall', 'cortex', 'medulla', 'collecting', 'sinus'], glassGroups: ['wall', 'cortex'],
   presets: [
     {id: 'organ', en: 'Organ', zh: '器官', show: ['wall', 'cortex', 'medulla', 'collecting', 'context', 'info']},
     {id: 'inside', en: 'Inside', zh: '內部', show: ['medulla', 'collecting', 'sinus'], ghost: ['wall']},
-    {id: 'collecting', en: 'Collecting system', zh: '集尿系統', show: ['collecting', 'context'], ghost: ['wall']},
-    {id: 'overview', en: 'Overview', zh: '全部', show: ['wall', 'cortex', 'medulla', 'collecting', 'sinus', 'context', 'info'], glass: true},
+    {id: 'vessels', en: 'Vessels', zh: '血管', show: ['arteries', 'veins', 'trunks'], ghost: ['wall']},
+    {id: 'hilum', en: 'Hilum', zh: '腎門', show: ['veins', 'arteries', 'collecting', 'trunks'], ghost: ['wall']},
+    {id: 'overview', en: 'Overview', zh: '全部', show: ['wall', 'cortex', 'medulla', 'collecting', 'sinus', 'arteries', 'veins', 'trunks', 'context', 'info'], glass: true},
   ],
-  peelNote: '由外而內：輸尿管與腎上腺 → 腎竇 → 腎盞與腎盂 → 髓質（錐體與乳頭） → 皮質與腎柱 → 腎表面。',
-  scope: ['腎的表面、皮質、腎柱、錐體、乳頭與腎竇由人類參考圖譜（Human Reference Atlas，CC BY 4.0）的腎模型重新對位到圖譜腎臟後修改而成（已修改）；對位後外表面與圖譜腎的平均距離約 0.3 毫米，內部構造隨之移動。',
-    '腎小盞、腎大盞與腎盂是依一般描述沿著乳頭與輸尿管端點畫成的連續示意管（示意模型）；腎盂輸尿管連接部是腎盂管上的細帶，點選時才顯示。腎的血管與腎門內的先後次序尚未放入這個詳細模式。',
-    '被膜、腎門與髓質只有資訊卡。輸尿管與腎上腺取自圖譜，只作相鄰構造顯示。'],
+
+  peelNote: '由外而內：腹主動脈與下腔靜脈 → 腎靜脈 → 腎動脈與輸尿管、腎上腺 → 腎竇 → 腎盞與腎盂 → 髓質（錐體與乳頭） → 皮質與腎柱 → 腎表面。',
+  scope: ['腎的表面、皮質、腎柱、錐體、乳頭與腎竇由參考圖譜的腎模型重新對位到圖譜腎臟後修改而成（已修改）；對位後外表面與圖譜腎的平均距離約 0.3 毫米，內部構造隨之移動。',
+    '腎小盞、腎大盞與腎盂是依一般描述沿著乳頭與輸尿管端點畫成的連續示意管（示意模型）；腎盂輸尿管連接部是腎盂管上的細帶，點選時才顯示。',
+    '腎動脈、腎動脈前支與後支、節段動脈、輸尿管支與腎靜脈是圖譜既有的模型，腎門內由前向後依序為腎靜脈、腎動脈、腎盂（與主圖譜相同的位置調整）；葉間動脈以下的血管沒有模型，只在資訊卡說明。',
+    '被膜、腎門與髓質只有資訊卡。輸尿管與腎上腺取自圖譜，只作相鄰構造顯示。模型來源與授權見圖譜首頁的 Source & credits。'],
 };

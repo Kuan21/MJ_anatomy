@@ -16,10 +16,10 @@ export const ORGAN_QUIZ: Record<OrganId, OrganQuiz> = {
     sections: [section('all', '全部胃', 'Stomach'), section('zones', '胃的分區', 'Regions of the stomach'), section('lines', '彎、切跡與括約肌', 'Curvatures, notches and sphincter'), section('arteries', '動脈', 'Arteries'), section('veins', '靜脈（含門靜脈屬支）', 'Veins and portal tributaries'), section('nerves', '神經', 'Nerves'), section('context', '相連的消化管', 'Neighbouring parts of the gut tube')],
   },
   kidney: {
-    label: '腎', english: 'Kidney', tag: '腎篇', blurb: '腎的皮質、腎柱、錐體、乳頭、腎小盞、腎大盞、腎盂、腎竇與腎盂輸尿管連接部',
+    label: '腎', english: 'Kidney', tag: '腎篇', blurb: '腎的皮質、腎柱、錐體、乳頭、腎小盞、腎大盞、腎盂、腎竇、腎盂輸尿管連接部，以及腎動脈與腎靜脈',
     scope: '採用腎詳細模型（左右兩側，解剖姿勢，由前方觀看）。腎表面、皮質、腎柱、錐體、乳頭與腎竇由參考圖譜的腎模型對位到圖譜腎後修改而成；腎小盞、腎大盞與腎盂是依一般描述畫成的連續示意管；腎盂輸尿管連接部是腎盂管上的細帶。被膜、腎門與髓質只有資訊卡，輸尿管與腎上腺只作相鄰構造顯示。',
-    systems: ['viscera'], frame: {x: .13, z: [-.06, .08], organ: true},
-    sections: [section('all', '全部腎', 'Kidney'), section('wall', '腎（整體）', 'Kidney (whole organ)'), section('cortex', '皮質與腎柱', 'Cortex and columns'), section('medulla', '錐體與乳頭', 'Pyramids and papillae'), section('collecting', '腎盞與腎盂', 'Calyces and renal pelvis'), section('sinus', '腎竇', 'Renal sinus')],
+    systems: ['viscera', 'arterial', 'venous'], frame: {x: .13, z: [-.06, .08], organ: true},
+    sections: [section('all', '全部腎', 'Kidney'), section('wall', '腎（整體）', 'Kidney (whole organ)'), section('cortex', '皮質與腎柱', 'Cortex and columns'), section('medulla', '錐體與乳頭', 'Pyramids and papillae'), section('collecting', '腎盞與腎盂', 'Calyces and renal pelvis'), section('sinus', '腎竇', 'Renal sinus'), section('arteries', '腎動脈', 'Renal arteries'), section('veins', '腎靜脈', 'Renal veins')],
   },
   'duodenum-pancreas-spleen': {
     label: '十二指腸、胰、脾', english: 'Duodenum, pancreas and spleen', tag: '十二指腸胰脾篇',

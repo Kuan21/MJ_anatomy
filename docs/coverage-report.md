@@ -6,10 +6,10 @@
 
 | 類別 | 不重複詞數 | 意思 |
 |---|---|---|
-| 一、已有 | 1300 | 模型有，而且可以用搜尋／圖層揀到 |
+| 一、已有 | 1333 | 模型有，而且可以用搜尋／圖層揀到 |
 | 二、模型有但 UI 搵唔到 | 0 | 模型有幾何，但搜尋唔到（見下面清單；已修好者會喺「修復」一節列明） |
-| 三、模型冇 | 1079 | 交俾第 2 部分補模型 |
-| 骨性標誌 | 224 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
+| 三、模型冇 | 1055 | 交俾第 2 部分補模型 |
+| 骨性標誌 | 215 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
 | 雜訊（已略去） | 650 | 唔係解剖結構 |
 
 ## 闊背肌（Latissimus dorsi）點解搵唔到
@@ -93,7 +93,7 @@
 
 ## 神經系統　`20250321_解剖_神經系統__W5_2`
 
-已有 47　·　UI 搵唔到 0　·　模型冇 69　·　骨標誌 6　·　雜訊 26
+已有 48　·　UI 搵唔到 0　·　模型冇 68　·　骨標誌 6　·　雜訊 26
 
 **三、模型冇**
 
@@ -122,7 +122,6 @@
 - Preganglionic neuron Automatic ganglion
 - Postganglionic neuron Automatic ganglion
 - prevertebral ganglion
-- pelvic splanchnic nerve（骨盆內臟神經）
 - Terminal ganglia Ciliary ganglion
 - CN IX Otic ganglion
 - Ventriculus tertius
@@ -277,7 +276,7 @@
 
 ## 腹部 III　`20250606_解剖_腹部III_謝___W16`
 
-已有 127　·　UI 搵唔到 0　·　模型冇 126　·　骨標誌 6　·　雜訊 33
+已有 136　·　UI 搵唔到 0　·　模型冇 119　·　骨標誌 4　·　雜訊 33
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -336,20 +335,14 @@
 - left lateral aortic node
 - Parasympathetic nerve（消化相關的副交感神經）
 - Vague nerve（迷走神經）
-- Pelvic splanchnic nerve（腸胃道）
 - Inferior mesenteric ganglion
 - preaortic plexus
 - greater and lesser splanchnic nerve（小內臟神經）
 - Superior mesenteric plexus（上腸繫膜叢）
 - Intermesenteric plexus（中腸繫膜叢）
 - Inferior mesenteric plexus（下腸繫膜叢）
-- Superior hypogastric plexus
-- Inferior hypogastric plexus（下腹下神經叢）
 - Submucosal plexus
 - Myenteric plexus
-- Subcostal nerve（找肋骨下緣的肋下神經）
-- Accessory obturator nerve（副閉孔神經）
-- Lumbosacral trunk（腰薦神經幹）
 - spermatic cord（精索）
 - cremaster muscle（支配提睪肌）
 - sympathetic ganglion chain or sympathetic chunk（交感神經鏈）
@@ -370,7 +363,6 @@
 - muscular tube（肌肉形成的管腔）
 - constriction sites（易發生結石的地方）
 - uteropelvic junction（腎盂輸尿管連接部）
-- pelvic brim（骨盆緣）
 - entrance to bladder（膀胱開口）
 - anterolateral to the right crus of diaphragm（外側）
 - mesoderm（源自中胚層）
@@ -418,7 +410,7 @@
 
 ## 下肢 I（骨、臀部）　`Anatomy_Lower_Limb_Lin_CH_Part_I_bones_and_gluteal_region_bb15ebc7f24f0b132626748650ed9648_2`
 
-已有 43　·　UI 搵唔到 0　·　模型冇 50　·　骨標誌 40　·　雜訊 42
+已有 46　·　UI 搵唔到 0　·　模型冇 48　·　骨標誌 39　·　雜訊 42
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -434,7 +426,6 @@
 - SI joint
 - mm pubis Pubis Inguinal ligament
 - pubs ischium Gluteal ligaments
-- pubis Bones
 - covered with articular cartilage
 - crescentic plates of cartilage
 - form the knee joint
@@ -471,7 +462,6 @@
 - tibial and common fibular nerves
 - largest nerve
 - blood from inferior gluteal a
-- artery to the sciatic nerve
 - innervates hip joint
 - piriformis descends to sacrospinous ligament
 - innervates superior gemellus m
@@ -480,7 +470,7 @@
 
 ## 腹部 I　`Med_Abdomen_I_20250519_14ba0910260399815d92ca495866ae39`
 
-已有 48　·　UI 搵唔到 0　·　模型冇 52　·　骨標誌 21　·　雜訊 57
+已有 52　·　UI 搵唔到 0　·　模型冇 51　·　骨標誌 18　·　雜訊 57
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -500,7 +490,6 @@
 - Camper's fascia
 - deeper layer of superficial fascia
 - fascial layer containing smooth muscle
-- subcostal n
 - deep circumflex iliac a
 - drains into the subclavian v
 - Lower superficial circumflex iliac a
@@ -609,7 +598,7 @@
 
 ## 胸部 I（胸壁、乳房）　`解剖_0908-3`
 
-已有 55　·　UI 搵唔到 0　·　模型冇 55　·　骨標誌 26　·　雜訊 28
+已有 57　·　UI 搵唔到 0　·　模型冇 54　·　骨標誌 25　·　雜訊 28
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -666,7 +655,6 @@
 - true ribs（真肋）
 - false ribs（假肋）
 - floating ribs（浮肋）
-- costal margins（肋緣）
 - typical ribs（典型肋骨）
 - smooth articular part（節又再分為平滑關節面）
 - rough non-articular part（不平滑非關節面）
@@ -974,7 +962,7 @@
 
 ## 骨盆會陰 I　`解剖_1110`
 
-已有 88　·　UI 搵唔到 0　·　模型冇 121　·　骨標誌 17　·　雜訊 33
+已有 98　·　UI 搵唔到 0　·　模型冇 115　·　骨標誌 13　·　雜訊 33
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -984,8 +972,6 @@
 **三、模型冇**
 
 - Viscera of Pelvic cavity（骨盆內臟器）
-- Pubic arch（恥骨下角）
-- Sacro-iliac joint（薦髂關節）
 - Synovial joint
 - Puboanalis m
 - Anococcygeal lig（附著於肛尾韌帶）
@@ -1026,7 +1012,6 @@
 - Prostatic branch（前列腺支）
 - inferior rectal a（下直腸動脈）
 - Iliolumbar artery（髂腰動脈）
-- Lumbosacral trunk（腰薦神經幹）
 - Nutrient artery
 - Ovarian artery（卵巢動脈）
 - Tubal br（輸卵管支）
@@ -1051,10 +1036,7 @@
 - Ductus deferens（輸精管）
 - Colliculus seminalis（精阜）
 - Superoposterior rectum
-- pelvis（骨盆）
 - pelvic brim/inlet（入口）
-- pelvic outlet（骨盆出口）
-- pelvic inlet（骨盆入口）
 - pelvic diaphragm（骨盆橫膈）
 - puborectalis/puboanalis m（恥骨直腸肌）
 - iliococcygeal raphe（著於髂尾中縫）
@@ -1248,7 +1230,7 @@
 
 ## 骨盆會陰 II　`解剖_1201`
 
-已有 89　·　UI 搵唔到 0　·　模型冇 156　·　骨標誌 25　·　雜訊 54
+已有 101　·　UI 搵唔到 0　·　模型冇 145　·　骨標誌 24　·　雜訊 54
 
 **三、模型冇**
 
@@ -1287,7 +1269,6 @@
 - Superficial inguinal nodes（淺鼠蹊淋巴結）
 - para-aortic nodes
 - Somatic nerves（非自主神經）
-- Lumbosacral trunk（腰薦神經幹）
 - Inferior rectal n（首先分出下直腸神經）
 - Posterior scrotal n
 - Posterior labial n
@@ -1295,19 +1276,11 @@
 - coccygeal n（尾神經）
 - Anococcygeal n（肛尾神經）
 - Autonomic nerves（自主神經）
-- Sacral sympathetic trunk（薦交感神經幹）
 - Coccygeal ganglion（又名尾神經節）
 - Periarterial plexus（動脈周壁神經叢）
-- Hypogastric plexus（腹下神經叢）
 - Intermesenteric plexus（腹腔的腸繫膜間神經叢）
-- Superior hypogastric plexus（上腹下神經叢）
-- Hypogastric nerves（分成左右的腹下神經）
-- Pelvic splanchnic n（骨盆內臟神經）
-- Inferior hypogastric plexus（盆內形成下腹下神經叢）
-- Inf. hypogastric plexus（腹下神經叢）
 - Urogenital triangle（可分為泌尿生殖三角）
 - Anal triangle（肛門三角）
-- Ischiopubic rami（坐骨恥骨支）
 - Deep perineal pouch（陷凹）
 - superficial perineal pouch（會陰淺陷凹）
 - Compressor urethrae muscle（生是尿道壓迫肌）
@@ -1338,7 +1311,6 @@
 - plexuses C. Superior hypogastric plexus
 - Compressor urethrae D. Perineal artery
 - Deep trans verse perineal muscle
-- Pelvic splanchnic nerves
 - not branches
 - penis B. Perineal nerve
 - Anterior scrotal nerve
@@ -1351,7 +1323,6 @@
 - Internal iliac lymph nodes
 - Superficial inguinal lymph nodes
 - Sacral lymph nodes
-- Hypogastric nerve
 - sphincters C. Greater vestibular glands
 - If the pudendal nerve
 - contained inside the deep fascia
