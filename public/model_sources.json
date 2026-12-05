@@ -326,6 +326,17 @@
       "pinned_by": "commit 6c7f9016bd5899ac8edafd31b9900c151df42ed6; meshes vendored by scripts/extract-zanatomy-limb.mjs (file sha256 in the vendored data)"
     },
     {
+      "id": "z-anatomy-visceral-head-neck",
+      "files": [
+        "scripts/data/zanatomy-head-neck.json.gz",
+        "models/paokao/*"
+      ],
+      "license": "CC BY-SA 4.0 (Z-Anatomy), with the BodyParts3D credit CC BY-SA 2.1 Japan",
+      "origin": "Z-Anatomy VisceralSystem100.fbx (registered with SkeletalSystem100.fbx): thyroid gland, superior and inferior parathyroid glands, parotid gland, accessory parotid gland and parotid duct; modified: registered to this atlas, welded and simplified; isthmus and pyramidal lobe marked as regions of the thyroid mesh",
+      "url": "https://github.com/LluisV/Z-Anatomy",
+      "pinned_by": "commit 6c7f9016bd5899ac8edafd31b9900c151df42ed6; meshes vendored by scripts/extract-zanatomy-headneck.mjs (file sha256 in the vendored data)"
+    },
+    {
       "id": "z-anatomy-muscular-leg",
       "files": [
         "scripts/data/zanatomy-lower-limb.json.gz",
