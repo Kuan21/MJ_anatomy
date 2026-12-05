@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import zlib from 'node:zlib';
 import {quizModule} from './quiz-modules.mjs';
 import {measureAll, measureSide, info, SIDES} from './lib/carotid-measure.mjs';
-const {smoothCarotids, junctionPairs, stitchNormals, raiseBifurcation, RAISE, COMMON_BLEND, BRANCH_BLEND} = await quizModule('app/biomechanics-v2/carotid-bifurcation.ts');
+const {smoothCarotids, junctionPairs, stitchNormals, raiseBifurcation, RAISE, COMMON_BLEND, BRANCH_BLEND, RAMUS_LATERAL, RAMUS_BACK, TAPER_END} = await quizModule('app/biomechanics-v2/carotid-bifurcation.ts');
 const load = () => JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('../public/models/neck-vessels.json.gz', import.meta.url))));
 const atlasJson = JSON.parse(fs.readFileSync(new URL('../public/models/atlas.json', import.meta.url), 'utf8'));
 const thyroidTop = atlasJson.parts.find(p => p.name === 'Thyroid cartilage').bounds[1][1];
@@ -47,8 +47,15 @@ for (const [side, c, i, e] of SIDES) {
     assert.ok(shared >= 7, `${n}: first ring shares ${shared} vertices with the common end ring (needs 7)`);
     const pa = get(after, n).positions, pb = get(before, n).positions, rings = pa.length / 36;
     assert.equal(pa.length, pb.length); assert.deepEqual(get(after, n).indices, get(before, n).indices, 'same triangles');
-    for (let j = 16; j < rings; j++) assert.ok(Math.abs(info(get(after, n), j).r / info(get(before, n), j).r - 1) < 1e-4, `${n}: radius of ring ${j} changed`);
-    assert.deepEqual(pa.slice(-36), pb.slice(-36), `${n}: distal end moved`);
+    // radii above the junction: the internal carotid unchanged; the external carotid narrows upward (taperExternal): never wider, never below TAPER_END, never wider than the ring below it
+    let prevRatio = 1;
+    for (let j = 16; j < rings; j++) { const ratio = info(get(after, n), j).r / info(get(before, n), j).r;
+      if (n !== e) assert.ok(Math.abs(ratio - 1) < 1e-4, `${n}: radius of ring ${j} changed`);
+      else { assert.ok(ratio <= 1 + 1e-4 && ratio >= TAPER_END - .01 && ratio <= prevRatio + .01, `${n}: radius ratio ${ratio.toFixed(3)} at ring ${j}`); prevRatio = ratio; } }
+    // distal end: the internal carotid stays where it is; the external carotid moves only by the full ramus offset (clearRamus: laterally and backward, held to the end of the tube)
+    const lat = n === e ? (n.endsWith('.l') ? 1 : -1) * RAMUS_LATERAL : 0, back = n === e ? RAMUS_BACK : 0;
+    // (centre of the last ring: the external carotid's last ring is also narrowed about its centre)
+    { const ca = info(get(after, n), rings - 1).c, cb = info(get(before, n), rings - 1).c; assert.ok([0, 1, 2].every(k => Math.abs(ca[k] - cb[k] - [lat, 0, -back][k]) < 1e-7), `${n}: distal end moved`); }
     const pairs = junctionPairs(get(after, c).positions, pa); assert.ok(pairs.length >= 7, `${n}: ${pairs.length} seam vertices`);
     const na = {array: Float32Array.from(get(after, c).positions, () => 0)}, nb = {array: Float32Array.from(pa, () => 0)}; for (const [x, y] of pairs) { na.array[x * 3 + 1] = 1; nb.array[y * 3] = 1; }
     stitchNormals(na, nb, pairs); for (const [x, y] of pairs) assert.ok(Math.abs(na.array[x * 3] - nb.array[y * 3]) < 1e-9 && Math.abs(Math.hypot(na.array[x * 3], na.array[x * 3 + 1]) - 1) < 1e-6, 'seam normals match');
