@@ -439,6 +439,8 @@ const SCHEMATIC_NOTE_EN2='Schematic model: neither BodyParts3D nor Z-Anatomy has
 function paokaoProfile(rawName:string,system:SystemId,part?:Part):StructureProfile{
  const card=part?PAOKAO[part.id]:undefined;
  if(!card)return baseStructureProfile(rawName,system,part);
+ // a part of a muscle marked on its surface (the two heads of sternocleidomastoid) shows the muscle card of that part (app/mj-muscle-facts-parts.ts), like every other muscle
+ if(card.kind==='region'&&system==='muscular')return baseStructureProfile(rawName,system,part);
  const [en,zh]=KIND_LABEL[card.kind]??['Structure','構造'];
 
  // Lung structures: the category and the fields follow the type of structure (see scripts/paokao-structures/lung-cards.mjs); fields without content are not shown.
