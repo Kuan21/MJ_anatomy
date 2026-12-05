@@ -17,11 +17,11 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const title = async () => (await p.locator('.detail-sheet .structure-title').first().innerText().catch(() => '')).replace(/\s+/g, ' ');
   const openPanel = async () => { const panel = p.locator('.system-list').first(); if (!(await panel.isVisible().catch(() => false))) { const btn = p.locator('button[aria-label="開啟系統面板"]'); if (await btn.count()) { await btn.click(); await sleep(1500); } } };
   const closePanel = async () => { const c = p.locator('.close-systems').first(); if (await c.isVisible().catch(() => false)) { await c.click(); await sleep(1200); } };
-  const onlySkeleton = async () => {
+  const onlySkeleton = async (vessels = true) => {
     await openPanel();
     for (const row of await p.locator('.system-row').all()) {
       const sw = row.locator('[data-slot=switch]').first(); if (!(await sw.count())) continue;
-      const want = /Skeleton|骨骼|Nervous|神經|Arter|動脈|Vein|靜脈/.test(await row.innerText()), on = (await sw.getAttribute('aria-checked')) === 'true';
+      const want = (vessels ? /Skeleton|骨骼|Nervous|神經|Arter|動脈|Vein|靜脈/ : /Skeleton|骨骼|Nervous|神經/).test(await row.innerText()), on = (await sw.getAttribute('aria-checked')) === 'true';
       if (want !== on) { await sw.click(); await sleep(600); }
     }
     await closePanel();
@@ -38,16 +38,20 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const SIDE = [1, 0.05, 0.35], FRONT = [0.25, 0, 1], OBL = [0.8, 0, 0.6];
   const TARGETS = [
     ['external-jugular', 'Left external jugular vein', [0.05, 1.48, 0], SIDE, 0.38], ['anterior-jugular', 'Left anterior jugular vein', [0.015, 1.46, 0.03], FRONT, 0.36],
-    ['ansa-cervicalis', 'Left ansa cervicalis', [0.03, 1.49, 0.01], OBL, 0.3], ['superior-root', 'Left superior root of ansa cervicalis', [0.03, 1.49, 0.01], OBL, 0.3],
+    ['ansa-cervicalis', 'Left ansa cervicalis', [0.03, 1.49, 0.01], OBL, 0.3], ['ansa-close', 'Left ansa cervicalis', [0.03, 1.466, 0.02], [0.35, 0.1, 1], 0.16], ['superior-root', 'Left superior root of ansa cervicalis', [0.03, 1.49, 0.01], OBL, 0.3],
     ['inferior-root', 'Left inferior root of ansa cervicalis', [0.03, 1.49, 0.01], OBL, 0.3], ['superior-laryngeal', 'Left superior laryngeal nerve', [0.025, 1.51, 0], OBL, 0.28],
     ['internal-branch', 'Left internal branch of superior laryngeal nerve', [0.025, 1.5, 0], OBL, 0.28], ['external-branch', 'Left external branch of superior laryngeal nerve', [0.025, 1.49, 0], OBL, 0.28],
   ];
+  const FOCUS = new Set();
   const only = (process.env.ONLY || '').split(',').filter(Boolean), want = k => !only.length || only.includes(k);
-  await onlySkeleton();
+  // the veins with the vessels shown; the nerves with the skeleton and nervous system only, so the great vessels in front do not hide them
+  const VEINS = new Set(['external-jugular', 'anterior-jugular']); let shown = null;
   for (const [key, name, c, d, r] of TARGETS) { if (!want(key)) continue; try {
+    if (shown !== VEINS.has(key)) { shown = VEINS.has(key); await onlySkeleton(shown); }
     if (tag !== 'before') await search(name); else await p.mouse.move(5, 5);
     await look(c, d, r);
-    if (vp === 'phone' && tag !== 'before') { const f = p.locator('.detail-sheet button', {hasText: /Focus/}).first(); if (await f.isVisible().catch(() => false)) { await f.click(); await sleep(4000); } }
+    // small nerves behind the great vessels (and every target on a phone): let the viewer frame the picked structure (Focus)
+    if ((vp === 'phone' || FOCUS.has(key)) && tag !== 'before') { const f = p.locator('.detail-sheet button', {hasText: /Focus/}).first(); if (await f.isVisible().catch(() => false)) { await f.click(); await sleep(4000); } }
     await shot(key);
     if (tag !== 'before') { const clr = p.locator('.detail-sheet button', {hasText: /Clear/}).first(); if (await clr.isVisible().catch(() => false)) { await clr.click(); await sleep(800); } }
   } catch (e) { console.log('target failed', key, e.message.slice(0, 200)); if (p.isClosed()) break; } }
