@@ -8,6 +8,9 @@ const len = a => Math.hypot(a[0], a[1], a[2]), unit = a => { const l = len(a) ||
 const median = xs => { const s = [...xs].sort((p, q) => p - q); return s.length ? s[s.length >> 1] : 0; };
 const perp = (d, a) => { const x = dot(d, a); return len([d[0] - x * a[0], d[1] - x * a[1], d[2] - x * a[2]]); };
 
+/** Unique vertices of the mesh. */
+const uniqueVertices = positions => { const seen = new Set(), out = []; for (let i = 0; i < positions.length; i += 3) { const k = `${Math.round(positions[i] * 1e6)},${Math.round(positions[i + 1] * 1e6)},${Math.round(positions[i + 2] * 1e6)}`; if (!seen.has(k)) { seen.add(k); out.push([positions[i], positions[i + 1], positions[i + 2]]); } } return out; };
+
 /** Points on the surface of the mesh, `spacing` metres apart or closer (a thin tail of the vessel is a few long strips with a vertex every centimetre, so the vertices alone do not cover it). */
 const surfacePoints = (positions, indices, spacing = .0008) => {
   const out = [], P = positions, at = i => [P[i * 3], P[i * 3 + 1], P[i * 3 + 2]];
@@ -28,7 +31,7 @@ const axisOf = V => {
 
 /** Track the centre line from the end of the part along its principal axis. Returns [{c, r}] (centre, radius), one per `step` metres.
  *  `rGuess` is the radius of the tube at the start (metres), the window is 3 radii wide. */
-export function trackCentreLine(V, {step = .0015, rGuess = .0012, maxSteps = 400} = {}) {
+export function trackCentreLine(V, {step = .0015, rGuess = .0012, maxSteps = 400, radiusPercentile = .15, verts = null} = {}) {
   const {c, a} = axisOf(V), t = V.map(v => dot(sub(v, c), a));
   // start at the low end: the mean of the vertices within 2 radii of the extreme
   let i0 = 0; for (let i = 1; i < V.length; i++) if (t[i] < t[i0]) i0 = i;
@@ -58,7 +61,9 @@ export function trackCentreLine(V, {step = .0015, rGuess = .0012, maxSteps = 400
       if (far.length >= 25) { q = [0, 1, 2].map(k => median(far.map(v => v[k]))); }
       else { const e = add(q, dir, Math.min(0, ahead - .0003)); if (len(sub(e, p)) > step * .3) out.push({c: e, r: out.at(-1).r}); break; }
     }
-    const ds = win.map(v => perp(sub(v, q), dir)).sort((x, y) => x - y), rr = ds[Math.floor(ds.length * .15)];   // a low percentile: sheets and fans in the window lie far from the line
+    // the radius: the vertices of the mesh lie on the wall (a decimated triangle crosses the lumen, so the points sampled on it do not); where a window holds too few vertices the low percentile of the samples is used
+    const wv = verts ? verts.filter(v => { const d = sub(v, q); return Math.abs(dot(d, dir)) < 2.5 * step + r && perp(d, dir) < 3 * r + .0008; }) : [];
+    const ds = (wv.length >= 5 ? wv : win).map(v => perp(sub(v, q), dir)).sort((x, y) => x - y), rr = wv.length >= 5 ? ds[ds.length >> 1] : ds[Math.floor(ds.length * radiusPercentile)];   // a low percentile (15 % by default; 75 % for a vein whose surface is a clean tube whose triangles cross the lumen): sheets and fans in the window lie far from the line
     if (len(sub(q, p)) < step * .3) break;
     dir = unit(add(dir, unit(sub(q, p)), 1)); r = Math.max(.0004, Math.min(.006, .5 * r + .5 * Math.max(.0005, rr))); out.push({c: q, r}); p = q;
   }
@@ -66,9 +71,9 @@ export function trackCentreLine(V, {step = .0015, rGuess = .0012, maxSteps = 400
 }
 
 /** Smoothed radius profile r(u), u in 0..1 (running median of 5, then linear interpolation). */
-const radiusProfile = line => {
-  // a crumpled stretch (stacked sheets) inflates the measured radius there: no stretch is wider than 1.6 times the 30th percentile of the whole line
-  const sorted = line.map(x => x.r).sort((p, q) => p - q), cap = Math.min(.0022, 1.5 * sorted[Math.floor(sorted.length * .3)]);
+const radiusProfile = (line, capScale = 1.5) => {
+  // a crumpled stretch (stacked sheets) inflates the measured radius there: no stretch is wider than `capScale` times the 30th percentile of the whole line (and never wider than 3.5 mm); a vein that really widens towards one end (the inferior gluteal vein) is swept with a large capScale
+  const sorted = line.map(x => x.r).sort((p, q) => p - q), cap = Math.min(.0035, capScale * sorted[Math.floor(sorted.length * .3)]);
   const R = line.map((q, i) => Math.min(cap, median(line.slice(Math.max(0, i - 2), i + 3).map(x => x.r))));
   return u => { const x = Math.max(0, Math.min(1, u)) * (R.length - 1), i = Math.floor(x), f = x - i; return R[i] + (R[Math.min(i + 1, R.length - 1)] - R[i]) * f; };
 };
@@ -97,19 +102,32 @@ const cutLoops = (pts, gap) => {
 /** Laplacian smoothing of an open polyline, end points fixed. */
 const relax = (pts, rounds) => { let P = pts.map(q => [...q]); for (let r = 0; r < rounds; r++) P = P.map((q, i) => i === 0 || i === P.length - 1 ? q : [0, 1, 2].map(k => .25 * P[i - 1][k] + .5 * q[k] + .25 * P[i + 1][k])); return P; };
 
+/** Catmull-Rom through the points, resampled every `step` metres (the end points are kept). */
+const splineDense = (pts, step) => {
+  const at = i => pts[Math.max(0, Math.min(pts.length - 1, i))], out = [pts[0]];
+  for (let k = 0; k < pts.length - 1; k++) {
+    const p0 = at(k - 1), p1 = at(k), p2 = at(k + 1), p3 = at(k + 2), n = Math.max(1, Math.ceil(len(sub(p2, p1)) / step));
+    for (let i = 1; i <= n; i++) { const t = i / n; out.push([0, 1, 2].map(a => .5 * ((2 * p1[a]) + (-p0[a] + p2[a]) * t + (2 * p0[a] - 5 * p1[a] + 4 * p2[a] - p3[a]) * t * t + (-p0[a] + 3 * p1[a] - 3 * p2[a] + p3[a]) * t ** 3))); }
+  }
+  return out;
+};
+
 /** One swept tube along the tracked line of the surface points `V`: {positions, indices, line, path} or null when there is no usable line. */
-const sweepOne = (V, {sides, rGuess, tol}) => {
-  const line = trackCentreLine(V, {rGuess}); if (line.length < 4) return null;
-  const prof = radiusProfile(line), path = simplify(relax(cutLoops(line.map(q => q.c), .0025), 4), tol);
+const sweepOne = (V, {sides, rGuess, tol, capScale, radiusPercentile, verts, taper = {}}) => {
+  const line = trackCentreLine(V, {rGuess, radiusPercentile, verts}); if (line.length < 4) return null;
+  const prof = radiusProfile(line, capScale), path = simplify(relax(cutLoops(line.map(q => q.c), .0025), 4), tol);
   if (path.length < 2) return null;
-  const swept = tube(path, prof, 0, Math.max(12, (path.length - 1) * 8), sides);
+  // the spline through the simplified path, one point per millimetre, so that the position along the tube (0..1) is the arc length and a taper of a given length can be laid on an end
+  const dense = splineDense(path, .001), total = dense.reduce((a, q, i) => i ? a + len(sub(q, dense[i - 1])) : 0, 0) || 1;
+  const taperAt = (sTip, L) => L > 0 && sTip < L ? Math.sqrt(Math.max(0, 1 - (1 - sTip / L) ** 2)) : 1;   // 0 at the tip, 1 at distance L
+  const swept = tube(dense, u => prof(u) * Math.max(.06, taperAt(u * total, taper.start ?? 0)) * Math.max(.06, taperAt((1 - u) * total, taper.end ?? 0)), 0, dense.length - 1, sides);
   return {positions: swept.positions, indices: swept.indices, line, path};
 };
 
 /** The vessel as swept tubes: the main line, then up to `maxBranches` branches (off by default: a flat fan of a crumpled mesh, 4 mm wide, passes for a thin tube, so a branch is only taken where asked for; the surface further than 3 mm from every tube so far, at least 150 sample points and 6 mm long), which a mesh of the vessel and its small tributary carries.
  *  Returns {positions, indices, line, paths, branches, coverage} or null; coverage is the share of the source surface points within 2.5 mm of a path vertex. */
-export function resweepTube(positions, indices, {sides = 10, rGuess, tol = .0007, maxBranches = 0} = {}) {
-  const V = surfacePoints(positions, indices), main = sweepOne(V, {sides, rGuess, tol}); if (!main) return null;
+export function resweepTube(positions, indices, {sides = 10, rGuess, tol = .0007, maxBranches = 0, capScale = 1.5, radiusPercentile = .15, taper = {}} = {}) {
+  const V = surfacePoints(positions, indices), verts = uniqueVertices(positions), main = sweepOne(V, {sides, rGuess, tol, capScale, radiusPercentile, verts, taper}); if (!main) return null;
   const parts = [main], dense = p => { const out = []; for (let k = 1; k < p.length; k++) { const n = Math.max(1, Math.ceil(len(sub(p[k], p[k - 1])) / .001)); for (let i = 0; i < n; i++) out.push(add(p[k - 1], sub(p[k], p[k - 1]), i / n)); } out.push(p.at(-1)); return out; };
   let covered = parts.flatMap(q => dense(q.path)), branches = 0;
   for (let b = 0; b < maxBranches; b++) {

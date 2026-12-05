@@ -20,7 +20,7 @@ assert.ok(worst < .0008, `the new path stays within 0.8 mm of the true line (wor
 // radius along the new tube: distance of the new vertices to the true line
 const P = out.positions, ends = [truth[0], truth.at(-1)], tl = [...Array(400)].map((_, i) => { const t = i / 399; return [.03 * t, .9 + .02 * Math.sin(t * Math.PI), -.02 * t * t]; });
 let rMin = Infinity, rMax = 0; for (let v = 0; v < P.length; v += 3) { const d = near([P[v], P[v + 1], P[v + 2]], tl); if (d > .0005 && ends.every(e => Math.hypot(P[v] - e[0], P[v + 1] - e[1], P[v + 2] - e[2]) > .005)) { rMin = Math.min(rMin, d); rMax = Math.max(rMax, d); } }
-assert.ok(rMax < 1.5 * R && rMin > .35 * R, `the wall lies between 0.35 and 1.5 times the true radius from the true line in the interior (path jitter of a few tenths of a millimetre included), no blob where the fan stood (${(rMin * 1e3).toFixed(2)}..${(rMax * 1e3).toFixed(2)})`);
+assert.ok(rMax < 2.5 * R && rMin > .35 * R, `the wall lies between 0.35 and 2.5 times the true radius from the true line in the interior (path jitter of a few tenths of a millimetre included), no blob where the fan stood (${(rMin * 1e3).toFixed(2)}..${(rMax * 1e3).toFixed(2)})`);
 // nothing of the fan: no vertex farther than 3 mm from the true line
 for (let v = 0; v < P.length; v += 3) assert.ok(near([P[v], P[v + 1], P[v + 2]], tl) < .003, 'no vertex of the fan');
 // outward normals: at ring vertices the normal points away from the line

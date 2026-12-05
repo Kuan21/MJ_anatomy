@@ -31,7 +31,7 @@ const WALL_VESSELS=/epigastric|circumflex iliac|musculophrenic|intercostal|lumba
 const PELVIC_VESSELS=/^(?:Left|Right) (?:internal iliac|inferior gluteal|superior gluteal|internal pudendal|obturator|lateral sacral|iliolumbar) (?:vein|artery)$|^Median sacral vein$/;
 const SMOOTH_MAX_TRIANGLES=3000,smoothed=part=>(part.system==='arterial'||part.system==='venous')&&part.indexCount/3<=SMOOTH_MAX_TRIANGLES&&(['upper-limb','lower-limb'].includes(anatomicalRegion(part))||WALL_VESSELS.test(part.name)||PELVIC_VESSELS.test(part.name))&&!hashBound.has(part.id)&&!hashBound.has(part.name);
 // The gluteal veins of the pelvis are crumpled in the source (the superior ones are stacks of misaligned bars, the inferior ones carry a few huge flat triangles): smoothing only rounds the mess, so they are swept again along their own centre line.
-const RESWEEP_VESSELS=/^(?:Left|Right) (?:superior|inferior) gluteal vein$/;let resweptParts=0;
+const RESWEEP_VESSELS=/^(?:Left|Right) inferior gluteal vein$/;let resweptParts=0;const resweepEnds={},resweepTapers={};
 const unshaped=[],roundedTips=[];let repairedLarynx=0,smoothedParts=0,triangles=0,shapedTapers=0,shapedFlares=0;const skippedParts=[];
 const dir=new URL('../public/models/',import.meta.url),out=new URL('stream/',dir);
 fs.mkdirSync(out,{recursive:true});
@@ -74,8 +74,11 @@ for(const part of atlas.parts){
  }
  else if(smoothed(part)&&RESWEEP_VESSELS.test(part.name)&&(()=>{
   const f32=new Float32Array(positions.buffer.slice(positions.byteOffset,positions.byteOffset+positions.length)),u32=new Uint32Array(indices.buffer.slice(indices.byteOffset,indices.byteOffset+indices.length));
-  const r=resweepTube(f32,u32,{});if(!r)return false;
-  positions=Buffer.from(r.positions.buffer);normals=Buffer.from(packedNormals(r.positions,r.indices).buffer);indices=Buffer.from(r.indices.buffer);part.vertexCount=r.positions.length/3;part.indexCount=r.indices.length;part.bounds=boundsOf(r.positions);part.smoothed=true;part.resweep=true;smoothedParts++;resweptParts++;return true;
+  // the free tips the plan found at the ends of this vessel (a small end thins out into the tissue) are made in the new tube: the plan was made on the source mesh, whose ends lie a millimetre or two from the ends of the tube
+  const pre=resweepTube(f32,u32,{capScale:/inferior/i.test(part.name)?10:1.5,radiusPercentile:/inferior/i.test(part.name)?.75:.15});if(!pre)return false;
+  const ends=[pre.path[0],pre.path.at(-1)],taper={};for(const t of tapersBy.get(part.id)??[]){const d=ends.map(e=>Math.hypot(t.center[0]-e[0],t.center[1]-e[1],t.center[2]-e[2])),k=d[0]<d[1]?0:1;if(d[k]<.006)taper[k===0?'start':'end']=Math.max(taper[k===0?'start':'end']??0,Math.min(.008,Math.max(.003,t.length)));}
+  const r=Object.keys(taper).length?resweepTube(f32,u32,{capScale:/inferior/i.test(part.name)?10:1.5,radiusPercentile:/inferior/i.test(part.name)?.75:.15,taper}):pre;resweepTapers[part.id]=taper;
+  positions=Buffer.from(r.positions.buffer);normals=Buffer.from(packedNormals(r.positions,r.indices).buffer);indices=Buffer.from(r.indices.buffer);part.vertexCount=r.positions.length/3;part.indexCount=r.indices.length;part.bounds=boundsOf(r.positions);part.smoothed=true;part.resweep=true;smoothedParts++;resweptParts++;resweepEnds[part.id]={ends:[r.path[0],r.path.at(-1)],path:r.path};return true;
  })()){/* swept again */}
  else if(smoothed(part)){
   const f32=new Float32Array(positions.buffer.slice(positions.byteOffset,positions.byteOffset+positions.length)),u32=new Uint32Array(indices.buffer.slice(indices.byteOffset,indices.byteOffset+indices.length));
@@ -85,7 +88,7 @@ for(const part of atlas.parts){
   if(drift<.0015){positions=Buffer.from(m.positions.buffer);normals=Buffer.from(m.normals.buffer);indices=Buffer.from(m.indices.buffer);part.vertexCount=m.positions.length/3;part.indexCount=m.indices.length;part.smoothed=true;smoothedParts++;}
   else skippedParts.push(part.name);
  }
- if((tapersBy.has(part.id)||flaresBy.has(part.id))&&(part.system==='arterial'||part.system==='venous')&&!hashBound.has(part.id)&&!hashBound.has(part.name)){
+ if(!part.resweep&&(tapersBy.has(part.id)||flaresBy.has(part.id))&&(part.system==='arterial'||part.system==='venous')&&!hashBound.has(part.id)&&!hashBound.has(part.name)){
   const f32=new Float32Array(positions.buffer.slice(positions.byteOffset,positions.byteOffset+positions.length)),u32=new Uint32Array(indices.buffer.slice(indices.byteOffset,indices.byteOffset+indices.length));
   const moved=shapeVesselTips(f32,tapersBy.get(part.id),flaresBy.get(part.id),u32);
   if(!moved.size)for(const t of tapersBy.get(part.id)??[])unshaped.push(tipKey(t.row));
@@ -113,7 +116,7 @@ console.log(`${repairedLarynx} laryngeal sheets repaired (scripts/lib/larynx-rep
 console.log(`${exactParts} parts keep exact Float32 positions (motion data fitted to the source mesh).`);
 { // ends that are rounded in their own mesh, and candidates that are no end at all: the adjacent-segment analysis (scripts/lib/vessel-segments.mjs) leaves them out like the tapered cones it used to skip
  const grouped={};for(const [id,at] of [...roundedTips,...tipPlan.buried.map(b=>[b.id,b.row.at])])(grouped[id]??=[]).push(at.map(v=>+v.toFixed(5)));
- fs.mkdirSync(new URL('../work/',import.meta.url),{recursive:true});fs.writeFileSync(new URL('../work/vessel-tip-plan.json',import.meta.url),JSON.stringify(grouped));
+ fs.mkdirSync(new URL('../work/',import.meta.url),{recursive:true});fs.writeFileSync(new URL('../work/resweep-ends.json',import.meta.url),JSON.stringify(resweepEnds));fs.writeFileSync(new URL('../work/vessel-tip-plan.json',import.meta.url),JSON.stringify(grouped));
 }
 console.log(`Groin: ${groinCut} external iliac vessels cut at the top of the femoral vessel (${[...groinBy.values()].map(q=>q.iName+' '+q.removedTriangles+' triangles').join(', ')}).`);
 console.log(`Vessel tips shaped in their own meshes: ${shapedTapers}/${tipPlan.tapers.length} tapers, ${shapedFlares}/${tipPlan.flares.length} junction flares (applied/planned); ${tipPlan.buried.length} candidate ends are not ends (the vessel carries on past them: no cone, no taper); ${unshaped.length} taper(s) found no wall to narrow and keep the old end.`);
