@@ -14,7 +14,7 @@ const groups: OrganGroupDef[] = [
 ];
 
 const supply = {
-  blood: {en: 'Superior vesical arteries (from the patent part of the umbilical artery) to the upper part, inferior vesical arteries (from the internal iliac artery; vaginal arteries in the female) to the base and neck. The veins form the vesical venous plexus, which drains to the internal iliac veins.', zh: '上膀胱動脈（來自臍動脈未閉鎖的部分）供應上部，下膀胱動脈（來自髂內動脈；女性另有陰道動脈）供應底與頸；靜脈形成膀胱靜脈叢，回流到髂內靜脈。'},
+  blood: {en: 'Superior vesical arteries (from the patent part of the umbilical artery) to the upper part, inferior vesical arteries (from the internal iliac artery; vaginal arteries in the female) to the base and neck. The veins form the vesical venous plexus, which drains to the internal iliac veins.', zh: '上膀胱動脈（來自臍動脈未閉鎖的部分）供應上部，下膀胱動脈（來自內髂動脈；女性另有陰道動脈）供應底與頸；靜脈形成膀胱靜脈叢，回流到內髂靜脈。'},
   nerve: {en: 'Parasympathetic: pelvic splanchnic nerves (S2–S4) make the detrusor contract and empty the bladder. Sympathetic: from T11–L2 through the inferior hypogastric plexus, which relaxes the wall and closes the neck. Pain from the upper surface follows the sympathetic route, from the base and neck the pelvic splanchnic route; the pudendal nerve supplies the external urethral sphincter.', zh: '副交感：骨盆內臟神經（第 2 到第 4 薦髓）使逼尿肌收縮、排空膀胱；交感：第 11 胸髓到第 2 腰髓經下腹下神經叢，使壁放鬆、頸部閉合；上面的痛覺走交感路徑，底與頸的痛覺走骨盆內臟神經；陰部神經支配尿道外括約肌。'},
 };
 const card = (loc: [string, string], rel: [string, string], fn: [string, string], extra: OrganCard = {}): OrganCard => ({loc: {en: loc[0], zh: loc[1]}, rel: {en: rel[0], zh: rel[1]}, blood: supply.blood, nerve: supply.nerve, fn: {en: fn[0], zh: fn[1]}, ...extra});
