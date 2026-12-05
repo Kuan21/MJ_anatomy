@@ -299,6 +299,27 @@ const groinReport = [];
   console.log('Groin weld: ' + groinReport.map(r => `${r.pair}: ${r.status}${r.status === 'built' ? ` (${r.lengthMm} mm, r ${r.rimRadiusMm}>${r.femoralRadiusMm} mm; ${r.branches.map(b => b.name + ' ' + b.status).join(', ') || 'no branches to join'})` : ''}`).join('; '));
   fs.mkdirSync(file('work/'), {recursive: true}); fs.writeFileSync(file('work/groin-weld.json'), JSON.stringify(groinReport));
 }
+// Pelvic vein chains (2026-12-05, user: the internal iliac vein and its tributaries read as blocks, broken, flat cuts, kinked): the internal iliac vein is drawn as three (left) or six (right) pieces of one name. Where the end of one piece
+// meets the end of another (facing each other, centres within 6.5 mm), a short tube of their own widths, tangent to both, joins them, so there is no flat cut and no kink at the joint. Ends that only rest against the side of a piece (a tributary) are not touched.
+const CHAIN_VEINS = /^(?:Left|Right) internal iliac vein$/, chainReport = [];
+{
+  const ends = rows.filter(r => CHAIN_VEINS.test(parts.get(r.id)?.name ?? '')).map(r => ({r, f: endFrame(r.id, r.at)})).filter(e => e.f);
+  const used = new Set();
+  for (let i = 0; i < ends.length; i++) for (let j = i + 1; j < ends.length; j++) {
+    const A = ends[i], B = ends[j]; if (A.r.id === B.r.id || parts.get(A.r.id).name !== parts.get(B.r.id).name) continue;
+    const ka = A.r.id + '@' + i, kb = B.r.id + '@' + j; if (used.has(ka) || used.has(kb)) continue;
+    const gap = len(sub(A.f.center, B.f.center)); if (process.env.MJ_DEBUG_CHAIN && gap < .02) console.log('chain candidate', A.r.id, B.r.id, 'gap mm', (gap * 1e3).toFixed(1), 'dot', dot3(A.f.dir, B.f.dir).toFixed(2), A.r.kind, B.r.kind);
+    if (gap > .0065 || dot3(A.f.dir, B.f.dir) > -.5) continue;   // facing ends only
+    const rA = A.f.radius, rB = B.f.radius, path = bridgePath(A.f.center, A.f.dir, B.f.center, B.f.dir.map(x => -x), {n: 7, back: Math.max(.0015, rA * .5), over: .0005});
+    // a bridge shorter than the widths adds nothing the two cut faces do not already cover: the tube is built for any gap, its length is at least 2 mm so that the audit counts it as a connector
+    const l = path.slice(1).reduce((a, q, k) => a + len(sub(q, path[k])), 0);
+    piece(A.r.id, tube(path, rA * 1.02, rB * 1.02, Math.max(14, Math.ceil(l * 1e3 / 1.0)), 12), A.r.at, 'bridge'); farEnds.push({id: A.r.id, join: B.r.id, at: B.f.center});
+    used.add(ka); used.add(kb);
+    chainReport.push({name: parts.get(A.r.id).name, a: A.r.id, b: B.r.id, gapMm: +(gap * 1e3).toFixed(1), radiiMm: [+(rA * 1e3).toFixed(2), +(rB * 1e3).toFixed(2)], lengthMm: +(l * 1e3).toFixed(1)});
+  }
+  console.log('Pelvic vein chain welds: ' + (chainReport.length ? chainReport.map(r => `${r.name} ${r.a}-${r.b} (${r.gapMm} mm apart, r ${r.radiiMm.join('>')} mm, tube ${r.lengthMm} mm)`).join('; ') : 'none'));
+  fs.mkdirSync(file('work/'), {recursive: true}); fs.writeFileSync(file('work/vein-chain-welds.json'), JSON.stringify(chainReport));
+}
 // The far ends of the connectors and bridges are checked once more against every vessel that is known not to belong to the tree of their own vessel (scripts/test-connector-ends.mjs reads the result).
 {
   const wrong = farEnds.filter(e => e.join && farScope(e.id, e.at)).map(e => {

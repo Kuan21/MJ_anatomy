@@ -34,6 +34,8 @@ export function trackCentreLine(V, {step = .0015, rGuess = .0012, maxSteps = 400
   let i0 = 0; for (let i = 1; i < V.length; i++) if (t[i] < t[i0]) i0 = i;
   const near0 = V.filter(v => len(sub(v, V[i0])) < 3 * rGuess);
   let p = [0, 1, 2].map(k => near0.reduce((s, v) => s + v[k], 0) / near0.length), dir = a, r = rGuess;
+  // the principal axis of the whole mesh can be tilted by a fan or a side branch: the start direction comes from the surface within 6 mm of the start
+  const local = V.filter(v => len(sub(v, p)) < .006); if (local.length > 30) { let la = axisOf(local).a; if (dot(la, a) < 0) la = la.map(x => -x); dir = la; }
   const out = [{c: p, r}];
   for (let n = 0; n < maxSteps; n++) {
     let q = add(p, dir, step), win = [];
@@ -41,11 +43,22 @@ export function trackCentreLine(V, {step = .0015, rGuess = .0012, maxSteps = 400
       win = V.filter(v => { const d = sub(v, q); return Math.abs(dot(d, dir)) < 1.6 * step + r && perp(d, dir) < 3 * r + .0008; });
       if (win.length < 3) break;
       // trimmed centre: the median of the window on each axis keeps stray fan vertices from pulling the line aside
-      const m = [0, 1, 2].map(k => median(win.map(v => v[k]))), d = sub(m, q), ax = dot(d, dir);
+      let m = [0, 1, 2].map(k => median(win.map(v => v[k])));
+      // a sheet or a fan inside the window drags the median sideways: keep the points near the first estimate (2 radii) and take the median again
+      const keep = win.filter(v => len(sub(v, m)) < 2.2 * r + .0004); if (keep.length >= 3) m = [0, 1, 2].map(k => median(keep.map(v => v[k])));
+      const d = sub(m, q), ax = dot(d, dir);
       q = add(q, [d[0] - ax * dir[0], d[1] - ax * dir[1], d[2] - ax * dir[2]]);
     }
     if (win.length < 3) break;
-    const ds = win.map(v => perp(sub(v, q), dir)).sort((x, y) => x - y), rr = ds[Math.floor(ds.length * .3)];   // a low percentile: sheets and fans in the window lie far from the line
+    // the end of the vessel: when the surface ahead of this step is shorter than a step, the line ends where the surface ends (a step beyond it would stand out of the vessel)
+    const ahead = Math.max(...win.filter(v => perp(sub(v, q), dir) < 2.2 * r + .0004).map(v => dot(sub(v, q), dir)));
+    if (ahead < .7 * step) {
+      // a crumpled stretch can have no surface just ahead and plenty a few millimetres further on: the track only ends when there is none within 12 mm
+      const far = V.filter(v => { const d = sub(v, q), a = dot(d, dir); return a > 0 && a < .012 && perp(d, dir) < 4 * r + .002; });
+      if (far.length >= 25) { q = [0, 1, 2].map(k => median(far.map(v => v[k]))); }
+      else { const e = add(q, dir, Math.min(0, ahead - .0003)); if (len(sub(e, p)) > step * .3) out.push({c: e, r: out.at(-1).r}); break; }
+    }
+    const ds = win.map(v => perp(sub(v, q), dir)).sort((x, y) => x - y), rr = ds[Math.floor(ds.length * .15)];   // a low percentile: sheets and fans in the window lie far from the line
     if (len(sub(q, p)) < step * .3) break;
     dir = unit(add(dir, unit(sub(q, p)), 1)); r = Math.max(.0004, Math.min(.006, .5 * r + .5 * Math.max(.0005, rr))); out.push({c: q, r}); p = q;
   }
@@ -84,12 +97,31 @@ const cutLoops = (pts, gap) => {
 /** Laplacian smoothing of an open polyline, end points fixed. */
 const relax = (pts, rounds) => { let P = pts.map(q => [...q]); for (let r = 0; r < rounds; r++) P = P.map((q, i) => i === 0 || i === P.length - 1 ? q : [0, 1, 2].map(k => .25 * P[i - 1][k] + .5 * q[k] + .25 * P[i + 1][k])); return P; };
 
-/** The vessel as a swept tube: {positions, indices, line, coverage} where coverage is the share of the source surface points within 2 mm of the new path. */
-export function resweepTube(positions, indices, {sides = 10, rGuess, tol = .001} = {}) {
-  const V = surfacePoints(positions, indices), line = trackCentreLine(V, {rGuess});
-  if (line.length < 4) return null;
+/** One swept tube along the tracked line of the surface points `V`: {positions, indices, line, path} or null when there is no usable line. */
+const sweepOne = (V, {sides, rGuess, tol}) => {
+  const line = trackCentreLine(V, {rGuess}); if (line.length < 4) return null;
   const prof = radiusProfile(line), path = simplify(relax(cutLoops(line.map(q => q.c), .0025), 4), tol);
+  if (path.length < 2) return null;
   const swept = tube(path, prof, 0, Math.max(12, (path.length - 1) * 8), sides);
-  let near = 0; for (const v of V) { let m = Infinity; for (const q of path) { const d = len(sub(v, q)); if (d < m) m = d; } if (m < .002) near++; }
-  return {positions: swept.positions, indices: swept.indices, line, path, coverage: near / V.length};
+  return {positions: swept.positions, indices: swept.indices, line, path};
+};
+
+/** The vessel as swept tubes: the main line, then up to `maxBranches` branches (off by default: a flat fan of a crumpled mesh, 4 mm wide, passes for a thin tube, so a branch is only taken where asked for; the surface further than 3 mm from every tube so far, at least 150 sample points and 6 mm long), which a mesh of the vessel and its small tributary carries.
+ *  Returns {positions, indices, line, paths, branches, coverage} or null; coverage is the share of the source surface points within 2.5 mm of a path vertex. */
+export function resweepTube(positions, indices, {sides = 10, rGuess, tol = .0007, maxBranches = 0} = {}) {
+  const V = surfacePoints(positions, indices), main = sweepOne(V, {sides, rGuess, tol}); if (!main) return null;
+  const parts = [main], dense = p => { const out = []; for (let k = 1; k < p.length; k++) { const n = Math.max(1, Math.ceil(len(sub(p[k], p[k - 1])) / .001)); for (let i = 0; i < n; i++) out.push(add(p[k - 1], sub(p[k], p[k - 1]), i / n)); } out.push(p.at(-1)); return out; };
+  let covered = parts.flatMap(q => dense(q.path)), branches = 0;
+  for (let b = 0; b < maxBranches; b++) {
+    const rest = V.filter(v => { let m = Infinity; for (const q of covered) { const d = len(sub(v, q)); if (d < m) m = d; if (m < .003) return false; } return true; });
+    if (rest.length < 150) break;
+    const br = sweepOne(rest, {sides, rGuess: .0008, tol}); if (!br || len(sub(br.path[0], br.path.at(-1))) < .006) break;
+    // a branch is a tube: most of its surface points lie within two radii of its path; a flat fan does not
+    const bp = dense(br.path), rb = median(br.line.map(q => q.r)); let fit = 0; for (const v of rest) { let m = Infinity; for (const q of bp) { const d = len(sub(v, q)); if (d < m) m = d; if (m < 2 * rb + .0008) break; } if (m < 2 * rb + .0008) fit++; }
+    if (fit / rest.length < .45) break;
+    parts.push(br); covered = covered.concat(dense(br.path)); branches++;
+  }
+  const pos = [], idx = []; for (const q of parts) { const base = pos.length / 3; for (const x of q.positions) pos.push(x); for (const i of q.indices) idx.push(i + base); }
+  let near = 0; for (const v of V) { let m = Infinity; for (const q of covered) { const d = len(sub(v, q)); if (d < m) m = d; if (m < .0025) break; } if (m < .0025) near++; }
+  return {positions: Float32Array.from(pos), indices: Uint32Array.from(idx), line: main.line, path: main.path, branches, coverage: near / V.length};
 }
