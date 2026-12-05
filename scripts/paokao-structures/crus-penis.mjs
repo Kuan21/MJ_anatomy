@@ -9,7 +9,7 @@ const SIDES = [{w: 'Right', sx: -1, zh: '右'}, {w: 'Left', sx: 1, zh: '左'}];
 const CARD = {
   origin: ['Inner surface of the ischiopubic ramus (the ischial and pubic part), under the ischiocavernosus', '坐骨恥骨支內面（坐骨與恥骨部分），在坐骨海綿體肌之下'],
   course: ['The posterior, tapering end of the corpus cavernosum: a column that widens as it runs forwards and medially along the ramus, covered by the ischiocavernosus, and joins its fellow in front of the pubic arch to form the two corpora cavernosa of the shaft. Schematic model built along the atlas corpus cavernosum', '陰莖海綿體後端、由後向前逐漸變粗的柱狀部分，沿坐骨恥骨支向前向內走，被坐骨海綿體肌覆蓋，在恥骨弓前方與對側會合，成為陰莖體的兩條陰莖海綿體。示意模型，沿圖譜的陰莖海綿體中線建成'],
-  supply: ['Deep artery of the penis (from the internal pudendal artery) runs inside it; the ischiocavernosus contraction compresses it to keep the erection', '陰莖深動脈（來自陰部內動脈）走在其中；坐骨海綿體肌收縮時壓迫它，維持勃起'],
+  supply: ['Deep artery of the penis (from the internal pudendal artery) runs inside it; the ischiocavernosus contraction compresses it to keep the erection', '陰莖深動脈（來自內陰部動脈）走在其中；坐骨海綿體肌收縮時壓迫它，維持勃起'],
   nerve: ['Cavernous nerves (autonomic) for erection; the pudendal nerve for sensation', '海綿體神經（自主神經）控制勃起；陰部神經負責感覺'],
 };
 
