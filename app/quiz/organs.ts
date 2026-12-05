@@ -55,6 +55,13 @@ export const ORGAN_QUIZ: Record<OrganId, OrganQuiz> = {
     systems: ['viscera'], frame: {x: .17, z: [-.1, .12]},
     sections: [section('all', '全部', 'All'), section('omenta', '網膜與網膜韌帶', 'Omenta'), section('mesenteries', '腸繫膜', 'Mesenteries'), section('wall', '臍襞與臍韌帶', 'Umbilical folds and ligaments'), section('spaces', '陷凹與網膜孔', 'Recesses and omental foramen')],
   },
+  inguinal: {
+    label: '腹股溝管', english: 'Inguinal canal', tag: '腹股溝篇',
+    blurb: '腹股溝管的前後壁、頂與底，深環與淺環（內腳、外腳），精索與三層被膜、睪丸鞘膜與白膜，精索內容物，聯合肌腱、腔隙韌帶與恥骨梳韌帶，腹股溝三角與股環、股管',
+    scope: '採用腹股溝管的詳細模型（右側、男性，解剖姿勢，由前方觀看）。肌肉、腹股溝韌帶、睪丸、輸精管與血管神經取自圖譜；兩個環、腹橫筋膜、聯合肌腱、腔隙與恥骨梳韌帶、精索被膜與細小血管是依一般描述生成的示意模型；腹股溝管、腹股溝三角與股管以半透明立體表示位置。',
+    frame: {x: .1, z: [-.04, .1]},
+    sections: [section('all', '全部', 'All'), section('eo', '腹外斜肌與淺環', 'External oblique and superficial ring'), section('coverings', '精索與睪丸的被膜', 'Coverings'), section('muscles', '腹內斜肌、腹橫肌與腹直肌', 'Deeper muscles'), section('canal', '腹股溝管與深環', 'Canal and deep ring'), section('contents', '精索內容物與睪丸', 'Contents of the cord'), section('posterior', '後壁與腹股溝三角', 'Posterior wall'), section('ligaments', '韌帶與股環', 'Ligaments and femoral ring'), section('vessels', '附近的血管與神經', 'Vessels and nerves')],
+  },
 };
 export const organQuizRegion = (id: OrganId): QuizRegionDef => {
   const o = ORGAN_QUIZ[id];
