@@ -4297,3 +4297,159 @@ Object.assign(CARD_EXTRAS, {
   },
 });
 // ===== H4 end =====
+
+// ===== F1 begin: abdominal and pelvic fasciae, peritoneal folds and ligaments, pelvic joint ligaments and the superior mesenteric ganglion (card batch F1). Standard anatomy only; a field we are not sure of stays out. =====
+Object.assign(CARD_EXTRAS, {
+  'transversalis fascia': {
+    附著: e('貼在腹橫肌內面的薄層筋膜，向上續於橫膈下面的筋膜，向下續於髂筋膜；下方附著於髂脊內唇、腹股溝韌帶與恥骨，在腹股溝韌帶中點上方形成深環的邊緣', 'The thin fascia lining the inner surface of transversus abdominis, continuous above with the fascia on the under surface of the diaphragm and below with the iliac fascia; it is fixed to the inner lip of the iliac crest, the inguinal ligament and the pubis, and forms the margin of the deep inguinal ring above the midpoint of the inguinal ligament'),
+    毗鄰: e('外側緊貼腹橫肌，內側隔著腹膜外脂肪與壁層腹膜相對；精索在深環處帶出一層向外翻出的腹橫筋膜，成為內精索筋膜', 'Lies directly against transversus abdominis on its outer side and, separated by extraperitoneal fat, faces the parietal peritoneum on its inner side; at the deep ring it is drawn out around the spermatic cord as the internal spermatic fascia'),
+    作用: e('為腹壁最深的一層筋膜，包住腹腔並協助維持腹壁的完整；腹股溝管後壁的強度部分靠它，薄弱時與直接疝氣和間接疝氣的發生有關', 'The deepest fascial layer of the abdominal wall, enclosing the abdominal cavity and helping to keep the wall intact; it contributes to the strength of the back wall of the inguinal canal, and weakness here is related to inguinal hernia'),
+  },
+  'cremasteric fascia': {
+    附著: e('由腹內斜肌與腹橫肌下緣的肌束及其筋膜在精索周圍延伸而成，包住提睪肌的肌袢，向上續於這兩塊肌肉的筋膜', 'Formed around the spermatic cord by the muscle slips of the lower internal oblique and transversus abdominis and their fascia, enclosing the loops of the cremaster muscle and continuous above with the fascia of those muscles'),
+    毗鄰: e('是精索與睪丸的第二層被膜：深面是內精索筋膜，淺面是外精索筋膜', 'The middle covering of the spermatic cord and testis, with the internal spermatic fascia deep to it and the external spermatic fascia superficial to it'),
+    作用: e('含提睪肌，收縮時上提睪丸，協助調節睪丸的溫度，並在受到刺激時引起提睪肌反射', 'Contains the cremaster muscle, which draws the testis upward to help regulate its temperature and produces the cremasteric reflex when stimulated'),
+  },
+  'internal spermatic fascia': {
+    附著: e('起自深環處向外翻出的腹橫筋膜，沿精索向下延伸，包住精索與睪丸', 'Arises from the transversalis fascia drawn out at the deep inguinal ring and extends down along the spermatic cord to enclose the cord and testis'),
+    毗鄰: e('是精索被膜最深的一層，外側依序為提睪肌筋膜與外精索筋膜；內面貼近輸精管與精索內其他結構', 'The innermost covering of the spermatic cord, with the cremasteric fascia and then the external spermatic fascia outside it; its deep surface lies against the ductus deferens and the other contents of the cord'),
+    作用: e('構成精索與睪丸的最內層筋膜被膜，與其外兩層一同保護並包裹精索內容物', 'Forms the innermost fascial covering of the spermatic cord and testis and, with the two layers outside it, protects and encloses the contents of the cord'),
+  },
+  'external spermatic fascia': {
+    附著: e('起自淺環邊緣，由腹外斜肌腱膜向下延續包住精索，與淺環的內外腳纖維相連', 'Arises from the margin of the superficial inguinal ring as a continuation of the external oblique aponeurosis around the cord, joining the fibres of the medial and lateral crura of the ring'),
+    毗鄰: e('是精索被膜最淺的一層，內側為提睪肌筋膜；其外是陰囊的肉膜與皮膚', 'The outermost fascial covering of the spermatic cord, with the cremasteric fascia deep to it; the dartos and skin of the scrotum lie outside it'),
+    作用: e('構成精索與睪丸的最外層筋膜被膜，保護精索內容物，並使精索在陰囊內隨睪丸活動', 'Forms the outermost fascial covering of the spermatic cord and testis, protecting its contents and letting the cord move with the testis in the scrotum'),
+  },
+  'perineal membrane': {
+    附著: e('張於恥骨弓下方的堅韌三角形纖維膜，兩側附著於坐骨恥骨枝，後緣游離並與會陰體和淺橫會陰肌的筋膜相連；尿道穿過其中央，女性還有陰道穿過', 'A tough triangular fibrous sheet stretched across the pubic arch, attached on each side to the ischiopubic ramus, its posterior border free and joined to the perineal body and the fascia of the superficial transverse perineal muscle; the urethra passes through its middle, and in the female the vagina as well'),
+    毗鄰: e('位於尿生殖三角，上方是會陰深隙（含尿道括約肌），下方是會陰淺隙；陰莖（或陰蒂）腳與球部的上面附著於它的下面', 'Lies in the urogenital triangle with the deep perineal space (containing the urethral sphincter) above it and the superficial perineal space below; the crura and the bulb of the penis (or clitoris) are attached to its lower surface'),
+    作用: e('支撐尿道與外生殖器的根部，並使會陰深、淺兩隙分隔；與會陰體共同穩定骨盆底的前部', 'Supports the urethra and the roots of the external genitalia and separates the deep and superficial perineal spaces; with the perineal body it steadies the front of the pelvic floor'),
+  },
+  'pelvic peritoneum': {
+    附著: e('腹部腹膜越過骨盆入口後的延續，覆蓋骨盆壁上部與盆腔器官的上面，向下止於腹膜反折處；其下為腹膜外的盆腔筋膜與腹膜下組織', 'The continuation of the abdominal peritoneum across the pelvic inlet, covering the upper pelvic wall and the upper surfaces of the pelvic organs and turning back at the level of the peritoneal reflections, with extraperitoneal pelvic fascia and subperitoneal tissue beneath'),
+    毗鄰: e('覆蓋膀胱上面、直腸上部與（女性）子宮及輸卵管；男性在膀胱與直腸間形成直腸膀胱陷凹，女性則在膀胱與子宮間形成膀胱子宮陷凹、子宮與直腸間形成子宮直腸陷凹', 'Covers the upper surface of the bladder, the upper rectum and in the female the uterus and uterine tubes; in the male it forms the rectovesical pouch between bladder and rectum, and in the female the vesico-uterine pouch between bladder and uterus and the recto-uterine pouch between uterus and rectum'),
+    作用: e('形成骨盆腔內光滑的漿膜面，使器官能互相滑動；腹膜腔內的液體或膿液在直立或平臥時易積在這些陷凹', 'Provides a smooth serous surface so the pelvic organs can glide on one another; fluid or pus in the peritoneal cavity tends to collect in these pouches'),
+  },
+  'medial umbilical ligament': {
+    附著: e('臍動脈閉鎖後的纖維索，下端起自內髂動脈前幹的通暢部分（上膀胱動脈起點附近），沿膀胱側面斜向前上方，止於臍', 'The fibrous cord left when the umbilical artery closes; its lower end continues from the patent part of the anterior trunk of the internal iliac artery near the origin of the superior vesical artery, and it runs forward and upward along the side of the bladder to the umbilicus'),
+    毗鄰: e('位於前腹壁內面，在腹膜下隆起成內側臍襞；位於正中臍韌帶外側、下腹壁動脈所形成的外側臍襞內側', 'Lies on the inner surface of the anterior abdominal wall and raises the medial umbilical fold of peritoneum, lateral to the median umbilical ligament and medial to the lateral umbilical fold made by the inferior epigastric vessels'),
+    作用: e('胎兒時期為輸送血液到胎盤的臍動脈，出生後閉鎖成為韌帶，沒有功能；它與外側臍襞圍出內側腹股溝窩', 'In the fetus it was the umbilical artery carrying blood to the placenta; after birth it closes into a ligament without function, and with the lateral umbilical fold it bounds the medial inguinal fossa'),
+  },
+  'median umbilical ligament': {
+    附著: e('臍尿管閉鎖後的纖維索，下端連於膀胱尖，沿前腹壁內面正中向上，止於臍', 'The fibrous cord left when the urachus closes, attached below to the apex of the bladder and running up the midline of the inner surface of the anterior abdominal wall to the umbilicus'),
+    毗鄰: e('在腹膜下隆起成正中臍襞，位於兩側內側臍韌帶之間；膀胱充盈時可與膀胱一起上升', 'Raises the median umbilical fold of peritoneum in the midline between the two medial umbilical ligaments; it rises with the bladder when the bladder fills'),
+    作用: e('是胎兒期連接膀胱與尿囊的臍尿管遺跡，出生後沒有功能；若未完全閉鎖，可形成臍尿管瘻管或囊腫', 'The remnant of the urachus that joined the fetal bladder to the allantois, without function after birth; incomplete closure can leave a urachal fistula or cyst'),
+  },
+  'falciform ligament': {
+    附著: e('由腹膜形成的鐮刀狀雙層皺襞，前上緣附著於橫膈下面與臍以上的前腹壁，後緣附著於肝的前上面，游離的下緣內含肝圓韌帶，把肝的前面分為左右兩部', 'A sickle-shaped double fold of peritoneum, attached by its anterosuperior margin to the under surface of the diaphragm and the anterior abdominal wall above the umbilicus and by its posterior margin to the front and upper surface of the liver, its free lower border containing the round ligament of the liver, dividing the front of the liver into right and left parts'),
+    毗鄰: e('游離的下緣內含肝圓韌帶（臍靜脈遺跡）；向後上方兩層分開，右層續成肝冠狀韌帶的上層，左層續成左三角韌帶', 'Its free lower border contains the round ligament of the liver, the remnant of the umbilical vein; toward the back and above its two layers separate, the right layer continuing as the upper layer of the coronary ligament of the liver and the left layer as the left triangular ligament'),
+    作用: e('把肝固定於前腹壁與橫膈，並在前面作為左右肝葉的分界；臍旁小靜脈經鐮狀韌帶游離緣與門靜脈相通', 'Anchors the liver to the front abdominal wall and diaphragm and marks the division between the right and left parts of the liver at the front; small paraumbilical veins run in its free border and link the umbilical region with the portal vein'),
+  },
+  'triangular ligament': {
+    附著: e('冠狀韌帶向左右兩端延伸成的三角形腹膜皺襞：左三角韌帶連肝左葉上面與橫膈，右三角韌帶連肝右葉後上部與橫膈，兩者皆由冠狀韌帶上下兩層在兩端會合而成', 'The triangular peritoneal folds at the left and right ends of the coronary ligament: the left triangular ligament joins the upper surface of the left lobe of the liver to the diaphragm, and the right triangular ligament joins the back of the right lobe to the diaphragm, each formed where the upper and lower layers of the coronary ligament meet at its end'),
+    毗鄰: e('右三角韌帶圍出肝裸區的右端；左三角韌帶較長，靠近食道腹部與胃賁門，兩者都是冠狀韌帶向兩端延伸的腹膜皺襞', 'The right triangular ligament limits the right end of the bare area of the liver; the left triangular ligament is longer and lies near the abdominal part of the oesophagus and the cardia of the stomach; both are peritoneal folds extending from the ends of the coronary ligament'),
+    作用: e('把肝兩端固定於橫膈，與冠狀韌帶、鐮狀韌帶一起維持肝在腹腔的位置；手術游離左外側葉時需切開左三角韌帶', 'Fix the two ends of the liver to the diaphragm and, with the coronary and falciform ligaments, hold the liver in position; the left triangular ligament is divided to mobilise the left lateral part of the liver at operation'),
+  },
+  'ligamentum venosum': {
+    附著: e('胎兒靜脈導管閉鎖後的纖維索，下端連於門靜脈左支，沿肝臟面的靜脈韌帶裂向上，止於下腔靜脈或肝左靜脈附近，並與小網膜的上端相連', 'The fibrous cord left when the fetal ductus venosus closes, attached below to the left branch of the portal vein, running up in the fissure for the ligamentum venosum on the visceral surface of the liver to the region of the inferior vena cava or left hepatic vein, and continuous with the upper end of the lesser omentum'),
+    毗鄰: e('位於肝臟面左側的裂內，把尾狀葉與左外側葉分開；其前方是左外側葉，後方是尾狀葉', 'Lies in the fissure on the left side of the visceral surface of the liver, separating the caudate lobe behind from the left lateral part in front'),
+    作用: e('是胎兒期將臍靜脈血直接導入下腔靜脈的靜脈導管遺跡，出生後沒有功能，作為肝臟面的分區標誌', 'The remnant of the ductus venosus that carried umbilical venous blood directly to the inferior vena cava in the fetus; after birth it has no function and serves as a landmark dividing the visceral surface of the liver'),
+  },
+  'hepatoduodenal ligament': {
+    附著: e('小網膜的右側部分，上方連於肝門，下方連於十二指腸上部，右側為游離緣', 'The right part of the lesser omentum, attached above to the porta hepatis and below to the first part of the duodenum, with a free right margin'),
+    毗鄰: e('內含總膽管（右前）、肝固有動脈（左前）與門靜脈（後方），並有淋巴管與神經叢；游離緣的後方為網膜孔，再後方為下腔靜脈', 'Contains the bile duct (right anterior), the proper hepatic artery (left anterior) and the portal vein (behind), with lymphatics and nerve plexuses; behind its free margin is the omental foramen and behind that the inferior vena cava'),
+    作用: e('把肝門與十二指腸相連並包住進出肝的三條主要管道；手術中以手指壓迫此韌帶可暫時阻斷肝的血流', 'Joins the porta hepatis to the duodenum and encloses the three main structures entering and leaving the liver; compressing it with the fingers at operation can temporarily stop blood flow to the liver'),
+  },
+  'hepatogastric ligament': {
+    附著: e('小網膜的左側部分，上方附於肝門左側與靜脈韌帶裂，下方附於胃小彎', 'The left part of the lesser omentum, attached above to the left side of the porta hepatis and the fissure for the ligamentum venosum and below to the lesser curvature of the stomach'),
+    毗鄰: e('兩層腹膜之間靠近胃小彎處含有胃左、胃右動脈及其伴行靜脈、淋巴結與神經；其後方為網膜囊', 'Between its two layers near the lesser curvature run the left and right gastric arteries with their veins, lymph nodes and nerves; the lesser sac lies behind it'),
+    作用: e('把胃小彎連於肝，構成網膜囊前壁的一部分，並為胃的血管與神經提供通路', 'Joins the lesser curvature of the stomach to the liver, forms part of the front wall of the lesser sac and carries vessels and nerves to the stomach'),
+  },
+  'lesser omentum': {
+    附著: e('由腹膜構成的雙層皺襞，上方附於肝門與靜脈韌帶裂，下方附於胃小彎與十二指腸上部的起始段；包含肝胃韌帶與肝十二指腸韌帶兩部分', 'A double fold of peritoneum attached above to the porta hepatis and the fissure for the ligamentum venosum, and below to the lesser curvature of the stomach and the first part of the duodenum; it consists of the hepatogastric and hepatoduodenal ligaments'),
+    毗鄰: e('構成網膜囊的前壁；右側游離緣內有膽管、肝固有動脈與門靜脈，並與網膜孔前緣相鄰；兩層在胃小彎處分開，包住胃的前後面', 'Forms the front wall of the lesser sac; its right free margin contains the bile duct, proper hepatic artery and portal vein and lies in front of the omental foramen; at the lesser curvature its two layers separate to cover the front and back of the stomach'),
+    作用: e('連接肝、胃與十二指腸，提供胃與肝血管及神經的通路，並將網膜囊與大腹膜腔部分分隔', 'Joins the liver to the stomach and duodenum, carries vessels and nerves to the stomach and liver, and partly separates the lesser sac from the greater sac'),
+  },
+  'greater omentum': {
+    附著: e('四層腹膜構成的圍裙狀皺襞，上緣附於胃大彎與十二指腸上部的起始段，向下垂在橫結腸與小腸前方，再折返向上附於橫結腸', 'An apron-like fold of four layers of peritoneum attached to the greater curvature of the stomach and the first part of the duodenum, hanging down in front of the transverse colon and small intestine and then turning back up to attach to the transverse colon'),
+    毗鄰: e('位於前腹壁後方，覆蓋橫結腸與小腸；胃網膜左、右動脈在它與胃大彎相連處的兩層之間行走；胃結腸韌帶與胃脾韌帶為其上部的延續', 'Lies behind the front abdominal wall over the transverse colon and small intestine; the left and right gastro-omental arteries run between its layers along the greater curvature; the gastrocolic and gastrosplenic ligaments are continuations of its upper part'),
+    作用: e('含豐富脂肪，具有保暖與緩衝作用；能移動包裹發炎部位，限制腹膜炎的擴散，因此被稱為腹部的警察', 'Rich in fat, it insulates and cushions; it can move to wrap around an inflamed area and limit the spread of peritonitis, and so is called the policeman of the abdomen'),
+  },
+  'sigmoid mesocolon': {
+    附著: e('乙狀結腸的腹膜繫膜，根部呈倒 V 形，左支沿左腰大肌內側緣與髂窩上行，右支向下走到第三薦椎前方，在此續於直腸的腹膜', 'The peritoneal fold supporting the sigmoid colon, its root shaped like an inverted V, one limb running up along the medial border of left psoas major and the iliac fossa and the other down in front of the third sacral vertebra, where it passes into the peritoneum of the rectum'),
+    毗鄰: e('兩層腹膜之間含乙狀結腸動脈、上直腸動脈及其靜脈、淋巴管與神經；根部兩支夾角處的深面有左輸尿管與左髂總血管分叉經過', 'Between its two layers run the sigmoid arteries, superior rectal vessels, lymphatics and nerves; the left ureter and the bifurcation of the left common iliac vessels pass deep to the angle between the two limbs of its root'),
+    作用: e('讓乙狀結腸有較大的活動度並供給血管神經；但活動度過大時可使乙狀結腸扭轉，在其根部兩側形成乙狀結腸間隱窩', 'Gives the sigmoid colon considerable mobility and carries its vessels and nerves; excessive mobility can allow the sigmoid colon to twist, and the intersigmoid recess lies at its root'),
+  },
+  'root of mesentery': {
+    附著: e('小腸繫膜附著於後腹壁的斜線，由左側第二腰椎旁的十二指腸空腸曲開始，向右下斜行，終於右薦髂關節附近的迴盲部處', 'The oblique line along which the mesentery is attached to the posterior abdominal wall, running from the duodenojejunal flexure at the left of the second lumbar vertebra down and to the right to the ileocolic junction near the right sacro-iliac joint'),
+    毗鄰: e('行經的後方構造依序為十二指腸水平部、腹主動脈、下腔靜脈、右輸尿管與右腰大肌；上腸繫膜血管由此進入小腸繫膜', 'In its course it crosses in front of the horizontal part of the duodenum, abdominal aorta, inferior vena cava, right ureter and right psoas major; the superior mesenteric vessels enter the mesentery here'),
+    作用: e('是小腸繫膜與後腹壁的附著線，使小腸懸吊於腹腔，並把腹腔分成左右兩側的結腸下間隙，限制感染或積液的擴散方向', 'The line of attachment of the mesentery to the back wall of the abdomen, suspending the small intestine and dividing the infracolic space into right and left parts, which influences the spread of infection or fluid'),
+  },
+  'transverse mesocolon': {
+    附著: e('橫結腸的腹膜繫膜，根部沿胰腺前面橫行，右側起於右腎前方與十二指腸降部，左側終於左腎前方，以與大網膜後層相連的方式附於橫結腸', 'The peritoneal fold of the transverse colon, its root running across the front of the pancreas from the right kidney and descending duodenum on the right to the front of the left kidney on the left, and attached to the transverse colon where it joins the back layer of the greater omentum'),
+    毗鄰: e('兩層腹膜之間含中結腸血管與神經；上方為網膜囊與胃，下方為小腸；上腸繫膜血管自胰頸下緣、根部下方出現，進入小腸繫膜', 'Between its two layers run the middle colic vessels and nerves; the lesser sac and stomach lie above it and the small intestine below; the superior mesenteric vessels emerge below the lower border of the neck of the pancreas, beneath its root, to enter the mesentery'),
+    作用: e('把橫結腸懸吊於後腹壁，並把腹腔分為結腸上與結腸下兩個區；為血管神經提供通路', 'Suspends the transverse colon from the back wall of the abdomen and divides the peritoneal cavity into supracolic and infracolic compartments, carrying vessels and nerves'),
+  },
+  'mesentery': {
+    附著: e('由兩層腹膜組成的扇形皺襞，根部沿斜線附著於後腹壁，游離緣附於空腸與迴腸，把小腸懸吊於腹腔', 'A fan-shaped fold of two layers of peritoneum, its root attached along an oblique line to the posterior abdominal wall and its free edge attached to the jejunum and ileum, suspending the small intestine in the abdomen'),
+    毗鄰: e('兩層之間含空腸與迴腸動脈、靜脈（來自上腸繫膜血管）、淋巴管、淋巴結、神經與脂肪；近腸管處的血管形成動脈弓與直血管', 'Between the layers run the jejunal and ileal arteries and veins from the superior mesenteric vessels, with lymphatics, lymph nodes, nerves and fat; near the bowel the vessels form arcades and vasa recta'),
+    作用: e('使小腸有很大的活動度，並提供血管、淋巴與神經的通路；繫膜扭轉可導致腸管缺血', 'Gives the small intestine wide mobility and carries its blood vessels, lymphatics and nerves; twisting of the mesentery can cause ischaemia of the bowel'),
+  },
+  'taenia mesocolica': {
+    附著: e('結腸三條縱行肌帶之一，沿結腸繫膜附著處縱行，在橫結腸為橫結腸繫膜附著處', 'One of the three longitudinal muscle bands of the colon, running along the line where the mesocolon is attached; on the transverse colon it marks the attachment of the transverse mesocolon'),
+    毗鄰: e('與網膜帶、游離帶並列，三條帶在闌尾根部匯合；走在腸壁與繫膜附著線之間，繫膜內的直血管在此附近穿入腸壁', 'Lies alongside the omental and free bands, and all three converge at the base of the appendix; it runs along the mesocolic attachment, near where the straight vessels from the mesocolon enter the bowel wall'),
+    作用: e('由結腸壁外層縱走肌聚集而成，因短於腸管而使腸壁皺縮形成結腸袋，並提供結腸縱向收縮的力量', 'Formed by the gathered outer longitudinal muscle of the colon, it is shorter than the bowel, so it puckers the wall into haustra and provides longitudinal contraction of the colon'),
+  },
+  'taenia omentalis': {
+    附著: e('結腸三條縱行肌帶之一，在橫結腸為大網膜附著處，在其他部位多靠近腸脂垂排列', 'One of the three longitudinal muscle bands of the colon; on the transverse colon it marks the attachment of the greater omentum, and elsewhere the omental appendices are arranged close to it'),
+    毗鄰: e('與結腸繫膜帶、游離結腸帶並列，三條帶在闌尾根部匯合；位置隨結腸各段而變，在橫結腸為朝後上方、大網膜附著的一條', 'Lies alongside the mesocolic and free bands, and all three converge at the base of the appendix; on the transverse colon it is the posterosuperior band to which the greater omentum is attached'),
+    作用: e('由結腸壁外層縱走肌聚集而成，使結腸縮短並形成結腸袋，也是術中辨認結腸與找尋闌尾的標誌', 'Formed by the gathered outer longitudinal muscle of the colon, it shortens the colon and forms the haustra, and serves as a guide to the colon and to the appendix at operation'),
+  },
+  'sacrospinous ligament': {
+    所屬關節: e('不屬於特定關節，為骨盆的穩定韌帶，抵抗薦骨在薦髂關節處向前傾轉', 'Belongs to no particular joint; a stabilising ligament of the pelvis that resists forward tilting of the sacrum at the sacro-iliac joint'),
+    附著與連結: e('呈三角形，由薦骨與尾骨外側緣向外側變窄，止於坐骨棘；位於薦粗隆韌帶前方，其肌性對應物是尾骨肌，並與尾骨肌相連', 'Triangular, passing from the lateral borders of the sacrum and coccyx and narrowing outward to the ischial spine; it lies in front of the sacrotuberous ligament and is blended with coccygeus'),
+    功能: e('與薦粗隆韌帶一起把坐骨大切跡與坐骨小切跡轉成坐骨大孔與坐骨小孔；坐骨棘附近是陰部神經與陰部內血管通過的位置，也是陰部神經阻滯的標誌', 'With the sacrotuberous ligament it converts the greater and lesser sciatic notches into the greater and lesser sciatic foramina; near the ischial spine the pudendal nerve and internal pudendal vessels pass, and it is a landmark for pudendal nerve block'),
+  },
+  'sacrotuberous ligament': {
+    所屬關節: e('不屬於特定關節，為骨盆的穩定韌帶，抵抗薦骨在薦髂關節處向前傾轉', 'Belongs to no particular joint; a stabilising ligament of the pelvis that resists forward tilting of the sacrum at the sacro-iliac joint'),
+    附著與連結: e('起自髂後上棘、髂後下棘、薦骨下部外側緣與尾骨上部，纖維向下外側集中，止於坐骨粗隆；下端的纖維轉向前延伸成鐮狀突，附於坐骨枝', 'Arises from the posterior superior and posterior inferior iliac spines, the lateral margins of the lower sacrum and the upper coccyx, converges downward and outward and is attached to the ischial tuberosity, its lower fibres sweeping forward as the falciform process along the ischial ramus'),
+    功能: e('與薦棘韌帶一起圍成坐骨大孔與坐骨小孔；臀大肌部分纖維起於此韌帶，股二頭肌長頭的肌腱與它相連；陰部神經與陰部內血管出坐骨大孔後，越過薦棘韌帶近坐骨棘處，再經坐骨小孔進入會陰', 'With the sacrospinous ligament it encloses the greater and lesser sciatic foramina; part of gluteus maximus arises from it and the tendon of the long head of biceps femoris is continuous with it; the pudendal nerve and internal pudendal vessels leave through the greater sciatic foramen, cross the sacrospinous ligament near the ischial spine, and enter the perineum through the lesser sciatic foramen'),
+  },
+  'anterior sacro-iliac ligament': {
+    所屬關節: e('薦髂關節', 'Sacro-iliac joint'),
+    附著與連結: e('薄而寬的纖維帶，位於關節前面，由薦骨骨盆面的外側部連到髂骨耳狀面前緣與鄰近骨面，是關節囊前部的增厚', 'A thin broad band on the front of the joint passing from the lateral part of the pelvic surface of the sacrum to the front of the auricular surface and adjoining surface of the ilium, a thickening of the anterior part of the joint capsule'),
+    功能: e('加強關節囊前面並限制薦骨向前移動，但比後方的韌帶薄弱，不是承重的主要韌帶', 'Reinforces the front of the joint capsule and limits forward movement of the sacrum, but it is weaker than the ligaments behind and is not the main weight-bearing ligament'),
+  },
+  'interosseous sacro-iliac ligament': {
+    所屬關節: e('薦髂關節', 'Sacro-iliac joint'),
+    附著與連結: e('位於關節後上方，填滿薦骨與髂骨之間凹凸不平的間隙，連接薦骨粗隆與髂骨粗隆，纖維短而粗', 'Lies behind and above the joint, filling the irregular gap between the sacrum and ilium and joining the sacral tuberosity to the iliac tuberosity with short strong fibres'),
+    功能: e('是薦髂關節最強韌的韌帶，把薦骨懸吊於兩側髂骨之間，承擔上身重量向髖骨傳遞的主要拉力', 'The strongest ligament of the sacro-iliac joint, suspending the sacrum between the two iliac bones and taking the main tension when the weight of the trunk is transferred to the hip bones'),
+  },
+  'posterior sacro-iliac ligament': {
+    所屬關節: e('薦髂關節', 'Sacro-iliac joint'),
+    附著與連結: e('位於關節後面，覆蓋骨間韌帶，分短、長兩部分：短纖維由薦骨後面連到髂骨粗隆與髂後上、下棘；長纖維由薦骨外側嵴向上連到髂後上棘，並與薦粗隆韌帶相連', 'Lies behind the joint over the interosseous ligament in short and long parts: the short fibres pass from the back of the sacrum to the iliac tuberosity and the posterior superior and inferior iliac spines, and the long fibres from the lateral sacral crest up to the posterior superior iliac spine and blend with the sacrotuberous ligament'),
+    功能: e('抵抗薦骨向前下旋轉與下沉，維持薦髂關節在站立與行走時的穩定', 'Resists forward and downward rotation and sinking of the sacrum and keeps the sacro-iliac joint stable in standing and walking'),
+  },
+  'superior pubic ligament': {
+    所屬關節: e('恥骨聯合', 'Pubic symphysis'),
+    附著與連結: e('位於恥骨聯合上方的厚纖維帶，向兩側延伸，連接兩側恥骨嵴與恥骨粗隆', 'A thick fibrous band on the upper side of the pubic symphysis, extending to each side to join the pubic crests and pubic tubercles'),
+    功能: e('加強恥骨聯合的上面，限制兩側恥骨向上與向前分離', 'Strengthens the upper side of the pubic symphysis and limits upward and forward separation of the pubic bones'),
+  },
+  'inferior pubic ligament': {
+    所屬關節: e('恥骨聯合', 'Pubic symphysis'),
+    附著與連結: e('是恥骨聯合下方的厚纖維弓，兩端附於兩側恥骨下枝，使恥骨弓的上端呈圓弧狀', 'A thick arch of fibres below the pubic symphysis attached to the two inferior pubic rami and rounding off the apex of the pubic arch'),
+    功能: e('加強恥骨聯合下面並抵抗分離；其下緣與會陰膜之間有空隙，供陰莖（或陰蒂）背深靜脈通過', 'Strengthens the lower side of the pubic symphysis and resists separation; a gap between its lower border and the perineal membrane lets the deep dorsal vein of the penis (or clitoris) pass'),
+  },
+  'intercornual ligament': {
+    所屬關節: e('薦尾關節（薦骨與尾骨之間的連結）', 'Sacrococcygeal joint, between the sacrum and the coccyx'),
+    附著與連結: e('連接薦骨角與尾骨角的短纖維帶，位於薦管裂孔兩側，封閉裂孔的側緣', 'A short fibrous band joining the sacral cornu to the coccygeal cornu on each side of the sacral hiatus, closing the lateral margin of the hiatus'),
+    功能: e('封閉薦管裂孔兩側的邊緣並維持薦骨與尾骨相連；薦管裂孔是硬膜外（薦管）麻醉的入口，薦骨角為其摸得到的標誌', 'Closes the sides of the sacral hiatus and keeps the sacrum and coccyx joined; the hiatus is the entry for caudal epidural anaesthesia and the sacral cornua are palpable landmarks for it'),
+  },
+  'superior mesenteric ganglion': {
+    來源: e('小內臟神經與最小內臟神經的交感節前纖維（約來自 T10–T12 脊髓節段）在此交換神經元；迷走神經的副交感纖維經過此處但不交換神經元', 'Receives sympathetic preganglionic fibres from the lesser and least splanchnic nerves (roughly cord segments T10–T12), which synapse here; parasympathetic fibres of the vagus pass through without synapsing'),
+    走向: e('屬椎前神經節，位於腹主動脈前方、上腸繫膜動脈起點附近，包埋在上腸繫膜神經叢內，常與腹腔神經節相連成一團', 'A prevertebral ganglion lying in front of the abdominal aorta near the origin of the superior mesenteric artery, embedded in the superior mesenteric plexus and often joined to the celiac ganglion'),
+    主要分支: e('節後纖維沿上腸繫膜動脈及其分支（胰十二指腸下動脈、空迴腸動脈、迴結腸動脈、右結腸動脈與中結腸動脈）走向中腸', 'Postganglionic fibres follow the superior mesenteric artery and its branches (inferior pancreaticoduodenal, jejunal and ileal, ileocolic, right colic and middle colic arteries) to the midgut'),
+    支配範圍: e('胰頭下部、十二指腸下部、空腸、迴腸、盲腸、闌尾、升結腸與近端橫結腸的血管與腸壁，主要作用是使血管收縮並抑制蠕動與分泌', 'The vessels and walls of the lower pancreatic head, lower duodenum, jejunum, ileum, caecum, appendix, ascending colon and proximal transverse colon, mainly constricting vessels and inhibiting motility and secretion'),
+  },
+});
+// ===== F1 end =====
