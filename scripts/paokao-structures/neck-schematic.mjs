@@ -68,12 +68,14 @@ export default function neckSchematic(U) {
     // sheath; the inferior root (C2–C3) comes down lateral to the internal jugular vein; they meet in a loop on the front of the sheath at about the cricoid level
     {
       const yLoop = 1.466, yBottom = 1.458;
-      const xii = nearestVertex(`Hypoglossal nerve (XII).${S.s}`, X(.036, 1.53, 0));
+      // where the hypoglossal nerve, coming down superficial to the carotid arteries, bends forwards towards the tongue (a start higher up, under the skull, was
+      // carried with the head: in head extension the root was stretched to over twice its length)
+      const xii = nearestVertex(`Hypoglossal nerve (XII).${S.s}`, X(.027, 1.536, .015));
       const a1 = front(yLoop), a2 = add(lateral(yLoop, .003), P(0, 0, .004)), bottom = lerp(front(yBottom, .0035), add(lateral(yBottom, .003), P(0, 0, .004)), .5);
-      const sup = [xii, front(1.515, .004), front(1.495), front(1.48), a1];
+      const sup = [xii, front(1.505, .004), front(1.49), front(1.478), a1];
       const inf = [X(.046, 1.522, -.012), lateral(1.505), lateral(1.488), lateral(1.474), a2];
       out.push({name: nm('superior root of ansa cervicalis'), zh: zz('頸神經袢上根'), system: 'nervous', kind: 'nerve',
-        tubes: [{pts: sup, r: [.0008, .0007], samples: 36}], note: NOTE,
+        tubes: [{pts: sup, r: [.0008, .0007], samples: 48}], note: NOTE,
         card: card(['C1 fibres that run with the hypoglossal nerve and leave it where it crosses the carotid arteries (descendens hypoglossi)', '隨舌下神經走行的第一頸神經纖維，在舌下神經越過頸動脈處離開（舌下神經降支）'],
           ['Descends on the front of the carotid sheath to join the inferior root in the ansa cervicalis', '沿頸動脈鞘前面下行，與下根會合成頸神經袢'],
           ['Gives the branch to the superior belly of omohyoid; through the ansa, sternohyoid and sternothyroid', '發出至肩胛舌骨肌上腹的分支；並經頸神經袢支配胸骨舌骨肌與胸骨甲狀肌'])});
