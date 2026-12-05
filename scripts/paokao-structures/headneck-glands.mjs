@@ -5,7 +5,7 @@
 // Anatomy 1918, OpenStax) for position only, and the final check is the user's.
 import fs from 'node:fs';
 import {gunzipSync} from 'node:zlib';
-import {meshOf, patch} from '../lib/heart-geom.mjs';
+import {fieldPatch} from '../lib/paokao-util.mjs';
 
 const data = JSON.parse(gunzipSync(fs.readFileSync(new URL('../data/zanatomy-head-neck.json.gz', import.meta.url))));
 const f32 = (s, T) => { const buf = Buffer.from(s, 'base64'); return new T(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.length)); };
@@ -13,21 +13,21 @@ const MODEL = ['The shape follows an open anatomical model of this structure, pl
 const MARK = ['A region marked on the surface of the thyroid gland of this atlas.', '在本圖譜甲狀腺表面標示的區域。'];
 /** Isthmus and pyramidal lobe: triangles of the thyroid gland near the midline, below / above this height (m). The pyramidal lobe of the model rises from the left part of the
  * isthmus towards the hyoid bone, as it usually does; the isthmus lies in front of the 2nd to 4th tracheal rings. */
-export const THYROID_MARKS = {MIDLINE: .0062, SPLIT_Y: 1.478, OFFSET: .0003};
+export const THYROID_MARKS = {MIDLINE: .0062, SPLIT_Y: 1.478, LIFT: .0005};
 
 const CARDS = {
   'Thyroid gland': ['甲狀腺', 'endocrine', 'gland', {
     origin: ['In the front of the lower neck: two lobes on the sides of the larynx and trachea (from the thyroid cartilage down to about the 5th or 6th tracheal ring), joined in front by the isthmus', '頸前下部：兩葉位於喉與氣管兩側（由甲狀軟骨向下到約第五、六氣管環），在前方以峽部相連'],
     course: ['Wrapped in the pretracheal layer of the deep cervical fascia, so it moves with the larynx when swallowing; covered by the infrahyoid muscles; the common carotid artery and the internal jugular vein lie behind and lateral to each lobe, and the recurrent laryngeal nerve runs in the groove between the trachea and the oesophagus behind it', '包在頸深筋膜氣管前層內，吞嚥時隨喉上下移動；前面有舌骨下肌群覆蓋；每葉後外側為總頸動脈與內頸靜脈，喉返神經在其後方的氣管食道溝內走行'],
     supply: ['Superior thyroid artery (from the external carotid) and inferior thyroid artery (from the thyrocervical trunk); drained by the superior, middle and inferior thyroid veins', '上甲狀腺動脈（頸外動脈分支）與下甲狀腺動脈（甲狀頸動脈幹分支）；由上、中、下甲狀腺靜脈引流']}],
-  'Isthmus of thyroid gland': ['甲狀腺峽部', 'endocrine', 'surface', {
-    origin: ['The narrow band of thyroid tissue that joins the two lobes in front of the trachea', '在氣管前方連接兩葉的狹窄甲狀腺組織'],
-    course: ['Lies in front of about the 2nd to 4th tracheal rings, below the cricoid cartilage', '位於約第二到第四氣管環前方、環狀軟骨下方'],
-    supply: ['Branches of the superior thyroid arteries run along its upper border', '上甲狀腺動脈的分支沿其上緣走行']}],
-  'Pyramidal lobe of thyroid gland': ['甲狀腺錐狀葉', 'endocrine', 'surface', {
-    origin: ['An inconstant slender lobe that rises from the isthmus, usually from its left part, towards the hyoid bone', '不一定存在的細長小葉，由峽部（多在左側）向上朝舌骨延伸'],
-    course: ['A remnant of the thyroglossal duct along which the gland descended in development; a fibrous or muscular band may continue it up to the hyoid', '胚胎期甲狀腺下降路徑（甲狀舌管）的遺跡；其上方可有纖維或肌性束帶連到舌骨'],
-    supply: ['As the rest of the gland', '與甲狀腺其他部分相同']}],
+  'Isthmus of thyroid gland': ['甲狀腺峽部', 'endocrine', 'region', {
+    origin: ['Thyroid gland', '甲狀腺'],
+    course: ['The narrow band of thyroid tissue that joins the two lobes in front of the trachea, at about the 2nd to 4th tracheal rings, below the cricoid cartilage', '在氣管前方連接兩葉的狹窄甲狀腺組織，約在第二到第四氣管環前方、環狀軟骨下方'],
+    supply: ['Trachea behind it; branches of the superior thyroid arteries run along its upper border', '後方為氣管；上甲狀腺動脈的分支沿其上緣走行']}],
+  'Pyramidal lobe of thyroid gland': ['甲狀腺錐狀葉', 'endocrine', 'region', {
+    origin: ['Thyroid gland', '甲狀腺'],
+    course: ['An inconstant slender lobe that rises from the isthmus, usually from its left part, towards the hyoid bone; a remnant of the thyroglossal duct along which the gland descended in development', '不一定存在的細長小葉，由峽部（多在左側）向上朝舌骨延伸；是胚胎期甲狀腺下降路徑（甲狀舌管）的遺跡'],
+    supply: ['Isthmus below it; a fibrous or muscular band may continue it up to the hyoid bone', '下方為峽部；其上方可有纖維或肌性束帶連到舌骨']}],
   'superior parathyroid gland': ['上副甲狀腺', 'endocrine', 'gland', {
     origin: ['On the back of the upper part of each lobe of the thyroid gland, at about the level of the cricoid cartilage', '每側甲狀腺葉後面的上部，約在環狀軟骨高度'],
     course: ['A small flat oval gland between the fibrous capsule of the thyroid and its fascial sheath; its position is fairly constant', '扁橢圓形的小腺體，位於甲狀腺纖維被膜與筋膜鞘之間；位置較固定'],
@@ -58,11 +58,11 @@ export default function headneckGlands() {
     const [zh, system, kind, card] = c, geometry = {positions: f32(m.positions, Float32Array), indices: f32(m.indices, Uint32Array)};
     out.push({name: m.name, zh: (side === 'left' ? '左' : side === 'right' ? '右' : '') + zh, system, kind, model: 'zanatomy', cap: 1e9, geometry: [geometry], card, refs: [], note: MODEL});
     if (m.name === 'Thyroid gland') {
-      // the isthmus and the pyramidal lobe: the surface of the same mesh near the midline, below and above SPLIT_Y, lifted OFFSET so it shows over the gland when selected
-      const mesh = meshOf(geometry.positions, geometry.indices), mid = tr => Math.abs((tr.a[0] + tr.b[0] + tr.c[0]) / 3) < THYROID_MARKS.MIDLINE, y = tr => (tr.a[1] + tr.b[1] + tr.c[1]) / 3;
-      for (const [name, keep] of [['Isthmus of thyroid gland', tr => mid(tr) && y(tr) < THYROID_MARKS.SPLIT_Y], ['Pyramidal lobe of thyroid gland', tr => mid(tr) && y(tr) >= THYROID_MARKS.SPLIT_Y]]) {
+      // the isthmus and the pyramidal lobe: regions of the same mesh near the midline, below and above SPLIT_Y, cut along a smooth border and lifted LIFT (marks, kind 'region')
+      const half = p => THYROID_MARKS.MIDLINE - Math.abs(p[0]);
+      for (const [name, field] of [['Isthmus of thyroid gland', p => Math.min(half(p), THYROID_MARKS.SPLIT_Y - p[1])], ['Pyramidal lobe of thyroid gland', p => Math.min(half(p), p[1] - THYROID_MARKS.SPLIT_Y)]]) {
         const [mzh, msys, mkind, mcard] = CARDS[name];
-        out.push({name, zh: mzh, system: msys, kind: mkind, model: 'zanatomy', cap: 1e9, geometry: [patch(mesh, keep, THYROID_MARKS.OFFSET)], card: mcard, refs: [], note: MARK});
+        out.push({name, zh: mzh, system: msys, kind: mkind, model: 'zanatomy', errorAbs: .0004, parent: 'Thyroid gland', geometry: [fieldPatch(geometry, field, {off: THYROID_MARKS.LIFT})], card: mcard, refs: [], note: MARK});
       }
     }
   }

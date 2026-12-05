@@ -1,14 +1,13 @@
 // Two parts of the neck that the atlas has only as part of a larger structure:
 //  - the sternal and clavicular heads of sternocleidomastoid: regions of the atlas muscle (BodyParts3D) marked on its surface. Near its lower end the mesh is already two bands,
-//    one coming down to the manubrium close to the midline and one to the clavicle further out; below the level where they meet (HEADS.MEET_Y) the triangles nearer the midline
-//    than HEADS.SPLIT_X are the sternal head and the others the clavicular head. The marks are lifted HEADS.OFFSET so they show over the muscle when selected.
+//    one coming down to the manubrium close to the midline and one to the clavicle further out; below the level where they meet (HEADS.MEET_Y) the part nearer the midline
+//    than HEADS.SPLIT_X is the sternal head and the rest the clavicular head, cut along a smooth border and lifted HEADS.LIFT (marks, kind 'region').
 //  - the superior, middle and inferior cervical sympathetic ganglia: the sympathetic trunk of the atlas (Z-Anatomy nervous model) carries one small identical bead per segment,
 //    not ganglia of their own shape, so each ganglion is a schematic ovoid (GANGLIA) on the trunk, its long axis along it (see GANGLIA for where each one sits).
 // Positions were checked against public sources (Gray's Anatomy 1918, OpenStax) for position only; the final check is the user's.
-import {meshOf, patch} from '../lib/heart-geom.mjs';
 import {sub, add, mul, unit, cross, len} from '../lib/paokao-util.mjs';
 
-export const HEADS = {MEET_Y: 1.442, SPLIT_X: .026, OFFSET: .0003};
+export const HEADS = {MEET_Y: 1.442, SPLIT_X: .026, LIFT: .0005};
 /** The three cervical sympathetic ganglia (schematic). Middle and inferior: centred on the bead of the trunk nearest Y (m), axis between the beads above and below it.
  * Superior: the trunk of the atlas stops at the level of the fourth cervical vertebra, below this ganglion, so the spindle is put on the upper end of the trunk and continues
  * it upwards (its lower pole on the end of the trunk). Semi-axes (m) along the trunk and across it. */
@@ -21,15 +20,13 @@ export const GANGLION = {RINGS: 18, SIDES: 16};
 
 const SCM = {
   'sternal head of sternocleidomastoid': ['胸鎖乳突肌胸骨頭', {
-    origin: ['Front of the manubrium of the sternum, by a rounded tendon', '以圓形的肌腱起自胸骨柄前面'],
-    insertion: ['Joins the clavicular head; the whole muscle inserts on the lateral surface of the mastoid process and the lateral half of the superior nuchal line', '與鎖骨頭會合後，整塊肌肉止於乳突外側面與上項線外側半'],
-    nerve: ['Accessory nerve (spinal root), with sensory fibres from C2–C3', '副神經（脊髓根），另有 C2–C3 的感覺纖維'],
-    action: ['With the clavicular head: one side tilts the head to its own side and turns the face to the opposite side; both together flex the neck and help to raise the sternum in forced breathing', '與鎖骨頭一起：單側收縮使頭側屈向同側、臉轉向對側；兩側同時收縮使頸前屈，用力吸氣時幫助上提胸骨']}],
+    origin: ['Sternocleidomastoid', '胸鎖乳突肌'],
+    course: ['The medial head: arises by a rounded tendon from the front of the manubrium of the sternum and runs up and back to join the clavicular head; the whole muscle inserts on the lateral surface of the mastoid process and the lateral half of the superior nuchal line', '內側的頭：以圓形肌腱起自胸骨柄前面，向後上與鎖骨頭會合；整塊肌肉止於乳突外側面與上項線外側半'],
+    supply: ['Clavicular head (the other head); accessory nerve (spinal root) supplies the muscle; the small gap between the two heads above the sternoclavicular joint lies over the internal jugular vein', '鎖骨頭（另一個頭）；肌肉由副神經（脊髓根）支配；兩頭之間、胸鎖關節上方的小空隙深面是內頸靜脈']}],
   'clavicular head of sternocleidomastoid': ['胸鎖乳突肌鎖骨頭', {
-    origin: ['Upper surface of the medial third of the clavicle, as a broad flat band', '以寬扁的肌束起自鎖骨內側三分之一的上面'],
-    insertion: ['Joins the sternal head; the whole muscle inserts on the lateral surface of the mastoid process and the lateral half of the superior nuchal line', '與胸骨頭會合後，整塊肌肉止於乳突外側面與上項線外側半'],
-    nerve: ['Accessory nerve (spinal root), with sensory fibres from C2–C3', '副神經（脊髓根），另有 C2–C3 的感覺纖維'],
-    action: ['As the sternal head; the small triangular gap between the two heads above the sternoclavicular joint lies over the internal jugular vein', '同胸骨頭；兩頭之間、胸鎖關節上方的小三角形空隙，深面是內頸靜脈']}],
+    origin: ['Sternocleidomastoid', '胸鎖乳突肌'],
+    course: ['The lateral head: arises as a broad flat band from the upper surface of the medial third of the clavicle and runs up, behind the sternal head, to join it; the whole muscle inserts on the lateral surface of the mastoid process and the lateral half of the superior nuchal line', '外側的頭：以寬扁肌束起自鎖骨內側三分之一的上面，向上走到胸骨頭後方與之會合；整塊肌肉止於乳突外側面與上項線外側半'],
+    supply: ['Sternal head (the other head); accessory nerve (spinal root) supplies the muscle; the small gap between the two heads above the sternoclavicular joint lies over the internal jugular vein', '胸骨頭（另一個頭）；肌肉由副神經（脊髓根）支配；兩頭之間、胸鎖關節上方的小空隙深面是內頸靜脈']}],
 };
 const GANGLION_CARDS = {
   superior: {
@@ -71,11 +68,9 @@ function pieces(m) {
 export default function headneckNeckParts(U) {
   const out = [];
   for (const [W, zh, sx] of [['Left', '左', 1], ['Right', '右', -1]]) {
-    const muscle = U.mesh(`${W} sternocleidomastoid`), mesh = meshOf(muscle.positions, muscle.indices);
-    const cy = tr => (tr.a[1] + tr.b[1] + tr.c[1]) / 3, cx = tr => Math.abs((tr.a[0] + tr.b[0] + tr.c[0]) / 3);
-    for (const [key, keep] of [['sternal head of sternocleidomastoid', tr => cy(tr) < HEADS.MEET_Y && cx(tr) < HEADS.SPLIT_X], ['clavicular head of sternocleidomastoid', tr => cy(tr) < HEADS.MEET_Y && cx(tr) >= HEADS.SPLIT_X]]) {
+    for (const [key, field] of [['sternal head of sternocleidomastoid', p => Math.min(HEADS.MEET_Y - p[1], HEADS.SPLIT_X - Math.abs(p[0]))], ['clavicular head of sternocleidomastoid', p => Math.min(HEADS.MEET_Y - p[1], Math.abs(p[0]) - HEADS.SPLIT_X)]]) {
       const [hz, card] = SCM[key];
-      out.push({name: `${W} ${key}`, zh: zh + hz, system: 'muscular', kind: 'muscle', cap: 1e9, geometry: [patch(mesh, keep, HEADS.OFFSET)], card, refs: [], note: NOTE_MARK, parent: `${W} sternocleidomastoid`});
+      out.push({name: `${W} ${key}`, zh: zh + hz, system: 'muscular', kind: 'region', errorAbs: .0004, cap: 1e9, geometry: [U.fieldPatch(`${W} sternocleidomastoid`, field, {off: HEADS.LIFT})], card, refs: [], note: NOTE_MARK, parent: `${W} sternocleidomastoid`});
     }
     const trunkName = `${W === 'Left' ? 'l' : 'r'}`, beads = pieces(U.mesh(`Ganglia of sympathetic trunk.${trunkName}`)).filter(c => c[0] * sx > 0);
     for (const g of GANGLIA) {
