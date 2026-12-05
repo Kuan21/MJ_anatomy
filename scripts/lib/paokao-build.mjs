@@ -25,6 +25,8 @@ import perinealDeep from '../paokao-structures/perineal-deep.mjs';
 import headBoneLandmarks from '../paokao-structures/head-bone-landmarks.mjs';
 import occipitalAponeurosis from '../paokao-structures/occipital-aponeurosis.mjs';
 import neckLymphatics from '../paokao-structures/neck-lymphatics.mjs';
+import pelvisRegions from '../paokao-structures/pelvis-regions.mjs';
+import lumbosacralPlexus from '../paokao-structures/lumbosacral-plexus.mjs';
 import retropharyngealSpace from '../paokao-structures/retropharyngeal-space.mjs';
 import ecaBranches from '../paokao-structures/eca-branches.mjs';
 import {clearBones} from './nerve-bone-clearance.mjs';
@@ -35,6 +37,8 @@ export function buildAll() {
   lateSpecs.push(...perinealMuscles(U, specs));   // the clitoral complex is built by now; last in the list, so that the ids of every earlier structure stay as they are (some code files name them)
   lateSpecs.push(...ecaBranches(U));   // external carotid branches: appended last so that earlier structure ids stay as they are
   lateSpecs.push(...perinealDeep(U, specs));   // after the muscles: last in the list, ids of everything before stay as they are
+  lateSpecs.push(...pelvisRegions(U));   // the region marks of the pelvis (scripts/paokao-structures/pelvis-regions.mjs), after everything else so earlier ids stay
+  lateSpecs.push(...lumbosacralPlexus(U));   // lumbar and sacral plexuses, lumbosacral trunk, lumbar/sacral sympathetic trunk, pelvic plexus (scripts/paokao-structures/lumbosacral-plexus.mjs)
   for (const s of [...specs, ...lateSpecs]) {
     const pieces = [];
     for (const t of s.tubes ?? []) pieces.push(U.tube(t.pts, t.r[0], t.r[1] ?? t.r[0], t.samples ?? 24, t.sides ?? 12));
@@ -53,7 +57,7 @@ export function buildAll() {
     if (s.system === 'nervous' && s.kind === 'nerve' && geometry.indices.length) clearBones(geometry.positions, geometry.indices);
     (lateSpecs.includes(s) ? late : built).push({...s, geometry, ...(vesselEnds.length ? {vesselEnds} : {})});
     // further parts of the same structure (a tendon cut from several muscle meshes): same name, card and concept, their own geometry and motion binding
-    for (const sib of s.siblings ?? []) late.push({...s, siblings: undefined, bellies: undefined, geometry: merge(sib.geometry), binding: sib.binding, kind: sib.kind ?? s.kind, sex: sib.sex ?? s.sex, sibling: true});
+    for (const sib of s.siblings ?? []) late.push({...s, siblings: undefined, bellies: undefined, geometry: merge(sib.geometry), binding: sib.binding, kind: sib.kind ?? s.kind, sex: sib.sex ?? s.sex, parent: sib.parent ?? s.parent, hosts: sib.hosts ?? s.hosts, ...(sib.bridge ? {bridge: true} : {}), sibling: true});
   }
   // `late` (the lung surface areas of the name labels, then the tendons) is appended to `built` after the connectors, so no earlier structure changes its id
   return {built, late, w, U};

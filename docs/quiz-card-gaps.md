@@ -1160,7 +1160,7 @@
 
 （全部完整）
 
-### 神經：7 / 15 項資料完整
+### 神經：8 / 18 項資料完整
 
 - 大內臟神經（greater splanchnic nerve）：缺 來源、走向、主要分支、支配範圍
 - 小內臟神經（lesser splanchnic nerve）：缺 來源、走向、主要分支、支配範圍
@@ -1169,6 +1169,8 @@
 - 主動脈腎神經節（aorticorenal ganglion）：缺 來源、走向、主要分支、支配範圍
 - 上腸繫膜神經節（superior mesenteric ganglion）：缺 來源、走向、主要分支、支配範圍
 - 腎神經節（renal ganglion）：缺 來源、走向、主要分支、支配範圍
+- 交感神經幹腰段（lumbar part of sympathetic trunk）：缺 來源、走向、主要分支、支配範圍
+- 薦交感神經幹（sacral sympathetic trunk）：缺 來源、走向、主要分支、支配範圍
 - 髂腹股溝神經（ilio-inguinal nerve）：缺 來源、走向、主要分支、支配範圍
 
 ### 動脈：19 / 47 項資料完整
@@ -1252,7 +1254,7 @@
 
 ## 骨盆與會陰（Pelvis and perineum）
 
-### 骨骼：0 / 7 項資料完整
+### 骨骼：3 / 11 項資料完整
 
 - 髖骨（hip bone）：缺 主要標誌、相關關節、附著肌肉
 - 薦骨（Sacrum）：缺 附著肌肉
@@ -1260,6 +1262,7 @@
 - 恥骨粗隆（pubic tubercle）：缺 主要標誌、相關關節、附著肌肉
 - 坐骨粗隆（ischial tuberosity）：缺 主要標誌、相關關節、附著肌肉
 - 坐骨棘（spine of ischium）：缺 主要標誌、相關關節、附著肌肉
+- 閉孔管（obturator canal）：缺 主要標誌、相關關節、附著肌肉
 - 尾骨（Coccyx）：缺 主要標誌、相關關節、附著肌肉
 
 ### 肌肉：7 / 12 項資料完整
@@ -1270,9 +1273,12 @@
 - 尿道外括約肌（External urethral sphincter）：缺 起點、止點、作用、神經支配、血液供應
 - 會陰深橫肌（deep transverse perineal muscle）：缺 起點、止點、作用、神經支配、血液供應
 
-### 神經：1 / 6 項資料完整
+### 神經：4 / 12 項資料完整
 
 - 閉孔內肌神經（nerve to obturator internus）：缺 來源、走向、主要分支、支配範圍
+- 薦神經叢（sacral plexus）：缺 來源、走向、主要分支、支配範圍
+- 下腹下神經叢（inferior hypogastric plexus）：缺 來源、走向、主要分支、支配範圍
+- 上腹下神經叢（Superior hypogastric plexus）：缺 來源、走向、主要分支、支配範圍
 - 閉孔神經後支（posterior branch of obturator nerve）：缺 來源、走向、主要分支、支配範圍
 - 閉孔神經前支（anterior branch of obturator nerve）：缺 來源、走向、主要分支、支配範圍
 - 梨狀肌神經（nerve to piriformis muscle）：缺 來源、走向、主要分支、支配範圍
@@ -1311,7 +1317,7 @@
 - 會陰體（Perineal body）：缺 說明
 - 盆腔腹膜（Pelvic peritoneum）：缺 說明
 
-### 關節構造：2 / 12 項資料完整
+### 關節構造：1 / 11 項資料完整
 
 - 恥骨下韌帶（Inferior pubic ligament）：缺 所屬關節、附著與連結、功能
 - 恥骨間盤（Interpubic disc）：缺 所屬關節、附著與連結、功能
@@ -1361,6 +1367,14 @@
 （全部完整）
 
 ## 腎（Kidney）
+
+### 動脈：7 / 7 項資料完整
+
+（全部完整）
+
+### 靜脈：1 / 1 項資料完整
+
+（全部完整）
 
 ### 內臟器官構造：9 / 9 項資料完整
 

@@ -42,7 +42,7 @@
 - **靜脈**（9）：anterior circumflex humeral vein；anterior interosseous vein；axillary vein；circumflex scapular vein；deep palmar venous arch；posterior circumflex humeral vein；posterior interosseous vein；subscapular vein；suprascapular vein
 - **神經**（1）：lateral cord of brachial plexus
 
-## 下肢（152 個名稱）
+## 下肢（153 個名稱）
 
 ### 淺層
 
@@ -55,7 +55,7 @@
 - **肌肉**（7）：First lumbrical of foot；Fourth lumbrical of foot；iliacus；pectineus；Second lumbrical of foot；soleus；Third lumbrical of foot
 - **動脈**（34）：anterior lateral malleolar artery〔預設〕；anterior medial malleolar artery〔預設〕；anterior tibial artery〔預設〕；anterior tibial recurrent artery〔預設〕；arcuate artery〔預設〕；articular branch of descending genicular artery〔預設〕；deep femoral artery〔預設〕；deep plantar artery〔預設〕；descending genicular artery〔預設〕；Distal perforating artery〔預設〕；Dorsal digital artery of foot〔預設〕；dorsalis pedis artery〔預設〕；femoral artery〔預設〕；fibular artery〔預設〕；inferior gluteal artery〔預設〕；inferior lateral genicular artery〔預設〕；inferior medial genicular artery〔預設〕；lateral plantar artery〔預設〕；lateral superior genicular artery〔預設〕；lateral tarsal artery〔預設〕；medial plantar artery〔預設〕；medial superior genicular artery〔預設〕；middle genicular artery〔預設〕；perforating branch of deep femoral artery〔預設〕；plantar arch〔預設〕；Plantar metatarsal artery〔預設〕；popliteal artery〔預設〕；posterior tibial artery〔預設〕；saphenous branch of descending genicular artery〔預設〕；Set of common plantar digital arteries〔預設〕；Set of perforating arteries〔預設〕；Set of plantar digital arteries proper〔預設〕；superficial medial plantar artery〔預設〕；superior gluteal artery〔預設〕
 - **靜脈**（21）：anterior tibial vein〔預設〕；deep femoral vein〔預設〕；dorsal metatarsal vein〔預設〕；Dorsal venous arch of foot〔預設〕；femoral vein〔預設〕；fibular vein〔預設〕；genicular vein〔預設〕；great saphenous vein〔預設〕；inferior gluteal vein〔預設〕；lateral plantar vein〔預設〕；obturator vein〔預設〕；Plantar metatarsal vein〔預設〕；Plantar venous arch of foot〔預設〕；popliteal vein〔預設〕；posterior tibial vein〔預設〕；Set of dorsal digital veins〔預設〕；Set of perforating veins〔預設〕；Set of plantar digital veins〔預設〕；small saphenous vein〔預設〕；superior gluteal vein〔預設〕；Tributary of plantar venous arch〔預設〕
-- **神經**（5）：inferior gluteal nerve〔預設〕；lateral branch of deep fibular nerve〔預設〕；medial branch of deep fibular nerve〔預設〕；nerve to obturator internus〔預設〕；nerve to vastus medialis〔預設〕
+- **神經**（6）：accessory obturator nerve〔預設〕；inferior gluteal nerve〔預設〕；lateral branch of deep fibular nerve〔預設〕；medial branch of deep fibular nerve〔預設〕；nerve to obturator internus〔預設〕；nerve to vastus medialis〔預設〕
 
 ### 深層
 
@@ -64,7 +64,7 @@
 - **動脈**（6）：ascending and transverse branches of lateral circumflex femoral artery；circumflex fibular artery；deep branch of superior gluteal artery；Descending branch of lateral circumflex femoral artery；lateral circumflex femoral artery；medial circumflex femoral artery
 - **靜脈**（2）：lateral circumflex femoral vein；medial circumflex femoral vein
 
-## 臀區（21 個名稱）
+## 臀區（22 個名稱）
 
 ### 淺層
 
@@ -75,7 +75,7 @@
 
 - **動脈**（3）：inferior gluteal artery〔預設〕；internal pudendal artery〔預設〕；superior gluteal artery〔預設〕
 - **靜脈**（4）：inferior gluteal vein〔預設〕；internal pudendal vein〔預設〕；obturator vein〔預設〕；superior gluteal vein〔預設〕
-- **神經**（2）：inferior gluteal nerve〔預設〕；nerve to obturator internus〔預設〕
+- **神經**（3）：accessory obturator nerve〔預設〕；inferior gluteal nerve〔預設〕；nerve to obturator internus〔預設〕
 
 ### 深層
 
