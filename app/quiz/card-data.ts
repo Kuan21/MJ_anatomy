@@ -806,6 +806,31 @@ Object.assign(CARD_EXTRAS, {
     走向: e('與前庭耳蝸神經同入內耳道，穿過顳骨內的顏面神經管，由莖乳突孔出顱；進入腮腺後分成顳支、顴支、頰支、下頜緣支與頸支；鼓索神經在顏面神經管內分出，之後與舌神經會合', 'Enters the internal acoustic meatus with the vestibulocochlear nerve, runs through the facial canal of the temporal bone and exits at the stylomastoid foramen; within the parotid gland it divides into temporal, zygomatic, buccal, marginal mandibular and cervical branches; the chorda tympani leaves it in the facial canal and later joins the lingual nerve'),
     支配範圍: e('運動：顏面表情肌（頸支支配闊頸肌）、莖突舌骨肌、二腹肌後腹、鐙骨肌；感覺：舌前三分之二的味覺；副交感：淚腺、頜下腺、舌下腺', 'Motor to the muscles of facial expression (the cervical branch supplies platysma), stylohyoid, posterior belly of digastric and stapedius; taste of the front two-thirds of the tongue; parasympathetic to the lacrimal, submandibular and sublingual glands'),
   },
+  'temporal branch of facial nerve': {
+    來源: e('顏面神經在腮腺內分出的最上一支（顳顏面幹）', 'The uppermost branch of the facial nerve, given off within the parotid gland (temporofacial division)'),
+    走向: e('由腮腺上緣穿出，在皮下越過顴弓向上，走向顳部與額部', 'Leaves the upper border of the parotid gland and crosses the zygomatic arch under the skin towards the temple and forehead'),
+    支配範圍: e('額肌、眼輪匝肌上部、皺眉肌與耳前、耳上肌；受損時同側不能抬眉、皺額', 'Frontalis, the upper part of orbicularis oculi, corrugator supercilii and the anterior and superior auricular muscles; when injured the eyebrow on that side cannot be raised'),
+  },
+  'zygomatic branch of facial nerve': {
+    來源: e('顏面神經在腮腺內分出的分支（顳顏面幹）', 'A branch of the facial nerve given off within the parotid gland (temporofacial division)'),
+    走向: e('由腮腺前上緣穿出，越過顴骨向前，到眼外眥附近', 'Leaves the anterosuperior border of the parotid gland and runs forward over the zygomatic bone to the lateral angle of the eye'),
+    支配範圍: e('眼輪匝肌（尤其下部，閉眼）與顴肌；受損時同側閉眼無力', 'Orbicularis oculi (especially its lower part, closing the eye) and the zygomatic muscles; when injured the eye on that side cannot close firmly'),
+  },
+  'buccal branch of facial nerve': {
+    來源: e('顏面神經在腮腺內分出的分支，通常有數支', 'Branches of the facial nerve given off within the parotid gland, usually several'),
+    走向: e('由腮腺前緣穿出，與腮腺管平行、在咬肌表面向前，到頰部、上唇與鼻旁', 'Leave the anterior border of the parotid gland and run forward over masseter, parallel to the parotid duct, to the cheek, upper lip and side of the nose'),
+    支配範圍: e('頰肌、口輪匝肌上部、提上唇肌群、顴大小肌與鼻肌；與頰神經（三叉神經，感覺）不同', 'Buccinator, the upper part of orbicularis oris, the elevators of the upper lip, zygomaticus major and minor and nasalis; not the same as the buccal nerve (trigeminal, sensory)'),
+  },
+  'marginal mandibular branch of facial nerve': {
+    來源: e('顏面神經在腮腺內分出的分支（頸顏面幹）', 'A branch of the facial nerve given off within the parotid gland (cervicofacial division)'),
+    走向: e('由腮腺下端穿出，沿下頜骨下緣附近向前，在闊頸肌深面越過顏面動脈與顏面靜脈，到下唇與頦部', 'Leaves the lower end of the parotid gland and runs forward near the lower border of the mandible, deep to platysma and across the facial artery and vein, to the lower lip and chin'),
+    支配範圍: e('降口角肌、降下唇肌、頦肌與口輪匝肌下部；頜下腺手術時容易受損，受損時同側下唇不能下拉', 'Depressor anguli oris, depressor labii inferioris, mentalis and the lower part of orbicularis oris; at risk in surgery on the submandibular gland, when the lower lip on that side cannot be drawn down'),
+  },
+  'cervical branch of facial nerve': {
+    來源: e('顏面神經在腮腺內分出最下一支（頸顏面幹）', 'The lowest branch of the facial nerve, given off within the parotid gland (cervicofacial division)'),
+    走向: e('由腮腺下端穿出，在下頜角後下方向下進入頸部，走在闊頸肌深面', 'Leaves the lower end of the parotid gland and descends behind and below the angle of the mandible into the neck, deep to platysma'),
+    支配範圍: e('闊頸肌', 'Platysma'),
+  },
   'trigeminal nerve (v)': {
     來源: e('第五對腦神經，自腦橋外側面出腦，有較粗的感覺根與較細的運動根', 'Cranial nerve V, leaving the lateral pons with a large sensory root and a small motor root'),
     走向: e('感覺根連到顳骨岩部尖端的三叉神經節，再分成眼神經、上頜神經與下頜神經三支；運動根繞過神經節下方，只加入下頜神經', 'The sensory root joins the trigeminal ganglion at the apex of the petrous temporal bone and divides into the ophthalmic, maxillary and mandibular nerves; the motor root passes beneath the ganglion and joins only the mandibular nerve'),
