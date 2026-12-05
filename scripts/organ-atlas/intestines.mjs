@@ -173,10 +173,37 @@ export function build({atlasPart, paokaoPart, writer}) {
   const smaTop = sma.reduce((b, p) => p[1] > b[1] ? p : b), smaDown = [...sma].filter(p => p[1] < smaTop[1] && p[1] > smaTop[1] - .04).sort((a, b) => b[1] - a[1]).filter((_, k) => k % 8 === 0);
   meshes.set('Superior mesenteric plexus', merge([-1, 1].map((s, k) => tubeThrough([k ? smL : smR, ...smoothPolyline(smaDown, 2, 2).map(p => add(p, [s * .003, 0, .0012]))], .0006, .0004, 4, 8))));
 
+  // ---- rectal vessels (user 2026-11-30 follow-up): the internal iliac and internal pudendal vessels are context (faded, not asked). Built here (schematic), on each side:
+  //   middle rectal artery: from the lowest part of the internal iliac artery (its anterior division) medially to the side wall of the lower rectum, above the pelvic floor;
+  //   inferior rectal artery: from the internal pudendal artery at the level of the anal canal, medially across the ischioanal fossa to the side of the anal canal;
+  //   the middle and inferior rectal veins run with them back to the internal iliac and internal pudendal veins (systemic drainage; the superior rectal vein drains to the portal vein).
+  {
+    for (const [key, ids] of [['Internal iliac arteries', ['FJ3468', 'FJ3569']], ['Internal iliac veins', ['FJ3469', 'FJ3470', 'FJ3471', 'FJ3570', 'FJ3571', 'FJ3572', 'FJ3607', 'FJ3608', 'FJ3609']], ['Internal pudendal veins', ['FJ3525', 'FJ3610']]])
+      meshes.set(key, merge(ids.map(id => W(atlasPart(id)))));
+    meshes.set('Internal pudendal arteries', merge(['Left internal pudendal artery', 'Right internal pudendal artery'].map(n => W(paokaoPart(n)))));
+    const recC = centroid(RV), canalTop = rMinY + .035, side = (sx, y) => RV.filter(p => Math.abs(p[1] - y) < .004 && Math.sign(p[0] - recC[0]) === sx).reduce((b, p) => Math.abs(p[0] - recC[0]) > Math.abs(b[0] - recC[0]) ? p : b);
+    const nearestOf = (pts, q) => pts.reduce((b, p) => D(p, q) < D(b, q) ? p : b), out = (p, sx, d) => add(p, [sx * d, 0, 0]);
+    const vessel = (from, to, r0, r1) => tubeThrough([from, add(lerp(from, to, .5), [0, -.004, 0]), to], r0, r1, 8, 10);
+    const parts = {mra: [], mrv: [], ira: [], irv: []};
+    for (const sx of [-1, 1]) {
+      const wallMid = side(sx, canalTop + .02), wallLow = side(sx, rMinY + .015);
+      const iia = verticesOf(meshes.get('Internal iliac arteries')).filter(p => Math.sign(p[0] - recC[0]) === sx), iiv = verticesOf(meshes.get('Internal iliac veins')).filter(p => Math.sign(p[0] - recC[0]) === sx);
+      const ipa = verticesOf(meshes.get('Internal pudendal arteries')).filter(p => Math.sign(p[0] - recC[0]) === sx), ipv = verticesOf(meshes.get('Internal pudendal veins')).filter(p => Math.sign(p[0] - recC[0]) === sx);
+      const iiaLow = iia.reduce((b, p) => p[1] < b[1] ? p : b), iivLow = nearestOf(iiv, iiaLow);
+      parts.mra.push(vessel(iiaLow, out(wallMid, sx, -.0004), .0009, .0006));
+      parts.mrv.push(vessel(iivLow, out(add(wallMid, [0, -.003, -.002]), sx, -.0004), .0011, .0008));
+      const ipaAt = nearestOf(ipa, out(wallLow, sx, .03)), ipvAt = nearestOf(ipv, out(wallLow, sx, .03));
+      parts.ira.push(vessel(ipaAt, out(wallLow, sx, -.0004), .0008, .0005));
+      parts.irv.push(vessel(ipvAt, out(add(wallLow, [0, -.003, -.002]), sx, -.0004), .0009, .0006));
+    }
+    meshes.set('Middle rectal artery', merge(parts.mra)); meshes.set('Middle rectal veins', merge(parts.mrv));
+    meshes.set('Inferior rectal artery', merge(parts.ira)); meshes.set('Inferior rectal veins', merge(parts.irv));
+  }
+
   // ---- every vessel and nerve piece must end on something
   const walls = new Map([['Colon', colon], ['Rectum', rec], ['Jejunum', meshes.get('Jejunum')], ['Ileum', meshes.get('Ileum')], ['Appendix', meshes.get('Appendix')], ['Ileocecal junction', meshes.get('Ileocecal junction')]]);
   const report = tidy(meshes, {walls, organs: ['Mesentery', 'Mesoappendix', 'Transverse mesocolon', 'Taeniae coli', 'External anal sphincter', 'Puborectalis'], keepInside: true,
-    origin: {'Superior mesenteric artery': 'Abdominal aorta', 'Inferior mesenteric artery': 'Abdominal aorta'}, cutEnd: p => p[1] > 1.125 || p[1] < .84, skip: k => /ganglion|aorta|appendices/i.test(k)});
+    origin: {'Superior mesenteric artery': 'Abdominal aorta', 'Inferior mesenteric artery': 'Abdominal aorta'}, cutEnd: p => p[1] > 1.125 || p[1] < .84, skip: k => /ganglion|aorta|appendices|^Internal (iliac|pudendal)/i.test(k)});
   for (const [key, m] of meshes) writer.addMesh(key, m.positions, m.indices);
   return {stats: {colonVertices: cn, zones: [1, 2, 3, 4, 5].map(z => count([...tz], z)), lines: [1, 2, 3, 4, 6, 7].map(l => count([...tl], l)), sigmoidFromMm: +(desArc[sig] * 1e3).toFixed(0), appendices: tags.length, tidy: report.length},
     landmarks: {rightFlex, leftFlex, icOnColon, imaTop}};
