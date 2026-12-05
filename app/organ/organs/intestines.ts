@@ -252,7 +252,7 @@ const parts: OrganPartDef[] = [
   }, {quizSystem: 'arterial'}),
   part('Internal iliac arteries', 'Internal iliac artery', '內髂動脈', 'arteries', ART, {
     loc: b('Shown faded, only as the origin of the middle rectal arteries.', '淡化顯示，只作為中直腸動脈的起點。'),
-    course: b('Branch of the common iliac artery at the pelvic brim; it divides into anterior and posterior divisions that supply the pelvic organs, perineum, gluteal region and pelvic wall.', '在骨盆緣由髂總動脈分出，分為前幹與後幹，供應骨盆器官、會陰、臀部與骨盆壁。'),
+    course: b('Branch of the common iliac artery at the pelvic brim; it divides into anterior and posterior divisions that supply the pelvic organs, perineum, gluteal region and pelvic wall.', '在骨盆緣由總髂動脈分出，分為前幹與後幹，供應骨盆器官、會陰、臀部與骨盆壁。'),
     rel: b('It lies on the side wall of the pelvis, in front of the sacroiliac joint.', '位在骨盆側壁、薦髂關節前方。'),
   }, {opacity: .35, quiz: false}),
   part('Internal pudendal arteries', 'Internal pudendal artery', '內陰動脈', 'arteries', ART, {
@@ -331,7 +331,7 @@ const parts: OrganPartDef[] = [
   }),
   vein('Internal iliac veins', 'Internal iliac vein', '內髂靜脈', {
     loc: b('Shown faded, only as the vein the middle rectal veins drain into.', '淡化顯示，只作為中直腸靜脈注入的靜脈。'),
-    course: b('Formed by the veins of the pelvis, perineum and gluteal region; it joins the external iliac vein in front of the sacroiliac joint to form the common iliac vein.', '由骨盆、會陰與臀部的靜脈匯成，在薦髂關節前方與外髂靜脈會合成髂總靜脈。'),
+    course: b('Formed by the veins of the pelvis, perineum and gluteal region; it joins the external iliac vein in front of the sacroiliac joint to form the common iliac vein.', '由骨盆、會陰與臀部的靜脈匯成，在薦髂關節前方與外髂靜脈會合成總髂靜脈。'),
     rel: b('It lies behind and medial to the internal iliac artery.', '位在內髂動脈的後內側。'),
   }, {opacity: .35, quiz: false}),
   vein('Internal pudendal veins', 'Internal pudendal vein', '內陰靜脈', {
