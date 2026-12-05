@@ -13,7 +13,11 @@ const MODEL = ['The shape follows an open anatomical model of this structure, pl
 const MARK = ['A region marked on the surface of the thyroid gland of this atlas.', '在本圖譜甲狀腺表面標示的區域。'];
 /** Isthmus and pyramidal lobe: triangles of the thyroid gland near the midline, below / above this height (m). The pyramidal lobe of the model rises from the left part of the
  * isthmus towards the hyoid bone, as it usually does; the isthmus lies in front of the 2nd to 4th tracheal rings. */
-export const THYROID_MARKS = {MIDLINE: .0062, SPLIT_Y: 1.478, LIFT: .0005};
+/** The open model places the thyroid gland high: its isthmus lies level with the cricoid cartilage and the lower poles do not go below it. Public sources (Gray's Anatomy 1918,
+ * OpenStax) put the isthmus over the 2nd to 4th tracheal rings and the lower poles at about the 5th or 6th ring, so the gland and the parathyroid glands on its back are moved
+ * down by THYROID_DROP (m) as one group (shape unchanged): the isthmus then lies just below the cricoid cartilage of this atlas. */
+export const THYROID_DROP = .012;
+export const THYROID_MARKS = {MIDLINE: .0062, SPLIT_Y: 1.478 - THYROID_DROP, LIFT: .0005};
 
 const CARDS = {
   'Thyroid gland': ['甲狀腺', 'endocrine', 'gland', {
@@ -56,6 +60,7 @@ export default function headneckGlands() {
     const side = /^Left /.test(m.name) ? 'left' : /^Right /.test(m.name) ? 'right' : null, bare = m.name.replace(/^(Left|Right) /, '');
     const c = CARDS[m.name] ?? CARDS[bare]; if (!c) continue;
     const [zh, system, kind, card] = c, geometry = {positions: f32(m.positions, Float32Array), indices: f32(m.indices, Uint32Array)};
+    if (/thyroid gland|parathyroid gland/i.test(m.name)) for (let i = 1; i < geometry.positions.length; i += 3) geometry.positions[i] -= THYROID_DROP;
     out.push({name: m.name, zh: (side === 'left' ? '左' : side === 'right' ? '右' : '') + zh, system, kind, model: 'zanatomy', cap: 1e9, geometry: [geometry], card, refs: [], note: MODEL});
     if (m.name === 'Thyroid gland') {
       // the isthmus and the pyramidal lobe: regions of the same mesh near the midline, below and above SPLIT_Y, cut along a smooth border and lifted LIFT (marks, kind 'region')
