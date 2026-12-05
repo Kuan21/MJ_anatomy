@@ -49,7 +49,7 @@ export function build({atlasPart, writer}) {
   const R = 34, C = 28, top = resample(attach, R), G = [];
   for (let i = 0; i < R; i++) {
     // lower border rounded (lowest in the middle), right border running down from the pylorus, left border from the side of the stomach towards the spleen
-    const g = top[i], u = i / (R - 1), xb = .1 - .17 * u, yb = .945 - .025 * Math.sin(Math.PI * Math.min(1, u * 1.1)), row = [];
+    const g = top[i], u = i / (R - 1), xb = .105 - .21 * u, yb = .945 - .025 * Math.sin(Math.PI * Math.min(1, u * 1.1)), row = [];
     for (let j = 0; j < C; j++) {
       const v = j / (C - 1), s = v * v * (3 - 2 * v), y = g[1] + (yb - g[1]) * v, x = g[0] + (xb - g[0]) * s;
       row.push([x, y, Math.max(fz(x, y) + .005, v < .08 ? g[2] : -1)]);
