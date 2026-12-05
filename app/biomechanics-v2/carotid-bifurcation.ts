@@ -154,6 +154,49 @@ export function separateExternal(external: V, medialSign: number): number | null
   return max;
 }
 
+/** The upper end of the external carotid artery clears the ramus of the mandible and the styloid process. In the source atlas the top 20 mm of the tube (from about 60 mm above the bifurcation, after the raise)
+ * runs in the narrow gap between the posterior border of the ramus and the temporal bone, with its wall up to 3 mm inside the ramus; in an adult the artery climbs behind the ramus inside the parotid gland,
+ * lateral to the styloid process, and divides behind the neck of the mandible into the maxillary and superficial temporal arteries (Gray's Anatomy 1918, OpenStax Anatomy and Physiology: please verify).
+ * The rings are therefore moved laterally by RAMUS_LATERAL and backward by RAMUS_BACK at full value (the offset that gave the largest clearance from both bones on the atlas, scripts/test-eca-branches.mjs):
+ * a smootherstep of the arc length from RAMUS_FROM (zero value and slope, so the lower part and the bifurcation are untouched) to RAMUS_FULL, then held to the end of the tube. Only the loaded positions
+ * change, not the source mesh. Units: metres. */
+export const RAMUS_LATERAL = 0.0065, RAMUS_BACK = 0.002, RAMUS_FROM = 0.04, RAMUS_FULL = 0.066;
+export const ramusShiftAt = (arc: number) => smoother((arc - RAMUS_FROM) / (RAMUS_FULL - RAMUS_FROM));
+/** Moves the upper rings of the external carotid laterally and backward (see RAMUS_LATERAL). lateralSign is +1 on the left (x positive = Left). Returns the largest shift in metres, or null when the tube has the wrong shape. */
+export function clearRamus(external: V, lateralSign: number): number | null {
+  const n = external.positions.length / (RING * 3);
+  if (!Number.isInteger(n) || n < 8) return null;
+  const cs = Array.from({length: n}, (_, r) => centre(ringPoints(external.positions, r)));
+  let arc = 0, max = 0;
+  for (let r = 0; r < n; r++) {
+    if (r) arc += len(sub(cs[r], cs[r - 1]));
+    const t = ramusShiftAt(arc); if (!t) continue;
+    max = Math.max(max, t * Math.hypot(RAMUS_LATERAL, RAMUS_BACK));
+    put(external.positions, r, ringPoints(external.positions, r).map(p => add(p, [lateralSign * RAMUS_LATERAL * t, 0, -RAMUS_BACK * t] as P3)));
+  }
+  return max;
+}
+
+/** The external carotid artery narrows from its origin upward (its branches take blood off along the way): in the source atlas the tube keeps the same radius (about 2.6 mm) all the way up, as thick as
+ * the common carotid near its end. Each ring is scaled about its centre by a factor that is 1 up to TAPER_FROM above the bifurcation (so the junction with the common carotid is untouched) and falls
+ * smoothly to TAPER_END at the top of the tube (about 1.6 mm, where the superficial temporal artery continues it). Only the loaded positions change. Units: metres. */
+export const TAPER_FROM = 0.015, TAPER_END = 0.62;
+export const taperAt = (arc: number, total: number) => 1 - (1 - TAPER_END) * smoother((arc - TAPER_FROM) / Math.max(1e-6, total - TAPER_FROM));
+/** Narrows the external carotid (see TAPER_END). Returns the smallest factor, or null when the tube has the wrong shape. */
+export function taperExternal(external: V): number | null {
+  const n = external.positions.length / (RING * 3);
+  if (!Number.isInteger(n) || n < 8) return null;
+  const cs = Array.from({length: n}, (_, r) => centre(ringPoints(external.positions, r))), arcs = [0];
+  for (let r = 1; r < n; r++) arcs.push(arcs[r - 1] + len(sub(cs[r], cs[r - 1])));
+  let min = 1;
+  for (let r = 0; r < n; r++) {
+    const f = taperAt(arcs[r], arcs[n - 1]); if (f >= 1) continue;
+    min = Math.min(min, f);
+    put(external.positions, r, ringPoints(external.positions, r).map(p => add(cs[r], [(p[0] - cs[r][0]) * f, (p[1] - cs[r][1]) * f, (p[2] - cs[r][2]) * f] as P3)));
+  }
+  return min;
+}
+
 /** Both sides, by vessel name. */
 export function smoothCarotids(vessels: V[]) {
   const by = new Map(vessels.map(v => [v.name, v]));
@@ -162,7 +205,7 @@ export function smoothCarotids(vessels: V[]) {
     const c = by.get(common), i = by.get(internal), e = by.get(external);
     if (!c || !i || !e) continue;
     const up = raiseBifurcation(c, i, e);
-    const r = smoothBifurcation(c, i, e); if (r) { separateExternal(e, side === 'left' ? -1 : 1); out.push({...r, side, raisedMm: up ?? 0}); }
+    const r = smoothBifurcation(c, i, e); if (r) { clearRamus(e, side === 'left' ? 1 : -1); taperExternal(e); separateExternal(e, side === 'left' ? -1 : 1); out.push({...r, side, raisedMm: up ?? 0}); }
   }
   return out;
 }
