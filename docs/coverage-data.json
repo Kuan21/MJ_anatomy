@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1337,
+  "have": 1344,
   "findability": 0,
-  "missing": 1051,
+  "missing": 1044,
   "landmark": 215,
   "noise": 650
  },
@@ -311,9 +311,9 @@
     {
      "term": "Occipital a",
      "zh": null,
-     "kind": "contained",
-     "model": "Right lateral occipital artery",
-     "source": "atlas",
+     "kind": "exact",
+     "model": "Left occipital artery",
+     "source": "paokao",
      "system": "arterial"
     },
     {
@@ -5188,9 +5188,9 @@
      "term": "isthmus",
      "zh": "峽部",
      "kind": "contained",
-     "model": "Isthmus of thyroid gland",
-     "source": "paokao",
-     "system": "endocrine"
+     "model": "Right isthmus of uterine tube",
+     "source": "female",
+     "system": "reproductive"
     },
     {
      "term": "body of uterus",
@@ -6769,14 +6769,6 @@
      "system": "arterial"
     },
     {
-     "term": "pyramidal right gland",
-     "zh": "金字塔形右腺",
-     "kind": "contained",
-     "model": "Pyramidal lobe of thyroid gland",
-     "source": "paokao",
-     "system": "endocrine"
-    },
-    {
      "term": "Suprarenal artery",
      "zh": "腎上腺動脈",
      "kind": "contained",
@@ -7758,6 +7750,10 @@
     {
      "term": "Ovarian arteries",
      "zh": "卵巢動脈"
+    },
+    {
+     "term": "pyramidal right gland",
+     "zh": "金字塔形右腺"
     },
     {
      "term": "crescent-shaped left gland",
@@ -11151,10 +11147,10 @@
     {
      "term": "Parotid gland",
      "zh": "腮腺",
-     "kind": "exact",
-     "model": "Right parotid gland",
+     "kind": "contained",
+     "model": "Right carotid canal",
      "source": "paokao",
-     "system": "digestive"
+     "system": "skeletal"
     },
     {
      "term": "Epicranius muscle",
@@ -11413,12 +11409,44 @@
      "system": "muscular"
     },
     {
+     "term": "Inferior labial a",
+     "zh": "下唇動脈",
+     "kind": "exact",
+     "model": "Left inferior labial artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
+     "term": "Superior labial a",
+     "zh": "上唇動脈",
+     "kind": "exact",
+     "model": "Left superior labial artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
+     "term": "Lateral nasal a",
+     "zh": "鼻外側動脈",
+     "kind": "exact",
+     "model": "Left lateral nasal artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Angular a",
      "zh": "角動脈",
-     "kind": "contained",
-     "model": "Left angular gyrus",
-     "source": "atlas",
-     "system": "nervous"
+     "kind": "exact",
+     "model": "Left angular artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
+     "term": "Superficial temporal a",
+     "zh": "淺顳動脈",
+     "kind": "exact",
+     "model": "Left superficial temporal artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "External carotid artery",
@@ -11431,10 +11459,10 @@
     {
      "term": "maxillary a",
      "zh": null,
-     "kind": "contained",
-     "model": "Meningeal branch of maxillary nerve",
-     "source": "nerve",
-     "system": "nervous"
+     "kind": "exact",
+     "model": "Left maxillary artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "mandibular bone",
@@ -11447,10 +11475,10 @@
     {
      "term": "parotid duct",
      "zh": "耳下腺管",
-     "kind": "exact",
-     "model": "Right parotid duct",
+     "kind": "contained",
+     "model": "Right carotid canal",
      "source": "paokao",
-     "system": "digestive"
+     "system": "skeletal"
     },
     {
      "term": "Internal jugular v",
@@ -11499,6 +11527,14 @@
      "model": "Left angular gyrus",
      "source": "atlas",
      "system": "nervous"
+    },
+    {
+     "term": "Superficial temporal vein",
+     "zh": "淺顳靜脈",
+     "kind": "contained",
+     "model": "Left frontal branch of superficial temporal artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "Maxillary vein",
@@ -11565,12 +11601,20 @@
      "system": "muscular"
     },
     {
+     "term": "Superficial temporal artery",
+     "zh": "淺顳動脈",
+     "kind": "exact",
+     "model": "Left superficial temporal artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Maxillary artery",
      "zh": "上頷動脈",
-     "kind": "contained",
-     "model": "Meningeal branch of maxillary nerve",
-     "source": "nerve",
-     "system": "nervous"
+     "kind": "exact",
+     "model": "Left maxillary artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "Great auricular nerve",
@@ -11583,9 +11627,17 @@
     {
      "term": "Occipital artery",
      "zh": "分支包括枕動脈",
-     "kind": "contained",
-     "model": "Right lateral occipital artery",
-     "source": "atlas",
+     "kind": "exact",
+     "model": "Left occipital artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
+     "term": "Posterior auricular artery",
+     "zh": "耳後動脈",
+     "kind": "exact",
+     "model": "Left posterior auricular artery",
+     "source": "paokao",
      "system": "arterial"
     },
     {
@@ -11679,10 +11731,10 @@
     {
      "term": "part of the maxillary artery",
      "zh": null,
-     "kind": "contained",
-     "model": "Meningeal branch of maxillary nerve",
-     "source": "nerve",
-     "system": "nervous"
+     "kind": "exact",
+     "model": "Left maxillary artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "CN V C. Mandibular branch",
@@ -11872,22 +11924,6 @@
      "zh": "邊緣下頷支"
     },
     {
-     "term": "Inferior labial a",
-     "zh": "下唇動脈"
-    },
-    {
-     "term": "Superior labial a",
-     "zh": "上唇動脈"
-    },
-    {
-     "term": "Lateral nasal a",
-     "zh": "鼻外側動脈"
-    },
-    {
-     "term": "Superficial temporal a",
-     "zh": "淺顳動脈"
-    },
-    {
      "term": "External jugular v",
      "zh": "外頸靜脈"
     },
@@ -11916,10 +11952,6 @@
      "zh": "上眼靜脈"
     },
     {
-     "term": "Superficial temporal vein",
-     "zh": "淺顳靜脈"
-    },
-    {
      "term": "Posterior auricular vein",
      "zh": "耳後靜脈"
     },
@@ -11932,20 +11964,12 @@
      "zh": null
     },
     {
-     "term": "Superficial temporal artery",
-     "zh": "淺顳動脈"
-    },
-    {
      "term": "Auriculotemporal nerve",
      "zh": "耳顳神經"
     },
     {
      "term": "Otic ganglion",
      "zh": null
-    },
-    {
-     "term": "Posterior auricular artery",
-     "zh": "耳後動脈"
     },
     {
      "term": "Supratrochlear artery",
@@ -12227,10 +12251,10 @@
     {
      "term": "maxillary artery",
      "zh": "上頷動脈",
-     "kind": "contained",
-     "model": "Meningeal branch of maxillary nerve",
-     "source": "nerve",
-     "system": "nervous"
+     "kind": "exact",
+     "model": "Left maxillary artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "mandibular nerve",
@@ -12251,10 +12275,10 @@
     {
      "term": "parotid gland",
      "zh": "腮腺",
-     "kind": "exact",
-     "model": "Right parotid gland",
+     "kind": "contained",
+     "model": "Right carotid canal",
      "source": "paokao",
-     "system": "digestive"
+     "system": "skeletal"
     },
     {
      "term": "styloid process",
@@ -12497,6 +12521,14 @@
      "system": "arterial"
     },
     {
+     "term": "superficial temporal a",
+     "zh": "另一分支為淺顳動脈",
+     "kind": "exact",
+     "model": "Left superficial temporal artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "madibular foramen",
      "zh": "頷孔",
      "kind": "exact",
@@ -12611,10 +12643,10 @@
     {
      "term": "part of the maxillary artery",
      "zh": null,
-     "kind": "contained",
-     "model": "Meningeal branch of maxillary nerve",
-     "source": "nerve",
-     "system": "nervous"
+     "kind": "exact",
+     "model": "Left maxillary artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "Ophthalmic nerve",
@@ -12801,6 +12833,14 @@
      "system": "connective"
     },
     {
+     "term": "superficial temporal artery",
+     "zh": "淺顳動脈",
+     "kind": "exact",
+     "model": "Left superficial temporal artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "medial pterygoid m",
      "zh": null,
      "kind": "exact",
@@ -12935,6 +12975,14 @@
      "model": "Left temporal bone",
      "source": "atlas",
      "system": "skeletal"
+    },
+    {
+     "term": "superficial temporal vessels",
+     "zh": "淺顳靜脈",
+     "kind": "contained",
+     "model": "Left frontal branch of superficial temporal artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "muscles of mastication",
@@ -13090,10 +13138,6 @@
     {
      "term": "Lesser petrosal nerve",
      "zh": "小岩神經"
-    },
-    {
-     "term": "superficial temporal a",
-     "zh": "另一分支為淺顳動脈"
     },
     {
      "term": "deep auricular a",
@@ -13264,10 +13308,6 @@
      "zh": "屬於滑關節"
     },
     {
-     "term": "superficial temporal artery",
-     "zh": "淺顳動脈"
-    },
-    {
      "term": "auriculotemporal n",
      "zh": "主要以耳顳神經"
     },
@@ -13422,10 +13462,6 @@
     {
      "term": "tympani C. Superior cervical ganglion",
      "zh": null
-    },
-    {
-     "term": "superficial temporal vessels",
-     "zh": "淺顳靜脈"
     },
     {
      "term": "deep temporal artery/vein",
@@ -13647,9 +13683,9 @@
     {
      "term": "Occipital a",
      "zh": "枕動脈",
-     "kind": "contained",
-     "model": "Right lateral occipital artery",
-     "source": "atlas",
+     "kind": "exact",
+     "model": "Left occipital artery",
+     "source": "paokao",
      "system": "arterial"
     },
     {
@@ -13903,10 +13939,10 @@
     {
      "term": "Lingual a",
      "zh": null,
-     "kind": "contained",
-     "model": "Lingual gyrus",
-     "source": "brain",
-     "system": "nervous"
+     "kind": "exact",
+     "model": "Left lingual artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "Sternohyoid m",
@@ -13939,6 +13975,14 @@
      "model": "Deep part of right masseter",
      "source": "facial",
      "system": "muscular"
+    },
+    {
+     "term": "Superior thyroid a",
+     "zh": "上甲狀腺動脈",
+     "kind": "exact",
+     "model": "Left superior thyroid artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "Hypoglossal n",
@@ -14091,14 +14135,6 @@
      "model": "Left thyrocervical trunk",
      "source": "atlas",
      "system": "arterial"
-    },
-    {
-     "term": "thyroid gland",
-     "zh": "甲狀腺",
-     "kind": "exact",
-     "model": "Thyroid gland",
-     "source": "paokao",
-     "system": "endocrine"
     },
     {
      "term": "external carotid artery",
@@ -14271,10 +14307,10 @@
     {
      "term": "lingual a./ v",
      "zh": "靜脈",
-     "kind": "contained",
-     "model": "Lingual gyrus",
-     "source": "brain",
-     "system": "nervous"
+     "kind": "exact",
+     "model": "Left lingual artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "vagus n., cn x",
@@ -14296,17 +14332,9 @@
      "term": "isthmus",
      "zh": "融合形成較狹窄的峽部",
      "kind": "contained",
-     "model": "Isthmus of thyroid gland",
-     "source": "paokao",
-     "system": "endocrine"
-    },
-    {
-     "term": "parathyroid",
-     "zh": "副甲狀腺",
-     "kind": "contained",
-     "model": "Right superior parathyroid gland",
-     "source": "paokao",
-     "system": "endocrine"
+     "model": "Right isthmus of uterine tube",
+     "source": "female",
+     "system": "reproductive"
     },
     {
      "term": "pituitary",
@@ -14388,10 +14416,6 @@
      "zh": "中斜角肌"
     },
     {
-     "term": "Superior thyroid a",
-     "zh": "上甲狀腺動脈"
-    },
-    {
      "term": "Superior laryngeal a",
      "zh": "上喉動脈"
     },
@@ -14458,6 +14482,10 @@
     {
      "term": "point B. Suprascapular a",
      "zh": null
+    },
+    {
+     "term": "thyroid gland",
+     "zh": "甲狀腺"
     },
     {
      "term": "ima thyroid a",
@@ -14582,6 +14610,10 @@
     {
      "term": "alimentary layer",
      "zh": "消化層"
+    },
+    {
+     "term": "parathyroid",
+     "zh": "副甲狀腺"
     },
     {
      "term": "thyrocervical trunk, tct",
@@ -16429,11 +16461,27 @@
      "system": "cardiac"
     },
     {
+     "term": "Posterior auricular a",
+     "zh": "後耳動脈",
+     "kind": "exact",
+     "model": "Left posterior auricular artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
+     "term": "Superficial temporal a",
+     "zh": "淺顳動脈",
+     "kind": "exact",
+     "model": "Left superficial temporal artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Occipital a",
      "zh": "枕動脈",
-     "kind": "contained",
-     "model": "Right lateral occipital artery",
-     "source": "atlas",
+     "kind": "exact",
+     "model": "Left occipital artery",
+     "source": "paokao",
      "system": "arterial"
     },
     {
@@ -16802,14 +16850,6 @@
     {
      "term": "Tympanic membrane",
      "zh": "鼓膜"
-    },
-    {
-     "term": "Posterior auricular a",
-     "zh": "後耳動脈"
-    },
-    {
-     "term": "Superficial temporal a",
-     "zh": "淺顳動脈"
     },
     {
      "term": "Auriculotemporal n",
@@ -17349,14 +17389,6 @@
      "system": "arterial"
     },
     {
-     "term": "parathyroid gland",
-     "zh": null,
-     "kind": "contained",
-     "model": "Right superior parathyroid gland",
-     "source": "paokao",
-     "system": "endocrine"
-    },
-    {
      "term": "hypoglossal nerve",
      "zh": null,
      "kind": "exact",
@@ -17649,6 +17681,10 @@
     },
     {
      "term": "prevertebral fascia",
+     "zh": null
+    },
+    {
+     "term": "parathyroid gland",
      "zh": null
     },
     {
@@ -18231,6 +18267,14 @@
      "model": "Superior rectal vein",
      "source": "atlas",
      "system": "venous"
+    },
+    {
+     "term": "labial a",
+     "zh": null,
+     "kind": "contained",
+     "model": "Left inferior labial artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "Perineal nerve",
@@ -18846,10 +18890,6 @@
     {
      "term": "bodies of pubic bones",
      "zh": "恥骨體"
-    },
-    {
-     "term": "labial a",
-     "zh": null
     },
     {
      "term": "labial n",
