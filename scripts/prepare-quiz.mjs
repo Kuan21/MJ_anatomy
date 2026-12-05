@@ -387,6 +387,26 @@ for (const region of Object.keys(QUIZ_REGIONS)) {
         positions: Buffer.from(new Float32Array(v.positions).buffer), normals: Buffer.from(normals.buffer), indices: Buffer.from(new Uint32Array(v.indices).buffer)});
       geometry.dispose();
     }
+    // The course-summary package (paokao) draws structures of the head and neck that the atlas does not have (branches of the external carotid artery, the thyroid and parathyroid
+    // glands, the parotid gland, the heads of sternocleidomastoid, the cervical sympathetic ganglia, bone landmarks of the skull …): asked under the same rules as the atlas
+    // structures (app/quiz/headneck.ts). Vessel-end connectors are pieces of another vessel, not structures; a name the atlas already asks is not asked twice.
+    const pk = JSON.parse(gunzipSync(fs.readFileSync(new URL('paokao/paokao-stream.json.gz', models))));
+    const pkChunks = pk.chunks.map(c => fs.readFileSync(new URL('public' + c.url, root))), askedNames = new Set([...structures.values()].map(x => x.name.toLowerCase()));
+    for (const part of pk.parts) {
+      if (part.kind === 'connector' || part.kind === 'tendon' || anatomicalRegion(part) !== 'head-neck') continue;
+      const key = cleanName(part.name), cx = (part.bounds[0][0] + part.bounds[1][0]) / 2, sided = /\b(left|right)\b/i.test(part.name);
+      const side = /^left\b/i.test(part.name) ? 'left' : /^right\b/i.test(part.name) ? 'right' : Math.abs(cx) < .004 ? 'midline' : cx > 0 ? 'left' : 'right';
+      const name = sided || side === 'midline' ? part.name : `${side === 'left' ? 'Left' : 'Right'} ${lc(part.name)}`;
+      const zh = paokaoZh(part.name), zhSided = zh && !sided && side !== 'midline' && !/^[左右]/.test(zh) ? (side === 'left' ? '左' : '右') + zh : zh, chinese = zhSided && !/[a-z]/i.test(zhSided) ? zhSided : undefined;
+      const decision = headNeckSystem(part.name, part.system), excluded = reason => hnExcluded.push({name, chinese, atlasSystem: part.system, side, reason});
+      if ('exclusion' in decision) {excluded(decision.exclusion); continue;}
+      if (askedNames.has(name.toLowerCase())) {excluded('duplicate-source'); continue;}
+      if (!chinese) {excluded('no-chinese-name'); continue;}
+      const raw = pkChunks[part.chunk];
+      add({id: part.id, name, chinese, side, system: decision.system, bounds: part.bounds, source: 'Added structures', layer: headNeckLayerOf(key),
+        positions: raw.subarray(part.positions, part.positions + part.vertexCount * 12), normals: raw.subarray(part.normals, part.normals + part.vertexCount * 6), indices: raw.subarray(part.indices, part.indices + part.indexCount * 4)});
+      askedNames.add(name.toLowerCase());
+    }
   }
   // Abdomen quiz: the structures of the abdomen that the main site already draws (the atlas, the course-summary package and the nerve overlay below). The region is the one the main site's region bar gives a structure
   // (app/mj-region-bar.ts); app/quiz/trunk.ts sets aside what an organ detail mode or another region's quiz asks and names the sections and depth layers (documented in docs/quiz-trunk.md).

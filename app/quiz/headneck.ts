@@ -1,6 +1,6 @@
 // Head-and-neck quiz (Quiz → 頭頸): which structures that already exist on the site are asked, in which section and category, and which are not (every exclusion has a reason).
 // Pure rules shared by scripts/prepare-quiz.mjs (builds public/models/quiz-head-neck.json), the viewer and scripts/test-quiz-headneck.mjs. Documented in docs/quiz-head-neck.md.
-// Nothing here builds or changes a 3D model: the pool is made of the atlas meshes (BodyParts3D, facial and supplement packages), the nerve overlay, the neck-vessel package and the joint tissues
+// Nothing here builds or changes a 3D model: the pool is made of the atlas meshes (BodyParts3D, facial and supplement packages), the nerve overlay, the neck-vessel package, the course-summary package (paokao) and the joint tissues
 // that the main site already draws. The brain has its own quiz region (app/quiz/brain.ts) and is not repeated here.
 import type {QuizSystem} from './catalogue';
 
@@ -42,7 +42,8 @@ export function headNeckSystem(name: string, system: string): {system: QuizSyste
     case 'respiratory':
       return /inferior nasal concha/.test(n) ? {system: 'skeletal'} : {system: 'headorgan'};
     case 'digestive': return {system: 'headorgan'};
-    case 'endocrine': return {exclusion: 'in-brain-region'};
+    // the pituitary and pineal glands belong to the brain quiz; the thyroid and parathyroid glands are organs of the neck
+    case 'endocrine': return /pituitar|hypophys|pineal/.test(n) ? {exclusion: 'in-brain-region'} : {system: 'headorgan'};
     case 'integumentary':
       if (/^eyebrow$/.test(n)) return {exclusion: 'left-right-merged'};
       if (/^hair of head$/.test(n)) return {exclusion: 'not-structure'};
