@@ -1,0 +1,95 @@
+// Rebuilds a crumpled thin vessel mesh as a clean swept tube (2026-12-05, user: the gluteal veins of the pelvis read as stacked bars and flat fans).
+// A few source meshes (the superior gluteal veins, a stretch of the inferior gluteal vein) are not tubes any more: rings are misaligned, a few huge flat triangles stand where a ring should be, and smoothing only
+// rounds the mess. The centre line is found by tracking from one end through the vertices (a window of vertices around each step, trimmed so that stray fan vertices do not pull it), the radius is the median distance of
+// those vertices to the line, and the tube is swept along the smoothed line with `sides` facets. Pure geometry on positions in metres.
+import {tube} from './nerve-schematics.mjs';
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], add = (a, b, s = 1) => [a[0] + b[0] * s, a[1] + b[1] * s, a[2] + b[2] * s], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const len = a => Math.hypot(a[0], a[1], a[2]), unit = a => { const l = len(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+const median = xs => { const s = [...xs].sort((p, q) => p - q); return s.length ? s[s.length >> 1] : 0; };
+const perp = (d, a) => { const x = dot(d, a); return len([d[0] - x * a[0], d[1] - x * a[1], d[2] - x * a[2]]); };
+
+/** Points on the surface of the mesh, `spacing` metres apart or closer (a thin tail of the vessel is a few long strips with a vertex every centimetre, so the vertices alone do not cover it). */
+const surfacePoints = (positions, indices, spacing = .0008) => {
+  const out = [], P = positions, at = i => [P[i * 3], P[i * 3 + 1], P[i * 3 + 2]];
+  for (let t = 0; t < indices.length; t += 3) {
+    const a = at(indices[t]), b = at(indices[t + 1]), c = at(indices[t + 2]), n = Math.min(40, Math.max(1, Math.ceil(Math.max(len(sub(b, a)), len(sub(c, a)), len(sub(c, b))) / spacing)));
+    for (let i = 0; i <= n; i++) for (let j = 0; j <= n - i; j++) { const u = i / n, v = j / n, w = 1 - u - v; out.push([a[0] * w + b[0] * u + c[0] * v, a[1] * w + b[1] * u + c[1] * v, a[2] * w + b[2] * u + c[2] * v]); }
+  }
+  return out;
+};
+
+/** Principal axis of a point set (power iteration on the covariance). */
+const axisOf = V => {
+  const c = [0, 1, 2].map(k => V.reduce((s, v) => s + v[k], 0) / V.length), cov = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+  for (const v of V) { const d = sub(v, c); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) cov[i][j] += d[i] * d[j]; }
+  let a = unit([1, .7, .4]); for (let k = 0; k < 60; k++) a = unit([0, 1, 2].map(i => cov[i][0] * a[0] + cov[i][1] * a[1] + cov[i][2] * a[2]));
+  return {c, a};
+};
+
+/** Track the centre line from the end of the part along its principal axis. Returns [{c, r}] (centre, radius), one per `step` metres.
+ *  `rGuess` is the radius of the tube at the start (metres), the window is 3 radii wide. */
+export function trackCentreLine(V, {step = .0015, rGuess = .0012, maxSteps = 400} = {}) {
+  const {c, a} = axisOf(V), t = V.map(v => dot(sub(v, c), a));
+  // start at the low end: the mean of the vertices within 2 radii of the extreme
+  let i0 = 0; for (let i = 1; i < V.length; i++) if (t[i] < t[i0]) i0 = i;
+  const near0 = V.filter(v => len(sub(v, V[i0])) < 3 * rGuess);
+  let p = [0, 1, 2].map(k => near0.reduce((s, v) => s + v[k], 0) / near0.length), dir = a, r = rGuess;
+  const out = [{c: p, r}];
+  for (let n = 0; n < maxSteps; n++) {
+    let q = add(p, dir, step), win = [];
+    for (let it = 0; it < 3; it++) {
+      win = V.filter(v => { const d = sub(v, q); return Math.abs(dot(d, dir)) < 1.6 * step + r && perp(d, dir) < 3 * r + .0008; });
+      if (win.length < 3) break;
+      // trimmed centre: the median of the window on each axis keeps stray fan vertices from pulling the line aside
+      const m = [0, 1, 2].map(k => median(win.map(v => v[k]))), d = sub(m, q), ax = dot(d, dir);
+      q = add(q, [d[0] - ax * dir[0], d[1] - ax * dir[1], d[2] - ax * dir[2]]);
+    }
+    if (win.length < 3) break;
+    const ds = win.map(v => perp(sub(v, q), dir)).sort((x, y) => x - y), rr = ds[Math.floor(ds.length * .3)];   // a low percentile: sheets and fans in the window lie far from the line
+    if (len(sub(q, p)) < step * .3) break;
+    dir = unit(add(dir, unit(sub(q, p)), 1)); r = Math.max(.0004, Math.min(.006, .5 * r + .5 * Math.max(.0005, rr))); out.push({c: q, r}); p = q;
+  }
+  return out;
+}
+
+/** Smoothed radius profile r(u), u in 0..1 (running median of 5, then linear interpolation). */
+const radiusProfile = line => {
+  // a crumpled stretch (stacked sheets) inflates the measured radius there: no stretch is wider than 1.6 times the 30th percentile of the whole line
+  const sorted = line.map(x => x.r).sort((p, q) => p - q), cap = Math.min(.0022, 1.5 * sorted[Math.floor(sorted.length * .3)]);
+  const R = line.map((q, i) => Math.min(cap, median(line.slice(Math.max(0, i - 2), i + 3).map(x => x.r))));
+  return u => { const x = Math.max(0, Math.min(1, u)) * (R.length - 1), i = Math.floor(x), f = x - i; return R[i] + (R[Math.min(i + 1, R.length - 1)] - R[i]) * f; };
+};
+
+/** Douglas-Peucker: the fewest points that keep the line within `tol` metres (the track winds through stacked layers of a crumpled mesh; the simplified line goes straight through them). */
+const simplify = (pts, tol) => {
+  const keep = new Uint8Array(pts.length); keep[0] = keep[pts.length - 1] = 1;
+  const rec = (i, j) => {
+    let worst = -1, wd = tol; const ab = sub(pts[j], pts[i]), l2 = dot(ab, ab) || 1;
+    for (let k = i + 1; k < j; k++) { const t = Math.max(0, Math.min(1, dot(sub(pts[k], pts[i]), ab) / l2)), d = len(sub(pts[k], add(pts[i], ab, t))); if (d > wd) { wd = d; worst = k; } }
+    if (worst >= 0) { keep[worst] = 1; rec(i, worst); rec(worst, j); }
+  };
+  rec(0, pts.length - 1); return pts.filter((q, i) => keep[i]);
+};
+/** The track of a crumpled stretch can wind back on itself (stacked layers): when a point comes within `gap` metres of an earlier one after having travelled further than `3 * gap` from it along the line, the loop between them is cut. */
+const cutLoops = (pts, gap) => {
+  const out = [];
+  for (const q of pts) {
+    let cut = -1; let travelled = 0;
+    for (let k = out.length - 1; k >= 1; k--) { travelled += len(sub(out[k], out[k - 1])); if (travelled > 3 * gap && travelled < 8 * gap && len(sub(q, out[k - 1])) < gap) cut = k - 1; }
+    if (cut >= 0) out.length = cut + 1;
+    out.push(q);
+  }
+  return out;
+};
+/** Laplacian smoothing of an open polyline, end points fixed. */
+const relax = (pts, rounds) => { let P = pts.map(q => [...q]); for (let r = 0; r < rounds; r++) P = P.map((q, i) => i === 0 || i === P.length - 1 ? q : [0, 1, 2].map(k => .25 * P[i - 1][k] + .5 * q[k] + .25 * P[i + 1][k])); return P; };
+
+/** The vessel as a swept tube: {positions, indices, line, coverage} where coverage is the share of the source surface points within 2 mm of the new path. */
+export function resweepTube(positions, indices, {sides = 10, rGuess, tol = .001} = {}) {
+  const V = surfacePoints(positions, indices), line = trackCentreLine(V, {rGuess});
+  if (line.length < 4) return null;
+  const prof = radiusProfile(line), path = simplify(relax(cutLoops(line.map(q => q.c), .0025), 4), tol);
+  const swept = tube(path, prof, 0, Math.max(12, (path.length - 1) * 8), sides);
+  let near = 0; for (const v of V) { let m = Infinity; for (const q of path) { const d = len(sub(v, q)); if (d < m) m = d; } if (m < .002) near++; }
+  return {positions: swept.positions, indices: swept.indices, line, path, coverage: near / V.length};
+}
