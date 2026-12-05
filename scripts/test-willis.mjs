@@ -154,6 +154,6 @@ for (const f of sources) {
   for (const line of shown.split('\n')) assert.deepEqual(scanLine(line), [], `${f}: Cantonese wording in ${line.trim().slice(0, 60)}`);
 }
 const brain = fs.readFileSync(path.join(root, 'app/organ/brain.tsx'), 'utf8');
-assert.ok(/lazy\(\(\) => import\('\.\.\/willis\/willis-animation'\)\)/.test(brain) && brain.includes('Willis 環血流') && brain.includes('overlayOpen={csf || willis}'), 'the brain detail mode opens the animation, loaded only when opened');
+assert.ok(/lazy\(\(\) => import\('\.\.\/willis\/willis-animation'\)\)/.test(brain) && brain.includes('Willis 環血流') && /overlayOpen=\{csf \|\| willis( \|\| \w+)*\}/.test(brain), 'the brain detail mode opens the animation, loaded only when opened');
 
 console.log(`circle of Willis animation: ${STEP_COUNT} steps, ${SEGMENTS.length} segments, ${BLOCK_CHOICES.length} blocks, ${texts.length} texts, paths on ${arteries.length} artery meshes, ${sources.length} source files checked`);
