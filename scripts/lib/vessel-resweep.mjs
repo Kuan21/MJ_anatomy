@@ -31,16 +31,19 @@ const axisOf = V => {
 
 /** Track the centre line from the end of the part along its principal axis. Returns [{c, r}] (centre, radius), one per `step` metres.
  *  `rGuess` is the radius of the tube at the start (metres), the window is 3 radii wide. */
-export function trackCentreLine(V, {step = .0015, rGuess = .0012, maxSteps = 400, radiusPercentile = .15, verts = null} = {}) {
+export function trackCentreLine(V, {step = .0015, rGuess = .0012, maxSteps = 400, radiusPercentile = .15, verts = null, anchor = null} = {}) {
   const {c, a} = axisOf(V), t = V.map(v => dot(sub(v, c), a));
   // start at the low end: the mean of the vertices within 2 radii of the extreme
   let i0 = 0; for (let i = 1; i < V.length; i++) if (t[i] < t[i0]) i0 = i;
+  // with an anchor (the point where the vessel drains into its trunk) the track starts at the surface point farthest from it and heads for it
+  if (anchor) { let far = -1; for (let i = 0; i < V.length; i++) { const d = len(sub(V[i], anchor)); if (d > far) { far = d; i0 = i; } } }
   const near0 = V.filter(v => len(sub(v, V[i0])) < 3 * rGuess);
-  let p = [0, 1, 2].map(k => near0.reduce((s, v) => s + v[k], 0) / near0.length), dir = a, r = rGuess;
+  let p = [0, 1, 2].map(k => near0.reduce((s, v) => s + v[k], 0) / near0.length), dir = anchor ? unit(sub(anchor, V[i0])) : a, r = rGuess;
   // the principal axis of the whole mesh can be tilted by a fan or a side branch: the start direction comes from the surface within 6 mm of the start
-  const local = V.filter(v => len(sub(v, p)) < .006); if (local.length > 30) { let la = axisOf(local).a; if (dot(la, a) < 0) la = la.map(x => -x); dir = la; }
+  const local = V.filter(v => len(sub(v, p)) < .006); if (local.length > 30) { let la = axisOf(local).a; if (dot(la, dir) < 0) la = la.map(x => -x); dir = la; }
   const out = [{c: p, r}];
   for (let n = 0; n < maxSteps; n++) {
+    if (anchor) dir = unit(add(dir, unit(sub(anchor, p)), .3));   // a gentle pull towards the anchor: the track does not wander off into the other arm of a crumpled loop
     let q = add(p, dir, step), win = [];
     for (let it = 0; it < 3; it++) {
       win = V.filter(v => { const d = sub(v, q); return Math.abs(dot(d, dir)) < 1.6 * step + r && perp(d, dir) < 3 * r + .0008; });
@@ -53,6 +56,7 @@ export function trackCentreLine(V, {step = .0015, rGuess = .0012, maxSteps = 400
       q = add(q, [d[0] - ax * dir[0], d[1] - ax * dir[1], d[2] - ax * dir[2]]);
     }
     if (win.length < 3) break;
+    if (anchor && len(sub(q, anchor)) < 2.5 * step) { out.push({c: anchor, r: Math.max(.0004, r)}); break; }
     // the end of the vessel: when the surface ahead of this step is shorter than a step, the line ends where the surface ends (a step beyond it would stand out of the vessel)
     const ahead = Math.max(...win.filter(v => perp(sub(v, q), dir) < 2.2 * r + .0004).map(v => dot(sub(v, q), dir)));
     if (ahead < .7 * step) {
@@ -66,6 +70,11 @@ export function trackCentreLine(V, {step = .0015, rGuess = .0012, maxSteps = 400
     const ds = (wv.length >= 5 ? wv : win).map(v => perp(sub(v, q), dir)).sort((x, y) => x - y), rr = wv.length >= 5 ? ds[ds.length >> 1] : ds[Math.floor(ds.length * radiusPercentile)];   // a low percentile (15 % by default; 75 % for a vein whose surface is a clean tube whose triangles cross the lumen): sheets and fans in the window lie far from the line
     if (len(sub(q, p)) < step * .3) break;
     dir = unit(add(dir, unit(sub(q, p)), 1)); r = Math.max(.0004, Math.min(.006, .5 * r + .5 * Math.max(.0005, rr))); out.push({c: q, r}); p = q;
+  }
+  if (anchor && out.length > 3) {
+    // the line ends at the closest approach to the anchor and then joins it (what lies beyond is the other arm of a crumpled loop)
+    let k = 0, m = Infinity; out.forEach((q, i) => { const d = len(sub(q.c, anchor)); if (d < m) { m = d; k = i; } });
+    if (m < .012) { out.length = k + 1; if (m > .0008) out.push({c: anchor, r: out[k].r}); else out[k].c = anchor; }
   }
   return out;
 }
@@ -113,8 +122,8 @@ const splineDense = (pts, step) => {
 };
 
 /** One swept tube along the tracked line of the surface points `V`: {positions, indices, line, path} or null when there is no usable line. */
-const sweepOne = (V, {sides, rGuess, tol, capScale, radiusPercentile, verts, taper = {}}) => {
-  const line = trackCentreLine(V, {rGuess, radiusPercentile, verts}); if (line.length < 4) return null;
+const sweepOne = (V, {sides, rGuess, tol, capScale, radiusPercentile, verts, taper = {}, anchor}) => {
+  const line = trackCentreLine(V, {rGuess, radiusPercentile, verts, anchor}); if (line.length < 4) return null;
   const prof = radiusProfile(line, capScale), path = simplify(relax(cutLoops(line.map(q => q.c), .0025), 4), tol);
   if (path.length < 2) return null;
   // the spline through the simplified path, one point per millimetre, so that the position along the tube (0..1) is the arc length and a taper of a given length can be laid on an end
@@ -126,8 +135,8 @@ const sweepOne = (V, {sides, rGuess, tol, capScale, radiusPercentile, verts, tap
 
 /** The vessel as swept tubes: the main line, then up to `maxBranches` branches (off by default: a flat fan of a crumpled mesh, 4 mm wide, passes for a thin tube, so a branch is only taken where asked for; the surface further than 3 mm from every tube so far, at least 150 sample points and 6 mm long), which a mesh of the vessel and its small tributary carries.
  *  Returns {positions, indices, line, paths, branches, coverage} or null; coverage is the share of the source surface points within 2.5 mm of a path vertex. */
-export function resweepTube(positions, indices, {sides = 10, rGuess, tol = .0007, maxBranches = 0, capScale = 1.5, radiusPercentile = .15, taper = {}} = {}) {
-  const V = surfacePoints(positions, indices), verts = uniqueVertices(positions), main = sweepOne(V, {sides, rGuess, tol, capScale, radiusPercentile, verts, taper}); if (!main) return null;
+export function resweepTube(positions, indices, {sides = 10, rGuess, tol = .0007, maxBranches = 0, capScale = 1.5, radiusPercentile = .15, taper = {}, anchor = null} = {}) {
+  const V = surfacePoints(positions, indices), verts = uniqueVertices(positions), main = sweepOne(V, {sides, rGuess, tol, capScale, radiusPercentile, verts, taper, anchor}); if (!main) return null;
   const parts = [main], dense = p => { const out = []; for (let k = 1; k < p.length; k++) { const n = Math.max(1, Math.ceil(len(sub(p[k], p[k - 1])) / .001)); for (let i = 0; i < n; i++) out.push(add(p[k - 1], sub(p[k], p[k - 1]), i / n)); } out.push(p.at(-1)); return out; };
   let covered = parts.flatMap(q => dense(q.path)), branches = 0;
   for (let b = 0; b < maxBranches; b++) {

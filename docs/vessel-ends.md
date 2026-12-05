@@ -1,14 +1,14 @@
 # 血管末端審核
 
-共檢查 9968 個血管末端（動脈與靜脈；每個血管網格的各分支尖端）。
+共檢查 9946 個血管末端（動脈與靜脈；每個血管網格的各分支尖端）。
 
 | 處理 | 數量 | 說明 |
 | --- | ---: | --- |
-| 原本已相連 | 3100 | 末端接到同類型的上游或分支血管，不處理 |
+| 原本已相連 | 3099 | 末端接到同類型的上游或分支血管，不處理 |
 | 補接（connector） | 498 | 12 mm 內有同類型血管，加一條細而彎的連接管，接回母血管 |
-| 樣條橋接（bridge） | 289 | 上肢與下肢：下一段血管距離大於本段管徑一半者，加一條口徑漸變的樣條連接管（半徑由本段漸變到下一段），取代簡單連接管 |
-| 漸細（fade） | 2860 | 半徑 1.8 mm 以下的小血管，真實解剖上止於肌肉、器官或筋膜；末端收成尖端，資料卡註明「末端逐漸變細，進入周圍組織」 |
-| 進入器官／其他（enters） | 3221 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
+| 樣條橋接（bridge） | 286 | 上肢與下肢：下一段血管距離大於本段管徑一半者，加一條口徑漸變的樣條連接管（半徑由本段漸變到下一段），取代簡單連接管 |
+| 漸細（fade） | 2857 | 半徑 1.8 mm 以下的小血管，真實解剖上止於肌肉、器官或筋膜；末端收成尖端，資料卡註明「末端逐漸變細，進入周圍組織」 |
+| 進入器官／其他（enters） | 3206 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
 
 ## 補接與未處理清單
 
@@ -628,7 +628,7 @@
 | Left inferior epigastric vein (FJ3512) | enters × 8 | 0 | 32.2 | 0.1 |
 | Left inferior epigastric vein (FJ3512) | gap × 2 | 1.7 | 5.5 | 4 |
 | Left inferior gluteal vein (FJ3513) | gap × 2 | 1.5 | 8.6 | 4.4 |
-| Left inferior gluteal vein (FJ3513) | enters × 4 | 2.4 | 3.8 | 0.7 |
+| Left inferior gluteal vein (FJ3513) | enters × 4 | 2.8 | 4.4 | 0.7 |
 | Left inferior phrenic artery (FJ3514) | gap × 1 | 1.8 | 6.5 | 5.3 |
 | Left inferior phrenic artery (FJ3514) | enters × 3 | 2.1 | 3.9 | 0.8 |
 | Left inferior phrenic artery (FJ3515) | enters × 2 | 0 | 5.5 | 0.7 |
@@ -640,7 +640,7 @@
 | Left lateral sacral vein (FJ3526) | enters × 3 | 1.9 | 4 | 0.2 |
 | Left superficial epigastric artery (FJ3529) | enters × 10 | 2.9 | 3.2 | 0.2 |
 | Left superficial epigastric artery (FJ3529) | gap × 1 | 2.7 | 11.5 | 6.4 |
-| Left superior gluteal vein (FJ3531) | enters × 11 | 2.3 | 5.4 | 0.1 |
+| Left superior gluteal vein (FJ3531) | enters × 3 | 2.3 | 5.4 | 2.1 |
 | Left testicular artery (FJ3532) | gap × 7 | 1.6 | 3.5 | 4.2 |
 | Left testicular artery (FJ3532) | enters × 6 | 0 | 7.2 | 0.2 |
 | Left testicular vein (FJ3533) | enters × 2 | 0 | 6.5 | 1.3 |
@@ -691,7 +691,7 @@
 | Right lateral sacral vein (FJ3611) | gap × 1 | 1.6 | 3.9 | 6.6 |
 | Right obturator vein (FJ3612) | enters × 2 | 2 | 3.1 | 3.4 |
 | Right superficial epigastric artery (FJ3614) | enters × 18 | 2.7 | 2.7 | 0 |
-| Right superior gluteal vein (FJ3616) | enters × 10 | 0 | 2.8 | 0.5 |
+| Right superior gluteal vein (FJ3616) | enters × 3 | 0 | 999 | 4.4 |
 | Right testicular artery (FJ3617) | gap × 3 | 1.5 | 3.3 | 4.3 |
 | Right testicular artery (FJ3617) | enters × 1 | 0 | 22.1 | 7.5 |
 | Right testicular vein (FJ3618) | enters × 1 | 0 | 999 | 8.7 |
