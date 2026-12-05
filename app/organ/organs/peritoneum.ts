@@ -260,7 +260,7 @@ const parts: OrganPartDef[] = [
     rel: b('It lies below the peritoneum, in front of the rectum.', '位在腹膜下方、直腸前方。'),
     note: b('Shown faint for orientation.', '淡化顯示，作為定位。'),
   }),
-  ctx('Linea alba', 'Linea alba', '腹白線', '#f0f0f0', {
+  ctx('Linea alba', 'Linea alba', '白線', '#f0f0f0', {
     loc: b('The tendinous band in the midline of the anterior abdominal wall from the xiphoid process to the pubic symphysis.', '腹前壁中線上，由劍突到恥骨聯合的腱性帶。'),
     rel: b('The umbilicus lies on it; the median umbilical fold runs up behind its lower part.', '臍位在白線上；正中臍襞沿它下段的後方上行。'),
     note: b('Shown as a landmark for the anterior wall.', '作為腹前壁的定位標誌。'),
