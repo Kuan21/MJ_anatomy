@@ -399,6 +399,16 @@
       "origin": "Kidney detail package (left and right). Outer surface, cortex, renal columns, medullary pyramids, papillae and renal sinus: 3D Reference Object Library, kidney-male-left and kidney-male-right v1.3, HuBMAP / Human Reference Atlas (Cyberinfrastructure for Network Science Center, Indiana University), Visible Human male; modified: each kidney registered onto the BodyParts3D kidney (principal axes, affine fit, thin-plate warp; mean surface distance about 0.3 mm), meshes welded and renamed. Minor calyces, major calyces and renal pelvis: schematic tubes built in this project (no external model). Ureter, suprarenal gland and renal arteries and veins: BodyParts3D 4.0 (vessels and ureter shifted to the hilum order of the main atlas).",
       "url": "https://humanatlas.io",
       "pinned_by": "scripts/organ-atlas/kidney.mjs (sha256 of both source files)"
+    },
+    {
+      "id": "bladder-detail-atlas",
+      "files": [
+        "models/organ/bladder/*"
+      ],
+      "license": "CC BY 4.0",
+      "origin": "Urinary bladder detail package. Wall, trigone, ureteric orifices and smooth muscle of the neck: 3D Reference Object Library, urinary-bladder-male v1.2, HuBMAP / Human Reference Atlas (Cyberinfrastructure for Network Science Center, Indiana University), Visible Human male; modified: the two halves of the wall merged, welded and subdivided once, registered onto the BodyParts3D urinary bladder (principal axes, affine fit, thin-plate warp; mean surface distance about 0.3 mm), parts of the wall marked on the surface. Ureters, urethra, prostate and seminal vesicles: BodyParts3D 4.0.",
+      "url": "https://humanatlas.io",
+      "pinned_by": "scripts/organ-atlas/bladder.mjs (sha256 of the source file)"
     }
   ],
   "checked_not_used": [

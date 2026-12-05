@@ -1,6 +1,7 @@
 // Registers a reference organ onto an atlas organ: a principal-axis start, an affine fit by iterated closest points on the atlas surface, then a smooth thin-plate warp
 // (kernel r, plus an affine part) through 300 landmark pairs, so the reference surface lies on the atlas surface while everything inside it moves along smoothly.
 // Plain functions on {positions: Float32Array, indices: Uint32Array}; lengths in metres.
+const len3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const crossP = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const vert = (P, i) => [P[i * 3], P[i * 3 + 1], P[i * 3 + 2]];
@@ -60,14 +61,15 @@ function solve(A, B) {
  * Warp of the reference organ `ref` (its outer surface) onto the atlas organ `atlas`. Returns {apply(positions) -> new Float32Array, report}. `start` = {sign: [s0, s1]} picks the
  * principal-axis start (the sign of the first two axes); by default all four are tried and the best chamfer distance wins.
  */
-export function registerSurface(ref, atlas, {landmarks = 300, smooth = 1e-9, passes = 12} = {}) {
+export function registerSurface(ref, atlas, {landmarks = 300, smooth = 1e-9, passes = 12, anchors = []} = {}) {
   const sa = principal(atlas.positions), sr = principal(ref.positions), sc = sa.sd.map((v, i) => v / sr.sd[i]);
   const frame = (s) => { const e = [sr.axes[0].map(v => v * s[0]), sr.axes[1].map(v => v * s[1])]; e.push(crossP(e[0], e[1])); const f = [sa.axes[0], sa.axes[1], crossP(sa.axes[0], sa.axes[1])]; return {e, f}; };
   const start = s => { const {e, f} = frame(s); return p => { const d = [p[0] - sr.c[0], p[1] - sr.c[1], p[2] - sr.c[2]], co = e.map(ax => dot(ax, d)), o = [sa.c[0], sa.c[1], sa.c[2]]; for (let i = 0; i < 3; i++) for (let k = 0; k < 3; k++) o[k] += co[i] * sc[i] * f[i][k]; return o; }; };
   const sample = []; const nv = ref.positions.length / 3, stride = Math.max(1, Math.floor(nv / 500)); for (let i = 0; i < nv; i += stride) sample.push(vert(ref.positions, i));
   const atlasV = []; for (let i = 0; i < atlas.positions.length / 3; i++) atlasV.push(vert(atlas.positions, i));
   const chamfer = f => { let a = 0, b = 0; for (const p of sample) a += closestOnMesh(atlas, f(p)).dist; const mapped = sample.map(f); for (const q of atlasV) { let m = Infinity; for (const p of mapped) { const d = Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); if (d < m) m = d; } b += m; } return (a / sample.length + b / atlasV.length) / 2; };
-  let best = null; for (const s of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) { const f = start(s), c = chamfer(f); if (!best || c < best.c) best = {s, c, f}; }
+  // anchors: [{ref: point of the reference, to: point of the atlas}] settle which of the four starts is the right one for a nearly symmetric organ (the cost adds the mean anchor distance)
+  let best = null; for (const s of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) { const f = start(s), c = chamfer(f) + (anchors.length ? anchors.reduce((t, a) => t + len3(f(a.ref), a.to), 0) / anchors.length : 0); if (!best || c < best.c) best = {s, c, f}; }
   // affine refinement: iterated closest points (affine least squares from the sample to its closest atlas points)
   let f = best.f, A = null;
   for (let it = 0; it < passes; it++) {
