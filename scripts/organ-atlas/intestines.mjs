@@ -127,8 +127,14 @@ export function build({atlasPart, paokaoPart, writer}) {
   // stems leave the artery one below the other (the jejunal ones from its upper half, the ileal ones from its lower half) and go to their loops in the same order (highest loop
   // first), so neighbouring stems never cross and the arcades between them form clean rows
   const arterySystem = (ids, wall, {stems, tiers, bulge, recta, from, other = []}) => {
-    const step = Math.max(1, Math.floor(ids.length / stems)), picked = ids.filter((_, k) => k % step === 0).slice(0, stems), wallV = verticesOf(meshes.get(wall));
-    const loopsV = picked.map(id => verticesOf(W(atlasPart(id)))).sort((p, q) => centroid(q)[1] - centroid(p)[1]);
+    // the loops reached: of the loops lying farther than the median from the trunk (seen from the front), one in each of `stems` equal angular sectors around the trunk,
+    // so the stems fan out through the mesentery to the edge of the coil instead of ending on the loops next to the trunk
+    const wallV = verticesOf(meshes.get(wall)), mid = trunk[Math.floor(trunk.length / 2)], all = ids.map(id => { const pv = verticesOf(W(atlasPart(id))), c = centroid(pv);
+      return {pv, c, r: Math.hypot(c[0] - mid[0], c[1] - mid[1]), ang: Math.atan2(c[1] - mid[1], c[0] - mid[0])}; });
+    const rMed = [...all].sort((p, q) => p.r - q.r)[Math.floor(all.length / 2)].r, far = all.filter(o => o.r >= rMed).sort((p, q) => p.ang - q.ang);
+    const lo = far[0].ang, hi = far.at(-1).ang, picked = [];
+    for (let k = 0; k < stems; k++) { const a0 = lo + (hi - lo) * k / stems, a1 = lo + (hi - lo) * (k + 1) / stems, inS = far.filter(o => o.ang >= a0 && o.ang <= a1); if (inS.length) picked.push(inS.reduce((b, o) => o.r > b.r ? o : b)); }
+    const loopsV = picked.sort((p, q) => q.c[1] - p.c[1]).map(o => o.pv);
     const trunkBottom = trunk.at(-1)[1] + .005, trunkTop = trunk[0][1] - .01;
     const paths = loopsV.map((pv, k) => {
       const fraction = loopsV.length > 1 ? k / (loopsV.length - 1) : .5;
