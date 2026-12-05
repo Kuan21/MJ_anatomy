@@ -399,6 +399,16 @@
       "origin": "Kidney detail package (left and right). Outer surface, cortex, renal columns, medullary pyramids, papillae and renal sinus: 3D Reference Object Library, kidney-male-left and kidney-male-right v1.3, HuBMAP / Human Reference Atlas (Cyberinfrastructure for Network Science Center, Indiana University), Visible Human male; modified: each kidney registered onto the BodyParts3D kidney (principal axes, affine fit, thin-plate warp; mean surface distance about 0.3 mm), meshes welded and renamed. Minor calyces, major calyces and renal pelvis: schematic tubes built in this project (no external model). Ureter, suprarenal gland and renal arteries and veins: BodyParts3D 4.0 (vessels and ureter shifted to the hilum order of the main atlas).",
       "url": "https://humanatlas.io",
       "pinned_by": "scripts/organ-atlas/kidney.mjs (sha256 of both source files)"
+    },
+    {
+      "id": "uterus-detail-atlas",
+      "files": [
+        "models/organ/uterus/*"
+      ],
+      "license": "CC BY 4.0",
+      "origin": "Uterus, uterine tubes and ovaries detail package. Uterus (fundus, body, lower uterine segment, cervix, cervical os, cornua), uterine tubes, ovaries, ligaments, mesenteries and uterine vessels: 3D Reference Object Library, uterus-female v1.2, and the female pelvis pieces of united-female v1.5, HuBMAP / Human Reference Atlas (Cyberinfrastructure for Network Science Center, Indiana University), Visible Human female; modified: placed in the atlas frame with the similarity transform of the female pelvis, ovaries subdivided and their surfaces and borders marked, intramural parts split by side. Uterine cavity, cervical canal, ovarian medulla and follicles: schematic shapes built in this project (no external source).",
+      "url": "https://humanatlas.io",
+      "pinned_by": "scripts/organ-atlas/uterus.mjs (sha256 of the source file)"
     }
   ],
   "checked_not_used": [

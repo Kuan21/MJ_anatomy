@@ -142,3 +142,13 @@ The kidney detail package (`models/organ/kidney/`, built by `scripts/organ-atlas
 - Source files: https://cdn.humanatlas.io/digital-objects/ref-organ/kidney-male-left/v1.3/assets/3d-vh-m-kidney-l.glb and https://cdn.humanatlas.io/digital-objects/ref-organ/kidney-male-right/v1.3/assets/3d-vh-m-kidney-r.glb (pinned by sha256 in the build script).
 - Modified: each kidney is registered onto the BodyParts3D kidney of this atlas (principal axes, affine fit, then a smooth thin-plate warp; the mean distance between the two outer surfaces is about 0.3 mm), the meshes are welded and renamed.
 - Minor calyces, major calyces and the renal pelvis are schematic tubes built in this project (示意模型); the ureter, the suprarenal gland and the renal arteries and veins are BodyParts3D meshes (CC BY 4.0), the vessels and the ureter moved at build time by the renal hilum order shift of the main atlas.
+
+## Uterus, uterine tubes and ovaries detail mode (子宮、輸卵管與卵巢)
+
+The detail package (`models/organ/uterus/`, built by `scripts/organ-atlas/uterus.mjs`) shows the female uterus, tubes and ovaries.
+
+- Model: *3D Reference Object Library, uterus-female v1.2*, and the female pelvis pieces of the united female model (united-female v1.5, already used for the female pelvis of this atlas), HuBMAP / Human Reference Atlas (Cyberinfrastructure for Network Science Center, Indiana University), built from the Visible Human female data set. Used for the uterus (fundus, body, lower uterine segment, cervix, cervical os, cornua), the uterine tubes, the ovaries, the ligaments, the mesenteries and the uterine vessels.
+- License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- Source file: https://cdn.humanatlas.io/digital-objects/ref-organ/uterus-female/v1.2/assets/3d-vh-f-uterus.glb (pinned by sha256 in the build script).
+- Modified: all pieces are placed in the atlas frame with the same similarity transform as the female pelvis of this atlas; the ovaries are subdivided and their surfaces and borders are marked; the intramural parts of the tubes are split by side.
+- The uterine cavity, the cervical canal, the medulla of the ovaries and the follicles are schematic (示意模型) built in this project; no external source.

@@ -35,6 +35,12 @@ export const ORGAN_QUIZ: Record<OrganId, OrganQuiz> = {
     frame: {x: .15, z: [-.06, .12]},
     sections: [section('all', '全部', 'All'), section('zones', '肝葉與膽囊各部', 'Lobes and parts'), section('marks', '肝門、裸區與腹膜附著', 'Porta hepatis, bare area and peritoneal attachments'), section('ligaments', '肝的韌帶', 'Ligaments of the liver'), section('ducts', '膽管', 'Bile ducts'), section('arteries', '動脈', 'Arteries'), section('veins', '靜脈', 'Veins'), section('nerves', '神經', 'Nerves')],
   },
+  uterus: {
+    label: '子宮、輸卵管與卵巢', english: 'Uterus, uterine tubes and ovaries', tag: '子宮輸卵管卵巢篇', blurb: '子宮的底、體、峽、頸與子宮腔、頸管、內外口，輸卵管四部與間質部，卵巢的各面各緣與髓質、濾泡，韌帶與子宮血管',
+    scope: '採用子宮、輸卵管與卵巢詳細模型（女性，解剖姿勢，由前方觀看）。子宮、輸卵管、卵巢與韌帶取自參考圖譜的女性骨盆模型；子宮腔、頸管、卵巢髓質與濾泡為示意；卵巢的上下端、前後緣與內外側面是標示在卵巢表面上的位置。肌層、內膜、外膜、皮質、黃體、白體、卵巢血管與陷凹只有資訊卡。',
+    systems: ['viscera', 'arterial', 'venous'], frame: {x: .13, z: [-.1, .06], organ: true},
+    sections: [section('all', '全部', 'All'), section('uterus', '子宮', 'Uterus'), section('tubes', '輸卵管', 'Uterine tubes'), section('ovaries', '卵巢的各部分與各面', 'Ovaries: parts and surfaces'), section('interior', '內部：子宮腔、髓質與濾泡', 'Inside: cavity, medulla and follicles'), section('ligaments', '韌帶與腹膜褶', 'Ligaments and peritoneal folds'), section('vessels', '子宮動脈與靜脈', 'Uterine arteries and veins')],
+  },
 };
 export const organQuizRegion = (id: OrganId): QuizRegionDef => {
   const o = ORGAN_QUIZ[id];
