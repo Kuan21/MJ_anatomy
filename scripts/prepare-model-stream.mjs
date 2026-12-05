@@ -5,7 +5,8 @@
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
-import {smoothTube} from './lib/mesh-smooth.mjs';
+import {smoothTube,packedNormals} from './lib/mesh-smooth.mjs';
+import {resweepTube} from './lib/vessel-resweep.mjs';
 import {LARYNX_REPAIR,repairSheet,repairPasses} from './lib/larynx-repair.mjs';
 import {quizModule} from './quiz-modules.mjs';
 import {planCuts} from './lib/tendon-set.mjs';
@@ -26,7 +27,11 @@ for(const f of fs.readdirSync(new URL('../app/biomechanics-v2/',import.meta.url)
 // Trunk vessels that run in the abdominal and chest wall (epigastric, circumflex iliac, musculophrenic, intercostal, lumbar, thoracoepigastric) are smoothed like the limb vessels: the source left them as 5- and 6-sided prisms, and
 // they are the vessels in front of the camera when the abdominal wall is looked at. The aorta and the venae cavae stay as they are (the triangle limit).
 const WALL_VESSELS=/epigastric|circumflex iliac|musculophrenic|intercostal|lumbar (?:artery|vein)|thoracoepigastric|subcostal/i;
-const SMOOTH_MAX_TRIANGLES=3000,smoothed=part=>(part.system==='arterial'||part.system==='venous')&&part.indexCount/3<=SMOOTH_MAX_TRIANGLES&&(['upper-limb','lower-limb'].includes(anatomicalRegion(part))||WALL_VESSELS.test(part.name))&&!hashBound.has(part.id)&&!hashBound.has(part.name);
+// The internal iliac vessels and their pelvic tributaries (2026-12-05, user: the internal iliac vein and its tributaries read as blocks): the source left them as 5- and 6-sided prisms too.
+const PELVIC_VESSELS=/^(?:Left|Right) (?:internal iliac|inferior gluteal|superior gluteal|internal pudendal|obturator|lateral sacral|iliolumbar) (?:vein|artery)$|^Median sacral vein$/;
+const SMOOTH_MAX_TRIANGLES=3000,smoothed=part=>(part.system==='arterial'||part.system==='venous')&&part.indexCount/3<=SMOOTH_MAX_TRIANGLES&&(['upper-limb','lower-limb'].includes(anatomicalRegion(part))||WALL_VESSELS.test(part.name)||PELVIC_VESSELS.test(part.name))&&!hashBound.has(part.id)&&!hashBound.has(part.name);
+// The gluteal veins of the pelvis are crumpled in the source (the superior ones are stacks of misaligned bars, the inferior ones carry a few huge flat triangles): smoothing only rounds the mess, so they are swept again along their own centre line.
+const RESWEEP_VESSELS=/^(?:Left|Right) (?:superior|inferior) gluteal vein$/;let resweptParts=0;
 const unshaped=[],roundedTips=[];let repairedLarynx=0,smoothedParts=0,triangles=0,shapedTapers=0,shapedFlares=0;const skippedParts=[];
 const dir=new URL('../public/models/',import.meta.url),out=new URL('stream/',dir);
 fs.mkdirSync(out,{recursive:true});
@@ -67,6 +72,11 @@ for(const part of atlas.parts){
   const r=repairSheet(f32,u32,{passes:repairPasses(part.id)});
   positions=Buffer.from(r.positions.buffer);normals=Buffer.from(r.normals.buffer);indices=Buffer.from(r.indices.buffer);part.vertexCount=r.positions.length/3;part.indexCount=r.indices.length;part.repaired=true;repairedLarynx++;
  }
+ else if(smoothed(part)&&RESWEEP_VESSELS.test(part.name)&&(()=>{
+  const f32=new Float32Array(positions.buffer.slice(positions.byteOffset,positions.byteOffset+positions.length)),u32=new Uint32Array(indices.buffer.slice(indices.byteOffset,indices.byteOffset+indices.length));
+  const r=resweepTube(f32,u32,{});if(!r)return false;
+  positions=Buffer.from(r.positions.buffer);normals=Buffer.from(packedNormals(r.positions,r.indices).buffer);indices=Buffer.from(r.indices.buffer);part.vertexCount=r.positions.length/3;part.indexCount=r.indices.length;part.bounds=boundsOf(r.positions);part.smoothed=true;part.resweep=true;smoothedParts++;resweptParts++;return true;
+ })()){/* swept again */}
  else if(smoothed(part)){
   const f32=new Float32Array(positions.buffer.slice(positions.byteOffset,positions.byteOffset+positions.length)),u32=new Uint32Array(indices.buffer.slice(indices.byteOffset,indices.byteOffset+indices.length));
   const m=smoothTube(f32,u32);
