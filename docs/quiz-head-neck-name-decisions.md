@@ -188,6 +188,8 @@
 | 同義異名 | （頭頸模型 2026-12-05） | Parotid duct | 耳下腺管 | 腮腺管 | — | 同上 |
 | 同義異名 | （頭頸模型 2026-12-05） | Accessory parotid gland | 副耳下腺 | 副腮腺 | — | 同上 |
 | 同義異名 | （頭頸模型 2026-12-05） | Inferior cervical ganglion | 下頸交感神經節 | 下頸神經節、頸下神經節、頸下交感神經節 | — | 必考清單寫下頸交感神經節，摘要寫下頸神經節 |
+| 同義異名 | （頭頸模型 2026-12-05） | Superior cervical ganglion | 上頸交感神經節 | 頸上神經節、上頸神經節、Superior cervical sympathetic ganglion | — | 必考清單兩種寫法都有 |
+| 同義異名 | （頭頸模型 2026-12-05） | Middle cervical ganglion | 中頸交感神經節 | 中頸神經節、Middle cervical sympathetic ganglion | — | 同上 |
 
 ## 實作 PR 要改動的網站現名（第三節中已知與統一名稱不同的）
 

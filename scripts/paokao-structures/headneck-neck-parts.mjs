@@ -2,16 +2,22 @@
 //  - the sternal and clavicular heads of sternocleidomastoid: regions of the atlas muscle (BodyParts3D) marked on its surface. Near its lower end the mesh is already two bands,
 //    one coming down to the manubrium close to the midline and one to the clavicle further out; below the level where they meet (HEADS.MEET_Y) the triangles nearer the midline
 //    than HEADS.SPLIT_X are the sternal head and the others the clavicular head. The marks are lifted HEADS.OFFSET so they show over the muscle when selected.
-//  - the inferior cervical sympathetic ganglion: the sympathetic trunk of the atlas (Z-Anatomy nervous model) carries one small identical bead per segment, not ganglia of
-//    their own shape, so the ganglion is a schematic ovoid (GANGLION) placed on the bead at the level of the seventh cervical vertebra and the neck of the first rib, its long
-//    axis along the trunk; the bead lies inside it.
+//  - the superior, middle and inferior cervical sympathetic ganglia: the sympathetic trunk of the atlas (Z-Anatomy nervous model) carries one small identical bead per segment,
+//    not ganglia of their own shape, so each ganglion is a schematic ovoid (GANGLIA) on the trunk, its long axis along it (see GANGLIA for where each one sits).
 // Positions were checked against public sources (Gray's Anatomy 1918, OpenStax) for position only; the final check is the user's.
 import {meshOf, patch} from '../lib/heart-geom.mjs';
 import {sub, add, mul, unit, cross, len} from '../lib/paokao-util.mjs';
 
 export const HEADS = {MEET_Y: 1.442, SPLIT_X: .026, OFFSET: .0003};
-/** centre picked among the beads of the trunk: the one nearest this height (m); the axis runs between the beads above and below it; semi-axes (m) */
-export const GANGLION = {Y: 1.4427, ALONG: .0045, ACROSS: .0026, RINGS: 18, SIDES: 16};
+/** The three cervical sympathetic ganglia (schematic). Middle and inferior: centred on the bead of the trunk nearest Y (m), axis between the beads above and below it.
+ * Superior: the trunk of the atlas stops at the level of the fourth cervical vertebra, below this ganglion, so the spindle is put on the upper end of the trunk and continues
+ * it upwards (its lower pole on the end of the trunk). Semi-axes (m) along the trunk and across it. */
+export const GANGLIA = [
+  {key: 'superior', zh: '上頸交感神經節', top: true, ALONG: .013, ACROSS: .0032},
+  {key: 'middle', zh: '中頸交感神經節', Y: 1.4733, ALONG: .0028, ACROSS: .0018},
+  {key: 'inferior', zh: '下頸交感神經節', Y: 1.4427, ALONG: .0045, ACROSS: .0026},
+];
+export const GANGLION = {RINGS: 18, SIDES: 16};
 
 const SCM = {
   'sternal head of sternocleidomastoid': ['胸鎖乳突肌胸骨頭', {
@@ -25,10 +31,22 @@ const SCM = {
     nerve: ['Accessory nerve (spinal root), with sensory fibres from C2–C3', '副神經（脊髓根），另有 C2–C3 的感覺纖維'],
     action: ['As the sternal head; the small triangular gap between the two heads above the sternoclavicular joint lies over the internal jugular vein', '同胸骨頭；兩頭之間、胸鎖關節上方的小三角形空隙，深面是內頸靜脈']}],
 };
-const GANGLION_CARD = {
-  origin: ['Sympathetic trunk, in front of the transverse process of the seventh cervical vertebra and the neck of the first rib; it often fuses with the first thoracic ganglion into the cervicothoracic (stellate) ganglion', '交感幹上，位於第七頸椎橫突與第一肋頸前方；常與第一胸神經節融合成頸胸（星狀）神經節'],
-  course: ['Lies behind the origin of the vertebral artery from the subclavian artery and above the dome of the pleura; joined to the middle cervical ganglion by the trunk and by the ansa subclavia around the subclavian artery', '位於鎖骨下動脈發出椎動脈處的後方、胸膜頂上方；經交感幹與繞過鎖骨下動脈的鎖骨下袢連到中頸交感神經節'],
-  supply: ['Grey rami to the C7 and C8 spinal nerves, branches along the vertebral and subclavian arteries, and the inferior cardiac nerve to the cardiac plexus', '灰交通支到第七、第八頸神經，沿椎動脈與鎖骨下動脈的分支，以及到心叢的下心神經'],
+const GANGLION_CARDS = {
+  superior: {
+    origin: ['Upper end of the sympathetic trunk, in front of the transverse processes of the second and third cervical vertebrae; the largest of the three cervical ganglia (about 2.5–3 cm, spindle-shaped)', '交感幹上端，位於第二、三頸椎橫突前方；三個頸交感神經節中最大（約 2.5–3 公分，紡錘形）'],
+    course: ['Lies behind the internal carotid artery and the carotid sheath, on longus capitis; its upper end sends the internal carotid nerve up along the artery into the skull', '位於內頸動脈與頸動脈鞘後方、頭長肌前面；上端發出內頸動脈神經，沿動脈進入顱內'],
+    supply: ['Grey rami to the upper four cervical nerves; branches along the internal and external carotid arteries (to the head: pupil dilator, sweat glands, blood vessels), to the pharyngeal plexus and the superior cardiac nerve', '灰交通支到上四對頸神經；沿內、外頸動脈的分支（到頭部：瞳孔放大肌、汗腺、血管）、到咽叢的分支與上心神經'],
+  },
+  middle: {
+    origin: ['Sympathetic trunk at the level of the sixth cervical vertebra, often near the loop of the inferior thyroid artery; the smallest of the three and sometimes absent', '交感幹上，約在第六頸椎高度，常靠近下甲狀腺動脈的彎曲處；三者中最小，有時不存在'],
+    course: ['Joined to the inferior ganglion by the trunk and by the ansa subclavia, a loop that passes in front of the subclavian artery', '經交感幹與繞過鎖骨下動脈前方的鎖骨下袢連到下頸交感神經節'],
+    supply: ['Grey rami to the fifth and sixth cervical nerves, branches to the thyroid gland and the middle cardiac nerve', '灰交通支到第五、六頸神經，到甲狀腺的分支與中心神經'],
+  },
+  inferior: {
+    origin: ['Sympathetic trunk, in front of the transverse process of the seventh cervical vertebra and the neck of the first rib; it often fuses with the first thoracic ganglion into the cervicothoracic (stellate) ganglion', '交感幹上，位於第七頸椎橫突與第一肋頸前方；常與第一胸神經節融合成頸胸（星狀）神經節'],
+    course: ['Lies behind the origin of the vertebral artery from the subclavian artery and above the dome of the pleura; joined to the middle cervical ganglion by the trunk and by the ansa subclavia around the subclavian artery', '位於鎖骨下動脈發出椎動脈處的後方、胸膜頂上方；經交感幹與繞過鎖骨下動脈的鎖骨下袢連到中頸交感神經節'],
+    supply: ['Grey rami to the C7 and C8 spinal nerves, branches along the vertebral and subclavian arteries, and the inferior cardiac nerve to the cardiac plexus', '灰交通支到第七、第八頸神經，沿椎動脈與鎖骨下動脈的分支，以及到心叢的下心神經'],
+  },
 };
 const NOTE_MARK = ['A region marked on the surface of sternocleidomastoid of this atlas.', '在本圖譜胸鎖乳突肌表面標示的區域。'];
 const NOTE_SCHEMATIC = ['Schematic model: an ovoid placed on the sympathetic trunk at the level of the ganglion; size is a typical value.', '示意模型：在神經節所在高度、交感幹上放置的卵圓形；大小為典型值。'];
@@ -59,11 +77,20 @@ export default function headneckNeckParts(U) {
       const [hz, card] = SCM[key];
       out.push({name: `${W} ${key}`, zh: zh + hz, system: 'muscular', kind: 'muscle', cap: 1e9, geometry: [patch(mesh, keep, HEADS.OFFSET)], card, refs: [], note: NOTE_MARK, parent: `${W} sternocleidomastoid`});
     }
-    const beads = pieces(U.mesh(`Ganglia of sympathetic trunk.${W === 'Left' ? 'l' : 'r'}`)).filter(c => c[0] * sx > 0);
-    let k = 0; for (let i = 1; i < beads.length; i++) if (Math.abs(beads[i][1] - GANGLION.Y) < Math.abs(beads[k][1] - GANGLION.Y)) k = i;
-    const c = beads[k], axis = sub(beads[Math.max(0, k - 1)], beads[Math.min(beads.length - 1, k + 1)]);
-    if (Math.abs(c[1] - GANGLION.Y) > .004 || len(axis) < .005) throw new Error(`headneck-neck-parts: no trunk bead near ${GANGLION.Y} on the ${W} side`);
-    out.push({name: `${W} inferior cervical ganglion`, zh: `${zh}下頸交感神經節`, system: 'nervous', kind: 'ganglion', cap: 1e9, geometry: [ovoid(c, axis, GANGLION.ALONG, GANGLION.ACROSS, GANGLION.RINGS, GANGLION.SIDES)], card: GANGLION_CARD, refs: [], note: NOTE_SCHEMATIC});
+    const trunkName = `${W === 'Left' ? 'l' : 'r'}`, beads = pieces(U.mesh(`Ganglia of sympathetic trunk.${trunkName}`)).filter(c => c[0] * sx > 0);
+    for (const g of GANGLIA) {
+      let c, axis;
+      if (g.top) {
+        // upper end of the trunk and its direction over the last 15 mm; the spindle's lower pole sits on the end
+        const T = U.V(`Sympathetic trunk.${trunkName}`).filter(p => p[0] * sx > 0), top = T.reduce((a, p) => p[1] > a[1] ? p : a), below = T.filter(p => Math.abs(p[1] - (top[1] - .015)) < .002);
+        const b = [0, 1, 2].map(k => below.reduce((s2, p) => s2 + p[k], 0) / below.length); axis = unit(sub(top, b)); c = add(top, mul(axis, g.ALONG * .9));
+      } else {
+        let k = 0; for (let i = 1; i < beads.length; i++) if (Math.abs(beads[i][1] - g.Y) < Math.abs(beads[k][1] - g.Y)) k = i;
+        c = beads[k]; axis = sub(beads[Math.max(0, k - 1)], beads[Math.min(beads.length - 1, k + 1)]);
+        if (Math.abs(c[1] - g.Y) > .004 || len(axis) < .005) throw new Error(`headneck-neck-parts: no trunk bead near ${g.Y} on the ${W} side`);
+      }
+      out.push({name: `${W} ${g.key} cervical ganglion`, zh: zh + g.zh, system: 'nervous', kind: 'ganglion', cap: 1e9, geometry: [ovoid(c, axis, g.ALONG, g.ACROSS, GANGLION.RINGS, GANGLION.SIDES)], card: GANGLION_CARDS[g.key], refs: [], note: NOTE_SCHEMATIC});
+    }
   }
   return out;
 }
