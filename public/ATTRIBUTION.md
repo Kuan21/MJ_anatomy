@@ -142,3 +142,14 @@ The kidney detail package (`models/organ/kidney/`, built by `scripts/organ-atlas
 - Source files: https://cdn.humanatlas.io/digital-objects/ref-organ/kidney-male-left/v1.3/assets/3d-vh-m-kidney-l.glb and https://cdn.humanatlas.io/digital-objects/ref-organ/kidney-male-right/v1.3/assets/3d-vh-m-kidney-r.glb (pinned by sha256 in the build script).
 - Modified: each kidney is registered onto the BodyParts3D kidney of this atlas (principal axes, affine fit, then a smooth thin-plate warp; the mean distance between the two outer surfaces is about 0.3 mm), the meshes are welded and renamed.
 - Minor calyces, major calyces and the renal pelvis are schematic tubes built in this project (示意模型); the ureter, the suprarenal gland and the renal arteries and veins are BodyParts3D meshes (CC BY 4.0), the vessels and the ureter moved at build time by the renal hilum order shift of the main atlas.
+
+## Urinary bladder detail mode (膀胱)
+
+The bladder detail package (`models/organ/bladder/`, built by `scripts/organ-atlas/bladder.mjs`) shows the male bladder.
+
+- Model: *3D Reference Object Library, urinary-bladder-male, v1.2*, HuBMAP / Human Reference Atlas (Cyberinfrastructure for Network Science Center, Indiana University), built from the Visible Human male data set. Used for the wall, the trigone, the two ureteric orifices and the smooth muscle of the neck.
+- License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- Source file: https://cdn.humanatlas.io/digital-objects/ref-organ/urinary-bladder-male/v1.2/assets/3d-vh-m-urinary-bladder.glb (pinned by sha256 in the build script).
+- Modified: the two halves of the wall are merged, welded and subdivided once; the whole set is registered onto the BodyParts3D bladder of this atlas (principal axes, affine fit, then a smooth thin-plate warp; the mean distance between the outer surfaces is about 0.3 mm); the parts of the wall (apex, body, fundus, neck) are marked on the surface.
+- The ureters, the urethra, the prostate and the seminal vesicles are BodyParts3D meshes (CC BY 4.0).
+
