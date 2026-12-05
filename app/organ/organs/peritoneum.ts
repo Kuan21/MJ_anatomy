@@ -12,7 +12,7 @@ const groups: OrganGroupDef[] = [
   {id: 'wall', en: 'Umbilical folds and ligaments', zh: '臍襞與臍韌帶', layer: 4, on: true},
   {id: 'spaces', en: 'Recesses and omental foramen', zh: '陷凹與網膜孔', layer: 3, on: true},
   {id: 'vessels', en: 'Vessels and ducts (context)', zh: '血管與膽管（定位用）', layer: 1, on: false},
-  {id: 'cardonly', en: 'Other recesses (card only)', zh: '其他陷凹（只有資訊卡）', layer: -1, on: true},
+  {id: 'cardonly', en: 'Other peritoneal terms (card only)', zh: '其他腹膜名詞（只有資訊卡）', layer: -1, on: true},
 ];
 
 const PERI = '#e8d9a8', FOLD = '#d6a85c', LIG = '#c9c4b0', SPACE = '#5ec4d8', ART = '#c4413a', VEIN = '#3f66b0', PORTAL = '#5b4fb0', DUCT = '#4f9a5a';
@@ -21,6 +21,7 @@ type Extra = Partial<OrganPartDef>;
 const part = (key: string, en: string, zh: string, group: string, color: string, card: OrganCard, extra: Extra = {}): OrganPartDef => ({key, en, zh, group, color, card, quizSystem: 'viscera', ...extra});
 const ctx = (key: string, en: string, zh: string, color: string, card: OrganCard, extra: Extra = {}) => part(key, en, zh, 'organs', color, card, {opacity: .3, quiz: false, ...extra});
 const vessel = (key: string, en: string, zh: string, color: string, card: OrganCard) => part(key, en, zh, 'vessels', color, card, {opacity: .5, quiz: false});
+const note = (key: string, en: string, zh: string, card: OrganCard) => part(key, en, zh, 'cardonly', PERI, card, {cardOnly: true});
 const zone = (host: string, v: number) => ({host, channel: 'zone' as const, values: [v]});
 const line = (host: string, ...v: number[]) => ({host, channel: 'line' as const, values: v});
 
@@ -130,6 +131,73 @@ const parts: OrganPartDef[] = [
     rel: b('It is shallow because the uterus normally leans forward over the bladder.', '因子宮通常前傾覆於膀胱上，所以較淺。'),
     note: b('Its depth changes with the filling of the bladder.', '深度隨膀胱充盈程度改變。'),
   }, {cardOnly: true}),
+
+  // ---- terms with no separate model (card only)
+  note('Peritoneum', 'Peritoneum', '腹膜', {
+    loc: b('The serous membrane of the abdomen and pelvis: one continuous sheet that lines the walls and covers many of the organs.', '腹部與骨盆的漿膜：一整片連續的膜，襯在腹壁內面並包覆許多器官。'),
+    rel: b('Its two parts are the parietal peritoneum on the walls and the visceral peritoneum on the organs; the potential space between them is the peritoneal cavity.', '分為貼在腹壁的壁層腹膜與包覆器官的臟層腹膜，兩者之間的潛在空間就是腹膜腔。'),
+    fn: b('Lets the organs glide on one another and on the walls; its folds carry vessels and nerves to the organs.', '讓器官彼此之間及與腹壁之間能滑動；它形成的皺襞帶著血管與神經到器官。'),
+  }),
+  note('Visceral peritoneum', 'Visceral peritoneum', '臟層腹膜', {
+    loc: b('The layer of peritoneum that covers the surfaces of the organs, such as the stomach, intestine and liver.', '包覆胃、腸、肝等器官表面的一層腹膜。'),
+    rel: b('It is continuous with the parietal peritoneum through the mesenteries, omenta and ligaments.', '經由腸繫膜、網膜與各韌帶，與壁層腹膜相連續。'),
+    nerve: b('Its nerves are visceral (autonomic) nerves of the organ it covers, so pain from it is dull and poorly localised.', '神經來自所包覆器官的內臟（自主）神經，所以痛覺鈍、定位不清。'),
+  }),
+  note('Peritoneal cavity', 'Peritoneal cavity', '腹膜腔', {
+    loc: b('The potential space between the parietal and visceral peritoneum; it contains only a thin film of fluid, not organs.', '壁層與臟層腹膜之間的潛在空間，內含少量液體，器官並不在腔內。'),
+    rel: b('It is divided into the greater sac and the lesser sac (omental bursa), which communicate through the omental foramen.', '分為大囊與小囊（網膜囊），兩者經網膜孔相通。'),
+    note: b('In the male it is closed; in the female it opens to the exterior through the uterine tubes, uterus and vagina.', '男性為封閉腔；女性經輸卵管、子宮與陰道與外界相通。'),
+  }),
+  note('Greater sac', 'Greater sac', '大囊', {
+    loc: b('The main part of the peritoneal cavity, extending from the diaphragm down into the pelvis.', '腹膜腔的主要部分，由橫膈向下延伸到骨盆。'),
+    rel: b('The transverse colon and its mesocolon divide it into supracolic and infracolic compartments.', '橫結腸與橫結腸繫膜把它分為結腸上區與結腸下區。'),
+    note: b('It communicates with the lesser sac only through the omental foramen.', '只經網膜孔與小囊相通。'),
+  }),
+  note('Lesser sac (omental bursa)', 'Lesser sac (omental bursa)', '小囊（網膜囊）', {
+    loc: b('The part of the peritoneal cavity behind the stomach and lesser omentum.', '位在胃與小網膜後方的腹膜腔部分。'),
+    rel: b('In front: the lesser omentum and the stomach. Behind: the pancreas, left kidney and left suprarenal gland, covered by parietal peritoneum. Its only opening is the omental foramen on the right.', '前方是小網膜與胃；後方是胰臟、左腎與左腎上腺（覆有壁層腹膜）。唯一開口是右側的網膜孔。'),
+    note: b('Lets the stomach move freely; fluid from an inflamed pancreas or a perforated back wall of the stomach can collect here.', '讓胃可以自由活動；胰臟發炎或胃後壁穿孔時，液體可積聚在此。'),
+  }),
+  note('Retroperitoneal space', 'Retroperitoneal space', '腹膜後腔', {
+    loc: b('The space behind the parietal peritoneum of the posterior abdominal wall, in front of the muscles of the back wall.', '位在後腹壁壁層腹膜後方、後腹壁肌肉前方的空間。'),
+    contents: b('The kidneys, suprarenal glands, ureters, abdominal aorta, inferior vena cava, most of the duodenum, the pancreas, and the ascending and descending colon.', '腎、腎上腺、輸尿管、腹主動脈、下腔靜脈、十二指腸大部分、胰臟，以及升結腸與降結腸。'),
+    note: b('Organs here are covered by peritoneum only on their front surface.', '這裡的器官只有前面覆有腹膜。'),
+  }),
+  note('Preperitoneal space', 'Preperitoneal (properitoneal) space', '腹膜前腔', {
+    loc: b('The layer of extraperitoneal fat between the transversalis fascia and the parietal peritoneum of the anterior abdominal wall.', '腹前壁的腹橫筋膜與壁層腹膜之間，一層腹膜外脂肪所在的空間。'),
+    contents: b('The inferior epigastric vessels and the median and medial umbilical ligaments run in it.', '下腹壁動靜脈以及正中、內側臍韌帶走在其中。'),
+    note: b('Behind the pubis it continues into the retropubic space in front of the bladder.', '在恥骨後方延續為膀胱前方的恥骨後間隙。'),
+  }),
+  note('Extraperitoneal fascia', 'Extraperitoneal fascia', '腹膜外筋膜', {
+    loc: b('The layer of loose connective tissue and fat between the parietal peritoneum and the fascia lining the abdominal and pelvic walls.', '壁層腹膜與腹壁、骨盆壁內面筋膜之間的一層疏鬆結締組織與脂肪。'),
+    rel: b('It is thick round the kidneys and in the pelvis, and thin under the diaphragm.', '在腎周圍與骨盆內較厚，在橫膈下方較薄。'),
+    contents: b('Vessels and nerves that run on the walls before entering the peritoneal folds, such as the inferior epigastric vessels.', '在進入腹膜皺襞之前沿腹壁走的血管與神經，例如下腹壁動靜脈。'),
+  }),
+  note('Mesothelium of peritoneum', 'Mesothelium of peritoneum', '腹膜間皮', {
+    loc: b('The single layer of flat cells that forms the free surface of both the parietal and visceral peritoneum.', '構成壁層與臟層腹膜游離面的單層扁平細胞。'),
+    rel: b('It rests on a thin layer of connective tissue that carries the blood vessels, lymphatics and nerves of the peritoneum.', '下方是一層薄結締組織，內含腹膜的血管、淋巴管與神經。'),
+    fn: b('Secretes the peritoneal fluid and keeps the surface smooth and slippery.', '分泌腹膜液，使表面保持光滑。'),
+  }),
+  note('Peritoneal fluid', 'Peritoneal fluid', '腹膜液', {
+    loc: b('A small amount of watery fluid (normally under about 50 mL) in the peritoneal cavity.', '腹膜腔內少量的水樣液體（正常約少於 50 毫升）。'),
+    contents: b('Water, electrolytes, some proteins and a few white blood cells.', '水分、電解質、少量蛋白質與少數白血球。'),
+    fn: b('Lubricates the peritoneal surfaces; it is absorbed mainly under the diaphragm into the lymphatics. An abnormal increase is called ascites.', '潤滑腹膜表面；主要在橫膈下方被吸收入淋巴管。異常增加稱為腹水。'),
+  }),
+  note('Dorsal mesentery', 'Dorsal mesentery (dorsal mesogastrium)', '背側腸繫膜', {
+    loc: b('In the embryo, the double layer of peritoneum that attaches the whole gut tube to the posterior abdominal wall.', '胚胎時期把整條消化管連到後腹壁的雙層腹膜。'),
+    course: b('Its part by the stomach (the dorsal mesogastrium) grows into the greater omentum and the gastrosplenic and splenorenal ligaments; the spleen develops in it.', '靠胃的部分（背側胃繫膜）發育為大網膜，以及胃脾韌帶與脾腎韌帶；脾臟在其中發育。'),
+    rel: b('Along the intestine it becomes the mesentery, transverse mesocolon and sigmoid mesocolon; elsewhere it fuses with the back wall.', '沿腸道的部分成為小腸繫膜、橫結腸繫膜與乙狀結腸繫膜；其他部分與後腹壁融合。'),
+  }),
+  note('Ventral mesentery', 'Ventral mesentery (ventral mesogastrium)', '腹側腸繫膜', {
+    loc: b('In the embryo, the double layer of peritoneum between the stomach and first part of the duodenum and the anterior abdominal wall.', '胚胎時期在胃、十二指腸第一部與腹前壁之間的雙層腹膜。'),
+    course: b('The liver grows into it and divides it in two: the part between the liver and the stomach becomes the lesser omentum, the part between the liver and the anterior wall becomes the falciform ligament.', '肝在其中生長並把它一分為二：肝與胃之間的部分成為小網膜，肝與腹前壁之間的部分成為鐮狀韌帶。'),
+    rel: b('Its free lower edge holds the umbilical vein, which becomes the round ligament of the liver.', '下方游離緣內有臍靜脈，日後成為肝圓韌帶。'),
+  }),
+  note('Phrenicosplenic ligament', 'Phrenicosplenic ligament', '橫膈脾韌帶', {
+    loc: b('A small fold of peritoneum from the diaphragm to the upper part of the spleen.', '由橫膈連到脾上部的一小片腹膜皺襞。'),
+    rel: b('It lies above the splenorenal ligament and helps hold the spleen in the left upper abdomen.', '位在脾腎韌帶上方，協助把脾臟固定在左上腹。'),
+    note: b('It is a part of the dorsal mesogastrium, like the gastrosplenic and splenorenal ligaments.', '與胃脾韌帶、脾腎韌帶一樣，源自背側胃繫膜。'),
+  }),
 
   // ---- context organs
   ctx('Liver', 'Liver', '肝臟', '#9c4f3c', {
