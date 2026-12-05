@@ -21,6 +21,7 @@ import {flowTargetFor} from '../lib/pathways/card-map';
 import ActiveFilters,{type FilterChip} from './active-filters';
 import {selectOnly,withCameraFocus} from './selection-state';
 import {isVesselEnd,vesselBase,vesselUnit} from './mj-vessel-unit';
+import {markUnit} from './mj-mark-unit';
 import {readHoverLabels,writeHoverLabels} from './hover-labels';
 import {resolveDissection} from './mj-dissection';
 import {structureProfile,brainCardIndex,withBrainCard,type BrainCardLite} from './mj-structure-info';
@@ -275,7 +276,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
   setState(s=>selectOnly(s,ids));
  };
  // A vessel and its end piece (connectors and tapers, `…-END`) are picked together; the card is the vessel's (app/mj-vessel-unit.ts).
- const choosePart=(picked:string)=>{const ids=vesselUnit(picked,x=>parts.has(x)),id=ids[0],p=parts.get(id);if(!p)return;const sp=spaceOfParts([id]);if(sp){setRightTool('dissection');setPanel(null);showWorkspaceOnPhone();pickSpaceRef.current(sp);return;}setExternalNerve(null);setChosen({id:p.conceptId,name:p.name,elements:ids});setState(s=>selectOnly(s,ids));setDetails(true);setPanel(null);};
+ const choosePart=(picked:string)=>{const ids=markUnit(picked,parts,state.sex)??vesselUnit(picked,x=>parts.has(x)),id=ids[0],p=parts.get(id);if(!p)return;const sp=spaceOfParts([id]);if(sp){setRightTool('dissection');setPanel(null);showWorkspaceOnPhone();pickSpaceRef.current(sp);return;}setExternalNerve(null);setChosen({id:p.conceptId,name:p.name,elements:ids});setState(s=>selectOnly(s,ids));setDetails(true);setPanel(null);};
  // The Focus button of the info card is the only thing that moves the camera to a structure: it brings the structure into view (system on, un-hidden, filters lifted, head view left) and frames it, leaving the other layers as they are.
  const focusSelected=()=>{if(externalNerve){const name=externalNerve,sys=externalSystem;setState(s=>withCameraFocus({...s,hiddenNerves:(s.hiddenNerves??[]).filter(n=>n!==name),visible:s.visible.includes(sys)?s.visible:[...s.visible,sys]},{nerve:name}));return;}const ids=state.selected;if(!ids.length)return;leaveHeadFor(ids);setState(s=>withCameraFocus({...revealState(s,ids),selected:ids},{parts:ids}));};
  // A tap on empty background clears the current selection and closes the card (P3-06); panels, layers and the picked special region stay.
@@ -524,7 +525,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
   lungTint:[...(lungMedial&&atlas&&lungSide!=='both'?[{ids:[...lungContextIds(atlas,lungSide),...lungViewIds(lungSide,lungInner).bone],color:'#d9dee4',faint:true}]:[]),...LUNG_CATEGORIES.filter(c=>catActive(c.key)).map(c=>({ids:lungTintRows.filter(r=>r.cat===c.key).flatMap(r=>r.ids),color:c.light})),...lungImpressGroups.filter(g=>catActive(g.cat)).map(g=>({ids:g.ids,color:LUNG_CATEGORY[g.cat].light}))].filter(t=>t.ids.length)}:null;
  const sceneState=lungSceneState??baseSceneState;
  // a label opens the data card of its structure without moving the camera
- const pickLabel=(picked:string)=>{const ids=vesselUnit(picked,x=>parts.has(x)),id=ids[0],p=parts.get(id);if(!p)return;setExternalNerve(null);setChosen({id:p.conceptId,name:p.name,elements:ids});setState(s=>({...s,selected:ids}));setDetails(true);setPanel(null);};
+ const pickLabel=(picked:string)=>{const ids=markUnit(picked,parts,state.sex)??vesselUnit(picked,x=>parts.has(x)),id=ids[0],p=parts.get(id);if(!p)return;setExternalNerve(null);setChosen({id:p.conceptId,name:p.name,elements:ids});setState(s=>({...s,selected:ids}));setDetails(true);setPanel(null);};
  // 上方區域列已經有側別按鈕時，分層解剖面板不再重複一組（兩組呼叫同一個 applySide）
  const regionBarHasSides=topRegion!=='whole'&&topRegion!=='organs'&&!microAtlas&&!!regionDef(topRegion as RegionKey).paired;
  const DEPTH_LABEL:Record<TissueDepth,string>={all:'全部',superficial:'淺層',intermediate:'中層',deep:'深層'};
