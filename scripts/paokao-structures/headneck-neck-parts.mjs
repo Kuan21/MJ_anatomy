@@ -31,23 +31,23 @@ const SCM = {
 };
 const GANGLION_CARDS = {
   superior: {
-    origin: ['Upper end of the sympathetic trunk, in front of the transverse processes of the second and third cervical vertebrae; the largest of the three cervical ganglia (about 2.5–3 cm, spindle-shaped)', '交感幹上端，位於第二、三頸椎橫突前方；三個頸交感神經節中最大（約 2.5–3 公分，紡錘形）'],
+    origin: ['Upper end of the sympathetic trunk, in front of the transverse processes of the second and third cervical vertebrae; the largest of the three cervical ganglia (about 2.5–3 cm, spindle-shaped)', '交感神經幹上端，位於第二、三頸椎橫突前方；三個頸交感神經節中最大（約 2.5–3 公分，紡錘形）'],
     course: ['Lies behind the internal carotid artery and the carotid sheath, on longus capitis; its upper end sends the internal carotid nerve up along the artery into the skull', '位於內頸動脈與頸動脈鞘後方、頭長肌前面；上端發出內頸動脈神經，沿動脈進入顱內'],
     supply: ['Grey rami to the upper four cervical nerves; branches along the internal and external carotid arteries (to the head: pupil dilator, sweat glands, blood vessels), to the pharyngeal plexus and the superior cardiac nerve', '灰交通支到上四對頸神經；沿內、外頸動脈的分支（到頭部：瞳孔放大肌、汗腺、血管）、到咽叢的分支與上心神經'],
   },
   middle: {
-    origin: ['Sympathetic trunk at the level of the sixth cervical vertebra, often near the loop of the inferior thyroid artery; the smallest of the three and sometimes absent', '交感幹上，約在第六頸椎高度，常靠近下甲狀腺動脈的彎曲處；三者中最小，有時不存在'],
-    course: ['Joined to the inferior ganglion by the trunk and by the ansa subclavia, a loop that passes in front of the subclavian artery', '經交感幹與繞過鎖骨下動脈前方的鎖骨下袢連到下頸交感神經節'],
+    origin: ['Sympathetic trunk at the level of the sixth cervical vertebra, often near the loop of the inferior thyroid artery; the smallest of the three and sometimes absent', '交感神經幹上，約在第六頸椎高度，常靠近下甲狀腺動脈的彎曲處；三者中最小，有時不存在'],
+    course: ['Joined to the inferior ganglion by the trunk and by the ansa subclavia, a loop that passes in front of the subclavian artery', '經交感神經幹與繞過鎖骨下動脈前方的鎖骨下袢連到下頸交感神經節'],
     supply: ['Grey rami to the fifth and sixth cervical nerves, branches to the thyroid gland and the middle cardiac nerve', '灰交通支到第五、六頸神經，到甲狀腺的分支與中心神經'],
   },
   inferior: {
-    origin: ['Sympathetic trunk, in front of the transverse process of the seventh cervical vertebra and the neck of the first rib; it often fuses with the first thoracic ganglion into the cervicothoracic (stellate) ganglion', '交感幹上，位於第七頸椎橫突與第一肋頸前方；常與第一胸神經節融合成頸胸（星狀）神經節'],
-    course: ['Lies behind the origin of the vertebral artery from the subclavian artery and above the dome of the pleura; joined to the middle cervical ganglion by the trunk and by the ansa subclavia around the subclavian artery', '位於鎖骨下動脈發出椎動脈處的後方、胸膜頂上方；經交感幹與繞過鎖骨下動脈的鎖骨下袢連到中頸交感神經節'],
+    origin: ['Sympathetic trunk, in front of the transverse process of the seventh cervical vertebra and the neck of the first rib; it often fuses with the first thoracic ganglion into the cervicothoracic (stellate) ganglion', '交感神經幹上，位於第七頸椎橫突與第一肋頸前方；常與第一胸神經節融合成頸胸（星狀）神經節'],
+    course: ['Lies behind the origin of the vertebral artery from the subclavian artery and above the dome of the pleura; joined to the middle cervical ganglion by the trunk and by the ansa subclavia around the subclavian artery', '位於鎖骨下動脈發出椎動脈處的後方、胸膜頂上方；經交感神經幹與繞過鎖骨下動脈的鎖骨下袢連到中頸交感神經節'],
     supply: ['Grey rami to the C7 and C8 spinal nerves, branches along the vertebral and subclavian arteries, and the inferior cardiac nerve to the cardiac plexus', '灰交通支到第七、第八頸神經，沿椎動脈與鎖骨下動脈的分支，以及到心叢的下心神經'],
   },
 };
 const NOTE_MARK = ['A region marked on the surface of sternocleidomastoid of this atlas.', '在本圖譜胸鎖乳突肌表面標示的區域。'];
-const NOTE_SCHEMATIC = ['Schematic model: an ovoid placed on the sympathetic trunk at the level of the ganglion; size is a typical value.', '示意模型：在神經節所在高度、交感幹上放置的卵圓形；大小為典型值。'];
+const NOTE_SCHEMATIC = ['Schematic model: an ovoid placed on the sympathetic trunk at the level of the ganglion; size is a typical value.', '示意模型：在神經節所在高度、交感神經幹上放置的卵圓形；大小為典型值。'];
 
 /** Closed ovoid (ellipsoid) around c with long axis `ax`. */
 function ovoid(c, ax, a, b, rings, sides) {
