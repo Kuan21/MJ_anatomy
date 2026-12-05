@@ -1,11 +1,12 @@
 // Two parts of the neck that the atlas has only as part of a larger structure:
 //  - the sternal and clavicular heads of sternocleidomastoid: regions of the atlas muscle (BodyParts3D) marked on its surface. Near its lower end the mesh is already two bands,
-//    one coming down to the manubrium close to the midline and one to the clavicle further out; below the level where they meet (HEADS.MEET_Y) the part nearer the midline
-//    than HEADS.SPLIT_X is the sternal head and the rest the clavicular head, cut along a smooth border and lifted HEADS.LIFT (marks, kind 'region').
+//    one coming down to the manubrium close to the midline and one to the clavicle further out; below the level where they meet (HEADS.MEET_Y) the triangles nearer the midline
+//    than HEADS.SPLIT_X are the sternal head and the others the clavicular head, lifted HEADS.LIFT along their normals (marks, kind 'region').
 //  - the superior, middle and inferior cervical sympathetic ganglia: the sympathetic trunk of the atlas (Z-Anatomy nervous model) carries one small identical bead per segment,
 //    not ganglia of their own shape, so each ganglion is a schematic ovoid (GANGLIA) on the trunk, its long axis along it (see GANGLIA for where each one sits).
 // Positions were checked against public sources (Gray's Anatomy 1918, OpenStax) for position only; the final check is the user's.
 import {sub, add, mul, unit, cross, len} from '../lib/paokao-util.mjs';
+import {meshOf, patch} from '../lib/heart-geom.mjs';
 
 export const HEADS = {MEET_Y: 1.442, SPLIT_X: .026, LIFT: .0005};
 /** The three cervical sympathetic ganglia (schematic). Middle and inferior: centred on the bead of the trunk nearest Y (m), axis between the beads above and below it.
@@ -68,9 +69,12 @@ function pieces(m) {
 export default function headneckNeckParts(U) {
   const out = [];
   for (const [W, zh, sx] of [['Left', '左', 1], ['Right', '右', -1]]) {
-    for (const [key, field] of [['sternal head of sternocleidomastoid', p => Math.min(HEADS.MEET_Y - p[1], HEADS.SPLIT_X - Math.abs(p[0]))], ['clavicular head of sternocleidomastoid', p => Math.min(HEADS.MEET_Y - p[1], Math.abs(p[0]) - HEADS.SPLIT_X)]]) {
+    // whole triangles of the muscle (not a refined patch): the mark keeps the muscle's own vertices, so the skin weights of the head rig move it exactly like the muscle
+    // (a refined patch with a smooth border had sub-millimetre edges that the soft neck field pulled apart in head flexion and extension)
+    const mesh = meshOf(U.mesh(`${W} sternocleidomastoid`).positions, U.mesh(`${W} sternocleidomastoid`).indices), cy = tr => (tr.a[1] + tr.b[1] + tr.c[1]) / 3, cx = tr => Math.abs((tr.a[0] + tr.b[0] + tr.c[0]) / 3);
+    for (const [key, keep] of [['sternal head of sternocleidomastoid', tr => cy(tr) < HEADS.MEET_Y && cx(tr) < HEADS.SPLIT_X], ['clavicular head of sternocleidomastoid', tr => cy(tr) < HEADS.MEET_Y && cx(tr) >= HEADS.SPLIT_X]]) {
       const [hz, card] = SCM[key];
-      out.push({name: `${W} ${key}`, zh: zh + hz, system: 'muscular', kind: 'region', errorAbs: .0004, cap: 1e9, geometry: [U.fieldPatch(`${W} sternocleidomastoid`, field, {off: HEADS.LIFT})], card, refs: [], note: NOTE_MARK, parent: `${W} sternocleidomastoid`});
+      out.push({name: `${W} ${key}`, zh: zh + hz, system: 'muscular', kind: 'region', errorAbs: .0004, cap: 1e9, geometry: [patch(mesh, keep, HEADS.LIFT)], card, refs: [], note: NOTE_MARK, parent: `${W} sternocleidomastoid`});
     }
     const trunkName = `${W === 'Left' ? 'l' : 'r'}`, beads = pieces(U.mesh(`Ganglia of sympathetic trunk.${trunkName}`)).filter(c => c[0] * sx > 0);
     for (const g of GANGLIA) {
