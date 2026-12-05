@@ -593,7 +593,7 @@
   "child": "Left femoral artery",
   "parent": "Left external iliac artery",
   "gapMm": 3,
-  "status": "fixed"
+  "status": "groin weld"
  },
  {
   "child": "Right deep femoral artery",

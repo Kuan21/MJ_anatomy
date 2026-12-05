@@ -29,7 +29,7 @@ export function tube(points, r0, r1 = r0, samples = 28, sides = 12) {
     const a = path[Math.max(0, i - 1)], b = path[Math.min(path.length - 1, i + 1)], tan = norm([b[0] - a[0], b[1] - a[1], b[2] - a[2]]);
     let up = prevNormal ?? (Math.abs(tan[1]) < .9 ? [0, 1, 0] : [1, 0, 0]);
     let side = norm(cross(tan, up)); up = norm(cross(side, tan)); prevNormal = up;
-    const r = r0 + (r1 - r0) * i / (path.length - 1);
+    const r = typeof r0 === 'function' ? r0(i / (path.length - 1)) : r0 + (r1 - r0) * i / (path.length - 1);   // r0 may be a function of the position along the path (0 to 1)
     for (let j = 0; j < sides; j++) {
       const ang = j / sides * Math.PI * 2, c = Math.cos(ang) * r, s = Math.sin(ang) * r;
       positions.push(p[0] + side[0] * c + up[0] * s, p[1] + side[1] * c + up[1] * s, p[2] + side[2] * c + up[2] * s);

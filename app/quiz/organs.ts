@@ -16,10 +16,10 @@ export const ORGAN_QUIZ: Record<OrganId, OrganQuiz> = {
     sections: [section('all', '全部胃', 'Stomach'), section('zones', '胃的分區', 'Regions of the stomach'), section('lines', '彎、切跡與括約肌', 'Curvatures, notches and sphincter'), section('arteries', '動脈', 'Arteries'), section('veins', '靜脈（含門靜脈屬支）', 'Veins and portal tributaries'), section('nerves', '神經', 'Nerves'), section('context', '相連的消化管', 'Neighbouring parts of the gut tube')],
   },
   kidney: {
-    label: '腎', english: 'Kidney', tag: '腎篇', blurb: '腎的皮質、腎柱、錐體、乳頭、腎小盞、腎大盞、腎盂、腎竇與腎盂輸尿管連接部',
+    label: '腎', english: 'Kidney', tag: '腎篇', blurb: '腎的皮質、腎柱、錐體、乳頭、腎小盞、腎大盞、腎盂、腎竇、腎盂輸尿管連接部，以及腎動脈與腎靜脈',
     scope: '採用腎詳細模型（左右兩側，解剖姿勢，由前方觀看）。腎表面、皮質、腎柱、錐體、乳頭與腎竇由參考圖譜的腎模型對位到圖譜腎後修改而成；腎小盞、腎大盞與腎盂是依一般描述畫成的連續示意管；腎盂輸尿管連接部是腎盂管上的細帶。被膜、腎門與髓質只有資訊卡，輸尿管與腎上腺只作相鄰構造顯示。',
-    systems: ['viscera'], frame: {x: .13, z: [-.06, .08], organ: true},
-    sections: [section('all', '全部腎', 'Kidney'), section('wall', '腎（整體）', 'Kidney (whole organ)'), section('cortex', '皮質與腎柱', 'Cortex and columns'), section('medulla', '錐體與乳頭', 'Pyramids and papillae'), section('collecting', '腎盞與腎盂', 'Calyces and renal pelvis'), section('sinus', '腎竇', 'Renal sinus')],
+    systems: ['viscera', 'arterial', 'venous'], frame: {x: .13, z: [-.06, .08], organ: true},
+    sections: [section('all', '全部腎', 'Kidney'), section('wall', '腎（整體）', 'Kidney (whole organ)'), section('cortex', '皮質與腎柱', 'Cortex and columns'), section('medulla', '錐體與乳頭', 'Pyramids and papillae'), section('collecting', '腎盞與腎盂', 'Calyces and renal pelvis'), section('sinus', '腎竇', 'Renal sinus'), section('arteries', '腎動脈', 'Renal arteries'), section('veins', '腎靜脈', 'Renal veins')],
   },
   'duodenum-pancreas-spleen': {
     label: '十二指腸、胰、脾', english: 'Duodenum, pancreas and spleen', tag: '十二指腸胰脾篇',
@@ -27,6 +27,20 @@ export const ORGAN_QUIZ: Record<OrganId, OrganQuiz> = {
     scope: '採用十二指腸、胰與脾的詳細模型（解剖姿勢，由前方觀看）。各部分與各面都是標示在同一個器官模型表面上的位置，邊界為示意；肝胰壺腹、副胰管、上十二指腸動脈、十二指腸懸韌帶與腹腔叢、上腸繫膜叢是依一般描述畫成的示意管或示意帶。',
     frame: {x: .13, z: [-.04, .11]},
     sections: [section('all', '全部', 'All'), section('zones', '各部分與各面', 'Parts and surfaces'), section('marks', '乳突、彎曲與脾門', 'Papillae, flexure and hilum'), section('ducts', '膽管與胰管', 'Bile and pancreatic ducts'), section('arteries', '動脈', 'Arteries'), section('veins', '靜脈（含門靜脈屬支）', 'Veins and portal tributaries'), section('nerves', '神經', 'Nerves'), section('muscles', '相關肌肉與韌帶', 'Related muscles and ligaments')],
+  },
+  'liver-gallbladder': {
+    label: '肝、膽囊與膽道', english: 'Liver, gallbladder and biliary tract', tag: '肝膽篇',
+    blurb: '肝的四葉、肝門、裸區與韌帶、膽囊各部、肝內外膽管，以及肝的動脈、門靜脈、肝靜脈與神經',
+    scope: '採用肝、膽囊與膽道的詳細模型（解剖姿勢，由前方觀看）。肝葉、膽囊各部、肝門、裸區與韌帶附著處都是標示在同一個器官模型表面上的位置，邊界為示意；肝圓韌帶、靜脈韌帶、膽囊動脈、膽囊靜脈與肝叢是依一般描述畫成的示意索或示意管。',
+    frame: {x: .15, z: [-.06, .12]},
+    sections: [section('all', '全部', 'All'), section('zones', '肝葉與膽囊各部', 'Lobes and parts'), section('marks', '肝門、裸區與腹膜附著', 'Porta hepatis, bare area and peritoneal attachments'), section('ligaments', '肝的韌帶', 'Ligaments of the liver'), section('ducts', '膽管', 'Bile ducts'), section('arteries', '動脈', 'Arteries'), section('veins', '靜脈', 'Veins'), section('nerves', '神經', 'Nerves')],
+  },
+  intestines: {
+    label: '小腸與大腸', english: 'Small and large intestine', tag: '腸篇',
+    blurb: '空腸、迴腸、迴盲部與闌尾，結腸各段、結腸彎、結腸帶、結腸袋與腸脂垂，直腸、肛管與肛門，腸繫膜，以及腸的動脈、靜脈與神經',
+    scope: '採用小腸與大腸的詳細模型（解剖姿勢，由前方觀看）。結腸各段、結腸袋、結腸彎、迴盲瓣、直腸、肛管與肛門都是標示在模型表面上的位置，邊界為示意；腸脂垂、空腸動脈、迴腸動脈、下腸繫膜神經節與各神經叢是依一般描述畫成的示意模型。',
+    frame: {x: .17, z: [-.1, .12]},
+    sections: [section('all', '全部', 'All'), section('organs', '小腸、大腸與闌尾', 'Bowel and appendix'), section('zones', '結腸與直腸各部', 'Parts of the colon and rectum'), section('marks', '結腸袋、結腸彎、迴盲瓣與肛門', 'Haustra, flexures, valve and anus'), section('wall', '結腸帶與腸脂垂', 'Taeniae and omental appendices'), section('peritoneum', '腸繫膜', 'Mesenteries'), section('muscles', '相關肌肉', 'Related muscles'), section('arteries', '動脈', 'Arteries'), section('veins', '靜脈', 'Veins'), section('nerves', '神經', 'Nerves')],
   },
 };
 export const organQuizRegion = (id: OrganId): QuizRegionDef => {

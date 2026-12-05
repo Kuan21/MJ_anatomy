@@ -16,9 +16,10 @@ export const kindOf = key => /vein/i.test(key) ? 'vein' : /arter(y|ies)|trunk$|a
  * opts.drain: key -> key of the structure the free end of that vessel must reach (a vein into the vessel it drains to, an artery into its organ or out of its parent).
  * opts.origin: key -> key of the parent vessel; the end of each piece nearer to the parent must join it (a connector across a gap up to REACH_DRAIN).
  * opts.cutEnd: point -> true where the package is cut on purpose (ends there count as attached).
+ * opts.keepInside: keep a piece whose two ends both lie inside the walls (a branch of a vessel tree inside the organ, cut off from the trunk in the source mesh).
  * opts.skip: key -> true for meshes that are not tubes with two ends (ganglia, a short stretch of the aorta cut at both ends).
  */
-export function tidy(meshes, {walls = new Map(), organs = [], drain = {}, origin = {}, cutEnd = () => false, skip = () => false} = {}) {
+export function tidy(meshes, {walls = new Map(), organs = [], drain = {}, origin = {}, keepInside = false, cutEnd = () => false, skip = () => false} = {}) {
   const {ATTACH, REACH_WALL, REACH_VESSEL, REACH_DRAIN, NERVE_GAP, KEEP_NERVE, MIN_PIECE} = TIDY;
   const ORG = new Set(organs);
   const sample = m => { const out = [], n = m.positions.length / 3, step = Math.max(1, Math.floor(n / 1500)); for (let i = 0; i < n; i += step) out.push([m.positions[i * 3], m.positions[i * 3 + 1], m.positions[i * 3 + 2]]); return out; };
@@ -49,7 +50,7 @@ export function tidy(meshes, {walls = new Map(), organs = [], drain = {}, origin
           return {ok: false};
         }
         if (wallPts.length && near(e, wallPts)[0] <= ATTACH) return {ok: true};
-        for (const k of [...walls.keys(), ...ORG]) { const m2 = meshOf(k); if (m2 && (near(e, S.get(k))[0] <= ATTACH || insideMesh(m2, e))) return {ok: true}; }
+        for (const k of [...walls.keys(), ...ORG]) { const m2 = meshOf(k); if (m2 && (near(e, S.get(k))[0] <= ATTACH || insideMesh(m2, e))) return {ok: true, inside: walls.has(k) && insideMesh(m2, e)}; }
         // otherwise, in this order: an organ wall, a vessel of the same kind, a neighbouring organ
         if (wallPts.length) { const [dw, qw] = near(e, wallPts); if (dw <= REACH_WALL) return {ok: false, to: qw}; }
         if (kind !== 'nerve') { let best = [Infinity, null]; for (const [k, pts2] of others) if (kindOf(k) === kind) { const r = near(e, pts2); if (r[0] < best[0]) best = r; } if (best[0] <= REACH_VESSEL) return {ok: false, to: best[1], net: true}; }
@@ -65,8 +66,11 @@ export function tidy(meshes, {walls = new Map(), organs = [], drain = {}, origin
       // a piece must reach the network at one end at least; a piece shorter than MIN_PIECE is a crumb of the source mesh;
       // a nerve gets a connecting tube only across a gap of NERVE_GAP at most (a longer straight tube reads as a stick standing in the air)
       const shortGap = (st, e) => st.ok || !st.to || kind !== 'nerve' || len(sub(e, st.to)) <= NERVE_GAP;
-      const pieceLen = len(sub(a, b)), reachable = (sa.ok || sa.to) && (sb.ok || sb.to) && (sa.net || sb.net) && pieceLen >= MIN_PIECE && shortGap(sa, a) && shortGap(sb, b);
+      // a piece that touches the network somewhere along its length (a branch whose end is not where it joins its trunk) is joined as well
+      const touches = (() => { const step = Math.max(1, Math.floor(pts.length / 200)), targets = [...netTargets.map(([, q]) => q), siblings]; for (let i = 0; i < pts.length; i += step) for (const q of targets) if (q.length && near(pts[i], q)[0] <= ATTACH) return true; return false; })();
+      const pieceLen = len(sub(a, b)), reachable = (sa.ok || sa.to) && (sb.ok || sb.to) && (sa.net || sb.net || touches) && pieceLen >= MIN_PIECE && shortGap(sa, a) && shortGap(sb, b);
       if (reachable && sa.ok && sb.ok) { keep.push(pc); continue; }
+      if (keepInside && sa.inside && sb.inside && pieceLen >= MIN_PIECE) { keep.push(pc); report.push(`${key}: kept a ${(pieceLen * 1e3).toFixed(0)} mm piece inside the organ`); continue; }
       if (reachable) {
         keep.push(pc);
         for (const [e, st] of [[a, sa], [b, sb]]) if (!st.ok) { keep.push(tubeThrough([e, lerp(e, st.to, .5), st.to], radius, radius * .85, 4, 8)); report.push(`${key}: connector ${(len(sub(e, st.to)) * 1e3).toFixed(1)} mm`); }

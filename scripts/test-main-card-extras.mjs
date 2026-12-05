@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import {quizModule} from './quiz-modules.mjs';
-const {structureProfile, cardExtraFor} = await quizModule('app/mj-structure-info.ts');
+const {structureProfile, cardExtraFor, isSurfaceMark} = await quizModule('app/mj-structure-info.ts');
 const {CARD_EXTRAS} = await quizModule('app/quiz/card-data.ts');
 const {normalizeAtlasSystems} = await quizModule('app/mj-system-classifier.ts');
 const {correctedPartName} = await quizModule('app/mj-part-regions.ts');
@@ -27,7 +27,9 @@ for (const p of parts) {
   const name = nameOf(p), card = profileOf(p), extra = cardExtraFor(name);
   const empty = card.facts.filter(f => !(f.valueEn || '').trim() && !(f.valueZh || '').trim());
   if (empty.length) bad.push(`${name}: empty field(s) ${empty.map(f => f.labelZh).join('／')}`);
-  if (!extra) continue;
+  // a surface mark (landmark / region patch) keeps its own card even when a structure of the same name has card text (the arcuate line of the ilium is not the
+  // arcuate line of the rectus sheath; scripts/check-cards.mjs holds the mark to its own fields)
+  if (!extra || isSurfaceMark(p)) continue;
   shown++; hit.add(CARD_EXTRAS[name.toLowerCase()] ? name.toLowerCase() : sideless(name));
   for (const [label, v] of Object.entries(extra)) {
     const f = card.facts.find(x => x.labelZh === label);

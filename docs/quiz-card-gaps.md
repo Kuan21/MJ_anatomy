@@ -1160,15 +1160,16 @@
 
 （全部完整）
 
-### 神經：7 / 15 項資料完整
+### 神經：9 / 18 項資料完整
 
 - 大內臟神經（greater splanchnic nerve）：缺 來源、走向、主要分支、支配範圍
 - 小內臟神經（lesser splanchnic nerve）：缺 來源、走向、主要分支、支配範圍
 - 最小內臟神經（least splanchnic nerve）：缺 來源、走向、主要分支、支配範圍
 - 腹腔神經節（celiac ganglion）：缺 來源、走向、主要分支、支配範圍
 - 主動脈腎神經節（aorticorenal ganglion）：缺 來源、走向、主要分支、支配範圍
-- 上腸繫膜神經節（superior mesenteric ganglion）：缺 來源、走向、主要分支、支配範圍
 - 腎神經節（renal ganglion）：缺 來源、走向、主要分支、支配範圍
+- 交感神經幹腰段（lumbar part of sympathetic trunk）：缺 來源、走向、主要分支、支配範圍
+- 薦交感神經幹（sacral sympathetic trunk）：缺 來源、走向、主要分支、支配範圍
 - 髂腹股溝神經（ilio-inguinal nerve）：缺 來源、走向、主要分支、支配範圍
 
 ### 動脈：19 / 47 項資料完整
@@ -1230,7 +1231,7 @@
 - 腰靜脈（Lumbar vein）：缺 來源、走向、主要分支、引流範圍
 - 乙狀結腸靜脈（Sigmoid vein）：缺 來源、走向、主要分支、引流範圍
 
-### 腹盆器官構造：13 / 30 項資料完整
+### 腹盆器官構造：16 / 30 項資料完整
 
 - 胰臟（Pancreas）：缺 說明
 - 胰管（Pancreatic duct）：缺 說明
@@ -1238,21 +1239,18 @@
 - 升結腸（Ascending colon）：缺 說明
 - 降結腸（Descending colon）：缺 說明
 - 游離結腸帶（Taenia libera）：缺 說明
-- 結腸繫膜帶（Taenia mesocolica）：缺 說明
-- 網膜帶（Taenia omentalis）：缺 說明
 - 橫結腸（Transverse colon）：缺 說明
 - 迴腸（Ileum）：缺 說明
 - 空腸（Jejunum）：缺 說明
 - 腎上腺（adrenal gland）：缺 說明
 - 腎臟（kidney）：缺 說明
 - 小腸繫膜（Mesentery of small intestine）：缺 說明
-- 橫結腸繫膜（Transverse mesocolon）：缺 說明
 - 腹直肌鞘（Rectus sheath）：缺 說明
 - 主動脈裂孔（Aortic hiatus）：缺 說明
 
 ## 骨盆與會陰（Pelvis and perineum）
 
-### 骨骼：0 / 7 項資料完整
+### 骨骼：3 / 11 項資料完整
 
 - 髖骨（hip bone）：缺 主要標誌、相關關節、附著肌肉
 - 薦骨（Sacrum）：缺 附著肌肉
@@ -1260,6 +1258,7 @@
 - 恥骨粗隆（pubic tubercle）：缺 主要標誌、相關關節、附著肌肉
 - 坐骨粗隆（ischial tuberosity）：缺 主要標誌、相關關節、附著肌肉
 - 坐骨棘（spine of ischium）：缺 主要標誌、相關關節、附著肌肉
+- 閉孔管（obturator canal）：缺 主要標誌、相關關節、附著肌肉
 - 尾骨（Coccyx）：缺 主要標誌、相關關節、附著肌肉
 
 ### 肌肉：7 / 12 項資料完整
@@ -1270,9 +1269,12 @@
 - 尿道外括約肌（External urethral sphincter）：缺 起點、止點、作用、神經支配、血液供應
 - 會陰深橫肌（deep transverse perineal muscle）：缺 起點、止點、作用、神經支配、血液供應
 
-### 神經：1 / 6 項資料完整
+### 神經：4 / 12 項資料完整
 
 - 閉孔內肌神經（nerve to obturator internus）：缺 來源、走向、主要分支、支配範圍
+- 薦神經叢（sacral plexus）：缺 來源、走向、主要分支、支配範圍
+- 下腹下神經叢（inferior hypogastric plexus）：缺 來源、走向、主要分支、支配範圍
+- 上腹下神經叢（Superior hypogastric plexus）：缺 來源、走向、主要分支、支配範圍
 - 閉孔神經後支（posterior branch of obturator nerve）：缺 來源、走向、主要分支、支配範圍
 - 閉孔神經前支（anterior branch of obturator nerve）：缺 來源、走向、主要分支、支配範圍
 - 梨狀肌神經（nerve to piriformis muscle）：缺 來源、走向、主要分支、支配範圍
@@ -1297,7 +1299,7 @@
 - 上直腸靜脈（Superior rectal vein）：缺 主要分支
 - 子宮靜脈（uterine vein）：缺 來源、走向、主要分支、引流範圍
 
-### 腹盆器官構造：34 / 45 項資料完整
+### 腹盆器官構造：36 / 45 項資料完整
 
 - 提肛肌腱弓（Tendinous arch of levator ani）：缺 說明
 - 直腸（Rectum）：缺 說明
@@ -1307,22 +1309,12 @@
 - 陰蒂腳（crus of clitoris）：缺 說明
 - 前庭球（bulb of vestibule）：缺 說明
 - 大前庭腺（greater vestibular gland）：缺 說明
-- 會陰膜（Perineal membrane）：缺 說明
 - 會陰體（Perineal body）：缺 說明
-- 盆腔腹膜（Pelvic peritoneum）：缺 說明
 
-### 關節構造：2 / 12 項資料完整
+### 關節構造：9 / 11 項資料完整
 
-- 恥骨下韌帶（Inferior pubic ligament）：缺 所屬關節、附著與連結、功能
 - 恥骨間盤（Interpubic disc）：缺 所屬關節、附著與連結、功能
-- 恥骨上韌帶（Superior pubic ligament）：缺 所屬關節、附著與連結、功能
-- 薦棘韌帶（sacrospinous ligament）：缺 所屬關節、附著與連結、功能
-- 薦粗隆韌帶（sacrotuberous ligament）：缺 所屬關節、附著與連結、功能
-- 薦髂前韌帶（anterior sacro-iliac ligament）：缺 所屬關節、附著與連結、功能
-- 薦髂骨間韌帶（interosseous sacro-iliac ligament）：缺 所屬關節、附著與連結、功能
-- 薦髂後韌帶（posterior sacro-iliac ligament）：缺 所屬關節、附著與連結、功能
 - 薦尾聯合（Sacrococcygeal symphysis）：缺 所屬關節、附著與連結、功能
-- 角間韌帶（intercornual ligament）：缺 所屬關節、附著與連結、功能
 
 ## 胃（Stomach）
 
@@ -1362,6 +1354,50 @@
 
 ## 腎（Kidney）
 
+### 動脈：7 / 7 項資料完整
+
+（全部完整）
+
+### 靜脈：1 / 1 項資料完整
+
+（全部完整）
+
 ### 內臟器官構造：9 / 9 項資料完整
+
+（全部完整）
+
+## 肝、膽囊與膽道（Liver, gallbladder and biliary tract）
+
+### 神經：2 / 2 項資料完整
+
+（全部完整）
+
+### 動脈：8 / 8 項資料完整
+
+（全部完整）
+
+### 靜脈：8 / 8 項資料完整
+
+（全部完整）
+
+### 內臟器官構造：23 / 23 項資料完整
+
+（全部完整）
+
+## 小腸與大腸（Small and large intestine）
+
+### 神經：5 / 5 項資料完整
+
+（全部完整）
+
+### 動脈：13 / 13 項資料完整
+
+（全部完整）
+
+### 靜脈：7 / 7 項資料完整
+
+（全部完整）
+
+### 內臟器官構造：22 / 22 項資料完整
 
 （全部完整）
