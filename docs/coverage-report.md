@@ -6,9 +6,9 @@
 
 | 類別 | 不重複詞數 | 意思 |
 |---|---|---|
-| 一、已有 | 1344 | 模型有，而且可以用搜尋／圖層揀到 |
+| 一、已有 | 1348 | 模型有，而且可以用搜尋／圖層揀到 |
 | 二、模型有但 UI 搵唔到 | 0 | 模型有幾何，但搜尋唔到（見下面清單；已修好者會喺「修復」一節列明） |
-| 三、模型冇 | 1044 | 交俾第 2 部分補模型 |
+| 三、模型冇 | 1040 | 交俾第 2 部分補模型 |
 | 骨性標誌 | 215 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
 | 雜訊（已略去） | 650 | 唔係解剖結構 |
 
@@ -276,7 +276,7 @@
 
 ## 腹部 III　`20250606_解剖_腹部III_謝___W16`
 
-已有 136　·　UI 搵唔到 0　·　模型冇 119　·　骨標誌 4　·　雜訊 33
+已有 137　·　UI 搵唔到 0　·　模型冇 118　·　骨標誌 4　·　雜訊 33
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -301,7 +301,6 @@
 - Transversalis fascia（連結腹橫筋膜）
 - gonadal artery（生殖腺的分支）
 - Ovarian arteries（卵巢動脈）
-- pyramidal right gland（金字塔形右腺）
 - crescent-shaped left gland（新月形左腺）
 - Superior suprarenal artery（上腎上腺）
 - Somatic Arteries
@@ -865,7 +864,7 @@
 
 ## 頸部 II　`解剖_1020`
 
-已有 90　·　UI 搵唔到 0　·　模型冇 69　·　骨標誌 16　·　雜訊 45
+已有 92　·　UI 搵唔到 0　·　模型冇 67　·　骨標誌 16　·　雜訊 45
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -911,7 +910,6 @@
 - middle thyroid v
 - inferior thyroid v（下甲狀腺靜脈）
 - point B. Suprascapular a
-- thyroid gland（甲狀腺）
 - ima thyroid a
 - Superficial cervical lymph nodes
 - deep cervical lymph nodes
@@ -943,7 +941,6 @@
 - endocrine layer（內分泌層）
 - respiratory layer（呼吸層）
 - alimentary layer（消化層）
-- parathyroid（副甲狀腺）
 - thyrocervical trunk, tct（甲狀頸動脈幹）
 - posterior border of the sternocleidomastoid muscle（胸鎖乳突肌後緣）
 - anterior border of the trapezius muscle（斜方肌前緣）
@@ -1154,7 +1151,7 @@
 
 ## 頸部 III　`解剖_1124-2_頸III_`
 
-已有 57　·　UI 搵唔到 0　·　模型冇 52　·　骨標誌 3　·　雜訊 27
+已有 58　·　UI 搵唔到 0　·　模型冇 51　·　骨標誌 3　·　雜訊 27
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -1189,7 +1186,6 @@
 - Superficial cervical lymph nodes
 - deep cervical lymph nodes
 - prevertebral fascia
-- parathyroid gland
 - cricopharyngeus m
 - cervical sympathetic ganglia（交感神經）
 - reccurent laryngeal（喉返神經）
