@@ -4753,6 +4753,13 @@
    "reason": "triangles stretch beyond 2x at head extension 35: the superior root runs from the hypoglossal nerve (carried with the head) down the carotid sheath (neck skin weights), so it lengthens when the head extends; not a connection error (使用者 2026-12-05 批准，同 11/22 顏面動脈 stretch 例外); remove when the neck skin weights are smoothed and it stays under 2x",
    "fraction": 0.022857142857142857,
    "severity": 2.2
+  },
+  "stretch|PK:Left facial artery|head extension 35": {
+   "name": "Left facial artery",
+   "measure": 3,
+   "reason": "triangles stretch beyond 2x at head extension 35: the schematic facial artery follows the neck soft-tissue skin weights, which stretch the same way as the 15 neck stretch exceptions; not a vessel connection error. User approved 2026-11-22 (option A); to be removed when the neck skin weights are smoothed (option C).",
+   "fraction": 0.0004180602006688963,
+   "severity": 3
   }
  }
 }

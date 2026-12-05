@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1347,
+  "have": 1344,
   "findability": 0,
-  "missing": 1041,
+  "missing": 1044,
   "landmark": 215,
   "noise": 650
  },
@@ -311,9 +311,9 @@
     {
      "term": "Occipital a",
      "zh": null,
-     "kind": "contained",
-     "model": "Right lateral occipital artery",
-     "source": "atlas",
+     "kind": "exact",
+     "model": "Left occipital artery",
+     "source": "paokao",
      "system": "arterial"
     },
     {
@@ -11409,12 +11409,44 @@
      "system": "muscular"
     },
     {
+     "term": "Inferior labial a",
+     "zh": "下唇動脈",
+     "kind": "exact",
+     "model": "Left inferior labial artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
+     "term": "Superior labial a",
+     "zh": "上唇動脈",
+     "kind": "exact",
+     "model": "Left superior labial artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
+     "term": "Lateral nasal a",
+     "zh": "鼻外側動脈",
+     "kind": "exact",
+     "model": "Left lateral nasal artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Angular a",
      "zh": "角動脈",
-     "kind": "contained",
-     "model": "Left angular gyrus",
-     "source": "atlas",
-     "system": "nervous"
+     "kind": "exact",
+     "model": "Left angular artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
+     "term": "Superficial temporal a",
+     "zh": "淺顳動脈",
+     "kind": "exact",
+     "model": "Left superficial temporal artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "External carotid artery",
@@ -11427,10 +11459,10 @@
     {
      "term": "maxillary a",
      "zh": null,
-     "kind": "contained",
-     "model": "Meningeal branch of maxillary nerve",
-     "source": "nerve",
-     "system": "nervous"
+     "kind": "exact",
+     "model": "Left maxillary artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "mandibular bone",
@@ -11447,14 +11479,6 @@
      "model": "Right carotid canal",
      "source": "paokao",
      "system": "skeletal"
-    },
-    {
-     "term": "External jugular v",
-     "zh": "外頸靜脈",
-     "kind": "exact",
-     "model": "Left external jugular vein",
-     "source": "paokao",
-     "system": "venous"
     },
     {
      "term": "Internal jugular v",
@@ -11505,20 +11529,20 @@
      "system": "nervous"
     },
     {
+     "term": "Superficial temporal vein",
+     "zh": "淺顳靜脈",
+     "kind": "contained",
+     "model": "Left frontal branch of superficial temporal artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Maxillary vein",
      "zh": "上頷靜脈",
      "kind": "contained",
      "model": "Meningeal branch of maxillary nerve",
      "source": "nerve",
      "system": "nervous"
-    },
-    {
-     "term": "External jugular vein",
-     "zh": "外頸靜脈",
-     "kind": "exact",
-     "model": "Left external jugular vein",
-     "source": "paokao",
-     "system": "venous"
     },
     {
      "term": "Subclavian vein",
@@ -11577,12 +11601,20 @@
      "system": "muscular"
     },
     {
+     "term": "Superficial temporal artery",
+     "zh": "淺顳動脈",
+     "kind": "exact",
+     "model": "Left superficial temporal artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Maxillary artery",
      "zh": "上頷動脈",
-     "kind": "contained",
-     "model": "Meningeal branch of maxillary nerve",
-     "source": "nerve",
-     "system": "nervous"
+     "kind": "exact",
+     "model": "Left maxillary artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "Great auricular nerve",
@@ -11595,9 +11627,17 @@
     {
      "term": "Occipital artery",
      "zh": "分支包括枕動脈",
-     "kind": "contained",
-     "model": "Right lateral occipital artery",
-     "source": "atlas",
+     "kind": "exact",
+     "model": "Left occipital artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
+     "term": "Posterior auricular artery",
+     "zh": "耳後動脈",
+     "kind": "exact",
+     "model": "Left posterior auricular artery",
+     "source": "paokao",
      "system": "arterial"
     },
     {
@@ -11691,10 +11731,10 @@
     {
      "term": "part of the maxillary artery",
      "zh": null,
-     "kind": "contained",
-     "model": "Meningeal branch of maxillary nerve",
-     "source": "nerve",
-     "system": "nervous"
+     "kind": "exact",
+     "model": "Left maxillary artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "CN V C. Mandibular branch",
@@ -11884,20 +11924,8 @@
      "zh": "邊緣下頷支"
     },
     {
-     "term": "Inferior labial a",
-     "zh": "下唇動脈"
-    },
-    {
-     "term": "Superior labial a",
-     "zh": "上唇動脈"
-    },
-    {
-     "term": "Lateral nasal a",
-     "zh": "鼻外側動脈"
-    },
-    {
-     "term": "Superficial temporal a",
-     "zh": "淺顳動脈"
+     "term": "External jugular v",
+     "zh": "外頸靜脈"
     },
     {
      "term": "supratrochlear v",
@@ -11924,20 +11952,16 @@
      "zh": "上眼靜脈"
     },
     {
-     "term": "Superficial temporal vein",
-     "zh": "淺顳靜脈"
-    },
-    {
      "term": "Posterior auricular vein",
      "zh": "耳後靜脈"
     },
     {
-     "term": "Danger Triangle",
-     "zh": null
+     "term": "External jugular vein",
+     "zh": "外頸靜脈"
     },
     {
-     "term": "Superficial temporal artery",
-     "zh": "淺顳動脈"
+     "term": "Danger Triangle",
+     "zh": null
     },
     {
      "term": "Auriculotemporal nerve",
@@ -11946,10 +11970,6 @@
     {
      "term": "Otic ganglion",
      "zh": null
-    },
-    {
-     "term": "Posterior auricular artery",
-     "zh": "耳後動脈"
     },
     {
      "term": "Supratrochlear artery",
@@ -12231,10 +12251,10 @@
     {
      "term": "maxillary artery",
      "zh": "上頷動脈",
-     "kind": "contained",
-     "model": "Meningeal branch of maxillary nerve",
-     "source": "nerve",
-     "system": "nervous"
+     "kind": "exact",
+     "model": "Left maxillary artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "mandibular nerve",
@@ -12501,6 +12521,14 @@
      "system": "arterial"
     },
     {
+     "term": "superficial temporal a",
+     "zh": "另一分支為淺顳動脈",
+     "kind": "exact",
+     "model": "Left superficial temporal artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "madibular foramen",
      "zh": "頷孔",
      "kind": "exact",
@@ -12615,10 +12643,10 @@
     {
      "term": "part of the maxillary artery",
      "zh": null,
-     "kind": "contained",
-     "model": "Meningeal branch of maxillary nerve",
-     "source": "nerve",
-     "system": "nervous"
+     "kind": "exact",
+     "model": "Left maxillary artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "Ophthalmic nerve",
@@ -12805,6 +12833,14 @@
      "system": "connective"
     },
     {
+     "term": "superficial temporal artery",
+     "zh": "淺顳動脈",
+     "kind": "exact",
+     "model": "Left superficial temporal artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "medial pterygoid m",
      "zh": null,
      "kind": "exact",
@@ -12826,14 +12862,6 @@
      "kind": "exact",
      "model": "Left internal jugular vein",
      "source": "atlas",
-     "system": "venous"
-    },
-    {
-     "term": "external jugular vein",
-     "zh": null,
-     "kind": "exact",
-     "model": "Left external jugular vein",
-     "source": "paokao",
      "system": "venous"
     },
     {
@@ -12947,6 +12975,14 @@
      "model": "Left temporal bone",
      "source": "atlas",
      "system": "skeletal"
+    },
+    {
+     "term": "superficial temporal vessels",
+     "zh": "淺顳靜脈",
+     "kind": "contained",
+     "model": "Left frontal branch of superficial temporal artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "muscles of mastication",
@@ -13102,10 +13138,6 @@
     {
      "term": "Lesser petrosal nerve",
      "zh": "小岩神經"
-    },
-    {
-     "term": "superficial temporal a",
-     "zh": "另一分支為淺顳動脈"
     },
     {
      "term": "deep auricular a",
@@ -13276,10 +13308,6 @@
      "zh": "屬於滑關節"
     },
     {
-     "term": "superficial temporal artery",
-     "zh": "淺顳動脈"
-    },
-    {
      "term": "auriculotemporal n",
      "zh": "主要以耳顳神經"
     },
@@ -13305,6 +13333,10 @@
     },
     {
      "term": "through superior ophthalmic vein",
+     "zh": null
+    },
+    {
+     "term": "external jugular vein",
      "zh": null
     },
     {
@@ -13430,10 +13462,6 @@
     {
      "term": "tympani C. Superior cervical ganglion",
      "zh": null
-    },
-    {
-     "term": "superficial temporal vessels",
-     "zh": "淺顳靜脈"
     },
     {
      "term": "deep temporal artery/vein",
@@ -13655,9 +13683,9 @@
     {
      "term": "Occipital a",
      "zh": "枕動脈",
-     "kind": "contained",
-     "model": "Right lateral occipital artery",
-     "source": "atlas",
+     "kind": "exact",
+     "model": "Left occipital artery",
+     "source": "paokao",
      "system": "arterial"
     },
     {
@@ -13693,28 +13721,12 @@
      "system": "arterial"
     },
     {
-     "term": "Ext. Jugular v",
-     "zh": null,
-     "kind": "exact",
-     "model": "Left external jugular vein",
-     "source": "paokao",
-     "system": "venous"
-    },
-    {
      "term": "Omohyoid m",
      "zh": "肩胛舌骨肌",
      "kind": "exact",
      "model": "Left omohyoid",
      "source": "atlas",
      "system": "muscular"
-    },
-    {
-     "term": "External jugular v",
-     "zh": "外頸靜脈",
-     "kind": "exact",
-     "model": "Left external jugular vein",
-     "source": "paokao",
-     "system": "venous"
     },
     {
      "term": "Great auricular n",
@@ -13927,10 +13939,10 @@
     {
      "term": "Lingual a",
      "zh": null,
-     "kind": "contained",
-     "model": "Lingual gyrus",
-     "source": "brain",
-     "system": "nervous"
+     "kind": "exact",
+     "model": "Left lingual artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "Sternohyoid m",
@@ -13965,12 +13977,12 @@
      "system": "muscular"
     },
     {
-     "term": "Superior laryngeal a",
-     "zh": "上喉動脈",
-     "kind": "contained",
-     "model": "Left internal branch of superior laryngeal nerve",
+     "term": "Superior thyroid a",
+     "zh": "上甲狀腺動脈",
+     "kind": "exact",
+     "model": "Left superior thyroid artery",
      "source": "paokao",
-     "system": "nervous"
+     "system": "arterial"
     },
     {
      "term": "Hypoglossal n",
@@ -13981,36 +13993,12 @@
      "system": "nervous"
     },
     {
-     "term": "Ansa cervicalis Superior root",
-     "zh": null,
-     "kind": "exact",
-     "model": "Left superior root of ansa cervicalis",
-     "source": "paokao",
-     "system": "nervous"
-    },
-    {
-     "term": "Internal laryngeal n",
-     "zh": "內喉神經",
-     "kind": "contained",
-     "model": "Left internal branch of superior laryngeal nerve",
-     "source": "paokao",
-     "system": "nervous"
-    },
-    {
      "term": "Geniohyoid m",
      "zh": "深層有頦舌骨肌",
      "kind": "exact",
      "model": "Left geniohyoid",
      "source": "atlas",
      "system": "muscular"
-    },
-    {
-     "term": "Anterior jugular v",
-     "zh": "前頸靜脈",
-     "kind": "exact",
-     "model": "Left anterior jugular vein",
-     "source": "paokao",
-     "system": "venous"
     },
     {
      "term": "Lingual n",
@@ -14099,14 +14087,6 @@
      "model": "Ganglia of sympathetic trunk",
      "source": "nerve",
      "system": "nervous"
-    },
-    {
-     "term": "External jugular vein",
-     "zh": null,
-     "kind": "exact",
-     "model": "Left external jugular vein",
-     "source": "paokao",
-     "system": "venous"
     },
     {
      "term": "Internal jugular vein",
@@ -14269,14 +14249,6 @@
      "system": "nervous"
     },
     {
-     "term": "Ant. jugular vein",
-     "zh": null,
-     "kind": "exact",
-     "model": "Left anterior jugular vein",
-     "source": "paokao",
-     "system": "venous"
-    },
-    {
      "term": "Splenius capitis",
      "zh": null,
      "kind": "exact",
@@ -14299,14 +14271,6 @@
      "model": "Inferior oblique part of left longus colli",
      "source": "atlas",
      "system": "muscular"
-    },
-    {
-     "term": "ansa cervicalis",
-     "zh": "頸襻",
-     "kind": "exact",
-     "model": "Left ansa cervicalis",
-     "source": "paokao",
-     "system": "nervous"
     },
     {
      "term": "posterior belly of digastric",
@@ -14343,10 +14307,10 @@
     {
      "term": "lingual a./ v",
      "zh": "靜脈",
-     "kind": "contained",
-     "model": "Lingual gyrus",
-     "source": "brain",
-     "system": "nervous"
+     "kind": "exact",
+     "model": "Left lingual artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "vagus n., cn x",
@@ -14432,8 +14396,16 @@
      "zh": null
     },
     {
+     "term": "Ext. Jugular v",
+     "zh": null
+    },
+    {
      "term": "Cervical Carotid triangle Plexus",
      "zh": null
+    },
+    {
+     "term": "External jugular v",
+     "zh": "外頸靜脈"
     },
     {
      "term": "Supraclavicular n",
@@ -14444,12 +14416,24 @@
      "zh": "中斜角肌"
     },
     {
-     "term": "Superior thyroid a",
-     "zh": "上甲狀腺動脈"
+     "term": "Superior laryngeal a",
+     "zh": "上喉動脈"
     },
     {
      "term": "Spinal accessory n",
      "zh": "副神經"
+    },
+    {
+     "term": "Ansa cervicalis Superior root",
+     "zh": null
+    },
+    {
+     "term": "Internal laryngeal n",
+     "zh": "內喉神經"
+    },
+    {
+     "term": "Anterior jugular v",
+     "zh": "前頸靜脈"
     },
     {
      "term": "Commom facial v",
@@ -14477,6 +14461,10 @@
     },
     {
      "term": "Stella ganglion",
+     "zh": null
+    },
+    {
+     "term": "External jugular vein",
      "zh": null
     },
     {
@@ -14536,6 +14524,10 @@
      "zh": null
     },
     {
+     "term": "Ant. jugular vein",
+     "zh": null
+    },
+    {
      "term": "Stellate ganglion",
      "zh": "星狀神經節"
     },
@@ -14558,6 +14550,10 @@
     {
      "term": "sternocleidomastoid m. , scm",
      "zh": "胸鎖乳突肌"
+    },
+    {
+     "term": "ansa cervicalis",
+     "zh": "頸襻"
     },
     {
      "term": "greater auricular",
@@ -16465,11 +16461,27 @@
      "system": "cardiac"
     },
     {
+     "term": "Posterior auricular a",
+     "zh": "後耳動脈",
+     "kind": "exact",
+     "model": "Left posterior auricular artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
+     "term": "Superficial temporal a",
+     "zh": "淺顳動脈",
+     "kind": "exact",
+     "model": "Left superficial temporal artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Occipital a",
      "zh": "枕動脈",
-     "kind": "contained",
-     "model": "Right lateral occipital artery",
-     "source": "atlas",
+     "kind": "exact",
+     "model": "Left occipital artery",
+     "source": "paokao",
      "system": "arterial"
     },
     {
@@ -16838,14 +16850,6 @@
     {
      "term": "Tympanic membrane",
      "zh": "鼓膜"
-    },
-    {
-     "term": "Posterior auricular a",
-     "zh": "後耳動脈"
-    },
-    {
-     "term": "Superficial temporal a",
-     "zh": "淺顳動脈"
     },
     {
      "term": "Auriculotemporal n",
@@ -17233,22 +17237,6 @@
      "system": "skeletal"
     },
     {
-     "term": "ext. laryngeal n",
-     "zh": null,
-     "kind": "contained",
-     "model": "Left external branch of superior laryngeal nerve",
-     "source": "paokao",
-     "system": "nervous"
-    },
-    {
-     "term": "Int. laryngeal n",
-     "zh": null,
-     "kind": "contained",
-     "model": "Left internal branch of superior laryngeal nerve",
-     "source": "paokao",
-     "system": "nervous"
-    },
-    {
      "term": "laryngeal n",
      "zh": null,
      "kind": "contained",
@@ -17305,36 +17293,12 @@
      "system": "arterial"
     },
     {
-     "term": "external jugular vein",
-     "zh": null,
-     "kind": "exact",
-     "model": "Left external jugular vein",
-     "source": "paokao",
-     "system": "venous"
-    },
-    {
      "term": "internal jugular vein",
      "zh": null,
      "kind": "exact",
      "model": "Left internal jugular vein",
      "source": "atlas",
      "system": "venous"
-    },
-    {
-     "term": "external laryngeal nerve",
-     "zh": null,
-     "kind": "contained",
-     "model": "Left external branch of superior laryngeal nerve",
-     "source": "paokao",
-     "system": "nervous"
-    },
-    {
-     "term": "internal laryngeal nerve",
-     "zh": null,
-     "kind": "contained",
-     "model": "Left internal branch of superior laryngeal nerve",
-     "source": "paokao",
-     "system": "nervous"
     },
     {
      "term": "recurrent laryngeal nerve",
@@ -17367,14 +17331,6 @@
      "model": "4/4 members",
      "source": "atlas",
      "system": "muscular"
-    },
-    {
-     "term": "laryngeal muscles",
-     "zh": null,
-     "kind": "contained",
-     "model": "Left internal branch of superior laryngeal nerve",
-     "source": "paokao",
-     "system": "nervous"
     },
     {
      "term": "sympathetic trunk",
@@ -17676,11 +17632,31 @@
      "zh": "腮腺中的耳下腺"
     },
     {
+     "term": "ext. laryngeal n",
+     "zh": null
+    },
+    {
+     "term": "Int. laryngeal n",
+     "zh": null
+    },
+    {
      "term": "Carotid triangle A",
      "zh": null
     },
     {
+     "term": "external jugular vein",
+     "zh": null
+    },
+    {
+     "term": "external laryngeal nerve",
+     "zh": null
+    },
+    {
      "term": "inferior laryngeal nerve",
+     "zh": null
+    },
+    {
+     "term": "internal laryngeal nerve",
      "zh": null
     },
     {
@@ -17689,6 +17665,10 @@
     },
     {
      "term": "intrinsic laryngeal muscles",
+     "zh": null
+    },
+    {
+     "term": "laryngeal muscles",
      "zh": null
     },
     {
@@ -18287,6 +18267,14 @@
      "model": "Superior rectal vein",
      "source": "atlas",
      "system": "venous"
+    },
+    {
+     "term": "labial a",
+     "zh": null,
+     "kind": "contained",
+     "model": "Left inferior labial artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "Perineal nerve",
@@ -18902,10 +18890,6 @@
     {
      "term": "bodies of pubic bones",
      "zh": "恥骨體"
-    },
-    {
-     "term": "labial a",
-     "zh": null
     },
     {
      "term": "labial n",
