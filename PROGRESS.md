@@ -5,7 +5,7 @@
 
 ## 目前狀態
 - 專案處於**穩定期**（2026-11-08 起）：暫停新功能，只修顯示錯誤；所有 PR 都要使用者人工審核，不可自行 merge。
-- main 最新：#509（cf229bc0）。本分支已合併 main 到 #509（2026-12-06 第一百七十次）。
+- main 最新：#553（7e40f04b）。本分支已合併 main 到 #553（2026-12-06 第一百七十一次）。
 - **main 已經有中心線連續性檢查**（#281、#328：`scripts/check-centerlines.mjs`、基準 `docs/centerline-known.json` 57 條，已在 `npm run check` 內）。本分支的 `check-centreline-continuity.mjs` 是另一套做法，見「待我決定」。
 - 開放 PR（下列是 2026-11-11 的清單；本機沒有 `gh`，之後沒有再查，main 已合併到 #338，清單很可能已過時）：
   - #223 心臟腔內構造與標籤（部分完成）
@@ -864,6 +864,11 @@
   - `git fetch` 後 main 由 #549 前進到 #509（cf229bc0：頸外動脈 8 條分支示意模型）；`git merge-tree` 確認沒有衝突、沒有刪檔後合併（47 個檔）。
   - `work/`、`supplement-stream.json.gz` 仍缺。
   - 本機通過：七個 `test-centreline-*`、`check-no-notes`、`check:zh`（370 個檔）。其餘仍等「待我決定」。
+
+- 2026-12-06（第一百七十一次）：合併 main，沒有改程式、模型、解剖內容或網站。
+  - `git fetch` 後 main 由 #509 前進到 #553（7e40f04b：#531 小腸與大腸詳細模式、#552、#553 文件）；`git merge-tree` 確認沒有衝突、沒有刪檔後合併（15 個檔）。
+  - `work/`、`supplement-stream.json.gz` 仍缺。
+  - 本機通過：七個 `test-centreline-*`、`check-no-notes`、`check:zh`（372 個檔）。其餘仍等「待我決定」。
 
 ## 進行中／等審核
 - S2 A–G、S3、S4、S6 相關工作都已有 PR（見上），等使用者審核。
