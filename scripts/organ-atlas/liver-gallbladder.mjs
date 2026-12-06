@@ -5,9 +5,10 @@
 //          line 1 porta hepatis, 2 bare area, 3 coronary ligament (the border of the bare area), 4 right triangular ligament, 5 left triangular ligament,
 //          6 attachment of the falciform ligament (the border between IV and II/III on the diaphragmatic surface).
 //   Gallbladder zone 1 fundus, 2 body, 3 neck — along its long axis from the cystic duct.
-// Built by us (schematic): round ligament of the liver and ligamentum venosum (cords in their fissures), cystic artery and cystic vein, hepatic plexus.
+// Built by us (schematic): round ligament of the liver and ligamentum venosum (cords in their fissures), cystic artery and cystic vein, hepatic plexus, the celiac trunk redrawn
+// along its centre line with the first centimetre of the left gastric and splenic arteries.
 import {weld, loopSubdivide, graphOf, dijkstra, clipPlane, vertexNormals, smoothPolyline} from '../lib/organ-mesh.mjs';
-import {add, sub, mul, lerp, len, unit, verticesOf, nearest, merge, tubeThrough, centreline} from '../lib/organ-supply.mjs';
+import {add, sub, mul, lerp, len, unit, cross, verticesOf, nearest, merge, tubeThrough, centreline, insideMesh} from '../lib/organ-supply.mjs';
 import {tidy} from '../lib/organ-tidy.mjs';
 import {smoothLabels, triangleLabels, band, onSurface, marchOnSurface} from '../lib/organ-parts.mjs';
 
@@ -53,6 +54,22 @@ export function build({atlasPart, paokaoPart, writer}) {
     meshes.set('Common hepatic duct', W(clipPlane(chd.positions, chd.indices, [0, -1, 0], -joinY))); meshes.set('Bile duct', W(clipPlane(chd.positions, chd.indices, [0, 1, 0], joinY))); }
   for (const [key, sid] of [['Right celiac ganglion', 'Right celiac ganglion'], ['Left celiac ganglion', 'Left celiac ganglion']]) meshes.set(key, W(paokaoPart(sid)));
   const V = key => verticesOf(meshes.get(key));
+  // the celiac trunk: the atlas piece ends in a flat cut where the left gastric and splenic arteries leave it (those belong to the stomach and spleen modes). It is redrawn as a
+  // tube along its centre line from inside the aorta to where the common hepatic artery leaves, and then tapers off towards the splenic artery instead of ending flat.
+  { const ct = verticesOf(meshes.get('Celiac trunk')), cha = centreline(verticesOf(meshes.get('Common hepatic artery')), 8), ao = verticesOf(meshes.get('Abdominal aorta'));
+    let cl = centreline(ct, 8); if (cl[0][2] > cl.at(-1)[2]) cl = cl.reverse();
+    const chaStart = D(cha[0], cl.at(-1)) < D(cha.at(-1), cl.at(-1)) ? cha[0] : cha.at(-1), mid = cl.slice(2, 6), r = mid.reduce((s, c) => s + Math.min(...ct.map(p => D(p, c))), 0) / mid.length;
+    const radius = Math.min(.0036, Math.max(.0025, ct.reduce((s, p) => s + D(p, nearest(cl, p)), 0) / ct.length)), aoC = centroid(ao.filter(p => Math.abs(p[1] - cl[0][1]) < .004));
+    const start = lerp(aoC, cl[0], .5), end = add(chaStart, [0, 0, .001]), body = smoothPolyline([start, ...cl.slice(1, -1), end], 1, 2);
+    // the end: the trunk divides here; the beginnings of the splenic artery (to the left, a little down) and of the left gastric artery (up and to the left) are drawn for
+    // about a centimetre, narrowing to a third, so the trunk ends in its division and not in a cut
+    const dir = unit(sub(end, body.at(-2))), pieces = [tubeThrough(body, radius, radius, 6, 14)], n = 5;
+    const stub = (to, length, r0, r1) => { const pts = [end]; for (let k = 1; k <= n; k++) { const t = k / n; pts.push(add(end, add(mul(dir, .003 * Math.sin(t * Math.PI / 2)), mul(unit(to), length * t)))); }
+      for (let k = 0; k < n; k++) pieces.push(tubeThrough([pts[k], pts[k + 1]], r0 + (r1 - r0) * (k / n) ** 1.2, r0 + (r1 - r0) * ((k + 1) / n) ** 1.2, 3, 14)); };
+    stub([1, -.15, .1], .011, radius * .85, radius * .35);
+    stub([.45, 1, -.05], .009, radius * .6, radius * .3);
+    meshes.set('Celiac trunk', merge(pieces));
+    if (process.env.LIVER_DEBUG) console.log('celiac', {radius, r, start, end}); }
 
   // ---- the liver: segments subdivided once and put together; each vertex keeps its segment
   const segMeshes = new Map(), pos = [], idx = [], seg = [];
@@ -76,15 +93,43 @@ export function build({atlasPart, paokaoPart, writer}) {
   const segPts = set => LV.filter((_, v) => set.includes(seg[v]));
   const nearSet = (v, pts, r) => { const p = LV[v]; for (const q of pts) if (Math.abs(q[0] - p[0]) < r && Math.abs(q[1] - p[1]) < r && D(p, q) < r) return true; return false; };
   const line = new Uint8Array(nv);
-  // bare area: the back of the right lobe and of segment IV around the inferior vena cava, above the porta, facing back and up against the diaphragm (no peritoneum there)
+  // bare area: the back of the right lobe around the inferior vena cava, between the upper and lower layers of the coronary ligament, with no peritoneum on it. It is one smooth
+  // region drawn on the surface seen from behind and a little above (the liver segments are separate surfaces, so a label grown over the mesh would stop at their seams): its
+  // broad end takes in the groove for the vena cava, it narrows to the right to the right triangular ligament. Only the outer surface is marked (a depth test from that view).
   const ivc = V('Inferior vena cava'), ivcAt = y => centroid(ivc.filter(p => Math.abs(p[1] - y) < .006).concat([nearest(ivc, [0, y, 0])]));
-  const bare = new Uint8Array(nv);
-  for (let v = 0; v < nv; v++) { const p = LV[v], n = LNs[v], c = ivcAt(p[1]); if (p[1] > porta[1] + .008 && n[2] < -.35 && n[1] > -.3 && p[2] < c[2] + .012 && p[0] > c[0] - .075 && p[0] < c[0] + .02 && seg[v] !== 2 && seg[v] !== 3) bare[v] = 1; }
-  smoothLabels(adj, bare, 2);
-  // the coronary ligament runs along the border of the bare area; its right end is the right triangular ligament
-  const border = []; for (let v = 0; v < nv; v++) if (bare[v]) for (const [u] of adj[v]) if (!bare[u]) { border.push(v); break; }
-  const fromBorder = dijkstra(adj, border), bareXs = LV.filter((_, v) => bare[v]).map(p => p[0]), bareMinX = Math.min(...bareXs);
-  for (let v = 0; v < nv; v++) if (bare[v]) line[v] = fromBorder.dist[v] <= .0025 ? (LV[v][0] < bareMinX + .012 ? 4 : 3) : 2;
+  const bare = new Uint8Array(nv), view = unit([0, .35, -.94]), vUp = unit(cross(view, [1, 0, 0])), PX = .0015;
+  const uv = p => [p[0], p[0] * vUp[0] + p[1] * vUp[1] + p[2] * vUp[2], -(p[0] * view[0] + p[1] * view[1] + p[2] * view[2])];
+  // depth buffer of the liver triangles seen from that direction (1 mm cells); a vertex is on the outer surface when it is within 2 mm of the nearest surface in its cell
+  const Q = LV.map(uv), PXi = 1 / PX, depth = new Map(), I = liver.indices;
+  for (let t = 0; t < I.length; t += 3) {
+    const a = Q[I[t]], b = Q[I[t + 1]], c = Q[I[t + 2]], x0 = Math.floor(Math.min(a[0], b[0], c[0]) * PXi), x1 = Math.ceil(Math.max(a[0], b[0], c[0]) * PXi), y0 = Math.floor(Math.min(a[1], b[1], c[1]) * PXi), y1 = Math.ceil(Math.max(a[1], b[1], c[1]) * PXi);
+    const den = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1]); if (Math.abs(den) < 1e-14) continue;
+    for (let i = x0; i <= x1; i++) for (let j = y0; j <= y1; j++) { const x = i * PX, y = j * PX, l1 = ((b[1] - c[1]) * (x - c[0]) + (c[0] - b[0]) * (y - c[1])) / den, l2 = ((c[1] - a[1]) * (x - c[0]) + (a[0] - c[0]) * (y - c[1])) / den, l3 = 1 - l1 - l2;
+      if (l1 < -.02 || l2 < -.02 || l3 < -.02) continue; const z = l1 * a[2] + l2 * b[2] + l3 * c[2], k = i * 100000 + j; if (!(depth.get(k) <= z)) depth.set(k, z); }
+  }
+  const seen = v => { const k = Math.round(Q[v][0] * PXi) * 100000 + Math.round(Q[v][1] * PXi), z = depth.get(k); return z === undefined || Q[v][2] < z + .002; };
+  const ivcTop = Math.max(...LV.filter((_, v) => seg[v] !== 2 && seg[v] !== 3).map(p => p[1])), yLo = porta[1] + .012, yHi = ivcTop - .006;
+  const cI = ivcAt((yLo + yHi) / 2), ivcR = .011, xL = cI[0] + ivcR * .6, xI = cI[0], xA = cI[0] - .085, yA = yLo + .45 * (yHi - yLo);
+  // the outline in (x, y): from the right apex the two layers open out (rounded) to the vena cava, then close round it in a half-ellipse
+  const shape = (x, y) => {
+    if (x < xA || x > xL) return -1;
+    const top = x <= xI ? yA + (yHi - yA) * Math.pow((x - xA) / (xI - xA), .55) : yA + (yHi - yA) * Math.sqrt(Math.max(0, 1 - ((x - xI) / (xL - xI)) ** 2)) * .35 + (yHi - yA) * .65 * Math.sqrt(Math.max(0, 1 - ((x - xI) / (xL - xI)) ** 2));
+    const bot = x <= xI ? yA - (yA - yLo) * Math.pow((x - xA) / (xI - xA), .7) : yA - (yA - yLo) * Math.sqrt(Math.max(0, 1 - ((x - xI) / (xL - xI)) ** 2));
+    return Math.min(top - y, y - bot);
+  };
+  const ivcC = new Map(), ivcK = p => { const k = Math.round(p[1] * 500); if (!ivcC.has(k)) ivcC.set(k, ivcAt(k / 500)); return ivcC.get(k); }, localX = p => p[0] - ivcK(p)[0] + cI[0];
+  // only behind the front of the vena cava: the upper surface in front of it is covered by peritoneum (the falciform ligament and the upper layer of the coronary ligament)
+  for (let v = 0; v < nv; v++) if (shape(localX(LV[v]), LV[v][1]) >= 0 && LV[v][2] < ivcK(LV[v])[2] + .008 && ((seen(v) && LNs[v][2] < .3) || D(LV[v], nearest(ivc, LV[v])) < .01)) bare[v] = 1;
+  // the groove for the vena cava: its walls hide part of it from the view, but all of it is in the bare area
+  // close small holes (grow 4 rings over the outer surface, shrink back, keep what was marked): the result is one region without gaps
+  { const ok = v => (seen(v) && LNs[v][2] < .3) || D(LV[v], nearest(ivc, LV[v])) < .016, grown = bare.slice();
+    for (let k = 0; k < 4; k++) { const nx = grown.slice(); for (let v = 0; v < nv; v++) if (!grown[v] && ok(v)) for (const [u] of adj[v]) if (grown[u]) { nx[v] = 1; break; } grown.set(nx); }
+    const shr = grown.slice(); for (let k = 0; k < 4; k++) { const nx = shr.slice(); for (let v = 0; v < nv; v++) if (shr[v]) for (const [u] of adj[v]) if (!shr[u]) { nx[v] = 0; break; } shr.set(nx); }
+    for (let v = 0; v < nv; v++) if (shr[v]) bare[v] = 1; }
+  // the coronary ligament runs along the border of the bare area (2.5 mm band, measured across the outline); its right end is the right triangular ligament
+  const inset = (x, y) => { let d = Infinity; for (let a = 0; a < 16; a++) { const t = a * Math.PI / 8; for (const r of [.001, .0018, .0025]) if (shape(x + r * Math.cos(t), y + r * Math.sin(t)) < 0) d = Math.min(d, r); } return d; };
+  for (let v = 0; v < nv; v++) if (bare[v]) { const x = localX(LV[v]); line[v] = inset(x, LV[v][1]) <= .0025 ? (x < xA + .012 ? 4 : 3) : 2; }
+  if (process.env.LIVER_DEBUG) console.log('bare', {yLo, yHi, xA, xI, xL, n: bare.reduce((a, b) => a + b, 0)});
   // left triangular ligament: the back of the tip of the left lobe
   const leftTip = LV.filter((_, v) => seg[v] === 2).reduce((b, p) => p[0] > b[0] ? p : b);
   for (let v = 0; v < nv; v++) if (seg[v] === 2 && D(LV[v], leftTip) < .016 && LNs[v][2] < .1 && LNs[v][1] > -.2) line[v] = 5;
@@ -137,7 +182,14 @@ export function build({atlasPart, paokaoPart, writer}) {
   // ---- every vessel and nerve piece must end on something: the liver segments (closed surfaces) and the gallbladder are the walls
   const walls = new Map([...[...segMeshes].map(([sid, s]) => [sid, s]), ['Gallbladder', gb]]);
   const report = tidy(meshes, {walls, organs: CONTEXT, drain: {'Celiac trunk': 'Abdominal aorta'}, origin: {'Cystic artery': 'Right hepatic artery', 'Cystic vein': 'Right branch of portal vein'}, keepInside: true,
-    cutEnd: p => p[1] < 1.145 || p[1] > 1.262, skip: k => /ganglion|aorta|vena cava/i.test(k)});
+    cutEnd: p => p[1] < 1.145 || p[1] > 1.262, skip: k => /ganglion|aorta|vena cava|celiac trunk/i.test(k)});  // the celiac trunk is redrawn above, from inside the aorta
+  // the hepatic veins open into the vena cava: the parts of them inside it (seen through its wall as round blobs) are removed, so each vein ends on the wall
+  { const cava = meshes.get('Inferior vena cava');
+    for (const key of ['Right hepatic vein', 'Middle hepatic vein', 'Left hepatic vein']) {
+      const m = meshes.get(key), P = m.positions, keepIdx = [];
+      for (let t = 0; t < m.indices.length; t += 3) { const c = [0, 1, 2].map(a => (P[m.indices[t] * 3 + a] + P[m.indices[t + 1] * 3 + a] + P[m.indices[t + 2] * 3 + a]) / 3); if (!insideMesh(cava, c)) keepIdx.push(m.indices[t], m.indices[t + 1], m.indices[t + 2]); }
+      meshes.set(key, {positions: P, indices: Uint32Array.from(keepIdx)});
+    } }
   for (const [key, m] of meshes) writer.addMesh(key, m.positions, m.indices);
   return {stats: {liverVertices: nv, lobes: [11, 12, 21, 22, 31, 32, 41, 42].map(z => count([...tz], z)), lines: [1, 2, 3, 4, 5, 6].map(l => count([...tl], l)), gallbladder: [1, 2, 3].map(z => count([...gz], z)),
     round: roundV.length, venosum: venosumV.length, meshes: meshes.size + 2, tidy: report.length}, landmarks: {porta, neckPt, fundusPt, leftTip}};

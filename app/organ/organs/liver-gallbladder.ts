@@ -170,6 +170,7 @@ const parts: OrganPartDef[] = [
     loc: b('A short branch of the front of the aorta below the aortic hiatus.', '主動脈前壁在主動脈裂孔下方發出的短分支。'),
     course: b('It divides into the left gastric, common hepatic and splenic arteries.', '分成左胃動脈、總肝動脈與脾動脈。'),
     fn: b('Supplies the foregut organs, including the liver and gallbladder.', '供應前腸器官，包括肝與膽囊。'),
+    note: b('Here only the first centimetre of the left gastric (upwards) and splenic (to the left) arteries is drawn; they are shown in full in the stomach and the duodenum, pancreas and spleen modes.', '這裡只畫出左胃動脈（向上）與脾動脈（向左）的起始約一公分；完整走向見胃，以及十二指腸、胰與脾的詳細模式。'),
   }),
   art('Common hepatic artery', '總肝動脈', {
     course: b('Runs to the right along the upper border of the pancreas, gives the gastroduodenal artery and continues as the hepatic artery proper.', '沿胰上緣向右走，發出胃十二指腸動脈後延續為肝固有動脈。'),
@@ -242,7 +243,7 @@ const parts: OrganPartDef[] = [
     loc: b('The large vein in a deep groove on the back of the liver, between the bare area and the caudate lobe.', '位在肝後方深溝內、裸區與尾葉之間的大靜脈。'),
     course: b('It receives the hepatic veins just below the diaphragm and passes through the caval opening at T8.', '在橫膈正下方接收肝靜脈，經第八胸椎高度的腔靜脈孔進入胸腔。'),
     rel: b('It is not part of the portal system: the hepatic veins carry blood out of the liver into it.', '不屬於門靜脈系統：肝靜脈把血液從肝送入下腔靜脈。'),
-  }, {opacity: .55}),
+  }, {opacity: .85}),
 
   // ---- nerves
   part('Right celiac ganglion', 'Right celiac ganglion', '右腹腔神經節', 'nerves', GANGLION, {
