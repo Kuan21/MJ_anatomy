@@ -7,7 +7,9 @@
 //     (every vertex that touched within 1.5 mm before still touches within 2.5 mm), and leave no vessel that touches a moved part behind (closure);
 //  4. keep inside each kidney what was inside it (no intrarenal branch or part of the ureter is carried out through the kidney surface) and keep 1 mm from the adrenal glands;
 //  5. not push the vessels into the neighbouring organs: wall clearance against the closed neighbour meshes no worse than the source by more than 0.5 mm, unless still clear by 1 mm;
-//     vein and artery may touch only inside the renal sinus (measured clearance >= -1 mm).
+//     vein and artery may touch only inside the renal sinus (measured clearance >= -1 mm);
+//  6. on the sides where the shift is evened out across each vessel (EVEN_SIDES), squeeze no vessel much more than the plain field does, and keep the right renal vein
+//     at least half its front-to-back depth (reverse test: with the plain field its walls pass through each other above the hilum).
 import assert from 'node:assert/strict';
 import {M, loaded, bandZ, measure, HILUM, ENTRY} from './measure-renal-hilum.mjs';
 import {loadFullAtlas} from './lib/full-atlas.mjs';
@@ -117,4 +119,30 @@ for (const side of SIDES) for (const [k, b] of Object.entries(before[side].clear
   if (/adrenal/.test(k)) { assert.ok(a >= Math.min(b, 1), `${side} ${k}: clearance ${a.toFixed(1)} mm after, ${b.toFixed(1)} mm before`); continue; }
   assert.ok(a >= Math.min(b - .5, 1) || a >= b - .5, `${side} ${k}: clearance ${a.toFixed(1)} mm after, ${b.toFixed(1)} mm before`);
 }
-console.log(`Renal hilum shift: ${all.length} parts; vein, artery, pelvis in order at both hila; no step, branches kept on their parents and organs, no new penetration of neighbours.`);
+// 6. no squeeze across a vessel: for two vertices of one part 1.5–4 mm apart, one mostly in front of the other, the ratio of their front-to-back distance after to before
+// (1: unchanged; below 0: the two walls have passed through each other)
+const squeeze = (p, even) => {
+  const g = geometry(p), src = g.positions, pos = new Float32Array(src);
+  if (even) M.shiftHilumPart(p.id, pos); else { const keep = M.EVEN_SIDES.splice(0); M.shiftHilumPart(p.id, pos); M.EVEN_SIDES.push(...keep); }
+  const R = 4e-3, cells = new Map(), cellOf = i => [Math.floor(src[i * 3] / R), Math.floor(src[i * 3 + 1] / R), Math.floor(src[i * 3 + 2] / R)];
+  for (let i = 0; i < src.length / 3; i++) { const k = cellOf(i).join(','); (cells.get(k) || cells.set(k, []).get(k)).push(i); }
+  let lo = 1;
+  for (let i = 0; i < src.length / 3; i++) {
+    if (Math.abs(pos[i * 3 + 2] - src[i * 3 + 2]) < 1e-6) continue;
+    const [cx, cy, cz] = cellOf(i);
+    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (let c = -1; c <= 1; c++) for (const j of cells.get(`${cx + a},${cy + b},${cz + c}`) || []) {
+      const dz = src[j * 3 + 2] - src[i * 3 + 2], dist = Math.hypot(src[j * 3] - src[i * 3], src[j * 3 + 1] - src[i * 3 + 1], dz);
+      if (dist > R || dist < 1.5e-3 || Math.abs(dz) < .9 * dist) continue;
+      lo = Math.min(lo, (pos[j * 3 + 2] - pos[i * 3 + 2]) / dz);
+    }
+  }
+  return lo;
+};
+for (const p of all.filter(q => M.EVEN_SIDES.includes(M.roleOf(q.id).side))) {
+  const b = squeeze(p, false), a = squeeze(p, true);
+  assert.ok(a >= Math.min(b, .5) - .3, `${p.id} ${p.name}: squeezed across the vessel to ${a.toFixed(2)} of its depth (${b.toFixed(2)} without evening)`);
+}
+{ const p = atlas.parts.find(q => q.id === 'FJ3578'), b = squeeze(p, false), a = squeeze(p, true);
+  assert.ok(b < 0, `reverse test: without evening the walls of the right renal vein should pass through each other (${b.toFixed(2)})`);
+  assert.ok(a >= .5, `right renal vein: squeezed to ${a.toFixed(2)} of its depth`); }
+console.log(`Renal hilum shift: ${all.length} parts; vein, artery, pelvis in order at both hila; no step, branches kept on their parents and organs, no new penetration of neighbours; no vessel squeezed on the evened side.`);

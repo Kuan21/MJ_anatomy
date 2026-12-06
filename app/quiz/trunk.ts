@@ -169,3 +169,25 @@ export const PELVIS_NERVES: Record<string, {zh: string}> = {
   'posterior branch of obturator nerve': {zh: '閉孔神經後支'},
   'nerve to piriformis muscle': {zh: '梨狀肌神經'},
 };
+
+/** A structure the model draws only as separate meshes: the question about the whole shows its parts as the target and any tap on one of them is right. Both sides are asked as a pair (left and right levator ani). */
+export interface TrunkWhole {
+  name: string; chinese: string; system: QuizSystem; section: string;
+  /** Names of the parts (without left or right), as the quiz asks them. */
+  parts: string[];
+  /** Fields of the answer card besides the list of parts (own wording). */
+  card: {label: string; zh: string; en: string}[];
+}
+export const TRUNK_WHOLES: TrunkWhole[] = [
+  {name: 'levator ani', chinese: '提肛肌', system: 'muscular', section: 'floor', parts: ['puborectalis', 'pubococcygeus', 'iliococcygeus'], card: [
+    {label: '起點', zh: '恥骨體後面與閉孔內肌筋膜上的腱弓，向後延伸到坐骨棘', en: 'Back of the body of the pubis and the tendinous arch over obturator internus, reaching back to the ischial spine'},
+    {label: '止點', zh: '會陰體、肛尾體與尾骨；恥骨直腸肌在肛直腸交界後方與對側會合成吊帶', en: 'Perineal body, anococcygeal body and coccyx; puborectalis meets its opposite number behind the anorectal junction as a sling'},
+    {label: '神經支配', zh: '提肛肌神經（S3–S4），並有陰部神經分支', en: 'Nerve to levator ani (S3–S4) with branches of the pudendal nerve'},
+    {label: '作用', zh: '構成骨盆底的主體，支持骨盆臟器、抵抗腹內壓升高，並協助控尿與控便', en: 'Forms the main floor of the pelvis: supports the pelvic organs, resists rises in abdominal pressure and helps to hold urine and faeces'},
+    {label: '血液供應', zh: '內陰部動脈、下臀動脈與直腸下動脈的分支', en: 'Branches of the internal pudendal, inferior gluteal and inferior rectal arteries'},
+  ]},
+];
+/** Meshes of the model that mark a region of another structure (a patch lifted a fraction of a millimetre off its host). They are asked as a structure of their own, and the host's question counts a tap on them as right too. */
+export const TRUNK_SURFACE_PARTS: Record<string, {host: string}> = {
+  'bulb of penis': {host: 'corpus spongiosum of penis'},
+};
