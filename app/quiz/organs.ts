@@ -48,6 +48,12 @@ export const ORGAN_QUIZ: Record<OrganId, OrganQuiz> = {
     frame: {x: .17, z: [-.1, .12]},
     sections: [section('all', '全部', 'All'), section('organs', '小腸、大腸與闌尾', 'Bowel and appendix'), section('zones', '結腸與直腸各部', 'Parts of the colon and rectum'), section('marks', '結腸袋、結腸彎、迴盲瓣與肛門', 'Haustra, flexures, valve and anus'), section('wall', '結腸帶與腸脂垂', 'Taeniae and omental appendices'), section('peritoneum', '腸繫膜', 'Mesenteries'), section('muscles', '相關肌肉', 'Related muscles'), section('arteries', '動脈', 'Arteries'), section('veins', '靜脈', 'Veins'), section('nerves', '神經', 'Nerves')],
   },
+  'abdominal-lymph': {
+    label: '腹部淋巴', english: 'Abdominal lymphatics', tag: '腹部淋巴篇', blurb: '乳糜池、腸幹、左右腰幹與胸管下段',
+    scope: '採用腹部淋巴詳細模型（解剖姿勢，由前方觀看）。乳糜池、腸幹與左右腰幹是示意圓管，依一般解剖描述畫在主動脈、下腔靜脈與腰椎之間；胸管只畫出最下段。各群淋巴結沒有模型，只能在學習時查看資訊卡，不出點選題；主動脈、下腔靜脈與椎骨只作定位參考，不出題。',
+    systems: ['viscera'], frame: {x: .1, z: [-.06, .08], organ: true},
+    sections: [section('all', '全部腹部淋巴', 'Abdominal lymphatics'), section('trunks', '淋巴幹、乳糜池與胸管', 'Lymph trunks, cisterna chyli and thoracic duct')],
+  },
 };
 export const organQuizRegion = (id: OrganId): QuizRegionDef => {
   const o = ORGAN_QUIZ[id];

@@ -410,6 +410,16 @@
       "origin": "Adrenal gland detail package (left and right). Outer surface, kidneys, aorta, inferior vena cava, suprarenal and inferior phrenic vessels: BodyParts3D 4.0 (vessels shifted to the hilum order of the main atlas). Capsule, zona glomerulosa, zona fasciculata, zona reticularis and medulla: schematic nested surfaces built in this project from the outer surface (no external model).",
       "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/",
       "pinned_by": "scripts/organ-atlas/adrenal.mjs"
+    },
+    {
+      "id": "abdominal-lymph-detail-atlas",
+      "files": [
+        "models/organ/abdominal-lymph/*"
+      ],
+      "license": "CC BY 4.0",
+      "origin": "Abdominal lymphatics detail package. Abdominal aorta and branches, inferior vena cava, left renal vein, vertebrae T12-L5: BodyParts3D 4.0, shown for orientation. Cisterna chyli, intestinal trunk, right and left lumbar trunks: schematic tubes built in this project (no external model). Lower thoracic duct: this project's schematic duct (scripts/prepare-paokao.mjs).",
+      "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/",
+      "pinned_by": "scripts/organ-atlas/abdominal-lymph.mjs"
     }
   ],
   "checked_not_used": [
