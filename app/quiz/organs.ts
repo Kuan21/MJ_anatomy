@@ -62,6 +62,13 @@ export const ORGAN_QUIZ: Record<OrganId, OrganQuiz> = {
     frame: {x: .1, z: [-.04, .1]},
     sections: [section('all', '全部', 'All'), section('eo', '腹外斜肌與淺環', 'External oblique and superficial ring'), section('coverings', '精索與睪丸的被膜', 'Coverings'), section('muscles', '腹內斜肌、腹橫肌與腹直肌', 'Deeper muscles'), section('canal', '腹股溝管與深環', 'Canal and deep ring'), section('cord', '精索', 'Spermatic cord'), section('contents', '精索內容物與睪丸', 'Contents of the cord'), section('posterior', '後壁與腹股溝三角', 'Posterior wall'), section('ligaments', '韌帶與股環', 'Ligaments and femoral ring'), section('vessels', '附近的血管與神經', 'Vessels and nerves')],
   },
+  'abdominal-regions': {
+    label: '腹部分區', english: 'Abdominal regions', tag: '分區篇',
+    blurb: '腹部九分區、幽門平面、肋下平面、臍平面、結節間平面、棘間平面、鎖骨中線與正中矢狀面，以及臍與麥氏點',
+    scope: '採用腹部分區的模型（解剖姿勢，由前方觀看）。九個分區是皮膚表面的著色區域，平面與線是表面上的細線，臍與麥氏點是表面上的小區域；高度依一般體表定義由骨性標誌計算，位置為示意。',
+    systems: ['viscera'], frame: {x: .2, z: [-.05, .14]},
+    sections: [section('all', '全部', 'All'), section('regions', '九個分區', 'The nine regions'), section('planes', '平面與線', 'Planes and lines'), section('points', '臍與麥氏點', "Umbilicus and McBurney's point")],
+  },
 };
 export const organQuizRegion = (id: OrganId): QuizRegionDef => {
   const o = ORGAN_QUIZ[id];
