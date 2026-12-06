@@ -1,6 +1,7 @@
 // Lower-limb and pelvic arteries, veins and nerves the atlas lacks (deep femoral artery and its branches, the gluteal and internal pudendal arteries, the superficial
 // branches of the femoral artery, the ankle and fibular arteries, a few cutaneous and muscular nerves). Textbook courses on landmarks measured on the atlas meshes.
 import {sub, add, mul, unit, len, lerp} from '../lib/paokao-util.mjs';
+import {posteriorBorder} from '../lib/bone-regions.mjs';
 
 const SIDES = [{w: 'Right', l: 'right', sx: -1, zh: '右', s: 'r'}, {w: 'Left', l: 'left', sx: 1, zh: '左', s: 'l'}];
 
@@ -112,7 +113,6 @@ export default function lowerLimb(U) {
       const iia = `${S.w} internal iliac artery`, pir = `${S.w} piriformis`, gmax = `${S.w} gluteus maximus`, hip = `${S.w} hip bone`;
       const from = S.sx < 0 ? 'x-max' : 'x-min', pirHi = t => U.alongMesh(pir, t, P(0, 1, 0), from), pirLoA = t => U.alongMesh(pir, t, P(0, -1, 0), from);
       const o = U.tipNear(iia, P(S.sx * .032, .930, -.060)), pirLo = pirLoA(.38);
-      const spine = add(pirLoA(.55), P(S.sx * .0, -.012, .010));
       const sup = add(pirHi(.38), P(0, .003, -.004)), deepTo = U.onSurface(`${S.w} gluteus medius`, P(S.sx * .105, 1.000, -.085), -.004), supTo = U.onSurface(gmax, P(S.sx * .060, .985, -.095), -.004);
       art(S, iia, 'superior gluteal artery', '上臀動脈', ['Posterior division of the internal iliac artery', '內髂動脈後幹'], ['Passes backwards between the lumbosacral trunk and the first sacral nerve (S1) and leaves the pelvis through the greater sciatic foramen above piriformis, then divides into superficial and deep branches', '向後穿過腰薦幹與第一薦神經（S1）之間，經梨狀肌上緣出坐骨大孔，分為淺支與深支'],
         ['Gluteus maximus, medius and minimus and tensor fasciae latae', '臀大肌、臀中肌、臀小肌與闊筋膜張肌'], [{pts: [o, add(lerp(o, sup, .5), P(0, .006, -.006)), sup], r: [.0030, .0024], samples: 24}]);
@@ -123,8 +123,18 @@ export default function lowerLimb(U) {
       const ig = add(pirLo, P(0, -.005, -.006)), igTo = U.onSurface(gmax, P(S.sx * .060, .900, -.100), -.004);
       art(S, iia, 'inferior gluteal artery', '下臀動脈', ['Anterior division of the internal iliac artery', '內髂動脈前幹'], ['Usually passes between the second and third sacral nerves (S2–S3), occasionally between S1 and S2, and leaves the pelvis below piriformis, then enters gluteus maximus', '常見在第二與第三薦神經（S2–S3）之間穿出（亦可在 S1–S2 之間），經梨狀肌下緣出坐骨大孔，進入臀大肌'],
         ['Gluteus maximus, the upper hamstrings and the sciatic nerve (artery to the sciatic nerve)', '臀大肌、膕繩肌上部與坐骨神經'], [{pts: [o, add(lerp(o, ig, .5), P(0, -.004, -.004)), ig, add(lerp(ig, igTo, .5), P(0, -.006, -.004)), igTo], r: [.0028, .0014], samples: 30}]);
-      const ipa = [o, add(lerp(o, ig, .5), P(0, -.004, -.003)), add(ig, P(S.sx * .0, -.004, -.002)), add(spine, P(0, .003, -.003)), add(spine, P(S.sx * -.010, -.010, .002)), add(spine, P(S.sx * -.018, -.026, .012))];
-      art(S, iia, 'internal pudendal artery', '內陰動脈', ['Anterior division of the internal iliac artery', '內髂動脈前幹'], ['Leaves through the greater sciatic foramen below piriformis, curls round the ischial spine and re-enters the pelvis through the lesser sciatic foramen to the pudendal canal', '經坐骨大孔、梨狀肌下緣出骨盆，繞坐骨棘後經坐骨小孔回到會陰，走入陰部管'],
+      // The internal pudendal artery: out through the greater sciatic foramen below piriformis, behind the ischial spine, then through the lesser sciatic foramen into the pudendal canal. The canal is a split in the fascia of obturator internus on the lateral wall of the ischioanal fossa: the artery runs down the inner face of the ischium (medial to the ischial tuberosity, 3-4 cm above its lower border) and forward along the ischiopubic ramus to the deep perineal pouch, where it divides into the artery to the bulb, the deep artery and the dorsal artery of the penis / clitoris. The points are on the muscle (3.5 mm off its pelvic face), so the vessel neither enters the muscle nor the bone.
+      const IT = U.extreme(hip, P(0, -1, -.35), {y: [.82, .90]}), ISP = posteriorBorder(U.mesh(hip), IT).spine, oi = `${S.w} obturator internus`;
+      const behindSpine = U.onSurface(hip, add(ISP, P(-S.sx * .008, .002, -.006)), .004);
+      const canal = [P(.042, .878, -.060), P(.040, .858, -.052), P(.030, .851, -.042)].map(([x, y, z]) => U.onSurface(oi, P(S.sx * x, y, z), .0035));
+      // the end is in the deep perineal pouch, 2.5 cm from the midline and 3 cm behind the front of the ramus; the dorsal artery of the penis starts there, and the artery ends on its first point when the atlas has one
+      const endRaw = U.onSurface(oi, P(S.sx * .025, .847, -.032), .0035), dorsal = `${S.w} dorsal artery of penis`, dTips = U.has(dorsal) ? U.tips(dorsal, .004) : [];
+      const dTip = dTips.length ? dTips.reduce((a, t) => t[2] < a[2] ? t : a) : null, canalEnd = dTip && len(sub(dTip, endRaw)) < .012 ? dTip : endRaw;
+      // the short stretch round the spine keeps 3 mm off the bone: a point nearer than that is moved to 4 mm outside the nearest face
+      const clearOfBone = p => { const c = U.onSurface(hip, p, 0), q = U.onSurface(hip, p, .004), n = mul(sub(q, c), 1 / .004), d = sub(p, c); return d[0] * n[0] + d[1] * n[1] + d[2] * n[2] >= .003 ? p : q; };
+      const pastForamen = clearOfBone(add(ig, P(S.sx * .0, -.004, -.002))), overSpine = clearOfBone(lerp(pastForamen, behindSpine, .5));
+      const ipa = [o, add(lerp(o, ig, .5), P(0, -.004, -.003)), pastForamen, overSpine, behindSpine, ...canal, canalEnd];
+      art(S, iia, 'internal pudendal artery', '內陰動脈', ['Anterior division of the internal iliac artery', '內髂動脈前幹'], ['Leaves through the greater sciatic foramen below piriformis, curls round the ischial spine and re-enters through the lesser sciatic foramen into the pudendal canal on the lateral wall of the ischioanal fossa, then runs forward medial to the ischial tuberosity to the deep perineal pouch', '經坐骨大孔、梨狀肌下緣出骨盆，繞坐骨棘後經坐骨小孔，進入坐骨肛門窩外側壁的陰部管，在坐骨結節內側向前行，到會陰深部'],
         ['Perineum and external genitalia (with the pudendal nerve)', '會陰與外生殖器（與陰部神經伴行）'], [{pts: ipa, r: [.0022, .0012], samples: 30}]);
     }
     // ---- Nerves

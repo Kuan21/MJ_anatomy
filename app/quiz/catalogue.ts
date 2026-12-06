@@ -371,6 +371,9 @@ export interface QuizStructure {
   cardFields?: {label: string; zh: string; en?: string}[];
   /** A limb space (system 'space') has no mesh of its own: it is drawn as the structures that bound it, form its floor or roof and pass through it (all of the same catalogue). */
   space?: QuizSpace;
+  /** Structures (ids of this catalogue) that are parts of this one and are drawn with it as the target: a tap on any of them is right. A whole the model draws only as separate meshes (levator ani) has no mesh of its own; a structure with a marked
+   * region of its own (the bulb of the penis on the corpus spongiosum) keeps its mesh. */
+  parts?: string[];
   /** Pelvis quiz: the sex whose pelvis the structure belongs to (absent = both). A question is drawn on the pelvis of the target's sex (male when the target belongs to both); structures of the other sex are not drawn. */
   sex?: 'male' | 'female';
   /** Pelvis quiz: the female copy of a structure the male atlas holds under the same name (hip bone, sacrum, bladder…): drawn in a female scene, never asked. */
@@ -393,6 +396,10 @@ export const askedAtLevel = (s: {availability?: QuizAvailability}, level: 1 | 3)
 export const inLessons = (s: {availability?: QuizAvailability}) => s.availability?.lessons !== false;
 /** The future mock exam pool leaves a structure out when its availability says exam: false. */
 export const inMockExam = (s: {availability?: QuizAvailability}) => s.availability?.exam !== false;
+/** The ids drawn as the target of a question: the structure itself, the structures that bound or cross a space, and the parts of a whole. */
+export const targetMeshOwners = (target: QuizStructure): string[] => [target.id, ...(target.space?.members.map(m => m.id) ?? []), ...(target.parts ?? [])];
+/** Whether a tap on `pickedId` answers the question: the target, a member of a space question or a part of the target. */
+export const isRightPick = (target: QuizStructure, pickedId: string): boolean => pickedId === target.id || !!target.space?.members.some(m => m.id === pickedId) || !!target.parts?.includes(pickedId);
 export type SpaceRole = 'boundary' | 'roof' | 'floor' | 'content';
 export interface QuizSpace {
   /** Id of the region in app/mj-spaces.ts (SPACES). */
