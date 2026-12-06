@@ -151,8 +151,8 @@ export function build({atlasPart, nervePart, paokaoPart, writer}) {
   meshes.set('Lateral crus of superficial inguinal ring', crus(lowerSide[0], add(tubercle, [0, .002, .003])));
   meshes.set('Medial crus of superficial inguinal ring', crus(lowerSide[1], crestTop));
 
-  // transversalis fascia: a sheet just behind the deepest muscle layer, from the inguinal ligament up to y 1.0, open at the deep ring (polar grid round the ring)
-  const yTop = 1.0, xL = -.112, xR = -.008;
+  // transversalis fascia: a sheet just behind the deepest muscle layer, from the inguinal ligament up to y .965, open at the deep ring (polar grid round the ring)
+  const yTop = .965, xL = -.1, xR = -.008;
   const yLow = x => { const l = ligAt(x); return l ? l.top - .004 : .9; };
   const inside = p => p[0] >= xL && p[0] <= xR && p[1] <= yTop && p[1] >= yLow(p[0]);
   const zTF = (x, y) => { const l = ligAt(x), z = zTFat(x, y); return l && y < l.top + .006 ? Math.min(z, l.z + .002) : z; };

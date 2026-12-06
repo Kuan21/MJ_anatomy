@@ -124,7 +124,7 @@ const parts: OrganPartDef[] = [
     rel: b('Front wall: external oblique aponeurosis (with the internal oblique laterally). Back wall: transversalis fascia (with the conjoint tendon medially). Roof: arching fibres of the internal oblique and transversus abdominis. Floor: inguinal ligament (with the lacunar ligament medially).', '前壁：腹外斜肌腱膜（外側有腹內斜肌加強）。後壁：腹橫筋膜（內側有聯合肌腱加強）。頂：腹內斜肌與腹橫肌的弓狀纖維。底：腹股溝韌帶（內側有腔隙韌帶）。'),
     contents: b('Male: the spermatic cord. Female: the round ligament of the uterus. Both: the ilio-inguinal nerve (and the genital branch of the genitofemoral nerve).', '男性：精索。女性：子宮圓韌帶。兩性都有：髂腹股溝神經（以及生殖股神經的生殖支）。'),
     note: b('Because the two rings do not lie one behind the other and the walls tighten when the muscles contract, the canal is normally closed against raised abdominal pressure. An indirect inguinal hernia follows the canal from the deep ring.', '兩個環前後錯開，加上肌肉收縮時管壁會收緊，所以腹壓升高時通道平常是關閉的。間接腹股溝疝沿著管由深環進入。'),
-  }, {schematic: true, opacity: .4}),
+  }, {schematic: true, opacity: .5}),
   part('Deep inguinal ring', 'Deep inguinal ring', '深腹股溝環', 'canal', RING, {
     loc: b('The inner opening of the inguinal canal: an oval opening in the transversalis fascia about 1–1.5 cm above the midpoint of the inguinal ligament, just lateral to the inferior epigastric vessels. Drawn as the rim of the opening.', '腹股溝管的內口：腹橫筋膜上的卵圓形開口，位於腹股溝韌帶中點上方約 1 至 1.5 公分，緊靠下腹壁血管外側。這裡畫出開口的邊緣。'),
     rel: b('Its margin is carried out round the cord as the internal spermatic fascia. The ductus deferens hooks round the lateral side of the inferior epigastric artery here.', '邊緣隨精索延續為內精筋膜。輸精管在此繞過下腹壁動脈的外側。'),
@@ -202,7 +202,7 @@ const parts: OrganPartDef[] = [
     loc: b('The thin layer of fascia lining the inner surface of the transversus abdominis and rectus abdominis, between them and the extraperitoneal fat and peritoneum; only the part round the inguinal canal is shown.', '襯在腹橫肌與腹直肌內面的薄層筋膜，位在肌肉與腹膜外脂肪、腹膜之間；這裡只顯示腹股溝管附近的部分。'),
     rel: b('It forms the back wall of the inguinal canal; the deep ring is the opening in it, and its margin continues round the cord as the internal spermatic fascia. Below, it is attached along the inguinal ligament and continues into the femoral sheath.', '構成腹股溝管後壁；深環是它上面的開口，邊緣沿精索延續為內精筋膜。下方附著於腹股溝韌帶，並延續為股鞘。'),
     note: b('Weakness of the fascia in the inguinal triangle lets a direct inguinal hernia bulge forwards.', '腹股溝三角處的腹橫筋膜薄弱時，直接腹股溝疝會向前突出。'),
-  }, {schematic: true, opacity: .75}),
+  }, {schematic: true, opacity: .4}),
   part('Conjoint tendon', 'Conjoint tendon', '聯合肌腱', 'posterior', '#b9a670', {
     loc: b('The combined lower aponeurotic fibres of the internal oblique and transversus abdominis, behind the superficial ring.', '腹內斜肌與腹橫肌下部腱膜纖維合成的肌腱，位於淺環後方。'),
     course: b('From the arching lower fibres of the two muscles down to the pubic crest and the medial part of the pectineal line.', '由兩塊肌肉的弓狀下部纖維向下，附著於恥骨嵴與恥骨線內側部。'),
@@ -289,7 +289,7 @@ const parts: OrganPartDef[] = [
     loc: b('Only the pubic part and the front of the ilium are shown, for the attachments of the ligaments.', '只顯示恥骨部分與髂骨前部，用來表示各韌帶的附著處。'),
     rel: b('Landmarks used here: anterior superior iliac spine and pubic tubercle (ends of the inguinal ligament), pubic crest (medial crus, conjoint tendon), pectineal line (lacunar and pectineal ligaments), iliopubic eminence (iliopectineal ligament).', '這裡用到的標誌：髂前上棘與恥骨粗隆（腹股溝韌帶兩端）、恥骨嵴（內腳、聯合肌腱）、恥骨線（腔隙韌帶與恥骨梳韌帶）、髂恥隆起（髂恥韌帶）。'),
     note: b('Shown faded for orientation; it is not asked in the quiz here.', '淡化顯示作為定位，這裡不出題。'),
-  }, {opacity: .55, quiz: false}),
+  }, {opacity: .4, quiz: false}),
 
   // ---- card only
   note('Aponeurosis of internal oblique', 'Aponeurosis of internal oblique', '腹內斜肌腱膜', {
@@ -326,12 +326,12 @@ const parts: OrganPartDef[] = [
 
 export const INGUINAL: OrganDef = {
   id: 'inguinal', zh: '腹股溝管', en: 'Inguinal canal', manifest: 'models/organ/inguinal/inguinal.json',
-  groups, parts, coreGroups: ['canal', 'coverings', 'contents', 'ligaments', 'posterior'], zonesDefault: true, glassGroups: ['eo', 'muscles'],
+  groups, parts, coreGroups: ['canal', 'ligaments'], zonesDefault: true, glassGroups: ['eo', 'muscles'],
   presets: [
     {id: 'all', en: 'All', zh: '全部', show: ['eo', 'coverings', 'muscles', 'canal', 'contents', 'posterior', 'ligaments', 'vessels', 'bone', 'cardonly'], zones: true},
-    {id: 'canal', en: 'Canal and walls', zh: '管與管壁', show: ['canal', 'contents', 'posterior', 'ligaments', 'bone'], ghost: ['eo', 'muscles']},
-    {id: 'cord', en: 'Cord and coverings', zh: '精索與被膜', show: ['coverings', 'contents', 'canal'], ghost: ['bone']},
-    {id: 'back', en: 'From behind', zh: '由後方看', show: ['posterior', 'ligaments', 'vessels', 'contents', 'canal'], ghost: ['bone']},
+    {id: 'canal', en: 'Canal and walls', zh: '管與管壁', show: ['canal', 'contents', 'posterior', 'ligaments', 'bone'], ghost: ['eo', 'muscles'], zones: false},
+    {id: 'cord', en: 'Cord and coverings', zh: '精索與被膜', show: ['coverings', 'contents', 'canal'], ghost: ['bone'], zones: false},
+    {id: 'back', en: 'From behind', zh: '由後方看', show: ['posterior', 'ligaments', 'vessels', 'contents', 'canal'], ghost: ['bone'], zones: false},
   ],
   peelNote: '由淺而深：腹外斜肌與淺環 → 精索與睪丸的被膜 → 腹內斜肌、腹橫肌與腹直肌 → 腹股溝管與深環 → 精索內容物 → 後壁 → 韌帶與股環 → 血管 → 髖骨。',
   scope: [
