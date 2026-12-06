@@ -148,3 +148,13 @@ The kidney detail package (`models/organ/kidney/`, built by `scripts/organ-atlas
 
 The adrenal detail package (`models/organ/adrenal/`, built by `scripts/organ-atlas/adrenal.mjs`) shows both glands. The outer surface, the kidneys, the aorta, the inferior vena cava and the suprarenal and inferior phrenic vessels are BodyParts3D meshes (CC BY 4.0); the vessels are moved at build time by the renal hilum order shift of the main atlas. The capsule, the three zones of the cortex and the medulla are schematic nested surfaces built in this project from the outer surface (示意模型); they are not tissue sections.
 
+## Prostate and seminal vesicle detail mode (前列腺與精囊)
+
+The prostate detail package (`models/organ/prostate/`, built by `scripts/organ-atlas/prostate.mjs`) shows the male prostate, its ducts, the seminal vesicles and the pelvic part of the vasa deferentia.
+
+- Model: *3D Reference Object Library, prostate-male, v1.2*, HuBMAP / Human Reference Atlas (Cyberinfrastructure for Network Science Center, Indiana University), https://humanatlas.io
+- License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- Source file: https://cdn.humanatlas.io/digital-objects/ref-organ/prostate-male/v1.2/assets/3d-vh-m-prostate.glb
+- Modified: the zones, ducts, utricle, colliculus, seminal vesicles and vasa deferentia are fitted onto the BodyParts3D prostate and seminal vesicles (box fit and one smooth warp for the whole assembly), welded, and the finest ducts are reduced; the two sides of the seminal vesicles are separated; the zones are merged into one surface with a zone marking.
+- The bladder, the urethra and the rectum are BodyParts3D meshes (CC BY 4.0).
+
