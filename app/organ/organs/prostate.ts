@@ -112,7 +112,7 @@ const parts: OrganPartDef[] = [
       fn: {en: 'Stores some sperm and carries them on to the ejaculatory duct.', zh: '暫時貯存一些精子，並把它們送往射精管。'}, ...supply.vas, links: ['Left vas deferens', 'Right vas deferens', 'Ejaculatory ducts']}},
   {key: 'Prostatic venous plexus', en: 'Prostatic venous plexus', zh: '前列腺靜脈叢', group: 'info', color: '#5b7fb8', cardOnly: true, side: 'midline', quizSystem: 'venous',
     card: card(['A network of thin-walled veins between the capsule and the fascia sheath, at the front and sides of the prostate.', '位在被膜與筋膜鞘之間的薄壁靜脈網，在前列腺的前方與兩側。'],
-      ['It receives the deep dorsal vein of the penis in front and drains backwards to the internal iliac veins; it also communicates with the vertebral venous plexus.', '前方接收陰莖背深靜脈，向後注入內髂靜脈，也與椎靜脈叢相通。'],
+      ['It receives the deep dorsal vein of the penis in front and drains backwards to the internal iliac veins; it also communicates with the vertebral venous plexus.', '前方接收陰莖深背靜脈，向後注入內髂靜脈，也與椎靜脈叢相通。'],
       ['Drains the prostate and the bladder neck; it is a route by which prostate cancer can reach the vertebrae.', '引流前列腺與膀胱頸；前列腺癌可循這條路徑轉移到椎骨。'], {blood: supply.gland.blood, links: ['Prostate']})},
   {key: 'Lobes of prostate', en: 'Lobes of the prostate', zh: '前列腺的葉', group: 'info', color: '#c98f86', cardOnly: true, side: 'midline',
     card: gland(card(['The older, simpler way to divide the gland: a right and a left lateral lobe, a median (middle) lobe between the ejaculatory ducts and the urethra, and a narrow isthmus in front of the urethra.', '較早、較簡單的分法：左右側葉、位在射精管與尿道之間的中葉，以及尿道前方狹窄的峽部。'],
