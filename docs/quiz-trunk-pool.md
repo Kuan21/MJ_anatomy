@@ -37,16 +37,16 @@
 
 ### 資料卡
 
-資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：91 / 216；部分欄位有資料：38；完全沒有資料：87。
+資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：96 / 216；部分欄位有資料：38；完全沒有資料：82。
 
 | 系統 | 構造數 | 欄位齊全 | 部分有資料 | 完全沒有資料 |
 | --- | --- | --- | --- | --- |
 | 骨骼 | 27 | 4 | 6 | 17 |
 | 肌肉 | 17 | 17 | 0 | 0 |
-| 神經 | 36 | 16 | 0 | 20 |
+| 神經 | 36 | 18 | 0 | 18 |
 | 動脈 | 58 | 27 | 13 | 18 |
 | 靜脈 | 44 | 12 | 19 | 13 |
-| 腹盆器官構造 | 34 | 15 | 0 | 19 |
+| 腹盆器官構造 | 34 | 18 | 0 | 16 |
 
 ### 內臟的前後層次（前方的內臟變半透明）
 
@@ -467,32 +467,32 @@
 
 ## 骨盆與會陰（Pelvis and perineum）
 
-可出題：174 個構造（左右分開計），去掉左右後 107 個名稱。不出題：24 項（逐項列在下方）。
+可出題：179 個構造（左右分開計），去掉左右後 110 個名稱。不出題：24 項（逐項列在下方）。
 
 ### 各區段 × 類別（格內為「構造數 / 去掉左右後的名稱數」）
 
 | 區段 | 骨 | 肌肉 | 神經 | 動脈 | 靜脈 | 韌帶與筋膜 | 關節 | 特殊空間與孔 | 器官結構 | 合計 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 骨盆骨與韌帶 | 15 / 9 | — | — | — | — | — | 18 / 11 | 4 / 2 | — | 37 / 22 |
-| 盆壁與盆底肌 | — | 22 / 12 | — | — | — | 1 / 1 | — | — | 2 / 2 | 25 / 15 |
+| 盆壁與盆底肌 | — | 24 / 13 | — | — | — | 1 / 1 | — | — | 2 / 2 | 27 / 16 |
 | 盆腔血管 | — | — | — | 11 / 6 | 16 / 10 | — | — | — | — | 27 / 16 |
 | 盆腔神經 | — | — | 23 / 12 | — | — | — | — | — | — | 23 / 12 |
-| 男性生殖 | — | — | — | — | — | — | — | — | 12 / 8 | 12 / 8 |
+| 男性生殖 | — | — | — | — | — | — | — | — | 15 / 10 | 15 / 10 |
 | 女性生殖 | — | — | — | — | — | 15 / 8 | — | 2 / 2 | 25 / 17 | 42 / 27 |
 | 泌尿、直腸與腹膜 | — | — | — | — | — | 1 / 1 | — | — | 7 / 6 | 8 / 7 |
-| 全部 | 15 / 9 | 22 / 12 | 23 / 12 | 11 / 6 | 16 / 10 | 17 / 10 | 18 / 11 | 6 / 4 | 46 / 33 | 174 / 107 |
+| 全部 | 15 / 9 | 24 / 13 | 23 / 12 | 11 / 6 | 16 / 10 | 17 / 10 | 18 / 11 | 6 / 4 | 49 / 35 | 179 / 110 |
 
 ### 各區段的構造
 
 **骨盆骨與韌帶（22）**：Anterior sacro-iliac ligament（薦髂前韌帶）；Coccyx（尾骨）；Hip bone（髖骨）；Iliac crest（髂脊）；Iliolumbar ligament（髂腰韌帶）；Inferior pubic ligament（恥骨下韌帶）；Intercornual ligament（角間韌帶）；Interosseous sacro-iliac ligament（薦髂骨間韌帶）；Interpubic disc（恥骨間盤）；Ischial tuberosity（坐骨粗隆）；Obturator canal（閉孔管）；Obturator foramen（閉孔）；Posterior sacro-iliac ligament（薦髂後韌帶）；Pubic symphysis（恥骨聯合）；Pubic tubercle（恥骨粗隆）；Sacrococcygeal symphysis（薦尾聯合）；Sacrospinous ligament（薦棘韌帶）；Sacrotuberous ligament（薦粗隆韌帶）；Sacrum（薦骨）；Spine of ischium（坐骨棘）；Superior pubic ligament（恥骨上韌帶）；Tubercle of iliac crest（髂脊結節）
 
-**盆壁與盆底肌（15）**：Bulbospongiosus（球海綿體肌）；Coccygeus（尾骨肌）；Deep transverse perineal muscle（會陰深橫肌）；External anal sphincter（肛門外括約肌）；External urethral sphincter（尿道外括約肌）；Iliococcygeus（髂骨尾骨肌）；Ischiocavernosus（坐骨海綿體肌）；Obturator internus（閉孔內肌）；Perineal body（會陰體）；Perineal membrane（會陰膜）；Piriformis（梨狀肌）；Pubococcygeus（恥骨尾骨肌）；Puborectalis（恥骨直腸肌）；Superficial transverse perineal muscle（會陰淺橫肌）；Tendinous arch of levator ani（提肛肌腱弓）
+**盆壁與盆底肌（16）**：Bulbospongiosus（球海綿體肌）；Coccygeus（尾骨肌）；Deep transverse perineal muscle（會陰深橫肌）；External anal sphincter（肛門外括約肌）；External urethral sphincter（尿道外括約肌）；Iliococcygeus（髂骨尾骨肌）；Ischiocavernosus（坐骨海綿體肌）；Levator ani（提肛肌）；Obturator internus（閉孔內肌）；Perineal body（會陰體）；Perineal membrane（會陰膜）；Piriformis（梨狀肌）；Pubococcygeus（恥骨尾骨肌）；Puborectalis（恥骨直腸肌）；Superficial transverse perineal muscle（會陰淺橫肌）；Tendinous arch of levator ani（提肛肌腱弓）
 
 **盆腔血管（16）**：Deep dorsal vein of penis（陰莖深背靜脈）；Dorsal artery of penis（陰莖背動脈）；External iliac artery（外髂動脈）；External iliac vein（外髂靜脈）；Internal iliac artery（內髂動脈）；Internal iliac vein（內髂靜脈）；Internal pudendal artery（內陰動脈）；Internal pudendal vein（內陰靜脈）；Lateral sacral vein（外側薦靜脈）；Median sacral vein（正中薦靜脈）；Obturator vein（閉孔靜脈）；Superficial dorsal vein of penis（陰莖淺背靜脈）；Superior rectal artery（上直腸動脈）；Superior rectal vein（上直腸靜脈）；Uterine artery（子宮動脈）；Uterine vein（子宮靜脈）
 
 **盆腔神經（12）**：Accessory obturator nerve（副閉孔神經）；Anterior branch of obturator nerve（閉孔神經前支）；Hypogastric nerve（腹下神經）；Inferior hypogastric plexus（下腹下神經叢）；Lumbosacral trunk（腰薦神經幹）；Nerve to obturator internus（閉孔內肌神經）；Nerve to piriformis muscle（梨狀肌神經）；Obturator nerve（閉孔神經）；Posterior branch of obturator nerve（閉孔神經後支）；Pudendal nerve（陰部神經）；Sacral plexus（薦神經叢）；Superior hypogastric plexus（上腹下神經叢）
 
-**男性生殖（8）**：Corpus cavernosum of penis（陰莖海綿體）；Corpus spongiosum of penis（尿道海綿體）；Deferent duct（輸精管）；Epididymis（副睪）；Glans penis（龜頭）；Prostate（前列腺）；Seminal vesicle（精囊）；Testis（睪丸）
+**男性生殖（10）**：Bulb of penis（陰莖球）；Corpus cavernosum of penis（陰莖海綿體）；Corpus spongiosum of penis（尿道海綿體）；Crus of penis（陰莖腳）；Deferent duct（輸精管）；Epididymis（副睪）；Glans penis（龜頭）；Prostate（前列腺）；Seminal vesicle（精囊）；Testis（睪丸）
 
 **女性生殖（27）**：Ampulla of uterine tube（輸卵管壺腹）；Body of clitoris（陰蒂體）；Body of uterus（子宮體）；Broad ligament of uterus（子宮闊韌帶）；Bulb of vestibule（前庭球）；Cardinal ligament of uterus（子宮主韌帶（子宮頸橫韌帶））；Cervicovaginal junction（子宮頸陰道交界）；Cervix of uterus（子宮頸）；Crus of clitoris（陰蒂腳）；Fimbriae of uterine tube（輸卵管繖）；Fundus of uterus（子宮底）；Glans of clitoris（陰蒂頭）；Greater vestibular gland（大前庭腺）；Infundibulum of uterine tube（輸卵管漏斗）；Isthmus of uterine tube（輸卵管峽部）；Lower uterine segment（子宮下段）；Mesosalpinx（輸卵管繫膜）；Mesovarium（卵巢繫膜）；Ovarian ligament（卵巢韌帶）；Ovary（卵巢）；Rectouterine pouch（子宮直腸陷凹）；Round ligament of uterus（子宮圓韌帶）；Suspensory ligament of ovary（卵巢懸韌帶）；Uterine cornua（子宮角）；Uterosacral ligament（子宮骶韌帶）；Vagina（陰道）；Vesicouterine pouch（膀胱子宮陷凹）
 
@@ -500,17 +500,17 @@
 
 ### 資料卡
 
-資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：85 / 174；部分欄位有資料：6；完全沒有資料：83。
+資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：104 / 179；部分欄位有資料：6；完全沒有資料：69。
 
 | 系統 | 構造數 | 欄位齊全 | 部分有資料 | 完全沒有資料 |
 | --- | --- | --- | --- | --- |
 | 骨骼 | 19 | 5 | 3 | 11 |
-| 肌肉 | 22 | 13 | 0 | 9 |
+| 肌肉 | 24 | 15 | 0 | 9 |
 | 神經 | 23 | 8 | 0 | 15 |
 | 動脈 | 11 | 4 | 1 | 6 |
 | 靜脈 | 16 | 2 | 2 | 12 |
-| 腹盆器官構造 | 65 | 51 | 0 | 14 |
-| 關節構造 | 18 | 2 | 0 | 16 |
+| 腹盆器官構造 | 68 | 54 | 0 | 14 |
+| 關節構造 | 18 | 16 | 0 | 2 |
 
 ### 內臟的前後層次（前方的內臟變半透明）
 
@@ -567,7 +567,7 @@
 
 ### 必考清單的覆蓋
 
-必考清單要求 3D 的 169 項：本區出題 70 項；沒有出題 99 項（主站沒有該構造的模型，或屬器官詳細模式／其他區域的 Quiz；缺項記入 ROADMAP，考試後才做）。
+必考清單要求 3D 的 169 項：本區出題 73 項；沒有出題 96 項（主站沒有該構造的模型，或屬器官詳細模式／其他區域的 Quiz；缺項記入 ROADMAP，考試後才做）。
 
 沒有出題的項目：
 
@@ -578,7 +578,6 @@
 - Medial umbilical ligament（內側臍韌帶）
 - Lateral ligament of bladder（膀胱外側韌帶）
 - Pelvic diaphragm（骨盆膈）
-- Levator ani（提肛肌）
 - Anococcygeal ligament（肛尾韌帶）
 - Puboanalis（恥骨肛門肌）
 - Puboperinealis（恥骨會陰肌）
@@ -586,8 +585,6 @@
 - Pubovaginalis (sphincter vaginae)（恥骨陰道肌（陰道括約肌））
 - Compressor urethrae（尿道壓迫肌）
 - Urethrovaginal sphincter（尿道陰道括約肌）
-- Bulb of penis（陰莖球）
-- Crus of penis（陰莖腳）
 - Penis（陰莖）
 - Suspensory ligament of penis（陰莖懸韌帶）
 - Fundiform ligament of penis（陰莖襻韌帶）

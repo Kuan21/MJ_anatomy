@@ -4148,20 +4148,6 @@
    "fraction": 0.0008939746111210441,
    "severity": 3.5
   },
-  "stretch|FJ3513|hip flexion 120 knee flexion 130": {
-   "name": "Left inferior gluteal vein",
-   "measure": 38,
-   "reason": "triangles stretch beyond 2x at hip flexion 120 knee flexion 130: skin weights jump across the joint; to be smoothed in the motion fixes (stabilisation section 2 A)",
-   "fraction": 0.015224358974358974,
-   "severity": 2.2
-  },
-  "stretch|FJ3606|hip flexion 120 knee flexion 130": {
-   "name": "Right inferior gluteal vein",
-   "measure": 62,
-   "reason": "triangles stretch beyond 2x at hip flexion 120 knee flexion 130: skin weights jump across the joint; to be smoothed in the motion fixes (stabilisation section 2 A)",
-   "fraction": 0.02450592885375494,
-   "severity": 2.3
-  },
   "stretch|HRAF-skin|head extension 35": {
    "name": "Skin",
    "measure": 40,
@@ -4739,6 +4725,13 @@
    "reason": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項",
    "fraction": 0.336,
    "severity": 17
+  },
+  "stretch|PK:Left facial artery|head extension 35": {
+   "name": "Left facial artery",
+   "measure": 3,
+   "reason": "triangles stretch beyond 2x at head extension 35: the schematic facial artery follows the neck soft-tissue skin weights, which stretch the same way as the 15 neck stretch exceptions; not a vessel connection error. User approved 2026-11-22 (option A); to be removed when the neck skin weights are smoothed (option C).",
+   "fraction": 0.0004180602006688963,
+   "severity": 3
   }
  }
 }
