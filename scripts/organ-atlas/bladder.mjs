@@ -42,7 +42,12 @@ export async function build({atlasPart, writer, download}) {
   const tp = writer.addMesh('Trigone of bladder', tw.positions, tw.indices, {}); tp.triLine = writer.addBytes(ridge);
   part('Right ureteric orifice', orR); part('Left ureteric orifice', orL); part('Bladder neck smooth muscle', neckM);
   // context from the atlas: the lower ureters, the urethra, the prostate, the seminal vesicles
-  const lowerUreter = (idU) => { const u = atlasPart(idU); let lo = 1e9; for (let i = 1; i < u.positions.length; i += 3) lo = Math.min(lo, u.positions[i]); const c = clipPlane(u.positions, u.indices, [0, 1, 0], lo + .06); return c; };
-  part('Left ureter', lowerUreter('FJ3144')); part('Right ureter', lowerUreter('FJ3146')); part('Urethra', atlasPart('FJ3148')); part('Prostate', atlasPart('FJ3139')); part('Left seminal vesicle', atlasPart('FJ3137')); part('Right seminal vesicle', atlasPart('FJ3143'));
+  const lowerUreter = (idU, orif) => { const u = atlasPart(idU); let lo = 1e9; for (let i = 1; i < u.positions.length; i += 3) lo = Math.min(lo, u.positions[i]); const c = clipPlane(u.positions, u.indices, [0, 1, 0], lo + .06);
+    // the registered bladder sits a little off the atlas ureter, so the lower end is eased onto the ureteric orifice: the end of the tube is moved to the orifice and the movement fades out 5.8 cm higher up (the top of the piece)
+    const P = c.positions; let sx = 0, sy = 0, sz = 0, n = 0; for (let i = 0; i < P.length; i += 3) if (P[i + 1] < lo + .004) { sx += P[i]; sy += P[i + 1]; sz += P[i + 2]; n++; }
+    const E = [sx / n, sy / n, sz / n], d = sub(orif, E);
+    for (let i = 0; i < P.length; i += 3) { const k = Math.min(1, Math.max(0, (P[i + 1] - lo) / .058)), w = 1 - k * k * (3 - 2 * k); P[i] += w * d[0]; P[i + 1] += w * d[1]; P[i + 2] += w * d[2]; }
+    return c; };
+  part('Left ureter', lowerUreter('FJ3144', cL)); part('Right ureter', lowerUreter('FJ3146', cR)); part('Urethra', atlasPart('FJ3148')); part('Prostate', atlasPart('FJ3139')); part('Left seminal vesicle', atlasPart('FJ3137')); part('Right seminal vesicle', atlasPart('FJ3143'));
   return {stats: {...reg.report, zone: [1, 2, 3, 4].map(z => zone.reduce((a, x) => a + (x === z), 0)), ridgeTriangles: ridge.reduce((a, x) => a + x, 0), orificesMm: +(sl * 1000).toFixed(1)}};
 }
