@@ -3,6 +3,25 @@
 import {sub, add, mul, unit, len, lerp} from '../lib/paokao-util.mjs';
 import {posteriorBorder} from '../lib/bone-regions.mjs';
 
+// Centripetal Catmull-Rom through the key points, resampled to n control points at equal arc length (round bends, no overshoot or kinks between close points).
+function smoothPts(K, n) {
+  const d = (a, b) => Math.sqrt(len(sub(a, b))), ext = [add(K[0], sub(K[0], K[1])), ...K, add(K[K.length - 1], sub(K[K.length - 1], K[K.length - 2]))], dense = [];
+  for (let s = 1; s < ext.length - 2; s++) {
+    const [p0, p1, p2, p3] = [ext[s - 1], ext[s], ext[s + 1], ext[s + 2]], t1 = d(p0, p1), t2 = t1 + d(p1, p2), t3 = t2 + d(p2, p3);
+    for (let k = 0; k < 24; k++) {
+      const t = t1 + (t2 - t1) * k / 24, L = (a, b, ta, tb) => a.map((x, i) => (tb - t) / (tb - ta) * x + (t - ta) / (tb - ta) * b[i]);
+      const A1 = L(p0, p1, 0, t1), A2 = L(p1, p2, t1, t2), A3 = L(p2, p3, t2, t3);
+      dense.push(L(L(A1, A2, 0, t2), L(A2, A3, t1, t3), t1, t2));
+    }
+  }
+  dense.push(K[K.length - 1]);
+  const cum = [0]; for (let i = 1; i < dense.length; i++) cum.push(cum[i - 1] + len(sub(dense[i], dense[i - 1])));
+  return Array.from({length: n}, (_, j) => {
+    const target = cum[cum.length - 1] * j / (n - 1); let i = 1; while (i < cum.length - 1 && cum[i] < target) i++;
+    return lerp(dense[i - 1], dense[i], (target - cum[i - 1]) / (cum[i] - cum[i - 1] || 1));
+  });
+}
+
 const SIDES = [{w: 'Right', l: 'right', sx: -1, zh: '右', s: 'r'}, {w: 'Left', l: 'left', sx: 1, zh: '左', s: 'l'}];
 
 export default function lowerLimb(U) {
@@ -125,17 +144,18 @@ export default function lowerLimb(U) {
         ['Gluteus maximus, the upper hamstrings and the sciatic nerve (artery to the sciatic nerve)', '臀大肌、膕繩肌上部與坐骨神經'], [{pts: [o, add(lerp(o, ig, .5), P(0, -.004, -.004)), ig, add(lerp(ig, igTo, .5), P(0, -.006, -.004)), igTo], r: [.0028, .0014], samples: 30}]);
       // The internal pudendal artery: out through the greater sciatic foramen below piriformis, behind the ischial spine, then through the lesser sciatic foramen into the pudendal canal. The canal is a split in the fascia of obturator internus on the lateral wall of the ischioanal fossa: the artery runs down the inner face of the ischium (medial to the ischial tuberosity, 3-4 cm above its lower border) and forward along the ischiopubic ramus to the deep perineal pouch, where it divides into the artery to the bulb, the deep artery and the dorsal artery of the penis / clitoris. The points are on the muscle (3.5 mm off its pelvic face), so the vessel neither enters the muscle nor the bone.
       const IT = U.extreme(hip, P(0, -1, -.35), {y: [.82, .90]}), ISP = posteriorBorder(U.mesh(hip), IT).spine, oi = `${S.w} obturator internus`;
-      const behindSpine = U.onSurface(hip, add(ISP, P(-S.sx * .008, .002, -.006)), .004);
+      const aroundSpine = U.onSurface(hip, add(ISP, P(-S.sx * .008, -.004, -.006)), .004);
       const canal = [P(.042, .878, -.060), P(.040, .858, -.052), P(.030, .851, -.042)].map(([x, y, z]) => U.onSurface(oi, P(S.sx * x, y, z), .0035));
       // the end is in the deep perineal pouch, 2.5 cm from the midline and 3 cm behind the front of the ramus; the dorsal artery of the penis starts there, and the artery ends on its first point when the atlas has one
       const endRaw = U.onSurface(oi, P(S.sx * .025, .847, -.032), .0035), dorsal = `${S.w} dorsal artery of penis`, dTips = U.has(dorsal) ? U.tips(dorsal, .004) : [];
       const dTip = dTips.length ? dTips.reduce((a, t) => t[2] < a[2] ? t : a) : null, canalEnd = dTip && len(sub(dTip, endRaw)) < .012 ? dTip : endRaw;
       // the short stretch round the spine keeps 3 mm off the bone: a point nearer than that is moved to 4 mm outside the nearest face
       const clearOfBone = p => { const c = U.onSurface(hip, p, 0), q = U.onSurface(hip, p, .004), n = mul(sub(q, c), 1 / .004), d = sub(p, c); return d[0] * n[0] + d[1] * n[1] + d[2] * n[2] >= .003 ? p : q; };
-      const pastForamen = clearOfBone(add(ig, P(S.sx * .0, -.004, -.002))), overSpine = clearOfBone(lerp(pastForamen, behindSpine, .5));
-      const ipa = [o, add(lerp(o, ig, .5), P(0, -.004, -.003)), pastForamen, overSpine, behindSpine, ...canal, canalEnd];
+      const pastForamen = clearOfBone(add(ig, P(0, .010, -.004)));
+      // the key points are joined by a centripetal spline and re-spaced evenly along it, so the turn round the spine is one round bend (about 3 mm radius, more than the tube radius) and does not fold
+      const ipa = smoothPts([o, add(lerp(o, ig, .5), P(0, -.004, -.003)), pastForamen, aroundSpine, ...canal, canalEnd], 14);
       art(S, iia, 'internal pudendal artery', '內陰動脈', ['Anterior division of the internal iliac artery', '內髂動脈前幹'], ['Leaves through the greater sciatic foramen below piriformis, curls round the ischial spine and re-enters through the lesser sciatic foramen into the pudendal canal on the lateral wall of the ischioanal fossa, then runs forward medial to the ischial tuberosity to the deep perineal pouch', '經坐骨大孔、梨狀肌下緣出骨盆，繞坐骨棘後經坐骨小孔，進入坐骨肛門窩外側壁的陰部管，在坐骨結節內側向前行，到會陰深部'],
-        ['Perineum and external genitalia (with the pudendal nerve)', '會陰與外生殖器（與陰部神經伴行）'], [{pts: ipa, r: [.0022, .0012], samples: 30}]);
+        ['Perineum and external genitalia (with the pudendal nerve)', '會陰與外生殖器（與陰部神經伴行）'], [{pts: ipa, r: [.0022, .0012], samples: 39}]);
     }
     // ---- Nerves
     {
