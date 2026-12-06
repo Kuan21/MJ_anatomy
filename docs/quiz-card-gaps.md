@@ -1160,14 +1160,13 @@
 
 （全部完整）
 
-### 神經：8 / 18 項資料完整
+### 神經：9 / 18 項資料完整
 
 - 大內臟神經（greater splanchnic nerve）：缺 來源、走向、主要分支、支配範圍
 - 小內臟神經（lesser splanchnic nerve）：缺 來源、走向、主要分支、支配範圍
 - 最小內臟神經（least splanchnic nerve）：缺 來源、走向、主要分支、支配範圍
 - 腹腔神經節（celiac ganglion）：缺 來源、走向、主要分支、支配範圍
 - 主動脈腎神經節（aorticorenal ganglion）：缺 來源、走向、主要分支、支配範圍
-- 上腸繫膜神經節（superior mesenteric ganglion）：缺 來源、走向、主要分支、支配範圍
 - 腎神經節（renal ganglion）：缺 來源、走向、主要分支、支配範圍
 - 交感神經幹腰段（lumbar part of sympathetic trunk）：缺 來源、走向、主要分支、支配範圍
 - 薦交感神經幹（sacral sympathetic trunk）：缺 來源、走向、主要分支、支配範圍
@@ -1232,7 +1231,7 @@
 - 腰靜脈（Lumbar vein）：缺 來源、走向、主要分支、引流範圍
 - 乙狀結腸靜脈（Sigmoid vein）：缺 來源、走向、主要分支、引流範圍
 
-### 腹盆器官構造：13 / 30 項資料完整
+### 腹盆器官構造：16 / 30 項資料完整
 
 - 胰臟（Pancreas）：缺 說明
 - 胰管（Pancreatic duct）：缺 說明
@@ -1240,15 +1239,12 @@
 - 升結腸（Ascending colon）：缺 說明
 - 降結腸（Descending colon）：缺 說明
 - 游離結腸帶（Taenia libera）：缺 說明
-- 結腸繫膜帶（Taenia mesocolica）：缺 說明
-- 網膜帶（Taenia omentalis）：缺 說明
 - 橫結腸（Transverse colon）：缺 說明
 - 迴腸（Ileum）：缺 說明
 - 空腸（Jejunum）：缺 說明
 - 腎上腺（adrenal gland）：缺 說明
 - 腎臟（kidney）：缺 說明
 - 小腸繫膜（Mesentery of small intestine）：缺 說明
-- 橫結腸繫膜（Transverse mesocolon）：缺 說明
 - 腹直肌鞘（Rectus sheath）：缺 說明
 - 主動脈裂孔（Aortic hiatus）：缺 說明
 
@@ -1303,7 +1299,7 @@
 - 上直腸靜脈（Superior rectal vein）：缺 主要分支
 - 子宮靜脈（uterine vein）：缺 來源、走向、主要分支、引流範圍
 
-### 腹盆器官構造：34 / 45 項資料完整
+### 腹盆器官構造：36 / 46 項資料完整
 
 - 提肛肌腱弓（Tendinous arch of levator ani）：缺 說明
 - 直腸（Rectum）：缺 說明
@@ -1313,22 +1309,13 @@
 - 陰蒂腳（crus of clitoris）：缺 說明
 - 前庭球（bulb of vestibule）：缺 說明
 - 大前庭腺（greater vestibular gland）：缺 說明
-- 會陰膜（Perineal membrane）：缺 說明
 - 會陰體（Perineal body）：缺 說明
-- 盆腔腹膜（Pelvic peritoneum）：缺 說明
+- 陰莖腳（crus of penis）：缺 說明
 
-### 關節構造：1 / 11 項資料完整
+### 關節構造：9 / 11 項資料完整
 
-- 恥骨下韌帶（Inferior pubic ligament）：缺 所屬關節、附著與連結、功能
 - 恥骨間盤（Interpubic disc）：缺 所屬關節、附著與連結、功能
-- 恥骨上韌帶（Superior pubic ligament）：缺 所屬關節、附著與連結、功能
-- 薦棘韌帶（sacrospinous ligament）：缺 所屬關節、附著與連結、功能
-- 薦粗隆韌帶（sacrotuberous ligament）：缺 所屬關節、附著與連結、功能
-- 薦髂前韌帶（anterior sacro-iliac ligament）：缺 所屬關節、附著與連結、功能
-- 薦髂骨間韌帶（interosseous sacro-iliac ligament）：缺 所屬關節、附著與連結、功能
-- 薦髂後韌帶（posterior sacro-iliac ligament）：缺 所屬關節、附著與連結、功能
 - 薦尾聯合（Sacrococcygeal symphysis）：缺 所屬關節、附著與連結、功能
-- 角間韌帶（intercornual ligament）：缺 所屬關節、附著與連結、功能
 
 ## 胃（Stomach）
 
@@ -1398,7 +1385,33 @@
 
 （全部完整）
 
-## 膀胱（Urinary bladder）
+## 小腸與大腸（Small and large intestine）
+
+### 神經：5 / 5 項資料完整
+
+（全部完整）
+
+### 動脈：13 / 13 項資料完整
+
+（全部完整）
+
+### 靜脈：7 / 7 項資料完整
+
+（全部完整）
+
+### 內臟器官構造：22 / 22 項資料完整
+
+（全部完整）
+
+## 腎上腺（Adrenal gland）
+
+### 動脈：3 / 3 項資料完整
+
+（全部完整）
+
+### 靜脈：1 / 1 項資料完整
+
+（全部完整）
 
 ### 內臟器官構造：7 / 7 項資料完整
 

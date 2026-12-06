@@ -17,7 +17,6 @@ const OrganDetail = lazy(() => import('../app/organ/organ-detail'));
 const EyeDetail = lazy(() => import('../app/organ/eye'));
 const EarDetail = lazy(() => import('../app/ear-detail'));
 const SwallowAnimation = lazy(() => import('../app/swallow/swallow-animation'));
-const CranialNervesAnimation = lazy(() => import('../app/cranial-nerves/cn-animation'));
 import {QUIZ_REGIONS, isExam, isLearnHub, isQuizHub, learnRegionOfHash, regionOfHash} from '../app/quiz/catalogue';
 /** The Skeleton v2 lab is a developer preview: it opens only with ?dev=1 (optionally ?dev=1&lab=skeleton-v2) and has no link in the product. */
 const devLab = () => {
@@ -58,7 +57,7 @@ function App() {
   }, [hash, hub, quiz, learn, learnHub, exam, viscera]);
   if (stale) return <Trouble title="網站已更新，請重新載入後再開啟這個畫面。"/>;
   return <ErrorBoundary><Suspense fallback={<div role="status" style={{padding: 32}}>正在載入 MJ Anatomy…</div>}>
-    {page === '#/organ/heart' ? <HeartDetail/> : page === '#/organ/brain' ? <BrainDetail/> : page === '#/organ/eye' ? <EyeDetail/> : page === '#/organ/ear' ? <EarDetail/> : page === '#/animation/cranial-nerves' ? <CranialNervesAnimation onClose={() => {location.hash = '';}}/> : page === '#/animation/swallow' ? <SwallowAnimation onClose={() => {location.hash = '';}}/> : viscera ? <OrganDetail key={viscera} id={viscera}/> : hub ? <QuizSetup/> : page === '#/quiz/run' ? <QuizRun/> : learnHub ? <LearnHub/> : learn ? <LearnRegion key={learn} region={learn}/> : exam ? <ExamPage/> : quiz ? <RegionQuiz key={quiz} region={quiz}/> : devLab() ? <SkeletonLab/> : <Home initialRegion={hash === '#/atlas/lower' ? 'lower' : hash === '#/atlas/upper' ? 'upper' : 'whole'}/>}
+    {page === '#/organ/heart' ? <HeartDetail/> : page === '#/organ/brain' ? <BrainDetail/> : page === '#/organ/eye' ? <EyeDetail/> : page === '#/organ/ear' ? <EarDetail/> : page === '#/animation/cranial-nerves' ? <BrainDetail initialCranial/> : page === '#/animation/swallow' ? <SwallowAnimation onClose={() => {location.hash = '';}}/> : viscera ? <OrganDetail key={viscera} id={viscera}/> : hub ? <QuizSetup/> : page === '#/quiz/run' ? <QuizRun/> : learnHub ? <LearnHub/> : learn ? <LearnRegion key={learn} region={learn}/> : exam ? <ExamPage/> : quiz ? <RegionQuiz key={quiz} region={quiz}/> : devLab() ? <SkeletonLab/> : <Home initialRegion={hash === '#/atlas/lower' ? 'lower' : hash === '#/atlas/upper' ? 'upper' : 'whole'}/>}
   </Suspense></ErrorBoundary>;
 }
 createRoot(document.getElementById('root')!).render(<App/>);

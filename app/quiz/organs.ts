@@ -28,6 +28,12 @@ export const ORGAN_QUIZ: Record<OrganId, OrganQuiz> = {
     frame: {x: .13, z: [-.04, .11]},
     sections: [section('all', '全部', 'All'), section('zones', '各部分與各面', 'Parts and surfaces'), section('marks', '乳突、彎曲與脾門', 'Papillae, flexure and hilum'), section('ducts', '膽管與胰管', 'Bile and pancreatic ducts'), section('arteries', '動脈', 'Arteries'), section('veins', '靜脈（含門靜脈屬支）', 'Veins and portal tributaries'), section('nerves', '神經', 'Nerves'), section('muscles', '相關肌肉與韌帶', 'Related muscles and ligaments')],
   },
+  adrenal: {
+    label: '腎上腺', english: 'Adrenal gland', tag: '腎上腺篇', blurb: '腎上腺的前面、後面與腎面，皮質的球狀帶、束狀帶、網狀帶與髓質，以及腎上腺的動脈與靜脈',
+    scope: '採用腎上腺詳細模型（左右兩側，解剖姿勢，由前方觀看）。腎上腺外表面與三個面是圖譜的腎上腺模型；皮質三個帶與髓質是畫在腺體內部的示意層，厚度依腺體各處厚度的比例畫出；血管取自圖譜。被膜、皮質與上腎上腺動脈只有資訊卡。',
+    systems: ['viscera', 'arterial', 'venous'], frame: {x: .13, z: [-.06, .08], organ: true},
+    sections: [section('all', '全部腎上腺', 'Adrenal gland'), section('surfaces', '前面、後面與腎面', 'Surfaces'), section('cortex', '皮質的三個帶', 'Zones of the cortex'), section('medulla', '髓質', 'Medulla'), section('arteries', '動脈', 'Arteries'), section('veins', '靜脈', 'Veins')],
+  },
   'liver-gallbladder': {
     label: '肝、膽囊與膽道', english: 'Liver, gallbladder and biliary tract', tag: '肝膽篇',
     blurb: '肝的四葉、肝門、裸區與韌帶、膽囊各部、肝內外膽管，以及肝的動脈、門靜脈、肝靜脈與神經',
@@ -40,6 +46,13 @@ export const ORGAN_QUIZ: Record<OrganId, OrganQuiz> = {
     scope: '採用膀胱詳細模型（男性膀胱，解剖姿勢，由前方觀看）。膀胱壁、三角區、輸尿管口與頸部肌由參考圖譜的膀胱模型對位到圖譜膀胱後修改而成；尖、體、底、頸是標示在同一個膀胱表面上的位置，邊界為示意。壁層、黏膜、正中臍韌帶、膀胱垂與尿道內口只有資訊卡。',
     systems: ['viscera'], frame: {x: .1, z: [-.06, .06], organ: true},
     sections: [section('all', '全部膀胱', 'Urinary bladder'), section('zones', '尖、體、底、頸', 'Apex, body, fundus and neck'), section('interior', '內部：三角區與輸尿管口', 'Inside: trigone and orifices')],
+  },
+  intestines: {
+    label: '小腸與大腸', english: 'Small and large intestine', tag: '腸篇',
+    blurb: '空腸、迴腸、迴盲部與闌尾，結腸各段、結腸彎、結腸帶、結腸袋與腸脂垂，直腸、肛管與肛門，腸繫膜，以及腸的動脈、靜脈與神經',
+    scope: '採用小腸與大腸的詳細模型（解剖姿勢，由前方觀看）。結腸各段、結腸袋、結腸彎、迴盲瓣、直腸、肛管與肛門都是標示在模型表面上的位置，邊界為示意；腸脂垂、空腸動脈、迴腸動脈、下腸繫膜神經節與各神經叢是依一般描述畫成的示意模型。',
+    frame: {x: .17, z: [-.1, .12]},
+    sections: [section('all', '全部', 'All'), section('organs', '小腸、大腸與闌尾', 'Bowel and appendix'), section('zones', '結腸與直腸各部', 'Parts of the colon and rectum'), section('marks', '結腸袋、結腸彎、迴盲瓣與肛門', 'Haustra, flexures, valve and anus'), section('wall', '結腸帶與腸脂垂', 'Taeniae and omental appendices'), section('peritoneum', '腸繫膜', 'Mesenteries'), section('muscles', '相關肌肉', 'Related muscles'), section('arteries', '動脈', 'Arteries'), section('veins', '靜脈', 'Veins'), section('nerves', '神經', 'Nerves')],
   },
 };
 export const organQuizRegion = (id: OrganId): QuizRegionDef => {
