@@ -12,14 +12,14 @@
 | elbow flexion 140 (limit) | 327 | 1 | 2.7 |
 | wrist flexion 80 (limit) | 327 | 0 | 0.3 |
 | wrist flexion -70 (limit) | 327 | 8 | 2.4 |
-| hip flexion 90 | 310 | 7 | 43.7 |
-| knee flexion 90 | 310 | 2 | 5.5 |
-| hip flexion 120 + knee 130 (limit) | 310 | 13 | 57.9 |
-| hip extension -20 (limit) | 310 | 3 | 10.4 |
-| ankle dorsiflexion 20 (limit) | 310 | 0 | 0 |
-| ankle plantar flexion -30 (limit) | 310 | 0 | 1.7 |
-| hip abduction 35 (limit) | 310 | 3 | 5.8 |
-| hip rotation 20 (limit) | 310 | 4 | 8.7 |
+| hip flexion 90 | 312 | 7 | 43.7 |
+| knee flexion 90 | 312 | 2 | 5.5 |
+| hip flexion 120 + knee 130 (limit) | 312 | 13 | 57.9 |
+| hip extension -20 (limit) | 312 | 3 | 10.4 |
+| ankle dorsiflexion 20 (limit) | 312 | 0 | 0 |
+| ankle plantar flexion -30 (limit) | 312 | 0 | 1.7 |
+| hip abduction 35 (limit) | 312 | 3 | 5.8 |
+| hip rotation 20 (limit) | 312 | 4 | 8.7 |
 
 連接管背端與所屬血管分離超過 2 mm 的組合：8 個。
 
