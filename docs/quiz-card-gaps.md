@@ -734,7 +734,7 @@
 
 ## 頭頸（Head and neck）
 
-### 骨骼：1 / 70 項資料完整
+### 骨骼：43 / 70 項資料完整
 
 - 舌骨（Hyoid bone）：缺 附著肌肉
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
@@ -763,48 +763,6 @@
 - 枕骨（Occipital bone）：缺 附著肌肉
 - 蝶骨（Sphenoid bone）：缺 附著肌肉
 - 犁骨（Vomer）：缺 附著肌肉
-- 乳突（mastoid process）：缺 主要標誌、相關關節、附著肌肉
-- 頸靜脈孔（jugular foramen）：缺 主要標誌、相關關節、附著肌肉
-- 上項線（Superior nuchal line）：缺 主要標誌、相關關節、附著肌肉
-- 寰椎後弓（Posterior arch of atlas）：缺 主要標誌、相關關節、附著肌肉
-- 樞椎棘突（Spinous process of axis）：缺 主要標誌、相關關節、附著肌肉
-- 頦孔（mental foramen）：缺 主要標誌、相關關節、附著肌肉
-- 下頜孔（mandibular foramen）：缺 主要標誌、相關關節、附著肌肉
-- 下頜角（angle of mandible）：缺 主要標誌、相關關節、附著肌肉
-- 下頜骨支（ramus of mandible）：缺 主要標誌、相關關節、附著肌肉
-- 下頜骨冠狀突（coronoid process of mandible）：缺 主要標誌、相關關節、附著肌肉
-- 下頜骨髁突（condylar process of mandible）：缺 主要標誌、相關關節、附著肌肉
-- 眶上孔（supraorbital foramen）：缺 主要標誌、相關關節、附著肌肉
-- 眶下孔（infraorbital foramen）：缺 主要標誌、相關關節、附著肌肉
-- 翼上頜裂（pterygomaxillary fissure）：缺 主要標誌、相關關節、附著肌肉
-- 蝶顎孔（sphenopalatine foramen）：缺 主要標誌、相關關節、附著肌肉
-- 顎大孔（greater palatine foramen）：缺 主要標誌、相關關節、附著肌肉
-- 顎小孔（lesser palatine foramen）：缺 主要標誌、相關關節、附著肌肉
-- 視神經管（optic canal）：缺 主要標誌、相關關節、附著肌肉
-- 上眶裂（superior orbital fissure）：缺 主要標誌、相關關節、附著肌肉
-- 圓孔（foramen rotundum）：缺 主要標誌、相關關節、附著肌肉
-- 卵圓孔（foramen ovale）：缺 主要標誌、相關關節、附著肌肉
-- 棘孔（foramen spinosum）：缺 主要標誌、相關關節、附著肌肉
-- 翼管（pterygoid canal）：缺 主要標誌、相關關節、附著肌肉
-- 蝶骨大翼（greater wing of sphenoid bone）：缺 主要標誌、相關關節、附著肌肉
-- 蝶骨小翼（lesser wing of sphenoid bone）：缺 主要標誌、相關關節、附著肌肉
-- 翼突內側板（medial plate of pterygoid process）：缺 主要標誌、相關關節、附著肌肉
-- 翼突外側板（lateral plate of pterygoid process）：缺 主要標誌、相關關節、附著肌肉
-- 顳下脊（infratemporal crest）：缺 主要標誌、相關關節、附著肌肉
-- 蝶骨體（Body of sphenoid bone）：缺 主要標誌、相關關節、附著肌肉
-- 外耳道（external acoustic meatus）：缺 主要標誌、相關關節、附著肌肉
-- 下頜窩（mandibular fossa）：缺 主要標誌、相關關節、附著肌肉
-- 關節結節（articular tubercle）：缺 主要標誌、相關關節、附著肌肉
-- 岩鼓溝（petrotympanic fissure）：缺 主要標誌、相關關節、附著肌肉
-- 莖乳突孔（stylomastoid foramen）：缺 主要標誌、相關關節、附著肌肉
-- 頸動脈管（carotid canal）：缺 主要標誌、相關關節、附著肌肉
-- 內聽道（internal acoustic meatus）：缺 主要標誌、相關關節、附著肌肉
-- 破裂孔（foramen lacerum）：缺 主要標誌、相關關節、附著肌肉
-- 顴弓（zygomatic arch）：缺 主要標誌、相關關節、附著肌肉
-- 枕骨大孔（Foramen magnum）：缺 主要標誌、相關關節、附著肌肉
-- 舌下神經管（hypoglossal canal）：缺 主要標誌、相關關節、附著肌肉
-- 頸動脈結節（carotid tubercle）：缺 主要標誌、相關關節、附著肌肉
-- 頸靜脈切跡（Jugular notch）：缺 主要標誌、相關關節、附著肌肉
 
 ### 肌肉：80 / 86 項資料完整
 
@@ -815,7 +773,7 @@
 - 莖突咽肌（stylopharyngeus）：缺 血液供應
 - 上咽縮肌（superior pharyngeal constrictor）：缺 血液供應
 
-### 神經：1 / 55 項資料完整
+### 神經：11 / 55 項資料完整
 
 - 前篩神經（anterior ethmoidal nerve）：缺 主要分支
 - 睫狀神經節（ciliary ganglion）：缺 主要分支
@@ -831,16 +789,6 @@
 - 眶上神經（supra-orbital nerve）：缺 主要分支
 - 滑車上神經（supratrochlear nerve）：缺 主要分支
 - 大腦半球脈絡叢（Choroid plexus of cerebral hemisphere）：缺 來源、走向、主要分支、支配範圍
-- 喉返神經（recurrent laryngeal nerve）：缺 來源、走向、主要分支、支配範圍
-- 第一頸脊神經（C1 spinal nerve）：缺 來源、走向、主要分支、支配範圍
-- 第二頸脊神經（C2 spinal nerve）：缺 來源、走向、主要分支、支配範圍
-- 第三頸脊神經（C3 spinal nerve）：缺 來源、走向、主要分支、支配範圍
-- 第四頸脊神經（C4 spinal nerve）：缺 來源、走向、主要分支、支配範圍
-- 第五頸脊神經（C5 spinal nerve）：缺 來源、走向、主要分支、支配範圍
-- 第一頸脊神經後支（dorsal ramus of C1 spinal nerve）：缺 來源、走向、主要分支、支配範圍
-- 第二頸脊神經後支（dorsal ramus of C2 spinal nerve）：缺 來源、走向、主要分支、支配範圍
-- 第三頸脊神經後支（dorsal ramus of C3 spinal nerve）：缺 來源、走向、主要分支、支配範圍
-- 第四頸脊神經後支（dorsal ramus of C4 spinal nerve）：缺 來源、走向、主要分支、支配範圍
 - 嗅神經（第一對腦神經）（olfactory nerve (I)）：缺 主要分支
 - 視神經（第二對腦神經）（optic nerve (II)）：缺 主要分支
 - 動眼神經（第三對腦神經）（oculomotor nerve (III)）：缺 主要分支
@@ -872,23 +820,17 @@
 - 枕小神經（lesser occipital nerve）：缺 主要分支
 - 耳大神經（great auricular nerve）：缺 主要分支
 
-### 動脈：15 / 24 項資料完整
+### 動脈：21 / 24 項資料完整
 
 - 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂後動脈（posterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頸淺動脈（superficial cervical artery）：缺 主要分支
-- 下唇動脈（inferior labial artery）：缺 來源、走向、主要分支、供應範圍
-- 上唇動脈（superior labial artery）：缺 來源、走向、主要分支、供應範圍
-- 鼻外側動脈（lateral nasal artery）：缺 來源、走向、主要分支、供應範圍
-- 角動脈（angular artery）：缺 來源、走向、主要分支、供應範圍
-- 淺顳動脈額支（frontal branch of superficial temporal artery）：缺 來源、走向、主要分支、供應範圍
-- 淺顳動脈頂支（parietal branch of superficial temporal artery）：缺 來源、走向、主要分支、供應範圍
 
 ### 靜脈：1 / 1 項資料完整
 
 （全部完整）
 
-### 頭頸器官構造：38 / 65 項資料完整
+### 頭頸器官構造：40 / 65 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明
@@ -915,8 +857,6 @@
 - 彈性圓錐（conus elasticus）：缺 說明
 - 甲狀舌骨正中韌帶（Median thyrohyoid ligament）：缺 說明
 - 甲狀會厭韌帶（Thyro-epiglottic ligament）：缺 說明
-- 斜方肌項線起點部（Nuchal origin of trapezius）：缺 說明
-- 咽後間隙（Retropharyngeal space）：缺 說明
 
 ### 關節構造：5 / 6 項資料完整
 
@@ -928,7 +868,7 @@
 
 ## 頭（Head）
 
-### 骨骼：1 / 70 項資料完整
+### 骨骼：43 / 70 項資料完整
 
 - 舌骨（Hyoid bone）：缺 附著肌肉
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
@@ -957,48 +897,6 @@
 - 枕骨（Occipital bone）：缺 附著肌肉
 - 蝶骨（Sphenoid bone）：缺 附著肌肉
 - 犁骨（Vomer）：缺 附著肌肉
-- 乳突（mastoid process）：缺 主要標誌、相關關節、附著肌肉
-- 頸靜脈孔（jugular foramen）：缺 主要標誌、相關關節、附著肌肉
-- 上項線（Superior nuchal line）：缺 主要標誌、相關關節、附著肌肉
-- 寰椎後弓（Posterior arch of atlas）：缺 主要標誌、相關關節、附著肌肉
-- 樞椎棘突（Spinous process of axis）：缺 主要標誌、相關關節、附著肌肉
-- 頦孔（mental foramen）：缺 主要標誌、相關關節、附著肌肉
-- 下頜孔（mandibular foramen）：缺 主要標誌、相關關節、附著肌肉
-- 下頜角（angle of mandible）：缺 主要標誌、相關關節、附著肌肉
-- 下頜骨支（ramus of mandible）：缺 主要標誌、相關關節、附著肌肉
-- 下頜骨冠狀突（coronoid process of mandible）：缺 主要標誌、相關關節、附著肌肉
-- 下頜骨髁突（condylar process of mandible）：缺 主要標誌、相關關節、附著肌肉
-- 眶上孔（supraorbital foramen）：缺 主要標誌、相關關節、附著肌肉
-- 眶下孔（infraorbital foramen）：缺 主要標誌、相關關節、附著肌肉
-- 翼上頜裂（pterygomaxillary fissure）：缺 主要標誌、相關關節、附著肌肉
-- 蝶顎孔（sphenopalatine foramen）：缺 主要標誌、相關關節、附著肌肉
-- 顎大孔（greater palatine foramen）：缺 主要標誌、相關關節、附著肌肉
-- 顎小孔（lesser palatine foramen）：缺 主要標誌、相關關節、附著肌肉
-- 視神經管（optic canal）：缺 主要標誌、相關關節、附著肌肉
-- 上眶裂（superior orbital fissure）：缺 主要標誌、相關關節、附著肌肉
-- 圓孔（foramen rotundum）：缺 主要標誌、相關關節、附著肌肉
-- 卵圓孔（foramen ovale）：缺 主要標誌、相關關節、附著肌肉
-- 棘孔（foramen spinosum）：缺 主要標誌、相關關節、附著肌肉
-- 翼管（pterygoid canal）：缺 主要標誌、相關關節、附著肌肉
-- 蝶骨大翼（greater wing of sphenoid bone）：缺 主要標誌、相關關節、附著肌肉
-- 蝶骨小翼（lesser wing of sphenoid bone）：缺 主要標誌、相關關節、附著肌肉
-- 翼突內側板（medial plate of pterygoid process）：缺 主要標誌、相關關節、附著肌肉
-- 翼突外側板（lateral plate of pterygoid process）：缺 主要標誌、相關關節、附著肌肉
-- 顳下脊（infratemporal crest）：缺 主要標誌、相關關節、附著肌肉
-- 蝶骨體（Body of sphenoid bone）：缺 主要標誌、相關關節、附著肌肉
-- 外耳道（external acoustic meatus）：缺 主要標誌、相關關節、附著肌肉
-- 下頜窩（mandibular fossa）：缺 主要標誌、相關關節、附著肌肉
-- 關節結節（articular tubercle）：缺 主要標誌、相關關節、附著肌肉
-- 岩鼓溝（petrotympanic fissure）：缺 主要標誌、相關關節、附著肌肉
-- 莖乳突孔（stylomastoid foramen）：缺 主要標誌、相關關節、附著肌肉
-- 頸動脈管（carotid canal）：缺 主要標誌、相關關節、附著肌肉
-- 內聽道（internal acoustic meatus）：缺 主要標誌、相關關節、附著肌肉
-- 破裂孔（foramen lacerum）：缺 主要標誌、相關關節、附著肌肉
-- 顴弓（zygomatic arch）：缺 主要標誌、相關關節、附著肌肉
-- 枕骨大孔（Foramen magnum）：缺 主要標誌、相關關節、附著肌肉
-- 舌下神經管（hypoglossal canal）：缺 主要標誌、相關關節、附著肌肉
-- 頸動脈結節（carotid tubercle）：缺 主要標誌、相關關節、附著肌肉
-- 頸靜脈切跡（Jugular notch）：缺 主要標誌、相關關節、附著肌肉
 
 ### 肌肉：80 / 86 項資料完整
 
@@ -1009,7 +907,7 @@
 - 莖突咽肌（stylopharyngeus）：缺 血液供應
 - 上咽縮肌（superior pharyngeal constrictor）：缺 血液供應
 
-### 神經：1 / 55 項資料完整
+### 神經：11 / 55 項資料完整
 
 - 前篩神經（anterior ethmoidal nerve）：缺 主要分支
 - 睫狀神經節（ciliary ganglion）：缺 主要分支
@@ -1025,16 +923,6 @@
 - 眶上神經（supra-orbital nerve）：缺 主要分支
 - 滑車上神經（supratrochlear nerve）：缺 主要分支
 - 大腦半球脈絡叢（Choroid plexus of cerebral hemisphere）：缺 來源、走向、主要分支、支配範圍
-- 喉返神經（recurrent laryngeal nerve）：缺 來源、走向、主要分支、支配範圍
-- 第一頸脊神經（C1 spinal nerve）：缺 來源、走向、主要分支、支配範圍
-- 第二頸脊神經（C2 spinal nerve）：缺 來源、走向、主要分支、支配範圍
-- 第三頸脊神經（C3 spinal nerve）：缺 來源、走向、主要分支、支配範圍
-- 第四頸脊神經（C4 spinal nerve）：缺 來源、走向、主要分支、支配範圍
-- 第五頸脊神經（C5 spinal nerve）：缺 來源、走向、主要分支、支配範圍
-- 第一頸脊神經後支（dorsal ramus of C1 spinal nerve）：缺 來源、走向、主要分支、支配範圍
-- 第二頸脊神經後支（dorsal ramus of C2 spinal nerve）：缺 來源、走向、主要分支、支配範圍
-- 第三頸脊神經後支（dorsal ramus of C3 spinal nerve）：缺 來源、走向、主要分支、支配範圍
-- 第四頸脊神經後支（dorsal ramus of C4 spinal nerve）：缺 來源、走向、主要分支、支配範圍
 - 嗅神經（第一對腦神經）（olfactory nerve (I)）：缺 主要分支
 - 視神經（第二對腦神經）（optic nerve (II)）：缺 主要分支
 - 動眼神經（第三對腦神經）（oculomotor nerve (III)）：缺 主要分支
@@ -1066,23 +954,17 @@
 - 枕小神經（lesser occipital nerve）：缺 主要分支
 - 耳大神經（great auricular nerve）：缺 主要分支
 
-### 動脈：15 / 24 項資料完整
+### 動脈：21 / 24 項資料完整
 
 - 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂後動脈（posterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頸淺動脈（superficial cervical artery）：缺 主要分支
-- 下唇動脈（inferior labial artery）：缺 來源、走向、主要分支、供應範圍
-- 上唇動脈（superior labial artery）：缺 來源、走向、主要分支、供應範圍
-- 鼻外側動脈（lateral nasal artery）：缺 來源、走向、主要分支、供應範圍
-- 角動脈（angular artery）：缺 來源、走向、主要分支、供應範圍
-- 淺顳動脈額支（frontal branch of superficial temporal artery）：缺 來源、走向、主要分支、供應範圍
-- 淺顳動脈頂支（parietal branch of superficial temporal artery）：缺 來源、走向、主要分支、供應範圍
 
 ### 靜脈：1 / 1 項資料完整
 
 （全部完整）
 
-### 頭頸器官構造：38 / 65 項資料完整
+### 頭頸器官構造：40 / 65 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明
@@ -1109,8 +991,6 @@
 - 彈性圓錐（conus elasticus）：缺 說明
 - 甲狀舌骨正中韌帶（Median thyrohyoid ligament）：缺 說明
 - 甲狀會厭韌帶（Thyro-epiglottic ligament）：缺 說明
-- 斜方肌項線起點部（Nuchal origin of trapezius）：缺 說明
-- 咽後間隙（Retropharyngeal space）：缺 說明
 
 ### 關節構造：5 / 6 項資料完整
 
@@ -1122,7 +1002,7 @@
 
 ## 頸（Neck）
 
-### 骨骼：1 / 70 項資料完整
+### 骨骼：43 / 70 項資料完整
 
 - 舌骨（Hyoid bone）：缺 附著肌肉
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
@@ -1151,48 +1031,6 @@
 - 枕骨（Occipital bone）：缺 附著肌肉
 - 蝶骨（Sphenoid bone）：缺 附著肌肉
 - 犁骨（Vomer）：缺 附著肌肉
-- 乳突（mastoid process）：缺 主要標誌、相關關節、附著肌肉
-- 頸靜脈孔（jugular foramen）：缺 主要標誌、相關關節、附著肌肉
-- 上項線（Superior nuchal line）：缺 主要標誌、相關關節、附著肌肉
-- 寰椎後弓（Posterior arch of atlas）：缺 主要標誌、相關關節、附著肌肉
-- 樞椎棘突（Spinous process of axis）：缺 主要標誌、相關關節、附著肌肉
-- 頦孔（mental foramen）：缺 主要標誌、相關關節、附著肌肉
-- 下頜孔（mandibular foramen）：缺 主要標誌、相關關節、附著肌肉
-- 下頜角（angle of mandible）：缺 主要標誌、相關關節、附著肌肉
-- 下頜骨支（ramus of mandible）：缺 主要標誌、相關關節、附著肌肉
-- 下頜骨冠狀突（coronoid process of mandible）：缺 主要標誌、相關關節、附著肌肉
-- 下頜骨髁突（condylar process of mandible）：缺 主要標誌、相關關節、附著肌肉
-- 眶上孔（supraorbital foramen）：缺 主要標誌、相關關節、附著肌肉
-- 眶下孔（infraorbital foramen）：缺 主要標誌、相關關節、附著肌肉
-- 翼上頜裂（pterygomaxillary fissure）：缺 主要標誌、相關關節、附著肌肉
-- 蝶顎孔（sphenopalatine foramen）：缺 主要標誌、相關關節、附著肌肉
-- 顎大孔（greater palatine foramen）：缺 主要標誌、相關關節、附著肌肉
-- 顎小孔（lesser palatine foramen）：缺 主要標誌、相關關節、附著肌肉
-- 視神經管（optic canal）：缺 主要標誌、相關關節、附著肌肉
-- 上眶裂（superior orbital fissure）：缺 主要標誌、相關關節、附著肌肉
-- 圓孔（foramen rotundum）：缺 主要標誌、相關關節、附著肌肉
-- 卵圓孔（foramen ovale）：缺 主要標誌、相關關節、附著肌肉
-- 棘孔（foramen spinosum）：缺 主要標誌、相關關節、附著肌肉
-- 翼管（pterygoid canal）：缺 主要標誌、相關關節、附著肌肉
-- 蝶骨大翼（greater wing of sphenoid bone）：缺 主要標誌、相關關節、附著肌肉
-- 蝶骨小翼（lesser wing of sphenoid bone）：缺 主要標誌、相關關節、附著肌肉
-- 翼突內側板（medial plate of pterygoid process）：缺 主要標誌、相關關節、附著肌肉
-- 翼突外側板（lateral plate of pterygoid process）：缺 主要標誌、相關關節、附著肌肉
-- 顳下脊（infratemporal crest）：缺 主要標誌、相關關節、附著肌肉
-- 蝶骨體（Body of sphenoid bone）：缺 主要標誌、相關關節、附著肌肉
-- 外耳道（external acoustic meatus）：缺 主要標誌、相關關節、附著肌肉
-- 下頜窩（mandibular fossa）：缺 主要標誌、相關關節、附著肌肉
-- 關節結節（articular tubercle）：缺 主要標誌、相關關節、附著肌肉
-- 岩鼓溝（petrotympanic fissure）：缺 主要標誌、相關關節、附著肌肉
-- 莖乳突孔（stylomastoid foramen）：缺 主要標誌、相關關節、附著肌肉
-- 頸動脈管（carotid canal）：缺 主要標誌、相關關節、附著肌肉
-- 內聽道（internal acoustic meatus）：缺 主要標誌、相關關節、附著肌肉
-- 破裂孔（foramen lacerum）：缺 主要標誌、相關關節、附著肌肉
-- 顴弓（zygomatic arch）：缺 主要標誌、相關關節、附著肌肉
-- 枕骨大孔（Foramen magnum）：缺 主要標誌、相關關節、附著肌肉
-- 舌下神經管（hypoglossal canal）：缺 主要標誌、相關關節、附著肌肉
-- 頸動脈結節（carotid tubercle）：缺 主要標誌、相關關節、附著肌肉
-- 頸靜脈切跡（Jugular notch）：缺 主要標誌、相關關節、附著肌肉
 
 ### 肌肉：80 / 86 項資料完整
 
@@ -1203,7 +1041,7 @@
 - 莖突咽肌（stylopharyngeus）：缺 血液供應
 - 上咽縮肌（superior pharyngeal constrictor）：缺 血液供應
 
-### 神經：1 / 55 項資料完整
+### 神經：11 / 55 項資料完整
 
 - 前篩神經（anterior ethmoidal nerve）：缺 主要分支
 - 睫狀神經節（ciliary ganglion）：缺 主要分支
@@ -1219,16 +1057,6 @@
 - 眶上神經（supra-orbital nerve）：缺 主要分支
 - 滑車上神經（supratrochlear nerve）：缺 主要分支
 - 大腦半球脈絡叢（Choroid plexus of cerebral hemisphere）：缺 來源、走向、主要分支、支配範圍
-- 喉返神經（recurrent laryngeal nerve）：缺 來源、走向、主要分支、支配範圍
-- 第一頸脊神經（C1 spinal nerve）：缺 來源、走向、主要分支、支配範圍
-- 第二頸脊神經（C2 spinal nerve）：缺 來源、走向、主要分支、支配範圍
-- 第三頸脊神經（C3 spinal nerve）：缺 來源、走向、主要分支、支配範圍
-- 第四頸脊神經（C4 spinal nerve）：缺 來源、走向、主要分支、支配範圍
-- 第五頸脊神經（C5 spinal nerve）：缺 來源、走向、主要分支、支配範圍
-- 第一頸脊神經後支（dorsal ramus of C1 spinal nerve）：缺 來源、走向、主要分支、支配範圍
-- 第二頸脊神經後支（dorsal ramus of C2 spinal nerve）：缺 來源、走向、主要分支、支配範圍
-- 第三頸脊神經後支（dorsal ramus of C3 spinal nerve）：缺 來源、走向、主要分支、支配範圍
-- 第四頸脊神經後支（dorsal ramus of C4 spinal nerve）：缺 來源、走向、主要分支、支配範圍
 - 嗅神經（第一對腦神經）（olfactory nerve (I)）：缺 主要分支
 - 視神經（第二對腦神經）（optic nerve (II)）：缺 主要分支
 - 動眼神經（第三對腦神經）（oculomotor nerve (III)）：缺 主要分支
@@ -1260,23 +1088,17 @@
 - 枕小神經（lesser occipital nerve）：缺 主要分支
 - 耳大神經（great auricular nerve）：缺 主要分支
 
-### 動脈：15 / 24 項資料完整
+### 動脈：21 / 24 項資料完整
 
 - 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂後動脈（posterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頸淺動脈（superficial cervical artery）：缺 主要分支
-- 下唇動脈（inferior labial artery）：缺 來源、走向、主要分支、供應範圍
-- 上唇動脈（superior labial artery）：缺 來源、走向、主要分支、供應範圍
-- 鼻外側動脈（lateral nasal artery）：缺 來源、走向、主要分支、供應範圍
-- 角動脈（angular artery）：缺 來源、走向、主要分支、供應範圍
-- 淺顳動脈額支（frontal branch of superficial temporal artery）：缺 來源、走向、主要分支、供應範圍
-- 淺顳動脈頂支（parietal branch of superficial temporal artery）：缺 來源、走向、主要分支、供應範圍
 
 ### 靜脈：1 / 1 項資料完整
 
 （全部完整）
 
-### 頭頸器官構造：38 / 65 項資料完整
+### 頭頸器官構造：40 / 65 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明
@@ -1303,8 +1125,6 @@
 - 彈性圓錐（conus elasticus）：缺 說明
 - 甲狀舌骨正中韌帶（Median thyrohyoid ligament）：缺 說明
 - 甲狀會厭韌帶（Thyro-epiglottic ligament）：缺 說明
-- 斜方肌項線起點部（Nuchal origin of trapezius）：缺 說明
-- 咽後間隙（Retropharyngeal space）：缺 說明
 
 ### 關節構造：5 / 6 項資料完整
 
