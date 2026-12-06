@@ -417,7 +417,7 @@
         "models/organ/abdominal-lymph/*"
       ],
       "license": "CC BY 4.0",
-      "origin": "Abdominal lymphatics detail package. Abdominal aorta and branches, inferior vena cava, left renal vein, vertebrae T12-L5: BodyParts3D 4.0, shown for orientation. Cisterna chyli, intestinal trunk, right and left lumbar trunks: schematic tubes built in this project (no external model). Lower thoracic duct: this project's schematic duct (scripts/prepare-paokao.mjs).",
+      "origin": "Abdominal lymphatics detail package. Abdominal aorta and branches, inferior vena cava, left renal vein, vertebrae T12-L5: BodyParts3D 4.0, shown for orientation. Cisterna chyli, start of the thoracic duct, intestinal trunk, right and left lumbar trunks: schematic tubes built in this project (no external model).",
       "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/",
       "pinned_by": "scripts/organ-atlas/abdominal-lymph.mjs"
     }

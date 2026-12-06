@@ -3,9 +3,9 @@
 // the cisterna; the left one passes behind the aorta) and the intestinal trunk (from the front of the aorta at the root of the superior mesenteric artery, round the right side of the aorta,
 // into the cisterna). Each control point is placed on the course given by the usual anatomical descriptions and then moved to the nearest place that keeps the tube clear of the aorta,
 // inferior vena cava, vertebrae, psoas muscles, diaphragm, renal and iliac vessels (a small search around the point; the smallest clearances are printed in the
-// build stats). The lower part of the thoracic duct is the project's model (paokao), cut at y 1.20 m. The aorta and its unpaired branches, the inferior
+// build stats). The lower part of the thoracic duct is drawn here as well, from the cisterna up through the aortic hiatus to y 1.178 m. The aorta and its unpaired branches, the inferior
 // vena cava, the iliac arteries and the lumbar vertebrae come from the atlas (BodyParts3D, CC BY 4.0) as context. The lymph node groups have no model (card only).
-import {clipPlane} from '../lib/organ-mesh.mjs';
+import {clipPlane, compact, weld} from '../lib/organ-mesh.mjs';
 import {tube} from '../lib/nerve-schematics.mjs';
 import {surfaceIndex} from '../lib/surface-distance.mjs';
 
@@ -49,7 +49,7 @@ export function insideOf(m) {
   };
 }
 
-export async function build({atlasPart, paokaoPart, writer}) {
+export async function build({atlasPart, writer}) {
   const obstacles = OBSTACLES.map(id => { const m = atlasPart(id); return {id, ix: surfaceIndex(m.positions, m.indices), inside: insideOf(m)}; });
   /** Clearance (mm) of a point: distance to the nearest obstacle surface, negative inside one. */
   const clearance = p => { let best = Infinity; for (const o of obstacles) { const d = o.ix.distance(p, .02) * 1000; if (o.inside(p)) return -(Number.isFinite(d) ? d : 20); best = Math.min(best, d); } return best; };
@@ -83,45 +83,65 @@ export async function build({atlasPart, paokaoPart, writer}) {
     let prev = null; const frames = path.map((p, i) => { const a = path[Math.max(0, i - 1)], b = path[Math.min(path.length - 1, i + 1)], tan = norm(b.map((v, k) => v - a[k]));
       let up = prev ?? [0, 0, 1]; const side = norm(cr(tan, up)); up = norm(cr(side, tan)); prev = up; return {side, up}; });
     const dirs = (i, j) => { const ang = j / sides * Math.PI * 2, f = frames[i]; return [0, 1, 2].map(k => f.side[k] * Math.cos(ang) + f.up[k] * Math.sin(ang)); };
-    const lim = path.map((p, i) => Array.from({length: sides}, (_, j) => (i === 0 ? R_DUCT : free(p, dirs(i, j), plan(i / (path.length - 1)) + .5))));
+    const lim = path.map((p, i) => Array.from({length: sides}, (_, j) => free(p, dirs(i, j), plan(i / (path.length - 1)) + .5)));
     let r = lim.map((row, i) => row.map(v => Math.min(v, plan(i / (path.length - 1)))));
     for (let pass = 0; pass < 3; pass++) r = r.map((row, i) => row.map((v, j) => { const nb = [row[(j + 1) % sides], row[(j + sides - 1) % sides], (r[i - 1] ?? row)[j], (r[i + 1] ?? row)[j]]; return Math.min(lim[i][j], plan(i / (path.length - 1)), (2 * v + nb.reduce((a, b) => a + b, 0)) / 6); }));
-    r[0] = r[0].map(() => R_DUCT);
     const positions = [], indices = [];
     path.forEach((p, i) => { for (let j = 0; j < sides; j++) { const d = dirs(i, j), rr = Math.max(.3, r[i][j]); positions.push(p[0] + mm(d[0] * rr), p[1] + mm(d[1] * rr), p[2] + mm(d[2] * rr)); } });
     for (let i = 0; i < path.length - 1; i++) for (let j = 0; j < sides; j++) { const a = i * sides + j, b = i * sides + (j + 1) % sides, c = (i + 1) * sides + j, d = (i + 1) * sides + (j + 1) % sides; indices.push(a, c, b, b, c, d); }
     for (const [ring, flip] of [[0, false], [path.length - 1, true]]) { const centre = positions.length / 3; positions.push(...path[ring]); for (let j = 0; j < sides; j++) { const a = ring * sides + j, b = ring * sides + (j + 1) % sides; indices.push(...(flip ? [centre, a, b] : [centre, b, a])); } }
-    const flat = r.flat(); return {positions: new Float32Array(positions), indices: new Uint32Array(indices), radii: [+Math.min(...flat).toFixed(2), +Math.max(...flat).toFixed(2)]};
+    const flat = r.flat(); return {positions: new Float32Array(positions), indices: new Uint32Array(indices), radii: [+Math.min(...flat).toFixed(2), +Math.max(...flat).toFixed(2)],
+      rings: path.map((p, i) => [+(p[1] * 1000).toFixed(1), +Math.min(...r[i]).toFixed(2), +Math.max(...r[i]).toFixed(2)])};
   };
   const stats = {};
   const report = (name, pts, r) => { stats[name] = {points: pts.map(p => p.map(v => +(v * 1000).toFixed(1))), minClearanceMm: +Math.min(...pts.map(clearance)).toFixed(2), radiusMm: r}; };
 
-  // ---- thoracic duct (lower part): its lowest ring is the top of the cisterna chyli
-  const duct = paokaoPart('Thoracic duct'), dv = []; for (let i = 0; i < duct.positions.length; i += 3) dv.push([duct.positions[i], duct.positions[i + 1], duct.positions[i + 2]]);
-  const yLow = Math.min(...dv.map(p => p[1])), ring = dv.filter(p => p[1] < yLow + .002), top = [0, 1, 2].map(k => ring.reduce((t, p) => t + p[k], 0) / ring.length);
-  const ductLow = clipPlane(duct.positions, duct.indices, [0, 1, 0], 1.20);
-  writer.addMesh('Thoracic duct', ductLow.positions, ductLow.indices, {});
+  // In this atlas the space in front of the upper lumbar vertebrae is very narrow: the inferior vena cava and the aorta almost touch, and at L1 the renal arteries lie directly on the
+  // vertebral bodies. The cisterna is therefore drawn at L2 (top at the L1/L2 disc), flattened into the space behind the right edge of the aorta, and the start of the thoracic duct passes
+  // the level of the renal arteries in the groove between the inferior vena cava and the aorta. The duct, the cisterna and the intestinal trunk are conforming tubes: each ring is pushed
+  // out to at most the planned radius and at most up to 0.35 mm short of the nearest neighbouring surface in that direction.
+  const pts = (list, win) => list.map(([x, y, z]) => placeMax(P(x, y, z), win));
 
-  // ---- cisterna chyli: from the lower end of the thoracic duct down to the level of the disc between L2 and L3, in the narrow space between the front of the vertebral bodies and
-  // the back of the aorta (right part). The space is only a few millimetres deep here, so the sac is shaped to it: along a smooth centre line each ring is pushed out to at most the
-  // planned radius and at most up to 0.35 mm short of the nearest neighbouring surface in that direction (so it is flattened from front to back, as the sac is in the body).
-  const centres = [1080, 1074, 1068, 1062, 1056].map((y, i) => placeMax(P(2 - i * .3, y, 15.5), 6));
-  const cis = [top, ...centres];
-  const cisMesh = sac(cis, t => R_DUCT + (R_CISTERNA - R_DUCT) * Math.sin(Math.PI / 2 * Math.min(1, t / .3)) * (t > .8 ? .55 + .45 * Math.cos(Math.PI / 2 * (t - .8) / .2) : 1), 44, 20);
-  writer.addMesh('Cisterna chyli', cisMesh.positions, cisMesh.indices, {}); report('Cisterna chyli', centres, R_CISTERNA); stats['Cisterna chyli'].ringRadiiMm = cisMesh.radii;
+  // ---- cisterna chyli (L2), top to bottom
+  const cis = pts([[-.5, 1110, 14.5], [-.5, 1104, 14.5], [0, 1098, 14.5], [0, 1092, 15], [-.5, 1086, 15]], 3);
+  const cisMesh = sac(cis, t => R_DUCT + (R_CISTERNA - R_DUCT) * Math.sin(Math.PI * Math.min(1, Math.max(0, t))) ** .5, 44, 20);
+  writer.addMesh('Cisterna chyli', cisMesh.positions, cisMesh.indices, {}); report('Cisterna chyli', cis, R_CISTERNA); stats['Cisterna chyli'].ringRadiiMm = cisMesh.radii;
   const cisLow = cis[cis.length - 1], into = (p, dy) => [p[0], p[1] + mm(dy), p[2]];
 
-  // ---- lumbar trunks: from the lateral aortic (lumbar) nodes beside the aorta at its bifurcation (L4) up to the lower end of the cisterna
-  const right = [...[[-9, 1030, 9], [-8, 1042, 10], [-7, 1050, 11]].map(([x, y, z]) => place(P(x, y, z), R_TRUNK + .6)), into(cisLow, 1.5)];
-  const left = [...[[19, 1030, 12], [17, 1040, 12], [12, 1047, 11], [3, 1051, 11]].map(([x, y, z]) => place(P(x, y, z), R_TRUNK + .6)), into(cisLow, 1.5)];
+  // ---- thoracic duct (lower part): from the top of the cisterna up between the inferior vena cava and the aorta, then on the front of the vertebral bodies on the right of the aorta
+  // through the aortic hiatus (T12) to y 1.178 m (the project's own duct of the main atlas is not used here: at T12–L1 it runs inside the vertebral bodies)
+  const duct = [into(cis[0], -2), ...pts([[-1.5, 1118, 18.5], [-1.5, 1125, 18.5], [-2, 1132, 15], [-2, 1142, 10], [-3, 1155, 5], [-3, 1167, 5], [-3, 1178, 5]], 2.5)];
+  const ductMesh = sac(duct, () => 1.3, 60, 14);
+  writer.addMesh('Thoracic duct', ductMesh.positions, ductMesh.indices, {}); report('Thoracic duct', duct.slice(1), 1.3); stats['Thoracic duct'].ringRadiiMm = ductMesh.radii; if (process.env.LYMPH_PROBE) console.log('duct rings', JSON.stringify(ductMesh.rings.filter(r => r[1] < 1)));
+
+  // ---- lumbar trunks: from the lateral aortic (lumbar) nodes beside the aorta at its bifurcation (L4) up the sides of the vertebral bodies to the lower end of the cisterna (L2);
+  // the left one crosses behind the aorta
+  const right = [...[[-9, 1032, 9], [-9, 1048, 10], [-8, 1064, 11], [-4, 1078, 13]].map(([x, y, z]) => place(P(x, y, z), R_TRUNK + .6)), into(cisLow, 1.5)];
+  const left = [...[[19, 1032, 12], [18, 1048, 12], [15, 1064, 12], [9, 1076, 13.5], [3, 1081, 14]].map(([x, y, z]) => place(P(x, y, z), R_TRUNK + .6)), into(cisLow, 1.5)];
   for (const [name, pts] of [['Right lumbar trunk', right], ['Left lumbar trunk', left]]) { const m = tube(pts, mm(R_TRUNK), mm(R_TRUNK), 12 * (pts.length - 1), 10); writer.addMesh(name, m.positions, m.indices, {}); report(name, pts.slice(0, -1), R_TRUNK); }
 
-  // ---- intestinal trunk: from the pre-aortic nodes at the root of the superior mesenteric artery, round the right side of the aorta, into the front of the cisterna
-  const gut = [...[[-1, 1122, 26], [-3, 1104, 21], [-4, 1090, 17]].map(([x, y, z]) => place(P(x, y, z), R_TRUNK + .6)), into(cis[1], 3)];
-  { const m = tube(gut, mm(R_TRUNK), mm(R_TRUNK), 12 * (gut.length - 1), 10); writer.addMesh('Intestinal trunk', m.positions, m.indices, {}); report('Intestinal trunk', gut.slice(0, -1), R_TRUNK); }
+  // ---- intestinal trunk: from the pre-aortic nodes at the root of the superior mesenteric artery (L1), down in front of the groove between the inferior vena cava and the aorta, into the
+  // front of the cisterna
+  const gut = [...pts([[-1, 1127, 27], [-2.5, 1121, 25.5], [-2, 1114, 22]], 2.5), into(cis[1], 1)];
+  const gutMesh = sac(gut, () => R_TRUNK, 40, 12);
+  writer.addMesh('Intestinal trunk', gutMesh.positions, gutMesh.indices, {}); report('Intestinal trunk', gut.slice(0, -1), R_TRUNK); stats['Intestinal trunk'].ringRadiiMm = gutMesh.radii;
+  { // closest approach of the intestinal trunk to the thoracic duct (centre lines, mm)
+    const inCis = insideOf(cisMesh), outside = m => { const o = []; for (let i = 0; i < m.positions.length; i += 3) { const q = [m.positions[i], m.positions[i + 1], m.positions[i + 2]]; if (!inCis(q)) o.push(q); } return o; };
+    const a = outside(gutMesh), d = outside(ductMesh); let best = Infinity; for (const p of a) for (const q of d) best = Math.min(best, Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]));
+    stats['Intestinal trunk'].gapToDuctMm = +(best * 1000).toFixed(2); }
 
   // ---- context
   const band = (m, hiY = 1.22, loY = .95) => { const up = clipPlane(m.positions, m.indices, [0, 1, 0], hiY); return clipPlane(up.positions, up.indices, [0, -1, 0], -loY); };
-  for (const list of Object.values(CONTEXT)) for (const [name, ids] of list) { const m = band(cat(ids.map(atlasPart))); writer.addMesh(name, m.positions, m.indices, {}); }
+  // the left renal vein is cut at the hilum of the kidney (x 46 mm): its branches inside the kidney are left out, as the kidney is not shown
+  // small pieces of the vein's tributaries that the cut leaves unattached are dropped (connected pieces under a fifth of the largest piece)
+  const dropBits = m => {
+    const w = weld(m.positions, m.indices, 1e-6), n = w.positions.length / 3, up = Int32Array.from({length: n}, (_, i) => i), find = i => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; };
+    for (let t = 0; t < w.indices.length; t += 3) { const a = find(w.indices[t]); up[find(w.indices[t + 1])] = a; up[find(w.indices[t + 2])] = a; }
+    const size = new Map(); for (let t = 0; t < w.indices.length; t += 3) { const c = find(w.indices[t]); size.set(c, (size.get(c) ?? 0) + 1); }
+    const big = Math.max(...size.values()), good = new Set([...size].filter(([, k]) => k >= big / 5).map(([c]) => c));
+    return compact(w.positions, w.indices.filter((_, k) => good.has(find(w.indices[k - k % 3]))));
+  };
+  const trim = (name, m) => name === 'Left renal vein' ? dropBits(clipPlane(m.positions, m.indices, [1, 0, 0], .046)) : m;
+  for (const list of Object.values(CONTEXT)) for (const [name, ids] of list) { const m = trim(name, band(cat(ids.map(atlasPart)))); writer.addMesh(name, m.positions, m.indices, {}); }
   return {stats};
 }

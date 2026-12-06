@@ -30,14 +30,14 @@ const parts: OrganPartDef[] = [
     loc: b('A thin-walled, elongated lymph sac about 5–7 cm long at the start of the thoracic duct, lying in front of the bodies of L1 and L2, on the right of the aorta and behind the right crus of the diaphragm.', '胸管起始處一個壁薄、長形的淋巴囊，長約 5 到 7 公分，位在第一、第二腰椎體前方，主動脈右側、右橫膈腳後方。'),
     course: b('The right and left lumbar trunks and the intestinal trunk open into it from below; above, it narrows into the thoracic duct, which passes up through the aortic hiatus.', '左右腰幹與腸幹由下方注入；向上變窄續為胸管，經主動脈裂孔上行。'),
     contents: b('Lymph from everything below the diaphragm; after a fatty meal the intestinal lymph (chyle) makes it milky white.', '橫膈以下所有部位的淋巴；進食油脂後，腸的淋巴（乳糜）使它呈乳白色。'),
-    note: b('Schematic sac drawn in the space between the aorta, the inferior vena cava and the vertebrae. In many people there is no distinct sac, only a plexus of widened lymph vessels.', '示意淋巴囊，畫在主動脈、下腔靜脈與椎體之間的空隙。不少人沒有明顯的囊，只有一團擴張的淋巴管叢。'),
+    note: b('Schematic sac. In this model the space in front of L1 is filled by the renal arteries, so the sac is drawn in front of L2, flattened behind the right edge of the aorta. In many people there is no distinct sac, only a plexus of widened lymph vessels.', '示意淋巴囊。本模型第一腰椎前方被腎動脈占滿，所以淋巴囊畫在第二腰椎前方、主動脈右緣後面，呈扁平狀。不少人沒有明顯的囊，只有一團擴張的淋巴管叢。'),
     links: ['Thoracic duct', 'Intestinal trunk', 'Right lumbar trunk', 'Left lumbar trunk'],
   }, {schematic: true}),
   part('Thoracic duct', 'Thoracic duct', '胸管', 'trunks', '#b9cf7e', {
-    loc: b('The largest lymph vessel of the body, about 40 cm long, from the cisterna chyli in the abdomen to the root of the neck. Only its lowest part is drawn here.', '全身最大的淋巴管，長約 40 公分，由腹部的乳糜池到頸根。這裡只畫出它最下段。'),
+    loc: b('The largest lymph vessel of the body, about 40 cm long, from the cisterna chyli in the abdomen to the root of the neck. Only its start is drawn here, from the cisterna to just above the aortic hiatus.', '全身最大的淋巴管，長約 40 公分，由腹部的乳糜池到頸根。這裡只畫出起始段，由乳糜池到主動脈裂孔稍上方。'),
     course: b('It leaves the cisterna chyli, passes through the aortic hiatus at T12, climbs in the posterior mediastinum between the aorta and the azygos vein, crosses to the left at about T5 and ends at the junction of the left internal jugular and left subclavian veins.', '由乳糜池發出，在第十二胸椎高度經主動脈裂孔，於後縱膈內走在主動脈與奇靜脈之間上行，約在第五胸椎高度轉向左側，最後注入左內頸靜脈與左鎖骨下靜脈的交會處。'),
     contents: b('Lymph from the whole body except the right side of the head and neck, the right upper limb and the right side of the thorax, which drain by the right lymphatic duct.', '收集全身的淋巴，只有頭頸右半、右上肢與胸部右半除外，這些部位經右淋巴管回流。'),
-    note: b('Injury in chest surgery lets chyle leak into the pleural cavity (chylothorax).', '胸腔手術時受損，乳糜會流入胸膜腔（乳糜胸）。'),
+    note: b('Schematic tube; at the level of the renal arteries it is drawn in the groove between the inferior vena cava and the aorta because the model has no space behind the arteries. Injury in chest surgery lets chyle leak into the pleural cavity (chylothorax).', '示意圓管；本模型腎動脈後方沒有空間，所以在腎動脈高度畫在下腔靜脈與主動脈之間的溝內。胸腔手術時受損，乳糜會流入胸膜腔（乳糜胸）。'),
     links: ['Cisterna chyli'],
   }, {schematic: true}),
   part('Intestinal trunk', 'Intestinal trunk', '腸幹', 'trunks', '#a9c86f', {
@@ -179,6 +179,6 @@ export const ABDOMINAL_LYMPH: OrganDef = {
     {id: 'overview', en: 'Overview', zh: '全部', show: ['trunks', 'nodes', 'arteries', 'veins', 'bone'], glass: true},
   ],
   peelNote: '由前而後：主動脈及其分支、下腔靜脈與左腎靜脈 → 淋巴幹、乳糜池與胸管 → 下胸椎與腰椎。淋巴結群只有資訊卡。',
-  scope: ['乳糜池、腸幹與左右腰幹是示意圓管，依一般解剖描述畫在主動脈、下腔靜脈、橫膈腳與腰椎之間的空隙；胸管只畫出最下段（腹部與下胸部）。實際的淋巴幹很細、常成雙或呈叢狀，高低因人而異。',
+  scope: ['乳糜池、胸管起始段、腸幹與左右腰幹都是示意圓管，依一般解剖描述的走向畫在主動脈、下腔靜脈、橫膈腳與腰椎之間的空隙，並貼合空隙的形狀。本模型第一腰椎前方被腎動脈占滿，所以乳糜池畫在第二腰椎前方，胸管在腎動脈高度走在下腔靜脈與主動脈之間。實際的淋巴幹很細、常成雙或呈叢狀，高低因人而異。',
     '各群淋巴結（主動脈前、腹腔、上腸繫膜、下腸繫膜、側主動脈、側腰、腰、主動脈旁、總髂、外髂、內髂與淺腹股溝）只有資訊卡，沒有模型。主動脈及其分支、下腔靜脈、左腎靜脈與椎骨是圖譜既有的模型，只作定位參考。模型來源與授權見圖譜首頁的 Source & credits。'],
 };
