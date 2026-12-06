@@ -93,7 +93,7 @@ const parts: OrganPartDef[] = [
       fn: {en: 'Carries sperm from the epididymis to the ejaculatory duct by peristalsis. It is the tube that is cut in a vasectomy.', zh: '以蠕動把精子由副睪送到射精管；輸精管結紮術切斷的就是這條管。'}, ...supply.vas, links: [`${w} seminal vesicle`, 'Ampulla of vas deferens', 'Ejaculatory ducts']},
   } as OrganPartDef)),
   {key: 'Urinary bladder', en: 'Urinary bladder', zh: '膀胱', group: 'context', color: '#e3b7a8', side: 'midline', quiz: false, opacity: .35,
-    card: card(['The hollow organ above the prostate and in front of the seminal vesicles.', '位在前列腺上方、精囊前方的中空器官。'], ['Shown for orientation only; see the bladder detail mode.', '只作定位參考顯示；詳見膀胱詳細模式。'], ['Stores urine.', '儲存尿液。'], {links: ['Prostate']})},
+    card: card(['The hollow organ above the prostate and in front of the seminal vesicles.', '位在前列腺上方、精囊前方的中空器官。'], ['Shown for orientation only; see the bladder detail mode.', '只作定位參考顯示；詳見膀胱詳細模式。'], ['Stores urine until it is passed.', '儲存尿液，直到排出。'], {links: ['Prostate']})},
   {key: 'Urethra', en: 'Urethra', zh: '尿道', group: 'context', color: '#e0b36a', side: 'midline', quiz: false,
     card: card(['Passes through the prostate from the base to the apex (the prostatic urethra) and continues through the perineal membrane.', '由前列腺底穿到尖（前列腺尿道），再穿過會陰膜。'], ['Shown for orientation only.', '只作定位參考顯示。'], ['Carries urine and semen out of the body.', '把尿液與精液排出體外。'], {links: ['Prostate', 'Prostatic urethra']})},
   {key: 'Rectum', en: 'Rectum', zh: '直腸', group: 'context', color: '#c4a08a', side: 'midline', quiz: false, opacity: .35,
