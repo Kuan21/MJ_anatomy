@@ -154,7 +154,7 @@ export default function lowerLimb(U) {
       const pastForamen = clearOfBone(add(ig, P(0, .010, -.004)));
       // the key points are joined by a centripetal spline and re-spaced evenly along it, so the turn round the spine is one round bend (about 3 mm radius, more than the tube radius) and does not fold
       const ipa = smoothPts([o, add(lerp(o, ig, .5), P(0, -.004, -.003)), pastForamen, aroundSpine, ...canal, canalEnd], 14);
-      art(S, iia, 'internal pudendal artery', '內陰動脈', ['Anterior division of the internal iliac artery', '內髂動脈前幹'], ['Leaves through the greater sciatic foramen below piriformis, curls round the ischial spine and re-enters through the lesser sciatic foramen into the pudendal canal on the lateral wall of the ischioanal fossa, then runs forward medial to the ischial tuberosity to the deep perineal pouch', '經坐骨大孔、梨狀肌下緣出骨盆，繞坐骨棘後經坐骨小孔，進入坐骨肛門窩外側壁的陰部管，在坐骨結節內側向前行，到會陰深部'],
+      art(S, iia, 'internal pudendal artery', '內陰動脈', ['Anterior division of the internal iliac artery', '內髂動脈前幹'], ['Leaves through the greater sciatic foramen below piriformis, curls round the ischial spine and re-enters through the lesser sciatic foramen into the pudendal canal on the lateral wall of the ischioanal fossa, then runs forward medial to the ischial tuberosity to the deep perineal pouch', '經坐骨大孔、梨狀肌下緣出骨盆，繞坐骨棘後經坐骨小孔，進入坐骨肛門窩外側壁的陰部管，在坐骨粗隆內側向前行，到會陰深部'],
         ['Perineum and external genitalia (with the pudendal nerve)', '會陰與外生殖器（與陰部神經伴行）'], [{pts: ipa, r: [.0022, .0012], samples: 39}]);
     }
     // ---- Nerves
