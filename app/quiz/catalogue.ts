@@ -340,7 +340,7 @@ for (const id of ORGAN_IDS) QUIZ_REGIONS[id] = organQuizRegion(id);
 export const QUIZ_REGION_IDS = Object.keys(QUIZ_REGIONS) as QuizRegionId[];
 /** Every region that exists in QUIZ_REGIONS right now (read at call time, so a region added to the data is picked up without any list to edit). */
 export const regionIds = () => Object.keys(QUIZ_REGIONS) as QuizRegionId[];
-const REGION_ORDER = ['head', 'neck', 'head-neck', 'thorax', 'abdomen', 'pelvis', 'back', 'upper-limb', 'lower-limb', 'brain', 'eye', 'ear', 'heart', 'lung', 'stomach', 'kidney', 'adrenal'];
+const REGION_ORDER = ['head', 'neck', 'head-neck', 'thorax', 'abdomen', 'pelvis', 'back', 'upper-limb', 'lower-limb', 'brain', 'eye', 'ear', 'heart', 'lung', 'stomach', 'kidney', 'adrenal', 'abdominal-lymph'];
 /** Regions in the order of the choosers: the known ones first (head and neck, trunk, limbs, organs), any new region after them. */
 export const orderedRegions = (): QuizRegionDef[] => regionIds().filter(id => !QUIZ_REGIONS[id].hidden).sort((a, b) => {const ia = REGION_ORDER.indexOf(a), ib = REGION_ORDER.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);}).map(id => QUIZ_REGIONS[id]);
 /** The two groups of the region choosers (setup, mock exam, learn): body regions and organs. A region added to the data lands in its group by itself; unknown ids come after the listed ones. */
