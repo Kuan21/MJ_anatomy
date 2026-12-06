@@ -21,7 +21,8 @@ type Extra = Partial<OrganPartDef>;
 const part = (key: string, en: string, zh: string, group: string, color: string, card: OrganCard, extra: Extra = {}): OrganPartDef => ({key, en, zh, group, color, card, quizSystem: 'viscera', ...extra});
 const zone = (v: number) => ({host: 'Skin', channel: 'zone' as const, values: [v]});
 const line = (v: number) => ({host: 'Skin', channel: 'line' as const, values: [v]});
-const region = (n: number, key: string, en: string, zh: string, card: OrganCard) => part(key, en, zh, 'regions', REGION[n - 1], card, {mark: zone(n)});
+// the region colours are see-through, so the organs show through them when the skin is made see-through
+const region = (n: number, key: string, en: string, zh: string, card: OrganCard) => part(key, en, zh, 'regions', REGION[n - 1], card, {mark: zone(n), opacity: .55});
 const plane = (n: number, key: string, en: string, zh: string, card: OrganCard) => part(key, en, zh, 'planes', LINE, card, {mark: line(n), term: true});
 const ctx = (key: string, en: string, zh: string, color: string, card: OrganCard) => part(key, en, zh, 'organs', color, card, {opacity: .85, quiz: false});
 const note = (key: string, en: string, zh: string, card: OrganCard) => part(key, en, zh, 'cardonly', LINE, card, {cardOnly: true});
