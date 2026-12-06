@@ -26,7 +26,7 @@ const {jointRegion, jointExclusion, jointKey, jointKindOf, JOINT_EXCLUSION_REASO
 const {normalize} = await quizModule('app/quiz/naming.ts');
 const {brainSectionOf, brainLayerOf, brainSystemOf, BRAIN_EXCLUSION_REASONS, renameSideOk, brainNameClashes, BRAIN_NAME_CLASHES} = await quizModule('app/quiz/brain.ts');
 const {headNeckSystem, HN_EXTRA_MUSCLE, HN_EXCLUSION_REASONS, HEADNECK_NERVES, HEADNECK_NERVE_OTHER, HN_ZH, headNeckLayerOf, headNeckNameClashes} = await quizModule('app/quiz/headneck.ts');
-const {trunkNameClashes, TRUNK_EXCLUSION_REASONS, ABDOMEN_NERVES, PELVIS_NERVES} = await quizModule('app/quiz/trunk.ts');
+const {trunkNameClashes, TRUNK_EXCLUSION_REASONS, ABDOMEN_NERVES, PELVIS_NERVES, TRUNK_WHOLES, TRUNK_SURFACE_PARTS} = await quizModule('app/quiz/trunk.ts');
 const {SCHEMATIC} = await quizModule('app/organ/brain-schematic.ts');
 const {EAR_PARTS} = await quizModule('app/mj-ear-atlas.ts');
 const {earLayerOf} = await quizModule('app/quiz/ear.ts');
@@ -419,7 +419,8 @@ for (const region of Object.keys(QUIZ_REGIONS)) {
   if (region === 'abdomen' || region === 'pelvis') {
     const pk = JSON.parse(gunzipSync(fs.readFileSync(new URL('paokao/paokao-stream.json.gz', models))));
     const pkChunks = pk.chunks.map(c => fs.readFileSync(new URL('public' + c.url, root)));
-    const packageParts = pk.parts.filter(p => !['connector', 'surface', 'tendon', ...(region === 'abdomen' ? ['landmark'] : [])].includes(p.kind));
+    // a region marked on another structure (kind 'surface') is not a structure of its own, except the few that app/quiz/trunk.ts names (the bulb of the penis on the corpus spongiosum)
+    const packageParts = pk.parts.filter(p => p.kind === 'surface' ? region === 'pelvis' && !!TRUNK_SURFACE_PARTS[p.name.toLowerCase()] : !['connector', 'tendon', ...(region === 'abdomen' ? ['landmark'] : [])].includes(p.kind));
     // the pelvis also draws the female organs and the pelvic peritoneum (their own packages)
     const female = region === 'pelvis' ? JSON.parse(gunzipSync(fs.readFileSync(new URL('female/female-stream.json.gz', models)))) : {parts: [], chunks: []};
     const serous = region === 'pelvis' ? JSON.parse(gunzipSync(fs.readFileSync(new URL('serous/serous-stream.json.gz', models)))) : {parts: [], chunks: []};
@@ -445,7 +446,25 @@ for (const region of Object.keys(QUIZ_REGIONS)) {
         raw = sourceBuffers.get(part.chunk);
       } else raw = (c.from === 'female' ? femaleChunks : c.from === 'serous' ? serousChunks : pkChunks)[part.chunk];
       positions = raw.subarray(part.positions, part.positions + part.vertexCount * 12); normals = raw.subarray(part.normals, part.normals + part.vertexCount * 6); indices = raw.subarray(part.indices, part.indices + part.indexCount * 4);
-      add({id: part.id, name: c.name, chinese: c.chinese, system: c.system, side: c.side, bounds: part.bounds, source: c.from === 'atlas' ? 'BodyParts3D' : c.from === 'female' ? 'Female organs' : c.from === 'serous' ? 'Serous membranes' : 'Model package', layer: c.layer, sex: c.sex, ...(c.contextOnly ? {contextOnly: true, availability: {levels: [], lessons: false, exam: false}} : {}), cardSystem: c.system === 'trunkorgan' ? c.atlasSystem : undefined, positions, normals, indices});
+      add({id: part.id, name: c.name, chinese: c.chinese, system: c.system, side: c.side, bounds: part.bounds, source: c.from === 'atlas' ? 'BodyParts3D' : c.from === 'female' ? 'Female organs' : c.from === 'serous' ? 'Serous membranes' : 'Model package', layer: c.layer, sex: c.sex, ...(c.contextOnly ? {contextOnly: true, availability: {levels: [], lessons: false, exam: false}} : {}), cardSystem: c.system === 'trunkorgan' ? c.atlasSystem : undefined, positions, normals, indices,
+        // a region marked on another structure shows the fields of its own main-site card
+        cardFields: c.from === 'package' && TRUNK_SURFACE_PARTS[c.name.toLowerCase()] ? structureProfile(part.name, part.system, part).facts.filter(f => f.labelZh !== '區域' && (f.valueZh || f.valueEn) && !/^Marked on /.test(f.valueEn ?? '')).map(f => ({label: f.labelZh, zh: f.valueZh, en: f.valueEn})) : undefined});
+    }
+    // wholes the model draws only as separate meshes (levator ani): one structure per side with no mesh of its own; the question draws its parts and a tap on any of them is right (QuizStructure.parts)
+    if (region === 'pelvis') for (const whole of TRUNK_WHOLES) for (const side of ['left', 'right']) {
+      const sideWord = side === 'left' ? 'Left' : 'Right', members = whole.parts.map(p => [...structures.values()].find(x => x.system === whole.system && !x.contextOnly && x.side === side && x.name.toLowerCase() === `${side} ${p}`));
+      if (members.some(m => !m)) throw Error(`trunk whole ${whole.name}: a part of the ${side} side is not asked`);
+      const sex = members[0].sex, name = `${sideWord} ${whole.name}`, id = groupId(whole.system, name);
+      const bounds = [0, 1].map(k => [0, 1, 2].map(i => (k ? Math.max : Math.min)(...members.map(m => m.bounds[k][i]))));
+      const plain = x => x.replace(/^[左右]/, '');
+      structures.set(id, {id, name, chinese: (side === 'left' ? '左' : '右') + whole.chinese, system: whole.system, side, sections: [whole.section], meshIds: [], parts: members.map(m => m.id), bounds, source: members[0].source, ...(sex ? {sex} : {}),
+        cardFields: [{label: '組成', zh: members.map(m => plain(m.chinese)).join('、'), en: members.map(m => m.name.replace(/^(Left|Right) /, '')).join('; ')}, ...whole.card]});
+    }
+    // a region marked on a structure (the bulb of the penis) is asked as a structure of its own and counts as a part of its host
+    for (const [part, {host}] of Object.entries(TRUNK_SURFACE_PARTS)) {
+      const bits = [...structures.values()].filter(x => x.name.toLowerCase() === part), hosts = [...structures.values()].filter(x => x.name.toLowerCase() === host);
+      if (region === 'pelvis' && (bits.length !== 1 || hosts.length !== 1)) throw Error(`trunk surface part ${part}: ${bits.length} found, host ${host}: ${hosts.length} found`);
+      for (const h of hosts) h.parts = bits.map(b => b.id);
     }
   }
   for (const part of region === 'heart' || region === 'brain' || region === 'head-neck' || ownModel || region === 'abdomen' || region === 'pelvis' || ORGAN_IDS.includes(region) ? [] : atlas.parts) {

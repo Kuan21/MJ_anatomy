@@ -86,7 +86,7 @@ function spaceCard(structure: Pick<QuizStructure, 'name' | 'chinese' | 'system' 
   return {english: structure.name, chinese: structure.chinese, system: 'space', fields, missing};
 }
 
-export function structureCard(structure: Pick<QuizStructure, 'name' | 'chinese' | 'system' | 'description' | 'space'> & Partial<Pick<QuizStructure, 'source' | 'cardFields' | 'cardSystem'>>): StructureCard {
+export function structureCard(structure: Pick<QuizStructure, 'name' | 'chinese' | 'system' | 'description' | 'space'> & Partial<Pick<QuizStructure, 'source' | 'cardFields' | 'cardSystem' | 'parts'>>): StructureCard {
   const system = structure.system;
   if (system === 'space') return spaceCard(structure);
   // Brain quiz: the fields come from the structure's own brain information card (public/models/brain/neuro-cards.json, packed into the catalogue); with no card the card says so.
@@ -94,7 +94,7 @@ export function structureCard(structure: Pick<QuizStructure, 'name' | 'chinese' 
   if (structure.source === 'Ear atlas') return {english: structure.name, chinese: structure.chinese, system, fields: (structure.cardFields ?? []).map(f => ({label: f.label, zh: f.zh, en: f.en})), missing: structure.cardFields?.length ? [] : ['資料']};
   if (structure.source === 'Brain Project' || structure.source === 'Organ detail') return {english: structure.name, chinese: structure.chinese, system, fields: (structure.cardFields ?? []).map(f => ({label: f.label, zh: f.zh})), missing: structure.cardFields?.length ? [] : ['資料卡']};
   // Head-and-neck structures of the course-summary package: the fields of their own main-site card (scripts/prepare-quiz.mjs); with none, the generic fields below.
-  if (structure.source === 'Model package' && structure.cardFields?.length) return {english: structure.name, chinese: structure.chinese, system, fields: structure.cardFields.map(f => ({label: f.label, zh: f.zh, en: f.en})), missing: []};
+  if ((structure.source === 'Model package' || structure.parts?.length) && structure.cardFields?.length) return {english: structure.name, chinese: structure.chinese, system, fields: structure.cardFields.map(f => ({label: f.label, zh: f.zh, en: f.en})), missing: []};
   const profile = structureProfile(structure.name, (system === 'joint' ? 'connective' : system === 'headorgan' ? 'sensory' : system === 'trunkorgan' ? (structure.cardSystem ?? 'digestive') : system) as SystemId);
   // Paired structures are keyed without left/right; names where "left"/"right" belongs to the name itself (left atrium, left pulmonary artery…) are keyed in full.
   const extra: CardExtra | undefined = CARD_EXTRAS[structure.name.toLowerCase()] ?? CARD_EXTRAS[clean(structure.name)];

@@ -182,7 +182,8 @@ for (const regionId of Object.keys(QUIZ_REGIONS)) {
   for (const s of catalogue.structures) {
     // a limb space has no mesh of its own: it is drawn as its member structures (scripts/test-quiz-spaces.mjs)
     if (s.system === 'space') {assert.ok(s.meshIds.length === 0 && s.space.members.every(m => catalogue.structures.some(x => x.id === m.id && x.meshIds.length)), `Space members are renderable: ${s.name}`); continue;}
-    assert.ok(s.meshIds.length && s.meshIds.every(id => meshes.has(id)), `Renderable geometry: ${s.name}`);
+    // a whole made of parts (levator ani) is drawn as its parts, which are renderable structures of the same catalogue (scripts/test-quiz-trunk.mjs)
+    assert.ok((s.meshIds.length || (s.parts?.length && s.parts.every(pid => catalogue.structures.some(x => x.id === pid && x.meshIds.length)))) && s.meshIds.every(id => meshes.has(id)), `Renderable geometry: ${s.name}`);
     // the lobes of the lung quiz are context only (no section, never asked)
     assert.ok((s.sections.length || (regionId === 'lung' && /^(?:upper|middle|lower) lobe of/i.test(s.name))) && s.sections.every(id => sectionIds.has(id) && id !== 'all'), `${s.name}: valid sections ${s.sections}`);
     assert.ok(['left', 'right', 'midline'].includes(s.side));
