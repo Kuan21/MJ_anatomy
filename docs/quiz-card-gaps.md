@@ -1280,7 +1280,7 @@
 - 梨狀肌神經（nerve to piriformis muscle）：缺 來源、走向、主要分支、支配範圍
 - 陰部神經（pudendal nerve）：缺 來源、走向、主要分支、支配範圍
 
-### 動脈：2 / 6 項資料完整
+### 動脈：3 / 7 項資料完整
 
 - 陰莖背動脈（dorsal artery of penis）：缺 來源、走向、主要分支、供應範圍
 - 上直腸動脈（Superior rectal artery）：缺 主要分支
@@ -1299,7 +1299,7 @@
 - 上直腸靜脈（Superior rectal vein）：缺 主要分支
 - 子宮靜脈（uterine vein）：缺 來源、走向、主要分支、引流範圍
 
-### 腹盆器官構造：37 / 47 項資料完整
+### 腹盆器官構造：38 / 48 項資料完整
 
 - 提肛肌腱弓（Tendinous arch of levator ani）：缺 說明
 - 直腸（Rectum）：缺 說明
