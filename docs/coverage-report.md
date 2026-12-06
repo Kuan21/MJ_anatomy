@@ -6,9 +6,9 @@
 
 | 類別 | 不重複詞數 | 意思 |
 |---|---|---|
-| 一、已有 | 1344 | 模型有，而且可以用搜尋／圖層揀到 |
+| 一、已有 | 1346 | 模型有，而且可以用搜尋／圖層揀到 |
 | 二、模型有但 UI 搵唔到 | 0 | 模型有幾何，但搜尋唔到（見下面清單；已修好者會喺「修復」一節列明） |
-| 三、模型冇 | 1044 | 交俾第 2 部分補模型 |
+| 三、模型冇 | 1042 | 交俾第 2 部分補模型 |
 | 骨性標誌 | 215 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
 | 雜訊（已略去） | 650 | 唔係解剖結構 |
 
@@ -951,7 +951,7 @@
 
 ## 骨盆會陰 I　`解剖_1110`
 
-已有 98　·　UI 搵唔到 0　·　模型冇 115　·　骨標誌 13　·　雜訊 33
+已有 99　·　UI 搵唔到 0　·　模型冇 114　·　骨標誌 13　·　雜訊 33
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -1046,7 +1046,6 @@
 - spongy urethra（海綿體尿道）
 - bulbar urethra（尿道球腺）
 - spongy urethra in bulb of penis（尿道球部）
-- membranous part（膜性部）
 - curvatura infrapubica（恥骨下彎）
 - curvatura prepubica（恥骨前彎）
 - urinary catheterization（導尿）
@@ -1217,7 +1216,7 @@
 
 ## 骨盆會陰 II　`解剖_1201`
 
-已有 102　·　UI 搵唔到 0　·　模型冇 144　·　骨標誌 24　·　雜訊 54
+已有 103　·　UI 搵唔到 0　·　模型冇 143　·　骨標誌 24　·　雜訊 54
 
 **三、模型冇**
 
@@ -1339,7 +1338,6 @@
 - inferiormost sacrum and coccyx（薦骨尾骨最下處）
 - pelvic diaphragm（骨盆膈膜）
 - roof of perineum（骨盆膈膜是會陰的頂部）
-- membranous urethra（膜狀尿道）
 - perineal branches of internal pudendal vessels（內陰動靜脈的會陰分支）
 - episiotomy（外陰切開術）
 - pudendum/vulva（外陰）
