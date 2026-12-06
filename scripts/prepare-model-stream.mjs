@@ -32,7 +32,7 @@ const WALL_VESSELS=/epigastric|circumflex iliac|musculophrenic|intercostal|lumba
 const PELVIC_VESSELS=/^(?:Left|Right) (?:internal iliac|inferior gluteal|superior gluteal|internal pudendal|obturator|lateral sacral|iliolumbar) (?:vein|artery)$|^Median sacral vein$/;
 const SMOOTH_MAX_TRIANGLES=3000,smoothed=part=>(part.system==='arterial'||part.system==='venous')&&part.indexCount/3<=SMOOTH_MAX_TRIANGLES&&(['upper-limb','lower-limb'].includes(anatomicalRegion(part))||WALL_VESSELS.test(part.name)||PELVIC_VESSELS.test(part.name))&&!hashBound.has(part.id)&&!hashBound.has(part.name);
 // The gluteal veins of the pelvis are crumpled in the source (the superior ones are stacks of misaligned bars, the inferior ones carry a few huge flat triangles): smoothing only rounds the mess, so they are swept again along their own centre line.
-const RESWEEP_VESSELS=/^(?:Left|Right) (?:superior|inferior) gluteal vein$/;let resweptParts=0;const resweepEnds={},resweepTapers={};
+const RESWEEP_VESSELS=/^(?:Left|Right) (?:(?:superior|inferior) gluteal|internal pudendal) vein$/;let resweptParts=0;const resweepEnds={},resweepTapers={};
 const unshaped=[],roundedTips=[];let repairedLarynx=0,smoothedParts=0,triangles=0,shapedTapers=0,shapedFlares=0;const skippedParts=[];
 const dir=new URL('../public/models/',import.meta.url),out=new URL('stream/',dir);
 fs.mkdirSync(out,{recursive:true});

@@ -29,13 +29,12 @@ const GAP_MM = 12, FADE_RADIUS = .0018;
 const unshaped = new Set(JSON.parse(fs.readFileSync(file('public/models/atlas-stream.json'), 'utf8')).shapedVesselTips?.unshaped ?? []);   // tips the stream step found no wall to narrow: they keep the old cone
 // tips shaped by the stream step, or no end at all (the vessel carries on past them), get no cone
 // A vessel the stream step swept again (scripts/lib/vessel-resweep.mjs) has the surface of its new tube only: the ends the source mesh showed inside crumpled stretches (sheet edges, fan tips) are gone with that surface, and an end piece or a bridge built for one
-// of them would float or reach into the bone. An end is kept when it lies on the new tube (within 3 mm of its centre line) or within 12 mm of one of its two ends.
+// of them would float or reach into the bone. An end is kept when it lies within 12 mm of one of its two ends.
 const resweepEnds = (() => { try { return JSON.parse(fs.readFileSync(file('work/resweep-ends.json'), 'utf8')); } catch { return {}; } })();
 const onNewTube = (id, p) => {
-  const t = resweepEnds[id]; if (!t) return true;
-  if (t.ends.some(e => Math.hypot(p[0] - e[0], p[1] - e[1], p[2] - e[2]) < .012)) return true;
-  for (let k = 1; k < t.path.length; k++) { const a = t.path[k - 1], ab = [t.path[k][0] - a[0], t.path[k][1] - a[1], t.path[k][2] - a[2]], l2 = ab[0] * ab[0] + ab[1] * ab[1] + ab[2] * ab[2] || 1, u = Math.max(0, Math.min(1, ((p[0] - a[0]) * ab[0] + (p[1] - a[1]) * ab[1] + (p[2] - a[2]) * ab[2]) / l2)); if (Math.hypot(p[0] - a[0] - ab[0] * u, p[1] - a[1] - ab[1] * u, p[2] - a[2] - ab[2] * u) < .003) return true; }
-  return false;
+  // only the two ends of the new tube: the audits read the delivered tube (scripts/lib/full-atlas.mjs), so the ends the source showed along the way (stubs of side branches the sweep dropped) are not ends any more; a bridge built for one of them
+  // curls back on itself beside the vein (the knot of stacked green collars at the right inferior gluteal vein)
+  const t = resweepEnds[id]; return !t || t.ends.some(e => Math.hypot(p[0] - e[0], p[1] - e[1], p[2] - e[2]) < .012);
 };
 const rows = auditEnds().filter(r => onNewTube(r.id, r.at)), plan = process.env.MJ_NO_TIP_SHAPE ? {tapers: [], buried: []} : await planTips(rows), shapedTips = new Set([...plan.tapers.filter(t => !unshaped.has(tipKey(t.row))), ...plan.buried].map(t => t.row)), parts = new Map(atlas.parts.map(p => [p.id, p])), cache = new Map();
 /** Welded surface graph of a vessel mesh (cached). */
@@ -246,7 +245,7 @@ function targetOutOfBone(r, t, to) {
   }
   return best?.to ?? null;
 }
-const planned = gapRows.filter(bridgeable).filter(r => !onRemovedTail(r.id, r.capAt)).filter(r => onNewTube(r.id, r.capAt)), mutual = new Set();   // a vessel swept again keeps only the bridges at the ends of its new tube
+const planned = gapRows.filter(bridgeable).filter(r => !onRemovedTail(r.id, r.capAt)), mutual = new Set();   // a vessel swept again keeps only the bridges at the ends of its new tube
 
 let bridged = 0;
 for (const r of planned) {
