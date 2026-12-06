@@ -2,7 +2,7 @@ import type {OrganCard, OrganDef, OrganGroupDef, OrganPartDef} from '../organ-ty
 
 /**
  * Small and large intestine detail mode. Meshes come from scripts/organ-atlas/intestines.mjs: the bowel, appendix, taeniae, mesenteries, vessels and ganglia are copied from the atlas and
- * the project's nerve models; the parts of the colon and rectum are marked on their surfaces; the omental appendices, jejunal and ileal arteries, inferior mesenteric ganglion and the
+ * the project's nerve models; the parts of the colon and rectum are marked on their surfaces; the omental appendices, jejunal and ileal arteries, middle and inferior rectal arteries and veins, inferior mesenteric ganglion and the
  * intermesenteric, inferior and superior mesenteric plexuses are schematic. Card text is written for this site from public anatomical descriptions.
  */
 const groups: OrganGroupDef[] = [
@@ -18,12 +18,13 @@ const groups: OrganGroupDef[] = [
   {id: 'muscles', en: 'Related muscles', zh: '相關肌肉', layer: 3, on: true},
 ];
 
-const ART = '#c4413a', PORTAL = '#5b4fb0', NERVE = '#d4a600', GANGLION = '#b88a00';
+const ART = '#c4413a', VEIN = '#3f66b0', PORTAL = '#5b4fb0', NERVE = '#d4a600', GANGLION = '#b88a00';
 const b = (en: string, zh: string) => ({en, zh});
 type Extra = Partial<OrganPartDef>;
 const part = (key: string, en: string, zh: string, group: string, color: string, card: OrganCard, extra: Extra = {}): OrganPartDef => ({key, en, zh, group, color, card, ...extra});
 const art = (key: string, zh: string, card: OrganCard, extra: Extra = {}) => part(key, key, zh, 'arteries', ART, card, {quizSystem: 'arterial', ...extra});
 const portal = (key: string, zh: string, card: OrganCard, extra: Extra = {}) => part(key, key, zh, 'veins', PORTAL, card, {quizSystem: 'venous', ...extra});
+const vein = (key: string, en: string, zh: string, card: OrganCard, extra: Extra = {}) => part(key, en, zh, 'veins', VEIN, card, {quizSystem: 'venous', ...extra});
 const nerve = (key: string, zh: string, card: OrganCard, extra: Extra = {}) => part(key, key, zh, 'nerves', NERVE, card, {quizSystem: 'nervous', ...extra});
 const note = (key: string, en: string, zh: string, card: OrganCard) => part(key, en, zh, 'cardonly', '#9fb8a0', card, {cardOnly: true, quizSystem: 'viscera'});
 const zone = (host: string, v: number) => ({host, channel: 'zone' as const, values: [v]});
@@ -237,6 +238,28 @@ const parts: OrganPartDef[] = [
     rel: b('It lies in the root of the sigmoid mesocolon.', '位在乙狀結腸繫膜根部。'),
     fn: b('Supplies the rectum and the anal canal above the pectinate line.', '供應直腸與齒狀線以上的肛管。'),
   }),
+  part('Middle rectal artery', 'Middle rectal artery', '中直腸動脈', 'arteries', ART, {
+    loc: b('One on each side; shown schematically.', '左右各一；這裡為示意模型。'),
+    course: b('Usually a branch of the anterior division of the internal iliac artery; it runs medially above the pelvic floor (levator ani) to the side of the lower rectum.', '通常由內髂動脈前幹發出，在骨盆底（提肛肌）上方向內走到直腸下段側面。'),
+    rel: b('It joins the superior and inferior rectal arteries in the rectal wall; in the male it also gives twigs to the seminal vesicle and prostate.', '在直腸壁內與上、下直腸動脈相接；男性也有小分支到精囊與前列腺。'),
+    fn: b('Supplies the muscular wall of the lower rectum.', '供應直腸下段的肌肉層。'),
+  }, {quizSystem: 'arterial'}),
+  part('Inferior rectal artery', 'Inferior rectal artery', '下直腸動脈', 'arteries', ART, {
+    loc: b('One on each side; shown schematically.', '左右各一；這裡為示意模型。'),
+    course: b('Arises from the internal pudendal artery in the pudendal canal and runs medially across the ischioanal fossa to the anal canal.', '在陰部管內由內陰動脈發出，向內橫越坐骨肛門窩到肛管。'),
+    rel: b('It runs with the inferior rectal vein and nerve.', '與下直腸靜脈及下直腸神經同行。'),
+    fn: b('Supplies the anal canal below the pectinate line, the external anal sphincter and the skin round the anus.', '供應齒狀線以下的肛管、肛門外括約肌與肛門周圍皮膚。'),
+  }, {quizSystem: 'arterial'}),
+  part('Internal iliac arteries', 'Internal iliac artery', '內髂動脈', 'arteries', ART, {
+    loc: b('Shown faded, only as the origin of the middle rectal arteries.', '淡化顯示，只作為中直腸動脈的起點。'),
+    course: b('Branch of the common iliac artery at the pelvic brim; it divides into anterior and posterior divisions that supply the pelvic organs, perineum, gluteal region and pelvic wall.', '在骨盆緣由總髂動脈分出，分為前幹與後幹，供應骨盆器官、會陰、臀部與骨盆壁。'),
+    rel: b('It lies on the side wall of the pelvis, in front of the sacroiliac joint.', '位在骨盆側壁、薦髂關節前方。'),
+  }, {opacity: .35, quiz: false}),
+  part('Internal pudendal arteries', 'Internal pudendal artery', '內陰動脈', 'arteries', ART, {
+    loc: b('Shown faded, only as the origin of the inferior rectal arteries.', '淡化顯示，只作為下直腸動脈的起點。'),
+    course: b('Branch of the anterior division of the internal iliac artery; it leaves the pelvis through the greater sciatic foramen, re-enters through the lesser one and runs forward in the pudendal canal.', '由內髂動脈前幹發出，經坐骨大孔出骨盆，再經坐骨小孔進入會陰，在陰部管內向前走。'),
+    fn: b('Main artery of the perineum.', '會陰的主要動脈。'),
+  }, {opacity: .35, quiz: false}),
 
   // ---- veins (portal system)
   portal('Superior mesenteric vein', '上腸繫膜靜脈', {
@@ -294,6 +317,28 @@ const parts: OrganPartDef[] = [
     rel: b('It joins the middle and inferior rectal veins in the wall of the anal canal, a portal-systemic anastomosis.', '在肛管壁內與中、下直腸靜脈相接，是門體吻合之一。'),
     fn: b('Portal drainage of the rectum.', '直腸的門靜脈回流。'),
   }),
+  vein('Middle rectal veins', 'Middle rectal vein', '中直腸靜脈', {
+    loc: b('One on each side; shown schematically.', '左右各一；這裡為示意模型。'),
+    course: b('Leave the rectal venous plexus at the side of the lower rectum and run with the middle rectal artery to the internal iliac vein.', '由直腸下段側面的直腸靜脈叢發出，伴隨中直腸動脈注入內髂靜脈。'),
+    rel: b('In the rectal plexus they join the superior rectal vein (portal) and the inferior rectal veins (systemic).', '在直腸靜脈叢內與上直腸靜脈（門靜脈系）及下直腸靜脈（體循環）相接。'),
+    fn: b('Systemic drainage of the lower rectum.', '直腸下段的體循環回流。'),
+  }),
+  vein('Inferior rectal veins', 'Inferior rectal vein', '下直腸靜脈', {
+    loc: b('One on each side; shown schematically.', '左右各一；這裡為示意模型。'),
+    course: b('Drain the anal canal below the pectinate line and cross the ischioanal fossa to the internal pudendal vein.', '引流齒狀線以下的肛管，越過坐骨肛門窩注入內陰靜脈。'),
+    rel: b('They form a portal-systemic anastomosis with the superior rectal vein in the anal canal.', '在肛管與上直腸靜脈形成門體吻合。'),
+    fn: b('Systemic drainage of the lower anal canal.', '肛管下段的體循環回流。'),
+  }),
+  vein('Internal iliac veins', 'Internal iliac vein', '內髂靜脈', {
+    loc: b('Shown faded, only as the vein the middle rectal veins drain into.', '淡化顯示，只作為中直腸靜脈注入的靜脈。'),
+    course: b('Formed by the veins of the pelvis, perineum and gluteal region; it joins the external iliac vein in front of the sacroiliac joint to form the common iliac vein.', '由骨盆、會陰與臀部的靜脈匯成，在薦髂關節前方與外髂靜脈會合成總髂靜脈。'),
+    rel: b('It lies behind and medial to the internal iliac artery.', '位在內髂動脈的後內側。'),
+  }, {opacity: .35, quiz: false}),
+  vein('Internal pudendal veins', 'Internal pudendal vein', '內陰靜脈', {
+    loc: b('Shown faded, only as the vein the inferior rectal veins drain into.', '淡化顯示，只作為下直腸靜脈注入的靜脈。'),
+    course: b('Accompany the internal pudendal artery in the pudendal canal and drain into the internal iliac vein.', '在陰部管內伴隨內陰動脈，注入內髂靜脈。'),
+    fn: b('Drain the perineum, the external genitalia and the lower anal canal.', '引流會陰、外生殖器與肛管下段。'),
+  }, {opacity: .35, quiz: false}),
 
   // ---- nerves
   part('Right superior mesenteric ganglion', 'Right superior mesenteric ganglion', '右上腸繫膜神經節', 'nerves', GANGLION, {
@@ -377,16 +422,6 @@ const parts: OrganPartDef[] = [
     loc: b('A fold of peritoneum from the left colic flexure to the diaphragm.', '由左結腸彎曲連到橫膈的腹膜皺襞。'),
     rel: b('The lower pole of the spleen rests on it.', '脾的下端靠在它上面。'),
     fn: b('Supports the left colic flexure and closes the top of the left paracolic gutter.', '支持左結腸彎曲，並封住左結腸旁溝的上端。'),
-  }),
-  note('Middle rectal veins', 'Middle rectal veins', '中直腸靜脈', {
-    course: b('Drain the lower rectum to the internal iliac veins.', '引流直腸下段，注入內髂靜脈。'),
-    rel: b('They join the superior and inferior rectal veins in the rectal plexus.', '在直腸靜脈叢內與上、下直腸靜脈相接。'),
-    note: b('Their model is part of the missing-vessel work and is not in this package yet.', '它們的模型屬於缺的血管分支工作，尚未放進這個器官包。'),
-  }),
-  note('Inferior rectal veins', 'Inferior rectal veins', '下直腸靜脈', {
-    course: b('Drain the anal canal below the pectinate line to the internal pudendal veins.', '引流齒狀線以下的肛管，注入內陰靜脈。'),
-    rel: b('They form an anastomosis with the superior rectal vein (portal-systemic).', '與上直腸靜脈相接（門體吻合）。'),
-    note: b('Their model is part of the missing-vessel work and is not in this package yet.', '它們的模型屬於缺的血管分支工作，尚未放進這個器官包。'),
   }),
 
   // ---- related muscles
