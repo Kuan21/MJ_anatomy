@@ -105,9 +105,10 @@ function OrganDetailView({def}: {def: OrganDef}) {
   const presetState = (pr: NonNullable<OrganDef['presets']>[number]) => ({hiddenGroups: def.groups.map(g => g.id).filter(id => !pr.show.includes(id) && !(pr.ghost ?? []).includes(id)), hiddenParts: [] as string[], ghost: pr.ghost ?? [], glass: !!pr.glass, zones: pr.zones ?? view.zones, isolate: null});
   const sameSet = (a: string[], b: string[]) => a.length === b.length && a.every(x => b.includes(x));
   const presetOn = (pr: NonNullable<OrganDef['presets']>[number]) => { const t = presetState(pr); return sameSet(view.hiddenGroups, t.hiddenGroups) && sameSet(view.ghost, t.ghost) && view.glass === t.glass && view.hiddenParts.length === 0; };
+  const glassLabel = def.glassLabel ?? {en: 'Glass wall', zh: `${def.zh}壁透明`};
   const extrasNodes = <>
     {def.presets && <OrganSegmented label="顯示分組">{def.presets.map(pr => <button key={pr.id} aria-pressed={presetOn(pr)} onClick={() => patch(presetState(pr))} title={`${pr.en}｜${pr.zh}`}><span lang="en">{pr.en}</span><small lang="zh-Hant">{pr.zh}</small></button>)}</OrganSegmented>}
-    {def.presets && <OrganSegmented label="胃壁透明"><button aria-pressed={view.glass} onClick={() => patch({glass: !view.glass})} title="Glass wall｜胃壁透明"><span lang="en">Glass wall</span><small lang="zh-Hant">　{def.zh}壁透明</small></button></OrganSegmented>}
+    {def.presets && <OrganSegmented label={glassLabel.zh}><button aria-pressed={view.glass} onClick={() => patch({glass: !view.glass})} title={`${glassLabel.en}｜${glassLabel.zh}`}><span lang="en">{glassLabel.en}</span><small lang="zh-Hant">　{glassLabel.zh}</small></button></OrganSegmented>}
     {hasZones && <OrganSegmented label="分區顏色"><button aria-pressed={view.zones} onClick={() => patch({zones: !view.zones})} title="Region colours｜分區顏色"><span lang="en">Region colours</span><small lang="zh-Hant">　分區顏色</small></button></OrganSegmented>}
   </>;
   return <OrganDetailLayout title={`${def.zh}詳細模式`} labels={{left: `${def.zh}構造清單`, stage: `${def.zh} 3D 模型`, panel: `${def.zh}控制與說明`}}

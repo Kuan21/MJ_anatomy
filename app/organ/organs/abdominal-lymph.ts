@@ -172,7 +172,7 @@ const parts: OrganPartDef[] = [
 
 export const ABDOMINAL_LYMPH: OrganDef = {
   id: 'abdominal-lymph', zh: '腹部淋巴', en: 'Abdominal lymphatics', manifest: 'models/organ/abdominal-lymph/abdominal-lymph.json', groups, parts, coreGroups: ['trunks'],
-  glassGroups: ['arteries', 'veins'],
+  glassGroups: ['arteries', 'veins'], glassLabel: {en: 'See-through vessels', zh: '血管透明'},
   presets: [
     {id: 'trunks', en: 'Lymph trunks', zh: '淋巴幹', show: ['trunks', 'nodes'], ghost: ['arteries', 'veins', 'bone']},
     {id: 'vessels', en: 'With vessels', zh: '加上血管', show: ['trunks', 'nodes', 'arteries', 'veins'], glass: true},
