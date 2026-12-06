@@ -148,3 +148,13 @@ The kidney detail package (`models/organ/kidney/`, built by `scripts/organ-atlas
 
 The adrenal detail package (`models/organ/adrenal/`, built by `scripts/organ-atlas/adrenal.mjs`) shows both glands. The outer surface, the kidneys, the aorta, the inferior vena cava and the suprarenal and inferior phrenic vessels are BodyParts3D meshes (CC BY 4.0); the vessels are moved at build time by the renal hilum order shift of the main atlas. The capsule, the three zones of the cortex and the medulla are schematic nested surfaces built in this project from the outer surface (示意模型); they are not tissue sections.
 
+## Urinary bladder detail mode (膀胱)
+
+The bladder detail package (`models/organ/bladder/`, built by `scripts/organ-atlas/bladder.mjs`) shows the male bladder.
+
+- Model: *3D Reference Object Library, urinary-bladder-male, v1.2*, HuBMAP / Human Reference Atlas (Cyberinfrastructure for Network Science Center, Indiana University), built from the Visible Human male data set. Used for the wall, the trigone, the two ureteric orifices and the smooth muscle of the neck.
+- License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- Source file: https://cdn.humanatlas.io/digital-objects/ref-organ/urinary-bladder-male/v1.2/assets/3d-vh-m-urinary-bladder.glb (pinned by sha256 in the build script).
+- Modified: the two halves of the wall are merged, welded and subdivided once; the whole set is registered onto the BodyParts3D bladder of this atlas (principal axes, affine fit, then a smooth thin-plate warp; the mean distance between the outer surfaces is about 0.3 mm); the parts of the wall (apex, body, fundus, neck) are marked on the surface.
+- The ureters, the urethra, the prostate and the seminal vesicles are BodyParts3D meshes (CC BY 4.0).
+

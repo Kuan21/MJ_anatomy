@@ -41,6 +41,12 @@ export const ORGAN_QUIZ: Record<OrganId, OrganQuiz> = {
     frame: {x: .15, z: [-.06, .12]},
     sections: [section('all', '全部', 'All'), section('zones', '肝葉與膽囊各部', 'Lobes and parts'), section('marks', '肝門、裸區與腹膜附著', 'Porta hepatis, bare area and peritoneal attachments'), section('ligaments', '肝的韌帶', 'Ligaments of the liver'), section('ducts', '膽管', 'Bile ducts'), section('arteries', '動脈', 'Arteries'), section('veins', '靜脈', 'Veins'), section('nerves', '神經', 'Nerves')],
   },
+  bladder: {
+    label: '膀胱', english: 'Urinary bladder', tag: '膀胱篇', blurb: '膀胱的尖、體、底、頸，膀胱三角、輸尿管間嵴、左右輸尿管口與頸部平滑肌',
+    scope: '採用膀胱詳細模型（男性膀胱，解剖姿勢，由前方觀看）。膀胱壁、三角區、輸尿管口與頸部肌由參考圖譜的膀胱模型對位到圖譜膀胱後修改而成；尖、體、底、頸是標示在同一個膀胱表面上的位置，邊界為示意。壁層、黏膜、正中臍韌帶、膀胱垂與尿道內口只有資訊卡。',
+    systems: ['viscera'], frame: {x: .1, z: [-.06, .06], organ: true},
+    sections: [section('all', '全部膀胱', 'Urinary bladder'), section('zones', '尖、體、底、頸', 'Apex, body, fundus and neck'), section('interior', '內部：三角區與輸尿管口', 'Inside: trigone and orifices')],
+  },
   intestines: {
     label: '小腸與大腸', english: 'Small and large intestine', tag: '腸篇',
     blurb: '空腸、迴腸、迴盲部與闌尾，結腸各段、結腸彎、結腸帶、結腸袋與腸脂垂，直腸、肛管與肛門，腸繫膜，以及腸的動脈、靜脈與神經',

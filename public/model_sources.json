@@ -410,6 +410,16 @@
       "origin": "Adrenal gland detail package (left and right). Outer surface, kidneys, aorta, inferior vena cava, suprarenal and inferior phrenic vessels: BodyParts3D 4.0 (vessels shifted to the hilum order of the main atlas). Capsule, zona glomerulosa, zona fasciculata, zona reticularis and medulla: schematic nested surfaces built in this project from the outer surface (no external model).",
       "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/",
       "pinned_by": "scripts/organ-atlas/adrenal.mjs"
+    },
+    {
+      "id": "bladder-detail-atlas",
+      "files": [
+        "models/organ/bladder/*"
+      ],
+      "license": "CC BY 4.0",
+      "origin": "Urinary bladder detail package. Wall, trigone, ureteric orifices and smooth muscle of the neck: 3D Reference Object Library, urinary-bladder-male v1.2, HuBMAP / Human Reference Atlas (Cyberinfrastructure for Network Science Center, Indiana University), Visible Human male; modified: the two halves of the wall merged, welded and subdivided once, registered onto the BodyParts3D urinary bladder (principal axes, affine fit, thin-plate warp; mean surface distance about 0.3 mm), parts of the wall marked on the surface. Ureters, urethra, prostate and seminal vesicles: BodyParts3D 4.0.",
+      "url": "https://humanatlas.io",
+      "pinned_by": "scripts/organ-atlas/bladder.mjs (sha256 of the source file)"
     }
   ],
   "checked_not_used": [
