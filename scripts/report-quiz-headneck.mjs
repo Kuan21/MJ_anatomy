@@ -21,7 +21,7 @@ const cell = (sec, cat) => {
 };
 const total = list => `${list.length} / ${new Set(list.map(key)).size}`;
 const lines = ['# Quiz 頭頸：題庫範圍與排除清單', '',
-  '此檔由 `node scripts/report-quiz-headneck.mjs` 產生，請勿手改（排除與分組由 `scripts/prepare-quiz.mjs` 依 `app/quiz/headneck.ts` 的規則決定；說明見 `docs/quiz-head-neck.md`）。來源是主站已有的頭頸構造（圖譜、面部與補充肌肉、神經疊圖、頸部血管、關節組織），沒有新增或修改任何 3D 模型。腦的構造不在這裡（有獨立的「腦」Quiz）。', '',
+  '此檔由 `node scripts/report-quiz-headneck.mjs` 產生，請勿手改（排除與分組由 `scripts/prepare-quiz.mjs` 依 `app/quiz/headneck.ts` 的規則決定；說明見 `docs/quiz-head-neck.md`）。來源是主站已有的頭頸構造（圖譜、面部與補充肌肉、神經疊圖、頸部血管、補充結構包、關節組織），沒有新增或修改任何 3D 模型。腦的構造不在這裡（有獨立的「腦」Quiz）。', '',
   `可出題：${catalogue.structures.length} 個構造（左右分開計），去掉左右後 ${new Set(catalogue.structures.map(key)).size} 個名稱。不出題：${report.excluded.length} 項（逐項列在下方，原因見各小節）。`, '',
   '## 各區段 × 類別（格內為「構造數 / 去掉左右後的名稱數」）', '',
   `| 區段 | ${cats.map(c => c.label).join(' | ')} | 合計 |`, `| --- |${' --- |'.repeat(cats.length + 1)}`,

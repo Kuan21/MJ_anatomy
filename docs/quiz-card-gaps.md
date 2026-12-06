@@ -734,7 +734,7 @@
 
 ## 頭頸（Head and neck）
 
-### 骨骼：1 / 28 項資料完整
+### 骨骼：43 / 70 項資料完整
 
 - 舌骨（Hyoid bone）：缺 附著肌肉
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
@@ -773,7 +773,7 @@
 - 莖突咽肌（stylopharyngeus）：缺 血液供應
 - 上咽縮肌（superior pharyngeal constrictor）：缺 血液供應
 
-### 神經：1 / 45 項資料完整
+### 神經：11 / 55 項資料完整
 
 - 前篩神經（anterior ethmoidal nerve）：缺 主要分支
 - 睫狀神經節（ciliary ganglion）：缺 主要分支
@@ -820,7 +820,7 @@
 - 枕小神經（lesser occipital nerve）：缺 主要分支
 - 耳大神經（great auricular nerve）：缺 主要分支
 
-### 動脈：7 / 10 項資料完整
+### 動脈：21 / 24 項資料完整
 
 - 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂後動脈（posterior parietal artery）：缺 來源、走向、主要分支、供應範圍
@@ -830,7 +830,7 @@
 
 （全部完整）
 
-### 頭頸器官構造：38 / 63 項資料完整
+### 頭頸器官構造：40 / 65 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明
@@ -868,7 +868,7 @@
 
 ## 頭（Head）
 
-### 骨骼：1 / 28 項資料完整
+### 骨骼：43 / 70 項資料完整
 
 - 舌骨（Hyoid bone）：缺 附著肌肉
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
@@ -907,7 +907,7 @@
 - 莖突咽肌（stylopharyngeus）：缺 血液供應
 - 上咽縮肌（superior pharyngeal constrictor）：缺 血液供應
 
-### 神經：1 / 45 項資料完整
+### 神經：11 / 55 項資料完整
 
 - 前篩神經（anterior ethmoidal nerve）：缺 主要分支
 - 睫狀神經節（ciliary ganglion）：缺 主要分支
@@ -954,7 +954,7 @@
 - 枕小神經（lesser occipital nerve）：缺 主要分支
 - 耳大神經（great auricular nerve）：缺 主要分支
 
-### 動脈：7 / 10 項資料完整
+### 動脈：21 / 24 項資料完整
 
 - 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂後動脈（posterior parietal artery）：缺 來源、走向、主要分支、供應範圍
@@ -964,7 +964,7 @@
 
 （全部完整）
 
-### 頭頸器官構造：38 / 63 項資料完整
+### 頭頸器官構造：40 / 65 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明
@@ -1002,7 +1002,7 @@
 
 ## 頸（Neck）
 
-### 骨骼：1 / 28 項資料完整
+### 骨骼：43 / 70 項資料完整
 
 - 舌骨（Hyoid bone）：缺 附著肌肉
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
@@ -1041,7 +1041,7 @@
 - 莖突咽肌（stylopharyngeus）：缺 血液供應
 - 上咽縮肌（superior pharyngeal constrictor）：缺 血液供應
 
-### 神經：1 / 45 項資料完整
+### 神經：11 / 55 項資料完整
 
 - 前篩神經（anterior ethmoidal nerve）：缺 主要分支
 - 睫狀神經節（ciliary ganglion）：缺 主要分支
@@ -1088,7 +1088,7 @@
 - 枕小神經（lesser occipital nerve）：缺 主要分支
 - 耳大神經（great auricular nerve）：缺 主要分支
 
-### 動脈：7 / 10 項資料完整
+### 動脈：21 / 24 項資料完整
 
 - 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂後動脈（posterior parietal artery）：缺 來源、走向、主要分支、供應範圍
@@ -1098,7 +1098,7 @@
 
 （全部完整）
 
-### 頭頸器官構造：38 / 63 項資料完整
+### 頭頸器官構造：40 / 65 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明
