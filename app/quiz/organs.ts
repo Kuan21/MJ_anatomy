@@ -48,6 +48,12 @@ export const ORGAN_QUIZ: Record<OrganId, OrganQuiz> = {
     frame: {x: .17, z: [-.1, .12]},
     sections: [section('all', '全部', 'All'), section('organs', '小腸、大腸與闌尾', 'Bowel and appendix'), section('zones', '結腸與直腸各部', 'Parts of the colon and rectum'), section('marks', '結腸袋、結腸彎、迴盲瓣與肛門', 'Haustra, flexures, valve and anus'), section('wall', '結腸帶與腸脂垂', 'Taeniae and omental appendices'), section('peritoneum', '腸繫膜', 'Mesenteries'), section('muscles', '相關肌肉', 'Related muscles'), section('arteries', '動脈', 'Arteries'), section('veins', '靜脈', 'Veins'), section('nerves', '神經', 'Nerves')],
   },
+  testis: {
+    label: '睪丸與副睪', english: 'Testis and epididymis', tag: '睪丸篇', blurb: '左右睪丸、副睪，以及副睪的頭、體、尾',
+    scope: '採用睪丸與副睪詳細模型（男性，解剖姿勢，由前方觀看）。睪丸取自圖譜並細分成平滑表面；副睪與輸精管起始段是在本專案依睪丸形狀建立的示意管狀模型，頭、體、尾標示在副睪上，邊界為示意。睪丸白膜、曲細精管、輸出小管、鞘膜、精索、蔓狀靜脈叢、提睪肌、陰囊與睪丸附件只有資訊卡。',
+    systems: ['viscera'], frame: {x: .1, z: [.02, .09], organ: true},
+    sections: [section('all', '全部', 'All'), section('testis', '左右睪丸', 'Testes'), section('vas', '輸精管陰囊段', 'Vasa deferentia (scrotal part)'), section('parts', '副睪的頭、體、尾', 'Head, body and tail of the epididymis')],
+  },
 };
 export const organQuizRegion = (id: OrganId): QuizRegionDef => {
   const o = ORGAN_QUIZ[id];
