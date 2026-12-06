@@ -149,3 +149,8 @@ The kidney detail package (`models/organ/kidney/`, built by `scripts/organ-atlas
 - Source files: https://cdn.humanatlas.io/digital-objects/ref-organ/kidney-male-left/v1.3/assets/3d-vh-m-kidney-l.glb and https://cdn.humanatlas.io/digital-objects/ref-organ/kidney-male-right/v1.3/assets/3d-vh-m-kidney-r.glb (pinned by sha256 in the build script).
 - Modified: each kidney is registered onto the BodyParts3D kidney of this atlas (principal axes, affine fit, then a smooth thin-plate warp; the mean distance between the two outer surfaces is about 0.3 mm), the meshes are welded and renamed.
 - Minor calyces, major calyces and the renal pelvis are schematic tubes built in this project (示意模型); the ureter, the suprarenal gland and the renal arteries and veins are BodyParts3D meshes (CC BY 4.0), the vessels and the ureter moved at build time by the renal hilum order shift of the main atlas.
+
+## Adrenal gland detail mode (腎上腺)
+
+The adrenal detail package (`models/organ/adrenal/`, built by `scripts/organ-atlas/adrenal.mjs`) shows both glands. The outer surface, the kidneys, the aorta, the inferior vena cava and the suprarenal and inferior phrenic vessels are BodyParts3D meshes (CC BY 4.0); the vessels are moved at build time by the renal hilum order shift of the main atlas. The capsule, the three zones of the cortex and the medulla are schematic nested surfaces built in this project from the outer surface (示意模型); they are not tissue sections.
+
