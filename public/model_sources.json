@@ -400,6 +400,16 @@
       "origin": "Kidney detail package (left and right). Outer surface, cortex, renal columns, medullary pyramids, papillae and renal sinus: 3D Reference Object Library, kidney-male-left and kidney-male-right v1.3, HuBMAP / Human Reference Atlas (Cyberinfrastructure for Network Science Center, Indiana University), Visible Human male; modified: each kidney registered onto the BodyParts3D kidney (principal axes, affine fit, thin-plate warp; mean surface distance about 0.3 mm), meshes welded and renamed. Minor calyces, major calyces and renal pelvis: schematic tubes built in this project (no external model). Ureter, suprarenal gland and renal arteries and veins: BodyParts3D 4.0 (vessels and ureter shifted to the hilum order of the main atlas).",
       "url": "https://humanatlas.io",
       "pinned_by": "scripts/organ-atlas/kidney.mjs (sha256 of both source files)"
+    },
+    {
+      "id": "adrenal-detail-atlas",
+      "files": [
+        "models/organ/adrenal/*"
+      ],
+      "license": "CC BY 4.0",
+      "origin": "Adrenal gland detail package (left and right). Outer surface, kidneys, aorta, inferior vena cava, suprarenal and inferior phrenic vessels: BodyParts3D 4.0 (vessels shifted to the hilum order of the main atlas). Capsule, zona glomerulosa, zona fasciculata, zona reticularis and medulla: schematic nested surfaces built in this project from the outer surface (no external model).",
+      "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/",
+      "pinned_by": "scripts/organ-atlas/adrenal.mjs"
     }
   ],
   "checked_not_used": [

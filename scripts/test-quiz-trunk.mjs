@@ -3,7 +3,8 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {quizModule} from './quiz-modules.mjs';
-const {QUIZ_REGIONS, QUIZ_REGION_IDS, QUIZ_CATEGORIES, categoryOf, regionOfHash, questionPool, sceneStructures, focusStructures} = await quizModule('app/quiz/catalogue.ts');
+const {QUIZ_REGIONS, QUIZ_REGION_IDS, QUIZ_CATEGORIES, categoryOf, regionOfHash, questionPool, sceneStructures, focusStructures, targetMeshOwners} = await quizModule('app/quiz/catalogue.ts');
+const {judgePick} = await quizModule('app/quiz/find-round.ts');
 const {acceptedNames, normalize} = await quizModule('app/quiz/naming.ts');
 const {structureCard} = await quizModule('app/quiz/card.ts');
 const {coversTrunkTarget, pelvisSection, pelvisExclusion, abdomenSection, abdomenExclusion, trunkNameClashes, TRUNK_EXCLUSION_REASONS} = await quizModule('app/quiz/trunk.ts');
@@ -32,7 +33,13 @@ for (const id of regions) {
   const categories = new Set(catalogue.structures.map(s => categoryOf(s)));
   for (const c of ['bone', 'muscle', 'nerve', 'artery', 'vein', 'organ', 'ligament', ...(id === 'pelvis' ? ['joint'] : [])]) assert.ok(categories.has(c), `${id}: category ${c} has questions`);
   for (const s of catalogue.structures) {
-    assert.ok(s.meshIds.length, `${s.name}: has a mesh`);
+    assert.ok(s.meshIds.length || s.parts?.length, `${s.name}: has a mesh or is made of parts`);
+    // parts are structures of the same catalogue, of the same system; a structure with no mesh of its own is made only of parts that have one
+    for (const pid of s.parts ?? []) {
+      const part = catalogue.structures.find(x => x.id === pid);
+      assert.ok(part && part.system === s.system && part.meshIds.length && !part.parts?.length, `${s.name}: part ${pid} is a structure of the same system with a mesh`);
+      assert.ok(!s.meshIds.length ? part.side === s.side : true, `${s.name}: parts lie on the same side`);
+    }
     assert.equal(s.sections.length, 1, `${s.name}: one section`);
     assert.ok(sectionIds.includes(s.sections[0]), `${s.name}: valid section`);
     assert.ok(region.systems.includes(s.system), `${s.name}: system ${s.system} is offered by the region`);
@@ -97,6 +104,25 @@ for (const id of regions) {
   if (id === 'pelvis') for (const en of ['Superficial dorsal vein of penis', 'Deep dorsal vein of penis', 'Urethra', 'Median sacral vein']) {
     const hits = catalogue.structures.filter(x => x.name.replace(/^(?:Left|Right) /, '') === en);
     assert.ok(hits.length <= 1 && hits.every(x => x.side === 'midline' && x.name === en), `${en}: one midline structure`);
+  }
+  // a whole made of parts (levator ani) and a structure with a marked region of its own (the bulb of the penis on the corpus spongiosum): the question draws the parts, a tap on any part is right and a tap on anything else is not
+  if (id === 'pelvis') {
+    const wholes = catalogue.structures.filter(x => /^(?:Left|Right) levator ani$/.test(x.name));
+    assert.deepEqual(wholes.map(x => x.side).sort(), ['left', 'right'], 'levator ani is asked as a left and a right structure');
+    const spongiosum = catalogue.structures.find(x => x.name === 'Corpus spongiosum of penis'), bulb = catalogue.structures.find(x => x.name === 'Bulb of penis');
+    assert.ok(spongiosum && bulb && spongiosum.parts?.includes(bulb.id) && !bulb.parts?.length, 'the bulb of the penis is a part of the corpus spongiosum and asked by itself');
+    for (const w of [...wholes, spongiosum]) {
+      const scene = sceneStructures(full, w, w.sections[0], 'both'), owners = targetMeshOwners(w);
+      assert.ok(w.parts.length >= 1 && w.parts.every(pid => scene.some(x => x.id === pid)), `${w.name}: its parts are in its scene`);
+      assert.ok(owners.includes(w.id) && w.parts.every(pid => owners.includes(pid)), `${w.name}: its parts are drawn as the target`);
+      for (const pid of w.parts) assert.equal(judgePick(w, catalogue.structures.find(x => x.id === pid)).right, true, `${w.name}: a tap on a part is right`);
+      const other = scene.find(x => x.system === w.system && x.id !== w.id && !w.parts.includes(x.id));
+      assert.ok(other && judgePick(w, other).right === false, `${w.name}: a tap on another structure is wrong`);
+    }
+    assert.equal(judgePick(bulb, spongiosum).right, false, 'the bulb question does not count the whole corpus spongiosum');
+    const left = wholes.find(x => x.side === 'left'), right = wholes.find(x => x.side === 'right');
+    assert.ok(left.parts.every(pid => catalogue.structures.find(x => x.id === pid).side === 'left') && right.parts.every(pid => catalogue.structures.find(x => x.id === pid).side === 'right'), 'each levator ani is made of the muscles of its own side');
+    assert.equal(left.parts.length, 3); assert.ok(left.cardFields.length >= 5 && left.cardFields.every(f => f.zh && f.en), 'the answer card of the levator ani has text in both languages');
   }
   // the exclusions all have a documented reason, and the report lists the asked structures by name
   assert.ok(report.excluded.every(e => TRUNK_EXCLUSION_REASONS[e.reason]), 'every exclusion has a documented reason');
