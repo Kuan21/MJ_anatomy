@@ -78,7 +78,7 @@ const expected = {
     plain: ['Right atrium', 'Right ventricle', 'Left atrium', 'Left ventricle', 'Right coronary artery', 'Left coronary artery', 'Anterior interventricular artery', 'Circumflex artery', 'Great cardiac vein', 'Middle cardiac vein', 'Coronary sinus', 'Superior vena cava', 'Inferior vena cava', 'Pulmonary trunk', 'Ascending aorta', 'Anterior papillary muscle of right ventricle', 'Posterior papillary muscle of left ventricle'],
   },
   'head-neck': {
-    count: [380, 520],
+    count: [520, 680],   // the atlas, face and neck packages plus the head-and-neck structures of the course-summary package
     names: ['Maxilla', 'Temporal bone', 'Sternocleidomastoid', 'Masseter', 'Temporalis', 'Optic nerve (II)', 'Facial nerve (VII)', 'Vagus nerve (X)', 'External carotid artery', 'Internal jugular vein', 'Vertebral artery', 'Sclera', 'Lens'],
     plain: ['Frontal bone', 'Mandible', 'Occipital bone', 'Hyoid bone', 'Atlas', 'Axis', 'Tongue', 'Thyroid cartilage', 'Epiglottis'],
   },
@@ -182,7 +182,8 @@ for (const regionId of Object.keys(QUIZ_REGIONS)) {
   for (const s of catalogue.structures) {
     // a limb space has no mesh of its own: it is drawn as its member structures (scripts/test-quiz-spaces.mjs)
     if (s.system === 'space') {assert.ok(s.meshIds.length === 0 && s.space.members.every(m => catalogue.structures.some(x => x.id === m.id && x.meshIds.length)), `Space members are renderable: ${s.name}`); continue;}
-    assert.ok(s.meshIds.length && s.meshIds.every(id => meshes.has(id)), `Renderable geometry: ${s.name}`);
+    // a whole made of parts (levator ani) is drawn as its parts, which are renderable structures of the same catalogue (scripts/test-quiz-trunk.mjs)
+    assert.ok((s.meshIds.length || (s.parts?.length && s.parts.every(pid => catalogue.structures.some(x => x.id === pid && x.meshIds.length)))) && s.meshIds.every(id => meshes.has(id)), `Renderable geometry: ${s.name}`);
     // the lobes of the lung quiz are context only (no section, never asked)
     assert.ok((s.sections.length || (regionId === 'lung' && /^(?:upper|middle|lower) lobe of/i.test(s.name))) && s.sections.every(id => sectionIds.has(id) && id !== 'all'), `${s.name}: valid sections ${s.sections}`);
     assert.ok(['left', 'right', 'midline'].includes(s.side));
@@ -232,7 +233,8 @@ for (const regionId of Object.keys(QUIZ_REGIONS)) {
   assert.equal(correct.answers[0].correct, true); assert.equal(recordAnswer(correct, 0, 'wrong'), correct);
   assert.deepEqual(retryMistakes(recordAnswer(correct, 1, sample.queue[0])), {queue: [sample.queue[1]], answers: []});
   // the head and neck hold the facial muscles (9 MB compressed) and about 440 structures in all (22 MB; one question loads one system and the skeleton, at most 14 MB, checked in scripts/test-quiz-headneck.mjs); the brain has about 420 meshes (13 MB compressed in all); a brain question loads one side and only the structures it draws (at most 8 MB, checked in scripts/test-quiz-brain.mjs)
-  assert.ok(catalogue.packages.reduce((n, p) => n + p.gzipBytes, 0) < (regionId === 'brain' ? 14e6 : regionId === 'head-neck' ? 24e6 : 8e6), `${regionId}: quiz must not download the whole-body anatomy`);
+  // head-neck: 24.3 MB with the course-summary package's head-and-neck structures (about 2.5 MB of them); the whole-body anatomy is several times this
+  assert.ok(catalogue.packages.reduce((n, p) => n + p.gzipBytes, 0) < (regionId === 'brain' ? 14e6 : regionId === 'head-neck' ? 27e6 : 8e6), `${regionId}: quiz must not download the whole-body anatomy`);
   total += catalogue.structures.length;
 }
 // The lung quiz asks only what the model really has: no lobe is a question, and nothing the model lacks is listed.
