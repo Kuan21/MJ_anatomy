@@ -22,3 +22,13 @@ export function labelledVertices(m, channel, test) {
   for (let t = 0; t < m.indices.length / 3; t++) if (test(lab[t])) for (let k = 0; k < 3; k++) { const v = m.indices[t * 3 + k]; if (!seen.has(v)) { seen.add(v); out.push([m.positions[v * 3], m.positions[v * 3 + 1], m.positions[v * 3 + 2]]); } }
   return out;
 }
+
+/** Mesh `name` of the BodyParts3D supplement (public/models/supplement/supplement-stream.json.gz, made by npm run build from the pinned source): {positions, indices}. */
+export function supplementPart(name) {
+  const models = new URL('../../public/models/', import.meta.url);
+  if (!cache.has('#supplement')) cache.set('#supplement', JSON.parse(gunzipSync(fs.readFileSync(new URL('supplement/supplement-stream.json.gz', models)))));
+  const s = cache.get('#supplement'), p = s.parts.find(x => x.name === name); if (!p) throw new Error(`Missing ${name} in the supplement`);
+  const file = new URL('.' + s.chunks[p.chunk].url, new URL('../', models)), b = fs.existsSync(file) ? fs.readFileSync(file) : gunzipSync(fs.readFileSync(new URL(file.href + '.gz')));
+  const cut = (off, n, T) => new T(b.buffer.slice(b.byteOffset + off, b.byteOffset + off + n * T.BYTES_PER_ELEMENT));
+  return {positions: cut(p.positions, p.vertexCount * 3, Float32Array), indices: cut(p.indices, p.indexCount, Uint32Array)};
+}

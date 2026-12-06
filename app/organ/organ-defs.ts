@@ -10,6 +10,7 @@ export async function loadOrganDef(id: OrganId): Promise<OrganDef> {
     case 'liver-gallbladder': return (await import('./organs/liver-gallbladder')).LIVER_GALLBLADDER;
     case 'intestines': return (await import('./organs/intestines')).INTESTINES;
     case 'peritoneum': return (await import('./organs/peritoneum')).PERITONEUM;
+    case 'inguinal': return (await import('./organs/inguinal')).INGUINAL;
   }
 }
 export type {OrganId};
