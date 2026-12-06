@@ -410,6 +410,16 @@
       "origin": "Adrenal gland detail package (left and right). Outer surface, kidneys, aorta, inferior vena cava, suprarenal and inferior phrenic vessels: BodyParts3D 4.0 (vessels shifted to the hilum order of the main atlas). Capsule, zona glomerulosa, zona fasciculata, zona reticularis and medulla: schematic nested surfaces built in this project from the outer surface (no external model).",
       "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/",
       "pinned_by": "scripts/organ-atlas/adrenal.mjs"
+    },
+    {
+      "id": "testis-detail-atlas",
+      "files": [
+        "models/organ/testis/*"
+      ],
+      "license": "CC BY 4.0",
+      "origin": "Testis and epididymis detail package. Testes: BodyParts3D meshes of the atlas, subdivided for a smooth surface (modified). Epididymides and start of the vasa deferentia: schematic tubes built in this project along the back border of each testis (示意); head, body and tail are marked on the tube.",
+      "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/",
+      "pinned_by": "scripts/organ-atlas/testis.mjs"
     }
   ],
   "checked_not_used": [
