@@ -6,9 +6,9 @@
 
 | 類別 | 不重複詞數 | 意思 |
 |---|---|---|
-| 一、已有 | 1351 | 模型有，而且可以用搜尋／圖層揀到 |
+| 一、已有 | 1348 | 模型有，而且可以用搜尋／圖層揀到 |
 | 二、模型有但 UI 搵唔到 | 0 | 模型有幾何，但搜尋唔到（見下面清單；已修好者會喺「修復」一節列明） |
-| 三、模型冇 | 1037 | 交俾第 2 部分補模型 |
+| 三、模型冇 | 1040 | 交俾第 2 部分補模型 |
 | 骨性標誌 | 215 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
 | 雜訊（已略去） | 650 | 唔係解剖結構 |
 
@@ -168,7 +168,7 @@
 
 ## 生殖系統＋喉　`20250411_解剖_生殖系統_曾__喉部_陳___W8`
 
-已有 39　·　UI 搵唔到 0　·　模型冇 59　·　骨標誌 6　·　雜訊 17
+已有 37　·　UI 搵唔到 0　·　模型冇 61　·　骨標誌 6　·　雜訊 17
 
 **三、模型冇**
 
@@ -188,6 +188,8 @@
 - Tubuloalveolar exocrine gland（泡狀的複合式外分泌腺）
 - vocal cord
 - aryepiglottic ligament
+- vestibular ligament
+- laryngeal ventricle
 - lateral cricothyroid ligament
 - piriform recess
 - infraglottic cavity
@@ -1131,7 +1133,7 @@
 
 ## 頸部 III　`解剖_1124-2_頸III_`
 
-已有 59　·　UI 搵唔到 0　·　模型冇 50　·　骨標誌 3　·　雜訊 27
+已有 58　·　UI 搵唔到 0　·　模型冇 51　·　骨標誌 3　·　雜訊 27
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -1162,6 +1164,7 @@
 - internal laryngeal nerve
 - thoracic duct B. thyrocervical trunk
 - intrinsic laryngeal muscles
+- laryngeal muscles
 - Superficial cervical lymph nodes
 - deep cervical lymph nodes
 - prevertebral fascia
