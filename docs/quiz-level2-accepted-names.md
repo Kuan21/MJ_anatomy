@@ -1,7 +1,7 @@
 # Quiz 第三級額外接受的答案
 
 此檔由 `node scripts/report-quiz-accepted-names.mjs` 產生，請勿手改。除了構造自己的英文名、中文名、括號內別名與同義詞表（`app/quiz/synonyms.ts`，列在 REVIEW_LOG）之外，第三級與學習關卡還接受下列寫法；群名只算「接近」並列入錯題。左右兩側同一規則，只列一側。
-合計 264 個構造有額外接受的寫法。
+合計 273 個構造有額外接受的寫法。
 
 
 ## 下肢（lower）：40 個構造
@@ -247,7 +247,7 @@
 | Inferior branch of oculomotor nerve | 動眼神經下支 | inferior division of oculomotor nerve |  |
 | Superior orbital fissure | 上眶裂 | 眶上裂 |  |
 
-## 頭頸（head-neck）：38 個構造
+## 頭頸（head-neck）：47 個構造
 
 | 題目 | 中文 | 也接受 | 只算接近 |
 | --- | --- | --- | --- |
@@ -286,6 +286,15 @@
 | Superficial part of right masseter | 右咬肌淺部 | right masseter／右咬肌（整條肌肉） |  |
 | Lower head of right lateral pterygoid | 右外翼肌下頭 | right lateral pterygoid／右外翼肌（整條肌肉） |  |
 | Upper head of right lateral pterygoid | 右外翼肌上頭 | right lateral pterygoid／右外翼肌（整條肌肉） |  |
+| Right mastoid process | 右乳突 | 右骨骼構造（mastoid process） |  |
+| Right jugular foramen | 右頸靜脈孔 | 右骨骼構造（jugular foramen） |  |
+| Right ramus of mandible | 右下頜骨支 | 下頜枝 |  |
+| Right greater palatine foramen | 右顎大孔 | 大顎孔 |  |
+| Right lesser palatine foramen | 右顎小孔 | 小顎孔 |  |
+| Right superior orbital fissure | 右上眶裂 | 眶上裂 |  |
+| Right infratemporal crest | 右顳下脊 | 顳下嵴 |  |
+| Right petrotympanic fissure | 右岩鼓溝 | 岩鼓裂 |  |
+| Right internal acoustic meatus | 右內聽道 | 內耳道 |  |
 | Left great auricular nerve | 左耳大神經 | greater auricular nerve |  |
 | Left articular capsule of temporomandibular joint | 左顳顎關節囊 | tmj capsule |  |
 | Right lateral temporomandibular ligament | 右顳下頜外側韌帶 | temporomandibular ligament |  |
