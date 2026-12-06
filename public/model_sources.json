@@ -410,6 +410,16 @@
       "origin": "Adrenal gland detail package (left and right). Outer surface, kidneys, aorta, inferior vena cava, suprarenal and inferior phrenic vessels: BodyParts3D 4.0 (vessels shifted to the hilum order of the main atlas). Capsule, zona glomerulosa, zona fasciculata, zona reticularis and medulla: schematic nested surfaces built in this project from the outer surface (no external model).",
       "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/",
       "pinned_by": "scripts/organ-atlas/adrenal.mjs"
+    },
+    {
+      "id": "prostate-detail-atlas",
+      "files": [
+        "models/organ/prostate/*"
+      ],
+      "license": "CC BY 4.0",
+      "origin": "Prostate and seminal vesicle detail package. Prostate zones, base and apex, prostatic ducts, ejaculatory ducts, utricle, seminal colliculus, seminal vesicles and the pelvic part of the vasa deferentia: 3D Reference Object Library prostate-male v1.2 (HuBMAP / Human Reference Atlas), fitted onto the BodyParts3D prostate and seminal vesicles (modified). Bladder, urethra and rectum: BodyParts3D (CC BY 4.0).",
+      "url": "https://humanatlas.io",
+      "pinned_by": "scripts/organ-atlas/prostate.mjs (sha256 of the source file)"
     }
   ],
   "checked_not_used": [

@@ -48,6 +48,12 @@ export const ORGAN_QUIZ: Record<OrganId, OrganQuiz> = {
     frame: {x: .17, z: [-.1, .12]},
     sections: [section('all', '全部', 'All'), section('organs', '小腸、大腸與闌尾', 'Bowel and appendix'), section('zones', '結腸與直腸各部', 'Parts of the colon and rectum'), section('marks', '結腸袋、結腸彎、迴盲瓣與肛門', 'Haustra, flexures, valve and anus'), section('wall', '結腸帶與腸脂垂', 'Taeniae and omental appendices'), section('peritoneum', '腸繫膜', 'Mesenteries'), section('muscles', '相關肌肉', 'Related muscles'), section('arteries', '動脈', 'Arteries'), section('veins', '靜脈', 'Veins'), section('nerves', '神經', 'Nerves')],
   },
+  prostate: {
+    label: '前列腺與精囊', english: 'Prostate and seminal vesicles', tag: '前列腺篇', blurb: '前列腺的各帶、底與尖，前列腺管、射精管、前列腺小囊與精阜，精囊與輸精管骨盆段',
+    scope: '採用前列腺與精囊詳細模型（男性，解剖姿勢，由前方觀看）。前列腺與各帶、管道、精囊與輸精管骨盆段由參考圖譜的男性前列腺模型對位到圖譜的前列腺與精囊後修改而成；各帶是標示在同一個前列腺表面上的位置，邊界為示意。被膜、靜脈叢、前列腺尿道、輸精管壺腹、前列腺的葉與尿道球腺只有資訊卡。',
+    systems: ['viscera'], frame: {x: .1, z: [-.08, .02], organ: true},
+    sections: [section('all', '全部', 'All'), section('zones', '前列腺的各帶', 'Zones of the prostate'), section('ends', '前列腺底與尖', 'Base and apex'), section('vesicles', '精囊', 'Seminal vesicles'), section('vasa', '輸精管骨盆段', 'Vasa deferentia (pelvic part)'), section('ducts', '內部：管道與精阜', 'Inside: ducts and colliculus')],
+  },
 };
 export const organQuizRegion = (id: OrganId): QuizRegionDef => {
   const o = ORGAN_QUIZ[id];
