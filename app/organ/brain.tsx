@@ -13,6 +13,8 @@ import {NoteCardView} from './brain-note-card';
 import {SECTION_AXES, type BrainPart, type BrainView, type BrainViewState, type SectionAxis} from './brain-types';
 // the circle of Willis animation (3D, own scene) is loaded only when it is opened
 const WillisAnimation = lazy(() => import('../willis/willis-animation'));
+// the twelve cranial nerves animation (3D, own scene) is part of the brain mode too; its old address #/animation/cranial-nerves opens the brain mode on it
+const CranialNervesAnimation = lazy(() => import('../cranial-nerves/cn-animation'));
 
 const MAX_PEEL = 7;
 const DEEP = new Set(['basal', 'diencephalon', 'ventricles']);
@@ -84,7 +86,7 @@ function CsfPage({exportRef, onClose}: {exportRef: {current: (() => CsfSource | 
   </div>;
 }
 
-export default function BrainDetail() {
+export default function BrainDetail({initialCranial = false}: {initialCranial?: boolean} = {}) {
   const [view, setView] = useState<BrainViewState>(defaults);
   // cranial nerve branches outside the skull or on the dura (face, jaw): drawn in full, but off when the view opens or is reset
   const peripheral = useRef<string[]>([]);
@@ -101,10 +103,10 @@ export default function BrainDetail() {
     }
   };
   const [parts, setParts] = useState<BrainPart[]>([]), [ready, setReady] = useState(false), [error, setError] = useState(''), [percent, setPercent] = useState(0);
-  const [open, setOpen] = useState<string[]>([]), [csf, setCsf] = useState(false), [willis, setWillis] = useState(false), [allOpen, setAllOpen] = useState(false), [allSort, setAllSort] = useState<'name' | 'region'>('name'), [cutBusy, setCutBusy] = useState(false);
+  const [open, setOpen] = useState<string[]>([]), [csf, setCsf] = useState(false), [willis, setWillis] = useState(false), [cranialView, setCranialView] = useState(initialCranial), [allOpen, setAllOpen] = useState(false), [allSort, setAllSort] = useState<'name' | 'region'>('name'), [cutBusy, setCutBusy] = useState(false);
   const [notes, setNotes] = useState<NoteData | null>(null), [noteId, setNoteId] = useState<string | null>(null), [query, setQuery] = useState(''), [openRegions, setOpenRegions] = useState<string[]>([]);
   const exportRef = useRef<(() => CsfSource | null) | null>(null);
-  useEffect(() => {document.title = csf ? 'CSF 流向 · MJ Anatomy' : willis ? 'Willis 環血流動畫 · MJ Anatomy' : '腦部詳細模式 · MJ Anatomy';}, [csf, willis]);
+  useEffect(() => {document.title = csf ? 'CSF 流向 · MJ Anatomy' : willis ? 'Willis 環血流動畫 · MJ Anatomy' : cranialView ? '十二對腦神經動畫 · MJ Anatomy' : '腦部詳細模式 · MJ Anatomy';}, [csf, willis, cranialView]);
   useEffect(() => {loadNotes().then(setNotes).catch(() => setNotes(null));}, []);
   const byId = useMemo(() => new Map(parts.map(p => [p.id, p])), [parts]);
   const selected = view.selectedIds.length === 1 ? byId.get(view.selectedIds[0]) : undefined;
@@ -181,8 +183,8 @@ export default function BrainDetail() {
   const reset = () => setView(v => ({...defaults, hiddenParts: peripheral.current, command: {id: v.command.id + 1, view: 'front'}}));
 
   return <OrganDetailLayout title="腦部詳細模式" labels={{left: '腦部構造清單', stage: '腦部 3D 模型', panel: '腦部控制與說明'}}
-    headerActions={<><button className="csf-toggle" aria-pressed={csf} disabled={!ready} onClick={() => {setWillis(false); setCsf(v => !v);}}>CSF 流向</button><button className="csf-toggle" aria-pressed={willis} onClick={() => {setCsf(false); setWillis(v => !v);}}>Willis 環血流｜Circle of Willis</button></>}
-    overlayOpen={csf || willis} overlay={csf ? <CsfPage exportRef={exportRef} onClose={() => setCsf(false)}/> : willis && <Suspense fallback={null}><WillisAnimation onClose={() => setWillis(false)}/></Suspense>}
+    headerActions={<div className="organ-header-actions"><button className="csf-toggle" aria-pressed={csf} disabled={!ready} onClick={() => {setWillis(false); setCranialView(false); setCsf(v => !v);}}>CSF 流向</button><button className="csf-toggle" aria-pressed={willis} onClick={() => {setCsf(false); setCranialView(false); setWillis(v => !v);}}>Willis 環血流｜Circle of Willis</button><button className="csf-toggle" aria-pressed={cranialView} onClick={() => {setCsf(false); setWillis(false); setCranialView(v => !v);}}>腦神經｜Cranial nerves</button></div>}
+    overlayOpen={csf || willis || cranialView} overlay={csf ? <CsfPage exportRef={exportRef} onClose={() => setCsf(false)}/> : willis ? <Suspense fallback={null}><WillisAnimation onClose={() => setWillis(false)}/></Suspense> : cranialView && <Suspense fallback={null}><CranialNervesAnimation onClose={() => setCranialView(false)}/></Suspense>}
     left={<OrganLeftColumn onAllOn={() => patch({hiddenGroups: [], hiddenParts: [], isolate: null, fullNerves: true})} onAllOff={() => patch({hiddenGroups: BRAIN_GROUPS.map(g => g.id), isolate: null})}
       query={query} onQuery={setQuery} ready={ready}
       extras={<>
