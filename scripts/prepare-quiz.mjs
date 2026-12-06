@@ -393,17 +393,21 @@ for (const region of Object.keys(QUIZ_REGIONS)) {
     const pk = JSON.parse(gunzipSync(fs.readFileSync(new URL('paokao/paokao-stream.json.gz', models))));
     const pkChunks = pk.chunks.map(c => fs.readFileSync(new URL('public' + c.url, root))), askedNames = new Set([...structures.values()].map(x => x.name.toLowerCase()));
     for (const part of pk.parts) {
-      if (part.kind === 'connector' || part.kind === 'tendon' || anatomicalRegion(part) !== 'head-neck') continue;
+      // lung surface marks belong to the lung quiz; a special space (suboccipital triangle) is asked as the space built from its boundaries below, not as the package's schematic box
+      if (part.kind === 'connector' || part.kind === 'tendon' || part.kind === 'surface' || anatomicalRegion(part) !== 'head-neck') continue;
+      if (SPACES.some(d => d.en.toLowerCase() === cleanName(part.name))) continue;
       const key = cleanName(part.name), cx = (part.bounds[0][0] + part.bounds[1][0]) / 2, sided = /\b(left|right)\b/i.test(part.name);
       const side = /^left\b/i.test(part.name) ? 'left' : /^right\b/i.test(part.name) ? 'right' : Math.abs(cx) < .004 ? 'midline' : cx > 0 ? 'left' : 'right';
-      const name = sided || side === 'midline' ? part.name : `${side === 'left' ? 'Left' : 'Right'} ${lc(part.name)}`;
+      const name = sided ? part.name : side === 'midline' ? part.name[0].toUpperCase() + part.name.slice(1) : `${side === 'left' ? 'Left' : 'Right'} ${lc(part.name)}`;
       const zh = paokaoZh(part.name), zhSided = zh && !sided && side !== 'midline' && !/^[左右]/.test(zh) ? (side === 'left' ? '左' : '右') + zh : zh, chinese = zhSided && !/[a-z]/i.test(zhSided) ? zhSided : undefined;
       const decision = headNeckSystem(part.name, part.system), excluded = reason => hnExcluded.push({name, chinese, atlasSystem: part.system, side, reason});
       if ('exclusion' in decision) {excluded(decision.exclusion); continue;}
       if (askedNames.has(name.toLowerCase())) {excluded('duplicate-source'); continue;}
       if (!chinese) {excluded('no-chinese-name'); continue;}
       const raw = pkChunks[part.chunk];
-      add({id: part.id, name, chinese, side, system: decision.system, bounds: part.bounds, source: 'Added structures', layer: headNeckLayerOf(key),
+      // the answer card shows the fields of the structure's own main-site card (the package card of that part), not the generic fields of its quiz system
+      const cardFields = structureProfile(part.name, part.system, part).facts.filter(f => f.labelZh !== '區域' && (f.valueZh || f.valueEn)).map(f => ({label: f.labelZh, zh: f.valueZh, en: f.valueEn}));
+      add({id: part.id, name, chinese, side, system: decision.system, bounds: part.bounds, source: 'Model package', layer: headNeckLayerOf(key), cardFields,
         positions: raw.subarray(part.positions, part.positions + part.vertexCount * 12), normals: raw.subarray(part.normals, part.normals + part.vertexCount * 6), indices: raw.subarray(part.indices, part.indices + part.indexCount * 4)});
       askedNames.add(name.toLowerCase());
     }
