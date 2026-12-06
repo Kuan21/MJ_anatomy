@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1344,
+  "have": 1346,
   "findability": 0,
-  "missing": 1044,
+  "missing": 1042,
   "landmark": 215,
   "noise": 650
  },
@@ -15393,6 +15393,14 @@
      "system": "urinary"
     },
     {
+     "term": "membranous part",
+     "zh": "膜性部",
+     "kind": "contained",
+     "model": "Membranous urethra",
+     "source": "paokao",
+     "system": "urinary"
+    },
+    {
      "term": "external urethral sphincter",
      "zh": "尿道外括約肌",
      "kind": "exact",
@@ -15834,10 +15842,6 @@
     {
      "term": "spongy urethra in bulb of penis",
      "zh": "尿道球部"
-    },
-    {
-     "term": "membranous part",
-     "zh": "膜性部"
     },
     {
      "term": "curvatura infrapubica",
@@ -18509,6 +18513,14 @@
      "system": "muscular"
     },
     {
+     "term": "membranous urethra",
+     "zh": "膜狀尿道",
+     "kind": "exact",
+     "model": "Membranous urethra",
+     "source": "paokao",
+     "system": "urinary"
+    },
+    {
      "term": "perineal a./ v./ n",
      "zh": "陰部神經的會陰分支",
      "kind": "contained",
@@ -19094,10 +19106,6 @@
     {
      "term": "roof of perineum",
      "zh": "骨盆膈膜是會陰的頂部"
-    },
-    {
-     "term": "membranous urethra",
-     "zh": "膜狀尿道"
     },
     {
      "term": "perineal branches of internal pudendal vessels",

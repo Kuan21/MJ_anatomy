@@ -23,6 +23,7 @@ import ligamentsLowerLimb from '../paokao-structures/ligaments-lower-limb.mjs';
 import perinealMuscles from '../paokao-structures/perineal-muscles.mjs';
 import perinealDeep from '../paokao-structures/perineal-deep.mjs';
 import crusPenis from '../paokao-structures/crus-penis.mjs';
+import urethraClitoralArtery from '../paokao-structures/urethra-clitoral-artery.mjs';
 import headBoneLandmarks from '../paokao-structures/head-bone-landmarks.mjs';
 import occipitalAponeurosis from '../paokao-structures/occipital-aponeurosis.mjs';
 import neckLymphatics from '../paokao-structures/neck-lymphatics.mjs';
@@ -41,6 +42,7 @@ export function buildAll() {
   lateSpecs.push(...pelvisRegions(U));   // the region marks of the pelvis (scripts/paokao-structures/pelvis-regions.mjs), after everything else so earlier ids stay
   lateSpecs.push(...lumbosacralPlexus(U));   // lumbar and sacral plexuses, lumbosacral trunk, lumbar/sacral sympathetic trunk, pelvic plexus (scripts/paokao-structures/lumbosacral-plexus.mjs)
   lateSpecs.push(...crusPenis(U));   // last again: ids of everything before stay as they are
+  lateSpecs.push(...urethraClitoralArtery(U, [...specs, ...lateSpecs]));   // membranous urethra (patches on the urethra) and the deep artery of the clitoris: after the sphincters and the crura it reads
   for (const s of [...specs, ...lateSpecs]) {
     const pieces = [];
     for (const t of s.tubes ?? []) pieces.push(U.tube(t.pts, t.r[0], t.r[1] ?? t.r[0], t.samples ?? 24, t.sides ?? 12));
