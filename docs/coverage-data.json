@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1348,
+  "have": 1351,
   "findability": 0,
-  "missing": 1040,
+  "missing": 1037,
   "landmark": 215,
   "noise": 650
  },
@@ -5105,6 +5105,22 @@
      "system": "connective"
     },
     {
+     "term": "vestibular ligament",
+     "zh": null,
+     "kind": "contained",
+     "model": "Left vestibular fold",
+     "source": "paokao",
+     "system": "respiratory"
+    },
+    {
+     "term": "laryngeal ventricle",
+     "zh": null,
+     "kind": "exact",
+     "model": "Left laryngeal ventricle",
+     "source": "paokao",
+     "system": "respiratory"
+    },
+    {
      "term": "vocal ligament",
      "zh": null,
      "kind": "exact",
@@ -5305,14 +5321,6 @@
     },
     {
      "term": "aryepiglottic ligament",
-     "zh": null
-    },
-    {
-     "term": "vestibular ligament",
-     "zh": null
-    },
-    {
-     "term": "laryngeal ventricle",
      "zh": null
     },
     {
@@ -11671,9 +11679,9 @@
     {
      "term": "belly of the digastric muscle",
      "zh": null,
-     "kind": "specific",
-     "model": "Left digastric",
-     "source": "atlas",
+     "kind": "contained",
+     "model": "Left anterior belly of digastric",
+     "source": "paokao",
      "system": "muscular"
     },
     {
@@ -12439,9 +12447,9 @@
     {
      "term": "anterior belly of digastric muscle",
      "zh": null,
-     "kind": "specific",
-     "model": "Left digastric",
-     "source": "atlas",
+     "kind": "exact",
+     "model": "Left anterior belly of digastric",
+     "source": "paokao",
      "system": "muscular"
     },
     {
@@ -13671,17 +13679,17 @@
     {
      "term": "Superior Belly of Omohyoid m",
      "zh": null,
-     "kind": "specific",
-     "model": "Left omohyoid",
-     "source": "atlas",
+     "kind": "exact",
+     "model": "Left superior belly of omohyoid",
+     "source": "paokao",
      "system": "muscular"
     },
     {
      "term": "Inferior Belly of Omohyoid m",
      "zh": null,
-     "kind": "specific",
-     "model": "Left omohyoid",
-     "source": "atlas",
+     "kind": "exact",
+     "model": "Left inferior belly of omohyoid",
+     "source": "paokao",
      "system": "muscular"
     },
     {
@@ -13871,9 +13879,9 @@
     {
      "term": "Posterior Belly of Digastric m",
      "zh": "二腹肌的後腹",
-     "kind": "specific",
-     "model": "Left digastric",
-     "source": "atlas",
+     "kind": "exact",
+     "model": "Left posterior belly of digastric",
+     "source": "paokao",
      "system": "muscular"
     },
     {
@@ -14287,33 +14295,33 @@
     {
      "term": "posterior belly of digastric",
      "zh": "二腹肌後腹",
-     "kind": "specific",
-     "model": "Left digastric",
-     "source": "atlas",
+     "kind": "exact",
+     "model": "Left posterior belly of digastric",
+     "source": "paokao",
      "system": "muscular"
     },
     {
      "term": "superior belly of omohyoid",
      "zh": "肩胛舌骨肌上腹",
-     "kind": "specific",
-     "model": "Left omohyoid",
-     "source": "atlas",
+     "kind": "exact",
+     "model": "Left superior belly of omohyoid",
+     "source": "paokao",
      "system": "muscular"
     },
     {
      "term": "digastric, anterior belly",
      "zh": "兩側為二腹肌前腹",
-     "kind": "specific",
-     "model": "Left digastric",
-     "source": "atlas",
+     "kind": "exact",
+     "model": "Left anterior belly of digastric",
+     "source": "paokao",
      "system": "muscular"
     },
     {
      "term": "omohyoid, superior belly",
      "zh": "看到肩胛舌骨肌上腹",
-     "kind": "specific",
-     "model": "Left omohyoid",
-     "source": "atlas",
+     "kind": "exact",
+     "model": "Left superior belly of omohyoid",
+     "source": "paokao",
      "system": "muscular"
     },
     {
@@ -17345,6 +17353,14 @@
      "system": "muscular"
     },
     {
+     "term": "laryngeal muscles",
+     "zh": null,
+     "kind": "contained",
+     "model": "Left laryngeal ventricle",
+     "source": "paokao",
+     "system": "respiratory"
+    },
+    {
      "term": "sympathetic trunk",
      "zh": null,
      "kind": "exact",
@@ -17685,10 +17701,6 @@
     },
     {
      "term": "intrinsic laryngeal muscles",
-     "zh": null
-    },
-    {
-     "term": "laryngeal muscles",
      "zh": null
     },
     {

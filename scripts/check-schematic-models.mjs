@@ -126,9 +126,11 @@ const sizeLimit = p => p.kind === 'region' ? 1.01 : /\b(?:pelvis|pelvic|brim|inl
 // the host: the female part of that name for a female mark, else the atlas part of that name (a schematic organ of a stream when the atlas has none, e.g. the glans of the clitoris)
 const anyPart = hostName => atlas.parts.find(q => q.name === hostName && q.kind !== 'landmark' && q.kind !== 'region');
 const boneOf = (p, hostName) => hostName && (p.sex === 'female' ? atlas.parts.find(q => q.name === hostName && q.sex === 'female' && !q.kind) ?? byName.get(hostName) ?? anyPart(hostName) : byName.get(hostName) ?? anyPart(hostName));
-const hostOf = p => boneOf(p, PAOKAO[p.id]?.parent);
+// A mark on one mesh of a structure drawn as several meshes of the same name (each belly of digastric, the two meshes of thyro-arytenoid) names those meshes (`hostIds`).
+const byIds = p => PAOKAO[p.id]?.hostIds?.map(id => byId.get(id));
+const hostOf = p => byIds(p)?.[0] ?? boneOf(p, PAOKAO[p.id]?.parent);
 // A region coloured across several bones (the pelvic brim on the sacrum and both hip bones) names them all (`hosts`): it is checked against their surfaces together.
-const hostsOf = p => { const names = PAOKAO[p.id]?.hosts ?? [PAOKAO[p.id]?.parent]; const list = names.map(n => boneOf(p, n)); return list.every(Boolean) ? list : null; };
+const hostsOf = p => { const ids = byIds(p); if (ids) return ids.every(Boolean) ? ids : null; const names = PAOKAO[p.id]?.hosts ?? [PAOKAO[p.id]?.parent]; const list = names.map(n => boneOf(p, n)); return list.every(Boolean) ? list : null; };
 /** Problems of one landmark: [problem, detail]. `lm` is how it moves (the viewer's binding, or a forced one for the negative control). */
 function landmarkProblems(p, host, lm = mover(p), hosts = [host]) {
   const out = [], g = G(p), hgs = hosts.map(G), Ss = hgs.map(hg => surfaceIndex(hg.pos, hg.idx)), dist = (q, cap) => Math.min(...Ss.map(S => S.distance(q, cap)));

@@ -11,12 +11,17 @@
 import {meshOf, patch} from '../lib/heart-geom.mjs';
 
 export const LIFT = .0005;
+/** A belly drawn as its own mesh (and the vocal fold on the vocal ligament and vocalis) is marked whole, less END (m) at each end of its long axis: lifted along the
+ * normals, the full mesh would come out longer than the structure it lies on. */
+export const END = .0015;
 /** BodyParts3D meshes of each belly of digastric (each one already a separate mesh). */
 export const BELLIES = {Left: {anterior: 'FJ1555', posterior: 'FJ1578'}, Right: {anterior: 'FJ1556', posterior: 'FJ1579'}};
 /** Height (m) of the intermediate tendon of omohyoid: the muscle is narrowest at y 1448–1456 mm, at the level of the cricoid cartilage beneath sternocleidomastoid. */
 export const OMOHYOID = {SPLIT_Y: 1.452};
-/** Heights (m) on thyro-arytenoid that face the cavity of the larynx (normal pointing to the midline more than MEDIAL): the ventricle between the folds, the vestibular fold above. */
-export const LARYNX = {VENTRICLE: [1.4835, 1.4860], VESTIBULAR: [1.4860, 1.4905], MEDIAL: .5};
+/** Heights (m) on thyro-arytenoid that face the cavity of the larynx (normal pointing to the midline more than MEDIAL): the ventricle between the folds, the vestibular fold above.
+ * These two marks are lifted WALL_LIFT (about the thickness of the mucosa over the muscle) instead of LIFT: the medial surface of thyro-arytenoid is gently curved, and at LIFT the
+ * marks stay within the coincident-face gap of the muscle's own neighbouring faces (scripts/lib/stability-static.mjs, zfight). */
+export const LARYNX = {VENTRICLE: [1.4835, 1.4860], VESTIBULAR: [1.4860, 1.4905], MEDIAL: .5, WALL_LIFT: .0012};
 /** BodyParts3D meshes of the larynx the folds are marked on, per side. */
 export const LARYNX_MESHES = {Left: {vocal: ['FJ2787', 'FJ2788'], wall: ['FJ2784', 'FJ2785']}, Right: {vocal: ['FJ2805', 'FJ2806'], wall: ['FJ2802', 'FJ2803']}};
 
@@ -40,22 +45,30 @@ const LARYNX_CARDS = {
 
 export default function headneckLarynxBellies(U) {
   const out = [], byId = (name, id) => { const e = U.find(name).find(x => x.id === id); if (!e) throw new Error(`headneck-larynx-bellies: ${name} has no mesh ${id}`); return e.load(); };
-  const whole = g => patch(meshOf(g.positions, g.indices), () => true, LIFT);
+  // a whole mesh (or meshes) marked, less END at both ends of the long axis of its box
+  const whole = (m, P = m.positions) => {
+    const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+    for (let i = 0; i < P.length; i += 3) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], P[i + k]); hi[k] = Math.max(hi[k], P[i + k]); }
+    const ax = [0, 1, 2].reduce((a, k) => hi[k] - lo[k] > hi[a] - lo[a] ? k : a, 0);
+    return patch(m, tr => [tr.a, tr.b, tr.c].every(v => v[ax] > lo[ax] + END && v[ax] < hi[ax] - END), LIFT);
+  };
+  const wholeOf = g => whole(meshOf(g.positions, g.indices));
   const join = gs => { const P = [], I = []; for (const g of gs) { const b = P.length / 3; P.push(...g.positions); for (const i of g.indices) I.push(i + b); } return meshOf(Float32Array.from(P), Uint32Array.from(I)); };
   const normalX = tr => { const u = [tr.b[0] - tr.a[0], tr.b[1] - tr.a[1], tr.b[2] - tr.a[2]], v = [tr.c[0] - tr.a[0], tr.c[1] - tr.a[1], tr.c[2] - tr.a[2]], n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; return n[0] / Math.hypot(...n); };
   const cy = tr => (tr.a[1] + tr.b[1] + tr.c[1]) / 3;
   for (const [W, zh, sx] of [['Left', '左', 1], ['Right', '右', -1]]) {
-    const muscle = (key, mzh, host, geometry) => out.push({name: `${W} ${key}`, zh: zh + mzh, system: 'muscular', kind: 'region', errorAbs: .0004, cap: 1e9, geometry: [geometry], card: MUSCLE_CARD, refs: [], note: NOTE_MUSCLE, parent: `${W} ${host}`});
-    muscle('anterior belly of digastric', '二腹肌前腹', 'digastric', whole(byId(`${W} digastric`, BELLIES[W].anterior)));
-    muscle('posterior belly of digastric', '二腹肌後腹', 'digastric', whole(byId(`${W} digastric`, BELLIES[W].posterior)));
+    const muscle = (key, mzh, host, geometry, hostIds) => out.push({name: `${W} ${key}`, zh: zh + mzh, system: 'muscular', kind: 'region', errorAbs: .0004, cap: 1e9, geometry: [geometry], card: MUSCLE_CARD, refs: [], note: NOTE_MUSCLE, parent: `${W} ${host}`, ...(hostIds ? {hostIds} : {})});
+    muscle('anterior belly of digastric', '二腹肌前腹', 'digastric', wholeOf(byId(`${W} digastric`, BELLIES[W].anterior)), [BELLIES[W].anterior]);
+    muscle('posterior belly of digastric', '二腹肌後腹', 'digastric', wholeOf(byId(`${W} digastric`, BELLIES[W].posterior)), [BELLIES[W].posterior]);
     const omo = meshOf(U.mesh(`${W} omohyoid`).positions, U.mesh(`${W} omohyoid`).indices);
     muscle('superior belly of omohyoid', '肩胛舌骨肌上腹', 'omohyoid', patch(omo, tr => cy(tr) >= OMOHYOID.SPLIT_Y, LIFT));
     muscle('inferior belly of omohyoid', '肩胛舌骨肌下腹', 'omohyoid', patch(omo, tr => cy(tr) < OMOHYOID.SPLIT_Y, LIFT));
     const L = LARYNX_MESHES[W], vocal = join(L.vocal.map((id, i) => byId(`${W} ${i ? 'vocalis' : 'vocal ligament'}`, id))), wall = join(L.wall.map(id => byId(`${W} thyro-arytenoid`, id)));
     const medial = tr => -sx * normalX(tr) > LARYNX.MEDIAL, band = ([lo, hi]) => tr => medial(tr) && cy(tr) >= lo && cy(tr) < hi;
-    for (const [key, geometry] of [['vocal fold', patch(vocal, () => true, LIFT)], ['vestibular fold', patch(wall, band(LARYNX.VESTIBULAR), LIFT)], ['laryngeal ventricle', patch(wall, band(LARYNX.VENTRICLE), LIFT)]]) {
+    // each mark follows the mesh it is cut from (parent) and is checked against those meshes (hostIds)
+    for (const [key, geometry, parent, hostIds] of [['vocal fold', whole(vocal), 'vocal ligament', L.vocal], ['vestibular fold', patch(wall, band(LARYNX.VESTIBULAR), LARYNX.WALL_LIFT), 'thyro-arytenoid', L.wall], ['laryngeal ventricle', patch(wall, band(LARYNX.VENTRICLE), LARYNX.WALL_LIFT), 'thyro-arytenoid', L.wall]]) {
       const [lzh, card] = LARYNX_CARDS[key];
-      out.push({name: `${W} ${key}`, zh: zh + lzh, system: 'respiratory', kind: 'region', errorAbs: .0004, cap: 1e9, geometry: [geometry], card, refs: [], note: NOTE_LARYNX});
+      out.push({name: `${W} ${key}`, zh: zh + lzh, system: 'respiratory', kind: 'region', errorAbs: .0004, cap: 1e9, geometry: [geometry], card, refs: [], note: NOTE_LARYNX, parent: `${W} ${parent}`, hostIds});
     }
   }
   return out;
