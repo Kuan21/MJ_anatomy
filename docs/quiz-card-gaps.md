@@ -764,7 +764,7 @@
 - 蝶骨（Sphenoid bone）：缺 附著肌肉
 - 犁骨（Vomer）：缺 附著肌肉
 
-### 肌肉：80 / 86 項資料完整
+### 肌肉：82 / 88 項資料完整
 
 - 下咽縮肌（inferior pharyngeal constrictor）：缺 血液供應
 - 中咽縮肌（middle pharyngeal constrictor）：缺 血液供應
@@ -773,7 +773,7 @@
 - 莖突咽肌（stylopharyngeus）：缺 血液供應
 - 上咽縮肌（superior pharyngeal constrictor）：缺 血液供應
 
-### 神經：11 / 55 項資料完整
+### 神經：12 / 56 項資料完整
 
 - 前篩神經（anterior ethmoidal nerve）：缺 主要分支
 - 睫狀神經節（ciliary ganglion）：缺 主要分支
@@ -830,7 +830,7 @@
 
 （全部完整）
 
-### 頭頸器官構造：40 / 65 項資料完整
+### 頭頸器官構造：43 / 68 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明
@@ -898,7 +898,7 @@
 - 蝶骨（Sphenoid bone）：缺 附著肌肉
 - 犁骨（Vomer）：缺 附著肌肉
 
-### 肌肉：80 / 86 項資料完整
+### 肌肉：82 / 88 項資料完整
 
 - 下咽縮肌（inferior pharyngeal constrictor）：缺 血液供應
 - 中咽縮肌（middle pharyngeal constrictor）：缺 血液供應
@@ -907,7 +907,7 @@
 - 莖突咽肌（stylopharyngeus）：缺 血液供應
 - 上咽縮肌（superior pharyngeal constrictor）：缺 血液供應
 
-### 神經：11 / 55 項資料完整
+### 神經：12 / 56 項資料完整
 
 - 前篩神經（anterior ethmoidal nerve）：缺 主要分支
 - 睫狀神經節（ciliary ganglion）：缺 主要分支
@@ -964,7 +964,7 @@
 
 （全部完整）
 
-### 頭頸器官構造：40 / 65 項資料完整
+### 頭頸器官構造：43 / 68 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明
@@ -1032,7 +1032,7 @@
 - 蝶骨（Sphenoid bone）：缺 附著肌肉
 - 犁骨（Vomer）：缺 附著肌肉
 
-### 肌肉：80 / 86 項資料完整
+### 肌肉：82 / 88 項資料完整
 
 - 下咽縮肌（inferior pharyngeal constrictor）：缺 血液供應
 - 中咽縮肌（middle pharyngeal constrictor）：缺 血液供應
@@ -1041,7 +1041,7 @@
 - 莖突咽肌（stylopharyngeus）：缺 血液供應
 - 上咽縮肌（superior pharyngeal constrictor）：缺 血液供應
 
-### 神經：11 / 55 項資料完整
+### 神經：12 / 56 項資料完整
 
 - 前篩神經（anterior ethmoidal nerve）：缺 主要分支
 - 睫狀神經節（ciliary ganglion）：缺 主要分支
@@ -1098,7 +1098,7 @@
 
 （全部完整）
 
-### 頭頸器官構造：40 / 65 項資料完整
+### 頭頸器官構造：43 / 68 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明

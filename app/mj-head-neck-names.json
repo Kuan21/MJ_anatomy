@@ -149,6 +149,12 @@
   {"id":"753","kind":"typo","status":"applied","entries":[{"en":"Palatine aponeurosis","zh":"顎腱膜","enAliases":[],"zhAliases":["腭腱膜"]}],"display":"typo"},
   {"id":"E-Median aperture","kind":"typo","status":"applied","entries":[{"en":"Median aperture","zh":"正中孔","enAliases":[],"zhAliases":[]}],"display":"typo"},
   {"id":"E-Dura mater","kind":"typo","status":"applied","entries":[{"en":"Dura mater","zh":"硬腦膜","enAliases":[],"zhAliases":[]}],"display":"typo"},
-  {"id":"E-Maxillary artery","kind":"spelling","status":"applied","entries":[{"en":"Maxillary artery","zh":"上頜動脈","enAliases":[],"zhAliases":["上頷動脈","上顎動脈"]}],"display":"alias"}
+  {"id":"E-Maxillary artery","kind":"spelling","status":"applied","entries":[{"en":"Maxillary artery","zh":"上頜動脈","enAliases":[],"zhAliases":["上頷動脈","上顎動脈"]}],"display":"alias"},
+  {"id":"HM-Parotid gland","kind":"synonym","status":"applied","entries":[{"en":"Parotid gland","zh":"耳下腺","enAliases":[],"zhAliases":["腮腺"]}],"display":"alias"},
+  {"id":"HM-Parotid duct","kind":"synonym","status":"applied","entries":[{"en":"Parotid duct","zh":"耳下腺管","enAliases":[],"zhAliases":["腮腺管"]}],"display":"alias"},
+  {"id":"HM-Accessory parotid gland","kind":"synonym","status":"applied","entries":[{"en":"Accessory parotid gland","zh":"副耳下腺","enAliases":[],"zhAliases":["副腮腺"]}],"display":"alias"},
+  {"id":"HM-Inferior cervical ganglion","kind":"synonym","status":"applied","entries":[{"en":"Inferior cervical ganglion","zh":"下頸交感神經節","enAliases":[],"zhAliases":["下頸神經節","頸下神經節","頸下交感神經節"]}],"display":"alias"},
+  {"id":"HM-Superior cervical ganglion","kind":"synonym","status":"applied","entries":[{"en":"Superior cervical ganglion","zh":"上頸交感神經節","enAliases":["Superior cervical sympathetic ganglion"],"zhAliases":["頸上神經節","上頸神經節"]}],"display":"alias"},
+  {"id":"HM-Middle cervical ganglion","kind":"synonym","status":"applied","entries":[{"en":"Middle cervical ganglion","zh":"中頸交感神經節","enAliases":["Middle cervical sympathetic ganglion"],"zhAliases":["中頸神經節"]}],"display":"alias"}
  ]
 }
