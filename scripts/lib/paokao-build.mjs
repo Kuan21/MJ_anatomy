@@ -32,6 +32,7 @@ import retropharyngealSpace from '../paokao-structures/retropharyngeal-space.mjs
 import headneckGlands from '../paokao-structures/headneck-glands.mjs';
 import headneckNeckParts from '../paokao-structures/headneck-neck-parts.mjs';
 import headneckBellies from '../paokao-structures/headneck-bellies.mjs';
+import headneckSinuses from '../paokao-structures/headneck-sinuses.mjs';
 import ecaBranches from '../paokao-structures/eca-branches.mjs';
 import {clearBones} from './nerve-bone-clearance.mjs';
 
@@ -47,6 +48,7 @@ export function buildAll() {
   lateSpecs.push(...headneckGlands());   // thyroid, parathyroid and parotid glands from the Z-Anatomy visceral model (scripts/paokao-structures/headneck-glands.mjs), last so earlier ids stay
   lateSpecs.push(...headneckNeckParts(U));   // sternal and clavicular heads of sternocleidomastoid (marks) and the three cervical sympathetic ganglia (schematic), last so earlier ids stay
   lateSpecs.push(...headneckBellies(U));   // bellies of digastric and omohyoid (marks), last so earlier ids stay
+  lateSpecs.push(...headneckSinuses(U));   // paranasal sinuses (Z-Anatomy; the maxillary sinus built from the maxilla), last so earlier ids stay
   for (const s of [...specs, ...lateSpecs]) {
     const pieces = [];
     for (const t of s.tubes ?? []) pieces.push(U.tube(t.pts, t.r[0], t.r[1] ?? t.r[0], t.samples ?? 24, t.sides ?? 12));
