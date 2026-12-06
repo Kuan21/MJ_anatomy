@@ -10,6 +10,7 @@ const groups: OrganGroupDef[] = [
   {id: 'tubes', en: 'Uterine tubes', zh: '輸卵管', layer: 1, on: true},
   {id: 'uterus', en: 'Uterus', zh: '子宮', layer: 1, on: true},
   {id: 'ovaries', en: 'Ovaries', zh: '卵巢', layer: 1, on: true},
+  {id: 'vagina', en: 'Vagina and fornices', zh: '陰道與穹窿', layer: 1, on: true},
   {id: 'interior', en: 'Inside: cavity, canal, medulla and follicles', zh: '內部：子宮腔、頸管、卵巢髓質與濾泡', layer: 2, on: true},
   {id: 'info', en: 'Wall layers, cortex, pouches and vessels (card only)', zh: '壁層、皮質、陷凹與血管（只有資訊卡）', layer: -1, on: true},
 ];
@@ -22,6 +23,8 @@ const bi = (en: string, zh: string): Bi => ({en, zh});
 
 const uterineBlood = bi('The uterine artery (from the anterior division of the internal iliac artery) runs up the side of the uterus and joins the ovarian artery (from the abdominal aorta) at the side of the uterus; the veins form the uterine venous plexus, which drains to the internal iliac veins.', '子宮動脈（來自內髂動脈前支）沿子宮側緣上行，在子宮旁與卵巢動脈（來自腹主動脈）相吻合；靜脈形成子宮靜脈叢，回流到內髂靜脈。');
 const uterineNerve = bi('Sympathetic fibres from T10–L2 and parasympathetic fibres from S2–S4 reach the uterus through the inferior hypogastric (uterovaginal) plexus. Pain from the body and fundus travels with the sympathetic fibres to T10–L1; pain from the cervix travels with the pelvic splanchnic nerves to S2–S4.', '交感纖維來自第 10 胸髓到第 2 腰髓，副交感纖維來自第 2 到第 4 薦髓，經下腹下（子宮陰道）神經叢到達子宮；子宮體與底的疼痛隨交感纖維傳到第 10 胸髓到第 1 腰髓，子宮頸的疼痛隨骨盆內臟神經傳到第 2 到第 4 薦髓。');
+const vaginalBlood = bi('The vaginal arteries (from the uterine artery or directly from the internal iliac artery) supply the upper and middle parts, with branches of the inferior vesical and middle rectal arteries; the lowest part is supplied by the internal pudendal artery. The veins form the vaginal venous plexus, which drains to the internal iliac veins.', '陰道動脈（來自子宮動脈或直接來自內髂動脈）供應上段與中段，並有膀胱下動脈與直腸中動脈的分支；最下段由內陰動脈供應。靜脈形成陰道靜脈叢，注入內髂靜脈。');
+const vaginalNerve = bi('The upper part receives autonomic fibres from the uterovaginal plexus (sympathetic from the inferior hypogastric plexus, parasympathetic from S2–S4) and has little pain sensation; the lowest part is supplied by the pudendal nerve and is sensitive to touch and pain.', '上段的自主神經來自子宮陰道神經叢（交感來自下腹下神經叢，副交感來自 S2–S4），痛覺不敏銳；最下段由陰部神經支配，對觸覺與痛覺敏感。');
 const ovarianBlood = bi('The ovarian artery (from the abdominal aorta, near L2) comes down through the suspensory ligament and joins the uterine artery; the veins form the pampiniform plexus, which drains to the inferior vena cava on the right and to the left renal vein on the left.', '卵巢動脈（在約第 2 腰椎高度發自腹主動脈）經卵巢懸韌帶下行並與子宮動脈吻合；靜脈形成蔓狀靜脈叢，右側注入下腔靜脈，左側注入左腎靜脈。');
 const ovarianNerve = bi('The ovarian plexus follows the ovarian artery: sympathetic fibres from T10–T11, with visceral sensory fibres to the same segments, so ovarian pain is felt near the umbilicus.', '卵巢神經叢沿卵巢動脈走行：交感纖維來自第 10、11 胸髓，內臟感覺纖維回到同一節段，所以卵巢痛感覺在肚臍附近。');
 
@@ -49,7 +52,20 @@ const parts: OrganPartDef[] = [
   {key: 'Cervicovaginal junction', en: 'Cervicovaginal junction', zh: '子宮頸陰道交界', group: 'uterus', color: '#b78a8a', side: 'midline', quiz: false,
     card: card(['The ring where the vaginal wall is attached to the cervix. The recess it makes round the cervix is the vaginal fornix.', '陰道壁附著在子宮頸上的環；它在子宮頸周圍形成的凹隙就是陰道穹窿。'],
       ['The posterior part of the fornix is the deepest and lies against the rectouterine pouch.', '穹窿的後部最深，貼著子宮直腸陷凹。'],
-      ['Shown here only to place the cervix; the vagina has its own detail mode.', '這裡只為定位子宮頸；陰道另有詳細模式。'], {links: ['Cervix of uterus']})},
+      ['Its front and back parts are marked as the anterior and posterior vaginal fornices; the rest of the collar is the lateral part of the fornix.', '前部與後部分別標為前、後陰道穹窿；環的其餘部分是穹窿的兩側。'], {links: ['Cervix of uterus']})},
+  // ---- vagina and fornices ----
+  {key: 'Vagina', en: 'Vagina', zh: '陰道', group: 'vagina', color: '#c97f8a', side: 'midline',
+    card: card(['A muscular tube about 7–9 cm long that runs up and back from the vestibule to the cervix, behind the bladder and urethra and in front of the rectum and anal canal.', '肌性管道，長約 7 到 9 公分，由前庭向上向後通到子宮頸，位於膀胱與尿道後方、直腸與肛管前方。'],
+      ['Its upper end surrounds the cervix and forms the vaginal fornix; the front and back walls lie against each other, so a cross-section looks like an H; the ureter passes close to the side of the upper end.', '上端圍繞子宮頸形成陰道穹窿；前後壁互相貼合，橫切面呈 H 形；輸尿管在上端外側附近通過。'],
+      ['The birth canal, the passage of menstrual flow, and the organ that receives the penis in intercourse.', '產道，經血流出的通道，也是性交時接納陰莖的器官。'], {blood: vaginalBlood, nerve: vaginalNerve, links: ['Anterior vaginal fornix', 'Posterior vaginal fornix', 'Cervicovaginal junction', 'Cervix of uterus']})},
+  {key: 'Anterior vaginal fornix', en: 'Anterior vaginal fornix', zh: '前陰道穹窿', group: 'vagina', color: '#e3a1ad', side: 'midline', mark: {host: 'Cervicovaginal junction', channel: 'zone' as const, values: [1]}, schematic: true,
+    card: card(['The front part of the recess of the vagina round the cervix. It is the shallowest part, because the cervix points backwards and the front wall of the vagina is attached lower on it.', '陰道圍繞子宮頸形成的凹隙的前部。子宮頸朝向後方、陰道前壁附著得較低，所以此部最淺。'],
+      ['The base of the bladder lies in front of it, separated by the vesicovaginal septum; it is below the vesicouterine pouch, not against the peritoneal cavity.', '前方是膀胱底，中間隔著膀胱陰道中隔；位於膀胱子宮陷凹之下，並不直接貼著腹膜腔。'],
+      ['The front of the cervix can be felt through it at pelvic examination.', '骨盆腔內診時可由此摸到子宮頸前面。'], {blood: vaginalBlood, nerve: vaginalNerve, links: ['Vagina', 'Posterior vaginal fornix', 'Cervicovaginal junction']})},
+  {key: 'Posterior vaginal fornix', en: 'Posterior vaginal fornix', zh: '後陰道穹窿', group: 'vagina', color: '#c26a7c', side: 'midline', mark: {host: 'Cervicovaginal junction', channel: 'zone' as const, values: [2]}, schematic: true,
+    card: card(['The back part of the recess of the vagina round the cervix. It is the deepest part, because the back wall of the vagina is longer and is attached higher on the cervix.', '陰道圍繞子宮頸形成的凹隙的後部。陰道後壁較長、附著在子宮頸較高處，所以此部最深。'],
+      ['Behind it lies the rectouterine pouch (of Douglas), the lowest part of the peritoneal cavity, with the rectum behind that; the wall here is thin.', '後方是子宮直腸陷凹（道格拉斯陷凹），為腹膜腔最低處，再後方是直腸；此處的壁很薄。'],
+      ['Fluid, blood or pus in the pouch can be reached and drained through it, and a needle can be passed through it into the pouch.', '陷凹內的液體、血或膿可由此探查與引流，針也能由此穿入陷凹。'], {blood: vaginalBlood, nerve: vaginalNerve, links: ['Vagina', 'Anterior vaginal fornix', 'Rectouterine pouch']})},
   // ---- inside the uterus (schematic) ----
   {key: 'Uterine cavity', en: 'Uterine cavity', zh: '子宮腔', group: 'interior', color: '#e07b7b', side: 'midline', schematic: true, opacity: .9,
     card: card(['A narrow, triangular slit inside the body, flattened from front to back so its walls nearly touch. The base is at the fundus, with an opening of a uterine tube at each upper corner; the apex points down to the internal os.', '位於子宮體內的狹窄三角形裂隙，前後壓扁，前後壁幾乎相貼；底在子宮底，兩個上角各有一個輸卵管開口，尖端朝下通到子宮頸內口。'],
@@ -211,14 +227,14 @@ const parts: OrganPartDef[] = [
 ];
 
 export const UTERUS: OrganDef = {
-  id: 'uterus', zh: '子宮、輸卵管與卵巢', en: 'Uterus, uterine tubes and ovaries', manifest: 'models/organ/uterus/uterus.json', groups, parts, coreGroups: ['uterus', 'tubes', 'ovaries', 'interior'], zonesDefault: true, glassGroups: ['uterus', 'ovaries'],
+  id: 'uterus', zh: '子宮、輸卵管與卵巢', en: 'Uterus, uterine tubes and ovaries', manifest: 'models/organ/uterus/uterus.json', groups, parts, coreGroups: ['uterus', 'tubes', 'ovaries', 'vagina', 'interior'], zonesDefault: true, glassGroups: ['uterus', 'ovaries'],
   presets: [
-    {id: 'organ', en: 'Organ', zh: '器官', show: ['uterus', 'tubes', 'ovaries', 'info'], zones: true},
-    {id: 'inside', en: 'Inside', zh: '內部', show: ['interior'], ghost: ['uterus', 'ovaries'], zones: false},
-    {id: 'supports', en: 'Supports', zh: '韌帶', show: ['uterus', 'tubes', 'ovaries', 'ligaments', 'info'], zones: false},
-    {id: 'overview', en: 'Overview', zh: '全部', show: ['ligaments', 'vessels', 'tubes', 'uterus', 'ovaries', 'interior', 'info'], glass: true, zones: true},
+    {id: 'organ', en: 'Organ', zh: '器官', show: ['uterus', 'tubes', 'ovaries', 'vagina', 'info'], zones: true},
+    {id: 'inside', en: 'Inside', zh: '內部', show: ['interior'], ghost: ['uterus', 'ovaries', 'vagina'], zones: false},
+    {id: 'supports', en: 'Supports', zh: '韌帶', show: ['uterus', 'tubes', 'ovaries', 'vagina', 'ligaments', 'info'], zones: false},
+    {id: 'overview', en: 'Overview', zh: '全部', show: ['ligaments', 'vessels', 'tubes', 'uterus', 'ovaries', 'vagina', 'interior', 'info'], glass: true, zones: true},
   ],
   peelNote: '由外而內：韌帶與腹膜褶、子宮動脈與靜脈 → 輸卵管、子宮與卵巢外表面（卵巢各面著色） → 內部（子宮腔、子宮頸管、卵巢髓質與濾泡）。',
-  scope: ['子宮、輸卵管、卵巢、韌帶、腹膜褶與子宮血管取自參考圖譜的女性骨盆模型，位置依本站女性骨盆放置（已修改）；子宮腔與子宮頸管是依子宮兩個子宮頸口的位置畫出的示意形狀，卵巢髓質是由卵巢表面向內移動而成的示意殼，濾泡是畫在皮質內的示意球體。卵巢的上下端、前後緣與內外側面是標示在同一個卵巢表面上的位置。',
-    '子宮肌層、內膜、外膜、卵巢皮質、黃體、白體、卵巢血管與陷凹只有資訊卡；陰道另有詳細模式。模型來源與授權見圖譜首頁的 Source & credits。'],
+  scope: ['子宮、輸卵管、卵巢、陰道、韌帶、腹膜褶與子宮血管取自參考圖譜的女性骨盆模型，位置依本站女性骨盆放置（已修改）；子宮腔與子宮頸管是依子宮兩個子宮頸口的位置畫出的示意形狀，卵巢髓質是由卵巢表面向內移動而成的示意殼，濾泡是畫在皮質內的示意球體。卵巢的上下端、前後緣與內外側面是標示在同一個卵巢表面上的位置；前、後陰道穹窿是標示在子宮頸陰道交界表面上的位置，邊界為示意。',
+    '子宮肌層、內膜、外膜、卵巢皮質、黃體、白體、卵巢血管與陷凹只有資訊卡；模型來源與授權見圖譜首頁的 Source & credits。'],
 };

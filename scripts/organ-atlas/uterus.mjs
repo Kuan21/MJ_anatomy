@@ -50,7 +50,21 @@ export async function build({writer, download}) {
   // ---- the uterus (outer surface in four named parts), the cervical os, the cervicovaginal junction ----
   const U = {fundus: glb(/^VH_F_fundus_of_uterus$/), body: glb(/^VH_F_body_of_uterus$/), isthmus: glb(/^VH_F_lower_uterine_segment$/), cervix: glb(/^VH_F_cervix$/)};
   add1('Fundus of uterus', U.fundus); add1('Body of uterus', U.body); add1('Isthmus of uterus', U.isthmus); add1('Cervix of uterus', U.cervix);
-  add1('Internal os of uterus', glb(/^VH_F_internal_cervical_os$/)); add1('External os of uterus', glb(/^VH_F_external_cervical_os$/)); add1('Cervicovaginal junction', glb(/^VH_F_cervicovaginal_junction$/));
+  add1('Internal os of uterus', glb(/^VH_F_internal_cervical_os$/)); add1('External os of uterus', glb(/^VH_F_external_cervical_os$/));
+  // the cervicovaginal junction is the collar of vaginal wall round the cervix; its surface is split by the side of the cervix it lies on, to mark the vaginal fornices (the recess round the cervix):
+  // zone 1 = anterior fornix (front of the collar), 2 = posterior fornix (back of the collar; it reaches higher up the cervix, the deepest part), 0 = the sides (the lateral fornices stay part of the junction)
+  {
+    const jn = glb(/^VH_F_cervicovaginal_junction$/), w = weld(jn.positions, jn.indices, 1e-6), Cv = verticesOf({positions: U.cervix.positions, indices: U.cervix.indices}), zone = new Uint8Array(w.indices.length / 3), cnt = [0, 0, 0];
+    for (let t = 0; t < zone.length; t++) {
+      const m = [0, 1, 2].map(k => (w.positions[w.indices[t * 3] * 3 + k] + w.positions[w.indices[t * 3 + 1] * 3 + k] + w.positions[w.indices[t * 3 + 2] * 3 + k]) / 3);
+      const near = Cv.filter(p => Math.abs(p[1] - m[1]) < .004); if (!near.length) { cnt[0]++; continue; }   // above or below the cervix: the sides
+      const cx = near.reduce((a, p) => a + p[0], 0) / near.length, cz = near.reduce((a, p) => a + p[2], 0) / near.length, dx = m[0] - cx, dz = m[2] - cz, r = Math.hypot(dx, dz) || 1, front = dz / r;   // atlas +z is the front of the body
+      zone[t] = front > .5 ? 1 : front < -.5 ? 2 : 0; cnt[zone[t]]++;
+    }
+    const host = writer.addMesh('Cervicovaginal junction', w.positions, w.indices, {}); host.triZone = writer.addBytes(zone);
+    stats.fornixTriangles = {sides: cnt[0], anterior: cnt[1], posterior: cnt[2]};
+  }
+  add1('Vagina', pelvis('VH_F_vagina'));
   const cornua = glb(/^VH_F_cornua$/), mid = mean(merge([U.fundus, U.body, U.isthmus, U.cervix].map(m => ({positions: m.positions, indices: m.indices}))).positions)[0];
   // the cornua mesh holds both intramural parts: split by the side of the middle of the uterus
   for (const [name, , sg] of SIDES) {
