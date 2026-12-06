@@ -9,6 +9,7 @@
 //    between (LARYNX.VENTRICLE) the folds. These three are schematic: they show where the structure lies, not its own shape.
 // Positions were checked against public sources (Gray's Anatomy 1918, OpenStax) for position only; the final check is the user's.
 import {meshOf, patch} from '../lib/heart-geom.mjs';
+import {fieldPatch} from '../lib/paokao-util.mjs';
 
 export const LIFT = .0005;
 /** A belly drawn as its own mesh (and the vocal fold on the vocal ligament and vocalis) is marked whole, less END (m) at each end of its long axis: lifted along the
@@ -21,7 +22,11 @@ export const OMOHYOID = {SPLIT_Y: 1.452};
 /** Heights (m) on thyro-arytenoid that face the cavity of the larynx (normal pointing to the midline more than MEDIAL): the ventricle between the folds, the vestibular fold above.
  * These two marks are lifted WALL_LIFT (about the thickness of the mucosa over the muscle) instead of LIFT: the medial surface of thyro-arytenoid is gently curved, and at LIFT the
  * marks stay within the coincident-face gap of the muscle's own neighbouring faces (scripts/lib/stability-static.mjs, zfight). */
-export const LARYNX = {VENTRICLE: [1.4835, 1.4860], VESTIBULAR: [1.4860, 1.4905], MEDIAL: .5, WALL_LIFT: .0012};
+export const LARYNX = {VENTRICLE: [1.4835, 1.4860], VESTIBULAR: [1.4860, 1.4905], MEDIAL: .5, WALL_LIFT: .0012, ERROR: .0001};
+/** The two wall marks are cut along a smooth border (fieldPatch, as the regions of the thyroid gland): inside where the height is within the band and the vertex normal
+ * points to the midline more than MEDIAL; FIELD_SCALE (m) turns the normal term into a distance like the height terms. The laryngeal marks are 1 to 2 mm across, so they are
+ * simplified to LARYNX.ERROR instead of the .4 mm of the larger marks. */
+export const FIELD_SCALE = .004;
 /** BodyParts3D meshes of the larynx the folds are marked on, per side. */
 export const LARYNX_MESHES = {Left: {vocal: ['FJ2787', 'FJ2788'], wall: ['FJ2784', 'FJ2785']}, Right: {vocal: ['FJ2805', 'FJ2806'], wall: ['FJ2802', 'FJ2803']}};
 
@@ -43,6 +48,17 @@ const LARYNX_CARDS = {
     supply: ['Vestibular fold above, vocal fold below, thyro-arytenoid lateral to it; internal branch of the superior laryngeal nerve', '上為前庭襞，下為聲帶襞，外側為甲杓肌；喉上神經內支']}],
 };
 
+/** The connected pieces of a mesh with at least KEEP of the vertices of its largest piece (drops the small stray pieces a field cut leaves on a thin, folded mesh). */
+const KEEP = .1;
+function largePieces(m) {
+  const n = m.positions.length / 3, up = Int32Array.from({length: n}, (_, i) => i), root = i => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; };
+  for (let t = 0; t < m.indices.length; t += 3) { up[root(m.indices[t])] = root(m.indices[t + 1]); up[root(m.indices[t + 1])] = root(m.indices[t + 2]); }
+  const size = new Map(); for (let i = 0; i < n; i++) size.set(root(i), (size.get(root(i)) ?? 0) + 1);
+  const big = Math.max(...size.values()), I = [];
+  for (let t = 0; t < m.indices.length; t += 3) if (size.get(root(m.indices[t])) >= KEEP * big) I.push(m.indices[t], m.indices[t + 1], m.indices[t + 2]);
+  return {positions: m.positions, indices: Uint32Array.from(I)};
+}
+
 export default function headneckLarynxBellies(U) {
   const out = [], byId = (name, id) => { const e = U.find(name).find(x => x.id === id); if (!e) throw new Error(`headneck-larynx-bellies: ${name} has no mesh ${id}`); return e.load(); };
   // a whole mesh (or meshes) marked, less END at both ends of the long axis of its box
@@ -54,7 +70,6 @@ export default function headneckLarynxBellies(U) {
   };
   const wholeOf = g => whole(meshOf(g.positions, g.indices));
   const join = gs => { const P = [], I = []; for (const g of gs) { const b = P.length / 3; P.push(...g.positions); for (const i of g.indices) I.push(i + b); } return meshOf(Float32Array.from(P), Uint32Array.from(I)); };
-  const normalX = tr => { const u = [tr.b[0] - tr.a[0], tr.b[1] - tr.a[1], tr.b[2] - tr.a[2]], v = [tr.c[0] - tr.a[0], tr.c[1] - tr.a[1], tr.c[2] - tr.a[2]], n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; return n[0] / Math.hypot(...n); };
   const cy = tr => (tr.a[1] + tr.b[1] + tr.c[1]) / 3;
   for (const [W, zh, sx] of [['Left', '左', 1], ['Right', '右', -1]]) {
     const muscle = (key, mzh, host, geometry, hostIds) => out.push({name: `${W} ${key}`, zh: zh + mzh, system: 'muscular', kind: 'region', errorAbs: .0004, cap: 1e9, geometry: [geometry], card: MUSCLE_CARD, refs: [], note: NOTE_MUSCLE, parent: `${W} ${host}`, ...(hostIds ? {hostIds} : {})});
@@ -64,11 +79,12 @@ export default function headneckLarynxBellies(U) {
     muscle('superior belly of omohyoid', '肩胛舌骨肌上腹', 'omohyoid', patch(omo, tr => cy(tr) >= OMOHYOID.SPLIT_Y, LIFT));
     muscle('inferior belly of omohyoid', '肩胛舌骨肌下腹', 'omohyoid', patch(omo, tr => cy(tr) < OMOHYOID.SPLIT_Y, LIFT));
     const L = LARYNX_MESHES[W], vocal = join(L.vocal.map((id, i) => byId(`${W} ${i ? 'vocalis' : 'vocal ligament'}`, id))), wall = join(L.wall.map(id => byId(`${W} thyro-arytenoid`, id)));
-    const medial = tr => -sx * normalX(tr) > LARYNX.MEDIAL, band = ([lo, hi]) => tr => medial(tr) && cy(tr) >= lo && cy(tr) < hi;
+    const band = ([lo, hi]) => (p, n) => Math.min(p[1] - lo, hi - p[1], n ? (-sx * n[0] - LARYNX.MEDIAL) * FIELD_SCALE : 1);
+    const wallMark = range => largePieces(fieldPatch(wall, band(range), {off: LARYNX.WALL_LIFT}));
     // each mark follows the mesh it is cut from (parent) and is checked against those meshes (hostIds)
-    for (const [key, geometry, parent, hostIds] of [['vocal fold', whole(vocal), 'vocal ligament', L.vocal], ['vestibular fold', patch(wall, band(LARYNX.VESTIBULAR), LARYNX.WALL_LIFT), 'thyro-arytenoid', L.wall], ['laryngeal ventricle', patch(wall, band(LARYNX.VENTRICLE), LARYNX.WALL_LIFT), 'thyro-arytenoid', L.wall]]) {
+    for (const [key, geometry, parent, hostIds] of [['vocal fold', whole(vocal), 'vocal ligament', L.vocal], ['vestibular fold', wallMark(LARYNX.VESTIBULAR), 'thyro-arytenoid', L.wall], ['laryngeal ventricle', wallMark(LARYNX.VENTRICLE), 'thyro-arytenoid', L.wall]]) {
       const [lzh, card] = LARYNX_CARDS[key];
-      out.push({name: `${W} ${key}`, zh: zh + lzh, system: 'respiratory', kind: 'region', errorAbs: .0004, cap: 1e9, geometry: [geometry], card, refs: [], note: NOTE_LARYNX, parent: `${W} ${parent}`, hostIds});
+      out.push({name: `${W} ${key}`, zh: zh + lzh, system: 'respiratory', kind: 'region', errorAbs: LARYNX.ERROR, cap: 1e9, geometry: [geometry], card, refs: [], note: NOTE_LARYNX, parent: `${W} ${parent}`, hostIds});
     }
   }
   return out;
