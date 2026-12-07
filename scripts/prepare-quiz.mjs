@@ -460,11 +460,15 @@ for (const region of Object.keys(QUIZ_REGIONS)) {
       structures.set(id, {id, name, chinese: (side === 'left' ? '左' : '右') + whole.chinese, system: whole.system, side, sections: [whole.section], meshIds: [], parts: members.map(m => m.id), bounds, source: members[0].source, ...(sex ? {sex} : {}),
         cardFields: [{label: '組成', zh: members.map(m => plain(m.chinese)).join('、'), en: members.map(m => m.name.replace(/^(Left|Right) /, '')).join('; ')}, ...whole.card]});
     }
-    // a region marked on a structure (the bulb of the penis) is asked as a structure of its own and counts as a part of its host
-    for (const [part, {host}] of Object.entries(TRUNK_SURFACE_PARTS)) {
-      const bits = [...structures.values()].filter(x => x.name.toLowerCase() === part), hosts = [...structures.values()].filter(x => x.name.toLowerCase() === host);
-      if (region === 'pelvis' && (bits.length !== 1 || hosts.length !== 1)) throw Error(`trunk surface part ${part}: ${bits.length} found, host ${host}: ${hosts.length} found`);
-      for (const h of hosts) h.parts = bits.map(b => b.id);
+    // a region marked on a structure (the bulb of the penis, the membranous urethra) is asked as a structure of its own and counts as a part of its host (per sex where the two sexes have a host of their own)
+    for (const [part, {host, hostFemale}] of Object.entries(TRUNK_SURFACE_PARTS)) {
+      const bits = [...structures.values()].filter(x => x.name.toLowerCase() === part);
+      if (region === 'pelvis' && !bits.length) throw Error(`trunk surface part ${part}: not found`);
+      for (const b of bits) {
+        const hostName = b.sex === 'female' && hostFemale ? hostFemale : host, hosts = [...structures.values()].filter(x => x.name.toLowerCase() === hostName);
+        if (hosts.length !== 1) throw Error(`trunk surface part ${part} (${b.sex ?? 'both'}): host ${hostName}: ${hosts.length} found`);
+        hosts[0].parts = [...(hosts[0].parts ?? []), b.id];
+      }
     }
   }
   for (const part of region === 'heart' || region === 'brain' || region === 'head-neck' || ownModel || region === 'abdomen' || region === 'pelvis' || ORGAN_IDS.includes(region) ? [] : atlas.parts) {
