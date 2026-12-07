@@ -247,7 +247,7 @@
 | Inferior branch of oculomotor nerve | 動眼神經下支 | inferior division of oculomotor nerve |  |
 | Superior orbital fissure | 上眶裂 | 眶上裂 |  |
 
-## 頭頸（head-neck）：47 個構造
+## 頭頸（head-neck）：49 個構造
 
 | 題目 | 中文 | 也接受 | 只算接近 |
 | --- | --- | --- | --- |
@@ -295,6 +295,8 @@
 | Right infratemporal crest | 右顳下脊 | 顳下嵴 |  |
 | Right petrotympanic fissure | 右岩鼓溝 | 岩鼓裂 |  |
 | Right internal acoustic meatus | 右內聽道 | 內耳道 |  |
+| Left sternal head of sternocleidomastoid | 左胸鎖乳突肌胸骨頭 | sternocleidomastoid／左胸鎖乳突肌（整條肌肉） |  |
+| Left clavicular head of sternocleidomastoid | 左胸鎖乳突肌鎖骨頭 | sternocleidomastoid／左胸鎖乳突肌（整條肌肉） |  |
 | Left great auricular nerve | 左耳大神經 | greater auricular nerve |  |
 | Left articular capsule of temporomandibular joint | 左顳顎關節囊 | tmj capsule |  |
 | Right lateral temporomandibular ligament | 右顳下頜外側韌帶 | temporomandibular ligament |  |
