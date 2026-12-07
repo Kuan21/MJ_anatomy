@@ -4,7 +4,8 @@
 // Every vertex that lies inside the male hip bone is moved out of it along one direction per artery (the mean outward normal of the bone faces under the deep vertices), by just enough to lie
 // 0.5 mm outside, and the move is spread along the vessel (it may only grow in the smoothing, never fall below what a vertex needs), so the tube stays smooth. The ends do not move:
 // vertices within 20 mm of the proximal end (the join with the internal pudendal artery) are pinned, so the join stays where the internal pudendal artery ends.
-// No exception is registered anywhere; the arteries are moved. Public sources only for the course (the dorsal artery passes below the pubic arch, in front of the perineal membrane): the user verifies.
+// The short branch of each artery (FJ3497, FJ3593; its root lies on the artery at about 35 mm) follows the move: its vertices within 6 mm of the artery are shifted by the move of the nearest artery
+// vertex, fading to nothing at 6 mm, so the root stays on the artery. No exception is registered anywhere; the arteries are moved. Public sources only for the course (the dorsal artery passes below the pubic arch, in front of the perineal membrane): the user verifies.
 // The script rewrites the affected chunk (.bin and .bin.gz) and the part's bounds in public/models/atlas.json and does nothing when nothing needs to move.
 // Run: node scripts/patch-penile-dorsal-arteries.mjs [--check]   (--check only reports; exit code 1 when an artery still has vertices inside the male hip bone)
 import fs from 'node:fs';
@@ -13,7 +14,8 @@ import {TriGrid} from './lib/stability-geom.mjs';
 
 const root = new URL('../public/models/', import.meta.url), check = process.argv.includes('--check');
 const MARGIN = .0005, STEP = .0001, MAX = .012, PIN_Z = -.015;   // z of the proximal end of the arteries is about -34 mm; the pubic arch is at about 0 to 10 mm
-const ARTERIES = [{id: 'FJ3496', bone: 'FJ3288'}, {id: 'FJ3592', bone: 'FJ3152'}];   // left and right dorsal artery of the penis, left and right male hip bone
+const ARTERIES = [{id: 'FJ3496', branch: 'FJ3497', bone: 'FJ3288'}, {id: 'FJ3592', branch: 'FJ3593', bone: 'FJ3152'}];   // left and right dorsal artery of the penis, its branch, left and right male hip bone
+const FOLLOW = .006;   // the branch follows the artery within this distance
 
 const atlasFile = new URL('atlas.json', root), atlas = JSON.parse(fs.readFileSync(atlasFile, 'utf8')), bins = new Map(), touched = new Map();
 const bin = i => { if (!bins.has(i)) bins.set(i, fs.readFileSync(new URL('..' + atlas.chunks[i].url, root))); return bins.get(i); };
@@ -32,10 +34,24 @@ const inside = (grid, x, y, z) => {
 /** Distance to the bone surface when outside, or Infinity when far. */
 const outsideGap = (grid, x, y, z) => { const h = grid.nearest(x, y, z, MARGIN * 2); return h ? h.d : Infinity; };
 
+/** Writes new positions, normals (int16 snorm x3, from the new triangles) and bounds of a part into its chunk buffer. */
+const writePart = (part, b, n, pos, idx) => {
+  const nrm = new Float64Array(n * 3);
+  for (let t = 0; t < idx.length; t += 3) {
+    const [p, q, r] = [idx[t], idx[t + 1], idx[t + 2]], e1 = [0, 1, 2].map(k => pos[q * 3 + k] - pos[p * 3 + k]), e2 = [0, 1, 2].map(k => pos[r * 3 + k] - pos[p * 3 + k]);
+    const f = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
+    for (const s of [p, q, r]) for (let k = 0; k < 3; k++) nrm[s * 3 + k] += f[k];
+  }
+  for (let i = 0; i < n; i++) { const l = Math.hypot(nrm[i * 3], nrm[i * 3 + 1], nrm[i * 3 + 2]) || 1; for (let k = 0; k < 3; k++) b.writeInt16LE(Math.round(Math.max(-1, Math.min(1, nrm[i * 3 + k] / l)) * 32767), part.normals + (i * 3 + k) * 2); }
+  const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+  for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) { b.writeFloatLE(pos[i * 3 + k], part.positions + (i * 3 + k) * 4); lo[k] = Math.min(lo[k], pos[i * 3 + k]); hi[k] = Math.max(hi[k], pos[i * 3 + k]); }
+  part.bounds = [lo, hi]; touched.set(part.chunk, b);
+};
+
 let deep = 0;
-for (const {id, bone} of ARTERIES) {
+for (const {id, branch, bone} of ARTERIES) {
   const part = atlas.parts.find(p => p.id === id), bpart = atlas.parts.find(p => p.id === bone); if (!part || !bpart) throw new Error(`no atlas part ${id} or ${bone}`);
-  const {b, n, pos, idx} = readPart(part), B = readPart(bpart), grid = new TriGrid(.008); grid.add(bone, B.pos, B.idx);
+  const {b, n, pos, idx} = readPart(part), B = readPart(bpart), grid = new TriGrid(.008); grid.add(bone, B.pos, B.idx); const pos0 = Float32Array.from(pos);
   const inIdx = []; let worst = 0;
   for (let v = 0; v < n; v++) { const h = inside(grid, pos[v * 3], pos[v * 3 + 1], pos[v * 3 + 2]); if (h) { inIdx.push([v, h]); worst = Math.max(worst, h.d); } }
   console.log(`${id}: ${inIdx.length} of ${n} vertices inside ${bone}; deepest ${(worst * 1000).toFixed(1)} mm`);
@@ -70,17 +86,25 @@ for (const {id, bone} of ARTERIES) {
   console.log(`  moved ${moved} vertices, largest move ${(largest * 1000).toFixed(1)} mm`);
   let left = 0; for (let v = 0; v < n; v++) if (inside(grid, pos[v * 3], pos[v * 3 + 1], pos[v * 3 + 2])) left++;
   if (left) throw new Error(`${id}: ${left} vertices are still inside ${bone} after the move`);
-  // normals (int16 snorm ×3) from the new triangles
-  const nrm = new Float64Array(n * 3);
-  for (let t = 0; t < idx.length; t += 3) {
-    const [p, q, r] = [idx[t], idx[t + 1], idx[t + 2]], e1 = [0, 1, 2].map(k => pos[q * 3 + k] - pos[p * 3 + k]), e2 = [0, 1, 2].map(k => pos[r * 3 + k] - pos[p * 3 + k]);
-    const f = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
-    for (const s of [p, q, r]) for (let k = 0; k < 3; k++) nrm[s * 3 + k] += f[k];
+  const orig = pos0;   // positions before the move (the move is pos - orig)
+  writePart(part, b, n, pos, idx);
+  // the branch: shift its vertices near the artery by the move of the nearest artery vertex, fading out with the distance
+  const br = atlas.parts.find(p => p.id === branch); if (!br) throw new Error(`no atlas part ${branch}`);
+  const R = readPart(br); let followed = 0, rootGap = 9, rootGapAfter = 9;
+  for (let v = 0; v < R.n; v++) {
+    const x = R.pos[v * 3], y = R.pos[v * 3 + 1], z = R.pos[v * 3 + 2]; let bi = -1, bd = 9;
+    for (let a = 0; a < n; a++) { const dd = Math.hypot(orig[a * 3] - x, orig[a * 3 + 1] - y, orig[a * 3 + 2] - z); if (dd < bd) { bd = dd; bi = a; } }
+    rootGap = Math.min(rootGap, bd);
+    if (bd >= FOLLOW) continue;
+    const f = 1 - bd / FOLLOW; let moved = false;
+    for (let k = 0; k < 3; k++) { const dlt = (pos[bi * 3 + k] - orig[bi * 3 + k]) * f; if (Math.abs(dlt) > 1e-7) moved = true; R.pos[v * 3 + k] += dlt; }
+    if (moved) followed++;
   }
-  for (let i = 0; i < n; i++) { const l = Math.hypot(nrm[i * 3], nrm[i * 3 + 1], nrm[i * 3 + 2]) || 1; for (let k = 0; k < 3; k++) b.writeInt16LE(Math.round(Math.max(-1, Math.min(1, nrm[i * 3 + k] / l)) * 32767), part.normals + (i * 3 + k) * 2); }
-  const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
-  for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) { b.writeFloatLE(pos[i * 3 + k], part.positions + (i * 3 + k) * 4); lo[k] = Math.min(lo[k], pos[i * 3 + k]); hi[k] = Math.max(hi[k], pos[i * 3 + k]); }
-  part.bounds = [lo, hi]; touched.set(part.chunk, b);
+  for (let v = 0; v < R.n; v++) { let bd = 9; for (let a = 0; a < n; a++) bd = Math.min(bd, Math.hypot(pos[a * 3] - R.pos[v * 3], pos[a * 3 + 1] - R.pos[v * 3 + 1], pos[a * 3 + 2] - R.pos[v * 3 + 2])); rootGapAfter = Math.min(rootGapAfter, bd); }
+  let inBone = 0; for (let v = 0; v < R.n; v++) if (inside(grid, R.pos[v * 3], R.pos[v * 3 + 1], R.pos[v * 3 + 2])) inBone++;
+  if (inBone) throw new Error(`${branch}: ${inBone} vertices are inside ${bone} after following ${id}`);
+  console.log(`  branch ${branch}: ${followed} vertices followed; closest approach to the artery ${(rootGap * 1000).toFixed(2)} mm before, ${(rootGapAfter * 1000).toFixed(2)} mm after`);
+  writePart(br, R.b, R.n, R.pos, R.idx);
 }
 if (check) process.exit(deep ? 1 : 0);
 for (const [i, b] of touched) {
