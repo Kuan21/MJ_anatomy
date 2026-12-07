@@ -410,6 +410,16 @@
       "origin": "Adrenal gland detail package (left and right). Outer surface, kidneys, aorta, inferior vena cava, suprarenal and inferior phrenic vessels: BodyParts3D 4.0 (vessels shifted to the hilum order of the main atlas). Capsule, zona glomerulosa, zona fasciculata, zona reticularis and medulla: schematic nested surfaces built in this project from the outer surface (no external model).",
       "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/",
       "pinned_by": "scripts/organ-atlas/adrenal.mjs"
+    },
+    {
+      "id": "uterus-detail-atlas",
+      "files": [
+        "models/organ/uterus/*"
+      ],
+      "license": "CC BY 4.0",
+      "origin": "Uterus, uterine tubes and ovaries detail package. Uterus (fundus, body, lower uterine segment, cervix, cervical os, cornua), uterine tubes, ovaries, ligaments, mesenteries and uterine vessels: 3D Reference Object Library, uterus-female v1.2, and the female pelvis pieces of united-female v1.5, HuBMAP / Human Reference Atlas (Cyberinfrastructure for Network Science Center, Indiana University), Visible Human female; modified: placed in the atlas frame with the similarity transform of the female pelvis, ovaries subdivided and their surfaces and borders marked, intramural parts split by side. Uterine cavity, cervical canal, ovarian medulla and follicles: schematic shapes built in this project (no external source).",
+      "url": "https://humanatlas.io",
+      "pinned_by": "scripts/organ-atlas/uterus.mjs (sha256 of the source file)"
     }
   ],
   "checked_not_used": [
