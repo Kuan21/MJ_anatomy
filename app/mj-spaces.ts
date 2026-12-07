@@ -144,7 +144,11 @@ export const SPACES:SpaceDef[]=[
   missing:['Ischioanal fat 坐骨肛門窩脂肪（充填窩內的脂肪組織；模型沒有）','Inferior rectal vessels and nerve 直腸下血管與神經（橫過窩到肛管；模型沒有獨立網格）','Obturator fascia and pudendal canal 閉孔筋膜與陰部管（外側壁的筋膜；模型沒有獨立網格）','Sacrotuberous ligament 薦粗隆韌帶（後界；模型沒有獨立網格）']},
  {id:'aortic-hiatus',en:'Aortic hiatus',zh:'主動脈裂孔',group:'trunk',part:'aortic hiatus',r:.04,look:[0,.2,1],
   boundaries:[m('Diaphragm','橫膈',/^diaphragm$/)],
-  contents:[m('Aorta','主動脈',/^(?:descending thoracic aorta|abdominal aorta|descending aorta)$/),m('Thoracic duct','胸管',/^thoracic duct$/),m('Azygos vein','奇靜脈',/^azygos vein$/)]}
+  contents:[m('Aorta','主動脈',/^(?:descending thoracic aorta|abdominal aorta|descending aorta)$/),m('Thoracic duct','胸管',/^thoracic duct$/),m('Azygos vein','奇靜脈',/^azygos vein$/)]},
+ // the recess between the two folds of each side of the larynx: picking it lights the vestibular fold above and the vocal fold below, the gap between them is the ventricle (user 2026-12-08)
+ {id:'laryngeal-ventricle',en:'Laryngeal ventricle',zh:'喉室',group:'head',part:'laryngeal ventricle',r:.015,look:[0,1,.15],
+  boundaries:[m('Vestibular fold','前庭襞',/^(?:left |right )vestibular fold$/,'上界'),m('Vocal fold','聲帶襞',/^(?:left |right )vocal fold$/,'下界')],
+  contents:[]}
 ];
 
 export type PartSide='left'|'right';
