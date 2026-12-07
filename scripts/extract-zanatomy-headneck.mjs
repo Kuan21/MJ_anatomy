@@ -44,6 +44,9 @@ const PAIRS = {
   skull: [['Frontal_bone', 'Frontal bone'], ['Sphenoid_bone', 'Sphenoid bone'], ['Ethmoid_bone', 'Ethmoid'], ['Maxillar', 'Right maxilla'], ['Maxillal', 'Left maxilla'], ['Nasal_boner', 'Right nasal bone'],
     ['Nasal_bonel', 'Left nasal bone'], ['Zygomatic_boner', 'Right zygomatic bone'], ['Zygomatic_bonel', 'Left zygomatic bone'], ['Palatine_boner', 'Right palatine bone'], ['Palatine_bonel', 'Left palatine bone'],
     ['Vomer', 'Vomer']],
+  pharynx: [['Occipital_bone', 'Occipital bone'], ['Sphenoid_bone', 'Sphenoid bone'], ['Atlas_(C1)', 'Atlas'], ['Axis_(C2)', 'Axis'], ['Vertebra_C3', 'Third cervical vertebra'],
+    ['Vertebra_C4', 'Fourth cervical vertebra'], ['Vertebra_C5', 'Fifth cervical vertebra'], ['Vertebra_C6', 'Sixth cervical vertebra'], ['Mandible', 'Mandible'], ['Hyoid_bone', 'Hyoid bone'],
+    ['Thyroid_cartilage', 'Thyroid cartilage'], ['Cricoid_cartilage', 'Cricoid cartilage'], ['Maxillar', 'Right maxilla'], ['Maxillal', 'Left maxilla']],
 };
 // [Z-Anatomy mesh, name in this atlas, region of the fit]
 const WANTED = [
@@ -58,6 +61,8 @@ const WANTED = [
   ['Anterior_cells_of_ethmoid_boner', 'Right anterior ethmoidal sinus', 'skull'], ['Anterior_cells_of_ethmoid_bonel', 'Left anterior ethmoidal sinus', 'skull'],
   ['Middle_cells_of_ethmoid_boner', 'Right middle ethmoidal sinus', 'skull'], ['Middle_cells_of_ethmoid_bonel', 'Left middle ethmoidal sinus', 'skull'],
   ['Posterior_cells_of_ethmoid_boner', 'Right posterior ethmoidal sinus', 'skull'], ['Posterior_cells_of_ethmoid_bonel', 'Left posterior ethmoidal sinus', 'skull'],
+  ['Mucosa_of_nasal_cavity', 'Nasal mucosa', 'skull'],
+  ['Nasopharynx', 'Nasopharynx', 'pharynx'], ['Oropharynx', 'Oropharynx', 'pharynx'], ['Laryngopharynx', 'Laryngopharynx', 'pharynx'],
 ];
 const fits = {};
 for (const [region, pairs] of Object.entries(PAIRS)) {
