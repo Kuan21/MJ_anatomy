@@ -162,3 +162,14 @@ The detail package (`models/organ/uterus/`, built by `scripts/organ-atlas/uterus
 ## Abdominal lymphatics detail mode (腹部淋巴)
 
 The abdominal lymph detail package (`models/organ/abdominal-lymph/`, built by `scripts/organ-atlas/abdominal-lymph.mjs`) shows the lymph trunks of the abdomen. The abdominal aorta and its unpaired and iliac branches, the inferior vena cava, the left renal vein and the vertebrae T12–L5 are BodyParts3D meshes (CC BY 4.0), shown for orientation. The cisterna chyli, the start of the thoracic duct, the intestinal trunk and the right and left lumbar trunks are schematic tubes built in this project (示意模型) along the course given by the usual anatomical descriptions, kept clear of the neighbouring vessels, muscles and bones. The lymph node groups have no model (card only).
+
+## Urinary bladder detail mode (膀胱)
+
+The bladder detail package (`models/organ/bladder/`, built by `scripts/organ-atlas/bladder.mjs`) shows the male bladder.
+
+- Model: *3D Reference Object Library, urinary-bladder-male, v1.2*, HuBMAP / Human Reference Atlas (Cyberinfrastructure for Network Science Center, Indiana University), built from the Visible Human male data set. Used for the wall, the trigone, the two ureteric orifices and the smooth muscle of the neck.
+- License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- Source file: https://cdn.humanatlas.io/digital-objects/ref-organ/urinary-bladder-male/v1.2/assets/3d-vh-m-urinary-bladder.glb (pinned by sha256 in the build script).
+- Modified: the two halves of the wall are merged, welded and subdivided once; the whole set is registered onto the BodyParts3D bladder of this atlas (principal axes, affine fit, then a smooth thin-plate warp; the mean distance between the outer surfaces is about 0.3 mm); the parts of the wall (apex, body, fundus, neck) are marked on the surface.
+- The ureters, the urethra, the prostate and the seminal vesicles are BodyParts3D meshes (CC BY 4.0).
+

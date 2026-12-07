@@ -430,6 +430,16 @@
       "origin": "Abdominal lymphatics detail package. Abdominal aorta and branches, inferior vena cava, left renal vein, vertebrae T12-L5: BodyParts3D 4.0, shown for orientation. Cisterna chyli, start of the thoracic duct, intestinal trunk, right and left lumbar trunks: schematic tubes built in this project (no external model).",
       "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/",
       "pinned_by": "scripts/organ-atlas/abdominal-lymph.mjs"
+    },
+    {
+      "id": "bladder-detail-atlas",
+      "files": [
+        "models/organ/bladder/*"
+      ],
+      "license": "CC BY 4.0",
+      "origin": "Urinary bladder detail package. Wall, trigone, ureteric orifices and smooth muscle of the neck: 3D Reference Object Library, urinary-bladder-male v1.2, HuBMAP / Human Reference Atlas (Cyberinfrastructure for Network Science Center, Indiana University), Visible Human male; modified: the two halves of the wall merged, welded and subdivided once, registered onto the BodyParts3D urinary bladder (principal axes, affine fit, thin-plate warp; mean surface distance about 0.3 mm), parts of the wall marked on the surface. Ureters, urethra, prostate and seminal vesicles: BodyParts3D 4.0.",
+      "url": "https://humanatlas.io",
+      "pinned_by": "scripts/organ-atlas/bladder.mjs (sha256 of the source file)"
     }
   ],
   "checked_not_used": [
