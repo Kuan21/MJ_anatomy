@@ -2,36 +2,36 @@
 
 此檔由 `node scripts/report-quiz-headneck.mjs` 產生，請勿手改（排除與分組由 `scripts/prepare-quiz.mjs` 依 `app/quiz/headneck.ts` 的規則決定；說明見 `docs/quiz-head-neck.md`）。來源是主站已有的頭頸構造（圖譜、面部與補充肌肉、神經疊圖、頸部血管、補充結構包、關節組織），沒有新增或修改任何 3D 模型。腦的構造不在這裡（有獨立的「腦」Quiz）。
 
-可出題：592 個構造（左右分開計），去掉左右後 321 個名稱。不出題：258 項（逐項列在下方，原因見各小節）。
+可出題：614 個構造（左右分開計），去掉左右後 335 個名稱。不出題：264 項（逐項列在下方，原因見各小節）。
 
 ## 各區段 × 類別（格內為「構造數 / 去掉左右後的名稱數」）
 
 | 區段 | 骨 | 肌肉 | 神經 | 動脈 | 靜脈 | 韌帶與筋膜 | 關節 | 特殊空間與孔 | 器官結構 | 合計 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 顱骨與下頜 | 64 / 38 | — | — | — | — | — | 10 / 5 | 34 / 18 | — | 108 / 61 |
+| 顱骨與下頜 | 66 / 39 | — | — | — | — | — | 10 / 5 | 34 / 18 | — | 110 / 62 |
 | 頸椎與舌骨 | 14 / 14 | — | — | — | — | 2 / 1 | — | — | — | 16 / 15 |
 | 面部與咀嚼肌 | — | 51 / 26 | — | — | — | 1 / 1 | — | — | — | 52 / 27 |
 | 頸部肌肉 | — | 77 / 39 | — | — | — | — | — | 2 / 1 | — | 79 / 40 |
 | 眼與眼眶 | — | 14 / 7 | — | — | — | 6 / 3 | — | — | 36 / 18 | 56 / 28 |
-| 口、鼻、咽與喉 | — | 38 / 20 | — | — | — | 13 / 9 | 2 / 1 | — | 61 / 36 | 114 / 66 |
+| 口、鼻、咽與喉 | — | 38 / 20 | — | — | — | 13 / 9 | 2 / 1 | — | 81 / 49 | 134 / 79 |
 | 腦神經與頸神經 | — | — | 117 / 59 | — | — | — | — | — | — | 117 / 59 |
 | 頭頸血管 | — | — | — | 48 / 24 | 2 / 1 | — | — | — | — | 50 / 25 |
-| 全部頭頸 | 78 / 52 | 180 / 92 | 117 / 59 | 48 / 24 | 2 / 1 | 22 / 14 | 12 / 6 | 36 / 19 | 97 / 54 | 592 / 321 |
+| 全部頭頸 | 80 / 53 | 180 / 92 | 117 / 59 | 48 / 24 | 2 / 1 | 22 / 14 | 12 / 6 | 36 / 19 | 117 / 67 | 614 / 335 |
 
 類別對照：顱骨、頸椎、舌骨與鼻甲 → 骨；面部、咀嚼、頸部、眼外、咽喉與舌肌 → 肌肉；腦神經與頸神經 → 神經；動脈、靜脈 → 動脈、靜脈；顳顎關節的關節囊、關節盤與韌帶 → 關節；莖突舌骨韌帶、甲狀舌骨膜、聲帶韌帶、咽縫、帽狀腱膜與眼的制止韌帶等 → 韌帶與筋膜；眼球與淚器、舌、牙與牙齦、唾液腺、喉軟骨、鼻軟骨、會厭、氣管 → 器官結構；枕下三角 → 特殊空間與孔。沿用現有類別，沒有新增類別。
 
 ## 資料卡
 
-資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：405 / 592；部分欄位有資料：125；完全沒有資料：62。完整的缺漏清單在 `docs/quiz-card-gaps.md`。
+資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：427 / 614；部分欄位有資料：125；完全沒有資料：62。完整的缺漏清單在 `docs/quiz-card-gaps.md`。
 
 | 系統 | 構造數 | 欄位齊全 | 部分有資料 | 完全沒有資料 |
 | --- | --- | --- | --- | --- |
-| 骨骼 | 112 | 77 | 29 | 6 |
+| 骨骼 | 114 | 79 | 29 | 6 |
 | 肌肉 | 180 | 168 | 12 | 0 |
 | 神經 | 117 | 30 | 82 | 5 |
 | 動脈 | 48 | 42 | 2 | 4 |
 | 靜脈 | 2 | 2 | 0 | 0 |
-| 頭頸器官構造 | 119 | 74 | 0 | 45 |
+| 頭頸器官構造 | 139 | 94 | 0 | 45 |
 | 關節構造 | 12 | 10 | 0 | 2 |
 | 特殊空間與孔 | 2 | 2 | 0 | 0 |
 
@@ -262,7 +262,7 @@
 - Right trochlear nerve [right]
 - Right zygomatic arch（右顴弓） [right]
 
-### 屬於其他部位的測驗（胸椎、脊髓動脈、斜方肌、全身走行的交感神經與神經節）（39）
+### 屬於其他部位的測驗（胸椎、脊髓動脈、斜方肌、全身走行的交感神經與神經節）（45）
 
 - Anterior spinal artery
 - Left anterior division of inferior trunk of brachial plexus [left]
@@ -274,6 +274,7 @@
 - Left ganglia of sympathetic trunk [left]
 - Left inferior trunk of brachial plexus [left]
 - Left middle trunk of brachial plexus [left]
+- Left palatine tonsil（左顎扁桃） [left]
 - Left posterior cord of brachial plexus [left]
 - Left posterior division of inferior trunk of brachial plexus [left]
 - Left posterior division of middle trunk of brachial plexus [left]
@@ -284,6 +285,9 @@
 - Left superior trunk of brachial plexus [left]
 - Left sympathetic nerves [left]
 - Left sympathetic trunk [left]
+- Left tubal tonsil（左咽鼓管扁桃腺） [left]
+- Lingual tonsil（舌扁桃腺）
+- Pharyngeal tonsil（咽扁桃腺）
 - Right anterior division of inferior trunk of brachial plexus [right]
 - Right anterior division of middle trunk of brachial plexus [right]
 - Right anterior division of superior trunk of brachial plexus [right]
@@ -293,6 +297,7 @@
 - Right ganglia of sympathetic trunk [right]
 - Right inferior trunk of brachial plexus [right]
 - Right middle trunk of brachial plexus [right]
+- Right palatine tonsil（右顎扁桃） [right]
 - Right posterior cord of brachial plexus [right]
 - Right posterior division of inferior trunk of brachial plexus [right]
 - Right posterior division of middle trunk of brachial plexus [right]
@@ -303,6 +308,7 @@
 - Right superior trunk of brachial plexus [right]
 - Right sympathetic nerves [right]
 - Right sympathetic trunk [right]
+- Right tubal tonsil（右咽鼓管扁桃腺） [right]
 
 ### 模型把左右合成同一個網格（外耳、眉毛），無法分左右，不符合左右必須分開的規則（2）
 

@@ -117,7 +117,8 @@ export default function headneckPharynx(U) {
   // length of each concha; the triangles round the points they first reach, facing the cavity, are the patch)
   const eth = U.mesh('Ethmoid');
   for (const [W, zh, sx] of [['Right', '右', -1], ['Left', '左', 1]]) {
-    for (const [which, [x0, x1], [y0, y1], front] of [['middle', CONCHAE.X, CONCHAE.MIDDLE_Y, CONCHAE.MIDDLE_FRONT], ['superior', CONCHAE.SUPERIOR_X, CONCHAE.SUPERIOR_Y, CONCHAE.SUPERIOR_FRONT]]) {
+    // the middle concha (CONCHAE.MIDDLE_*) runs nearly the length of the ethmoid labyrinth and is larger than a bone mark may be; it waits for a decision (known gap)
+    for (const [which, [x0, x1], [y0, y1], front] of [['superior', CONCHAE.SUPERIOR_X, CONCHAE.SUPERIOR_Y, CONCHAE.SUPERIOR_FRONT]]) {
       const hits = [];
       for (let y = y0; y <= y1 + 1e-9; y += CONCHAE.STEP) for (let z = eth.lo[2]; z <= front + 1e-9; z += CONCHAE.STEP) {
         const h = ray(eth, [sx * CONCHAE.FROM, y, z], [sx, 0, 0]); if (h && sx * h.point[0] >= x0 && sx * h.point[0] <= x1) hits.push(h.point);
@@ -145,6 +146,8 @@ export default function headneckPharynx(U) {
   { const L = TONSILS.lingual, [tzh, system, card] = CARDS['Lingual tonsil'];
     const geometry = U.patchWhere('Tongue', tr => tr.mid[2] <= L.front && Math.abs(tr.mid[0]) <= L.half && tr.n[1] - tr.n[2] > .3, L.LIFT, p => p[2] < L.front + .004 && Math.abs(p[0]) < L.half + .004, .0012);
     if (!geometry.indices.length) throw new Error('lingual tonsil: empty patch');
-    out.push({name: 'Lingual tonsil', zh: tzh, system, kind: 'region', parent: 'Tongue', geometry: [geometry], card, refs: []}); }
+    out.push({name: 'Lingual tonsil', zh: tzh, system, kind: 'region', parent: 'Tongue', geometry: [geometry], card, refs: [],
+      // the mucosa of the back of the tongue rides the tongue (rigid with the skull in head motion), not the soft neck field
+      binding: {name: 'Lingual tonsil', rig: 'head', frame: 8}}); }
   return out;
 }

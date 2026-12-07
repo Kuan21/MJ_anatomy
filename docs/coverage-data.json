@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1364,
+  "have": 1377,
   "findability": 0,
-  "missing": 1024,
+  "missing": 1011,
   "landmark": 215,
   "noise": 650
  },
@@ -5105,6 +5105,22 @@
      "system": "connective"
     },
     {
+     "term": "vestibular ligament",
+     "zh": null,
+     "kind": "contained",
+     "model": "Right vestibular fold",
+     "source": "paokao",
+     "system": "respiratory"
+    },
+    {
+     "term": "laryngeal ventricle",
+     "zh": null,
+     "kind": "exact",
+     "model": "Right laryngeal ventricle",
+     "source": "paokao",
+     "system": "respiratory"
+    },
+    {
      "term": "vocal ligament",
      "zh": null,
      "kind": "exact",
@@ -5233,6 +5249,14 @@
      "system": "muscular"
     },
     {
+     "term": "mucosa",
+     "zh": "黏膜層",
+     "kind": "contained",
+     "model": "Nasal mucosa",
+     "source": "paokao",
+     "system": "respiratory"
+    },
+    {
      "term": "pectoralis major",
      "zh": "連結胸大肌",
      "kind": "contained",
@@ -5305,14 +5329,6 @@
     },
     {
      "term": "aryepiglottic ligament",
-     "zh": null
-    },
-    {
-     "term": "vestibular ligament",
-     "zh": null
-    },
-    {
-     "term": "laryngeal ventricle",
      "zh": null
     },
     {
@@ -5442,10 +5458,6 @@
     {
      "term": "kegel exercise",
      "zh": "凱格爾運動"
-    },
-    {
-     "term": "mucosa",
-     "zh": "黏膜層"
     },
     {
      "term": "muscularis",
@@ -12701,11 +12713,27 @@
      "system": "skeletal"
     },
     {
+     "term": "sphenoid sinus",
+     "zh": "蝶竇",
+     "kind": "exact",
+     "model": "Sphenoid sinus",
+     "source": "paokao",
+     "system": "respiratory"
+    },
+    {
+     "term": "ethmoidal sinus",
+     "zh": "篩竇",
+     "kind": "contained",
+     "model": "Right anterior ethmoidal sinus",
+     "source": "paokao",
+     "system": "respiratory"
+    },
+    {
      "term": "Nasal n",
      "zh": null,
      "kind": "contained",
-     "model": "Left inferior nasal concha",
-     "source": "atlas",
+     "model": "Nasal mucosa",
+     "source": "paokao",
      "system": "respiratory"
     },
     {
@@ -13099,6 +13127,22 @@
      "model": "Right foramen rotundum",
      "source": "paokao",
      "system": "skeletal"
+    },
+    {
+     "term": "nasopharynx",
+     "zh": "鼻咽",
+     "kind": "exact",
+     "model": "Nasopharynx",
+     "source": "paokao",
+     "system": "respiratory"
+    },
+    {
+     "term": "nasal mucosa",
+     "zh": "鼻腔黏膜",
+     "kind": "exact",
+     "model": "Nasal mucosa",
+     "source": "paokao",
+     "system": "respiratory"
     }
    ],
    "findability": [],
@@ -13238,14 +13282,6 @@
     {
      "term": "Orbital branches",
      "zh": null
-    },
-    {
-     "term": "sphenoid sinus",
-     "zh": "蝶竇"
-    },
-    {
-     "term": "ethmoidal sinus",
-     "zh": "篩竇"
     },
     {
      "term": "nasopalatine n",
@@ -13542,14 +13578,6 @@
     {
      "term": "fan-shaped",
      "zh": "扇形"
-    },
-    {
-     "term": "nasopharynx",
-     "zh": "鼻咽"
-    },
-    {
-     "term": "nasal mucosa",
-     "zh": "鼻腔黏膜"
     },
     {
      "term": "pharynx",
@@ -15125,6 +15153,14 @@
      "system": "reproductive"
     },
     {
+     "term": "Tubal branch",
+     "zh": "輸卵管支",
+     "kind": "exact",
+     "model": "Right tubal tonsil",
+     "source": "paokao",
+     "system": "lymphatic"
+    },
+    {
      "term": "round lig",
      "zh": null,
      "kind": "contained",
@@ -15179,6 +15215,14 @@
      "model": "Left ovarian ligament",
      "source": "female",
      "system": "reproductive"
+    },
+    {
+     "term": "Tubal br",
+     "zh": "輸卵管支",
+     "kind": "exact",
+     "model": "Right tubal tonsil",
+     "source": "paokao",
+     "system": "lymphatic"
     },
     {
      "term": "Uterine artery",
@@ -15427,6 +15471,14 @@
      "model": "Pelvic peritoneum",
      "source": "serous",
      "system": "serous"
+    },
+    {
+     "term": "mucosa",
+     "zh": "黏膜上皮",
+     "kind": "contained",
+     "model": "Nasal mucosa",
+     "source": "paokao",
+     "system": "respiratory"
     },
     {
      "term": "trigone",
@@ -15704,10 +15756,6 @@
      "zh": "陰道分支"
     },
     {
-     "term": "Tubal branch",
-     "zh": "輸卵管支"
-    },
-    {
      "term": "Tubal br. of ovarian a",
      "zh": "卵巢動脈的輸卵管支"
     },
@@ -15730,10 +15778,6 @@
     {
      "term": "Ovarian artery",
      "zh": "卵巢動脈"
-    },
-    {
-     "term": "Tubal br",
-     "zh": "輸卵管支"
     },
     {
      "term": "brim. B. The pubic arch",
@@ -15862,10 +15906,6 @@
     {
      "term": "serosa",
      "zh": "漿膜層"
-    },
-    {
-     "term": "mucosa",
-     "zh": "黏膜上皮"
     },
     {
      "term": "submucosa",
@@ -16111,10 +16151,10 @@
     {
      "term": "Maxillary Sinus",
      "zh": null,
-     "kind": "contained",
-     "model": "Meningeal branch of maxillary nerve",
-     "source": "nerve",
-     "system": "nervous"
+     "kind": "exact",
+     "model": "Right maxillary sinus",
+     "source": "paokao",
+     "system": "respiratory"
     },
     {
      "term": "Palatine Bone",
@@ -17440,9 +17480,9 @@
      "term": "laryngeal muscles",
      "zh": null,
      "kind": "contained",
-     "model": "Left internal branch of superior laryngeal nerve",
+     "model": "Right laryngeal ventricle",
      "source": "paokao",
-     "system": "nervous"
+     "system": "respiratory"
     },
     {
      "term": "sympathetic trunk",
@@ -17621,6 +17661,30 @@
      "system": "muscular"
     },
     {
+     "term": "nasopharynx",
+     "zh": "鼻咽",
+     "kind": "exact",
+     "model": "Nasopharynx",
+     "source": "paokao",
+     "system": "respiratory"
+    },
+    {
+     "term": "oropharynx",
+     "zh": "口咽",
+     "kind": "exact",
+     "model": "Oropharynx",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
+     "term": "laryngopharynx",
+     "zh": "喉咽",
+     "kind": "exact",
+     "model": "Laryngopharynx",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
      "term": "pharyngeal constrictor",
      "zh": "下咽縮肌",
      "kind": "contained",
@@ -17663,10 +17727,18 @@
     {
      "term": "palatine tonsil",
      "zh": "顎扁桃體",
-     "kind": "contained",
-     "model": "Right greater palatine foramen",
+     "kind": "exact",
+     "model": "Right palatine tonsil",
      "source": "paokao",
-     "system": "skeletal"
+     "system": "lymphatic"
+    },
+    {
+     "term": "tubal tonsils",
+     "zh": "咽鼓管扁桃腺",
+     "kind": "exact",
+     "model": "Right tubal tonsil",
+     "source": "paokao",
+     "system": "lymphatic"
     },
     {
      "term": "uvula",
@@ -17677,20 +17749,28 @@
      "system": "nervous"
     },
     {
+     "term": "b. tubal tonsil",
+     "zh": "咽鼓管扁桃腺",
+     "kind": "exact",
+     "model": "Right tubal tonsil",
+     "source": "paokao",
+     "system": "lymphatic"
+    },
+    {
      "term": "c. palatine tonsil",
      "zh": "腭扁桃腺",
-     "kind": "contained",
-     "model": "Right greater palatine foramen",
+     "kind": "exact",
+     "model": "Right palatine tonsil",
      "source": "paokao",
-     "system": "skeletal"
+     "system": "lymphatic"
     },
     {
      "term": "d. lingual tonsil",
      "zh": "舌扁桃腺",
-     "kind": "contained",
-     "model": "Lingual gyrus",
-     "source": "brain",
-     "system": "nervous"
+     "kind": "exact",
+     "model": "Lingual tonsil",
+     "source": "paokao",
+     "system": "lymphatic"
     }
    ],
    "findability": [],
@@ -17796,18 +17876,6 @@
      "zh": "較適用氣管插管"
     },
     {
-     "term": "nasopharynx",
-     "zh": "鼻咽"
-    },
-    {
-     "term": "oropharynx",
-     "zh": "口咽"
-    },
-    {
-     "term": "laryngopharynx",
-     "zh": "喉咽"
-    },
-    {
      "term": "tonsillar ring",
      "zh": "小節環繞形成的扁桃體"
     },
@@ -17830,10 +17898,6 @@
     {
      "term": "orifice of pharyngotympanic tube / eustachian tube",
      "zh": "耳咽管開口"
-    },
-    {
-     "term": "tubal tonsils",
-     "zh": "咽鼓管扁桃腺"
     },
     {
      "term": "lingual follicles of lingual tonsil",
@@ -17870,10 +17934,6 @@
     {
      "term": "pharyngo-esophageal junction",
      "zh": "狹窄"
-    },
-    {
-     "term": "b. tubal tonsil",
-     "zh": "咽鼓管扁桃腺"
     }
    ],
    "landmark": [
@@ -17911,6 +17971,14 @@
      "model": "Left ovarian ligament",
      "source": "female",
      "system": "reproductive"
+    },
+    {
+     "term": "Tubal br",
+     "zh": "輸卵管支",
+     "kind": "exact",
+     "model": "Right tubal tonsil",
+     "source": "paokao",
+     "system": "lymphatic"
     },
     {
      "term": "Uterine artery",
@@ -18734,10 +18802,6 @@
     {
      "term": "Ovarian artery",
      "zh": "卵巢動脈"
-    },
-    {
-     "term": "Tubal br",
-     "zh": "輸卵管支"
     },
     {
      "term": "Sup. Vesical a",

@@ -118,6 +118,8 @@ export function buildBodyMotion(rig:BodyRig,input:BodyPose){
  return{pose,matrices,palette,transforms};
 }
 const smooth=(x:number)=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
+/** Lower and upper border (y) of the oropharynx model (scripts/paokao-structures/headneck-pharynx.mjs). */
+const OROPHARYNX_SPAN=[1.514,1.558] as const;
 export function bodyWeights(rig:BodyRig,y:number):number[]{
  const w=Array(rig.pivots.length).fill(0);
  if(rig.region==='spine'){
@@ -203,6 +205,13 @@ export function bindBodyTissue(rig:BodyRig,positions:ArrayLike<number>,skull=fal
     const follow=smooth((y-part.bounds[0][1])/Math.max(.008,h.y-part.bounds[0][1]));
     w=hw.map((v,j)=>v*follow+(j===0?1-follow:0));
    }
+  }
+  // The oropharynx and the palatine tonsils in its side walls lie this far forward where the neck field hands over to the skull within about 2 cm, so the lower
+  // oropharynx stretched to 2.5 times its length in head extension. Spread that hand-over over the whole height of the oropharynx: its lower border keeps the
+  // weights the laryngopharynx has there, its upper border rides the skull like the nasopharynx above it.
+  if(rig.region==='head'&&part&&/^(Oropharynx|(Left|Right) palatine tonsil)$/.test(part.name)){
+   const [lo,hi]=OROPHARYNX_SPAN,t=Math.max(0,Math.min(1,(y-lo)/(hi-lo))),low=neckSoftWeights(rig,lo,z);
+   w=low.map((v,j)=>v*(1-t)+(j===8?t:0));
   }
   // Broad skull-inserting neck muscles keep their thoracic origins fixed.
   if(rig.region==='head'&&part&&/sternocleidomastoid|splenius capitis|semispinalis capitis|longus capitis/.test(part.name)){

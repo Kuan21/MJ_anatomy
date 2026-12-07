@@ -29,7 +29,7 @@ const CARDS = {
   'Sphenoid sinus': ['蝶竇', {
     origin: ['In the body of the sphenoid bone, behind the upper part of the nasal cavity, usually as two unequal halves divided by a septum', '位於蝶骨體內、鼻腔上部的後方，通常由中隔分成大小不一的左右兩半'],
     course: ['Opens into the sphenoethmoidal recess above the superior concha; the pituitary gland in the hypophysial fossa lies above it, and the cavernous sinus with the internal carotid artery on each side', '開口於上鼻甲上方的蝶篩隱窩；上方為垂體窩內的腦下垂體，兩側為海綿竇與內頸動脈'],
-    supply: ['Posterior ethmoidal artery and branches of the sphenopalatine artery; posterior ethmoidal nerve and branches of the maxillary nerve', '後篩動脈與蝶腭動脈的分支；後篩神經與上頜神經的分支']}],
+    supply: ['Posterior ethmoidal artery and branches of the sphenopalatine artery; posterior ethmoidal nerve and branches of the maxillary nerve', '後篩動脈與蝶顎動脈的分支；後篩神經與上頜神經的分支']}],
   'anterior ethmoidal sinus': ETHMOID('anterior', '前', ['the front of the labyrinth', '位於迷路前部'], ['middle meatus (the semilunar hiatus and ethmoidal infundibulum)', '中鼻道（半月裂孔與篩漏斗）']),
   'middle ethmoidal sinus': ETHMOID('middle', '中', ['the middle of the labyrinth, raising the ethmoidal bulla', '位於迷路中部，形成篩泡'], ['middle meatus (on or above the ethmoidal bulla)', '中鼻道（篩泡上或其上方）']),
   'posterior ethmoidal sinus': ETHMOID('posterior', '後', ['the back of the labyrinth, next to the sphenoid sinus and the optic canal', '位於迷路後部，靠近蝶竇與視神經管'], ['superior meatus', '上鼻道']),
