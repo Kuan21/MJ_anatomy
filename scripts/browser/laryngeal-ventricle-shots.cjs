@@ -21,6 +21,6 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  await p.waitForFunction(()=>!window.__mjView.focusing(),null,{timeout:60000,polling:500});
  const T=[-0.004,1.4845,0.008];
  await look(T,[0,1,0.12],.06);await shot('ventricle-top');
- await look(T,[1,0.02,0],.05);await shot('ventricle-medial');   // the right folds lie at negative x: the camera stands on the midline side
+ await look(T,[1,0.02,0],.05);await shot('ventricle-medial');   // from the midline side towards the right folds (they lie at negative x); the site has no sagittal section tool
  await b.close();console.log('done');
 })().catch(e=>{console.log('FAIL',e.message.slice(0,500));process.exit(1);});

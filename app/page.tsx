@@ -493,7 +493,8 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
   const sides=sidesFor(def),hits=sides.map(sd=>resolveSpace(atlas.parts,def,sd)),full=[...new Set(hits.flatMap(h=>h.highlight))],range=rangesOf(def,sides),contentIds=[...new Set(hits.flatMap(h=>h.contents.flatMap(c=>c.ids)))];
   if(!full.length||!range.length)return;
   setSpaceId(def.id);setSpaceItem(null);setSpaceRoofOn(false);setSpaceSurround(false);setLayerPicked(null);setChosen(null);setDetails(false);setExternalNerve(null);
-  setState(s=>({...s,selected:def.solid?[]:contentIds,hiddenParts:(s.hiddenParts??[]).filter(x=>!full.includes(x)),visible:[...new Set([...s.visible,...REGIONAL_VISIBLE])],muscleLayer:'all',cameraFocusParts:undefined,cameraFocusNerve:undefined,cameraFocusRange:{c:range[0].c,r:range[0].r,dir:lookOf(def,sides[0])},cameraFocusNonce:(s.cameraFocusNonce??0)+1,cameraFocusScale:def.solid?.62:.85,isolate:false,rotate:false}));
+  // the systems of the boundaries and contents are switched on too: the folds bounding the laryngeal ventricle are organs, which start hidden
+  setState(s=>({...s,selected:def.solid?[]:contentIds,hiddenParts:(s.hiddenParts??[]).filter(x=>!full.includes(x)),visible:[...new Set([...s.visible,...REGIONAL_VISIBLE,...full.map(id=>parts.get(id)?.system).filter((x):x is SystemId=>!!x)])],muscleLayer:'all',cameraFocusParts:undefined,cameraFocusNerve:undefined,cameraFocusRange:{c:range[0].c,r:range[0].r,dir:lookOf(def,sides[0])},cameraFocusNonce:(s.cameraFocusNonce??0)+1,cameraFocusScale:def.solid?.62:.85,isolate:false,rotate:false}));
  };
  pickSpaceRef.current=pickSpace;
  const pickSpaceItem=(key:string,hit:{item:{en:string};ids:string[];nerves:string[]})=>{
