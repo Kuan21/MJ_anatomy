@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1346,
+  "have": 1364,
   "findability": 0,
-  "missing": 1042,
+  "missing": 1024,
   "landmark": 215,
   "noise": 650
  },
@@ -5188,9 +5188,9 @@
      "term": "isthmus",
      "zh": "峽部",
      "kind": "contained",
-     "model": "Right isthmus of uterine tube",
-     "source": "female",
-     "system": "reproductive"
+     "model": "Isthmus of thyroid gland",
+     "source": "paokao",
+     "system": "endocrine"
     },
     {
      "term": "body of uterus",
@@ -6769,6 +6769,14 @@
      "system": "arterial"
     },
     {
+     "term": "pyramidal right gland",
+     "zh": "金字塔形右腺",
+     "kind": "contained",
+     "model": "Pyramidal lobe of thyroid gland",
+     "source": "paokao",
+     "system": "endocrine"
+    },
+    {
      "term": "Suprarenal artery",
      "zh": "腎上腺動脈",
      "kind": "contained",
@@ -7750,10 +7758,6 @@
     {
      "term": "Ovarian arteries",
      "zh": "卵巢動脈"
-    },
-    {
-     "term": "pyramidal right gland",
-     "zh": "金字塔形右腺"
     },
     {
      "term": "crescent-shaped left gland",
@@ -11147,10 +11151,10 @@
     {
      "term": "Parotid gland",
      "zh": "腮腺",
-     "kind": "contained",
-     "model": "Right carotid canal",
+     "kind": "exact",
+     "model": "Right parotid gland",
      "source": "paokao",
-     "system": "skeletal"
+     "system": "digestive"
     },
     {
      "term": "Epicranius muscle",
@@ -11475,10 +11479,10 @@
     {
      "term": "parotid duct",
      "zh": "耳下腺管",
-     "kind": "contained",
-     "model": "Right carotid canal",
+     "kind": "exact",
+     "model": "Right parotid duct",
      "source": "paokao",
-     "system": "skeletal"
+     "system": "digestive"
     },
     {
      "term": "External jugular v",
@@ -12283,10 +12287,10 @@
     {
      "term": "parotid gland",
      "zh": "腮腺",
-     "kind": "contained",
-     "model": "Right carotid canal",
+     "kind": "exact",
+     "model": "Right parotid gland",
      "source": "paokao",
-     "system": "skeletal"
+     "system": "digestive"
     },
     {
      "term": "styloid process",
@@ -14205,6 +14209,14 @@
      "system": "arterial"
     },
     {
+     "term": "thyroid gland",
+     "zh": "甲狀腺",
+     "kind": "exact",
+     "model": "Thyroid gland",
+     "source": "paokao",
+     "system": "endocrine"
+    },
+    {
      "term": "external carotid artery",
      "zh": null,
      "kind": "exact",
@@ -14416,9 +14428,17 @@
      "term": "isthmus",
      "zh": "融合形成較狹窄的峽部",
      "kind": "contained",
-     "model": "Right isthmus of uterine tube",
-     "source": "female",
-     "system": "reproductive"
+     "model": "Isthmus of thyroid gland",
+     "source": "paokao",
+     "system": "endocrine"
+    },
+    {
+     "term": "parathyroid",
+     "zh": "副甲狀腺",
+     "kind": "contained",
+     "model": "Right superior parathyroid gland",
+     "source": "paokao",
+     "system": "endocrine"
     },
     {
      "term": "pituitary",
@@ -14540,10 +14560,6 @@
      "zh": null
     },
     {
-     "term": "thyroid gland",
-     "zh": "甲狀腺"
-    },
-    {
      "term": "ima thyroid a",
      "zh": null
     },
@@ -14658,10 +14674,6 @@
     {
      "term": "alimentary layer",
      "zh": "消化層"
-    },
-    {
-     "term": "parathyroid",
-     "zh": "副甲狀腺"
     },
     {
      "term": "thyrocervical trunk, tct",
@@ -17489,6 +17501,14 @@
      "system": "arterial"
     },
     {
+     "term": "parathyroid gland",
+     "zh": null,
+     "kind": "contained",
+     "model": "Right superior parathyroid gland",
+     "source": "paokao",
+     "system": "endocrine"
+    },
+    {
      "term": "hypoglossal nerve",
      "zh": null,
      "kind": "exact",
@@ -17757,10 +17777,6 @@
     },
     {
      "term": "prevertebral fascia",
-     "zh": null
-    },
-    {
-     "term": "parathyroid gland",
      "zh": null
     },
     {

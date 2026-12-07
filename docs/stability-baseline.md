@@ -12,7 +12,7 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Vessel, nerve and tendon walls inside bone | 415 |
 | Coincident faces (z-fighting) | 72 |
 | Straight cuts in meshes | 35 |
-| Triangle stretch over 2x in the limit poses | 131 |
+| Triangle stretch over 2x in the limit poses | 133 |
 | Structures that leave their bone in the limit poses | 150 |
 
 ## Fragments (31)
@@ -588,7 +588,7 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | renderer clipping plane in organ/heart-viewer.ts | 3 | section plane of the brain or heart detail mode: a cut view on purpose, the cut face is drawn by the viewer |
 | renderer clipping plane in organ/organ-viewer.ts | 2 | section plane of the shared organ detail mode only (none, sagittal, coronal, horizontal; same cut feature as the brain, eye and ear detail modes; the main atlas is not affected): a cut view on purpose; the user decided 2026-11-16 that sections follow the shared template and approved this exception 2026-11-17 |
 
-## Triangle stretch over 2x in the limit poses (131)
+## Triangle stretch over 2x in the limit poses (133)
 
 | structure | size | detail |
 |---|---|---|
