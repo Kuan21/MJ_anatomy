@@ -3,7 +3,8 @@
 //    scripts/data/zanatomy-head-neck.json.gz by scripts/extract-zanatomy-headneck.mjs and registered to this atlas on the bones around the nasal cavity.
 //  - Maxillary sinus: not in that model. The maxilla of this atlas is drawn as a closed solid with no cavity, so each sinus is built from the inside of its body (schematic):
 //    the solid is voxelised (MAXILLARY.CELL), a wall of MAXILLARY.WALL is left all round, the alveolar process below MAXILLARY.Y[0], the frontal process above MAXILLARY.Y[1] and
-//    the part medial to the lateral wall of the nasal cavity (|x| below MAXILLARY.X_MEDIAL) are left out, and the largest piece that remains is meshed as a smooth closed surface.
+//    the part medial to the lateral wall of the nasal cavity (|x| below MAXILLARY.X_MEDIAL) are left out; the pits and spikes the tooth roots and canals leave are removed
+//    (closing by MAXILLARY.CLOSE, then opening by MAXILLARY.OPEN) and the largest piece that remains is meshed as a smooth closed surface.
 // The texts are written for this atlas; positions were checked against public sources (Gray's Anatomy 1918, OpenStax) for position only, and the final check is the user's.
 import fs from 'node:fs';
 import {gunzipSync} from 'node:zlib';
@@ -13,8 +14,8 @@ const data = JSON.parse(gunzipSync(fs.readFileSync(new URL('../data/zanatomy-hea
 const f32 = (s, T) => { const buf = Buffer.from(s, 'base64'); return new T(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.length)); };
 const MODEL = ['The shape follows an open anatomical model of this structure, placed on the bones of this atlas.', '形狀依開放解剖模型的對應構造，並對位到本圖譜的骨骼。'];
 /** Maxillary sinus from the solid of each maxilla (m): voxel size, wall left all round, height range of the body (above the alveolar process, below the frontal process)
- * and the distance from the midline of the lateral wall of the nasal cavity. */
-export const MAXILLARY = {CELL: .001, WALL: .001, Y: [1.548, 1.590], X_MEDIAL: .012};
+ * the distance from the midline of the lateral wall of the nasal cavity, and the closing and opening radii. */
+export const MAXILLARY = {CELL: .001, WALL: .001, Y: [1.548, 1.590], X_MEDIAL: .012, CLOSE: .004, OPEN: .003};
 
 const ETHMOID = (which, zhWhich, where, drain) => [`${zhWhich}篩竇`, {
   origin: [`The ${which} group of the air cells in each labyrinth of the ethmoid bone, between the orbit laterally and the upper nasal cavity medially; ${where[0]}`, `篩骨迷路內的${zhWhich}組氣房，外側為眼眶、內側為鼻腔上部；${where[1]}`],
@@ -76,6 +77,16 @@ function largest(mask, [nx, ny, nz]) {
   for (let i = 0; i < mask.length; i++) out[i] = lab[i] === best ? 1 : 0;
   return out;
 }
+/** Points of a mask within r (metres) of it: dilation; erosion is the dilation of the outside. */
+function grow(mask, dim, cell, r) { const d = chamfer(mask, dim), out = new Uint8Array(mask.length); for (let i = 0; i < mask.length; i++) out[i] = d[i] * cell <= r ? 1 : 0; return out; }
+const flip = m => { const o = new Uint8Array(m.length); for (let i = 0; i < m.length; i++) o[i] = 1 - m[i]; return o; };
+/** Closing (fills the pits and holes the tooth roots and canals leave), then opening (removes spikes), keeping one piece. */
+function smooth(mask, dim, cell) {
+  const {CLOSE, OPEN} = MAXILLARY;
+  let m = flip(grow(flip(grow(mask, dim, cell, CLOSE)), dim, cell, CLOSE));
+  m = grow(flip(grow(flip(m), dim, cell, OPEN)), dim, cell, OPEN);
+  return largest(m, dim);
+}
 /** Maxillary sinus of one maxilla (see the header). */
 export function maxillarySinus(maxilla) {
   const {CELL, WALL, Y, X_MEDIAL} = MAXILLARY, {mask, dim, lo} = solid(maxilla, CELL, 3), [nx, ny] = dim, N = mask.length;
@@ -86,7 +97,7 @@ export function maxillarySinus(maxilla) {
     const x = lo[0] + (i % nx) * CELL, y = lo[1] + (Math.floor(i / nx) % ny) * CELL;
     if (y >= Y[0] && y <= Y[1] && Math.abs(x) >= X_MEDIAL) keep[i] = 1;
   }
-  const inside = largest(keep, dim), out = new Uint8Array(N); for (let i = 0; i < N; i++) out[i] = 1 - inside[i];
+  const inside = smooth(largest(keep, dim), dim, CELL), out = new Uint8Array(N); for (let i = 0; i < N; i++) out[i] = 1 - inside[i];
   const dIn = chamfer(inside, dim), dOut = chamfer(out, dim), field = new Float32Array(N);   // signed, metres: positive outside the sinus
   for (let i = 0; i < N; i++) field[i] = (inside[i] ? -(dOut[i] - .5) : (dIn[i] - .5)) * CELL;
   return tetraSurface(boxBlur(field, dim), dim, lo, CELL, 0);
