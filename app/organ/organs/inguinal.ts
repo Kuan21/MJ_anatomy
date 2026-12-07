@@ -302,6 +302,18 @@ const parts: OrganPartDef[] = [
     course: b('Above the arcuate line it lies behind the rectus abdominis; below it, it passes in front. Its lowest fibres form the conjoint tendon with the internal oblique.', '在弓狀線以上位於腹直肌後方；弓狀線以下轉到前方。最下部纖維與腹內斜肌合成聯合肌腱。'),
     rel: b('It forms part of the rectus sheath; lateral to the conjoint tendon its lower edge arches over the deep ring.', '參與構成腹直肌鞘；在聯合肌腱外側，下緣越過深環上方成弓形。'),
   }),
+  note('Anterior wall of rectus sheath', 'Anterior wall of rectus sheath', '腹直肌鞘前壁', {
+    loc: b('The front layer of the fibrous sheath that encloses the rectus abdominis, present along the whole length of the muscle (the sheath is not modelled here).', '包住腹直肌的纖維鞘的前層，沿腹直肌全長都有（這裡沒有腹直肌鞘模型）。'),
+    course: b('Above the arcuate line it is made of the external oblique aponeurosis and the front lamina of the split internal oblique aponeurosis. Below the arcuate line the aponeuroses of all three flat muscles pass in front of the rectus and form it.', '弓狀線以上，由腹外斜肌腱膜加上腹內斜肌腱膜分出的前層組成。弓狀線以下，三層扁肌的腱膜全部轉到腹直肌前方，共同構成前壁。'),
+    rel: b('The tendinous intersections of the rectus abdominis are firmly fused to it, but not to the posterior wall. Medially its fibres interlace across the midline in the linea alba; the anterior cutaneous branches of the lower thoracic nerves pierce it to reach the skin.', '腹直肌的腱劃與前壁緊密相連，與後壁則不相連。內側纖維在中線交織成白線；下位胸神經的前皮支穿過前壁到達皮膚。'),
+    note: b('Because the intersections are tied to the front wall, the muscle cannot slide freely inside the sheath, while the space behind the rectus stays continuous from top to bottom.', '因為腱劃連在前壁上，腹直肌在鞘內不能自由上下滑動；腹直肌後方的空間則上下相通。'),
+  }),
+  note('Posterior wall of rectus sheath', 'Posterior wall of rectus sheath', '腹直肌鞘後壁', {
+    loc: b('The back layer of the rectus sheath, present only behind the upper part of the rectus abdominis (the sheath is not modelled here).', '腹直肌鞘的後層，只在腹直肌上段的後方才有（這裡沒有腹直肌鞘模型）。'),
+    course: b('Made of the back lamina of the internal oblique aponeurosis and the transversus abdominis aponeurosis. It ends below at a curved free edge, the arcuate line, about a third of the way from the umbilicus to the pubic symphysis; below this there is no aponeurotic back wall, only the transversalis fascia, on which the rectus lies directly. Above the costal margin it is also missing, and the rectus rests on the costal cartilages.', '由腹內斜肌腱膜分出的後層與腹橫肌腱膜組成。下端是一條向下凸的游離緣，即弓狀線，約在臍到恥骨聯合距離的上三分之一處；弓狀線以下沒有腱膜構成的後壁，只剩腹橫筋膜，腹直肌直接貼在上面。肋緣以上也沒有後壁，腹直肌直接貼在肋軟骨上。'),
+    rel: b('Behind it lie the transversalis fascia, extraperitoneal fat and the parietal peritoneum. The inferior epigastric vessels enter the sheath by passing up in front of the arcuate line.', '後方依序是腹橫筋膜、腹膜外脂肪與壁腹膜。下腹壁血管在弓狀線前方向上進入腹直肌鞘。'),
+    contents: b('Between it and the rectus run the superior and inferior epigastric vessels, which meet inside the sheath, and the ends of the lower six thoracic ventral rami (T7–T12), which enter the sheath at its lateral border.', '後壁與腹直肌之間有腹壁上、下血管（兩者在鞘內吻合），以及下六對胸神經前支（T7–T12）的末段，它們由鞘的外側緣進入。'),
+  }),
   note('Dartos fascia', 'Dartos fascia', '肉膜', {
     loc: b('The layer of smooth muscle in the superficial fascia of the scrotum, directly under the skin (the scrotum is not modelled here).', '陰囊淺筋膜內、皮膚正下方的平滑肌層（這裡沒有陰囊模型）。'),
     course: b('Continuous with the membranous layer of the superficial fascia of the abdomen and perineum; it forms the septum between the two halves of the scrotum.', '與腹部及會陰淺筋膜的膜層相連；形成分隔左右陰囊的陰囊中隔。'),
@@ -337,6 +349,6 @@ export const INGUINAL: OrganDef = {
   scope: [
     '模型為右側、男性。腹外斜肌、髖骨、睪丸、副睪、輸精管與附近血管取自圖譜；腹內斜肌、腹橫肌、腹直肌與腹股溝韌帶取自同一來源的補充模型；神經取自神經模型。',
     '深環與淺環（含內腳、外腳）、腹橫筋膜、聯合肌腱、腔隙韌帶、恥骨梳韌帶、髂恥韌帶、精索各層被膜與睪丸鞘膜、蔓狀靜脈叢、提睪肌動靜脈與輸精管動脈，是依一般解剖描述、沿圖譜中睪丸血管的走向生成的示意模型，有厚度但形狀為示意；各層被膜在前方剖開，內層剖開較少，方便同時看到。',
-    '腹股溝管、腹股溝三角與股管是特殊空間，以半透明立體表示位置，邊界由周圍結構決定。腹外斜肌腱膜是標示在肌肉表面上的區域。陰囊、肉膜與女性的子宮圓韌帶沒有模型，只有資訊卡。',
+    '腹股溝管、腹股溝三角與股管是特殊空間，以半透明立體表示位置，邊界由周圍結構決定。腹外斜肌腱膜是標示在肌肉表面上的區域。陰囊、肉膜、腹直肌鞘前壁與後壁，以及女性的子宮圓韌帶沒有模型，只有資訊卡。',
   ],
 };
