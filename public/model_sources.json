@@ -420,6 +420,16 @@
       "origin": "Uterus, uterine tubes and ovaries detail package. Uterus (fundus, body, lower uterine segment, cervix, cervical os, cornua), uterine tubes, ovaries, ligaments, mesenteries and uterine vessels: 3D Reference Object Library, uterus-female v1.2, and the female pelvis pieces of united-female v1.5, HuBMAP / Human Reference Atlas (Cyberinfrastructure for Network Science Center, Indiana University), Visible Human female; modified: placed in the atlas frame with the similarity transform of the female pelvis, ovaries subdivided and their surfaces and borders marked, intramural parts split by side. Uterine cavity, cervical canal, ovarian medulla and follicles: schematic shapes built in this project (no external source).",
       "url": "https://humanatlas.io",
       "pinned_by": "scripts/organ-atlas/uterus.mjs (sha256 of the source file)"
+    },
+    {
+      "id": "abdominal-lymph-detail-atlas",
+      "files": [
+        "models/organ/abdominal-lymph/*"
+      ],
+      "license": "CC BY 4.0",
+      "origin": "Abdominal lymphatics detail package. Abdominal aorta and branches, inferior vena cava, left renal vein, vertebrae T12-L5: BodyParts3D 4.0, shown for orientation. Cisterna chyli, start of the thoracic duct, intestinal trunk, right and left lumbar trunks: schematic tubes built in this project (no external model).",
+      "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/",
+      "pinned_by": "scripts/organ-atlas/abdominal-lymph.mjs"
     }
   ],
   "checked_not_used": [

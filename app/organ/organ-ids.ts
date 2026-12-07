@@ -1,5 +1,5 @@
 /** Organ detail modes built from scripts/build-organ-atlas.mjs packages (kept apart from the definitions so the router does not load them). */
-export const ORGAN_TITLES = {stomach: '胃', 'duodenum-pancreas-spleen': '十二指腸、胰、脾', kidney: '腎', 'liver-gallbladder': '肝、膽囊與膽道', intestines: '小腸與大腸', adrenal: '腎上腺', uterus: '子宮、輸卵管與卵巢', peritoneum: '腹膜', inguinal: '腹股溝管', 'abdominal-regions': '腹部分區'} as const;
+export const ORGAN_TITLES = {stomach: '胃', 'duodenum-pancreas-spleen': '十二指腸、胰、脾', kidney: '腎', 'liver-gallbladder': '肝、膽囊與膽道', intestines: '小腸與大腸', adrenal: '腎上腺', uterus: '子宮、輸卵管與卵巢', peritoneum: '腹膜', inguinal: '腹股溝管', 'abdominal-regions': '腹部分區', 'abdominal-lymph': '腹部淋巴'} as const;
 export type OrganId = keyof typeof ORGAN_TITLES;
 export const ORGAN_IDS = Object.keys(ORGAN_TITLES) as OrganId[];
 export const isOrganId = (s: string): s is OrganId => s in ORGAN_TITLES;

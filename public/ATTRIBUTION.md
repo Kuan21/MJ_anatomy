@@ -158,3 +158,7 @@ The detail package (`models/organ/uterus/`, built by `scripts/organ-atlas/uterus
 - Source file: https://cdn.humanatlas.io/digital-objects/ref-organ/uterus-female/v1.2/assets/3d-vh-f-uterus.glb (pinned by sha256 in the build script).
 - Modified: all pieces are placed in the atlas frame with the same similarity transform as the female pelvis of this atlas; the ovaries are subdivided and their surfaces and borders are marked; the intramural parts of the tubes are split by side.
 - The uterine cavity, the cervical canal, the medulla of the ovaries and the follicles are schematic (示意模型) built in this project; no external source.
+
+## Abdominal lymphatics detail mode (腹部淋巴)
+
+The abdominal lymph detail package (`models/organ/abdominal-lymph/`, built by `scripts/organ-atlas/abdominal-lymph.mjs`) shows the lymph trunks of the abdomen. The abdominal aorta and its unpaired and iliac branches, the inferior vena cava, the left renal vein and the vertebrae T12–L5 are BodyParts3D meshes (CC BY 4.0), shown for orientation. The cisterna chyli, the start of the thoracic duct, the intestinal trunk and the right and left lumbar trunks are schematic tubes built in this project (示意模型) along the course given by the usual anatomical descriptions, kept clear of the neighbouring vessels, muscles and bones. The lymph node groups have no model (card only).
