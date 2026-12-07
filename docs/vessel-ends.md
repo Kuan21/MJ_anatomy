@@ -1,6 +1,6 @@
 # 血管末端審核
 
-共檢查 9944 個血管末端（動脈與靜脈；每個血管網格的各分支尖端）。
+共檢查 9946 個血管末端（動脈與靜脈；每個血管網格的各分支尖端）。
 
 | 處理 | 數量 | 說明 |
 | --- | ---: | --- |
@@ -8,7 +8,7 @@
 | 補接（connector） | 498 | 12 mm 內有同類型血管，加一條細而彎的連接管，接回母血管 |
 | 樣條橋接（bridge） | 286 | 上肢與下肢：下一段血管距離大於本段管徑一半者，加一條口徑漸變的樣條連接管（半徑由本段漸變到下一段），取代簡單連接管 |
 | 漸細（fade） | 2857 | 半徑 1.8 mm 以下的小血管，真實解剖上止於肌肉、器官或筋膜；末端收成尖端，資料卡註明「末端逐漸變細，進入周圍組織」 |
-| 進入器官／其他（enters） | 3204 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
+| 進入器官／其他（enters） | 3206 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
 
 ## 補接與未處理清單
 
@@ -615,7 +615,7 @@
 | Left subclavian vein (FJ3486) | gap × 2 | 2.7 | 4.4 | 8.1 |
 | Left ascending lumbar vein (FJ3493) | enters × 14 | 2.5 | 2.8 | 0.2 |
 | Left ascending lumbar vein (FJ3493) | gap × 1 | 2 | 3.9 | 6.8 |
-| Left dorsal artery of penis (FJ3496) | enters × 4 | 0 | 11.3 | 0.1 |
+| Left dorsal artery of penis (FJ3496) | enters × 5 | 0 | 6.5 | 0.5 |
 | Left gastric artery (FJ3499) | gap × 2 | 2.2 | 2.8 | Infinity |
 | Left gastric artery (FJ3499) | enters × 1 | 0 | 21.2 | 1.1 |
 | Left gastric vein (FJ3500) | gap × 1 | 1.7 | 2.9 | 5.9 |
@@ -672,7 +672,7 @@
 | Right subclavian vein (FJ3587) | gap × 1 | 2.3 | 5.2 | 8.2 |
 | Right colic artery (FJ3590) | enters × 7 | 2.1 | 3.9 | 0 |
 | Right colic vein (FJ3591) | enters × 4 | 2.2 | 4.3 | 0.7 |
-| Right dorsal artery of penis (FJ3592) | enters × 2 | 0 | 10.4 | 0.5 |
+| Right dorsal artery of penis (FJ3592) | enters × 3 | 0 | 9.3 | 0.3 |
 | Right gastric artery (FJ3594) | gap × 1 | 1.4 | 12 | 4.5 |
 | Right gastro-epiploic artery (FJ3596) | enters × 1 | 0 | 3 | 0.3 |
 | Right gastroepiploic vein (FJ3597) | enters × 2 | 0 | 3.8 | 0.4 |

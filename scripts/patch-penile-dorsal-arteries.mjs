@@ -1,11 +1,13 @@
 // One-off data fix (same kind as patch-gluteal-veins.mjs): the source dorsal arteries of the penis pass a few millimetres into the hip bone of the male atlas where they leave the
 // perineum over the pubic arch (the stability check measures 3.4 mm on the left and 3.7 mm on the right, about 15 vertices each at 2 to 10 mm behind the symphysis). The female hip bones,
 // which hide the male ones in female mode, covered this until the penetration check was made to compare each structure only with the bones shown in the same sex.
-// Every vertex that lies inside the male hip bone is moved out of it along one direction per artery (the mean outward normal of the bone faces under the deep vertices), by just enough to lie
-// 0.5 mm outside, and the move is spread along the vessel (it may only grow in the smoothing, never fall below what a vertex needs), so the tube stays smooth. The ends do not move:
-// vertices within 20 mm of the proximal end (the join with the internal pudendal artery) are pinned, so the join stays where the internal pudendal artery ends.
-// The short branch of each artery (FJ3497, FJ3593; its root lies on the artery at about 35 mm) follows the move: its vertices within 6 mm of the artery are shifted by the move of the nearest artery
-// vertex, fading to nothing at 6 mm, so the root stays on the artery. No exception is registered anywhere; the arteries are moved. Public sources only for the course (the dorsal artery passes below the pubic arch, in front of the perineal membrane): the user verifies.
+// Every vertex that lies inside the male hip bone (or within 0.5 mm of it) needs to move out of it along one direction per artery (the mean outward normal of the bone faces under the deep vertices), by
+// just enough to lie 0.5 mm outside. The move is a function of the position along the artery only (the artery runs forwards here, so the z coordinate): every vertex at the same position moves by the same
+// amount, so the tube is shifted as a whole, never sheared (the source mesh is made of long thin slivers, which a per-vertex move would twist), and it falls from its largest value to nothing over 14 mm
+// along a cosine slope (the script stops when the slope is steeper than 0.6 mm per mm). The proximal end does not move: vertices behind z = -26 mm (the join with the internal pudendal artery) keep their place,
+// so the join stays where the internal pudendal artery ends. The short branch of each artery (FJ3497, FJ3593; its root lies on the artery at about 35 mm) would follow the move within 6 mm of the artery;
+// with the present move it lies beyond the moved part and stays put (the script reports its closest approach to the artery before and after). No exception is registered anywhere; the arteries are moved.
+// Public sources only for the course (the dorsal artery passes below the pubic arch, in front of the perineal membrane): the user verifies.
 // The script rewrites the affected chunk (.bin and .bin.gz) and the part's bounds in public/models/atlas.json and does nothing when nothing needs to move.
 // Run: node scripts/patch-penile-dorsal-arteries.mjs [--check]   (--check only reports; exit code 1 when an artery still has vertices inside the male hip bone)
 import fs from 'node:fs';
@@ -13,7 +15,7 @@ import {gzipSync} from 'node:zlib';
 import {TriGrid} from './lib/stability-geom.mjs';
 
 const root = new URL('../public/models/', import.meta.url), check = process.argv.includes('--check');
-const MARGIN = .0005, STEP = .0001, MAX = .012, PIN_Z = -.015;   // z of the proximal end of the arteries is about -34 mm; the pubic arch is at about 0 to 10 mm
+const MARGIN = .0005, STEP = .0001, MAX = .012, PIN_Z = -.026, SLOPE = .6, HALF = .002, WIDTH = .014;   // z of the proximal end of the arteries is about -34 mm; the pubic arch is at about 0 to 10 mm
 const ARTERIES = [{id: 'FJ3496', branch: 'FJ3497', bone: 'FJ3288'}, {id: 'FJ3592', branch: 'FJ3593', bone: 'FJ3152'}];   // left and right dorsal artery of the penis, its branch, left and right male hip bone
 const FOLLOW = .006;   // the branch follows the artery within this distance
 
@@ -60,29 +62,26 @@ for (const {id, branch, bone} of ARTERIES) {
   const u = [0, 0, 0]; for (const [, h] of inIdx) { u[0] += h.nx; u[1] += h.ny; u[2] += h.nz; }
   const ul = Math.hypot(...u); for (let k = 0; k < 3; k++) u[k] /= ul;
   console.log(`  direction of the move (${u.map(x => x.toFixed(2)).join(', ')})`);
-  // how far each vertex must move along u to lie outside the bone by the margin; vertices near the proximal end are pinned
-  const need = new Float64Array(n), pin = new Uint8Array(n);
+  // how far each vertex must move along u to lie outside the bone by the margin
+  const need = new Float64Array(n);
   for (let v = 0; v < n; v++) {
-    if (pos[v * 3 + 2] < PIN_Z) { pin[v] = 1; continue; }
     const x = pos[v * 3], y = pos[v * 3 + 1], z = pos[v * 3 + 2];
     if (!inside(grid, x, y, z) && outsideGap(grid, x, y, z) >= MARGIN) continue;
     let s = STEP; for (; s <= MAX; s += STEP) { const px = x + u[0] * s, py = y + u[1] * s, pz = z + u[2] * s; if (!inside(grid, px, py, pz) && outsideGap(grid, px, py, pz) >= MARGIN) break; }
     need[v] = Math.min(s, MAX);
   }
-  // vertices at the same place (the seams of the tube) move together: adjacency over welded positions
-  const key = v => `${Math.round(pos[v * 3] * 1e6)},${Math.round(pos[v * 3 + 1] * 1e6)},${Math.round(pos[v * 3 + 2] * 1e6)}`, rep = new Map(), group = new Int32Array(n);
-  for (let v = 0; v < n; v++) { const k = key(v); if (!rep.has(k)) rep.set(k, v); group[v] = rep.get(k); }
-  const nb = Array.from({length: n}, () => new Set());
-  for (let t = 0; t < idx.length; t += 3) for (let k = 0; k < 3; k++) { const a = group[idx[t + k]], c = group[idx[t + (k + 1) % 3]]; if (a !== c) { nb[a].add(c); nb[c].add(a); } }
-  const needG = new Float64Array(n); for (let v = 0; v < n; v++) needG[group[v]] = Math.max(needG[group[v]], need[v]);
-  const pinG = new Uint8Array(n); for (let v = 0; v < n; v++) if (pin[v]) pinG[group[v]] = 1;
-  let d = Float64Array.from(needG);
-  for (let it = 0; it < 60; it++) {
-    const next = Float64Array.from(d);
-    for (let v = 0; v < n; v++) { if (group[v] !== v || !nb[v].size) continue; let s = 0; for (const w of nb[v]) s += d[w]; next[v] = pinG[v] ? 0 : Math.max(needG[v], .5 * d[v] + .5 * s / nb[v].size); }
-    d = next;
-  }
-  let moved = 0, largest = 0; for (let v = 0; v < n; v++) { const s = d[group[v]]; for (let k = 0; k < 3; k++) pos[v * 3 + k] += u[k] * s; if (s > .0001) moved++; largest = Math.max(largest, s); }
+  // the move is a function of the position along the artery (here the artery runs forwards, so the z coordinate is the position along it): every vertex of a ring, and every sliver that spans a few
+  // millimetres, moves by the same amount, so the tube is shifted, never sheared. Each vertex that needs to move lays a plateau (HALF either side) and a cosine slope (WIDTH long) around its position,
+  // the move is the highest of these; so it falls from its largest value to nothing over WIDTH, with a slope of at most pi / 2 x need / WIDTH (mm per mm), which keeps the join with the internal
+  // pudendal artery (proximal end, z below PIN_Z) where it is.
+  const d = new Float64Array(n);
+  const move = z => { let m = 0; for (let v = 0; v < n; v++) { if (!need[v]) continue; const x = Math.max(0, Math.abs(pos[v * 3 + 2] - z) - HALF); if (x < WIDTH) m = Math.max(m, need[v] * .5 * (1 + Math.cos(Math.PI * x / WIDTH))); } return m; };
+  for (let v = 0; v < n; v++) d[v] = move(pos[v * 3 + 2]);
+  let slope = 0; for (let z = -.04; z < .1; z += .0005) slope = Math.max(slope, Math.abs(move(z + .0005) - move(z)) / .0005);
+  console.log(`  steepest change of the move along the artery ${slope.toFixed(2)} mm per mm (no edge of the mesh turns by more than ${(Math.atan(slope) * 180 / Math.PI).toFixed(0)} degrees)`);
+  if (slope > SLOPE) throw new Error(`${id}: the move changes too fast along the artery (${slope.toFixed(2)} mm per mm)`);
+  for (let v = 0; v < n; v++) if (pos[v * 3 + 2] < PIN_Z && d[v] > 0) throw new Error(`${id}: a vertex at z ${(pos[v * 3 + 2] * 1000).toFixed(1)} mm, behind the pinned end, would move`);
+  let moved = 0, largest = 0; for (let v = 0; v < n; v++) { const s = d[v]; for (let k = 0; k < 3; k++) pos[v * 3 + k] += u[k] * s; if (s > .0001) moved++; largest = Math.max(largest, s); }
   console.log(`  moved ${moved} vertices, largest move ${(largest * 1000).toFixed(1)} mm`);
   let left = 0; for (let v = 0; v < n; v++) if (inside(grid, pos[v * 3], pos[v * 3 + 1], pos[v * 3 + 2])) left++;
   if (left) throw new Error(`${id}: ${left} vertices are still inside ${bone} after the move`);
