@@ -148,6 +148,17 @@ The kidney detail package (`models/organ/kidney/`, built by `scripts/organ-atlas
 
 The adrenal detail package (`models/organ/adrenal/`, built by `scripts/organ-atlas/adrenal.mjs`) shows both glands. The outer surface, the kidneys, the aorta, the inferior vena cava and the suprarenal and inferior phrenic vessels are BodyParts3D meshes (CC BY 4.0); the vessels are moved at build time by the renal hilum order shift of the main atlas. The capsule, the three zones of the cortex and the medulla are schematic nested surfaces built in this project from the outer surface (示意模型); they are not tissue sections.
 
+
+## Uterus, uterine tubes and ovaries detail mode (子宮、輸卵管與卵巢)
+
+The detail package (`models/organ/uterus/`, built by `scripts/organ-atlas/uterus.mjs`) shows the female uterus, tubes and ovaries.
+
+- Model: *3D Reference Object Library, uterus-female v1.2*, and the female pelvis pieces of the united female model (united-female v1.5, already used for the female pelvis of this atlas), HuBMAP / Human Reference Atlas (Cyberinfrastructure for Network Science Center, Indiana University), built from the Visible Human female data set. Used for the uterus (fundus, body, lower uterine segment, cervix, cervical os, cornua), the uterine tubes, the ovaries, the ligaments, the mesenteries and the uterine vessels.
+- License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- Source file: https://cdn.humanatlas.io/digital-objects/ref-organ/uterus-female/v1.2/assets/3d-vh-f-uterus.glb (pinned by sha256 in the build script).
+- Modified: all pieces are placed in the atlas frame with the same similarity transform as the female pelvis of this atlas; the ovaries are subdivided and their surfaces and borders are marked; the intramural parts of the tubes are split by side.
+- The uterine cavity, the cervical canal, the medulla of the ovaries and the follicles are schematic (示意模型) built in this project; no external source.
+
 ## Abdominal lymphatics detail mode (腹部淋巴)
 
 The abdominal lymph detail package (`models/organ/abdominal-lymph/`, built by `scripts/organ-atlas/abdominal-lymph.mjs`) shows the lymph trunks of the abdomen. The abdominal aorta and its unpaired and iliac branches, the inferior vena cava, the left renal vein and the vertebrae T12–L5 are BodyParts3D meshes (CC BY 4.0), shown for orientation. The cisterna chyli, the start of the thoracic duct, the intestinal trunk and the right and left lumbar trunks are schematic tubes built in this project (示意模型) along the course given by the usual anatomical descriptions, kept clear of the neighbouring vessels, muscles and bones. The lymph node groups have no model (card only).

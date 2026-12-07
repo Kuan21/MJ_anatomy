@@ -48,6 +48,12 @@ export const ORGAN_QUIZ: Record<OrganId, OrganQuiz> = {
     frame: {x: .17, z: [-.1, .12]},
     sections: [section('all', '全部', 'All'), section('organs', '小腸、大腸與闌尾', 'Bowel and appendix'), section('zones', '結腸與直腸各部', 'Parts of the colon and rectum'), section('marks', '結腸袋、結腸彎、迴盲瓣與肛門', 'Haustra, flexures, valve and anus'), section('wall', '結腸帶與腸脂垂', 'Taeniae and omental appendices'), section('peritoneum', '腸繫膜', 'Mesenteries'), section('muscles', '相關肌肉', 'Related muscles'), section('arteries', '動脈', 'Arteries'), section('veins', '靜脈', 'Veins'), section('nerves', '神經', 'Nerves')],
   },
+  uterus: {
+    label: '子宮、輸卵管與卵巢', english: 'Uterus, uterine tubes and ovaries', tag: '子宮輸卵管卵巢篇', blurb: '子宮的底、體、峽、頸與子宮腔、頸管、內外口，輸卵管四部與間質部，卵巢的各面各緣與髓質、濾泡，陰道與前、後陰道穹窿，韌帶與子宮血管',
+    scope: '採用子宮、輸卵管與卵巢詳細模型（女性，解剖姿勢，由前方觀看）。子宮、輸卵管、卵巢、陰道與韌帶取自參考圖譜的女性骨盆模型；子宮腔、頸管、卵巢髓質與濾泡為示意；卵巢的上下端、前後緣與內外側面，以及前、後陰道穹窿，是標示在模型表面上的位置，邊界為示意。肌層、內膜、外膜、皮質、黃體、白體、卵巢血管與陷凹只有資訊卡。',
+    systems: ['viscera', 'arterial', 'venous'], frame: {x: .13, z: [-.1, .06], organ: true},
+    sections: [section('all', '全部', 'All'), section('uterus', '子宮', 'Uterus'), section('tubes', '輸卵管', 'Uterine tubes'), section('ovaries', '卵巢的各部分與各面', 'Ovaries: parts and surfaces'), section('vagina', '陰道與穹窿', 'Vagina and fornices'), section('interior', '內部：子宮腔、髓質與濾泡', 'Inside: cavity, medulla and follicles'), section('ligaments', '韌帶與腹膜褶', 'Ligaments and peritoneal folds'), section('vessels', '子宮動脈與靜脈', 'Uterine arteries and veins')],
+  },
   'abdominal-lymph': {
     label: '腹部淋巴', english: 'Abdominal lymphatics', tag: '腹部淋巴篇', blurb: '乳糜池、腸幹、左右腰幹與胸管下段',
     scope: '採用腹部淋巴詳細模型（解剖姿勢，由前方觀看）。乳糜池、胸管起始段、腸幹與左右腰幹都是示意圓管，依一般解剖描述畫在主動脈、下腔靜脈與腰椎之間。各群淋巴結沒有模型，只能在學習時查看資訊卡，不出點選題；主動脈、下腔靜脈與椎骨只作定位參考，不出題。',
