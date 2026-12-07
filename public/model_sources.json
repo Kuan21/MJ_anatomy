@@ -440,6 +440,16 @@
       "origin": "Urinary bladder detail package. Wall, trigone, ureteric orifices and smooth muscle of the neck: 3D Reference Object Library, urinary-bladder-male v1.2, HuBMAP / Human Reference Atlas (Cyberinfrastructure for Network Science Center, Indiana University), Visible Human male; modified: the two halves of the wall merged, welded and subdivided once, registered onto the BodyParts3D urinary bladder (principal axes, affine fit, thin-plate warp; mean surface distance about 0.3 mm), parts of the wall marked on the surface. Ureters, urethra, prostate and seminal vesicles: BodyParts3D 4.0.",
       "url": "https://humanatlas.io",
       "pinned_by": "scripts/organ-atlas/bladder.mjs (sha256 of the source file)"
+    },
+    {
+      "id": "prostate-detail-atlas",
+      "files": [
+        "models/organ/prostate/*"
+      ],
+      "license": "CC BY 4.0",
+      "origin": "Prostate and seminal vesicle detail package. Prostate zones, base and apex, prostatic ducts, ejaculatory ducts, utricle, seminal colliculus, seminal vesicles and the pelvic part of the vasa deferentia: 3D Reference Object Library prostate-male v1.2 (HuBMAP / Human Reference Atlas), fitted onto the BodyParts3D prostate and seminal vesicles (modified). Bladder, urethra and rectum: BodyParts3D (CC BY 4.0).",
+      "url": "https://humanatlas.io",
+      "pinned_by": "scripts/organ-atlas/prostate.mjs (sha256 of the source file)"
     }
   ],
   "checked_not_used": [
