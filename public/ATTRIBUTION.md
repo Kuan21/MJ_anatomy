@@ -21,6 +21,8 @@ The sex switch under Organs → Reproductive shows 33 female pelvic structures p
 
 Two things in the pelvis were moved by this project because their source course was wrong (`scripts/patch-atlas-vessels.mjs`, `scripts/lib/nerve-corrections.mjs`): the BodyParts3D superior gluteal veins (FJ3531, FJ3616) now leave the pelvis through the greater sciatic foramen with the superior gluteal artery, and the Z-Anatomy superior gluteal nerves run through the foramen and between gluteus medius and minimus to tensor fasciae latae. Their shapes and thicknesses are the source meshes' own; only the centre lines were moved.
 
+The BodyParts3D dorsal arteries of the penis (FJ3496, FJ3592) were moved by up to about 5 mm (`scripts/patch-penile-dorsal-arteries.mjs`) where the source runs into the male hip bone at the pubic arch; the move is the same for every vertex at the same position along the artery and falls to nothing over 14 mm, the proximal end (behind z = -26 mm) did not move, and the shape and thickness are the source mesh's own.
+
 The breast (female only) uses the Human Reference Atlas *3D Reference Objects: Left / Right mammary gland, female, v1.1* (Kristen Browne and Heidi Schlehlein, HuBMAP / Human Reference Atlas), CC BY 4.0: adipose tissue, mammary lobes, main lactiferous ducts and sinuses, nipple, areola with areolar tubercles, and suspensory ligaments. Sources: https://cdn.humanatlas.io/digital-objects/ref-organ/mammary-gland-female-left/v1.1/assets/3d-vh-f-mammary-gland-l.glb and https://cdn.humanatlas.io/digital-objects/ref-organ/mammary-gland-female-right/v1.1/assets/3d-vh-f-mammary-gland-r.glb (sha256 in `scripts/data/hra-female-breast.json.gz`). The meshes were thinned (`scripts/extract-hra-breast.mjs`) and then scaled to 55 % and bent onto the chest wall of the male BodyParts3D body by `scripts/paokao-structures/neck-breast-vulva.mjs`; the shape of the tissues is the source's own.
 
 The pleura and pericardium layers are schematic shells written by this project (`scripts/prepare-serous.mjs`): each is an offset of the lung lobe or heart wall surface, not a measured structure. The five lung lobes are BodyParts3D 3.0 meshes (CC BY-SA 2.1 Japan, FMA7333, FMA7383, FMA7337, FMA7370, FMA7371).
@@ -128,6 +130,12 @@ The BodyParts3D 4.0 vessels are closed tubes cut off where the segmentation stop
 
 Clitoris and bulbs of the vestibule (female): the model is *Clitoris-MRI-2* by Bioscope (Romain Dewaele), [Thingiverse thing:5027449](https://www.thingiverse.com/thing:5027449), licensed Creative Commons - Attribution - Non-Commercial - Share Alike (CC BY-NC-SA). It was made from an MRI of a pre-menopausal woman without genital cutting, with the method of Abdulcadir et al., "In Vivo Imaging-Based 3-Dimensional Pelvic Prototype Models to Improve Education Regarding Sexual Anatomy and Physiology", J Sex Med 2020;17(9):1590-1602, [doi 10.1016/j.jsxm.2020.05.025](https://doi.org/10.1016/j.jsxm.2020.05.025). Modifications by this project (the licence requires saying so): the single closed surface is cut into six named parts (glans, body, two crura, two bulbs), the triangles are reduced for streaming, and the parts are scaled, rotated and moved to lie on the female hip bones (`scripts/extract-clitoris-mri.mjs`, `scripts/lib/clitoris-place.mjs`); the shape itself is not changed. Because of the Non-Commercial and Share-Alike terms this site stays non-commercial, and this adapted mesh data is offered under CC BY-NC-SA.
 
+## Glands and parts of the neck (head and neck)
+
+- **Thyroid gland, parathyroid glands, parotid gland (Z-Anatomy).** The thyroid gland (one mesh with its isthmus and pyramidal lobe), the four parathyroid glands, the parotid glands, the accessory parotid glands and the parotid ducts are meshes of the Z-Anatomy visceral model, CC BY-SA 4.0 ([LluisV/Z-Anatomy](https://github.com/LluisV/Z-Anatomy), commit `6c7f9016bd5899ac8edafd31b9900c151df42ed6`, `VisceralSystem100.fbx`, registered with `SkeletalSystem100.fbx`; its License.txt also asks for the BodyParts3D credit, CC BY-SA 2.1 Japan). `scripts/extract-zanatomy-headneck.mjs` (a maintainer tool, not run by the build) converts centimetres to metres, registers them to this atlas with one similarity transform per region (fitted on the centres of the hyoid, the laryngeal cartilages and the cervical vertebrae for the neck, residual about 3 mm; on the mandible, the maxillae, the atlas and the axis for the face, residual about 2 mm), welds and simplifies them and vendors them in `scripts/data/zanatomy-head-neck.json.gz`. Modified (已修改): registered, welded and simplified; the thyroid and parathyroid glands moved 12 mm down as one group (the open model places the isthmus level with the cricoid cartilage); the isthmus and the pyramidal lobe are regions of the thyroid mesh near the midline, lifted 0.5 mm. Derived meshes are provided under CC BY-SA 4.0.
+- **Sternal and clavicular heads of sternocleidomastoid.** Regions of the BodyParts3D muscle mesh (CC BY-SA 2.1 Japan), the triangles of its two lower bands, lifted 0.5 mm (`scripts/paokao-structures/headneck-neck-parts.mjs`).
+- **Superior, middle and inferior cervical ganglia (schematic).** Ovoids written by this project and placed on the Z-Anatomy sympathetic trunk of this atlas; no third-party geometry. Marked as schematic on their cards.
+
 ## Organ detail modes (stomach)
 
 The stomach detail mode (`#/organ/stomach`, built by `scripts/build-organ-atlas.mjs stomach` into `models/organ/stomach/`) uses the BodyParts3D 4.0 stomach, abdominal oesophagus and duodenum that are already in this viewer (CC BY 4.0, The Database Center for Life Science). Modified: the stomach surface is subdivided three times (Loop subdivision) so that it is smooth; oesophagus and duodenum are cut straight with a plane and subdivided once. The stomach regions (cardia, fundus, body, pyloric antrum, pyloric canal) and the markings (greater curvature, lesser curvature, angular incisure, cardial notch, pyloric sphincter band) are labels on the triangles of that same surface, placed by this project from landmarks of the mesh (schematic; no mesh was added).
@@ -158,3 +166,35 @@ The detail package (`models/organ/uterus/`, built by `scripts/organ-atlas/uterus
 - Source file: https://cdn.humanatlas.io/digital-objects/ref-organ/uterus-female/v1.2/assets/3d-vh-f-uterus.glb (pinned by sha256 in the build script).
 - Modified: all pieces are placed in the atlas frame with the same similarity transform as the female pelvis of this atlas; the ovaries are subdivided and their surfaces and borders are marked; the intramural parts of the tubes are split by side.
 - The uterine cavity, the cervical canal, the medulla of the ovaries and the follicles are schematic (示意模型) built in this project; no external source.
+
+## Abdominal lymphatics detail mode (腹部淋巴)
+
+The abdominal lymph detail package (`models/organ/abdominal-lymph/`, built by `scripts/organ-atlas/abdominal-lymph.mjs`) shows the lymph trunks of the abdomen. The abdominal aorta and its unpaired and iliac branches, the inferior vena cava, the left renal vein and the vertebrae T12–L5 are BodyParts3D meshes (CC BY 4.0), shown for orientation. The cisterna chyli, the start of the thoracic duct, the intestinal trunk and the right and left lumbar trunks are schematic tubes built in this project (示意模型) along the course given by the usual anatomical descriptions, kept clear of the neighbouring vessels, muscles and bones. The lymph node groups have no model (card only).
+
+## Urinary bladder detail mode (膀胱)
+
+The bladder detail package (`models/organ/bladder/`, built by `scripts/organ-atlas/bladder.mjs`) shows the male bladder.
+
+- Model: *3D Reference Object Library, urinary-bladder-male, v1.2*, HuBMAP / Human Reference Atlas (Cyberinfrastructure for Network Science Center, Indiana University), built from the Visible Human male data set. Used for the wall, the trigone, the two ureteric orifices and the smooth muscle of the neck.
+- License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- Source file: https://cdn.humanatlas.io/digital-objects/ref-organ/urinary-bladder-male/v1.2/assets/3d-vh-m-urinary-bladder.glb (pinned by sha256 in the build script).
+- Modified: the two halves of the wall are merged, welded and subdivided once; the whole set is registered onto the BodyParts3D bladder of this atlas (principal axes, affine fit, then a smooth thin-plate warp; the mean distance between the outer surfaces is about 0.3 mm); the parts of the wall (apex, body, fundus, neck) are marked on the surface.
+- The ureters, the urethra, the prostate and the seminal vesicles are BodyParts3D meshes (CC BY 4.0).
+
+## Prostate and seminal vesicle detail mode (前列腺與精囊)
+
+The prostate detail package (`models/organ/prostate/`, built by `scripts/organ-atlas/prostate.mjs`) shows the male prostate, its ducts, the seminal vesicles and the pelvic part of the vasa deferentia.
+
+- Model: *3D Reference Object Library, prostate-male, v1.2*, HuBMAP / Human Reference Atlas (Cyberinfrastructure for Network Science Center, Indiana University), https://humanatlas.io
+- License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- Source file: https://cdn.humanatlas.io/digital-objects/ref-organ/prostate-male/v1.2/assets/3d-vh-m-prostate.glb
+- Modified: the zones, ducts, utricle, colliculus, seminal vesicles and vasa deferentia are fitted onto the BodyParts3D prostate and seminal vesicles (box fit and one smooth warp for the whole assembly), welded, and the finest ducts are reduced; the two sides of the seminal vesicles are separated; the zones are merged into one surface with a zone marking.
+- The bladder, the urethra and the rectum are BodyParts3D meshes (CC BY 4.0).
+
+## Testis and epididymis detail mode (睪丸與副睪)
+
+The testis detail package (`models/organ/testis/`, built by `scripts/organ-atlas/testis.mjs`) shows both testes and epididymides.
+
+- Model: BodyParts3D (DBCLS), https://dbarchive.biosciencedbc.jp/en/bodyparts3d/ , license CC BY 4.0 (the same atlas meshes as the main anatomy view).
+- Modified: the testes are welded and subdivided twice for a smooth surface. The epididymides and the start of the vasa deferentia are schematic tubes (示意) built in this project along the back border of each testis (the atlas epididymis is only a small cap); the head, body and tail are marked on the tube.
+

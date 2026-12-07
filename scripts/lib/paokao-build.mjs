@@ -23,12 +23,16 @@ import ligamentsLowerLimb from '../paokao-structures/ligaments-lower-limb.mjs';
 import perinealMuscles from '../paokao-structures/perineal-muscles.mjs';
 import perinealDeep from '../paokao-structures/perineal-deep.mjs';
 import crusPenis from '../paokao-structures/crus-penis.mjs';
+import membranousUrethra from '../paokao-structures/membranous-urethra.mjs';
 import headBoneLandmarks from '../paokao-structures/head-bone-landmarks.mjs';
 import occipitalAponeurosis from '../paokao-structures/occipital-aponeurosis.mjs';
 import neckLymphatics from '../paokao-structures/neck-lymphatics.mjs';
 import pelvisRegions from '../paokao-structures/pelvis-regions.mjs';
 import lumbosacralPlexus from '../paokao-structures/lumbosacral-plexus.mjs';
+import neckSchematic from '../paokao-structures/neck-schematic.mjs';
 import retropharyngealSpace from '../paokao-structures/retropharyngeal-space.mjs';
+import headneckGlands from '../paokao-structures/headneck-glands.mjs';
+import headneckNeckParts from '../paokao-structures/headneck-neck-parts.mjs';
 import ecaBranches from '../paokao-structures/eca-branches.mjs';
 import {clearBones} from './nerve-bone-clearance.mjs';
 
@@ -41,6 +45,10 @@ export function buildAll() {
   lateSpecs.push(...pelvisRegions(U));   // the region marks of the pelvis (scripts/paokao-structures/pelvis-regions.mjs), after everything else so earlier ids stay
   lateSpecs.push(...lumbosacralPlexus(U));   // lumbar and sacral plexuses, lumbosacral trunk, lumbar/sacral sympathetic trunk, pelvic plexus (scripts/paokao-structures/lumbosacral-plexus.mjs)
   lateSpecs.push(...crusPenis(U));   // last again: ids of everything before stay as they are
+  lateSpecs.push(...membranousUrethra(U, [...specs, ...lateSpecs]));   // membranous urethra (patches on the urethra): after the sphincters it reads
+  lateSpecs.push(...headneckGlands());   // thyroid, parathyroid and parotid glands from the Z-Anatomy visceral model (scripts/paokao-structures/headneck-glands.mjs), last so earlier ids stay
+  lateSpecs.push(...headneckNeckParts(U));   // sternal and clavicular heads of sternocleidomastoid (marks) and the three cervical sympathetic ganglia (schematic), last so earlier ids stay
+  lateSpecs.push(...neckSchematic(U));   // external and anterior jugular veins, ansa cervicalis and its roots, superior laryngeal nerve and its branches (scripts/paokao-structures/neck-schematic.mjs)
   for (const s of [...specs, ...lateSpecs]) {
     const pieces = [];
     for (const t of s.tubes ?? []) pieces.push(U.tube(t.pts, t.r[0], t.r[1] ?? t.r[0], t.samples ?? 24, t.sides ?? 12));

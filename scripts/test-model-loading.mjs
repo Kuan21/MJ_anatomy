@@ -69,7 +69,7 @@ for(let i=0;i<atlas.parts.length;i++){
  const before=atlas.parts[i],after=streamed.parts[i];assert.equal(after.id,before.id);
  if(after.resweep){
   // a gluteal vein of the pelvis swept again along its own centre line (scripts/lib/vessel-resweep.mjs): a clean tube that spans the source mesh along its longest axis, inside the source box (4 mm, the radius of the tube), valid indices, outward normals
-  assert.ok(/^(?:Left|Right) (?:superior|inferior) gluteal vein$/.test(before.name)&&after.vertexCount>40,`${before.name}: resweep`);
+  assert.ok(/^(?:Left|Right) (?:(?:superior|inferior) gluteal|internal pudendal) vein$/.test(before.name)&&after.vertexCount>40,`${before.name}: resweep`);
   const pos=positionsOf(delivered[after.chunk],after),idx=indicesOf(delivered[after.chunk],after),sb=sourceBuffers[before.chunk],src=new Float32Array(sb.buffer.slice(sb.byteOffset+before.positions,sb.byteOffset+before.positions+before.vertexCount*12));
   for(let k=0;k<3;k++){let lo=Infinity,hi=-Infinity;for(let v=k;v<pos.length;v+=3){lo=Math.min(lo,pos[v]);hi=Math.max(hi,pos[v]);}assert.ok(lo>before.bounds[0][k]-.004&&hi<before.bounds[1][k]+.004,`${before.name}: swept vessel outside the source box`);}
   assert.ok(idx.every(v=>v<after.vertexCount),`${before.name}: index out of range`);
