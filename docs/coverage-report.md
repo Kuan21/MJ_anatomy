@@ -6,9 +6,9 @@
 
 | 類別 | 不重複詞數 | 意思 |
 |---|---|---|
-| 一、已有 | 1344 | 模型有，而且可以用搜尋／圖層揀到 |
+| 一、已有 | 1364 | 模型有，而且可以用搜尋／圖層揀到 |
 | 二、模型有但 UI 搵唔到 | 0 | 模型有幾何，但搜尋唔到（見下面清單；已修好者會喺「修復」一節列明） |
-| 三、模型冇 | 1044 | 交俾第 2 部分補模型 |
+| 三、模型冇 | 1024 | 交俾第 2 部分補模型 |
 | 骨性標誌 | 215 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
 | 雜訊（已略去） | 650 | 唔係解剖結構 |
 
@@ -276,7 +276,7 @@
 
 ## 腹部 III　`20250606_解剖_腹部III_謝___W16`
 
-已有 136　·　UI 搵唔到 0　·　模型冇 119　·　骨標誌 4　·　雜訊 33
+已有 137　·　UI 搵唔到 0　·　模型冇 118　·　骨標誌 4　·　雜訊 33
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -301,7 +301,6 @@
 - Transversalis fascia（連結腹橫筋膜）
 - gonadal artery（生殖腺的分支）
 - Ovarian arteries（卵巢動脈）
-- pyramidal right gland（金字塔形右腺）
 - crescent-shaped left gland（新月形左腺）
 - Superior suprarenal artery（上腎上腺）
 - Somatic Arteries
@@ -666,7 +665,7 @@
 
 ## 頭部 I（顏面、腮腺、頭皮）　`解剖_0929`
 
-已有 94　·　UI 搵唔到 0　·　模型冇 62　·　骨標誌 7　·　雜訊 35
+已有 96　·　UI 搵唔到 0　·　模型冇 60　·　骨標誌 7　·　雜訊 35
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -680,7 +679,6 @@
 - Lower group of oral muscles
 - Auricular muscles（耳肌）
 - Marginal mandibular branch（邊緣下頷支）
-- External jugular v（外頸靜脈）
 - supratrochlear v（滑車上靜脈）
 - Lateral nasal v（走一路收集鼻外側靜脈）
 - Superior labial v（上唇靜脈）
@@ -688,7 +686,6 @@
 - Retromandibular vein（下頷後靜脈）
 - Superior ophthalmic vein（上眼靜脈）
 - Posterior auricular vein（耳後靜脈）
-- External jugular vein（外頸靜脈）
 - Danger Triangle
 - Auriculotemporal nerve（耳顳神經）
 - Otic ganglion
@@ -739,7 +736,7 @@
 
 ## 頭部 II　`解剖_1013`
 
-已有 112　·　UI 搵唔到 0　·　模型冇 115　·　骨標誌 20　·　雜訊 57
+已有 113　·　UI 搵唔到 0　·　模型冇 114　·　骨標誌 20　·　雜訊 57
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -810,7 +807,6 @@
 - statement about the facial vein
 - infraorbital and infratrochlear vein
 - through superior ophthalmic vein
-- external jugular vein
 - fibers innvervating the Parotid Gland
 - Lesser Petrosal N
 - N B. Lesser Petrosal N
@@ -865,7 +861,7 @@
 
 ## 頸部 II　`解剖_1020`
 
-已有 90　·　UI 搵唔到 0　·　模型冇 69　·　骨標誌 16　·　雜訊 45
+已有 101　·　UI 搵唔到 0　·　模型冇 58　·　骨標誌 16　·　雜訊 45
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -889,16 +885,10 @@
 - Pretracheal Fascia（頸部深筋膜的氣管前層）
 - greater Occipital triangle cervical a
 - Posterior Triangle Supraclavian triangle
-- Ext. Jugular v
 - Cervical Carotid triangle Plexus
-- External jugular v（外頸靜脈）
 - Supraclavicular n（鎖骨上神經）
 - Middle Scalene m（中斜角肌）
-- Superior laryngeal a（上喉動脈）
 - Spinal accessory n（副神經）
-- Ansa cervicalis Superior root
-- Internal laryngeal n（內喉神經）
-- Anterior jugular v（前頸靜脈）
 - Commom facial v（匯入總顏面靜脈）
 - marginal mandibular branch（下頷緣支）
 - supraclavicular space
@@ -906,12 +896,10 @@
 - brachiocephalic trunk
 - muller muscle
 - Stella ganglion
-- External jugular vein
 - superior thyroid v（下甲狀腺靜脈）
 - middle thyroid v
 - inferior thyroid v（下甲狀腺靜脈）
 - point B. Suprascapular a
-- thyroid gland（甲狀腺）
 - ima thyroid a
 - Superficial cervical lymph nodes
 - deep cervical lymph nodes
@@ -921,14 +909,12 @@
 - middle thyroid a
 - ansa cervicalis D. sympathetic trunk
 - Supraclavicular nerve
-- Ant. jugular vein
 - Stellate ganglion（星狀神經節）
 - cervicothoracic ganglion
 - Inferior Sympathetic ganglion
 - Decendens hypoglossi
 - carotid sheath（頸動脈鞘）
 - sternocleidomastoid m. , scm（胸鎖乳突肌）
-- ansa cervicalis（頸襻）
 - greater auricular（耳大神經）
 - decendens hypoglossi/ansa cervicalis superior root（頸襻上根）
 - facial n., cn vii（顏面神經）
@@ -943,7 +929,6 @@
 - endocrine layer（內分泌層）
 - respiratory layer（呼吸層）
 - alimentary layer（消化層）
-- parathyroid（副甲狀腺）
 - thyrocervical trunk, tct（甲狀頸動脈幹）
 - posterior border of the sternocleidomastoid muscle（胸鎖乳突肌後緣）
 - anterior border of the trapezius muscle（斜方肌前緣）
@@ -951,7 +936,7 @@
 
 ## 骨盆會陰 I　`解剖_1110`
 
-已有 98　·　UI 搵唔到 0　·　模型冇 115　·　骨標誌 13　·　雜訊 33
+已有 99　·　UI 搵唔到 0　·　模型冇 114　·　骨標誌 13　·　雜訊 33
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -1046,7 +1031,6 @@
 - spongy urethra（海綿體尿道）
 - bulbar urethra（尿道球腺）
 - spongy urethra in bulb of penis（尿道球部）
-- membranous part（膜性部）
 - curvatura infrapubica（恥骨下彎）
 - curvatura prepubica（恥骨前彎）
 - urinary catheterization（導尿）
@@ -1154,7 +1138,7 @@
 
 ## 頸部 III　`解剖_1124-2_頸III_`
 
-已有 57　·　UI 搵唔到 0　·　模型冇 52　·　骨標誌 3　·　雜訊 27
+已有 64　·　UI 搵唔到 0　·　模型冇 45　·　骨標誌 3　·　雜訊 27
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -1176,20 +1160,13 @@
 - Pharyngobasilar fascia
 - Sup. Cervical sympathetic ganglion（交感神經的上頸神經節）
 - Otic ganglion（腮腺中的耳下腺）
-- ext. laryngeal n
-- Int. laryngeal n
 - Carotid triangle A
-- external jugular vein
-- external laryngeal nerve
 - inferior laryngeal nerve
-- internal laryngeal nerve
 - thoracic duct B. thyrocervical trunk
 - intrinsic laryngeal muscles
-- laryngeal muscles
 - Superficial cervical lymph nodes
 - deep cervical lymph nodes
 - prevertebral fascia
-- parathyroid gland
 - cricopharyngeus m
 - cervical sympathetic ganglia（交感神經）
 - reccurent laryngeal（喉返神經）
@@ -1217,7 +1194,7 @@
 
 ## 骨盆會陰 II　`解剖_1201`
 
-已有 102　·　UI 搵唔到 0　·　模型冇 144　·　骨標誌 24　·　雜訊 54
+已有 103　·　UI 搵唔到 0　·　模型冇 143　·　骨標誌 24　·　雜訊 54
 
 **三、模型冇**
 
@@ -1339,7 +1316,6 @@
 - inferiormost sacrum and coccyx（薦骨尾骨最下處）
 - pelvic diaphragm（骨盆膈膜）
 - roof of perineum（骨盆膈膜是會陰的頂部）
-- membranous urethra（膜狀尿道）
 - perineal branches of internal pudendal vessels（內陰動靜脈的會陰分支）
 - episiotomy（外陰切開術）
 - pudendum/vulva（外陰）

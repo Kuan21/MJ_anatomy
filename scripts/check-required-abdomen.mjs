@@ -71,6 +71,14 @@ for (const f of fs.readdirSync(new URL('app/organ/', root)).filter(f => /^brain-
 }
 // 7. brain data cards (no mesh of their own)
 for (const c of Object.values(json(new URL('brain/neuro-cards.json', models)).cards)) add('brain-cards', [c.en], {zh: c.zh, status: 'CARD-ONLY'});
+// 8. organ detail modes (app/organ/organs/<id>.ts): meshes and surface markings count as present, card-only parts as cards
+const {ORGAN_IDS} = await quizModule('app/organ/organ-ids.ts');
+for (const f of fs.readdirSync(new URL('app/organ/organs/', root)).filter(f => f.endsWith('.ts'))) {
+  for (const def of Object.values(await quizModule(`app/organ/organs/${f}`))) {
+    if (!def || typeof def !== 'object' || !Array.isArray(def.parts) || !ORGAN_IDS.includes(def.id)) continue;
+    for (const p of def.parts) add('organ-detail', [p.en], {zh: p.zh, status: p.cardOnly ? 'CARD-ONLY' : 'PRESENT'});
+  }
+}
 
 if (process.argv.includes('--find')) {
   // local help for building the alias table: index keys that contain the given text
