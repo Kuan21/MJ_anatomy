@@ -13,7 +13,7 @@ import {coversHeadNeckTarget} from './headneck';
 import {coversTrunkTarget} from './trunk';
 import {SPACES} from '../mj-spaces';
 import {SPACE_OPENING_MARGIN, openingView} from './spaces';
-import {QUIZ_REGIONS, QUIZ_SYSTEMS, focusStructures, ownerMuscleNames, regionSections, sceneStructures, type QuizCatalogue, type SceneFocus, type QuizSection, type QuizSide, type QuizStructure} from './catalogue';
+import {QUIZ_REGIONS, QUIZ_SYSTEMS, focusStructures, targetMeshOwners, ownerMuscleNames, regionSections, sceneStructures, type QuizCatalogue, type SceneFocus, type QuizSection, type QuizSide, type QuizStructure} from './catalogue';
 
 export type QuizView = 'front' | 'back' | 'side' | 'medial' | 'top' | 'bottom' | 'fit' | 'answer' | 'space' | 'random' | 'direction' | 'know';
 export interface QuizViewState {
@@ -176,7 +176,7 @@ export function questionScene(catalogue: QuizCatalogue, target: QuizStructure, s
 /** The package indices of one question in loading order (what the viewer loads for it). */
 export function questionPackages(catalogue: QuizCatalogue, target: QuizStructure, section: QuizSection, side: QuizSide, focus?: SceneFocus): number[] {
   const ids = new Set(questionScene(catalogue, target, section, side, focus).map(s => s.id));
-  const own = new Set([target.id, ...(target.space?.members.map(m => m.id) ?? [])]);
+  const own = new Set(targetMeshOwners(target));
   return rankPackages(catalogue, target, ids, own).order;
 }
 /** Loads the packages of many questions into the shared memory before they are asked (the mock exam). Stations come in the order of the exam; whatever would pass `limitBytes` of decoded
@@ -526,7 +526,7 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
     const changedQuestion = state?.key !== next.key;
     state = next;
     allowed = new Set(questionScene(catalogue, next.target, next.section, next.side, next.mode === 'name' ? next.focus : undefined).map(s => s.id));
-    targetIds = new Set([next.target.id, ...(next.target.space?.members.map(m => m.id) ?? [])]);
+    targetIds = new Set(targetMeshOwners(next.target));
     if (changedQuestion) {
       autoGlass.clear(); clearPin(); prefetching.abort(); ready = false; keyboardId = undefined; commandAtQuestion = next.command.id;
       callbacks.ready(next.key, false);

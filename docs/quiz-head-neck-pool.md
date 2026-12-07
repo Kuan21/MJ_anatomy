@@ -2,7 +2,7 @@
 
 此檔由 `node scripts/report-quiz-headneck.mjs` 產生，請勿手改（排除與分組由 `scripts/prepare-quiz.mjs` 依 `app/quiz/headneck.ts` 的規則決定；說明見 `docs/quiz-head-neck.md`）。來源是主站已有的頭頸構造（圖譜、面部與補充肌肉、神經疊圖、頸部血管、補充結構包、關節組織），沒有新增或修改任何 3D 模型。腦的構造不在這裡（有獨立的「腦」Quiz）。
 
-可出題：586 個構造（左右分開計），去掉左右後 318 個名稱。不出題：250 項（逐項列在下方，原因見各小節）。
+可出題：584 個構造（左右分開計），去掉左右後 317 個名稱。不出題：258 項（逐項列在下方，原因見各小節）。
 
 ## 各區段 × 類別（格內為「構造數 / 去掉左右後的名稱數」）
 
@@ -11,24 +11,24 @@
 | 顱骨與下頜 | 64 / 38 | — | — | — | — | — | 10 / 5 | 34 / 18 | — | 108 / 61 |
 | 頸椎與舌骨 | 14 / 14 | — | — | — | — | 2 / 1 | — | — | — | 16 / 15 |
 | 面部與咀嚼肌 | — | 51 / 26 | — | — | — | 1 / 1 | — | — | — | 52 / 27 |
-| 頸部肌肉 | — | 77 / 39 | — | — | — | — | — | 2 / 1 | — | 79 / 40 |
+| 頸部肌肉 | — | 69 / 35 | — | — | — | — | — | 2 / 1 | — | 71 / 36 |
 | 眼與眼眶 | — | 14 / 7 | — | — | — | 6 / 3 | — | — | 36 / 18 | 56 / 28 |
 | 口、鼻、咽與喉 | — | 38 / 20 | — | — | — | 13 / 9 | 2 / 1 | — | 61 / 36 | 114 / 66 |
-| 腦神經與頸神經 | — | — | 111 / 56 | — | — | — | — | — | — | 111 / 56 |
+| 腦神經與頸神經 | — | — | 117 / 59 | — | — | — | — | — | — | 117 / 59 |
 | 頭頸血管 | — | — | — | 48 / 24 | 2 / 1 | — | — | — | — | 50 / 25 |
-| 全部頭頸 | 78 / 52 | 180 / 92 | 111 / 56 | 48 / 24 | 2 / 1 | 22 / 14 | 12 / 6 | 36 / 19 | 97 / 54 | 586 / 318 |
+| 全部頭頸 | 78 / 52 | 172 / 88 | 117 / 59 | 48 / 24 | 2 / 1 | 22 / 14 | 12 / 6 | 36 / 19 | 97 / 54 | 584 / 317 |
 
 類別對照：顱骨、頸椎、舌骨與鼻甲 → 骨；面部、咀嚼、頸部、眼外、咽喉與舌肌 → 肌肉；腦神經與頸神經 → 神經；動脈、靜脈 → 動脈、靜脈；顳顎關節的關節囊、關節盤與韌帶 → 關節；莖突舌骨韌帶、甲狀舌骨膜、聲帶韌帶、咽縫、帽狀腱膜與眼的制止韌帶等 → 韌帶與筋膜；眼球與淚器、舌、牙與牙齦、唾液腺、喉軟骨、鼻軟骨、會厭、氣管 → 器官結構；枕下三角 → 特殊空間與孔。沿用現有類別，沒有新增類別。
 
 ## 資料卡
 
-資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：399 / 586；部分欄位有資料：125；完全沒有資料：62。完整的缺漏清單在 `docs/quiz-card-gaps.md`。
+資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：397 / 584；部分欄位有資料：125；完全沒有資料：62。完整的缺漏清單在 `docs/quiz-card-gaps.md`。
 
 | 系統 | 構造數 | 欄位齊全 | 部分有資料 | 完全沒有資料 |
 | --- | --- | --- | --- | --- |
 | 骨骼 | 112 | 77 | 29 | 6 |
-| 肌肉 | 180 | 168 | 12 | 0 |
-| 神經 | 111 | 24 | 82 | 5 |
+| 肌肉 | 172 | 160 | 12 | 0 |
+| 神經 | 117 | 30 | 82 | 5 |
 | 動脈 | 48 | 42 | 2 | 4 |
 | 靜脈 | 2 | 2 | 0 | 0 |
 | 頭頸器官構造 | 119 | 74 | 0 | 45 |
@@ -41,7 +41,7 @@
 
 ## 不出題的構造（逐項）
 
-### 腦的構造（腦回、核團、腦室、白質纖維束、腦幹、小腦、腦膜、腦動脈與腦垂體、松果體）：已有獨立的「腦」Quiz 區域，這裡不重複（194）
+### 腦的構造（腦回、核團、腦室、白質纖維束、腦幹、小腦、腦膜、腦動脈與腦垂體、松果體）：已有獨立的「腦」Quiz 區域，這裡不重複（198）
 
 - Anterior commissure
 - Anterior communicating artery
@@ -103,6 +103,7 @@
 - Left hippocampus [left]
 - Left inferior colliculus [left]
 - Left inferior frontal gyrus [left]
+- Left inferior root of ansa cervicalis（左頸神經袢下根） [left]
 - Left inferior temporal gyrus [left]
 - Left insula [left]
 - Left internal capsule [left]
@@ -134,6 +135,7 @@
 - Left superior colliculus [left]
 - Left superior frontal gyrus [left]
 - Left superior parietal lobule [left]
+- Left superior root of ansa cervicalis（左頸神經袢上根） [left]
 - Left supramarginal gyrus [left]
 - Left thalamogeniculate artery [left]
 - Left thalamoperforating artery [left]
@@ -186,6 +188,7 @@
 - Right hippocampus [right]
 - Right inferior colliculus [right]
 - Right inferior frontal gyrus [right]
+- Right inferior root of ansa cervicalis（右頸神經袢下根） [right]
 - Right inferior temporal gyrus [right]
 - Right insula [right]
 - Right internal capsule [right]
@@ -216,6 +219,7 @@
 - Right superior colliculus [right]
 - Right superior frontal gyrus [right]
 - Right superior parietal lobule [right]
+- Right superior root of ansa cervicalis（右頸神經袢上根） [right]
 - Right supramarginal gyrus [right]
 - Right thalamogeniculate artery [right]
 - Right thalamoperforating artery [right]
@@ -258,13 +262,15 @@
 - Right trochlear nerve [right]
 - Right zygomatic arch（右顴弓） [right]
 
-### 屬於其他部位的測驗（胸椎、脊髓動脈、斜方肌、全身走行的交感神經與神經節）（35）
+### 屬於其他部位的測驗（胸椎、脊髓動脈、斜方肌、全身走行的交感神經與神經節）（39）
 
 - Anterior spinal artery
 - Left anterior division of inferior trunk of brachial plexus [left]
 - Left anterior division of middle trunk of brachial plexus [left]
 - Left anterior division of superior trunk of brachial plexus [left]
+- Left anterior jugular vein（左前頸靜脈） [left]
 - Left anterior root of spinal nerve [left]
+- Left external jugular vein（左外頸靜脈） [left]
 - Left ganglia of sympathetic trunk [left]
 - Left inferior trunk of brachial plexus [left]
 - Left middle trunk of brachial plexus [left]
@@ -281,7 +287,9 @@
 - Right anterior division of inferior trunk of brachial plexus [right]
 - Right anterior division of middle trunk of brachial plexus [right]
 - Right anterior division of superior trunk of brachial plexus [right]
+- Right anterior jugular vein（右前頸靜脈） [right]
 - Right anterior root of spinal nerve [right]
+- Right external jugular vein（右外頸靜脈） [right]
 - Right ganglia of sympathetic trunk [right]
 - Right inferior trunk of brachial plexus [right]
 - Right middle trunk of brachial plexus [right]

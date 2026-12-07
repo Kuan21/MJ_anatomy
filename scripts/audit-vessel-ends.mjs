@@ -161,6 +161,10 @@ export function auditEnds() {
   const names = new Map(atlas.parts.map(p => [p.id, p.name])), relation = makeRelation(id => names.get(id), pairs, vessels.map(p => p.name)), ids = vessels.map(p => p.id);
   for (const r of rows) {
     r.anySameMm = r.toSameMm; r.anyNearest = r.nearestSame; r.rel = null; r.lostGap = false;
+    // The top of the internal iliac artery rests against the external iliac artery (its sibling, 1.8 mm) and stops 3.1 mm short of the common iliac artery it leaves (2026-12-05, user: "the internal iliac artery is cut off the trunk"):
+    // an end that only touches a vessel it is known not to join is a gap to the vessel it does join.
+    const wrongJoin = r.kind === 'joined' && r.closest && /^(?:Left|Right) internal iliac artery$/.test(r.name) && r.nearestSame && relation.rel(r.id, r.nearestSame) === 'no';
+    if (wrongJoin) r.kind = 'dangling';
     if (r.kind !== 'dangling' || !r.closest) continue;
     const hit = relation.nearest(bySystem[r.system], r.at, r.id, .03, ids);
     r.lostGap = r.anySameMm <= 12 && !(hit.tag && hit.d <= .012);

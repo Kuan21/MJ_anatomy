@@ -20,7 +20,7 @@ import {planTips, tipKey, NECK_ROOT_ARM_RIG, PELVIC_VESSELS} from './lib/vessel-
 
 const root = new URL('../', import.meta.url), file = f => fileURLToPath(new URL(f, root));
 const stamp = file('work/vessel-ends.stamp'), out = new URL('public/models/stream/', root), manifest = file('public/models/vessel-ends/vessel-ends-stream.json.gz');
-const inputs = ['scripts/prepare-vessel-ends.mjs', 'scripts/lib/groin-weld.mjs', 'scripts/lib/vessel-tip-plan.mjs', 'scripts/lib/vessel-relation.mjs', 'app/mj-vessel-parents.json', 'scripts/lib/vessel-tip-shape.mjs', 'scripts/audit-vessel-ends.mjs', 'scripts/lib/nerve-schematics.mjs', 'scripts/lib/vessel-frames.mjs', 'scripts/lib/vessel-segments.mjs', 'scripts/lib/tube-tips.mjs', 'scripts/lib/region-entry.ts', 'app/mj-part-regions.ts', 'public/models/atlas.json', 'public/models/atlas-stream.json', 'app/anatomy-source-overrides.json', ...STREAMS.filter(s => !s.startsWith('vessel-ends')).map(s => 'public/models/' + s)];
+const inputs = ['work/resweep-ends.json', 'scripts/lib/full-atlas.mjs', 'scripts/prepare-vessel-ends.mjs', 'scripts/lib/groin-weld.mjs', 'scripts/lib/vessel-tip-plan.mjs', 'scripts/lib/vessel-relation.mjs', 'app/mj-vessel-parents.json', 'scripts/lib/vessel-tip-shape.mjs', 'scripts/audit-vessel-ends.mjs', 'scripts/lib/nerve-schematics.mjs', 'scripts/lib/vessel-frames.mjs', 'scripts/lib/vessel-segments.mjs', 'scripts/lib/tube-tips.mjs', 'scripts/lib/region-entry.ts', 'app/mj-part-regions.ts', 'public/models/atlas.json', 'public/models/atlas-stream.json', 'app/anatomy-source-overrides.json', ...STREAMS.filter(s => !s.startsWith('vessel-ends')).map(s => 'public/models/' + s)];
 const hash = createHash('sha256').update(inputs.map(f => fs.readFileSync(file(f))).join('')).digest('hex');
 try { if (fs.readFileSync(stamp, 'utf8') === hash && fs.existsSync(manifest)) { console.log('Vessel ends: up to date.'); process.exit(0); } } catch {}
 
@@ -28,7 +28,15 @@ const GAP_MM = 12, FADE_RADIUS = .0018;
 
 const unshaped = new Set(JSON.parse(fs.readFileSync(file('public/models/atlas-stream.json'), 'utf8')).shapedVesselTips?.unshaped ?? []);   // tips the stream step found no wall to narrow: they keep the old cone
 // tips shaped by the stream step, or no end at all (the vessel carries on past them), get no cone
-const rows = auditEnds(), plan = process.env.MJ_NO_TIP_SHAPE ? {tapers: [], buried: []} : await planTips(rows), shapedTips = new Set([...plan.tapers.filter(t => !unshaped.has(tipKey(t.row))), ...plan.buried].map(t => t.row)), parts = new Map(atlas.parts.map(p => [p.id, p])), cache = new Map();
+// A vessel the stream step swept again (scripts/lib/vessel-resweep.mjs) has the surface of its new tube only: the ends the source mesh showed inside crumpled stretches (sheet edges, fan tips) are gone with that surface, and an end piece or a bridge built for one
+// of them would float or reach into the bone. An end is kept when it lies within 12 mm of one of its two ends.
+const resweepEnds = (() => { try { return JSON.parse(fs.readFileSync(file('work/resweep-ends.json'), 'utf8')); } catch { return {}; } })();
+const onNewTube = (id, p) => {
+  // only the two ends of the new tube: the audits read the delivered tube (scripts/lib/full-atlas.mjs), so the ends the source showed along the way (stubs of side branches the sweep dropped) are not ends any more; a bridge built for one of them
+  // curls back on itself beside the vein (the knot of stacked green collars at the right inferior gluteal vein)
+  const t = resweepEnds[id]; return !t || t.ends.some(e => Math.hypot(p[0] - e[0], p[1] - e[1], p[2] - e[2]) < .012);
+};
+const rows = auditEnds().filter(r => onNewTube(r.id, r.at)), plan = process.env.MJ_NO_TIP_SHAPE ? {tapers: [], buried: []} : await planTips(rows), shapedTips = new Set([...plan.tapers.filter(t => !unshaped.has(tipKey(t.row))), ...plan.buried].map(t => t.row)), parts = new Map(atlas.parts.map(p => [p.id, p])), cache = new Map();
 /** Welded surface graph of a vessel mesh (cached). */
 function surface(id) {
   if (!cache.has(id)) { const g = geom(parts.get(id)); cache.set(id, weldSurface(g.pos, g.idx)); }
@@ -237,7 +245,8 @@ function targetOutOfBone(r, t, to) {
   }
   return best?.to ?? null;
 }
-const planned = gapRows.filter(bridgeable).filter(r => !onRemovedTail(r.id, r.capAt)), mutual = new Set();
+const planned = gapRows.filter(bridgeable).filter(r => !onRemovedTail(r.id, r.capAt)), mutual = new Set();   // a vessel swept again keeps only the bridges at the ends of its new tube
+
 let bridged = 0;
 for (const r of planned) {
   if (r.kind === 'end-to-end') { // two ends facing each other would get two tubes: keep one
@@ -298,6 +307,27 @@ const groinReport = [];
   }
   console.log('Groin weld: ' + groinReport.map(r => `${r.pair}: ${r.status}${r.status === 'built' ? ` (${r.lengthMm} mm, r ${r.rimRadiusMm}>${r.femoralRadiusMm} mm; ${r.branches.map(b => b.name + ' ' + b.status).join(', ') || 'no branches to join'})` : ''}`).join('; '));
   fs.mkdirSync(file('work/'), {recursive: true}); fs.writeFileSync(file('work/groin-weld.json'), JSON.stringify(groinReport));
+}
+// Pelvic vein chains (2026-12-05, user: the internal iliac vein and its tributaries read as blocks, broken, flat cuts, kinked): the internal iliac vein is drawn as three (left) or six (right) pieces of one name. Where the end of one piece
+// meets the end of another (facing each other, centres within 6.5 mm), a short tube of their own widths, tangent to both, joins them, so there is no flat cut and no kink at the joint. Ends that only rest against the side of a piece (a tributary) are not touched.
+const CHAIN_VEINS = /^(?:Left|Right) internal iliac vein$/, chainReport = [];
+{
+  const ends = rows.filter(r => CHAIN_VEINS.test(parts.get(r.id)?.name ?? '')).map(r => ({r, f: endFrame(r.id, r.at)})).filter(e => e.f);
+  const used = new Set();
+  for (let i = 0; i < ends.length; i++) for (let j = i + 1; j < ends.length; j++) {
+    const A = ends[i], B = ends[j]; if (A.r.id === B.r.id || parts.get(A.r.id).name !== parts.get(B.r.id).name) continue;
+    const ka = A.r.id + '@' + i, kb = B.r.id + '@' + j; if (used.has(ka) || used.has(kb)) continue;
+    const gap = len(sub(A.f.center, B.f.center)); if (process.env.MJ_DEBUG_CHAIN && gap < .02) console.log('chain candidate', A.r.id, B.r.id, 'gap mm', (gap * 1e3).toFixed(1), 'dot', dot3(A.f.dir, B.f.dir).toFixed(2), A.r.kind, B.r.kind);
+    if (gap > .0065 || dot3(A.f.dir, B.f.dir) > -.5) continue;   // facing ends only
+    const rA = A.f.radius, rB = B.f.radius, path = bridgePath(A.f.center, A.f.dir, B.f.center, B.f.dir.map(x => -x), {n: 7, back: Math.max(.0015, rA * .5), over: .0005});
+    // a bridge shorter than the widths adds nothing the two cut faces do not already cover: the tube is built for any gap, its length is at least 2 mm so that the audit counts it as a connector
+    const l = path.slice(1).reduce((a, q, k) => a + len(sub(q, path[k])), 0);
+    piece(A.r.id, tube(path, rA * 1.02, rB * 1.02, Math.max(14, Math.ceil(l * 1e3 / 1.0)), 12), A.r.at, 'bridge'); farEnds.push({id: A.r.id, join: B.r.id, at: B.f.center});
+    used.add(ka); used.add(kb);
+    chainReport.push({name: parts.get(A.r.id).name, a: A.r.id, b: B.r.id, gapMm: +(gap * 1e3).toFixed(1), radiiMm: [+(rA * 1e3).toFixed(2), +(rB * 1e3).toFixed(2)], lengthMm: +(l * 1e3).toFixed(1)});
+  }
+  console.log('Pelvic vein chain welds: ' + (chainReport.length ? chainReport.map(r => `${r.name} ${r.a}-${r.b} (${r.gapMm} mm apart, r ${r.radiiMm.join('>')} mm, tube ${r.lengthMm} mm)`).join('; ') : 'none'));
+  fs.mkdirSync(file('work/'), {recursive: true}); fs.writeFileSync(file('work/vein-chain-welds.json'), JSON.stringify(chainReport));
 }
 // The far ends of the connectors and bridges are checked once more against every vessel that is known not to belong to the tree of their own vessel (scripts/test-connector-ends.mjs reads the result).
 {
