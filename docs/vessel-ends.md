@@ -615,7 +615,7 @@
 | Left subclavian vein (FJ3486) | gap × 2 | 2.7 | 4.4 | 8.1 |
 | Left ascending lumbar vein (FJ3493) | enters × 14 | 2.5 | 2.8 | 0.2 |
 | Left ascending lumbar vein (FJ3493) | gap × 1 | 2 | 3.9 | 6.8 |
-| Left dorsal artery of penis (FJ3496) | enters × 5 | 0 | 14 | 0.1 |
+| Left dorsal artery of penis (FJ3496) | enters × 5 | 0 | 6.5 | 0.5 |
 | Left gastric artery (FJ3499) | gap × 2 | 2.2 | 2.8 | Infinity |
 | Left gastric artery (FJ3499) | enters × 1 | 0 | 21.2 | 1.1 |
 | Left gastric vein (FJ3500) | gap × 1 | 1.7 | 2.9 | 5.9 |
@@ -669,7 +669,7 @@
 | Right subclavian vein (FJ3587) | gap × 1 | 2.3 | 5.2 | 8.2 |
 | Right colic artery (FJ3590) | enters × 7 | 2.1 | 3.9 | 0 |
 | Right colic vein (FJ3591) | enters × 4 | 2.2 | 4.3 | 0.7 |
-| Right dorsal artery of penis (FJ3592) | enters × 3 | 0 | 15.4 | 0 |
+| Right dorsal artery of penis (FJ3592) | enters × 3 | 0 | 9.3 | 0.3 |
 | Right gastric artery (FJ3594) | gap × 1 | 1.4 | 12 | 4.5 |
 | Right gastro-epiploic artery (FJ3596) | enters × 1 | 0 | 3 | 0.3 |
 | Right gastroepiploic vein (FJ3597) | enters × 2 | 0 | 3.8 | 0.4 |
