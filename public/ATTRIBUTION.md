@@ -183,3 +183,10 @@ The prostate detail package (`models/organ/prostate/`, built by `scripts/organ-a
 - Modified: the zones, ducts, utricle, colliculus, seminal vesicles and vasa deferentia are fitted onto the BodyParts3D prostate and seminal vesicles (box fit and one smooth warp for the whole assembly), welded, and the finest ducts are reduced; the two sides of the seminal vesicles are separated; the zones are merged into one surface with a zone marking.
 - The bladder, the urethra and the rectum are BodyParts3D meshes (CC BY 4.0).
 
+## Testis and epididymis detail mode (睪丸與副睪)
+
+The testis detail package (`models/organ/testis/`, built by `scripts/organ-atlas/testis.mjs`) shows both testes and epididymides.
+
+- Model: BodyParts3D (DBCLS), https://dbarchive.biosciencedbc.jp/en/bodyparts3d/ , license CC BY 4.0 (the same atlas meshes as the main anatomy view).
+- Modified: the testes are welded and subdivided twice for a smooth surface. The epididymides and the start of the vasa deferentia are schematic tubes (示意) built in this project along the back border of each testis (the atlas epididymis is only a small cap); the head, body and tail are marked on the tube.
+

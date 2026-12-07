@@ -450,6 +450,16 @@
       "origin": "Prostate and seminal vesicle detail package. Prostate zones, base and apex, prostatic ducts, ejaculatory ducts, utricle, seminal colliculus, seminal vesicles and the pelvic part of the vasa deferentia: 3D Reference Object Library prostate-male v1.2 (HuBMAP / Human Reference Atlas), fitted onto the BodyParts3D prostate and seminal vesicles (modified). Bladder, urethra and rectum: BodyParts3D (CC BY 4.0).",
       "url": "https://humanatlas.io",
       "pinned_by": "scripts/organ-atlas/prostate.mjs (sha256 of the source file)"
+    },
+    {
+      "id": "testis-detail-atlas",
+      "files": [
+        "models/organ/testis/*"
+      ],
+      "license": "CC BY 4.0",
+      "origin": "Testis and epididymis detail package. Testes: BodyParts3D meshes of the atlas, subdivided for a smooth surface (modified). Epididymides and start of the vasa deferentia: schematic tubes built in this project along the back border of each testis (示意); head, body and tail are marked on the tube.",
+      "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/",
+      "pinned_by": "scripts/organ-atlas/testis.mjs"
     }
   ],
   "checked_not_used": [

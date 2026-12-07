@@ -93,6 +93,12 @@ export const ORGAN_QUIZ: Record<OrganId, OrganQuiz> = {
     systems: ['viscera'], frame: {x: .1, z: [-.08, .02], organ: true},
     sections: [section('all', '全部', 'All'), section('zones', '前列腺的各帶', 'Zones of the prostate'), section('ends', '前列腺底與尖', 'Base and apex'), section('vesicles', '精囊', 'Seminal vesicles'), section('vasa', '輸精管骨盆段', 'Vasa deferentia (pelvic part)'), section('ducts', '內部：管道與精阜', 'Inside: ducts and colliculus')],
   },
+  testis: {
+    label: '睪丸與副睪', english: 'Testis and epididymis', tag: '睪丸篇', blurb: '左右睪丸、副睪，以及副睪的頭、體、尾',
+    scope: '採用睪丸與副睪詳細模型（男性，解剖姿勢，由前方觀看）。睪丸取自圖譜並細分成平滑表面；副睪與輸精管起始段是在本專案依睪丸形狀建立的示意管狀模型，頭、體、尾標示在副睪上，邊界為示意。睪丸白膜、曲細精管、輸出小管、鞘膜、精索、蔓狀靜脈叢、提睪肌、陰囊與睪丸附件只有資訊卡。',
+    systems: ['viscera'], frame: {x: .1, z: [.02, .09], organ: true},
+    sections: [section('all', '全部', 'All'), section('testis', '左右睪丸', 'Testes'), section('vas', '輸精管陰囊段', 'Vasa deferentia (scrotal part)'), section('parts', '副睪的頭、體、尾', 'Head, body and tail of the epididymis')],
+  },
 };
 export const organQuizRegion = (id: OrganId): QuizRegionDef => {
   const o = ORGAN_QUIZ[id];
