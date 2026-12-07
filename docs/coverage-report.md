@@ -665,7 +665,7 @@
 
 ## 頭部 I（顏面、腮腺、頭皮）　`解剖_0929`
 
-已有 94　·　UI 搵唔到 0　·　模型冇 62　·　骨標誌 7　·　雜訊 35
+已有 96　·　UI 搵唔到 0　·　模型冇 60　·　骨標誌 7　·　雜訊 35
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -679,7 +679,6 @@
 - Lower group of oral muscles
 - Auricular muscles（耳肌）
 - Marginal mandibular branch（邊緣下頷支）
-- External jugular v（外頸靜脈）
 - supratrochlear v（滑車上靜脈）
 - Lateral nasal v（走一路收集鼻外側靜脈）
 - Superior labial v（上唇靜脈）
@@ -687,7 +686,6 @@
 - Retromandibular vein（下頷後靜脈）
 - Superior ophthalmic vein（上眼靜脈）
 - Posterior auricular vein（耳後靜脈）
-- External jugular vein（外頸靜脈）
 - Danger Triangle
 - Auriculotemporal nerve（耳顳神經）
 - Otic ganglion
@@ -738,7 +736,7 @@
 
 ## 頭部 II　`解剖_1013`
 
-已有 112　·　UI 搵唔到 0　·　模型冇 115　·　骨標誌 20　·　雜訊 57
+已有 113　·　UI 搵唔到 0　·　模型冇 114　·　骨標誌 20　·　雜訊 57
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -809,7 +807,6 @@
 - statement about the facial vein
 - infraorbital and infratrochlear vein
 - through superior ophthalmic vein
-- external jugular vein
 - fibers innvervating the Parotid Gland
 - Lesser Petrosal N
 - N B. Lesser Petrosal N
@@ -888,16 +885,10 @@
 - Pretracheal Fascia（頸部深筋膜的氣管前層）
 - greater Occipital triangle cervical a
 - Posterior Triangle Supraclavian triangle
-- Ext. Jugular v
 - Cervical Carotid triangle Plexus
-- External jugular v（外頸靜脈）
 - Supraclavicular n（鎖骨上神經）
 - Middle Scalene m（中斜角肌）
-- Superior laryngeal a（上喉動脈）
 - Spinal accessory n（副神經）
-- Ansa cervicalis Superior root
-- Internal laryngeal n（內喉神經）
-- Anterior jugular v（前頸靜脈）
 - Commom facial v（匯入總顏面靜脈）
 - marginal mandibular branch（下頷緣支）
 - supraclavicular space
@@ -905,7 +896,6 @@
 - brachiocephalic trunk
 - muller muscle
 - Stella ganglion
-- External jugular vein
 - superior thyroid v（下甲狀腺靜脈）
 - middle thyroid v
 - inferior thyroid v（下甲狀腺靜脈）
@@ -919,14 +909,12 @@
 - middle thyroid a
 - ansa cervicalis D. sympathetic trunk
 - Supraclavicular nerve
-- Ant. jugular vein
 - Stellate ganglion（星狀神經節）
 - cervicothoracic ganglion
 - Inferior Sympathetic ganglion
 - Decendens hypoglossi
 - carotid sheath（頸動脈鞘）
 - sternocleidomastoid m. , scm（胸鎖乳突肌）
-- ansa cervicalis（頸襻）
 - greater auricular（耳大神經）
 - decendens hypoglossi/ansa cervicalis superior root（頸襻上根）
 - facial n., cn vii（顏面神經）
@@ -1172,16 +1160,10 @@
 - Pharyngobasilar fascia
 - Sup. Cervical sympathetic ganglion（交感神經的上頸神經節）
 - Otic ganglion（腮腺中的耳下腺）
-- ext. laryngeal n
-- Int. laryngeal n
 - Carotid triangle A
-- external jugular vein
-- external laryngeal nerve
 - inferior laryngeal nerve
-- internal laryngeal nerve
 - thoracic duct B. thyrocervical trunk
 - intrinsic laryngeal muscles
-- laryngeal muscles
 - Superficial cervical lymph nodes
 - deep cervical lymph nodes
 - prevertebral fascia

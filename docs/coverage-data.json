@@ -11481,6 +11481,14 @@
      "system": "skeletal"
     },
     {
+     "term": "External jugular v",
+     "zh": "外頸靜脈",
+     "kind": "exact",
+     "model": "Left external jugular vein",
+     "source": "paokao",
+     "system": "venous"
+    },
+    {
      "term": "Internal jugular v",
      "zh": "內頸靜脈",
      "kind": "exact",
@@ -11543,6 +11551,14 @@
      "model": "Meningeal branch of maxillary nerve",
      "source": "nerve",
      "system": "nervous"
+    },
+    {
+     "term": "External jugular vein",
+     "zh": "外頸靜脈",
+     "kind": "exact",
+     "model": "Left external jugular vein",
+     "source": "paokao",
+     "system": "venous"
     },
     {
      "term": "Subclavian vein",
@@ -11924,10 +11940,6 @@
      "zh": "邊緣下頷支"
     },
     {
-     "term": "External jugular v",
-     "zh": "外頸靜脈"
-    },
-    {
      "term": "supratrochlear v",
      "zh": "滑車上靜脈"
     },
@@ -11954,10 +11966,6 @@
     {
      "term": "Posterior auricular vein",
      "zh": "耳後靜脈"
-    },
-    {
-     "term": "External jugular vein",
-     "zh": "外頸靜脈"
     },
     {
      "term": "Danger Triangle",
@@ -12865,6 +12873,14 @@
      "system": "venous"
     },
     {
+     "term": "external jugular vein",
+     "zh": null,
+     "kind": "exact",
+     "model": "Left external jugular vein",
+     "source": "paokao",
+     "system": "venous"
+    },
+    {
      "term": "the infraorbital artery",
      "zh": null,
      "kind": "contained",
@@ -13336,10 +13352,6 @@
      "zh": null
     },
     {
-     "term": "external jugular vein",
-     "zh": null
-    },
-    {
      "term": "fibers innvervating the Parotid Gland",
      "zh": null
     },
@@ -13721,12 +13733,28 @@
      "system": "arterial"
     },
     {
+     "term": "Ext. Jugular v",
+     "zh": null,
+     "kind": "exact",
+     "model": "Left external jugular vein",
+     "source": "paokao",
+     "system": "venous"
+    },
+    {
      "term": "Omohyoid m",
      "zh": "肩胛舌骨肌",
      "kind": "exact",
      "model": "Left omohyoid",
      "source": "atlas",
      "system": "muscular"
+    },
+    {
+     "term": "External jugular v",
+     "zh": "外頸靜脈",
+     "kind": "exact",
+     "model": "Left external jugular vein",
+     "source": "paokao",
+     "system": "venous"
     },
     {
      "term": "Great auricular n",
@@ -13985,11 +14013,35 @@
      "system": "arterial"
     },
     {
+     "term": "Superior laryngeal a",
+     "zh": "上喉動脈",
+     "kind": "contained",
+     "model": "Left internal branch of superior laryngeal nerve",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
      "term": "Hypoglossal n",
      "zh": "舌下神經",
      "kind": "exact",
      "model": "Hypoglossal nerve (XII)",
      "source": "nerve",
+     "system": "nervous"
+    },
+    {
+     "term": "Ansa cervicalis Superior root",
+     "zh": null,
+     "kind": "exact",
+     "model": "Left superior root of ansa cervicalis",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
+     "term": "Internal laryngeal n",
+     "zh": "內喉神經",
+     "kind": "contained",
+     "model": "Left internal branch of superior laryngeal nerve",
+     "source": "paokao",
      "system": "nervous"
     },
     {
@@ -13999,6 +14051,14 @@
      "model": "Left geniohyoid",
      "source": "atlas",
      "system": "muscular"
+    },
+    {
+     "term": "Anterior jugular v",
+     "zh": "前頸靜脈",
+     "kind": "exact",
+     "model": "Left anterior jugular vein",
+     "source": "paokao",
+     "system": "venous"
     },
     {
      "term": "Lingual n",
@@ -14087,6 +14147,14 @@
      "model": "Ganglia of sympathetic trunk",
      "source": "nerve",
      "system": "nervous"
+    },
+    {
+     "term": "External jugular vein",
+     "zh": null,
+     "kind": "exact",
+     "model": "Left external jugular vein",
+     "source": "paokao",
+     "system": "venous"
     },
     {
      "term": "Internal jugular vein",
@@ -14249,6 +14317,14 @@
      "system": "nervous"
     },
     {
+     "term": "Ant. jugular vein",
+     "zh": null,
+     "kind": "exact",
+     "model": "Left anterior jugular vein",
+     "source": "paokao",
+     "system": "venous"
+    },
+    {
      "term": "Splenius capitis",
      "zh": null,
      "kind": "exact",
@@ -14271,6 +14347,14 @@
      "model": "Inferior oblique part of left longus colli",
      "source": "atlas",
      "system": "muscular"
+    },
+    {
+     "term": "ansa cervicalis",
+     "zh": "頸襻",
+     "kind": "exact",
+     "model": "Left ansa cervicalis",
+     "source": "paokao",
+     "system": "nervous"
     },
     {
      "term": "posterior belly of digastric",
@@ -14396,16 +14480,8 @@
      "zh": null
     },
     {
-     "term": "Ext. Jugular v",
-     "zh": null
-    },
-    {
      "term": "Cervical Carotid triangle Plexus",
      "zh": null
-    },
-    {
-     "term": "External jugular v",
-     "zh": "外頸靜脈"
     },
     {
      "term": "Supraclavicular n",
@@ -14416,24 +14492,8 @@
      "zh": "中斜角肌"
     },
     {
-     "term": "Superior laryngeal a",
-     "zh": "上喉動脈"
-    },
-    {
      "term": "Spinal accessory n",
      "zh": "副神經"
-    },
-    {
-     "term": "Ansa cervicalis Superior root",
-     "zh": null
-    },
-    {
-     "term": "Internal laryngeal n",
-     "zh": "內喉神經"
-    },
-    {
-     "term": "Anterior jugular v",
-     "zh": "前頸靜脈"
     },
     {
      "term": "Commom facial v",
@@ -14461,10 +14521,6 @@
     },
     {
      "term": "Stella ganglion",
-     "zh": null
-    },
-    {
-     "term": "External jugular vein",
      "zh": null
     },
     {
@@ -14524,10 +14580,6 @@
      "zh": null
     },
     {
-     "term": "Ant. jugular vein",
-     "zh": null
-    },
-    {
      "term": "Stellate ganglion",
      "zh": "星狀神經節"
     },
@@ -14550,10 +14602,6 @@
     {
      "term": "sternocleidomastoid m. , scm",
      "zh": "胸鎖乳突肌"
-    },
-    {
-     "term": "ansa cervicalis",
-     "zh": "頸襻"
     },
     {
      "term": "greater auricular",
@@ -17241,6 +17289,22 @@
      "system": "skeletal"
     },
     {
+     "term": "ext. laryngeal n",
+     "zh": null,
+     "kind": "contained",
+     "model": "Left external branch of superior laryngeal nerve",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
+     "term": "Int. laryngeal n",
+     "zh": null,
+     "kind": "contained",
+     "model": "Left internal branch of superior laryngeal nerve",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
      "term": "laryngeal n",
      "zh": null,
      "kind": "contained",
@@ -17297,12 +17361,36 @@
      "system": "arterial"
     },
     {
+     "term": "external jugular vein",
+     "zh": null,
+     "kind": "exact",
+     "model": "Left external jugular vein",
+     "source": "paokao",
+     "system": "venous"
+    },
+    {
      "term": "internal jugular vein",
      "zh": null,
      "kind": "exact",
      "model": "Left internal jugular vein",
      "source": "atlas",
      "system": "venous"
+    },
+    {
+     "term": "external laryngeal nerve",
+     "zh": null,
+     "kind": "contained",
+     "model": "Left external branch of superior laryngeal nerve",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
+     "term": "internal laryngeal nerve",
+     "zh": null,
+     "kind": "contained",
+     "model": "Left internal branch of superior laryngeal nerve",
+     "source": "paokao",
+     "system": "nervous"
     },
     {
      "term": "recurrent laryngeal nerve",
@@ -17335,6 +17423,14 @@
      "model": "4/4 members",
      "source": "atlas",
      "system": "muscular"
+    },
+    {
+     "term": "laryngeal muscles",
+     "zh": null,
+     "kind": "contained",
+     "model": "Left internal branch of superior laryngeal nerve",
+     "source": "paokao",
+     "system": "nervous"
     },
     {
      "term": "sympathetic trunk",
@@ -17636,31 +17732,11 @@
      "zh": "腮腺中的耳下腺"
     },
     {
-     "term": "ext. laryngeal n",
-     "zh": null
-    },
-    {
-     "term": "Int. laryngeal n",
-     "zh": null
-    },
-    {
      "term": "Carotid triangle A",
      "zh": null
     },
     {
-     "term": "external jugular vein",
-     "zh": null
-    },
-    {
-     "term": "external laryngeal nerve",
-     "zh": null
-    },
-    {
      "term": "inferior laryngeal nerve",
-     "zh": null
-    },
-    {
-     "term": "internal laryngeal nerve",
      "zh": null
     },
     {
@@ -17669,10 +17745,6 @@
     },
     {
      "term": "intrinsic laryngeal muscles",
-     "zh": null
-    },
-    {
-     "term": "laryngeal muscles",
      "zh": null
     },
     {
