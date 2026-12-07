@@ -188,6 +188,8 @@ export const TRUNK_WHOLES: TrunkWhole[] = [
   ]},
 ];
 /** Meshes of the model that mark a region of another structure (a patch lifted a fraction of a millimetre off its host). They are asked as a structure of their own, and the host's question counts a tap on them as right too. */
-export const TRUNK_SURFACE_PARTS: Record<string, {host: string}> = {
+export const TRUNK_SURFACE_PARTS: Record<string, {host: string; hostFemale?: string}> = {
   'bulb of penis': {host: 'corpus spongiosum of penis'},
+  /** The part of the urethra that crosses the perineal membrane: marked on the male urethra and, as its own mesh, on the female urethra. */
+  'membranous urethra': {host: 'urethra', hostFemale: 'female urethra'},
 };

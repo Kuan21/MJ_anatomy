@@ -36,8 +36,9 @@ for (const id of regions) {
     assert.ok(s.meshIds.length || s.parts?.length, `${s.name}: has a mesh or is made of parts`);
     // parts are structures of the same catalogue, of the same system; a structure with no mesh of its own is made only of parts that have one
     for (const pid of s.parts ?? []) {
-      const part = catalogue.structures.find(x => x.id === pid);
-      assert.ok(part && part.system === s.system && part.meshIds.length && !part.parts?.length, `${s.name}: part ${pid} is a structure of the same system with a mesh`);
+      // a part may be the context copy of the host's own sex (the female membranous urethra shares its name with the male one, so it is never asked on its own)
+      const part = full.structures.find(x => x.id === pid);
+      assert.ok(part && (!part.contextOnly || part.sex === s.sex) && part.system === s.system && part.meshIds.length && !part.parts?.length, `${s.name}: part ${pid} is a structure of the same system with a mesh`);
       assert.ok(!s.meshIds.length ? part.side === s.side : true, `${s.name}: parts lie on the same side`);
     }
     assert.equal(s.sections.length, 1, `${s.name}: one section`);

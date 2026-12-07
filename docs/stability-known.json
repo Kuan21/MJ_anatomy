@@ -4726,6 +4726,20 @@
    "fraction": 0.336,
    "severity": 17
   },
+  "stretch|PK:Left superior root of ansa cervicalis|head extension 35": {
+   "name": "Left superior root of ansa cervicalis",
+   "measure": 8,
+   "reason": "triangles stretch beyond 2x at head extension 35: the superior root runs from the hypoglossal nerve (carried with the head) down the carotid sheath (neck skin weights), so it lengthens when the head extends; not a connection error (使用者 2026-12-05 批准，同 11/22 顏面動脈 stretch 例外); remove when the neck skin weights are smoothed and it stays under 2x",
+   "fraction": 0.011428571428571429,
+   "severity": 2.1
+  },
+  "stretch|PK:Right superior root of ansa cervicalis|head extension 35": {
+   "name": "Right superior root of ansa cervicalis",
+   "measure": 16,
+   "reason": "triangles stretch beyond 2x at head extension 35: the superior root runs from the hypoglossal nerve (carried with the head) down the carotid sheath (neck skin weights), so it lengthens when the head extends; not a connection error (使用者 2026-12-05 批准，同 11/22 顏面動脈 stretch 例外); remove when the neck skin weights are smoothed and it stays under 2x",
+   "fraction": 0.022857142857142857,
+   "severity": 2.2
+  },
   "stretch|PK:Left facial artery|head extension 35": {
    "name": "Left facial artery",
    "measure": 3,

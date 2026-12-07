@@ -439,6 +439,8 @@ const SCHEMATIC_NOTE_EN2='Schematic model: neither BodyParts3D nor Z-Anatomy has
 function paokaoProfile(rawName:string,system:SystemId,part?:Part):StructureProfile{
  const card=part?PAOKAO[part.id]:undefined;
  if(!card)return baseStructureProfile(rawName,system,part);
+ // a part of a muscle marked on its surface (the two heads of sternocleidomastoid) shows the muscle card of that part (app/mj-muscle-facts-parts.ts), like every other muscle
+ if(card.kind==='region'&&system==='muscular')return baseStructureProfile(rawName,system,part);
  const [en,zh]=KIND_LABEL[card.kind]??['Structure','構造'];
 
  // Lung structures: the category and the fields follow the type of structure (see scripts/paokao-structures/lung-cards.mjs); fields without content are not shown.
@@ -454,7 +456,7 @@ function paokaoProfile(rawName:string,system:SystemId,part?:Part):StructureProfi
  const k=card.kind,vessel=k==='artery'||k==='vein'||k==='vessel';
  if(k==='muscle'){L('Origin','起點',card.origin);L('Insertion','止點',card.insertion);L('Innervation','神經支配',card.nerve);L('Action','作用',card.action);}
  else if(k==='tendon'){L('Origin','起點',card.origin);L('Course','走向與通道',card.course);L('Insertion','止點',card.insertion);L('Function','功能',card.action);}
- else if(card.model==='cut'||card.model==='zanatomy'||card.model==='procedural'){L('Attachments','附著',card.origin);L('Course and relations','走向／位置關係',card.course);if(card.insertion)L('Insertion','止點',card.insertion);L('Function','功能',card.action??card.supply);}
+ else if((card.model==='cut'||card.model==='zanatomy'||card.model==='procedural')&&k!=='organ'&&k!=='gland'){L('Attachments','附著',card.origin);L('Course and relations','走向／位置關係',card.course);if(card.insertion)L('Insertion','止點',card.insertion);L('Function','功能',card.action??card.supply);}
  else if(k==='space'){L('Boundaries','邊界',card.origin);L('Location','位置',card.course);L('Contents','內容物',card.supply);}
  else if(vessel){
   L('Origin','來源',card.origin);L('Course','走向',card.course);
