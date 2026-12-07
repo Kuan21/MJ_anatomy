@@ -41,12 +41,63 @@ export const ORGAN_QUIZ: Record<OrganId, OrganQuiz> = {
     frame: {x: .15, z: [-.06, .12]},
     sections: [section('all', '全部', 'All'), section('zones', '肝葉與膽囊各部', 'Lobes and parts'), section('marks', '肝門、裸區與腹膜附著', 'Porta hepatis, bare area and peritoneal attachments'), section('ligaments', '肝的韌帶', 'Ligaments of the liver'), section('ducts', '膽管', 'Bile ducts'), section('arteries', '動脈', 'Arteries'), section('veins', '靜脈', 'Veins'), section('nerves', '神經', 'Nerves')],
   },
+  bladder: {
+    label: '膀胱', english: 'Urinary bladder', tag: '膀胱篇', blurb: '膀胱的尖、體、底、頸，膀胱三角、輸尿管間嵴、左右輸尿管口與頸部平滑肌',
+    scope: '採用膀胱詳細模型（男性膀胱，解剖姿勢，由前方觀看）。膀胱壁、三角區、輸尿管口與頸部肌由參考圖譜的膀胱模型對位到圖譜膀胱後修改而成；尖、體、底、頸是標示在同一個膀胱表面上的位置，邊界為示意。壁層、黏膜、正中臍韌帶、膀胱垂與尿道內口只有資訊卡。',
+    systems: ['viscera'], frame: {x: .1, z: [-.06, .06], organ: true},
+    sections: [section('all', '全部膀胱', 'Urinary bladder'), section('zones', '尖、體、底、頸', 'Apex, body, fundus and neck'), section('interior', '內部：三角區與輸尿管口', 'Inside: trigone and orifices')],
+  },
   intestines: {
     label: '小腸與大腸', english: 'Small and large intestine', tag: '腸篇',
     blurb: '空腸、迴腸、迴盲部與闌尾，結腸各段、結腸彎、結腸帶、結腸袋與腸脂垂，直腸、肛管與肛門，腸繫膜，以及腸的動脈、靜脈與神經',
     scope: '採用小腸與大腸的詳細模型（解剖姿勢，由前方觀看）。結腸各段、結腸袋、結腸彎、迴盲瓣、直腸、肛管與肛門都是標示在模型表面上的位置，邊界為示意；腸脂垂、空腸動脈、迴腸動脈、下腸繫膜神經節與各神經叢是依一般描述畫成的示意模型。',
     frame: {x: .17, z: [-.1, .12]},
     sections: [section('all', '全部', 'All'), section('organs', '小腸、大腸與闌尾', 'Bowel and appendix'), section('zones', '結腸與直腸各部', 'Parts of the colon and rectum'), section('marks', '結腸袋、結腸彎、迴盲瓣與肛門', 'Haustra, flexures, valve and anus'), section('wall', '結腸帶與腸脂垂', 'Taeniae and omental appendices'), section('peritoneum', '腸繫膜', 'Mesenteries'), section('muscles', '相關肌肉', 'Related muscles'), section('arteries', '動脈', 'Arteries'), section('veins', '靜脈', 'Veins'), section('nerves', '神經', 'Nerves')],
+  },
+  uterus: {
+    label: '子宮、輸卵管與卵巢', english: 'Uterus, uterine tubes and ovaries', tag: '子宮輸卵管卵巢篇', blurb: '子宮的底、體、峽、頸與子宮腔、頸管、內外口，輸卵管四部與間質部，卵巢的各面各緣與髓質、濾泡，陰道與前、後陰道穹窿，韌帶與子宮血管',
+    scope: '採用子宮、輸卵管與卵巢詳細模型（女性，解剖姿勢，由前方觀看）。子宮、輸卵管、卵巢、陰道與韌帶取自參考圖譜的女性骨盆模型；子宮腔、頸管、卵巢髓質與濾泡為示意；卵巢的上下端、前後緣與內外側面，以及前、後陰道穹窿，是標示在模型表面上的位置，邊界為示意。肌層、內膜、外膜、皮質、黃體、白體、卵巢血管與陷凹只有資訊卡。',
+    systems: ['viscera', 'arterial', 'venous'], frame: {x: .13, z: [-.1, .06], organ: true},
+    sections: [section('all', '全部', 'All'), section('uterus', '子宮', 'Uterus'), section('tubes', '輸卵管', 'Uterine tubes'), section('ovaries', '卵巢的各部分與各面', 'Ovaries: parts and surfaces'), section('vagina', '陰道與穹窿', 'Vagina and fornices'), section('interior', '內部：子宮腔、髓質與濾泡', 'Inside: cavity, medulla and follicles'), section('ligaments', '韌帶與腹膜褶', 'Ligaments and peritoneal folds'), section('vessels', '子宮動脈與靜脈', 'Uterine arteries and veins')],
+  },
+  peritoneum: {
+    label: '腹膜', english: 'Peritoneum', tag: '腹膜篇',
+    blurb: '大網膜、小網膜（肝胃韌帶、肝十二指腸韌帶）、小腸繫膜與其根部、橫結腸繫膜、乙狀結腸繫膜、臍襞與臍韌帶，以及網膜孔與直腸膀胱陷凹',
+    scope: '採用腹膜的詳細模型（解剖姿勢，由前方觀看）。器官淡化作為定位；大網膜、小網膜、乙狀結腸繫膜、臍韌帶與臍襞是依一般描述生成的示意模型；網膜孔與直腸膀胱陷凹以半透明立體表示位置。',
+    systems: ['viscera'], frame: {x: .17, z: [-.1, .12]},
+    sections: [section('all', '全部', 'All'), section('omenta', '網膜與網膜韌帶', 'Omenta'), section('mesenteries', '腸繫膜', 'Mesenteries'), section('wall', '臍襞與臍韌帶', 'Umbilical folds and ligaments'), section('spaces', '陷凹與網膜孔', 'Recesses and omental foramen')],
+  },
+  inguinal: {
+    label: '腹股溝管', english: 'Inguinal canal', tag: '腹股溝篇',
+    blurb: '腹股溝管的前後壁、頂與底，深環與淺環（內腳、外腳），精索與三層被膜、睪丸鞘膜與白膜，精索內容物，聯合肌腱、腔隙韌帶與恥骨梳韌帶，腹股溝三角與股環、股管',
+    scope: '採用腹股溝管的詳細模型（右側、男性，解剖姿勢，由前方觀看）。肌肉、腹股溝韌帶、睪丸、輸精管與血管神經取自圖譜；兩個環、腹橫筋膜、聯合肌腱、腔隙與恥骨梳韌帶、精索被膜與細小血管是依一般描述生成的示意模型；腹股溝管、腹股溝三角與股管以半透明立體表示位置。',
+    frame: {x: .1, z: [-.04, .1]},
+    sections: [section('all', '全部', 'All'), section('eo', '腹外斜肌與淺環', 'External oblique and superficial ring'), section('coverings', '精索與睪丸的被膜', 'Coverings'), section('muscles', '腹內斜肌、腹橫肌與腹直肌', 'Deeper muscles'), section('canal', '腹股溝管與深環', 'Canal and deep ring'), section('cord', '精索', 'Spermatic cord'), section('contents', '精索內容物與睪丸', 'Contents of the cord'), section('posterior', '後壁與腹股溝三角', 'Posterior wall'), section('ligaments', '韌帶與股環', 'Ligaments and femoral ring'), section('vessels', '附近的血管與神經', 'Vessels and nerves')],
+  },
+  'abdominal-regions': {
+    label: '腹部分區', english: 'Abdominal regions', tag: '分區篇',
+    blurb: '腹部九分區、幽門平面、肋下平面、臍平面、結節間平面、棘間平面、鎖骨中線與正中矢狀面，以及臍與麥氏點',
+    scope: '採用腹部分區的模型（解剖姿勢，由前方觀看）。九個分區是皮膚表面的著色區域，平面與線是表面上的細線，臍與麥氏點是表面上的小區域；高度依一般體表定義由骨性標誌計算，位置為示意。',
+    systems: ['viscera'], frame: {x: .2, z: [-.05, .14]},
+    sections: [section('all', '全部', 'All'), section('regions', '九個分區', 'The nine regions'), section('planes', '平面與線', 'Planes and lines'), section('points', '臍與麥氏點', "Umbilicus and McBurney's point")],
+  },
+  'abdominal-lymph': {
+    label: '腹部淋巴', english: 'Abdominal lymphatics', tag: '腹部淋巴篇', blurb: '乳糜池、腸幹、左右腰幹與胸管下段',
+    scope: '採用腹部淋巴詳細模型（解剖姿勢，由前方觀看）。乳糜池、胸管起始段、腸幹與左右腰幹都是示意圓管，依一般解剖描述畫在主動脈、下腔靜脈與腰椎之間。各群淋巴結沒有模型，只能在學習時查看資訊卡，不出點選題；主動脈、下腔靜脈與椎骨只作定位參考，不出題。',
+    systems: ['viscera'], frame: {x: .1, z: [-.06, .08], organ: true},
+    sections: [section('all', '全部腹部淋巴', 'Abdominal lymphatics'), section('trunks', '淋巴幹、乳糜池與胸管', 'Lymph trunks, cisterna chyli and thoracic duct')],
+  },
+  prostate: {
+    label: '前列腺與精囊', english: 'Prostate and seminal vesicles', tag: '前列腺篇', blurb: '前列腺的各帶、底與尖，前列腺管、射精管、前列腺小囊與精阜，精囊與輸精管骨盆段',
+    scope: '採用前列腺與精囊詳細模型（男性，解剖姿勢，由前方觀看）。前列腺與各帶、管道、精囊與輸精管骨盆段由參考圖譜的男性前列腺模型對位到圖譜的前列腺與精囊後修改而成；各帶是標示在同一個前列腺表面上的位置，邊界為示意。被膜、靜脈叢、前列腺尿道、輸精管壺腹、前列腺的葉與尿道球腺只有資訊卡。',
+    systems: ['viscera'], frame: {x: .1, z: [-.08, .02], organ: true},
+    sections: [section('all', '全部', 'All'), section('zones', '前列腺的各帶', 'Zones of the prostate'), section('ends', '前列腺底與尖', 'Base and apex'), section('vesicles', '精囊', 'Seminal vesicles'), section('vasa', '輸精管骨盆段', 'Vasa deferentia (pelvic part)'), section('ducts', '內部：管道與精阜', 'Inside: ducts and colliculus')],
+  },
+  testis: {
+    label: '睪丸與副睪', english: 'Testis and epididymis', tag: '睪丸篇', blurb: '左右睪丸、副睪，以及副睪的頭、體、尾',
+    scope: '採用睪丸與副睪詳細模型（男性，解剖姿勢，由前方觀看）。睪丸取自圖譜並細分成平滑表面；副睪與輸精管起始段是在本專案依睪丸形狀建立的示意管狀模型，頭、體、尾標示在副睪上，邊界為示意。睪丸白膜、曲細精管、輸出小管、鞘膜、精索、蔓狀靜脈叢、提睪肌、陰囊與睪丸附件只有資訊卡。',
+    systems: ['viscera'], frame: {x: .1, z: [.02, .09], organ: true},
+    sections: [section('all', '全部', 'All'), section('testis', '左右睪丸', 'Testes'), section('vas', '輸精管陰囊段', 'Vasa deferentia (scrotal part)'), section('parts', '副睪的頭、體、尾', 'Head, body and tail of the epididymis')],
   },
 };
 export const organQuizRegion = (id: OrganId): QuizRegionDef => {
