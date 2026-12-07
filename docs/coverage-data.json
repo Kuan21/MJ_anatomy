@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1344,
+  "have": 1364,
   "findability": 0,
-  "missing": 1044,
+  "missing": 1024,
   "landmark": 215,
   "noise": 650
  },
@@ -5188,9 +5188,9 @@
      "term": "isthmus",
      "zh": "峽部",
      "kind": "contained",
-     "model": "Right isthmus of uterine tube",
-     "source": "female",
-     "system": "reproductive"
+     "model": "Isthmus of thyroid gland",
+     "source": "paokao",
+     "system": "endocrine"
     },
     {
      "term": "body of uterus",
@@ -6769,6 +6769,14 @@
      "system": "arterial"
     },
     {
+     "term": "pyramidal right gland",
+     "zh": "金字塔形右腺",
+     "kind": "contained",
+     "model": "Pyramidal lobe of thyroid gland",
+     "source": "paokao",
+     "system": "endocrine"
+    },
+    {
      "term": "Suprarenal artery",
      "zh": "腎上腺動脈",
      "kind": "contained",
@@ -7750,10 +7758,6 @@
     {
      "term": "Ovarian arteries",
      "zh": "卵巢動脈"
-    },
-    {
-     "term": "pyramidal right gland",
-     "zh": "金字塔形右腺"
     },
     {
      "term": "crescent-shaped left gland",
@@ -11147,10 +11151,10 @@
     {
      "term": "Parotid gland",
      "zh": "腮腺",
-     "kind": "contained",
-     "model": "Right carotid canal",
+     "kind": "exact",
+     "model": "Right parotid gland",
      "source": "paokao",
-     "system": "skeletal"
+     "system": "digestive"
     },
     {
      "term": "Epicranius muscle",
@@ -11475,10 +11479,18 @@
     {
      "term": "parotid duct",
      "zh": "耳下腺管",
-     "kind": "contained",
-     "model": "Right carotid canal",
+     "kind": "exact",
+     "model": "Right parotid duct",
      "source": "paokao",
-     "system": "skeletal"
+     "system": "digestive"
+    },
+    {
+     "term": "External jugular v",
+     "zh": "外頸靜脈",
+     "kind": "exact",
+     "model": "Left external jugular vein",
+     "source": "paokao",
+     "system": "venous"
     },
     {
      "term": "Internal jugular v",
@@ -11543,6 +11555,14 @@
      "model": "Meningeal branch of maxillary nerve",
      "source": "nerve",
      "system": "nervous"
+    },
+    {
+     "term": "External jugular vein",
+     "zh": "外頸靜脈",
+     "kind": "exact",
+     "model": "Left external jugular vein",
+     "source": "paokao",
+     "system": "venous"
     },
     {
      "term": "Subclavian vein",
@@ -11924,10 +11944,6 @@
      "zh": "邊緣下頷支"
     },
     {
-     "term": "External jugular v",
-     "zh": "外頸靜脈"
-    },
-    {
      "term": "supratrochlear v",
      "zh": "滑車上靜脈"
     },
@@ -11954,10 +11970,6 @@
     {
      "term": "Posterior auricular vein",
      "zh": "耳後靜脈"
-    },
-    {
-     "term": "External jugular vein",
-     "zh": "外頸靜脈"
     },
     {
      "term": "Danger Triangle",
@@ -12275,10 +12287,10 @@
     {
      "term": "parotid gland",
      "zh": "腮腺",
-     "kind": "contained",
-     "model": "Right carotid canal",
+     "kind": "exact",
+     "model": "Right parotid gland",
      "source": "paokao",
-     "system": "skeletal"
+     "system": "digestive"
     },
     {
      "term": "styloid process",
@@ -12865,6 +12877,14 @@
      "system": "venous"
     },
     {
+     "term": "external jugular vein",
+     "zh": null,
+     "kind": "exact",
+     "model": "Left external jugular vein",
+     "source": "paokao",
+     "system": "venous"
+    },
+    {
      "term": "the infraorbital artery",
      "zh": null,
      "kind": "contained",
@@ -13336,10 +13356,6 @@
      "zh": null
     },
     {
-     "term": "external jugular vein",
-     "zh": null
-    },
-    {
      "term": "fibers innvervating the Parotid Gland",
      "zh": null
     },
@@ -13721,12 +13737,28 @@
      "system": "arterial"
     },
     {
+     "term": "Ext. Jugular v",
+     "zh": null,
+     "kind": "exact",
+     "model": "Left external jugular vein",
+     "source": "paokao",
+     "system": "venous"
+    },
+    {
      "term": "Omohyoid m",
      "zh": "肩胛舌骨肌",
      "kind": "exact",
      "model": "Left omohyoid",
      "source": "atlas",
      "system": "muscular"
+    },
+    {
+     "term": "External jugular v",
+     "zh": "外頸靜脈",
+     "kind": "exact",
+     "model": "Left external jugular vein",
+     "source": "paokao",
+     "system": "venous"
     },
     {
      "term": "Great auricular n",
@@ -13985,11 +14017,35 @@
      "system": "arterial"
     },
     {
+     "term": "Superior laryngeal a",
+     "zh": "上喉動脈",
+     "kind": "contained",
+     "model": "Left internal branch of superior laryngeal nerve",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
      "term": "Hypoglossal n",
      "zh": "舌下神經",
      "kind": "exact",
      "model": "Hypoglossal nerve (XII)",
      "source": "nerve",
+     "system": "nervous"
+    },
+    {
+     "term": "Ansa cervicalis Superior root",
+     "zh": null,
+     "kind": "exact",
+     "model": "Left superior root of ansa cervicalis",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
+     "term": "Internal laryngeal n",
+     "zh": "內喉神經",
+     "kind": "contained",
+     "model": "Left internal branch of superior laryngeal nerve",
+     "source": "paokao",
      "system": "nervous"
     },
     {
@@ -13999,6 +14055,14 @@
      "model": "Left geniohyoid",
      "source": "atlas",
      "system": "muscular"
+    },
+    {
+     "term": "Anterior jugular v",
+     "zh": "前頸靜脈",
+     "kind": "exact",
+     "model": "Left anterior jugular vein",
+     "source": "paokao",
+     "system": "venous"
     },
     {
      "term": "Lingual n",
@@ -14089,6 +14153,14 @@
      "system": "nervous"
     },
     {
+     "term": "External jugular vein",
+     "zh": null,
+     "kind": "exact",
+     "model": "Left external jugular vein",
+     "source": "paokao",
+     "system": "venous"
+    },
+    {
      "term": "Internal jugular vein",
      "zh": null,
      "kind": "exact",
@@ -14135,6 +14207,14 @@
      "model": "Left thyrocervical trunk",
      "source": "atlas",
      "system": "arterial"
+    },
+    {
+     "term": "thyroid gland",
+     "zh": "甲狀腺",
+     "kind": "exact",
+     "model": "Thyroid gland",
+     "source": "paokao",
+     "system": "endocrine"
     },
     {
      "term": "external carotid artery",
@@ -14249,6 +14329,14 @@
      "system": "nervous"
     },
     {
+     "term": "Ant. jugular vein",
+     "zh": null,
+     "kind": "exact",
+     "model": "Left anterior jugular vein",
+     "source": "paokao",
+     "system": "venous"
+    },
+    {
      "term": "Splenius capitis",
      "zh": null,
      "kind": "exact",
@@ -14271,6 +14359,14 @@
      "model": "Inferior oblique part of left longus colli",
      "source": "atlas",
      "system": "muscular"
+    },
+    {
+     "term": "ansa cervicalis",
+     "zh": "頸襻",
+     "kind": "exact",
+     "model": "Left ansa cervicalis",
+     "source": "paokao",
+     "system": "nervous"
     },
     {
      "term": "posterior belly of digastric",
@@ -14332,9 +14428,17 @@
      "term": "isthmus",
      "zh": "融合形成較狹窄的峽部",
      "kind": "contained",
-     "model": "Right isthmus of uterine tube",
-     "source": "female",
-     "system": "reproductive"
+     "model": "Isthmus of thyroid gland",
+     "source": "paokao",
+     "system": "endocrine"
+    },
+    {
+     "term": "parathyroid",
+     "zh": "副甲狀腺",
+     "kind": "contained",
+     "model": "Right superior parathyroid gland",
+     "source": "paokao",
+     "system": "endocrine"
     },
     {
      "term": "pituitary",
@@ -14396,16 +14500,8 @@
      "zh": null
     },
     {
-     "term": "Ext. Jugular v",
-     "zh": null
-    },
-    {
      "term": "Cervical Carotid triangle Plexus",
      "zh": null
-    },
-    {
-     "term": "External jugular v",
-     "zh": "外頸靜脈"
     },
     {
      "term": "Supraclavicular n",
@@ -14416,24 +14512,8 @@
      "zh": "中斜角肌"
     },
     {
-     "term": "Superior laryngeal a",
-     "zh": "上喉動脈"
-    },
-    {
      "term": "Spinal accessory n",
      "zh": "副神經"
-    },
-    {
-     "term": "Ansa cervicalis Superior root",
-     "zh": null
-    },
-    {
-     "term": "Internal laryngeal n",
-     "zh": "內喉神經"
-    },
-    {
-     "term": "Anterior jugular v",
-     "zh": "前頸靜脈"
     },
     {
      "term": "Commom facial v",
@@ -14464,10 +14544,6 @@
      "zh": null
     },
     {
-     "term": "External jugular vein",
-     "zh": null
-    },
-    {
      "term": "superior thyroid v",
      "zh": "下甲狀腺靜脈"
     },
@@ -14482,10 +14558,6 @@
     {
      "term": "point B. Suprascapular a",
      "zh": null
-    },
-    {
-     "term": "thyroid gland",
-     "zh": "甲狀腺"
     },
     {
      "term": "ima thyroid a",
@@ -14524,10 +14596,6 @@
      "zh": null
     },
     {
-     "term": "Ant. jugular vein",
-     "zh": null
-    },
-    {
      "term": "Stellate ganglion",
      "zh": "星狀神經節"
     },
@@ -14550,10 +14618,6 @@
     {
      "term": "sternocleidomastoid m. , scm",
      "zh": "胸鎖乳突肌"
-    },
-    {
-     "term": "ansa cervicalis",
-     "zh": "頸襻"
     },
     {
      "term": "greater auricular",
@@ -14610,10 +14674,6 @@
     {
      "term": "alimentary layer",
      "zh": "消化層"
-    },
-    {
-     "term": "parathyroid",
-     "zh": "副甲狀腺"
     },
     {
      "term": "thyrocervical trunk, tct",
@@ -15393,6 +15453,14 @@
      "system": "urinary"
     },
     {
+     "term": "membranous part",
+     "zh": "膜性部",
+     "kind": "contained",
+     "model": "Membranous urethra",
+     "source": "paokao",
+     "system": "urinary"
+    },
+    {
      "term": "external urethral sphincter",
      "zh": "尿道外括約肌",
      "kind": "exact",
@@ -15834,10 +15902,6 @@
     {
      "term": "spongy urethra in bulb of penis",
      "zh": "尿道球部"
-    },
-    {
-     "term": "membranous part",
-     "zh": "膜性部"
     },
     {
      "term": "curvatura infrapubica",
@@ -17237,6 +17301,22 @@
      "system": "skeletal"
     },
     {
+     "term": "ext. laryngeal n",
+     "zh": null,
+     "kind": "contained",
+     "model": "Left external branch of superior laryngeal nerve",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
+     "term": "Int. laryngeal n",
+     "zh": null,
+     "kind": "contained",
+     "model": "Left internal branch of superior laryngeal nerve",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
      "term": "laryngeal n",
      "zh": null,
      "kind": "contained",
@@ -17293,12 +17373,36 @@
      "system": "arterial"
     },
     {
+     "term": "external jugular vein",
+     "zh": null,
+     "kind": "exact",
+     "model": "Left external jugular vein",
+     "source": "paokao",
+     "system": "venous"
+    },
+    {
      "term": "internal jugular vein",
      "zh": null,
      "kind": "exact",
      "model": "Left internal jugular vein",
      "source": "atlas",
      "system": "venous"
+    },
+    {
+     "term": "external laryngeal nerve",
+     "zh": null,
+     "kind": "contained",
+     "model": "Left external branch of superior laryngeal nerve",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
+     "term": "internal laryngeal nerve",
+     "zh": null,
+     "kind": "contained",
+     "model": "Left internal branch of superior laryngeal nerve",
+     "source": "paokao",
+     "system": "nervous"
     },
     {
      "term": "recurrent laryngeal nerve",
@@ -17331,6 +17435,14 @@
      "model": "4/4 members",
      "source": "atlas",
      "system": "muscular"
+    },
+    {
+     "term": "laryngeal muscles",
+     "zh": null,
+     "kind": "contained",
+     "model": "Left internal branch of superior laryngeal nerve",
+     "source": "paokao",
+     "system": "nervous"
     },
     {
      "term": "sympathetic trunk",
@@ -17387,6 +17499,14 @@
      "model": "Right internal carotid artery",
      "source": "atlas",
      "system": "arterial"
+    },
+    {
+     "term": "parathyroid gland",
+     "zh": null,
+     "kind": "contained",
+     "model": "Right superior parathyroid gland",
+     "source": "paokao",
+     "system": "endocrine"
     },
     {
      "term": "hypoglossal nerve",
@@ -17632,31 +17752,11 @@
      "zh": "腮腺中的耳下腺"
     },
     {
-     "term": "ext. laryngeal n",
-     "zh": null
-    },
-    {
-     "term": "Int. laryngeal n",
-     "zh": null
-    },
-    {
      "term": "Carotid triangle A",
      "zh": null
     },
     {
-     "term": "external jugular vein",
-     "zh": null
-    },
-    {
-     "term": "external laryngeal nerve",
-     "zh": null
-    },
-    {
      "term": "inferior laryngeal nerve",
-     "zh": null
-    },
-    {
-     "term": "internal laryngeal nerve",
      "zh": null
     },
     {
@@ -17665,10 +17765,6 @@
     },
     {
      "term": "intrinsic laryngeal muscles",
-     "zh": null
-    },
-    {
-     "term": "laryngeal muscles",
      "zh": null
     },
     {
@@ -17681,10 +17777,6 @@
     },
     {
      "term": "prevertebral fascia",
-     "zh": null
-    },
-    {
-     "term": "parathyroid gland",
      "zh": null
     },
     {
@@ -18509,6 +18601,14 @@
      "system": "muscular"
     },
     {
+     "term": "membranous urethra",
+     "zh": "膜狀尿道",
+     "kind": "exact",
+     "model": "Membranous urethra",
+     "source": "paokao",
+     "system": "urinary"
+    },
+    {
      "term": "perineal a./ v./ n",
      "zh": "陰部神經的會陰分支",
      "kind": "contained",
@@ -19094,10 +19194,6 @@
     {
      "term": "roof of perineum",
      "zh": "骨盆膈膜是會陰的頂部"
-    },
-    {
-     "term": "membranous urethra",
-     "zh": "膜狀尿道"
     },
     {
      "term": "perineal branches of internal pudendal vessels",

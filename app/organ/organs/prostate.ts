@@ -1,0 +1,137 @@
+import type {OrganCard, OrganDef, OrganGroupDef, OrganPartDef} from '../organ-types';
+
+/**
+ * Prostate and seminal vesicle detail mode. Meshes: scripts/organ-atlas/prostate.mjs (the prostate with its zones, the ducts, the utricle and colliculus, the seminal vesicles and the
+ * pelvic part of the vasa deferentia from the reference prostate fitted onto the atlas prostate and seminal vesicles; the bladder, urethra and rectum from the atlas). The zones are marked
+ * on the prostate mesh. The model is male. Card text is written for this site from public anatomical descriptions.
+ */
+const groups: OrganGroupDef[] = [
+  {id: 'context', en: 'Bladder, urethra and rectum', zh: '膀胱、尿道與直腸', layer: 0, on: true},
+  {id: 'prostate', en: 'Prostate (whole gland)', zh: '前列腺（整體）', layer: 1, on: true},
+  {id: 'zones', en: 'Zones of the prostate', zh: '前列腺的各帶', layer: 1, on: true},
+  {id: 'ends', en: 'Base and apex', zh: '前列腺底與尖', layer: 1, on: false},
+  {id: 'vesicles', en: 'Seminal vesicles', zh: '精囊', layer: 1, on: true},
+  {id: 'vasa', en: 'Vasa deferentia (pelvic part)', zh: '輸精管（骨盆段）', layer: 1, on: true},
+  {id: 'ducts', en: 'Inside: ducts, utricle and colliculus', zh: '內部：管道、前列腺小囊與精阜', layer: 2, on: true},
+  {id: 'info', en: 'Capsule, plexus and nearby glands (card only)', zh: '被膜、靜脈叢與鄰近腺體（只有資訊卡）', layer: -1, on: true},
+];
+
+const supply = {
+  gland: {
+    blood: {en: 'Inferior vesical and middle rectal arteries (branches of the internal iliac artery), with a branch from the internal pudendal artery to the apex. Veins form the prostatic venous plexus, which drains to the internal iliac veins and communicates with the vertebral venous plexus.', zh: '下膀胱動脈與中直腸動脈（內髂動脈的分支），尖部另有內陰部動脈的小分支。靜脈形成前列腺靜脈叢，注入內髂靜脈，並與椎靜脈叢相通。'},
+    nerve: {en: 'Inferior hypogastric (pelvic) plexus: sympathetic fibres from the lower thoracic and upper lumbar segments make the smooth muscle contract at ejaculation, parasympathetic fibres from S2–S4 (pelvic splanchnic nerves) act on the glands. The cavernous nerves for erection pass on the back and sides of the capsule.', zh: '來自下腹下（骨盆）神經叢：下胸段與上腰段的交感纖維使平滑肌在射精時收縮，S2–S4 的副交感纖維（骨盆內臟神經）作用於腺體；陰莖勃起所需的海綿體神經走在被膜的後側與兩側。'},
+  },
+  vesicle: {
+    blood: {en: 'Inferior vesical and middle rectal arteries; the vein drains to the internal iliac veins.', zh: '下膀胱動脈與中直腸動脈；靜脈注入內髂靜脈。'},
+    nerve: {en: 'Inferior hypogastric plexus: the sympathetic supply makes the muscular wall contract at ejaculation.', zh: '來自下腹下神經叢：交感神經使肌性壁在射精時收縮。'},
+  },
+  vas: {
+    blood: {en: 'The artery of the vas deferens, usually a branch of the inferior vesical or umbilical artery; veins join the vesical and testicular venous plexuses.', zh: '輸精管動脈，多為下膀胱動脈或臍動脈的分支；靜脈注入膀胱靜脈叢與睪丸靜脈叢。'},
+    nerve: {en: 'Sympathetic fibres from the inferior hypogastric plexus; the thick muscle layer makes strong peristaltic waves.', zh: '來自下腹下神經叢的交感纖維；厚肌層能產生強烈的蠕動波。'},
+  },
+};
+const card = (loc: [string, string], rel: [string, string], fn: [string, string], extra: OrganCard = {}): OrganCard => ({loc: {en: loc[0], zh: loc[1]}, rel: {en: rel[0], zh: rel[1]}, fn: {en: fn[0], zh: fn[1]}, ...extra});
+const gland = (c: OrganCard): OrganCard => ({...supply.gland, ...c});
+const ves = (c: OrganCard): OrganCard => ({...supply.vesicle, ...c});
+const duct = (loc: [string, string], course: [string, string], fn: [string, string], links: string[]): OrganCard => ({loc: {en: loc[0], zh: loc[1]}, course: {en: course[0], zh: course[1]}, fn: {en: fn[0], zh: fn[1]}, links});
+
+const parts: OrganPartDef[] = [
+  {key: 'Prostate', en: 'Prostate', zh: '前列腺', group: 'prostate', color: '#c98f86', side: 'midline',
+    card: gland(card(['A chestnut-sized gland round the first part of the urethra, directly below the neck of the bladder: about 3 cm from top to bottom, 4 cm across and 2 cm from front to back.', '栗子大小的腺體，包圍尿道的起始段，位在膀胱頸正下方；上下約 3 公分、左右約 4 公分、前後約 2 公分。'],
+      ['In front: the pubic symphysis and the retropubic fat, held by the puboprostatic ligaments. Behind: the rectum, separated by the rectovesical septum, so its back surface can be felt through the anterior rectal wall. At the sides: the levator ani. Above: the bladder neck and the seminal vesicles; below: the external urethral sphincter and the perineal membrane.', '前方是恥骨聯合與恥骨後脂肪，由恥骨前列腺韌帶固定；後方是直腸，中間隔著直腸膀胱隔，所以經直腸前壁可以摸到它的後面；兩側是提肛肌；上方是膀胱頸與精囊，下方是尿道外括約肌與會陰膜。'],
+      ['Makes about a third of the semen: a thin, slightly acid fluid with citrate, zinc and enzymes (including prostate-specific antigen) that keeps the semen liquid. Its smooth muscle squeezes the secretion into the urethra at ejaculation.', '分泌約三分之一的精液：稀薄、略帶酸性，含檸檬酸、鋅與酵素（包括前列腺特異抗原），使精液保持液態；射精時其平滑肌把分泌物擠入尿道。'],
+      {links: ['Peripheral zone of prostate', 'Central zone of prostate', 'Transition zone of prostate', 'Anterior fibromuscular stroma', 'Base of prostate', 'Apex of prostate', 'Prostatic capsule']}))},
+  {key: 'Peripheral zone of prostate', en: 'Peripheral zone of prostate', zh: '前列腺周邊帶', group: 'zones', color: '#f0c24f', side: 'midline', mark: {host: 'Prostate', channel: 'zone', values: [1]},
+    card: gland(card(['The largest zone, about 70% of the gland: it wraps round the back and sides of the gland and reaches down to the apex.', '最大的一帶，約佔腺體的七成：包在腺體的後側與兩側，向下延伸到尖部。'],
+      ['It lies against the rectum, which is why a finger in the rectum feels it. The long ducts of its glands run forward and open beside the seminal colliculus.', '緊貼直腸，因此手指伸入直腸就能摸到；它的腺體以長管向前開口於精阜兩側。'],
+      ['Secretes much of the prostatic fluid. Most prostate cancers start here, and inflammation (prostatitis) often involves it.', '分泌大部分前列腺液；多數前列腺癌由此發生，前列腺炎也常波及這一帶。'], {links: ['Prostate', 'Central zone of prostate', 'Seminal colliculus']}))},
+  {key: 'Central zone of prostate', en: 'Central zone of prostate', zh: '前列腺中央帶', group: 'zones', color: '#86b6e0', side: 'midline', mark: {host: 'Prostate', channel: 'zone', values: [2]},
+    card: gland(card(['A wedge-shaped zone of about a quarter of the gland, with its wide end at the base and its point at the seminal colliculus.', '楔形的一帶，約佔腺體四分之一，寬的一端在底部、尖端朝向精阜。'],
+      ['The two ejaculatory ducts run through it; it lies behind the transition zone and in front of the peripheral zone.', '兩條射精管穿過其中；它位在移行帶後方、周邊帶前方。'],
+      ['Secretes into the ejaculatory ducts region; it is rarely the site of cancer or of benign enlargement.', '分泌物進入射精管附近的管道；很少發生癌或良性肥大。'], {links: ['Prostate', 'Ejaculatory ducts', 'Peripheral zone of prostate']}))},
+  {key: 'Transition zone of prostate', en: 'Transition zone of prostate', zh: '前列腺移行帶', group: 'zones', color: '#9ccf9a', side: 'midline', mark: {host: 'Prostate', channel: 'zone', values: [3]},
+    card: gland(card(['Two small lobules (about 5% of the young gland) lying on either side of the prostatic urethra above the seminal colliculus.', '兩個小葉（年輕時約佔腺體百分之五），位在精阜上方、前列腺尿道的兩側。'],
+      ['It surrounds the upper urethra, so growth here narrows the urethra; in front of it lies the anterior fibromuscular stroma.', '圍繞尿道上段，所以這裡增生會壓窄尿道；前方是前纖維肌基質。'],
+      ['The site of benign prostatic enlargement in older men, which causes a weak stream and difficulty in starting to pass urine.', '老年男性良性前列腺肥大的發生處，造成尿流細弱與排尿起始困難。'], {links: ['Prostate', 'Prostatic urethra', 'Anterior fibromuscular stroma']}))},
+  {key: 'Anterior fibromuscular stroma', en: 'Anterior fibromuscular stroma', zh: '前纖維肌基質', group: 'zones', color: '#c9a0dc', side: 'midline', mark: {host: 'Prostate', channel: 'zone', values: [4]},
+    card: gland(card(['A band of muscle and fibrous tissue on the front surface of the prostate, with no glands in it.', '位在前列腺前面的肌肉與纖維組織帶，裡面沒有腺體。'],
+      ['Above it merges with the detrusor muscle of the bladder neck; below it continues with the muscle round the apex and the external urethral sphincter.', '上方與膀胱頸的逼尿肌相連；下方與尖部周圍的肌肉及尿道外括約肌相連。'],
+      ['Gives the gland a firm front surface and takes part in closing the neck and in emptying the gland.', '使腺體前面堅實，並參與關閉膀胱頸與排空腺體。'], {links: ['Prostate', 'Transition zone of prostate', 'Base of prostate']}))},
+  {key: 'Base of prostate', en: 'Base of prostate', zh: '前列腺底', group: 'ends', color: '#d9a05e', side: 'midline',
+    card: gland(card(['The upper, wider surface of the gland, which is joined to the neck of the bladder.', '腺體上方較寬的面，與膀胱頸相連。'],
+      ['The urethra enters at its front part, and the ejaculatory ducts enter behind it. The seminal vesicles and the ends of the vasa deferentia lie behind the bladder just above it.', '尿道由其前部進入，射精管由後部進入；精囊與輸精管末端在它上方的膀胱後方。'],
+      ['The bladder neck muscle continues over it, so the two organs move together.', '膀胱頸的肌肉延續到它上面，所以兩個器官一起活動。'], {links: ['Prostate', 'Apex of prostate']}))},
+  {key: 'Apex of prostate', en: 'Apex of prostate', zh: '前列腺尖', group: 'ends', color: '#d9a05e', side: 'midline',
+    card: gland(card(['The lower, narrow end of the gland, resting on the external urethral sphincter and the perineal membrane.', '腺體下方較窄的一端，坐落在尿道外括約肌與會陰膜上。'],
+      ['The urethra leaves the gland here and continues as the membranous urethra; the levator ani lies at its sides.', '尿道在此離開腺體，續為膜部尿道；兩側是提肛肌。'],
+      ['Its closeness to the sphincter is why surgery near the apex can affect continence.', '它緊靠括約肌，所以尖部附近的手術可能影響尿控。'], {links: ['Prostate', 'Base of prostate']}))},
+  {key: 'Prostatic ducts', en: 'Prostatic ducts', zh: '前列腺管', group: 'ducts', color: '#e8c77a', side: 'midline',
+    card: duct(['In the substance of the gland, on both sides of the seminal colliculus.', '位在腺體內，精阜的兩側。'],
+      ['About 20–30 small ducts run towards the urethra and open on the floor of the prostatic sinus, the groove on each side of the urethral crest.', '約二、三十條小管通向尿道，開口在前列腺竇的底部，也就是尿道嵴兩旁的溝。'],
+      ['Carry the prostatic fluid into the urethra.', '把前列腺液帶進尿道。'], ['Prostate', 'Seminal colliculus', 'Prostatic urethra'])},
+  {key: 'Ejaculatory ducts', en: 'Ejaculatory ducts', zh: '射精管', group: 'ducts', color: '#ff7043', side: 'midline',
+    card: duct(['Two thin ducts, each about 2 cm long, inside the posterior part of the prostate.', '兩條細管，各長約 2 公分，在前列腺後部內。'],
+      ['Each forms where the duct of the seminal vesicle joins the ampulla of the vas deferens at the base; it runs forward and downward through the central zone and opens on the seminal colliculus, beside the utricle.', '由精囊的管與輸精管壺腹在底部會合而成；向前下方穿過中央帶，開口在精阜上、前列腺小囊的兩旁。'],
+      ['Carry sperm and the secretion of the seminal vesicles into the prostatic urethra at ejaculation.', '射精時把精子與精囊的分泌物送入前列腺尿道。'], ['Left seminal vesicle', 'Right seminal vesicle', 'Seminal colliculus', 'Central zone of prostate'])},
+  {key: 'Prostatic utricle', en: 'Prostatic utricle', zh: '前列腺小囊', group: 'ducts', color: '#7e57c2', side: 'midline',
+    card: duct(['A small blind pouch, about 6 mm long, in the middle of the seminal colliculus.', '位在精阜正中的小盲囊，約長 6 公釐。'],
+      ['It opens on the colliculus between the openings of the two ejaculatory ducts and runs up and backwards into the prostate.', '開口在精阜上、兩條射精管開口之間，向後上方伸入前列腺。'],
+      ['Has no function in the adult; it is a remnant of the fused lower ends of the paramesonephric ducts, which form the uterus and vagina in the female.', '成人沒有功能，是副中腎管融合下端的殘餘；在女性，這條管發育成子宮與陰道。'], ['Seminal colliculus', 'Ejaculatory ducts'])},
+  {key: 'Seminal colliculus', en: 'Seminal colliculus', zh: '精阜', group: 'ducts', color: '#d9a05e', side: 'midline',
+    card: duct(['An oval elevation in the middle of the urethral crest, on the back wall of the prostatic urethra.', '位在尿道嵴中央、前列腺尿道後壁上的橢圓形隆起。'],
+      ['The utricle opens at its centre, and the two ejaculatory ducts open on its sides; the prostatic ducts open in the grooves beside it.', '前列腺小囊開口在它的中央，兩條射精管開口在兩側；前列腺管開口在旁邊的溝裡。'],
+      ['It is the landmark for the openings of the ductal system, and for the surgeon it marks the upper edge of the external sphincter zone.', '是各管道開口的標誌；對外科醫師而言，也標示尿道外括約肌區的上緣。'], ['Prostatic utricle', 'Ejaculatory ducts', 'Prostatic ducts'])},
+  ...(['Left', 'Right'] as const).map(w => ({key: `${w} seminal vesicle`, en: `${w} seminal vesicle`, zh: `${w === 'Left' ? '左' : '右'}精囊`, group: 'vesicles', color: '#d9a79b', side: w === 'Left' ? 'left' as const : 'right' as const,
+    card: ves(card(['A coiled tube about 5 cm long as it lies (if uncoiled about 15 cm), on the back of the bladder, above the prostate and in front of the rectum, pointing upwards and outwards.', '盤曲的管狀腺體，實際長約 5 公分（拉直約 15 公分），位在膀胱後面、前列腺上方、直腸前方，向外上方斜行。'],
+      ['In front: the base of the bladder. Behind: the rectum, separated by the rectovesical septum. Medially: the ampulla of the vas deferens. Its upper end is covered by the peritoneum of the rectovesical pouch. The ureter passes just above and in front of it.', '前方是膀胱底，後方是直腸（中間隔著直腸膀胱隔），內側是輸精管壺腹；上端被直腸膀胱陷凹的腹膜覆蓋；輸尿管在它的前上方經過。'],
+      ['Makes the greater part of the semen (the fluid rich in fructose, which feeds the sperm, and in clotting proteins and prostaglandins). It does not store sperm.', '分泌精液的大部分（含供給精子能量的果糖，以及凝固蛋白與前列腺素）；它不儲存精子。'],
+      {links: [`${w === 'Left' ? 'Left' : 'Right'} vas deferens`, 'Ejaculatory ducts', 'Prostate', 'Ampulla of vas deferens']})),
+  } as OrganPartDef)),
+  ...(['Left', 'Right'] as const).map(w => ({key: `${w} vas deferens`, en: `${w} vas deferens (pelvic part)`, zh: `${w === 'Left' ? '左' : '右'}輸精管（骨盆段）`, group: 'vasa', color: '#f2d388', side: w === 'Left' ? 'left' as const : 'right' as const,
+    card: {loc: {en: 'A thick-walled muscular tube about 45 cm long in all. The model shows its last part in the pelvis; the rest runs from the tail of the epididymis in the spermatic cord, through the inguinal canal.', zh: '管壁厚的肌性管，全長約 45 公分；模型只顯示它在骨盆內的最後一段，其餘部分從副睪尾沿精索穿過腹股溝管而來。'},
+      course: {en: 'It enters the pelvis at the deep inguinal ring, crosses the external iliac vessels, runs down the side wall of the pelvis, passes over the ureter just before the bladder, runs behind the bladder medial to the seminal vesicle, and widens to the ampulla before it joins the seminal vesicle duct.', zh: '在腹股溝深環進入骨盆，越過髂外血管，沿骨盆側壁下行，在接近膀胱處跨過輸尿管上方，走在膀胱後方、精囊內側，並擴大成壺腹，再與精囊管會合。'},
+      fn: {en: 'Carries sperm from the epididymis to the ejaculatory duct by peristalsis. It is the tube that is cut in a vasectomy.', zh: '以蠕動把精子由副睪送到射精管；輸精管結紮術切斷的就是這條管。'}, ...supply.vas, links: [`${w} seminal vesicle`, 'Ampulla of vas deferens', 'Ejaculatory ducts']},
+  } as OrganPartDef)),
+  {key: 'Urinary bladder', en: 'Urinary bladder', zh: '膀胱', group: 'context', color: '#e3b7a8', side: 'midline', quiz: false, opacity: .35,
+    card: card(['The hollow organ above the prostate and in front of the seminal vesicles.', '位在前列腺上方、精囊前方的中空器官。'], ['Shown for orientation only; see the bladder detail mode.', '只作定位參考顯示；詳見膀胱詳細模式。'], ['Stores urine until it is passed.', '儲存尿液，直到排出。'], {links: ['Prostate']})},
+  {key: 'Urethra', en: 'Urethra', zh: '尿道', group: 'context', color: '#e0b36a', side: 'midline', quiz: false,
+    card: card(['Passes through the prostate from the base to the apex (the prostatic urethra) and continues through the perineal membrane.', '由前列腺底穿到尖（前列腺尿道），再穿過會陰膜。'], ['Shown for orientation only.', '只作定位參考顯示。'], ['Carries urine and semen out of the body.', '把尿液與精液排出體外。'], {links: ['Prostate', 'Prostatic urethra']})},
+  {key: 'Rectum', en: 'Rectum', zh: '直腸', group: 'context', color: '#c4a08a', side: 'midline', quiz: false, opacity: .35,
+    card: card(['The lower bowel, behind the prostate and the seminal vesicles.', '位在前列腺與精囊後方的下段腸管。'], ['Shown for orientation only; the prostate is felt through its front wall.', '只作定位參考顯示；經直腸前壁可以摸到前列腺。'], ['Holds faeces until they are passed.', '貯存糞便直到排出。'], {links: ['Prostate']})},
+  {key: 'Prostatic urethra', en: 'Prostatic urethra', zh: '前列腺尿道', group: 'info', color: '#e0b36a', cardOnly: true, side: 'midline',
+    card: duct(['The 3 cm of the urethra that passes through the prostate, a little in front of its middle, from the base to the apex.', '穿過前列腺的一段尿道，長約 3 公分，在腺體中央稍前處由底走到尖。'],
+      ['The back wall has a median ridge, the urethral crest, with the seminal colliculus on it and a groove, the prostatic sinus, on each side. The urethra bends forwards about 35° in the middle of the gland.', '後壁有一條正中隆起，稱尿道嵴，上面有精阜，兩旁各有一道溝，稱前列腺竇；尿道在腺體中段向前彎約 35 度。'],
+      ['Receives the semen from the ejaculatory ducts and the prostatic fluid, and carries urine.', '接收射精管送來的精液與前列腺液，並通過尿液。'], ['Prostate', 'Seminal colliculus', 'Prostatic ducts'])},
+  {key: 'Prostatic capsule', en: 'Prostatic capsule', zh: '前列腺被膜', group: 'info', color: '#e7d6c9', cardOnly: true, side: 'midline',
+    card: gland(card(['A thin fibromuscular layer on the surface of the gland (the true capsule), with a looser fascia sheath outside it.', '腺體表面的一層薄纖維肌層（真被膜），外面還有較鬆的筋膜鞘。'],
+      ['The prostatic venous plexus lies between the capsule and the sheath. At the back the sheath is the rectovesical septum, which separates the gland from the rectum.', '前列腺靜脈叢位在被膜與筋膜鞘之間；後方的筋膜鞘就是隔開腺體與直腸的直腸膀胱隔。'],
+      ['Contains the gland; cancer that grows through the capsule can reach the seminal vesicles and the nerves for erection.', '包住腺體；癌若長出被膜，可侵及精囊與勃起所需的神經。'], {links: ['Prostate']}))},
+  {key: 'Ampulla of vas deferens', en: 'Ampulla of vas deferens', zh: '輸精管壺腹', group: 'info', color: '#f2d388', cardOnly: true, side: 'midline',
+    card: {loc: {en: 'The widened last part of the vas deferens, on the back of the bladder, medial to the seminal vesicle.', zh: '輸精管最後擴大的一段，位在膀胱後方、精囊內側。'},
+      course: {en: 'It narrows at its lower end and joins the duct of the seminal vesicle to form the ejaculatory duct at the base of the prostate.', zh: '下端變窄，與精囊管會合，在前列腺底形成射精管。'},
+      fn: {en: 'Stores some sperm and carries them on to the ejaculatory duct.', zh: '暫時貯存一些精子，並把它們送往射精管。'}, ...supply.vas, links: ['Left vas deferens', 'Right vas deferens', 'Ejaculatory ducts']}},
+  {key: 'Prostatic venous plexus', en: 'Prostatic venous plexus', zh: '前列腺靜脈叢', group: 'info', color: '#5b7fb8', cardOnly: true, side: 'midline', quizSystem: 'venous',
+    card: card(['A network of thin-walled veins between the capsule and the fascia sheath, at the front and sides of the prostate.', '位在被膜與筋膜鞘之間的薄壁靜脈網，在前列腺的前方與兩側。'],
+      ['It receives the deep dorsal vein of the penis in front and drains backwards to the internal iliac veins; it also communicates with the vertebral venous plexus.', '前方接收陰莖深背靜脈，向後注入內髂靜脈，也與椎靜脈叢相通。'],
+      ['Drains the prostate and the bladder neck; it is a route by which prostate cancer can reach the vertebrae.', '引流前列腺與膀胱頸；前列腺癌可循這條路徑轉移到椎骨。'], {blood: supply.gland.blood, links: ['Prostate']})},
+  {key: 'Lobes of prostate', en: 'Lobes of the prostate', zh: '前列腺的葉', group: 'info', color: '#c98f86', cardOnly: true, side: 'midline',
+    card: gland(card(['The older, simpler way to divide the gland: a right and a left lateral lobe, a median (middle) lobe between the ejaculatory ducts and the urethra, and a narrow isthmus in front of the urethra.', '較早、較簡單的分法：左右側葉、位在射精管與尿道之間的中葉，以及尿道前方狹窄的峽部。'],
+      ['The lobes correspond roughly to the zones: the middle lobe to part of the central and transition zones, the isthmus to the anterior fibromuscular stroma.', '葉與各帶大致對應：中葉相當於中央帶與移行帶的一部分，峽部相當於前纖維肌基質。'],
+      ['An enlarged middle lobe raises the uvula of the bladder and can block the outlet.', '中葉肥大會把膀胱垂頂高，阻塞出口。'], {links: ['Prostate', 'Transition zone of prostate']}))},
+  {key: 'Bulbourethral gland', en: 'Bulbourethral gland', zh: '尿道球腺', group: 'info', color: '#d9a79b', cardOnly: true, side: 'midline',
+    card: {loc: {en: 'Two pea-sized glands in the deep perineal pouch, one on each side of the membranous urethra, just below the prostate.', zh: '兩個豌豆大的腺體，位在會陰深隙內、膜部尿道兩側，緊接在前列腺下方。'},
+      course: {en: 'Each has a duct about 3 cm long that passes through the perineal membrane and opens into the bulbar part of the spongy urethra.', zh: '各有一條約 3 公分長的管，穿過會陰膜，開口於尿道海綿體部的球部。'},
+      fn: {en: 'Its clear, slippery secretion is released before ejaculation and lubricates the urethra and neutralises traces of acid.', zh: '射精前釋出透明滑潤的分泌物，潤滑尿道並中和殘留的酸。'}, blood: {en: 'Branches of the artery of the bulb of the penis.', zh: '陰莖球動脈的分支。'}, nerve: {en: 'Pudendal nerve and the inferior hypogastric plexus.', zh: '陰部神經與下腹下神經叢。'}, links: ['Prostate']}},
+];
+
+export const PROSTATE: OrganDef = {
+  id: 'prostate', zh: '前列腺與精囊', en: 'Prostate and seminal vesicles', manifest: 'models/organ/prostate/prostate.json', groups, parts, coreGroups: ['prostate', 'zones', 'ends', 'vesicles', 'ducts'], zonesDefault: true, glassGroups: ['prostate'],
+  presets: [
+    {id: 'organ', en: 'Organ', zh: '器官', show: ['prostate', 'zones', 'vesicles', 'vasa', 'context', 'info'], zones: true},
+    {id: 'inside', en: 'Inside', zh: '內部', show: ['ducts', 'vesicles', 'vasa'], ghost: ['prostate'], zones: false},
+    {id: 'overview', en: 'Overview', zh: '全部', show: ['prostate', 'zones', 'ends', 'vesicles', 'vasa', 'ducts', 'context', 'info'], glass: true, zones: true},
+  ],
+  peelNote: '由外而內：膀胱、尿道與直腸 → 前列腺（各帶著色）、精囊與輸精管 → 內部（前列腺管、射精管、前列腺小囊與精阜）。',
+  scope: ['前列腺與各帶（周邊帶、中央帶、移行帶、前纖維肌基質）、前列腺底與尖、前列腺管、射精管、前列腺小囊、精阜、精囊與輸精管骨盆段，由參考圖譜的男性前列腺模型對位到圖譜的前列腺與精囊後修改而成（已修改）；各帶是標示在同一個前列腺表面上的位置，邊界為示意，要切開才看得到內部分布。',
+    '膀胱、尿道與直腸取自圖譜，只作相鄰構造顯示。被膜、靜脈叢、前列腺尿道、輸精管壺腹、前列腺的葉與尿道球腺只有資訊卡；輸精管在骨盆以上的部分與睪丸、副睪、精索不在這個模式內。模型來源與授權見圖譜首頁的 Source & credits。'],
+};

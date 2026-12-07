@@ -60,7 +60,7 @@ function distanceTo(mesh, cap = .02) {
  * where to refine). The triangles near the border are split to `maxEdge`, the field is taken at every vertex, lightly smoothed over the neighbouring vertices, and the triangles are
  * cut along its zero level, so the border is a smooth curve lying on the surface, not a run of whole triangles. The patch is lifted `off` along the vertex normals.
  */
-function fieldPatch(mesh0, field, {off = .0005, margin = .006, maxEdge = .0014, smooth = 2} = {}) {
+export function fieldPatch(mesh0, field, {off = .0005, margin = .006, maxEdge = .0014, smooth = 2} = {}) {
   const welded0 = weldMesh({positions: mesh0.positions, indices: mesh0.indices}), base = meshOf(welded0.positions, welded0.indices);
   const memo = new Map(), reach = p => { const k = `${Math.round(p[0] * 1e6)},${Math.round(p[1] * 1e6)},${Math.round(p[2] * 1e6)}`; let v = memo.get(k); if (v === undefined) memo.set(k, v = field(p, null) > -margin); return v; };
   const refined = refine(base, reach, maxEdge), mesh = weldMesh({positions: refined.positions, indices: refined.indices});
