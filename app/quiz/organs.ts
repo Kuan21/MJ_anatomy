@@ -54,6 +54,13 @@ export const ORGAN_QUIZ: Record<OrganId, OrganQuiz> = {
     systems: ['viscera', 'arterial', 'venous'], frame: {x: .13, z: [-.1, .06], organ: true},
     sections: [section('all', '全部', 'All'), section('uterus', '子宮', 'Uterus'), section('tubes', '輸卵管', 'Uterine tubes'), section('ovaries', '卵巢的各部分與各面', 'Ovaries: parts and surfaces'), section('vagina', '陰道與穹窿', 'Vagina and fornices'), section('interior', '內部：子宮腔、髓質與濾泡', 'Inside: cavity, medulla and follicles'), section('ligaments', '韌帶與腹膜褶', 'Ligaments and peritoneal folds'), section('vessels', '子宮動脈與靜脈', 'Uterine arteries and veins')],
   },
+  peritoneum: {
+    label: '腹膜', english: 'Peritoneum', tag: '腹膜篇',
+    blurb: '大網膜、小網膜（肝胃韌帶、肝十二指腸韌帶）、小腸繫膜與其根部、橫結腸繫膜、乙狀結腸繫膜、臍襞與臍韌帶，以及網膜孔與直腸膀胱陷凹',
+    scope: '採用腹膜的詳細模型（解剖姿勢，由前方觀看）。器官淡化作為定位；大網膜、小網膜、乙狀結腸繫膜、臍韌帶與臍襞是依一般描述生成的示意模型；網膜孔與直腸膀胱陷凹以半透明立體表示位置。',
+    systems: ['viscera'], frame: {x: .17, z: [-.1, .12]},
+    sections: [section('all', '全部', 'All'), section('omenta', '網膜與網膜韌帶', 'Omenta'), section('mesenteries', '腸繫膜', 'Mesenteries'), section('wall', '臍襞與臍韌帶', 'Umbilical folds and ligaments'), section('spaces', '陷凹與網膜孔', 'Recesses and omental foramen')],
+  },
 };
 export const organQuizRegion = (id: OrganId): QuizRegionDef => {
   const o = ORGAN_QUIZ[id];
