@@ -764,7 +764,7 @@
 - 蝶骨（Sphenoid bone）：缺 附著肌肉
 - 犁骨（Vomer）：缺 附著肌肉
 
-### 肌肉：82 / 88 項資料完整
+### 肌肉：86 / 92 項資料完整
 
 - 下咽縮肌（inferior pharyngeal constrictor）：缺 血液供應
 - 中咽縮肌（middle pharyngeal constrictor）：缺 血液供應
@@ -898,7 +898,7 @@
 - 蝶骨（Sphenoid bone）：缺 附著肌肉
 - 犁骨（Vomer）：缺 附著肌肉
 
-### 肌肉：82 / 88 項資料完整
+### 肌肉：86 / 92 項資料完整
 
 - 下咽縮肌（inferior pharyngeal constrictor）：缺 血液供應
 - 中咽縮肌（middle pharyngeal constrictor）：缺 血液供應
@@ -1032,7 +1032,7 @@
 - 蝶骨（Sphenoid bone）：缺 附著肌肉
 - 犁骨（Vomer）：缺 附著肌肉
 
-### 肌肉：82 / 88 項資料完整
+### 肌肉：86 / 92 項資料完整
 
 - 下咽縮肌（inferior pharyngeal constrictor）：缺 血液供應
 - 中咽縮肌（middle pharyngeal constrictor）：缺 血液供應

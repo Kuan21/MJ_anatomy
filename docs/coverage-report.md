@@ -667,10 +667,6 @@
 
 已有 96　·　UI 搵唔到 0　·　模型冇 60　·　骨標誌 7　·　雜訊 35
 
-**一、已有（部分配對：模型件較概括／較細，請覆核）**
-
-- belly of the digastric muscle → Left digastric［specific］
-
 **三、模型冇**
 
 - Facial expression muscle
@@ -737,10 +733,6 @@
 ## 頭部 II　`解剖_1013`
 
 已有 113　·　UI 搵唔到 0　·　模型冇 114　·　骨標誌 20　·　雜訊 57
-
-**一、已有（部分配對：模型件較概括／較細，請覆核）**
-
-- anterior belly of digastric muscle → Left digastric［specific］
 
 **三、模型冇**
 
@@ -862,16 +854,6 @@
 ## 頸部 II　`解剖_1020`
 
 已有 101　·　UI 搵唔到 0　·　模型冇 58　·　骨標誌 16　·　雜訊 45
-
-**一、已有（部分配對：模型件較概括／較細，請覆核）**
-
-- Superior Belly of Omohyoid m → Left omohyoid［specific］
-- Inferior Belly of Omohyoid m → Left omohyoid［specific］
-- Posterior Belly of Digastric m → Left digastric［specific］
-- posterior belly of digastric → Left digastric［specific］
-- superior belly of omohyoid → Left omohyoid［specific］
-- digastric, anterior belly → Left digastric［specific］
-- omohyoid, superior belly → Left omohyoid［specific］
 
 **三、模型冇**
 
