@@ -35,9 +35,10 @@ const flush=()=>{
  fs.writeFileSync(new URL(name,out),data);fs.writeFileSync(new URL(name+'.gz',out),gzip);
  chunks.push({url:'/models/stream/'+name,gzip:'/models/stream/'+name+'.gz',bytes:data.length,gzipBytes:gzip.length});slices=[];size=0;
 };
-// The two paired scalp muscles (frontalis, occipitalis) are reshaped here, at packaging time, by smooth edge warps that keep every vertex count and triangle (scripts/lib/facial-refine.mjs):
-// the frontalis upper edge becomes one arc across the midline, the occipitalis lower edge is cut clean and its inner corner rounded. The source bytes stay pinned; the other 43 pieces are byte-identical.
-const bones={frontal:readBone(new URL('../',dir),'FMA52734'),occipital:readBone(new URL('../',dir),'FMA52735')};
+// The two paired scalp muscles (frontalis, occipitalis) and zygomaticus minor (moved onto its short course, user 2026-11-29) are reshaped here, at packaging time, by smooth edge warps that keep every vertex count and triangle (scripts/lib/facial-refine.mjs):
+// the frontalis upper edge becomes one arc across the midline, the occipitalis lower edge is cut clean and its inner corner rounded. The source bytes stay pinned; the other 41 pieces are byte-identical.
+const bones={frontal:readBone(new URL('../',dir),'FMA52734'),occipital:readBone(new URL('../',dir),'FMA52735'),
+ left:[readBone(new URL('../',dir),'FMA52893'),readBone(new URL('../',dir),'FMA53650')],right:[readBone(new URL('../',dir),'FMA52892'),readBone(new URL('../',dir),'FMA53649')]};   // zygomatic bones and maxillae, for zygomaticus minor
 for(const part of atlas.parts){
  let positions=bytes.subarray(part.positions,part.positions+part.vertexCount*12),normals=bytes.subarray(part.normals,part.normals+part.vertexCount*6);const indices=bytes.subarray(part.indices,part.indices+part.indexCount*4);
  if(positions.length!==part.vertexCount*12||normals.length!==part.vertexCount*6||indices.length!==part.indexCount*4)throw new Error(`facial.bin is shorter than its catalogue: ${part.name}`);

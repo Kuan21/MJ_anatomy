@@ -17,6 +17,8 @@ export const bodyBindings=Object.fromEntries(Object.entries({...rawBindings,...p
 export const skullAttached=(p:{id:string;name:string})=>p.id.startsWith('BP3-FMA')||(p.id.startsWith('BP3S-')&&/epicranius|temporoparietalis|depressor septi nasi/i.test(p.name));
 /** Nerve meshes that carry no explicit binding follow the limb they lie in: below the hip and near the midline a leg (by side), further out an arm. */
 export const HIP_LEVEL=.93,ARM_X=.2;
+/** The vessels of the pelvis and perineum by name (scripts/lib/vessel-tip-plan.mjs has the same list: change both together). */
+export const PELVIC_VESSELS=/iliac|gluteal|pudendal|obturator|sacral|vesical|rectal|uterine|vaginal|ovarian|testicular|prostat|penile|clitoral|perineal|iliolumbar|labial|scrotal|bulb|crural/i,PELVIC_VESSEL_LIFT=.07;
 export function inferredLimb(center:{x:number;y:number}):'leftLeg'|'rightLeg'|'arm'|undefined{
  if(center.y<HIP_LEVEL&&Math.abs(center.x)<ARM_X)return center.x>=0?'leftLeg':'rightLeg';
  if(center.y<1.45&&Math.abs(center.x)>=ARM_X)return'arm';
@@ -41,7 +43,9 @@ export function makeBodyRig(atlas:Atlas,region:BodyRegion):BodyRig{
   const focusIds=atlas.parts.filter(p=>{const c=center(p);return c.y>=minY&&c.y<=maxY&&Math.abs(c.x)<.48;}).map(p=>p.id);
   const framePartIds=Array.from({length:vertebrae.length},()=>[] as string[]);
   vertebrae.forEach((p,i)=>framePartIds[i].push(p.id));
-  const blendPartIds=atlas.parts.filter(p=>(p.system==='skeletal'&&/(rib|sternum|manubrium|xiphoid)/i.test(p.name))||/intervertebral/i.test(p.name)).map(p=>({id:p.id,y:center(p).y})).filter(x=>x.y>=minY&&x.y<=maxY);
+  // marks on the ribs, costal cartilages and sternum (costal margin, jugular notch: paokao bindings.trunkBlend) blend with the bone under them
+  const trunkBlend=new Set(Object.keys((paokaoBindings as {trunkBlend?:Record<string,unknown>}).trunkBlend??{}));
+  const blendPartIds=atlas.parts.filter(p=>(p.system==='skeletal'&&/(rib|sternum|manubrium|xiphoid)/i.test(p.name))||/intervertebral/i.test(p.name)||trunkBlend.has(p.id)).map(p=>({id:p.id,y:center(p).y})).filter(x=>x.y>=minY&&x.y<=maxY);
   // Everything anatomically suspended from the upper thorax must inherit the
   // final thoracic frame during trunk motion. Otherwise the ribs bend while
   // the shoulder girdle, arms and head remain behind in world space.
@@ -114,6 +118,8 @@ export function buildBodyMotion(rig:BodyRig,input:BodyPose){
  return{pose,matrices,palette,transforms};
 }
 const smooth=(x:number)=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
+/** Lower and upper border (y) of the oropharynx model (scripts/paokao-structures/headneck-pharynx.mjs). */
+const OROPHARYNX_SPAN=[1.514,1.558] as const;
 export function bodyWeights(rig:BodyRig,y:number):number[]{
  const w=Array(rig.pivots.length).fill(0);
  if(rig.region==='spine'){
@@ -169,6 +175,9 @@ export function bindBodyTissue(rig:BodyRig,positions:ArrayLike<number>,skull=fal
  for(let i=0;i<count;i++){
   const y=c?.y??positions[i*3+1],z=c?.z??positions[i*3+2];
   let w=skull&&rig.region==='head'?[0,0,0,0,0,0,0,0,1]:skull&&rig.region==='spine'?Array.from({length:rig.pivots.length},(_,j)=>j===rig.pivots.length-1?1:0):rig.region==='head'&&!spinal?neckSoftWeights(rig,y,z):bodyWeights(rig,y);
+  // The vessels of the pelvis (the gluteal, pudendal, obturator, sacral, iliolumbar … vessels) lie in the pelvis and only run out into the gluteal region: their upper part stays on the pelvis when the hip bends,
+  // instead of following the thigh from the hip pivot down (the inferior gluteal vein ended up to 58 mm from the internal iliac vein it drains into at hip flexion 120, check VS-09). The hip blend of these vessels starts 70 mm lower.
+  if((rig.region==='leftLeg'||rig.region==='rightLeg')&&part&&(part.system==='arterial'||part.system==='venous')&&PELVIC_VESSELS.test(part.name))w=bodyWeights(rig,y+PELVIC_VESSEL_LIFT);
   if(part?.system==='integumentary'&&part.name==='Skin'&&rig.region==='spine'){
    // Arms hang beside the trunk and ride on the top frame (like their bones); only the torso skin blends by height.
    const x=Math.abs(positions[i*3]);
@@ -196,6 +205,13 @@ export function bindBodyTissue(rig:BodyRig,positions:ArrayLike<number>,skull=fal
     const follow=smooth((y-part.bounds[0][1])/Math.max(.008,h.y-part.bounds[0][1]));
     w=hw.map((v,j)=>v*follow+(j===0?1-follow:0));
    }
+  }
+  // The oropharynx and the palatine tonsils in its side walls lie this far forward where the neck field hands over to the skull within about 2 cm, so the lower
+  // oropharynx stretched to 2.5 times its length in head extension. Spread that hand-over over the whole height of the oropharynx: its lower border keeps the
+  // weights the laryngopharynx has there, its upper border rides the skull like the nasopharynx above it.
+  if(rig.region==='head'&&part&&/^(Oropharynx|(Left|Right) palatine tonsil)$/.test(part.name)){
+   const [lo,hi]=OROPHARYNX_SPAN,t=Math.max(0,Math.min(1,(y-lo)/(hi-lo))),low=neckSoftWeights(rig,lo,z);
+   w=low.map((v,j)=>v*(1-t)+(j===8?t:0));
   }
   // Broad skull-inserting neck muscles keep their thoracic origins fixed.
   if(rig.region==='head'&&part&&/sternocleidomastoid|splenius capitis|semispinalis capitis|longus capitis/.test(part.name)){

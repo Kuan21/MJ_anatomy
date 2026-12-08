@@ -67,6 +67,17 @@ for(const chunk of streamed.chunks){
 assert.equal(streamed.parts.length,atlas.parts.length);
 for(let i=0;i<atlas.parts.length;i++){
  const before=atlas.parts[i],after=streamed.parts[i];assert.equal(after.id,before.id);
+ if(after.resweep){
+  // a gluteal vein of the pelvis swept again along its own centre line (scripts/lib/vessel-resweep.mjs): a clean tube that spans the source mesh along its longest axis, inside the source box (4 mm, the radius of the tube), valid indices, outward normals
+  assert.ok(/^(?:Left|Right) (?:(?:superior|inferior) gluteal|internal pudendal) vein$/.test(before.name)&&after.vertexCount>40,`${before.name}: resweep`);
+  const pos=positionsOf(delivered[after.chunk],after),idx=indicesOf(delivered[after.chunk],after),sb=sourceBuffers[before.chunk],src=new Float32Array(sb.buffer.slice(sb.byteOffset+before.positions,sb.byteOffset+before.positions+before.vertexCount*12));
+  for(let k=0;k<3;k++){let lo=Infinity,hi=-Infinity;for(let v=k;v<pos.length;v+=3){lo=Math.min(lo,pos[v]);hi=Math.max(hi,pos[v]);}assert.ok(lo>before.bounds[0][k]-.004&&hi<before.bounds[1][k]+.004,`${before.name}: swept vessel outside the source box`);}
+  assert.ok(idx.every(v=>v<after.vertexCount),`${before.name}: index out of range`);
+  // the swept vessel spans the source along its longest axis (the crumpled stretches of the source are mostly junk, so a share of source vertices near the new tube is not asked for: the superior gluteal veins have a loop of stacked bars)
+  const ext=(a,k)=>{let lo=Infinity,hi=-Infinity;for(let v=k;v<a.length;v+=3){lo=Math.min(lo,a[v]);hi=Math.max(hi,a[v]);}return hi-lo;};
+  const longest=[0,1,2].reduce((m,k)=>ext(src,k)>ext(src,m)?k:m,0);
+  assert.ok(ext(pos,longest)>.85*ext(src,longest),`${before.name}: the swept vessel spans only ${(ext(pos,longest)/ext(src,longest)*100).toFixed(0)} % of the source along its longest axis`);continue;
+ }
  if(after.smoothed){
   // a limb vessel with one smoothing step: more vertices and triangles, same place (bounding box within 1.5 mm), every index valid
   assert.ok(['arterial','venous'].includes(before.system)&&after.vertexCount>before.vertexCount&&after.indexCount>before.indexCount,`${before.name}: smoothing`);
@@ -106,6 +117,18 @@ for(let i=0;i<atlas.parts.length;i++){
   const d=delivered[after.chunk],pos=positionsOf(d,after),idx=indicesOf(d,after);
   for(let k=0;k<3;k++){let lo=Infinity,hi=-Infinity;for(let v=k;v<pos.length;v+=3){lo=Math.min(lo,pos[v]);hi=Math.max(hi,pos[v]);}assert.ok(lo>=before.bounds[0][k]-.002&&hi<=before.bounds[1][k]+.002,`${before.name}: repaired sheet left its source bounds`);}
   assert.ok(idx.every(v=>v<after.vertexCount),`${before.name}: index out of range`);assert.ok(after.indexCount>0&&after.indexCount<=before.indexCount,`${before.name}: repaired triangle count`);continue;
+ }
+ if(after.groinCut){
+  // an external iliac vessel cut at the top of the femoral vessel (scripts/lib/groin-weld.mjs): only the four external iliac vessels, and the delivered mesh is a part of the source mesh:
+  // fewer vertices and triangles, every delivered vertex is a vertex of the source (within the quantisation step), every index is valid, and the bounds stay inside the source's
+  assert.match(before.name,/^(?:Left|Right) external iliac (?:artery|vein)$/,`${before.name}: only the external iliac vessels are cut`);
+  assert.ok(after.vertexCount<before.vertexCount&&after.indexCount<before.indexCount&&after.indexCount>0,`${before.name}: cut triangle count`);
+  const d=delivered[after.chunk],s=sourceBuffers[before.chunk],pos=positionsOf(d,after),idx=indicesOf(d,after),srcPos=new Float32Array(s.buffer.slice(s.byteOffset+before.positions,s.byteOffset+before.positions+before.vertexCount*12));
+  assert.ok(idx.every(v=>v<after.vertexCount),`${before.name}: index out of range`);
+  const key=(x,y,z)=>`${Math.round(x*2e4)},${Math.round(y*2e4)},${Math.round(z*2e4)}`,known=new Set();for(let v=0;v<srcPos.length;v+=3)for(const dx of[-1,0,1])for(const dy of[-1,0,1])for(const dz of[-1,0,1])known.add(`${Math.round(srcPos[v]*2e4)+dx},${Math.round(srcPos[v+1]*2e4)+dy},${Math.round(srcPos[v+2]*2e4)+dz}`);
+  for(let v=0;v<pos.length;v+=3)assert.ok(known.has(key(pos[v],pos[v+1],pos[v+2])),`${before.name}: a vertex that is not in the source mesh`);
+  for(let k=0;k<3;k++){let lo=Infinity,hi=-Infinity;for(let v=k;v<pos.length;v+=3){lo=Math.min(lo,pos[v]);hi=Math.max(hi,pos[v]);}assert.ok(lo>=before.bounds[0][k]-1e-4&&hi<=before.bounds[1][k]+1e-4,`${before.name}: cut vessel left its source bounds`);}
+  continue;
  }
  assert.equal(after.vertexCount,before.vertexCount);assert.equal(after.indexCount,before.indexCount);
  // compact encoding (P2-01): the decoded geometry is the source geometry — indices identical, positions within the quantisation step (exact when the part keeps Float32), normals within 0.01°

@@ -40,7 +40,7 @@ for (const s of catalogue.structures) {
   assert.ok(sectionIds.includes(s.sections[0]), `${s.name}: section ${s.sections[0]} exists`);
   bySection[s.sections[0]] = (bySection[s.sections[0]] ?? 0) + 1;
   assert.equal(s.sections[0], headNeckSection(s.name.toLowerCase().replace(/\b(left|right)\b/g, '').replace(/\s+/g, ' ').trim(), s.system), `${s.name}: the section follows the rule`);
-  assert.ok(!BRAIN_NAME.test(s.name.replace(/choroid$/i, '')) || /(?:eyeball|choroid|capsule of temporomandibular|tarsal)/i.test(s.name) || /articular capsule/i.test(s.name), `${s.name}: brain structures are not in this pool`);
+  assert.ok(!BRAIN_NAME.test(s.name.replace(/choroid$/i, '')) || /(?:eyeball|choroid|capsule of temporomandibular|tarsal|laryngeal ventricle)/i.test(s.name) || /articular capsule/i.test(s.name), `${s.name}: brain structures are not in this pool`);
   assert.ok(['skeletal', 'muscular', 'tendon', 'nervous', 'arterial', 'venous', 'headorgan', 'joint', 'space'].includes(s.system), `${s.name}: system ${s.system}`);
   assert.ok(['left', 'right', 'midline'].includes(s.side));
   // paired structures carry Left/Right in the English name and 左/右 in the Chinese name
@@ -93,7 +93,7 @@ for (const must of ['mandible', 'occipital bone', 'hyoid bone', 'atlas', 'axis',
   assert.ok(hit, `missing ${must}`);
 }
 // the brain keeps its own quiz: nothing of the brain package is asked here
-for (const s of catalogue.structures) assert.ok(!/gyrus|ventricle|thalamus|hippocampus|colliculus|corpus callosum|cerebral artery|basilar|circle of willis/i.test(s.name), `${s.name} belongs to the brain quiz`);
+for (const s of catalogue.structures) assert.ok(!/gyrus|ventricle|thalamus|hippocampus|colliculus|corpus callosum|cerebral artery|basilar|circle of willis/i.test(s.name.replace(/laryngeal ventricle/i, '')), `${s.name} belongs to the brain quiz`);   // the laryngeal ventricle is a recess of the larynx, not a brain ventricle
 // the structures the neck-vessel package replaces are asked once, from that package
 for (const side of ['Left', 'Right']) for (const n of ['common carotid artery', 'internal carotid artery', 'external carotid artery', 'internal jugular vein']) {
   const list = catalogue.structures.filter(s => s.name === `${side} ${n}`);

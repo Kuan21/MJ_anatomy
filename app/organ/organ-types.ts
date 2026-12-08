@@ -60,6 +60,8 @@ export interface OrganDef {
   scope: string[];
   /** Groups whose meshes turn see-through with the glass switch (default: the wall of the organ). */
   glassGroups?: string[];
+  /** Label of the glass switch (default: Glass wall｜<organ>壁透明). */
+  glassLabel?: Bi;
   /** One-click arrangements shown above the structure list (organ only, one system at a time, everything). */
   presets?: OrganPreset[];
   /** Default state of the surface-zone colouring. */

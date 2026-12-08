@@ -1,6 +1,6 @@
 // Head-and-neck quiz (Quiz → 頭頸): which structures that already exist on the site are asked, in which section and category, and which are not (every exclusion has a reason).
 // Pure rules shared by scripts/prepare-quiz.mjs (builds public/models/quiz-head-neck.json), the viewer and scripts/test-quiz-headneck.mjs. Documented in docs/quiz-head-neck.md.
-// Nothing here builds or changes a 3D model: the pool is made of the atlas meshes (BodyParts3D, facial and supplement packages), the nerve overlay, the neck-vessel package and the joint tissues
+// Nothing here builds or changes a 3D model: the pool is made of the atlas meshes (BodyParts3D, facial and supplement packages), the nerve overlay, the neck-vessel package, the course-summary package (paokao) and the joint tissues
 // that the main site already draws. The brain has its own quiz region (app/quiz/brain.ts) and is not repeated here.
 import type {QuizSystem} from './catalogue';
 
@@ -26,6 +26,8 @@ export const HN_EXCLUSION_REASONS: Record<HeadNeckExclusion, string> = {
 export const HN_EXTRA_MUSCLE = /^(?:left |right )?(?:platysma|levator scapulae|semispinalis cervicis|spinalis cervicis)$/i;
 
 /** The quiz system of an atlas structure of the head and neck, or why it is not asked. `name` is lower case without left/right; `system` is the atlas system. */
+/** Arteries of the brain (they belong to the brain quiz): the cerebral, cerebellar and brain-stem arteries and the circle of Willis. */
+export const HN_BRAIN_ARTERY = /cerebr|cerebell|basilar|communicating|callos|pontine|choroid|thalamo|splenial|frontobasal|(?:lateral|medial) occipital artery|(?:anterior|polar) temporal artery|temporal branch|central sulcus|central branch|labyrinth|striate|hypophys|calcarine|parieto|orbitofrontal|callosomarginal|prefrontal|insular|perforat|anterior inferior|posterior inferior/;
 export function headNeckSystem(name: string, system: string): {system: QuizSystem} | {exclusion: HeadNeckExclusion} {
   const n = name.toLowerCase().replace(/\b(left|right)\b/g, '').replace(/\s+/g, ' ').trim();
   switch (system) {
@@ -40,7 +42,8 @@ export function headNeckSystem(name: string, system: string): {system: QuizSyste
     case 'respiratory':
       return /inferior nasal concha/.test(n) ? {system: 'skeletal'} : {system: 'headorgan'};
     case 'digestive': return {system: 'headorgan'};
-    case 'endocrine': return {exclusion: 'in-brain-region'};
+    // the pituitary and pineal glands belong to the brain quiz; the thyroid and parathyroid glands are organs of the neck
+    case 'endocrine': return /pituitar|hypophys|pineal/.test(n) ? {exclusion: 'in-brain-region'} : {system: 'headorgan'};
     case 'integumentary':
       if (/^eyebrow$/.test(n)) return {exclusion: 'left-right-merged'};
       if (/^hair of head$/.test(n)) return {exclusion: 'not-structure'};
@@ -54,11 +57,12 @@ export function headNeckSystem(name: string, system: string): {system: QuizSyste
     case 'tendon': return {system: 'tendon'};
     case 'nervous':
       if (/^communicating branch of /.test(n)) return {exclusion: 'too-fine'};
-      return /\bnerve\b|ganglion/.test(n) ? {system: 'nervous'} : {exclusion: 'in-brain-region'};
+      return /\bnerve\b|ganglion|plexus/.test(n) ? {system: 'nervous'} : {exclusion: 'in-brain-region'};
     case 'arterial':
       if (/^(?:common|internal) carotid artery$/.test(n)) return {exclusion: 'replaced-by-neck-vessel'};
       if (/spinal artery/.test(n)) return {exclusion: 'other-region'};
-      return /^(?:vertebral|ophthalmic|deep cervical|superficial cervical|inferior thyroid) artery$/.test(n) ? {system: 'arterial'} : {exclusion: 'in-brain-region'};
+      // every artery that is not an artery of the brain is asked (the branches of the external carotid artery and the other arteries of the head and neck as soon as the site draws them)
+      return HN_BRAIN_ARTERY.test(n) ? {exclusion: 'in-brain-region'} : {system: 'arterial'};
     case 'venous':
       return /^internal jugular vein$/.test(n) ? {exclusion: 'replaced-by-neck-vessel'} : {exclusion: 'other-region'};
     default: return {exclusion: 'other-region'};
@@ -114,6 +118,8 @@ export const HEADNECK_NERVE_OTHER = /sympathetic|spinal ganglion|root of spinal 
 
 /** Where a structure lies in the head-and-neck quiz. `n` is the English name without left/right, lower case. */
 export function headNeckSection(n: string, system: QuizSystem): HeadNeckSection {
+  // the fasciae of the neck (pretracheal, prevertebral, the carotid sheath) belong to the neck, not to the mouth
+  if (/pretracheal|prevertebral|investing layer|carotid sheath|cervical fascia/.test(n)) return 'neck';
   if (system === 'nervous') return 'nerves';
   if (system === 'arterial' || system === 'venous') return 'vessels';
   if (system === 'space') return /suboccipital/.test(n) ? 'neck' : 'skull';

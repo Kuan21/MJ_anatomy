@@ -1,9 +1,10 @@
 import {namePlaceholder} from './name-example';
+import {parseCatalogue} from './use-catalogue';
 import {ORGAN_IDS} from '../organ/organ-ids';
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {AlertCircle, ArrowLeft, ArrowRight, Check, CheckCircle2, ChevronRight, Eye, Layers, Maximize2, Pencil, RotateCcw, Shuffle, Target, Trash2, X, XCircle} from 'lucide-react';
 import {fetchModelBuffer} from '../model-download';
-import {QUIZ_CATEGORIES, categoryOf, QUIZ_REGIONS, QUIZ_SYSTEMS, learnHashOf, questionPool, type QuizCatalogue, type QuizCategory, type QuizRegionId, type QuizSettings, type QuizStructure} from './catalogue';
+import {QUIZ_CATEGORIES, isRightPick, categoryOf, QUIZ_REGIONS, QUIZ_SYSTEMS, learnHashOf, questionPool, type QuizCatalogue, type QuizCategory, type QuizRegionId, type QuizSettings, type QuizStructure} from './catalogue';
 import {createSession, recordAnswer, recordTyped, retryMistakes, sessionOf, type QuizSession} from './engine';
 import {acceptedNames, judgeName, preferredName, relationOf, type AnswerLanguage} from './naming';
 import {namingPool, neighbours} from './level2';
@@ -47,8 +48,7 @@ export default function RegionQuiz({region: regionId = 'lower-limb', block}: {re
     setCatalogueError('');
     void fetchModelBuffer(`${import.meta.env.BASE_URL}models/${region.file}`, 0, false, abort.signal)
       .then(bytes => {
-        const data = JSON.parse(new TextDecoder().decode(bytes)) as QuizCatalogue;
-        if (data.version !== 1 || !data.structures?.length || !data.packages?.length || (data.region ?? 'lower-limb') !== regionId) throw Error('Invalid quiz catalogue');
+        const data = parseCatalogue(bytes, regionId);
         if (!abort.signal.aborted) setCatalogue(data);
       })
       .catch(() => {if (!abort.signal.aborted) setCatalogueError('測驗目錄未能載入，請重試。');});
@@ -109,7 +109,7 @@ export default function RegionQuiz({region: regionId = 'lower-limb', block}: {re
     if (!structure || (!ofSpace && structure.system !== target.system)) return;
     setMessage('');
     if (peeling) {setHidden(ids => ids.includes(id) ? ids : [...ids, id]); return;}
-    const right = id === target.id || (ofSpace && target.space!.members.some(m => m.id === id));
+    const right = isRightPick(target, id);
     // a part of the target, or the whole the target belongs to, is close: shown as such and kept in the mistakes
     const rel = right || ofSpace ? null : relationOf(structure, target);
     setSession(s => recordAnswer(s, index, right ? target.id : id, rel ? (rel === 'part' ? 'typed-part' : 'typed-whole') : undefined)); setHidden([]); setPeeling(false); remember(target.id, right);

@@ -7,7 +7,7 @@
 | 部位 | 可出題的空間 | 不出題的空間 |
 | --- | --- | --- |
 | 上肢 | 8 | 0 |
-| 下肢 | 5 | 1 |
+| 下肢 | 5 | 2 |
 | 背部、胸腔（尚未開放） | 0 | 1 |
 
 ## 可出題的空間
@@ -119,6 +119,8 @@
 
 - 主動脈裂孔（Aortic hiatus）
 
-### 各邊界構造的交會處不明確（交會距離超過 5 公分），畫面無法指出空間位置（1 個空間）
+### 題庫裡畫得出來的邊界、頂與底構造不到兩個，或所列邊界、頂與底項目有一半以上題庫沒有（3 個空間）
 
-- 坐骨小孔（Lesser sciatic foramen），下肢；交會距離 0.0552 公尺
+- 坐骨小孔（Lesser sciatic foramen），下肢；畫得出：Hip bone (ischium)、Obturator internus；題庫沒有：Spine of ischium、Ischial tuberosity、Pudendal nerve、Internal pudendal artery、Internal pudendal vein、Nerve to obturator internus
+- 坐骨肛門窩（Ischioanal fossa），下肢；畫得出：Obturator internus、Gluteus maximus、Hip bone (ischium)；題庫沒有：External anal sphincter、Ischial tuberosity、Superficial transverse perineal muscle、Perineal membrane、Levator ani (puborectalis, pubococcygeus, iliococcygeus)、Pudendal nerve、Internal pudendal artery、Internal pudendal vein
+- 喉室（Laryngeal ventricle），undefined；畫得出：無；題庫沒有：Vestibular fold、Vocal fold

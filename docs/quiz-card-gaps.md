@@ -734,7 +734,7 @@
 
 ## 頭頸（Head and neck）
 
-### 骨骼：1 / 28 項資料完整
+### 骨骼：45 / 72 項資料完整
 
 - 舌骨（Hyoid bone）：缺 附著肌肉
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
@@ -764,7 +764,7 @@
 - 蝶骨（Sphenoid bone）：缺 附著肌肉
 - 犁骨（Vomer）：缺 附著肌肉
 
-### 肌肉：80 / 86 項資料完整
+### 肌肉：86 / 92 項資料完整
 
 - 下咽縮肌（inferior pharyngeal constrictor）：缺 血液供應
 - 中咽縮肌（middle pharyngeal constrictor）：缺 血液供應
@@ -773,7 +773,7 @@
 - 莖突咽肌（stylopharyngeus）：缺 血液供應
 - 上咽縮肌（superior pharyngeal constrictor）：缺 血液供應
 
-### 神經：1 / 44 項資料完整
+### 神經：15 / 59 項資料完整
 
 - 前篩神經（anterior ethmoidal nerve）：缺 主要分支
 - 睫狀神經節（ciliary ganglion）：缺 主要分支
@@ -788,6 +788,7 @@
 - 動眼神經上支（Superior branch of left oculomotor nerve）：缺 主要分支
 - 眶上神經（supra-orbital nerve）：缺 主要分支
 - 滑車上神經（supratrochlear nerve）：缺 主要分支
+- 大腦半球脈絡叢（Choroid plexus of cerebral hemisphere）：缺 來源、走向、主要分支、支配範圍
 - 嗅神經（第一對腦神經）（olfactory nerve (I)）：缺 主要分支
 - 視神經（第二對腦神經）（optic nerve (II)）：缺 主要分支
 - 動眼神經（第三對腦神經）（oculomotor nerve (III)）：缺 主要分支
@@ -819,15 +820,285 @@
 - 枕小神經（lesser occipital nerve）：缺 主要分支
 - 耳大神經（great auricular nerve）：缺 主要分支
 
-### 動脈：7 / 8 項資料完整
+### 動脈：21 / 24 項資料完整
 
+- 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
+- 頂後動脈（posterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頸淺動脈（superficial cervical artery）：缺 主要分支
 
 ### 靜脈：1 / 1 項資料完整
 
 （全部完整）
 
-### 頭頸器官構造：38 / 63 項資料完整
+### 頭頸器官構造：55 / 80 項資料完整
+
+- 上顎牙齦（Gingiva of upper jaw）：缺 說明
+- 下顎牙齦（Gingiva of lower jaw）：缺 說明
+- 下排第一顆臼齒（first lower molar tooth）：缺 說明
+- 下排第一顆前臼齒（first lower premolar tooth）：缺 說明
+- 下排第二顆臼齒（second lower molar tooth）：缺 說明
+- 下排第二顆前臼齒（second lower premolar tooth）：缺 說明
+- 下排中門齒（lower central incisor tooth）：缺 說明
+- 下排側門齒（lower lateral incisor tooth）：缺 說明
+- 下排犬齒（lower canine tooth）：缺 說明
+- 上排第一顆臼齒（first upper molar tooth）：缺 說明
+- 上排第一顆前臼齒（first upper premolar tooth）：缺 說明
+- 上排第二顆臼齒（second upper molar tooth）：缺 說明
+- 上排第二顆前臼齒（second upper premolar tooth）：缺 說明
+- 上排中門齒（upper central incisor tooth）：缺 說明
+- 上排側門齒（upper lateral incisor tooth）：缺 說明
+- 上排犬齒（upper canine tooth）：缺 說明
+- 外直肌制止韌帶（Check ligament of left lateral rectus）：缺 說明
+- 睫狀冠（corona ciliaris）：缺 說明
+- 內直肌制止韌帶（Check ligament of left medial rectus）：缺 說明
+- 淚湖（lacrimal lake）：缺 說明
+- 鼻外側軟骨（lateral nasal cartilage）：缺 說明
+- 舌骨會厭韌帶（Hyo-epiglottic ligament）：缺 說明
+- 彈性圓錐（conus elasticus）：缺 說明
+- 甲狀舌骨正中韌帶（Median thyrohyoid ligament）：缺 說明
+- 甲狀會厭韌帶（Thyro-epiglottic ligament）：缺 說明
+
+### 關節構造：5 / 6 項資料完整
+
+- 環咽韌帶（cricopharyngeal ligament）：缺 所屬關節、附著與連結、功能
+
+### 特殊空間與孔：1 / 1 項資料完整
+
+（全部完整）
+
+## 頭（Head）
+
+### 骨骼：45 / 72 項資料完整
+
+- 舌骨（Hyoid bone）：缺 附著肌肉
+- 第三頸椎（Third cervical vertebra）：缺 附著肌肉
+- 第四頸椎（Fourth cervical vertebra）：缺 附著肌肉
+- 第五頸椎（Fifth cervical vertebra）：缺 附著肌肉
+- 第六頸椎（Sixth cervical vertebra）：缺 附著肌肉
+- 寰椎（Atlas）：缺 附著肌肉
+- 樞椎（Axis）：缺 附著肌肉
+- 篩骨（Ethmoid）：缺 附著肌肉
+- 額骨（Frontal bone）：缺 附著肌肉
+- 第二頸椎椎間盤（Intervertebral disk of axis）：缺 主要標誌、相關關節、附著肌肉
+- 第三頸椎椎間盤（Intervertebral disk of third cervical vertebra）：缺 主要標誌、相關關節、附著肌肉
+- 第四頸椎椎間盤（Intervertebral disk of fourth cervical vertebra）：缺 主要標誌、相關關節、附著肌肉
+- 第五頸椎椎間盤（Intervertebral disk of fifth cervical vertebra）：缺 主要標誌、相關關節、附著肌肉
+- 第六頸椎椎間盤（Intervertebral disk of sixth cervical vertebra）：缺 主要標誌、相關關節、附著肌肉
+- 第七頸椎椎間盤（Intervertebral disk of seventh cervical vertebra）：缺 主要標誌、相關關節、附著肌肉
+- 下鼻甲（inferior nasal concha）：缺 附著肌肉
+- 淚骨（lacrimal bone）：缺 附著肌肉
+- 上頜骨（maxilla）：缺 附著肌肉
+- 鼻骨（nasal bone）：缺 附著肌肉
+- 顎骨（palatine bone）：缺 附著肌肉
+- 頂骨（parietal bone）：缺 附著肌肉
+- 顳骨（temporal bone）：缺 附著肌肉
+- 顴骨（zygomatic bone）：缺 附著肌肉
+- 下頜骨（Mandible）：缺 附著肌肉
+- 枕骨（Occipital bone）：缺 附著肌肉
+- 蝶骨（Sphenoid bone）：缺 附著肌肉
+- 犁骨（Vomer）：缺 附著肌肉
+
+### 肌肉：86 / 92 項資料完整
+
+- 下咽縮肌（inferior pharyngeal constrictor）：缺 血液供應
+- 中咽縮肌（middle pharyngeal constrictor）：缺 血液供應
+- 顎咽肌（palatopharyngeus）：缺 血液供應
+- 耳咽管咽肌（salpingopharyngeus）：缺 血液供應
+- 莖突咽肌（stylopharyngeus）：缺 血液供應
+- 上咽縮肌（superior pharyngeal constrictor）：缺 血液供應
+
+### 神經：15 / 59 項資料完整
+
+- 前篩神經（anterior ethmoidal nerve）：缺 主要分支
+- 睫狀神經節（ciliary ganglion）：缺 主要分支
+- 額神經（frontal nerve）：缺 主要分支
+- 動眼神經下支（Inferior branch of left oculomotor nerve）：缺 主要分支
+- 滑車下神經（infratrochlear nerve）：缺 主要分支
+- 淚神經（lacrimal nerve）：缺 主要分支
+- 鼻睫神經（nasociliary nerve）：缺 主要分支
+- 後篩神經（posterior ethmoidal nerve）：缺 主要分支
+- 長睫神經（long ciliary nerve）：缺 主要分支
+- 短睫神經（short ciliary nerve）：缺 主要分支
+- 動眼神經上支（Superior branch of left oculomotor nerve）：缺 主要分支
+- 眶上神經（supra-orbital nerve）：缺 主要分支
+- 滑車上神經（supratrochlear nerve）：缺 主要分支
+- 大腦半球脈絡叢（Choroid plexus of cerebral hemisphere）：缺 來源、走向、主要分支、支配範圍
+- 嗅神經（第一對腦神經）（olfactory nerve (I)）：缺 主要分支
+- 視神經（第二對腦神經）（optic nerve (II)）：缺 主要分支
+- 動眼神經（第三對腦神經）（oculomotor nerve (III)）：缺 主要分支
+- 三叉神經感覺根（sensory root of trigeminal nerve）：缺 來源、走向、主要分支、支配範圍
+- 三叉神經（第五對腦神經）（trigeminal nerve (V)）：缺 主要分支
+- 下齒槽神經（inferior alveolar nerve）：缺 主要分支
+- 頦神經（mental nerve）：缺 主要分支
+- 下頜舌骨肌神經（nerve to mylohyoid muscle）：缺 主要分支
+- 頰神經（buccal nerve）：缺 主要分支
+- 下頜神經後股（posterior division of mandibular nerve）：缺 主要分支
+- 下頜神經前股（anterior division of mandibular nerve）：缺 主要分支
+- 舌神經（lingual nerve）：缺 主要分支
+- 上頜神經（maxillary nerve）：缺 主要分支
+- 眼神經（ophthalmic nerve）：缺 主要分支
+- 上頜神經腦膜支（meningeal branch of maxillary nerve）：缺 主要分支
+- 三叉神經運動根（motor root of trigeminal nerve）：缺 來源、走向、主要分支、支配範圍
+- 顏面神經（第七對腦神經）（facial nerve (VII)）：缺 主要分支
+- 前庭神經（vestibular nerve）：缺 主要分支
+- 耳蝸神經（cochlear nerve）：缺 主要分支
+- 前庭耳蝸神經（第八對腦神經）（vestibulocochlear nerve (VIII)）：缺 主要分支
+- 舌咽神經（第九對腦神經）（glossopharyngeal nerve (IX)）：缺 主要分支
+- 迷走神經（第十對腦神經）（vagus nerve (X)）：缺 主要分支
+- 舌下神經（第十二對腦神經）（hypoglossal nerve (XII)）：缺 主要分支
+- 外旋神經（第六對腦神經）（abducens nerve (VI)）：缺 主要分支
+- 滑車神經（第四對腦神經）（trochlear nerve (IV)）：缺 主要分支
+- 枕下神經（suboccipital nerve）：缺 主要分支
+- 枕大神經（greater occipital nerve）：缺 主要分支
+- 第三枕神經（third occipital nerve）：缺 主要分支
+- 枕小神經（lesser occipital nerve）：缺 主要分支
+- 耳大神經（great auricular nerve）：缺 主要分支
+
+### 動脈：21 / 24 項資料完整
+
+- 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
+- 頂後動脈（posterior parietal artery）：缺 來源、走向、主要分支、供應範圍
+- 頸淺動脈（superficial cervical artery）：缺 主要分支
+
+### 靜脈：1 / 1 項資料完整
+
+（全部完整）
+
+### 頭頸器官構造：55 / 80 項資料完整
+
+- 上顎牙齦（Gingiva of upper jaw）：缺 說明
+- 下顎牙齦（Gingiva of lower jaw）：缺 說明
+- 下排第一顆臼齒（first lower molar tooth）：缺 說明
+- 下排第一顆前臼齒（first lower premolar tooth）：缺 說明
+- 下排第二顆臼齒（second lower molar tooth）：缺 說明
+- 下排第二顆前臼齒（second lower premolar tooth）：缺 說明
+- 下排中門齒（lower central incisor tooth）：缺 說明
+- 下排側門齒（lower lateral incisor tooth）：缺 說明
+- 下排犬齒（lower canine tooth）：缺 說明
+- 上排第一顆臼齒（first upper molar tooth）：缺 說明
+- 上排第一顆前臼齒（first upper premolar tooth）：缺 說明
+- 上排第二顆臼齒（second upper molar tooth）：缺 說明
+- 上排第二顆前臼齒（second upper premolar tooth）：缺 說明
+- 上排中門齒（upper central incisor tooth）：缺 說明
+- 上排側門齒（upper lateral incisor tooth）：缺 說明
+- 上排犬齒（upper canine tooth）：缺 說明
+- 外直肌制止韌帶（Check ligament of left lateral rectus）：缺 說明
+- 睫狀冠（corona ciliaris）：缺 說明
+- 內直肌制止韌帶（Check ligament of left medial rectus）：缺 說明
+- 淚湖（lacrimal lake）：缺 說明
+- 鼻外側軟骨（lateral nasal cartilage）：缺 說明
+- 舌骨會厭韌帶（Hyo-epiglottic ligament）：缺 說明
+- 彈性圓錐（conus elasticus）：缺 說明
+- 甲狀舌骨正中韌帶（Median thyrohyoid ligament）：缺 說明
+- 甲狀會厭韌帶（Thyro-epiglottic ligament）：缺 說明
+
+### 關節構造：5 / 6 項資料完整
+
+- 環咽韌帶（cricopharyngeal ligament）：缺 所屬關節、附著與連結、功能
+
+### 特殊空間與孔：1 / 1 項資料完整
+
+（全部完整）
+
+## 頸（Neck）
+
+### 骨骼：45 / 72 項資料完整
+
+- 舌骨（Hyoid bone）：缺 附著肌肉
+- 第三頸椎（Third cervical vertebra）：缺 附著肌肉
+- 第四頸椎（Fourth cervical vertebra）：缺 附著肌肉
+- 第五頸椎（Fifth cervical vertebra）：缺 附著肌肉
+- 第六頸椎（Sixth cervical vertebra）：缺 附著肌肉
+- 寰椎（Atlas）：缺 附著肌肉
+- 樞椎（Axis）：缺 附著肌肉
+- 篩骨（Ethmoid）：缺 附著肌肉
+- 額骨（Frontal bone）：缺 附著肌肉
+- 第二頸椎椎間盤（Intervertebral disk of axis）：缺 主要標誌、相關關節、附著肌肉
+- 第三頸椎椎間盤（Intervertebral disk of third cervical vertebra）：缺 主要標誌、相關關節、附著肌肉
+- 第四頸椎椎間盤（Intervertebral disk of fourth cervical vertebra）：缺 主要標誌、相關關節、附著肌肉
+- 第五頸椎椎間盤（Intervertebral disk of fifth cervical vertebra）：缺 主要標誌、相關關節、附著肌肉
+- 第六頸椎椎間盤（Intervertebral disk of sixth cervical vertebra）：缺 主要標誌、相關關節、附著肌肉
+- 第七頸椎椎間盤（Intervertebral disk of seventh cervical vertebra）：缺 主要標誌、相關關節、附著肌肉
+- 下鼻甲（inferior nasal concha）：缺 附著肌肉
+- 淚骨（lacrimal bone）：缺 附著肌肉
+- 上頜骨（maxilla）：缺 附著肌肉
+- 鼻骨（nasal bone）：缺 附著肌肉
+- 顎骨（palatine bone）：缺 附著肌肉
+- 頂骨（parietal bone）：缺 附著肌肉
+- 顳骨（temporal bone）：缺 附著肌肉
+- 顴骨（zygomatic bone）：缺 附著肌肉
+- 下頜骨（Mandible）：缺 附著肌肉
+- 枕骨（Occipital bone）：缺 附著肌肉
+- 蝶骨（Sphenoid bone）：缺 附著肌肉
+- 犁骨（Vomer）：缺 附著肌肉
+
+### 肌肉：86 / 92 項資料完整
+
+- 下咽縮肌（inferior pharyngeal constrictor）：缺 血液供應
+- 中咽縮肌（middle pharyngeal constrictor）：缺 血液供應
+- 顎咽肌（palatopharyngeus）：缺 血液供應
+- 耳咽管咽肌（salpingopharyngeus）：缺 血液供應
+- 莖突咽肌（stylopharyngeus）：缺 血液供應
+- 上咽縮肌（superior pharyngeal constrictor）：缺 血液供應
+
+### 神經：15 / 59 項資料完整
+
+- 前篩神經（anterior ethmoidal nerve）：缺 主要分支
+- 睫狀神經節（ciliary ganglion）：缺 主要分支
+- 額神經（frontal nerve）：缺 主要分支
+- 動眼神經下支（Inferior branch of left oculomotor nerve）：缺 主要分支
+- 滑車下神經（infratrochlear nerve）：缺 主要分支
+- 淚神經（lacrimal nerve）：缺 主要分支
+- 鼻睫神經（nasociliary nerve）：缺 主要分支
+- 後篩神經（posterior ethmoidal nerve）：缺 主要分支
+- 長睫神經（long ciliary nerve）：缺 主要分支
+- 短睫神經（short ciliary nerve）：缺 主要分支
+- 動眼神經上支（Superior branch of left oculomotor nerve）：缺 主要分支
+- 眶上神經（supra-orbital nerve）：缺 主要分支
+- 滑車上神經（supratrochlear nerve）：缺 主要分支
+- 大腦半球脈絡叢（Choroid plexus of cerebral hemisphere）：缺 來源、走向、主要分支、支配範圍
+- 嗅神經（第一對腦神經）（olfactory nerve (I)）：缺 主要分支
+- 視神經（第二對腦神經）（optic nerve (II)）：缺 主要分支
+- 動眼神經（第三對腦神經）（oculomotor nerve (III)）：缺 主要分支
+- 三叉神經感覺根（sensory root of trigeminal nerve）：缺 來源、走向、主要分支、支配範圍
+- 三叉神經（第五對腦神經）（trigeminal nerve (V)）：缺 主要分支
+- 下齒槽神經（inferior alveolar nerve）：缺 主要分支
+- 頦神經（mental nerve）：缺 主要分支
+- 下頜舌骨肌神經（nerve to mylohyoid muscle）：缺 主要分支
+- 頰神經（buccal nerve）：缺 主要分支
+- 下頜神經後股（posterior division of mandibular nerve）：缺 主要分支
+- 下頜神經前股（anterior division of mandibular nerve）：缺 主要分支
+- 舌神經（lingual nerve）：缺 主要分支
+- 上頜神經（maxillary nerve）：缺 主要分支
+- 眼神經（ophthalmic nerve）：缺 主要分支
+- 上頜神經腦膜支（meningeal branch of maxillary nerve）：缺 主要分支
+- 三叉神經運動根（motor root of trigeminal nerve）：缺 來源、走向、主要分支、支配範圍
+- 顏面神經（第七對腦神經）（facial nerve (VII)）：缺 主要分支
+- 前庭神經（vestibular nerve）：缺 主要分支
+- 耳蝸神經（cochlear nerve）：缺 主要分支
+- 前庭耳蝸神經（第八對腦神經）（vestibulocochlear nerve (VIII)）：缺 主要分支
+- 舌咽神經（第九對腦神經）（glossopharyngeal nerve (IX)）：缺 主要分支
+- 迷走神經（第十對腦神經）（vagus nerve (X)）：缺 主要分支
+- 舌下神經（第十二對腦神經）（hypoglossal nerve (XII)）：缺 主要分支
+- 外旋神經（第六對腦神經）（abducens nerve (VI)）：缺 主要分支
+- 滑車神經（第四對腦神經）（trochlear nerve (IV)）：缺 主要分支
+- 枕下神經（suboccipital nerve）：缺 主要分支
+- 枕大神經（greater occipital nerve）：缺 主要分支
+- 第三枕神經（third occipital nerve）：缺 主要分支
+- 枕小神經（lesser occipital nerve）：缺 主要分支
+- 耳大神經（great auricular nerve）：缺 主要分支
+
+### 動脈：21 / 24 項資料完整
+
+- 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
+- 頂後動脈（posterior parietal artery）：缺 來源、走向、主要分支、供應範圍
+- 頸淺動脈（superficial cervical artery）：缺 主要分支
+
+### 靜脈：1 / 1 項資料完整
+
+（全部完整）
+
+### 頭頸器官構造：55 / 80 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明
@@ -889,15 +1160,16 @@
 
 （全部完整）
 
-### 神經：7 / 15 項資料完整
+### 神經：9 / 18 項資料完整
 
 - 大內臟神經（greater splanchnic nerve）：缺 來源、走向、主要分支、支配範圍
 - 小內臟神經（lesser splanchnic nerve）：缺 來源、走向、主要分支、支配範圍
 - 最小內臟神經（least splanchnic nerve）：缺 來源、走向、主要分支、支配範圍
 - 腹腔神經節（celiac ganglion）：缺 來源、走向、主要分支、支配範圍
 - 主動脈腎神經節（aorticorenal ganglion）：缺 來源、走向、主要分支、支配範圍
-- 上腸繫膜神經節（superior mesenteric ganglion）：缺 來源、走向、主要分支、支配範圍
 - 腎神經節（renal ganglion）：缺 來源、走向、主要分支、支配範圍
+- 交感神經幹腰段（lumbar part of sympathetic trunk）：缺 來源、走向、主要分支、支配範圍
+- 薦交感神經幹（sacral sympathetic trunk）：缺 來源、走向、主要分支、支配範圍
 - 髂腹股溝神經（ilio-inguinal nerve）：缺 來源、走向、主要分支、支配範圍
 
 ### 動脈：19 / 47 項資料完整
@@ -959,7 +1231,7 @@
 - 腰靜脈（Lumbar vein）：缺 來源、走向、主要分支、引流範圍
 - 乙狀結腸靜脈（Sigmoid vein）：缺 來源、走向、主要分支、引流範圍
 
-### 腹盆器官構造：13 / 30 項資料完整
+### 腹盆器官構造：16 / 30 項資料完整
 
 - 胰臟（Pancreas）：缺 說明
 - 胰管（Pancreatic duct）：缺 說明
@@ -967,21 +1239,18 @@
 - 升結腸（Ascending colon）：缺 說明
 - 降結腸（Descending colon）：缺 說明
 - 游離結腸帶（Taenia libera）：缺 說明
-- 結腸繫膜帶（Taenia mesocolica）：缺 說明
-- 網膜帶（Taenia omentalis）：缺 說明
 - 橫結腸（Transverse colon）：缺 說明
 - 迴腸（Ileum）：缺 說明
 - 空腸（Jejunum）：缺 說明
 - 腎上腺（adrenal gland）：缺 說明
 - 腎臟（kidney）：缺 說明
 - 小腸繫膜（Mesentery of small intestine）：缺 說明
-- 橫結腸繫膜（Transverse mesocolon）：缺 說明
 - 腹直肌鞘（Rectus sheath）：缺 說明
 - 主動脈裂孔（Aortic hiatus）：缺 說明
 
 ## 骨盆與會陰（Pelvis and perineum）
 
-### 骨骼：0 / 7 項資料完整
+### 骨骼：3 / 11 項資料完整
 
 - 髖骨（hip bone）：缺 主要標誌、相關關節、附著肌肉
 - 薦骨（Sacrum）：缺 附著肌肉
@@ -989,9 +1258,10 @@
 - 恥骨粗隆（pubic tubercle）：缺 主要標誌、相關關節、附著肌肉
 - 坐骨粗隆（ischial tuberosity）：缺 主要標誌、相關關節、附著肌肉
 - 坐骨棘（spine of ischium）：缺 主要標誌、相關關節、附著肌肉
+- 閉孔管（obturator canal）：缺 主要標誌、相關關節、附著肌肉
 - 尾骨（Coccyx）：缺 主要標誌、相關關節、附著肌肉
 
-### 肌肉：7 / 12 項資料完整
+### 肌肉：8 / 13 項資料完整
 
 - 坐骨海綿體肌（ischiocavernosus）：缺 起點、止點、作用、神經支配、血液供應
 - 球海綿體肌（bulbospongiosus）：缺 起點、止點、作用、神經支配、血液供應
@@ -999,9 +1269,12 @@
 - 尿道外括約肌（External urethral sphincter）：缺 起點、止點、作用、神經支配、血液供應
 - 會陰深橫肌（deep transverse perineal muscle）：缺 起點、止點、作用、神經支配、血液供應
 
-### 神經：1 / 6 項資料完整
+### 神經：4 / 12 項資料完整
 
 - 閉孔內肌神經（nerve to obturator internus）：缺 來源、走向、主要分支、支配範圍
+- 薦神經叢（sacral plexus）：缺 來源、走向、主要分支、支配範圍
+- 下腹下神經叢（inferior hypogastric plexus）：缺 來源、走向、主要分支、支配範圍
+- 上腹下神經叢（Superior hypogastric plexus）：缺 來源、走向、主要分支、支配範圍
 - 閉孔神經後支（posterior branch of obturator nerve）：缺 來源、走向、主要分支、支配範圍
 - 閉孔神經前支（anterior branch of obturator nerve）：缺 來源、走向、主要分支、支配範圍
 - 梨狀肌神經（nerve to piriformis muscle）：缺 來源、走向、主要分支、支配範圍
@@ -1026,7 +1299,7 @@
 - 上直腸靜脈（Superior rectal vein）：缺 主要分支
 - 子宮靜脈（uterine vein）：缺 來源、走向、主要分支、引流範圍
 
-### 腹盆器官構造：34 / 45 項資料完整
+### 腹盆器官構造：38 / 48 項資料完整
 
 - 提肛肌腱弓（Tendinous arch of levator ani）：缺 說明
 - 直腸（Rectum）：缺 說明
@@ -1036,22 +1309,13 @@
 - 陰蒂腳（crus of clitoris）：缺 說明
 - 前庭球（bulb of vestibule）：缺 說明
 - 大前庭腺（greater vestibular gland）：缺 說明
-- 會陰膜（Perineal membrane）：缺 說明
 - 會陰體（Perineal body）：缺 說明
-- 盆腔腹膜（Pelvic peritoneum）：缺 說明
+- 陰莖腳（crus of penis）：缺 說明
 
-### 關節構造：2 / 12 項資料完整
+### 關節構造：9 / 11 項資料完整
 
-- 恥骨下韌帶（Inferior pubic ligament）：缺 所屬關節、附著與連結、功能
 - 恥骨間盤（Interpubic disc）：缺 所屬關節、附著與連結、功能
-- 恥骨上韌帶（Superior pubic ligament）：缺 所屬關節、附著與連結、功能
-- 薦棘韌帶（sacrospinous ligament）：缺 所屬關節、附著與連結、功能
-- 薦粗隆韌帶（sacrotuberous ligament）：缺 所屬關節、附著與連結、功能
-- 薦髂前韌帶（anterior sacro-iliac ligament）：缺 所屬關節、附著與連結、功能
-- 薦髂骨間韌帶（interosseous sacro-iliac ligament）：缺 所屬關節、附著與連結、功能
-- 薦髂後韌帶（posterior sacro-iliac ligament）：缺 所屬關節、附著與連結、功能
 - 薦尾聯合（Sacrococcygeal symphysis）：缺 所屬關節、附著與連結、功能
-- 角間韌帶（intercornual ligament）：缺 所屬關節、附著與連結、功能
 
 ## 胃（Stomach）
 
@@ -1068,5 +1332,155 @@
 （全部完整）
 
 ### 內臟器官構造：12 / 12 項資料完整
+
+（全部完整）
+
+## 十二指腸、胰、脾（Duodenum, pancreas and spleen）
+
+### 神經：8 / 8 項資料完整
+
+（全部完整）
+
+### 動脈：19 / 19 項資料完整
+
+（全部完整）
+
+### 靜脈：9 / 9 項資料完整
+
+（全部完整）
+
+### 內臟器官構造：24 / 24 項資料完整
+
+（全部完整）
+
+## 腎（Kidney）
+
+### 動脈：7 / 7 項資料完整
+
+（全部完整）
+
+### 靜脈：1 / 1 項資料完整
+
+（全部完整）
+
+### 內臟器官構造：9 / 9 項資料完整
+
+（全部完整）
+
+## 肝、膽囊與膽道（Liver, gallbladder and biliary tract）
+
+### 神經：2 / 2 項資料完整
+
+（全部完整）
+
+### 動脈：8 / 8 項資料完整
+
+（全部完整）
+
+### 靜脈：8 / 8 項資料完整
+
+（全部完整）
+
+### 內臟器官構造：23 / 23 項資料完整
+
+（全部完整）
+
+## 小腸與大腸（Small and large intestine）
+
+### 神經：5 / 5 項資料完整
+
+（全部完整）
+
+### 動脈：15 / 15 項資料完整
+
+（全部完整）
+
+### 靜脈：9 / 9 項資料完整
+
+（全部完整）
+
+### 內臟器官構造：22 / 22 項資料完整
+
+（全部完整）
+
+## 腎上腺（Adrenal gland）
+
+### 動脈：3 / 3 項資料完整
+
+（全部完整）
+
+### 靜脈：1 / 1 項資料完整
+
+（全部完整）
+
+### 內臟器官構造：7 / 7 項資料完整
+
+（全部完整）
+
+## 子宮、輸卵管與卵巢（Uterus, uterine tubes and ovaries）
+
+### 動脈：1 / 1 項資料完整
+
+（全部完整）
+
+### 靜脈：1 / 1 項資料完整
+
+（全部完整）
+
+### 內臟器官構造：34 / 34 項資料完整
+
+（全部完整）
+
+## 腹膜（Peritoneum）
+
+### 內臟器官構造：13 / 13 項資料完整
+
+（全部完整）
+
+## 腹股溝管（Inguinal canal）
+
+### 神經：3 / 3 項資料完整
+
+（全部完整）
+
+### 動脈：6 / 6 項資料完整
+
+（全部完整）
+
+### 靜脈：6 / 6 項資料完整
+
+（全部完整）
+
+### 內臟器官構造：28 / 28 項資料完整
+
+（全部完整）
+
+## 腹部分區（Abdominal regions）
+
+### 內臟器官構造：18 / 18 項資料完整
+
+（全部完整）
+
+## 腹部淋巴（Abdominal lymphatics）
+
+### 內臟器官構造：4 / 4 項資料完整
+
+（全部完整）
+
+## 膀胱（Urinary bladder）
+
+### 內臟器官構造：7 / 7 項資料完整
+
+（全部完整）
+
+## 前列腺與精囊（Prostate and seminal vesicles）
+
+### 內臟器官構造：12 / 12 項資料完整
+
+（全部完整）
+
+## 睪丸與副睪（Testis and epididymis）
+
+### 內臟器官構造：5 / 5 項資料完整
 
 （全部完整）

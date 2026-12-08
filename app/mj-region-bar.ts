@@ -131,10 +131,18 @@ const tagOf=(key:RegionKey,sub?:string):RegionTag|null=>key==='whole'?null:(sub?
 /** Bones drawn see-through in the internal views (chest, abdominal and pelvic organs) so the viscera stay readable. */
 const FADE_BONE=/\brib\b|costal cartilage|sternum|manubrium|xiphoid|vertebra\b|intervertebral disk|hip bone|^sacrum$|^coccyx$|clavicle/;
 
-export interface RegionSet{focus:string[];/** drawn see-through (bones around a cavity, and the other side when 淡化另一側 is on) */faded:string[];/** structures of the region on the other side */other:string[];/** ids that give the camera its frame */camera:string[]}
+/** Trunks drawn see-through as context in a sub-region (2026-11-29): the vessels of the region leave a trunk that belongs to the region above, so without it they seem to end in a flat cut where the trunk is hidden
+ *  (the pelvic wall holds the internal and external iliac vessels but not the common iliac; the perineum holds the internal pudendal vessels but not the internal iliac). They are drawn faded, are picked only when nothing solid lies
+ *  on the ray (the scene treats faded parts that way), and are not members of the region (no region tag, no quiz, no camera frame). */
+const CONTEXT_TRUNKS:{key:RegionKey;sub:string;re:RegExp}[]=[
+ {key:'pelvis',sub:'wall',re:/^(?:left|right) common iliac (?:artery|vein)$/i},
+ {key:'pelvis',sub:'perineum',re:/^(?:left|right) internal iliac (?:artery|vein)$/i},
+];
+
+export interface RegionSet{focus:string[];/** drawn see-through (bones around a cavity, and the other side when 淡化另一側 is on) */faded:string[];/** structures of the region on the other side */other:string[];/** ids that give the camera its frame */camera:string[];/** faded trunks of the region above that are drawn as context (in focus and faded, not members of the region) */context:string[]}
 
 export function regionMembers(index:RegionIndex,parts:Part[],key:RegionKey,sub:string|undefined,side:'both'|Side):RegionSet{
- const empty:RegionSet={focus:[],faded:[],other:[],camera:[]};
+ const empty:RegionSet={focus:[],faded:[],other:[],camera:[],context:[]};
  if(key==='whole')return empty;
  const internal=(key==='chest'&&sub!=='wall')||(key==='abdomen'&&sub!=='wall')||(key==='pelvis'&&sub==='organs');
  let ids:string[];
@@ -149,12 +157,13 @@ export function regionMembers(index:RegionIndex,parts:Part[],key:RegionKey,sub:s
   if(s===opposite)other.push(id);else keep.push(id);
  }
  const skin=wantSkin?index.skin:[];
+ const trunks=CONTEXT_TRUNKS.filter(c=>c.key===key&&c.sub===sub).flatMap(c=>parts.filter(p=>(p.system==='arterial'||p.system==='venous')&&c.re.test(p.name)&&!keep.includes(p.id)).map(p=>p.id));
  const faded=internal?keep.filter(id=>{const p=index.byId.get(id);return !!p&&(p.system==='skeletal'||p.system==='connective')&&FADE_BONE.test(p.name.toLowerCase());}):[];
  // camera frames the organs, not the whole region (the faded bone cage would pull it back and the skin would frame the whole body)
  const solid=keep.filter(id=>!faded.includes(id));
  // long structures (aorta, vena cava, ureters, the femur) would stretch the frame far beyond the region
  const compact=(key==='abdomen'||key==='pelvis'||key==='gluteal')?solid.filter(id=>{const p=index.byId.get(id);return !!p&&p.bounds[1][1]-p.bounds[0][1]<.3&&!/^femur$|ureter/i.test(p.name);}):solid;
- return{focus:[...keep,...skin],faded,other,camera:internal&&compact.length?compact:key==='gluteal'&&compact.length?compact:keep};
+ return{focus:[...keep,...skin,...trunks],faded:[...faded,...trunks],context:trunks,other,camera:internal&&compact.length?compact:key==='gluteal'&&compact.length?compact:keep};
 }
 
 /** Systems switched on when a region opens (the left panel still toggles them; only this region's structures can appear). */

@@ -21,6 +21,7 @@ import {flowTargetFor} from '../lib/pathways/card-map';
 import ActiveFilters,{type FilterChip} from './active-filters';
 import {selectOnly,withCameraFocus} from './selection-state';
 import {isVesselEnd,vesselBase,vesselUnit} from './mj-vessel-unit';
+import {markUnit} from './mj-mark-unit';
 import {readHoverLabels,writeHoverLabels} from './hover-labels';
 import {resolveDissection} from './mj-dissection';
 import {structureProfile,brainCardIndex,withBrainCard,type BrainCardLite} from './mj-structure-info';
@@ -275,7 +276,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
   setState(s=>selectOnly(s,ids));
  };
  // A vessel and its end piece (connectors and tapers, `…-END`) are picked together; the card is the vessel's (app/mj-vessel-unit.ts).
- const choosePart=(picked:string)=>{const ids=vesselUnit(picked,x=>parts.has(x)),id=ids[0],p=parts.get(id);if(!p)return;const sp=spaceOfParts([id]);if(sp){setRightTool('dissection');setPanel(null);showWorkspaceOnPhone();pickSpaceRef.current(sp);return;}setExternalNerve(null);setChosen({id:p.conceptId,name:p.name,elements:ids});setState(s=>selectOnly(s,ids));setDetails(true);setPanel(null);};
+ const choosePart=(picked:string)=>{const ids=markUnit(picked,parts,state.sex)??vesselUnit(picked,x=>parts.has(x)),id=ids[0],p=parts.get(id);if(!p)return;const sp=spaceOfParts([id]);if(sp){setRightTool('dissection');setPanel(null);showWorkspaceOnPhone();pickSpaceRef.current(sp);return;}setExternalNerve(null);setChosen({id:p.conceptId,name:p.name,elements:ids});setState(s=>selectOnly(s,ids));setDetails(true);setPanel(null);};
  // The Focus button of the info card is the only thing that moves the camera to a structure: it brings the structure into view (system on, un-hidden, filters lifted, head view left) and frames it, leaving the other layers as they are.
  const focusSelected=()=>{if(externalNerve){const name=externalNerve,sys=externalSystem;setState(s=>withCameraFocus({...s,hiddenNerves:(s.hiddenNerves??[]).filter(n=>n!==name),visible:s.visible.includes(sys)?s.visible:[...s.visible,sys]},{nerve:name}));return;}const ids=state.selected;if(!ids.length)return;leaveHeadFor(ids);setState(s=>withCameraFocus({...revealState(s,ids),selected:ids},{parts:ids}));};
  // A tap on empty background clears the current selection and closes the card (P3-06); panels, layers and the picked special region stay.
@@ -492,7 +493,8 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
   const sides=sidesFor(def),hits=sides.map(sd=>resolveSpace(atlas.parts,def,sd)),full=[...new Set(hits.flatMap(h=>h.highlight))],range=rangesOf(def,sides),contentIds=[...new Set(hits.flatMap(h=>h.contents.flatMap(c=>c.ids)))];
   if(!full.length||!range.length)return;
   setSpaceId(def.id);setSpaceItem(null);setSpaceRoofOn(false);setSpaceSurround(false);setLayerPicked(null);setChosen(null);setDetails(false);setExternalNerve(null);
-  setState(s=>({...s,selected:def.solid?[]:contentIds,hiddenParts:(s.hiddenParts??[]).filter(x=>!full.includes(x)),visible:[...new Set([...s.visible,...REGIONAL_VISIBLE])],muscleLayer:'all',cameraFocusParts:undefined,cameraFocusNerve:undefined,cameraFocusRange:{c:range[0].c,r:range[0].r,dir:lookOf(def,sides[0])},cameraFocusNonce:(s.cameraFocusNonce??0)+1,cameraFocusScale:def.solid?.62:.85,isolate:false,rotate:false}));
+  // the systems of the boundaries and contents are switched on too: the folds bounding the laryngeal ventricle are organs, which start hidden
+  setState(s=>({...s,selected:def.solid?[]:contentIds,hiddenParts:(s.hiddenParts??[]).filter(x=>!full.includes(x)),visible:[...new Set([...s.visible,...REGIONAL_VISIBLE,...full.map(id=>parts.get(id)?.system).filter((x):x is SystemId=>!!x)])],muscleLayer:'all',cameraFocusParts:undefined,cameraFocusNerve:undefined,cameraFocusRange:{c:range[0].c,r:range[0].r,dir:lookOf(def,sides[0])},cameraFocusNonce:(s.cameraFocusNonce??0)+1,cameraFocusScale:def.solid?.62:.85,isolate:false,rotate:false}));
  };
  pickSpaceRef.current=pickSpace;
  const pickSpaceItem=(key:string,hit:{item:{en:string};ids:string[];nerves:string[]})=>{
@@ -524,7 +526,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
   lungTint:[...(lungMedial&&atlas&&lungSide!=='both'?[{ids:[...lungContextIds(atlas,lungSide),...lungViewIds(lungSide,lungInner).bone],color:'#d9dee4',faint:true}]:[]),...LUNG_CATEGORIES.filter(c=>catActive(c.key)).map(c=>({ids:lungTintRows.filter(r=>r.cat===c.key).flatMap(r=>r.ids),color:c.light})),...lungImpressGroups.filter(g=>catActive(g.cat)).map(g=>({ids:g.ids,color:LUNG_CATEGORY[g.cat].light}))].filter(t=>t.ids.length)}:null;
  const sceneState=lungSceneState??baseSceneState;
  // a label opens the data card of its structure without moving the camera
- const pickLabel=(picked:string)=>{const ids=vesselUnit(picked,x=>parts.has(x)),id=ids[0],p=parts.get(id);if(!p)return;setExternalNerve(null);setChosen({id:p.conceptId,name:p.name,elements:ids});setState(s=>({...s,selected:ids}));setDetails(true);setPanel(null);};
+ const pickLabel=(picked:string)=>{const ids=markUnit(picked,parts,state.sex)??vesselUnit(picked,x=>parts.has(x)),id=ids[0],p=parts.get(id);if(!p)return;setExternalNerve(null);setChosen({id:p.conceptId,name:p.name,elements:ids});setState(s=>({...s,selected:ids}));setDetails(true);setPanel(null);};
  // 上方區域列已經有側別按鈕時，分層解剖面板不再重複一組（兩組呼叫同一個 applySide）
  const regionBarHasSides=topRegion!=='whole'&&topRegion!=='organs'&&!microAtlas&&!!regionDef(topRegion as RegionKey).paired;
  const DEPTH_LABEL:Record<TissueDepth,string>={all:'全部',superficial:'淺層',intermediate:'中層',deep:'深層'};
@@ -581,7 +583,6 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
     <Button variant="ghost" onClick={enterLungView} aria-pressed={!!lungView}>肺</Button>
     <Button variant="ghost" onClick={()=>{window.location.hash='#/organ/eye';}}>眼</Button><Button variant="ghost" onClick={()=>{window.location.hash='#/organ/ear';}}>耳</Button>
     <Button variant="ghost" title="吞嚥動畫｜Swallowing" onClick={()=>{window.location.hash='#/animation/swallow';}}>吞嚥</Button>
-    <Button variant="ghost" title="十二對腦神經動畫｜Cranial nerves" onClick={()=>{window.location.hash='#/animation/cranial-nerves';}}>腦神經</Button>
    </div>
    <div className="panel-foot"><span>可見 {visibleCount.toLocaleString()} 件{((state.hiddenParts?.length??0)+(state.hiddenNerves?.length??0))>0&&<small> · 隱藏 {(state.hiddenParts?.length??0)+(state.hiddenNerves?.length??0)} 件</small>}</span><div className="panel-foot-actions">{((state.hiddenParts?.length??0)+(state.hiddenNerves?.length??0))>0&&<Button variant="ghost" onClick={restoreHidden}><Undo2 size={14}/> 還原隱藏</Button>}<Button variant="ghost" onClick={()=>setState(s=>({...s,visible:[],selected:[],isolate:false}))}>全部隱藏</Button><Button variant="ghost" onClick={reset}><RotateCcw size={14}/> 重設</Button></div></div>{((state.hiddenParts?.length??0)+(state.hiddenNerves?.length??0))>0&&<details className="hidden-structures"><summary>Hidden structures｜已隱藏 <span>{state.hiddenParts?.length}</span></summary><div>{(state.hiddenParts??[]).slice(0,24).map(id=>{const hp=profileForPart(id);return <Button variant="ghost" key={id} onClick={()=>restorePart(id)}><span>{hp?.english??parts.get(id)?.name??id}{hp?.chinese&&<small>{hp.chinese}</small>}</span><Undo2 size={13}/></Button>})}</div></details>}
   </section>
