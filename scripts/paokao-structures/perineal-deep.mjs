@@ -2,12 +2,13 @@
 //   perineal membrane            the thin fibrous sheet that closes the pubic arch (the lower layer of the urogenital diaphragm), a slab 2 mm thick between the ischiopubic rami, with openings for the urethra (and the vagina)
 //   deep transverse perineal     a thin band above the membrane from the ischiopubic ramus across behind the urethra to the perineal body (left and right halves)
 //   external urethral sphincter  a muscular sleeve round the urethra just above the membrane
-//   perineal body                the fibromuscular knot in the midline between the vaginal opening / the bulb of the penis and the anal canal
+//   perineal body                the fibromuscular wedge in the midline between the vaginal opening / the bulb of the penis and the anal canal (scripts/paokao-structures/perineal-body.mjs: built from the gap the atlas leaves there)
 //   bulb of penis               the posterior part of the corpus spongiosum, marked as a surface patch on the atlas meshes (male only; the female bulbs and crura are #333's)
 // Everything is measured on the atlas meshes (the hip bone of the same sex, the urethra, the vagina, the external anal sphincter), not typed in.
 import {ShapeUtils, Vector2} from 'three';
 import {sub, add, mul, unit, len, lerp, dot, cross} from '../lib/paokao-util.mjs';
 import {belly, catMesh, clearOf} from './perineal-muscles.mjs';
+import {perinealBody} from './perineal-body.mjs';
 
 const SIDES = [{w: 'Right', sx: -1, zh: '右'}, {w: 'Left', sx: 1, zh: '左'}];
 const P = (x, y, z) => [x, y, z];
@@ -57,7 +58,7 @@ const CARD = {
   membraneMale: {origin: ['Inner surfaces of the ischiopubic rami', '坐骨恥骨支內面'], course: ['A thin triangular fibrous sheet that closes the pubic arch below the pelvic floor, between the bulb of the penis (below) and the apex of the prostate (above); the membranous urethra passes through it. Schematic model: the atlas bulb lies directly against the prostate apex, so the sheet is drawn flattened in the narrow gap between them', '封住恥骨弓的薄三角形纖維膜，位在盆底下方，介於陰莖球（下）與前列腺尖（上）之間，膜部尿道穿過它。示意模型：圖譜的陰莖球緊貼前列腺尖，所以這片膜被壓扁畫在兩者之間很窄的空隙'], supply: ['Gives the erectile tissues and the superficial perineal muscles a firm base to act against', '為勃起組織與會陰淺層肌肉提供穩固的附著面']},
   sphincterMale: {origin: ['Inferior pubic ramus (and the perineal membrane)', '恥骨下支（與會陰膜）'], insertion: ['Encircles the membranous urethra, between the bulb of the penis and the apex of the prostate, and blends with the perineal body behind it. Schematic model: drawn as a flattened sleeve round the urethra at the apex of the prostate, because the atlas leaves no room for the membranous urethra', '環繞膜部尿道，位在陰莖球與前列腺尖之間，向後與會陰體融合。示意模型：圖譜沒有膜部尿道的位置，所以畫成圍著前列腺尖處尿道、被壓扁的套筒'], nerve: ['Perineal branch of the pudendal nerve', '陰部神經會陰支'], action: ['Voluntary sphincter of the urethra: closes it and stops the flow of urine', '尿道的隨意括約肌：關閉尿道、中止排尿']},
   sphincter: {origin: ['Inferior pubic ramus (and the perineal membrane)', '恥骨下支（與會陰膜）'], insertion: ['Encircles the membranous urethra (the female urethra) and blends with the perineal body behind it', '環繞膜部尿道（女性為尿道），向後與會陰體融合'], nerve: ['Perineal branch of the pudendal nerve', '陰部神經會陰支'], action: ['Voluntary sphincter of the urethra: closes it and stops the flow of urine', '尿道的隨意括約肌：關閉尿道、中止排尿']},
-  body: {origin: ['Midline between the vaginal opening or the bulb of the penis and the anal canal', '位於陰道口或陰莖球與肛管之間的中線'], course: ['A fibromuscular knot, the central tendon of the perineum, where the bulbospongiosus, the transverse perineal muscles, the external anal sphincter and the levator ani meet', '纖維肌性的結節（會陰中心腱），球海綿體肌、會陰橫肌、外肛門括約肌與提肛肌在此會合'], supply: ['Anchors the perineal muscles; it is stretched in childbirth', '固定會陰肌肉；分娩時被拉長']},
+  body: {origin: ['Midline between the vaginal opening or the bulb of the penis (in front) and the anal canal (behind)', '位於陰道口或陰莖球（前）與肛管（後）之間的中線'], course: ['An irregular wedge of fibromuscular tissue, the central tendon of the perineum: broad at the base under the skin, narrowing to a ridge between the vagina (or the prostate) and the rectum, where it meets the back edge of the perineal membrane. The bulbospongiosus, the superficial and deep transverse perineal muscles, the external anal sphincter and the levator ani all attach to it. Schematic model: its outline is fitted to the space between the neighbouring structures in the atlas', '纖維肌性、形狀不規則的楔形組織（會陰中心腱）：底部寬、靠近皮膚，向上變窄成一道稜，位在陰道（或前列腺）與直腸之間，接上會陰膜的後緣。球海綿體肌、會陰淺橫肌與深橫肌、外肛門括約肌和提肛肌都附著在這裡。示意模型：外形依圖譜中相鄰構造之間的空隙貼合而成'], supply: ['Anchors the perineal muscles; it is stretched in childbirth', '固定會陰肌肉；分娩時被拉長']},
   bulbPenis: {origin: ['Posterior end of the corpus spongiosum, below the perineal membrane', '尿道海綿體的後端，位於會陰膜下方'], course: ['The expanded root of the corpus spongiosum, covered by the bulbospongiosus; the urethra enters it from above', '尿道海綿體膨大的根部，被球海綿體肌覆蓋；尿道由上方進入'], supply: ['Marked on the corpus spongiosum of the atlas', '標示在圖譜的尿道海綿體表面']},
 };
 
@@ -103,12 +104,15 @@ export default function perinealDeep(U, prior) {
     // winding for ShapeUtils: any, it is reordered inside; the slab fixes the triangle winding itself
     out.push({name: 'Perineal membrane', zh: '會陰膜', system: 'connective', kind: 'fascia-dense', ...tag, geometry: [slab(O, eu, ev, n, contour, holes, .002)], card: female ? CARD.membrane : CARD.membraneMale, refs: []});
 
-    // the perineal body: where the superficial muscles meet (the same point as scripts/paokao-structures/perineal-muscles.mjs)
-    let pbY, pbZ;
-    if (female) { const V = Array.from(femalePart('Vagina').positions); let lo = 1e9; for (let i = 1; i < V.length; i += 3) lo = Math.min(lo, V[i]); pbY = lo + .006; pbZ = Math.max(anusFront + .012, -.052); }
-    else { const sp = Array.from(U.mesh('Corpus spongiosum of penis').positions); let lo = 1e9, back = 1e9; for (let i = 0; i < sp.length; i += 3) { back = Math.min(back, sp[i + 2]); if (sp[i + 2] < -.004) lo = Math.min(lo, sp[i + 1]); } pbY = lo + .002; pbZ = back - .006; }   // the bulb only (z behind the shaft), as in the muscles
-    const PBc = P(0, pbY - .004, pbZ);
-    out.push({name: 'Perineal body', zh: '會陰體', system: 'connective', kind: 'fascia-dense', ...tag, geometry: [ellipsoid(PBc, .0062, .0052, .0052)], card: CARD.body, refs: []});
+    // the perineal body: a wedge fitted into the gap between the anal canal behind and the vagina / the bulb in front (scripts/paokao-structures/perineal-body.mjs); its apex reaches the medial ends of the deep transverse muscles
+    const layers = mesh => ({positions: mesh.positions, indices: mesh.indices}), loaded = name => U.find(name).map(e => layers(e.load()));
+    const front = female ? [layers(femalePart('Vagina'))] : [layers(U.mesh('Corpus spongiosum of penis')), layers(U.mesh('Prostate')), layers(U.mesh('Urethra'))];
+    const rear = [...loaded('Rectum'), ...loaded('External anal sphincter')];
+    let lowest = 1e9; { const F = front[0].positions, bulbZ = female ? 1e9 : -.004; for (let i = 0; i < F.length; i += 3) if (F[i + 2] < bulbZ) lowest = Math.min(lowest, F[i + 1]); }
+    const yBase = lowest - (female ? .003 : .004), dtpZ0 = (female ? vag : uret)[2] - (female ? .016 : .012);
+    const yApex = Math.max(...SIDES.map(S => onPlane(S.sx * .0012, dtpZ0)[1])) + .0045 + .0035;
+    const body = perinealBody({front, rear, yBase, yApex, frontZMax: female ? Infinity : -.004});
+    out.push({name: 'Perineal body', zh: '會陰體', system: 'connective', kind: 'fascia-dense', ...tag, geometry: [{positions: body.positions, indices: body.indices}], card: CARD.body, refs: []});
 
     // the external urethral sphincter: a sleeve round the urethra just above the membrane
     const base = onPlane(uret[0], uret[2]);
@@ -117,8 +121,9 @@ export default function perinealDeep(U, prior) {
     for (const S of SIDES) {
       const sx = S.sx, T = sx > 0 ? TL : TR, Sy = sx > 0 ? SL : SR, name = (n, zh) => ({name: `${S.w} ${n}`, zh: `${S.zh}${zh}`});
       // the deep transverse perineal muscle: from the middle of the ramus, 4 mm above the membrane, across behind the urethra to the midline
-      const ramus = lerp(Sy, T, .5), start = add(onPlane(ramus[0] - sx * .004, ramus[2]), mul(n, .0045)), behind = female ? vag : uret, pz = behind[2] - (female ? .016 : .012);
-      const end = add(onPlane(sx * .0012, pz), mul(n, .0045)), midp = add(onPlane(sx * .012, (start[2] + pz) / 2 - .002), mul(n, .0045));
+      const ramus = lerp(Sy, T, .5), start = add(onPlane(ramus[0] - sx * .004, ramus[2]), mul(n, .0045)), pz = body.centreZ(onPlane(sx * .0012, dtpZ0)[1] + .0045);   // the medial end goes into the apex of the perineal body
+      const end = add(onPlane(sx * .0025, pz), mul(n, .0045)), midp = add(onPlane(sx * .012, (start[2] + pz) / 2 - .002), mul(n, .0045));
+      end[1] = Math.min(end[1], yApex - .001);
       out.push({...name('deep transverse perineal muscle', '會陰深橫肌'), system: 'muscular', kind: 'muscle', ...tag, geometry: [belly([start, lerp(start, midp, .5), midp, lerp(midp, end, .5), end], [.0010, .0028, .0034, .0028, .0010], [.0005, .0009, .0011, .0009, .0005], {ref: [0, 1, 0]})], card: CARD.deepTransverse, refs: []});
     }
     if (!female) out.push({name: 'Bulb of penis', zh: '陰莖球', system: 'reproductive', kind: 'surface', parent: 'Corpus spongiosum of penis', ...tag,
