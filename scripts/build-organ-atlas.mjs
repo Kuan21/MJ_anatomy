@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import {gzipSync, gunzipSync} from 'node:zlib';
 import {AtlasWriter} from './lib/organ-mesh.mjs';
+import {tubeStyle} from './lib/organ-supply.mjs';
 const organ = process.argv[2];
 if (!organ) throw new Error('usage: build-organ-atlas.mjs <organ> [glb ...]');
 const models = new URL('../public/models/', import.meta.url), out = new URL(`organ/${organ}/`, models);
@@ -23,6 +24,7 @@ const nervePart = name => { for (const c of JSON.parse(fs.readFileSync(new URL('
 const paokaoPart = name => { const pk = JSON.parse(gunzipSync(fs.readFileSync(new URL('paokao/paokao-stream.json.gz', root)))), p = pk.parts.find(x => x.name === name); if (!p) throw new Error('Missing mesh ' + name);
   const b = fs.readFileSync(new URL('.' + pk.chunks[p.chunk].url, pub)); return {positions: slice(b, p.positions, p.vertexCount * 3, Float32Array), indices: slice(b, p.indices, p.indexCount, Uint32Array)}; };
 const mod = await import(`./organ-atlas/${organ}.mjs`), writer = new AtlasWriter();
+if (mod.roundEnds) tubeStyle.round = true;   // rounded tips on the package's schematic tubes
 const report = await mod.build({atlasPart, nervePart, paokaoPart, writer, args: process.argv.slice(3), download: async (url, sha) => {
   const dir = '/tmp/claude-0/organ-src/'; fs.mkdirSync(dir, {recursive: true}); const file = dir + url.split('/').pop();
   if (!fs.existsSync(file)) fs.writeFileSync(file, Buffer.from(await (await fetch(url)).arrayBuffer()));

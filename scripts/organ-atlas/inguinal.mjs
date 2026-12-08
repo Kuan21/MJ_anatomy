@@ -18,6 +18,8 @@ import {supplementPart} from '../lib/organ-package.mjs';
 import {slab, smoothGrid, tubeVar} from '../lib/organ-sheet.mjs';
 
 export const id = 'inguinal';
+/** Rounded tips on this package's schematic vessels and nerves (scripts/build-organ-atlas.mjs). */
+export const roundEnds = true;
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const centroid = pts => mul(pts.reduce((s, p) => add(s, p), [0, 0, 0]), 1 / pts.length);
 const resample = (pts, n) => { const out = []; for (let i = 0; i < n; i++) out.push(alongPolyline(pts, i / (n - 1))); return out; };

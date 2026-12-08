@@ -12,6 +12,8 @@ import {organPart, labelledVertices} from '../lib/organ-package.mjs';
 import {slab, smoothGrid, tubeVar, foldOver} from '../lib/organ-sheet.mjs';
 
 export const id = 'peritoneum';
+/** Rounded tips on this package's schematic vessels and nerves (scripts/build-organ-atlas.mjs). */
+export const roundEnds = true;
 const D = (a, b) => len(sub(a, b));
 const centroid = pts => mul(pts.reduce((s, p) => add(s, p), [0, 0, 0]), 1 / pts.length);
 const plain = m => ({positions: m.positions, indices: m.indices});

@@ -10,6 +10,8 @@ import {tube} from '../lib/nerve-schematics.mjs';
 import {surfaceIndex} from '../lib/surface-distance.mjs';
 
 export const id = 'abdominal-lymph';
+/** Rounded tips on this package's schematic vessels and nerves (scripts/build-organ-atlas.mjs). */
+export const roundEnds = true;
 const mm = v => v / 1000;
 const P = (x, y, z) => [mm(x), mm(y), mm(z)];
 const CONTEXT = {
@@ -118,7 +120,7 @@ export async function build({atlasPart, writer}) {
   // the left one crosses behind the aorta
   const right = [...[[-9, 1032, 9], [-9, 1048, 10], [-8, 1064, 11], [-4, 1078, 13]].map(([x, y, z]) => place(P(x, y, z), R_TRUNK + .6)), into(cisLow, 1.5)];
   const left = [...[[19, 1032, 12], [18, 1048, 12], [15, 1064, 12], [9, 1076, 13.5], [3, 1081, 14]].map(([x, y, z]) => place(P(x, y, z), R_TRUNK + .6)), into(cisLow, 1.5)];
-  for (const [name, pts] of [['Right lumbar trunk', right], ['Left lumbar trunk', left]]) { const m = tube(pts, mm(R_TRUNK), mm(R_TRUNK), 12 * (pts.length - 1), 10); writer.addMesh(name, m.positions, m.indices, {}); report(name, pts.slice(0, -1), R_TRUNK); }
+  for (const [name, pts] of [['Right lumbar trunk', right], ['Left lumbar trunk', left]]) { const m = tube(pts, mm(R_TRUNK), mm(R_TRUNK), 12 * (pts.length - 1), 10, {round: roundEnds}); writer.addMesh(name, m.positions, m.indices, {}); report(name, pts.slice(0, -1), R_TRUNK); }
 
   // ---- intestinal trunk: from the pre-aortic nodes at the root of the superior mesenteric artery (L1), down in front of the groove between the inferior vena cava and the aorta, into the
   // front of the cisterna

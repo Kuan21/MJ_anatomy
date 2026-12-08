@@ -13,6 +13,8 @@ import {tidy} from '../lib/organ-tidy.mjs';
 import {smoothLabels, triangleLabels, band, onSurface, marchOnSurface} from '../lib/organ-parts.mjs';
 
 export const id = 'liver-gallbladder';
+/** Rounded tips on this package's schematic vessels and nerves (scripts/build-organ-atlas.mjs). */
+export const roundEnds = true;
 const D = (a, b) => len(sub(a, b));
 const centroid = pts => mul(pts.reduce((s, p) => add(s, p), [0, 0, 0]), 1 / pts.length);
 

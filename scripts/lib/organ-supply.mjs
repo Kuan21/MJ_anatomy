@@ -28,7 +28,10 @@ export function merge(meshes) {
 }
 
 /** A smooth tube (Catmull-Rom through the control points) with `sides` facets and a radius that tapers from r0 to r1. `per` is the number of samples between two control points. */
-export function tubeThrough(points, r0, r1 = r0, per = 10, sides = 10) { return tube(points, r0, r1, per * (points.length - 1), sides); }
+/** End style of tubeThrough for the package being built: a builder that exports `roundEnds = true` (the abdominal and pelvic packages) gets rounded tips on its
+ *  schematic vessels and nerves; set by scripts/build-organ-atlas.mjs before the builder runs. */
+export const tubeStyle = {round: false};
+export function tubeThrough(points, r0, r1 = r0, per = 10, sides = 10) { return tube(points, r0, r1, per * (points.length - 1), sides, {round: tubeStyle.round}); }
 
 /** The ordered centre line of a vessel mesh: the vertices are binned along their first principal direction and each bin is averaged (the vessels used here do not fold back on themselves). */
 export function centreline(verts, bins = 24) {

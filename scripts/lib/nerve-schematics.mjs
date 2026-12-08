@@ -12,8 +12,9 @@ export const SCHEMATIC_NAMES = {
   'Suboccipital venous plexus': {zh: '枕下靜脈叢', en: 'Suboccipital venous plexus', system: 'venous', note: 'around the vertebral artery in the suboccipital triangle'},
 };
 
-/** Catmull-Rom through the waypoints, then a tapered tube with `sides` facets. */
-export function tube(points, r0, r1 = r0, samples = 28, sides = 12) {
+/** Catmull-Rom through the waypoints, then a tapered tube with `sides` facets. The ends are closed flat, or with `opts.round` by a half dome (four rings closing to a
+ *  point, as high as the end's radius), so a schematic vessel or nerve that stops ends in a rounded tip instead of a cut face. */
+export function tube(points, r0, r1 = r0, samples = 28, sides = 12, opts = {}) {
   const P = points, n = P.length, path = [];
   const at = i => P[Math.max(0, Math.min(n - 1, i))];
   for (let s = 0; s < n - 1; s++) for (let k = 0; k < samples / (n - 1); k++) {
@@ -39,7 +40,24 @@ export function tube(points, r0, r1 = r0, samples = 28, sides = 12) {
     const a = i * sides + j, b = i * sides + (j + 1) % sides, c = (i + 1) * sides + j, d = (i + 1) * sides + (j + 1) % sides;
     indices.push(a, c, b, b, c, d);
   }
-  for (const [ring, flip] of [[0, false], [path.length - 1, true]]) {
+  if (opts.round) {
+    // half dome on each end: rings at height r·sin θ beyond the end, radius r·cos θ (θ = 22.5°, 45°, 67.5°), then the tip; the walls keep the tube's winding
+    const last = path.length - 1, K = 4;
+    for (const [ring, out] of [[0, -1], [last, 1]]) {
+      const p = path[ring], q = path[ring + (out < 0 ? 1 : -1)], d = norm([(p[0] - q[0]), (p[1] - q[1]), (p[2] - q[2])]), r = Math.hypot(positions[ring * sides * 3] - p[0], positions[ring * sides * 3 + 1] - p[1], positions[ring * sides * 3 + 2] - p[2]);
+      let prev = ring;
+      for (let k = 1; k < K; k++) {
+        const t = k / K * Math.PI / 2, h = r * Math.sin(t), f = Math.cos(t), at = positions.length / 3;
+        for (let j = 0; j < sides; j++) { const o = (ring * sides + j) * 3; for (let a = 0; a < 3; a++) positions.push(p[a] + d[a] * h + (positions[o + a] - p[a]) * f); }
+        const ringOf = (x, j) => x === ring ? ring * sides + j : x + j;
+        for (let j = 0; j < sides; j++) { const a = ringOf(prev, j), b = ringOf(prev, (j + 1) % sides), c = at + j, e = at + (j + 1) % sides;
+          indices.push(...(out > 0 ? [a, c, b, b, c, e] : [c, a, e, e, a, b])); }
+        prev = at;
+      }
+      const tip = positions.length / 3; positions.push(p[0] + d[0] * r, p[1] + d[1] * r, p[2] + d[2] * r);
+      for (let j = 0; j < sides; j++) { const a = prev + j, b = prev + (j + 1) % sides; indices.push(...(out > 0 ? [tip, b, a] : [tip, a, b])); }
+    }
+  } else for (const [ring, flip] of [[0, false], [path.length - 1, true]]) {
     const centre = positions.length / 3, p = path[ring];
     positions.push(...p);
     for (let j = 0; j < sides; j++) { const a = ring * sides + j, b = ring * sides + (j + 1) % sides; indices.push(...(flip ? [centre, a, b] : [centre, b, a])); }

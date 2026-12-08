@@ -17,6 +17,8 @@ import {quizModule} from '../quiz-modules.mjs';
 const {shiftHilumPart} = await quizModule('app/biomechanics-v2/renal-hilum-shift.ts');
 
 export const id = 'kidney';
+/** Rounded tips on this package's schematic vessels and nerves (scripts/build-organ-atlas.mjs). */
+export const roundEnds = true;
 const SOURCES = {
   L: {url: 'https://cdn.humanatlas.io/digital-objects/ref-organ/kidney-male-left/v1.3/assets/3d-vh-m-kidney-l.glb', sha: '1e9f54281652d0b05c9ae54a06380a41a8d9c62c1036829180750995b1730fac', atlas: 'FJ3145', ureter: 'FJ3144', adrenal: 'FJ3129'},
   R: {url: 'https://cdn.humanatlas.io/digital-objects/ref-organ/kidney-male-right/v1.3/assets/3d-vh-m-kidney-r.glb', sha: 'f23bac3f62fd050b689bdee86bb8a20bff6997e830cb508c847f74c03c6a964b', atlas: 'FJ3147', ureter: 'FJ3146', adrenal: 'FJ3130'},

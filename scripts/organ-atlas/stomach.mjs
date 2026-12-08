@@ -6,6 +6,8 @@ import {weld, loopSubdivide, graphOf, dijkstra, compact, clipPlane, distToPolyli
 import {buildSupply} from './stomach-supply.mjs';
 
 export const id = 'stomach';
+/** Rounded tips on this package's schematic vessels and nerves (scripts/build-organ-atlas.mjs). */
+export const roundEnds = true;
 const D = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
 export function build({atlasPart, nervePart, paokaoPart, writer}) {
