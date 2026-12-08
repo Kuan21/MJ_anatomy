@@ -6,9 +6,9 @@
 
 | 類別 | 不重複詞數 | 意思 |
 |---|---|---|
-| 一、已有 | 1364 | 模型有，而且可以用搜尋／圖層揀到 |
+| 一、已有 | 1377 | 模型有，而且可以用搜尋／圖層揀到 |
 | 二、模型有但 UI 搵唔到 | 0 | 模型有幾何，但搜尋唔到（見下面清單；已修好者會喺「修復」一節列明） |
-| 三、模型冇 | 1024 | 交俾第 2 部分補模型 |
+| 三、模型冇 | 1011 | 交俾第 2 部分補模型 |
 | 骨性標誌 | 215 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
 | 雜訊（已略去） | 650 | 唔係解剖結構 |
 
@@ -168,7 +168,7 @@
 
 ## 生殖系統＋喉　`20250411_解剖_生殖系統_曾__喉部_陳___W8`
 
-已有 37　·　UI 搵唔到 0　·　模型冇 61　·　骨標誌 6　·　雜訊 17
+已有 40　·　UI 搵唔到 0　·　模型冇 58　·　骨標誌 6　·　雜訊 17
 
 **三、模型冇**
 
@@ -188,8 +188,6 @@
 - Tubuloalveolar exocrine gland（泡狀的複合式外分泌腺）
 - vocal cord
 - aryepiglottic ligament
-- vestibular ligament
-- laryngeal ventricle
 - lateral cricothyroid ligament
 - piriform recess
 - infraglottic cavity
@@ -222,7 +220,6 @@
 - vaginal fornix（陰道穹窿）
 - anterior fornix（靠近膀胱的前穹窿）
 - kegel exercise（凱格爾運動）
-- mucosa（黏膜層）
 - muscularis（平滑肌層）
 - adventitia（外膜層）
 - hymen（陰道冠）
@@ -667,10 +664,6 @@
 
 已有 96　·　UI 搵唔到 0　·　模型冇 60　·　骨標誌 7　·　雜訊 35
 
-**一、已有（部分配對：模型件較概括／較細，請覆核）**
-
-- belly of the digastric muscle → Left digastric［specific］
-
 **三、模型冇**
 
 - Facial expression muscle
@@ -736,11 +729,7 @@
 
 ## 頭部 II　`解剖_1013`
 
-已有 113　·　UI 搵唔到 0　·　模型冇 114　·　骨標誌 20　·　雜訊 57
-
-**一、已有（部分配對：模型件較概括／較細，請覆核）**
-
-- anterior belly of digastric muscle → Left digastric［specific］
+已有 117　·　UI 搵唔到 0　·　模型冇 110　·　骨標誌 20　·　雜訊 57
 
 **三、模型冇**
 
@@ -778,8 +767,6 @@
 - Middle superior alveolar nerve（中上齒槽神經）
 - Anterior superior alveolar nerve（前上齒槽神經）
 - Orbital branches
-- sphenoid sinus（蝶竇）
-- ethmoidal sinus（篩竇）
 - nasopalatine n（鼻顎神經）
 - Parasympathetic ganglion（屬於副交感神經節）
 - Paranasal sinuses（鼻竇）
@@ -854,24 +841,12 @@
 - protrusion（可執行下顎骨前突）
 - retrusion（後縮）
 - fan-shaped（扇形）
-- nasopharynx（鼻咽）
-- nasal mucosa（鼻腔黏膜）
 - pharynx（咽部）
 - pterygopalatine part of the maxillary artery（幾乎與同名神經伴行）
 
 ## 頸部 II　`解剖_1020`
 
 已有 101　·　UI 搵唔到 0　·　模型冇 58　·　骨標誌 16　·　雜訊 45
-
-**一、已有（部分配對：模型件較概括／較細，請覆核）**
-
-- Superior Belly of Omohyoid m → Left omohyoid［specific］
-- Inferior Belly of Omohyoid m → Left omohyoid［specific］
-- Posterior Belly of Digastric m → Left digastric［specific］
-- posterior belly of digastric → Left digastric［specific］
-- superior belly of omohyoid → Left omohyoid［specific］
-- digastric, anterior belly → Left digastric［specific］
-- omohyoid, superior belly → Left omohyoid［specific］
 
 **三、模型冇**
 
@@ -936,7 +911,7 @@
 
 ## 骨盆會陰 I　`解剖_1110`
 
-已有 99　·　UI 搵唔到 0　·　模型冇 114　·　骨標誌 13　·　雜訊 33
+已有 102　·　UI 搵唔到 0　·　模型冇 111　·　骨標誌 13　·　雜訊 33
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -981,14 +956,12 @@
 - Badal a（基底動脈）
 - Spiral a（螺旋動脈）
 - Vaginal branch（陰道分支）
-- Tubal branch（輸卵管支）
 - Tubal br. of ovarian a（卵巢動脈的輸卵管支）
 - Prostatic branch（前列腺支）
 - inferior rectal a（下直腸動脈）
 - Iliolumbar artery（髂腰動脈）
 - Nutrient artery
 - Ovarian artery（卵巢動脈）
-- Tubal br（輸卵管支）
 - brim. B. The pubic arch
 - bladder B. Pubovesical ligament
 - Douglas D. Rectovesical pouch
@@ -1021,7 +994,6 @@
 - sigmoid colon（部分乙狀結腸）
 - internal urethral sphincter（約肌）
 - serosa（漿膜層）
-- mucosa（黏膜上皮）
 - submucosa（組織所構成的黏膜下層）
 - intraureteric fold（膀胱褶）
 - intramural part（間質肌部）
@@ -1138,7 +1110,7 @@
 
 ## 頸部 III　`解剖_1124-2_頸III_`
 
-已有 64　·　UI 搵唔到 0　·　模型冇 45　·　骨標誌 3　·　雜訊 27
+已有 69　·　UI 搵唔到 0　·　模型冇 40　·　骨標誌 3　·　雜訊 27
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -1171,16 +1143,12 @@
 - cervical sympathetic ganglia（交感神經）
 - reccurent laryngeal（喉返神經）
 - endotracheal intubation/ on endo（較適用氣管插管）
-- nasopharynx（鼻咽）
-- oropharynx（口咽）
-- laryngopharynx（喉咽）
 - tonsillar ring（小節環繞形成的扁桃體）
 - glossopharyngeal n. / cn ix（舌咽神經）
 - pharyngeal recesses（咽隱窩）
 - salpingopharyngeal fold（耳咽管咽折）
 - pharyngotympanic tube（耳咽管）
 - orifice of pharyngotympanic tube / eustachian tube（耳咽管開口）
-- tubal tonsils（咽鼓管扁桃腺）
 - lingual follicles of lingual tonsil（舌根淋巴濾泡）
 - cn ix, glossalpharyngeal n（神經主要由舌咽神經）
 - roof of pharynx（頂後壁）
@@ -1190,18 +1158,16 @@
 - vagus nerve, cnx（條肌肉不是由迷走神經）
 - elevates the pharynx and larynx（參與提升咽部和喉部）
 - pharyngo-esophageal junction（狹窄）
-- b. tubal tonsil（咽鼓管扁桃腺）
 
 ## 骨盆會陰 II　`解剖_1201`
 
-已有 103　·　UI 搵唔到 0　·　模型冇 143　·　骨標誌 24　·　雜訊 54
+已有 104　·　UI 搵唔到 0　·　模型冇 142　·　骨標誌 24　·　雜訊 54
 
 **三、模型冇**
 
 - Ovarian a（卵巢動脈）
 - Median sacral a（正中薦動脈）
 - Ovarian artery（卵巢動脈）
-- Tubal br（輸卵管支）
 - Sup. Vesical a
 - Inf. Vesical a（男性）
 - Inferior Vesical a（下膀胱動脈）
