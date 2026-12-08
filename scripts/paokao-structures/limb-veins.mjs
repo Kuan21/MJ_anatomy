@@ -106,7 +106,7 @@ export default function limbVeins(U) {
           name: `${S.w} paraumbilical veins`, zh: `${S.zh}臍旁靜脈`, system: 'venous', kind: 'vein', parent: sev,
           tubes: [...rad.map(pts => ({pts, r: [.0007, .0006], samples: 36})), {pts: trunk, r: [.0011, .0009], samples: 105}],
           card: {origin: ['Subcutaneous veins around the umbilicus (and, at its other end, the left portal vein)', '臍周皮下的小靜脈（另一端連接門靜脈左支）'],
-            course: ['Fine veins radiate from the umbilicus over the anterior abdominal wall and join the thoracoepigastric and superficial epigastric veins; a deeper vein passes through the umbilical ring, runs up behind the linea alba along the round ligament of the liver and ends in the left portal vein', '細小靜脈由臍部向外放射，分布於前腹壁，與胸腹壁靜脈、淺腹壁靜脈相連；另有一條較深的靜脈穿過臍環，沿肝圓韌帶在腹白線後方向上，注入門靜脈左支'],
+            course: ['Fine veins radiate from the umbilicus over the anterior abdominal wall and join the thoracoepigastric and superficial epigastric veins; a deeper vein passes through the umbilical ring, runs up behind the linea alba along the round ligament of the liver and ends in the left portal vein', '細小靜脈由臍部向外放射，分布於前腹壁，與胸腹壁靜脈、淺腹壁靜脈相連；另有一條較深的靜脈穿過臍環，沿肝圓韌帶在白線後方向上，注入門靜脈左支'],
             supply: ['Drains the skin and subcutaneous tissue around the umbilicus; a portal-to-systemic collateral route that can dilate when the portal vein is obstructed', '回收臍周皮膚與皮下組織的血液；為門靜脈與體循環之間的側枝，門靜脈阻塞時可擴張']},
           refs: [GRAYS_1918, OPENSTAX],
         });
