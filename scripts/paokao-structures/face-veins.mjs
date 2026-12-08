@@ -17,6 +17,8 @@ import zlib from 'node:zlib';
 import {sub, add, mul, unit} from '../lib/paokao-util.mjs';
 import {closest} from '../lib/heart-geom.mjs';
 import {spline, relax, evenly, roundTube} from './eca-branches.mjs';
+import {loadWorld} from '../lib/paokao-world.mjs';
+import {boneGrid, clearPath} from '../lib/path-bone-clear.mjs';
 
 const root = new URL('../../', import.meta.url);
 const SIDES = [{w: 'Left', zh: '左', sx: 1, s: 'l'}, {w: 'Right', zh: '右', sx: -1, s: 'r'}];
@@ -98,7 +100,7 @@ export const VEINS = [
       ['Runs down and back to join the posterior auricular vein, forming the external jugular vein', '向後下行，與耳後靜脈合成外頸靜脈'],
       ['Joins the posterior auricular vein to form the external jugular vein', '與耳後靜脈合成外頸靜脈'])},
   {key: 'posterior auricular vein', zh: '耳後靜脈', r: [.9, 1.2],
-    pts: [{s: '% temporal bone', near: [61, 1588, -33], off: 3.4}, {s: '% temporal bone', near: [58, 1578, -28], off: 3.4}, {s: '% temporal bone', near: [54, 1567, -22], off: 3.4}, [56, 1545, -19], [53, 1527, -6], [49.5, 1523.5, -1.5], 'ejvStart'],
+    pts: [{s: '% temporal bone', near: [61, 1588, -33], off: 6}, {s: '% temporal bone', near: [58, 1578, -28], off: 3.4}, {s: '% temporal bone', near: [54, 1567, -22], off: 3.4}, [56, 1545, -19], [53, 1527, -6], [49.5, 1523.5, -1.5], 'ejvStart'],
     card: card(['A plexus on the side of the head behind the ear', '耳後頭側部的靜脈叢'],
       ['Descends behind the ear, over the mastoid process, and joins the posterior branch of the retromandibular vein below the parotid gland to form the external jugular vein', '在耳後、乳突表面下行，於腮腺下方與下頜後靜脈後支合成外頸靜脈'],
       ['Scalp behind the ear and the back of the auricle', '耳後頭皮與耳廓後面'])},
@@ -114,8 +116,8 @@ export const VEINS = [
       ['Tongue, floor of the mouth and the sublingual gland', '舌、口底與舌下腺'])},
 ];
 
-export default function faceVeins(U) {
-  const out = [];
+export default function faceVeins(U, w = loadWorld()) {
+  const out = [], bones = boneGrid(w, {lo: [-.1, 1.42, -.15], hi: [.1, 1.72, .15]});   // last: every path is moved out of bone by the stability check's measure (scripts/lib/path-bone-clear.mjs)
   for (const S of SIDES) {
     const mirror = q => [q[0] * S.sx, q[1], q[2]], ijv = jugular(S.s);
     const P = p => {
@@ -134,7 +136,7 @@ export default function faceVeins(U) {
       rmvTop: P([49.5, 1562, -11]), rmvSplit: P([49.5, 1540, -9])});
     for (const d of VEINS) {
       const r0 = mm(d.r[0]), r1 = mm(d.r[1]), pts = d.pts.map(P);
-      const path = relax(U, evenly(relax(U, spline(pts), r0, r1, SOLIDS(S))), r0, r1, SOLIDS(S), {iterations: 0});
+      const path = clearPath(relax(U, evenly(relax(U, spline(pts), r0, r1, SOLIDS(S))), r0, r1, SOLIDS(S), {iterations: 0}), () => Math.max(r0, r1), bones);
       out.push({name: `${S.w} ${d.key}`, zh: S.zh + d.zh, system: 'venous', kind: 'vein', geometry: [roundTube(path, r0, r1)], cap: 1e9, card: d.card, refs: [], note: NOTE});
     }
   }

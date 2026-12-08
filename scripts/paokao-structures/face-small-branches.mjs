@@ -17,6 +17,8 @@ import zlib from 'node:zlib';
 import {sub, add, mul, unit, len, cross} from '../lib/paokao-util.mjs';
 import {meshOf, closest} from '../lib/heart-geom.mjs';
 import {spline, relax, evenly, roundTube} from './eca-branches.mjs';
+import {loadWorld} from '../lib/paokao-world.mjs';
+import {boneGrid, clearPath} from '../lib/path-bone-clear.mjs';
 
 const root = new URL('../../', import.meta.url);
 const SIDES = [{w: 'Left', zh: '左', sx: 1, s: 'l'}, {w: 'Right', zh: '右', sx: -1, s: 'r'}];
@@ -121,7 +123,7 @@ export const NERVES = [
       ['Preganglionic parasympathetic fibres for the parotid gland, relayed in the otic ganglion', '支配腮腺的節前副交感纖維，在耳神經節交換神經元'])},
   {key: 'pterygopalatine nerve', zh: '翼顎神經',
     tubes: [
-      {pts: [{n: 'Maxillary nerve.#', near: [16.2, 1589.6, 32.5]}, [15.9, 1588, 33], 'ppgTop'], r: [.4, .38]},
+      {pts: [[16.2, 1589.4, 32.6], [15.9, 1588, 33], 'ppgTop'], r: [.4, .38]},
       {pts: [{n: 'Maxillary nerve.#', near: [16.8, 1589.2, 35.2]}, [16.3, 1587.9, 34.5], 'ppgTop2'], r: [.4, .38]}],
     card: card(['Maxillary nerve, in the pterygopalatine fossa; usually two short roots', '上頜神經，在翼顎窩內；通常有兩條短根'],
       ['Descend to the pterygopalatine ganglion, suspending it from the maxillary nerve', '向下連到翼顎神經節，把神經節懸掛在上頜神經下方'],
@@ -189,8 +191,8 @@ export const GANGLIA = [
       ['Parasympathetic ganglion (facial nerve) for the submandibular and sublingual glands', '副交感神經節（顏面神經），支配下頜下腺與舌下腺'])},
 ];
 
-export default function faceSmallBranches(U) {
-  const out = [];
+export default function faceSmallBranches(U, w = loadWorld()) {
+  const out = [], bones = boneGrid(w, {lo: [-.1, 1.42, -.15], hi: [.1, 1.72, .15]});   // last: every path is moved out of bone by the stability check's measure (scripts/lib/path-bone-clear.mjs)
   for (const S of SIDES) {
     const P = p => point(U, S, p), G = {};
     for (const g of GANGLIA) { const c = P(g.c); G[g.key] = {c, axis: unit([g.axis[0] * S.sx, g.axis[1], g.axis[2]]), a: mm(g.a), b: mm(g.b)}; }
@@ -204,13 +206,14 @@ export default function faceSmallBranches(U) {
         const pts = t.pts.map(p => typeof p === 'string' ? named[p] : P(p)), r0 = mm(t.r[0]), r1 = mm(t.r[1]);
         let path = spline(pts);
         if (d.solids) path = relax(U, evenly(relax(U, path, r0, r1, d.solids(S))), r0, r1, d.solids(S), {iterations: 0});
+        path = clearPath(path, i => r0 + (r1 - r0) * i / (path.length - 1), bones);
         return roundTube(path, r0, r1);
       });
       out.push({name: `${S.w} ${d.key}`, zh: S.zh + d.zh, system: 'nervous', kind: 'nerve', geometry, cap: 1e9, card: d.card, refs: [], note: NOTE});
     }
     for (const g of GANGLIA) {
       const q = G[g.key], geometry = [ovoid(q.c, q.axis, q.a, q.b)];
-      for (const f of g.filaments ?? []) geometry.push(roundTube(spline(f.map(P)), mm(.3), mm(.28)));
+      for (const f of g.filaments ?? []) geometry.push(roundTube(clearPath(spline(f.map(P)), () => mm(.3), bones), mm(.3), mm(.28)));
       out.push({name: `${S.w} ${g.key}`, zh: S.zh + g.zh, system: 'nervous', kind: 'ganglion', geometry, cap: 1e9, card: g.card, refs: [], note: NOTE_GANGLION});
     }
   }
