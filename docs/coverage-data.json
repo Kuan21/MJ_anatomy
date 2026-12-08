@@ -1255,8 +1255,8 @@
     {
      "term": "styloid process",
      "zh": null,
-     "kind": "contained",
-     "model": "Right styloid process of radius",
+     "kind": "exact",
+     "model": "Right styloid process",
      "source": "paokao",
      "system": "skeletal"
     },
@@ -3883,8 +3883,8 @@
     {
      "term": "styloid process",
      "zh": "莖突",
-     "kind": "contained",
-     "model": "Right styloid process of radius",
+     "kind": "exact",
+     "model": "Right styloid process",
      "source": "paokao",
      "system": "skeletal"
     },
@@ -12315,8 +12315,8 @@
     {
      "term": "styloid process",
      "zh": "莖突",
-     "kind": "contained",
-     "model": "Right styloid process of radius",
+     "kind": "exact",
+     "model": "Right styloid process",
      "source": "paokao",
      "system": "skeletal"
     },
