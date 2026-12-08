@@ -220,6 +220,21 @@
    "id": "RS-0909",
    "site": "Seventh cervical vertebra",
    "kind": "synonym"
+  },
+  {
+   "id": "RS-0216",
+   "site": "Anterior ethmoidal sinus",
+   "kind": "member"
+  },
+  {
+   "id": "RS-0218",
+   "site": "Anterior ethmoidal sinus",
+   "kind": "member"
+  },
+  {
+   "id": "RS-0587",
+   "site": "Maxillary sinus",
+   "kind": "member"
   }
  ]
 }

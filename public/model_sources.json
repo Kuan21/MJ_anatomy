@@ -333,7 +333,7 @@
         "models/paokao/*"
       ],
       "license": "CC BY-SA 4.0 (Z-Anatomy), with the BodyParts3D credit CC BY-SA 2.1 Japan",
-      "origin": "Z-Anatomy VisceralSystem100.fbx (registered with SkeletalSystem100.fbx): thyroid gland, superior and inferior parathyroid glands, parotid gland, accessory parotid gland and parotid duct; modified: registered to this atlas, welded and simplified; thyroid and parathyroid glands moved 12 mm down as one group; isthmus and pyramidal lobe marked as regions of the thyroid mesh",
+      "origin": "Z-Anatomy VisceralSystem100.fbx and SkeletalSystem100.fbx: thyroid gland, superior and inferior parathyroid glands, parotid gland, accessory parotid gland and parotid duct, nasal mucosa, nasopharynx, oropharynx, laryngopharynx (visceral); frontal sinus, sphenoid sinus, anterior, middle and posterior ethmoidal cells (skeletal); modified: registered to this atlas, welded and simplified; thyroid and parathyroid glands moved 12 mm down as one group; isthmus and pyramidal lobe marked as regions of the thyroid mesh; oropharynx cut at the palatoglossal arches",
       "url": "https://github.com/LluisV/Z-Anatomy",
       "pinned_by": "commit 6c7f9016bd5899ac8edafd31b9900c151df42ed6; meshes vendored by scripts/extract-zanatomy-headneck.mjs (file sha256 in the vendored data)"
     },

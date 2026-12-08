@@ -121,14 +121,17 @@ const add = (kind, p, zone, problem, detail) => findings.push({kind, id: p.id, n
 const landmarks = atlas.parts.filter(p => p.kind === 'landmark' || p.kind === 'region');
 // Lines, crests, fossae and borders run along most of a bone by definition (iliac crest, superior nuchal line, infraspinous fossa): they may reach 90 % of the bone's largest side.
 // Regions of a bone or of the bony pelvis (the body or a ramus of a bone, a foramen and its margin, a wall, the brim, the greater pelvis) are as large as the part they name:
-// only the box of their bones bounds them (checked above).
-const sizeLimit = p => p.kind === 'region' ? 1.01 : /\b(?:pelvis|pelvic|brim|inlet|outlet|wall|arch|ramus|foramen|foramina|notch|symphysis|joint|acetabulum|ala|body|margin)\b/i.test(p.name) ? 1.01 : /\b(?:line|crest|fossa|border|pecten)\b/i.test(p.name) ? .9 : SIZE_RATIO;
+// only the box of their bones bounds them (checked above). A nasal concha is a whole curled plate of the ethmoid labyrinth and runs nearly its full length
+// (added with the user's approval of 2026-12-08; the only name added, no other mark changes limit).
+const sizeLimit = p => p.kind === 'region' ? 1.01 : /\b(?:pelvis|pelvic|brim|inlet|outlet|wall|arch|ramus|foramen|foramina|notch|symphysis|joint|acetabulum|ala|body|margin|concha)\b/i.test(p.name) ? 1.01 : /\b(?:line|crest|fossa|border|pecten)\b/i.test(p.name) ? .9 : SIZE_RATIO;
 // the host: the female part of that name for a female mark, else the atlas part of that name (a schematic organ of a stream when the atlas has none, e.g. the glans of the clitoris)
 const anyPart = hostName => atlas.parts.find(q => q.name === hostName && q.kind !== 'landmark' && q.kind !== 'region');
 const boneOf = (p, hostName) => hostName && (p.sex === 'female' ? atlas.parts.find(q => q.name === hostName && q.sex === 'female' && !q.kind) ?? byName.get(hostName) ?? anyPart(hostName) : byName.get(hostName) ?? anyPart(hostName));
-const hostOf = p => boneOf(p, PAOKAO[p.id]?.parent);
+// A mark on one mesh of a structure drawn as several meshes of the same name (each belly of digastric, the two meshes of thyro-arytenoid) names those meshes (`hostIds`).
+const byIds = p => PAOKAO[p.id]?.hostIds?.map(id => byId.get(id));
+const hostOf = p => byIds(p)?.[0] ?? boneOf(p, PAOKAO[p.id]?.parent);
 // A region coloured across several bones (the pelvic brim on the sacrum and both hip bones) names them all (`hosts`): it is checked against their surfaces together.
-const hostsOf = p => { const names = PAOKAO[p.id]?.hosts ?? [PAOKAO[p.id]?.parent]; const list = names.map(n => boneOf(p, n)); return list.every(Boolean) ? list : null; };
+const hostsOf = p => { const ids = byIds(p); if (ids) return ids.every(Boolean) ? ids : null; const names = PAOKAO[p.id]?.hosts ?? [PAOKAO[p.id]?.parent]; const list = names.map(n => boneOf(p, n)); return list.every(Boolean) ? list : null; };
 /** Problems of one landmark: [problem, detail]. `lm` is how it moves (the viewer's binding, or a forced one for the negative control). */
 function landmarkProblems(p, host, lm = mover(p), hosts = [host]) {
   const out = [], g = G(p), hgs = hosts.map(G), Ss = hgs.map(hg => surfaceIndex(hg.pos, hg.idx)), dist = (q, cap) => Math.min(...Ss.map(S => S.distance(q, cap)));
