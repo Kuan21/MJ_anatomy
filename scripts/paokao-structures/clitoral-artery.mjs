@@ -7,7 +7,7 @@ import {sub, add, mul, unit, lerp} from '../lib/paokao-util.mjs';
 import {catMesh} from './perineal-muscles.mjs';
 
 const SIDES = [{w: 'Right', sx: -1, zh: '右'}, {w: 'Left', sx: 1, zh: '左'}];
-const KEEP = .0027;           // centre line of the artery stays at least this far from the bone (tube radius, wall and a little air)
+const KEEP = .0014;           // centre line of the artery stays at least this far from the bone (tube radius 0.9 mm and a little air; the stability check counts wall vertices inside the bone)
 export const R_START = .0009, R_END = .0005;
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
@@ -44,15 +44,19 @@ export default function clitoralArtery(U, prior) {
     if (!crus) throw new Error(`deep artery of clitoris: no ${S.w} crus of clitoris`);
     const ipaPts = ipa.tubes[0].pts, join = ipaPts[ipaPts.length - 1], inDir = unit(sub(join, ipaPts[ipaPts.length - 3]));
     const CP = catMesh(crus.geometry).positions; let zlo = 9, zhi = -9; for (let i = 2; i < CP.length; i += 3) { zlo = Math.min(zlo, CP[i]); zhi = Math.max(zhi, CP[i]); }
-    const bone = `${S.w} hip bone @female`, near = q => U.dist(bone, q);
+    const bones = [`${S.w} hip bone @female`, `${S.w} hip bone @male`], near = q => Math.min(...bones.map(b => U.dist(b, q)));
+    // the bone nearest to a point, and the direction away from its nearest face (both hip bones count: the stability check measures against the male one too)
+    const away = q => { const b = bones.reduce((m, x) => U.dist(x, q) < U.dist(m, q) ? x : m), c = U.onSurface(b, q, 0), o = U.onSurface(b, q, .004); return unit(sub(o, c)); };
     // inside the crus: slices from its back end to 72 % of its length; each point is the middle of the slice, moved towards the surface only as far as the bone clearance needs
     const z0 = zlo, z1 = zlo + (zhi - zlo) * .72, N = 14, route = [];
     for (let k = 0; k < N; k++) {
       const a = z0 + (z1 - z0) * k / N, b = z0 + (z1 - z0) * (k + 1) / N, vs = []; for (let i = 0; i < CP.length; i += 3) if (CP[i + 2] >= a && CP[i + 2] < b) vs.push([CP[i], CP[i + 1], CP[i + 2]]);
       if (vs.length < 4) continue; const c = vs.reduce((t, v) => [t[0] + v[0] / vs.length, t[1] + v[1] / vs.length, t[2] + v[2] / vs.length], [0, 0, 0]);
       let best = c, bestScore = -9;
-      for (const v of vs) for (const t of [0, .2, .4, .6]) {
-        const q = add(c, mul(sub(v, c), t)), d = near(q), score = (d >= KEEP ? 1 : d / KEEP) - t * .15;
+      // among the places that keep clear of the bone the one deepest in the crus wins (depth: distance to the nearest surface vertex, counted up to 2 mm), so the tube is not drawn against the crus surface
+      const depth = q => { let m = 9; for (let i = 0; i < CP.length; i += 3) m = Math.min(m, Math.hypot(CP[i] - q[0], CP[i + 1] - q[1], CP[i + 2] - q[2])); return Math.min(m, .002) / .002; };
+      for (const v of vs) for (const t of [0, .15, .3, .45, .6]) {
+        const q = add(c, mul(sub(v, c), t)), d = near(q), score = (d >= KEEP ? 1 : d / KEEP) * 3 + depth(q);
         if (score > bestScore) { bestScore = score; best = q; }
       }
       route.push(best);
@@ -66,12 +70,11 @@ export default function clitoralArtery(U, prior) {
     for (let pass = 0; pass < 6; pass++) {
       for (let i = 1; i < pts.length; i++) {
         const p = pts[i], d = near(p); if (d >= KEEP) continue;
-        const c = U.onSurface(bone, p, 0), q = U.onSurface(bone, p, .004), n = unit(sub(q, c));
-        pts[i] = add(p, mul(n, KEEP - d + .0002));
+        pts[i] = add(p, mul(away(p), KEEP - d + .0002));
       }
       for (let i = 1; i < pts.length - 1; i++) pts[i] = mul(add(add(pts[i - 1], mul(pts[i], 2)), pts[i + 1]), .25);
     }
-    for (let again = 0; again < 12; again++) for (let i = 1; i < pts.length; i++) { const p = pts[i], d = near(p); if (d < KEEP - .0002) { const c = U.onSurface(bone, p, 0), q = U.onSurface(bone, p, .004); pts[i] = add(p, mul(unit(sub(q, c)), KEEP - d + .0002)); } }
+    for (let again = 0; again < 12; again++) for (let i = 1; i < pts.length; i++) { const p = pts[i], d = near(p); if (d < KEEP - .0002) pts[i] = add(p, mul(away(p), KEEP - d + .0002)); }
     pts[0] = join;
     out.push({name: `${S.w} deep artery of clitoris`, zh: `${S.zh}陰蒂深動脈`, system: 'arterial', kind: 'artery', parent: `${S.w} internal pudendal artery`, sex: 'female',
       tubes: [{pts, r: [R_START, R_END], samples: 70}], card: CARD, refs: []});
