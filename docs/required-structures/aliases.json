@@ -235,6 +235,11 @@
    "id": "RS-0587",
    "site": "Maxillary sinus",
    "kind": "member"
+  },
+  {
+   "id": "RS-0445",
+   "site": "Marginal mandibular branch of facial nerve",
+   "kind": "synonym"
   }
  ]
 }
