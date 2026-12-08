@@ -93,12 +93,28 @@ export function splitNerve(name, positions, indices, ctx) {
   for (const [v, c] of cls) { label[v] = c; queue.push(v); }
   for (let q = 0; q < queue.length; q++) { const v = queue[q]; for (const [u] of adj[v]) if (label[u] === undefined) { label[u] = label[v]; queue.push(u); } }
   const side = name.match(/\.(l|r)(\.\d+)?$/)?.[0] ?? '';
-  const groups = new Map();
+  const tri = [];
   for (let t = 0; t < indices.length; t += 3) {
     const ls = [label[indices[t]], label[indices[t + 1]], label[indices[t + 2]]].map(x => x ?? null);
-    const c = ls[0] === ls[1] || ls[0] === ls[2] ? ls[0] : ls[1] === ls[2] ? ls[1] : null;
-    const g = groups.get(c) ?? []; g.push(indices[t], indices[t + 1], indices[t + 2]); groups.set(c, g);
+    tri.push(ls[0] === ls[1] || ls[0] === ls[2] ? ls[0] : ls[1] === ls[2] ? ls[1] : null);
   }
+  // The export draws some stretches twice (two tube pieces lying on each other where a branch leaves its stem). Split apart, the two copies would be coincident
+  // faces of two meshes (z-fighting): a branch face within 1.2 mm of a face of another branch or of the trunk that faces the same way (the two copies are tessellated differently) goes to the trunk, so each stretch belongs to one mesh only.
+  {
+    const C = .0012, cell = new Map(), key3 = (x, y, z) => `${Math.floor(x / C)},${Math.floor(y / C)},${Math.floor(z / C)}`, mid = t => [0, 1, 2].map(a => (positions[indices[t * 3] * 3 + a] + positions[indices[t * 3 + 1] * 3 + a] + positions[indices[t * 3 + 2] * 3 + a]) / 3);
+    const mids = tri.map((_, t) => mid(t));
+    const nrm = t => { const p = k => [0, 1, 2].map(a => positions[indices[t * 3 + k] * 3 + a]), a = p(0), b = p(1), c = p(2), u = [0, 1, 2].map(i => b[i] - a[i]), v = [0, 1, 2].map(i => c[i] - a[i]);
+      const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(...n) || 1; return n.map(x => x / l); };
+    mids.forEach((m, t) => { const k = key3(...m); (cell.get(k) ?? cell.set(k, []).get(k)).push(t); });   // the trunk's faces too
+    const shared = new Set();
+    mids.forEach((m, t) => { if (tri[t] === null) return; const [x, y, z] = m.map(v => Math.floor(v / C));
+      for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (let c = -1; c <= 1; c++) for (const u of cell.get(`${x + a},${y + b},${z + c}`) ?? []) {
+        if (tri[u] !== tri[t] && Math.hypot(mids[u][0] - m[0], mids[u][1] - m[1], mids[u][2] - m[2]) < C && nrm(u).reduce((a, v, i) => a + v * nrm(t)[i], 0) > .8) { shared.add(t); shared.add(u); }
+      } });
+    for (const t of shared) tri[t] = null;
+  }
+  const groups = new Map();
+  tri.forEach((c, t) => { const g = groups.get(c) ?? []; g.push(indices[t * 3], indices[t * 3 + 1], indices[t * 3 + 2]); groups.set(c, g); });
   const out = [];
   for (const [c, idx] of groups) {
     const map = new Map(), pos = []; const ind = new Uint32Array(idx.length);
