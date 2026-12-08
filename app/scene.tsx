@@ -743,10 +743,14 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
     const fade=new T.Mesh(fadeGeometry,fadeMatFor(material));fade.frustumCulled=false;fade.renderOrder=-1;fade.visible=false;scene.add(fade);renderBatches.push({mesh,fade,parts,mask:'pending'});});
    for(const [i,pick] of pendingPickers)if((!workerAvailable&&tissueBindings[atlas.parts[i].id])||(atlas.parts[i].system==='connective'&&anatomicalRegion(atlas.parts[i])==='upper-limb'))warmBindings.push(pick);
    if(warmBindings.length)scheduleWarm();
-   loadedChunks.add(ci);failedChunks.delete(ci);lastState=null;ready=true;dirty=true;perfMark('首批組織包顯示（可操作）');reportLoading();
+   loadedChunks.add(ci);failedChunks.delete(ci);lastState=null;ready=true;dirty=true;perfMark('首批組織包顯示（可操作）');if(bodyChunks.length&&bodyChunks.every(i=>loadedChunks.has(i)))releaseSupplementary('補充檔案開始下載（主體 54 包完成後提早）');reportLoading();
    }finally{loadingChunks.delete(ci);}
   };
   let supplementaryReleased=false;
+  // The supplementary queue (skin weights, neck vessels, joints, peripheral nerves) only needs the part catalogue, which is already in memory, not the other geometry packages.
+  // Once the whole-body packages are in, release it beside the remaining packages (facial, supplementary muscles, schematic structures) instead of after them: nerves used to start last.
+  const bodyChunks=atlas.chunks.map((c,i)=>/\/stream\/body-/.test(c.gzip??c.url)?i:-1).filter(i=>i>=0);
+  const releaseSupplementary=(why:string)=>{if(supplementaryReleased||disposed)return;supplementaryReleased=true;perfMark(why);supplementaryQueue.start();};
   const loadAllMissing=async()=>{
    if(loadBusy||disposed)return;
    loadBusy=true;reportLoading();
@@ -755,7 +759,7 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
    if(disposed)return;
    primaryAtlasReady=orderedChunks.every(ci=>loadedChunks.has(ci));
    perfMark('主圖譜全部處理完');
-   if(!supplementaryReleased){supplementaryReleased=true;perfMark('補充檔案開始下載');supplementaryQueue.start();}
+   releaseSupplementary('補充檔案開始下載');
    // Failed packages are retried independently; success never gets discarded.
    const retryTasks=failedSupplementary.splice(0);retryTasks.forEach(({task,onFailure,label})=>scheduleSupplementary(task,onFailure,label));
    await supplementaryQueue.drain();
