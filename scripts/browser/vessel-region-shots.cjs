@@ -34,12 +34,15 @@ const VIEWS=[
  // PR 558: the internal pudendal veins, the whole vessel at 0.16 m (front, from the left, from the right, from behind, from above); the vessel is selected (HIDE=Skeleton,Arteries,Nervous leaves the veins alone)
  ['ip-front-L',[0.01,0.895,-0.045],[0,0,1],0.16,'Left internal pudendal vein'],['ip-front-R',[-0.01,0.895,-0.045],[0,0,1],0.16,'Right internal pudendal vein'],['ip-left',[0.01,0.895,-0.045],[1,0,0],0.16,'Left internal pudendal vein'],['ip-right',[-0.01,0.895,-0.045],[-1,0,0],0.16,'Right internal pudendal vein'],['ip-back',[0,0.895,-0.045],[0,0,-1],0.16,'Left internal pudendal vein'],['ip-above',[0,0.895,-0.045],[0,1,0.15],0.16,'Right internal pudendal vein'],
  ['peri-below',[0,0.86,-0.02],[0,-1,0.3],0.20],['peri-L',[0.03,0.87,-0.04],[0.8,-0.5,0.3],0.16],['peri-R',[-0.03,0.87,-0.04],[-0.8,-0.5,0.3],0.16],['pud-top-L',[0.03,0.945,-0.05],[0.8,0.3,0.5],0.09],['pud-top-R',[-0.03,0.945,-0.05],[-0.8,0.3,0.5],0.09],
+ // PR 5xx (2026-12-08): the external iliac to femoral weld at the groin, arteries and veins, from four sides (nothing selected)
+ ['gq-R-front',[-0.050,0.903,0.020],[-0.3,0,1],0.06],['gq-R-medial',[-0.050,0.903,0.020],[1,0.1,0.3],0.06],['gq-R-top',[-0.050,0.903,0.020],[-0.2,1,0.4],0.06],['gq-R-lateral',[-0.050,0.903,0.020],[-1,0.1,0.3],0.06],
+ ['gq-L-front',[0.052,0.900,0.025],[0.3,0,1],0.06],['gq-L-medial',[0.052,0.900,0.025],[-1,0.1,0.3],0.06],['gq-L-top',[0.052,0.900,0.025],[0.2,1,0.4],0.06],['gq-L-lateral',[0.052,0.900,0.025],[1,0.1,0.3],0.06],
  ['pel-front-wide',[0,0.90,0.0],[0,0,1],0.50],['pel-front',[0.03,0.88,0.0],[0,0,1],0.28],['pel-left',[0,0.88,0.0],[1,0,0],0.32],['pel-top',[0,0.92,0.0],[0,1,0],0.36]];
 (async()=>{
  const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
  const ctx=await b.newContext({viewport:(([w,h])=>({width:+w,height:+h}))((process.env.VIEWPORT||'1500x950').split('x')),deviceScaleFactor:1,colorScheme:'light'});const p=await ctx.newPage();p.setDefaultTimeout(240000);
  const errors=[];p.on('pageerror',e=>errors.push('pageerror: '+e.message.slice(0,200)));
- await p.goto(`http://127.0.0.1:${port}${BASE}?mjview=1`);
+ await p.goto(`${process.env.ORIGIN||"http://127.0.0.1:"+port}${BASE}?mjview=1`);
  await p.waitForFunction(()=>document.querySelector('[data-testid=load-bar]')?.getAttribute('aria-valuenow')==='100',null,{timeout:3600000,polling:2000});
  await sleep(8000);
  if(!process.env.NOSYSTEMS)for(const name of [/Muscles/,/Connective/,...(process.env.HIDE?process.env.HIDE.split(',').map(x=>new RegExp(x)):[])]){{const b=p.locator('.system-row',{hasText:name}).first().locator('button.system-name');try{await b.click({timeout:15000});}catch{await b.evaluate(e=>e.click());}}await sleep(2500);}   // at iPad width the view tabs cover the first row: click the button itself then
