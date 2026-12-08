@@ -52,6 +52,7 @@ import {GALEA_COLOR,GALEA_EDGE_MM,GALEA_FRAG} from './mj-galea-shader';
 import {APONEUROSIS_COLOR,TENDON_COLOR} from './mj-tissue-colors';
 import {buildOwners,referenceMuscles} from './mj-owners';
 import {partVisibility,visibilityChanged} from './mj-part-visibility';
+import {perfMark,startPerf} from './perf-marks';
 const bodyNerveBindings=bodyNerveData as Record<string,BodyRegion>;
 export interface AnatomyLoadStatus {loaded:number;total:number;systems:Record<string,number>;failed:string[];busy:boolean;interactive:boolean;supplementaryPending:number}
 // Selection colours: soft mint (#5DB89A) at 85 % strength; hover is a lighter tint of the same hue.
@@ -62,7 +63,7 @@ export default function AnatomyScene({atlas,state,onSelect,onClear,onLabelPick,o
  const host=useRef<HTMLDivElement>(null),latest=useRef(state),select=useRef(onSelect),clearSel=useRef(onClear),labelPick=useRef(onLabelPick),selectNerve=useRef(onSelectNerve),selectionView=useRef(onSelectionView),hoverNamesRef=useRef(hoverNames),selectedNerve=useRef<string|null>(selectedExternalNerve),jointDrag=useRef(onJointDrag),viewerContext=useRef({region,focusSide,motionActive,jointMotionEnabled,bodyArea,selectionPath});
  latest.current=state;select.current=onSelect;clearSel.current=onClear;labelPick.current=onLabelPick;selectNerve.current=onSelectNerve;selectionView.current=onSelectionView;hoverNamesRef.current=hoverNames;selectedNerve.current=selectedExternalNerve;jointDrag.current=onJointDrag;viewerContext.current={region,focusSide,motionActive,jointMotionEnabled,bodyArea,selectionPath};
  useEffect(()=>{
-  const el=host.current!;let disposed=false,frame=0,dirty=true,ready=false,lastView='',lastReset=-1,lastIsolate='',layoutKey='',amount=0,lastCameraFocus=-1,lastFocusBox:T.Box3|null=null,autoFade:Set<string>|null=null,autoFadeDirty=false,nerveFocusWait=0;
+  startPerf();perfMark('場景開始建立');const el=host.current!;let disposed=false,frame=0,dirty=true,ready=false,lastView='',lastReset=-1,lastIsolate='',layoutKey='',amount=0,lastCameraFocus=-1,lastFocusBox:T.Box3|null=null,autoFade:Set<string>|null=null,autoFadeDirty=false,nerveFocusWait=0;
   let lastState:SceneState|null=null,lastPathUsed:{ids:Set<string>;nerves:Set<string>}|null=null;
   const abort=new AbortController();
   let workerAvailable=typeof Worker!=='undefined';
@@ -111,7 +112,7 @@ export default function AnatomyScene({atlas,state,onSelect,onClear,onLabelPick,o
     let error:unknown;
     for(let attempt=0;attempt<2;attempt++){try{await task();error=undefined;break;}catch(e){error=e;if(disposed)return;}}
     if(error!==undefined){failedSupplementary.push({task,onFailure,label});console.warn(label+' unavailable',error);}
-    supplementaryPending--;if(group)settling[group]--;lastState=null;dirty=true;reportLoading();await cooperativeYield();
+    supplementaryPending--;if(group)settling[group]--;if(group&&nervesReady())perfMark('神經全部顯示');lastState=null;dirty=true;reportLoading();await cooperativeYield();
    });
   };
   const fetchSupplementaryJson=async(path:string)=>JSON.parse(new TextDecoder().decode(await fetchModelBuffer(`${import.meta.env.BASE_URL}models/${path}`,0,path.endsWith('.gz'),abort.signal)));
@@ -249,7 +250,8 @@ export default function AnatomyScene({atlas,state,onSelect,onClear,onLabelPick,o
    catalogue.chunks.forEach((chunk,i)=>scheduleSupplementary(async()=>{
     const bytes=await fetchModelBuffer(`${import.meta.env.BASE_URL}${chunk.url.replace(/^\//,'')}`,chunk.bytes,true,abort.signal);
     const group=nerveChunkScene(chunk,bytes,false);
-    try{await installNerves(group);}finally{group.traverse(o=>{if(o instanceof T.Mesh){o.geometry.dispose();const materials=Array.isArray(o.material)?o.material:[o.material];materials.forEach(m=>m.dispose());}});}
+    perfMark('第一包神經下載完');
+    try{await installNerves(group);perfMark(`神經包 ${i+1}/${catalogue.chunks.length} 安裝完`);}finally{group.traverse(o=>{if(o instanceof T.Mesh){o.geometry.dispose();const materials=Array.isArray(o.material)?o.material:[o.material];materials.forEach(m=>m.dispose());}});}
    },()=>{},`周邊神經 ${i+1}/${catalogue.chunks.length}`));
   },()=>{},'周邊神經目錄');
   // The pinned Brain Project asset ships with the site. No runtime CDN or
@@ -741,7 +743,7 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
     const fade=new T.Mesh(fadeGeometry,fadeMatFor(material));fade.frustumCulled=false;fade.renderOrder=-1;fade.visible=false;scene.add(fade);renderBatches.push({mesh,fade,parts,mask:'pending'});});
    for(const [i,pick] of pendingPickers)if((!workerAvailable&&tissueBindings[atlas.parts[i].id])||(atlas.parts[i].system==='connective'&&anatomicalRegion(atlas.parts[i])==='upper-limb'))warmBindings.push(pick);
    if(warmBindings.length)scheduleWarm();
-   loadedChunks.add(ci);failedChunks.delete(ci);lastState=null;ready=true;dirty=true;reportLoading();
+   loadedChunks.add(ci);failedChunks.delete(ci);lastState=null;ready=true;dirty=true;perfMark('首批組織包顯示（可操作）');reportLoading();
    }finally{loadingChunks.delete(ci);}
   };
   let supplementaryReleased=false;
@@ -752,7 +754,8 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
    await loadMissingChunks(missing,loadChunk,abort.signal,(ci,error)=>{failedChunks.set(ci,`組織包 ${ci+1}: ${error instanceof Error?error.message:'載入失敗'}`);console.error(`組織包 ${ci+1} 載入失敗（${atlas.chunks[ci].gzip??atlas.chunks[ci].url}）`,error);reportLoading();},constrainedDevice?2:3);
    if(disposed)return;
    primaryAtlasReady=orderedChunks.every(ci=>loadedChunks.has(ci));
-   if(!supplementaryReleased){supplementaryReleased=true;supplementaryQueue.start();}
+   perfMark('主圖譜全部處理完');
+   if(!supplementaryReleased){supplementaryReleased=true;perfMark('補充檔案開始下載');supplementaryQueue.start();}
    // Failed packages are retried independently; success never gets discarded.
    const retryTasks=failedSupplementary.splice(0);retryTasks.forEach(({task,onFailure,label})=>scheduleSupplementary(task,onFailure,label));
    await supplementaryQueue.drain();
