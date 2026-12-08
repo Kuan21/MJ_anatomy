@@ -90,7 +90,7 @@ export const NERVES = [
       ['Temporalis (elevates and retracts the mandible)', '顳肌（上提並後拉下頜）'])},
   {key: 'auriculotemporal nerve', zh: '耳顳神經', solids: BONES_ITF,
     tubes: [{pts: [{n: 'Posterior division of mandibular nerve.#', near: [27.6, 1572.5, 16.5]}, [31, 1572, 10], [35.5, 1571.5, 3], [39.5, 1571, -3.5], [45, 1571, -10], [50.5, 1573, -12], [55, 1578, -10.5],
-      {side: [1586, -4.5], depth: 4.5}, {side: [1597, -4.5], depth: 4}, {side: [1609, -4], depth: 3.5}, {side: [1621, -5.5], depth: 3.5}], r: [.6, .35]}],
+      {side: [1586, -5.5], depth: 4.5}, {side: [1597, -5], depth: 4}, {side: [1609, -4], depth: 3.5}, {side: [1621, -5.5], depth: 3.5}], r: [.6, .35]}],
     card: card(['Posterior division of the mandibular nerve, by two roots that encircle the middle meningeal artery', '下頜神經後幹，以兩根環繞中腦膜動脈後合成'],
       ['Runs back deep to lateral pterygoid and behind the neck of the mandible, above the maxillary artery; turns up through the parotid gland, between the ear and the temporomandibular joint, and crosses the root of the zygomatic arch behind the superficial temporal vessels to the temple', '在外翼肌深面向後，經下頜頸後方（在上頜動脈上方），轉向上穿過腮腺，在耳與顳下頜關節之間，於淺顳血管後方越過顴弓根部，到顳部'],
       ['Skin of the temple and the front of the ear, the external acoustic meatus and the tympanic membrane, the temporomandibular joint; carries parasympathetic fibres from the otic ganglion to the parotid gland', '顳部與耳前皮膚、外耳道與鼓膜、顳下頜關節的感覺；並把來自耳神經節的副交感纖維帶到腮腺'])},
