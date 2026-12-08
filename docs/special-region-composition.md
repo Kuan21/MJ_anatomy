@@ -73,7 +73,7 @@
   - 頭靜脈（Cephalic vein）：**有**；網格：cephalic vein
   - 胸肩峰動脈（三角肌支）（Thoraco-acromial artery, deltoid branch）：**有**；網格：Deltoid branch of thoraco-acromial artery
 - **相關結構**
-  - 腋靜脈（Axillary vein）：**有**；網格：axillary vein
+  - 腋靜脈（Axillary vein）：**有**；網格：axillary vein、maxillary vein
 
 ## 腋窩（Axillary fossa）
 
@@ -93,7 +93,7 @@
   - 皮膚（Skin） — 底（皮膚與腋筋膜）：**有**；網格：Skin
 - **內容物**
   - 腋動脈（Axillary artery）：**有**；網格：axillary artery、maxillary artery
-  - 腋靜脈（Axillary vein）：**有**；網格：axillary vein
+  - 腋靜脈（Axillary vein）：**有**；網格：axillary vein、maxillary vein
   - 臂神經叢（外側束、內側束）（Brachial plexus cords）：**示意**；網格：lateral cord of brachial plexus、medial cord of brachial plexus
   - 臂神經叢後側束（Posterior cord of brachial plexus）：**有**；網格：Posterior cord of brachial plexus（神經模型）
   - 腋淋巴結（Axillary lymph nodes）：**缺**

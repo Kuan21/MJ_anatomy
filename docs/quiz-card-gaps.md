@@ -773,7 +773,7 @@
 - 莖突咽肌（stylopharyngeus）：缺 血液供應
 - 上咽縮肌（superior pharyngeal constrictor）：缺 血液供應
 
-### 神經：15 / 59 項資料完整
+### 神經：38 / 82 項資料完整
 
 - 前篩神經（anterior ethmoidal nerve）：缺 主要分支
 - 睫狀神經節（ciliary ganglion）：缺 主要分支
@@ -907,7 +907,7 @@
 - 莖突咽肌（stylopharyngeus）：缺 血液供應
 - 上咽縮肌（superior pharyngeal constrictor）：缺 血液供應
 
-### 神經：15 / 59 項資料完整
+### 神經：38 / 82 項資料完整
 
 - 前篩神經（anterior ethmoidal nerve）：缺 主要分支
 - 睫狀神經節（ciliary ganglion）：缺 主要分支
@@ -1041,7 +1041,7 @@
 - 莖突咽肌（stylopharyngeus）：缺 血液供應
 - 上咽縮肌（superior pharyngeal constrictor）：缺 血液供應
 
-### 神經：15 / 59 項資料完整
+### 神經：38 / 82 項資料完整
 
 - 前篩神經（anterior ethmoidal nerve）：缺 主要分支
 - 睫狀神經節（ciliary ganglion）：缺 主要分支

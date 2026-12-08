@@ -2,7 +2,7 @@
 
 此檔由 `node scripts/report-quiz-headneck.mjs` 產生，請勿手改（排除與分組由 `scripts/prepare-quiz.mjs` 依 `app/quiz/headneck.ts` 的規則決定；說明見 `docs/quiz-head-neck.md`）。來源是主站已有的頭頸構造（圖譜、面部與補充肌肉、神經疊圖、頸部血管、補充結構包、關節組織），沒有新增或修改任何 3D 模型。腦的構造不在這裡（有獨立的「腦」Quiz）。
 
-可出題：614 個構造（左右分開計），去掉左右後 335 個名稱。不出題：264 項（逐項列在下方，原因見各小節）。
+可出題：660 個構造（左右分開計），去掉左右後 358 個名稱。不出題：294 項（逐項列在下方，原因見各小節）。
 
 ## 各區段 × 類別（格內為「構造數 / 去掉左右後的名稱數」）
 
@@ -14,21 +14,21 @@
 | 頸部肌肉 | — | 77 / 39 | — | — | — | — | — | 2 / 1 | — | 79 / 40 |
 | 眼與眼眶 | — | 14 / 7 | — | — | — | 6 / 3 | — | — | 36 / 18 | 56 / 28 |
 | 口、鼻、咽與喉 | — | 38 / 20 | — | — | — | 13 / 9 | 2 / 1 | — | 79 / 48 | 132 / 78 |
-| 腦神經與頸神經 | — | — | 117 / 59 | — | — | — | — | — | — | 117 / 59 |
+| 腦神經與頸神經 | — | — | 163 / 82 | — | — | — | — | — | — | 163 / 82 |
 | 頭頸血管 | — | — | — | 48 / 24 | 2 / 1 | — | — | — | — | 50 / 25 |
-| 全部頭頸 | 82 / 54 | 180 / 92 | 117 / 59 | 48 / 24 | 2 / 1 | 22 / 14 | 12 / 6 | 36 / 19 | 115 / 66 | 614 / 335 |
+| 全部頭頸 | 82 / 54 | 180 / 92 | 163 / 82 | 48 / 24 | 2 / 1 | 22 / 14 | 12 / 6 | 36 / 19 | 115 / 66 | 660 / 358 |
 
 類別對照：顱骨、頸椎、舌骨與鼻甲 → 骨；面部、咀嚼、頸部、眼外、咽喉與舌肌 → 肌肉；腦神經與頸神經 → 神經；動脈、靜脈 → 動脈、靜脈；顳顎關節的關節囊、關節盤與韌帶 → 關節；莖突舌骨韌帶、甲狀舌骨膜、聲帶韌帶、咽縫、帽狀腱膜與眼的制止韌帶等 → 韌帶與筋膜；眼球與淚器、舌、牙與牙齦、唾液腺、喉軟骨、鼻軟骨、會厭、氣管 → 器官結構；枕下三角 → 特殊空間與孔。沿用現有類別，沒有新增類別。
 
 ## 資料卡
 
-資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：427 / 614；部分欄位有資料：125；完全沒有資料：62。完整的缺漏清單在 `docs/quiz-card-gaps.md`。
+資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：473 / 660；部分欄位有資料：125；完全沒有資料：62。完整的缺漏清單在 `docs/quiz-card-gaps.md`。
 
 | 系統 | 構造數 | 欄位齊全 | 部分有資料 | 完全沒有資料 |
 | --- | --- | --- | --- | --- |
 | 骨骼 | 116 | 81 | 29 | 6 |
 | 肌肉 | 180 | 168 | 12 | 0 |
-| 神經 | 117 | 30 | 82 | 5 |
+| 神經 | 163 | 76 | 82 | 5 |
 | 動脈 | 48 | 42 | 2 | 4 |
 | 靜脈 | 2 | 2 | 0 | 0 |
 | 頭頸器官構造 | 137 | 92 | 0 | 45 |
@@ -262,50 +262,80 @@
 - Right trochlear nerve [right]
 - Right zygomatic arch（右顴弓） [right]
 
-### 屬於其他部位的測驗（胸椎、脊髓動脈、斜方肌、全身走行的交感神經與神經節）（45）
+### 屬於其他部位的測驗（胸椎、脊髓動脈、斜方肌、全身走行的交感神經與神經節）（75）
 
 - Anterior spinal artery
+- Left angular vein（左角靜脈） [left]
+- Left anterior branch of retromandibular vein（左下頜後靜脈前支） [left]
 - Left anterior division of inferior trunk of brachial plexus [left]
 - Left anterior division of middle trunk of brachial plexus [left]
 - Left anterior division of superior trunk of brachial plexus [left]
 - Left anterior jugular vein（左前頸靜脈） [left]
 - Left anterior root of spinal nerve [left]
+- Left common facial vein（左總面靜脈） [left]
+- Left deep facial vein（左深面靜脈） [left]
 - Left external jugular vein（左外頸靜脈） [left]
+- Left facial vein（左顏面靜脈） [left]
 - Left ganglia of sympathetic trunk [left]
+- Left inferior labial vein（左下唇靜脈） [left]
 - Left inferior trunk of brachial plexus [left]
+- Left lingual vein（左舌靜脈） [left]
+- Left maxillary vein（左上頜靜脈） [left]
 - Left middle trunk of brachial plexus [left]
 - Left palatine tonsil（左顎扁桃） [left]
+- Left posterior auricular vein（左耳後靜脈） [left]
+- Left posterior branch of retromandibular vein（左下頜後靜脈後支） [left]
 - Left posterior cord of brachial plexus [left]
 - Left posterior division of inferior trunk of brachial plexus [left]
 - Left posterior division of middle trunk of brachial plexus [left]
 - Left posterior division of superior trunk of brachial plexus [left]
 - Left posterior root of spinal nerve [left]
+- Left retromandibular vein（左下頜後靜脈） [left]
 - Left roots of brachial plexus [left]
 - Left spinal ganglion [left]
+- Left superficial temporal vein（左淺顳靜脈） [left]
+- Left superior labial vein（左上唇靜脈） [left]
 - Left superior trunk of brachial plexus [left]
+- Left supraorbital vein（左眶上靜脈） [left]
+- Left supratrochlear vein（左滑車上靜脈） [left]
 - Left sympathetic nerves [left]
 - Left sympathetic trunk [left]
 - Left tubal tonsil（左咽鼓管扁桃腺） [left]
 - Lingual tonsil（舌扁桃腺）
 - Pharyngeal tonsil（咽扁桃腺）
+- Right angular vein（右角靜脈） [right]
+- Right anterior branch of retromandibular vein（右下頜後靜脈前支） [right]
 - Right anterior division of inferior trunk of brachial plexus [right]
 - Right anterior division of middle trunk of brachial plexus [right]
 - Right anterior division of superior trunk of brachial plexus [right]
 - Right anterior jugular vein（右前頸靜脈） [right]
 - Right anterior root of spinal nerve [right]
+- Right common facial vein（右總面靜脈） [right]
+- Right deep facial vein（右深面靜脈） [right]
 - Right external jugular vein（右外頸靜脈） [right]
+- Right facial vein（右顏面靜脈） [right]
 - Right ganglia of sympathetic trunk [right]
+- Right inferior labial vein（右下唇靜脈） [right]
 - Right inferior trunk of brachial plexus [right]
+- Right lingual vein（右舌靜脈） [right]
+- Right maxillary vein（右上頜靜脈） [right]
 - Right middle trunk of brachial plexus [right]
 - Right palatine tonsil（右顎扁桃） [right]
+- Right posterior auricular vein（右耳後靜脈） [right]
+- Right posterior branch of retromandibular vein（右下頜後靜脈後支） [right]
 - Right posterior cord of brachial plexus [right]
 - Right posterior division of inferior trunk of brachial plexus [right]
 - Right posterior division of middle trunk of brachial plexus [right]
 - Right posterior division of superior trunk of brachial plexus [right]
 - Right posterior root of spinal nerve [right]
+- Right retromandibular vein（右下頜後靜脈） [right]
 - Right roots of brachial plexus [right]
 - Right spinal ganglion [right]
+- Right superficial temporal vein（右淺顳靜脈） [right]
+- Right superior labial vein（右上唇靜脈） [right]
 - Right superior trunk of brachial plexus [right]
+- Right supraorbital vein（右眶上靜脈） [right]
+- Right supratrochlear vein（右滑車上靜脈） [right]
 - Right sympathetic nerves [right]
 - Right sympathetic trunk [right]
 - Right tubal tonsil（右咽鼓管扁桃腺） [right]
