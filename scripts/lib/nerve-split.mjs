@@ -6,6 +6,9 @@
 // where it lies (rules per nerve, below); every vertex takes the class shared by all ends whose path back to the root passes through it, or stays with the trunk
 // when ends of different classes share it. Triangles follow their vertices (majority).
 
+/** The meshes split off at build time: not nodes of nervous.glb (scripts/test-body-nerves.mjs counts glb nodes). */
+export const SPLIT_BRANCHES = ['Temporal branch of facial nerve', 'Zygomatic branch of facial nerve', 'Buccal branch of facial nerve', 'Marginal mandibular branch of facial nerve', 'Cervical branch of facial nerve'];
+
 /** per mesh name: the root end and the rules that name each branch end (p = end position, s = +1 left / -1 right on x) */
 export const SPLITS = {
   'Facial nerve (VII)': {
