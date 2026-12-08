@@ -114,50 +114,80 @@ export function build({atlasPart, paokaoPart, writer}) {
   }
   meshes.set('Omental appendices', merge(tags));
 
-  // ---- jejunal and ileal arteries (schematic, user 2026-11-30): stems from the left side of the superior mesenteric artery run in the mesentery towards the loops; neighbouring
-  // stems are joined by rows of arcades; vasa recta run straight from the last row to the mesenteric border of the gut. Jejunum: few stems, one or two rows of large arcades and
-  // long vasa recta. Ileum: more stems, up to five rows of small arcades and short vasa recta. Each stem ends on the mesenteric side of its loop (the gut point nearest the artery).
+  // ---- jejunal and ileal arteries (schematic; user 2026-11-30, redrawn 2026-12-08): every stem leaves the left side of the superior mesenteric artery and runs in the mesentery to
+  // its own loop. Near the loop it forms rows of arcades that run along that loop (each row at a set distance from the loop, in the plane of the stem and the loop's
+  // direction, so the rows lie along the loops instead of in rings round the artery); each arcade sends a branch on to the next row, and straight vasa recta run from the
+  // last row to the gut wall.
+  // Jejunum (upper left): one or two rows of large arcades and long vasa recta. Ileum (lower right): three to five rows of smaller arcades and short vasa recta.
   const sma = V('Superior mesenteric artery'), smaY = sma.map(p => p[1]), smaHi = Math.max(...smaY) - .01, smaLo = Math.min(...smaY) + .01;
   // the atlas artery carries some of its branches: follow its trunk down from the origin (3 mm steps, staying within 8 mm of the step above) and take points on its left side
   const trunk = []; { let c = centroid(sma.filter(p => p[1] > Math.max(...smaY) - .006));
     for (let y = c[1]; y > Math.min(...smaY); y -= .003) { const ring = sma.filter(p => Math.abs(p[1] - y) < .002 && Math.hypot(p[0] - c[0], p[2] - c[2]) < .008); if (!ring.length) break; c = centroid(ring); trunk.push(c); } }
-  const smaAt = y => { const c = trunk.reduce((b, p) => Math.abs(p[1] - y) < Math.abs(b[1] - y) ? p : b), ring = sma.filter(p => Math.abs(p[1] - c[1]) < .002 && Math.hypot(p[0] - c[0], p[2] - c[2]) < .008);
-    return ring.length ? ring.reduce((b, p) => p[0] > b[0] ? p : b) : c; };
+  // below that the atlas artery is sparse: it goes on down a little (centroids of 5 mm bands) and then turns to the right towards the ileocaecal region (its terminal part,
+  // centroids of 5 mm bands across x)
+  { const last = trunk.at(-1);
+    for (let y = last[1] - .005; y > 1.024; y -= .005) { const b = sma.filter(p => Math.abs(p[1] - y) < .0025 && Math.abs(p[0] - last[0]) < .012); if (b.length) trunk.push(centroid(b)); }
+    const low = sma.filter(p => p[1] < trunk.at(-1)[1] - .004), x0 = trunk.at(-1)[0];
+    for (let x = x0 - .006; x > Math.min(...low.map(p => p[0])) + .004; x -= .005) { const b = low.filter(p => Math.abs(p[0] - x) < .0025); if (b.length) trunk.push(centroid(b)); } }
+  const trunkLine = smoothPolyline(trunk, 2, 2), trunkArc = [0]; for (let i = 1; i < trunkLine.length; i++) trunkArc.push(trunkArc[i - 1] + D(trunkLine[i], trunkLine[i - 1]));
+  // the point at fraction s of the trunk's length, on its left side: across the trunk in the frontal plane, on the side towards the left and down (its convex side; for the
+  // terminal part that runs to the right, its lower side), 3.5 mm out from the centre line (the wall of the artery)
+  const smaAtS = f => { const t = Math.max(0, Math.min(1, f)) * trunkArc.at(-1); let i = 0; while (i + 2 < trunkLine.length && trunkArc[i + 1] < t) i++;
+    const g = (t - trunkArc[i]) / Math.max(1e-9, trunkArc[i + 1] - trunkArc[i]), c = lerp(trunkLine[i], trunkLine[i + 1], g), tan = unit(sub(trunkLine[i + 1], trunkLine[i]));
+    let n = unit([-tan[1], tan[0], 0]); if (n[0] - n[1] < 0) n = mul(n, -1); return add(c, mul(n, .0035)); };
   const nearestOf = (pts, q) => pts.reduce((b, p) => D(p, q) < D(b, q) ? p : b);
-  // stems leave the artery one below the other (the jejunal ones from its upper half, the ileal ones from its lower half) and go to their loops in the same order (highest loop
-  // first), so neighbouring stems never cross and the arcades between them form clean rows
-  const arterySystem = (ids, wall, {stems, tiers, bulge, recta, from, other = []}) => {
+  // the main direction of a cloud of points (power iteration on the covariance)
+  const axisOf = pts => { const c = centroid(pts), C = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+    for (const p of pts) { const d = sub(p, c); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) C[i][j] += d[i] * d[j]; }
+    let v = [1, .3, .2]; for (let it = 0; it < 40; it++) v = unit([0, 1, 2].map(i => C[i][0] * v[0] + C[i][1] * v[1] + C[i][2] * v[2])); return {c, v}; };
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  // stems leave the artery one after the other along it (the jejunal ones from its upper part, the ileal ones from its lower and terminal part) and go to their loops in order
+  // (`order`: the jejunal loops from the highest down, the ileal loops from the left across to the right), so neighbouring stems do not cross
+  const arterySystem = (ids, wall, {stems, rows, half, apart, recta, from, radius, order, other = []}) => {
     // the loops reached: of the loops lying farther than the median from the trunk (seen from the front), one in each of `stems` equal angular sectors around the trunk,
-    // so the stems fan out through the mesentery to the edge of the coil instead of ending on the loops next to the trunk
-    const wallV = verticesOf(meshes.get(wall)), mid = trunk[Math.floor(trunk.length / 2)], all = ids.map(id => { const pv = verticesOf(W(atlasPart(id))), c = centroid(pv);
+    // so the stems fan out through the mesentery to the edge of the coil instead of ending on the loops next to the trunk; a loop closer than `apart` × `half` to one
+    // already taken is passed over, so the ladders of arcades do not lie on top of each other
+    const mid = trunk[Math.floor(trunk.length / 2)], all = ids.map(id => { const pv = verticesOf(W(atlasPart(id))), c = centroid(pv);
       return {pv, c, r: Math.hypot(c[0] - mid[0], c[1] - mid[1]), ang: Math.atan2(c[1] - mid[1], c[0] - mid[0])}; });
     const rMed = [...all].sort((p, q) => p.r - q.r)[Math.floor(all.length / 2)].r, far = all.filter(o => o.r >= rMed).sort((p, q) => p.ang - q.ang);
     const lo = far[0].ang, hi = far.at(-1).ang, picked = [];
-    for (let k = 0; k < stems; k++) { const a0 = lo + (hi - lo) * k / stems, a1 = lo + (hi - lo) * (k + 1) / stems, inS = far.filter(o => o.ang >= a0 && o.ang <= a1); if (inS.length) picked.push(inS.reduce((b, o) => o.r > b.r ? o : b)); }
-    const loopsV = picked.sort((p, q) => q.c[1] - p.c[1]).map(o => o.pv);
-    const trunkBottom = trunk.at(-1)[1] + .005, trunkTop = trunk[0][1] - .01;
-    const paths = loopsV.map((pv, k) => {
-      const fraction = loopsV.length > 1 ? k / (loopsV.length - 1) : .5;
-      const heightFraction = from[0] + (from[1] - from[0]) * fraction;
-      const s0 = smaAt(trunkBottom + (trunkTop - trunkBottom) * heightFraction), wn = nearestOf(pv, s0);
-      const f = t => add(lerp(s0, wn, t), [0, 0, .004 * Math.sin(Math.PI * t)]); f.dir = unit(sub(wn, s0)); return f; });
-    const last = tiers.at(-1), tubes = [];
-    for (const path of paths) tubes.push(tubeThrough([0, .25, .5, .75, 1].map(f => path(f * last)), .0011, .0008, 8, 10));
-    for (const t of tiers) for (let i = 0; i + 1 < paths.length; i++) {
-      // each arcade bows away from the artery, towards the gut, by a fraction of the gap between its two stems, so the rows nest like arches
-      const a = paths[i](t), b = paths[i + 1](t), out = unit(add(paths[i].dir, paths[i + 1].dir)), h = bulge * D(a, b), arc = f => add(lerp(a, b, f), mul(out, h * Math.sin(Math.PI * f)));
-      tubes.push(tubeThrough([0, .2, .4, .6, .8, 1].map(arc), .0007, .0007, 6, 8));
-    }
-    // vasa recta: from points along each arc of the last row (and the stem ends) straight to the nearest gut wall
-    for (let i = 0; i + 1 < paths.length; i++) for (let k = 0; k <= recta; k++) {
-      const a = paths[i](last), b = paths[i + 1](last), out = unit(add(paths[i].dir, paths[i + 1].dir)), f = k / recta;
-      const q = add(lerp(a, b, f), mul(out, bulge * D(a, b) * Math.sin(Math.PI * f))), w = nearestOf(wallV, q);
-      tubes.push(tubeThrough([q, lerp(q, w, .5), add(w, mul(unit(sub(q, w)), -.0004))], .0004, .00035, 4, 6));
-    }
+    for (let k = 0; k < stems; k++) { const a0 = lo + (hi - lo) * k / stems, a1 = lo + (hi - lo) * (k + 1) / stems, inS = far.filter(o => o.ang >= a0 && o.ang <= a1); const free = inS.filter(o => picked.every(q => D(q.c, o.c) > half * apart)); if (free.length) picked.push(free.reduce((b, o) => o.r > b.r ? o : b)); }
+    const loopsV = picked.sort(order).map(o => o.pv);
+    const tubes = [], debug = [];
+    loopsV.forEach((pv, k) => {
+      const fraction = loopsV.length > 1 ? k / (loopsV.length - 1) : .5, s0 = smaAtS(from[0] + (from[1] - from[0]) * fraction), wn = nearestOf(pv, s0);
+      // the arcades lie in the mesentery next to the loop, in the plane of the stem and the loop: the stem comes in along dS (from the artery to the point of the loop
+      // nearest it), and the rows run across it along the loop's main direction near that point (lateral, l), so each ladder of arcades lies along its own loop
+      const patch = pv.filter(p => D(p, wn) < half * 1.6), {v} = axisOf(patch), dS = unit(sub(wn, s0)), l = unit(sub(v, mul(dS, dot(v, dS)))), L = 2 * half;
+      // a point at fraction f along the loop, `off` back from the loop towards the artery
+      const at = (f, off) => add(add(wn, mul(l, (Math.max(0, Math.min(1, f)) - .5) * L)), mul(dS, -off));
+      // rows: row 0 has two arcades; each next row has its end points at the ends and at the tops of the arcades of the row before, so one arcade more, each smaller
+      // (each row a little shorter than the one before); the arcades bow towards the gut
+      const ends = [[0, .5, 1]]; for (let r = 1; r < rows.length; r++) { const prev = ends[r - 1], inset = .04 * r; ends.push([inset, ...prev.slice(0, -1).map((f, i) => (f + prev[i + 1]) / 2), 1 - inset]); }
+      const next = r => r + 1 < rows.length ? rows[r + 1] : 0;
+      const curve = (r, f) => { const e = ends[r]; let i = 0; while (i + 2 < e.length && e[i + 1] < f) i++; const g = (f - e[i]) / (e[i + 1] - e[i]);
+        return at(f, rows[r] - (rows[r] - next(r)) * .5 * Math.sin(Math.PI * Math.max(0, Math.min(1, g)))); };
+      const rad = r => radius[1] - (radius[1] - radius[2]) * r / Math.max(1, rows.length - 1);
+      for (let r = 0; r < rows.length; r++) {
+        const e = ends[r];
+        for (let i = 0; i + 1 < e.length; i++) tubes.push(tubeThrough([0, .2, .4, .6, .8, 1].map(g => curve(r, e[i] + (e[i + 1] - e[i]) * g)), rad(r), rad(r), 5, 8));
+        if (r + 1 < rows.length) for (const f of ends[r + 1]) tubes.push(tubeThrough([curve(r, f), at(f, rows[r + 1])], rad(r + 1), rad(r + 1), 3, 6));
+      }
+      // stem: from the left side of the artery, first a little to the left and forwards off its wall, then on through the mesentery to the middle of the first row
+      const target = at(.5, rows[0]), off = add(s0, [.004, -.002, .003]);
+      tubes.push(tubeThrough([s0, off, lerp(off, target, .35), lerp(off, target, .7), target], radius[0], radius[1], 8, 10));
+      // vasa recta: straight from the last row to the nearest point of the gut wall
+      const last = rows.length - 1, n = Math.max(3, Math.round(L / recta.every));
+      for (let j = 0; j <= n; j++) { const f = ends[last][0] + (ends[last].at(-1) - ends[last][0]) * j / n, q = curve(last, f), w = nearestOf(patch, add(q, mul(dS, rows[last])));
+        if (D(w, add(q, mul(dS, rows[last]))) > rows[last] * .6 + .003) continue;  // no wall of this loop just beyond the row here (the loop turns away): no vas rectum
+        tubes.push(tubeThrough([q, lerp(q, w, .5), add(w, mul(unit(sub(q, w)), -.0004))], recta.r, recta.r * .85, 4, 6)); }
+      debug.push({loop: k, s0: s0.map(x => +(x * 1e3).toFixed(0)), wn: wn.map(x => +(x * 1e3).toFixed(0)), span: +(L * 1e3).toFixed(0)});
+    });
+    if (process.env.INTESTINE_DEBUG) console.log(wall, JSON.stringify(debug));
     return merge([...tubes, ...other]);
   };
-  meshes.set('Jejunal arteries', arterySystem(JEJUNUM, 'Jejunum', {stems: 5, tiers: [.3, .45], bulge: .45, recta: 4, from: [.95, .55]}));
-  meshes.set('Ileal arteries', arterySystem(ILEUM, 'Ileum', {stems: 6, tiers: [.5, .58, .66, .74, .8], bulge: .2, recta: 3, from: [.5, .05], other: [W(atlasPart('FJ3437'))]}));
+  meshes.set('Jejunal arteries', arterySystem(JEJUNUM, 'Jejunum', {stems: 6, rows: [.034, .02], half: .028, apart: 1.25, recta: {every: .006, r: .00042}, from: [.12, .4], order: (p, q) => q.c[1] - p.c[1], radius: [.0012, .0009, .0008]}));
+  meshes.set('Ileal arteries', arterySystem(ILEUM, 'Ileum', {stems: 6, rows: [.026, .021, .016, .011, .006], half: .022, apart: 1.6, recta: {every: .003, r: .00035}, from: [.5, .95], order: (p, q) => q.c[0] - p.c[0], radius: [.001, .0007, .0005], other: [W(atlasPart('FJ3437'))]}));
 
   // ---- nerves: superior mesenteric plexus along the start of the artery; intermesenteric plexus on the front of the aorta down to the inferior mesenteric artery, where the
   // inferior mesenteric ganglion lies; inferior mesenteric plexus along the start of that artery (all schematic)
