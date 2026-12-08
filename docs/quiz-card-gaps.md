@@ -734,7 +734,7 @@
 
 ## 頭頸（Head and neck）
 
-### 骨骼：43 / 70 項資料完整
+### 骨骼：45 / 72 項資料完整
 
 - 舌骨（Hyoid bone）：缺 附著肌肉
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
@@ -764,7 +764,7 @@
 - 蝶骨（Sphenoid bone）：缺 附著肌肉
 - 犁骨（Vomer）：缺 附著肌肉
 
-### 肌肉：82 / 88 項資料完整
+### 肌肉：86 / 92 項資料完整
 
 - 下咽縮肌（inferior pharyngeal constrictor）：缺 血液供應
 - 中咽縮肌（middle pharyngeal constrictor）：缺 血液供應
@@ -830,7 +830,7 @@
 
 （全部完整）
 
-### 頭頸器官構造：43 / 68 項資料完整
+### 頭頸器官構造：55 / 80 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明
@@ -868,7 +868,7 @@
 
 ## 頭（Head）
 
-### 骨骼：43 / 70 項資料完整
+### 骨骼：45 / 72 項資料完整
 
 - 舌骨（Hyoid bone）：缺 附著肌肉
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
@@ -898,7 +898,7 @@
 - 蝶骨（Sphenoid bone）：缺 附著肌肉
 - 犁骨（Vomer）：缺 附著肌肉
 
-### 肌肉：82 / 88 項資料完整
+### 肌肉：86 / 92 項資料完整
 
 - 下咽縮肌（inferior pharyngeal constrictor）：缺 血液供應
 - 中咽縮肌（middle pharyngeal constrictor）：缺 血液供應
@@ -964,7 +964,7 @@
 
 （全部完整）
 
-### 頭頸器官構造：43 / 68 項資料完整
+### 頭頸器官構造：55 / 80 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明
@@ -1002,7 +1002,7 @@
 
 ## 頸（Neck）
 
-### 骨骼：43 / 70 項資料完整
+### 骨骼：45 / 72 項資料完整
 
 - 舌骨（Hyoid bone）：缺 附著肌肉
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
@@ -1032,7 +1032,7 @@
 - 蝶骨（Sphenoid bone）：缺 附著肌肉
 - 犁骨（Vomer）：缺 附著肌肉
 
-### 肌肉：82 / 88 項資料完整
+### 肌肉：86 / 92 項資料完整
 
 - 下咽縮肌（inferior pharyngeal constrictor）：缺 血液供應
 - 中咽縮肌（middle pharyngeal constrictor）：缺 血液供應
@@ -1098,7 +1098,7 @@
 
 （全部完整）
 
-### 頭頸器官構造：43 / 68 項資料完整
+### 頭頸器官構造：55 / 80 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明

@@ -1,11 +1,12 @@
 // Maintainer tool (not run by the build): extracts head-and-neck structures that BodyParts3D does not have (thyroid gland, parathyroid glands, parotid gland with its
-// accessory gland and duct; later batches add the paranasal sinuses) from the Z-Anatomy models and vendors them in scripts/data/zanatomy-head-neck.json.gz, registered to
+// accessory gland and duct, the frontal, sphenoid and ethmoidal sinuses) from the Z-Anatomy models and vendors them in scripts/data/zanatomy-head-neck.json.gz, registered to
 // the BodyParts3D frame of this atlas, so that an upstream change or outage can never break a deploy.
 //   node scripts/extract-zanatomy-headneck.mjs <directory holding VisceralSystem100.fbx and SkeletalSystem100.fbx>
 // Source: https://github.com/LluisV/Z-Anatomy, commit 6c7f9016bd5899ac8edafd31b9900c151df42ed6, Resources/Models/FBX/VisceralSystem100.fbx and SkeletalSystem100.fbx
 // (CC BY-SA 4.0; Z-Anatomy's own License.txt also asks for the BodyParts3D credit, CC BY-SA 2.1 Japan). Units are cm. One similarity transform per region (scale, rotation,
 // translation) fitted on the bones and cartilages both models share (centre of each) brings them into the atlas frame: 'neck' on the hyoid, the laryngeal cartilages and the
-// cervical vertebrae; 'face' on the mandible, the maxillae, the atlas and the axis.
+// cervical vertebrae; 'face' on the mandible, the maxillae, the atlas and the axis; 'skull' on the bones around the nasal cavity (frontal, sphenoid, ethmoid, maxillae, nasal,
+// zygomatic and palatine bones, vomer), for the paranasal sinuses inside them.
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
@@ -40,6 +41,12 @@ const PAIRS = {
   neck: [['Hyoid_bone', 'Hyoid bone'], ['Thyroid_cartilage', 'Thyroid cartilage'], ['Cricoid_cartilage', 'Cricoid cartilage'], ['Vertebra_C3', 'Third cervical vertebra'], ['Vertebra_C4', 'Fourth cervical vertebra'],
     ['Vertebra_C5', 'Fifth cervical vertebra'], ['Vertebra_C6', 'Sixth cervical vertebra'], ['Vertebra_C7', 'Seventh cervical vertebra']],
   face: [['Mandible', 'Mandible'], ['Maxillar', 'Right maxilla'], ['Maxillal', 'Left maxilla'], ['Atlas_(C1)', 'Atlas'], ['Axis_(C2)', 'Axis'], ['Hyoid_bone', 'Hyoid bone']],
+  skull: [['Frontal_bone', 'Frontal bone'], ['Sphenoid_bone', 'Sphenoid bone'], ['Ethmoid_bone', 'Ethmoid'], ['Maxillar', 'Right maxilla'], ['Maxillal', 'Left maxilla'], ['Nasal_boner', 'Right nasal bone'],
+    ['Nasal_bonel', 'Left nasal bone'], ['Zygomatic_boner', 'Right zygomatic bone'], ['Zygomatic_bonel', 'Left zygomatic bone'], ['Palatine_boner', 'Right palatine bone'], ['Palatine_bonel', 'Left palatine bone'],
+    ['Vomer', 'Vomer']],
+  pharynx: [['Occipital_bone', 'Occipital bone'], ['Sphenoid_bone', 'Sphenoid bone'], ['Atlas_(C1)', 'Atlas'], ['Axis_(C2)', 'Axis'], ['Vertebra_C3', 'Third cervical vertebra'],
+    ['Vertebra_C4', 'Fourth cervical vertebra'], ['Vertebra_C5', 'Fifth cervical vertebra'], ['Vertebra_C6', 'Sixth cervical vertebra'], ['Mandible', 'Mandible'], ['Hyoid_bone', 'Hyoid bone'],
+    ['Thyroid_cartilage', 'Thyroid cartilage'], ['Cricoid_cartilage', 'Cricoid cartilage'], ['Maxillar', 'Right maxilla'], ['Maxillal', 'Left maxilla']],
 };
 // [Z-Anatomy mesh, name in this atlas, region of the fit]
 const WANTED = [
@@ -49,6 +56,13 @@ const WANTED = [
   ['Parotid_glandr', 'Right parotid gland', 'face'], ['Parotid_glandl', 'Left parotid gland', 'face'],
   ['(Accessory_parotid_gland)r', 'Right accessory parotid gland', 'face'], ['(Accessory_parotid_gland)l', 'Left accessory parotid gland', 'face'],
   ['Parotid_ductr', 'Right parotid duct', 'face'], ['Parotid_ductl', 'Left parotid duct', 'face'],
+  // the maxillary sinus is not in the model: it is built from this atlas's maxilla (scripts/paokao-structures/headneck-sinuses.mjs)
+  ['Sinus_of_frontal_bone', 'Frontal sinus', 'skull'], ['Sinus_of_sphenoid_bone', 'Sphenoid sinus', 'skull'],
+  ['Anterior_cells_of_ethmoid_boner', 'Right anterior ethmoidal sinus', 'skull'], ['Anterior_cells_of_ethmoid_bonel', 'Left anterior ethmoidal sinus', 'skull'],
+  ['Middle_cells_of_ethmoid_boner', 'Right middle ethmoidal sinus', 'skull'], ['Middle_cells_of_ethmoid_bonel', 'Left middle ethmoidal sinus', 'skull'],
+  ['Posterior_cells_of_ethmoid_boner', 'Right posterior ethmoidal sinus', 'skull'], ['Posterior_cells_of_ethmoid_bonel', 'Left posterior ethmoidal sinus', 'skull'],
+  ['Mucosa_of_nasal_cavity', 'Nasal mucosa', 'skull'],
+  ['Nasopharynx', 'Nasopharynx', 'pharynx'], ['Oropharynx', 'Oropharynx', 'pharynx'], ['Laryngopharynx', 'Laryngopharynx', 'pharynx'],
 ];
 const fits = {};
 for (const [region, pairs] of Object.entries(PAIRS)) {
