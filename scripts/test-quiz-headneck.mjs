@@ -29,7 +29,7 @@ const report = JSON.parse(fs.readFileSync('.sites-runtime/quiz-head-neck-report.
 assert.equal(catalogue.region, 'head-neck');
 const counts = nameCounts(catalogue), byCategory = {}, bySection = {};
 const seenIds = new Set();
-const BRAIN_NAME = /gyrus|sulcus|cerebr|cerebell|lobe|ventricle|thalamus|caudate|putamen|pallidus|hippocamp|amygdala|colliculus|geniculate|commissure|fornix|capsule|midbrain|pons|medulla|callos|choroid plexus|aqueduct|falx|tentorium|pineal|pituitary/i;
+const BRAIN_NAME = /gyrus|sulcus|cerebr|cerebell|lobe|ventricle|thalamus|caudate|putamen|pallidus|hippocamp|amygdala|colliculus|geniculate(?! ganglion)|commissure|fornix|capsule|midbrain|pons|medulla|callos|choroid plexus|aqueduct|falx|tentorium|pineal|pituitary/i;
 for (const s of catalogue.structures) {
   assert.ok(!seenIds.has(s.id), `${s.name}: duplicate structure id`); seenIds.add(s.id);
   assert.ok(s.chinese && /[㐀-鿿]/.test(s.chinese), `${s.name}: has a Chinese name`);
