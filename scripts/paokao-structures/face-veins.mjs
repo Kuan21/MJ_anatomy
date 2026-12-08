@@ -78,7 +78,7 @@ export const VEINS = [
     pts: ['plexus', [37, 1561, 3], [41.5, 1560.5, -3], [46, 1561, -8.5], 'rmvTop'],
     card: card(['Pterygoid venous plexus, in the infratemporal fossa', '顳下窩的翼靜脈叢'],
       ['A short trunk that runs back with the first part of the maxillary artery, below it, deep to the neck of the mandible; joins the superficial temporal vein in the parotid gland to form the retromandibular vein', '一條短幹，在上頜動脈第一段下方與之伴行向後，經下頜頸深面；在腮腺內與淺顳靜脈合成下頜後靜脈'],
-      ['The territory of the maxillary artery: the deep face, the jaws and teeth, the nasal cavity and palate, through the pterygoid plexus', '經翼靜脈叢收集上頜動脈分布區：深部面區、上下頜與牙齒、鼻腔與腭'])},
+      ['The territory of the maxillary artery: the deep face, the jaws and teeth, the nasal cavity and palate, through the pterygoid plexus', '經翼靜脈叢收集上頜動脈分布區：深部面區、上下頜與牙齒、鼻腔與顎'])},
   {key: 'superficial temporal vein', zh: '淺顳靜脈', r: [1, 1.3],
     pts: [{side: [1612, -1.5], depth: 2.5}, {side: [1601, -2], depth: 2.6}, {side: [1590, -2], depth: 2.8}, [59.5, 1579, -6], [56, 1570, -9], 'rmvTop'],
     card: card(['A network on the side of the scalp, from its frontal and parietal tributaries', '頭皮側部的靜脈網，由額支與頂支匯成'],
