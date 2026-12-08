@@ -81,7 +81,7 @@ const parts: OrganPartDef[] = [
     rel: b('Left of it the left kidney and left psoas major; above it the body of the pancreas. The suspensory muscle of the duodenum holds its upper end.', '左側是左腎與左腰大肌；上方是胰體。上端由十二指腸懸肌固定。'),
     blood: b('Inferior pancreaticoduodenal arteries and the first jejunal arteries.', '下胰十二指腸動脈與最上方的空腸動脈。'),
   }, {mark: zone('Duodenum', 4), schematic: true, quizSystem: 'viscera'}),
-  part('Major duodenal papilla', 'Major duodenal papilla', '大十二指腸乳突', 'marks', '#2f3437', {
+  part('Major duodenal papilla', 'Major duodenal papilla', '大十二指腸乳突', 'marks', '#8a5f3e', {
     loc: b('A small mound on the posteromedial wall of the descending part, about 7–10 cm from the pylorus. Its marking here is on the outer wall at the same place; the papilla itself lies inside.', '十二指腸降部後內側壁上的小隆起，距幽門約 7 至 10 公分。這裡把標示畫在同一位置的外壁上，乳突本身在腸腔內面。'),
     course: b('The hepatopancreatic ampulla, formed by the bile duct and the main pancreatic duct, opens at its tip; the sphincter of the ampulla surrounds it.', '由膽管與主胰管會合成的肝胰壺腹開口在它的頂端，周圍有肝胰壺腹括約肌。'),
     fn: b('Bile and pancreatic juice enter the duodenum here; it marks the boundary between foregut and midgut, and thus between the celiac and superior mesenteric arterial territories.', '膽汁與胰液在這裡進入十二指腸；這裡也是前腸與中腸的分界，即腹腔動脈幹與上腸繫膜動脈供應範圍的分界。'),
@@ -143,7 +143,7 @@ const parts: OrganPartDef[] = [
     loc: b('The small flat area at the lower front end of the visceral surface, resting on the left colic flexure. Here it is the part of the spleen that faces the colon.', '臟面前下端的小平面，靠在左結腸彎上。這裡標示的是脾臟面向結腸的部分。'),
     rel: b('The splenocolic and phrenicocolic ligaments lie below it.', '下方有脾結腸韌帶與膈結腸韌帶。'),
   }, {mark: zone('Spleen', 4), schematic: true, quizSystem: 'viscera'}),
-  part('Hilum of spleen', 'Hilum of spleen (splenic hilum)', '脾門', 'marks', '#2f3437', {
+  part('Hilum of spleen', 'Hilum of spleen (splenic hilum)', '脾門', 'marks', '#5e3340', {
     loc: b('A long slit on the visceral surface, between the gastric and renal surfaces, where the splenic vessels and nerves enter and leave. Marked here around the end of the splenic artery and vein.', '臟面上胃面與腎面之間的長裂隙，脾血管與神經由此出入。這裡標示在脾動脈與脾靜脈末端周圍。'),
     contents: b('Branches of the splenic artery, tributaries of the splenic vein, lymph vessels and the splenic plexus; the tail of the pancreas usually reaches it.', '脾動脈的分支、脾靜脈的屬支、淋巴管與脾神經叢；胰尾通常伸到這裡。'),
   }, {mark: line('Spleen', 1), schematic: true, quizSystem: 'viscera'}),
