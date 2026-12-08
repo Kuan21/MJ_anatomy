@@ -24,6 +24,7 @@ import perinealMuscles from '../paokao-structures/perineal-muscles.mjs';
 import perinealDeep from '../paokao-structures/perineal-deep.mjs';
 import crusPenis from '../paokao-structures/crus-penis.mjs';
 import membranousUrethra from '../paokao-structures/membranous-urethra.mjs';
+import clitoralArtery from '../paokao-structures/clitoral-artery.mjs';
 import headBoneLandmarks from '../paokao-structures/head-bone-landmarks.mjs';
 import occipitalAponeurosis from '../paokao-structures/occipital-aponeurosis.mjs';
 import neckLymphatics from '../paokao-structures/neck-lymphatics.mjs';
@@ -50,6 +51,7 @@ export function buildAll() {
   lateSpecs.push(...lumbosacralPlexus(U));   // lumbar and sacral plexuses, lumbosacral trunk, lumbar/sacral sympathetic trunk, pelvic plexus (scripts/paokao-structures/lumbosacral-plexus.mjs)
   lateSpecs.push(...crusPenis(U));   // last again: ids of everything before stay as they are
   lateSpecs.push(...membranousUrethra(U, [...specs, ...lateSpecs]));   // membranous urethra (patches on the urethra): after the sphincters it reads
+  lateSpecs.push(...clitoralArtery(U, [...specs, ...lateSpecs]));   // left and right deep artery of the clitoris, from the end of the internal pudendal artery into the crus (scripts/paokao-structures/clitoral-artery.mjs)
   lateSpecs.push(...headneckGlands());   // thyroid, parathyroid and parotid glands from the Z-Anatomy visceral model (scripts/paokao-structures/headneck-glands.mjs), last so earlier ids stay
   lateSpecs.push(...headneckNeckParts(U));   // sternal and clavicular heads of sternocleidomastoid (marks) and the three cervical sympathetic ganglia (schematic), last so earlier ids stay
   lateSpecs.push(...neckSchematic(U));   // external and anterior jugular veins, ansa cervicalis and its roots, superior laryngeal nerve and its branches (scripts/paokao-structures/neck-schematic.mjs)
