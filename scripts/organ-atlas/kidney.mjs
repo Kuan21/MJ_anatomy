@@ -35,15 +35,17 @@ const near = (P, target, pick) => { let best = null, bd = pick > 0 ? -Infinity :
 export async function build({atlasPart, writer, download}) {
   // where the vessels cross the trunks: in the atlas the left renal vein runs through the front-to-back range of the aorta and the right renal artery only partly behind the inferior vena cava, so in this
   // package a smooth bump (full across the trunk, easing out over 12 mm on either side) lifts the left renal vein 31 mm forwards over the aorta and takes the right renal artery 9 mm backwards behind the vena cava
-  const ring = (m, y0, y1) => { const V = []; for (let i = 0; i < m.positions.length; i += 3) if (m.positions[i + 1] > y0 && m.positions[i + 1] < y1) V.push([m.positions[i], m.positions[i + 2]]); const c = [0, 1].map(k => V.reduce((t, v) => t + v[k], 0) / V.length); return {x: c[0], r: Math.max(...V.map(v => Math.hypot(v[0] - c[0], v[1] - c[1])))}; };
+  const ring = (m, y0, y1) => { const V = []; for (let i = 0; i < m.positions.length; i += 3) if (m.positions[i + 1] > y0 && m.positions[i + 1] < y1) V.push([m.positions[i], m.positions[i + 2]]); const c = [0, 1].map(k => V.reduce((t, v) => t + v[k], 0) / V.length); return {x: c[0], z: c[1], r: Math.max(...V.map(v => Math.hypot(v[0] - c[0], v[1] - c[1])))}; };
   const aortaRing = ring(atlasPart('FJ1932'), 1.10, 1.14), ivcRing = ring(atlasPart('FJ3659'), 1.10, 1.14), ease = t => { const u = Math.min(1, Math.max(0, t)); return u * u * u * (u * (u * 6 - 15) + 10); };
   const crossing = {FJ3477: [aortaRing, .031], FJ3478: [aortaRing, .031], FJ2038: [ivcRing, -.009], FJ3576: [ivcRing, -.009]};
   // the round trunks of the renal arteries (BAKED) are moved ring by ring: every vertex of a ring takes the bump at the x of the ring centre, so the tube is lifted as a whole and not sheared
   const shifted = id => { const m = atlasPart(id), pos = Float32Array.from(m.positions); shiftHilumPart(id, pos);
     const cr = crossing[id], ringed = BAKED.includes(id), n = pos.length / 3, rings = ringed ? Math.floor(n / BAKED_RING_SIDES) : 0;
     if (cr) for (let v = 0; v < n; v++) {
-      let x = pos[v * 3]; if (v < rings * BAKED_RING_SIDES) { const r0 = Math.floor(v / BAKED_RING_SIDES) * BAKED_RING_SIDES; x = 0; for (let k = 0; k < BAKED_RING_SIDES; k++) x += pos[(r0 + k) * 3] / BAKED_RING_SIDES; }
-      pos[v * 3 + 2] += cr[1] * ease(1 - (Math.abs(x - cr[0].x) - cr[0].r) / .012);
+      let x = pos[v * 3], z = pos[v * 3 + 2]; if (v < rings * BAKED_RING_SIDES) { const r0 = Math.floor(v / BAKED_RING_SIDES) * BAKED_RING_SIDES; x = z = 0; for (let k = 0; k < BAKED_RING_SIDES; k++) { x += pos[(r0 + k) * 3] / BAKED_RING_SIDES; z += pos[(r0 + k) * 3 + 2] / BAKED_RING_SIDES; } }
+      // the origin of the artery stays on the aortic wall: the bump fades in over the first 12 mm outside the wall (the aorta is shown in this package)
+      const fromAorta = ringed ? ease((Math.hypot(x - aortaRing.x, z - aortaRing.z) - aortaRing.r) / .012) : 1;
+      pos[v * 3 + 2] += cr[1] * fromAorta * ease(1 - (Math.abs(x - cr[0].x) - cr[0].r) / .012);
     }
     return {positions: pos, indices: m.indices}; };
   const stats = {};
