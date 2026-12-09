@@ -44,9 +44,11 @@ export default function clitoralArtery(U, prior) {
     if (!crus) throw new Error(`deep artery of clitoris: no ${S.w} crus of clitoris`);
     const ipaPts = ipa.tubes[0].pts, join = ipaPts[ipaPts.length - 1], inDir = unit(sub(join, ipaPts[ipaPts.length - 3]));
     const CP = catMesh(crus.geometry).positions; let zlo = 9, zhi = -9; for (let i = 2; i < CP.length; i += 3) { zlo = Math.min(zlo, CP[i]); zhi = Math.max(zhi, CP[i]); }
-    const bones = [`${S.w} hip bone @female`, `${S.w} hip bone @male`], near = q => Math.min(...bones.map(b => U.dist(b, q)));
-    // the bone nearest to a point, and the direction away from its nearest face (both hip bones count: the stability check measures against the male one too)
-    const away = q => { const b = bones.reduce((m, x) => U.dist(x, q) < U.dist(m, q) ? x : m), c = U.onSurface(b, q, 0), o = U.onSurface(b, q, .004); return unit(sub(o, c)); };
+    const bones = [`${S.w} hip bone @female`, `${S.w} hip bone @male`];
+    // signed distance to a hip bone: negative inside it (the nearest face's outward normal decides); `near` is the smaller of the two bones, `away` the direction out of the nearest bone
+    const signed = (b, q) => { const c = U.onSurface(b, q, 0), o = U.onSurface(b, q, .004), n = unit(sub(o, c)), d = U.dist(b, q), side = (q[0] - c[0]) * n[0] + (q[1] - c[1]) * n[1] + (q[2] - c[2]) * n[2]; return {d: side < 0 ? -d : d, n}; };
+    const near = q => Math.min(...bones.map(b => signed(b, q).d));
+    const away = q => bones.map(b => signed(b, q)).reduce((m, x) => x.d < m.d ? x : m).n;
     // inside the crus: slices from its back end to 72 % of its length; each point is the middle of the slice, moved towards the surface only as far as the bone clearance needs
     const z0 = zlo, z1 = zlo + (zhi - zlo) * .72, N = 14, route = [];
     for (let k = 0; k < N; k++) {
@@ -67,7 +69,7 @@ export default function clitoralArtery(U, prior) {
     const link = smoothPts([join, lead, mid, route[0], route[1]], 12).slice(0, -1);
     const pts = smoothPts([...link, ...route.slice(1)], 26);
     // every point that is nearer the bone than KEEP is moved off it along the direction away from the nearest bone face (a few passes, the path smoothed between them, the join stays put)
-    for (let pass = 0; pass < 6; pass++) {
+    for (let pass = 0; pass < 30; pass++) {
       for (let i = 1; i < pts.length; i++) {
         const p = pts[i], d = near(p); if (d >= KEEP) continue;
         pts[i] = add(p, mul(away(p), KEEP - d + .0002));
