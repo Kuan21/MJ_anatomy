@@ -10,13 +10,17 @@ import {namingPool} from './level2';
 import {judgeName, relationOf} from './naming';
 import {addMistakes, scopeOf} from './mistakes';
 import {QuizScene} from './parts';
+import {HandCompare, HandwritingPad, WritingSwitch, GRADE_LABEL, InkThumb, useWritingMode, type PadHandle} from './handwriting-ui';
+import {boardHint, boardLines, formatScore, gradeScore, saveInk, type HandGrade} from './handwriting';
 import {fetchCatalogue} from './use-catalogue';
 import {preloadQuestions, type QuizView} from './viewer';
 import './quiz.css';
 
-interface Station {question: ExamQuestion; typed: string; side: 'left' | 'right' | null; result: 'correct' | 'close' | 'wrong' | 'blank'; seconds: number; /** The direction the station was asked from (from the model towards the camera, after any 換角度): the result page shows the station again from it. */ angle?: [number, number, number]}
+interface Station {/** Handwritten: `ink` is the picture, `grade` the student's own grade given after the exam. */ hand?: boolean; ink?: Blob | null; grade?: HandGrade; question: ExamQuestion; typed: string; side: 'left' | 'right' | null; result: 'correct' | 'close' | 'wrong' | 'blank'; seconds: number; /** The direction the station was asked from (from the model towards the camera, after any 換角度): the result page shows the station again from it. */ angle?: [number, number, number]}
 const TIER: Record<Difficulty, string> = {easy: '簡單', medium: '中等', hard: '困難'};
-type Phase = 'setup' | 'loading' | 'running' | 'result';
+type Phase = 'setup' | 'loading' | 'running' | 'grading' | 'result';
+/** Score of a station: a handwritten partly-right one is half a point. */
+const stationScore = (st: Station) => st.result === 'correct' ? 1 : st.hand && st.grade === 'partial' ? .5 : 0;
 /** Decoded bytes of model data the exam keeps in memory before it starts (about 140 MB); a longer exam brings the stations beyond this in while the earlier ones are answered. */
 const PRELOAD_LIMIT = 140 * 1024 * 1024;
 /** A station draws the structure under the needle, the bones and the structures nearest to it; the far faint structures are not loaded or drawn (nothing is picked in the exam). */
@@ -51,14 +55,22 @@ export default function ExamPage() {
       setCatalogues(loaded); setQuestions(drawn); setStations([]); setSeconds(setup.seconds); setElapsed(0); setPhase('running');
     } catch { setProblem('題庫未能載入，請重試。'); setPhase('setup'); }
   };
+  /** The exam is over: handwritten answers are graded by the student first (all at once, with the correct answers), then the result. */
   const finish = (all: Station[], spent: number) => {
+    setElapsed(spent);
+    if (all.some(st => st.hand && st.ink)) {setStations(all); setPhase('grading'); return;}
+    settle(all);
+  };
+  const settle = (all: Station[]) => {
     for (const st of all) {
+      if (st.hand && st.ink) void saveInk(scopeOf(st.question.region, 3), st.question.structure.id, st.ink);
       const scope = scopeOf(st.question.region, 3), ok = st.result === 'correct';
       addMistakes(scope, ok ? [] : [st.question.structure.id], ok ? [st.question.structure.id] : []);
     }
-    setStations(all); setElapsed(spent); setPhase('result');
+    setStations(all); setPhase('result');
   };
 
+  if (phase === 'grading') return <ExamGrading stations={stations} onDone={settle}/>;
   if (phase === 'running') return <ExamRun catalogues={catalogues} questions={questions} seconds={seconds} onFinish={finish} onQuit={() => setPhase('setup')}/>;
   if (phase === 'result') return <ExamResult catalogues={catalogues} stations={stations} planned={questions.length} elapsed={elapsed} seconds={seconds} onAgain={() => void begin()} onSetup={() => setPhase('setup')}/>;
   return <main className="quiz-app quiz-setup-page exam-setup-page" lang="zh-Hant">
@@ -116,14 +128,17 @@ function ExamRun({catalogues, questions, seconds, onFinish, onQuit}: {catalogues
   const paired = needsSide(target), category = QUIZ_CATEGORIES.find(c => c.id === categoryOf(target));
   const related = useMemo(() => catalogue.structures.filter(s => s.id !== target.id && s.system === target.system && relationOf(s, target)), [catalogue, target]);
   const latest = useRef({typed, side}); latest.current = {typed, side};
+  const [writing, setWriting] = useWritingMode(), pad = useRef<PadHandle>(null), handwriting = writing === 'handwriting';
 
-  const submit = () => {
+  const submit = async () => {
     if (submitted.current) return;
     submitted.current = true;
-    const {typed: text, side: chosenSide} = latest.current, answer = withSide(text, paired ? chosenSide : null);
+    // a handwritten answer is kept as a picture and graded by the student after the exam; no verdict is made here
+    const ink = handwriting ? await pad.current?.toBlob() ?? null : null;
+    const {typed: text0, side: chosenSide} = latest.current, text = handwriting ? '' : text0, answer = withSide(text, paired ? chosenSide : null);
     const spent = startedAt.current ? (performance.now() - startedAt.current) / 1000 : 0;
-    const verdict = answer ? judgeName(answer, target, {language: 'any', needSide: paired}, related) : {result: 'wrong' as const};
-    const station: Station = {question, typed: text.trim(), side: paired ? chosenSide : null, result: !text.trim() ? 'blank' : verdict.result, seconds: Math.min(seconds, Math.round(spent)), angle: angle.current?.key === questionKey ? angle.current.direction : undefined};
+    const verdict = answer && !handwriting ? judgeName(answer, target, {language: 'any', needSide: paired}, related) : {result: 'wrong' as const};
+    const station: Station = {question, typed: text.trim(), side: paired ? chosenSide : null, ...(handwriting ? {hand: true, ink} : {}), result: handwriting ? (ink ? 'wrong' : 'blank') : !text.trim() ? 'blank' : verdict.result, seconds: Math.min(seconds, Math.round(spent)), angle: angle.current?.key === questionKey ? angle.current.direction : undefined};
     done.current = [...done.current, station];
     if (index + 1 >= questions.length) onFinish(done.current, (performance.now() - runStart.current) / 1000);
     else {setIndex(index + 1); setTyped(''); setSide(null); setLeft(seconds); setMessage(''); setError(''); startedAt.current = 0;}
@@ -137,7 +152,7 @@ function ExamRun({catalogues, questions, seconds, onFinish, onQuit}: {catalogues
     const timer = window.setInterval(() => {
       const remaining = remainingSeconds(startedAt.current, performance.now(), seconds);
       setLeft(remaining);
-      if (remaining <= 0) {window.clearInterval(timer); submitRef.current();}
+      if (remaining <= 0) {window.clearInterval(timer); void submitRef.current();}
     }, 200);
     return () => window.clearInterval(timer);
   }, [ready, questionKey, seconds]);
@@ -152,7 +167,7 @@ function ExamRun({catalogues, questions, seconds, onFinish, onQuit}: {catalogues
       <span className="exam-station" aria-live="polite">第 {index + 1} / {questions.length} 站</span>
       <button data-slot="quiz-button" className="quiz-quiet" onClick={quit}>離開 <X size={16}/></button>
     </header>
-    <div className="quiz-play-layout is-naming is-exam">
+    <div className={`quiz-play-layout is-naming is-exam${handwriting ? ' is-hand' : ''}`}>
       <section className="quiz-stage" aria-label="3D 模型，針指住的構造是題目">
         <QuizScene key={`${question.region}:${sceneRetry}`} catalogue={catalogue} view={{key: questionKey, target, section: 'all', side: 'both', answered: false, pickedId: null, hidden: [], context: true, peeling: false, command, mode: 'name', clarity: .7, only: false, highlightIds: [], pin: true, focus: EXAM_FOCUS, next: questions[index + 1] && catalogues[questions[index + 1].region] ? {catalogue: catalogues[questions[index + 1].region]!, target: questions[index + 1].structure, focus: EXAM_FOCUS} : undefined}}
           onReady={(key, value) => setReadiness({key, ready: value})} onDirection={(key, direction) => {angle.current = {key, direction};}} onProgress={(loaded, total) => setLoad({loaded, total})} onError={setError} onPick={() => {}} onMessage={setMessage}/>
@@ -166,13 +181,17 @@ function ExamRun({catalogues, questions, seconds, onFinish, onQuit}: {catalogues
         <div className={`exam-clock ${urgent && ready ? 'is-urgent' : ''}`} role="timer" aria-live="off"><b>{ready ? clock(left) : '--:--'}</b><span>{ready ? '剩餘時間' : '等待載入'}</span></div>
         <progress className="quiz-progress" value={ready ? Math.max(0, left) : seconds} max={seconds} aria-label="本站剩餘時間"/>
         <div className="quiz-question-heading"><span className="quiz-kicker">NAME IT · 寫出名稱</span><span className="quiz-system-label" style={{borderColor: category?.color}}>{category?.label}</span></div>
-        <form className="quiz-name-form" onSubmit={e => {e.preventDefault(); if (ready) submit();}}>
+        <form className="quiz-name-form" onSubmit={e => {e.preventDefault(); if (ready) void submit();}}>
           <h1 className="quiz-target quiz-target-hidden" tabIndex={-1}>針指住的是什麼構造？</h1>
+          {handwriting
+            ? <HandwritingPad key={index} ref={pad} lines={boardLines('any', false)} hint={boardHint('any', paired)} disabled={!ready}/>
+            : <>
           <label htmlFor="exam-typed">名稱<small>中文或英文皆可{paired ? '，並選擇左右' : ''}</small></label>
-          <input id="exam-typed" ref={input} className="quiz-name-input" value={typed} onChange={e => setTyped(e.target.value)} autoComplete="off" autoCapitalize="off" spellCheck={false} placeholder="輸入名稱" disabled={!ready}/>
+          <input id="exam-typed" ref={input} className="quiz-name-input" value={typed} onChange={e => setTyped(e.target.value)} autoComplete="off" autoCapitalize="off" spellCheck={false} placeholder="輸入名稱" disabled={!ready}/></>}
           {paired && <div className="exam-side" role="group" aria-label="左右"><button type="button" data-slot="quiz-button" aria-pressed={side === 'left'} disabled={!ready} onClick={() => setSide('left')}>左 Left</button><button type="button" data-slot="quiz-button" aria-pressed={side === 'right'} disabled={!ready} onClick={() => setSide('right')}>右 Right</button></div>}
           <div className="quiz-name-actions"><button type="submit" data-slot="quiz-button" className="quiz-primary" disabled={!ready}>{index + 1 >= questions.length ? '交卷' : '送出，下一站'}<ArrowRight size={16}/></button></div>
-          <p className="exam-note">交出後不能回上一站，也不會顯示對錯。</p>
+          <WritingSwitch mode={writing} onChange={setWriting} disabled={!ready}/>
+          <p className="exam-note">交出後不能回上一站，也不會顯示對錯。{handwriting && '手寫的答案在考完後一次對答案、自己評分。'}</p>
         </form>
       </aside>
     </div>
@@ -180,7 +199,7 @@ function ExamRun({catalogues, questions, seconds, onFinish, onQuit}: {catalogues
 }
 
 function ExamResult({catalogues, stations, planned, elapsed, seconds, onAgain, onSetup}: {catalogues: Partial<Record<QuizRegionId, QuizCatalogue>>; stations: Station[]; planned: number; elapsed: number; seconds: number; onAgain: () => void; onSetup: () => void}) {
-  const correct = stations.filter(s => s.result === 'correct').length, byRegion = new Map<QuizRegionId, Station[]>();
+  const correct = stations.reduce((n, st) => n + stationScore(st), 0), byRegion = new Map<QuizRegionId, Station[]>();
   for (const st of stations) byRegion.set(st.question.region, [...(byRegion.get(st.question.region) ?? []), st]);
   const wrong = (st: Station) => st.result !== 'correct';
   // the station shown again from the direction it was asked from (one at a time: each is a 3D scene)
@@ -189,23 +208,23 @@ function ExamResult({catalogues, stations, planned, elapsed, seconds, onAgain, o
     <header className="quiz-header"><a className="quiz-back" href="#/"><ArrowLeft size={18}/><span>返回圖譜</span></a><ModeNav current="exam"/><span className="quiz-header-tag">成績</span></header>
     <section className="quiz-summary exam-summary" aria-label="考試成績">
       <span className="quiz-kicker">EXAM RESULT</span><h1 tabIndex={-1}>考試結束</h1>
-      <div className="quiz-result-score"><strong>{correct}</strong><span>/ {planned}<small>答對題數（{planned ? Math.round(correct / planned * 100) : 0}%）· 用時 {clock(elapsed)}（每題限時 {seconds} 秒）</small></span></div>
+      <div className="quiz-result-score"><strong>{formatScore(correct)}</strong><span>/ {planned}<small>答對題數（{planned ? Math.round(correct / planned * 100) : 0}%）· 用時 {clock(elapsed)}（每題限時 {seconds} 秒）</small></span></div>
       <div className="run-regions">{[...byRegion.entries()].map(([id, list]) => {
         const bad = list.filter(wrong);
-        return <div key={id} className="run-region" data-region={id}><div className="run-region-head"><b>{QUIZ_REGIONS[id].label}</b><span>答對 {list.length - bad.length} / {list.length}</span></div>
+        return <div key={id} className="run-region" data-region={id}><div className="run-region-head"><b>{QUIZ_REGIONS[id].label}</b><span>答對 {formatScore(list.reduce((n, st) => n + stationScore(st), 0))} / {list.length}</span></div>
           {bad.length > 0 && <a className="quiz-secondary quiz-link-button" href={learnHashOf(id)}>回去學習：{QUIZ_REGIONS[id].label}學習地圖</a>}</div>;
       })}</div>
       <div className="quiz-summary-actions"><button data-slot="quiz-button" className="quiz-primary" onClick={onAgain}>再考一次（重新抽題）</button><button data-slot="quiz-button" className="quiz-secondary" onClick={onSetup}>重新設定</button></div>
       <div className="quiz-review-list"><h2>每一站<small>你的答案與正確答案</small></h2>
         {stations.map((st, i) => {
-          const s: QuizStructure = st.question.structure, label = {correct: '答對', close: '接近', wrong: '答錯', blank: '未作答'}[st.result];
-          const mine = [st.side ? (st.side === 'left' ? '左' : '右') : '', st.typed].filter(Boolean).join(' ') || '（空白）';
+          const s: QuizStructure = st.question.structure, label = st.hand && st.grade ? GRADE_LABEL[st.grade] : {correct: '答對', close: '接近', wrong: '答錯', blank: '未作答'}[st.result];
+          const mine = [st.side ? (st.side === 'left' ? '左' : '右') : '', st.hand ? (st.ink ? '（手寫，見下圖）' : '') : st.typed].filter(Boolean).join(' ') || '（空白）';
           const catalogue = catalogues[st.question.region], reviewKey = `review:${i}:${s.id}`, showing = open === i && !!st.angle && !!catalogue;
           return <div key={i} className="exam-station-item">
             <div className={`quiz-review-item exam-station-row is-${st.result === 'correct' ? 'correct' : st.result === 'close' ? 'close' : 'wrong'}`}>
               <span className="quiz-review-dot"/>
               <div><b>{i + 1}. <span className="bn-en" lang="en">{s.name}</span> {s.chinese && <small className="bn-zh" lang="zh-Hant">{s.chinese}</small>} <em>{label}</em></b>
-                <p>你的答案：{mine} · {QUIZ_REGIONS[st.question.region].label} · {TIER[st.question.difficulty]} · {st.seconds} 秒</p>
+                <p>你的答案：{mine} · {QUIZ_REGIONS[st.question.region].label} · {TIER[st.question.difficulty]} · {st.seconds} 秒</p>{st.hand && <InkThumb blob={st.ink}/>}
                 {st.angle && catalogue && <button data-slot="quiz-button" className="quiz-quiet exam-review-angle" aria-expanded={showing} onClick={() => {setOpen(showing ? null : i); setReviewReady({key: '', ready: false}); setReviewError('');}}>{showing ? '收起角度' : '重看出題角度'}</button>}</div>
               {st.result === 'correct' ? <Check size={16}/> : <AlertCircle size={16}/>}
             </div>
@@ -217,6 +236,27 @@ function ExamResult({catalogues, stations, planned, elapsed, seconds, onAgain, o
           </div>;
         })}
       </div>
+    </section>
+  </main>;
+}
+
+/** After the exam: every handwritten answer next to the correct answer, one card at a time; the student grades each (keys 1, 2, 3), can go back one card, and the total follows. */
+function ExamGrading({stations, onDone}: {stations: Station[]; onDone: (all: Station[]) => void}) {
+  const cards = useMemo(() => stations.map((st, i) => st.hand && st.ink ? i : -1).filter(i => i >= 0), [stations]);
+  const [cursor, setCursor] = useState(0), [grades, setGrades] = useState<Record<number, Exclude<HandGrade, 'unknown'>>>({});
+  const at = cards[cursor], st = stations[at], s = st.question.structure;
+  const grade = (g: Exclude<HandGrade, 'unknown'>) => {
+    const next = {...grades, [at]: g}; setGrades(next);
+    if (cursor + 1 < cards.length) {setCursor(cursor + 1); return;}
+    onDone(stations.map((x, i) => x.hand && x.ink ? {...x, grade: next[i], result: next[i] === 'correct' ? 'correct' as const : next[i] === 'partial' ? 'close' as const : 'wrong' as const} : x));
+  };
+  return <main className="quiz-app exam-app exam-grading" lang="zh-Hant">
+    <header className="quiz-header"><span className="quiz-brand exam-brand">模擬考試</span><span className="exam-station" aria-live="polite">對答案 {cursor + 1} / {cards.length}</span></header>
+    <section className="quiz-summary exam-summary" aria-label="手寫對答案">
+      <span className="quiz-kicker">CHECK YOUR ANSWERS · 對答案</span>
+      <h1 tabIndex={-1}>第 {at + 1} 站<small>{QUIZ_REGIONS[st.question.region].label}{st.side ? ` · 你選的左右：${st.side === 'left' ? '左' : '右'}` : ''}</small></h1>
+      <progress className="quiz-progress" value={cursor} max={cards.length} aria-label="已評分張數"/>
+      <HandCompare key={at} target={s} mine={st.ink ?? null} onGrade={grade} onPrevious={() => setCursor(Math.max(0, cursor - 1))} canPrevious={cursor > 0}/>
     </section>
   </main>;
 }
