@@ -18,7 +18,7 @@
   "urinary": 6
  },
  "searchExtras": 545,
- "have": 1380,
+ "have": 1381,
  "missing": [
   "a-p axis",
   "abdomen pei-ling hsieh",
@@ -372,7 +372,6 @@
   "inferior division of oculomotor n",
   "inferior interosseous a",
   "inferior labial v",
-  "inferior laryngeal nerve",
   "inferior left costal cartilage",
   "inferior mesenteric ganglion",
   "inferior mesenteric lymph nodes",
@@ -1043,10 +1042,10 @@
   "解剖_0908-3": 57,
   "解剖_0929": 98,
   "解剖_1013": 120,
-  "解剖_1020": 102,
+  "解剖_1020": 103,
   "解剖_1110": 102,
   "解剖_1117": 97,
-  "解剖_1124-2_頸III_": 69,
+  "解剖_1124-2_頸III_": 70,
   "解剖_1201": 104
  }
 }
