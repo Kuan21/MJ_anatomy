@@ -37,6 +37,18 @@ export function build({atlasPart, paokaoPart, writer}) {
   const meshes = new Map(), W = m => weld(m.positions, m.indices, 1e-6);
   for (const [key, sid, lo, hi] of COPIED) { let m = atlasPart(sid); if (lo !== undefined) m = clipPlane(m.positions, m.indices, [0, -1, 0], -lo); if (hi !== undefined) m = clipPlane(m.positions, m.indices, [0, 1, 0], hi); meshes.set(key, W(m)); }
   for (const [key, ids] of Object.entries(MERGED)) meshes.set(key, W(merge(ids.map(atlasPart))));
+  // the inferior mesenteric vein (user 2026-12-09: a knot-like bump): the atlas tube bends back sharply at about 1072 mm, where its coarse triangles fold into a corner.
+  // It is redrawn as a round tube along its centre line: the centre of its vertices in 2 mm slices of height, averaged over the neighbouring slices, with the radius of
+  // the atlas tube at each end; its two ends stay where they were
+  { const imv = verticesOf(meshes.get('Inferior mesenteric vein')), bins = new Map(); for (const p of imv) { const k = Math.round(p[1] * 500); (bins.get(k) ?? bins.set(k, []).get(k)).push(p); }
+    const keys = [...bins.keys()].sort((a, b) => b - a), raw = keys.map(k => centroid(bins.get(k))), line = raw.map((p, i) => i === 0 || i === raw.length - 1 ? p : centroid(raw.slice(Math.max(0, i - 2), i + 3)));
+    // radius: the median distance of the atlas vertices near each end from the centre line (its segments, not its sample points, which would overstate it)
+    const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const toLine = p => Math.min(...line.slice(1).map((b, i) => { const a = line[i], ab = sub(b, a), t = Math.max(0, Math.min(1, dot3(sub(p, a), ab) / (dot3(ab, ab) || 1e-12))); return len(sub(p, add(a, mul(ab, t)))); }));
+    const radiusNear = y => { const d = imv.filter(p => Math.abs(p[1] - y) < .01).map(toLine).sort((a, b) => a - b); return d[d.length >> 1]; };
+    // the upper end sits on the top edge of the splenic vein, where a round end would show above it: it is pulled down 2.5 mm into the splenic vein
+    const top = line[0][1] - .0025, body = line.filter(p => p[1] < top), j = line.indexOf(body[0]), a = line[j - 1], b = line[j], end = lerp(a, b, (a[1] - top) / (a[1] - b[1]));
+    meshes.set('Inferior mesenteric vein', tubeThrough([end, ...body], radiusNear(line[0][1] - .01), radiusNear(line.at(-1)[1] + .01), 2, 12)); }
   for (const n of ['Right superior mesenteric ganglion', 'Left superior mesenteric ganglion']) meshes.set(n, W(paokaoPart(n)));
   // ileocolic artery and vein (schematic course, user 2026-12-09). In the atlas the artery runs as one straight rod and sends its ascending branch off half way, as a
   // 4 cm rod across to the colon; its veins lie against it. Here the artery leaves the right side of the superior mesenteric artery (the atlas origin), runs down beside
