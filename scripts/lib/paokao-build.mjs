@@ -24,6 +24,7 @@ import perinealMuscles from '../paokao-structures/perineal-muscles.mjs';
 import perinealDeep from '../paokao-structures/perineal-deep.mjs';
 import crusPenis from '../paokao-structures/crus-penis.mjs';
 import membranousUrethra from '../paokao-structures/membranous-urethra.mjs';
+import clitoralArtery from '../paokao-structures/clitoral-artery.mjs';
 import headBoneLandmarks from '../paokao-structures/head-bone-landmarks.mjs';
 import occipitalAponeurosis from '../paokao-structures/occipital-aponeurosis.mjs';
 import neckLymphatics from '../paokao-structures/neck-lymphatics.mjs';
@@ -57,6 +58,7 @@ export function buildAll() {
   lateSpecs.push(...headneckSinuses(U));   // paranasal sinuses (Z-Anatomy; the maxillary sinus built from the maxilla), last so earlier ids stay
   lateSpecs.push(...headneckPharynx(U));   // pharynx, nasal mucosa (Z-Anatomy), superior and middle conchae (ethmoid regions), tonsils, last so earlier ids stay
   lateSpecs.push(...headneckLarynxFolds(U));   // vocal and vestibular folds and the laryngeal ventricle (schematic bands), last so earlier ids stay
+  lateSpecs.push(...clitoralArtery(U, [...specs, ...lateSpecs]));   // left and right deep artery of the clitoris, from the end of the internal pudendal artery into the crus (scripts/paokao-structures/clitoral-artery.mjs)
   for (const s of [...specs, ...lateSpecs]) {
     const pieces = [];
     for (const t of s.tubes ?? []) pieces.push(U.tube(t.pts, t.r[0], t.r[1] ?? t.r[0], t.samples ?? 24, t.sides ?? 12));

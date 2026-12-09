@@ -1280,7 +1280,7 @@
 - 梨狀肌神經（nerve to piriformis muscle）：缺 來源、走向、主要分支、支配範圍
 - 陰部神經（pudendal nerve）：缺 來源、走向、主要分支、支配範圍
 
-### 動脈：2 / 6 項資料完整
+### 動脈：3 / 7 項資料完整
 
 - 陰莖背動脈（dorsal artery of penis）：缺 來源、走向、主要分支、供應範圍
 - 上直腸動脈（Superior rectal artery）：缺 主要分支

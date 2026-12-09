@@ -103,12 +103,12 @@
 
 ## 骨盆與會陰 → 會陰
 
-開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon、reproductive、urinary、digestive；區域內血管與神經 33 個網格。
+開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon、reproductive、urinary、digestive；區域內血管與神經 35 個網格。
 
 - 關閉消化：隨之消失的血管與神經 0 個網格（沒有；此區域沒有歸屬於它的血管或神經）
 - 關閉泌尿：隨之消失的血管與神經 0 個網格（沒有；此區域沒有歸屬於它的血管或神經）
 - 關閉生殖：隨之消失的血管與神經 4 個網格：Deep dorsal vein of penis；Superficial dorsal vein of penis；superficial dorsal vein of penis ×2
-- 全部器官關閉：仍顯示 29 個網格（經過、沿著的構造）：deep external pudendal artery ×2；dorsal artery of penis ×4；internal iliac artery ×4；internal iliac vein ×13；internal pudendal artery ×2；internal pudendal vein ×2；superficial external pudendal artery ×2
+- 全部器官關閉：仍顯示 31 個網格（經過、沿著的構造）：deep artery of clitoris ×2；deep external pudendal artery ×2；dorsal artery of penis ×4；internal iliac artery ×4；internal iliac vein ×13；internal pudendal artery ×2；internal pudendal vein ×2；superficial external pudendal artery ×2
 - 肌肉關閉：肌腱、腱鞘與掌腱膜（跟著肌肉的）0 個網格；其餘結締組織中肌腱樣、筋膜樣、韌帶樣構造 2 個網格：Perineal membrane ×2
 
 ## 臀區
