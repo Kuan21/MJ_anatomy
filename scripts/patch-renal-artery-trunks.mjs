@@ -26,7 +26,7 @@ const CFG = {
 };
 const AORTA = 'FJ1932';
 // small branches that leave the old trunk (inferior suprarenal artery, ureteric branch of the renal artery): their root vertices follow onto the wall of the new tube
-const BRANCHES = {Left: ['FJ3467', 'FJ3481'], Right: ['FJ3584', 'FJ3581']}, TOUCH = .0015, FADE = .005;
+const BRANCHES = {Left: ['FJ3467', 'FJ3481'], Right: ['FJ3584', 'FJ3581', 'FJ3575']}, TOUCH = .0015, FADE = .005;
 const BONES = ['FJ3156', 'FJ3157', 'FJ3159', 'FJ3162', 'FJ3211', 'FJ3212', 'FJ3214'];   // twelfth thoracic to third lumbar vertebra and their discs
 const BONE_MARGIN = -.0012;   // the wall of the tube may lie at most this far (1.2 mm) inside the bones: the vertebrae and discs here are in front of the vein (the renal vein, kept in front of the artery, lies in the same place), so a tube clear of them would have to pass in front of the vein
 
