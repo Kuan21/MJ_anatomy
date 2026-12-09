@@ -2477,6 +2477,7 @@ Object.assign(CARD_EXTRAS, {
     止點: e('舌的側緣，纖維與舌橫肌相混', 'The side of the tongue, where its fibres mingle with the transverse muscle of the tongue'),
     作用: e('抬高舌後部並拉下軟顎使兩者靠近，縮窄口咽峽；構成顎舌弓（咽峽前柱），協助吞嚥的口腔期', 'Elevates the back of the tongue and draws the soft palate down toward it, narrowing the oropharyngeal isthmus; it forms the palatoglossal arch (anterior pillar of the fauces) and helps in the oral phase of swallowing'),
     神經支配: e('咽神經叢（迷走神經咽支，含來自顱根副神經的纖維）；是少數不由舌下神經支配的舌肌', 'The pharyngeal plexus (pharyngeal branch of the vagus, carrying cranial accessory fibres); one of the few tongue muscles not supplied by the hypoglossal nerve'),
+    血液供應: e('升顎動脈（顏面動脈的分支）與舌動脈的舌背支', 'The ascending palatine artery (a branch of the facial artery) and the dorsal lingual branches of the lingual artery'),
   },
   'anterior belly of digastric': {
     起點: e('下頜骨下緣內側、靠近中線的二腹肌窩', 'The digastric fossa on the inner side of the lower border of the mandible, near the midline'),
@@ -2497,6 +2498,7 @@ Object.assign(CARD_EXTRAS, {
     止點: e('舌側緣，沿舌側向前走到舌尖，前部纖維與舌骨舌肌交錯', 'The side of the tongue, running forward along its edge toward the tip, where its fibres interlace with hyoglossus'),
     作用: e('向後上拉舌，使舌縮回並抬高，協助吞嚥時把食團推向咽部', 'Draws the tongue back and up, retracting and elevating it and helping to push the food bolus toward the pharynx in swallowing'),
     神經支配: e('舌下神經（第十二對腦神經）', 'The hypoglossal nerve (cranial nerve XII)'),
+    血液供應: e('舌動脈的分支', 'Branches of the lingual artery'),
   },
   'styloid process of temporal bone': {
     主要標誌: e('顳骨下面細長的尖形突起，位於乳突前內側、莖乳孔（顏面神經出顱處）的前方，向前下傾斜；長度因人而異，位於外頸動脈與內頸動脈之間，根部被鼓室部包住', 'A slender pointed process on the underside of the temporal bone, in front of and medial to the mastoid process and in front of the stylomastoid foramen (where the facial nerve leaves the skull), directed forward and downward; its length varies, it lies between the external and internal carotid arteries, and its root is sheathed by the tympanic part'),
