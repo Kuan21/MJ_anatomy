@@ -37,7 +37,7 @@ const CARD = {
   iln: {origin: ['Recurrent laryngeal nerve, where it enters the larynx', '喉返神經進入喉的部分'], course: ['Up behind the cricothyroid joint, deep to the lower border of the inferior constrictor, into the larynx', '在環甲關節後方、咽下縮肌下緣深面上行進入喉'], supply: ['All the intrinsic muscles of the larynx except cricothyroid; the mucosa below the vocal folds', '除環甲肌外的所有喉內肌；聲帶以下的喉黏膜']},
 };
 
-export default function headneckNeckGaps(U) {
+export default function headneckNeckGaps(U, built) {
   const out = [], X = (S, p) => [S.sx * Math.abs(p[0]), p[1], p[2]];
   const cover = name => { const m = U.mesh(name); return {positions: m.positions, indices: m.indices}; };
   const outward = (tr, dir) => { const n = cross(sub(tr.b, tr.a), sub(tr.c, tr.a)); return dot(unit(n), dir) > .3; };
@@ -63,8 +63,10 @@ export default function headneckNeckGaps(U) {
     out.push({name: `${S.w} submandibular duct`, zh: `${S.zh}頜下腺管`, system: 'digestive', kind: 'gland', geometry: [duct], card: CARD.duct, refs: [], note: NOTE});
 
     // ---- inferior laryngeal nerve: continues the atlas recurrent laryngeal nerve from its upper end
-    const rln = U.V(`${S.w} recurrent laryngeal nerve`), topY = Math.max(...rln.map(p => p[1]));
-    const end = rln.filter(p => p[1] > topY - .0010), start = mul(end.reduce((a, p) => add(a, p), [0, 0, 0]), 1 / end.length);
+    // the recurrent laryngeal nerve is a schematic tube built earlier (thorax-nerves.mjs): its uppermost path point is where this nerve starts
+    const rlnSpec = built.find(x => x.name === `${S.w} recurrent laryngeal nerve`);
+    if (!rlnSpec?.tubes?.length) throw new Error(`headneck-neck-gaps: ${S.w} recurrent laryngeal nerve is not built yet`);
+    const rp = rlnSpec.tubes[0].pts, start = rp.reduce((a, p) => p[1] > a[1] ? p : a);
     const nerve = U.tube([sub(start, [0, .0015, 0]), start, ...ILN.pts.map(p => X(S, p))], ILN.r[0], ILN.r[1], 28, 10);
     clearOf(nerve, ['Cricoid cartilage', TC, `${S.w} arytenoid cartilage`].filter(n => U.has(n)).map(cover));
     out.push({name: `${S.w} inferior laryngeal nerve`, zh: `${S.zh}下喉神經`, system: 'nervous', kind: 'nerve', geometry: [nerve], card: CARD.iln, refs: [], note: NOTE});

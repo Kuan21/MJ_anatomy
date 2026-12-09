@@ -58,7 +58,7 @@ export function buildAll() {
   lateSpecs.push(...headneckSinuses(U));   // paranasal sinuses (Z-Anatomy; the maxillary sinus built from the maxilla), last so earlier ids stay
   lateSpecs.push(...headneckPharynx(U));   // pharynx, nasal mucosa (Z-Anatomy), superior and middle conchae (ethmoid regions), tonsils, last so earlier ids stay
   lateSpecs.push(...headneckLarynxFolds(U));   // vocal and vestibular folds and the laryngeal ventricle (schematic bands), last so earlier ids stay
-  lateSpecs.push(...headneckNeckGaps(U));   // superior horn and oblique line of thyroid cartilage, dens of axis (marks), submandibular duct and inferior laryngeal nerve (schematic), last so earlier ids stay
+  lateSpecs.push(...headneckNeckGaps(U, [...specs, ...lateSpecs]));   // superior horn and oblique line of thyroid cartilage, dens of axis (marks), submandibular duct and inferior laryngeal nerve (schematic), last so earlier ids stay
   for (const s of [...specs, ...lateSpecs]) {
     const pieces = [];
     for (const t of s.tubes ?? []) pieces.push(U.tube(t.pts, t.r[0], t.r[1] ?? t.r[0], t.samples ?? 24, t.sides ?? 12));
