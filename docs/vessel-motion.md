@@ -4,31 +4,30 @@
 
 | 姿勢 | 量測的血管對 | 例外 | 最大開口 (mm) |
 | --- | ---: | ---: | ---: |
-| shoulder abduction 90 | 327 | 11 | 9.5 |
-| shoulder flexion 90 | 327 | 8 | 5.6 |
-| elbow flexion 90 | 327 | 1 | 1.7 |
-| shoulder abduction 180 (limit) | 327 | 16 | 18.1 |
-| shoulder flexion 180 (limit) | 327 | 18 | 17.5 |
-| elbow flexion 140 (limit) | 327 | 1 | 2.7 |
-| wrist flexion 80 (limit) | 327 | 0 | 0.3 |
-| wrist flexion -70 (limit) | 327 | 8 | 2.4 |
-| hip flexion 90 | 312 | 7 | 43.7 |
-| knee flexion 90 | 312 | 2 | 5.5 |
-| hip flexion 120 + knee 130 (limit) | 312 | 13 | 57.9 |
-| hip extension -20 (limit) | 312 | 3 | 10.4 |
-| ankle dorsiflexion 20 (limit) | 312 | 0 | 0 |
-| ankle plantar flexion -30 (limit) | 312 | 0 | 1.7 |
-| hip abduction 35 (limit) | 312 | 3 | 5.8 |
-| hip rotation 20 (limit) | 312 | 4 | 8.7 |
+| shoulder abduction 90 | 313 | 10 | 9.5 |
+| shoulder flexion 90 | 313 | 8 | 5.6 |
+| elbow flexion 90 | 313 | 1 | 1.7 |
+| shoulder abduction 180 (limit) | 313 | 15 | 18.1 |
+| shoulder flexion 180 (limit) | 313 | 18 | 17.5 |
+| elbow flexion 140 (limit) | 313 | 1 | 2.7 |
+| wrist flexion 80 (limit) | 313 | 0 | 0.3 |
+| wrist flexion -70 (limit) | 313 | 7 | 2.4 |
+| hip flexion 90 | 307 | 7 | 43.7 |
+| knee flexion 90 | 307 | 2 | 5.5 |
+| hip flexion 120 + knee 130 (limit) | 307 | 13 | 57.9 |
+| hip extension -20 (limit) | 307 | 3 | 10.4 |
+| ankle dorsiflexion 20 (limit) | 307 | 0 | 0 |
+| ankle plantar flexion -30 (limit) | 307 | 0 | 1.7 |
+| hip abduction 35 (limit) | 307 | 3 | 5.8 |
+| hip rotation 20 (limit) | 307 | 4 | 8.7 |
 
 連接管背端與所屬血管分離超過 2 mm 的組合：8 個。
 
-## shoulder abduction 90（11 個例外）
+## shoulder abduction 90（10 個例外）
 
 | 血管對 | 側 | 靜止間隙 (mm) | 擺姿後 (mm) | 管徑 (mm) | 備註 |
 | --- | --- | ---: | ---: | ---: | --- |
 | Acromial branch of right thoraco-acromial artery (FJ2263) → Trunk of right thoraco-acromial artery (FJ2304) | right | 17.94 | 24 | 2.53 |  |
-| Pectoral branch of left thoraco-acromial artery (FJ2330) → Trunk of left thoraco-acromial artery (FJ2252) | left | 19.34 | 22.8 | 2.75 |  |
 | Pectoral branch of right thoraco-acromial artery (FJ2361) → Trunk of right thoraco-acromial artery (FJ2304) | right | 16.38 | 18.4 | 2.84 |  |
 | Right subscapular vein (FJ2299) → Right thoracodorsal vein (FJ2306) | right | 0 | 9.5 | 3.01 | 下一段在trunk |
 | Right subscapular artery (FJ2298) → Right thoracodorsal artery (FJ2305) | right | 0 | 7.6 | 3.98 | 下一段在trunk |
@@ -58,12 +57,11 @@
 | --- | --- | ---: | ---: | ---: | --- |
 | Left median cubital vein (FJ2235) → Left basilic vein (FJ2218) | left | 0 | 1.7 | 2.71 |  |
 
-## shoulder abduction 180 (limit)（16 個例外）
+## shoulder abduction 180 (limit)（15 個例外）
 
 | 血管對 | 側 | 靜止間隙 (mm) | 擺姿後 (mm) | 管徑 (mm) | 備註 |
 | --- | --- | ---: | ---: | ---: | --- |
 | Acromial branch of right thoraco-acromial artery (FJ2263) → Trunk of right thoraco-acromial artery (FJ2304) | right | 17.94 | 32.2 | 2.53 |  |
-| Pectoral branch of left thoraco-acromial artery (FJ2330) → Trunk of left thoraco-acromial artery (FJ2252) | left | 19.34 | 25.5 | 2.75 |  |
 | Pectoral branch of right thoraco-acromial artery (FJ2361) → Trunk of right thoraco-acromial artery (FJ2304) | right | 16.38 | 19.8 | 2.84 |  |
 | Right subscapular vein (FJ2299) → Right thoracodorsal vein (FJ2306) | right | 0 | 18.1 | 3.01 | 下一段在trunk |
 | Right subscapular artery (FJ2298) → Right thoracodorsal artery (FJ2305) | right | 0 | 16.5 | 3.98 | 下一段在trunk |
@@ -108,11 +106,10 @@
 | --- | --- | ---: | ---: | ---: | --- |
 | Left median cubital vein (FJ2235) → Left basilic vein (FJ2218) | left | 0 | 2.7 | 2.71 |  |
 
-## wrist flexion -70 (limit)（8 個例外）
+## wrist flexion -70 (limit)（7 個例外）
 
 | 血管對 | 側 | 靜止間隙 (mm) | 擺姿後 (mm) | 管徑 (mm) | 備註 |
 | --- | --- | ---: | ---: | ---: | --- |
-| Right superficial palmar arterial arch (FJ2300) → Right ulnar artery (FJ2310) | right | 13.79 | 15.8 | 2.86 |  |
 | Right radial artery (FJ2294) → Right superficial palmar branch of radial artery (PK-44) | right | 4.88 | 5.9 | 1.01 |  |
 | Left deep palmar venous arch (PKC-320) → Left radial vein (FJ2244) | left | 0.74 | 2.8 | 1.32 |  |
 | Left palmar metacarpal vein (FJ2320) → Left radial vein (FJ2244) | left | 1.4 | 2.6 | 1.64 |  |

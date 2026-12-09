@@ -10,12 +10,12 @@
 
 | 區域 | 末端數 | 有下一段 | 已收成尖端 | 無下一段 | 間隙 > 管徑一半（修正前→後） | 切線誤差 > 45° | 管徑誤差 > 1.5 倍 |
 | --- | ---: | ---: | ---: | ---: | --- | ---: | ---: |
-| 上肢 | 1229 | 327 | 406 | 496 | 199 → 54 | 172 → 73 | 95 → 28 |
-| 下肢 | 1477 | 343 | 856 | 278 | 312 → 39 | 192 → 66 | 98 → 41 |
+| 上肢 | 1229 | 313 | 406 | 496 | 199 → 40 | 172 → 72 | 95 → 28 |
+| 下肢 | 1430 | 307 | 794 | 324 | 312 → 33 | 192 → 52 | 98 → 35 |
 
 ## 上肢：修正前（origin/main 的連接管）間隙大於管徑一半（199）
 
-其中 163 個已不再出現（橋接後間隙小於管徑一半，或該末端收成尖端）。
+其中 172 個已不再出現（橋接後間隙小於管徑一半，或該末端收成尖端）。
 
 | 血管對（上游 → 下一段） | 類型 | 間隙 (mm) | 管徑 (mm) | 修正後 |
 | --- | --- | ---: | ---: | --- |
@@ -79,7 +79,7 @@
 | Right ulnar vein (FJ2312) → Right median antebrachial vein (FJ2286) | 端接端 | 12.74 | 3.35 | 已解決 |
 | Right inferior ulnar collateral artery (FJ2267) → Right brachial artery (FJ2271) | 分支入幹 | 12.64 | 1.56 | 已解決 |
 | Right axillary artery (FJ2268) → Right posterior circumflex humeral artery (FJ2291) | 端接端 | 12.39 | 3.54 | 已解決 |
-| Right superior ulnar collateral artery (FJ2373) → Right brachial artery (FJ2271) | 分支入幹 | 12.19 | 2.57 | 仍有間隙 |
+| Right superior ulnar collateral artery (FJ2373) → Right brachial artery (FJ2271) | 分支入幹 | 12.19 | 2.57 | 已解決 |
 | Left basilic vein (FJ2218) → Left lateral brachial vein (PK-60) | 端接端 | 12.01 | 4.02 | 已解決 |
 | Proper palmar digital vein of left little finger (FJ2319) → Proper palmar digital vein of left little finger (FJ2321) | 分支入幹 | 12 | 1.74 | 仍有間隙 |
 | Left circumflex scapular artery (FJ2221) → Left posterior circumflex humeral artery (FJ2239) | 分支入幹 | 11.96 | 1.84 | 已解決 |
@@ -112,7 +112,7 @@
 | Right ulnar artery (FJ2310) → Right recurrent interosseous artery (FJ2297) | 端接端 | 8.56 | 4.09 | 已解決 |
 | Middle collateral branch of left deep brachial artery (FJ2331) → Left radial recurrent artery (FJ2243) | 端接端 | 8.44 | 3.24 | 已解決 |
 | Proper palmar digital vein of right middle finger (FJ2356) → Proper palmar digital vein of right index finger (FJ2355) | 分支入幹 | 8.42 | 1.31 | 仍有間隙 |
-| Right median cubital vein (FJ2287) → Right cephalic vein (FJ2272) | 端接端 | 8.32 | 4.08 | 仍有間隙 |
+| Right median cubital vein (FJ2287) → Right cephalic vein (FJ2272) | 端接端 | 8.32 | 4.08 | 已解決 |
 | Middle collateral branch of left deep brachial artery (FJ2331) → Left radial recurrent artery (FJ2243) | 端接端 | 8.32 | 3.2 | 已解決 |
 | Right superficial palmar arterial arch (FJ2300) → Right palmar metacarpal artery (FJ2289) | 端接端 | 8.09 | 2.4 | 已解決 |
 | Right superficial palmar venous arch (FJ2301) → Proper palmar digital vein of right little finger (FJ2351) | 端接端 | 7.92 | 1.75 | 仍有間隙 |
@@ -121,7 +121,7 @@
 | Left palmar metacarpal artery (FJ2237) → Left third common palmar digital artery (FJ2317) | 端接端 | 7.61 | 1.52 | 仍有間隙 |
 | Left anterior interosseous artery (FJ2214) → Left common interosseous artery (FJ2223) | 端接端 | 7.57 | 2.48 | 已解決 |
 | Right anterior interosseous artery (FJ2266) → Right common interosseous artery (FJ2275) | 端接端 | 7.48 | 2.44 | 已解決 |
-| Left median cubital vein (FJ2235) → Left basilic vein (FJ2218) | 分支入幹 | 7.47 | 4.11 | 仍有間隙 |
+| Left median cubital vein (FJ2235) → Left basilic vein (FJ2218) | 分支入幹 | 7.47 | 4.11 | 已解決 |
 | Dorsal venous network of right hand (FJ2280) → Right palmar metacarpal vein (FJ2290) | 端接端 | 7.43 | 3.36 | 已解決 |
 | Right median cubital vein (FJ2287) → Right lateral brachial vein (PK-56) | 端接端 | 7.34 | 4.14 | 已解決 |
 | Right posterior circumflex humeral vein (PK-42) → Right anterior circumflex humeral vein (FJ2265) | 分支入幹 | 7.23 | 2.47 | 已解決 |
@@ -148,7 +148,7 @@
 | Right median cubital vein (FJ2287) → Right ulnar vein (FJ2312) | 端接端 | 5.9 | 4.12 | 已解決 |
 | Right arteria radialis indicis (FJ2342) → Right arteria radialis indicis (FJ2363) | 端接端 | 5.54 | 1.76 | 仍有間隙 |
 | Right anterior interosseous artery (FJ2266) → Right common interosseous artery (FJ2275) | 端接端 | 5.53 | 2.57 | 已解決 |
-| Left inferior ulnar collateral artery (FJ2215) → Left brachial artery (FJ2219) | 分支入幹 | 5.49 | 2.47 | 仍有間隙 |
+| Left inferior ulnar collateral artery (FJ2215) → Left brachial artery (FJ2219) | 分支入幹 | 5.49 | 2.47 | 已解決 |
 | Right posterior interosseous artery (PK-43) → Right anterior interosseous artery (FJ2266) | 端接端 | 5.37 | 1.88 | 已解決 |
 | Left cephalic vein (FJ2220) → Left median cubital vein (FJ2235) | 分支入幹 | 5.34 | 4.26 | 已解決 |
 | Right medial brachial vein (FJ2341) → Right median cubital vein (FJ2287) | 端接端 | 5.29 | 5.25 | 已解決 |
@@ -158,7 +158,7 @@
 | Left posterior interosseous artery (PK-53) → Left recurrent interosseous artery (FJ2245) | 端接端 | 5.07 | 3.23 | 已解決 |
 | Set of dorsal digital arteries (FJ2346) → Set of dorsal metacarpal arteries (FJ2347) | 端接端 | 5.01 | 1.64 | 仍有間隙 |
 | Right radial vein (FJ2296) → Right ulnar vein (FJ2312) | 端接端 | 4.77 | 3.92 | 已解決 |
-| Left median cubital vein (FJ2235) → Left basilic vein (FJ2218) | 分支入幹 | 4.75 | 4.12 | 仍有間隙 |
+| Left median cubital vein (FJ2235) → Left basilic vein (FJ2218) | 分支入幹 | 4.75 | 4.12 | 已解決 |
 | Right palmar metacarpal vein (FJ2290) → Proper palmar digital vein of right little finger (FJ2349) | 分支入幹 | 4.75 | 1.75 | 仍有間隙 |
 | Medial proper palmar digital artery of right index finger (FJ2364) → Right first common palmar digital artery (FJ2343) | 端接端 | 4.55 | 1.52 | 已解決 |
 | Medial proper palmar digital artery of left index finger (FJ2333) → Left first common palmar digital artery (FJ2315) | 端接端 | 4.52 | 1.61 | 仍有間隙 |
@@ -174,14 +174,14 @@
 | Right deep brachial artery (FJ2277) → Right deep brachial artery (PKC-314) | 端接端 | 3.71 | 4.03 | 已解決 |
 | Left axillary artery (FJ2216) → Trunk of left thoraco-acromial artery (FJ2252) | 端接端 | 3.69 | 4.14 | 已解決 |
 | Left posterior circumflex humeral artery (FJ2240) → Left posterior circumflex humeral artery (FJ2239) | 端接端 | 3.68 | 2.03 | 已解決 |
-| Left median cubital vein (FJ2235) → Left basilic vein (FJ2218) | 分支入幹 | 3.64 | 4.16 | 仍有間隙 |
+| Left median cubital vein (FJ2235) → Left basilic vein (FJ2218) | 分支入幹 | 3.64 | 4.16 | 已解決 |
 | Left lateral brachial vein (PK-60) → Left medial brachial vein (FJ2313) | 端接端 | 3.56 | 3.85 | 已解決 |
 | Right anterior circumflex humeral vein (FJ2265) → Right lateral brachial vein (PK-56) | 端接端 | 3.52 | 5.04 | 已解決 |
 | Left axillary artery (FJ2216) → Acromial branch of left thoraco-acromial artery (FJ2211) | 端接端 | 3.39 | 4 | 已解決 |
 | Left axillary vein (FJ2217) → Left lateral thoracic vein (FJ2233) | 端接端 | 3.28 | 4.22 | 已解決 |
 | Left basilic vein (FJ2218) → Left medial brachial vein (FJ2313) | 端接端 | 3.22 | 3.85 | 已解決 |
 | Right lateral brachial vein (PK-56) → Right median cubital vein (FJ2287) | 端接端 | 3.03 | 4.14 | 已解決 |
-| Right superior ulnar collateral artery (FJ2373) → Right brachial artery (FJ2271) | 分支入幹 | 2.96 | 2.74 | 仍有間隙 |
+| Right superior ulnar collateral artery (FJ2373) → Right brachial artery (FJ2271) | 分支入幹 | 2.96 | 2.74 | 已解決 |
 | Right radial artery (FJ2294) → Right radial recurrent artery (FJ2295) | 分支入幹 | 2.8 | 2.51 | 仍有間隙 |
 | Left radial vein (FJ2244) → Left posterior interosseous vein (PK-62) | 端接端 | 2.76 | 3.99 | 已解決 |
 | Left posterior circumflex humeral artery (FJ2240) → Left axillary artery (FJ2216) | 端接端 | 2.64 | 1.89 | 已解決 |
@@ -190,7 +190,7 @@
 | Right ulnar vein (FJ2312) → Right radial vein (FJ2296) | 端接端 | 2.56 | 2.05 | 已解決 |
 | Right radial artery (FJ2294) → Right superficial palmar branch of radial artery (PK-44) | 端接端 | 2.43 | 1.19 | 仍有間隙 |
 | Middle collateral branch of left deep brachial artery (FJ2331) → Left recurrent interosseous artery (FJ2245) | 分支入幹 | 2.41 | 1.73 | 已解決 |
-| Right superior ulnar collateral artery (FJ2373) → Right brachial artery (FJ2271) | 分支入幹 | 2.38 | 2.73 | 仍有間隙 |
+| Right superior ulnar collateral artery (FJ2373) → Right brachial artery (FJ2271) | 分支入幹 | 2.38 | 2.73 | 已解決 |
 | Right ulnar artery (FJ2310) → Right posterior ulnar recurrent artery (PKC-316) | 分支入幹 | 2.33 | 4.24 | 已解決 |
 | Left deep brachial artery (FJ2225) → Left brachial artery (FJ2219) | 分支入幹 | 2.31 | 3.92 | 已解決 |
 | Left circumflex scapular artery (FJ2221) → Left axillary artery (FJ2216) | 端接端 | 2.14 | 2.32 | 已解決 |
@@ -209,7 +209,7 @@
 | Proper palmar digital vein of left little finger (FJ2319) → Common palmar digital vein (FJ2322) | 端接端 | 1.49 | 1.76 | 仍有間隙 |
 | Left posterior circumflex humeral artery (FJ2239) → Left posterior circumflex humeral artery (FJ2240) | 端接端 | 1.48 | 1.87 | 已解決 |
 | Left posterior circumflex humeral artery (FJ2240) → Left posterior circumflex humeral artery (FJ2239) | 端接端 | 1.36 | 1.87 | 已解決 |
-| Right first common palmar digital artery (FJ2343) → Right superficial palmar arterial arch (FJ2300) | 端接端 | 1.34 | 1.75 | 仍有間隙 |
+| Right first common palmar digital artery (FJ2343) → Right superficial palmar arterial arch (FJ2300) | 端接端 | 1.34 | 1.75 | 已解決 |
 | Right posterior circumflex humeral artery (FJ2291) → Right anterior circumflex humeral artery (FJ2264) | 端接端 | 1.25 | 1.35 | 已解決 |
 | Radial collateral branch of right deep brachial artery (FJ2262) → Middle collateral branch of right deep brachial artery (FJ2362) | 端接端 | 1.21 | 2.18 | 已解決 |
 | Radial collateral branch of right deep brachial artery (FJ2262) → Middle collateral branch of right deep brachial artery (FJ2362) | 端接端 | 1.21 | 2.18 | 已解決 |
@@ -221,7 +221,7 @@
 
 ## 下肢：修正前（origin/main 的連接管）間隙大於管徑一半（312）
 
-其中 264 個已不再出現（橋接後間隙小於管徑一半，或該末端收成尖端）。
+其中 269 個已不再出現（橋接後間隙小於管徑一半，或該末端收成尖端）。
 
 | 血管對（上游 → 下一段） | 類型 | 間隙 (mm) | 管徑 (mm) | 修正後 |
 | --- | --- | ---: | ---: | --- |
@@ -297,7 +297,7 @@
 | Left superficial medial plantar artery (FJ2089) → Left plantar arch (FJ2085) | 分支入幹 | 17.27 | 1.95 | 已解決 |
 | Left popliteal vein (FJ2117) → Left anterior tibial vein (FJ2183) | 端接端 | 17.24 | 5.78 | 已解決 |
 | Right popliteal vein (FJ2171) → Right genicular vein (FJ2182) | 端接端 | 17.07 | 5.12 | 已解決 |
-| Right popliteal vein (FJ2171) → Right femoral vein (FJ2144) | 分支入幹 | 16.91 | 3.98 | 仍有間隙 |
+| Right popliteal vein (FJ2171) → Right femoral vein (FJ2144) | 分支入幹 | 16.91 | 3.98 | 已解決 |
 | Right popliteal vein (FJ2171) → Right anterior tibial vein (FJ2193) | 分支入幹 | 16.78 | 5.95 | 仍有間隙 |
 | Left medial circumflex femoral artery (PK-93) → Left femoral artery (FJ2074) | 分支入幹 | 16.75 | 4.37 | 已解決 |
 | Right inferior medial genicular artery (FJ2152) → Right anterior tibial recurrent artery (FJ2131) | 端接端 | 16.17 | 2.44 | 已解決 |
@@ -314,7 +314,7 @@
 | Right popliteal vein (FJ2171) → Right anterior tibial vein (FJ2193) | 分支入幹 | 14.94 | 3.82 | 仍有間隙 |
 | Left popliteal vein (FJ2117) → Left small saphenous vein (FJ2121) | 端接端 | 14.93 | 4.87 | 已解決 |
 | Left popliteal vein (FJ2117) → Left genicular vein (FJ2125) | 端接端 | 14.77 | 3.25 | 已解決 |
-| Right popliteal vein (FJ2171) → Right femoral vein (FJ2144) | 分支入幹 | 14.67 | 4.35 | 仍有間隙 |
+| Right popliteal vein (FJ2171) → Right femoral vein (FJ2144) | 分支入幹 | 14.67 | 4.35 | 已解決 |
 | Left posterior tibial artery (FJ2087) → Set of dorsal digital arteries (FJ2093) | 端接端 | 14.65 | 3.76 | 已解決 |
 | Right genicular vein (FJ2181) → Right popliteal vein (FJ2171) | 端接端 | 14.45 | 3.93 | 已解決 |
 | Right genicular vein (FJ2151) → Right popliteal vein (FJ2171) | 分支入幹 | 14.12 | 3.4 | 已解決 |
@@ -380,7 +380,7 @@
 | Set of perforating arteries (FJ2094) → Left lateral circumflex femoral artery (FJ2078) | 端接端 | 9.2 | 5.27 | 已解決 |
 | Left plantar arch (FJ2085) → Left medial plantar artery (FJ2082) | 端接端 | 9.18 | 2.12 | 已解決 |
 | Right popliteal artery (FJ2170) → Right inferior lateral genicular artery (FJ2150) | 端接端 | 9.16 | 3.59 | 已解決 |
-| Right popliteal vein (FJ2171) → Right femoral vein (FJ2144) | 分支入幹 | 9.14 | 3.44 | 仍有間隙 |
+| Right popliteal vein (FJ2171) → Right femoral vein (FJ2144) | 分支入幹 | 9.14 | 3.44 | 已解決 |
 | Left popliteal artery (FJ2086) → Left lateral superior genicular artery (FJ2080) | 端接端 | 8.96 | 5.87 | 已解決 |
 | Left fibular artery (PK-103) → Set of dorsal digital arteries (FJ2093) | 端接端 | 8.93 | 3.69 | 已解決 |
 | Right fibular vein (FJ2200) → Right posterior tibial vein (FJ2173) | 端接端 | 8.9 | 3.38 | 仍有間隙 |
@@ -445,7 +445,7 @@
 | Right anterior tibial vein (FJ2132) → Right genicular vein (FJ2151) | 分支入幹 | 5.66 | 1.68 | 已解決 |
 | Right anterior tibial vein (FJ2132) → Right genicular vein (FJ2151) | 分支入幹 | 5.66 | 1.68 | 已解決 |
 | Left popliteal vein (FJ2117) → Left genicular vein (FJ2124) | 端接端 | 5.52 | 3.6 | 仍有間隙 |
-| Right lateral superior genicular artery (FJ2162) → Right popliteal artery (FJ2170) | 端接端 | 5.45 | 2.92 | 仍有間隙 |
+| Right lateral superior genicular artery (FJ2162) → Right popliteal artery (FJ2170) | 端接端 | 5.45 | 2.92 | 已解決 |
 | Right inferior medial genicular artery (FJ2152) → Right anterior tibial recurrent artery (FJ2131) | 端接端 | 5.33 | 1.99 | 已解決 |
 | Left perforating branch of deep femoral artery (PK-92) → Left deep femoral artery (PK-91) | 端接端 | 5.33 | 2.33 | 已解決 |
 | Right medial circumflex femoral artery (PK-66) → Right deep femoral artery (PK-64) | 分支入幹 | 4.98 | 4.1 | 已解決 |
@@ -490,7 +490,7 @@
 | Plantar venous arch of right foot (FJ2129) → Set of plantar digital veins (FJ2175) | 分支入幹 | 3.46 | 2.11 | 已解決 |
 | Right medial superior genicular artery (FJ2166) → Right popliteal artery (FJ2170) | 端接端 | 3.41 | 2.7 | 已解決 |
 | Left popliteal artery (FJ2086) → Left inferior lateral genicular artery (FJ2076) | 端接端 | 3.34 | 3.49 | 已解決 |
-| Right popliteal vein (FJ2171) → Right femoral vein (FJ2144) | 分支入幹 | 3.34 | 4.48 | 仍有間隙 |
+| Right popliteal vein (FJ2171) → Right femoral vein (FJ2144) | 分支入幹 | 3.34 | 4.48 | 已解決 |
 | Right superior gluteal vein (FJ3616) → Median sacral vein (FJ3541) | 端接端 | 3.29 | 5.86 | 已解決 |
 | Right descending genicular artery (FJ2137) → Right popliteal artery (FJ2170) | 端接端 | 3.28 | 4.58 | 已解決 |
 | Left inferior medial genicular artery (FJ2077) → Left inferior lateral genicular artery (FJ2076) | 端接端 | 3.27 | 4.22 | 已解決 |
@@ -538,35 +538,25 @@
 | Right medial superior genicular artery (FJ2166) → Right descending genicular artery (FJ2137) | 分支入幹 | 1.04 | 1.89 | 已解決 |
 | Left inferior lateral genicular artery (FJ2076) → Left middle genicular artery (FJ2084) | 分支入幹 | 0.46 | 0.88 | 已解決 |
 
-## 上肢：修正後仍大於管徑一半（54）
+## 上肢：修正後仍大於管徑一半（40）
 
 | 血管對（上游 → 下一段） | 類型 | 間隙 (mm) | 管徑 (mm) |
 | --- | --- | ---: | ---: |
-| Left median cubital vein (FJ2235) → Left basilic vein (FJ2218) | 分支入幹 | 26.52 | 3.92 |
-| Right median cubital vein (FJ2287) → Right cephalic vein (FJ2272) | 分支入幹 | 26.43 | 4.12 |
-| Right median cubital vein (FJ2287) → Right basilic vein (FJ2270) | 分支入幹 | 24.95 | 4.13 |
-| Left median cubital vein (FJ2235) → Left basilic vein (FJ2218) | 分支入幹 | 21.29 | 4.18 |
-| Pectoral branch of left thoraco-acromial artery (FJ2330) → Trunk of left thoraco-acromial artery (FJ2252) | 分支入幹 | 19.34 | 2.75 |
 | Acromial branch of right thoraco-acromial artery (FJ2263) → Trunk of right thoraco-acromial artery (FJ2304) | 分支入幹 | 17.94 | 2.53 |
 | Right superficial palmar arterial arch (FJ2300) → Right first common palmar digital artery (FJ2343) | 端接端 | 17.68 | 2.52 |
 | Pectoral branch of right thoraco-acromial artery (FJ2361) → Trunk of right thoraco-acromial artery (FJ2304) | 分支入幹 | 16.38 | 2.84 |
-| Left median cubital vein (FJ2235) → Left basilic vein (FJ2218) | 分支入幹 | 15.77 | 4.15 |
 | Right anterior circumflex humeral vein (FJ2265) → Right axillary vein (FJ2269) | 分支入幹 | 15.04 | 3.81 |
-| Right superficial palmar arterial arch (FJ2300) → Right ulnar artery (FJ2310) | 分支入幹 | 13.79 | 2.86 |
 | Right median antebrachial vein (FJ2286) → Right ulnar vein (FJ2312) | 分支入幹 | 13.77 | 2.08 |
 | Right deep brachial artery (FJ2277) → Right brachial artery (FJ2271) | 分支入幹 | 13.26 | 2.4 |
 | Dorsal venous network of left hand (FJ2228) → Left cephalic vein (FJ2220) | 分支入幹 | 12.2 | 2.26 |
-| Right superior ulnar collateral artery (FJ2373) → Right brachial artery (FJ2271) | 分支入幹 | 12.19 | 2.57 |
 | Proper palmar digital vein of left little finger (FJ2319) → Proper palmar digital vein of left little finger (FJ2321) | 分支入幹 | 12 | 1.74 |
 | Left ulnar vein (FJ2260) → Left median antebrachial vein (FJ2234) | 分支入幹 | 11.72 | 2.37 |
 | Set of dorsal metacarpal arteries (FJ2348) → Set of dorsal digital arteries (FJ2318) | 分支入幹 | 10.78 | 1.95 |
 | Proper palmar digital vein of left middle finger (FJ2326) → Proper palmar digital vein of left index finger (FJ2325) | 分支入幹 | 9.89 | 1.35 |
 | Right fourth common palmar digital artery (FJ2370) → Set of dorsal digital arteries (FJ2346) | 分支入幹 | 8.93 | 1.39 |
 | Proper palmar digital vein of right middle finger (FJ2356) → Proper palmar digital vein of right index finger (FJ2355) | 分支入幹 | 8.42 | 1.31 |
-| Middle collateral branch of left deep brachial artery (FJ2331) → Left deep brachial artery (FJ2225) | 分支入幹 | 8.01 | 3.31 |
 | Right superficial palmar venous arch (FJ2301) → Proper palmar digital vein of right little finger (FJ2351) | 端接端 | 7.92 | 1.75 |
 | Left palmar metacarpal artery (FJ2237) → Left third common palmar digital artery (FJ2317) | 端接端 | 7.61 | 1.52 |
-| Middle collateral branch of left deep brachial artery (FJ2331) → Left deep brachial artery (FJ2225) | 分支入幹 | 7.45 | 3.23 |
 | Right radial artery (FJ2294) → Right radial recurrent artery (FJ2295) | 分支入幹 | 7.11 | 3.25 |
 | Proper palmar digital vein of left middle finger (FJ2326) → Proper palmar digital vein of left index finger (FJ2325) | 分支入幹 | 6.97 | 1.45 |
 | Lateral proper palmar digital artery of left middle finger (FJ2334) → Medial proper palmar digital artery of left index finger (FJ2333) | 分支入幹 | 6.84 | 1.47 |
@@ -575,10 +565,7 @@
 | Right radial artery (FJ2294) → Right radial recurrent artery (FJ2295) | 分支入幹 | 6.2 | 2.77 |
 | Left palmar metacarpal vein (FJ2238) → Left palmar metacarpal vein (FJ2323) | 分支入幹 | 6.14 | 1.72 |
 | Right arteria radialis indicis (FJ2342) → Right arteria radialis indicis (FJ2363) | 端接端 | 5.54 | 1.76 |
-| Left inferior ulnar collateral artery (FJ2215) → Left brachial artery (FJ2219) | 分支入幹 | 5.49 | 2.47 |
-| Right posterior interosseous artery (PK-43) → Right common interosseous artery (FJ2275) | 分支入幹 | 5.37 | 1.88 |
 | Proper palmar digital vein of left little finger (FJ2321) → Proper palmar digital vein of left little finger (FJ2329) | 分支入幹 | 5.35 | 0.8 |
-| Left recurrent interosseous artery (FJ2245) → Left common interosseous artery (FJ2223) | 分支入幹 | 5.12 | 2.23 |
 | Set of dorsal digital arteries (FJ2346) → Set of dorsal metacarpal arteries (FJ2347) | 端接端 | 5.01 | 1.64 |
 | Right radial artery (FJ2294) → Right superficial palmar branch of radial artery (PK-44) | 端接端 | 4.88 | 1.01 |
 | Right palmar metacarpal vein (FJ2290) → Proper palmar digital vein of right little finger (FJ2349) | 分支入幹 | 4.75 | 1.75 |
@@ -592,12 +579,11 @@
 | Medial proper palmar digital artery of right ring finger (FJ2369) → Set of dorsal digital arteries (FJ2346) | 分支入幹 | 1.67 | 0.8 |
 | Proper palmar digital vein of left little finger (FJ2319) → Common palmar digital vein (FJ2322) | 端接端 | 1.49 | 1.76 |
 | Left palmar metacarpal vein (FJ2320) → Left radial vein (FJ2244) | 端接端 | 1.4 | 1.64 |
-| Right first common palmar digital artery (FJ2343) → Right superficial palmar arterial arch (FJ2300) | 端接端 | 1.34 | 1.75 |
 | Right arteria princeps pollicis (FJ2372) → Set of dorsal digital arteries (FJ2346) | 分支入幹 | 1.19 | 0.8 |
 | Right third common palmar digital artery (FJ2345) → Right palmar metacarpal artery (FJ2289) | 分支入幹 | 0.86 | 1.7 |
-| Left deep palmar venous arch (PKC-321) → Left radial vein (FJ2244) | 端接端 | 0.74 | 1.32 |
+| Left deep palmar venous arch (PKC-320) → Left radial vein (FJ2244) | 端接端 | 0.74 | 1.32 |
 
-## 下肢：修正後仍大於管徑一半（39）
+## 下肢：修正後仍大於管徑一半（33）
 
 | 血管對（上游 → 下一段） | 類型 | 間隙 (mm) | 管徑 (mm) |
 | --- | --- | ---: | ---: |
@@ -615,17 +601,12 @@
 | Right deep femoral vein (FJ2135) → Set of perforating veins (FJ2192) | 分支入幹 | 20.7 | 4.32 |
 | Right fibular vein (FJ2200) → Right posterior tibial vein (FJ2173) | 分支入幹 | 20.08 | 3.7 |
 | Right ascending and transverse branches of lateral circumflex femoral artery (FJ2195) → Descending branch of right lateral circumflex femoral artery (FJ2057) | 分支入幹 | 20.07 | 4.12 |
-| Left lateral superior genicular artery (FJ2080) → Left popliteal artery (FJ2086) | 分支入幹 | 18.64 | 3.69 |
-| Left lateral superior genicular artery (FJ2080) → Left popliteal artery (FJ2086) | 分支入幹 | 18.39 | 3.73 |
 | Right fibular vein (FJ2200) → Right posterior tibial vein (FJ2173) | 分支入幹 | 18.28 | 3.71 |
-| Right lateral superior genicular artery (FJ2162) → Right popliteal artery (FJ2170) | 分支入幹 | 18.17 | 3.68 |
 | Right popliteal artery (FJ2170) → Right inferior medial genicular artery (FJ2152) | 分支入幹 | 18.16 | 4.11 |
 | Right ascending and transverse branches of lateral circumflex femoral artery (FJ2195) → Descending branch of right lateral circumflex femoral artery (FJ2057) | 分支入幹 | 17.98 | 4.3 |
 | Right deep femoral artery (PK-66) → Right femoral artery (FJ2143) | 分支入幹 | 17.73 | 4.79 |
 | Left deep femoral artery (PK-93) → Left perforating branch of deep femoral artery (PK-94) | 分支入幹 | 17.65 | 4.68 |
 | Set of perforating arteries (FJ2094) → Set of perforating arteries (FJ2090) | 分支入幹 | 17.47 | 4.14 |
-| Left popliteal artery (FJ2086) → Left femoral artery (FJ2074) | 分支入幹 | 17.3 | 3.71 |
-| Right popliteal vein (FJ2171) → Right femoral vein (FJ2144) | 分支入幹 | 16.91 | 3.98 |
 | Left medial circumflex femoral artery (PK-95) → Left femoral artery (FJ2074) | 分支入幹 | 16.75 | 4.37 |
 | Right popliteal vein (FJ2171) → Right anterior tibial vein (FJ2193) | 分支入幹 | 14.94 | 3.82 |
 | Set of perforating arteries (FJ2203) → Set of perforating arteries (FJ2127) | 分支入幹 | 14.86 | 4.18 |
@@ -637,9 +618,36 @@
 | Left genicular vein (FJ2124) → Left popliteal vein (FJ2117) | 分支入幹 | 5.78 | 3.61 |
 | Plantar venous arch of left foot (FJ2128) → Plantar metatarsal vein (FJ2191) | 分支入幹 | 5.28 | 1.18 |
 | Left dorsal metatarsal vein (FJ2186) → Set of perforating veins (FJ2100) | 分支入幹 | 5.22 | 1.26 |
-| Left deep branch of superior gluteal artery (PK-110) → Left superior gluteal artery (PK-108) | 分支入幹 | 4.06 | 4.82 |
 | Left popliteal vein (FJ2117) → Left genicular vein (FJ2107) | 分支入幹 | 3.17 | 5.75 |
 | Left anterior tibial vein (FJ2183) → Left anterior tibial vein (FJ2097) | 分支入幹 | 2.26 | 4.34 |
+
+## 細枝終末端（不列為斷開）
+
+網格若已有一個末端接觸它登記的父血管，它其餘「最近配對就是同一父血管」且間隙超過管徑一半的末端，是這條血管的細枝終末端，不是和父血管的接口，所以不再配對（連續性與動作檢查都不看）。沒有登記父血管、或沒有任何末端接觸父血管的網格，照舊全部檢查。
+
+共 19 個。
+
+| 血管 | 側 | 原本配到 | 原本間隙 (mm) | 管徑 (mm) |
+| --- | --- | --- | ---: | ---: |
+| Left inferior ulnar collateral artery (FJ2215) | left | Left brachial artery | 5.49 | 2.47 |
+| Left lateral superior genicular artery (FJ2080) | left | Left popliteal artery | 18.64 | 3.69 |
+| Left lateral superior genicular artery (FJ2080) | left | Left popliteal artery | 18.39 | 3.73 |
+| Left median cubital vein (FJ2235) | left | Left basilic vein | 26.52 | 3.92 |
+| Left median cubital vein (FJ2235) | left | Left basilic vein | 21.29 | 4.18 |
+| Left median cubital vein (FJ2235) | left | Left basilic vein | 15.77 | 4.15 |
+| Left popliteal artery (FJ2086) | left | Left femoral artery | 17.3 | 3.71 |
+| Left recurrent interosseous artery (FJ2245) | left | Left common interosseous artery | 5.12 | 2.23 |
+| Middle collateral branch of left deep brachial artery (FJ2331) | left | Left deep brachial artery | 8.01 | 3.31 |
+| Middle collateral branch of left deep brachial artery (FJ2331) | left | Left deep brachial artery | 7.45 | 3.23 |
+| Pectoral branch of left thoraco-acromial artery (FJ2330) | left | Trunk of left thoraco-acromial artery | 19.34 | 2.75 |
+| Right first common palmar digital artery (FJ2343) | right | Right superficial palmar arterial arch | 1.34 | 1.75 |
+| Right lateral superior genicular artery (FJ2162) | right | Right popliteal artery | 18.17 | 3.68 |
+| Right median cubital vein (FJ2287) | right | Right cephalic vein | 26.43 | 4.12 |
+| Right median cubital vein (FJ2287) | right | Right basilic vein | 24.95 | 4.13 |
+| Right popliteal vein (FJ2171) | right | Right femoral vein | 16.91 | 3.98 |
+| Right posterior interosseous artery (PK-43) | right | Right common interosseous artery | 5.37 | 1.88 |
+| Right superficial palmar arterial arch (FJ2300) | right | Right ulnar artery | 13.79 | 2.86 |
+| Right superior ulnar collateral artery (FJ2373) | right | Right brachial artery | 12.19 | 2.57 |
 
 ## 沒有下一段的大血管末端（管徑 ≥ 3 mm，未收成尖端）
 
@@ -800,6 +808,9 @@
 | Left ascending and transverse branches of lateral circumflex femoral artery (FJ2091) | hip | left | 4.1 | 0.106, 0.868, -0.011 |
 | Left ascending and transverse branches of lateral circumflex femoral artery (FJ2091) | hip | left | 3.7 | 0.111, 0.844, -0.012 |
 | Left deep branch of superior gluteal artery (PK-110) | hip | left | 3.1 | 0.097, 0.991, -0.068 |
+| Left deep branch of superior gluteal artery (PK-110) | hip | left | 5.1 | 0.069, 0.94, -0.057 |
+| Left deep branch of superior gluteal artery (PK-110) | hip | left | 4.8 | 0.072, 0.949, -0.058 |
+| Left deep branch of superior gluteal artery (PK-110) | hip | left | 3.4 | 0.074, 0.956, -0.059 |
 | Left deep femoral artery (PK-93) | thigh | left | 3.7 | 0.065, 0.673, 0.027 |
 | Left deep femoral artery (PK-93) | thigh | left | 4 | 0.073, 0.732, 0.015 |
 | Left deep femoral artery (PK-93) | thigh | left | 3.7 | 0.069, 0.709, 0.024 |
@@ -821,7 +832,16 @@
 | Left great saphenous vein (FJ2103) | leg | left | 4.1 | 0.015, 0.549, -0.031 |
 | Left great saphenous vein (FJ2103) | leg | left | 4 | 0.03, 0.481, -0.05 |
 | Left inferior gluteal artery (PK-111) | hip | left | 3.3 | 0.061, 0.901, -0.096 |
-| Left inferior gluteal vein (FJ3513) | hip | left | 3.4 | 0.031, 0.907, -0.094 |
+| Left inferior gluteal artery (PK-111) | hip | left | 5.5 | 0.049, 0.908, -0.066 |
+| Left inferior gluteal artery (PK-111) | hip | left | 4.9 | 0.057, 0.897, -0.069 |
+| Left inferior gluteal artery (PK-111) | hip | left | 4.8 | 0.057, 0.896, -0.071 |
+| Left inferior gluteal vein (FJ3513) | hip | left | 5.3 | 0.034, 0.91, -0.086 |
+| Left inferior gluteal vein (FJ3513) | hip | left | 5.6 | 0.019, 0.943, -0.042 |
+| Left inferior gluteal vein (FJ3513) | hip | left | 5.6 | 0.02, 0.939, -0.049 |
+| Left inferior gluteal vein (FJ3513) | hip | left | 5.8 | 0.021, 0.937, -0.051 |
+| Left inferior gluteal vein (FJ3513) | hip | left | 5.7 | 0.023, 0.933, -0.057 |
+| Left inferior gluteal vein (FJ3513) | hip | left | 5.5 | 0.031, 0.916, -0.081 |
+| Left inferior gluteal vein (FJ3513) | hip | left | 4.9 | 0.034, 0.909, -0.089 |
 | Left inferior lateral genicular artery (FJ2076) | leg | left | 3.8 | 0.098, 0.433, -0.045 |
 | Left inferior medial genicular artery (FJ2077) | leg | left | 3.9 | 0.06, 0.416, -0.037 |
 | Left inferior medial genicular artery (FJ2077) | leg | left | 3.6 | 0.052, 0.415, -0.035 |
@@ -860,8 +880,10 @@
 | Left small saphenous vein (FJ2121) | leg | left | 3.6 | 0.074, 0.451, -0.068 |
 | Left small saphenous vein (FJ2121) | leg | left | 4.4 | 0.065, 0.403, -0.08 |
 | Left small saphenous vein (FJ2121) | leg | left | 4.8 | 0.069, 0.422, -0.078 |
-| Left superior gluteal artery (PK-108) | hip | left | 5.5 | 0.064, 0.942, -0.059 |
-| Left superior gluteal vein (FJ3531) | hip | left | 3.7 | 0.039, 0.936, -0.062 |
+| Left superficial branch of superior gluteal artery (PK-109) | hip | left | 4.1 | 0.071, 0.939, -0.059 |
+| Left superior gluteal artery (PK-108) | hip | left | 5 | 0.069, 0.943, -0.058 |
+| Left superior gluteal artery (PK-108) | hip | left | 5.8 | 0.04, 0.948, -0.06 |
+| Left superior gluteal artery (PK-108) | hip | left | 5.4 | 0.056, 0.949, -0.062 |
 | Right anterior tibial artery (FJ2130) | leg | right | 4.1 | -0.076, 0.118, -0.003 |
 | Right anterior tibial artery (FJ2130) | leg | right | 4.3 | -0.087, 0.171, -0.013 |
 | Right anterior tibial artery (FJ2130) | leg | right | 5.5 | -0.103, 0.361, -0.019 |
@@ -881,6 +903,7 @@
 | Right anterior tibial vein (FJ2193) | leg | right | 4.2 | -0.093, 0.302, -0.011 |
 | Right ascending and transverse branches of lateral circumflex femoral artery (FJ2195) | hip | right | 3.9 | -0.11, 0.842, -0.014 |
 | Right deep branch of superior gluteal artery (PK-83) | hip | right | 3.1 | -0.097, 0.991, -0.068 |
+| Right deep branch of superior gluteal artery (PK-83) | hip | right | 5.1 | -0.069, 0.94, -0.057 |
 | Right deep branch of superior gluteal artery (PK-83) | hip | right | 4.8 | -0.072, 0.949, -0.058 |
 | Right deep branch of superior gluteal artery (PK-83) | hip | right | 3.4 | -0.074, 0.956, -0.059 |
 | Right deep femoral artery (PK-66) | thigh | right | 4.5 | -0.057, 0.852, 0.041 |
@@ -911,9 +934,15 @@
 | Right fibular vein (FJ2200) | leg | right | 3.6 | -0.065, 0.119, -0.053 |
 | Right genicular vein (FJ2151) | leg | right | 3.7 | -0.102, 0.441, -0.046 |
 | Right genicular vein (FJ2181) | leg | right | 4.7 | -0.091, 0.494, -0.035 |
-| Right great saphenous vein (FJ2145) | leg | right | 3.6 | -0.039, 0.872, 0.044 |
 | Right great saphenous vein (FJ2145) | leg | right | 4.1 | -0.029, 0.487, -0.049 |
 | Right inferior gluteal artery (PK-84) | hip | right | 3.4 | -0.06, 0.901, -0.096 |
+| Right inferior gluteal artery (PK-84) | hip | right | 4 | -0.032, 0.927, -0.072 |
+| Right inferior gluteal artery (PK-84) | hip | right | 4.9 | -0.04, 0.922, -0.072 |
+| Right inferior gluteal artery (PK-84) | hip | right | 4.9 | -0.057, 0.896, -0.073 |
+| Right inferior gluteal vein (FJ3606) | hip | right | 5.7 | -0.032, 0.936, -0.04 |
+| Right inferior gluteal vein (FJ3606) | hip | right | 5.5 | -0.035, 0.93, -0.049 |
+| Right inferior gluteal vein (FJ3606) | hip | right | 5.5 | -0.036, 0.926, -0.055 |
+| Right inferior gluteal vein (FJ3606) | hip | right | 4.6 | -0.043, 0.907, -0.081 |
 | Right inferior lateral genicular artery (FJ2150) | leg | right | 4 | -0.094, 0.429, -0.044 |
 | Right inferior medial genicular artery (FJ2152) | leg | right | 4.1 | -0.061, 0.416, -0.038 |
 | Right inferior medial genicular artery (FJ2152) | leg | right | 4.4 | -0.073, 0.425, -0.04 |
@@ -924,6 +953,8 @@
 | Right lateral plantar vein (PK-80) | foot | right | 3.7 | -0.07, 0.043, -0.016 |
 | Right lateral superior genicular artery (FJ2162) | leg | right | 4.2 | -0.094, 0.495, -0.029 |
 | Right medial circumflex femoral artery (PK-68) | hip | right | 4.5 | -0.059, 0.863, 0.013 |
+| Right obturator vein (FJ3612) | hip | right | 4 | -0.029, 0.943, -0.031 |
+| Right obturator vein (FJ3612) | hip | right | 4 | -0.046, 0.931, -0.036 |
 | Right popliteal artery (FJ2170) | leg | right | 4.3 | -0.075, 0.434, -0.037 |
 | Right popliteal artery (FJ2170) | leg | right | 3.4 | -0.095, 0.38, -0.032 |
 | Right popliteal artery (FJ2170) | leg | right | 5.3 | -0.06, 0.543, -0.013 |
@@ -947,6 +978,11 @@
 | Right small saphenous vein (FJ2176) | leg | right | 4.2 | -0.072, 0.445, -0.069 |
 | Right small saphenous vein (FJ2176) | leg | right | 3.6 | -0.08, 0.169, -0.071 |
 | Right small saphenous vein (FJ2176) | leg | right | 4.8 | -0.069, 0.429, -0.074 |
+| Right superficial branch of superior gluteal artery (PK-82) | hip | right | 4.1 | -0.071, 0.939, -0.059 |
+| Right superior gluteal artery (PK-81) | hip | right | 5 | -0.069, 0.941, -0.061 |
+| Right superior gluteal artery (PK-81) | hip | right | 5.8 | -0.042, 0.936, -0.074 |
+| Right superior gluteal artery (PK-81) | hip | right | 5.4 | -0.057, 0.943, -0.07 |
+| Right superior gluteal artery (PK-81) | hip | right | 5.4 | -0.041, 0.931, -0.073 |
 | Set of perforating arteries (FJ2094) | thigh | left | 3.9 | 0.082, 0.76, 0.009 |
 | Set of perforating arteries (FJ2094) | thigh | left | 3.7 | 0.083, 0.786, 0.012 |
 | Set of perforating arteries (FJ2127) | thigh | right | 3.8 | -0.076, 0.624, 0.005 |
@@ -965,6 +1001,6 @@
 | 區域 | 動脈／靜脈網格 | 已圓滑（Loop 細分 + 平滑法線） | 未圓滑（超過 3000 個三角形，或形狀由運動資料綁定） |
 | --- | ---: | ---: | ---: |
 | 上肢 | 148 | 140 | 8 |
-| 下肢 | 123 | 109 | 14 |
+| 下肢 | 123 | 111 | 12 |
 
 本步驟新增的橋接管與漸細管：上肢與下肢為 12 邊的圓形斷面、沿管長平滑法線（`scripts/prepare-vessel-ends.mjs`）；其餘區域的連接管維持 5 邊。

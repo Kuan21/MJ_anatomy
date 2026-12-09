@@ -92,7 +92,7 @@ export function makeRelation(nameOf, pairs, names = []) {
     const near = Math.min(limit, UNKNOWN_MM / 1000), b = grid.nearest(at, near, s.noOnly);
     return b.tag && b.d <= near ? {...b, rel: rel(id, b.tag)} : {d: Infinity, tag: null, q: null, rel: null};
   };
-  return {rel, nearest, skipSets};
+  return {rel, nearest, skipSets, parentsOf};
 }
 
 /** The relation of the atlas vessels, from the contact pairs the end audit saved (work/vessel-contacts.json); the audit is run when there is none yet. */

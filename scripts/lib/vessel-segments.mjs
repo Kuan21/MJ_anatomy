@@ -105,7 +105,7 @@ function roundedTips() {
 
 /** One row per end of every in-scope vessel that has a same-kind segment close enough ahead of it to be the next segment (or the trunk it joins).
  *  Ends without one are counted as terminal (`terminal`), ends that the vessel-ends step tapers to a point as `tapered`. */
-export async function analyse({regions = ['upper'], mode = 'after', V} = {}) {
+export async function analyse({regions = ['upper'], mode = 'after', V, keepTwigs = false} = {}) {
   V ??= await loadVessels({mode});
   const want = new Set(regions.map(r => REGIONS[r] ?? r)), rows = [], stats = {ends: 0, terminal: 0, tapered: 0, vessels: 0, open: []};
   // an end is only continued into a vessel of its own tree (scripts/lib/vessel-relation.mjs), the same rule the connectors of the vessel-ends step follow
@@ -162,6 +162,18 @@ export async function analyse({regions = ['upper'], mode = 'after', V} = {}) {
   const toTrunk = r => PELVIC_BRANCH.test(r.name) && /internal iliac/i.test(r.neighbour ?? '') && (r.kind === 'junction' || r.kind === 'end-to-end'), best = new Map();
   for (const r of rows) if (toTrunk(r)) { const b = best.get(r.id); if (!b || r.gapMm < b.gapMm) best.set(r.id, r); }
   for (let i = rows.length - 1; i >= 0; i--) { const r = rows[i]; if (!toTrunk(r)) continue; if (r === best.get(r.id)) r.proximal = true; else { rows.splice(i, 1); stats.terminal++; } }
+  // a mesh that already meets its registered parent with one end is a branch that carries twigs: the tips of its other ends that pair with the same parent and are far from it are twig tips, not joins, and are left out of the pairing (listed in stats.twigs).
+  // A mesh with no registered parent, or none of whose ends meets its parent, is checked in full (its proximal gap is a real one). The thresholds are those of bigGaps.
+  stats.twigs = [];
+  for (const [id, mine] of Map.groupBy(rows, r => r.id)) {
+    const parents = new Set(relation.parentsOf(mine[0].name)); if (!parents.size) continue;
+    const toParent = mine.filter(r => parents.has(r.neighbour)); if (toParent.length < 2) continue;
+    if (!toParent.some(r => r.gapMm <= r.diameterMm * GAP_FACTOR)) continue;
+    const root = toParent.reduce((b, r) => r.gapMm < b.gapMm ? r : b);
+    // only an end that is itself listed as a gap counts as a twig tip: a pair that already touches at rest stays in the motion check
+    for (const r of toParent) if (r !== root && r.gapMm > r.diameterMm * GAP_FACTOR) { r.twig = true; stats.twigs.push({id: r.id, name: r.name, side: r.side, sub: r.sub, pairedWith: r.neighbour, gapMm: r.gapMm, diameterMm: r.diameterMm, at: r.at.map(v => +v.toFixed(3))}); }
+  }
+  if (!keepTwigs) for (let i = rows.length - 1; i >= 0; i--) if (rows[i].twig) rows.splice(i, 1);
   return {rows, stats, V};
 }
 export const GAP_FACTOR = .5;   // a gap is listed when it is larger than half the vessel's diameter

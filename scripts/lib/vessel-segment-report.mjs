@@ -95,6 +95,9 @@ async function writeDocs(res, regions, sums, before) {
   for (const r of regions) {
     md.push(`## ${LABEL[r] ?? r}：修正後仍大於管徑一半（${res[r].gaps.length}）`, '', '| 血管對（上游 → 下一段） | 類型 | 間隙 (mm) | 管徑 (mm) |', '| --- | --- | ---: | ---: |', ...res[r].gaps.map(g => `| ${gapLine(g)} |`), '');
   }
+  const twigs = regions.flatMap(r => res[r].stats.twigs.map(t => ({...t, region: r})));
+  md.push('## 細枝終末端（不列為斷開）', '', '網格若已有一個末端接觸它登記的父血管，它其餘「最近配對就是同一父血管」且間隙超過管徑一半的末端，是這條血管的細枝終末端，不是和父血管的接口，所以不再配對（連續性與動作檢查都不看）。沒有登記父血管、或沒有任何末端接觸父血管的網格，照舊全部檢查。', '',
+    `共 ${twigs.length} 個。`, '', '| 血管 | 側 | 原本配到 | 原本間隙 (mm) | 管徑 (mm) |', '| --- | --- | --- | ---: | ---: |', ...twigs.sort((a, b) => a.name.localeCompare(b.name) || b.gapMm - a.gapMm).map(t => `| ${t.name} (${t.id}) | ${t.side} | ${t.pairedWith} | ${t.gapMm} | ${t.diameterMm} |`), '');
   md.push('## 沒有下一段的大血管末端（管徑 ≥ 3 mm，未收成尖端）', '', '這些末端附近找不到同類型的下一段：可能是血管進入組織或器官，也可能是圖譜缺少該段血管。**未新增任何血管模型**，只列出供人工對照。', '',
     '| 血管 | 部位 | 側 | 管徑 (mm) | 末端位置 (m) |', '| --- | --- | --- | ---: | --- |');
   for (const r of regions) for (const o of res[r].stats.open.filter(o => o.diameterMm >= 3).sort((a, b) => a.name.localeCompare(b.name))) md.push(`| ${o.name} (${o.id}) | ${o.sub} | ${o.side} | ${o.diameterMm} | ${o.at.join(', ')} |`);

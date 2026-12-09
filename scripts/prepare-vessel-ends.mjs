@@ -222,7 +222,7 @@ for (const row of rows) {
 // Bridges (upper and lower limb): every end whose next segment lies further away than half the vessel's diameter gets a spline connector that tapers from its own
 // diameter to the next segment's, replacing the simple connector of the same end. The measurement is the one scripts/audit-vessel-continuity.mjs uses (scripts/lib/vessel-segments.mjs).
 const source = loadFullAtlas({streams: STREAMS.filter(s => !s.startsWith('vessel-ends'))});   // the vessels the viewer shows, without the pieces this step makes
-const {rows: gapRows} = await analyse({regions: ['upper', 'lower'], mode: 'before', V: await loadVessels({mode: 'before', source})});
+const {rows: gapRows} = await analyse({regions: ['upper', 'lower'], mode: 'before', keepTwigs: true, V: await loadVessels({mode: 'before', source})});
 /** Signed distance (m) of a point to the nearest bone triangle, negative inside the bone; null when no bone lies within 2 cm. */
 function boneSigned(q) {
   const hit = boneGrid.nearest(q, .02, new Set()); if (!hit.tag || !hit.tri || hit.d > .02) return null;

@@ -2,82 +2,82 @@
  "note": "Vessel pairs that open more than half a diameter (and more than 1 mm beyond their rest gap) at a joint pose. Known; a new one fails `npm run check:motion`. Only vessels that are not anatomically joined may be listed; `reasons` holds the reason of each pair added since 2026-11-13 (older entries have none).",
  "summary": {
   "shoulder abduction 90": {
-   "pairs": 327,
-   "exceptions": 11,
+   "pairs": 313,
+   "exceptions": 10,
    "worstOpeningMm": 9.5
   },
   "shoulder flexion 90": {
-   "pairs": 327,
+   "pairs": 313,
    "exceptions": 8,
    "worstOpeningMm": 5.6
   },
   "elbow flexion 90": {
-   "pairs": 327,
+   "pairs": 313,
    "exceptions": 1,
    "worstOpeningMm": 1.7
   },
   "shoulder abduction 180 (limit)": {
-   "pairs": 327,
-   "exceptions": 16,
+   "pairs": 313,
+   "exceptions": 15,
    "worstOpeningMm": 18.1
   },
   "shoulder flexion 180 (limit)": {
-   "pairs": 327,
+   "pairs": 313,
    "exceptions": 18,
    "worstOpeningMm": 17.5
   },
   "elbow flexion 140 (limit)": {
-   "pairs": 327,
+   "pairs": 313,
    "exceptions": 1,
    "worstOpeningMm": 2.7
   },
   "wrist flexion 80 (limit)": {
-   "pairs": 327,
+   "pairs": 313,
    "exceptions": 0,
    "worstOpeningMm": 0.3
   },
   "wrist flexion -70 (limit)": {
-   "pairs": 327,
-   "exceptions": 8,
+   "pairs": 313,
+   "exceptions": 7,
    "worstOpeningMm": 2.4
   },
   "hip flexion 90": {
-   "pairs": 312,
+   "pairs": 307,
    "exceptions": 7,
    "worstOpeningMm": 43.7
   },
   "knee flexion 90": {
-   "pairs": 312,
+   "pairs": 307,
    "exceptions": 2,
    "worstOpeningMm": 5.5
   },
   "hip flexion 120 + knee 130 (limit)": {
-   "pairs": 312,
+   "pairs": 307,
    "exceptions": 13,
    "worstOpeningMm": 57.9
   },
   "hip extension -20 (limit)": {
-   "pairs": 312,
+   "pairs": 307,
    "exceptions": 3,
    "worstOpeningMm": 10.4
   },
   "ankle dorsiflexion 20 (limit)": {
-   "pairs": 312,
+   "pairs": 307,
    "exceptions": 0,
    "worstOpeningMm": 0
   },
   "ankle plantar flexion -30 (limit)": {
-   "pairs": 312,
+   "pairs": 307,
    "exceptions": 0,
    "worstOpeningMm": 1.7
   },
   "hip abduction 35 (limit)": {
-   "pairs": 312,
+   "pairs": 307,
    "exceptions": 3,
    "worstOpeningMm": 5.8
   },
   "hip rotation 20 (limit)": {
-   "pairs": 312,
+   "pairs": 307,
    "exceptions": 4,
    "worstOpeningMm": 8.7
   }
@@ -93,11 +93,9 @@
   "shoulder flexion 90|FJ2361-END"
  ],
  "reasons": {
-  "shoulder abduction 90|left|FJ2330|FJ2252|junction": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項",
   "shoulder abduction 90|right|FJ2263|FJ2304|junction": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項",
   "shoulder abduction 90|right|FJ2361|FJ2304|junction": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項",
   "shoulder flexion 90|right|FJ2263|FJ2304|junction": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項",
-  "shoulder abduction 180 (limit)|left|FJ2330|FJ2252|junction": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項",
   "shoulder abduction 180 (limit)|right|FJ2263|FJ2304|junction": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項",
   "shoulder abduction 180 (limit)|right|FJ2341|FJ2269|junction": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項",
   "shoulder abduction 180 (limit)|right|FJ2361|FJ2304|junction": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項",
@@ -106,7 +104,6 @@
   "shoulder flexion 180 (limit)|right|FJ2341|FJ2269|junction": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項",
   "wrist flexion -70 (limit)|left|FJ2244|FJ2320|end-to-end": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項",
   "wrist flexion -70 (limit)|left|FJ2248|FJ2258|end-to-end": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項",
-  "wrist flexion -70 (limit)|right|FJ2300|FJ2310|junction": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項",
   "hip flexion 90|left|FJ2099|FJ3484|end-to-end": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項",
   "knee flexion 90|left|FJ2083|FJ2066|junction": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項",
   "hip flexion 120 + knee 130 (limit)|left|FJ2083|FJ2066|junction": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項",
@@ -117,7 +114,6 @@
  "exceptions": {
   "shoulder abduction 90|left|FJ2217|FJ3486|junction": 2.9,
   "shoulder abduction 90|left|FJ2232|FJ2257|junction": 5.8,
-  "shoulder abduction 90|left|FJ2330|FJ2252|junction": 22.8,
   "shoulder abduction 90|left|PK:Left posterior circumflex humeral vein|FJ2217|end-to-end": 4.1,
   "shoulder abduction 90|right|FJ2263|FJ2304|junction": 24,
   "shoulder abduction 90|right|FJ2284|FJ2309|junction": 6.1,
@@ -138,7 +134,6 @@
   "shoulder abduction 180 (limit)|left|FJ2217|FJ2218|end-to-end": 1.7,
   "shoulder abduction 180 (limit)|left|FJ2217|FJ3486|junction": 4.6,
   "shoulder abduction 180 (limit)|left|FJ2232|FJ2257|junction": 10.1,
-  "shoulder abduction 180 (limit)|left|FJ2330|FJ2252|junction": 25.5,
   "shoulder abduction 180 (limit)|left|PK:Left posterior circumflex humeral vein|FJ2217|end-to-end": 5.6,
   "shoulder abduction 180 (limit)|left|PKC:Deltoid branch of left thoraco-acromial artery|FJ2252|end-to-end": 1.7,
   "shoulder abduction 180 (limit)|right|FJ2263|FJ2304|junction": 32.2,
@@ -175,7 +170,6 @@
   "wrist flexion -70 (limit)|left|FJ2320|FJ2244|end-to-end": 2.6,
   "wrist flexion -70 (limit)|left|PKC:Left deep palmar venous arch|FJ2244|end-to-end": 2.8,
   "wrist flexion -70 (limit)|right|FJ2294|PK:Right superficial palmar branch of radial artery|end-to-end": 5.9,
-  "wrist flexion -70 (limit)|right|FJ2300|FJ2310|junction": 15.8,
   "wrist flexion -70 (limit)|right|PKC:Right deep palmar venous arch|FJ2296|end-to-end": 2.4,
   "hip flexion 90|left|FJ2099|FJ3484|junction": 34.4,
   "hip flexion 90|left|FJ2099|FJ2122|end-to-end": 43.7,
