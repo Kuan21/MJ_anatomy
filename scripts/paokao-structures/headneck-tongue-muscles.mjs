@@ -13,7 +13,7 @@ import {belly, clearOf} from './perineal-muscles.mjs';
 const MM = .001;
 const SIDES = [{w: 'Right', zh: '右', sx: -1}, {w: 'Left', zh: '左', sx: 1}];
 /** Box (m, right side; x is mirrored for the left) that holds the styloid process and nothing else of the temporal bone below its base. */
-export const STYLOID = {x: [.030, .050], z: [-.025, 0], length: .0155, r: .0030};
+export const STYLOID = {x: [.030, .050], z: [-.025, 0], length: .0155, r: .0026};
 /** Palatoglossus: how far (m) in front of the palatine tonsil the arch runs, and the height of its upper end (the oral surface of the soft palate). */
 export const ARCH = {ahead: .0020, topY: 1.5505, topX: .0065};
 
@@ -50,7 +50,7 @@ export default function headneckTongueMuscles(U, built) {
     const ring = near.filter(p => Math.abs(p[1] - (tip[1] + STYLOID.length)) < .001 && len(sub([p[0], 0, p[2]], [tip[0], 0, tip[2]])) < .008);
     const base = ring.length ? mul(ring.reduce((a, p) => add(a, p), [0, 0, 0]), 1 / ring.length) : add(tip, [0, STYLOID.length, 0]);
     const axis = [base, lerp(base, tip, .5), tip].map(p => U.onSurface(tb, p, 0));
-    const onRod = U.nearPolyline(axis, STYLOID.r), patch = U.patchWhere(tb, tr => onRod(tr) && tr.mid[1] < base[1] + .0005, .0004, U.nearPolyline(axis, STYLOID.r + .004), .0008);
+    const onRod = U.nearPolyline(axis, STYLOID.r), patch = U.patchWhere(tb, tr => onRod(tr) && tr.mid[1] < base[1] - .0010, .0004, U.nearPolyline(axis, STYLOID.r + .004), .0008);
     if (!patch.indices.length) throw new Error(`headneck-tongue-muscles: empty styloid patch on ${tb}`);
     out.push({name: `${S.w} styloid process`, zh: `${S.zh}莖突`, system: 'skeletal', kind: 'landmark', parent: tb, geometry: [patch],
       card: {origin: CARD.styloid.origin, course: CARD.styloid.course, supply: CARD.styloid.supply}, refs: []});
@@ -60,7 +60,8 @@ export default function headneckTongueMuscles(U, built) {
     const side = z => { const s = tongue.filter(p => Math.abs(p[2] - z) < .0025); const lat = s.reduce((a, p) => S.sx * p[0] > S.sx * a[0] ? p : a); const top = Math.max(...s.map(p => p[1])); return {x: lat[0], top}; };
     const onSide = (z, below) => { const s = side(z); return [s.x + S.sx * .0012, s.top - below, z]; };
     const origin = add(lerp(tip, base, .2), [0, 0, .0025]);   // the front surface of the process, a fifth of the way up from the tip
-    const t20 = onSide(.020, .009), t30 = onSide(.030, .010), t40 = onSide(.040, .010), t48 = onSide(.048, .010);
+    // along the lateral border of the tongue: it meets the side near the root and then runs forward, nearly level (no dip before it turns forward)
+    const t20 = onSide(.020, .004), t30 = onSide(.030, .009), t40 = onSide(.040, .009), t48 = onSide(.048, .009);
     const mid = lerp(origin, t20, .5); mid[0] = lerp(origin, t20, .5)[0] + S.sx * .002;
     const sg = belly([origin, mid, t20, t30, t40, t48], [.0010, .0026, .0030, .0028, .0022, .0008], [.0008, .0017, .0018, .0016, .0012, .0005], {ref: [S.sx * .6, 1, 0]});
     clearOf(sg, ['Tongue', `${S.w} hyoglossus`, `${S.w} stylohyoid`, `${S.w} stylopharyngeus`, `${S.w} superior pharyngeal constrictor`, tb].filter(n => U.has(n)).map(cover));
