@@ -18,7 +18,7 @@
   "urinary": 6
  },
  "searchExtras": 545,
- "have": 1380,
+ "have": 1384,
  "missing": [
   "a-p axis",
   "abdomen pei-ling hsieh",
@@ -720,10 +720,6 @@
   "prepuce of the clitoris",
   "pressure of anterior abdominal cavity",
   "presynaptic",
-  "pretracheal fascia",
-  "prevertebral",
-  "prevertebral fascia",
-  "prevertebral ganglion",
   "primary olfactory cortex",
   "primary sex organs",
   "primordial follicle",
@@ -1032,21 +1028,21 @@
  "lectures": {
   "115-1_第一次跑考摘要": 443,
   "20250228_解剖_上肢__W2": 51,
-  "20250321_解剖_神經系統__W5_2": 48,
+  "20250321_解剖_神經系統__W5_2": 49,
   "20250411_解剖_生殖系統_曾__喉部_陳___W8": 40,
   "20250513_解剖_背部II_魏___W13": 23,
   "20250523_解剖_上肢II_張___W14": 95,
-  "20250606_解剖_腹部III_謝___W16": 137,
+  "20250606_解剖_腹部III_謝___W16": 138,
   "Anatomy_Lower_Limb_Lin_CH_Part_I_bones_and_gluteal_region_bb15ebc7f24f0b132626748650ed9648_2": 46,
   "Med_Abdomen_I_20250519_14ba0910260399815d92ca495866ae39": 52,
   "heart-115醫中上課_bc42d7386f0985d8632eb5dd2feacf1f": 62,
   "解剖_0908-3": 57,
   "解剖_0929": 98,
   "解剖_1013": 120,
-  "解剖_1020": 102,
+  "解剖_1020": 104,
   "解剖_1110": 102,
   "解剖_1117": 97,
-  "解剖_1124-2_頸III_": 69,
+  "解剖_1124-2_頸III_": 70,
   "解剖_1201": 104
  }
 }
