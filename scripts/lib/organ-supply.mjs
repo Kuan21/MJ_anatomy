@@ -63,3 +63,54 @@ export function insideMesh(m, p) {
   }
   return crossings % 2 === 1;
 }
+
+/** Round caps on the open ends of a tube mesh (the cut ends of a clipped vessel or duct, which otherwise show as flat open rings): each boundary loop gets a half dome
+ *  of K rings closed by a tip, its height the mean radius of the loop. Loops that do not close are left as they are. */
+// generalized winding number of a (possibly open) triangle mesh around a point, as a fraction of a full sphere: about 1 inside a closed surface, about .5 or
+// more inside an open tube
+export function windingAround(mesh) {
+  const Q = mesh.positions, J = mesh.indices, L = u => Math.hypot(u[0], u[1], u[2]), dot = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
+  return p => { let s = 0; for (let t = 0; t < J.length; t += 3) { const [a, b, c] = [J[t], J[t + 1], J[t + 2]].map(i => [Q[i * 3] - p[0], Q[i * 3 + 1] - p[1], Q[i * 3 + 2] - p[2]]), la = L(a), lb = L(b), lc = L(c);
+    const det = a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0]);
+    s += 2 * Math.atan2(det, la * lb * lc + dot(a, b) * lc + dot(b, c) * la + dot(c, a) * lb); } return Math.abs(s) / (4 * Math.PI); };
+}
+
+// skip(points) may leave one opening without a cap (an end that a dome would push into a neighbouring vessel; such openings are often long seams, not round ends,
+// so a flat lid across them would show as a large dark sheet)
+export function capOpenEnds(mesh, K = 4, skip = null) {
+  const P = mesh.positions, I = mesh.indices, half = new Map();
+  for (let t = 0; t < I.length; t += 3) for (let k = 0; k < 3; k++) half.set(`${I[t + k]}_${I[t + (k + 1) % 3]}`, true);
+  const next = new Map();   // boundary edges a->b (whose twin b->a is missing), oriented as in their triangle
+  for (const key of half.keys()) { const [a, b] = key.split('_').map(Number); if (!half.has(`${b}_${a}`)) next.set(a, b); }
+  const pos = Array.from(P), idx = Array.from(I), seen = new Set(), v = i => [P[i * 3], P[i * 3 + 1], P[i * 3 + 2]];
+  for (const start of next.keys()) {
+    if (seen.has(start)) continue; const loop = []; let a = start;
+    while (a !== undefined && !seen.has(a)) { seen.add(a); loop.push(a); a = next.get(a); }
+    if (loop.length < 3 || a !== start) continue;
+    const pts = loop.map(v), c = pts.reduce((s, p) => s.map((x, i) => x + p[i] / pts.length), [0, 0, 0]);
+    // normal of the loop (Newell); the triangles run a->b along the boundary, so the outward direction of the opening is -(Newell normal of the loop in that order)
+    let n = [0, 0, 0]; for (let i = 0; i < pts.length; i++) { const p = pts[i], q = pts[(i + 1) % pts.length]; n[0] += (p[1] - q[1]) * (p[2] + q[2]); n[1] += (p[2] - q[2]) * (p[0] + q[0]); n[2] += (p[0] - q[0]) * (p[1] + q[1]); }
+    const nl = Math.hypot(...n); n = n.map(x => -x / nl);
+    const r = pts.reduce((s, p) => s + Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]), 0) / pts.length;
+    let prev = loop; const k1 = skip?.([...pts, [c[0] + n[0] * r, c[1] + n[1] * r, c[2] + n[2] * r], [c[0] + n[0] * r / 2, c[1] + n[1] * r / 2, c[2] + n[2] * r / 2]]) ? K + 1 : 1;
+    if (k1 > K) continue;
+    for (let k = k1; k <= K; k++) {
+      const th = Math.PI / 2 * k / (K + 1), s = Math.cos(th), h = r * Math.sin(th), ring = [];
+      for (const p of pts) { ring.push(pos.length / 3); pos.push(c[0] + (p[0] - c[0]) * s + n[0] * h, c[1] + (p[1] - c[1]) * s + n[1] * h, c[2] + (p[2] - c[2]) * s + n[2] * h); }
+      for (let i = 0; i < loop.length; i++) { const a0 = prev[i], b0 = prev[(i + 1) % loop.length], a1 = ring[i], b1 = ring[(i + 1) % loop.length]; idx.push(b0, a0, a1, b0, a1, b1); }
+      prev = ring;
+    }
+    const tip = pos.length / 3; pos.push(c[0] + n[0] * r, c[1] + n[1] * r, c[2] + n[2] * r);
+    for (let i = 0; i < loop.length; i++) idx.push(prev[(i + 1) % loop.length], prev[i], tip);
+  }
+  return {positions: new Float32Array(pos), indices: new Uint32Array(idx)};
+}
+
+/** The triangles of mesh m that do not lie deeper than `depth` inside the closed surface `organ` (a vessel that enters an organ ends just under its surface; the parts
+ *  of it running on through the organ are dropped). The cut ends are left open, for capOpenEnds. */
+export function trimInside(m, organ, depth) {
+  const OV = verticesOf(organ), deep = new Map(), P = m.positions, I = m.indices, keep = [];
+  const isDeep = v => { if (!deep.has(v)) { const p = [P[v * 3], P[v * 3 + 1], P[v * 3 + 2]]; deep.set(v, insideMesh(organ, p) && len(sub(nearest(OV, p), p)) > depth); } return deep.get(v); };
+  for (let t = 0; t < I.length; t += 3) if (!(isDeep(I[t]) && isDeep(I[t + 1]) && isDeep(I[t + 2]))) keep.push(I[t], I[t + 1], I[t + 2]);
+  return {positions: P, indices: new Uint32Array(keep)};
+}
