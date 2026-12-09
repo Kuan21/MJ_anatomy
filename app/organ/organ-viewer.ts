@@ -33,6 +33,8 @@ export function createOrganViewer(host: HTMLDivElement, def: OrganDef, callbacks
   const key = new T.DirectionalLight('#fff6e6', 2.5); key.position.set(-1.5, 3, 4); scene.add(key);
   const fill = new T.DirectionalLight('#a8c8e3', 1.3); fill.position.set(3, 1, -3); scene.add(fill);
   const raycaster = new T.Raycaster(), plane = new T.Plane(new T.Vector3(1, 0, 0), 0);
+  // the one place where the section plane is given to a material (every cut surface of this viewer goes through it)
+  const setClip = (mat: T.Material, on: boolean) => { mat.clippingPlanes = on ? [plane] : []; };
   type Item = {def: OrganPartDef; mesh: T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>; cap?: T.Mesh; stencil?: {back: T.Mesh; front: T.Mesh; quad: T.Mesh<T.PlaneGeometry, T.MeshStandardMaterial>}; box: T.Box3; host?: Item; faint?: boolean};
   const items = new Map<string, Item>(), hostLabels = new Map<string, {zone?: Uint8Array; line?: Uint8Array}>(), markFor = new Map<string, string>();
   const core = new T.Box3();
@@ -70,14 +72,14 @@ export function createOrganViewer(host: HTMLDivElement, def: OrganDef, callbacks
       }
       it.mesh.visible = visible;
       const m = it.mesh.material;
-      m.clippingPlanes = clip ? [plane] : []; const edge = !!d.term && d.mark?.channel === 'line', look = edge ? ORGAN_EDGE_LINE : selected ? ORGAN_SELECT : null;
+      setClip(m, clip); const edge = !!d.term && d.mark?.channel === 'line', look = edge ? ORGAN_EDGE_LINE : selected ? ORGAN_SELECT : null;
       m.color.set(look ? look.fill : d.color); m.emissive.set(look ? look.emissive : '#000000');
       m.opacity = opacity; m.transparent = opacity < 1; m.depthWrite = opacity >= .6;
-      if (it.cap) { it.cap.visible = visible && clip && opacity >= 1 && !d.mark; (it.cap.material as T.MeshStandardMaterial).clippingPlanes = clip ? [plane] : []; }
+      if (it.cap) { it.cap.visible = visible && clip && opacity >= 1 && !d.mark; setClip(it.cap.material as T.Material, clip); }
       if (it.stencil) {
         const on = visible && clip && opacity >= 1 && !d.mark, st = it.stencil;
         st.back.visible = st.front.visible = st.quad.visible = on;
-        (st.back.material as T.Material).clippingPlanes = (st.front.material as T.Material).clippingPlanes = clip ? [plane] : [];
+        setClip(st.back.material as T.Material, clip); setClip(st.front.material as T.Material, clip);
         if (on) {
           const centre = it.box.getCenter(new T.Vector3()); plane.projectPoint(centre, st.quad.position);
           st.quad.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), plane.normal);
