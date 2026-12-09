@@ -1,5 +1,5 @@
 // The trunks of the renal arteries (scripts/patch-renal-artery-trunks.mjs): each side is one continuous round tube from the wall of the abdominal aorta to the start of the divisions at the hilum, cut in two parts
-// (trunk, renal artery) that share one ring, with the hilum shift already applied to every ring as a whole. Checks, on the atlas as it is stored (and on the shifted divisions):
+// (renal artery from the aorta, trunk to the hilum) that share one ring, with the hilum shift already applied to every ring as a whole. Checks, on the atlas as it is stored (and on the shifted divisions):
 //  - the four parts are tubes (rings of 10 vertices plus the centre vertices of the closed ends), the two halves of a side share their ring, and the load-time shift leaves them where they are;
 //  - every ring is a circle of 2.4 to 3.2 mm radius (no flat or twisted section), the radius never grows towards the hilum, consecutive rings are 2.2 to 4.5 mm apart and the line turns by less than 30 degrees between rings;
 //  - the proximal end lies inside the wall of the abdominal aorta (the origin is a clean junction on the side wall: the line leaves the wall, it does not end in mid-air), the tube leaves the aortic wall once;
@@ -19,11 +19,11 @@ const SIDES = M.BAKED_RING_SIDES, ring = (v, i) => { const c = [0, 0, 0]; for (l
 const radii = (v, i, c) => Array.from({length: SIDES}, (_, j) => len(sub([v[(i * SIDES + j) * 3], v[(i * SIDES + j) * 3 + 1], v[(i * SIDES + j) * 3 + 2]], c)));
 assert.deepEqual(M.BAKED.slice().sort(), ['FJ2038', 'FJ2046', 'FJ3476', 'FJ3576']);
 // aorta circle (x, z) at the level of the renal arteries
-const A = pos('FJ1932'), Q = []; for (let i = 0; i < A.length; i += 3) if (A[i + 1] > 1.097 && A[i + 1] < 1.117) Q.push([A[i], A[i + 2]]);
+const A = pos('FJ1932'), Q = []; for (let i = 0; i < A.length; i += 3) if (A[i + 1] > 1.108 && A[i + 1] < 1.134) Q.push([A[i], A[i + 2]]);
 const mx = Q.reduce((s, q) => s + q[0], 0) / Q.length, mz = Q.reduce((s, q) => s + q[1], 0) / Q.length;
 let Suu = 0, Suv = 0, Svv = 0, Suuu = 0, Svvv = 0, Suvv = 0, Svuu = 0; for (const q of Q) { const u = q[0] - mx, v = q[1] - mz; Suu += u * u; Suv += u * v; Svv += v * v; Suuu += u ** 3; Svvv += v ** 3; Suvv += u * v * v; Svuu += v * u * u; }
 const det = Suu * Svv - Suv * Suv, uc = ((Suuu + Suvv) * Svv - (Svvv + Svuu) * Suv) / (2 * det), vc = ((Svvv + Svuu) * Suu - (Suuu + Suvv) * Suv) / (2 * det), aorta = {x: uc + mx, z: vc + mz, r: Math.sqrt(uc * uc + vc * vc + (Suu + Svv) / Q.length)};
-const SIDE = {Left: {prox: 'FJ3476', dist: 'FJ2046', div: ['FJ3458', 'FJ3473', 'FJ3463', 'FJ3475']}, Right: {prox: 'FJ3576', dist: 'FJ2038', div: ['FJ3558', 'FJ3573', 'FJ3575', 'FJ3563']}};
+const SIDE = {Left: {prox: 'FJ2046', dist: 'FJ3476', div: ['FJ3458', 'FJ3473', 'FJ3463', 'FJ3475']}, Right: {prox: 'FJ2038', dist: 'FJ3576', div: ['FJ3558', 'FJ3573', 'FJ3575', 'FJ3563']}};
 // no wall vertex inside a vertebra or disc of T12 to L3 (and 0.4 mm clear of them)
 const grid = new TriGrid(.008);
 for (const id of ['FJ3156', 'FJ3157', 'FJ3159', 'FJ3162', 'FJ3211', 'FJ3212', 'FJ3214']) { const p = part(id), b = bin(p.chunk), idx = new Uint32Array(p.indexCount); for (let i = 0; i < idx.length; i++) idx[i] = b.readUInt32LE(p.indices + i * 4); grid.add(id, pos(id), idx); }
@@ -52,7 +52,7 @@ for (const [side, S] of Object.entries(SIDE)) {
   assert.ok(oblique < .02, `${side}: a ring is not perpendicular to the line (${oblique.toFixed(3)})`);
   // proximal end inside the wall of the aorta, the tube leaves it once
   const out = c => Math.hypot(c[0] - aorta.x, c[2] - aorta.z) - aorta.r;
-  assert.ok(out(cs[0]) < -.0015 && out(cs[0]) > -.005, `${side}: the start of the tube is ${(out(cs[0]) * 1e3).toFixed(1)} mm from the aortic wall (needs to be 1.5 to 5 mm inside)`);
+  assert.ok(out(cs[0]) < -.0075 && out(cs[0]) > -.0105, `${side}: the start of the tube is ${(out(cs[0]) * 1e3).toFixed(1)} mm from the aortic wall (needs to be 7.5 to 10.5 mm inside)`);
   let crossings = 0; for (let i = 1; i < cs.length; i++) if ((out(cs[i - 1]) < 0) !== (out(cs[i]) < 0)) crossings++;
   assert.equal(crossings, 1, `${side}: the line crosses the aortic wall ${crossings} times`);
   // the junction is on the side wall: direction of the line at the wall against the outward radial direction of the aorta

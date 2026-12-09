@@ -1,8 +1,8 @@
 // One-off data fix (same kind as patch-penile-dorsal-arteries.mjs): the source trunks of the renal arteries are two overlapping, very coarse and ragged sleeves (165 and 132 vertices on the left,
 // 119 and 145 on the right, made of long thin slivers), so the artery looks flat and twisted between the aorta and the hilum and meets the aorta in a ragged stump. Both sides are rebuilt here as one continuous
-// round tube (schematic vessel) per side: the centre line is fitted through the source trunk, starts 2.5 mm inside the wall of the abdominal aorta (so the origin is a clean junction on the side wall),
+// round tube (schematic vessel) per side: the centre line is fitted through the source trunk, starts 9 mm inside the wall (about the axis of the aorta) of the abdominal aorta (so the origin is a clean junction on the side wall),
 // and ends where the source trunk ends (the start of the anterior and posterior divisions, which stay as they are). The radius tapers from 3.0 mm to 2.7 mm. The tube is cut in two at its middle: the
-// proximal half is written into the part called trunk (FJ3476 left, FJ3576 right) and the distal half into the part called renal artery (FJ2046 left, FJ2038 right), sharing the ring at the cut, so the two
+// proximal half (the one that leaves the aorta) is written into the part called renal artery (FJ2046 left, FJ2038 right) and the distal half into the part called trunk (FJ3476 left, FJ3576 right), sharing the ring at the cut, so the two
 // source parts no longer overlap each other (they were the same sleeve twice).
 // The hilum order of the atlas (renal vein in front of the renal artery in front of the pelvis) is a load-time shift (app/biomechanics-v2/renal-hilum-shift.ts) that moves each vertex of a part by a smooth
 // forward shift field. A field applied vertex by vertex shears a thin round tube, so for these four parts the shift is applied here, to each ring as a whole: the centre line is shifted with the same field first and the
@@ -19,10 +19,10 @@ import {TriGrid} from './lib/stability-geom.mjs';
 
 const {shiftAt} = await quizModule('app/biomechanics-v2/renal-hilum-shift.ts');
 const root = new URL('../public/models/', import.meta.url), report = process.argv.includes('--report');
-export const SIDES = 10, R_START = .0030, R_END = .0027, INSIDE = .0025, STEP = .0026, MARGIN = .008;
+export const SIDES = 10, R_START = .0030, R_END = .0027, INSIDE = .0090, STEP = .0028, MARGIN = .008;
 const CFG = {
-  Left: {proximal: 'FJ3476', distal: 'FJ2046', sign: 1},
-  Right: {proximal: 'FJ3576', distal: 'FJ2038', sign: -1},
+  Left: {proximal: 'FJ2046', distal: 'FJ3476', sign: 1},
+  Right: {proximal: 'FJ2038', distal: 'FJ3576', sign: -1},
 };
 const AORTA = 'FJ1932';
 const BONES = ['FJ3156', 'FJ3157', 'FJ3159', 'FJ3162', 'FJ3211', 'FJ3212', 'FJ3214'];   // twelfth thoracic to third lumbar vertebra and their discs
@@ -49,7 +49,7 @@ function fit2(ts, ys, ws) {
 /** Circle through the aorta wall near the renal arteries (x, z in the horizontal plane; the aorta is nearly vertical here). */
 function aortaCircle() {
   const P = readPos(partOf(AORTA)), Q = [];
-  for (let i = 0; i < P.length; i += 3) if (P[i + 1] > 1.097 && P[i + 1] < 1.117) Q.push([P[i], P[i + 2]]);
+  for (let i = 0; i < P.length; i += 3) if (P[i + 1] > 1.108 && P[i + 1] < 1.134) Q.push([P[i], P[i + 2]]);
   if (Q.length < 12) throw new Error(`only ${Q.length} aorta vertices at the level of the renal arteries`);
   const mx = Q.reduce((s, q) => s + q[0], 0) / Q.length, mz = Q.reduce((s, q) => s + q[1], 0) / Q.length;
   let Suu = 0, Suv = 0, Svv = 0, Suuu = 0, Svvv = 0, Suvv = 0, Svuu = 0;
@@ -196,8 +196,8 @@ for (const [side, cfg] of Object.entries(CFG)) {
   const T = tube(line, radii);
   // the two halves share the ring at the cut; each part takes as many rings as fit in the source part (vertices and triangles), the distal part about half
   const fit = (p, closedEnds) => Math.min(Math.floor((p.vertexCount - closedEnds) / SIDES), Math.floor((p.indexCount / 3 - closedEnds * SIDES) / (2 * SIDES)) + 1);
-  const nDist = Math.min(fit(dist, 1), Math.ceil((K + 1) / 2)), cut = K - nDist + 1;   // ring shared by the two halves
-  if (cut + 1 > fit(prox, 1)) throw new Error(`${side}: ${cut + 1} rings do not fit in ${cfg.proximal} (room for ${fit(prox, 1)})`);
+  const nProx = Math.min(fit(prox, 1), Math.ceil((K + 1) / 2)), cut = nProx - 1;   // ring shared by the two halves
+  if (K - cut + 1 > fit(dist, 1)) throw new Error(`${side}: ${K - cut + 1} rings do not fit in ${cfg.distal} (room for ${fit(dist, 1)})`);
   const half = (a, b, capStart, capEnd) => {
     const pos = T.positions.slice(a * SIDES * 3, (b + 1) * SIDES * 3), extra = [];
     if (capStart) extra.push(...line[a]);
