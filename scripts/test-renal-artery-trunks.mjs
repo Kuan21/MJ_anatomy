@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {quizModule} from './quiz-modules.mjs';
+import {TriGrid} from './lib/stability-geom.mjs';
 const M = await quizModule('app/biomechanics-v2/renal-hilum-shift.ts');
 const atlas = JSON.parse(fs.readFileSync(new URL('../public/models/atlas.json', import.meta.url), 'utf8')), bins = new Map();
 const bin = i => { if (!bins.has(i)) bins.set(i, fs.readFileSync(new URL('../public' + atlas.chunks[i].url, import.meta.url))); return bins.get(i); };
@@ -23,6 +24,10 @@ const mx = Q.reduce((s, q) => s + q[0], 0) / Q.length, mz = Q.reduce((s, q) => s
 let Suu = 0, Suv = 0, Svv = 0, Suuu = 0, Svvv = 0, Suvv = 0, Svuu = 0; for (const q of Q) { const u = q[0] - mx, v = q[1] - mz; Suu += u * u; Suv += u * v; Svv += v * v; Suuu += u ** 3; Svvv += v ** 3; Suvv += u * v * v; Svuu += v * u * u; }
 const det = Suu * Svv - Suv * Suv, uc = ((Suuu + Suvv) * Svv - (Svvv + Svuu) * Suv) / (2 * det), vc = ((Svvv + Svuu) * Suu - (Suuu + Suvv) * Suv) / (2 * det), aorta = {x: uc + mx, z: vc + mz, r: Math.sqrt(uc * uc + vc * vc + (Suu + Svv) / Q.length)};
 const SIDE = {Left: {prox: 'FJ3476', dist: 'FJ2046', div: ['FJ3458', 'FJ3473', 'FJ3463', 'FJ3475']}, Right: {prox: 'FJ3576', dist: 'FJ2038', div: ['FJ3558', 'FJ3573', 'FJ3575', 'FJ3563']}};
+// no wall vertex inside a vertebra or disc of T12 to L3 (and 0.4 mm clear of them)
+const grid = new TriGrid(.008);
+for (const id of ['FJ3156', 'FJ3157', 'FJ3159', 'FJ3162', 'FJ3211', 'FJ3212', 'FJ3214']) { const p = part(id), b = bin(p.chunk), idx = new Uint32Array(p.indexCount); for (let i = 0; i < idx.length; i++) idx[i] = b.readUInt32LE(p.indices + i * 4); grid.add(id, pos(id), idx); }
+const bonesClear = (id, v) => { for (let i = 0; i < v.length / 3; i++) { const h = grid.nearest(v[i * 3], v[i * 3 + 1], v[i * 3 + 2], .02); if (!h) continue; const inside = (v[i * 3] - h.qx) * h.nx + (v[i * 3 + 1] - h.qy) * h.ny + (v[i * 3 + 2] - h.qz) * h.nz < 0; assert.ok(!inside && h.d > .0004, `${id}: vertex ${i} is ${inside ? 'inside' : (h.d * 1e3).toFixed(2) + ' mm from'} ${h.id ?? 'a vertebra or disc'}`); } };
 let report = [];
 for (const [side, S] of Object.entries(SIDE)) {
   const P = pos(S.prox), D = pos(S.dist), np = Math.floor(P.length / 3 / SIDES), nd = Math.floor(D.length / 3 / SIDES);
@@ -30,6 +35,7 @@ for (const [side, S] of Object.entries(SIDE)) {
   assert.ok(np >= 4 && nd >= 4, `${side}: too few rings (${np}, ${nd})`);
   // the shift leaves the four parts alone
   for (const id of [S.prox, S.dist]) { const x = Float32Array.from(id === S.prox ? P : D); assert.ok(M.shiftHilumPart(id, x)); assert.deepEqual(Array.from(x), Array.from(id === S.prox ? P : D), `${id}: the load-time shift must leave the baked trunk alone`); }
+  bonesClear(S.prox, P); bonesClear(S.dist, D);
   // the halves share their ring
   const last = ring(P, np - 1), first = ring(D, 0); assert.ok(len(sub(last, first)) < 1e-6, `${side}: the halves do not share a ring`);
   for (let j = 0; j < SIDES; j++) for (let k = 0; k < 3; k++) assert.ok(Math.abs(P[((np - 1) * SIDES + j) * 3 + k] - D[j * 3 + k]) < 1e-6, `${side}: ring vertex ${j} differs between the halves`);

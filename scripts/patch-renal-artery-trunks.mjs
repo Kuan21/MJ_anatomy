@@ -15,6 +15,7 @@
 import fs from 'node:fs';
 import {gzipSync} from 'node:zlib';
 import {quizModule} from './quiz-modules.mjs';
+import {TriGrid} from './lib/stability-geom.mjs';
 
 const {shiftAt} = await quizModule('app/biomechanics-v2/renal-hilum-shift.ts');
 const root = new URL('../public/models/', import.meta.url), report = process.argv.includes('--report');
@@ -24,6 +25,8 @@ const CFG = {
   Right: {proximal: 'FJ3576', distal: 'FJ2038', sign: -1},
 };
 const AORTA = 'FJ1932';
+const BONES = ['FJ3156', 'FJ3157', 'FJ3159', 'FJ3162', 'FJ3211', 'FJ3212', 'FJ3214'];   // twelfth thoracic to third lumbar vertebra and their discs
+const BONE_MARGIN = .0006;   // the wall of the tube keeps this far outside the bones
 
 const atlasFile = new URL('atlas.json', root), atlas = JSON.parse(fs.readFileSync(atlasFile, 'utf8')), bins = new Map(), touched = new Map();
 const bin = i => { if (!bins.has(i)) bins.set(i, fs.readFileSync(new URL('..' + atlas.chunks[i].url, root))); return bins.get(i); };
@@ -142,6 +145,39 @@ function writePart(part, pos, idx) {
   part.vertexCount = n; part.indexCount = idx.length; part.bounds = [lo, hi]; touched.set(part.chunk, b);
 }
 
+/** Rings placed again at equal steps along the polyline through `pts` (the first and last points stay). */
+function equalSteps(pts) {
+  const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + len(sub(pts[i], pts[i - 1])));
+  return pts.map((_, k) => { const target = cum[cum.length - 1] * k / (pts.length - 1); let j = 1; while (j < cum.length - 1 && cum[j] < target) j++; const f = (target - cum[j - 1]) / ((cum[j] - cum[j - 1]) || 1); return add(pts[j - 1], mul(sub(pts[j], pts[j - 1]), f)); });
+}
+
+/** The vertebrae and discs beside the renal arteries, as a triangle grid. */
+const boneGrid = (() => { const g = new TriGrid(.008); for (const id of BONES) { const p = partOf(id), pos = readPos(p), b = bin(p.chunk), idx = new Uint32Array(p.indexCount); for (let i = 0; i < idx.length; i++) idx[i] = b.readUInt32LE(p.indices + i * 4); g.add(id, Float32Array.from(pos), idx); } return g; })();
+/**
+ * Moves the line (not the two end rings) off the bones: every wall vertex must lie at least BONE_MARGIN outside the nearest bone (signed distance from the face normal). Each ring that does not is pushed
+ * along the outward normal of the bone under its worst vertex by the shortfall; the pushes are smoothed along the line (a ring never moves alone) and the pass repeats.
+ */
+function clearBones(line, radii) {
+  for (let pass = 0; pass < 80; pass++) {
+    const T = tube(line, radii), push = line.map(() => [0, 0, 0]); let worst = 0;
+    for (let i = 1; i < line.length - 1; i++) {
+      let need = 0, dir = null;
+      for (let j = 0; j < SIDES; j++) {
+        const x = T.positions[(i * SIDES + j) * 3], y = T.positions[(i * SIDES + j) * 3 + 1], z = T.positions[(i * SIDES + j) * 3 + 2], h = boneGrid.nearest(x, y, z, .02); if (!h) continue;
+        const inside = (x - h.qx) * h.nx + (y - h.qy) * h.ny + (z - h.qz) * h.nz < 0, short = inside ? h.d + BONE_MARGIN : BONE_MARGIN - h.d;
+        if (short > need) { need = short; dir = [h.nx, h.ny, h.nz]; }
+      }
+      if (need > 0) { push[i] = mul(dir, need); worst = Math.max(worst, need); }
+    }
+    if (worst < 1e-5) return;
+    // smooth the pushes (eight passes of a 1-2-1 filter keep the ends where they are)
+    for (let k = 0; k < 8; k++) { const old = push.map(p => p.slice()); for (let i = 1; i < line.length - 1; i++) push[i] = add(add(mul(old[i - 1], .25), mul(old[i], .5)), mul(old[i + 1], .25)); }
+    for (let i = 1; i < line.length - 1; i++) line[i] = add(line[i], mul(push[i], 1.6));
+    const even = equalSteps(line); for (let i = 0; i < line.length; i++) line[i] = even[i];
+  }
+  throw new Error('the renal artery could not be moved clear of the vertebrae');
+}
+
 const aorta = aortaCircle();
 console.log(`aorta at the level of the renal arteries: centre x ${(aorta.x * 1000).toFixed(1)} z ${(aorta.z * 1000).toFixed(1)} mm, radius ${(aorta.r * 1000).toFixed(1)} mm`);
 let triDelta = 0, done = 0; const courses = {};
@@ -154,11 +190,10 @@ for (const [side, cfg] of Object.entries(CFG)) {
   // shift each centre point with the hilum field (millimetres in the field), the rings are built round on the shifted line
   const shiftedLine = cv.pts.map(p => { const dz = shiftAt('FJ2046', side, 'artery', p[0] * 1e3, p[1] * 1e3, p[2] * 1e3); return [p[0], p[1], p[2] + dz * 1e-3]; });
   // the field stretches the line where it changes fast, so the rings are placed again at equal steps along the shifted line
-  const line = (() => {
-    const cum = [0]; for (let i = 1; i < shiftedLine.length; i++) cum.push(cum[i - 1] + len(sub(shiftedLine[i], shiftedLine[i - 1])));
-    return shiftedLine.map((_, k) => { const target = cum[cum.length - 1] * k / (shiftedLine.length - 1); let j = 1; while (j < cum.length - 1 && cum[j] < target) j++; const f = (target - cum[j - 1]) / ((cum[j] - cum[j - 1]) || 1); return add(shiftedLine[j - 1], mul(sub(shiftedLine[j], shiftedLine[j - 1]), f)); });
-  })();
-  const radii = line.map((_, i) => R_START + (R_END - R_START) * i / (K - 1)), T = tube(line, radii);
+  const line = equalSteps(shiftedLine);
+  const radii = line.map((_, i) => R_START + (R_END - R_START) * i / (K - 1));
+  clearBones(line, radii);
+  const T = tube(line, radii);
   // the two halves share the ring at the cut; each part takes as many rings as fit in the source part (vertices and triangles), the distal part about half
   const fit = (p, closedEnds) => Math.min(Math.floor((p.vertexCount - closedEnds) / SIDES), Math.floor((p.indexCount / 3 - closedEnds * SIDES) / (2 * SIDES)) + 1);
   const nDist = Math.min(fit(dist, 1), Math.ceil((K + 1) / 2)), cut = K - nDist + 1;   // ring shared by the two halves
