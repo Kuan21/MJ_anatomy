@@ -12,6 +12,12 @@ const byId = new Map(parts.map(p => [p.id, p]));
 export function loaded(id, apply = true) {
   const p = byId.get(id); if (!p) return null;
   const g = geometry(p), pos = new Float32Array(g.positions); if (apply) M.shiftHilumPart(id, pos);
+  // the round trunks of the renal arteries (BAKED) are stored already shifted (ring by ring); their source frame is that position less the field at each ring centre
+  else if (M.BAKED.includes(id)) {
+    const r = M.roleOf(id), S = M.BAKED_RING_SIDES, n = pos.length / 3, rings = Math.floor(n / S);
+    for (let k = 0; k < rings; k++) { const c = [0, 0, 0]; for (let j = 0; j < S; j++) for (let a = 0; a < 3; a++) c[a] += pos[(k * S + j) * 3 + a] / S; const dz = M.shiftAt(id, r.side, r.role, c[0] * 1e3, c[1] * 1e3, c[2] * 1e3) * 1e-3; for (let j = 0; j < S; j++) pos[(k * S + j) * 3 + 2] -= dz; }
+    for (let v = rings * S; v < n; v++) { const dz = M.shiftAt(id, r.side, r.role, pos[v * 3] * 1e3, pos[v * 3 + 1] * 1e3, pos[v * 3 + 2] * 1e3) * 1e-3; pos[v * 3 + 2] -= dz; }
+  }
   return {id, name: p.name, pos, idx: g.indices};
 }
 const ids = (side, role) => M.PARTS[side][role].flatMap(id => [id, id + '-END']).filter(id => byId.has(id));

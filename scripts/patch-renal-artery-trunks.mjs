@@ -17,7 +17,7 @@ import {gzipSync} from 'node:zlib';
 import {quizModule} from './quiz-modules.mjs';
 import {TriGrid} from './lib/stability-geom.mjs';
 
-const {shiftAt} = await quizModule('app/biomechanics-v2/renal-hilum-shift.ts');
+const M = await quizModule('app/biomechanics-v2/renal-hilum-shift.ts'), {shiftAt} = M;
 const root = new URL('../public/models/', import.meta.url), report = process.argv.includes('--report');
 export const SIDES = 10, R_START = .0030, R_END = .0027, INSIDE = .0090, STEP = .0028, MARGIN = .008;
 const CFG = {
@@ -25,8 +25,10 @@ const CFG = {
   Right: {proximal: 'FJ2038', distal: 'FJ3576', sign: -1},
 };
 const AORTA = 'FJ1932';
+// small branches that leave the old trunk (inferior suprarenal artery, ureteric branch of the renal artery): their root vertices follow onto the wall of the new tube
+const BRANCHES = {Left: ['FJ3467', 'FJ3481'], Right: ['FJ3584', 'FJ3581']}, TOUCH = .0015, FADE = .005;
 const BONES = ['FJ3156', 'FJ3157', 'FJ3159', 'FJ3162', 'FJ3211', 'FJ3212', 'FJ3214'];   // twelfth thoracic to third lumbar vertebra and their discs
-const BONE_MARGIN = .0006;   // the wall of the tube keeps this far outside the bones
+const BONE_MARGIN = -.0012;   // the wall of the tube may lie at most this far (1.2 mm) inside the bones: the vertebrae and discs here are in front of the vein (the renal vein, kept in front of the artery, lies in the same place), so a tube clear of them would have to pass in front of the vein
 
 const atlasFile = new URL('atlas.json', root), atlas = JSON.parse(fs.readFileSync(atlasFile, 'utf8')), bins = new Map(), touched = new Map();
 const bin = i => { if (!bins.has(i)) bins.set(i, fs.readFileSync(new URL('..' + atlas.chunks[i].url, root))); return bins.get(i); };
@@ -164,7 +166,7 @@ function clearBones(line, radii) {
       let need = 0, dir = null;
       for (let j = 0; j < SIDES; j++) {
         const x = T.positions[(i * SIDES + j) * 3], y = T.positions[(i * SIDES + j) * 3 + 1], z = T.positions[(i * SIDES + j) * 3 + 2], h = boneGrid.nearest(x, y, z, .02); if (!h) continue;
-        const inside = (x - h.qx) * h.nx + (y - h.qy) * h.ny + (z - h.qz) * h.nz < 0, short = inside ? h.d + BONE_MARGIN : BONE_MARGIN - h.d;
+        const inside = (x - h.qx) * h.nx + (y - h.qy) * h.ny + (z - h.qz) * h.nz < 0, short = inside ? h.d + BONE_MARGIN : BONE_MARGIN - h.d;   // (BONE_MARGIN is negative: a vertex may be inside by up to its size)
         if (short > need) { need = short; dir = [h.nx, h.ny, h.nz]; }
       }
       if (need > 0) { push[i] = mul(dir, need); worst = Math.max(worst, need); }
@@ -178,11 +180,44 @@ function clearBones(line, radii) {
   throw new Error('the renal artery could not be moved clear of the vertebrae');
 }
 
+/** Closest point on the polyline `line` to p, and the tube radius there. */
+function onLine(line, radii, p) {
+  let best = null;
+  for (let i = 1; i < line.length; i++) {
+    const a = line[i - 1], ab = sub(line[i], a), t = Math.max(0, Math.min(1, dot(sub(p, a), ab) / (dot(ab, ab) || 1e-12))), c = add(a, mul(ab, t)), d = len(sub(p, c));
+    if (!best || d < best.d) best = {d, c, r: radii[i - 1] + (radii[i] - radii[i - 1]) * t};
+  }
+  return best;
+}
+/**
+ * The branches that touched the old trunk (a vertex within TOUCH of it) are laid onto the wall of the new tube: the vertex moves to the nearest point of the wall, the move fades out over FADE
+ * with the distance from the old trunk, so the rest of the branch stays. The branch is shifted by the hilum field at load time while the tube already is: the move is made in the shifted frame and
+ * the field at the vertex is taken off again.
+ */
+function followBranches(side, oldGrid, line, radii) {
+  for (const id of BRANCHES[side]) {
+    const part = partOf(id), pos = readPos(part), b = bin(part.chunk), idx = new Uint32Array(part.indexCount); for (let i = 0; i < idx.length; i++) idx[i] = b.readUInt32LE(part.indices + i * 4);
+    const role = M.roleOf(id); if (!role) throw new Error(`${id} is not a hilum part`);
+    let moved = 0, worst = 0, skipped = 0, skippedTouch = 0;
+    for (let v = 0; v < pos.length / 3; v++) {
+      const p = [pos[v * 3], pos[v * 3 + 1], pos[v * 3 + 2]], h = oldGrid.nearest(p[0], p[1], p[2], FADE); if (!h) continue;
+      const w = h.d <= TOUCH ? 1 : 1 - ((h.d - TOUCH) / (FADE - TOUCH)) ** 2 * (3 - 2 * (h.d - TOUCH) / (FADE - TOUCH)), dz = M.shiftAt(id, role.side, role.role, p[0] * 1e3, p[1] * 1e3, p[2] * 1e3) * 1e-3;
+      const q = [p[0], p[1], p[2] + dz], o = onLine(line, radii, q), target = o.d < 1e-9 ? q : add(o.c, mul(sub(q, o.c), o.r / o.d));
+      // touching the old trunk: onto the wall of the new tube (the vertex is then within a fraction of a millimetre of it); further away it only follows a part of the way
+      const move = sub(target, q); if (len(move) > .008) { skipped++; if (h.d <= TOUCH) skippedTouch++; continue; }
+      for (let k = 0; k < 3; k++) pos[v * 3 + k] += move[k] * w; moved++; worst = Math.max(worst, len(move) * w);
+    }
+    console.log(`  ${id}: ${moved} vertices laid onto the new tube (largest move ${(worst * 1e3).toFixed(1)} mm); ${skipped} too far to follow (${skippedTouch} of them touched the old trunk)`);
+    writePart(part, pos, idx);
+  }
+}
+
 const aorta = aortaCircle();
 console.log(`aorta at the level of the renal arteries: centre x ${(aorta.x * 1000).toFixed(1)} z ${(aorta.z * 1000).toFixed(1)} mm, radius ${(aorta.r * 1000).toFixed(1)} mm`);
 let triDelta = 0, done = 0; const courses = {};
 for (const [side, cfg] of Object.entries(CFG)) {
-  const prox = partOf(cfg.proximal), dist = partOf(cfg.distal);
+  const prox = partOf(cfg.proximal), dist = partOf(cfg.distal), oldGrid = new TriGrid(.006);
+  for (const part of [prox, dist]) { const b = bin(part.chunk), idx = new Uint32Array(part.indexCount); for (let i = 0; i < idx.length; i++) idx[i] = b.readUInt32LE(part.indices + i * 4); oldGrid.add(part.id, Float32Array.from(readPos(part)), idx); }
   if (prox.vertexCount % SIDES === 1 && dist.vertexCount % SIDES === 1) { console.log(`${side}: already rebuilt`); done++; continue; }
   const cv = course(side, aorta), K = cv.pts.length;
   console.log(`${side}: course ${(cv.length * 1000).toFixed(1)} mm in ${K} rings; residual of the fit up to ${(Math.max(...cv.residual) * 1000).toFixed(1)} mm; start ${cv.pts[0].map(x => (x * 1000).toFixed(1))} end ${cv.pts[K - 1].map(x => (x * 1000).toFixed(1))}`);
@@ -207,6 +242,7 @@ for (const [side, cfg] of Object.entries(CFG)) {
   const pr = half(0, cut, true, false), ds = half(cut, K - 1, false, true);
   const before = prox.indexCount / 3 + dist.indexCount / 3;
   writePart(prox, pr.positions, pr.idx); writePart(dist, ds.positions, ds.idx);
+  followBranches(side, oldGrid, line, radii);
   triDelta += (prox.indexCount + dist.indexCount) / 3 - before;
   console.log(`  ${cfg.proximal}: ${prox.vertexCount} vertices, ${prox.indexCount / 3} triangles; ${cfg.distal}: ${dist.vertexCount} vertices, ${dist.indexCount / 3} triangles`);
 }

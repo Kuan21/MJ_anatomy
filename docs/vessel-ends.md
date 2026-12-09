@@ -1,14 +1,14 @@
 # 血管末端審核
 
-共檢查 9858 個血管末端（動脈與靜脈；每個血管網格的各分支尖端）。
+共檢查 9835 個血管末端（動脈與靜脈；每個血管網格的各分支尖端）。
 
 | 處理 | 數量 | 說明 |
 | --- | ---: | --- |
-| 原本已相連 | 3081 | 末端接到同類型的上游或分支血管，不處理 |
-| 補接（connector） | 487 | 12 mm 內有同類型血管，加一條細而彎的連接管，接回母血管 |
+| 原本已相連 | 3049 | 末端接到同類型的上游或分支血管，不處理 |
+| 補接（connector） | 489 | 12 mm 內有同類型血管，加一條細而彎的連接管，接回母血管 |
 | 樣條橋接（bridge） | 285 | 上肢與下肢：下一段血管距離大於本段管徑一半者，加一條口徑漸變的樣條連接管（半徑由本段漸變到下一段），取代簡單連接管 |
-| 漸細（fade） | 2807 | 半徑 1.8 mm 以下的小血管，真實解剖上止於肌肉、器官或筋膜；末端收成尖端，資料卡註明「末端逐漸變細，進入周圍組織」 |
-| 進入器官／其他（enters） | 3198 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
+| 漸細（fade） | 2808 | 半徑 1.8 mm 以下的小血管，真實解剖上止於肌肉、器官或筋膜；末端收成尖端，資料卡註明「末端逐漸變細，進入周圍組織」 |
+| 進入器官／其他（enters） | 3204 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
 
 ## 補接與未處理清單
 
@@ -94,12 +94,14 @@
 | Set of anterior intercostal veins (FJ1994) | enters × 16 | 0 | 9 | 0 |
 | Right subcostal vein (FJ1995) | enters × 2 | 0 | 19.6 | 0.4 |
 | Right musculophrenic vein (FJ1996) | enters × 18 | 0 | 3.2 | 0.5 |
+| Right renal artery (FJ2038) | gap × 2 | 2.9 | 3.2 | 5.9 |
 | Right anterior segmental artery (FJ2041) | enters × 1 | 2.1 | 15.9 | 6.1 |
 | Superior segmental branch of right renal artery (FJ2042) | gap × 1 | 1.5 | 4.3 | 9 |
 | Inferior segmental branch of right renal artery (FJ2043) | gap × 1 | 1.9 | 5.2 | 5.2 |
 | Right anterior segmental artery (FJ2044) | enters × 1 | 1.9 | 20.9 | 4.3 |
 | Posterior segmental branch of right renal artery (FJ2045) | enters × 3 | 1.9 | 5.9 | 0.8 |
 | Posterior segmental branch of right renal artery (FJ2045) | gap × 2 | 2.2 | 4 | 7.3 |
+| Left renal artery (FJ2046) | enters × 1 | 2.8 | 5.8 | 2.9 |
 | Inferior segmental branch of left renal artery (FJ2049) | gap × 2 | 1.8 | 5 | 6.9 |
 | Inferior segmental branch of left renal artery (FJ2049) | enters × 2 | 2.1 | 3.3 | 0.3 |
 | Posterior segmental branch of left renal artery (FJ2054) | gap × 1 | 1.6 | 3.4 | 6.2 |
@@ -588,7 +590,7 @@
 | Inferior pancreatic artery (FJ3444) | enters × 1 | 0 | 5.3 | 0.5 |
 | Inferior phrenic vein (FJ3447) | enters × 9 | 0 | 3 | 0.1 |
 | Inferior phrenic vein (FJ3448) | enters × 3 | 0 | 9 | 0 |
-| Anterior division of left renal artery (FJ3463) | enters × 1 | 0 | 2.8 | 7 |
+| Anterior division of left renal artery (FJ3463) | enters × 2 | 0 | 2.7 | 7 |
 | Left common iliac artery (FJ3464) | enters × 4 | 0 | 3.4 | 5.7 |
 | Left common iliac vein (FJ3465) | enters × 9 | 0 | 3.7 | 1 |
 | Left external iliac artery (FJ3466) | gap × 1 | 2.6 | 3 | 13.5 |
@@ -599,6 +601,7 @@
 | Left internal iliac vein (FJ3470) | enters × 1 | 0 | 11.2 | 0.2 |
 | Left internal iliac vein (FJ3471) | enters × 4 | 2 | 7.3 | 0.1 |
 | Left middle suprarenal artery (FJ3472) | enters × 1 | 0 | 3.7 | 0.5 |
+| Trunk of left renal artery (FJ3476) | enters × 1 | 2.8 | 2.6 | 2.5 |
 | Left renal vein (FJ3477) | enters × 6 | 2.5 | 2.9 | 1.2 |
 | Left renal vein (FJ3477) | gap × 5 | 2.9 | 5.8 | 5.4 |
 | Left subclavian artery (FJ3479) | enters × 10 | 2.5 | 2.6 | 0 |
@@ -657,6 +660,7 @@
 | Right internal iliac vein (FJ3571) | enters × 2 | 1.9 | 13 | 0.2 |
 | Right internal iliac vein (FJ3572) | enters × 7 | 1.8 | 3.1 | 1.6 |
 | Posterior division of right renal artery (FJ3574) | gap × 1 | 0.4 | 4.3 | 9.6 |
+| Trunk of right renal artery (FJ3576) | enters × 3 | 2.9 | 2.8 | 0.6 |
 | Right renal vein (FJ3577) | enters × 2 | 0 | 3.2 | 3.4 |
 | Right renal vein (FJ3577) | gap × 1 | 1.8 | 5.2 | 7.2 |
 | Right subclavian artery (FJ3579) | enters × 8 | 2.7 | 2.5 | 0.5 |

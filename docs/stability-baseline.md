@@ -9,8 +9,8 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | check | violations |
 |---|---|
 | Fragments | 31 |
-| Vessel, nerve and tendon walls inside bone | 415 |
-| Coincident faces (z-fighting) | 72 |
+| Vessel, nerve and tendon walls inside bone | 414 |
+| Coincident faces (z-fighting) | 71 |
 | Straight cuts in meshes | 35 |
 | Triangle stretch over 2x in the limit poses | 133 |
 | Structures that leave their bone in the limit poses | 150 |
@@ -51,7 +51,7 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Acromial branch of left thoraco-acromial artery | 1 | 使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項 |
 | Right ulnar artery | 1 | 使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項 |
 
-## Vessel, nerve and tendon walls inside bone (415)
+## Vessel, nerve and tendon walls inside bone (414)
 
 | structure | size | detail |
 |---|---|---|
@@ -88,7 +88,6 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Set of anterior intercostal veins | 3.1 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
 | Set of anterior intercostal veins | 3.2 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
 | Right musculophrenic vein | 3 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
-| Right renal artery | 3.2 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
 | Right dorsalis pedis artery | 2.7 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
 | Descending branch of right lateral circumflex femoral artery | 2.8 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
 | Descending branch of left lateral circumflex femoral artery | 3 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
@@ -471,7 +470,7 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Vestibulocochlear nerve (VIII).r | 4.7 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
 | Left posterior interosseous artery | 6.5 | 使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項 |
 
-## Coincident faces (z-fighting) (72)
+## Coincident faces (z-fighting) (71)
 
 | structure | size | detail |
 |---|---|---|
@@ -525,7 +524,6 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Superior mesenteric artery | 430 | faces coincide with Superior mesenteric artery: two layers share the same surface; to be offset or one of them removed |
 | Celiac artery | 238 | faces coincide with Celiac trunk: two layers share the same surface; to be offset or one of them removed |
 | Marginal colic artery | 718 | faces coincide with Marginal artery of colon: two layers share the same surface; to be offset or one of them removed |
-| Left renal artery | 105 | faces coincide with Trunk of left renal artery: two layers share the same surface; to be offset or one of them removed |
 | Left superficial epigastric vein | 193 | faces coincide with Left superior epigastric vein: two layers share the same surface; to be offset or one of them removed |
 | Right medial plantar artery | 253 | 原本重疊，零件縮小後超過門檻；下肢，考試後修（2026-11-16 經使用者暫時核准） |
 | Right popliteal artery | 123 | 原本重疊，零件縮小後超過門檻；下肢，考試後修（2026-11-16 經使用者暫時核准） |

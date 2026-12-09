@@ -24,10 +24,10 @@ const mx = Q.reduce((s, q) => s + q[0], 0) / Q.length, mz = Q.reduce((s, q) => s
 let Suu = 0, Suv = 0, Svv = 0, Suuu = 0, Svvv = 0, Suvv = 0, Svuu = 0; for (const q of Q) { const u = q[0] - mx, v = q[1] - mz; Suu += u * u; Suv += u * v; Svv += v * v; Suuu += u ** 3; Svvv += v ** 3; Suvv += u * v * v; Svuu += v * u * u; }
 const det = Suu * Svv - Suv * Suv, uc = ((Suuu + Suvv) * Svv - (Svvv + Svuu) * Suv) / (2 * det), vc = ((Svvv + Svuu) * Suu - (Suuu + Suvv) * Suv) / (2 * det), aorta = {x: uc + mx, z: vc + mz, r: Math.sqrt(uc * uc + vc * vc + (Suu + Svv) / Q.length)};
 const SIDE = {Left: {prox: 'FJ2046', dist: 'FJ3476', div: ['FJ3458', 'FJ3473', 'FJ3463', 'FJ3475']}, Right: {prox: 'FJ2038', dist: 'FJ3576', div: ['FJ3558', 'FJ3573', 'FJ3575', 'FJ3563']}};
-// no wall vertex inside a vertebra or disc of T12 to L3 (and 0.4 mm clear of them)
+// no wall vertex deeper than 1.3 mm inside a vertebra or disc of T12 to L3 (the stability check counts 2 mm; the renal vein, which must stay in front of the artery, lies in the same place as the bones in front of it)
 const grid = new TriGrid(.008);
 for (const id of ['FJ3156', 'FJ3157', 'FJ3159', 'FJ3162', 'FJ3211', 'FJ3212', 'FJ3214']) { const p = part(id), b = bin(p.chunk), idx = new Uint32Array(p.indexCount); for (let i = 0; i < idx.length; i++) idx[i] = b.readUInt32LE(p.indices + i * 4); grid.add(id, pos(id), idx); }
-const bonesClear = (id, v) => { for (let i = 0; i < v.length / 3; i++) { const h = grid.nearest(v[i * 3], v[i * 3 + 1], v[i * 3 + 2], .02); if (!h) continue; const inside = (v[i * 3] - h.qx) * h.nx + (v[i * 3 + 1] - h.qy) * h.ny + (v[i * 3 + 2] - h.qz) * h.nz < 0; assert.ok(!inside && h.d > .0004, `${id}: vertex ${i} is ${inside ? 'inside' : (h.d * 1e3).toFixed(2) + ' mm from'} ${h.id ?? 'a vertebra or disc'}`); } };
+const bonesClear = (id, v) => { for (let i = 0; i < v.length / 3; i++) { const h = grid.nearest(v[i * 3], v[i * 3 + 1], v[i * 3 + 2], .02); if (!h) continue; const inside = (v[i * 3] - h.qx) * h.nx + (v[i * 3 + 1] - h.qy) * h.ny + (v[i * 3 + 2] - h.qz) * h.nz < 0; assert.ok(!inside || h.d <= .0013, `${id}: vertex ${i} is ${(h.d * 1e3).toFixed(2)} mm inside a vertebra or disc (at most 1.3 mm)`); } };
 let report = [];
 for (const [side, S] of Object.entries(SIDE)) {
   const P = pos(S.prox), D = pos(S.dist), np = Math.floor(P.length / 3 / SIDES), nd = Math.floor(D.length / 3 / SIDES);
