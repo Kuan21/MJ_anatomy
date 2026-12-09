@@ -6,9 +6,9 @@
 
 | 類別 | 不重複詞數 | 意思 |
 |---|---|---|
-| 一、已有 | 1380 | 模型有，而且可以用搜尋／圖層揀到 |
+| 一、已有 | 1384 | 模型有，而且可以用搜尋／圖層揀到 |
 | 二、模型有但 UI 搵唔到 | 0 | 模型有幾何，但搜尋唔到（見下面清單；已修好者會喺「修復」一節列明） |
-| 三、模型冇 | 1008 | 交俾第 2 部分補模型 |
+| 三、模型冇 | 1004 | 交俾第 2 部分補模型 |
 | 骨性標誌 | 215 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
 | 雜訊（已略去） | 650 | 唔係解剖結構 |
 
@@ -93,7 +93,7 @@
 
 ## 神經系統　`20250321_解剖_神經系統__W5_2`
 
-已有 48　·　UI 搵唔到 0　·　模型冇 68　·　骨標誌 6　·　雜訊 26
+已有 49　·　UI 搵唔到 0　·　模型冇 67　·　骨標誌 6　·　雜訊 26
 
 **三、模型冇**
 
@@ -121,7 +121,6 @@
 - Communicating branches
 - Preganglionic neuron Automatic ganglion
 - Postganglionic neuron Automatic ganglion
-- prevertebral ganglion
 - Terminal ganglia Ciliary ganglion
 - CN IX Otic ganglion
 - Ventriculus tertius
@@ -273,7 +272,7 @@
 
 ## 腹部 III　`20250606_解剖_腹部III_謝___W16`
 
-已有 137　·　UI 搵唔到 0　·　模型冇 118　·　骨標誌 4　·　雜訊 33
+已有 138　·　UI 搵唔到 0　·　模型冇 117　·　骨標誌 4　·　雜訊 33
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -384,7 +383,6 @@
 - presynaptic（突觸前）
 - postganglionic（節後）
 - postsynaptic（突觸後）
-- prevertebral（椎前）
 - preaortic（主動脈前）
 - paravertebral（椎旁）
 - sympathetic ganglion chain（交感神經鏈）
@@ -841,7 +839,7 @@
 
 ## 頸部 II　`解剖_1020`
 
-已有 102　·　UI 搵唔到 0　·　模型冇 57　·　骨標誌 16　·　雜訊 45
+已有 104　·　UI 搵唔到 0　·　模型冇 55　·　骨標誌 16　·　雜訊 45
 
 **三、模型冇**
 
@@ -851,8 +849,6 @@
 - Submental triangle（頦下三角）
 - Submandibular triangle（下頷下三角）
 - Investing Fascia（頸部深筋膜的包覆層）
-- Prevertebral Fascia（頸部深筋膜的椎前層）
-- Pretracheal Fascia（頸部深筋膜的氣管前層）
 - greater Occipital triangle cervical a
 - Posterior Triangle Supraclavian triangle
 - Cervical Carotid triangle Plexus
@@ -1104,7 +1100,7 @@
 
 ## 頸部 III　`解剖_1124-2_頸III_`
 
-已有 69　·　UI 搵唔到 0　·　模型冇 40　·　骨標誌 3　·　雜訊 27
+已有 70　·　UI 搵唔到 0　·　模型冇 39　·　骨標誌 3　·　雜訊 27
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -1132,7 +1128,6 @@
 - intrinsic laryngeal muscles
 - Superficial cervical lymph nodes
 - deep cervical lymph nodes
-- prevertebral fascia
 - cricopharyngeus m
 - cervical sympathetic ganglia（交感神經）
 - reccurent laryngeal（喉返神經）
