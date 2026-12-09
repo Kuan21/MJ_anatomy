@@ -16,7 +16,7 @@ export const PREVERTEBRAL = {
     'Left inferior pharyngeal constrictor', 'Right inferior pharyngeal constrictor', 'Left middle pharyngeal constrictor', 'Right middle pharyngeal constrictor', 'Left superior pharyngeal constrictor', 'Right superior pharyngeal constrictor',
     'Pharyngeal raphe', 'Left inferior thyroid artery', 'Right inferior thyroid artery', 'Thyroid gland', 'Cricoid cartilage', 'Thyroid cartilage', 'Hyoid bone',
     'Vagus nerve (X).l', 'Vagus nerve (X).r', 'Left recurrent laryngeal nerve', 'Right recurrent laryngeal nerve'],
-  x: [-.046, .046], y: [1.428, 1.568], dx: .0025, dy: .0025, gap: .0006, thick: .0005,
+  x: [-.046, .046], y: [1.433, 1.568], dx: .0025, dy: .0025, gap: .0006, thick: .0005,
 };
 export const PRETRACHEAL = {
   cover: ['Thyroid gland', 'Isthmus of thyroid gland', 'Pyramidal lobe of thyroid gland', 'Trachea', 'Cricoid cartilage', 'Median cricothyroid ligament', 'Oblique part of left cricothyroid', 'Straight part of left cricothyroid',
@@ -36,36 +36,49 @@ export function fasciaSheet(U, {cover, avoid, x: [x0, x1], y: [y0, y1], dx, dy, 
   for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) { const x = x0 + i * dx, y = y1 - j * dy; let best = null;
     for (const n of names) { const h = U.rayHit(n, [x, y, .09], [0, 0, -1]); if (h && (best === null || h.point[2] > best)) best = h.point[2]; }
     hit.push(best); }
+  // close notches in the outline (two cells deep): grow the covered area by two rings (a new point takes the mean depth of its covered neighbours), shrink it back by two rings, and keep
+  // what was added inside the original outline, so that the edge of the sheet does not follow every step of the covered meshes
+  const ring = (val, grow) => val.map((v, k) => { const i = k % (nx + 1), j = Math.floor(k / (nx + 1)), nb = [];
+    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { if (!a && !b) continue; const ii = i + a, jj = j + b; nb.push(ii < 0 || ii > nx || jj < 0 || jj > ny ? null : val[id(ii, jj)]); }
+    if (grow) { if (v !== null) return v; const q = nb.filter(x => x !== null); return q.length ? q.reduce((x, y) => x + y, 0) / q.length : null; }
+    return v !== null && nb.every(x => x !== null) ? v : null; });
+  let closed = ring(ring(hit, true), true); closed = ring(ring(closed, false), false);
+  for (let k = 0; k < hit.length; k++) if (hit[k] === null && closed[k] !== null) hit[k] = closed[k];
   const ok = hit.map(h => h !== null), floor = hit.map(h => h === null ? null : h + gap + thick);   // the back face stays `gap` in front of the covered surface
   // smooth (box filter over valid neighbours, four passes), never below the floor: the sheet bridges grooves between the covered structures instead of dipping into them
   let z = floor.slice();
   for (let pass = 0; pass < 4; pass++) z = z.map((v, k) => { if (!ok[k]) return v; const i = k % (nx + 1), j = Math.floor(k / (nx + 1)); let s = 0, c = 0;
     for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const ii = i + a, jj = j + b; if (ii < 0 || ii > nx || jj < 0 || jj > ny || !ok[id(ii, jj)]) continue; s += z[id(ii, jj)]; c++; }
     return Math.max(s / c, floor[k]); });
-  // neighbours the sheet must not enter: pull the vertex back towards the covered surface, then make it thinner and closer (down to 0.2 mm gap, 0.2 mm thick) while that clears them; otherwise drop it
-  const contact = [], th = hit.map(() => thick), front = k => { const i = k % (nx + 1), j = Math.floor(k / (nx + 1)); return [x0 + i * dx, y1 - j * dy, z[k]]; };
+  // neighbours the sheet must not enter: pull the vertex back towards the covered surface, then make it thinner and closer (down to 0.2 mm gap, 0.2 mm thick) while that clears them
+  const dropped = [], contact = [], th = hit.map(() => thick), front = k => { const i = k % (nx + 1), j = Math.floor(k / (nx + 1)); return [x0 + i * dx, y1 - j * dy, z[k]]; };
   const blocked = p => shun.some(({nm, m}) => { const d = U.dist(nm, p); return d < .00015 || (d < .02 && inside(m, p)); });
   const clear = (k, zz, t) => { const p = [...front(k).slice(0, 2), zz]; return !blocked(p) && !blocked([p[0], p[1], zz - t]); };
   for (let k = 0; k < z.length; k++) { if (!ok[k] || clear(k, z[k], th[k])) continue; let found = false;
     for (const [g, t] of [[gap, thick], [.0003, .0003], [.0002, .0002]]) { for (let zz = z[k]; zz >= hit[k] + g + t - 1e-9 && !found; zz -= .0002) if (clear(k, zz, t)) { z[k] = zz; th[k] = t; found = true; } if (found) break; }
     if (found) continue;
-    // where a neighbour already touches or enters the covered surface (the meshes overlap before anything is added), the sheet lies on the covered surface at the thinnest setting and is listed by the measuring script
+    // where a neighbour already touches or enters the covered surface (the meshes overlap before anything is added), or the space between them is too narrow for the sheet, the sheet lies on the
+    // covered surface at the thinnest setting (0.2 mm gap, 0.2 mm thick) instead of leaving a hole; both are counted by the measuring script
     const p = [...front(k).slice(0, 2), hit[k] + .0002];
-    if (blocked(p)) { z[k] = hit[k] + .0004; th[k] = .0002; contact.push(k); } else ok[k] = false; }
-  // keep cells whose four corners are valid; drop isolated islands smaller than 6 cells
-  const cells = [];
-  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const c = [id(i, j), id(i + 1, j), id(i + 1, j + 1), id(i, j + 1)]; if (c.every(k => ok[k])) cells.push({i, j, c}); }
+    if (blocked(p)) { z[k] = hit[k] + .0004; th[k] = .0002; contact.push(k); } else { z[k] = hit[k] + .0004; th[k] = .0002; dropped.push([...p, shun.filter(({nm}) => U.dist(nm, p) < .003).map(({nm}) => nm).join('+')]); } }
+  // keep cells whose four corners are valid, dropping islands smaller than 6 cells; along the edge, a cell with three valid corners keeps the triangle of those three, so the outline runs
+  // diagonally instead of in steps
+  const cells = [], part = [];
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const c = [id(i, j), id(i + 1, j), id(i + 1, j + 1), id(i, j + 1)], v = c.filter(k => ok[k]).length;
+    if (v === 4) cells.push({i, j, c}); else if (v === 3) part.push({i, j, c: c.filter(k => ok[k])}); }
   const key = (i, j) => `${i},${j}`, at = new Map(cells.map(c => [key(c.i, c.j), c])), group = new Map();
   for (const c of cells) { if (group.has(c)) continue; const comp = [c], q = [c]; group.set(c, comp);
     while (q.length) { const d = q.pop(); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const e = at.get(key(d.i + a, d.j + b)); if (e && !group.has(e)) { group.set(e, comp); comp.push(e); q.push(e); } } } }
+  const big = c => c && group.get(c).length >= 6;
   const pos = [], idx = new Map(), faces = [];
   const vert = k => { if (!idx.has(k)) { idx.set(k, pos.length); pos.push(front(k)); } return idx.get(k); };
-  for (const c of cells) if (group.get(c).length >= 6) faces.push([vert(c.c[0]), vert(c.c[1]), vert(c.c[2])], [vert(c.c[0]), vert(c.c[2]), vert(c.c[3])]);
+  for (const c of cells) if (big(c)) faces.push([vert(c.c[0]), vert(c.c[1]), vert(c.c[2])], [vert(c.c[0]), vert(c.c[2]), vert(c.c[3])]);
+  for (const c of part) if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => big(at.get(key(c.i + a, c.j + b))))) faces.push(c.c.map(vert));
   const n = pos.length, positions = [...pos, ...[...idx.keys()].map((k, i) => [pos[i][0], pos[i][1], pos[i][2] - th[k]])].flat(), indices = [];
   for (const [a, b, c] of faces) indices.push(a, c, b, n + a, n + b, n + c);   // front face looks forward (+z), back face backward
   const seen = new Map(); for (const [a, b, c] of faces) for (const [p, q] of [[a, b], [b, c], [c, a]]) { const k = p < q ? `${p},${q}` : `${q},${p}`; seen.set(k, (seen.get(k) ?? []).concat([[p, q]])); }
   for (const list of seen.values()) if (list.length === 1) { const [p, q] = list[0]; indices.push(p, q, n + p, q, n + q, n + p); }
-  return {positions: Float32Array.from(positions), indices: Uint32Array.from(indices), contact: contact.filter(k => idx.has(k)).length, missing: hit.filter(h => h === null).length};
+  return {positions: Float32Array.from(positions), indices: Uint32Array.from(indices), contact: contact.filter(k => idx.has(k)).length, missing: hit.filter(h => h === null).length, dropped};
 }
 
 export default function headneckFasciae(U) {

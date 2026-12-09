@@ -14,7 +14,7 @@ const near = ['Retropharyngeal space', 'Esophagus', 'Trachea', 'Thyroid gland', 
 for (const [label, opt] of [['Prevertebral fascia', PREVERTEBRAL], ['Pretracheal fascia', PRETRACHEAL]]) {
   const g = fasciaSheet(U, opt), P = g.positions, pts = []; for (let i = 0; i < P.length; i += 3) pts.push([P[i], P[i + 1], P[i + 2]]);
   const lo = [0, 1, 2].map(k => Math.min(...pts.map(p => p[k]))), hi = [0, 1, 2].map(k => Math.max(...pts.map(p => p[k])));
-  console.log(`${label}: ${pts.length / 2} vertices per face, ${g.indices.length / 3} triangles, ${g.contact} vertices on surfaces that a neighbour already touches, x ${lo[0].toFixed(4)}..${hi[0].toFixed(4)}, y ${lo[1].toFixed(4)}..${hi[1].toFixed(4)}, z ${lo[2].toFixed(4)}..${hi[2].toFixed(4)}`);
+  console.log(`${label}: ${pts.length / 2} vertices per face, ${g.indices.length / 3} triangles, ${g.contact} vertices on surfaces that a neighbour already touches, ${g.dropped.length} more where the space is too narrow, x ${lo[0].toFixed(4)}..${hi[0].toFixed(4)}, y ${lo[1].toFixed(4)}..${hi[1].toFixed(4)}, z ${lo[2].toFixed(4)}..${hi[2].toFixed(4)}`);
   for (const nm of near) { if (!U.has(nm)) continue; const m = U.mesh(nm); let d = 1e9, inn = 0; for (const p of pts) { const q = U.dist(nm, p); if (q < d) d = q; if (q < .02 && inside(m, p)) inn++; }
     if (d < .003 || inn) console.log(`  ${nm.padEnd(42)} min ${(d * 1000).toFixed(2)} mm, inside ${inn}`); }
 }
