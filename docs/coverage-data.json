@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1403,
+  "have": 1405,
   "findability": 0,
-  "missing": 985,
+  "missing": 983,
   "landmark": 215,
   "noise": 650
  },
@@ -13941,6 +13941,14 @@
      "system": "nervous"
     },
     {
+     "term": "Supraclavicular n",
+     "zh": "鎖骨上神經",
+     "kind": "exact",
+     "model": "Left supraclavicular nerves",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
      "term": "Accessory n",
      "zh": "副神經",
      "kind": "exact",
@@ -14183,10 +14191,10 @@
     {
      "term": "Superior laryngeal a",
      "zh": "上喉動脈",
-     "kind": "contained",
-     "model": "Left internal branch of superior laryngeal nerve",
+     "kind": "exact",
+     "model": "Left superior laryngeal artery",
      "source": "paokao",
-     "system": "nervous"
+     "system": "arterial"
     },
     {
      "term": "Hypoglossal n",
@@ -14509,6 +14517,14 @@
      "system": "nervous"
     },
     {
+     "term": "Supraclavicular nerve",
+     "zh": null,
+     "kind": "exact",
+     "model": "Left supraclavicular nerves",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
      "term": "Ant. jugular vein",
      "zh": null,
      "kind": "exact",
@@ -14684,10 +14700,6 @@
      "zh": null
     },
     {
-     "term": "Supraclavicular n",
-     "zh": "鎖骨上神經"
-    },
-    {
      "term": "Middle Scalene m",
      "zh": "中斜角肌"
     },
@@ -14761,10 +14773,6 @@
     },
     {
      "term": "ansa cervicalis D. sympathetic trunk",
-     "zh": null
-    },
-    {
-     "term": "Supraclavicular nerve",
      "zh": null
     },
     {

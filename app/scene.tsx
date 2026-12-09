@@ -212,7 +212,7 @@ export default function AnatomyScene({atlas,state,onSelect,onClear,onLabelPick,o
     const cranialNerveLike=/optic nerve|oculomotor|trochlear|trigeminal|abducens|facial nerve|vestibulocochlear|glossopharyngeal|vagus|accessory nerve|hypoglossal|cranial nerve/i.test(fullName);
     if(!nerveBindings[exactName]&&!bodyNerveBindings[exactName]&&!spinalCordLike&&!/nerve|ganglion|ganglia|plexus|ramus|rami|sympathetic trunk/i.test(exactName))return;
     if(hasNamedAncestor(o,/central nervous system/i)&&!spinalCordLike)return;
-    if(/brain|cerebr|cerebell|\bgyrus\b|lobule|\blobe\b|hemisphere|white matter|gray matter|cortex|corpus callosum|thalam|hypothalam|hippocamp|amygdal|caudate|putamen|globus pallidus|internal capsule|colliculus|geniculate|midbrain|pons|medulla oblongata|fornix|commissure|ventricle|choroid plexus|optic chiasm|optic tract|pituitary|pineal/i.test(fullName)&&!spinalCordLike)return;
+    if(/brain|cerebr|cerebell|\bgyrus\b|lobule|\blobe\b|hemisphere|white matter|gray matter|cortex|corpus callosum|thalam|hypothalam|hippocamp|amygdal|caudate|putamen|globus pallidus|internal capsule|colliculus|geniculate(?! ganglion)|midbrain|pons|medulla oblongata|fornix|commissure|ventricle|choroid plexus|optic chiasm|optic tract|pituitary|pineal/i.test(fullName)&&!spinalCordLike)return;
     const geometry=o.geometry.clone();geometry.applyMatrix4(o.matrixWorld);geometry.computeBoundingBox();const geoCenter=geometry.boundingBox?.getCenter(new T.Vector3())??new T.Vector3(),geoSize=geometry.boundingBox?.getSize(new T.Vector3())??new T.Vector3();
     // Fallback for the title geometry even if a future exporter renames it.
     if(geoCenter.x<-.58&&geoCenter.y>.68&&geoCenter.y<1.12)return;
@@ -743,10 +743,14 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
     const fade=new T.Mesh(fadeGeometry,fadeMatFor(material));fade.frustumCulled=false;fade.renderOrder=-1;fade.visible=false;scene.add(fade);renderBatches.push({mesh,fade,parts,mask:'pending'});});
    for(const [i,pick] of pendingPickers)if((!workerAvailable&&tissueBindings[atlas.parts[i].id])||(atlas.parts[i].system==='connective'&&anatomicalRegion(atlas.parts[i])==='upper-limb'))warmBindings.push(pick);
    if(warmBindings.length)scheduleWarm();
-   loadedChunks.add(ci);failedChunks.delete(ci);lastState=null;ready=true;dirty=true;perfMark('首批組織包顯示（可操作）');reportLoading();
+   loadedChunks.add(ci);failedChunks.delete(ci);lastState=null;ready=true;dirty=true;perfMark('首批組織包顯示（可操作）');if(bodyChunks.length&&bodyChunks.every(i=>loadedChunks.has(i)))releaseSupplementary('補充檔案開始下載（主體 54 包完成後提早）');reportLoading();
    }finally{loadingChunks.delete(ci);}
   };
   let supplementaryReleased=false;
+  // The supplementary queue (skin weights, neck vessels, joints, peripheral nerves) only needs the part catalogue, which is already in memory, not the other geometry packages.
+  // Once the whole-body packages are in, release it beside the remaining packages (facial, supplementary muscles, schematic structures) instead of after them: nerves used to start last.
+  const bodyChunks=atlas.chunks.map((c,i)=>/\/stream\/body-/.test(c.gzip??c.url)?i:-1).filter(i=>i>=0);
+  const releaseSupplementary=(why:string)=>{if(supplementaryReleased||disposed)return;supplementaryReleased=true;perfMark(why);supplementaryQueue.start();};
   const loadAllMissing=async()=>{
    if(loadBusy||disposed)return;
    loadBusy=true;reportLoading();
@@ -755,7 +759,7 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
    if(disposed)return;
    primaryAtlasReady=orderedChunks.every(ci=>loadedChunks.has(ci));
    perfMark('主圖譜全部處理完');
-   if(!supplementaryReleased){supplementaryReleased=true;perfMark('補充檔案開始下載');supplementaryQueue.start();}
+   releaseSupplementary('補充檔案開始下載');
    // Failed packages are retried independently; success never gets discarded.
    const retryTasks=failedSupplementary.splice(0);retryTasks.forEach(({task,onFailure,label})=>scheduleSupplementary(task,onFailure,label));
    await supplementaryQueue.drain();
@@ -1343,7 +1347,7 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
     const refMuscles=referenceMuscles(owners,selection);
     const fadedSet=s.fadedParts?.length||autoFade?.size||refMuscles.size?new Set([...(s.fadedParts??[]),...(autoFade??[]),...refMuscles]):null;
     const cranialVault=/^(frontal bone|left parietal bone|right parietal bone|left temporal bone|right temporal bone|occipital bone|sphenoid bone|ethmoid)$/i;
-    const intracranial=/brain|cerebr|cerebell|\bgyrus\b|lobule|\blobe\b|hemisphere|white matter|gray matter|cortex|insula|midbrain|pons|medulla oblongata|thalam|hypothalam|fornix|ventricle|choroid plexus|corpus callosum|hippocamp|amygdal|caudate|putamen|globus pallidus|internal capsule|commissure|colliculus|geniculate|habenula|mammillary|stria terminalis|stria medullaris|septum of telencephalon|tuber cinereum|interpeduncular fossa|lamina terminalis|optic chiasm|optic tract|peduncle of midbrain|cerebral aqueduct|pineal|pituitary|cerebral artery|cerebellar artery|basilar artery|callosomarginal artery|pericallosal artery|pontine artery|thalamogeniculate artery|thalamoperforating artery/i;
+    const intracranial=/brain|cerebr|cerebell|\bgyrus\b|lobule|\blobe\b|hemisphere|white matter|gray matter|cortex|insula|midbrain|pons|medulla oblongata|thalam|hypothalam|fornix|ventricle|choroid plexus|corpus callosum|hippocamp|amygdal|caudate|putamen|globus pallidus|internal capsule|commissure|colliculus|geniculate(?! ganglion)|habenula|mammillary|stria terminalis|stria medullaris|septum of telencephalon|tuber cinereum|interpeduncular fossa|lamina terminalis|optic chiasm|optic tract|peduncle of midbrain|cerebral aqueduct|pineal|pituitary|cerebral artery|cerebellar artery|basilar artery|callosomarginal artery|pericallosal artery|pontine artery|thalamogeniculate artery|thalamoperforating artery/i;
     // Display rules (app/mj-part-visibility.ts): the same function the part counter and the display test use. A tendon follows its muscle, an in-organ vessel its organ.
     const {base:baseVisible}=partVisibility(owners,s);
     // In the intact-body view the cranial vault should visually contain the
@@ -1355,7 +1359,7 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
     const vaultParts=atlas.parts.filter(part=>cranialVault.test(part.name));
     const cranialVaultVisible=vaultParts.length>0&&vaultParts.every(baseVisible);
     const brainInFocus=!focus||atlas.parts.some(p=>p.system==='nervous'&&brainTargetPattern.test(p.name)&&focus.has(p.id));
-    const legacyBrainParenchyma=/brain|cerebr|cerebell|telenceph|dienceph|mesenceph|metenceph|myelenceph|\bgyrus\b|sulcus|lobule|\blobe\b|hemisphere|white matter|gray matter|cortex|insula|midbrain|pons|medulla oblongata|thalam|hypothalam|fornix|ventricle|choroid plexus|corpus callosum|hippocamp|amygdal|caudate|putamen|globus pallidus|internal capsule|commissure|colliculus|geniculate|habenula|mammillary|stria terminalis|stria medullaris|septum of telencephalon|tuber cinereum|interpeduncular fossa|lamina terminalis|peduncle of midbrain|cerebral aqueduct/i;
+    const legacyBrainParenchyma=/brain|cerebr|cerebell|telenceph|dienceph|mesenceph|metenceph|myelenceph|\bgyrus\b|sulcus|lobule|\blobe\b|hemisphere|white matter|gray matter|cortex|insula|midbrain|pons|medulla oblongata|thalam|hypothalam|fornix|ventricle|choroid plexus|corpus callosum|hippocamp|amygdal|caudate|putamen|globus pallidus|internal capsule|commissure|colliculus|geniculate(?! ganglion)|habenula|mammillary|stria terminalis|stria medullaris|septum of telencephalon|tuber cinereum|interpeduncular fossa|lamina terminalis|peduncle of midbrain|cerebral aqueduct/i;
     const selectedBrain=brainAtlasCandidates.some(p=>selection.has(p.id));
     brainMotionRoot.visible=brainLoaded&&visible.has('nervous')&&brainInFocus&&!cranialVaultVisible&&(!s.isolate||selectedBrain);
     // per piece: drawn unless Isolate hides it, selected when its atlas structure is; written to the state texture the merged brain shader reads

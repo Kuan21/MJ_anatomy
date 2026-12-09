@@ -36,7 +36,9 @@ const ITEMS = [
     card: card(['Cervical plexus (C2 and C3), at the nerve point of the neck behind the middle of the posterior border of sternocleidomastoid', '頸神經叢（C2、C3），在胸鎖乳突肌後緣中點後方的頸部神經點'],
       ['Turns round the posterior border of sternocleidomastoid and runs forwards across the muscle, deep to the external jugular vein and platysma; at the front border it divides into ascending and descending branches', '繞過胸鎖乳突肌後緣，橫越肌肉表面向前，走在外頸靜脈與頸闊肌深面；到肌肉前緣分成升支與降支'],
       ['Skin of the front of the neck, from the mandible to the sternum', '頸前部皮膚，從下頜骨到胸骨'])},
-  {key: 'supraclavicular nerves', zh: '鎖骨上神經', system: 'nervous', kind: 'nerve',
+  // The branches cross the clavicle to the skin of the chest and shoulder: bound like the other soft tissue of the shoulder (the 'path' field of the arm rig), so the part on and
+  // beyond the clavicle goes with it when the arm is raised (unbound, it stayed 4–5 cm behind the clavicle in shoulder abduction).
+  {key: 'supraclavicular nerves', zh: '鎖骨上神經', system: 'nervous', kind: 'nerve', binding: S => ({name: `${S.w} supraclavicular nerves`, side: S.l, profile: 'path'}),
     tubes: [
       {pts: [ERB, [42, 1452, -6], [46, 1442, -3.5]], r: [.8, .65]},
       {pts: [[46, 1442, -3.5], [44.5, 1440, 1.5], {scm: [1437, .45], off: 1.8}, {scm: [1428, .75], off: 2.5}, {s: '% clavicle', near: [27, 1418, 50], off: 3}, {skin: [25, 1388], depth: 3}], r: [.5, .3]},
@@ -132,7 +134,9 @@ export default function neckSmallBranches(U, w = loadWorld()) {
         path = clearPath(path, i => r0 + (r1 - r0) * i / (path.length - 1), bones);
         return roundTube(path, r0, r1);
       });
-      out.push({name: `${S.w} ${d.key}`, zh: S.zh + d.zh, system: d.system, kind: d.kind, ...(d.parent ? {parent: name(d.parent)} : {}), geometry, cap: 1e9, card: d.card, refs: [], note: NOTE});
+      // `parent` only documents the source vessel here: the carotid tree (#509 branches, neck vessels) is not in the viewer's path-from-the-root table
+      // (app/mj-vessel-parents.json), so a parent link would end the chain at a stray vessel (scripts/test-vessel-path.mjs). The tube still starts inside its parent.
+      out.push({name: `${S.w} ${d.key}`, zh: S.zh + d.zh, system: d.system, kind: d.kind, ...(d.binding ? {binding: d.binding(S)} : {}), geometry, cap: 1e9, card: d.card, refs: [], note: NOTE});
     }
   }
   return out;
