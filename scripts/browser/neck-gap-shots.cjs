@@ -25,18 +25,26 @@ const proxy=/^https:/.test(site)&&process.env.HTTPS_PROXY?{server:process.env.HT
   const c=p.locator('button[aria-label="關閉搜尋"]').first();if(await c.isVisible().catch(()=>false))await c.click();await sleep(3000);
   await p.waitForFunction(()=>!window.__mjView.focusing(),null,{timeout:60000,polling:500});
  };
- // views: the larynx from the right side and from behind, the floor of the mouth from below, the dens from behind and the right
- const V=[['larynx',[-0.016,1.490,0.004],[-1,0.15,0.25],.13],['larynx-back',[-0.009,1.478,-0.008],[-0.55,0.15,-1],.11],['mouth-floor',[-0.009,1.522,0.050],[-0.35,-1,0.05],.15],['dens',[0,1.548,-0.024],[-0.6,0.35,-1],.10]];
+ // views (target, direction, distance, systems): the larynx from the right side; the larynx from the right and a little behind with the muscles off and the nerves on
+ // (the inferior laryngeal nerve); the floor of the mouth from below, in front and to the right; the dens from the right with the muscles off
+ const V=[['larynx',[-0.012,1.490,0.004],[-1,0.15,0.3],.22,{}],['larynx-back',[-0.010,1.478,-0.006],[-1,0.1,-0.3],.17,{muscles:false,'nervous system':true}],
+  ['mouth-floor',[-0.010,1.524,0.050],[-0.6,-0.8,0.7],.19,{}],['dens',[0,1.548,-0.024],[-1,0.05,-0.1],.16,{muscles:false}]];
+ const setSys=async(sys,on)=>{const sw=p.locator(sys==='digestive'?'[aria-label^="顯示消化"]':`[aria-label="Show ${sys}"]`).first();const cur=await sw.getAttribute('aria-checked').catch(()=>null)==='true'||await sw.getAttribute('data-state').catch(()=>null)==='checked';if(cur!==on){await sw.click();await sleep(2500);console.log(on?'on':'off',sys);}};
+ const view=async([vn,tg,d,r,sys],k=1)=>{for(const [n,on] of Object.entries(sys))await setSys(n,on);await look(tg,d,r*K*k);return async()=>{for(const [n,on] of Object.entries(sys))await setSys(n,!on);};};
  // structures that cover the new ones are hidden first (the same list before and after); a name the search does not find is skipped
  const HIDE=['Mandible','Right sternocleidomastoid','Right platysma','Right digastric','Right mylohyoid','Right geniohyoid','Right sternohyoid','Right sternothyroid','Right thyrohyoid','Right omohyoid','Thyroid gland','Right inferior pharyngeal constrictor','Esophagus','Atlas','Occipital bone','Right longus capitis','Right longus colli'];
  const hide=async name=>{try{await pick(name);const h=p.locator('button[title="Hide structure｜隱藏此構造"]').first();if(await h.isVisible({timeout:5000}).catch(()=>false)){await h.click();await sleep(2500);console.log('hid',name);}else console.log('no hide button',name);}catch(e){console.log('skip',name,e.message.slice(0,80));}};
- const all=async t=>{for(const [n,tg,d,r] of V){await look(tg,d,r*K);await shot(`${t}-${n}`);}};
+ const all=async t=>{for(const v of V){const undo=await view(v);await shot(`${t}-${v[0]}`);await undo();}};
  // vessels and nerves off (they run over the larynx and the floor of the mouth), the same in both runs
  for(const sys of ['arteries','veins','nervous system']){const sw=p.locator(`[aria-label="Show ${sys}"]`).first();if(await sw.getAttribute('aria-checked').catch(()=>null)==='true'||await sw.getAttribute('data-state').catch(()=>null)==='checked'){await sw.click();await sleep(1500);console.log('off',sys);}}
  for(const n of HIDE)await hide(n);
  await pick('Thyroid cartilage');await all('thyroid');
- if(tag==='after')for(const [n,q,views] of [['horn','Right superior horn of thyroid cartilage',[0,1]],['oblique','Right oblique line of thyroid cartilage',[0]],['iln','Right inferior laryngeal nerve',[0,1]],['duct','Right submandibular duct',[2]],['dens','Dens of axis',[3]]]){await pick(q);for(const i of views){const [vn,tg,d,r]=V[i];await look(tg,d,r*K);await shot(`${n}-${vn}`);}
-  // the structure alone (Isolate), in its first view
-  const iso=p.locator('button',{hasText:'Isolate'}).first();if(await iso.isVisible().catch(()=>false)){await iso.click();await sleep(3000);const [vn,tg,d,r]=V[views[0]];await look(tg,d,r*K*.8);await shot(`${n}-isolated-${vn}`);await iso.click();await sleep(3000);}}
+ // each new structure: the systems of its view are set first (switching a system clears the selection), then it is picked, shot in that view and alone (Isolate);
+ // the duct is a digestive structure, so the digestive organs are switched on for it
+ if(tag==='after')for(const [n,q,i,extra] of [['horn','Right superior horn of thyroid cartilage',0,{}],['oblique','Right oblique line of thyroid cartilage',0,{}],['iln','Right inferior laryngeal nerve',1,{}],['duct','Right submandibular duct',2,{digestive:true}],['dens','Dens of axis',3,{}]]){
+  const v=V[i],sys={...v[4],...extra};for(const [k,on] of Object.entries(sys))await setSys(k,on);
+  await pick(q);await look(v[1],v[2],v[3]*K);await shot(`${n}-${v[0]}`);
+  const iso=p.locator('button',{hasText:'Isolate'}).first();if(await iso.isVisible().catch(()=>false)){await iso.click();await sleep(3000);await look(v[1],v[2],v[3]*K*.45);await shot(`${n}-isolated-${v[0]}`);await iso.click();await sleep(3000);}else console.log('no isolate',n);
+  for(const [k,on] of Object.entries(sys))await setSys(k,!on);}
  await b.close();console.log('done');
 })().catch(e=>{console.log('FAIL',e.message.slice(0,500));process.exit(1);});
