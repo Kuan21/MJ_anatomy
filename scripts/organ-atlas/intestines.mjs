@@ -64,12 +64,20 @@ export function build({atlasPart, paokaoPart, writer}) {
     const ileumEnd = nearest(verticesOf(W(atlasPart('FJ2574'))), m([-54, 1010, 36])), ilealA = [split, m([-53.5, 1013.5, 28]), lerp(m([-53.5, 1013.5, 28]), ileumEnd, .6), ileumEnd];
     const ascTop = W(clipPlane(atlasPart('FJ3414').positions, atlasPart('FJ3414').indices, [0, -1, 0], -1.050));
     meshes.set('Ileocolic artery', merge([tubeThrough(trunk, .0019, .0015, 10, 12), tubeThrough(asc, .0013, .0011, 10, 10), tubeThrough(ilealA, .001, .0008, 8, 10), ascTop]));
+    // the anterior and posterior caecal arteries (atlas) began on the old straight course, 9 and 17 mm from the new point of division (user 2026-12-09: the five
+    // branches of the ileocolic artery). Each is joined to the point of division by a short branch (schematic) of its own width, which first carries on along the
+    // trunk for 3 mm and then runs to the upper end of the atlas artery, kept 1 mm clear of the ascending and ileal branches and the appendicular artery
+    const lead = add(split, mul(unit(sub(split, trunk.at(-2))), .003)), caecalLines = [];
+    for (const [key, r] of [['Anterior cecal artery', .00065], ['Posterior cecal artery', .0005]]) {
+      const v = verticesOf(meshes.get(key)), top = v.reduce((b, p) => p[1] > b[1] ? p : b), end = centroid(v.filter(p => D(p, top) < .004));
+      const line = clearPath([split, lead, lerp(lead, end, .5), end], () => r, [{line: asc, r: .0013}, {line: ilealA, r: .001}, {mesh: meshes.get('Appendicular artery')}], {hold: .003}).points;
+      caecalLines.push({line, r}); meshes.set(key, merge([meshes.get(key), tubeThrough(line, r, r, 1, 8)])); }
     const shift = (pts, back = m([-2.5, -1, -4.5])) => pts.map((p, i) => { const t = unit(sub(pts[Math.min(pts.length - 1, i + 1)], pts[Math.max(0, i - 1)])), o = sub(back, mul(t, back[0] * t[0] + back[1] * t[1] + back[2] * t[2]));
       return add(p, mul(unit(o), .0055)); });   // across the artery, 5.5 mm (its radius, the vein's and 1.5 mm between)
     const vTrunk = [m([-13, 1056, 35]), ...shift(trunk.slice(1))], vSplit = vTrunk.at(-1), vAsc = [vSplit, ...shift(asc).slice(1, 3), lerp(shift(asc)[2], vTop, .7), vTop], ileumEndV = nearest(verticesOf(W(atlasPart('FJ2574'))), shift(ilealA).at(-1));   // (on the ileum, next to where the artery ends)
     const vIleal = [vSplit, ...shift(ilealA).slice(1, 3), ileumEndV], vAscTop = W(clipPlane(atlasPart('FJ3415').positions, atlasPart('FJ3415').indices, [0, -1, 0], -1.050));
     // (the three veins start from the same point, the end of the vein trunk; each centre line is then kept 1 mm clear of the arteries before its tube is made)
-    const arteries = [{line: trunk, r: .0019}, {line: asc, r: .0013}, {line: ilealA, r: .001}, {mesh: meshes.get('Superior mesenteric artery')}];
+    const arteries = [{line: trunk, r: .0019}, {line: asc, r: .0013}, {line: ilealA, r: .001}, ...caecalLines, {mesh: meshes.get('Superior mesenteric artery')}];
     const path = (pts, r0, r1, freeEnd = false, hold = .003) => { const c = clearPath(pts, t => r0 + (r1 - r0) * t, arteries, {freeEnd, hold}); if (process.env.CLEAR_DEBUG) console.error('ileocolic clearance mm', (c.clearance * 1e3).toFixed(2)); return c.points; };
     // (the trunk first, its end free too; the two branches then start from where its end came to rest)
     const cTrunk = path(vTrunk, .0021, .0017, true); vAsc[0] = vIleal[0] = cTrunk.at(-1);
