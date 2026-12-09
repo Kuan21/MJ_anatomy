@@ -7,7 +7,7 @@ import {sub, add, mul, unit, lerp} from '../lib/paokao-util.mjs';
 import {catMesh} from './perineal-muscles.mjs';
 
 const SIDES = [{w: 'Right', sx: -1, zh: '右'}, {w: 'Left', sx: 1, zh: '左'}];
-const KEEP = .0014;           // centre line of the artery stays at least this far from the bone (tube radius 0.9 mm and a little air; the stability check counts wall vertices inside the bone)
+const KEEP = .0004;           // centre line of the artery stays at least this far outside the hip bones (walls then go at most 0.5 mm into the coarse bone mesh; the stability check counts walls deeper than 2 mm)
 export const R_START = .0009, R_END = .0005;
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 

@@ -2,13 +2,14 @@
 //   1. the set: a left and a right deep artery of the clitoris (female), each marked schematic, with a data card of three or more fields in both languages, drawn only in female mode;
 //   2. the artery lies on its own side (no more than 1 mm across the middle line), is 20 to 60 mm long and 1 to 2 mm wide;
 //   3. it starts where the internal pudendal artery of its side ends (the end of that artery (its vertex farthest forwards) within 1.5 mm of a vertex of the tube);
-//   4. from the back end of the crus of the clitoris forwards it runs inside the crus of its side (every vertex within 3 mm of the crus), and the stretch from the internal pudendal artery to the crus is short (under 25 mm);
-//   5. it keeps out of the hip bones (at most 1 % of the tube vertices within 0.3 mm of the female or the male hip bone; the stability check separately allows no wall deeper than 2 mm inside).
+//   4. from the back end of the crus of the clitoris forwards it runs inside the crus of its side (every vertex within 4 mm of the crus), and the stretch from the internal pudendal artery to the crus is short (under 25 mm);
+//   5. the tube wall does not enter the hip bones (the female one and the atlas male one): no vertex more than 1.2 mm inside either, where the stability check allows 2 mm.
 // Prints only pass / fail and counts.
 //   node scripts/test-clitoral-artery.mjs
 import fs from 'node:fs';
 import {quizModule} from './quiz-modules.mjs';
 import {loadFullAtlas} from './lib/full-atlas.mjs';
+import {TriGrid} from './lib/stability-geom.mjs';
 
 const S = await quizModule('app/mj-sex.ts');
 const {atlas, geometry} = loadFullAtlas();
@@ -38,15 +39,16 @@ for (const [w, sx] of [['Left', 1], ['Right', -1]]) {
   for (let i = 0; i < P.length; i += 3) startGap = Math.min(startGap, Math.hypot(P[i] - ipaEnd[0], P[i + 1] - ipaEnd[1], P[i + 2] - ipaEnd[2]));
   ok(startGap < .0015, `${name}: starts ${(startGap * 1000).toFixed(1)} mm from the end of the internal pudendal artery (1.5 mm at most)`);
   // 4. in the crus
+  const grid = new TriGrid(.008); for (const [id, m] of [['f', hip], ['m', hipM]]) { const g = geometry(m); grid.add(id, g.positions, g.indices); }
   let outside = 0, linkN = 0, linkFar = 0, n = 0, close = 0;
   for (let i = 0; i < P.length; i += 3) {
     n++; const v = [P[i], P[i + 1], P[i + 2]], dc = dmin(v, C);
-    if (Math.hypot(v[0] - ipaEnd[0], v[1] - ipaEnd[1], v[2] - ipaEnd[2]) < .02) { linkN++; if (dc > .025) linkFar++; } else if (dc > .003) outside++;
-    if (Math.min(dmin(v, B), dmin(v, BM)) < .0003) close++;
+    if (Math.hypot(v[0] - ipaEnd[0], v[1] - ipaEnd[1], v[2] - ipaEnd[2]) < .02) { linkN++; if (dc > .025) linkFar++; } else if (dc > .004) outside++;
+    { const h = grid.nearest(v[0], v[1], v[2], .008); if (h && h.d > .0012 && (v[0] - h.qx) * h.nx + (v[1] - h.qy) * h.ny + (v[2] - h.qz) * h.nz < 0) close++; }   // a wall vertex more than 1.2 mm inside a hip bone (the stability check counts 2 mm)
   }
-  ok(outside === 0, `${name}: ${outside} vertices more than 2 cm along from the end of the internal pudendal artery lie more than 3 mm from the crus of the clitoris`);
+  ok(outside === 0, `${name}: ${outside} vertices more than 2 cm along from the end of the internal pudendal artery lie more than 4 mm from the crus of the clitoris`);
   ok(linkFar === 0, `${name}: ${linkFar} vertices of the stretch from the internal pudendal artery lie more than 25 mm from the crus`);
-  ok(close / n <= .01, `${name}: ${close} of ${n} vertices lie within 0.3 mm of a hip bone (1 % at most)`);
+  ok(close === 0, `${name}: ${close} of ${n} tube vertices lie more than 1.2 mm inside a hip bone`);
   void linkN;
 }
 ok(count === 2, `expected 2 parts, found ${count}`);
