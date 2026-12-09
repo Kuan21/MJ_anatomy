@@ -37,23 +37,25 @@ function jugular(s) {
 const card = (origin, course, supply) => ({origin, course, supply});
 
 /** Veins: key, zh, pts, r [start, end] mm, card (origin = where it begins, course, supply = what it drains). */
+// Calibre: no vein is more than about twice its companion artery at the same place (measured on the atlas and #509 tubes: facial artery 1.44 → 0.87 mm radius,
+// maxillary artery 1.31 → 0.86, angular artery 0.89 → 0.45, posterior auricular artery 0.98 → 0.51; internal jugular vein 2.5–4.1 mm).
 export const VEINS = [
-  {key: 'supratrochlear vein', zh: '滑車上靜脈', r: [.7, .9],
+  {key: 'supratrochlear vein', zh: '滑車上靜脈', r: [.55, .75],
     pts: [{skin: [8, 1630], depth: 2.5}, {skin: [9, 1618], depth: 2.5}, {skin: [10.5, 1605], depth: 2.8}, {skin: [12, 1596], depth: 3}, 'canthus'],
     card: card(['A venous network on the front of the forehead, near the midline', '前額中線附近的靜脈網'],
       ['Descends near the midline of the forehead (the two are joined by a transverse branch) to the root of the nose, where it joins the supraorbital vein to form the angular vein', '在前額中線附近下行（兩側之間有橫支相連），到鼻根處與眶上靜脈合成角靜脈'],
       ['Front of the forehead and scalp', '前額與頭皮前部'])},
-  {key: 'supraorbital vein', zh: '眶上靜脈', r: [.7, .9],
+  {key: 'supraorbital vein', zh: '眶上靜脈', r: [.55, .75],
     pts: [{skin: [30, 1628], depth: 2.5}, {skin: [26, 1615], depth: 2.8}, {skin: [20, 1603], depth: 3}, {skin: [15.5, 1596], depth: 3}, 'canthus'],
     card: card(['The forehead, where it communicates with the frontal branch of the superficial temporal vein', '前額，與淺顳靜脈額支相通'],
       ['Runs down and medially above the orbit, superficial to frontalis, and joins the supratrochlear vein at the medial angle of the eye to form the angular vein; it sends a branch through the supraorbital notch to the superior ophthalmic vein', '在眼眶上方、額肌淺面向內下行，於內眼角與滑車上靜脈合成角靜脈；並有一支經眶上切跡與上眼靜脈相通'],
       ['Forehead and upper eyelid', '前額與上眼瞼'])},
-  {key: 'angular vein', zh: '角靜脈', r: [1, 1.15],
+  {key: 'angular vein', zh: '角靜脈', r: [.75, .95],
     pts: ['canthus', {skin: [17, 1586], depth: 3}, {skin: [18.8, 1579], depth: 3.2}, {skin: [21, 1572], depth: 3.4}, 'angularEnd'],
     card: card(['Union of the supratrochlear and supraorbital veins at the medial angle of the eye', '滑車上靜脈與眶上靜脈在內眼角匯合而成'],
       ['Runs obliquely down along the side of the root of the nose, lateral to the angular artery; at the lower margin of the orbit it becomes the facial vein. It connects with the superior ophthalmic vein, a route by which infection of the face can reach the cavernous sinus', '沿鼻根側面向下斜行，位於角動脈外側；到眼眶下緣處延續為顏面靜脈。它與上眼靜脈相通，面部感染可經此路徑擴散到海綿竇'],
       ['Side of the nose, the eyelids and the medial angle of the eye', '鼻側、眼瞼與內眼角'])},
-  {key: 'facial vein', zh: '顏面靜脈', r: [1.25, 1.6],
+  {key: 'facial vein', zh: '顏面靜脈', r: [1, 1.6],
     pts: ['angularEnd', {skin: [26.5, 1564], depth: 3.8}, {skin: [32, 1556], depth: 4}, {skin: [37.5, 1547], depth: 4.2}, {skin: [41, 1537], depth: 4.5}, {skin: [43, 1527], depth: 4.8},
       {skin: [43.5, 1518], depth: 5}, [43, 1503.5, 37], [44, 1505, 28], [44.5, 1506.5, 17], [42, 1505, 11], 'cfv'],
     card: card(['Continuation of the angular vein at the lower margin of the orbit', '角靜脈在眼眶下緣處的延續'],
@@ -99,7 +101,7 @@ export const VEINS = [
     card: card(['Retromandibular vein, near the angle of the mandible', '下頜後靜脈，近下頜角處'],
       ['Runs down and back to join the posterior auricular vein, forming the external jugular vein', '向後下行，與耳後靜脈合成外頸靜脈'],
       ['Joins the posterior auricular vein to form the external jugular vein', '與耳後靜脈合成外頸靜脈'])},
-  {key: 'posterior auricular vein', zh: '耳後靜脈', r: [.9, 1.2],
+  {key: 'posterior auricular vein', zh: '耳後靜脈', r: [.75, 1.05],
     pts: [{s: '% temporal bone', near: [61, 1588, -33], off: 6}, {s: '% temporal bone', near: [58, 1578, -28], off: 3.4}, {s: '% temporal bone', near: [54, 1567, -22], off: 3.4}, [56, 1545, -19], [53, 1527, -6], [49.5, 1523.5, -1.5], 'ejvStart'],
     card: card(['A plexus on the side of the head behind the ear', '耳後頭側部的靜脈叢'],
       ['Descends behind the ear, over the mastoid process, and joins the posterior branch of the retromandibular vein below the parotid gland to form the external jugular vein', '在耳後、乳突表面下行，於腮腺下方與下頜後靜脈後支合成外頸靜脈'],
