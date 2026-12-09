@@ -17,8 +17,8 @@ import {clearOf} from './perineal-muscles.mjs';
 
 const SIDES = [{w: 'Right', zh: '右', sx: -1}, {w: 'Left', zh: '左', sx: 1}];
 const LIFT = .0004;
-/** Superior horn: the cartilage above the upper border of the lamina (m) and behind its back part (z, m). */
-export const HORN = {y: 1.4985, z: -.002};
+/** Superior horn: the cartilage above the upper border of the lamina (m) and behind its back part (z, m); triangles whose lifted face lies within `clear` (m) of the plane of a parallel palatopharyngeus face are left out. */
+export const HORN = {y: 1.4985, z: -.002, clear: .0004};
 /** Oblique line: superior and inferior tubercle (y, z in m, right side), and half the width of the band (m). */
 export const OBLIQUE = {top: [1.4955, .0000], bottom: [1.4745, .0050], r: .0014};
 /** Dens of axis: the bone above this height (m). */
@@ -49,7 +49,12 @@ export default function headneckNeckGaps(U, built) {
   for (const S of SIDES) {
     const mine = tr => S.sx * tr.mid[0] > .006;
     // ---- superior horn: the cartilage above the upper border of the lamina, at its back
-    mark(`${S.w} superior horn of thyroid cartilage`, `${S.zh}甲狀軟骨上角`, TC, U.patchWhere(TC, tr => mine(tr) && tr.mid[1] > HORN.y && tr.mid[2] < HORN.z, LIFT), CARD.horn);
+    // palatopharyngeus of the atlas wraps the horn at 0.1-1.2 mm: a horn triangle whose lifted face would lie in the plane of a parallel muscle face (within HORN.clear)
+    // is left out, so the mark does not draw on top of the muscle surface
+    const pp = `${S.w} palatopharyngeus`, ppFaces = U.has(pp) ? U.mesh(pp).tris.map(t => ({mid: t.mid, n: unit(cross(sub(t.b, t.a), sub(t.c, t.a)))})) : [];
+    const free = tr => { const n = unit(cross(sub(tr.b, tr.a), sub(tr.c, tr.a))), p = add(tr.mid, mul(n, LIFT));
+      return !ppFaces.some(f => len(sub(f.mid, p)) < .006 && Math.abs(dot(f.n, n)) > .99 && Math.abs(dot(sub(p, f.mid), f.n)) < HORN.clear); };
+    mark(`${S.w} superior horn of thyroid cartilage`, `${S.zh}甲狀軟骨上角`, TC, U.patchWhere(TC, tr => mine(tr) && tr.mid[1] > HORN.y && tr.mid[2] < HORN.z && free(tr), LIFT), CARD.horn);
     // ---- oblique line: a band on the outer face of the lamina between the two tubercles
     const ends = [OBLIQUE.top, OBLIQUE.bottom].map(([y, z]) => U.onSurface(TC, [S.sx * .030, y, z], 0));
     const line = [ends[0], U.onSurface(TC, mul(add(ends[0], ends[1]), .5), 0), ends[1]];
