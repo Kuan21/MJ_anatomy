@@ -14,7 +14,7 @@ import {quizModule} from '../quiz-modules.mjs';
 
 // The hilum order of the atlas vessels (front to back: renal vein, renal artery, renal pelvis) is the load-time shift of the main atlas (app/biomechanics-v2/renal-hilum-shift.ts); the vessels and the
 // ureter of this package get the same shift, so the two views agree and the pelvis built below leaves the hilum behind the artery.
-const {shiftHilumPart} = await quizModule('app/biomechanics-v2/renal-hilum-shift.ts');
+const {shiftHilumPart, BAKED, BAKED_RING_SIDES} = await quizModule('app/biomechanics-v2/renal-hilum-shift.ts');
 
 export const id = 'kidney';
 const SOURCES = {
@@ -38,8 +38,13 @@ export async function build({atlasPart, writer, download}) {
   const ring = (m, y0, y1) => { const V = []; for (let i = 0; i < m.positions.length; i += 3) if (m.positions[i + 1] > y0 && m.positions[i + 1] < y1) V.push([m.positions[i], m.positions[i + 2]]); const c = [0, 1].map(k => V.reduce((t, v) => t + v[k], 0) / V.length); return {x: c[0], r: Math.max(...V.map(v => Math.hypot(v[0] - c[0], v[1] - c[1])))}; };
   const aortaRing = ring(atlasPart('FJ1932'), 1.10, 1.14), ivcRing = ring(atlasPart('FJ3659'), 1.10, 1.14), ease = t => { const u = Math.min(1, Math.max(0, t)); return u * u * u * (u * (u * 6 - 15) + 10); };
   const crossing = {FJ3477: [aortaRing, .031], FJ3478: [aortaRing, .031], FJ2038: [ivcRing, -.009], FJ3576: [ivcRing, -.009]};
+  // the round trunks of the renal arteries (BAKED) are moved ring by ring: every vertex of a ring takes the bump at the x of the ring centre, so the tube is lifted as a whole and not sheared
   const shifted = id => { const m = atlasPart(id), pos = Float32Array.from(m.positions); shiftHilumPart(id, pos);
-    const cr = crossing[id]; if (cr) for (let i = 0; i < pos.length; i += 3) pos[i + 2] += cr[1] * ease(1 - (Math.abs(pos[i] - cr[0].x) - cr[0].r) / .012);
+    const cr = crossing[id], ringed = BAKED.includes(id), n = pos.length / 3, rings = ringed ? Math.floor(n / BAKED_RING_SIDES) : 0;
+    if (cr) for (let v = 0; v < n; v++) {
+      let x = pos[v * 3]; if (v < rings * BAKED_RING_SIDES) { const r0 = Math.floor(v / BAKED_RING_SIDES) * BAKED_RING_SIDES; x = 0; for (let k = 0; k < BAKED_RING_SIDES; k++) x += pos[(r0 + k) * 3] / BAKED_RING_SIDES; }
+      pos[v * 3 + 2] += cr[1] * ease(1 - (Math.abs(x - cr[0].x) - cr[0].r) / .012);
+    }
     return {positions: pos, indices: m.indices}; };
   const stats = {};
   for (const [side, S] of Object.entries(SOURCES)) {
