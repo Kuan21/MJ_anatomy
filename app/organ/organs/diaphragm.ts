@@ -137,12 +137,23 @@ const parts: OrganPartDef[] = [
   }, {cardOnly: true}),
 
   // ---- context
-  ctx('Esophagus', 'Esophagus', '食道', 'organs', '#d9a066', {loc: b('Its lower end passes through the oesophageal hiatus and joins the stomach just below the diaphragm.', '下端穿過食道裂孔，在橫膈下方不遠處接胃。')}),
-  ctx('Stomach', 'Stomach', '胃', 'organs', '#d5a090', {loc: b('Under the left dome of the diaphragm.', '位在橫膈左側圓頂下方。')}, {opacity: .5}),
-  ctx('Aorta', 'Aorta', '主動脈', 'organs', '#b03a2e', {loc: b('Passes from the thorax into the abdomen behind the median arcuate ligament, through the aortic hiatus.', '經正中弓狀韌帶後方的主動脈裂孔，由胸腔進入腹腔。')}),
-  ctx('Inferior vena cava', 'Inferior vena cava', '下腔靜脈', 'organs', '#2e6fb0', {loc: b('Rises on the right of the aorta and passes through the vena caval hiatus into the right atrium.', '在主動脈右側上升，穿過腔靜脈裂孔進入右心房。')}),
-  ctx('Psoas major', 'Psoas major', '腰大肌', 'wall', '#b06060', {loc: b('Arises from the sides of the lower thoracic and lumbar vertebrae and passes down behind the medial arcuate ligament.', '由下位胸椎與腰椎側面起始，經內側弓狀韌帶後方下行。')}, {opacity: .55}),
+  ctx('Esophagus', 'Esophagus', '食道', 'organs', '#d9a066', {loc: b('Its lower end passes through the oesophageal hiatus and joins the stomach just below the diaphragm.', '下端穿過食道裂孔，在橫膈下方不遠處接胃。'),
+    rel: b('The anterior and posterior vagal trunks run on it through the hiatus; the aorta lies behind and to the left of it above the diaphragm.', '前、後迷走神經幹貼著它穿過裂孔；在橫膈上方，主動脈位在它的左後方。'),
+    note: b('Shown for orientation; not asked in the quiz here.', '作為定位，這裡不出題。')}),
+  ctx('Stomach', 'Stomach', '胃', 'organs', '#d5a090', {loc: b('Under the left dome of the diaphragm.', '位在橫膈左側圓頂下方。'),
+    rel: b('Its cardia continues from the oesophagus just below the oesophageal hiatus; its fundus fills the left dome.', '賁門在食道裂孔下方不遠處接續食道；胃底填在左側圓頂下。'),
+    note: b('Shown see-through for orientation; not asked in the quiz here.', '半透明顯示作為定位，這裡不出題。')}, {opacity: .5}),
+  ctx('Aorta', 'Aorta', '主動脈', 'organs', '#b03a2e', {loc: b('Passes from the thorax into the abdomen behind the median arcuate ligament, through the aortic hiatus.', '經正中弓狀韌帶後方的主動脈裂孔，由胸腔進入腹腔。'),
+    rel: b('The crura lie on each side of it; the coeliac trunk arises from its front just below the median arcuate ligament.', '兩側有橫膈腳；腹腔動脈幹在正中弓狀韌帶正下方由它的前面發出。'),
+    note: b('Shown for orientation; not asked in the quiz here.', '作為定位，這裡不出題。')}),
+  ctx('Inferior vena cava', 'Inferior vena cava', '下腔靜脈', 'organs', '#2e6fb0', {loc: b('Rises on the right of the aorta and passes through the vena caval hiatus into the right atrium.', '在主動脈右側上升，穿過腔靜脈裂孔進入右心房。'),
+    rel: b('It lies in front of the right crus; the hepatic veins join it just below the diaphragm.', '位在橫膈右腳前方；肝靜脈在橫膈下方不遠處匯入。'),
+    note: b('Shown for orientation; not asked in the quiz here.', '作為定位，這裡不出題。')}),
+  ctx('Psoas major', 'Psoas major', '腰大肌', 'wall', '#b06060', {loc: b('Arises from the sides of the lower thoracic and lumbar vertebrae and passes down behind the medial arcuate ligament.', '由下位胸椎與腰椎側面起始，經內側弓狀韌帶後方下行。'),
+    rel: b('The medial arcuate ligament is a thickening of the fascia on its upper end.', '內側弓狀韌帶是它上端筋膜的增厚部分。'),
+    note: b('Shown see-through for orientation; not asked in the quiz here.', '半透明顯示作為定位，這裡不出題。')}, {opacity: .55}),
   ctx('Skeleton', 'Skeleton', '骨骼', 'wall', '#ddd5c4', {loc: b('The eighth thoracic to third lumbar vertebrae, the seventh to twelfth ribs, the seventh costal cartilages, the body of the sternum and the xiphoid process.', '第八胸椎到第三腰椎、第七至第十二肋、第七肋軟骨、胸骨體與劍突。'),
+    rel: b('The diaphragm arises from the xiphoid process, the lower ribs and costal cartilages and the upper lumbar vertebrae.', '橫膈由劍突、下位肋骨與肋軟骨及上位腰椎起始。'),
     note: b('Shown for orientation; not asked in the quiz here.', '作為定位，這裡不出題。')}, {opacity: .7}),
 ];
 
