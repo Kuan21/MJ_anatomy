@@ -6,9 +6,9 @@
 
 | 類別 | 不重複詞數 | 意思 |
 |---|---|---|
-| 一、已有 | 1403 | 模型有，而且可以用搜尋／圖層揀到 |
+| 一、已有 | 1405 | 模型有，而且可以用搜尋／圖層揀到 |
 | 二、模型有但 UI 搵唔到 | 0 | 模型有幾何，但搜尋唔到（見下面清單；已修好者會喺「修復」一節列明） |
-| 三、模型冇 | 985 | 交俾第 2 部分補模型 |
+| 三、模型冇 | 983 | 交俾第 2 部分補模型 |
 | 骨性標誌 | 215 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
 | 雜訊（已略去） | 650 | 唔係解剖結構 |
 
@@ -812,7 +812,7 @@
 
 ## 頸部 II　`解剖_1020`
 
-已有 103　·　UI 搵唔到 0　·　模型冇 56　·　骨標誌 16　·　雜訊 45
+已有 105　·　UI 搵唔到 0　·　模型冇 54　·　骨標誌 16　·　雜訊 45
 
 **三、模型冇**
 
@@ -827,7 +827,6 @@
 - greater Occipital triangle cervical a
 - Posterior Triangle Supraclavian triangle
 - Cervical Carotid triangle Plexus
-- Supraclavicular n（鎖骨上神經）
 - Middle Scalene m（中斜角肌）
 - Commom facial v（匯入總顏面靜脈）
 - supraclavicular space
@@ -847,7 +846,6 @@
 - cervicalis D. transverse cervical nerve
 - middle thyroid a
 - ansa cervicalis D. sympathetic trunk
-- Supraclavicular nerve
 - Stellate ganglion（星狀神經節）
 - cervicothoracic ganglion
 - Inferior Sympathetic ganglion

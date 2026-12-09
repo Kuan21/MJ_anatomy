@@ -157,6 +157,9 @@
   "Left common interosseous artery": [
    "Left ulnar artery"
   ],
+  "Left cricothyroid artery": [
+   "Left superior thyroid artery"
+  ],
   "Left deep brachial artery": [
    "Left brachial artery"
   ],
@@ -169,6 +172,9 @@
   "Left deep femoral artery": [
    "Left femoral artery"
   ],
+  "Left deep lingual artery": [
+   "Left lingual artery"
+  ],
   "Left deep palmar arch": [
    "Left radial artery"
   ],
@@ -180,6 +186,9 @@
   ],
   "Left descending genicular artery": [
    "Left femoral artery"
+  ],
+  "Left dorsal lingual artery": [
+   "Left lingual artery"
   ],
   "Left dorsal scapular artery": [
    "Left transverse cervical artery"
@@ -405,6 +414,12 @@
   "Left subclavian vein": [
    "Left brachiocephalic vein"
   ],
+  "Left sublingual artery": [
+   "Left lingual artery"
+  ],
+  "Left submental artery": [
+   "Left facial artery"
+  ],
   "Left subscapular artery": [
    "Left axillary artery"
   ],
@@ -432,6 +447,9 @@
   "Left superior gluteal artery": [
    "Left internal iliac artery"
   ],
+  "Left superior laryngeal artery": [
+   "Left superior thyroid artery"
+  ],
   "Left superior phrenic artery": [
    "Descending thoracic aorta"
   ],
@@ -440,6 +458,9 @@
   ],
   "Left superior ulnar collateral artery": [
    "Left brachial artery"
+  ],
+  "Left suprahyoid artery": [
+   "Left lingual artery"
   ],
   "Left suprascapular artery": [
    "Left thyrocervical trunk"
@@ -612,6 +633,9 @@
   "Right common interosseous artery": [
    "Right ulnar artery"
   ],
+  "Right cricothyroid artery": [
+   "Right superior thyroid artery"
+  ],
   "Right deep brachial artery": [
    "Right brachial artery"
   ],
@@ -624,6 +648,9 @@
   "Right deep femoral artery": [
    "Right femoral artery"
   ],
+  "Right deep lingual artery": [
+   "Right lingual artery"
+  ],
   "Right deep palmar arch": [
    "Right radial artery"
   ],
@@ -635,6 +662,9 @@
   ],
   "Right descending genicular artery": [
    "Right femoral artery"
+  ],
+  "Right dorsal lingual artery": [
+   "Right lingual artery"
   ],
   "Right dorsal scapular artery": [
    "Right transverse cervical artery"
@@ -863,6 +893,12 @@
   "Right subclavian vein": [
    "Right brachiocephalic vein"
   ],
+  "Right sublingual artery": [
+   "Right lingual artery"
+  ],
+  "Right submental artery": [
+   "Right facial artery"
+  ],
   "Right subscapular artery": [
    "Right axillary artery"
   ],
@@ -890,6 +926,9 @@
   "Right superior gluteal artery": [
    "Right internal iliac artery"
   ],
+  "Right superior laryngeal artery": [
+   "Right superior thyroid artery"
+  ],
   "Right superior phrenic artery": [
    "Descending thoracic aorta"
   ],
@@ -898,6 +937,9 @@
   ],
   "Right superior ulnar collateral artery": [
    "Right brachial artery"
+  ],
+  "Right suprahyoid artery": [
+   "Right lingual artery"
   ],
   "Right suprascapular artery": [
    "Right thyrocervical trunk"
