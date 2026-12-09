@@ -1317,6 +1317,12 @@
 - 恥骨間盤（Interpubic disc）：缺 所屬關節、附著與連結、功能
 - 薦尾聯合（Sacrococcygeal symphysis）：缺 所屬關節、附著與連結、功能
 
+## 食道（Esophagus）
+
+### 內臟器官構造：6 / 6 項資料完整
+
+（全部完整）
+
 ## 胃（Stomach）
 
 ### 神經：7 / 7 項資料完整
