@@ -6,7 +6,7 @@
 // kidney stay where they are; the same field is faded out above and below the hilum, so tributaries and branches (suprarenal and gonadal veins, suprarenal and ureteric arteries) follow
 // near their junction and keep their far ends. Every step is a smootherstep, so the field has no kink. Values come from scripts/measure-renal-hilum.mjs (docs/renal-hilum-shift.md).
 // The shift also fades out with the depth inside the kidney (grid sampled from the kidney meshes by scripts/derive-renal-hilum-depth.mjs, renal-hilum-depth.json), so the
-// intrarenal branches and the part of the ureter inside the kidney stay inside it and are never pushed out through the kidney surface. Near and inside each kidney the
+// intrarenal branches and the part of the ureter inside the kidney stay inside it and are never pushed out through the kidney surface. Near and inside the right kidney the
 // shift is then evened out across each vessel (evenCrossSection), so the depth fade and the caps no longer squeeze a thin vessel flat or into a spike.
 // Pure functions, no imports other than the depth grid, so scripts/test-renal-hilum-shift.mjs runs the same code as the viewer. Units: millimetres in the field, metres in the position arrays.
 import DEPTH from './renal-hilum-depth.json';
@@ -119,7 +119,7 @@ export function shiftHilumPart(id: string, positions: Float32Array): boolean {
     else inKidney[v] = smoother(depthAt(r.side, x, y, z) / IN_KIDNEY);
     d[v] = s;
   }
-  const opt = EVEN_OPT[r.side], out = EVEN_SIDES.includes(r.side) && (!opt.roles || opt.roles.includes(r.role)) ? evenCrossSection(positions, d, inKidney, opt) : d;
+  const out = EVEN_SIDES.includes(r.side) ? evenCrossSection(positions, d, inKidney) : d;
   for (let v = 0; v < n; v++) positions[v * 3 + 2] += out[v] * 1e-3;
   return true;
 }
@@ -128,32 +128,21 @@ export const EVEN_R = 4.5;
 /** Depth (mm) inside the kidney at which a vertex counts fully as inside it (capped vertices count fully). */
 export const IN_KIDNEY = 2;
 /**
- * Sides where the shift is evened out, and how. On the right the kidney reaches close to the midline, so the renal vein is held by the kidney surface (caps) from 32 mm on
- * and a thin vein branch above the hilum was squeezed into a spike: there the smallest shift is taken over a ball of EVEN_R. On the left the same ball lowers the renal vein
- * where it enters the kidney (40–44 mm from the midline) until it lies behind the artery, so on the left the smallest shift is taken only over a thin column in front of
- * and behind each vertex (`column`, mm across): the front and back walls of a vessel get the same shift, while the shift along the vessel, and so the order at the hilum,
- * stays as it is (scripts/test-renal-hilum-shift.mjs checks both).
+ * Sides where the shift is evened out. On the right the kidney reaches close to the midline, so the renal vein is held by the kidney surface (caps) from 32 mm on
+ * and a thin vein branch above the hilum was squeezed into a spike. On the left the same evening lowers the renal vein where it enters the kidney (40–44 mm from the
+ * midline) until it lies behind the artery, so the left keeps the plain field (scripts/test-renal-hilum-shift.mjs checks the order there).
  */
-export const EVEN_SIDES: Side[] = ['Right', 'Left'];
-export interface EvenOpt {
-  /** radius (mm) of the neighbourhood for the smallest shift and for the mean */ r: number;
-  /** if set, the smallest shift is taken only over neighbours within this distance (mm) across, measured in the horizontal plane (front and back walls) */ column?: number;
-  /** roles evened out (all when not set) */ roles?: Role[];
-}
-/** Left: with the column the mean of the neighbours could exceed a vertex's own shift, so there it is also held to that shift (never more than the plain field).
- * The renal vein is left as it is (evening it makes a step where it enters the kidney; its slight squeeze lies 23–25 mm from the midline, outside the kidney). */
-export const EVEN_OPT: Record<Side, EvenOpt> = {Right: {r: EVEN_R}, Left: {r: 3, column: 1.2, roles: ['artery', 'pelvis']}};
+export const EVEN_SIDES: Side[] = ['Right'];
 /**
  * The depth fade and the caps can give the front and the back wall of a thin vessel near the renal sinus different shifts, which squeezes it flat or into a spike.
- * Each vertex first takes the smallest shift of its neighbours (within opt.r, or within the column in front of and behind it), so both walls of a thin vessel get the
- * same value, then the mean of those values within opt.r (no step). The result is blended in by how much the neighbourhood lies inside the kidney (inKidney, 0–1), so
- * away from the kidney the shift is unchanged. Both steps only lower the shift, so the caps and the zero zones stay as they are. Within a part every shift has the same
- * sign (forward or backward).
+ * Each vertex first takes the smallest shift within EVEN_R of it (both walls of a thin vessel get the same value), then the mean of those values within EVEN_R
+ * (no step). The result is blended in by how much the neighbourhood lies inside the kidney (inKidney, 0–1), so away from the kidney the shift is unchanged.
+ * Both steps only lower the shift, so the caps and the zero zones stay as they are. Within a part every shift has the same sign (forward or backward).
  */
-export function evenCrossSection(positions: Float32Array, d: Float32Array, inKidney: Float32Array, opt: EvenOpt = {r: EVEN_R}): Float32Array {
+export function evenCrossSection(positions: Float32Array, d: Float32Array, inKidney: Float32Array): Float32Array {
   const n = d.length; let any = false; for (let v = 0; v < n; v++) if (d[v] !== 0) { any = true; break; }
   if (!any) return d;
-  const R = opt.r * 1e-3, cells = new Map<string, number[]>(), cellOf = (v: number) => [Math.floor(positions[v * 3] / R), Math.floor(positions[v * 3 + 1] / R), Math.floor(positions[v * 3 + 2] / R)];
+  const R = EVEN_R * 1e-3, cells = new Map<string, number[]>(), cellOf = (v: number) => [Math.floor(positions[v * 3] / R), Math.floor(positions[v * 3 + 1] / R), Math.floor(positions[v * 3 + 2] / R)];
   for (let v = 0; v < n; v++) { const k = cellOf(v).join(','); const a = cells.get(k); if (a) a.push(v); else cells.set(k, [v]); }
   const near = (v: number, f: (w: number) => void) => {
     const [cx, cy, cz] = cellOf(v);
@@ -162,12 +151,11 @@ export function evenCrossSection(positions: Float32Array, d: Float32Array, inKid
     }
   };
   const low = new Float32Array(n), out = new Float32Array(n);
-  const C = (opt.column ?? 0) * 1e-3;
-  for (let v = 0; v < n; v++) { let m = Math.abs(d[v]); near(v, w => { if (C && Math.hypot(positions[v * 3] - positions[w * 3], positions[v * 3 + 1] - positions[w * 3 + 1]) > C) return; m = Math.min(m, Math.abs(d[w])); }); low[v] = m; }
+  for (let v = 0; v < n; v++) { let m = Math.abs(d[v]); near(v, w => { m = Math.min(m, Math.abs(d[w])); }); low[v] = m; }
   for (let v = 0; v < n; v++) {
     if (d[v] === 0) continue;
     let s = 0, k = 0, b = 0; near(v, w => { s += low[w]; k++; b = Math.max(b, inKidney[w]); });
-    out[v] = (1 - b) * d[v] + b * Math.sign(d[v]) * (opt.column ? Math.min(Math.abs(d[v]), s / k) : s / k);
+    out[v] = (1 - b) * d[v] + b * Math.sign(d[v]) * s / k;
   }
   return out;
 }
