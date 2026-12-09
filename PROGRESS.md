@@ -5,7 +5,7 @@
 
 ## 目前狀態
 - 專案處於**穩定期**（2026-11-08 起）：暫停新功能，只修顯示錯誤；所有 PR 都要使用者人工審核，不可自行 merge。
-- main 最新：#583（5a5e4186）。本分支已合併 main 到 5a5e4186（2026-12-09 第一百九十一次）。
+- main 最新：#589（f399cd40）。本分支已合併 main 到 f399cd40（2026-12-09 第一百九十二次）。
 - **main 已經有中心線連續性檢查**（#281、#328：`scripts/check-centerlines.mjs`、基準 `docs/centerline-known.json` 57 條，已在 `npm run check` 內）。本分支的 `check-centreline-continuity.mjs` 是另一套做法，見「待我決定」。
 - 開放 PR（下列是 2026-11-11 的清單；本機沒有 `gh`，之後沒有再查，main 已合併到 #338，清單很可能已過時）：
   - #223 心臟腔內構造與標籤（部分完成）
@@ -951,6 +951,10 @@
 
 - 2026-12-09（第一百九十一次）：只合併 main 與查狀態，沒有改程式、模型、解剖內容或網站。
   - `git fetch` 後 main 前進到 5a5e4186（#578 顏面神經五支、#583 載入量度 `?perf=1`），`git merge-tree` 確認無衝突、main 沒有刪檔或改名，已用一般 merge 併入本分支；`work/`、`supplement-stream.json.gz` 仍缺。
+  - 本機通過：七個 `test-centreline-*`、`test-vessel-resweep`、`check-no-notes`、`check:zh`（391 個檔）。其餘仍等「待我決定」。
+
+- 2026-12-09（第一百九十二次）：只合併 main 與查狀態，沒有改程式、模型、解剖內容或網站。
+  - `git fetch` 後 main 前進到 f399cd40（#584 神經提早並行下載、#588 prepare-paokao 耗時報告、#589 手機頂部列），`git merge-tree` 確認無衝突、main 沒有刪檔或改名，已用一般 merge 併入本分支；`work/`、`supplement-stream.json.gz` 仍缺。
   - 本機通過：七個 `test-centreline-*`、`test-vessel-resweep`、`check-no-notes`、`check:zh`（391 個檔）。其餘仍等「待我決定」。
 
 ## 進行中／等審核
