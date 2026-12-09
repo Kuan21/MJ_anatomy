@@ -26,7 +26,7 @@ const ctx = (key: string, en: string, zh: string, group: string, color: string, 
 const NERVE = b('Motor supply is the phrenic nerve (C3–C5) of each side, to its own half; the margins of the costal part also receive sensory fibres from the lower six intercostal nerves.',
   '運動神經是兩側的膈神經（第三至第五頸神經），各支配同側一半；肋骨部周邊另有下六對肋間神經的感覺纖維。');
 const BLOOD = b('Superior and inferior phrenic arteries, the musculophrenic and pericardiacophrenic arteries, and the lower intercostal arteries.',
-  '上、下膈動脈，肌膈動脈與心包膈動脈，以及下位肋間動脈。');
+  '上、下膈動脈，肌膈動脈與心包膜膈動脈，以及下位肋間動脈。');
 
 const parts: OrganPartDef[] = [
   part('Diaphragm', 'Diaphragm', '橫膈', 'parts', MUSCLE, {
