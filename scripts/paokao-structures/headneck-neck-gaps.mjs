@@ -24,7 +24,7 @@ export const OBLIQUE = {top: [1.4955, .0000], bottom: [1.4745, .0050], r: .0014}
 /** Dens of axis: the bone above this height (m). */
 export const DENS = {y: 1.5435};
 /** Submandibular duct path (m, right side), in the gap below the tongue and above mylohyoid, medial to the sublingual gland; radius at its two ends. */
-export const DUCT = {pts: [[-.0175, 1.5230, .0390], [-.0140, 1.5220, .0430], [-.0130, 1.5203, .0460], [-.0104, 1.5198, .0510], [-.0083, 1.5215, .0555], [-.0060, 1.5235, .0600], [-.0042, 1.5265, .0640], [-.0036, 1.5275, .0660]], r: [.0011, .0008]};
+export const DUCT = {pts: [[-.0175, 1.5230, .0390], [-.0140, 1.5220, .0430], [-.0132, 1.5215, .0460], [-.0108, 1.5210, .0510], [-.0083, 1.5215, .0555], [-.0060, 1.5235, .0600], [-.0042, 1.5265, .0640], [-.0036, 1.5275, .0660]], r: [.0011, .0008]};
 /** Inferior laryngeal nerve path above the end of the atlas recurrent laryngeal nerve (m, right side) and radius. */
 export const ILN = {pts: [[-.0120, 1.4710, -.0086], [-.0103, 1.4760, -.0088], [-.0088, 1.4810, -.0080], [-.0072, 1.4845, -.0058]], r: [.0008, .0006]};
 
