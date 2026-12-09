@@ -74,7 +74,7 @@ for(const part of atlas.parts){
  if(groinBy.has(part.id)&&!belly){
   const plan=groinBy.get(part.id),f32=new Float32Array(positions.buffer.slice(positions.byteOffset,positions.byteOffset+positions.length)),u32=new Uint32Array(indices.buffer.slice(indices.byteOffset,indices.byteOffset+indices.length)),n16=new Int16Array(normals.buffer.slice(normals.byteOffset,normals.byteOffset+normals.length));
   const c=cutBeyondPlane(f32,u32,n16,plan.plane.n,plan.plane.d,3,plan.plane.clip);
-  positions=Buffer.from(c.positions.buffer);normals=Buffer.from(c.normals.buffer);indices=Buffer.from(c.indices.buffer);part.vertexCount=c.positions.length/3;part.indexCount=c.indices.length;part.bounds=boundsOf(c.positions);part.groinCut=true;groinCut++;
+  positions=Buffer.from(c.positions.buffer);normals=Buffer.from(c.normals.buffer);indices=Buffer.from(c.indices.buffer);part.vertexCount=c.positions.length/3;part.indexCount=c.indices.length;part.bounds=boundsOf(c.positions);part.groinCut=true;if(plan.plane.clip)part.groinPlane=[...plan.plane.n,plan.plane.d];groinCut++;
  }
  if(belly){positions=Buffer.from(belly.positions.buffer,belly.positions.byteOffset,belly.positions.byteLength);normals=Buffer.from(belly.normals.buffer,belly.normals.byteOffset,belly.normals.byteLength);indices=Buffer.from(belly.indices.buffer,belly.indices.byteOffset,belly.indices.byteLength);part.vertexCount=belly.positions.length/3;part.indexCount=belly.indices.length;if(belly.bounds){part.bounds=belly.bounds;part.reshaped=true;reshapedMuscles++;}else{part.tendonCut=true;cutMuscles++;}}
  else if(LARYNX_REPAIR.has(part.id)&&!hashBound.has(part.id)&&!hashBound.has(part.name)){
