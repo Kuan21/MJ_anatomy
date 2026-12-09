@@ -11,7 +11,8 @@
 // The branches of V3 in the infratemporal fossa are pushed out of the mandible and the temporal and zygomatic bones like the external carotid branches; the nerves that
 // really run in bone (petrosal nerves, nerve of the pterygoid canal, palatine nerves in their canal, zygomatic nerve, meningeal branch through foramen spinosum) are not.
 // Not here (coordinated in docs/registry/示意模型.md): the superior alveolar nerves and the trigeminal ganglion (頭頸模型), the arteries (external carotid branches, #509).
-// The atlas mesh named 'Meningeal branch of maxillary nerve' takes the course of the auriculotemporal nerve; it is left as it is (a decision for the user, see the PR).
+// The atlas mesh named 'Meningeal branch of maxillary nerve' leaves the posterior division of the mandibular nerve and ascends in front of the ear like the
+// auriculotemporal nerve, but crosses in front of the condyle (the mandibular notch), not behind the neck of the mandible: it is left as it is (user 2026-12-09, see #586).
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import {sub, add, mul, unit, len, cross} from '../lib/paokao-util.mjs';

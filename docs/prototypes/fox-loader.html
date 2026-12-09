@@ -1,0 +1,226 @@
+<title>MJ Anatomy 小狐狸載入動畫</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preload" as="image" href="assets/fox/walk.webp">
+<link rel="preload" as="image" href="assets/fox/turn-right.webp">
+<link rel="preload" as="image" href="assets/fox/turn-left.webp">
+<link rel="preload" as="image" href="assets/fox/sweep7.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: full-height stage standing in for the atlas viewport; a fixed loading rail at the bottom; the sprite fox walks along the rail head, then runs to the bottom-right corner and sits down at its desk. Hover: it turns round. */
+:root{
+  --bg:#eef0f3; --surface:#ffffff; --fg:#1f2937; --muted:#6b7280; --line:#d9dde3;
+  --accent:#e8873a; --rail:#dfe3e8; --rail-fill:#e8873a;
+  --font:'Inter',system-ui,-apple-system,"Noto Sans TC","PingFang TC",sans-serif;
+  --display:'Space Grotesk','Inter',system-ui,sans-serif;
+  /* sprite geometry (display px; atlases are 2x) */
+  --walk-w:64.5px; --walk-h:84px; --walk-n:14;
+  --desk-w:150.5px; --desk-h:132px; --desk-n:8;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#1b1f26; --surface:#262b34; --fg:#e8eaee; --muted:#9aa3b0; --line:#3a414c; --rail:#343b47; color-scheme:dark }
+}
+:root[data-theme="dark"]{ --bg:#1b1f26; --surface:#262b34; --fg:#e8eaee; --muted:#9aa3b0; --line:#3a414c; --rail:#343b47; color-scheme:dark }
+
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:14px;line-height:1.5;overflow:hidden;user-select:none;-webkit-user-select:none}
+*{box-sizing:border-box}
+
+/* ---- stage ---- */
+.stage{position:fixed;inset:0;padding-block:16px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;background-position:center}
+.panel{position:absolute;top:16px;left:max(16px,env(safe-area-inset-left,0px));max-width:360px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:10px}
+.panel h1{margin:0;font-family:var(--display);font-size:18px;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+.panel p{margin:0;color:var(--muted);font-size:13px}
+.panel .row{display:flex;flex-wrap:wrap;gap:8px}
+.panel button{font:inherit;font-weight:500;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.panel button:hover{border-color:var(--accent);color:var(--accent)}
+.panel button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.status{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px;font-variant-numeric:tabular-nums}
+.status b{font-weight:500;color:var(--muted)}
+.state-pill{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--rail);font-size:12px}
+
+/* ---- loading rail ---- */
+.rail{position:fixed;left:0;right:0;bottom:0;height:34px;padding-bottom:env(safe-area-inset-bottom,0px);pointer-events:none;transition:opacity .6s ease .4s}
+.rail .track{position:absolute;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);height:6px;background:var(--rail)}
+.rail .fill{position:absolute;left:0;bottom:0;top:0;width:0;background:var(--rail-fill);transition:width .12s linear}
+.rail .pct{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 10px);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rail.done{opacity:0}
+
+/* ---- walking fox (sprite) ---- */
+.fox{position:fixed;left:0;bottom:calc(env(safe-area-inset-bottom,0px) + 4px);width:var(--walk-w);height:var(--walk-h);transform:translateX(-50%);z-index:3;pointer-events:none;
+  background:url(assets/fox/walk.webp) 0 0 / calc(var(--walk-w) * var(--walk-n)) var(--walk-h) no-repeat;
+  image-rendering:auto;animation:walk 1.1s steps(var(--walk-n)) infinite;transition:left .12s linear,opacity .3s}
+.fox.running{transition:left var(--run-t,1.4s) linear,opacity .35s}
+.fox.gone{opacity:0}
+@keyframes walk{to{background-position-x:calc(-1 * var(--walk-w) * var(--walk-n))}}
+
+/* ---- corner: all three sheets share one 340x380 cell (display 156.1x174.5) and one desk position, so nothing scales.
+   desk = head-turn sheet (right by default, left swapped in by JS); its frame 0 is the idle picture.
+   sweep = 7-frame tail sweep, shown only while sweeping (hard cut). ---- */
+.corner{position:fixed;right:calc(8px + env(safe-area-inset-right,0px));bottom:calc(4px + env(safe-area-inset-bottom,0px));width:156.1px;height:174.5px;z-index:4;pointer-events:none;
+  opacity:0;transition:opacity .6s ease}
+.corner.show{opacity:1;pointer-events:auto}
+.desk{position:absolute;inset:0;background:url(assets/fox/turn-right.webp) 0 0 / calc(156.1px * 8) 174.5px no-repeat;cursor:pointer}
+.sweep{position:absolute;inset:0;background:url(assets/fox/sweep7.webp) 0 0 / calc(156.1px * 7) 174.5px no-repeat;opacity:0}
+.sweep.on{opacity:1}
+.corner .hit{position:absolute;inset:0;cursor:pointer}
+.corner .hit:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:12px}
+
+@media (prefers-reduced-motion:reduce){
+  .fox{animation:none}
+  .fox,.fox.running{transition:left .2s linear,opacity .3s}
+}
+@media (max-width:480px){.panel{right:max(16px,env(safe-area-inset-right,0px));max-width:none}}
+</style>
+
+<div class="stage">
+  <div class="panel">
+    <h1>小狐狸載入動畫 · 原型</h1>
+    <p>模擬網站底部的載入進度。穿白袍的小狐狸沿進度條頭部行走；載入完成後繼續行到走出畫面，消失後右下角才出現牠坐在書枱前工作的畫面；游標移上去牠會轉頭望你（由左邊靠近向左轉，由右邊靠近向右轉）；點一下牠會轉頭望你，轉返去之後條尾會揈上去畫一個半圓落到另一邊，停一陣再揈返。工作時每 1–2 分鐘亦會自己掃一次。</p>
+    <div class="status">
+      <b>進度</b><span id="s-pct">0%</span>
+      <b>階段</b><span id="s-phase">準備中</span>
+      <b>狐狸</b><span id="s-state" class="state-pill">行走</span>
+    </div>
+    <div class="row">
+      <button type="button" id="btn-replay">重新載入</button>
+      <button type="button" id="btn-finish">跳到完成</button>
+      <button type="button" id="btn-wag">掃尾</button>
+      <button type="button" id="btn-turn">轉頭</button>
+    </div>
+  </div>
+</div>
+
+<div class="rail" id="rail" aria-hidden="true">
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <div class="pct" id="pct">0%</div>
+</div>
+
+<div class="fox" id="fox" role="img" aria-label="載入中的小狐狸"></div>
+<div class="corner" id="corner">
+  <div class="desk" id="desk" aria-hidden="true"></div>
+  <div class="sweep" id="sweep" aria-hidden="true"></div>
+  <div class="hit" id="hit" tabindex="0" role="img" aria-label="坐喺書枱前嘅小狐狸，點一下會轉頭同揈尾"></div>
+</div>
+
+<script>
+(function(){
+  const fox=document.getElementById('fox');
+  const desk=document.getElementById('desk');
+  const rail=document.getElementById('rail');
+  const fill=document.getElementById('fill');
+  const pct=document.getElementById('pct');
+  const sPct=document.getElementById('s-pct');
+  const sPhase=document.getElementById('s-phase');
+  const sState=document.getElementById('s-state');
+  const phases=[[0,'載入骨骼'],[28,'載入肌肉'],[55,'載入血管'],[78,'載入神經'],[95,'建立場景']];
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DESK_W=156.1;
+
+  let progress=0, timer=null, done=false, awake=false, seq=null, idleTimer=null;
+
+  function setState(t){ sState.textContent=t; }
+  function deskFrame(i){ desk.style.backgroundPositionX=(-i*DESK_W)+'px'; }
+
+  // head-turn sheets (8 frames): turn-right.webp (default; frame 0 is also the idle picture), turn-left.webp.
+  // 0-1 back view, 2 starting to turn, 3 profile, 4-7 looking at the viewer.
+  const hit=document.getElementById('hit'), sweep=document.getElementById('sweep'); const CELL=156.1;
+  const rightSheet=getComputedStyle(desk).backgroundImage;
+  const leftSheet='url(assets/fox/turn-left.webp)';
+  const LEFT_SHEET_READY=true;   // turn-left.webp is still the old proportion; until replaced, both sides use the right sheet
+  function useSheet(u){ if(!LEFT_SHEET_READY) u=rightSheet; if(desk.style.backgroundImage!==u) desk.style.backgroundImage=u; }
+  function play(frames, step, then){
+    clearTimeout(seq); let k=0;
+    const next=()=>{ deskFrame(frames[k]); k++; if(k<frames.length) seq=setTimeout(next,step); else if(then) then(); };
+    next();
+  }
+  // tail sweep: 7 full-scene drawings (0 rest right ... 6 rest left), plain frame animation over the idle picture.
+  const HOLD=[150,120,105,105,120,150];
+  let wagTimer=null, sweepSeq=null, sweeping=false, tailSide='right';
+  function sweepFrame(i){ sweep.style.backgroundPositionX=(-i*CELL)+'px'; }
+  function swing(toLeft,then){
+    const q=toLeft?[0,1,2,3,4,5,6]:[6,5,4,3,2,1,0]; let i=0;
+    const step=()=>{ sweepFrame(q[i]); if(i>=6){ if(then) sweepSeq=setTimeout(then,0); return; } sweepSeq=setTimeout(step,HOLD[toLeft?i:5-i]); i++; };
+    step(); tailSide=toLeft?'left':'right';
+  }
+  function wag(){
+    if(!done||reduce||sweeping||awake) return; sweeping=true; setState('掃尾');
+    sweepFrame(0); sweep.classList.add('on');
+    swing(true,()=>{ sweepSeq=setTimeout(()=>swing(false,()=>{ sweep.classList.remove('on'); sweeping=false; setState('工作中'); }),2000+Math.random()*1500); });
+  }
+  function stopSweep(){ clearTimeout(sweepSeq); sweeping=false; sweep.classList.remove('on'); sweepFrame(0); tailSide='right'; }
+  function scheduleWag(){ clearTimeout(wagTimer); wagTimer=setTimeout(()=>{ if(done&&!awake) wag(); scheduleWag(); },60000+Math.random()*60000); }
+  function idle(){ useSheet(rightSheet); deskFrame(0); setState('工作中'); scheduleWag(); }
+  function sideOf(x){ const r=corner.getBoundingClientRect(); return x<r.left+r.width/2?'left':'right'; }
+  function wake(side){
+    if(!done||awake) return; awake=true; stopSweep();
+    useSheet(side==='left'?leftSheet:rightSheet); deskFrame(0);
+    setState(side==='left'?'向左轉頭望你':'向右轉頭望你');
+    play(reduce?[6]:[2,3,4,5,6],110,()=>{ let f=0; seq=setInterval(()=>{deskFrame(f?7:6);f=1-f;},900); });
+  }
+  let wagAfter=false;
+  function doze(){
+    if(!awake) return; awake=false; clearInterval(seq);
+    play(reduce?[0]:[5,4,3,2,0],110,()=>{ idle(); if(wagAfter){ wagAfter=false; setTimeout(wag,200); } });
+  }
+
+  // ---- public API: wire this to THREE.LoadingManager ----
+  window.foxLoader={
+    setProgress(p){
+      if(done) return;
+      progress=Math.max(0,Math.min(100,p));
+      fill.style.width=progress+'%';
+      pct.textContent=sPct.textContent=Math.round(progress)+'%';
+      sPhase.textContent=phases.filter(x=>progress>=x[0]).pop()[1];
+      if(progress>=100){ finish(); return; }
+      fox.style.left=(progress/100*window.innerWidth)+'px';
+    },
+    complete(){ clearInterval(timer); this.setProgress(100); },
+    reset(){ reset(); }
+  };
+
+  const corner=document.getElementById('corner');
+
+  function finish(){
+    done=true; clearInterval(timer);
+    sPhase.textContent='完成'; rail.classList.add('done'); setState('行出畫面');
+    const cur=parseFloat(fox.style.left)||0;
+    const target=window.innerWidth+50;                        // keep walking until fully off-screen
+    const dist=Math.max(0,target-cur);
+    fox.style.setProperty('--run-t',(dist/110)+'s');          // same walking pace: ~110 px/s
+    requestAnimationFrame(()=>{ fox.classList.add('running'); fox.style.left=target+'px'; });
+    const sit=()=>{
+      fox.classList.add('gone');
+      corner.classList.add('show'); idle();
+    };
+    setTimeout(sit,(reduce||dist<2)?250:dist/110*1000+150);
+  }
+
+  hit.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') wake(sideOf(e.clientX)); });
+  hit.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') setTimeout(doze,900); });
+  hit.addEventListener('click',e=>{ if(awake){ wagAfter=true; doze(); } else { wagAfter=true; wake(sideOf(e.clientX)); setTimeout(doze,3000); } });
+  hit.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault(); if(awake){ wagAfter=true; doze(); } else { wagAfter=true; wake('right'); setTimeout(doze,3000); }} });
+
+  // ---- simulated loading (replace with real progress) ----
+  function simulate(){
+    clearInterval(timer);
+    timer=setInterval(()=>{ if(Math.random()<0.12) return; window.foxLoader.setProgress(progress+Math.random()*2.4); },70);
+  }
+  function reset(){
+    clearInterval(timer); clearTimeout(seq); clearInterval(seq); clearTimeout(wagTimer); wagAfter=false; stopSweep();
+    done=false; awake=false; progress=0;
+    fox.className='fox'; fox.style.transition='none'; fox.style.left='0px'; fox.style.removeProperty('--run-t');
+    corner.classList.remove('show'); deskFrame(0);
+    rail.classList.remove('done');
+    fill.style.width='0%'; pct.textContent=sPct.textContent='0%'; sPhase.textContent='準備中'; setState('行走');
+    requestAnimationFrame(()=>{ fox.style.transition=''; simulate(); });
+  }
+  document.getElementById('btn-replay').addEventListener('click',reset);
+  document.getElementById('btn-finish').addEventListener('click',()=>window.foxLoader.complete());
+  document.getElementById('btn-wag').addEventListener('click',()=>{ if(!done){ setState('先跳到完成'); return; } if(awake){ wagAfter=true; doze(); } else wag(); });
+  document.getElementById('btn-turn').addEventListener('click',()=>{ if(!done){ setState('先跳到完成'); return; } if(awake) doze(); else { stopSweep(); wake(Math.random()<0.5?'left':'right'); setTimeout(doze,3000); } });
+  window.addEventListener('resize',()=>{ if(!done) fox.style.left=(progress/100*window.innerWidth)+'px'; });
+
+  simulate();
+})();
+</script>
