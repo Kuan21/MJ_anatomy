@@ -5,7 +5,7 @@ body.foxl-loading .load-bar{opacity:0!important}
 .foxl-rail{position:fixed;left:0;right:0;bottom:0;height:34px;padding-bottom:env(safe-area-inset-bottom,0px);pointer-events:none;user-select:none;-webkit-user-select:none;z-index:50;transition:opacity .6s ease .4s}
 .foxl-rail .foxl-track{position:absolute;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);height:6px;background:var(--foxl-rail)}
 .foxl-rail .foxl-fill{position:absolute;left:0;bottom:0;top:0;width:0;background:var(--foxl-accent);transition:width .12s linear}
-.foxl-rail .foxl-pct{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 10px);font-size:12px;color:#6b7280;font-variant-numeric:tabular-nums}
+.foxl-rail .foxl-pct{position:absolute;min-width:3.2em;text-align:right;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 10px);font-size:12px;color:#6b7280;font-variant-numeric:tabular-nums}
 .foxl-rail.foxl-done{opacity:0}
 .foxl-walker{position:fixed;left:0;bottom:calc(env(safe-area-inset-bottom,0px) + 4px);width:var(--foxl-walk-w);height:var(--foxl-walk-h);transform:translateX(-50%);z-index:51;pointer-events:none;user-select:none;-webkit-user-select:none;
   background:url(/assets/fox/walk.webp) 0 0 / calc(var(--foxl-walk-w) * var(--foxl-walk-n)) var(--foxl-walk-h) no-repeat;
@@ -23,9 +23,13 @@ body.foxl-loading .load-bar{opacity:0!important}
 .foxl-sweep.foxl-on{opacity:1}
 .foxl-hit{position:absolute;inset:0;display:none;cursor:pointer;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}
 .foxl-corner.foxl-show .foxl-hit,.foxl-corner.foxl-show .foxl-close{pointer-events:auto;display:block}
+/* the general rule button:not([data-slot]):hover tints any button; the fox button and its close button keep their own look (selectors are more specific, no !important) */
+.foxl-corner .foxl-hit,.foxl-corner .foxl-hit:hover,.foxl-corner .foxl-hit:active,.foxl-corner .foxl-hit:focus-visible{background:transparent;box-shadow:none}
 .foxl-hit:focus-visible{outline:2px solid var(--foxl-accent);outline-offset:4px;border-radius:12px}
 .foxl-close{position:absolute;top:0;right:0;width:22px;height:22px;display:none;border-radius:50%;border:1px solid #d9dde3;background:#ffffffe6;color:#4b5563;font-size:14px;line-height:1;padding:0;cursor:pointer;opacity:.85}
+.foxl-corner .foxl-close,.foxl-corner .foxl-close:hover,.foxl-corner .foxl-close:active,.foxl-corner .foxl-close:focus-visible{background:#ffffffe6}
 .foxl-close:hover,.foxl-close:focus-visible{opacity:1;border-color:var(--foxl-accent);color:var(--foxl-accent)}
-@media(max-width:600px){.foxl-corner{display:none}}
+body.foxl-corner-on .right-workspace{pointer-events:none}body.foxl-corner-on .right-workspace>*{pointer-events:auto}
+@media(max-width:600px){.foxl-corner{display:none}body.foxl-corner-on .right-workspace{pointer-events:auto}}
 @media(min-width:601px) and (max-width:1024px){.foxl-corner{transform:scale(.7)}}
 @media(prefers-reduced-motion:reduce){.foxl-walker{animation:none}.foxl-walker,.foxl-walker.foxl-running{transition:left .2s linear,opacity .3s}}
