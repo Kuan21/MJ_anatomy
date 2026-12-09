@@ -10,9 +10,11 @@ import {boneGrid, clearPath} from '../lib/path-bone-clear.mjs';
 
 const SIDES = [{w: 'Left', zh: '左', sx: 1}, {w: 'Right', zh: '右', sx: -1}];
 const mm = v => v / 1000;
-// waypoints in millimetres for the left side, lateral to medial, under the posterior border of the lesser wing; the tube ends just lateral to the ophthalmic and trochlear
-// nerves of this atlas where they enter the superior orbital fissure, which is where the sinus opens into the front of the cavernous sinus
-const PATH = [[51, 1619, 17.5], [46.5, 1620.5, 20.5], [40.5, 1617.5, 21.5], [34, 1613.5, 19.5], [27, 1610, 17], [23.5, 1608.8, 14.2]];
+// waypoints in millimetres for the left side, lateral to medial, under the posterior border of the lesser wing; past the ophthalmic and trochlear nerves of this atlas
+// (above them, 2.5 mm clear) the tube ends on the internal carotid artery where it leaves the roof of the cavernous sinus below the anterior clinoid process: the sinus opens
+// into the front of the cavernous sinus, which is not in this atlas, and the carotid artery runs through it, so the tube meets the vessel that marks it (and is not left
+// floating: scripts/check-topology.mjs requires every vessel to touch another)
+const PATH = [[51, 1619, 17.5], [46.5, 1620.5, 20.5], [40.5, 1617.5, 21.5], [34, 1613.5, 19.5], [27, 1610, 17], [23.5, 1608.8, 14.2], [21, 1610.5, 13.5], [16.8, 1609.8, 12]];
 const R = [1.1, 1.5];
 
 export default function sphenoparietalSinus(U, w = loadWorld()) {
@@ -25,7 +27,7 @@ export default function sphenoparietalSinus(U, w = loadWorld()) {
       card: {origin: ['Begins near the pterion, where it receives meningeal veins (the frontal branch of the middle meningeal veins) and sometimes the superficial middle cerebral vein', '起於翼點附近，接受腦膜靜脈（中腦膜靜脈額支），有時也接受大腦中淺靜脈'],
         course: ['Runs medially in the dura along the under surface of the posterior border of the lesser wing of the sphenoid bone', '在硬腦膜內，沿蝶骨小翼後緣的下面向內側走'],
         supply: ['Drains into the front of the cavernous sinus', '注入海綿竇前部']},
-      note: ['Schematic model: a tube along the standard course, placed on the lesser wing of the sphenoid measured on the atlas; the calibre is a typical value. The cavernous sinus it drains into is shown in the brain detail model.', '示意模型：沿標準走向、依圖譜量測的蝶骨小翼放置的圓管；粗細為典型值。所注入的海綿竇在腦部細節模型中。']});
+      note: ['Schematic model: a tube along the standard course, placed on the lesser wing of the sphenoid measured on the atlas; the calibre is a typical value. The cavernous sinus it drains into is not in this atlas (it is shown in the brain detail model); the tube ends on the internal carotid artery, which runs through that sinus.', '示意模型：沿標準走向、依圖譜量測的蝶骨小翼放置的圓管；粗細為典型值。所注入的海綿竇不在本圖譜（在腦部細節模型中），管子末端接到穿過海綿竇的頸內動脈。']});
   }
   return out;
 }
