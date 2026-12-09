@@ -134,7 +134,9 @@ export default function neckSmallBranches(U, w = loadWorld()) {
         path = clearPath(path, i => r0 + (r1 - r0) * i / (path.length - 1), bones);
         return roundTube(path, r0, r1);
       });
-      out.push({name: `${S.w} ${d.key}`, zh: S.zh + d.zh, system: d.system, kind: d.kind, ...(d.parent ? {parent: name(d.parent)} : {}), ...(d.binding ? {binding: d.binding(S)} : {}), geometry, cap: 1e9, card: d.card, refs: [], note: NOTE});
+      // `parent` only documents the source vessel here: the carotid tree (#509 branches, neck vessels) is not in the viewer's path-from-the-root table
+      // (app/mj-vessel-parents.json), so a parent link would end the chain at a stray vessel (scripts/test-vessel-path.mjs). The tube still starts inside its parent.
+      out.push({name: `${S.w} ${d.key}`, zh: S.zh + d.zh, system: d.system, kind: d.kind, ...(d.binding ? {binding: d.binding(S)} : {}), geometry, cap: 1e9, card: d.card, refs: [], note: NOTE});
     }
   }
   return out;
