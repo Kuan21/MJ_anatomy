@@ -1,6 +1,6 @@
 // Left and right ovarian artery and ovarian vein (female only), schematic models built on meshes that are already there (every point is measured, none is typed in).
 // In the atlas the gonadal vessels exist once per side as the testicular artery and vein (male mode only). In the female the same vessels run the same way as far as the pelvic brim, so the upper
-// course of each new vessel is taken from the centre line of its testicular partner (the origin from the abdominal aorta, or the end in the left renal vein / inferior vena cava, is the same), and
+// course of each new vessel is taken from the centre line of its testicular partner (the origin from the abdominal aorta, or the end in the left renal vein / inferior vena cava, is the same; the copy is moved 3 mm outwards between the origin and the brim), and
 // at the brim it turns into the suspensory ligament of the ovary of the female pelvis, follows the axis of that ligament down, and ends on the surface of the ovary at the hilum. The vein runs
 // 2 mm outside the artery along the ligament and ends 3 mm further along the ovary (the pampiniform plexus is not drawn).
 import {sub, add, mul, unit, lerp} from '../lib/paokao-util.mjs';
@@ -56,7 +56,11 @@ export default function ovarianVessels(U) {
     const ovaryName = `${S.w} ovary @female`, last = lig[lig.length - 1];
     const sideOff = [S.sx * .0020, 0, .0010];
     const build = (upper, offset, endShift, kind) => {
-      const upperKeys = upper.filter((_, i) => i % 3 === 0 || i === upper.length - 1);
+      // The upper course follows the testicular partner but is moved 3 mm to the outside of the body (none at the origin, none at the brim): the two sexes are never drawn together, yet the
+      // stability check compares the meshes regardless of sex and the two coincident tubes would count as drawn on top of each other.
+      const ytop = upper[0][1], ybot = upper[upper.length - 1][1];
+      const shift = p => { const w = Math.min(1, (ytop - p[1]) / .015) * Math.min(1, (p[1] - ybot) / .04); return add(p, [S.sx * .003 * Math.max(0, w), 0, 0]); };
+      const upperKeys = upper.filter((_, i) => i % 3 === 0 || i === upper.length - 1).map(shift);
       const ligKeys = lig.map(p => add(p, offset));
       const hilum = U.surf(ovaryName, add(add(last, offset), endShift));
       const keys = [...upperKeys, ...ligKeys, hilum];
