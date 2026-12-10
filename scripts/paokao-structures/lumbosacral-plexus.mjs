@@ -66,13 +66,16 @@ export default function lumbosacralPlexus(U) {
     // ---------- branches named in the exam lists that the atlas lacks: subcostal (T12), accessory obturator (L3–L4) (the iliohypogastric and ilio-inguinal nerves are the atlas's, joined to L1 above)
     {
       const rib = `${S.w} twelfth rib`, ta = `${S.w} transversus abdominis`, rp = U.mesh(rib);
-      const t12 = P(sx * .014, gy[0] + step, canal[0][2] + .006);   // T12 foramen, one level above L1
+      // T12 begins at the spinal ganglion of the atlas one level above L1 (in the T12/L1 intervertebral foramen; the thoracic ganglia lie further back than the lumbar
+      // foramina, so a point placed from the L1 canal floated 2 cm in front of it: #615 NV-09); the nerve leaves it outwards and a little forwards
+      const gT12 = pointsOf(U.mesh(`Spinal ganglion.${S.s}`)).filter(p => Math.abs(p[1] - (gy[0] + step)) < .012 && p[0] * sx > 0), cT12 = mul(gT12.reduce(add, [0, 0, 0]), 1 / gT12.length);
+      const t12 = cT12, t12out = add(cT12, P(sx * .012, -.004, .006));
       // the lower border of the 12th rib: in slices along its length (by distance from the midline), the lowest point, just below it
       const rpts = pointsOf(rp), xs = rpts.map(p => Math.abs(p[0])), x0 = Math.min(...xs), x1 = Math.max(...xs);
       const ribPts = [.15, .4, .65, .9].map(t => { const xc = x0 + (x1 - x0) * t, sl = rpts.filter(p => Math.abs(Math.abs(p[0]) - xc) < .006); return add(extremeOf(sl, [0, -1, 0]), P(0, -.006, 0)); });
       const wall = [[.13, 1.075, .0], [.13, 1.07, .03], [.115, 1.06, .06], [.08, 1.035, .085]].map(([x, y, z]) => U.onSurface(ta, P(sx * x, y, z), -.002));
-      const sub12 = [t12, ...ribPts, ...wall];
-      tubeSpec(`${S.w} subcostal nerve`, `${S.zh}肋下神經`, [{pts: sub12, r: [.0015, .0010], samples: 44}], nerveCard(['Anterior ramus of T12', '第十二胸神經前支'], ['Runs along the lower border of the 12th rib, in front of quadratus lumborum, then between transversus abdominis and internal oblique forwards in the abdominal wall (schematic model)', '沿第十二肋下緣、腰方肌前方走行，再於腹橫肌與腹內斜肌之間向前（示意模型）'], ['Supplies the lowest part of the anterior abdominal wall muscles and the skin over the anterior gluteal region and above the inguinal ligament', '支配前腹壁最下部的肌肉，以及臀前區與腹股溝韌帶上方的皮膚']));
+      const sub12 = [t12, t12out, ...ribPts, ...wall];
+      tubeSpec(`${S.w} subcostal nerve`, `${S.zh}肋下神經`, [{pts: sub12, r: [.0015, .0010], samples: 44, pin0: true}], nerveCard(['Anterior ramus of T12', '第十二胸神經前支'], ['Runs along the lower border of the 12th rib, in front of quadratus lumborum, then between transversus abdominis and internal oblique forwards in the abdominal wall (schematic model)', '沿第十二肋下緣、腰方肌前方走行，再於腹橫肌與腹內斜肌之間向前（示意模型）'], ['Supplies the lowest part of the anterior abdominal wall muscles and the skin over the anterior gluteal region and above the inguinal ligament', '支配前腹壁最下部的肌肉，以及臀前區與腹股溝韌帶上方的皮膚']));
       const pecten = U.onSurface(`${S.w} hip bone @male`, P(sx * .045, .905, .015), .004), pec = `${S.w} pectineus`;
       // down the medial border of psoas and behind the external iliac vessels to the pecten
       const aon = [ramusEnd(2), add(lerp(ramusEnd(2), ramusEnd(3), .5), P(sx * .006, 0, .004)), U.onSurface(`${S.w} psoas major`, P(sx * .026, .975, -.02), .002), P(sx * .042, .935, -.028), pecten, U.onSurface(pec, add(pecten, P(-sx * .004, -.02, .008)), .0015)];
@@ -94,9 +97,14 @@ export default function lumbosacralPlexus(U) {
     // each ramus runs out and down over piriformis to its nerve, below the foramen
     for (const [k, nerve] of pairs) { if (!F[k]) continue; const a = out2(F[k]), aim = add(a, P(sx * .016, -.016, .004)), q = near(nerve, nearestOn(nerve, aim, p => p[1] < a[1] - .004 && p[1] > a[1] - .05)); sacralTubes.push({pts: curve(a, q, P(0, 0, .003)), r: [.0015, .0014], samples: 14}); }
     // the superior gluteal nerve (L4–S1) leaves the plexus above piriformis: join its medial end to the lumbosacral trunk and S1
-    const sgEnd = top(sg, [-1, .3, .2]);
+    // The atlas nerve begins inside the sacrum (its first 2 cm lie in the bone beside the sacroiliac joint) and leaves the bone at the greater sciatic notch, about 28 mm along
+    // from its medial end: the branch joins it there, at the centre of the nerve, so the bone clearance below does not push the end off it (#615 NV-08: the end used to be
+    // pushed 13 mm off on the left, and on the right the extreme was taken towards -x, the far end of the nerve on the side of the hip)
+    // (the vertices are sparse along the nerve: take the one nearest 28 mm from the medial end and the centre of the wall around it)
+    const sgPts = pointsOf(U.mesh(sg)), sgMed = extremeOf(sgPts, [-sx, 0, 0]), sgAt = sgPts.reduce((a, p) => Math.abs(len(sub(p, sgMed)) - .028) < Math.abs(len(sub(a, sgMed)) - .028) ? p : a);
+    const sgRing = sgPts.filter(p => len(sub(p, sgAt)) < .003), sgEnd = mul(sgRing.reduce(add, [0, 0, 0]), 1 / sgRing.length);
     // (the S1 root joins the trunk's branch halfway, in front of the sacroiliac joint, and leaves with it through the greater sciatic notch above piriformis)
-    const sgPath = curve(lst[3], near(sg, sgEnd), P(0, 0, -.003));
+    const sgPath = curve(lst[3], sgEnd, P(0, 0, -.003));
     sacralTubes.push({pts: sgPath, r: [.0013, .0012], samples: 16});
     if (F[0]) sacralTubes.push({pts: curve(out2(F[0]), sgPath[2], P(0, .002, .002)), r: [.0013, .0012], samples: 14});
     tubeSpec(`${S.w} sacral plexus`, `${S.zh}薦神經叢`, sacralTubes, nerveCard(['Lumbosacral trunk (L4–L5) and the anterior rami of S1–S4, on the front of piriformis', '腰薦神經幹（L4–L5）與第一至第四薦神經前支，位於梨狀肌前面'],
@@ -183,7 +191,7 @@ export default function lumbosacralPlexus(U) {
     let path = sample(t.pts, t.samples ?? 24);
     const rad = i => t.r[0] + ((t.r[1] ?? t.r[0]) - t.r[0]) * i / (path.length - 1);
     for (let pass = 0; pass < 3; pass++) {
-      path = path.map((p, i) => clear(p, rad(i)));
+      path = path.map((p, i) => i === 0 && t.pin0 ? p : clear(p, rad(i)));   // pin0: the tube starts inside a ganglion of the atlas, which stays where it is
       if (pass < 2) path = path.map((p, i) => i === 0 || i === path.length - 1 ? p : lerp(p, lerp(path[i - 1], path[i + 1], .5), .5));
     }
     // then the wall itself, as the stability check sees it: a wall vertex behind a bone face (within 8 mm) moves its ring out by that much plus 1.5 mm
@@ -206,7 +214,7 @@ export default function lumbosacralPlexus(U) {
         }
       }
       if (!shift.some(Boolean)) break;
-      path = path.map((p, i) => shift[i] ? [...shift[i].values()].reduce(add, p) : p);
+      path = path.map((p, i) => shift[i] && !(i === 0 && t.pin0) ? [...shift[i].values()].reduce(add, p) : p);
     }
     t.pts = path; t.samples = path.length - 1;
   }
