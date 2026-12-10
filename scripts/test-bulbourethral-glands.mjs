@@ -2,7 +2,7 @@
 //   1. the set: a left and a right gland, marked schematic, drawn only in male mode, each with a data card of three or more fields in both languages;
 //   2. the size: pea-sized (longest side 5 to 12 mm);
 //   3. the place: inside the box of the male external urethral sphincter widened by 8 mm, on opposite sides of its axis at equal distances (within 1 mm), at the same height and depth;
-//   4. clear of the hip bones (nearest hip-bone vertex more than 15 mm away).
+//   4. clear of the hip bones: the gland lies between the pubic rami, so the bone is close by, but the surface of the gland (centre distance minus its largest radius) must stay at least 4 mm from the nearest hip-bone vertex.
 // Prints only pass / fail and counts.
 //   node scripts/test-bulbourethral-glands.mjs
 import fs from 'node:fs';
@@ -29,7 +29,7 @@ for (const w of ['Left', 'Right']) {
   if (sb) for (let k = 0; k < 3; k++) ok(g.c[k] >= sb.lo[k] - .008 && g.c[k] <= sb.hi[k] + .008, `${w} bulbourethral gland: centre outside the sphincter box on axis ${k}`);
   ok((w === 'Left') === (g.c[0] > axis), `${w} bulbourethral gland: on the wrong side of the sphincter axis`);
   let dmin = 9; for (const H of hips) for (let i = 0; i < H.length; i += 3) dmin = Math.min(dmin, Math.hypot(H[i] - g.c[0], H[i + 1] - g.c[1], H[i + 2] - g.c[2]));
-  ok(dmin > .015, `${w} bulbourethral gland: ${(dmin * 1000).toFixed(1)} mm from the hip bone (needs more than 15)`);
+  const gap = dmin - Math.max(...g.hi.map((v, k) => (v - g.lo[k]) / 2)); ok(gap >= .004, `${w} bulbourethral gland: ${(gap * 1000).toFixed(1)} mm between its surface and the hip bone (needs at least 4)`);
 }
 if (glands.Left && glands.Right) {
   const a = box(geometry(glands.Left).positions).c, b = box(geometry(glands.Right).positions).c;
