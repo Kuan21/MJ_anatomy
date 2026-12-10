@@ -324,6 +324,12 @@
   "Left nerve to obturator internus": [
    "Sciatic nerve.l"
   ],
+  "Left ovarian artery": [
+   "Abdominal aorta"
+  ],
+  "Left ovarian vein": [
+   "Left renal vein"
+  ],
   "Left paraumbilical veins": [
    "Left superficial epigastric vein"
   ],
@@ -781,6 +787,12 @@
   ],
   "Right nerve to obturator internus": [
    "Sciatic nerve.r"
+  ],
+  "Right ovarian artery": [
+   "Abdominal aorta"
+  ],
+  "Right ovarian vein": [
+   "Inferior vena cava"
   ],
   "Right paraumbilical veins": [
    "Right superficial epigastric vein"

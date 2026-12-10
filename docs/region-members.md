@@ -108,9 +108,9 @@
 
 ## 腹腔 → 後腹壁（腎、大血管）
 
-183 個網格，66 個名稱；內部視圖中 24 個骨骼半透明。
+187 個網格，68 個名稱；內部視圖中 24 個骨骼半透明。
 
-- **動脈**（18）：Abdominal aorta；Anterior division of renal artery ×13；anterior segmental artery ×2；common iliac artery ×2；Descending aorta；inferior phrenic artery ×17；Inferior segmental branch of renal artery ×4；inferior suprarenal artery ×3；Lumbar artery ×2；middle suprarenal artery ×2；Posterior division of renal artery ×8；Posterior segmental branch of renal artery ×5；renal artery ×2；superior phrenic artery ×2；Superior segmental branch of renal artery ×3；testicular artery ×4；Trunk of renal artery ×2；Ureteric segment of renal artery ×3
+- **動脈**（19）：Abdominal aorta；Anterior division of renal artery ×13；anterior segmental artery ×2；common iliac artery ×2；Descending aorta；inferior phrenic artery ×17；Inferior segmental branch of renal artery ×4；inferior suprarenal artery ×3；Lumbar artery ×2；middle suprarenal artery ×2；ovarian artery ×2；Posterior division of renal artery ×8；Posterior segmental branch of renal artery ×5；renal artery ×2；superior phrenic artery ×2；Superior segmental branch of renal artery ×3；testicular artery ×4；Trunk of renal artery ×2；Ureteric segment of renal artery ×3
 - **結締組織**（1）：Aortic hiatus
 - **內分泌**（1）：adrenal gland ×2
 - **淋巴**（1）：Thoracic duct
@@ -119,13 +119,13 @@
 - **骨**（17）：eighth rib ×2；eleventh rib ×2；Fifth lumbar vertebra；First lumbar vertebra；Fourth lumbar vertebra；Intervertebral disk of fifth lumbar vertebra；Intervertebral disk of first lumbar vertebra；Intervertebral disk of fourth lumbar vertebra；Intervertebral disk of second lumbar vertebra；Intervertebral disk of third lumbar vertebra；ninth rib ×2；Second lumbar vertebra；seventh costal cartilage ×2；seventh rib ×2；tenth rib ×2；Third lumbar vertebra；twelfth rib ×2
 - **肌腱**（1）：tendon of iliopsoas ×4
 - **泌尿**（2）：kidney ×2；ureter ×4
-- **靜脈**（11）：ascending lumbar vein ×4；common iliac vein ×2；iliolumbar vein ×4；Inferior phrenic vein ×6；Inferior vena cava ×3；Lumbar vein ×2；Median sacral vein ×2；renal vein ×6；Superior phrenic vein ×8；suprarenal vein ×2；testicular vein ×3
+- **靜脈**（12）：ascending lumbar vein ×4；common iliac vein ×2；iliolumbar vein ×4；Inferior phrenic vein ×6；Inferior vena cava ×3；Lumbar vein ×2；Median sacral vein ×2；ovarian vein ×2；renal vein ×6；Superior phrenic vein ×8；suprarenal vein ×2；testicular vein ×3
 
 ## 骨盆與會陰 → 骨盆器官
 
-91 個網格，51 個名稱；內部視圖中 7 個骨骼半透明。
+95 個網格，53 個名稱；內部視圖中 7 個骨骼半透明。
 
-- **動脈**（3）：Sigmoid artery ×2；Superior rectal artery；uterine artery ×2
+- **動脈**（4）：ovarian artery ×2；Sigmoid artery ×2；Superior rectal artery；uterine artery ×2
 - **結締組織**（1）：Tendinous arch of levator ani ×2
 - **消化**（1）：Rectum
 - **肌肉**（5）：coccygeus ×2；External urethral sphincter ×2；iliococcygeus ×4；pubococcygeus ×4；puborectalis ×4
@@ -134,7 +134,7 @@
 - **漿膜**（3）：Pelvic peritoneum；Rectouterine pouch；Vesicouterine pouch
 - **骨**（3）：Coccyx；hip bone ×4；Sacrum ×2
 - **泌尿**（6）：Female urethra；Membranous urethra ×2；Trigone of urinary bladder；ureter ×4；Urethra；Urinary bladder ×2
-- **靜脈**（3）：Sigmoid vein；Superior rectal vein；uterine vein ×2
+- **靜脈**（4）：ovarian vein ×2；Sigmoid vein；Superior rectal vein；uterine vein ×2
 
 ## 骨盆與會陰 → 骨盆壁
 
