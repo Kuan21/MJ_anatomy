@@ -38,7 +38,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   };
   // [key, search name, centre, view direction, distance, skeleton shown]
   const TARGETS = [
-    ['superior', 'Left sphenoparietal sinus', [0, 1.615, 0.015], [0.15, 1, 0.45], 0.2, false],
+    ['superior', 'Left sphenoparietal sinus', [0.03, 1.612, 0.015], [0.1, 1, 0.35], 0.15, false],
     ['anterolateral', 'Left sphenoparietal sinus', [0.03, 1.615, 0.018], [0.8, 0.35, 0.8], 0.16, false],
   ];
   const only = (process.env.ONLY || '').split(',').filter(Boolean), want = k => !only.length || only.includes(k);
