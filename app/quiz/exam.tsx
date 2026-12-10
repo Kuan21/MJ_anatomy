@@ -218,7 +218,7 @@ function ExamResult({catalogues, stations, planned, elapsed, seconds, onAgain, o
       <div className="quiz-review-list"><h2>每一站<small>你的答案與正確答案</small></h2>
         {stations.map((st, i) => {
           const s: QuizStructure = st.question.structure, label = st.hand && st.grade ? GRADE_LABEL[st.grade] : {correct: '答對', close: '接近', wrong: '答錯', blank: '未作答'}[st.result];
-          const mine = [st.side ? (st.side === 'left' ? '左' : '右') : '', st.hand ? (st.ink ? '（手寫，見下圖）' : '') : st.typed].filter(Boolean).join(' ') || '（空白）';
+          const mine = [st.side ? (st.side === 'left' ? '左' : '右') : '', st.hand ? (st.ink ? '（手寫，見下方）' : '') : st.typed].filter(Boolean).join(' ') || '（空白）';
           const catalogue = catalogues[st.question.region], reviewKey = `review:${i}:${s.id}`, showing = open === i && !!st.angle && !!catalogue;
           return <div key={i} className="exam-station-item">
             <div className={`quiz-review-item exam-station-row is-${st.result === 'correct' ? 'correct' : st.result === 'close' ? 'close' : 'wrong'}`}>
