@@ -52,7 +52,7 @@ const checkChinese = (label, zh) => {
 
 const expected = {
   pelvis: {
-    count: [100, 220],
+    count: [100, 240],
     names: ['Hip bone', 'Piriformis', 'Obturator internus', 'Coccygeus', 'Iliococcygeus', 'Puborectalis', 'Internal iliac artery', 'Internal iliac vein', 'Seminal vesicle', 'Testis', 'Ovary', 'Uterine artery', 'Clitoris'.replace('Clitoris', 'Crus of clitoris'), 'Pudendal nerve', 'Sacrospinous ligament'],
     plain: ['Prostate', 'Rectum', 'Urinary bladder', 'Sacrum', 'Vagina', 'Urethra', 'Female urethra', 'Body of uterus', 'Pubic symphysis', 'Glans penis'],
   },

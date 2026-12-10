@@ -4,6 +4,7 @@
 // at the brim it turns into the suspensory ligament of the ovary of the female pelvis, follows the axis of that ligament down, and ends on the surface of the ovary at the hilum. The vein runs
 // 2 mm outside the artery along the ligament and ends 3 mm further along the ovary (the pampiniform plexus is not drawn).
 import {sub, add, mul, unit, lerp} from '../lib/paokao-util.mjs';
+import {centrelinesOf} from '../lib/leg-centreline.mjs';
 
 const SIDES = [{w: 'Right', sx: -1, zh: '右'}, {w: 'Left', sx: 1, zh: '左'}];
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
@@ -55,12 +56,22 @@ export default function ovarianVessels(U) {
     if (tArt.length < 5 || tVein.length < 5 || lig.length < 3) throw new Error(`ovarian vessels: ${S.w} side: too few slices (${tArt.length}, ${tVein.length}, ${lig.length})`);
     const ovaryName = `${S.w} ovary @female`, last = lig[lig.length - 1];
     const sideOff = [S.sx * .0020, 0, .0010];
+    const parentName = kind => kind === 'artery' ? 'Abdominal aorta' : (S.w === 'Left' ? 'Left renal vein' : 'Inferior vena cava');
     const build = (upper, offset, endShift, kind) => {
       // The upper course follows the testicular partner but is moved 3 mm to the outside of the body (none at the origin, none at the brim): the two sexes are never drawn together, yet the
       // stability check compares the meshes regardless of sex and the two coincident tubes would count as drawn on top of each other.
       const ytop = upper[0][1], ybot = upper[upper.length - 1][1];
       const shift = p => { const w = Math.min(1, (ytop - p[1]) / .015) * Math.min(1, (p[1] - ybot) / .04); return add(p, [S.sx * .003 * Math.max(0, w), 0, 0]); };
       const upperKeys = upper.filter((_, i) => i % 3 === 0 || i === upper.length - 1).map(shift);
+      // The origin of a vessel that comes off the aorta or the vena cava opens into it: its centre line starts 4.5 mm from the axis of that vessel (the axis the centre-line check measures
+      // from, scripts/lib/leg-centreline.mjs, one line per part), on the side of the testicular partner's start, which on the right lies off the wall. The left renal vein is a thin horizontal vessel, so the
+      // left ovarian vein keeps the start of its testicular partner.
+      if (parentName(kind) !== 'Left renal vein') {
+        const lines = U.find(parentName(kind)).flatMap(e => centrelinesOf(e.load())).map(l => l.map(r => r.c)), o = upperKeys[0];
+        let c = lines[0][0], dm = Infinity;
+        for (const axis of lines) for (let i = 1; i < axis.length; i++) for (let t = 0; t <= 1; t += .1) { const q = lerp(axis[i - 1], axis[i], t), d = dist(q, o); if (d < dm) { dm = d; c = q; } }
+        upperKeys[0] = dm > .0045 ? add(c, mul(unit(sub(o, c)), .0045)) : o;
+      }
       const ligKeys = lig.map(p => add(p, offset));
       const hilum = U.surf(ovaryName, add(add(last, offset), endShift));
       const keys = [...upperKeys, ...ligKeys, hilum];
@@ -68,9 +79,8 @@ export default function ovarianVessels(U) {
       const K = [keys[0]]; for (const p of keys.slice(1)) if (dist(p, K[K.length - 1]) > .003) K.push(p); K[K.length - 1] = hilum;
       return smoothPts(K, 60);
     };
-    out.push({name: `${S.w} ovarian artery`, zh: `${S.zh}卵巢動脈`, system: 'arterial', kind: 'artery', parent: 'Abdominal aorta', sex: 'female', tubes: [{pts: build(tArt, [0, 0, 0], [0, 0, 0]), r: R.artery, samples: 70}], card: CARD.artery, refs: []});
-    out.push({name: `${S.w} ovarian vein`, zh: `${S.zh}卵巢靜脈`, system: 'venous', kind: 'vein', parent: S.w === 'Left' ? 'Left renal vein' : 'Inferior vena cava', sex: 'female', tubes: [{pts: build(tVein, sideOff, [S.sx * .003, 0, 0]), r: R.vein, samples: 70}], card: CARD.vein, refs: []});
+    out.push({name: `${S.w} ovarian artery`, zh: `${S.zh}卵巢動脈`, system: 'arterial', kind: 'artery', parent: parentName('artery'), sex: 'female', tubes: [{pts: build(tArt, [0, 0, 0], [0, 0, 0], 'artery'), r: R.artery, samples: 70}], card: CARD.artery, refs: []});
+    out.push({name: `${S.w} ovarian vein`, zh: `${S.zh}卵巢靜脈`, system: 'venous', kind: 'vein', parent: parentName('vein'), sex: 'female', tubes: [{pts: build(tVein, sideOff, [S.sx * .003, 0, 0], 'vein'), r: R.vein, samples: 70}], card: CARD.vein, refs: []});
   }
-  void mul; void unit;
   return out;
 }
