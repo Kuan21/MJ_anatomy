@@ -1,6 +1,6 @@
 // The ovarian artery and the ovarian vein (scripts/paokao-structures/ovarian-vessels.mjs): left and right, female only, schematic. Checks, on the runtime catalogue:
 //   1. the set: four structures (artery and vein on each side), marked schematic, drawn only in female mode (the testicular vessels stay male only), each with a data card of three or more fields in both languages;
-//   2. the course: the vessel is one continuous tube (no step between rings larger than 4 mm), runs from the upper abdomen down into the pelvis (at least 100 mm), and every ring is in the right half of the body for its side;
+//   2. the course: the vessel is one continuous tube (no step between rings larger than 4 mm), runs from the upper abdomen down into the pelvis (at least 100 mm), and every ring below the origin (the top 20 mm are not judged) is in the right half of the body for its side;
 //   3. the ends: the upper end lies against the vessel it comes from (the abdominal aorta, the inferior vena cava or the left renal vein) and the lower end lies against the ovary of its own side;
 //   4. the sides: the two arteries (and the two veins) are mirror images about the body midline within 15 mm at the ovary end;
 //   5. clear of the hip bones: no vertex of the vessel within 2 mm of a hip-bone vertex.
@@ -36,8 +36,8 @@ for (const w of ['Left', 'Right']) {
     const hi = [...Array(P.length / 3).keys()].filter(k => P[k * 3 + 1] >= ymax - .002), lo = [...Array(P.length / 3).keys()].filter(k => P[k * 3 + 1] <= ymin + .002);
     const cen = ids => ids.reduce((t, k) => [t[0] + P[k * 3] / ids.length, t[1] + P[k * 3 + 1] / ids.length, t[2] + P[k * 3 + 2] / ids.length], [0, 0, 0]);
     const top = cen(hi), bottom = cen(lo); ends[name] = bottom;
-    // the side: the whole vessel except the part that starts at the midline lies on its own side of the body midline (the origin may sit within 12 mm of the midline)
-    let wrong = 0; for (let i = 0; i < P.length; i += 3) if ((w === 'Left') !== (P[i] > midline) && Math.abs(P[i] - midline) > .012) wrong++;
+    // the side: below the origin the whole vessel lies on its own side of the body midline (within 12 mm of it is tolerated); the top 20 mm, where the vessel leaves the aorta, which lies left of the midline, is not judged
+    let wrong = 0; for (let i = 0; i < P.length; i += 3) if (P[i + 1] < ymax - .02 && (w === 'Left') !== (P[i] > midline) && Math.abs(P[i] - midline) > .012) wrong++;
     ok(wrong === 0, `${name}: ${wrong} vertices on the wrong side of the midline`);
     // upper end against its parent (any mesh of that name, either sex), lower end against its ovary
     let dTop = 9; for (const q of named(parents[0])) dTop = Math.min(dTop, nearest(P, geometry(q).positions, (A, i) => A[i + 1] >= ymax - .002));
