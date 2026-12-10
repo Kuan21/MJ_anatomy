@@ -1,7 +1,9 @@
 import type {OrganCard, OrganDef, OrganGroupDef, OrganPartDef} from '../organ-types';
 
-/** Kidney detail mode (both kidneys). Meshes: scripts/organ-atlas/kidney.mjs. The calyces and the pelvis are schematic tubes; the pelvi-ureteric junction is a thin band on the pelvis. */
+/** Kidney detail mode (both kidneys). Meshes: scripts/organ-atlas/kidney.mjs. The calyces and the pelvis are schematic tubes; the pelvi-ureteric junction is a thin band on the pelvis.
+ *  The perirenal fat, the renal fascia and the pararenal fat are schematic layers round the kidney (off at the start; preset Coverings). */
 const groups: OrganGroupDef[] = [
+  {id: 'coverings', en: 'Renal fascia and fat layers', zh: '腎筋膜與脂肪層', layer: 7, on: false},
   {id: 'wall', en: 'Kidney (whole organ)', zh: '腎（整體）', layer: 6, on: true},
   {id: 'cortex', en: 'Renal cortex and columns', zh: '腎皮質與腎柱', layer: 5, on: true},
   {id: 'medulla', en: 'Renal medulla: pyramids and papillae', zh: '腎髓質：錐體與乳頭', layer: 4, on: true},
@@ -38,7 +40,7 @@ const parts: OrganPartDef[] = [
   ...pair(s => ({key: `${s.w} renal cortex`, ...side(s, 'renal cortex', '腎皮質'), group: 'cortex', color: '#d9a07c', side: s.side,
     card: {
       loc: {en: 'The outer zone of the kidney, a layer about 1 cm thick under the capsule that also reaches inwards between the pyramids as the renal columns.', zh: '腎的外層，在被膜之下約 1 公分厚，並向內伸入錐體之間形成腎柱。'},
-      rel: {en: 'Outside: the fibrous capsule and perirenal fat. Inside: the bases of the pyramids (medullary rays pass from them into the cortex).', zh: '外側是纖維被膜與腎周脂肪；內側接錐體底部（髓放線由錐體底伸入皮質）。'},
+      rel: {en: 'Outside: the fibrous capsule and perirenal fat. Inside: the bases of the pyramids (medullary rays pass from them into the cortex).', zh: '外側是纖維被膜與腎圍脂肪層；內側接錐體底部（髓放線由錐體底伸入皮質）。'},
       blood: {en: 'Interlobar arteries run in the columns, arcuate arteries arch over the bases of the pyramids, and interlobular arteries rise into the cortex to feed the glomeruli.', zh: '葉間動脈走在腎柱中，弓狀動脈橫過錐體底，小葉間動脈再向皮質上行，供應腎絲球。'},
       nerve: kidneyNerve,
       fn: {en: 'Contains the renal corpuscles (glomerulus and Bowman capsule) and the convoluted tubules, where blood is filtered and most of the filtrate is reabsorbed.', zh: '含有腎小體（腎絲球與鮑氏囊）與曲小管，血液在此過濾，大部分濾液在此再吸收。'},
@@ -129,10 +131,34 @@ const parts: OrganPartDef[] = [
       blood: noBlood('Superior, middle and inferior suprarenal arteries; a single suprarenal vein.', '腎上腺上、中、下動脈；一條腎上腺靜脈。'),
       nerve: {en: 'Preganglionic sympathetic fibres reach the medulla directly.', zh: '節前交感纖維直接到髓質。'}, fn: {en: 'Cortex: corticosteroids and aldosterone. Medulla: adrenaline and noradrenaline.', zh: '皮質分泌皮質類固醇與醛固酮；髓質分泌腎上腺素與正腎上腺素。'}, links: [`${s.w} kidney`]},
   })),
+  ...pair(s => ({key: `${s.w} perirenal fat`, ...side(s, 'perirenal fat', '腎圍脂肪層'), group: 'coverings', color: '#f2d98a', opacity: .4, side: s.side, schematic: true,
+    card: {
+      loc: {en: 'The fat that lies directly round the kidney, inside the renal fascia and outside the fibrous capsule. It is thickest along the borders and round the poles, and through the hilum it is continuous with the fat of the renal sinus.', zh: '緊貼在腎周圍的脂肪，位在腎筋膜之內、纖維被膜之外；沿腎的邊緣與上、下極最厚，並經腎門與腎竇內的脂肪相連。'},
+      rel: {en: 'It also surrounds the suprarenal gland, with a thin fibrous septum between gland and kidney. The renal vessels and the upper ureter run through it at the hilum. Outside it lie the renal fascia and then the pararenal fat.', zh: '也包住腎上腺，腺體與腎之間有一層薄的纖維隔；腎血管與上段輸尿管在腎門附近穿行其中。外面依序是腎筋膜與腎旁脂肪層。'},
+      fn: {en: 'Cushions the kidney and helps to hold it in place; when it is scanty, for example after rapid weight loss, the kidney may sink (nephroptosis). Blood, urine or pus that escapes round the kidney is held in this space at first.', zh: '緩衝並協助固定腎臟；脂肪很少時（例如快速消瘦後），腎可能下垂。腎周圍的出血、尿液外滲或膿液，起初會局限在這個空間內。'},
+      note: {en: 'Schematic: drawn as a translucent layer 5–10 mm thick round the kidney and the suprarenal gland, thinner where neighbouring organs press close.', zh: '示意：畫成包住腎與腎上腺、厚約 5 到 10 毫米的半透明層；鄰近器官貼近處較薄。'},
+      links: [`${s.w} kidney`, `${s.w} renal fascia`, `${s.w} pararenal fat`, `${s.w} suprarenal gland`]},
+  })),
+  ...pair(s => ({key: `${s.w} renal fascia`, ...side(s, 'renal fascia', '腎筋膜'), group: 'coverings', color: '#b9bfd6', opacity: .7, side: s.side, schematic: true,
+    card: {
+      loc: {en: 'A membranous sheath, made of condensed extraperitoneal connective tissue, round the perirenal fat, the kidney and the suprarenal gland. It has an anterior and a posterior layer.', zh: '包住腎圍脂肪層、腎與腎上腺的膜性鞘，由腹膜外結締組織增厚而成，分為前、後兩層。'},
+      rel: {en: 'The two layers join above the suprarenal gland and along the lateral border of the kidney (laterally the joined layers continue as the lateroconal fascia). Medially the anterior layer passes in front of the renal vessels towards the aorta and the inferior vena cava, and the posterior layer blends with the fascia on psoas major. Below the kidney the layers stay loosely apart round the ureter, so the sheath is open downwards.', zh: '兩層在腎上腺上方與腎的外側緣相連（相連後向外側延續為側錐筋膜）；內側，前層經腎血管前方伸向主動脈與下腔靜脈，後層與腰大肌表面的筋膜相融合；在腎下方，兩層沿輸尿管鬆散分開，所以筋膜鞘向下開放。'},
+      fn: {en: 'Keeps the kidney and its fat together as one unit. The suprarenal gland lies in its own compartment, so it stays in place when a kidney sinks. Because the sheath is open below, fluid round the kidney can track downwards along the ureter.', zh: '把腎與周圍脂肪包成一個單位；腎上腺位於自己的隔間，腎下垂時腺體仍留在原位。因為筋膜鞘向下開放，腎周圍的液體可沿輸尿管向下延伸。'},
+      note: {en: 'Schematic: the anterior and posterior layers are drawn as one thin sheet on the perirenal fat, with an opening inferomedially where the renal vessels and the ureter pass; the parts that run on towards the great vessels and onto psoas major are not drawn.', zh: '示意：前、後兩層畫成貼在腎圍脂肪層外的一片薄膜，內下方留出腎血管與輸尿管通過的開口；伸向大血管與腰大肌的部分沒有畫出。'},
+      links: [`${s.w} perirenal fat`, `${s.w} pararenal fat`, `${s.w} kidney`, `${s.w} suprarenal gland`]},
+  })),
+  ...pair(s => ({key: `${s.w} pararenal fat`, ...side(s, 'pararenal fat', '腎旁脂肪層'), group: 'coverings', color: '#e8b45c', opacity: .55, side: s.side, schematic: true,
+    card: {
+      loc: {en: 'Fat outside the renal fascia, mainly behind and lateral to the kidney: it lies between the posterior layer of the renal fascia and the fascia covering quadratus lumborum and psoas major (the posterior pararenal space).', zh: '腎筋膜外面的脂肪，主要在腎的後方與外側，介於腎筋膜後層與覆蓋腰方肌、腰大肌的筋膜之間（後腎旁間隙）。'},
+      rel: {en: 'Laterally it is continuous with the extraperitoneal fat of the flank. The space in front of the renal fascia (the anterior pararenal space) holds the pancreas, most of the duodenum and the ascending and descending colon rather than a pad of fat.', zh: '向外側與側腹的腹膜外脂肪相連；腎筋膜前方的空間（前腎旁間隙）內有胰、大部分十二指腸與升、降結腸，而不是脂肪墊。'},
+      fn: {en: 'Forms the outer cushion on which the kidney rests against the posterior abdominal wall; in an approach from behind it is the layer met just before the renal fascia.', zh: '是腎靠在後腹壁上的外層緩衝；由背側進入時，會先經過這層脂肪才到腎筋膜。'},
+      note: {en: 'Schematic: drawn behind and lateral to the renal fascia, at most about 9 mm thick, thinning out towards the front, the poles and the midline.', zh: '示意：畫在腎筋膜的後方與外側，最厚約 9 毫米，向前方、上下極與中線逐漸變薄。'},
+      links: [`${s.w} renal fascia`, `${s.w} perirenal fat`, `${s.w} kidney`]},
+  })),
   {key: 'Renal capsule', en: 'Renal capsule', zh: '腎被膜', group: 'info', color: '#e7d6c9', cardOnly: true, side: 'midline',
     card: {
       loc: {en: 'A thin, tough, smooth layer of fibrous tissue that closely wraps the kidney and continues into the hilum to line the sinus.', zh: '緊貼腎表面、薄而堅韌光滑的纖維層，在腎門處延續到腎竇內壁。'},
-      rel: {en: 'Outside it: the perirenal fat, then the renal fascia and the paranephric fat. It strips easily from a healthy kidney.', zh: '外面依序是腎周脂肪、腎筋膜與腎旁脂肪；健康的腎，被膜容易剝離。'},
+      rel: {en: 'Outside it: the perirenal fat, then the renal fascia and the pararenal fat. It strips easily from a healthy kidney.', zh: '外面依序是腎圍脂肪層、腎筋膜與腎旁脂肪層；健康的腎，被膜容易剝離。'},
       fn: {en: 'Keeps the shape of the kidney and limits swelling.', zh: '維持腎的形狀並限制腫脹。'}, links: ['Left kidney', 'Right kidney']},
   },
   {key: 'Renal medulla', en: 'Renal medulla', zh: '腎髓質', group: 'info', color: '#a65e56', cardOnly: true, side: 'midline',
@@ -217,12 +243,14 @@ export const KIDNEY: OrganDef = {
     {id: 'inside', en: 'Inside', zh: '內部', show: ['medulla', 'collecting', 'sinus'], ghost: ['wall']},
     {id: 'vessels', en: 'Vessels', zh: '血管', show: ['arteries', 'veins', 'trunks'], ghost: ['wall']},
     {id: 'hilum', en: 'Hilum', zh: '腎門', show: ['veins', 'arteries', 'collecting', 'trunks'], ghost: ['wall']},
+    {id: 'coverings', en: 'Coverings', zh: '筋膜與脂肪', show: ['coverings', 'wall', 'context', 'arteries', 'veins']},
     {id: 'overview', en: 'Overview', zh: '全部', show: ['wall', 'cortex', 'medulla', 'collecting', 'sinus', 'arteries', 'veins', 'trunks', 'context', 'info'], glass: true},
   ],
 
-  peelNote: '由外而內：腹主動脈與下腔靜脈 → 腎靜脈 → 腎動脈與輸尿管、腎上腺 → 腎竇 → 腎盞與腎盂 → 髓質（錐體與乳頭） → 皮質與腎柱 → 腎表面。',
+  peelNote: '由外而內：腎旁脂肪層 → 腎筋膜 → 腎圍脂肪層 → 腹主動脈與下腔靜脈 → 腎靜脈 → 腎動脈與輸尿管、腎上腺 → 腎竇 → 腎盞與腎盂 → 髓質（錐體與乳頭） → 皮質與腎柱 → 腎表面。',
   scope: ['腎的表面、皮質、腎柱、錐體、乳頭與腎竇由參考圖譜的腎模型重新對位到圖譜腎臟後修改而成（已修改）；對位後外表面與圖譜腎的平均距離約 0.3 毫米，內部構造隨之移動。',
     '腎小盞、腎大盞與腎盂是依一般描述沿著乳頭與輸尿管端點畫成的連續示意管（示意模型）；腎盂輸尿管連接部是腎盂管上的細帶，點選時才顯示。',
     '腎動脈、腎動脈前支與後支、節段動脈、輸尿管支與腎靜脈是圖譜既有的模型，腎門內由前向後依序為腎靜脈、腎動脈、腎盂（與主圖譜相同的位置調整）；葉間動脈以下的血管沒有模型，只在資訊卡說明。',
+    '腎圍脂肪層、腎筋膜與腎旁脂肪層是依一般描述沿腎與腎上腺外圍畫成的示意層（示意模型），厚度避開圖譜中相鄰的器官、肌肉與骨骼；預設不顯示，選「筋膜與脂肪」檢視。',
     '被膜、腎門與髓質只有資訊卡。輸尿管與腎上腺取自圖譜，只作相鄰構造顯示。模型來源與授權見圖譜首頁的 Source & credits。'],
 };
