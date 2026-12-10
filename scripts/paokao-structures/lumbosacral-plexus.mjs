@@ -69,13 +69,13 @@ export default function lumbosacralPlexus(U) {
       // T12 begins at the spinal ganglion of the atlas one level above L1 (in the T12/L1 intervertebral foramen; the thoracic ganglia lie further back than the lumbar
       // foramina, so a point placed from the L1 canal floated 2 cm in front of it: #615 NV-09); the nerve leaves it outwards and a little forwards
       const gT12 = pointsOf(U.mesh(`Spinal ganglion.${S.s}`)).filter(p => Math.abs(p[1] - (gy[0] + step)) < .012 && p[0] * sx > 0), cT12 = mul(gT12.reduce(add, [0, 0, 0]), 1 / gT12.length);
-      const t12 = cT12, t12out = add(cT12, P(sx * .012, -.004, .006));
+      const t12 = add(cT12, P(sx * .0035, 0, .001)), t12out = add(cT12, P(sx * .013, -.004, .007));   // (3.5 mm out from the centre of the ganglion: its medial half lies against the vertebra)
       // the lower border of the 12th rib: in slices along its length (by distance from the midline), the lowest point, just below it
       const rpts = pointsOf(rp), xs = rpts.map(p => Math.abs(p[0])), x0 = Math.min(...xs), x1 = Math.max(...xs);
       const ribPts = [.15, .4, .65, .9].map(t => { const xc = x0 + (x1 - x0) * t, sl = rpts.filter(p => Math.abs(Math.abs(p[0]) - xc) < .006); return add(extremeOf(sl, [0, -1, 0]), P(0, -.006, 0)); });
       const wall = [[.13, 1.075, .0], [.13, 1.07, .03], [.115, 1.06, .06], [.08, 1.035, .085]].map(([x, y, z]) => U.onSurface(ta, P(sx * x, y, z), -.002));
       const sub12 = [t12, t12out, ...ribPts, ...wall];
-      tubeSpec(`${S.w} subcostal nerve`, `${S.zh}肋下神經`, [{pts: sub12, r: [.0015, .0010], samples: 44, pin0: true}], nerveCard(['Anterior ramus of T12', '第十二胸神經前支'], ['Runs along the lower border of the 12th rib, in front of quadratus lumborum, then between transversus abdominis and internal oblique forwards in the abdominal wall (schematic model)', '沿第十二肋下緣、腰方肌前方走行，再於腹橫肌與腹內斜肌之間向前（示意模型）'], ['Supplies the lowest part of the anterior abdominal wall muscles and the skin over the anterior gluteal region and above the inguinal ligament', '支配前腹壁最下部的肌肉，以及臀前區與腹股溝韌帶上方的皮膚']));
+      tubeSpec(`${S.w} subcostal nerve`, `${S.zh}肋下神經`, [{pts: sub12, r: [.0012, .0010], samples: 44, pin0: true}], nerveCard(['Anterior ramus of T12', '第十二胸神經前支'], ['Runs along the lower border of the 12th rib, in front of quadratus lumborum, then between transversus abdominis and internal oblique forwards in the abdominal wall (schematic model)', '沿第十二肋下緣、腰方肌前方走行，再於腹橫肌與腹內斜肌之間向前（示意模型）'], ['Supplies the lowest part of the anterior abdominal wall muscles and the skin over the anterior gluteal region and above the inguinal ligament', '支配前腹壁最下部的肌肉，以及臀前區與腹股溝韌帶上方的皮膚']));
       const pecten = U.onSurface(`${S.w} hip bone @male`, P(sx * .045, .905, .015), .004), pec = `${S.w} pectineus`;
       // down the medial border of psoas and behind the external iliac vessels to the pecten
       const aon = [ramusEnd(2), add(lerp(ramusEnd(2), ramusEnd(3), .5), P(sx * .006, 0, .004)), U.onSurface(`${S.w} psoas major`, P(sx * .026, .975, -.02), .002), P(sx * .042, .935, -.028), pecten, U.onSurface(pec, add(pecten, P(-sx * .004, -.02, .008)), .0015)];
