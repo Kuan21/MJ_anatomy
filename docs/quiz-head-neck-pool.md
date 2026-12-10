@@ -2,7 +2,7 @@
 
 此檔由 `node scripts/report-quiz-headneck.mjs` 產生，請勿手改（排除與分組由 `scripts/prepare-quiz.mjs` 依 `app/quiz/headneck.ts` 的規則決定；說明見 `docs/quiz-head-neck.md`）。來源是主站已有的頭頸構造（圖譜、面部與補充肌肉、神經疊圖、頸部血管、補充結構包、關節組織），沒有新增或修改任何 3D 模型。腦的構造不在這裡（有獨立的「腦」Quiz）。
 
-可出題：674 個構造（左右分開計），去掉左右後 365 個名稱。不出題：294 項（逐項列在下方，原因見各小節）。
+可出題：674 個構造（左右分開計），去掉左右後 365 個名稱。不出題：296 項（逐項列在下方，原因見各小節）。
 
 ## 各區段 × 類別（格內為「構造數 / 去掉左右後的名稱數」）
 
@@ -262,7 +262,7 @@
 - Right trochlear nerve [right]
 - Right zygomatic arch（右顴弓） [right]
 
-### 屬於其他部位的測驗（胸椎、脊髓動脈、斜方肌、全身走行的交感神經與神經節）（75）
+### 屬於其他部位的測驗（胸椎、脊髓動脈、斜方肌、全身走行的交感神經與神經節）（77）
 
 - Anterior spinal artery
 - Left angular vein（左角靜脈） [left]
@@ -292,6 +292,7 @@
 - Left posterior root of spinal nerve [left]
 - Left retromandibular vein（左下頜後靜脈） [left]
 - Left roots of brachial plexus [left]
+- Left sphenoparietal sinus（左蝶頂竇） [left]
 - Left spinal ganglion [left]
 - Left superficial temporal vein（左淺顳靜脈） [left]
 - Left superior labial vein（左上唇靜脈） [left]
@@ -330,6 +331,7 @@
 - Right posterior root of spinal nerve [right]
 - Right retromandibular vein（右下頜後靜脈） [right]
 - Right roots of brachial plexus [right]
+- Right sphenoparietal sinus（右蝶頂竇） [right]
 - Right spinal ganglion [right]
 - Right superficial temporal vein（右淺顳靜脈） [right]
 - Right superior labial vein（右上唇靜脈） [right]
