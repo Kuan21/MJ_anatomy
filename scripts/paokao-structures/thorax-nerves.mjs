@@ -2,6 +2,7 @@
 // intercostobrachial): textbook courses on landmarks measured on the atlas meshes.
 import {sub, add, mul, unit, len, lerp, cross} from '../lib/paokao-util.mjs';
 import {smooth} from '../lib/nerve-corrections.mjs';
+import {cervicalNervePath} from './neck-breast-vulva.mjs';
 import {displaceAlong, grooveLine, resampleByArc, sampleAtHeight} from '../lib/rln-groove.mjs';
 
 const SIDES = [{w: 'Right', l: 'right', sx: -1, zh: '右', s: 'r'}, {w: 'Left', l: 'left', sx: 1, zh: '左', s: 'l'}];
@@ -19,9 +20,20 @@ export default function thoraxNerves(U) {
       const pts = [a, b, c];
       for (const [y, dz] of [[1.372, 0], [1.336, 0], [1.300, 0], [1.268, 0]]) pts.push(U.onSurface(peri, P(S.sx * .085, y, .035 + dz), .0022));
       pts.push(U.onSurface('Diaphragm', P(S.sx * .05, 1.262, .018), .0010));
+      // Roots (NV-02): the ventral rami of C3, C4 and C5 each send a root that comes round the lateral border of scalenus anterior and joins the nerve on the front of the muscle;
+      // C3 and C4 meet at the upper end of the nerve, C5 a little lower. Each root starts at the lateral end of the schematic spinal nerve, so the nerve is continuous with
+      // C3–C5 instead of ending free beside the vagus nerve. Waypoints (mm, x away from the midline) were measured on the scalene muscles, longus capitis and the spinal nerves.
+      // (the cervical spinal nerves are built later in the same run, so their course is taken from the function that builds them)
+      const root = c => cervicalNervePath(U, S, +c.slice(1) - 1).pts.at(-1);
+      const mm = (x, y, z) => P(S.sx * x / 1000, y / 1000, z / 1000);
+      const c5Join = lerp(a, b, (a[1] - 1.477) / (a[1] - b[1]));
+      const roots = [
+        {pts: [root('C3'), mm(31, 1503, -15.5), mm(32.5, 1494, -12.5), a], r: [.0007, .0010]},
+        {pts: [root('C4'), mm(31.5, 1492.5, -14), a], r: [.0008, .0010]},
+        {pts: [root('C5'), mm(34.5, 1480.5, -15.3), mm(36.5, 1478, -11.5), mm(35.5, 1476.5, -8), c5Join], r: [.0007, .0010]}];
       out.push({
         name: `${S.w} phrenic nerve`, zh: `${S.zh}膈神經`, system: 'nervous', kind: 'nerve',
-        tubes: [{pts, r: [.0013, .0011], samples: 44}],
+        tubes: [{pts, r: [.0013, .0011], samples: 44}, ...roots.map(t => ({...t, samples: 16}))],
         card: {origin: ['Ventral rami of C3–C5 (mainly C4), cervical plexus', '第三至第五頸神經前支（以 C4 為主），頸神經叢'],
           course: ['Descends on the front of scalenus anterior, passes between the subclavian artery and vein, then runs on the fibrous pericardium (with the pericardiophrenic vessels) to the diaphragm', '沿前斜角肌前面下行，經鎖骨下動脈與鎖骨下靜脈之間，再與心包膈血管一起沿纖維心包到橫膈'],
           supply: ['Motor to the diaphragm; sensory to the pleura, pericardium and peritoneum over the diaphragm', '支配橫膈運動；感覺分布於橫膈的胸膜、心包與腹膜']},
