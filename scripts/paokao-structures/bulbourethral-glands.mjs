@@ -11,7 +11,7 @@ const CARD = {
   course: ['Its duct, about 3 cm long, leaves the gland, passes down through the perineal membrane and opens into the bulbar (proximal) part of the spongy urethra; the duct is not drawn',
     '腺體的導管約 3 公分長，向下穿過會陰膜，開口於尿道海綿體部的近端（球部）；導管未畫出'],
   supply: ['Blood from branches of the internal pudendal artery (through the artery of the bulb of the penis); the nerve supply is from the perineal branches of the pudendal nerve and the pelvic plexus',
-    '血液來自陰部內動脈的分支（經陰莖球動脈）；神經來自陰部神經的會陰支與骨盆神經叢'],
+    '血液來自內陰動脈的分支（經陰莖球動脈）；神經來自陰部神經的會陰支與骨盆神經叢'],
   note: ['Schematic: the glands are shown as two small ovoids at their usual place; their exact size and the course of the ducts are not modelled', '示意模型：以兩個小卵圓體表示腺體的一般位置，確切大小與導管走向未建模'],
 };
 
