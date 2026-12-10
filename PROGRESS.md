@@ -973,6 +973,10 @@
   - `git fetch` 後 main 前進到 fc7baf74（#604 Quiz／模擬考試手寫作答、#603 小狐狸書桌畫面縮小），`git merge-tree` 確認無衝突、main 沒有刪檔或改名，已用一般 merge 併入本分支；`work/`、`supplement-stream.json.gz` 仍缺。
   - 本機通過：七個 `test-centreline-*`（現在是 222 步中的第 152–158 步）、`test-vessel-resweep`、`check-no-notes`、`check:zh`（395 個檔）。其餘仍等「待我決定」。
 
+- 2026-12-10（第一百九十七次）：只查狀態，沒有改程式、模型、解剖內容或網站。
+  - `git fetch` 後 main 仍在 fc7baf74（#603），本分支已含全部 main 的 commit，也與遠端同步；`work/`、`supplement-stream.json.gz` 仍缺。
+  - 本機通過：七個 `test-centreline-*`、`test-vessel-resweep`、`check-no-notes`、`check:zh`（395 個檔）。其餘仍等「待我決定」。
+
 ## 進行中／等審核
 - S2 A–G、S3、S4、S6 相關工作都已有 PR（見上），等使用者審核。
 
