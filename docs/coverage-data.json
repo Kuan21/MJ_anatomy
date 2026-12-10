@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1380,
+  "have": 1383,
   "findability": 0,
-  "missing": 1008,
+  "missing": 1005,
   "landmark": 215,
   "noise": 650
  },
@@ -12804,9 +12804,9 @@
      "term": "palatine artery",
      "zh": null,
      "kind": "contained",
-     "model": "Right greater palatine foramen",
+     "model": "Left ascending palatine artery",
      "source": "paokao",
-     "system": "skeletal"
+     "system": "arterial"
     },
     {
      "term": "Lesser palatine artery",
@@ -17261,6 +17261,22 @@
      "system": "nervous"
     },
     {
+     "term": "Tonsillar a",
+     "zh": "扁桃體動脈",
+     "kind": "contained",
+     "model": "Left tonsillar branch of facial artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
+     "term": "Ascending palatine a",
+     "zh": "升顎動脈",
+     "kind": "exact",
+     "model": "Left ascending palatine artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Glossopharyngeal n",
      "zh": null,
      "kind": "exact",
@@ -17291,6 +17307,14 @@
      "model": "Left palatopharyngeus",
      "source": "atlas",
      "system": "muscular"
+    },
+    {
+     "term": "Tonsillar br. Of facial a",
+     "zh": null,
+     "kind": "exact",
+     "model": "Left tonsillar branch of facial artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "Sytlopharyngeus m",
@@ -17804,14 +17828,6 @@
      "zh": "內胸動脈分支"
     },
     {
-     "term": "Tonsillar a",
-     "zh": "扁桃體動脈"
-    },
-    {
-     "term": "Ascending palatine a",
-     "zh": "升顎動脈"
-    },
-    {
      "term": "Levator veli palatine m",
      "zh": null
     },
@@ -17826,10 +17842,6 @@
     {
      "term": "Palatopharyngeal arch",
      "zh": "顎咽弓"
-    },
-    {
-     "term": "Tonsillar br. Of facial a",
-     "zh": null
     },
     {
      "term": "Glossalpharyngeal n",

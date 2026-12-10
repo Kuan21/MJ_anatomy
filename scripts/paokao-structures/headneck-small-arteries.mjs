@@ -1,6 +1,6 @@
 // Ascending cervical artery, ascending palatine artery and tonsillar branch of the facial artery (schematic round tubes), left and right.
 // The atlas has none of them. Their courses follow the standard anatomical descriptions and are placed on landmarks measured on this atlas (millimetres, left side; x mirrored for the right):
-//   Ascending cervical artery: from the inferior thyroid artery where it turns medially (about C6), up along the medial border of scalenus anterior, medial to the phrenic nerve, in front of
+//   Ascending cervical artery: from the inferior thyroid artery where it turns medially (about C6; the origin lies above the part that the load-time subclavian shift moves), up along the medial border of scalenus anterior, medial to the phrenic nerve, in front of
 //   the transverse processes, to about C3-C4 on the front of longus capitis.
 //   Ascending palatine artery: from the facial artery close to its origin, up on the side wall of the pharynx between styloglossus and stylopharyngeus (outside the superior constrictor),
 //   then to the upper border of the superior constrictor beside levator veli palatini, where it enters the soft palate (the tube ends there).
@@ -27,7 +27,7 @@ export const FACIAL_BRANCHES = [
 const ORIGINS = {'ascending palatine artery': {from: 'facial artery'}, 'tonsillar branch of facial artery': {from: 'facial artery'}};
 
 // ascending cervical artery: waypoints after the origin (left side, mm)
-export const ASCENDING_CERVICAL = {r: [.7, .4], originY: 1457.5, pts: [[35.5, 1462, 0], [31.5, 1468, -5], [28.5, 1476, -7.5], [26.5, 1486, -6.5], [25, 1495, -5.5], [24.6, 1500, -5.8], [24.4, 1505, -5.5]]};
+export const ASCENDING_CERVICAL = {r: [.7, .4], originY: 1463.6, pts: [[32.5, 1467, -2], [30.5, 1471, -5], [28.5, 1476, -7.5], [26.5, 1486, -6.5], [25, 1495, -5.5], [24.6, 1500, -5.8], [24.4, 1505, -5.5]]};
 const ASCENDING_CERVICAL_CARD = {origin: ['Inferior thyroid artery, where it turns medially behind the carotid sheath (sometimes the thyrocervical trunk)', '甲狀腺下動脈在頸動脈鞘後方轉向內側處（有時直接起自甲狀頸動脈幹）'],
   course: ['Ascends along the medial border of scalenus anterior, medial to the phrenic nerve and in front of the anterior tubercles of the transverse processes, onto longus capitis', '沿前斜角肌內側緣上行，位於膈神經內側、頸椎橫突前結節前方，再到頭長肌前面'],
   supply: ['Prevertebral and scalene muscles; spinal branches enter the vertebral canal through the intervertebral foramina', '椎前肌與斜角肌；脊髓支經椎間孔進入椎管']};
@@ -42,7 +42,7 @@ export default function headneckSmallArteries(U) {
     buildBranches(U, S, FACIAL_BRANCHES, built, ORIGINS, [`${S.w} lateral plate of pterygoid process`, `${S.w} medial plate of pterygoid process`]);
     for (const def of FACIAL_BRANCHES) {
       const {path, r0, r1, flare} = built[def.key];
-      out.push({name: `${S.w} ${def.en}`, zh: `${S.zh}${def.zh}`, system: 'arterial', kind: 'artery', parent: `${S.w} facial artery`,
+      out.push({name: `${S.w} ${def.en}`, zh: `${S.zh}${def.zh}`, system: 'arterial', kind: 'artery', parent: `External carotid artery.${S.s}`,   // as the other branches of eca-branches.mjs: the external carotid artery is drawn at load time, not a structure of the table, so no path is listed above it
         geometry: [roundTube(path, r0, r1, SIDES_OF_TUBE, flare)], cap: 1e9, card: def.card, refs: [], note: NOTE});
     }
     // ascending cervical artery: the first ring sits inside the inferior thyroid artery (the centre of its cross-section at originY)

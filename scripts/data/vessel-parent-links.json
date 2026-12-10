@@ -300,6 +300,12 @@
    "parent": "Sural communicating branch of common fibular nerve.s",
    "sided": true,
    "why": "The sural nerve is formed by the medial sural cutaneous nerve and the sural communicating branch of the common fibular nerve."
+  },
+  {
+   "child": "% inferior thyroid artery",
+   "parent": "% thyrocervical trunk",
+   "sided": true,
+   "why": "The inferior thyroid artery is a branch of the thyrocervical trunk of the subclavian artery."
   }
  ]
 }
