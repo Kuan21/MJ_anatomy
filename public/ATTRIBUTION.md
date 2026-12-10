@@ -155,6 +155,7 @@ The kidney detail package (`models/organ/kidney/`, built by `scripts/organ-atlas
 - Source files: https://cdn.humanatlas.io/digital-objects/ref-organ/kidney-male-left/v1.3/assets/3d-vh-m-kidney-l.glb and https://cdn.humanatlas.io/digital-objects/ref-organ/kidney-male-right/v1.3/assets/3d-vh-m-kidney-r.glb (pinned by sha256 in the build script).
 - Modified: each kidney is registered onto the BodyParts3D kidney of this atlas (principal axes, affine fit, then a smooth thin-plate warp; the mean distance between the two outer surfaces is about 0.3 mm), the meshes are welded and renamed.
 - Minor calyces, major calyces and the renal pelvis are schematic tubes built in this project (示意模型); the ureter, the suprarenal gland and the renal arteries and veins are BodyParts3D meshes (CC BY 4.0), the vessels and the ureter moved at build time by the renal hilum order shift of the main atlas.
+- The perirenal fat, the renal fascia and the pararenal fat are schematic layers built in this project (示意模型) round each kidney and its suprarenal gland; their thickness is kept clear of the neighbouring BodyParts3D organs, muscles and bones (CC BY 4.0).
 
 ## Adrenal gland detail mode (腎上腺)
 
@@ -183,6 +184,7 @@ The bladder detail package (`models/organ/bladder/`, built by `scripts/organ-atl
 - License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 - Source file: https://cdn.humanatlas.io/digital-objects/ref-organ/urinary-bladder-male/v1.2/assets/3d-vh-m-urinary-bladder.glb (pinned by sha256 in the build script).
 - Modified: the two halves of the wall are merged, welded and subdivided once; the whole set is registered onto the BodyParts3D bladder of this atlas (principal axes, affine fit, then a smooth thin-plate warp; the mean distance between the outer surfaces is about 0.3 mm); the parts of the wall (apex, body, fundus, neck) are marked on the surface.
+- The ureterovesical junction is marked on the last 12 mm of each BodyParts3D ureter (CC BY 4.0) before its orifice (示意標示).
 - The ureters, the urethra, the prostate and the seminal vesicles are BodyParts3D meshes (CC BY 4.0).
 
 ## Prostate and seminal vesicle detail mode (前列腺與精囊)
