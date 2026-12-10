@@ -1,5 +1,5 @@
-// Screenshots for the #615 NV-08 / NV-09 fixes (scripts/paokao-structures/lumbosacral-plexus.mjs): the superior gluteal branch of the sacral plexus and the subcostal
-// nerve, in a production build served by vite preview (software GL). Nervous system only (the skeleton hides the pelvic plexus); each structure is picked in both tags
+// Screenshots for the #615 NV-08 / NV-09 fixes (scripts/paokao-structures/lumbosacral-plexus.mjs): the superior gluteal branch of the sacral plexus (NV-08),
+// in a production build served by vite preview (software GL). Nervous system only (the skeleton hides the pelvic plexus); each structure is picked in both tags
 // (it exists before and after). usage: [ORIGIN=https://host] [BASE=/MJ_anatomy/] [ONLY=key,key] node scripts/browser/nv-plexus-shots.cjs <port> <outDir> <tag> <desktop|ipad|phone>
 const {chromium, devices} = require('playwright'); const fs = require('fs');
 const [port = '5820', out = '/tmp/landmark-shots', tag = 'after', vp = 'desktop'] = process.argv.slice(2); fs.mkdirSync(out, {recursive: true});
@@ -36,11 +36,14 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     console.log('picked', name, '->', await title());
   };
   // [key, search name, centre, view direction, distance, skeleton shown]
+  // the superior gluteal branch of each sacral plexus (NV-08): behind, from the side and from below, the same views left and right
   const TARGETS = [
-    ['gluteal-right', 'Right sacral plexus', [-0.07, 0.965, -0.035], [-0.35, 0.25, 1], 0.32, false],
-    ['gluteal-left', 'Left sacral plexus', [0.05, 0.955, -0.05], [0.8, 0.2, -0.6], 0.2, false],
-    ['subcostal-left', 'Left subcostal nerve', [0.04, 1.13, -0.03], [0.5, 0.1, -1], 0.22, false],
-    ['subcostal-right', 'Right subcostal nerve', [-0.04, 1.13, -0.03], [-0.5, 0.1, -1], 0.22, false],
+    ['posterior-right', 'Right sacral plexus', [-0.06, 0.96, -0.05], [-0.25, 0.1, -1], 0.26, false],
+    ['posterior-left', 'Left sacral plexus', [0.06, 0.96, -0.05], [0.25, 0.1, -1], 0.26, false],
+    ['lateral-right', 'Right sacral plexus', [-0.06, 0.96, -0.04], [-1, 0.1, 0], 0.26, false],
+    ['lateral-left', 'Left sacral plexus', [0.06, 0.96, -0.04], [1, 0.1, 0], 0.26, false],
+    ['inferior-right', 'Right sacral plexus', [-0.06, 0.96, -0.04], [-0.2, -1, 0.15], 0.26, false],
+    ['inferior-left', 'Left sacral plexus', [0.06, 0.96, -0.04], [0.2, -1, 0.15], 0.26, false],
   ];
   const only = (process.env.ONLY || '').split(',').filter(Boolean), want = k => !only.length || only.includes(k);
   let skel = null;
