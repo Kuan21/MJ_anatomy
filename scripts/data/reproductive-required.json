@@ -1,6 +1,8 @@
 {
  "female": [
+  "arterial|Left ovarian artery",
   "arterial|Left uterine artery",
+  "arterial|Right ovarian artery",
   "arterial|Right uterine artery",
   "connective|Left suspensory ligament of breast",
   "connective|Right suspensory ligament of breast",
@@ -59,7 +61,9 @@
   "serous|Pelvic peritoneum",
   "serous|Rectouterine pouch",
   "serous|Vesicouterine pouch",
+  "venous|Left ovarian vein",
   "venous|Left uterine vein",
+  "venous|Right ovarian vein",
   "venous|Right uterine vein"
  ],
  "male": [
