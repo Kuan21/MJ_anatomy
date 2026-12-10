@@ -6,9 +6,9 @@
 
 | 類別 | 不重複詞數 | 意思 |
 |---|---|---|
-| 一、已有 | 1380 | 模型有，而且可以用搜尋／圖層揀到 |
+| 一、已有 | 1383 | 模型有，而且可以用搜尋／圖層揀到 |
 | 二、模型有但 UI 搵唔到 | 0 | 模型有幾何，但搜尋唔到（見下面清單；已修好者會喺「修復」一節列明） |
-| 三、模型冇 | 1008 | 交俾第 2 部分補模型 |
+| 三、模型冇 | 1005 | 交俾第 2 部分補模型 |
 | 骨性標誌 | 215 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
 | 雜訊（已略去） | 650 | 唔係解剖結構 |
 
@@ -1104,7 +1104,7 @@
 
 ## 頸部 III　`解剖_1124-2_頸III_`
 
-已有 69　·　UI 搵唔到 0　·　模型冇 40　·　骨標誌 3　·　雜訊 27
+已有 72　·　UI 搵唔到 0　·　模型冇 37　·　骨標誌 3　·　雜訊 27
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -1113,13 +1113,10 @@
 **三、模型冇**
 
 - Branches of internal thoracic a（內胸動脈分支）
-- Tonsillar a（扁桃體動脈）
-- Ascending palatine a（升顎動脈）
 - Levator veli palatine m
 - Orifice
 - Palatoglossal arch（顎舌弓）
 - Palatopharyngeal arch（顎咽弓）
-- Tonsillar br. Of facial a
 - Glossalpharyngeal n
 - Submandibular triangle
 - palatine aponeurosis

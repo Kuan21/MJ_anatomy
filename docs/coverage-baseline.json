@@ -18,7 +18,7 @@
   "urinary": 6
  },
  "searchExtras": 545,
- "have": 1380,
+ "have": 1383,
  "missing": [
   "a-p axis",
   "abdomen pei-ling hsieh",
@@ -66,7 +66,6 @@
   "arachnoid mater",
   "aryepiglottic ligament",
   "ascending aorta branches",
-  "ascending palatine a",
   "ascites",
   "asis",
   "ateral aspect of the face",
@@ -953,8 +952,6 @@
   "thyrocervical trunk, tct",
   "tibial and common fibular nerves",
   "tip of nose",
-  "tonsillar a",
-  "tonsillar br. of facial a",
   "tonsillar ring",
   "transversalis fascia",
   "transverse axis",
@@ -1046,7 +1043,7 @@
   "解剖_1020": 102,
   "解剖_1110": 102,
   "解剖_1117": 97,
-  "解剖_1124-2_頸III_": 69,
+  "解剖_1124-2_頸III_": 72,
   "解剖_1201": 104
  }
 }
