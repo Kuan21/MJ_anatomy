@@ -1,6 +1,6 @@
 # PROGRESS（自動排程交接檔）
 
-最後更新：2026-12-11。分支：`claude/local-auto`（不推 main、不刪檔）。
+最後更新：2026-12-12。分支：`claude/local-auto`（不推 main、不刪檔）。
 依據：`ROADMAP.md`「穩定期」、`CLAUDE.md`、`git log`、開放 PR 清單。
 
 ## 目前狀態
@@ -990,6 +990,10 @@
   - 本機通過：七個 `test-centreline-*`、`test-vessel-resweep`、`check-no-notes`、`check:zh`（395 個檔）。其餘仍等「待我決定」。
 
 - 2026-12-11（第二百零一次）：只查狀態，沒有改程式、模型、解剖內容或網站。
+  - `git fetch` 後 main 仍在 27c7aa2d（#622），本分支已含全部 main 的 commit，也與遠端同步；`work/`、`supplement-stream.json.gz` 仍缺。
+  - 本機通過：七個 `test-centreline-*`、`test-vessel-resweep`、`check-no-notes`、`check:zh`（395 個檔）。其餘仍等「待我決定」。
+
+- 2026-12-12（第二百零二次）：只查狀態，沒有改程式、模型、解剖內容或網站。
   - `git fetch` 後 main 仍在 27c7aa2d（#622），本分支已含全部 main 的 commit，也與遠端同步；`work/`、`supplement-stream.json.gz` 仍缺。
   - 本機通過：七個 `test-centreline-*`、`test-vessel-resweep`、`check-no-notes`、`check:zh`（395 個檔）。其餘仍等「待我決定」。
 
