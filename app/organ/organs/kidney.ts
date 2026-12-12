@@ -211,7 +211,7 @@ const trunks: OrganPartDef[] = [
 const ALL_PARTS: OrganPartDef[] = [...parts.filter(p => p.group !== 'context' && p.group !== 'info'), ...vessels, ...trunks, ...parts.filter(p => p.group === 'context' || p.group === 'info')];
 
 export const KIDNEY: OrganDef = {
-  id: 'kidney', zh: '腎', en: 'Kidney', manifest: 'models/organ/kidney/kidney.json', groups, parts: ALL_PARTS, coreGroups: ['wall', 'cortex', 'medulla', 'collecting', 'sinus'], glassGroups: ['wall', 'cortex'],
+  id: 'kidney', zh: '腎', en: 'Kidney', manifest: 'models/organ/kidney/kidney.json', groups, parts: ALL_PARTS, partCuts: true, coreGroups: ['wall', 'cortex', 'medulla', 'collecting', 'sinus'], glassGroups: ['wall', 'cortex'],
   presets: [
     {id: 'organ', en: 'Organ', zh: '器官', show: ['wall', 'cortex', 'medulla', 'collecting', 'context', 'info']},
     {id: 'inside', en: 'Inside', zh: '內部', show: ['medulla', 'collecting', 'sinus'], ghost: ['wall']},

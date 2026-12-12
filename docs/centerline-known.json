@@ -26,11 +26,6 @@
    "measure": 9.6,
    "reason": "the centreline of the branch does not reach the wall of its parent (measured on the meshes as they are): the branch is joined by a connector piece or has a gap in the source mesh; to be closed in the vessel rebuilds"
   },
-  "link|Left renal artery": {
-   "name": "Left renal artery",
-   "measure": 8.3,
-   "reason": "the centreline of the branch does not reach the wall of its parent (measured on the meshes as they are): the branch is joined by a connector piece or has a gap in the source mesh; to be closed in the vessel rebuilds"
-  },
   "link|Left renal vein": {
    "name": "Left renal vein",
    "measure": 11,
