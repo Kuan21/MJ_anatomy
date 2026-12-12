@@ -1,0 +1,117 @@
+// Parts and features of the pelvic organs named in the exam list (docs/required-structures/pelvis-perineum-genital-list.md), coloured on the surface of the organ:
+// every mark is a thin patch cut from the organ mesh (kind 'region'), never a free-standing model. Features that lie inside an organ (the ureteric orifices, the
+// seminal colliculus, the anal columns) are coloured on the outer surface over the place where they lie, and their card says so.
+// The bladder, ureters and urethra exist twice (BodyParts3D in male mode, Human Reference Atlas in female mode): the male patch is the structure, the female patch its
+// sibling. Male and female organs carry the sex they are shown in.
+import {pointsOf, extremeOf, visibility, polylineDistance, smoothLine, islands, projection, sub, add, mul, unit, len, dot} from '../lib/bone-regions.mjs';
+import {merge} from '../lib/paokao-util.mjs';
+
+// lift off the organ per family (marks of one family do not overlap; different families sit 0.2 mm apart)
+// Terms for an edge, a junction, a surface (面), a fold or a curve are drawn as a thin line about 1.5 mm wide along the organ surface (a surface as its outline);
+// terms for an area colour that area (使用者 2026-11-21, via 總管).
+const W = .00075, THIN = {maxEdge: .0005};
+const LIFT = {area: .0005, part: .0007, band: .0009, line: .0011, point: .0013, small: .0015};
+
+export default function pelvisOrganRegions(U) {
+  const out = [], specs = new Map();
+  const meshes = new Map(), M = n => meshes.get(n) ?? meshes.set(n, U.mesh(n)).get(n);
+  const vis = n => M(n).tris.length < 20000 ? visibility(n, M(n)) : () => true;
+  const patch = (organs, field, off, opts = {}) => { const per = organs.map(o => { const v = vis(o); return {bone: o, geometry: U.fieldPatch(o, (p, n) => { const f = field(p, n, o); return n && f > 0 && !v(p) ? -.001 : f; }, {off, margin: .004, maxEdge: .0012, smooth: 2, ...opts})}; }).filter(x => x.geometry.indices.length);
+    const g = per.length ? merge(per.map(x => x.geometry)) : {positions: new Float32Array(0), indices: new Uint32Array(0)}; g.pieces = per; g.errAbs = off <= LIFT.part ? .0007 : .0004; return g; };
+  /** The outline of a face of a rounded organ: a thin line where the direction from the organ's centre `c` (radius about `r`) crosses `min` towards `dir` (within `keep`).
+   *  The direction from the centre stands in for the surface normal, which jumps from facet to facet on a coarse mesh. */
+  const outline = (c, r, dir, min, keep = () => .01) => p => Math.min(W - Math.abs(dot(unit(sub(p, c)), unit(dir)) - min) * r, keep(p));
+  const ball = (c, r) => p => r - len(sub(p, c));
+  const near = (pts, r) => p => r - polylineDistance(pts, p);
+  const facing = (dir, min) => (p, n) => n ? (dot(n, unit(dir)) - min) * .01 : .01;
+  const all = (...fs) => (p, n, o) => Math.min(...fs.map(f => f(p, n, o)));
+  const any = (...fs) => (p, n, o) => Math.max(...fs.map(f => f(p, n, o)));
+  const not = f => (p, n, o) => n ? -f(p, n, o) : .01;   // the reach test (no normal) must stay optimistic
+  const card = (organ, zhOrgan, where, role) => ({origin: [organ, zhOrgan], course: where, supply: role});
+  // One part per separate piece (per organ the mark spans and per island), selected together in the viewer (app/mj-mark-unit.ts); specks dropped.
+  // The male patch (or the only one) is the structure; further pieces and the female set are its siblings.
+  const owner = o => o.replace(/ @(male|female)$/, '');
+  const emit = (sex, {name, zh, system, parent, geometry, card: c}) => {
+    const list = (geometry.pieces ?? [{bone: parent, geometry}]).flatMap(({bone, geometry: g}) => islands(g).map(x => ({parent: owner(bone), geometry: x})));
+    if (!list.length) throw new Error(`organ region ${name} (${sex ?? 'both'}): empty patch`);
+    const base = {kind: 'region', system, errorAbs: geometry.errAbs ?? .0004, refs: []};
+    if (sex !== 'female' || !specs.has(name)) { const s = {name, zh, ...base, parent: list[0].parent, ...(sex ? {sex} : {}), geometry: [list[0].geometry], card: c, siblings: list.slice(1).map(x => ({geometry: [x.geometry], ...(sex ? {sex} : {}), parent: x.parent}))}; specs.set(name, s); out.push(s); }
+    else specs.get(name).siblings.push(...list.map(x => ({geometry: [x.geometry], sex: 'female', parent: x.parent})));
+  };
+  const box = n => { const m = M(n); return {lo: m.lo, hi: m.hi, c: mul(add(m.lo, m.hi), .5), size: Math.max(...m.hi.map((v, k) => v - m.lo[k]))}; };
+
+  // ---------- urinary bladder, ureters, urethra (male and female sets)
+  for (const sex of ['male', 'female']) {
+    const bl = `Urinary bladder @${sex}`, ur = sex === 'male' ? 'Urethra' : 'Female urethra', B = box(bl), bp = pointsOf(M(bl)), s = B.size;
+    const urTop = extremeOf(pointsOf(M(ur)), [0, 1, 0]), N = bp.reduce((a, p) => len(sub(p, urTop)) < len(sub(a, urTop)) ? p : a);
+    const A = extremeOf(bp, unit([0, .5, 1]));
+    // the ureteric orifices lie at the upper lateral corners of the trigone, on the base of the bladder; the ureterovesical junction is where the ureter meets the bladder
+    const uv = side => { const u = `${side} ureter @${sex}`, sx = side === 'Left' ? 1 : -1, low = extremeOf(pointsOf(M(u)), [0, -1, 0]);
+      // the two meshes may not quite touch: the junction is drawn where they come nearest (gap = their distance there)
+      return {u, low, gap: Math.min(.008, U.distTo(bl)(low)), at: extremeOf(bp, unit([sx * .55, -.25, -1]), p => p[1] < B.c[1] + .15 * s)}; };
+    const UL = uv('Left'), UR = uv('Right');
+    const sys = 'urinary', parent = 'Urinary bladder', bc = (where, role) => card('Urinary bladder', '膀胱', where, role);
+    const apex = ball(A, .3 * s), neck = ball(N, .22 * s), fundus = all(facing([0, -.3, -1], .3), p => B.c[1] + .1 * s - p[1]);
+    emit(sex, {name: 'Apex of bladder', zh: '膀胱尖', system: sys, parent, geometry: patch([bl], apex, LIFT.part), card: bc(['The anterior, superior end of the bladder, pointing towards the top of the pubic symphysis', '膀胱前上端，指向恥骨聯合上緣'], ['The median umbilical ligament (urachus) runs from it to the umbilicus', '臍正中韌帶（臍尿管遺跡）由此延至臍'])});
+    emit(sex, {name: 'Body of bladder', zh: '膀胱體', system: sys, parent, geometry: patch([bl], all(not(apex), not(fundus), not(neck)), LIFT.area), card: bc(['The main part of the bladder between the apex in front and the fundus behind', '膀胱位於前方膀胱尖與後方膀胱底之間的主要部分'], ['Its wall is the detrusor muscle; it expands upwards as the bladder fills', '壁為逼尿肌；充盈時向上擴張'])});
+    emit(sex, {name: 'Fundus of bladder', zh: '膀胱底', system: sys, parent, geometry: patch([bl], fundus, LIFT.part), card: bc(['The posterior, lower part of the bladder (its base), facing backwards and downwards', '膀胱後下部（底），朝向後下方'], [sex === 'male' ? 'Related to the rectum, seminal vesicles and ampullae of the ductus deferens behind' : 'Related to the anterior wall of the vagina and the cervix behind', sex === 'male' ? '後方鄰直腸、精囊與輸精管壺腹' : '後方鄰陰道前壁與子宮頸'])});
+    emit(sex, {name: 'Neck of bladder', zh: '膀胱頸', system: sys, parent, geometry: patch([bl], neck, LIFT.part), card: bc(['The lowest part of the bladder, where the fundus and the inferolateral surfaces meet and the urethra begins', '膀胱最低處，膀胱底與下外側面交會、尿道起始處'], [sex === 'male' ? 'Rests on the prostate; the internal urethral sphincter surrounds it in the male' : 'Rests on the pelvic floor (pubovesical ligaments)', sex === 'male' ? '坐於前列腺上；男性有尿道內括約肌環繞' : '坐於骨盆底上（恥骨膀胱韌帶）'])});
+    emit(sex, {name: 'Superior surface of bladder', zh: '膀胱上表面', system: sys, parent, geometry: patch([bl], outline(B.c, s / 2, [0, 1, 0], .45, p => p[1] - B.c[1] + .002), LIFT.band, THIN), card: bc(['The upper surface of the bladder, covered by peritoneum', '膀胱上面，被腹膜覆蓋'], [sex === 'male' ? 'Coils of ileum and the sigmoid colon lie on it' : 'The body of the uterus rests on it (vesico-uterine pouch between them)', sex === 'male' ? '迴腸袢與乙狀結腸位於其上' : '子宮體靠於其上（兩者間為膀胱子宮陷凹）'])});
+    emit(sex, {name: 'Anterior surface of bladder', zh: '膀胱前表面', system: sys, parent, geometry: patch([bl], outline(B.c, s / 2, [0, -.2, 1], .45, p => len(sub(p, A)) - .18 * s), LIFT.band, THIN), card: bc(['The front of the bladder behind the pubic symphysis', '膀胱在恥骨聯合後方的前面'], ['Separated from the pubis by the retropubic space (of Retzius)', '與恥骨間隔著恥骨後間隙（Retzius 間隙）'])});
+    emit(sex, {name: 'Inferior surface of bladder', zh: '膀胱下表面', system: sys, parent, geometry: patch([bl], outline(B.c, s / 2, [0, -1, 0], .3, p => len(sub(p, N)) - .12 * s), LIFT.band, THIN), card: bc(['The inferolateral surfaces of the bladder, facing down and outwards onto the pelvic floor', '膀胱下外側面，朝下外方貼骨盆底'], ['Related to levator ani and obturator internus', '鄰提肛肌與閉孔內肌'])});
+    emit(sex, {name: 'Posterior surface (base) of bladder', zh: '膀胱後表面', system: sys, parent, geometry: patch([bl], outline(B.c, s / 2, [0, -.2, -1], .4), LIFT.band, THIN), card: bc(['The posterior surface of the bladder (its base), facing backwards', '膀胱後面（膀胱底），朝向後方'], [sex === 'male' ? 'Faces the rectum, with the seminal vesicles and ampullae of the ductus deferens between them' : 'Faces the cervix and the anterior wall of the vagina', sex === 'male' ? '朝向直腸，其間有精囊與輸精管壺腹' : '朝向子宮頸與陰道前壁'])});
+    emit(sex, {name: 'Internal urethral orifice', zh: '內尿道口', system: sys, parent, geometry: patch([bl], ball(N, .1 * s), LIFT.small), card: bc(['The opening of the bladder into the urethra at the neck of the bladder, at the lower corner of the trigone (inside the bladder; coloured on the outer surface over it)', '膀胱頸處膀胱通向尿道的開口，位於膀胱三角下角（在膀胱內面；此處於其外表面對應位置著色）'], ['Surrounded by the internal urethral sphincter in the male', '男性有尿道內括約肌環繞'])});
+    for (const [S, U2, zhS] of [['Left', UL, '左'], ['Right', UR, '右']]) {
+      emit(sex, {name: `${S} ureteric orifice`, zh: `${zhS}輸尿管開口`, system: sys, parent, geometry: patch([bl], ball(U2.at, .07 * s), LIFT.small), card: bc(['The slit-like opening of the ureter into the bladder at the upper lateral corner of the trigone (inside the bladder; coloured on the outer surface over it)', '輸尿管通入膀胱的裂隙狀開口，位於膀胱三角外上角（在膀胱內面；此處於外表面對應位置著色）'], ['The two orifices and the internal urethral orifice are the corners of the trigone; the interureteric crest joins the two', '兩側輸尿管開口與內尿道口構成膀胱三角三個角；輸尿管間嵴連接兩開口'])});
+      emit(sex, {name: `${S} ureterovesical junction`, zh: `${zhS}輸尿管膀胱交界`, system: sys, parent, hosts: ['Urinary bladder', `${S} ureter`], geometry: patch([bl, U2.u], (p, n, o) => Math.min(.012 - len(sub(p, U2.low)), .0012 + U2.gap - U.distTo(o === bl ? U2.u : bl)(p)), LIFT.point, THIN), card: bc(['Where the ureter pierces the bladder wall obliquely, at the posterolateral angle of the bladder', '輸尿管斜穿膀胱壁處，位於膀胱後外側角'], ['The oblique course through the wall acts as a valve against reflux; the narrowest point of the ureter, where stones lodge', '斜行穿壁形成防逆流的瓣膜作用；輸尿管最窄處，結石易卡於此'])});
+    }
+    const crest = smoothLine([0, .125, .25, .375, .5, .625, .75, .875, 1].map(t => U.onSurface(bl, add(UL.at, mul(sub(UR.at, UL.at), t)), 0)), 1, 1).map(p => U.onSurface(bl, p, 0));
+    emit(sex, {name: 'Interureteric crest', zh: '輸尿管間嵴', system: sys, parent, geometry: patch([bl], near(crest, W), LIFT.line, THIN), card: bc(['The ridge joining the two ureteric orifices across the base of the trigone (also called the interureteric fold, 輸尿管間褶; inside the bladder, coloured on the outer surface over it)', '連接兩側輸尿管開口、橫過膀胱三角底的皺嵴（又稱輸尿管間褶；在膀胱內面，此處於外表面對應位置著色）'], ['Formed by the muscle of the ureters continuing into the bladder; a cystoscopic landmark for finding the orifices', '由輸尿管肌層延入膀胱形成；膀胱鏡下尋找輸尿管開口的標誌'])});
+    if (sex === 'male') emit(sex, {name: 'Uvula of bladder', zh: '膀胱懸雍垂', system: sys, parent, geometry: patch([bl], ball(U.onSurface(bl, add(N, [0, .004, -.005]), 0), .06 * s), LIFT.small), card: bc(['A small rounded elevation just behind the internal urethral orifice, raised by the median lobe of the prostate (inside the bladder; coloured on the outer surface over it)', '內尿道口正後方的小圓形隆起，由前列腺中葉頂起（在膀胱內面；此處於外表面對應位置著色）'], ['Enlarges with benign prostatic hyperplasia of the median lobe and can obstruct the orifice', '前列腺中葉良性增生時增大，可阻塞內尿道口'])});
+    // urethra: proximal and distal halves along its length; the external orifice
+    const upts = pointsOf(M(ur)), low = extremeOf(upts, [0, -1, 0]), tip = sex === 'male' ? extremeOf(upts, unit([0, -.2, 1])) : low;
+    const axis = sex === 'male' ? [urTop, low, tip] : [urTop, low];
+    let L = 0; const segL = axis.slice(1).map((q, i) => { const l = len(sub(q, axis[i])); L += l; return l; });
+    const tAlong = p => { let best = Infinity, tb = 0, acc = 0; for (let i = 0; i < segL.length; i++) { const a = axis[i], ab = sub(axis[i + 1], a), u = Math.max(0, Math.min(1, dot(sub(p, a), ab) / dot(ab, ab))), d = len(sub(p, add(a, mul(ab, u)))); if (d < best) { best = d; tb = (acc + u * segL[i]) / L; } acc += segL[i]; } return tb; };
+    const uc = (where, role) => card(sex === 'male' ? 'Urethra' : 'Female urethra', '尿道', where, role);
+    emit(sex, {name: 'Proximal urethra', zh: '近端尿道', system: sys, parent: sex === 'male' ? 'Urethra' : 'Female urethra', geometry: patch([ur], p => (.5 - tAlong(p)) * .02, LIFT.part), card: uc(['The half of the urethra nearer the bladder', '尿道靠近膀胱的一半'], [sex === 'male' ? 'In the male: the intramural, prostatic and intermediate (membranous) parts' : 'In the female: surrounded by the internal and then the external urethral sphincter', sex === 'male' ? '男性包括壁內部、前列腺部與中間部（膜部）' : '女性依次由尿道內、外括約肌環繞'])});
+    emit(sex, {name: 'Distal urethra', zh: '遠端尿道', system: sys, parent: sex === 'male' ? 'Urethra' : 'Female urethra', geometry: patch([ur], p => (tAlong(p) - .5) * .02, LIFT.part), card: uc(['The half of the urethra nearer its external opening', '尿道靠近外口的一半'], [sex === 'male' ? 'In the male: the spongy urethra in the corpus spongiosum' : 'In the female: lies in front of the vagina, embedded in its anterior wall', sex === 'male' ? '男性為尿道海綿體內的海綿體部' : '女性位於陰道前方，嵌於陰道前壁'])});
+    if (sex === 'male') {
+      const glans = 'Glans penis', gp = pointsOf(M(glans)), meatus = extremeOf(gp, unit([0, -.25, 1]));
+      emit(sex, {name: 'External urethral orifice', zh: '尿道外口', system: sys, parent: glans, geometry: patch([glans], ball(meatus, .004), LIFT.small), card: card('Glans penis', '龜頭', ['The slit-like opening of the urethra at the tip of the glans penis', '尿道於龜頭尖端的裂隙狀開口'], ['The narrowest part of the male urethra', '男性尿道最窄處'])});
+    } else emit(sex, {name: 'External urethral orifice', zh: '尿道外口', system: sys, parent: ur, geometry: patch([ur], ball(low, .004), LIFT.small), card: uc(['The opening of the urethra into the vestibule, in front of the vaginal orifice and behind the clitoris', '尿道開口於陰道前庭，在陰道口前方、陰蒂後方'], ['The paraurethral (Skene) glands open beside it', '尿道旁腺（Skene 腺）開口於其兩側'])});
+    if (sex === 'male') {
+      // parts of the male urethra along its course: through the bladder wall, the prostate, the pelvic floor, then the corpus spongiosum to the glans
+      const P = box('Prostate'), inProstate = p => p[1] > P.lo[1] - .0005 && p[1] < P.hi[1] + .0005 && Math.abs(p[2] - P.c[2]) < (P.hi[2] - P.lo[2]) / 2 + .002;
+      const sp = 'Corpus spongiosum of penis', inSpong = p => U.distTo(sp)(p) < .0015;
+      const ts = upts.map(p => tAlong(p)), tPro = Math.max(...upts.filter(inProstate).map(tAlong)), tSp = Math.min(...upts.filter(inSpong).map(tAlong)), tGl = 1 - .012 / L;
+      const part = (name, zh, t0, t1, where, role, lift = LIFT.band) => emit(sex, {name, zh, system: sys, parent: 'Urethra', geometry: patch([ur], p => { const t = tAlong(p); return Math.min(t - t0, t1 - t) * .05; }, lift), card: uc(where, role)});
+      part('Intramural (preprostatic) part of urethra', '尿道壁內部（間質部）', 0, Math.max(.02, Math.min(...upts.filter(inProstate).map(tAlong))), ['The first few millimetres of the male urethra, in the wall of the bladder neck', '男性尿道最初數毫米，位於膀胱頸壁內'], ['Surrounded by the internal urethral sphincter, which closes during ejaculation', '由尿道內括約肌環繞，射精時收縮關閉']);
+      part('Prostatic urethra', '前列腺部尿道', Math.min(...upts.filter(inProstate).map(tAlong)), tPro, ['The part of the urethra running down through the prostate (hidden inside the prostate; hide it to see the mark)', '尿道向下穿過前列腺的部分（位於前列腺內；隱藏前列腺可見）'], ['The widest and most dilatable part; the ejaculatory ducts and prostatic ducts open into it', '最寬、最易擴張的部分；射精管與前列腺管開口於此']);
+      part('Intermediate (membranous) part of urethra', '尿道中間部（膜部）', tPro, tSp, ['The short part between the prostate and the bulb of the penis, passing through the external urethral sphincter in the deep perineal pouch', '前列腺與尿道球之間的短段，在會陰深陷凹穿過尿道外括約肌'], ['The least dilatable part; at risk when a catheter is passed or the pelvis is fractured', '最不易擴張；插導尿管或骨盆骨折時易受傷']);
+      part('Spongy urethra', '海綿體部尿道', tSp, 1, ['The longest part of the male urethra, in the corpus spongiosum from the bulb to the glans', '男性尿道最長段，在尿道海綿體內由尿道球至龜頭'], ['The bulbo-urethral glands open into its first part', '尿道球腺開口於其起始部']);
+      part('Bulbar urethra', '尿道球部', tSp, tSp + (1 - tSp) * .25, ['The first, widened part of the spongy urethra, in the bulb of the penis', '海綿體部尿道起始的擴大段，位於尿道球內'], ['A common site of injury in a fall astride (straddle injury)', '騎跨傷常傷及此處'], LIFT.line);
+      part('Navicular fossa', '舟狀窩', tGl, 1, ['The widened last part of the spongy urethra inside the glans penis', '海綿體部尿道在龜頭內的末端擴大處'], ['Just inside the external urethral orifice', '位於尿道外口內側'], LIFT.line);
+      // features of the posterior wall of the prostatic urethra
+      const mid = upts.filter(p => { const t = tAlong(p); return Math.abs(t - (tPro + Math.min(...upts.filter(inProstate).map(tAlong))) / 2) < .03; });
+      const coll = extremeOf(mid.length ? mid : upts, [0, 0, -1]);
+      const tP0 = Math.min(...upts.filter(inProstate).map(tAlong));
+      emit(sex, {name: 'Urethral crest', zh: '尿道脊', system: sys, parent: 'Urethra', geometry: patch([ur], (p, n) => Math.min((tAlong(p) - tP0) * .05, (tPro - tAlong(p)) * .05, .0008 - Math.abs(p[0]), facing([0, 0, -1], .2)(p, n)), LIFT.point, THIN),
+        card: uc(['A longitudinal ridge in the midline of the posterior wall of the prostatic urethra (inside; coloured on the outer surface of the urethra over it)', '前列腺部尿道後壁正中的縱嵴（在內面；此處於尿道外表面對應位置著色）'], ['The prostatic sinuses on either side receive the prostatic ducts', '兩側的前列腺竇接受前列腺管開口'])});
+      emit(sex, {name: 'Seminal colliculus', zh: '精阜', system: sys, parent: 'Urethra', geometry: patch([ur], ball(coll, .003), LIFT.small),
+        card: uc(['A rounded swelling on the middle of the urethral crest (verumontanum; coloured on the outer surface of the urethra over it)', '尿道脊中部的圓形隆起（精阜；此處於尿道外表面對應位置著色）'], ['The prostatic utricle opens on its summit and the ejaculatory ducts on either side of it', '前列腺小囊開口於其頂，射精管開口於其兩側'])});
+      emit(sex, {name: 'Prostatic utricle', zh: '前列腺小囊', system: sys, parent: 'Urethra', geometry: patch([ur], ball(coll, .0015), LIFT.small + .0002),
+        card: uc(['A small blind pouch opening on the summit of the seminal colliculus (coloured on the outer surface of the urethra over it)', '開口於精阜頂端的小盲囊（此處於尿道外表面對應位置著色）'], ['The remnant of the paramesonephric duct, homologous with the uterus and vagina', '副中腎管的遺跡，與子宮、陰道同源'])});
+      // prostate zones (McNeal), coloured on the outer surface of the prostate
+      const pr = 'Prostate', h = P.hi[1] - P.lo[1], pc = (where, role) => card('Prostate', '前列腺', where, role);
+      emit(sex, {name: 'Peripheral zone of prostate', zh: '前列腺外圍區', system: 'reproductive', parent: pr, geometry: patch([pr], all(p => P.c[2] + .002 - p[2], p => P.c[1] + .15 * h - p[1]), LIFT.part),
+        card: pc(['The posterior and lower part of the prostate, wrapped around the central zone (about 70 % of the gland)', '前列腺後部與下部，包繞中央區（約佔腺體 70%）'], ['Felt on rectal examination; where most prostate cancers arise', '直腸指診可摸到；大多數前列腺癌發生於此'])});
+      emit(sex, {name: 'Central zone of prostate', zh: '前列腺中央區', system: 'reproductive', parent: pr, geometry: patch([pr], all(p => P.c[2] + .002 - p[2], p => p[1] - P.c[1] - .15 * h), LIFT.part),
+        card: pc(['The upper posterior part of the prostate at its base, around the ejaculatory ducts (about 25 % of the gland)', '前列腺底部的上後部，圍繞射精管（約佔腺體 25%）'], ['The ejaculatory ducts run through it to the seminal colliculus', '射精管穿過此區至精阜'])});
+      emit(sex, {name: 'Transition zone of prostate', zh: '前列腺過渡區', system: 'reproductive', parent: pr, geometry: patch([pr], all(p => p[2] - P.c[2] - .002, p => p[1] - P.c[1] + .1 * h, p => .008 - U.distTo(ur)(p) + .004), LIFT.part),
+        card: pc(['Two small lobes around the upper prostatic urethra, in front of the central zone (about 5 % of the gland; coloured on the surface over them)', '圍繞前列腺部尿道上段的兩個小葉，位於中央區前方（約佔 5%；此處於其表面對應位置著色）'], ['Where benign prostatic hyperplasia arises, narrowing the urethra', '良性前列腺增生的發生處，會壓窄尿道'])});
+    }
+  }
+
+  return out;
+}
