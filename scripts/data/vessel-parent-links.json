@@ -300,6 +300,12 @@
    "parent": "Sural communicating branch of common fibular nerve.s",
    "sided": true,
    "why": "The sural nerve is formed by the medial sural cutaneous nerve and the sural communicating branch of the common fibular nerve."
+  },
+  {
+   "child": "% dorsal artery of penis",
+   "parent": "% internal pudendal artery",
+   "sided": true,
+   "why": "The internal pudendal artery ends in the deep perineal pouch by dividing into the dorsal artery of the penis and the deep artery of the penis."
   }
  ]
 }
