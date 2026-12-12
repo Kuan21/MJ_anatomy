@@ -23,6 +23,7 @@ for (const def of Object.values(QUIZ_REGIONS)) {
   const l1 = new Set(questionPool(catalogue, settings, 1).map(s => s.id)), l3 = new Set(namingPool(catalogue, settings).map(s => s.id));
   let asked1 = 0, asked3 = 0, blanks = 0;
   for (const s of catalogue.structures) {
+    if (s.viewOnly) continue;   // only drawn with a surface mark, never asked: not part of the question banks this test counts
     const blank = structureCard(s).fields.length === 0, html = renderToStaticMarkup(createElement(LearnInfo, {structure: s}));
     if (!blank) {withText++; assert.ok(!html.includes('資料整理中') && !html.includes('尚無資料'), `${s.name}: has card text but shows the pending line`); continue;}
     blankCount++; blanks++;
