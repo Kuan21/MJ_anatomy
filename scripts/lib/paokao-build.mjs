@@ -32,6 +32,7 @@ import pelvisRegions from '../paokao-structures/pelvis-regions.mjs';
 import lumbosacralPlexus from '../paokao-structures/lumbosacral-plexus.mjs';
 import neckSchematic from '../paokao-structures/neck-schematic.mjs';
 import retropharyngealSpace from '../paokao-structures/retropharyngeal-space.mjs';
+import headSpaces from '../paokao-structures/head-spaces.mjs';
 import headneckGlands from '../paokao-structures/headneck-glands.mjs';
 import headneckNeckParts from '../paokao-structures/headneck-neck-parts.mjs';
 import headneckBellies from '../paokao-structures/headneck-bellies.mjs';
@@ -59,6 +60,7 @@ export function buildAll() {
   lateSpecs.push(...headneckSinuses(U));   // paranasal sinuses (Z-Anatomy; the maxillary sinus built from the maxilla), last so earlier ids stay
   lateSpecs.push(...headneckPharynx(U));   // pharynx, nasal mucosa (Z-Anatomy), superior and middle conchae (ethmoid regions), tonsils, last so earlier ids stay
   lateSpecs.push(...headneckLarynxFolds(U));   // vocal and vestibular folds and the laryngeal ventricle (schematic bands), last so earlier ids stay
+  lateSpecs.push(...headSpaces(U));   // orbit, cranial fossae, temporal, infratemporal and pterygopalatine fossae (scripts/paokao-structures/head-spaces.mjs): last, so that earlier ids stay as they are
   for (const s of [...specs, ...lateSpecs]) {
     const pieces = [];
     for (const t of s.tubes ?? []) pieces.push(U.tube(t.pts, t.r[0], t.r[1] ?? t.r[0], t.samples ?? 24, t.sides ?? 12));
