@@ -1,7 +1,8 @@
 // The vocal fold, the vestibular fold and the laryngeal ventricle of each side, which BodyParts3D does not have (it has the laryngeal cartilages, the vocal ligament, vocalis and
 // thyro-arytenoid, but no lining of the cavity). Each fold is a band with a thickness (schematic), swept front to back along the larynx:
 //  - vocal fold: from the vocal process of the arytenoid cartilage to the inner surface of the thyroid cartilage near the angle. Its free edge follows the medial edge of the vocal
-//    ligament of this atlas (a little medial to it, so the ligament lies inside the fold); laterally it reaches the medial surface of thyro-arytenoid. The section is a wedge: thin
+//    ligament of this atlas (a little medial to it, so the ligament lies inside the fold), and in front it runs in to the anterior commissure, so the pair is a V from above;
+//    laterally it reaches the medial surface of thyro-arytenoid. The section is a rounded triangle with its apex (the free edge) towards the midline: thin
 //    at the free edge, deeper below (the conus elasticus slopes down and out from it).
 //  - vestibular fold: parallel to the vocal fold and FOLDS.VESTIBULAR.Y above it, from the anterolateral surface of the arytenoid cartilage to the thyroid cartilage near the angle;
 //    thicker and softer, and its free edge stands further from the midline than the vocal fold's (the rima vestibuli is wider than the rima glottidis).
@@ -11,12 +12,13 @@
 import {add, mul} from '../lib/paokao-util.mjs';
 
 const MM = .001;
-/** Midline of the larynx (x, m); front-back range of each fold (z, m); heights (y, m); section (mm): edge = half-height at the free edge; up / down = height above and below the
- *  centre at the lateral side; in = how far medial of the measured surface the free edge stands; out = how far the band reaches into the lateral surface. */
+/** Midline of the larynx (x, m); front-back range of each fold (z, m); heights (y, m); section (mm): tip = radius of the rounded free edge, tipY = its height above Y;
+ *  up / down = height above and below Y at the lateral side; in = how far medial of the measured surface the free edge stands; out = how far the fold reaches into the lateral
+ *  surface; front = distance of the vocal fold's free edge from the midline at the anterior commissure; inner = the vestibular fold's free edge from the midline, behind and in front. */
 export const FOLDS = {
   X0: -.00065, N: 16,
-  VOCAL: {Z: [.0022, .0148], Y: 1.4824, edge: .7, up: 1.0, down: 2.2, in: .3, out: .25},
-  VESTIBULAR: {Z: [.0015, .0142], Y: 1.4870, edge: 1.0, up: 1.8, down: 1.4, inner: [3.6, 1.9], out: .25},
+  VOCAL: {Z: [.0022, .0148], Y: 1.4824, tip: .35, tipY: .2, up: 1.0, down: 2.2, in: .3, out: .25, front: .5},
+  VESTIBULAR: {Z: [.0015, .0142], Y: 1.4870, tip: .9, tipY: 0, up: 1.8, down: 1.4, inner: [4.0, 2.0], out: .25},
   VENTRICLE: {Z: [.0035, .0128], gap: .25},
   WALL_Y: 1.4840,
 };
@@ -56,6 +58,26 @@ function sweep(rings) {
   return {positions: Float32Array.from(positions), indices: Uint32Array.from(indices)};
 }
 
+/** Section of a fold as a closed polygon of [h, y] (h = distance from the midline): a rounded apex (the free edge, radius r, centre at h = e + r, height y0 + dy) and two
+ *  slightly convex faces running out to the lateral side, where the fold is (up + down) high. `bulge` (fraction of the face length) bows the faces outward, so the
+ *  section is a rounded triangle, not a flat plate. Always 14 points, so sections of one fold can be swept into a tube. */
+function ridge(e, w, y0, r, up, down, dy, bulge) {
+  const cx = e + r, cy = y0 + dy, top = [w, y0 + up], bottom = [w, y0 - down], pts = [];
+  const face = (a, b, n, sign) => {
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / len * sign, ny = (b[0] - a[0]) / len * sign;
+    for (let k = 1; k <= n; k++) { const t = k / (n + 1), s = Math.sin(Math.PI * t) * bulge * len; pts.push([a[0] + (b[0] - a[0]) * t + nx * s, a[1] + (b[1] - a[1]) * t + ny * s]); }
+  };
+  // apex arc from the upper face round the free edge to the lower face (angles measured from +h, counter-clockwise, y up)
+  const angTop = Math.atan2(top[1] - cy, top[0] - cx), angBottom = Math.atan2(bottom[1] - cy, bottom[0] - cx), arc = [];
+  const a0 = angTop + Math.PI / 2, a1 = angBottom - Math.PI / 2 + 2 * Math.PI;
+  for (let k = 0; k < 5; k++) { const a = a0 + (a1 - a0) * k / 4; arc.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+  pts.push(...arc);                                   // 5 points round the free edge, from the top face to the bottom face
+  face(arc[4], bottom, 3, -1); pts.push(bottom);      // lower face (3) and the lower lateral corner
+  pts.push([w, y0 + (up - down) / 2]);                // lateral side
+  pts.push(top); face(top, arc[0], 3, -1);            // upper lateral corner and upper face (3)
+  return pts;                                         // 5 + 3 + 1 + 1 + 1 + 3 = 14
+}
+
 export default function headneckLarynxFolds(U) {
   const out = [], F = FOLDS, lerp = (a, b, t) => a + (b - a) * t;
   for (const [W, zh, sx] of [['Right', '右', -1], ['Left', '左', 1]]) {
@@ -69,24 +91,25 @@ export default function headneckLarynxFolds(U) {
     const P = (h, y, z) => [F.X0 + sx * h, y, z];
     const muscle = `${W} thyro-arytenoid`, edgeOf = [`${W} vocal ligament`, `${W} vocalis`, `${W} arytenoid cartilage`];
     const zs = ([z0, z1]) => Array.from({length: F.N}, (_, i) => lerp(z0, z1, i / (F.N - 1)));
-    // vocal fold: wedge from just medial of the vocal ligament out into thyro-arytenoid
-    const V = F.VOCAL, vocalRows = zs(V.Z).map(z => {
-      const e = Math.max(.0004, reach(edgeOf, V.Y, z) - V.in * MM), w = Math.max(e + .0012, reach([muscle], F.WALL_Y, z) + V.out * MM);
+    // vocal fold: a ridge with a roughly triangular section, its apex (the free edge) pointing to the midline, its base on thyro-arytenoid. The free edge runs from the vocal
+    // process behind to the anterior commissure in front, where the two sides meet just off the midline: from above the pair forms a V open behind (user 2026-12-08)
+    const V = F.VOCAL, vocalRows = zs(V.Z).map((z, i) => {
+      const t = i / (F.N - 1), measured = reach(edgeOf, V.Y, z) - V.in * MM, back = reach(edgeOf, V.Y, V.Z[0]) - V.in * MM;
+      const e = Math.max(.0003, Math.min(measured, lerp(back, V.front * MM, t))), w = Math.max(e + .0018, reach([muscle], F.WALL_Y, z) + V.out * MM);
       return {z, e, w};
     });
-    const vocal = sweep(vocalRows.map(({z, e, w}) => [P(e, V.Y + V.edge * MM, z), P(w, V.Y + V.up * MM, z), P(w, V.Y - V.down * MM, z), P(e, V.Y - V.edge * MM, z)]));
-    // vestibular fold: thicker band higher up, its free edge further from the midline
-    const S = F.VESTIBULAR, vestRows = zs(S.Z).map((z, i) => {
-      const e = lerp(S.inner[0], S.inner[1], i / (F.N - 1)) * MM, w = Math.max(e + .0012, reach([muscle], S.Y, z) + S.out * MM);
+    const vocal = sweep(vocalRows.map(({z, e, w}) => ridge(e, w, V.Y, V.tip * MM, V.up * MM, V.down * MM, V.tipY * MM, .06).map(([h, y]) => P(h, y, z))));
+    // vestibular fold: the same V higher up, thicker and blunter, set further out (it projects less towards the midline than the vocal fold)
+    const S = F.VESTIBULAR, vestE = z => lerp(S.inner[0], S.inner[1], (z - S.Z[0]) / (S.Z[1] - S.Z[0])) * MM, vestRows = zs(S.Z).map(z => {
+      const e = vestE(z), w = Math.max(e + .0024, reach([muscle], S.Y, z) + S.out * MM);
       return {z, e, w};
     });
-    const vestibular = sweep(vestRows.map(({z, e, w}) => [P(e + .0004, S.Y + S.edge * MM, z), P(w, S.Y + S.up * MM, z), P(w, S.Y - S.down * MM, z), P(e + .0004, S.Y - S.edge * MM, z),
-      P(e, S.Y, z)].reverse()));
+    const vestibular = sweep(vestRows.map(({z, e, w}) => ridge(e, w, S.Y, S.tip * MM, S.up * MM, S.down * MM, S.tipY * MM, .1).map(([h, y]) => P(h, y, z))));
     // laryngeal ventricle: between the top of the vocal fold and the bottom of the vestibular fold, from the opening out to thyro-arytenoid
     const R = F.VENTRICLE, lo = V.Y + V.up * MM + R.gap * MM, hi = S.Y - S.down * MM - R.gap * MM;
     const ventricle = sweep(zs(R.Z).map(z => {
-      const e = lerp(S.inner[0], S.inner[1], (z - S.Z[0]) / (S.Z[1] - S.Z[0])) * MM, w = reach([muscle], (lo + hi) / 2, z) + .0001;
-      const loE = V.Y + V.edge * MM + R.gap * MM, hiE = S.Y - S.edge * MM - R.gap * MM;
+      const e = vestE(z), w = reach([muscle], (lo + hi) / 2, z) - .0003;   // 0.3 mm short of thyro-arytenoid, so its wall does not share a plane with the vocal fold's lateral face
+      const loE = V.Y + V.tipY * MM + V.tip * MM + R.gap * MM, hiE = S.Y + S.tipY * MM - S.tip * MM - R.gap * MM;
       return [P(e, hiE, z), P(w, hi, z), P(w, lo, z), P(e, loE, z)];
     }));
     for (const [key, geometry, system, kind] of [['vocal fold', vocal, 'respiratory', 'organ'], ['vestibular fold', vestibular, 'respiratory', 'organ'], ['laryngeal ventricle', ventricle, 'respiratory', 'space']]) {

@@ -463,7 +463,7 @@
 
 ## 骨盆與會陰（Pelvis and perineum）
 
-可出題：180 個構造（左右分開計），去掉左右後 111 個名稱。不出題：24 項（逐項列在下方）。
+可出題：182 個構造（左右分開計），去掉左右後 112 個名稱。不出題：24 項（逐項列在下方）。
 
 ### 各區段 × 類別（格內為「構造數 / 去掉左右後的名稱數」）
 
@@ -475,8 +475,8 @@
 | 盆腔神經 | — | — | 23 / 12 | — | — | — | — | — | — | 23 / 12 |
 | 男性生殖 | — | — | — | — | — | — | — | — | 15 / 10 | 15 / 10 |
 | 女性生殖 | — | — | — | — | — | 15 / 8 | — | 2 / 2 | 25 / 17 | 42 / 27 |
-| 泌尿、直腸與腹膜 | — | — | — | — | — | 1 / 1 | — | — | 8 / 7 | 9 / 8 |
-| 全部 | 15 / 9 | 24 / 13 | 23 / 12 | 11 / 6 | 16 / 10 | 17 / 10 | 18 / 11 | 6 / 4 | 50 / 36 | 180 / 111 |
+| 泌尿、直腸與腹膜 | — | — | — | — | — | 1 / 1 | — | — | 10 / 8 | 11 / 9 |
+| 全部 | 15 / 9 | 24 / 13 | 23 / 12 | 11 / 6 | 16 / 10 | 17 / 10 | 18 / 11 | 6 / 4 | 52 / 37 | 182 / 112 |
 
 ### 各區段的構造
 
@@ -492,11 +492,11 @@
 
 **女性生殖（27）**：Ampulla of uterine tube（輸卵管壺腹）；Body of clitoris（陰蒂體）；Body of uterus（子宮體）；Broad ligament of uterus（子宮闊韌帶）；Bulb of vestibule（前庭球）；Cardinal ligament of uterus（子宮主韌帶（子宮頸橫韌帶））；Cervicovaginal junction（子宮頸陰道交界）；Cervix of uterus（子宮頸）；Crus of clitoris（陰蒂腳）；Fimbriae of uterine tube（輸卵管繖）；Fundus of uterus（子宮底）；Glans of clitoris（陰蒂頭）；Greater vestibular gland（大前庭腺）；Infundibulum of uterine tube（輸卵管漏斗）；Isthmus of uterine tube（輸卵管峽部）；Lower uterine segment（子宮下段）；Mesosalpinx（輸卵管繫膜）；Mesovarium（卵巢繫膜）；Ovarian ligament（卵巢韌帶）；Ovary（卵巢）；Rectouterine pouch（子宮直腸陷凹）；Round ligament of uterus（子宮圓韌帶）；Suspensory ligament of ovary（卵巢懸韌帶）；Uterine cornua（子宮角）；Uterosacral ligament（子宮骶韌帶）；Vagina（陰道）；Vesicouterine pouch（膀胱子宮陷凹）
 
-**泌尿、直腸與腹膜（8）**：Female urethra（女性尿道）；Membranous urethra（膜性尿道）；Pelvic peritoneum（盆腔腹膜）；Rectum（直腸）；Trigone of urinary bladder（膀胱三角）；Ureter（輸尿管）；Urethra（尿道）；Urinary bladder（膀胱）
+**泌尿、直腸與腹膜（9）**：Bulbourethral gland（尿道球腺）；Female urethra（女性尿道）；Membranous urethra（膜性尿道）；Pelvic peritoneum（盆腔腹膜）；Rectum（直腸）；Trigone of urinary bladder（膀胱三角）；Ureter（輸尿管）；Urethra（尿道）；Urinary bladder（膀胱）
 
 ### 資料卡
 
-資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：105 / 180；部分欄位有資料：6；完全沒有資料：69。
+資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：105 / 182；部分欄位有資料：6；完全沒有資料：71。
 
 | 系統 | 構造數 | 欄位齊全 | 部分有資料 | 完全沒有資料 |
 | --- | --- | --- | --- | --- |
@@ -505,16 +505,16 @@
 | 神經 | 23 | 8 | 0 | 15 |
 | 動脈 | 11 | 4 | 1 | 6 |
 | 靜脈 | 16 | 2 | 2 | 12 |
-| 腹盆器官構造 | 69 | 55 | 0 | 14 |
+| 腹盆器官構造 | 71 | 55 | 0 | 16 |
 | 關節構造 | 18 | 16 | 0 | 2 |
 
 ### 內臟的前後層次（前方的內臟變半透明）
 
-共 48 個構造有「層」的標記（前層：3、中層：44、深層：1）：題目是較深層的內臟時，位於它前方的內臟改為淡色半透明、不能被點選。
+共 50 個構造有「層」的標記（前層：3、中層：46、深層：1）：題目是較深層的內臟時，位於它前方的內臟改為淡色半透明、不能被點選。
 
 ### 名稱的其他接受寫法
 
-16 個構造另有可接受的寫法（來自必考清單的用詞，顯示名稱仍是主站的名稱）。
+18 個構造另有可接受的寫法（來自必考清單的用詞，顯示名稱仍是主站的名稱）。
 
 ### 不出題的構造（逐項）
 
@@ -563,7 +563,7 @@
 
 ### 必考清單的覆蓋
 
-必考清單要求 3D 的 169 項：本區出題 73 項；沒有出題 96 項（主站沒有該構造的模型，或屬器官詳細模式／其他區域的 Quiz；缺項記入 ROADMAP，考試後才做）。
+必考清單要求 3D 的 169 項：本區出題 74 項；沒有出題 95 項（主站沒有該構造的模型，或屬器官詳細模式／其他區域的 Quiz；缺項記入 ROADMAP，考試後才做）。
 
 沒有出題的項目：
 
@@ -593,7 +593,6 @@
 - Puboprostatic ligament（恥骨前列腺韌帶）
 - Pubovesical ligament（恥骨膀胱韌帶）
 - Ejaculatory duct（射精管）
-- Bulbo-urethral (Cowper) gland（尿道球腺）
 - Tunica vaginalis（鞘膜）
 - Spermatic cord（精索）
 - Pampiniform venous plexus（蔓狀靜脈叢）
