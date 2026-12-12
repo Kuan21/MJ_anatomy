@@ -73,7 +73,7 @@ function OrganDetailView({def}: {def: OrganDef}) {
   };
   const q = query.trim().toLowerCase();
   const found = q ? def.parts.filter(p => p.en.toLowerCase().includes(q) || p.zh.includes(query.trim()) || chineseMatches(p.zh, query)) : [];
-  const row = (p: OrganPartDef) => <OrganPartRow key={p.key} selected={view.selectedIds.includes(p.key)} en={p.en} zh={<>{p.zh}{p.cardOnly ? '　〔只有資訊卡〕' : ''}</>} onSelect={() => choose(p.key)}
+  const row = (p: OrganPartDef) => <OrganPartRow key={p.key} selected={view.selectedIds.includes(p.key)} en={p.en} zh={<>{p.zh}{p.cardOnly && !p.members ? '　〔只有資訊卡〕' : ''}</>} onSelect={() => choose(p.key)}
     visible={partVisible(p)} onVisible={p.cardOnly ? undefined : () => togglePart(p)}/>;
   const section = view.section;
   const chooseAxis = (axis: OrganSectionAxis) => {
@@ -86,7 +86,7 @@ function OrganDetailView({def}: {def: OrganDef}) {
     {outOfView && <p className="organ-out-of-view" role="status" lang="zh-Hant">不在目前視野，按 Focus 查看</p>}
     <h2 className="organ-info-title" lang="en">{selected.en}</h2>
     <p className="organ-info-zh" lang="zh-Hant">{selected.zh}</p>
-    <p lang="zh-Hant">分區：{groupOf(selected.group).zh}{selected.mark ? '｜表面標示' : ''}{selected.cardOnly ? '｜只有資訊卡，沒有模型' : ''}</p>
+    <p lang="zh-Hant">分區：{groupOf(selected.group).zh}{selected.mark ? '｜表面標示' : ''}{selected.cardOnly && !selected.members ? '｜只有資訊卡，沒有模型' : ''}{selected.members ? '｜選取時一併標示它的組成構造' : ''}</p>
     {selected.card ? <dl className="organ-facts">
       {field('Location｜位置', selected.card.loc)}{field('Course｜走向', selected.card.course)}{field('Contents｜內容', selected.card.contents)}{field('Relations｜毗鄰', selected.card.rel)}
       {field('Blood supply｜血液供應', selected.card.blood)}{field('Nerve supply｜神經支配', selected.card.nerve)}{field('Function｜作用', selected.card.fn)}{field('Note｜說明', selected.card.note)}

@@ -4,10 +4,12 @@
 //          visceral surface below the porta hepatis), 4 caudate (I); surface 1 diaphragmatic, 2 visceral;
 //          line 1 porta hepatis, 2 bare area, 3 coronary ligament (the border of the bare area), 4 right triangular ligament, 5 left triangular ligament,
 //          6 attachment of the falciform ligament (the border between IV and II/III on the diaphragmatic surface).
+//          The zone byte also carries the Couinaud segment: 1 + index of (lobe × 10 + surface) in [11, 12, 21, 22, 31, 32, 41, 42] × 9 + (atlas segment − 1).
 //   Gallbladder zone 1 fundus, 2 body, 3 neck — along its long axis from the cystic duct.
 // Built by us (schematic): round ligament of the liver and ligamentum venosum (cords in their fissures), cystic artery and cystic vein, hepatic plexus, the celiac trunk redrawn
 // along its centre line with the first centimetre of the left gastric and splenic arteries.
-import {weld, loopSubdivide, graphOf, dijkstra, clipPlane, vertexNormals, smoothPolyline} from '../lib/organ-mesh.mjs';
+import {weld, loopSubdivide, graphOf, dijkstra, clipPlane, vertexNormals, smoothPolyline, simplify} from '../lib/organ-mesh.mjs';
+import {patchBody} from '../lib/organ-space.mjs';
 import {add, sub, mul, lerp, len, unit, cross, verticesOf, nearest, merge, tubeThrough, centreline, insideMesh} from '../lib/organ-supply.mjs';
 import {tidy} from '../lib/organ-tidy.mjs';
 import {smoothLabels, triangleLabels, band, onSurface, marchOnSurface} from '../lib/organ-parts.mjs';
@@ -18,6 +20,9 @@ const centroid = pts => mul(pts.reduce((s, p) => add(s, p), [0, 0, 0]), 1 / pts.
 
 /** Liver segment meshes of the atlas and their segment number (the atlas has two pieces for VIII and a posterior piece it names IX). */
 const SEGMENTS = [['FJ2816', 1], ['FJ2818', 2], ['FJ2819', 3], ['FJ2820', 4], ['FJ2821', 5], ['FJ2822', 6], ['FJ2409', 7], ['FJ2823', 8], ['FJ2824', 8], ['FJ1858', 9]];
+/** Couinaud segment of the atlas pieces whose atlas number does not match their position: the atlas pieces FJ2409 and FJ2822 are the same low, posterior region (one is a duplicate of the other,
+ *  both are segment VI), and FJ2823 and FJ1858 are the same high, posterior region (segment VII), so that the segment colouring has no overlapping patches and follows where each piece lies. */
+const COUINAUD = {FJ2409: 6, FJ2823: 7, FJ1858: 7, FJ2824: 8};
 /** Atlas pieces merged into one structure: key -> ids (duplicate pieces of the atlas are left out). */
 const MERGED = {
   'Right hepatic artery': ['FJ3117', 'FJ1924', 'FJ1916', 'FJ3075', 'FJ3076', 'FJ3114', 'FJ3115', 'FJ3116'],
@@ -72,10 +77,10 @@ export function build({atlasPart, paokaoPart, writer}) {
     if (process.env.LIVER_DEBUG) console.log('celiac', {radius, r, start, end}); }
 
   // ---- the liver: segments subdivided once and put together; each vertex keeps its segment
-  const segMeshes = new Map(), pos = [], idx = [], seg = [];
+  const segMeshes = new Map(), pos = [], idx = [], seg = [], cou = [];
   for (const [sid, n] of SEGMENTS) {
     const s = loopSubdivide(...Object.values(W(atlasPart(sid))), 1), base = pos.length / 3; segMeshes.set(sid, s);
-    pos.push(...s.positions); for (const i of s.indices) idx.push(i + base); for (let v = 0; v < s.positions.length / 3; v++) seg.push(n);
+    pos.push(...s.positions); for (const i of s.indices) idx.push(i + base); for (let v = 0; v < s.positions.length / 3; v++) { seg.push(n); cou.push(COUINAUD[sid] ?? n); }
   }
   const liver = {positions: Float32Array.from(pos), indices: Uint32Array.from(idx)}, nv = seg.length, adj = graphOf(liver.positions, liver.indices), LN = vertexNormals(liver.positions, liver.indices);
   const P = v => [liver.positions[v * 3], liver.positions[v * 3 + 1], liver.positions[v * 3 + 2]], N = v => [LN[v * 3], LN[v * 3 + 1], LN[v * 3 + 2]];
@@ -140,6 +145,8 @@ export function build({atlasPart, paokaoPart, writer}) {
   for (let v = 0; v < nv; v++) if (D(LV[v], porta) < .014 && visceral(v) && !line[v]) line[v] = 1;
   // surfaces: each zone value carries the lobe and the surface (lobe × 10 + 1 diaphragmatic, + 2 visceral), so the lobes and the two surfaces are both markings of the same triangles
   for (let v = 0; v < nv; v++) zone[v] = zone[v] * 10 + (zone[v] === 3 || visceral(v) ? 2 : 1);
+  // the Couinaud segments share the same triangles: the label is the lobe-and-surface code (index 0..7 in LOBE_SURFACE) times 9 plus the atlas segment (1..9), plus 1 (see app/organ/organs/liver-gallbladder.ts)
+  { const LOBE_SURFACE = [11, 12, 21, 22, 31, 32, 41, 42]; for (let v = 0; v < nv; v++) zone[v] = 1 + LOBE_SURFACE.indexOf(zone[v]) * 9 + (cou[v] - 1); }
   const {tz, tl} = triangleLabels(liver.indices, zone, line, 6), lp = writer.addMesh('Liver', liver.positions, liver.indices, {});
   lp.triZone = writer.addBytes(tz); lp.triLine = writer.addBytes(tl);
   const count = (a, k) => a.reduce((n, x) => n + (x === k), 0);
@@ -190,7 +197,39 @@ export function build({atlasPart, paokaoPart, writer}) {
       for (let t = 0; t < m.indices.length; t += 3) { const c = [0, 1, 2].map(a => (P[m.indices[t] * 3 + a] + P[m.indices[t + 1] * 3 + a] + P[m.indices[t + 2] * 3 + a]) / 3); if (!insideMesh(cava, c)) keepIdx.push(m.indices[t], m.indices[t + 1], m.indices[t + 2]); }
       meshes.set(key, {positions: P, indices: Uint32Array.from(keepIdx)});
     } }
+  // ---- cystohepatic (Calot's) triangle: a rounded flat body in the plane of the three corners, J = where the cystic duct meets the common hepatic duct, N = the end of the cystic duct at
+  // the neck of the gallbladder, H = the upper end of the common hepatic duct at the porta hepatis; its third side (N to H) runs along the visceral surface of the liver. The cystic
+  // artery runs through it. Drawn translucent; the cystic duct, common hepatic duct and cystic artery are highlighted with it.
+  { const cyst2 = centreline(V('Cystic duct'), 10), chd2 = centreline(V('Common hepatic duct'), 10);
+    const ends = a => [a[0], a.at(-1)], pairs = [];
+    for (const c of ends(cyst2)) for (const h of ends(chd2)) pairs.push([D(c, h), c, h]);
+    pairs.sort((a, b) => a[0] - b[0]);
+    const J = lerp(pairs[0][1], pairs[0][2], .5), N = ends(cyst2).find(p => p !== pairs[0][1]), H = ends(chd2).find(p => p !== pairs[0][2]);
+    const n = unit(cross(sub(N, J), sub(H, J))), T = .008, R = 14, pos = [], idx = [], id = new Map();
+    const at = (i, j, sgn) => { const k = `${i},${j},${sgn}`; if (id.has(k)) return id.get(k); const a = i / R, b = j / R, c = 1 - a - b, m = Math.max(0, Math.min(a, b, c)), w = Math.min(1, m / .14), h = sgn * T / 2 * Math.sqrt(1 - (1 - w) ** 2);
+      const p = add(add(add(mul(J, c), mul(N, a)), mul(H, b)), mul(n, h)); pos.push(...p); id.set(k, pos.length / 3 - 1); return id.get(k); };
+    for (const sgn of [1, -1]) for (let i = 0; i < R; i++) for (let j = 0; j < R - i; j++) {
+      const tri = (A, B, C) => sgn > 0 ? idx.push(A, B, C) : idx.push(A, C, B);
+      tri(at(i, j, sgn), at(i + 1, j, sgn), at(i, j + 1, sgn));
+      if (i + j < R - 1) tri(at(i + 1, j, sgn), at(i + 1, j + 1, sgn), at(i, j + 1, sgn));
+    }
+    meshes.set('Calot triangle', {positions: Float32Array.from(pos), indices: Uint32Array.from(idx)});
+    if (process.env.LIVER_DEBUG) console.log('calot', {J, N, H, sizeMm: [D(J, N), D(J, H), D(N, H)].map(d => +(d * 1000).toFixed(1))}); }
+
+  // ---- hepatorenal recess (Morison's pouch): the lowest part of the peritoneal cavity when lying on the back, between the visceral surface of the right lobe (segments V and VI) and the
+  // front of the right kidney. Drawn as a translucent body that fills the gap between the two (a thin film in life, widened to a few millimetres so it can be seen): the part of the liver
+  // surface that faces the kidney, thickened towards the kidney by about 85 % of the gap.
+  { const kid = V('Right kidney'), parts = [];
+    for (const sid of ['FJ2821', 'FJ2822']) { const m0 = segMeshes.get(sid), m = simplify(m0.positions, m0.indices, .3, .01), adj = graphOf(m.positions, m.indices), N0 = vertexNormals(m.positions, m.indices), n2 = m.positions.length / 3;
+      const keep = new Uint8Array(n2), thick = new Float32Array(n2), dirs = [];
+      for (let v = 0; v < n2; v++) { const p = [m.positions[v * 3], m.positions[v * 3 + 1], m.positions[v * 3 + 2]], q = nearest(kid, p), g = D(p, q), d = g > 1e-6 ? unit(sub(q, p)) : [0, -1, 0]; dirs.push(d);
+        if (g < .04 && d[0] * N0[v * 3] + d[1] * N0[v * 3 + 1] + d[2] * N0[v * 3 + 2] > .35) { keep[v] = 1; thick[v] = Math.min(.022, Math.max(.003, g * .85)); } }
+      smoothLabels(adj, keep, 4);
+      if (keep.some(Boolean)) parts.push(patchBody(m, adj, keep, thick, dirs, dijkstra, {round: .007})); }
+    meshes.set('Hepatorenal recess', merge(parts));
+    if (process.env.LIVER_DEBUG) console.log('recess', parts.map(p => p.indices.length / 3)); }
+
   for (const [key, m] of meshes) writer.addMesh(key, m.positions, m.indices);
-  return {stats: {liverVertices: nv, lobes: [11, 12, 21, 22, 31, 32, 41, 42].map(z => count([...tz], z)), lines: [1, 2, 3, 4, 5, 6].map(l => count([...tl], l)), gallbladder: [1, 2, 3].map(z => count([...gz], z)),
+  return {stats: {liverVertices: nv, segments: [1, 2, 3, 4, 5, 6, 7, 8, 9].map(sg => [...tz].filter(z => z > 0 && (z - 1) % 9 === sg - 1).length), lines: [1, 2, 3, 4, 5, 6].map(l => count([...tl], l)), gallbladder: [1, 2, 3].map(z => count([...gz], z)),
     round: roundV.length, venosum: venosumV.length, meshes: meshes.size + 2, tidy: report.length}, landmarks: {porta, neckPt, fundusPt, leftTip}};
 }

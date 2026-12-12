@@ -10,7 +10,7 @@ const groups: OrganGroupDef[] = [
   {id: 'omenta', en: 'Omenta and their ligaments', zh: '網膜與網膜韌帶', layer: 6, on: true},
   {id: 'mesenteries', en: 'Mesenteries', zh: '腸繫膜', layer: 5, on: true},
   {id: 'wall', en: 'Umbilical folds and ligaments', zh: '臍襞與臍韌帶', layer: 4, on: true},
-  {id: 'spaces', en: 'Recesses and omental foramen', zh: '陷凹與網膜孔', layer: 3, on: true},
+  {id: 'spaces', en: 'Recesses, omental foramen and spaces', zh: '陷凹、網膜孔與腹膜腔各部', layer: 3, on: true},
   {id: 'vessels', en: 'Vessels and ducts (context)', zh: '血管與膽管（定位用）', layer: 1, on: false},
   {id: 'cardonly', en: 'Other peritoneal terms (card only)', zh: '其他腹膜名詞（只有資訊卡）', layer: -1, on: true},
 ];
@@ -162,26 +162,26 @@ const parts: OrganPartDef[] = [
     rel: b('It is continuous with the parietal peritoneum through the mesenteries, omenta and ligaments.', '經由腸繫膜、網膜與各韌帶，與壁層腹膜相連續。'),
     nerve: b('Its nerves are visceral (autonomic) nerves of the organ it covers, so pain from it is dull and poorly localised.', '神經來自所包覆器官的內臟（自主）神經，所以痛覺鈍、定位不清。'),
   }),
-  note('Peritoneal cavity', 'Peritoneal cavity', '腹膜腔', {
+  part('Peritoneal cavity', 'Peritoneal cavity', '腹膜腔', 'spaces', '#5ec4d8', {
     loc: b('The potential space between the parietal and visceral peritoneum; it contains only a thin film of fluid, not organs.', '壁層與臟層腹膜之間的潛在空間，內含少量液體，器官並不在腔內。'),
     rel: b('It is divided into the greater sac and the lesser sac (omental bursa), which communicate through the omental foramen.', '分為大囊與小囊（網膜囊），兩者經網膜孔相通。'),
     note: b('In the male it is closed; in the female it opens to the exterior through the uterine tubes, uterus and vagina.', '男性為封閉腔；女性經輸卵管、子宮與陰道與外界相通。'),
-  }),
+  }, {opacity: 0.3, schematic: true}),
   note('Greater sac', 'Greater sac', '大囊', {
     loc: b('The main part of the peritoneal cavity, extending from the diaphragm down into the pelvis.', '腹膜腔的主要部分，由橫膈向下延伸到骨盆。'),
     rel: b('The transverse colon and its mesocolon divide it into supracolic and infracolic compartments.', '橫結腸與橫結腸繫膜把它分為結腸上區與結腸下區。'),
     note: b('It communicates with the lesser sac only through the omental foramen.', '只經網膜孔與小囊相通。'),
   }),
-  note('Lesser sac (omental bursa)', 'Lesser sac (omental bursa)', '小囊（網膜囊）', {
+  part('Lesser sac (omental bursa)', 'Lesser sac (omental bursa)', '小囊（網膜囊）', 'spaces', '#2aa8c8', {
     loc: b('The part of the peritoneal cavity behind the stomach and lesser omentum.', '位在胃與小網膜後方的腹膜腔部分。'),
     rel: b('In front: the lesser omentum and the stomach. Behind: the pancreas, left kidney and left suprarenal gland, covered by parietal peritoneum. Its only opening is the omental foramen on the right.', '前方是小網膜與胃；後方是胰臟、左腎與左腎上腺（覆有壁層腹膜）。唯一開口是右側的網膜孔。'),
     note: b('Lets the stomach move freely; fluid from an inflamed pancreas or a perforated back wall of the stomach can collect here.', '讓胃可以自由活動；胰臟發炎或胃後壁穿孔時，液體可積聚在此。'),
-  }),
-  note('Retroperitoneal space', 'Retroperitoneal space', '腹膜後腔', {
+  }, {members: ['Stomach', 'Pancreas', 'Lesser omentum'], opacity: 0.5, schematic: true}),
+  part('Retroperitoneal space', 'Retroperitoneal space', '腹膜後腔', 'spaces', '#6aa8e0', {
     loc: b('The space behind the parietal peritoneum of the posterior abdominal wall, in front of the muscles of the back wall.', '位在後腹壁壁層腹膜後方、後腹壁肌肉前方的空間。'),
     contents: b('The kidneys, suprarenal glands, ureters, abdominal aorta, inferior vena cava, most of the duodenum, the pancreas, and the ascending and descending colon.', '腎、腎上腺、輸尿管、腹主動脈、下腔靜脈、十二指腸大部分、胰臟，以及升結腸與降結腸。'),
     note: b('Organs here are covered by peritoneum only on their front surface.', '這裡的器官只有前面覆有腹膜。'),
-  }),
+  }, {members: ['Left kidney', 'Right kidney', 'Pancreas', 'Duodenum', 'Abdominal aorta', 'Inferior vena cava'], opacity: 0.3, schematic: true}),
   note('Preperitoneal space', 'Preperitoneal (properitoneal) space', '腹膜前腔', {
     loc: b('The layer of extraperitoneal fat between the transversalis fascia and the parietal peritoneum of the anterior abdominal wall.', '腹前壁的腹橫筋膜與壁層腹膜之間，一層腹膜外脂肪所在的空間。'),
     contents: b('The inferior epigastric vessels and the median and medial umbilical ligaments run in it.', '下腹壁動靜脈以及正中、內側臍韌帶走在其中。'),
@@ -219,6 +219,16 @@ const parts: OrganPartDef[] = [
   }),
 
   // ---- context organs
+  ctx('Left kidney', 'Left kidney', '左腎', '#a35a4a', {
+    loc: b('Behind the peritoneum on the left side of the upper posterior abdominal wall, about T12 to L3; shown here only to place the retroperitoneal space.', '位在後上腹壁左側的腹膜後方，約第十二胸椎到第三腰椎；這裡只用來標出腹膜後腔的位置。'),
+    rel: b('The pancreas, the splenic flexure and the descending colon lie in front of it.', '胰臟、結腸脾曲與降結腸在它的前方。'),
+    note: b('Only its front surface is covered by peritoneum.', '只有前面覆有腹膜。'),
+  }, {opacity: .45}),
+  ctx('Right kidney', 'Right kidney', '右腎', '#a35a4a', {
+    loc: b('Behind the peritoneum on the right side of the upper posterior abdominal wall, a little lower than the left kidney; shown here only to place the retroperitoneal space.', '位在後上腹壁右側的腹膜後方，位置比左腎稍低；這裡只用來標出腹膜後腔的位置。'),
+    rel: b('The right lobe of the liver, the duodenum and the right colic flexure lie in front of it; the hepatorenal recess lies between it and the liver.', '肝右葉、十二指腸與結腸右曲在它的前方；它與肝之間是肝腎隱窩。'),
+    note: b('Only its front surface is covered by peritoneum.', '只有前面覆有腹膜。'),
+  }, {opacity: .45}),
   ctx('Liver', 'Liver', '肝臟', '#9c4f3c', {
     loc: b('In the right upper abdomen under the diaphragm; shown faint so the lesser omentum and omental foramen beneath it can be seen.', '位在右上腹、橫膈下方；這裡淡化顯示，以便看到下方的小網膜與網膜孔。'),
     rel: b('The lesser omentum attaches to its visceral surface along the fissure for the ligamentum venosum and round the porta hepatis.', '小網膜附著在它臟面的靜脈韌帶裂與肝門周圍。'),

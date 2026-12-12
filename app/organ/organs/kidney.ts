@@ -144,12 +144,13 @@ const parts: OrganPartDef[] = [
       links: ['Left renal pyramids', 'Right renal pyramids', 'Left renal papillae', 'Right renal papillae']},
   },
   {key: 'Renal hilum', en: 'Renal hilum', zh: '腎門', group: 'info', color: '#e7d29f', cardOnly: true, side: 'midline',
+    members: ['Left renal sinus', 'Right renal sinus', 'Left renal pelvis', 'Right renal pelvis', 'Left renal artery', 'Right renal artery', 'Left renal vein', 'Right renal vein'],
     card: {
       loc: {en: 'The vertical slit on the medial border of the kidney, at about L1–L2 (the transpyloric plane passes close by), through which the vessels, the pelvis, nerves and lymphatics enter and leave the sinus.', zh: '腎內側緣的垂直裂口，約在第 1、2 腰椎（幽門平面附近），血管、腎盂、神經與淋巴管由此進出腎竇。'},
       contents: {en: 'From front to back: renal vein, renal artery (and its branches), renal pelvis.', zh: '由前向後依序為腎靜脈、腎動脈（及其分支）、腎盂。'},
       rel: {en: 'It faces forwards and medially and lies in front of the psoas major; on the left the splenic vein and the pancreas pass in front of it.', zh: '腎門朝向前內側，位於腰大肌之前；左側有脾靜脈與胰從前方經過。'},
       nerve: kidneyNerve,
-      links: ['Left renal sinus', 'Right renal sinus']},
+      links: ['Left renal sinus', 'Right renal sinus', 'Left renal vein', 'Right renal vein', 'Left renal artery', 'Right renal artery', 'Left renal pelvis', 'Right renal pelvis']},
   },
 ];
 

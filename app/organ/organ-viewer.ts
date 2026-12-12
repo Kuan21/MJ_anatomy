@@ -49,7 +49,9 @@ export function createOrganViewer(host: HTMLDivElement, def: OrganDef, callbacks
   };
   const apply = () => {
     if (!state) return;
-    const sel = new Set(state.selectedIds), iso = state.isolate, ghosts = new Set(state.ghost), glassGroups = def.glassGroups ?? ['wall'];
+    const sel = new Set(state.selectedIds), forced = new Set<string>(), keepOwn = new Set<string>();
+    for (const k of state.selectedIds) { const q = def.parts.find(x => x.key === k); for (const m of q?.members ?? []) { sel.add(m); forced.add(m); if (q?.memberColors) keepOwn.add(m); } }
+    const iso = state.isolate, ghosts = new Set(state.ghost), glassGroups = def.glassGroups ?? ['wall'];
     const clip = state.section.axis !== 'none';
     if (clip) {
       const axis = state.section.axis as 'sagittal' | 'coronal' | 'horizontal', a = AXIS[axis], lo = core.min.getComponent(a.x ? 0 : a.y ? 1 : 2), hi = core.max.getComponent(a.x ? 0 : a.y ? 1 : 2);
@@ -57,7 +59,7 @@ export function createOrganViewer(host: HTMLDivElement, def: OrganDef, callbacks
       plane.normal.copy(a).multiplyScalar(sign); plane.constant = -sign * at;
     }
     for (const it of items.values()) {
-      const d = it.def, ghost = ghosts.has(d.group) && !d.mark, hidden = isHidden(it) && !ghost, selected = sel.has(d.key), glass = state.glass && glassGroups.includes(d.group) && !d.mark;
+      const d = it.def, ghost = ghosts.has(d.group) && !d.mark, hidden = isHidden(it) && !ghost && !forced.has(d.key), selected = sel.has(d.key), glass = state.glass && glassGroups.includes(d.group) && !d.mark;
       let visible = !hidden;
       if (visible && it.def.mark?.channel === 'zone') visible = state.zones || selected;
       // a position term (curvature, notch, surface) is only a name for part of the outline: its thin line is drawn only while it is selected
@@ -72,7 +74,7 @@ export function createOrganViewer(host: HTMLDivElement, def: OrganDef, callbacks
       }
       it.mesh.visible = visible;
       const m = it.mesh.material;
-      setClip(m, clip); const edge = !!d.term && d.mark?.channel === 'line', look = edge ? ORGAN_EDGE_LINE : selected ? ORGAN_SELECT : null;
+      setClip(m, clip); const edge = !!d.term && d.mark?.channel === 'line', look = edge ? ORGAN_EDGE_LINE : selected && !keepOwn.has(d.key) ? ORGAN_SELECT : null;
       m.color.set(look ? look.fill : d.color); m.emissive.set(look ? look.emissive : '#000000');
       m.opacity = opacity; m.transparent = opacity < 1; m.depthWrite = opacity >= .6;
       if (it.cap) { it.cap.visible = visible && clip && opacity >= 1 && !d.mark; setClip(it.cap.material as T.Material, clip); }

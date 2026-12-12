@@ -39,6 +39,10 @@ export interface OrganPartDef {
   quizSystem?: 'viscera' | 'arterial' | 'venous' | 'nervous';
   /** Quiz side of a paired structure (default midline). */
   side?: 'left' | 'right' | 'midline';
+  /** Keys of structures that are highlighted together with this one while it is selected (a space or group named by its boundary or contents); they show even when their group is hidden. */
+  members?: string[];
+  /** With `members`: the highlighted members keep their own colours (instead of the selection colour). */
+  memberColors?: boolean;
   /** No mesh: the card only. */
   cardOnly?: boolean;
   card?: OrganCard;

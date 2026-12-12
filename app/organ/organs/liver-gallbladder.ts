@@ -8,6 +8,8 @@ import type {OrganCard, OrganDef, OrganGroupDef, OrganPartDef} from '../organ-ty
 const groups: OrganGroupDef[] = [
   {id: 'organs', en: 'Liver and gallbladder (whole organs)', zh: '肝與膽囊（整體）', layer: 7, on: true},
   {id: 'zones', en: 'Lobes and parts', zh: '肝葉與膽囊各部', layer: 6, on: true},
+  {id: 'spaces', en: 'Spaces and recesses', zh: '三角與隱窩', layer: 5, on: true},
+  {id: 'segments', en: 'Couinaud segments (surface colouring)', zh: '肝段（表面著色）', layer: 6, on: true},
   {id: 'marks', en: 'Porta hepatis, bare area and peritoneal attachments', zh: '肝門、裸區與腹膜附著', layer: 5, on: true},
   {id: 'ligaments', en: 'Ligaments of the liver', zh: '肝的韌帶', layer: 4, on: true},
   {id: 'ducts', en: 'Bile ducts', zh: '膽管', layer: 4, on: true},
@@ -29,6 +31,9 @@ const portal = (key: string, zh: string, card: OrganCard, extra: Extra = {}) => 
 const duct = (key: string, en: string, zh: string, card: OrganCard, extra: Extra = {}) => part(key, en, zh, 'ducts', DUCT, card, {quizSystem: 'viscera', ...extra});
 const note = (key: string, en: string, zh: string, card: OrganCard) => part(key, en, zh, 'cardonly', '#9fb8a0', card, {cardOnly: true, quizSystem: 'viscera'});
 const zone = (host: string, ...v: number[]) => ({host, channel: 'zone' as const, values: v});
+/** The liver's surface labels carry the lobe-and-surface code and the Couinaud segment together (scripts/organ-atlas/liver-gallbladder.mjs): this lists every label of the given codes (default: all) and segments (default: all). */
+const LOBE_SURFACE = [11, 12, 21, 22, 31, 32, 41, 42];
+const liverZone = (codes: number[] = LOBE_SURFACE, segs: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9]) => codes.flatMap(c => segs.map(s => 1 + LOBE_SURFACE.indexOf(c) * 9 + (s - 1)));
 const line = (host: string, v: number) => ({host, channel: 'line' as const, values: [v]});
 
 const parts: OrganPartDef[] = [
@@ -54,22 +59,22 @@ const parts: OrganPartDef[] = [
     loc: b('The large part to the right of the falciform ligament on the diaphragmatic surface (and of the gallbladder fossa and the groove for the inferior vena cava on the visceral surface). Here it is marked as segments V–VIII and the upper part of IV.', '橫膈面上位於鐮狀韌帶右側的大部分（臟面上在膽囊窩與下腔靜脈溝的右側）。這裡標示為第 V 至第 VIII 段與第 IV 段上部。'),
     rel: b('Its visceral surface bears the impressions of the right colic flexure, right kidney, right suprarenal gland and duodenum.', '臟面上有右結腸彎、右腎、右腎上腺與十二指腸的壓跡。'),
     blood: b('Right hepatic artery, right branch of the portal vein; drained mainly by the right and middle hepatic veins.', '右肝動脈與肝門靜脈右支；主要由右肝靜脈與中肝靜脈引流。'),
-  }, {mark: zone('Liver', 11, 12), schematic: true}),
+  }, {mark: zone('Liver', ...liverZone([11, 12])), schematic: true}),
   part('Left lobe of liver', 'Left lobe of liver', '肝左葉', 'zones', '#7fbf7f', {
     loc: b('The smaller, thinner part to the left of the falciform ligament and of the fissures for the round ligament and the ligamentum venosum; it reaches the left hypochondrium (segments II and III).', '位於鐮狀韌帶，以及圓韌帶裂與靜脈韌帶裂左側、較小較薄的部分，延伸到左季肋區（第 II、III 段）。'),
     rel: b('Its visceral surface lies on the stomach (gastric impression) and the abdominal oesophagus; the lesser omentum attaches along the fissure for the ligamentum venosum.', '臟面覆蓋在胃上（胃壓跡）與食道腹部上；小網膜附著在靜脈韌帶裂。'),
     blood: b('Left hepatic artery, left branch of the portal vein; drained by the left hepatic vein.', '左肝動脈與肝門靜脈左支；由左肝靜脈引流。'),
-  }, {mark: zone('Liver', 21, 22), schematic: true}),
+  }, {mark: zone('Liver', ...liverZone([21, 22])), schematic: true}),
   part('Quadrate lobe of liver', 'Quadrate lobe of liver', '肝方形葉', 'zones', '#6aa9d8', {
     loc: b('A square area on the visceral surface between the gallbladder fossa and the fissure for the round ligament, in front of the porta hepatis (the lower part of segment IV).', '臟面上位於膽囊窩與圓韌帶裂之間、肝門前方的方形區域（第 IV 段下部）。'),
     rel: b('It touches the pylorus and the first part of the duodenum.', '與幽門及十二指腸上部相鄰。'),
     note: b('Functionally it belongs to the left liver (segment IV), although it lies to the right of the falciform ligament.', '雖然位在鐮狀韌帶右側，在功能分區上屬於左半肝（第 IV 段）。'),
-  }, {mark: zone('Liver', 31, 32), schematic: true}),
+  }, {mark: zone('Liver', ...liverZone([31, 32])), schematic: true}),
   part('Caudate lobe of liver', 'Caudate lobe of liver', '肝尾葉', 'zones', '#b48fd0', {
     loc: b('A small lobe on the back of the liver between the groove for the inferior vena cava and the fissure for the ligamentum venosum, behind the porta hepatis (segment I).', '肝後方的小葉，位在下腔靜脈溝與靜脈韌帶裂之間、肝門後方（第 I 段）。'),
     rel: b('It lies in the upper recess of the lesser sac; its caudate process joins it to the right lobe behind the porta.', '位在網膜囊上隱窩內；尾狀突在肝門後方把它與右葉連起來。'),
     blood: b('Branches from both the right and left hepatic arteries and portal branches; it drains directly into the inferior vena cava by small veins.', '同時接受左、右肝動脈與門靜脈分支；以小靜脈直接注入下腔靜脈。'),
-  }, {mark: zone('Liver', 41, 42), schematic: true}),
+  }, {mark: zone('Liver', ...liverZone([41, 42])), schematic: true}),
   part('Porta hepatis', 'Porta hepatis', '肝門', 'marks', '#2f3437', {
     loc: b('A transverse fissure about 5 cm long on the visceral surface, between the quadrate lobe in front and the caudate lobe behind. Marked here around the division of the portal vein.', '臟面上長約 5 公分的橫裂，前方是方形葉，後方是尾葉。這裡標示在肝門靜脈分叉處周圍。'),
     contents: b('The portal vein (behind), the right and left hepatic arteries and the hepatic ducts (in front), hepatic nerves and lymph vessels; the lesser omentum attaches to its edges.', '肝門靜脈（後方）、左右肝動脈與左右肝管（前方）、肝神經與淋巴管；小網膜附著在它的邊緣。'),
@@ -263,16 +268,17 @@ const parts: OrganPartDef[] = [
   }, {schematic: true, quizSystem: 'nervous'}),
 
   // ---- card only
-  note('Portal triad', 'Portal triad', '肝門三體', {
+  part('Portal triad', 'Portal triad', '肝門三體', 'cardonly', '#9fb8a0', {
     loc: b('The three structures that run together in the free edge of the lesser omentum and in the portal spaces inside the liver: portal vein, hepatic artery and bile duct.', '在小網膜游離緣內，以及肝內門管區中並行的三個結構：肝門靜脈、肝動脈與膽管。'),
     rel: b('In the hepatoduodenal ligament the bile duct is on the right, the artery on the left and the portal vein behind both.', '在肝十二指腸韌帶內，膽管在右、動脈在左、肝門靜脈在兩者後方。'),
     note: b('Squeezing the free edge of the lesser omentum (Pringle manoeuvre) stops blood flowing into the liver during surgery.', '手術時夾住小網膜游離緣（普林格手法）可暫時阻斷進入肝臟的血流。'),
-  }),
-  note('Calot triangle', "Calot's triangle (cystohepatic triangle)", '膽囊三角（卡洛三角）', {
+  }, {members: ['Hepatic portal vein', 'Hepatic artery proper', 'Bile duct'], cardOnly: true, quiz: false}),
+  part('Calot triangle', "Calot's triangle (cystohepatic triangle)", '膽囊三角（卡洛三角）', 'spaces', '#5ec4d8', {
     loc: b('A small triangle bounded by the cystic duct, the common hepatic duct and the inferior surface of the liver.', '由膽囊管、總肝管與肝下面圍成的小三角形。'),
     contents: b('The cystic artery (usually), often the right hepatic artery, and a cystic lymph node.', '通常有膽囊動脈，常有右肝動脈，以及一個膽囊淋巴結。'),
     note: b('Surgeons display it to identify the cystic artery and duct before cutting them.', '外科醫師切斷膽囊動脈與膽囊管之前，先在這個三角內辨認它們。'),
-  }),
+    links: ['Cystic duct', 'Common hepatic duct', 'Cystic artery', 'Right hepatic artery'],
+  }, {members: ['Cystic duct', 'Common hepatic duct', 'Cystic artery'], opacity: .45, schematic: true}),
   note('Lesser omentum', 'Lesser omentum', '小網膜', {
     loc: b('A double fold of peritoneum from the porta hepatis and the fissure for the ligamentum venosum to the lesser curvature of the stomach and the first part of the duodenum.', '由肝門與靜脈韌帶裂連到胃小彎與十二指腸上部的雙層腹膜皺襞。'),
     contents: b('Its thick right free edge (hepatoduodenal ligament) holds the portal triad; the rest (hepatogastric ligament) holds the gastric vessels.', '右側增厚的游離緣（肝十二指腸韌帶）內有肝門三體；其餘部分（肝胃韌帶）內有胃的血管。'),
@@ -293,11 +299,12 @@ const parts: OrganPartDef[] = [
     rel: b('In front: the hepatoduodenal ligament; behind: the inferior vena cava; above: the caudate lobe; below: the first part of the duodenum.', '前方是肝十二指腸韌帶，後方是下腔靜脈，上方是尾葉，下方是十二指腸上部。'),
     note: b('A finger passed through it lies behind the portal triad.', '手指伸入此孔時，正位於肝門三體的後方。'),
   }),
-  note('Hepatorenal recess', "Hepatorenal recess (Morison's pouch)", '肝腎隱窩', {
+  part('Hepatorenal recess', "Hepatorenal recess (Morison's pouch)", '肝腎隱窩', 'spaces', '#5ec4d8', {
     loc: b('The deep part of the peritoneal cavity between the visceral surface of the right lobe and the right kidney.', '右葉臟面與右腎之間的腹膜腔深部。'),
     rel: b('It is continuous with the subphrenic space above and the right paracolic gutter below.', '向上與膈下間隙相通，向下與右結腸旁溝相通。'),
     note: b('It is the lowest part of the abdominal cavity when lying on the back, so fluid and pus collect here.', '平躺時是腹腔最低的部位，液體與膿常積在這裡。'),
-  }),
+    links: ['Right kidney'],
+  }, {members: ['Right kidney'], opacity: .45, schematic: true}),
   note('Subphrenic recess', 'Subphrenic recess', '膈下隱窩', {
     loc: b('The space between the diaphragm and the diaphragmatic surface of the liver, divided into right and left parts by the falciform ligament.', '橫膈與肝橫膈面之間的間隙，被鐮狀韌帶分成左、右兩部分。'),
     rel: b('Behind it is limited by the coronary and triangular ligaments.', '後方以冠狀韌帶與三角韌帶為界。'),
@@ -307,17 +314,58 @@ const parts: OrganPartDef[] = [
     loc: b('The smooth convex front, upper and right surface that lies under the diaphragm.', '位在橫膈下方、平滑凸起的前面、上面與右面。'),
     rel: b('The falciform ligament attaches to it; the bare area is on its back part.', '鐮狀韌帶附著在這一面；後部有裸區。'),
     note: b('Shown as a coloured area over the lobes when chosen; its border with the visceral surface is schematic.', '選取時在肝葉上整塊著色；與臟面的分界為示意。'),
-  }, {mark: zone('Liver', 11, 21, 41), term: true, schematic: true, quizSystem: 'viscera'}),
+  }, {mark: zone('Liver', ...liverZone([11, 21, 41])), term: true, schematic: true, quizSystem: 'viscera'}),
   part('Visceral surface of liver', 'Visceral surface of liver', '肝臟面', 'marks', '#8fb8d8', {
     loc: b('The lower, back surface that faces the abdominal organs.', '朝向腹腔器官的下後面。'),
     rel: b('It carries the porta hepatis, the gallbladder fossa, the fissures for the round ligament and ligamentum venosum, and the impressions of the neighbouring organs.', '面上有肝門、膽囊窩、圓韌帶裂與靜脈韌帶裂，以及相鄰器官的壓跡。'),
     note: b('Shown as a coloured area over the lobes when chosen; its border with the diaphragmatic surface is schematic.', '選取時在肝葉上整塊著色；與膈面的分界為示意。'),
-  }, {mark: zone('Liver', 12, 22, 32, 42), term: true, schematic: true, quizSystem: 'viscera'}),
-  note('Couinaud segments', 'Couinaud segments of liver', '肝段', {
-    loc: b('Eight functional segments (I–VIII), each with its own portal and arterial branch and bile duct, separated by the hepatic veins.', '八個功能肝段（第 I 至第 VIII 段），各有自己的門靜脈、動脈分支與膽管，以肝靜脈為分界。'),
-    rel: b('Right liver V–VIII, left liver II–IV, caudate lobe I; the line from the gallbladder fossa to the inferior vena cava divides right from left.', '右半肝為第 V 至第 VIII 段，左半肝為第 II 至第 IV 段，尾葉為第 I 段；膽囊窩到下腔靜脈的連線分隔左右半肝。'),
-    note: b('The liver model here is built from these segments; the lobes are marked over them.', '這裡的肝模型由這些肝段組成，各葉是標示在它們上面。'),
-  }),
+  }, {mark: zone('Liver', ...liverZone([12, 22, 32, 42])), term: true, schematic: true, quizSystem: 'viscera'}),
+  part('Couinaud segments', 'Couinaud segments of liver', '肝段', 'segments', '#9fb8a0', {
+    loc: b('The liver is divided into eight functional segments (I–VIII). Each has its own branch of the portal vein and hepatic artery, its own bile duct and its own drainage, so one segment can be removed on its own.', '肝分成八個功能肝段（第 I 至第 VIII 段）；每一段有自己的門靜脈與肝動脈分支、膽管與引流，所以可以單獨切除一段。'),
+    rel: b('Three hepatic veins run in the planes between the segments and the portal vein divides them across: right liver V–VIII, left liver II–IV, and the caudate lobe (I) behind the porta hepatis. The line from the gallbladder fossa to the inferior vena cava separates right from left.', '三條肝靜脈走在各段之間的平面上，門靜脈分支則由橫向把它們分開：右半肝是第 V 至第 VIII 段，左半肝是第 II 至第 IV 段，尾葉（第 I 段）在肝門後方；由膽囊窩到下腔靜脈的連線分開左、右半肝。'),
+    note: b('Select this entry to colour all eight segments at once; each segment can also be chosen on its own. The borders are drawn from the segment pieces of the atlas, so they are schematic.', '選取這一項會同時把八個肝段著色；各段也可以單獨選取。分界依圖譜的肝段區塊畫出，為示意。'),
+    links: ['Segment I of liver', 'Segment II of liver', 'Segment III of liver', 'Segment IV of liver', 'Segment V of liver', 'Segment VI of liver', 'Segment VII of liver', 'Segment VIII of liver'],
+  }, {members: ['Segment I of liver', 'Segment II of liver', 'Segment III of liver', 'Segment IV of liver', 'Segment V of liver', 'Segment VI of liver', 'Segment VII of liver', 'Segment VIII of liver'], memberColors: true, cardOnly: true, schematic: true, quiz: false}),
+  part('Segment I of liver', 'Segment I of liver (Couinaud)', '肝第一段（尾葉）', 'segments', '#b48fd0', {
+    loc: b('Segment I is the caudate lobe: the part of the liver behind the porta hepatis, between the groove for the inferior vena cava on the right and the fissure for the ligamentum venosum on the left.', '第 I 段就是尾葉：位在肝門後方，介於右側的下腔靜脈溝與左側的靜脈韌帶裂之間。'),
+    rel: b('It is the only segment that drains straight into the inferior vena cava through its own small veins, and it takes blood from both the right and the left branches of the portal vein.', '它是唯一以自己的小靜脈直接注入下腔靜脈的肝段，並同時接受左、右門靜脈分支的血液。'),
+    note: b('Because of this double supply and separate drainage it is often spared, and enlarges, when the other segments are diseased.', '因為血液供應與引流都獨立，其他肝段受損時它常被保留，甚至增大。'),
+  }, {mark: zone('Liver', ...liverZone(undefined, [1])), schematic: true, quizSystem: 'viscera'}),
+  part('Segment II of liver', 'Segment II of liver (Couinaud)', '肝第二段（左外側段上部）', 'segments', '#5fae6b', {
+    loc: b('Segment II is the upper part of the left lateral section: it lies to the left of the falciform ligament, above the plane of the left portal vein.', '第 II 段是左外側部的上半：位在鐮狀韌帶左側，左門靜脈平面以上。'),
+    rel: b('It is separated from segment III by the plane of the left hepatic vein and from segment IV by the falciform ligament and the fissure for the round ligament.', '與第 III 段以左肝靜脈所在平面為界，與第 IV 段以鐮狀韌帶與圓韌帶裂為界。'),
+    note: b('Together with segment III it forms the left lateral section.', '與第 III 段合稱左外側部。'),
+  }, {mark: zone('Liver', ...liverZone(undefined, [2])), schematic: true, quizSystem: 'viscera'}),
+  part('Segment III of liver', 'Segment III of liver (Couinaud)', '肝第三段（左外側段下部）', 'segments', '#a7d98a', {
+    loc: b('Segment III is the lower part of the left lateral section: to the left of the falciform ligament, below the plane of the left portal vein.', '第 III 段是左外側部的下半：位在鐮狀韌帶左側，左門靜脈平面以下。'),
+    rel: b('Its lower border is the thin sharp edge of the left lobe; the round ligament runs in the fissure between it and segment IV.', '下緣是左葉薄而銳的邊緣；肝圓韌帶在它與第 IV 段之間的裂中走。'),
+    note: b('The left hepatic artery and left portal vein send their umbilical-part branches to segments II, III and IV.', '左肝動脈與左門靜脈臍部的分支供應第 II、III、IV 段。'),
+  }, {mark: zone('Liver', ...liverZone(undefined, [3])), schematic: true, quizSystem: 'viscera'}),
+  part('Segment IV of liver', 'Segment IV of liver (Couinaud)', '肝第四段（左內側段（方形葉與其上部））', 'segments', '#6aa9d8', {
+    loc: b('Segment IV is the medial part of the left liver: it lies between the falciform ligament on the left and the line from the gallbladder fossa to the inferior vena cava on the right.', '第 IV 段是左半肝的內側部：位在左側的鐮狀韌帶與右側由膽囊窩到下腔靜脈連線之間。'),
+    rel: b('On the visceral surface its lower part is the quadrate lobe, between the gallbladder fossa and the fissure for the round ligament, in front of the porta hepatis; the upper part is on the diaphragmatic surface. Some descriptions split it into an upper part (IVa) and a lower part (IVb).', '在臟面，它的下部是方形葉，位在膽囊窩與圓韌帶裂之間、肝門前方；上部在橫膈面。有些描述把它分成上部（IVa）與下部（IVb）。'),
+    note: b('Although it lies to the right of the falciform ligament, it belongs functionally to the left liver and is supplied by the left hepatic artery and left portal vein.', '雖然位在鐮狀韌帶右側，功能上屬於左半肝，由左肝動脈與左門靜脈供應。'),
+  }, {mark: zone('Liver', ...liverZone(undefined, [4])), schematic: true, quizSystem: 'viscera'}),
+  part('Segment V of liver', 'Segment V of liver (Couinaud)', '肝第五段（右前下段）', 'segments', '#f0c24f', {
+    loc: b('Segment V is the lower part of the right anterior section: it lies on the visceral surface next to the gallbladder fossa, below the plane of the right portal vein.', '第 V 段是右前部的下半：位在臟面、緊鄰膽囊窩，右門靜脈平面以下。'),
+    rel: b('It is bounded on the left by the plane of the middle hepatic vein and on the right by the plane of the right hepatic vein; the gallbladder lies against it.', '左側以中肝靜脈平面為界，右側以右肝靜脈平面為界；膽囊貼在它的下面。'),
+    note: b('Together with segment VIII it forms the right anterior section.', '與第 VIII 段合稱右前部。'),
+  }, {mark: zone('Liver', ...liverZone(undefined, [5])), schematic: true, quizSystem: 'viscera'}),
+  part('Segment VI of liver', 'Segment VI of liver (Couinaud)', '肝第六段（右後下段）', 'segments', '#e0873a', {
+    loc: b('Segment VI is the lower part of the right posterior section: the lowest part of the right lobe, below the plane of the right portal vein and lateral to the right hepatic vein.', '第 VI 段是右後部的下半：右葉最低的部分，位在右門靜脈平面以下、右肝靜脈外側。'),
+    rel: b('It lies against the right kidney and the right colic flexure on the visceral surface.', '在臟面貼著右腎與結腸右曲。'),
+    note: b('Together with segment VII it forms the right posterior section.', '與第 VII 段合稱右後部。'),
+  }, {mark: zone('Liver', ...liverZone(undefined, [6])), schematic: true, quizSystem: 'viscera'}),
+  part('Segment VII of liver', 'Segment VII of liver (Couinaud)', '肝第七段（右後上段）', 'segments', '#c0392b', {
+    loc: b('Segment VII is the upper part of the right posterior section, high up under the diaphragm at the back of the right lobe, above the plane of the right portal vein.', '第 VII 段是右後部的上半：位在右葉後上方、橫膈下方，右門靜脈平面以上。'),
+    rel: b('It is the segment next to the bare area and the inferior vena cava, and is the hardest one to reach from the front.', '緊鄰肝裸區與下腔靜脈，是從前方最難到達的一段。'),
+    note: b('It lies next to segment VIII in front of it and segment VI below it, and is separated from the left liver by the plane of the middle hepatic vein together with segment VIII.', '前方緊鄰第 VIII 段、下方緊鄰第 VI 段，與第 VIII 段一起位在中肝靜脈平面的右側，與左半肝相隔。'),
+  }, {mark: zone('Liver', ...liverZone(undefined, [7])), schematic: true, quizSystem: 'viscera'}),
+  part('Segment VIII of liver', 'Segment VIII of liver (Couinaud)', '肝第八段（右前上段）', 'segments', '#e58fb5', {
+    loc: b('Segment VIII is the upper part of the right anterior section: the front-upper part of the right lobe, under the diaphragm, above the plane of the right portal vein.', '第 VIII 段是右前部的上半：右葉前上方、橫膈下方，右門靜脈平面以上。'),
+    rel: b('It lies between the middle and the right hepatic veins; the falciform ligament and the upper surface of the liver are in front of it.', '位在中、右肝靜脈之間；前方是鐮狀韌帶與肝的上面。'),
+    note: b('It is next to segment V below and segment VII behind.', '下方緊鄰第 V 段，後方緊鄰第 VII 段。'),
+  }, {mark: zone('Liver', ...liverZone(undefined, [8])), schematic: true, quizSystem: 'viscera'}),
   note('Hepatic lobule', 'Hepatic lobule', '肝小葉', {
     loc: b('The microscopic hexagonal unit of the liver, about 1 mm across, with a central vein in the middle and portal triads at its corners.', '肝的顯微六角形單位，直徑約 1 公釐，中央有中央靜脈，角上有門三體。'),
     contents: b('Plates of liver cells separated by sinusoids; bile canaliculi run between the cells.', '肝細胞排成肝板，中間以肝竇隙分隔；膽小管走在肝細胞之間。'),
