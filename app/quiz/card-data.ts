@@ -3504,9 +3504,9 @@ Object.assign(CARD_EXTRAS, {
     作用: e('把淚液由鼻淚管排入鼻腔，因此哭泣時會流鼻水', 'Receives tears from the nasolacrimal duct, which is why the nose runs during crying'),
   },
   'sphenoethmoidal recess': {
-    位置: e('鼻腔頂後部、上鼻甲後上方，位於蝶骨體前面與鼻中膈之間的小隙', 'A small space at the back of the roof of the nasal cavity above and behind the superior concha, between the front of the body of the sphenoid and the nasal septum'),
+    位置: e('鼻腔頂後部、上鼻甲後上方，位於蝶骨體前面與鼻中隔之間的小隙', 'A small space at the back of the roof of the nasal cavity above and behind the superior concha, between the front of the body of the sphenoid and the nasal septum'),
     組成: e('蝶竇開口於此隱窩', 'The sphenoid sinus opens into it'),
-    毗鄰: e('內側為鼻中膈，外側與下方為上鼻甲與上鼻道，上方為嗅區黏膜', 'Medially lies the nasal septum, laterally and below the superior concha and superior meatus, and above it the olfactory mucosa'),
+    毗鄰: e('內側為鼻中隔，外側與下方為上鼻甲與上鼻道，上方為嗅區黏膜', 'Medially lies the nasal septum, laterally and below the superior concha and superior meatus, and above it the olfactory mucosa'),
     血液供應: e('蝶顎動脈的分支與篩後動脈', 'Branches of the sphenopalatine artery and the posterior ethmoidal artery'),
     神經支配: e('眼神經的篩後神經與上頜神經的鼻後上支', 'The posterior ethmoidal nerve of the ophthalmic nerve and posterior superior nasal branches of the maxillary nerve'),
     作用: e('引流蝶竇的分泌物入鼻腔', 'Drains secretions of the sphenoid sinus into the nasal cavity'),
@@ -3536,9 +3536,9 @@ Object.assign(CARD_EXTRAS, {
   },
   'nasal septum': {
     位置: e('鼻腔正中線上的隔板，把左右鼻腔分開', 'The partition in the midline that separates the right and left nasal cavities'),
-    組成: e('後上方為篩骨垂直板，後下方為犁骨，前方為鼻中膈軟骨；下緣坐落於上頜骨與顎骨的鼻嵴，前下方還有鼻小柱的膜性部分；兩面覆有黏膜', 'The perpendicular plate of the ethmoid behind and above, the vomer behind and below, and the septal cartilage in front; its lower edge rests on the nasal crests of the maxilla and palatine bone, and a membranous part of the columella lies in front and below; both surfaces are covered by mucosa'),
+    組成: e('後上方為篩骨垂直板，後下方為犁骨，前方為鼻中隔軟骨；下緣坐落於上頜骨與顎骨的鼻嵴，前下方還有鼻小柱的膜性部分；兩面覆有黏膜', 'The perpendicular plate of the ethmoid behind and above, the vomer behind and below, and the septal cartilage in front; its lower edge rests on the nasal crests of the maxilla and palatine bone, and a membranous part of the columella lies in front and below; both surfaces are covered by mucosa'),
     毗鄰: e('兩側為左右鼻腔，上方接篩骨篩板與蝶骨體，下方接硬顎', 'The two nasal cavities lie on either side; above it is the cribriform plate of the ethmoid and the body of the sphenoid, and below is the hard palate'),
-    血液供應: e('篩前、篩後動脈（上部），蝶顎動脈的鼻中膈後支、大顎動脈與上唇動脈的中膈支（下部）；這些動脈在前下方吻合成基氏叢（鼻出血好發區）', 'Anterior and posterior ethmoidal arteries (upper part), the posterior septal branch of the sphenopalatine artery, the greater palatine artery and the septal branch of the superior labial artery (lower part); these anastomose in the anteroinferior part as Kiesselbach plexus, the usual site of nosebleeds'),
+    血液供應: e('篩前、篩後動脈（上部），蝶顎動脈的鼻中隔後支、大顎動脈與上唇動脈的中膈支（下部）；這些動脈在前下方吻合成基氏叢（鼻出血好發區）', 'Anterior and posterior ethmoidal arteries (upper part), the posterior septal branch of the sphenopalatine artery, the greater palatine artery and the septal branch of the superior labial artery (lower part); these anastomose in the anteroinferior part as Kiesselbach plexus, the usual site of nosebleeds'),
     神經支配: e('前上部為眼神經的前篩神經；後下部為上頜神經的鼻顎神經；嗅神經分布於上部黏膜', 'The front and upper part is supplied by the anterior ethmoidal nerve of the ophthalmic nerve, the back and lower part by the nasopalatine nerve of the maxillary nerve; olfactory nerves supply the upper mucosa'),
     作用: e('分隔兩側氣流並支持鼻背；偏曲常見，嚴重時可阻礙鼻腔通氣', 'Divides the airstreams and supports the bridge of the nose; deviation is common and may obstruct nasal breathing when marked'),
   },
@@ -3547,14 +3547,14 @@ Object.assign(CARD_EXTRAS, {
 // ===== H2 begin: head (grade C, second 40): nasal mucosa, palate and pharyngeal folds, frontal and facial bone landmarks, orbital walls and their grooves (card batch H2). Standard anatomy only; a field we are not sure of stays out. =====
 Object.assign(CARD_EXTRAS, {
   'nasal mucosa': {
-    位置: e('襯在鼻腔內壁、鼻中膈與鼻甲表面的黏膜（鼻前庭除外，那裡是皮膚），向外續接副鼻竇、鼻淚管與鼻咽的黏膜', 'The mucous membrane lining the walls, septum and conchae of the nasal cavity, except the vestibule, which is lined by skin; it continues into the paranasal sinuses, the nasolacrimal duct and the nasopharynx'),
-    組成: e('分呼吸部與嗅部：呼吸部占大部分，為有纖毛的假複層柱狀上皮，含杯狀細胞與漿液黏液腺，固有層內有豐富的靜脈叢（鼻甲處尤其發達）；嗅部在上鼻甲、鼻腔頂與鼻中膈上部，含嗅上皮', 'It has a respiratory part and an olfactory part: the respiratory part, which is most of it, is ciliated pseudostratified columnar epithelium with goblet cells and seromucous glands over a rich venous plexus, best developed on the conchae; the olfactory part covers the superior concha, the roof and the upper septum and contains olfactory epithelium'),
-    血液供應: e('蝶顎動脈（主要）、前篩與後篩動脈、大顎動脈與上唇動脈的分支；前下方的鼻中膈區動脈吻合成基氏叢', 'Chiefly the sphenopalatine artery, with the anterior and posterior ethmoidal arteries and branches of the greater palatine and superior labial arteries; arteries of the anteroinferior septum anastomose as Kiesselbach plexus'),
+    位置: e('襯在鼻腔內壁、鼻中隔與鼻甲表面的黏膜（鼻前庭除外，那裡是皮膚），向外續接副鼻竇、鼻淚管與鼻咽的黏膜', 'The mucous membrane lining the walls, septum and conchae of the nasal cavity, except the vestibule, which is lined by skin; it continues into the paranasal sinuses, the nasolacrimal duct and the nasopharynx'),
+    組成: e('分呼吸部與嗅部：呼吸部占大部分，為有纖毛的假複層柱狀上皮，含杯狀細胞與漿液黏液腺，固有層內有豐富的靜脈叢（鼻甲處尤其發達）；嗅部在上鼻甲、鼻腔頂與鼻中隔上部，含嗅上皮', 'It has a respiratory part and an olfactory part: the respiratory part, which is most of it, is ciliated pseudostratified columnar epithelium with goblet cells and seromucous glands over a rich venous plexus, best developed on the conchae; the olfactory part covers the superior concha, the roof and the upper septum and contains olfactory epithelium'),
+    血液供應: e('蝶顎動脈（主要）、前篩與後篩動脈、大顎動脈與上唇動脈的分支；前下方的鼻中隔區動脈吻合成基氏叢', 'Chiefly the sphenopalatine artery, with the anterior and posterior ethmoidal arteries and branches of the greater palatine and superior labial arteries; arteries of the anteroinferior septum anastomose as Kiesselbach plexus'),
     神經支配: e('一般感覺：前部來自眼神經的前篩神經，後部與下部來自上頜神經（鼻顎神經與鼻後外側支）；嗅覺由嗅神經傳導；腺體分泌由大岩神經經翼顎神經節的副交感纖維控制，交感纖維控制血管收縮', 'General sensation: the front from the anterior ethmoidal nerve of the ophthalmic nerve, the back and lower part from the maxillary nerve (nasopalatine and posterior lateral nasal branches); smell by the olfactory nerves; glandular secretion by parasympathetic fibres from the greater petrosal nerve relayed in the pterygopalatine ganglion, and vasoconstriction by sympathetic fibres'),
     作用: e('使吸入的空氣加溫、加濕並黏附塵粒，纖毛把黏液推向鼻咽；靜脈叢充血時黏膜腫脹，是感冒與過敏時鼻塞的原因', 'Warms and humidifies inspired air and traps particles, with the cilia sweeping mucus toward the nasopharynx; engorgement of its venous plexus swells the mucosa and causes the blocked nose of colds and allergy'),
   },
   'incisive foramen': {
-    主要標誌: e('硬顎前部中線上、中間兩顆切牙後方的孔，向上通入左右兩條門齒管，開口於鼻腔底；穿過鼻顎神經與蝶顎動脈的鼻中膈支', 'The opening in the midline of the front of the hard palate behind the central incisors, leading up through the incisive canals to the floor of the nasal cavity; it transmits the nasopalatine nerve and the septal branch of the sphenopalatine artery'),
+    主要標誌: e('硬顎前部中線上、中間兩顆切牙後方的孔，向上通入左右兩條門齒管，開口於鼻腔底；穿過鼻顎神經與蝶顎動脈的鼻中隔支', 'The opening in the midline of the front of the hard palate behind the central incisors, leading up through the incisive canals to the floor of the nasal cavity; it transmits the nasopalatine nerve and the septal branch of the sphenopalatine artery'),
     相關關節: e('不是關節面；位於左右上頜骨顎突會合處，與兩側的顎中縫相接', 'Not an articular surface; it lies where the palatine processes of the two maxillae meet, in line with the median palatine suture'),
     附著肌肉: e('沒有肌肉附著；表面覆有黏膜，其下方形成門齒乳頭', 'No muscle attaches; it is covered by mucosa that forms the incisive papilla over it'),
   },
@@ -3697,7 +3697,7 @@ Object.assign(CARD_EXTRAS, {
   'anterior nasal spine': {
     主要標誌: e('梨狀孔下緣中線的尖銳突起，由左右上頜骨在前方會合而成；向後連接鼻嵴', 'The sharp projection at the lower midline of the piriform aperture formed by the union of the two maxillae in front, continuous behind with the nasal crest'),
     相關關節: e('不是關節面；左右上頜骨在此以上頜間縫相接', 'Not an articular surface; the two maxillae meet here at the intermaxillary suture'),
-    附著肌肉: e('沒有主要肌肉附著；鼻中膈軟骨與鼻中膈的膜部附於其上', 'No major muscle attaches; the septal cartilage and the membranous part of the septum are fixed to it'),
+    附著肌肉: e('沒有主要肌肉附著；鼻中隔軟骨與鼻中隔的膜部附於其上', 'No major muscle attaches; the septal cartilage and the membranous part of the septum are fixed to it'),
   },
   'canine eminence': {
     主要標誌: e('上頜骨前面的垂直隆起，位於犬齒牙根的外側，內側為門齒窩，外側為犬齒窩', 'The vertical ridge on the front of the maxilla over the root of the canine tooth, with the incisive fossa medial to it and the canine fossa lateral to it'),
@@ -4206,9 +4206,9 @@ Object.assign(CARD_EXTRAS, {
     附著肌肉: e('內翼肌的部分纖維起於此', 'Some fibres of medial pterygoid arise from it'),
   },
   'ala of vomer': {
-    主要標誌: e('犁骨上緣向兩側展開的薄骨片，位於鼻中膈後上部，嵌在蝶骨體下面', 'The thin flange of bone spreading to each side along the upper border of the vomer, in the back and upper part of the nasal septum, fitting against the lower surface of the sphenoid body'),
+    主要標誌: e('犁骨上緣向兩側展開的薄骨片，位於鼻中隔後上部，嵌在蝶骨體下面', 'The thin flange of bone spreading to each side along the upper border of the vomer, in the back and upper part of the nasal septum, fitting against the lower surface of the sphenoid body'),
     相關關節: e('與蝶骨體下面的蝶嘴及翼突的鞘突相接，也與顎骨蝶突相鄰', 'Meets the rostrum on the lower surface of the sphenoid body and the vaginal process of the pterygoid process, and lies next to the sphenoidal process of the palatine bone'),
-    附著肌肉: e('肌肉：無；構成鼻中膈骨部的後上緣', 'Muscles: none; it forms the back and upper edge of the bony part of the nasal septum'),
+    附著肌肉: e('肌肉：無；構成鼻中隔骨部的後上緣', 'Muscles: none; it forms the back and upper edge of the bony part of the nasal septum'),
   },
   'choanae': {
     主要標誌: e('鼻腔後方通向鼻咽的左右兩個開口；內側為犁骨後緣，外側為翼突內側板，上方為蝶骨體與犁骨翼，下方為顎骨水平板後緣', 'The two openings at the back of the nasal cavity into the nasopharynx; the back edge of the vomer lies medially, the medial pterygoid plate laterally, the body of the sphenoid and the ala of the vomer above, and the back edge of the horizontal plate of the palatine bone below'),
@@ -4625,10 +4625,10 @@ Object.assign(CARD_EXTRAS, {
     臨床意義: e('腮腺由堅韌的筋膜包住，感染腫脹時疼痛明顯；腮腺手術需辨認面神經以免傷及', 'The gland is enclosed in tough fascia, so swelling is painful; surgery on the gland requires identification of the facial nerve to avoid injuring it'),
   },
   'nasal cavity': {
-    位置: e('位於顏面中央、顱底下方與口腔上方，被鼻中膈分為左右兩側，前方經鼻孔開口，後方經後鼻孔通鼻咽', 'In the middle of the face below the base of the skull and above the mouth, divided by the nasal septum into right and left halves, opening in front at the nostrils and behind into the nasopharynx through the choanae'),
+    位置: e('位於顏面中央、顱底下方與口腔上方，被鼻中隔分為左右兩側，前方經鼻孔開口，後方經後鼻孔通鼻咽', 'In the middle of the face below the base of the skull and above the mouth, divided by the nasal septum into right and left halves, opening in front at the nostrils and behind into the nasopharynx through the choanae'),
     組成: e('外側壁有上、中、下鼻甲及其下方的上、中、下鼻道；頂為篩板，底為硬顎；分為鼻前庭、呼吸區與嗅覺區', 'The lateral wall carries the superior, middle and inferior conchae with the meatuses beneath them; the roof is the cribriform plate and the floor the hard palate; it is divided into the vestibule, the respiratory region and the olfactory region'),
     毗鄰: e('上方為前顱窩，兩側為眼眶與上頜竇，下方為口腔，後方為鼻咽；鼻竇與淚管開口於外側壁', 'Above lies the anterior cranial fossa, at the sides the orbits and maxillary sinuses, below the mouth and behind the nasopharynx; the paranasal sinuses and the nasolacrimal duct open into the lateral wall'),
-    血液供應: e('來自蝶顎動脈、篩前與篩後動脈、大顎動脈與上唇動脈的鼻中膈支；前鼻中膈的小動脈匯成動脈叢（位於鼻中膈前下部），是鼻出血最常見的位置', 'From the sphenopalatine, anterior and posterior ethmoidal, greater palatine and superior labial arteries; arteries on the front of the septum meet in a plexus on the lower front of the septum, the commonest site of nosebleed'),
+    血液供應: e('來自蝶顎動脈、篩前與篩後動脈、大顎動脈與上唇動脈的鼻中隔支；前鼻中隔的小動脈匯成動脈叢（位於鼻中隔前下部），是鼻出血最常見的位置', 'From the sphenopalatine, anterior and posterior ethmoidal, greater palatine and superior labial arteries; arteries on the front of the septum meet in a plexus on the lower front of the septum, the commonest site of nosebleed'),
     神經支配: e('嗅覺由嗅神經，一般感覺由眼神經的篩前神經與上頜神經的鼻顎神經和後鼻神經，腺體的分泌來自翼管神經', 'Smell by the olfactory nerves, general sensation by the anterior ethmoidal branch of the ophthalmic nerve and the nasopalatine and posterior nasal branches of the maxillary nerve, and gland secretion through the nerve of the pterygoid canal'),
     作用: e('空氣的通道，負責過濾、加溫與加濕吸入的空氣，並容納嗅覺感受器', 'The passage for air, which filters, warms and humidifies what is breathed in, and houses the olfactory receptors'),
   },
@@ -4641,18 +4641,18 @@ Object.assign(CARD_EXTRAS, {
   'nasal vestibule': {
     位置: e('鼻腔最前方的擴大部分，位於鼻孔後方、鼻腔固有部之前', 'The widened front part of the nasal cavity, just inside the nostril and in front of the nasal cavity proper'),
     組成: e('由外鼻的軟骨（大翼軟骨與側鼻軟骨）圍成，內襯皮膚，有鼻毛與皮脂腺和汗腺', 'Surrounded by the cartilages of the external nose (alar and lateral nasal cartilages) and lined by skin with hairs, sebaceous and sweat glands'),
-    毗鄰: e('後上方以鼻閾（鼻緣）與鼻腔固有部分界，內側為鼻中膈軟骨，外側為鼻翼', 'Behind and above it is separated from the nasal cavity proper by the limen nasi, with the septal cartilage medially and the ala of the nose laterally'),
+    毗鄰: e('後上方以鼻閾（鼻緣）與鼻腔固有部分界，內側為鼻中隔軟骨，外側為鼻翼', 'Behind and above it is separated from the nasal cavity proper by the limen nasi, with the septal cartilage medially and the ala of the nose laterally'),
     作用: e('以鼻毛擋住較大的灰塵與異物；毛囊感染可形成鼻前庭癤', 'Its hairs trap larger dust particles; infection of the hair follicles can form a vestibular boil'),
   },
   'olfactory region': {
-    位置: e('鼻腔頂部，包括上鼻甲及其對側鼻中膈上部與篩板下方的黏膜', 'The roof of the nasal cavity: the mucosa over the superior concha, the opposite upper part of the nasal septum and the cribriform plate'),
+    位置: e('鼻腔頂部，包括上鼻甲及其對側鼻中隔上部與篩板下方的黏膜', 'The roof of the nasal cavity: the mucosa over the superior concha, the opposite upper part of the nasal septum and the cribriform plate'),
     組成: e('覆有嗅上皮，內含嗅受器細胞、支持細胞與基底細胞；嗅受器細胞的軸突穿過篩板形成嗅神經', 'Covered by olfactory epithelium containing olfactory receptor cells, supporting cells and basal cells; the axons of the receptor cells pass through the cribriform plate to form the olfactory nerves'),
     毗鄰: e('上方隔著篩板為前顱窩的嗅球，下方續於呼吸區', 'Above, separated by the cribriform plate, lie the olfactory bulbs in the anterior cranial fossa; below it continues into the respiratory region'),
     神經支配: e('嗅覺由嗅神經（第一對腦神經）負責；一般感覺來自眼神經與上頜神經的分支', 'Smell is carried by the olfactory nerve (cranial nerve I); general sensation comes from branches of the ophthalmic and maxillary nerves'),
     作用: e('感受氣味；範圍小，所以需要吸氣時氣流向上才能聞到', 'Detects odours; it is small, so air must be drawn up toward it to smell well'),
   },
   'respiratory region': {
-    位置: e('鼻腔中除嗅覺區以外的大部分，包括中、下鼻甲與鼻腔底及鼻中膈的大部分', 'Most of the nasal cavity apart from the olfactory region, including the middle and inferior conchae, the floor and most of the septum'),
+    位置: e('鼻腔中除嗅覺區以外的大部分，包括中、下鼻甲與鼻腔底及鼻中隔的大部分', 'Most of the nasal cavity apart from the olfactory region, including the middle and inferior conchae, the floor and most of the septum'),
     組成: e('覆有呼吸上皮（假複層纖毛柱狀上皮，含杯狀細胞），黏膜下有豐富的靜脈叢與黏液腺', 'Covered by respiratory epithelium (pseudostratified ciliated columnar with goblet cells), with rich venous plexuses and mucous glands beneath'),
     血液供應: e('來自蝶顎動脈與篩動脈、大顎動脈和上唇動脈，黏膜血流豐富', 'From the sphenopalatine and ethmoidal arteries, the greater palatine and superior labial arteries, giving a rich blood flow to the mucosa'),
     神經支配: e('一般感覺來自眼神經與上頜神經；副交感與交感纖維控制黏液分泌與血管', 'General sensation from the ophthalmic and maxillary nerves; parasympathetic and sympathetic fibres control mucus secretion and the blood vessels'),
@@ -4660,15 +4660,15 @@ Object.assign(CARD_EXTRAS, {
   },
   'external portion of nose': {
     位置: e('突出於顏面中央的錐形部分，由鼻根向下延伸到鼻尖', 'The pyramid projecting from the middle of the face from the root of the nose down to the tip'),
-    組成: e('上部由鼻骨與上頜骨額突構成骨架，下部由側鼻軟骨、大翼軟骨與鼻中膈軟骨構成軟骨架，表面覆有皮膚與肌肉；包括鼻根、鼻背、鼻尖與鼻翼', 'The upper part has a bony framework of the nasal bones and frontal processes of the maxillae and the lower part a cartilaginous framework of the lateral nasal, alar and septal cartilages, covered by skin and muscle; it includes the root, dorsum, apex and alae'),
-    毗鄰: e('下方有兩個鼻孔，中間隔著鼻中膈；上方連接前額，兩側與臉頰以鼻唇溝為界', 'Below are the two nostrils separated by the septum; above it joins the forehead, and at the sides it is separated from the cheek by the nasolabial fold'),
+    組成: e('上部由鼻骨與上頜骨額突構成骨架，下部由側鼻軟骨、大翼軟骨與鼻中隔軟骨構成軟骨架，表面覆有皮膚與肌肉；包括鼻根、鼻背、鼻尖與鼻翼', 'The upper part has a bony framework of the nasal bones and frontal processes of the maxillae and the lower part a cartilaginous framework of the lateral nasal, alar and septal cartilages, covered by skin and muscle; it includes the root, dorsum, apex and alae'),
+    毗鄰: e('下方有兩個鼻孔，中間隔著鼻中隔；上方連接前額，兩側與臉頰以鼻唇溝為界', 'Below are the two nostrils separated by the septum; above it joins the forehead, and at the sides it is separated from the cheek by the nasolabial fold'),
     血液供應: e('來自眼動脈的鼻背動脈與篩前動脈的外鼻支，以及顏面動脈的外側鼻支與上唇動脈', 'From the dorsal nasal branch of the ophthalmic artery, the external nasal branch of the anterior ethmoidal artery, and the lateral nasal and superior labial branches of the facial artery'),
     神經支配: e('感覺來自眼神經的滑車下神經與篩前神經外鼻支，以及上頜神經的眶下神經；鼻肌由面神經支配', 'Sensation from the infratrochlear and external nasal branches of the ophthalmic nerve and the infraorbital nerve of the maxillary nerve; the nasal muscles are supplied by the facial nerve'),
     作用: e('引導空氣進入鼻腔，是顏面的主要外形標誌', 'Guides air into the nasal cavity and is a main feature of the shape of the face'),
   },
   'nostril': {
     位置: e('外鼻下方的開口，左右各一，是鼻腔通向外界的前口', 'The opening on the underside of the external nose, one on each side, forming the front entrance of the nasal cavity'),
-    組成: e('外側為鼻翼，內側為鼻中膈下端與鼻小柱，後方通鼻前庭', 'Bounded laterally by the ala of the nose and medially by the lower end of the septum and the columella, and leading behind into the nasal vestibule'),
+    組成: e('外側為鼻翼，內側為鼻中隔下端與鼻小柱，後方通鼻前庭', 'Bounded laterally by the ala of the nose and medially by the lower end of the septum and the columella, and leading behind into the nasal vestibule'),
     毗鄰: e('上方為鼻尖，下方為上唇', 'The tip of the nose lies above and the upper lip below'),
     神經支配: e('鼻翼肌（鼻肌）由面神經支配，使鼻孔擴大或縮小；皮膚感覺來自眼神經與上頜神經', 'The muscles of the ala (nasalis) are supplied by the facial nerve and widen or narrow the nostril; skin sensation comes from the ophthalmic and maxillary nerves'),
     作用: e('讓空氣進出鼻腔；鼻翼肌活動可調節開口大小', 'Lets air enter and leave the nasal cavity, with the muscles of the ala adjusting its size'),
