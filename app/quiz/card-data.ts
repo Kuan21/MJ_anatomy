@@ -4618,3 +4618,177 @@ Object.assign(CARD_EXTRAS, {
   },
 });
 // ===== B1 end =====
+// ===== B2 begin: head and neck bone landmarks (foramina, canals, grooves, margins, atlas tubercles, sphenoid and palatine parts, hyoid, laryngeal and sternal landmarks) (card batch B2). Standard anatomy only; a field we are not sure of stays out. =====
+Object.assign(CARD_EXTRAS, {
+  'zygomaticotemporal foramen': {
+    主要標誌: e('顴骨顳面上的小孔，是顴骨管內顴顳管的外口，位於顴骨額突後方、顳窩前壁', 'A small opening on the temporal surface of the zygomatic bone, the outer end of the zygomaticotemporal canal within the zygomatic canal, on the front wall of the temporal fossa behind the frontal process'),
+    相關關節: e('不是關節面；位於顴骨體，顴骨與額骨、上頜骨、顳骨和蝶骨相接', 'Not an articular surface; it lies in the body of the zygomatic bone, which meets the frontal bone, maxilla, temporal bone and sphenoid'),
+    附著肌肉: e('肌肉：無；容納：顴顳神經的終末支與小血管穿出，分布於顳部前方的皮膚', 'Muscles: none; it transmits: the terminal branch of the zygomaticotemporal nerve and small vessels, which pass out to the skin of the front of the temple'),
+  },
+  'hiatus for greater petrosal nerve': {
+    主要標誌: e('顳骨岩部前上面的小裂孔，位於弓狀隆起前外側，向前內延續為岩大神經溝', 'A small opening on the front and upper surface of the petrous temporal bone, in front of and lateral to the arcuate eminence, continuing forward and inward as the groove for the greater petrosal nerve'),
+    相關關節: e('位於顳骨岩部，不形成關節', 'Lies on the petrous temporal bone and forms no joint'),
+    附著肌肉: e('肌肉：無；容納：岩大神經（面神經的分支）與中腦膜動脈的岩支從顱中窩穿入或穿出此裂孔', 'Muscles: none; it transmits: the greater petrosal nerve, a branch of the facial nerve, and the petrosal branch of the middle meningeal artery'),
+  },
+  'hiatus for lesser petrosal nerve': {
+    主要標誌: e('顳骨岩部前上面的小裂孔，位於岩大神經裂孔的外側，向前內延續為小岩神經溝', 'A small opening on the front and upper surface of the petrous temporal bone, lateral to the hiatus for the greater petrosal nerve, continuing forward and inward as the groove for the lesser petrosal nerve'),
+    相關關節: e('位於顳骨岩部，不形成關節', 'Lies on the petrous temporal bone and forms no joint'),
+    附著肌肉: e('肌肉：無；容納：小岩神經，由鼓室叢發出的副交感纖維經此入顱中窩，之後前行至耳神經節', 'Muscles: none; it transmits: the lesser petrosal nerve, carrying parasympathetic fibres from the tympanic plexus into the middle cranial fossa on their way to the otic ganglion'),
+  },
+  'anterior tubercle of atlas': {
+    主要標誌: e('寰椎前弓前面正中的小隆起，位於前弓外面；前弓後面有與樞椎齒突相接的關節面', 'A small midline elevation on the front of the anterior arch of the atlas; the back of the arch carries the facet for the dens of the axis'),
+    相關關節: e('不是關節面；所在的前弓與樞椎齒突構成寰齒關節，兩側的外側塊與枕骨髁、樞椎相接', 'Not an articular surface; the arch carrying it forms the atlanto-dental joint with the dens, and its lateral masses join the occipital condyles and the axis'),
+    附著肌肉: e('肌肉：頸長肌上斜部的纖維附著；其他附著：前縱韌帶的上端附著於其上', 'Muscles: the fibres of the superior oblique part of longus colli attach; other attachment: the upper end of the anterior longitudinal ligament is fixed here'),
+  },
+  'posterior tubercle of atlas': {
+    主要標誌: e('寰椎後弓後面正中的小隆起，相當於退化的棘突，使寰椎沒有明顯的棘突', 'A small midline elevation on the back of the posterior arch of the atlas, representing a rudimentary spinous process, so the atlas has no prominent spine'),
+    相關關節: e('不是關節面；所在的後弓連接兩側外側塊，上緣與枕骨之間有寰枕後膜', 'Not an articular surface; the arch carrying it joins the two lateral masses, and the posterior atlanto-occipital membrane stretches from its upper border to the occipital bone'),
+    附著肌肉: e('肌肉：頭後小直肌附著；其他附著：項韌帶附著於其上', 'Muscles: rectus capitis posterior minor attaches; other attachment: the ligamentum nuchae is fixed here'),
+  },
+  'groove for greater petrosal nerve': {
+    主要標誌: e('顳骨岩部前上面的淺溝，起自岩大神經裂孔，向前內走向破裂孔方向', 'A shallow groove on the front and upper surface of the petrous temporal bone, starting at the hiatus for the greater petrosal nerve and running forward and inward toward the foramen lacerum'),
+    相關關節: e('位於顳骨岩部，不形成關節', 'Lies on the petrous temporal bone and forms no joint'),
+    附著肌肉: e('肌肉：無；容納：岩大神經，為面神經的分支，攜帶副交感節前纖維，在破裂孔處與岩深神經會合成翼管神經', 'Muscles: none; it lodges: the greater petrosal nerve, a branch of the facial nerve carrying parasympathetic preganglionic fibres that join the deep petrosal nerve at the foramen lacerum to form the nerve of the pterygoid canal'),
+  },
+  'groove for lesser petrosal nerve': {
+    主要標誌: e('顳骨岩部前上面的細淺溝，起自小岩神經裂孔，位於岩大神經溝的外側，向前內延伸', 'A fine shallow groove on the front and upper surface of the petrous temporal bone, beginning at the hiatus for the lesser petrosal nerve, lateral to the groove for the greater petrosal nerve, and running forward and inward'),
+    相關關節: e('位於顳骨岩部，不形成關節', 'Lies on the petrous temporal bone and forms no joint'),
+    附著肌肉: e('肌肉：無；容納：小岩神經，由舌咽神經經鼓室叢發出的副交感纖維組成', 'Muscles: none; it lodges: the lesser petrosal nerve, made up of parasympathetic fibres of the glossopharyngeal nerve that pass through the tympanic plexus'),
+  },
+  'groove for vertebral artery': {
+    主要標誌: e('寰椎後弓上面外側段的淺溝，位於外側塊後方，椎動脈繞過外側塊後方經此再向上入枕骨大孔', 'A shallow groove on the upper surface of the posterior arch of the atlas, behind the lateral mass, where the vertebral artery winds backward before going up through the foramen magnum'),
+    相關關節: e('位於寰椎後弓，不形成關節；後弓與枕骨之間有寰枕後膜', 'Lies on the posterior arch of the atlas and forms no joint; the posterior atlanto-occipital membrane stretches between the arch and the occipital bone'),
+    附著肌肉: e('肌肉：無；容納：椎動脈的寰椎段與第一頸神經的後支（枕下神經），其上覆有寰枕後膜的邊緣', 'Muscles: none; it carries: the atlas part of the vertebral artery and the posterior ramus of the first cervical nerve (suboccipital nerve), with the edge of the posterior atlanto-occipital membrane arching over them'),
+  },
+  'infraorbital margin': {
+    主要標誌: e('眶下緣，是眶口的下緣，內側段由上頜骨、外側段由顴骨構成；眶下孔位於其下方', 'The lower edge of the orbital opening, formed by the maxilla medially and the zygomatic bone laterally, with the infraorbital foramen lying below it'),
+    相關關節: e('由上頜骨與顴骨相接的顴上頜縫穿過，不形成可動關節', 'The zygomaticomaxillary suture crosses it; it forms no movable joint'),
+    附著肌肉: e('肌肉：眼輪匝肌的眶部纖維繞其周圍；提上唇肌起於其下方的上頜骨；其他附著：眶隔附著於其邊緣', 'Muscles: the orbital part of orbicularis oculi runs around it and levator labii superioris arises from the maxilla just below; other attachment: the orbital septum is fixed to its edge'),
+  },
+  'infratemporal surface of sphenoid': {
+    主要標誌: e('蝶骨大翼朝向顳下窩的凸面，被顳下嵴與顳面分開；卵圓孔與棘孔開口於此面', 'The convex surface of the greater wing of the sphenoid facing the infratemporal fossa, separated from the temporal surface by the infratemporal crest, with the foramen ovale and foramen spinosum opening on it'),
+    相關關節: e('位於蝶骨大翼，不形成關節；後方與顳骨鱗部、前方與上頜骨相鄰', 'Part of the greater wing and forms no joint; it lies near the squamous temporal bone behind and the maxilla in front'),
+    附著肌肉: e('肌肉：外翼肌上頭起於此面；其他：卵圓孔通過下頜神經，棘孔通過中腦膜動脈', 'Muscles: the upper head of lateral pterygoid arises from this surface; other: the foramen ovale transmits the mandibular nerve and the foramen spinosum the middle meningeal artery'),
+  },
+  'jugular tubercle': {
+    主要標誌: e('枕骨側部上面（顱內面）的圓鈍隆起，位於舌下神經管內口上方，在頸靜脈孔的內側', 'A rounded elevation on the inner (cranial) surface of the lateral part of the occipital bone, above the internal opening of the hypoglossal canal and medial to the jugular foramen'),
+    相關關節: e('位於枕骨側部，不形成關節；外側與顳骨岩部之間為頸靜脈孔', 'Lies on the lateral part of the occipital bone and forms no joint; the jugular foramen lies between it and the petrous temporal bone laterally'),
+    附著肌肉: e('肌肉：無；其他：舌咽神經、迷走神經與副神經在通往頸靜脈孔的途中經過其上方', 'Muscles: none; other: the glossopharyngeal, vagus and accessory nerves pass over it on the way to the jugular foramen'),
+  },
+  'lateral pterygoid lamina': {
+    主要標誌: e('翼突兩片骨板中外側較寬而薄的一片，其外側面朝向顳下窩，內側面朝向翼窩', 'The broader, thinner outer plate of the pterygoid process, whose outer surface faces the infratemporal fossa and whose inner surface faces the pterygoid fossa'),
+    相關關節: e('位於蝶骨翼突，不形成關節；前緣上部與上頜骨後面相鄰，構成翼上頜裂的後界', 'Part of the pterygoid process of the sphenoid and forms no joint; its front edge lies near the back of the maxilla and bounds the pterygomaxillary fissure behind'),
+    附著肌肉: e('肌肉：外翼肌下頭起於其外側面；內翼肌深頭起於其內側面', 'Muscles: the lower head of lateral pterygoid arises from its outer surface and the deep head of medial pterygoid from its inner surface'),
+  },
+  'medial pterygoid lamina': {
+    主要標誌: e('翼突兩片骨板中內側較窄而長的一片，下端向外彎成翼鉤；內側面構成後鼻孔的外側緣', 'The narrower, longer inner plate of the pterygoid process, whose lower end curls outward as the pterygoid hamulus and whose inner surface forms the side margin of the choana'),
+    相關關節: e('位於蝶骨翼突，不形成關節；前方與顎骨錐突、上方與蝶骨體相接', 'Part of the pterygoid process of the sphenoid and forms no joint; it meets the pyramidal process of the palatine bone in front and the sphenoid body above'),
+    附著肌肉: e('肌肉：張顎帆肌起於基部的舟狀窩；其他附著：翼鉤供翼下頜縫附著，張顎帆肌的肌腱繞過翼鉤', 'Muscles: tensor veli palatini arises from the scaphoid fossa at its base; other attachment: the pterygomandibular raphe is fixed to the hamulus and the tendon of tensor veli palatini turns around it'),
+  },
+  'opening of carotid canal': {
+    主要標誌: e('顳骨岩部下面的圓形開口，位於頸靜脈窩前方，為頸動脈管的外口，在顱底外面可見', 'The round opening on the lower surface of the petrous temporal bone, in front of the jugular fossa, being the outer end of the carotid canal and visible on the outside of the skull base'),
+    相關關節: e('位於顳骨岩部，不形成關節；內側鄰近破裂孔', 'Lies in the petrous temporal bone and forms no joint; the foramen lacerum lies close to it medially'),
+    附著肌肉: e('肌肉：無；容納：內頸動脈及其周圍的交感神經叢（內頸神經叢）與靜脈叢', 'Muscles: none; it transmits: the internal carotid artery with the surrounding sympathetic plexus (internal carotid plexus) and venous plexus'),
+  },
+  'orbital margin': {
+    主要標誌: e('眶緣，是眶口周圍的骨緣，上方由額骨、下內側由上頜骨、下外側由顴骨構成', 'The bony rim around the opening of the orbit, formed by the frontal bone above, the maxilla below and medially, and the zygomatic bone below and laterally'),
+    相關關節: e('由顴上頜縫與顴額縫等縫穿過，不形成可動關節', 'Crossed by the sutures between the frontal bone, maxilla and zygomatic bone; it forms no movable joint'),
+    附著肌肉: e('肌肉：眼輪匝肌眶部繞其周圍；其他附著：眶隔附著於其邊緣', 'Muscles: the orbital part of orbicularis oculi runs around it; other attachment: the orbital septum is fixed to its edge'),
+  },
+  'palatine canal': {
+    主要標誌: e('由上頜骨、顎骨垂直板與蝶骨翼突之間的溝合成的骨管，自翼顎窩向下走行', 'A bony canal made from grooves between the maxilla, the perpendicular plate of the palatine bone and the pterygoid process of the sphenoid, running downward from the pterygopalatine fossa'),
+    相關關節: e('由數塊顱骨共同圍成，管壁為縫線，不形成可動關節', 'Walled by several skull bones joined at sutures; it forms no movable joint'),
+    附著肌肉: e('肌肉：無；容納：降顎動脈與顎大神經，向下出顎大孔；顎小神經經分出的小管出顎小孔', 'Muscles: none; it transmits: the descending palatine artery and the greater palatine nerve, which leave through the greater palatine foramen, while the lesser palatine nerves pass out through small side canals to the lesser palatine foramina'),
+  },
+  'palatovaginal canal': {
+    主要標誌: e('位於蝶骨翼突內側板的鞘突與顎骨蝶突之間的細管，沿鼻咽頂向後走行', 'A fine canal between the vaginal process of the medial pterygoid plate and the sphenoidal process of the palatine bone, running backward along the roof of the nasopharynx'),
+    相關關節: e('由蝶骨與顎骨共同圍成，不形成可動關節', 'Walled by the sphenoid and palatine bones; it forms no movable joint'),
+    附著肌肉: e('肌肉：無；容納：上頜動脈的咽支與翼顎神經節的咽神經，分布於鼻咽部上部', 'Muscles: none; it transmits: the pharyngeal branch of the maxillary artery and the pharyngeal nerve from the pterygopalatine ganglion, which supply the upper nasopharynx'),
+  },
+  'perpendicular plate of ethmoid': {
+    主要標誌: e('篩骨在正中的薄骨板，自篩板向下，構成骨性鼻中隔的上部', 'The thin median plate of the ethmoid bone that descends from the cribriform plate and forms the upper part of the bony nasal septum'),
+    相關關節: e('下方與犁骨、前下方與鼻中隔軟骨、前上方與額骨鼻棘及鼻骨、後方與蝶骨嵴相接', 'Joins the vomer below, the septal cartilage in front and below, the nasal spine of the frontal bone and the nasal bones in front and above, and the sphenoidal crest behind'),
+    附著肌肉: e('肌肉：無；其他：兩側被覆鼻中隔黏膜，嗅神經纖維分布於其上部黏膜', 'Muscles: none; other: it is covered on both sides by the mucosa of the nasal septum, and olfactory fibres supply the mucosa of its upper part'),
+  },
+  'perpendicular plate of palatine bone': {
+    主要標誌: e('顎骨的垂直骨板，貼在鼻腔外側壁後部，上端有蝶顎切跡，分出眶突與蝶突', 'The vertical plate of the palatine bone applied to the back of the lateral wall of the nasal cavity, with the sphenopalatine notch at its upper end between the orbital and sphenoidal processes'),
+    相關關節: e('前方與上頜骨、後方與蝶骨翼突、下方與水平板相接', 'Joins the maxilla in front, the pterygoid process of the sphenoid behind and the horizontal plate below'),
+    附著肌肉: e('肌肉：無；其他：外側面有溝與上頜骨共同形成顎管，鼻面構成鼻腔外側壁的一部分', 'Muscles: none; other: a groove on its outer surface helps form the palatine canal with the maxilla, and its inner surface forms part of the lateral wall of the nasal cavity'),
+  },
+  'posterior surface of maxilla': {
+    主要標誌: e('上頜骨朝向顳下窩的凸面，向後外側，下方有上頜結節；上有細孔供上齒槽後神經與血管穿入', 'The convex surface of the maxilla facing the infratemporal fossa, directed backward and outward, with the maxillary tuberosity below and small openings for the posterior superior alveolar nerves and vessels'),
+    相關關節: e('不是關節面；後方與顎骨錐突及蝶骨翼突相接，內側為翼上頜裂', 'Not an articular surface; it meets the pyramidal process of the palatine bone and the pterygoid process behind, and the pterygomaxillary fissure lies at its medial side'),
+    附著肌肉: e('肌肉：無；其他：構成顳下窩前壁，少數內翼肌深頭的纖維可起自上頜結節', 'Muscles: none; other: it forms the front wall of the infratemporal fossa, and a few fibres of the deep head of medial pterygoid may arise from the maxillary tuberosity'),
+  },
+  'pterygoid fovea': {
+    主要標誌: e('下頜頸前面內側份的凹陷，位於下頜頭下方', 'A depression on the medial part of the front of the neck of the mandible, just below the head of the mandible'),
+    相關關節: e('位於下頜頸，緊鄰顳下頜關節；不形成關節面', 'Lies on the neck of the mandible beside the temporomandibular joint and is not an articular surface'),
+    附著肌肉: e('肌肉：外翼肌下頭止於此凹；上頭另止於關節盤與關節囊', 'Muscles: the lower head of lateral pterygoid inserts into this pit, while the upper head inserts separately into the articular disc and joint capsule'),
+  },
+  'sphenoidal concha': {
+    主要標誌: e('蝶骨體前下方成對的薄而彎曲的骨片，構成蝶竇的前壁與底的一小部分', 'The thin curved paired bony plates at the front and lower part of the sphenoid body, forming a small part of the front wall and floor of the sphenoidal sinus'),
+    相關關節: e('隨年齡與篩骨及顎骨的眶突、蝶突相接融合；上方為蝶竇的開口', 'With age they fuse or join with the ethmoid and with the orbital and sphenoidal processes of the palatine bone; the opening of the sphenoidal sinus lies above them'),
+    附著肌肉: e('肌肉：無；其他：構成蝶竇開口周圍的骨壁，覆有鼻腔與蝶竇黏膜', 'Muscles: none; other: they form the bony wall around the opening of the sphenoidal sinus, covered by the mucosa of the nasal cavity and the sinus'),
+  },
+  'sphenoidal crest': {
+    主要標誌: e('蝶骨體前面正中的垂直骨嵴，向下突出為蝶嘴，與篩骨垂直板相接', 'The vertical midline ridge on the front of the sphenoid body, whose lower end projects as the rostrum and meets the perpendicular plate of the ethmoid'),
+    相關關節: e('上方與篩骨垂直板相接，下端的蝶嘴嵌入兩側犁骨翼之間', 'Joins the perpendicular plate of the ethmoid in front, and its lower rostrum fits between the alae of the vomer'),
+    附著肌肉: e('肌肉：無；其他：兩側為蝶竇開口，構成鼻中隔後上端的骨性支架', 'Muscles: none; other: the openings of the sphenoidal sinuses lie on either side, and it forms part of the bony support at the back and top of the nasal septum'),
+  },
+  'sphenoidal fontanelle': {
+    附著: e('嬰兒顱骨前外側角的膜性間隙，位於額骨、頂骨、顳骨鱗部與蝶骨大翼相會處，約出生後數個月內閉合', 'A membranous gap at the anterolateral corner of the infant skull where the frontal, parietal, squamous temporal and greater wing of the sphenoid meet, closing within a few months after birth'),
+    毗鄰: e('周圍是頂骨前下角、額骨、蝶骨大翼與顳骨鱗部；相當於成人的翼點', 'Surrounded by the front-lower angle of the parietal bone, the frontal bone, the greater wing of the sphenoid and the squamous temporal bone; it corresponds to the pterion of the adult'),
+    作用: e('使顱骨在分娩時能稍微重疊變形，並容許出生後腦的生長；其深面有中腦膜動脈的前支通過', 'Lets the skull bones overlap slightly during birth and allows the brain to grow afterward; the anterior branch of the middle meningeal artery lies deep to it'),
+  },
+  'supraorbital margin': {
+    主要標誌: e('眶上緣，是眶口的上緣，由額骨構成；內側三分之一附近有眶上切跡或眶上孔', 'The upper edge of the orbital opening, formed by the frontal bone, with the supraorbital notch or foramen near the junction of its medial third with the rest'),
+    相關關節: e('外側端與顴骨相接成顴額縫，不形成可動關節', 'Its lateral end meets the zygomatic bone at the frontozygomatic suture and forms no movable joint'),
+    附著肌肉: e('肌肉：皺眉肌與眼輪匝肌的纖維附著於其內側部；其他附著：眶隔附著於其邊緣', 'Muscles: fibres of corrugator supercilii and orbicularis oculi attach near its medial part; other attachment: the orbital septum is fixed to its edge'),
+  },
+  'temporal line': {
+    主要標誌: e('起自額骨顴突的弓形骨嵴，向後越過頂骨，分成上下兩條顳線，下顳線再延伸到顳骨鱗部', 'An arched ridge starting at the zygomatic process of the frontal bone and sweeping back over the parietal bone, where it divides into superior and inferior temporal lines, the lower one continuing onto the squamous temporal bone'),
+    相關關節: e('位於額骨與頂骨外面，不形成關節', 'Lies on the outer surface of the frontal and parietal bones and forms no joint'),
+    附著肌肉: e('肌肉：顳肌起自下顳線以下的顳窩；其他附著：顳筋膜附著於上顳線', 'Muscles: temporalis arises from the temporal fossa below the inferior temporal line; other attachment: the temporal fascia is fixed to the superior temporal line'),
+  },
+  'groove for occipital artery': {
+    主要標誌: e('顳骨乳突內側面的淺溝，位於乳突切跡的內側，由前向後走行', 'A shallow groove on the inner side of the mastoid part of the temporal bone, medial to the mastoid notch, running from front to back'),
+    相關關節: e('位於顳骨乳突部，不形成關節', 'Lies on the mastoid part of the temporal bone and forms no joint'),
+    附著肌肉: e('肌肉：無；容納：枕動脈，外側有二腹肌後腹附著的乳突切跡', 'Muscles: none; it lodges: the occipital artery, with the mastoid notch for the posterior belly of digastric lying lateral to it'),
+  },
+  'body of hyoid bone': {
+    主要標誌: e('舌骨中央的四邊形骨板，前面凸、後面凹，兩側與大角相連，與小角則在上緣外側相接', 'The central quadrilateral plate of the hyoid bone, convex in front and concave behind, continuous at each side with the greater horn and bearing the lesser horn near its upper border'),
+    相關關節: e('兩側與大角之間起初為軟骨結合，成年後多融合；小角以滑膜關節與其相接', 'It is joined to each greater horn by a synchondrosis that usually fuses in adults, and to each lesser horn by a small synovial joint'),
+    附著肌肉: e('肌肉：頦舌骨肌、下頜舌骨肌、胸骨舌骨肌、肩胛舌骨肌與甲狀舌骨肌附著，舌骨舌肌起於其外側部', 'Muscles: geniohyoid, mylohyoid, sternohyoid, omohyoid and thyrohyoid attach, and hyoglossus arises from its outer part'),
+  },
+  'greater horn of hyoid': {
+    主要標誌: e('舌骨體兩側向後外方伸出的長骨突，末端形成小結節', 'The long bony process extending backward and outward from each side of the hyoid body, ending in a small knob'),
+    相關關節: e('與舌骨體起初為軟骨結合，成年後多融合；末端藉外側甲狀舌骨韌帶與甲狀軟骨上角相連', 'Joined to the body by a synchondrosis that usually fuses in adults; its tip is tied to the superior horn of the thyroid cartilage by the lateral thyrohyoid ligament'),
+    附著肌肉: e('肌肉：舌骨舌肌起於其上緣，中咽縮肌與甲狀舌骨肌附著；其他附著：甲狀舌骨膜附著於上緣', 'Muscles: hyoglossus arises from its upper edge, and middle pharyngeal constrictor and thyrohyoid attach; other attachment: the thyrohyoid membrane is fixed to its upper border'),
+  },
+  'lesser horn of hyoid': {
+    主要標誌: e('舌骨體與大角相接處向上突出的小圓錐形骨突', 'The small conical projection that rises from the junction of the body and greater horn of the hyoid bone'),
+    相關關節: e('與舌骨體以小的滑膜關節相連，老年時常融合', 'Joined to the body by a small synovial joint that often fuses in old age'),
+    附著肌肉: e('肌肉：中咽縮肌的一部分纖維（軟骨咽部）起於其上；其他附著：莖突舌骨韌帶附著於其尖端', 'Muscles: the chondropharyngeal fibres of middle pharyngeal constrictor arise from it; other attachment: the stylohyoid ligament is fixed to its tip'),
+  },
+  'sternal angle': {
+    主要標誌: e('胸骨柄與胸骨體相接處形成的橫行隆起，在體表可摸到，是胸骨前面的明顯標誌', 'The transverse ridge at the junction of the manubrium and body of the sternum, easily felt through the skin as a landmark on the front of the sternum'),
+    相關關節: e('胸骨柄結合（胸骨柄與胸骨體之間的軟骨連結），兩側與第二肋軟骨相接', 'The manubriosternal joint, a cartilaginous joint between the manubrium and the body, with the second costal cartilage meeting the sternum at each side'),
+    附著肌肉: e('肌肉：無；其他：水平約相當第四與第五胸椎間，常與氣管分叉及主動脈弓的起止處同一水平，是計數肋骨的起點', 'Muscles: none; other: it lies at about the level of the disc between the fourth and fifth thoracic vertebrae, usually level with the bifurcation of the trachea and the beginning and end of the aortic arch, and it is the starting point for counting ribs'),
+  },
+  'thyroid notch': {
+    主要標誌: e('甲狀軟骨上緣正中的淺 V 形凹陷，位於兩側甲狀軟骨板在前方相接之處，喉結的上方', 'The shallow V-shaped notch in the midline of the upper border of the thyroid cartilage, where the two laminae meet in front, above the laryngeal prominence'),
+    相關關節: e('位於甲狀軟骨，不形成關節；上方為舌骨', 'Lies on the thyroid cartilage and forms no joint; the hyoid bone lies above it'),
+    附著肌肉: e('肌肉：無；其他附著：甲狀舌骨膜附著於甲狀軟骨上緣，正中增厚成正中甲狀舌骨韌帶', 'Muscles: none; other attachment: the thyrohyoid membrane is fixed to the upper border of the thyroid cartilage, and thickens in the midline as the median thyrohyoid ligament'),
+  },
+  'thyroid prominence': {
+    主要標誌: e('甲狀軟骨兩片軟骨板在前方相合所形成的垂直隆起，即喉結，男性較明顯，女性夾角較大', 'The vertical projection formed where the two laminae of the thyroid cartilage meet in front, known as the laryngeal prominence, more marked in men because the angle between the laminae is smaller than in women'),
+    相關關節: e('位於甲狀軟骨，不形成關節；下方連接環甲正中韌帶與環狀軟骨', 'Lies on the thyroid cartilage and forms no joint; below it the median cricothyroid ligament leads to the cricoid cartilage'),
+    附著肌肉: e('肌肉：無；其他附著：甲狀會厭韌帶與兩側聲帶韌帶、前庭韌帶的前端附著於其內面', 'Muscles: none; other attachment: the thyroepiglottic ligament and the front ends of the vocal and vestibular ligaments are fixed to its inner surface'),
+  },
+});
+CARD_EXTRAS['zygomatico-orbital foramen'] = CARD_EXTRAS['zygomaticoorbital foramen'];
+CARD_EXTRAS['groove for middle meningeal artery'] = CARD_EXTRAS['groove for middle meningeal vessels'];
+CARD_EXTRAS['infraorbital groove and canal'] = CARD_EXTRAS['infraorbital groove'];
+CARD_EXTRAS['spine of sphenoid'] = CARD_EXTRAS['spine of sphenoid bone'];
+CARD_EXTRAS['sphenoidal spine'] = CARD_EXTRAS['spine of sphenoid bone'];
+// ===== B2 end =====
