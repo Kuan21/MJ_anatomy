@@ -29,6 +29,7 @@ import occipitalAponeurosis from '../paokao-structures/occipital-aponeurosis.mjs
 import neckLymphatics from '../paokao-structures/neck-lymphatics.mjs';
 import pelvisRegions from '../paokao-structures/pelvis-regions.mjs';
 import pelvisOrganRegions from '../paokao-structures/pelvis-organ-regions.mjs';
+import pelvisPerineumRegions from '../paokao-structures/pelvis-perineum-regions.mjs';
 import lumbosacralPlexus from '../paokao-structures/lumbosacral-plexus.mjs';
 import neckSchematic from '../paokao-structures/neck-schematic.mjs';
 import retropharyngealSpace from '../paokao-structures/retropharyngeal-space.mjs';
@@ -59,6 +60,7 @@ export function buildAll() {
   lateSpecs.push(...headneckPharynx(U));   // pharynx, nasal mucosa (Z-Anatomy), superior and middle conchae (ethmoid regions), tonsils, last so earlier ids stay
   lateSpecs.push(...headneckLarynxFolds(U));   // vocal and vestibular folds and the laryngeal ventricle (schematic bands), last so earlier ids stay
   lateSpecs.push(...pelvisOrganRegions(U));   // marks on the pelvic organs (scripts/paokao-structures/pelvis-organ-regions.mjs), last so earlier ids stay
+  lateSpecs.push(...pelvisPerineumRegions(U));   // peritoneal fossae and pouches of the pelvis (scripts/paokao-structures/pelvis-perineum-regions.mjs), last so earlier ids stay
   for (const s of [...specs, ...lateSpecs]) {
     const pieces = [];
     for (const t of s.tubes ?? []) pieces.push(U.tube(t.pts, t.r[0], t.r[1] ?? t.r[0], t.samples ?? 24, t.sides ?? 12));
