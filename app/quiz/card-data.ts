@@ -806,6 +806,31 @@ Object.assign(CARD_EXTRAS, {
     走向: e('與前庭耳蝸神經同入內耳道，穿過顳骨內的顏面神經管，由莖乳突孔出顱；進入腮腺後分成顳支、顴支、頰支、下頜緣支與頸支；鼓索神經在顏面神經管內分出，之後與舌神經會合', 'Enters the internal acoustic meatus with the vestibulocochlear nerve, runs through the facial canal of the temporal bone and exits at the stylomastoid foramen; within the parotid gland it divides into temporal, zygomatic, buccal, marginal mandibular and cervical branches; the chorda tympani leaves it in the facial canal and later joins the lingual nerve'),
     支配範圍: e('運動：顏面表情肌（頸支支配闊頸肌）、莖突舌骨肌、二腹肌後腹、鐙骨肌；感覺：舌前三分之二的味覺；副交感：淚腺、頜下腺、舌下腺', 'Motor to the muscles of facial expression (the cervical branch supplies platysma), stylohyoid, posterior belly of digastric and stapedius; taste of the front two-thirds of the tongue; parasympathetic to the lacrimal, submandibular and sublingual glands'),
   },
+  'temporal branch of facial nerve': {
+    來源: e('顏面神經在腮腺內分出的最上一支（顳顏面幹）', 'The uppermost branch of the facial nerve, given off within the parotid gland (temporofacial division)'),
+    走向: e('由腮腺上緣穿出，在皮下越過顴弓向上，走向顳部與額部', 'Leaves the upper border of the parotid gland and crosses the zygomatic arch under the skin towards the temple and forehead'),
+    支配範圍: e('額肌、眼輪匝肌上部、皺眉肌與耳前、耳上肌；受損時同側不能抬眉、皺額', 'Frontalis, the upper part of orbicularis oculi, corrugator supercilii and the anterior and superior auricular muscles; when injured the eyebrow on that side cannot be raised'),
+  },
+  'zygomatic branch of facial nerve': {
+    來源: e('顏面神經在腮腺內分出的分支（顳顏面幹）', 'A branch of the facial nerve given off within the parotid gland (temporofacial division)'),
+    走向: e('由腮腺前上緣穿出，越過顴骨向前，到眼外眥附近', 'Leaves the anterosuperior border of the parotid gland and runs forward over the zygomatic bone to the lateral angle of the eye'),
+    支配範圍: e('眼輪匝肌（尤其下部，閉眼）與顴肌；受損時同側閉眼無力', 'Orbicularis oculi (especially its lower part, closing the eye) and the zygomatic muscles; when injured the eye on that side cannot close firmly'),
+  },
+  'buccal branch of facial nerve': {
+    來源: e('顏面神經在腮腺內分出的分支，通常有數支', 'Branches of the facial nerve given off within the parotid gland, usually several'),
+    走向: e('由腮腺前緣穿出，與腮腺管平行、在咬肌表面向前，到頰部、上唇與鼻旁', 'Leave the anterior border of the parotid gland and run forward over masseter, parallel to the parotid duct, to the cheek, upper lip and side of the nose'),
+    支配範圍: e('頰肌、口輪匝肌上部、提上唇肌群、顴大小肌與鼻肌；與頰神經（三叉神經，感覺）不同', 'Buccinator, the upper part of orbicularis oris, the elevators of the upper lip, zygomaticus major and minor and nasalis; not the same as the buccal nerve (trigeminal, sensory)'),
+  },
+  'marginal mandibular branch of facial nerve': {
+    來源: e('顏面神經在腮腺內分出的分支（頸顏面幹）', 'A branch of the facial nerve given off within the parotid gland (cervicofacial division)'),
+    走向: e('由腮腺下端穿出，沿下頜骨下緣附近向前，在闊頸肌深面越過顏面動脈與顏面靜脈，到下唇與頦部', 'Leaves the lower end of the parotid gland and runs forward near the lower border of the mandible, deep to platysma and across the facial artery and vein, to the lower lip and chin'),
+    支配範圍: e('降口角肌、降下唇肌、頦肌與口輪匝肌下部；頜下腺手術時容易受損，受損時同側下唇不能下拉', 'Depressor anguli oris, depressor labii inferioris, mentalis and the lower part of orbicularis oris; at risk in surgery on the submandibular gland, when the lower lip on that side cannot be drawn down'),
+  },
+  'cervical branch of facial nerve': {
+    來源: e('顏面神經在腮腺內分出最下一支（頸顏面幹）', 'The lowest branch of the facial nerve, given off within the parotid gland (cervicofacial division)'),
+    走向: e('由腮腺下端穿出，在下頜角後下方向下進入頸部，走在闊頸肌深面', 'Leaves the lower end of the parotid gland and descends behind and below the angle of the mandible into the neck, deep to platysma'),
+    支配範圍: e('闊頸肌', 'Platysma'),
+  },
   'trigeminal nerve (v)': {
     來源: e('第五對腦神經，自腦橋外側面出腦，有較粗的感覺根與較細的運動根', 'Cranial nerve V, leaving the lateral pons with a large sensory root and a small motor root'),
     走向: e('感覺根連到顳骨岩部尖端的三叉神經節，再分成眼神經、上頜神經與下頜神經三支；運動根繞過神經節下方，只加入下頜神經', 'The sensory root joins the trigeminal ganglion at the apex of the petrous temporal bone and divides into the ophthalmic, maxillary and mandibular nerves; the motor root passes beneath the ganglion and joins only the mandibular nerve'),
@@ -4378,7 +4403,7 @@ Object.assign(CARD_EXTRAS, {
   'sigmoid mesocolon': {
     附著: e('乙狀結腸的腹膜繫膜，根部呈倒 V 形，左支沿左腰大肌內側緣與髂窩上行，右支向下走到第三薦椎前方，在此續於直腸的腹膜', 'The peritoneal fold supporting the sigmoid colon, its root shaped like an inverted V, one limb running up along the medial border of left psoas major and the iliac fossa and the other down in front of the third sacral vertebra, where it passes into the peritoneum of the rectum'),
     毗鄰: e('兩層腹膜之間含乙狀結腸動脈、上直腸動脈及其靜脈、淋巴管與神經；根部兩支夾角處的深面有左輸尿管與左髂總血管分叉經過', 'Between its two layers run the sigmoid arteries, superior rectal vessels, lymphatics and nerves; the left ureter and the bifurcation of the left common iliac vessels pass deep to the angle between the two limbs of its root'),
-    作用: e('讓乙狀結腸有較大的活動度並供給血管神經；但活動度過大時可使乙狀結腸扭轉，在其根部兩側形成乙狀結腸間隱窩', 'Gives the sigmoid colon considerable mobility and carries its vessels and nerves; excessive mobility can allow the sigmoid colon to twist, and the intersigmoid recess lies at its root'),
+    作用: e('讓乙狀結腸有較大的活動度並供給血管神經；活動度過大時，乙狀結腸可能沿繫膜扭轉。根部倒 V 形的頂點處有一個小腹膜凹陷，即乙狀結腸間隱窩，開口朝下，左輸尿管在它後方經過', 'Gives the sigmoid colon considerable mobility and carries its vessels and nerves; too much mobility can let the sigmoid colon twist on its mesocolon. A single small peritoneal pocket, the intersigmoid recess, lies at the apex of the inverted V of the root and opens downwards, with the left ureter passing behind it'),
   },
   'root of mesentery': {
     附著: e('小腸繫膜附著於後腹壁的斜線，由左側第二腰椎旁的十二指腸空腸曲開始，向右下斜行，終於右薦髂關節附近的迴盲部處', 'The oblique line along which the mesentery is attached to the posterior abdominal wall, running from the duodenojejunal flexure at the left of the second lumbar vertebra down and to the right to the ileocolic junction near the right sacro-iliac joint'),
@@ -4402,7 +4427,7 @@ Object.assign(CARD_EXTRAS, {
   },
   'taenia omentalis': {
     附著: e('結腸三條縱行肌帶之一，在橫結腸為大網膜附著處，在其他部位多靠近腸脂垂排列', 'One of the three longitudinal muscle bands of the colon; on the transverse colon it marks the attachment of the greater omentum, and elsewhere the omental appendices are arranged close to it'),
-    毗鄰: e('與結腸繫膜帶、游離結腸帶並列，三條帶在闌尾根部匯合；位置隨結腸各段而變，在橫結腸為朝後上方、大網膜附著的一條', 'Lies alongside the mesocolic and free bands, and all three converge at the base of the appendix; on the transverse colon it is the posterosuperior band to which the greater omentum is attached'),
+    毗鄰: e('與結腸繫膜帶、游離結腸帶並列，三條帶在闌尾根部匯合；位置隨結腸各段而變，在橫結腸為朝前上方、大網膜附著的一條', 'Lies alongside the mesocolic and free bands, and all three converge at the base of the appendix; on the transverse colon it is the anterosuperior band to which the greater omentum is attached'),
     作用: e('由結腸壁外層縱走肌聚集而成，使結腸縮短並形成結腸袋，也是術中辨認結腸與找尋闌尾的標誌', 'Formed by the gathered outer longitudinal muscle of the colon, it shortens the colon and forms the haustra, and serves as a guide to the colon and to the appendix at operation'),
   },
   'sacrospinous ligament': {
