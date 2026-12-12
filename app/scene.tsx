@@ -45,6 +45,8 @@ import paokaoCards from './mj-paokao.json';
 import bodyNerveData from './biomechanics-v2/body-nerve-bindings.json';
 import blockedOverlay from './biomechanics-v2/blocked-overlay-meshes.json';
 const blockedOverlayMeshes=new Set<string>(blockedOverlay.names);
+/** Peripheral-nerve-layer meshes left out of the main view on purpose: mesh name → reason (NV-01). Everything else in the layer loads. */
+const headNerveExclusions:Record<string,string>={};
 import {nerveChunkScene,type NerveCatalogue} from './nerve-stream';
 import {LUNG_CATEGORY,lungStackRank,type LungCategoryKey} from './mj-lung-categories';
 import {surfaceBorderFade,smoothNormalsByPlace,solidRimDistance} from './mj-surface-edge';
@@ -211,17 +213,16 @@ export default function AnatomyScene({atlas,state,onSelect,onClear,onLabelPick,o
     // Brain and brain-stem anatomy of this overlay (occipital cortex, vermis, medulla pyramids, nuclei) lies inside the skull: only the brain detail mode shows it.
     if(blockedOverlayMeshes.has(exactName))return;
     const spinalCordLike=/spinal cord|medulla spinalis/i.test(fullName);
-    const cranialNerveLike=/optic nerve|oculomotor|trochlear|trigeminal|abducens|facial nerve|vestibulocochlear|glossopharyngeal|vagus|accessory nerve|hypoglossal|cranial nerve/i.test(fullName);
     if(!nerveBindings[exactName]&&!bodyNerveBindings[exactName]&&!spinalCordLike&&!/nerve|ganglion|ganglia|plexus|ramus|rami|sympathetic trunk/i.test(exactName))return;
     if(hasNamedAncestor(o,/central nervous system/i)&&!spinalCordLike)return;
     if(/brain|cerebr|cerebell|\bgyrus\b|lobule|\blobe\b|hemisphere|white matter|gray matter|cortex|corpus callosum|thalam|hypothalam|hippocamp|amygdal|caudate|putamen|globus pallidus|internal capsule|colliculus|geniculate|midbrain|pons|medulla oblongata|fornix|commissure|ventricle|choroid plexus|optic chiasm|optic tract|pituitary|pineal/i.test(fullName)&&!spinalCordLike)return;
-    const geometry=o.geometry.clone();geometry.applyMatrix4(o.matrixWorld);geometry.computeBoundingBox();const geoCenter=geometry.boundingBox?.getCenter(new T.Vector3())??new T.Vector3(),geoSize=geometry.boundingBox?.getSize(new T.Vector3())??new T.Vector3();
+    const geometry=o.geometry.clone();geometry.applyMatrix4(o.matrixWorld);geometry.computeBoundingBox();const geoCenter=geometry.boundingBox?.getCenter(new T.Vector3())??new T.Vector3();
     // Fallback for the title geometry even if a future exporter renames it.
     if(geoCenter.x<-.58&&geoCenter.y>.68&&geoCenter.y<1.12)return;
-    // Some legacy CNS children have no useful anatomical node label. Reject
-    // broad intracranial sheets by geometry as well, while retaining slender
-    // cranial/peripheral nerves. The integrated brain model owns this volume.
-    if(!nerveBindings[exactName]&&!bodyNerveBindings[exactName]&&geoCenter.y>1.46&&Math.abs(geoCenter.x)<.22&&!cranialNerveLike&&!spinalCordLike&&(geoSize.x>.028||geoSize.z>.028))return;
+    // Meshes of this layer that are left out on purpose are listed by name with the reason (headNerveExclusions). An earlier rule dropped every mesh in the head wider
+    // than 28 mm, meant for unlabelled intracranial sheets; by now the name tests above catch those, and the rule only removed named peripheral nerves (inferior alveolar,
+    // lingual, nerve to mylohyoid, maxillary, ophthalmic, meningeal branch of the maxillary nerve, olfactory: NV-01), so it is gone.
+    if(headNerveExclusions[exactName])return;
     geometry.boundingSphere=new T.Sphere(new T.Vector3(0,.9,0),2.5);const position=geometry.getAttribute('position');if(!position)return;const material=nerveMaterialFor({...nerveBaseLook(spinalCordLike,/vein|venous/i.test(exactName)),lift:false,preview:0,range:0});geometry.computeBoundingBox();const nerveCenter=geometry.boundingBox?.getCenter(new T.Vector3())??new T.Vector3();
     const binding=nerveBindings[exactName];
     const mesh=new T.Mesh(geometry,material);mesh.name=exactName||fullName;mesh.frustumCulled=false;mesh.renderOrder=0;
