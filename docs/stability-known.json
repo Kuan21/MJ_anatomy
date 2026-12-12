@@ -173,7 +173,7 @@
   },
   "cuts|runtime:organ/organ-viewer.ts": {
    "name": "renderer clipping plane in organ/organ-viewer.ts",
-   "measure": 2,
+   "measure": 1,
    "reason": "section plane of the shared organ detail mode only (none, sagittal, coronal, horizontal; same cut feature as the brain, eye and ear detail modes; the main atlas is not affected): a cut view on purpose; the user decided 2026-11-16 that sections follow the shared template and approved this exception 2026-11-17"
   },
   "detached|FJ1981|shoulder flexion 150": {
@@ -1527,11 +1527,6 @@
   "penetration|FJ1996|FJ3345": {
    "name": "Right musculophrenic vein",
    "measure": 3,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2038|FJ3159": {
-   "name": "Right renal artery",
-   "measure": 3.2,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|FJ2055|FJ3387": {
@@ -4593,11 +4588,6 @@
    "name": "Marginal colic artery",
    "measure": 718,
    "reason": "faces coincide with Marginal artery of colon: two layers share the same surface; to be offset or one of them removed"
-  },
-  "zfight|FJ2046|FJ3476": {
-   "name": "Left renal artery",
-   "measure": 105,
-   "reason": "faces coincide with Trunk of left renal artery: two layers share the same surface; to be offset or one of them removed"
   },
   "zfight|FJ2122|FJ3530": {
    "name": "Left superficial epigastric vein",
