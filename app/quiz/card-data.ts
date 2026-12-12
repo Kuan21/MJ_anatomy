@@ -4595,16 +4595,16 @@ Object.assign(CARD_EXTRAS, {
     臨床意義: e('顱內腦膜中動脈破裂造成硬膜外血腫，常為凸透鏡狀；脊柱硬膜外腔是硬膜外麻醉與止痛的給藥位置', 'Rupture of the middle meningeal artery causes an extradural haematoma, typically lens-shaped; the spinal epidural space is where epidural anaesthesia and analgesia are given'),
   },
   'subdural space': {
-    位置: e('硬膜與蜘蛛膜之間的潛在間隙', 'The potential space between the dura mater and the arachnoid mater'),
-    邊界: e('外側為硬膜內層，內側為蜘蛛膜；兩者平時緊貼，只有受損時才成為真正的腔隙', 'The outer boundary is the inner layer of the dura and the inner boundary is the arachnoid; the two lie together unless injury opens the space'),
-    內容物: e('只有薄層液體；腦表面的橋靜脈穿過蜘蛛膜下腔與此間隙進入硬膜靜脈竇', 'Only a thin film of fluid; the bridging veins cross the subarachnoid space and this space from the cerebral surface to the dural venous sinuses'),
+    位置: e('硬膜與蛛網膜之間的潛在間隙', 'The potential space between the dura mater and the arachnoid mater'),
+    邊界: e('外側為硬膜內層，內側為蛛網膜；兩者平時緊貼，只有受損時才成為真正的腔隙', 'The outer boundary is the inner layer of the dura and the inner boundary is the arachnoid; the two lie together unless injury opens the space'),
+    內容物: e('只有薄層液體；腦表面的橋靜脈穿過蛛網膜下腔與此間隙進入硬膜靜脈竇', 'Only a thin film of fluid; the bridging veins cross the subarachnoid space and this space from the cerebral surface to the dural venous sinuses'),
     臨床意義: e('橋靜脈撕裂造成硬膜下血腫，多見於頭部外傷後，尤其是老年人與酗酒者，血腫沿腦表面呈新月形擴散', 'Tearing of the bridging veins causes a subdural haematoma after head injury, especially in older people and heavy drinkers, spreading in a crescent over the surface of the brain'),
   },
   'subarachnoid space': {
-    位置: e('蜘蛛膜與軟腦膜之間的腔隙，覆蓋腦與脊髓表面', 'The space between the arachnoid mater and the pia mater covering the surface of the brain and spinal cord'),
-    邊界: e('外層為蜘蛛膜，內層為軟腦膜；兩者之間有細小的蜘蛛膜小樑相連；脊髓段向下到第二薦椎高度結束', 'The outer boundary is the arachnoid and the inner is the pia; fine arachnoid trabeculae cross between them; in the spinal part the space ends at about the second sacral vertebra'),
+    位置: e('蛛網膜與軟腦膜之間的腔隙，覆蓋腦與脊髓表面', 'The space between the arachnoid mater and the pia mater covering the surface of the brain and spinal cord'),
+    邊界: e('外層為蛛網膜，內層為軟腦膜；兩者之間有細小的蛛網膜小樑相連；脊髓段向下到第二薦椎高度結束', 'The outer boundary is the arachnoid and the inner is the pia; fine arachnoid trabeculae cross between them; in the spinal part the space ends at about the second sacral vertebra'),
     內容物: e('腦脊髓液、腦與脊髓表面的動脈與靜脈、腦神經與脊神經根；在腦底處擴大成腦池，在腰部形成腰池，內有終絲與馬尾', 'Cerebrospinal fluid, the arteries and veins on the surface of the brain and cord, and the cranial and spinal nerve roots; it widens into cisterns at the base of the brain and forms the lumbar cistern containing the filum terminale and cauda equina'),
-    臨床意義: e('腦動脈瘤破裂造成蜘蛛膜下腔出血；腰椎穿刺在腰池取腦脊髓液，因為這裡沒有脊髓，風險較低', 'Rupture of a cerebral aneurysm causes subarachnoid haemorrhage; lumbar puncture samples cerebrospinal fluid from the lumbar cistern, where there is no spinal cord, which makes it relatively safe'),
+    臨床意義: e('腦動脈瘤破裂造成蛛網膜下腔出血；腰椎穿刺在腰池取腦脊髓液，因為這裡沒有脊髓，風險較低', 'Rupture of a cerebral aneurysm causes subarachnoid haemorrhage; lumbar puncture samples cerebrospinal fluid from the lumbar cistern, where there is no spinal cord, which makes it relatively safe'),
   },
   'danger triangle zone': {
     位置: e('顏面中部的三角形區域，由鼻根兩側延伸到上唇兩側的嘴角', 'A triangular area of the middle of the face running from the root of the nose to the corners of the mouth'),
