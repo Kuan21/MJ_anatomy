@@ -52,7 +52,7 @@ import {GALEA_COLOR,GALEA_EDGE_MM,GALEA_FRAG} from './mj-galea-shader';
 import {APONEUROSIS_COLOR,TENDON_COLOR} from './mj-tissue-colors';
 import {buildOwners,referenceMuscles} from './mj-owners';
 import {partVisibility,visibilityChanged} from './mj-part-visibility';
-import {perfMark,startPerf} from './perf-marks';
+import {perfMark,perfEnabled,startPerf} from './perf-marks';
 const bodyNerveBindings=bodyNerveData as Record<string,BodyRegion>;
 export interface AnatomyLoadStatus {loaded:number;total:number;systems:Record<string,number>;failed:string[];busy:boolean;interactive:boolean;supplementaryPending:number}
 // Selection colours: soft mint (#5DB89A) at 85 % strength; hover is a lighter tint of the same hue.
@@ -99,8 +99,8 @@ export default function AnatomyScene({atlas,state,onSelect,onClear,onLabelPick,o
   // used to download and decode beside it, which could push iPad Safari over
   // its per-tab memory limit before the progress card disappeared.
   const supplementaryQueue=createAssetQueue(abort.signal,2);
-  // Nerves and veins of the nerve layer are bound to the motion skeleton by weights that arrive in separate packages (skin weights, nerve packages).
-  // Until every one of them has been applied they stay hidden, so a nerve never shows in an unweighted, wrongly placed state.
+  // Nerves and veins of the nerve layer arrive in 63 packages. Each mesh is bound to the motion skeleton when it is installed (installNerve), so it is shown
+  // from that moment; `settling` only tells when the last package is in (used by the loading measurement).
   const settling={nerves:0,skin:0};
   const settlingKey=(label:string):keyof typeof settling|null=>label.startsWith('周邊神經')?'nerves':label==='皮膚權重'?'skin':null;
   const nervesReady=()=>settling.nerves===0&&settling.skin===0;
@@ -193,6 +193,8 @@ export default function AnatomyScene({atlas,state,onSelect,onClear,onLabelPick,o
    materials.push(material);nerveMaterials.set(key,material);return material;
   };
   const nerveBaseLook=(spinalCordLike:boolean,vein:boolean):Pick<NerveLook,'color'|'emissive'|'intensity'>=>spinalCordLike?{color:0xe8d9b8,emissive:0x493f2d,intensity:.10}:vein?{color:0x3f7bd0,emissive:0x0f2c5c,intensity:.28}:{color:0xf1cb4f,emissive:0x6b5100,intensity:.28};
+  // ?perf=1 only: a position fingerprint per nerve mesh and whether it is drawn, to check that a mesh shown early sits exactly where it sits after everything has loaded.
+  if(perfEnabled())(window as unknown as {__mjNerveHash?:()=>Record<string,[number,boolean]>}).__mjNerveHash=()=>{const out:Record<string,[number,boolean]>={};nerveMeshes.forEach((o,i)=>{const a=o.geometry.getAttribute('position').array as Float32Array;let h=0;for(let k=0;k<a.length;k++)h=(h*31+Math.round(a[k]*1e5))|0;out[`${i}:${o.name}`]=[h,o.visible&&nerveRoot.visible];});return out;};
   const installNerves=async(root:T.Group)=>{if(disposed)return;root.updateMatrixWorld(true);const sources:T.Mesh[]=[];root.traverse(o=>{if(o instanceof T.Mesh)sources.push(o);});
    let sliceStart=performance.now();
    for(const o of sources){
@@ -1307,9 +1309,11 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
     const nervesOn=s.visible.includes('nervous')&&(!s.isolate||!!selectedNerve.current);
     // Schematic veins (suboccipital plexus) live in the nerve mesh group but belong to the Veins system.
     const veinsOn=s.visible.includes('venous')&&!s.isolate;
-    nerveRoot.visible=(nervesOn||veinsOn)&&nervesReady();
+    // Every nerve mesh is fully bound (rest displacement, skin, body and spine carriers) when it is added, from the part catalogue alone and independent of the other
+    // packages, so each package shows as soon as it is installed instead of all 63 at once.
+    nerveRoot.visible=nervesOn||veinsOn;if(nervesOn||veinsOn)perfMark('第一批神經顯示');
     nerveMeshes.forEach(o=>{
-     if(!nervesReady()||(o.userData.mjVein?!veinsOn:!nervesOn)){o.visible=false;return;}
+     if(o.userData.mjVein?!veinsOn:!nervesOn){o.visible=false;return;}
      const name=(o.userData.mjExactName as string|undefined)||o.name,side=nerveSide(name),boundRegion=o.userData.bodyRegion as BodyRegion|undefined;
      const sideOk=ctx.focusSide==='both'||side==='both'||side===ctx.focusSide;
      if(s.nerveFilter&&!s.bodyMotion)o.visible=sideOk&&s.nerveFilter(name);

@@ -29,6 +29,7 @@ export default function FoxLoader({progress,trouble}:{progress:number;trouble:bo
  const [showCorner,setShowCorner]=useState(readFoxCorner);
  const cornerOn=useRef(showCorner);cornerOn.current=showCorner;
  const [walking,setWalking]=useState(!foxFinished);
+ const [deskShown,setDeskShown]=useState(foxFinished);
  useEffect(()=>{const f=(e:Event)=>setShowCorner(!!(e as CustomEvent<boolean>).detail);window.addEventListener(PREF_EVENT,f);return()=>window.removeEventListener(PREF_EVENT,f);},[]);
 
  useEffect(()=>{
@@ -91,7 +92,7 @@ export default function FoxLoader({progress,trouble}:{progress:number;trouble:bo
    if(disposed)return;
    fox?.classList.add('foxl-gone');
    cornerEl.classList.add('foxl-show');idle();
-   setWalking(false);
+   setWalking(false);setDeskShown(true);
   };
   const finish=()=>{
    if(finishing)return;
@@ -108,7 +109,15 @@ export default function FoxLoader({progress,trouble}:{progress:number;trouble:bo
   };
   if(foxFinished){cornerEl.classList.add('foxl-show');idle();}
   else document.body.classList.add('foxl-loading');
-  const onResize=()=>{if(!done&&fox)fox.style.left=(progressNow/100*window.innerWidth)+'px';};
+  // While loading, the fox's centre stays inside [half a fox + 8 px, left edge of the percentage text - 8 px - half a fox]: it keeps walking on the spot at the limit,
+  // so the whole fox and the percentage stay visible and never overlap. The rail itself still fills to the real progress.
+  const placeFox=()=>{
+   if(!fox)return;
+   const half=fox.offsetWidth/2||32.25,W=window.innerWidth,pctLeft=pctEl?pctEl.getBoundingClientRect().left:W-16-38;
+   const lo=half+8,hi=Math.max(lo,pctLeft-8-half);
+   fox.style.left=Math.min(hi,Math.max(lo,progressNow/100*W))+'px';
+  };
+  const onResize=()=>{if(!done)placeFox();};
   window.addEventListener('resize',onResize);
 
   ctl.current={
@@ -118,7 +127,7 @@ export default function FoxLoader({progress,trouble}:{progress:number;trouble:bo
     if(fillEl)fillEl.style.width=progressNow+'%';
     if(pctEl)pctEl.textContent=Math.round(progressNow)+'%';
     if(progressNow>=100){finish();return;}
-    if(fox)fox.style.left=(progressNow/100*window.innerWidth)+'px';
+    placeFox();
    },
    setTrouble(t){
     // a failed package keeps the loader below 100 %: bring the plain bar and its retry message back and let the fox stand still
@@ -136,6 +145,8 @@ export default function FoxLoader({progress,trouble}:{progress:number;trouble:bo
   };
   // eslint-disable-next-line react-hooks/exhaustive-deps
  },[]);
+ // The right tool column is a tall transparent block that would catch the pointer over the fox; while the desk is shown its empty parts let the pointer through.
+ useEffect(()=>{const on=deskShown&&showCorner;document.body.classList.toggle('foxl-corner-on',on);return()=>document.body.classList.remove('foxl-corner-on');},[deskShown,showCorner]);
  useEffect(()=>{ctl.current?.setProgress(progress);},[progress]);
  useEffect(()=>{ctl.current?.setTrouble(trouble);},[trouble]);
  return <>
