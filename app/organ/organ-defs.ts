@@ -18,6 +18,8 @@ export async function loadOrganDef(id: OrganId): Promise<OrganDef> {
     case 'abdominal-regions': return (await import('./organs/abdominal-regions')).ABDOMINAL_REGIONS;
     case 'abdominal-wall': return (await import('./organs/abdominal-wall')).ABDOMINAL_WALL;
     case 'abdominal-lymph': return (await import('./organs/abdominal-lymph')).ABDOMINAL_LYMPH;
+    case 'esophagus': return (await import('./organs/esophagus')).ESOPHAGUS;
+    case 'diaphragm': return (await import('./organs/diaphragm')).DIAPHRAGM;
   }
 }
 export type {OrganId};
