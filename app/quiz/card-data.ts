@@ -3321,6 +3321,7 @@ Object.assign(CARD_EXTRAS, {
   },
 });
 CARD_EXTRAS['renal hilum'] = CARD_EXTRAS['hilum of kidney'];
+CARD_EXTRAS['hypophysial fossa'] = CARD_EXTRAS['hypophyseal fossa'];
 // ===== LS1 end =====
 
 // ===== CA2 begin: abdominal grade-C items: colon wall features, sigmoid colon, splenic ligaments, duodenal fossae, small-bowel mucosa, pancreatic islets, splenic hilum, diaphragm crus, central tendon and hiatuses (card batch CA2). Standard anatomy only; a field we are not sure of stays out. =====
