@@ -183,6 +183,10 @@ The detail package (`models/organ/uterus/`, built by `scripts/organ-atlas/uterus
 
 The abdominal lymph detail package (`models/organ/abdominal-lymph/`, built by `scripts/organ-atlas/abdominal-lymph.mjs`) shows the lymph trunks of the abdomen. The abdominal aorta and its unpaired and iliac branches, the inferior vena cava, the left renal vein and the vertebrae T12–L5 are BodyParts3D meshes (CC BY 4.0), shown for orientation. The cisterna chyli, the start of the thoracic duct, the intestinal trunk and the right and left lumbar trunks are schematic tubes built in this project (示意模型) along the course given by the usual anatomical descriptions, kept clear of the neighbouring vessels, muscles and bones. The lymph node groups have no model (card only).
 
+## Diaphragm detail mode (橫膈)
+
+The diaphragm detail package (`models/organ/diaphragm/`, built by `scripts/organ-atlas/diaphragm.mjs`) shows the diaphragm of BodyParts3D (CC BY 4.0) with the oesophagus, stomach, aorta, inferior vena cava, psoas major muscles and the lower thoracic and upper lumbar skeleton (also BodyParts3D) for orientation. The diaphragm surface is cut along curved borders (no geometry is added): its parts (central tendon, sternal, costal and lumbar parts, right and left crura) and the margins of the oesophageal and vena caval hiatuses are labels on the triangles of that surface, placed by this project after the usual anatomical descriptions (schematic). The median, medial and lateral arcuate ligaments (bands) and the phrenico-oesophageal ligament (a thin cuff) are schematic shapes built in this project (示意模型) and contain no third-party geometry.
+
 ## Urinary bladder detail mode (膀胱)
 
 The bladder detail package (`models/organ/bladder/`, built by `scripts/organ-atlas/bladder.mjs`) shows the male bladder.

@@ -93,6 +93,12 @@ export const ORGAN_QUIZ: Record<OrganId, OrganQuiz> = {
     systems: ['viscera'], frame: {x: .1, z: [-.06, .08], organ: true},
     sections: [section('all', '全部腹部淋巴', 'Abdominal lymphatics'), section('trunks', '淋巴幹、乳糜池與胸管', 'Lymph trunks, cisterna chyli and thoracic duct')],
   },
+  diaphragm: {
+    label: '橫膈', english: 'Diaphragm', tag: '橫膈篇', blurb: '橫膈中央肌腱、胸骨部、肋骨部、腰部與左右橫膈腳，食道裂孔與腔靜脈裂孔，正中、內側、外側弓狀韌帶與橫膈食道韌帶',
+    scope: '採用橫膈詳細模型（解剖姿勢）。橫膈各部是標示在同一個橫膈模型表面上的區域，邊界為示意；兩個裂孔以表面環帶標示邊緣；弓狀韌帶與橫膈食道韌帶是依一般描述畫成的示意帶與示意薄套。主動脈裂孔只有資訊卡；食道、胃、大血管、腰大肌與骨骼只作定位，不出題。',
+    systems: ['viscera'], frame: {x: .13, z: [-.08, .11], organ: true},
+    sections: [section('all', '全部', 'All'), section('parts', '橫膈各部', 'Parts of the diaphragm'), section('openings', '裂孔', 'Openings'), section('ligaments', '韌帶', 'Ligaments')],
+  },
   prostate: {
     label: '前列腺與精囊', english: 'Prostate and seminal vesicles', tag: '前列腺篇', blurb: '前列腺的各帶、底與尖，前列腺管、射精管、前列腺小囊與精阜，精囊與輸精管骨盆段',
     scope: '採用前列腺與精囊詳細模型（男性，解剖姿勢，由前方觀看）。前列腺與各帶、管道、精囊與輸精管骨盆段由參考圖譜的男性前列腺模型對位到圖譜的前列腺與精囊後修改而成；各帶是標示在同一個前列腺表面上的位置，邊界為示意。被膜、靜脈叢、前列腺尿道、輸精管壺腹、前列腺的葉與尿道球腺只有資訊卡。',
