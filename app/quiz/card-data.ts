@@ -3275,10 +3275,10 @@ Object.assign(CARD_EXTRAS, {
     位置: e('尾葉，位於肝臟面後上方，在下腔靜脈與靜脈韌帶裂之間', 'The caudate lobe, on the back of the visceral surface between the inferior vena cava and the fissure for the ligamentum venosum'),
     毗鄰: e('前方為肝門，後方鄰下腔靜脈與右膈腳，左側貼小網膜上部', 'Anterior to it lies the porta hepatis, behind it the inferior vena cava and right crus of the diaphragm, and on its left it touches the upper lesser omentum'),
     血液供應: e('門靜脈左、右支與肝左、右動脈雙側供應；肝短靜脈直接注入下腔靜脈', 'Supplied from both sides by the left and right portal branches and hepatic arteries; short hepatic veins drain directly into the inferior vena cava'),
-    作用: e('血管與膽管來自左右兩側，是唯一不經肝左、中、右靜脈引流的肝段；右半肝或左半肝病變時常被保留', 'Its vessels and ducts arise from both sides and it drains directly to the vena cava rather than through the main hepatic veins, so it is often spared when one hemiliver is diseased'),
+    作用: e('血管與膽管來自左右兩側，是唯一不經肝左、中、右靜脈引流的肝段；在某些肝靜脈阻塞性病變中常相對保留，甚至代償肥大', 'Its vessels and ducts arise from both sides and it drains directly to the vena cava rather than through the main hepatic veins, so it is often relatively spared, or even enlarges to compensate, in some hepatic venous outflow obstruction'),
   },
   'segment ii of liver': {
-    位置: e('左外側部的上段，位於鐮狀韌帶左側、肝左靜脈的上方', 'The upper part of the left lateral division, left of the falciform ligament and above the plane of the left hepatic vein'),
+    位置: e('左外側部的上段，位於鐮狀韌帶左側、肝左靜脈的後上方', 'The upper part of the left lateral division, left of the falciform ligament and posterosuperior to the plane of the left hepatic vein'),
     毗鄰: e('上方貼膈，前方為前腹壁，下方接第三段，右側以鐮狀韌帶與第四段為界', 'Its upper side lies against the diaphragm, in front is the anterior abdominal wall, below is segment III, and on its right the falciform ligament separates it from segment IV'),
     血液供應: e('來自門靜脈左支與肝左動脈的分支；血流經肝左靜脈回流', 'Supplied by branches of the left portal vein and left hepatic artery, and drained by the left hepatic vein'),
     作用: e('與第三段合稱左外側段，可一併切除；影像上以肝左靜脈與門靜脈左支定位', 'Together with segment III it forms the left lateral segment and can be resected as a unit; on imaging it is located by the left hepatic vein and left portal branch'),
@@ -3290,7 +3290,7 @@ Object.assign(CARD_EXTRAS, {
     作用: e('與第二段合稱左外側段，左外側段切除多以此二段為範圍', 'Together with segment II it makes up the left lateral segment, the unit usually removed in a left lateral sectionectomy'),
   },
   'segment iv of liver': {
-    位置: e('左內側部，位於鐮狀韌帶與肝中靜脈之間，臟面包含方形葉，分上、下兩部（IVa、IVb）', 'The left medial division between the falciform ligament and the middle hepatic vein; on the visceral surface it includes the quadrate lobe and it is divided into upper and lower parts (IVa and IVb)'),
+    位置: e('左內側部，位於鐮狀韌帶與肝中靜脈之間，臟面的方形葉屬下部，並以門靜脈左支橫平面分為上、下兩部（IVa、IVb）', 'The left medial division between the falciform ligament and the middle hepatic vein; the quadrate lobe on the visceral surface belongs to its lower part, and a transverse plane through the left portal branch divides it into upper and lower parts (IVa and IVb)'),
     毗鄰: e('後方為肝門，右側緊鄰膽囊窩，左側為鐮狀韌帶和肝圓韌帶裂', 'Behind it lies the porta hepatis, on its right the gallbladder fossa, and on its left the falciform ligament and the fissure for the ligamentum teres'),
     血液供應: e('來自門靜脈左支與肝左動脈的分支；血流經肝中靜脈回流', 'Supplied by branches of the left portal vein and left hepatic artery, and drained mainly by the middle hepatic vein'),
     作用: e('在功能上屬左半肝；與右半肝以肝中靜脈所在平面為界，是左半肝切除與擴大右半肝切除的範圍標誌', 'Functionally part of the left hemiliver; the plane of the middle hepatic vein separates it from the right hemiliver and marks the limit of left and extended right hepatectomy'),
@@ -3299,7 +3299,7 @@ Object.assign(CARD_EXTRAS, {
     位置: e('右前部的下段，位於肝中靜脈與肝右靜脈之間、門靜脈右支橫平面以下', 'The lower part of the right anterior division, between the middle and right hepatic veins and below the transverse plane of the right portal branch'),
     毗鄰: e('下方鄰膽囊與結腸右曲，內側緊接第四段', 'Below it lie the gallbladder and the right colic flexure, and medially it adjoins segment IV'),
     血液供應: e('來自門靜脈右前支與肝右動脈的分支；血流經肝中靜脈與肝右靜脈回流', 'Supplied by branches of the right anterior portal vein and right hepatic artery, and drained by the middle and right hepatic veins'),
-    作用: e('膽囊切除或右前部病變時的重要定位段；與第八段合稱右前部', 'An important landmark segment for gallbladder and right anterior surgery; with segment VIII it forms the right anterior part'),
+    作用: e('膽囊窩位於第四與第五段交界，是辨認第五段的標誌；與第八段合稱右前部', 'The gallbladder fossa lies at the boundary of segments IV and V and is a landmark for segment V; with segment VIII it forms the right anterior part'),
   },
   'segment vi of liver': {
     位置: e('右後部的下段，位於肝右靜脈外側、門靜脈右支橫平面以下', 'The lower part of the right posterior division, lateral to the right hepatic vein and below the transverse plane of the right portal branch'),
@@ -3317,7 +3317,7 @@ Object.assign(CARD_EXTRAS, {
     位置: e('右前部的上段，位於肝中靜脈與肝右靜脈之間、門靜脈右支橫平面以上', 'The upper part of the right anterior division, between the middle and right hepatic veins and above the transverse plane of the right portal branch'),
     毗鄰: e('上方緊貼膈穹隆，內側鄰第四段（IVa），下方接第五段', 'Its upper side lies against the dome of the diaphragm, medially it adjoins segment IVa, and below it is segment V'),
     血液供應: e('來自門靜脈右前支與肝右動脈的分支；血流經肝中靜脈與肝右靜脈回流', 'Supplied by branches of the right anterior portal vein and right hepatic artery, and drained by the middle and right hepatic veins'),
-    作用: e('位於右半肝上前方，與第五段合稱右前部；肝穹隆部病變多在此段', 'It lies at the top front of the right hemiliver and with segment V forms the right anterior part; lesions at the liver dome are usually here'),
+    作用: e('位於右半肝上前方，與第五段合稱右前部；肝穹隆部的病變常涉及此段', 'It lies at the top front of the right hemiliver and with segment V forms the right anterior part; lesions at the liver dome often involve this segment'),
   },
 });
 CARD_EXTRAS['renal hilum'] = CARD_EXTRAS['hilum of kidney'];
