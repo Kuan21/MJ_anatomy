@@ -154,10 +154,16 @@ export default function lumbosacralPlexus(U) {
     tubeSpec('Superior hypogastric plexus', '上腹下神經叢', [{pts, r: [.0015, .0015], samples: 16}, {pts: [pts[0], pts[1], pts[2]].map((p, k) => add(p, P(0, -.006, 0))), r: [.0011, .0011], samples: 14}, {pts: [pts[1], down[0]], r: [.0011, .001], samples: 8}, {pts: [pts[1], down[1]], r: [.0011, .001], samples: 8}],
       nerveCard(['Continuation of the aortic plexus below the aortic bifurcation, with the lumbar splanchnic nerves', '腹主動脈分叉以下主動脈叢的延續，並接受腰內臟神經'], ['Lies in front of L5 and the sacral promontory between the common iliac arteries and divides into the right and left hypogastric nerves (schematic model)', '位於 L5 與薦骨岬前方、兩側總髂動脈之間，分為左右腹下神經（示意模型）'], ['Presacral neurectomy for pelvic pain; injured in aortic and rectal surgery (retrograde ejaculation)', '盆腔痛可作薦前神經切除；主動脈與直腸手術損傷可致逆行射精']), {parent: LUMBAR[4]});
   }
+  clearTubes(U, out);
+  return out;
+}
+
+/** The bone clearance of the tubes above, also used by scripts/paokao-structures/abdomen-nerves.mjs (`more`: further bones to keep clear of, checked first). */
+export function clearTubes(U, out, more = []) {
   // Keep every tube out of the bones it runs beside (the stability check counts a nerve wall 2 mm or more inside a bone): sample each tube's path as the tube builder does, move
   // any point that is inside (or within its radius plus 1 mm of) a vertebra, disc, the sacrum (both versions) or the 12th rib out along the surface normal, smooth, and repeat;
   // the moved path becomes the tube's control points (one per sample).
-  const obstacles = ['Twelfth thoracic vertebra', ...LUMBAR, ...['first', 'second', 'third', 'fourth', 'fifth'].map(n => `Intervertebral disk of ${n} lumbar vertebra`), 'Sacrum @male', 'Sacrum @female', 'Right twelfth rib', 'Left twelfth rib', 'Right hip bone', 'Left hip bone', 'Right hip bone @female', 'Left hip bone @female'].map(n => {
+  const obstacles = [...more, 'Twelfth thoracic vertebra', ...LUMBAR, ...['first', 'second', 'third', 'fourth', 'fifth'].map(n => `Intervertebral disk of ${n} lumbar vertebra`), 'Sacrum @male', 'Sacrum @female', 'Right twelfth rib', 'Left twelfth rib', 'Right hip bone', 'Left hip bone', 'Right hip bone @female', 'Left hip bone @female'].map(n => {
     const pts = pointsOf(U.mesh(n)), lo = [0, 1, 2].map(a => Math.min(...pts.map(p => p[a])) - .02), hi = [0, 1, 2].map(a => Math.max(...pts.map(p => p[a])) + .02);
     return {n, lo, hi};
   });
@@ -218,5 +224,4 @@ export default function lumbosacralPlexus(U) {
     }
     t.pts = path; t.samples = path.length - 1;
   }
-  return out;
 }
