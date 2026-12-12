@@ -280,7 +280,7 @@ function chineseNameBase(name:string,system:SystemId){
   const nerveTerms:[string,string][]=[
    ['musculocutaneous','肌皮'],['suprascapular','肩胛上'],['dorsal scapular','肩胛背'],['long thoracic','胸長'],['thoracodorsal','胸背'],['anterior interosseous','前骨間'],['posterior interosseous','後骨間'],['medial antebrachial cutaneous','內側前臂皮'],['lateral antebrachial cutaneous','外側前臂皮'],['medial brachial cutaneous','內側上臂皮'],['posterior antebrachial cutaneous','後前臂皮'],['superficial branch of radial','橈神經淺支'],['deep branch of radial','橈神經深支'],['dorsal branch of ulnar','尺神經背支'],['palmar branch of median','正中神經掌支'],['palmar branch of ulnar','尺神經掌支'],['proper palmar digital','固有掌側指'],['common palmar digital','總掌側指'],['axillary','腋'],['median','正中'],['ulnar','尺'],['radial','橈'],['ophthalmic','眼'],['optic','視'],['oculomotor','動眼'],['trochlear','滑車'],['lacrimal','淚腺'],['frontal','額'],['nasociliary','鼻睫'],['ciliary','睫狀'],['ethmoidal','篩']
   ];
-  for(const [en,zh] of nerveTerms){if(x.includes(en))return side+zh+(zh.endsWith('支')?'':'神經');}
+  for(const [en,zh] of nerveTerms){if((` ${x} `).includes(` ${en} `))return side+zh+(zh.endsWith('支')?'':'神經');}   // whole words: "maxillary" is not "axillary" (NV-01)
   return side+'神經構造（'+base+'）';
  }
 
@@ -305,7 +305,8 @@ function displayEnglish(name:string,system:SystemId,part?:Part){
  let canonical=part?correctedPartName(part):name;
  if(system==='nervous'){
   const n=norm(stripSide(name));
-  const key=Object.keys(detailed).filter(k=>k.includes('nerve')&&n.includes(k)).sort((a,b)=>b.length-a.length)[0];
+  // whole words only (as detailKey): "maxillary nerve" contains the letters of "axillary nerve" but is not it (NV-01)
+  const key=Object.keys(detailed).filter(k=>k.includes('nerve')&&(` ${n} `).includes(` ${k} `)).sort((a,b)=>b.length-a.length)[0];
   if(key){
    const side=/\bleft\b|(?:^|\.)l(?:\.|$)/i.test(name)?'Left ':/\bright\b|(?:^|\.)r(?:\.|$)/i.test(name)?'Right ':'';
    canonical=side+key;
@@ -381,7 +382,8 @@ function baseStructureProfile(rawName:string,system:SystemId,part?:Part):Structu
  const english=displayEnglish(name,system,part);
  const chinese=chineseName(sourceName,system);
  const m=muscleFactsFor(sourceName);
- if(m&&(system==='muscular'||system==='cardiac'||/muscle/i.test(name))){
+ // a nerve named after its muscle ("nerve to mylohyoid muscle") keeps a nerve card (NV-01)
+ if(m&&system!=='nervous'&&(system==='muscular'||system==='cardiac'||/muscle/i.test(name))){
   const zh=chinese||m.chinese;
   return withCourseNotes({
    english,

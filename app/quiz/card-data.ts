@@ -4403,7 +4403,7 @@ Object.assign(CARD_EXTRAS, {
   'sigmoid mesocolon': {
     附著: e('乙狀結腸的腹膜繫膜，根部呈倒 V 形，左支沿左腰大肌內側緣與髂窩上行，右支向下走到第三薦椎前方，在此續於直腸的腹膜', 'The peritoneal fold supporting the sigmoid colon, its root shaped like an inverted V, one limb running up along the medial border of left psoas major and the iliac fossa and the other down in front of the third sacral vertebra, where it passes into the peritoneum of the rectum'),
     毗鄰: e('兩層腹膜之間含乙狀結腸動脈、上直腸動脈及其靜脈、淋巴管與神經；根部兩支夾角處的深面有左輸尿管與左髂總血管分叉經過', 'Between its two layers run the sigmoid arteries, superior rectal vessels, lymphatics and nerves; the left ureter and the bifurcation of the left common iliac vessels pass deep to the angle between the two limbs of its root'),
-    作用: e('讓乙狀結腸有較大的活動度並供給血管神經；但活動度過大時可使乙狀結腸扭轉，在其根部兩側形成乙狀結腸間隱窩', 'Gives the sigmoid colon considerable mobility and carries its vessels and nerves; excessive mobility can allow the sigmoid colon to twist, and the intersigmoid recess lies at its root'),
+    作用: e('讓乙狀結腸有較大的活動度並供給血管神經；活動度過大時，乙狀結腸可能沿繫膜扭轉。根部倒 V 形的頂點處有一個小腹膜凹陷，即乙狀結腸間隱窩，開口朝下，左輸尿管在它後方經過', 'Gives the sigmoid colon considerable mobility and carries its vessels and nerves; too much mobility can let the sigmoid colon twist on its mesocolon. A single small peritoneal pocket, the intersigmoid recess, lies at the apex of the inverted V of the root and opens downwards, with the left ureter passing behind it'),
   },
   'root of mesentery': {
     附著: e('小腸繫膜附著於後腹壁的斜線，由左側第二腰椎旁的十二指腸空腸曲開始，向右下斜行，終於右薦髂關節附近的迴盲部處', 'The oblique line along which the mesentery is attached to the posterior abdominal wall, running from the duodenojejunal flexure at the left of the second lumbar vertebra down and to the right to the ileocolic junction near the right sacro-iliac joint'),
@@ -4427,7 +4427,7 @@ Object.assign(CARD_EXTRAS, {
   },
   'taenia omentalis': {
     附著: e('結腸三條縱行肌帶之一，在橫結腸為大網膜附著處，在其他部位多靠近腸脂垂排列', 'One of the three longitudinal muscle bands of the colon; on the transverse colon it marks the attachment of the greater omentum, and elsewhere the omental appendices are arranged close to it'),
-    毗鄰: e('與結腸繫膜帶、游離結腸帶並列，三條帶在闌尾根部匯合；位置隨結腸各段而變，在橫結腸為朝後上方、大網膜附著的一條', 'Lies alongside the mesocolic and free bands, and all three converge at the base of the appendix; on the transverse colon it is the posterosuperior band to which the greater omentum is attached'),
+    毗鄰: e('與結腸繫膜帶、游離結腸帶並列，三條帶在闌尾根部匯合；位置隨結腸各段而變，在橫結腸為朝前上方、大網膜附著的一條', 'Lies alongside the mesocolic and free bands, and all three converge at the base of the appendix; on the transverse colon it is the anterosuperior band to which the greater omentum is attached'),
     作用: e('由結腸壁外層縱走肌聚集而成，使結腸縮短並形成結腸袋，也是術中辨認結腸與找尋闌尾的標誌', 'Formed by the gathered outer longitudinal muscle of the colon, it shortens the colon and forms the haustra, and serves as a guide to the colon and to the appendix at operation'),
   },
   'sacrospinous ligament': {
