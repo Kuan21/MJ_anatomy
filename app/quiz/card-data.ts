@@ -3504,9 +3504,9 @@ Object.assign(CARD_EXTRAS, {
     作用: e('把淚液由鼻淚管排入鼻腔，因此哭泣時會流鼻水', 'Receives tears from the nasolacrimal duct, which is why the nose runs during crying'),
   },
   'sphenoethmoidal recess': {
-    位置: e('鼻腔頂後部、上鼻甲後上方，位於蝶骨體前面與鼻中隔之間的小隙', 'A small space at the back of the roof of the nasal cavity above and behind the superior concha, between the front of the body of the sphenoid and the nasal septum'),
+    位置: e('鼻腔頂後部、上鼻甲後上方，位於蝶骨體前面與鼻中膈之間的小隙', 'A small space at the back of the roof of the nasal cavity above and behind the superior concha, between the front of the body of the sphenoid and the nasal septum'),
     組成: e('蝶竇開口於此隱窩', 'The sphenoid sinus opens into it'),
-    毗鄰: e('內側為鼻中隔，外側與下方為上鼻甲與上鼻道，上方為嗅區黏膜', 'Medially lies the nasal septum, laterally and below the superior concha and superior meatus, and above it the olfactory mucosa'),
+    毗鄰: e('內側為鼻中膈，外側與下方為上鼻甲與上鼻道，上方為嗅區黏膜', 'Medially lies the nasal septum, laterally and below the superior concha and superior meatus, and above it the olfactory mucosa'),
     血液供應: e('蝶顎動脈的分支與篩後動脈', 'Branches of the sphenopalatine artery and the posterior ethmoidal artery'),
     神經支配: e('眼神經的篩後神經與上頜神經的鼻後上支', 'The posterior ethmoidal nerve of the ophthalmic nerve and posterior superior nasal branches of the maxillary nerve'),
     作用: e('引流蝶竇的分泌物入鼻腔', 'Drains secretions of the sphenoid sinus into the nasal cavity'),
@@ -3536,9 +3536,9 @@ Object.assign(CARD_EXTRAS, {
   },
   'nasal septum': {
     位置: e('鼻腔正中線上的隔板，把左右鼻腔分開', 'The partition in the midline that separates the right and left nasal cavities'),
-    組成: e('後上方為篩骨垂直板，後下方為犁骨，前方為鼻中隔軟骨；下緣坐落於上頜骨與顎骨的鼻嵴，前下方還有鼻小柱的膜性部分；兩面覆有黏膜', 'The perpendicular plate of the ethmoid behind and above, the vomer behind and below, and the septal cartilage in front; its lower edge rests on the nasal crests of the maxilla and palatine bone, and a membranous part of the columella lies in front and below; both surfaces are covered by mucosa'),
+    組成: e('後上方為篩骨垂直板，後下方為犁骨，前方為鼻中膈軟骨；下緣坐落於上頜骨與顎骨的鼻嵴，前下方還有鼻小柱的膜性部分；兩面覆有黏膜', 'The perpendicular plate of the ethmoid behind and above, the vomer behind and below, and the septal cartilage in front; its lower edge rests on the nasal crests of the maxilla and palatine bone, and a membranous part of the columella lies in front and below; both surfaces are covered by mucosa'),
     毗鄰: e('兩側為左右鼻腔，上方接篩骨篩板與蝶骨體，下方接硬顎', 'The two nasal cavities lie on either side; above it is the cribriform plate of the ethmoid and the body of the sphenoid, and below is the hard palate'),
-    血液供應: e('篩前、篩後動脈（上部），蝶顎動脈的鼻中隔後支、大顎動脈與上唇動脈的中膈支（下部）；這些動脈在前下方吻合成基氏叢（鼻出血好發區）', 'Anterior and posterior ethmoidal arteries (upper part), the posterior septal branch of the sphenopalatine artery, the greater palatine artery and the septal branch of the superior labial artery (lower part); these anastomose in the anteroinferior part as Kiesselbach plexus, the usual site of nosebleeds'),
+    血液供應: e('篩前、篩後動脈（上部），蝶顎動脈的鼻中膈後支、大顎動脈與上唇動脈的中膈支（下部）；這些動脈在前下方吻合成基氏叢（鼻出血好發區）', 'Anterior and posterior ethmoidal arteries (upper part), the posterior septal branch of the sphenopalatine artery, the greater palatine artery and the septal branch of the superior labial artery (lower part); these anastomose in the anteroinferior part as Kiesselbach plexus, the usual site of nosebleeds'),
     神經支配: e('前上部為眼神經的前篩神經；後下部為上頜神經的鼻顎神經；嗅神經分布於上部黏膜', 'The front and upper part is supplied by the anterior ethmoidal nerve of the ophthalmic nerve, the back and lower part by the nasopalatine nerve of the maxillary nerve; olfactory nerves supply the upper mucosa'),
     作用: e('分隔兩側氣流並支持鼻背；偏曲常見，嚴重時可阻礙鼻腔通氣', 'Divides the airstreams and supports the bridge of the nose; deviation is common and may obstruct nasal breathing when marked'),
   },
@@ -3547,14 +3547,14 @@ Object.assign(CARD_EXTRAS, {
 // ===== H2 begin: head (grade C, second 40): nasal mucosa, palate and pharyngeal folds, frontal and facial bone landmarks, orbital walls and their grooves (card batch H2). Standard anatomy only; a field we are not sure of stays out. =====
 Object.assign(CARD_EXTRAS, {
   'nasal mucosa': {
-    位置: e('襯在鼻腔內壁、鼻中隔與鼻甲表面的黏膜（鼻前庭除外，那裡是皮膚），向外續接副鼻竇、鼻淚管與鼻咽的黏膜', 'The mucous membrane lining the walls, septum and conchae of the nasal cavity, except the vestibule, which is lined by skin; it continues into the paranasal sinuses, the nasolacrimal duct and the nasopharynx'),
-    組成: e('分呼吸部與嗅部：呼吸部占大部分，為有纖毛的假複層柱狀上皮，含杯狀細胞與漿液黏液腺，固有層內有豐富的靜脈叢（鼻甲處尤其發達）；嗅部在上鼻甲、鼻腔頂與鼻中隔上部，含嗅上皮', 'It has a respiratory part and an olfactory part: the respiratory part, which is most of it, is ciliated pseudostratified columnar epithelium with goblet cells and seromucous glands over a rich venous plexus, best developed on the conchae; the olfactory part covers the superior concha, the roof and the upper septum and contains olfactory epithelium'),
-    血液供應: e('蝶顎動脈（主要）、前篩與後篩動脈、大顎動脈與上唇動脈的分支；前下方的鼻中隔區動脈吻合成基氏叢', 'Chiefly the sphenopalatine artery, with the anterior and posterior ethmoidal arteries and branches of the greater palatine and superior labial arteries; arteries of the anteroinferior septum anastomose as Kiesselbach plexus'),
+    位置: e('襯在鼻腔內壁、鼻中膈與鼻甲表面的黏膜（鼻前庭除外，那裡是皮膚），向外續接副鼻竇、鼻淚管與鼻咽的黏膜', 'The mucous membrane lining the walls, septum and conchae of the nasal cavity, except the vestibule, which is lined by skin; it continues into the paranasal sinuses, the nasolacrimal duct and the nasopharynx'),
+    組成: e('分呼吸部與嗅部：呼吸部占大部分，為有纖毛的假複層柱狀上皮，含杯狀細胞與漿液黏液腺，固有層內有豐富的靜脈叢（鼻甲處尤其發達）；嗅部在上鼻甲、鼻腔頂與鼻中膈上部，含嗅上皮', 'It has a respiratory part and an olfactory part: the respiratory part, which is most of it, is ciliated pseudostratified columnar epithelium with goblet cells and seromucous glands over a rich venous plexus, best developed on the conchae; the olfactory part covers the superior concha, the roof and the upper septum and contains olfactory epithelium'),
+    血液供應: e('蝶顎動脈（主要）、前篩與後篩動脈、大顎動脈與上唇動脈的分支；前下方的鼻中膈區動脈吻合成基氏叢', 'Chiefly the sphenopalatine artery, with the anterior and posterior ethmoidal arteries and branches of the greater palatine and superior labial arteries; arteries of the anteroinferior septum anastomose as Kiesselbach plexus'),
     神經支配: e('一般感覺：前部來自眼神經的前篩神經，後部與下部來自上頜神經（鼻顎神經與鼻後外側支）；嗅覺由嗅神經傳導；腺體分泌由大岩神經經翼顎神經節的副交感纖維控制，交感纖維控制血管收縮', 'General sensation: the front from the anterior ethmoidal nerve of the ophthalmic nerve, the back and lower part from the maxillary nerve (nasopalatine and posterior lateral nasal branches); smell by the olfactory nerves; glandular secretion by parasympathetic fibres from the greater petrosal nerve relayed in the pterygopalatine ganglion, and vasoconstriction by sympathetic fibres'),
     作用: e('使吸入的空氣加溫、加濕並黏附塵粒，纖毛把黏液推向鼻咽；靜脈叢充血時黏膜腫脹，是感冒與過敏時鼻塞的原因', 'Warms and humidifies inspired air and traps particles, with the cilia sweeping mucus toward the nasopharynx; engorgement of its venous plexus swells the mucosa and causes the blocked nose of colds and allergy'),
   },
   'incisive foramen': {
-    主要標誌: e('硬顎前部中線上、中間兩顆切牙後方的孔，向上通入左右兩條門齒管，開口於鼻腔底；穿過鼻顎神經與蝶顎動脈的鼻中隔支', 'The opening in the midline of the front of the hard palate behind the central incisors, leading up through the incisive canals to the floor of the nasal cavity; it transmits the nasopalatine nerve and the septal branch of the sphenopalatine artery'),
+    主要標誌: e('硬顎前部中線上、中間兩顆切牙後方的孔，向上通入左右兩條門齒管，開口於鼻腔底；穿過鼻顎神經與蝶顎動脈的鼻中膈支', 'The opening in the midline of the front of the hard palate behind the central incisors, leading up through the incisive canals to the floor of the nasal cavity; it transmits the nasopalatine nerve and the septal branch of the sphenopalatine artery'),
     相關關節: e('不是關節面；位於左右上頜骨顎突會合處，與兩側的顎中縫相接', 'Not an articular surface; it lies where the palatine processes of the two maxillae meet, in line with the median palatine suture'),
     附著肌肉: e('沒有肌肉附著；表面覆有黏膜，其下方形成門齒乳頭', 'No muscle attaches; it is covered by mucosa that forms the incisive papilla over it'),
   },
@@ -3697,7 +3697,7 @@ Object.assign(CARD_EXTRAS, {
   'anterior nasal spine': {
     主要標誌: e('梨狀孔下緣中線的尖銳突起，由左右上頜骨在前方會合而成；向後連接鼻嵴', 'The sharp projection at the lower midline of the piriform aperture formed by the union of the two maxillae in front, continuous behind with the nasal crest'),
     相關關節: e('不是關節面；左右上頜骨在此以上頜間縫相接', 'Not an articular surface; the two maxillae meet here at the intermaxillary suture'),
-    附著肌肉: e('沒有主要肌肉附著；鼻中隔軟骨與鼻中隔的膜部附於其上', 'No major muscle attaches; the septal cartilage and the membranous part of the septum are fixed to it'),
+    附著肌肉: e('沒有主要肌肉附著；鼻中膈軟骨與鼻中膈的膜部附於其上', 'No major muscle attaches; the septal cartilage and the membranous part of the septum are fixed to it'),
   },
   'canine eminence': {
     主要標誌: e('上頜骨前面的垂直隆起，位於犬齒牙根的外側，內側為門齒窩，外側為犬齒窩', 'The vertical ridge on the front of the maxilla over the root of the canine tooth, with the incisive fossa medial to it and the canine fossa lateral to it'),
@@ -3887,6 +3887,231 @@ Object.assign(CARD_EXTRAS, {
   },
 });
 // ===== CA3 end =====
+
+// ===== S1 begin: head and neck spaces, triangles, cranial fossae, orbit, nasal cavity and eyelid parts (card batch S1). Standard anatomy only; a field we are not sure of stays out. =====
+Object.assign(CARD_EXTRAS, {
+  'anterior cranial fossa': {
+    位置: e('顱底最前方、最高的一個凹窩，向後以蝶骨小翼後緣與中顱窩分界', 'The most anterior and highest hollow of the cranial base, separated from the middle cranial fossa behind by the posterior edge of the lesser wing of the sphenoid'),
+    邊界: e('前方與側方為額骨；底由額骨眶部（眼眶頂）、篩骨篩板與蝶骨小翼及蝶骨體前部構成，後界為蝶骨小翼後緣與視神經溝前緣', 'Bounded in front and at the sides by the frontal bone; the floor is formed by the orbital part of the frontal bone (roof of the orbit), the cribriform plate of the ethmoid, the lesser wing and front of the body of the sphenoid; the back edge is the posterior border of the lesser wing and the front of the optic groove'),
+    內容物: e('大腦額葉及其下方的嗅球與嗅束；經篩板的嗅神經纖維與篩前動脈、靜脈及神經進入鼻腔，盲孔位於正中', 'The frontal lobes of the cerebrum with the olfactory bulbs and tracts beneath them; olfactory nerve fibres pass through the cribriform plate and the anterior ethmoidal vessels and nerve run to the nasal cavity, with the foramen cecum in the midline'),
+    臨床意義: e('篩板很薄，顱底骨折可累及此處，造成腦脊髓液自鼻漏出並可能傷及嗅神經而喪失嗅覺', 'The cribriform plate is thin, so fractures here can cause cerebrospinal fluid rhinorrhoea and injure the olfactory fibres, causing loss of smell'),
+  },
+  'middle cranial fossa': {
+    位置: e('位於前顱窩與後顱窩之間，外形似蝴蝶，中央為蝶骨體，兩側向外下延伸', 'Lies between the anterior and posterior cranial fossae, shaped like a butterfly with the body of the sphenoid in the centre and a deep lateral part on each side'),
+    邊界: e('前界為蝶骨小翼後緣；後界為顳骨岩部上緣與鞍背；外側壁由蝶骨大翼與顳骨鱗部構成，底由蝶骨大翼與顳骨岩部前面構成', 'In front, the posterior border of the lesser wing of the sphenoid; behind, the superior border of the petrous temporal bone and the dorsum sellae; the side walls are the greater wing of the sphenoid and the squamous temporal bone, and the floor is the greater wing and the anterior surface of the petrous temporal bone'),
+    內容物: e('中央的蝶鞍容納腦下垂體，兩側為海綿竇；側部容納顳葉；通道有視神經管、上眶裂、圓孔、卵圓孔、棘孔、破裂孔與頸動脈管的內口', 'The sella turcica in the centre holds the pituitary gland with the cavernous sinus on each side; the lateral parts hold the temporal lobes; the openings are the optic canal, superior orbital fissure, foramen rotundum, foramen ovale, foramen spinosum, foramen lacerum and the internal opening of the carotid canal'),
+    臨床意義: e('中腦膜動脈經棘孔入顱，沿顳骨鱗部內面行走；翼點一帶骨質薄，外傷時易傷及此動脈而形成硬膜外血腫', 'The middle meningeal artery enters through the foramen spinosum and runs on the inner surface of the squamous temporal bone; the bone is thin at the pterion, so injury here can tear the artery and cause an extradural haematoma'),
+  },
+  'posterior cranial fossa': {
+    位置: e('三個顱窩中最後方、最深的一個，位於小腦幕下方，容納後腦', 'The most posterior and deepest of the three cranial fossae, lying below the tentorium cerebelli and housing the hindbrain'),
+    邊界: e('前上方以顳骨岩部上緣與鞍背為界，後方與外側為枕骨與顳骨乳突部，底主要由枕骨構成，中央為枕骨大孔，後方以枕骨內粗隆為標誌', 'Bounded in front and above by the upper border of the petrous temporal bone and the dorsum sellae; behind and at the sides by the occipital bone and the mastoid part of the temporal bone; the floor is chiefly occipital bone with the foramen magnum in the centre and the internal occipital protuberance behind'),
+    內容物: e('小腦、腦橋與延腦；通道有枕骨大孔、內耳道、頸靜脈孔與舌下神經管，橫竇與乙狀竇的溝也位於此窩', 'The cerebellum, pons and medulla oblongata; the openings are the foramen magnum, internal acoustic meatus, jugular foramen and hypoglossal canal, and the grooves for the transverse and sigmoid sinuses lie here'),
+    臨床意義: e('此窩空間有限，後顱窩的腫瘤或出血可壓迫腦幹與第四腦室，阻礙腦脊髓液流動；枕骨大孔處壓力過高可造成小腦扁桃疝出', 'Space here is limited, so a mass or bleed can compress the brainstem and fourth ventricle and obstruct cerebrospinal fluid flow; high pressure can force the cerebellar tonsils down through the foramen magnum'),
+  },
+  'anterior triangle of the neck': {
+    位置: e('頸部前外側的三角形區域，位於下頜骨下方與頸前正中線之間', 'The triangular area of the front and side of the neck between the lower border of the mandible and the midline'),
+    邊界: e('前界為頸前正中線；後界為胸鎖乳突肌前緣；上界為下頜骨下緣與其向耳後的延長線；頂為頸部淺層的皮膚與頸闊肌，底為咽、喉與甲狀腺所在的臟器層', 'In front, the midline of the neck; behind, the anterior border of sternocleidomastoid; above, the lower border of the mandible and its line toward the mastoid; the roof is skin and platysma, and the floor is the layer of pharynx, larynx and thyroid gland'),
+    內容物: e('分為頜下三角、頦下三角、頸動脈三角與肌三角；含舌骨上肌群與舌骨下肌群、頸總動脈與內頸靜脈、迷走神經、舌下神經、甲狀腺與副甲狀腺及頸前淋巴結', 'Divided into the submandibular, submental, carotid and muscular triangles; contains the suprahyoid and infrahyoid muscles, the common carotid artery and internal jugular vein, the vagus and hypoglossal nerves, the thyroid and parathyroid glands and anterior cervical lymph nodes'),
+    臨床意義: e('氣管切開、頸動脈探查與甲狀腺手術都由此區進入；此區也用來觸診頸動脈搏動，並在正中定位氣管與甲狀腺', 'Tracheostomy, carotid exploration and thyroid surgery are approached through this region; it is also where the carotid pulse is felt and the trachea and thyroid gland are palpated in the midline'),
+  },
+  'posterior triangle of the neck': {
+    位置: e('頸部側方，胸鎖乳突肌後方的三角形區域', 'The triangular area at the side of the neck behind sternocleidomastoid'),
+    邊界: e('前界為胸鎖乳突肌後緣，後界為斜方肌前緣，底邊為鎖骨中三分之一；頂為深筋膜淺層與皮膚，底由頭夾肌、提肩胛肌與前、中、後斜角肌及其覆蓋的椎前筋膜構成', 'In front, the posterior border of sternocleidomastoid; behind, the anterior border of trapezius; below, the middle third of the clavicle; the roof is the investing fascia with skin, and the floor is formed by splenius capitis, levator scapulae and the scalene muscles covered by prevertebral fascia'),
+    內容物: e('副神經、頸神經叢的皮支（耳大神經、枕小神經、頸橫神經、鎖骨上神經）、臂神經叢的幹、肩胛上與頸橫動脈、外頸靜脈、鎖骨下動脈第三段與淋巴結', 'The accessory nerve, cutaneous branches of the cervical plexus (great auricular, lesser occipital, transverse cervical and supraclavicular nerves), the trunks of the brachial plexus, the suprascapular and transverse cervical arteries, the external jugular vein, the third part of the subclavian artery and lymph nodes'),
+    臨床意義: e('副神經位置表淺，此區的手術或外傷可傷及該神經而使斜方肌無力；也是做鎖骨上臂神經叢阻斷與頸淋巴結切片的區域', 'The accessory nerve lies superficially here, so surgery or injury can paralyse trapezius; the region is also used for supraclavicular brachial plexus block and cervical node biopsy'),
+  },
+  'carotid triangle': {
+    位置: e('頸前三角的一部分，位於喉與舌骨外側，是觸摸頸動脈搏動的位置', 'A part of the anterior triangle of the neck lying lateral to the larynx and hyoid bone, where the carotid pulse is felt'),
+    邊界: e('後界為胸鎖乳突肌前緣，前下界為肩胛舌骨肌上腹，上界為二腹肌後腹與莖突舌骨肌', 'Behind, the anterior border of sternocleidomastoid; in front and below, the superior belly of omohyoid; above, the posterior belly of digastric with stylohyoid'),
+    內容物: e('頸總動脈及其分叉成頸內、外頸動脈處與頸動脈體、內頸靜脈、迷走神經、舌下神經與其降支（頸襻上根）、副神經，以及甲狀腺上動脈、舌動脈與顏面動脈的起始部', 'The common carotid artery and its division into internal and external carotid arteries with the carotid body, the internal jugular vein, the vagus and hypoglossal nerves with the descending branch forming the upper root of the ansa cervicalis, the accessory nerve, and the origins of the superior thyroid, lingual and facial arteries'),
+    臨床意義: e('頸動脈內膜切除術與頸動脈竇、頸動脈體相關的檢查皆由此區進行；表淺的血管與神經在此區易受外傷', 'Carotid endarterectomy is approached here and the carotid sinus and body lie within it; the vessels and nerves are superficial and vulnerable to injury'),
+  },
+  'submandibular triangle': {
+    位置: e('頸前三角的一部分，位於下頜骨體下方，又稱二腹肌三角', 'A part of the anterior triangle lying below the body of the mandible, also called the digastric triangle'),
+    邊界: e('上界為下頜骨下緣；前下界為二腹肌前腹；後下界為二腹肌後腹與莖突舌骨肌；底為下頜舌骨肌與舌骨舌肌', 'Above, the lower border of the mandible; in front and below, the anterior belly of digastric; behind and below, the posterior belly of digastric with stylohyoid; the floor is mylohyoid and hyoglossus'),
+    內容物: e('頜下腺（淺部）、頜下淋巴結、顏面動脈與靜脈、舌下神經、下頜舌骨肌神經與頦下動脈', 'The superficial part of the submandibular gland, submandibular lymph nodes, facial artery and vein, hypoglossal nerve, nerve to mylohyoid and submental artery'),
+    臨床意義: e('頜下腺結石與口底、牙齒感染引起的淋巴結腫大常在此區表現；顏面動脈走過頜下腺後，在咬肌前緣繞過下頜骨下緣，該處可觸及搏動', 'Salivary stones of the submandibular gland and nodal swelling from mouth and teeth infection present here; after passing the submandibular gland the facial artery winds around the lower border of the mandible at the front edge of masseter, where its pulse can be felt'),
+  },
+  'submental region': {
+    位置: e('頸前部上方正中，位於下巴下方與舌骨之間', 'The upper midline of the front of the neck between the chin and the hyoid bone'),
+    邊界: e('兩側為左右二腹肌前腹，下界為舌骨體，頂為頦部皮膚與淺筋膜，底為左右下頜舌骨肌及其縫', 'On each side the anterior bellies of the two digastric muscles, below the body of the hyoid bone; the roof is the skin and superficial fascia of the chin and the floor is the two mylohyoid muscles and their raphe'),
+    內容物: e('頦下淋巴結、頦下動脈與靜脈、下頜舌骨肌神經的小支與少量脂肪', 'Submental lymph nodes, submental artery and vein, small branches of the nerve to mylohyoid and some fat'),
+    臨床意義: e('收納下唇中央、下頜門牙區與口底前部的淋巴，這些部位的感染或腫瘤可使頦下淋巴結腫大', 'Receives lymph from the middle of the lower lip, the lower front teeth region and the front of the floor of the mouth, so infections or tumours there can enlarge the submental nodes'),
+  },
+  'submandibular region': {
+    位置: e('位於下頜骨體與舌骨之間的頸前外側區，包含頜下三角及其淺面', 'The area of the front and side of the neck between the body of the mandible and the hyoid bone, including the submandibular triangle and the tissue over it'),
+    邊界: e('前方至下頜骨正中的頦部，後方達下頜角與腮腺下緣，下方至舌骨；深面為下頜舌骨肌，淺面為頸闊肌與皮膚', 'In front to the chin at the midline of the mandible, behind to the angle of the mandible and the lower edge of the parotid gland, below to the hyoid bone; deep is mylohyoid and superficial are platysma and skin'),
+    內容物: e('頜下腺、頜下淋巴結、顏面動脈與靜脈、舌下神經、舌神經（連結頜下神經節）', 'The submandibular gland, submandibular lymph nodes, facial artery and vein, hypoglossal nerve and the lingual nerve (connected to the submandibular ganglion)'),
+    臨床意義: e('口底與下排牙齒的感染可經此區擴散；切除頜下腺時需避開顏面動脈、舌下神經與下頜緣支（面神經）', 'Infection of the floor of the mouth and the lower teeth can spread through this area; removal of the submandibular gland must spare the facial artery, hypoglossal nerve and the marginal mandibular branch of the facial nerve'),
+  },
+  'infratemporal fossa': {
+    位置: e('位於下頜支內側、顱底下方的不規則空間，在顳窩的下方與其相續', 'An irregular space beneath the base of the skull, medial to the ramus of the mandible and continuous above with the temporal fossa'),
+    邊界: e('外側為下頜支與喙突；內側為翼外板與咽側壁；前方為上頜骨後面；上方為蝶骨大翼的顳下面；後方為鼓板、乳突與莖突，腮腺在後外側；下方開放，以內翼肌下緣為界，向下續於頸部', 'Lateral, the ramus and coronoid process of the mandible; medial, the lateral pterygoid plate and the side wall of the pharynx; in front, the back of the maxilla; above, the infratemporal surface of the greater wing of the sphenoid; behind, the tympanic plate, mastoid process and styloid process, with the parotid gland behind and lateral; below it is open, limited by the lower border of medial pterygoid, and continues down into the neck'),
+    內容物: e('內翼肌與外翼肌、上頜動脈及其分支、翼靜脈叢、下頜神經及其分支（下齒槽神經、舌神經、頰神經、耳顳神經）、鼓索與耳神經節', 'The medial and lateral pterygoid muscles, the maxillary artery and its branches, the pterygoid venous plexus, the mandibular nerve and its branches (inferior alveolar, lingual, buccal, auriculotemporal), the chorda tympani and the otic ganglion'),
+    臨床意義: e('下齒槽神經阻斷麻醉的針尖即進入此窩；此窩經翼上頜裂通翼顎窩，經卵圓孔與棘孔通中顱窩，所以感染可能向顱內擴散', 'The needle of an inferior alveolar nerve block enters this fossa; it communicates with the pterygopalatine fossa through the pterygomaxillary fissure and with the middle cranial fossa through the foramen ovale and foramen spinosum, so infection can spread into the skull'),
+  },
+  'pterygopalatine fossa': {
+    位置: e('位於顱底下方、上頜骨後方與翼突之間的狹小錐形空間，在顳下窩內側深處', 'A small pyramidal space beneath the base of the skull between the back of the maxilla and the pterygoid process, deep and medial to the infratemporal fossa'),
+    邊界: e('前方為上頜骨後面；後方為翼突基部與蝶骨大翼前面；內側為顎骨垂直板；上方為蝶骨體與大翼；外側經翼上頜裂通顳下窩', 'In front, the back of the maxilla; behind, the root of the pterygoid process and front of the greater wing of the sphenoid; medially, the perpendicular plate of the palatine bone; above, the body and greater wing of the sphenoid; laterally it opens into the infratemporal fossa through the pterygomaxillary fissure'),
+    內容物: e('翼顎神經節、上頜神經及其分支、上頜動脈第三段及其分支與翼管神經', 'The pterygopalatine ganglion, the maxillary nerve and its branches, the third part of the maxillary artery with its branches and the nerve of the pterygoid canal'),
+    臨床意義: e('是通向多個區域的交通點：經圓孔通中顱窩，經下眶裂通眼眶，經蝶顎孔通鼻腔，經大顎管通口腔；腫瘤或感染可經這些通道擴散', 'A crossroads linking several regions: through the foramen rotundum to the middle cranial fossa, the inferior orbital fissure to the orbit, the sphenopalatine foramen to the nasal cavity and the greater palatine canal to the mouth; tumour or infection can spread along these routes'),
+  },
+  'orbit': {
+    位置: e('位於顏面上部、顱前部下方的四面錐形骨腔，左右各一，尖端朝向後內側的視神經管', 'A four-sided pyramidal bony cavity in the upper face below the front of the cranium, one on each side, with its apex pointing back and medially to the optic canal'),
+    邊界: e('頂為額骨眶部與蝶骨小翼；底（下壁）為上頜骨、顴骨與顎骨眶突；內側壁為上頜骨額突、淚骨、篩骨眶板與蝶骨體；外側壁為顴骨與蝶骨大翼', 'The roof is the orbital part of the frontal bone and the lesser wing of the sphenoid; the floor is the maxilla, zygomatic bone and orbital process of the palatine; the medial wall is the frontal process of the maxilla, lacrimal bone, orbital plate of the ethmoid and body of the sphenoid; the lateral wall is the zygomatic bone and greater wing of the sphenoid'),
+    內容物: e('眼球、六條眼外肌與提上瞼肌、視神經、動眼神經、滑車神經、外旋神經、眼神經的分支、眼動脈與眼靜脈、淚腺與眶脂肪', 'The eyeball, six extraocular muscles and levator palpebrae superioris, the optic, oculomotor, trochlear and abducens nerves, branches of the ophthalmic nerve, the ophthalmic artery and veins, the lacrimal gland and orbital fat'),
+    臨床意義: e('眶壁下壁與內側壁較薄，眼眶受到鈍傷時容易發生爆裂性骨折，眼外肌可能被夾住而造成複視；眶隔後方的感染可向海綿竇擴散', 'The floor and medial wall are thin, so a blow to the orbit can cause a blow-out fracture with trapped extraocular muscle and double vision; infection behind the orbital septum can spread to the cavernous sinus'),
+  },
+  'floor of orbit': {
+    位置: e('眼眶的下壁，是眼眶與上頜竇之間的薄骨板，向後略向上傾斜', 'The lower wall of the orbit, a thin plate of bone between the orbit and the maxillary sinus that slopes slightly upward behind'),
+    邊界: e('主要由上頜骨眶面構成，外側前部為顴骨，後方有小部分為顎骨眶突；後外側緣為下眶裂', 'Formed mainly by the orbital surface of the maxilla, with the zygomatic bone at the front lateral part and a small part of the orbital process of the palatine behind; its back lateral edge is the inferior orbital fissure'),
+    內容物: e('眶下溝續為眶下管，眶下神經與眶下動脈、靜脈經此向前出眶下孔；眼下斜肌起於眶底前內側', 'The infraorbital groove continues as the infraorbital canal, carrying the infraorbital nerve, artery and vein forward to the infraorbital foramen; inferior oblique arises from the front medial part of the floor'),
+    臨床意義: e('最容易發生爆裂性骨折的一面：眶內容物可向下陷入上頜竇，下直肌與眶下神經被牽扯而造成向上注視困難與臉頰麻木', 'The commonest site of blow-out fracture: orbital contents can drop into the maxillary sinus, trapping inferior rectus and the infraorbital nerve, causing limited upward gaze and numbness of the cheek'),
+  },
+  'danger space': {
+    位置: e('頸部深層筋膜之間的潛在間隙，在咽後間隙的後方，從顱底向下延伸', 'A potential space between layers of deep cervical fascia, behind the retropharyngeal space and extending down from the base of the skull'),
+    邊界: e('前方為翼狀筋膜，後方為椎前筋膜；兩側延伸到頸動脈鞘附近', 'In front, the alar fascia; behind, the prevertebral fascia; at the sides it reaches toward the carotid sheath'),
+    內容物: e('疏鬆結締組織，沒有重要結構通過', 'Loose connective tissue with no major structures passing through it'),
+    臨床意義: e('向下通過後縱隔直到橫膈附近，沒有阻擋；咽後或頸部感染可經此快速蔓延至縱隔，所以稱為危險空間', 'It continues down through the posterior mediastinum to about the level of the diaphragm without a barrier, so pharyngeal or neck infection can spread quickly to the chest, hence the name'),
+  },
+  'prevertebral space': {
+    位置: e('椎前筋膜後方、頸椎前方的潛在間隙', 'A potential space behind the prevertebral fascia and in front of the cervical vertebrae'),
+    邊界: e('前方為椎前筋膜，後方為頸椎與其前方的肌肉（頸長肌、頭長肌）；上達顱底，向下可延伸到尾骨', 'In front, the prevertebral fascia; behind, the cervical vertebrae with longus colli and longus capitis; it reaches up to the base of the skull and can extend down as far as the coccyx'),
+    內容物: e('疏鬆結締組織，並有椎前肌群與椎旁的小血管與淋巴管通過', 'Loose connective tissue with small vessels and lymphatics running beside the prevertebral muscles'),
+    臨床意義: e('頸椎結核或骨髓炎可在此形成膿瘍，向側方進入頸後三角，或向下沿椎前筋膜擴散', 'Tuberculosis or osteomyelitis of the cervical spine can form an abscess here, spreading to the posterior triangle or downward along the prevertebral fascia'),
+  },
+  'anterior visceral space': {
+    位置: e('頸部前方正中的間隙，位於舌骨下肌群後方、頸臟器周圍', 'A midline space in the front of the neck behind the infrahyoid muscles and surrounding the cervical viscera'),
+    邊界: e('前方為氣管前筋膜與舌骨下肌群的後方；後方為頰咽筋膜（及其後的咽後間隙）；上方達舌骨與甲狀軟骨，下方通向前縱隔', 'In front, the pretracheal fascia and the back of the infrahyoid muscles; behind, the buccopharyngeal fascia (and the retropharyngeal space behind it); above it reaches the hyoid and thyroid cartilage, and below it opens into the anterior mediastinum'),
+    內容物: e('甲狀腺、副甲狀腺、氣管、食道頸段、喉返神經與甲狀腺下動脈', 'The thyroid and parathyroid glands, trachea, cervical oesophagus, recurrent laryngeal nerves and inferior thyroid arteries'),
+    臨床意義: e('此間隙內的感染（例如食道穿孔）可向下進入縱隔，甲狀腺腫大時被氣管前筋膜限制而向胸骨後生長', 'Infection in this space, for example from oesophageal perforation, can pass down into the mediastinum, and an enlarging thyroid is limited by the pretracheal fascia and may grow behind the sternum'),
+  },
+  'suprasternal space': {
+    位置: e('頸前下方正中，位於胸骨柄上緣的上方', 'In the lower midline of the front of the neck, just above the upper border of the manubrium of the sternum'),
+    邊界: e('由頸深筋膜淺層在胸骨柄上方分為前後兩層，圍成的間隙；前層附著於胸骨柄前緣，後層附著於其後緣', 'The space enclosed where the investing layer of deep cervical fascia splits just above the manubrium into a layer attached to the front edge and a layer attached to the back edge'),
+    內容物: e('頸靜脈弓（連接左右前頸靜脈）、胸鎖乳突肌胸骨頭的下端、少量淋巴結與脂肪', 'The jugular venous arch joining the two anterior jugular veins, the lower ends of the sternal heads of sternocleidomastoid, a few lymph nodes and fat'),
+    臨床意義: e('氣管切開時要小心避免割破頸靜脈弓；此間隙的感染局限於胸骨上方，但可擴散到頸部其他間隙', 'The jugular venous arch must be avoided at tracheostomy; infection here is limited above the sternum but may spread to other neck spaces'),
+  },
+  'paralingual space': {
+    位置: e('位於舌體兩側的口底間隙，在下頜舌骨肌的上方、舌的外側', 'The space of the floor of the mouth beside the body of the tongue, above mylohyoid and lateral to the tongue'),
+    邊界: e('內側為舌肌（頦舌肌與舌骨舌肌），外側為下頜骨內面，下方為下頜舌骨肌，上方為口底黏膜', 'Medially, the muscles of the tongue (genioglossus and hyoglossus); laterally, the inner surface of the mandible; below, mylohyoid; above, the mucosa of the floor of the mouth'),
+    內容物: e('舌下腺、舌下神經、舌神經、頜下腺管與舌動脈、靜脈的分支', 'The sublingual gland, hypoglossal nerve, lingual nerve, submandibular duct and branches of the lingual artery and vein'),
+    臨床意義: e('下排磨牙的牙源性感染可擴散到此間隙，使口底腫起而推高舌頭；腫脹向後延伸可影響呼吸道', 'Infection from the lower molars can spread here, raising the floor of the mouth and pushing the tongue up; swelling that spreads back can threaten the airway'),
+  },
+  'epidural space': {
+    位置: e('位於硬膜外側的潛在間隙；在顱內介於顱骨內面與硬膜之間，在脊柱則介於硬膜囊與椎管骨壁之間', 'The potential space outside the dura mater: in the skull it lies between the inner surface of the cranial bones and the dura, and in the vertebral canal between the dural sac and the bony wall'),
+    邊界: e('顱內空間極小，硬膜緊貼顱骨；脊柱的硬膜外腔前方為後縱韌帶與椎體，後方為椎板與黃韌帶，內側為硬膜囊，向上到枕骨大孔，向下到薦管裂孔', 'Cranially the space is minimal because the dura is attached to the skull; in the spine, in front are the posterior longitudinal ligament and vertebral bodies, behind the laminae and ligamenta flava, medially the dural sac, reaching up to the foramen magnum and down to the sacral hiatus'),
+    內容物: e('顱內有中腦膜動脈與靜脈；脊柱內有脂肪、內椎靜脈叢、脊神經根與其鞘及淋巴管', 'In the skull, the middle meningeal vessels; in the spine, fat, the internal vertebral venous plexus, spinal nerve roots with their sleeves and lymphatics'),
+    臨床意義: e('顱內中腦膜動脈破裂造成硬膜外血腫，常為凸透鏡狀；脊柱硬膜外腔是硬膜外麻醉與止痛的給藥位置', 'Rupture of the middle meningeal artery causes an extradural haematoma, typically lens-shaped; the spinal epidural space is where epidural anaesthesia and analgesia are given'),
+  },
+  'subdural space': {
+    位置: e('硬膜與蛛網膜之間的潛在間隙', 'The potential space between the dura mater and the arachnoid mater'),
+    邊界: e('外側為硬膜內層，內側為蛛網膜；兩者平時緊貼，只有受損時才成為真正的腔隙', 'The outer boundary is the inner layer of the dura and the inner boundary is the arachnoid; the two lie together unless injury opens the space'),
+    內容物: e('只有薄層液體；腦表面的橋靜脈穿過蛛網膜下腔與此間隙進入硬膜靜脈竇', 'Only a thin film of fluid; the bridging veins cross the subarachnoid space and this space from the cerebral surface to the dural venous sinuses'),
+    臨床意義: e('橋靜脈撕裂造成硬膜下血腫，多見於頭部外傷後，尤其是老年人與酗酒者，血腫沿腦表面呈新月形擴散', 'Tearing of the bridging veins causes a subdural haematoma after head injury, especially in older people and heavy drinkers, spreading in a crescent over the surface of the brain'),
+  },
+  'subarachnoid space': {
+    位置: e('蛛網膜與軟腦膜之間的腔隙，覆蓋腦與脊髓表面', 'The space between the arachnoid mater and the pia mater covering the surface of the brain and spinal cord'),
+    邊界: e('外層為蛛網膜，內層為軟腦膜；兩者之間有細小的蛛網膜小樑相連；脊髓段向下到第二薦椎高度結束', 'The outer boundary is the arachnoid and the inner is the pia; fine arachnoid trabeculae cross between them; in the spinal part the space ends at about the second sacral vertebra'),
+    內容物: e('腦脊髓液、腦與脊髓表面的動脈與靜脈、腦神經與脊神經根；在腦底處擴大成腦池，在腰部形成腰池，內有終絲與馬尾', 'Cerebrospinal fluid, the arteries and veins on the surface of the brain and cord, and the cranial and spinal nerve roots; it widens into cisterns at the base of the brain and forms the lumbar cistern containing the filum terminale and cauda equina'),
+    臨床意義: e('腦動脈瘤破裂造成蛛網膜下腔出血；腰椎穿刺在腰池取腦脊髓液，因為這裡沒有脊髓，風險較低', 'Rupture of a cerebral aneurysm causes subarachnoid haemorrhage; lumbar puncture samples cerebrospinal fluid from the lumbar cistern, where there is no spinal cord, which makes it relatively safe'),
+  },
+  'danger triangle zone': {
+    位置: e('顏面中部的三角形區域，由鼻根兩側延伸到上唇兩側的嘴角', 'A triangular area of the middle of the face running from the root of the nose to the corners of the mouth'),
+    邊界: e('頂點在鼻根與內眥附近，底邊為上唇，兩側大致沿鼻唇溝向外', 'The apex is near the root of the nose and medial angle of the eye, the base is the upper lip, and the sides run roughly along the nasolabial folds'),
+    內容物: e('顏面靜脈與內眥靜脈，經眼上靜脈與翼靜脈叢與海綿竇相通；這些靜脈沒有瓣膜', 'The facial and angular veins, which connect with the cavernous sinus through the superior ophthalmic veins and the pterygoid venous plexus; these veins have no valves'),
+    臨床意義: e('此區的癤或感染若被擠壓，細菌可經無瓣膜的靜脈逆流入海綿竇，造成海綿竇血栓性靜脈炎，所以稱為危險三角', 'A boil or infection here, if squeezed, can send bacteria backward along the valveless veins into the cavernous sinus and cause cavernous sinus thrombophlebitis, hence the name'),
+  },
+  'nerve point of neck': {
+    位置: e('胸鎖乳突肌後緣的中點附近，是頸神經叢皮支穿出深筋膜的地方', 'Near the middle of the posterior border of sternocleidomastoid, where the cutaneous branches of the cervical plexus emerge from the deep fascia'),
+    邊界: e('位於胸鎖乳突肌後緣，頸後三角前緣；上方為耳大神經上行處，下方為鎖骨上神經下行處', 'On the posterior border of sternocleidomastoid at the front edge of the posterior triangle; the great auricular nerve ascends from it and the supraclavicular nerves descend from it'),
+    內容物: e('枕小神經、耳大神經、頸橫神經與鎖骨上神經由此繞出', 'The lesser occipital, great auricular, transverse cervical and supraclavicular nerves turn around the muscle here'),
+    臨床意義: e('做頸淺神經叢阻斷麻醉時於此點注射，可同時麻醉頸前外側與耳周皮膚', 'This is the injection point for a superficial cervical plexus block, which numbs the skin of the front and side of the neck and around the ear'),
+  },
+  'parotid bed': {
+    位置: e('位於下頜支後方、耳前下方與乳突之間的凹陷，容納腮腺', 'The hollow behind the ramus of the mandible between the front and below the ear and the mastoid process, which holds the parotid gland'),
+    邊界: e('前方為下頜支與其覆蓋的咬肌與內翼肌；後方為乳突、胸鎖乳突肌與二腹肌後腹；內側為莖突與其附著的肌肉及頸動脈鞘；外側為皮膚與腮腺筋膜', 'In front, the ramus of the mandible with masseter and medial pterygoid; behind, the mastoid process, sternocleidomastoid and posterior belly of digastric; medially, the styloid process with its muscles and the carotid sheath; laterally, skin and the parotid fascia'),
+    內容物: e('腮腺、面神經分支、外頸動脈與其終末分支起始、下頜後靜脈與腮腺淋巴結', 'The parotid gland, branches of the facial nerve, the external carotid artery with the start of its terminal branches, the retromandibular vein and parotid lymph nodes'),
+    臨床意義: e('腮腺由堅韌的筋膜包住，感染腫脹時疼痛明顯；腮腺手術需辨認面神經以免傷及', 'The gland is enclosed in tough fascia, so swelling is painful; surgery on the gland requires identification of the facial nerve to avoid injuring it'),
+  },
+  'nasal cavity': {
+    位置: e('位於顏面中央、顱底下方與口腔上方，被鼻中隔分為左右兩側，前方經鼻孔開口，後方經後鼻孔通鼻咽', 'In the middle of the face below the base of the skull and above the mouth, divided by the nasal septum into right and left halves, opening in front at the nostrils and behind into the nasopharynx through the choanae'),
+    組成: e('外側壁有上、中、下鼻甲及其下方的上、中、下鼻道；頂為篩板，底為硬顎；分為鼻前庭、呼吸區與嗅覺區', 'The lateral wall carries the superior, middle and inferior conchae with the meatuses beneath them; the roof is the cribriform plate and the floor the hard palate; it is divided into the vestibule, the respiratory region and the olfactory region'),
+    毗鄰: e('上方為前顱窩，兩側為眼眶與上頜竇，下方為口腔，後方為鼻咽；鼻竇與淚管開口於外側壁', 'Above lies the anterior cranial fossa, at the sides the orbits and maxillary sinuses, below the mouth and behind the nasopharynx; the paranasal sinuses and the nasolacrimal duct open into the lateral wall'),
+    血液供應: e('來自蝶顎動脈、篩前與篩後動脈、大顎動脈與上唇動脈的鼻中隔支；前鼻中隔的小動脈匯成動脈叢（位於鼻中隔前下部），是鼻出血最常見的位置', 'From the sphenopalatine, anterior and posterior ethmoidal, greater palatine and superior labial arteries; arteries on the front of the septum meet in a plexus on the lower front of the septum, the commonest site of nosebleed'),
+    神經支配: e('嗅覺由嗅神經，一般感覺由眼神經的篩前神經與上頜神經的鼻顎神經和後鼻神經，腺體的分泌來自翼管神經', 'Smell by the olfactory nerves, general sensation by the anterior ethmoidal branch of the ophthalmic nerve and the nasopalatine and posterior nasal branches of the maxillary nerve, and gland secretion through the nerve of the pterygoid canal'),
+    作用: e('空氣的通道，負責過濾、加溫與加濕吸入的空氣，並容納嗅覺感受器', 'The passage for air, which filters, warms and humidifies what is breathed in, and houses the olfactory receptors'),
+  },
+  'inferior meatus of nasal cavity': {
+    位置: e('鼻腔外側壁，位於下鼻甲與鼻腔底之間的通道', 'The passage on the lateral wall of the nasal cavity between the inferior concha and the floor'),
+    組成: e('是三個鼻道中最長最寬的一個，外側壁為上頜骨與顎骨的骨壁，前方是淚管的開口', 'The longest and widest of the three meatuses, with a lateral wall of maxilla and palatine bone and the opening of the nasolacrimal duct in its front part'),
+    毗鄰: e('上方為下鼻甲，外側壁後方與上頜竇之間的骨壁較薄', 'Above is the inferior concha, and the bony wall between the back part of its lateral wall and the maxillary sinus is thin'),
+    作用: e('淚道出口：鼻淚管開口於此，淚液由此排入鼻腔，所以哭時鼻腔分泌增多', 'The outlet of the tear drainage: the nasolacrimal duct opens here, so tears pass into the nose, which is why the nose runs when crying'),
+  },
+  'nasal vestibule': {
+    位置: e('鼻腔最前方的擴大部分，位於鼻孔後方、鼻腔固有部之前', 'The widened front part of the nasal cavity, just inside the nostril and in front of the nasal cavity proper'),
+    組成: e('由外鼻的軟骨（大翼軟骨與側鼻軟骨）圍成，內襯皮膚，有鼻毛與皮脂腺和汗腺', 'Surrounded by the cartilages of the external nose (alar and lateral nasal cartilages) and lined by skin with hairs, sebaceous and sweat glands'),
+    毗鄰: e('後上方以鼻閾（鼻緣）與鼻腔固有部分界，內側為鼻中隔軟骨，外側為鼻翼', 'Behind and above it is separated from the nasal cavity proper by the limen nasi, with the septal cartilage medially and the ala of the nose laterally'),
+    作用: e('以鼻毛擋住較大的灰塵與異物；毛囊感染可形成鼻前庭癤', 'Its hairs trap larger dust particles; infection of the hair follicles can form a vestibular boil'),
+  },
+  'olfactory region': {
+    位置: e('鼻腔頂部，包括上鼻甲及與其相對的鼻中隔上部，以及篩板下方的黏膜', 'The roof of the nasal cavity: the mucosa over the superior concha and the opposite upper part of the nasal septum, and beneath the cribriform plate'),
+    組成: e('覆有嗅上皮，內含嗅受器細胞、支持細胞與基底細胞；嗅受器細胞的軸突穿過篩板形成嗅神經', 'Covered by olfactory epithelium containing olfactory receptor cells, supporting cells and basal cells; the axons of the receptor cells pass through the cribriform plate to form the olfactory nerves'),
+    毗鄰: e('上方隔著篩板為前顱窩的嗅球，下方續於呼吸區', 'Above, separated by the cribriform plate, lie the olfactory bulbs in the anterior cranial fossa; below it continues into the respiratory region'),
+    神經支配: e('嗅覺由嗅神經（第一對腦神經）負責；一般感覺來自眼神經與上頜神經的分支', 'Smell is carried by the olfactory nerve (cranial nerve I); general sensation comes from branches of the ophthalmic and maxillary nerves'),
+    作用: e('感受氣味；範圍小，所以需要吸氣時氣流向上才能聞到', 'Detects odours; it is small, so air must be drawn up toward it to smell well'),
+  },
+  'respiratory region': {
+    位置: e('鼻腔中除嗅覺區以外的大部分，包括中、下鼻甲與鼻腔底及鼻中隔的大部分', 'Most of the nasal cavity apart from the olfactory region, including the middle and inferior conchae, the floor and most of the septum'),
+    組成: e('覆有呼吸上皮（假複層纖毛柱狀上皮，含杯狀細胞），黏膜下有豐富的靜脈叢與黏液腺', 'Covered by respiratory epithelium (pseudostratified ciliated columnar with goblet cells), with rich venous plexuses and mucous glands beneath'),
+    血液供應: e('來自蝶顎動脈與篩動脈、大顎動脈和上唇動脈，黏膜血流豐富', 'From the sphenopalatine and ethmoidal arteries, the greater palatine and superior labial arteries, giving a rich blood flow to the mucosa'),
+    神經支配: e('一般感覺來自眼神經與上頜神經；副交感與交感纖維控制黏液分泌與血管', 'General sensation from the ophthalmic and maxillary nerves; parasympathetic and sympathetic fibres control mucus secretion and the blood vessels'),
+    作用: e('為吸入的空氣加溫、加濕並黏附微粒，纖毛將黏液向後推向咽部', 'Warms and moistens inspired air and traps particles, with cilia moving mucus backward toward the pharynx'),
+  },
+  'external portion of nose': {
+    位置: e('突出於顏面中央的錐形部分，由鼻根向下延伸到鼻尖', 'The pyramid projecting from the middle of the face from the root of the nose down to the tip'),
+    組成: e('上部由鼻骨與上頜骨額突構成骨架，下部由側鼻軟骨、大翼軟骨與鼻中隔軟骨構成軟骨架，表面覆有皮膚與肌肉；包括鼻根、鼻背、鼻尖與鼻翼', 'The upper part has a bony framework of the nasal bones and frontal processes of the maxillae and the lower part a cartilaginous framework of the lateral nasal, alar and septal cartilages, covered by skin and muscle; it includes the root, dorsum, apex and alae'),
+    毗鄰: e('下方有兩個鼻孔，中間隔著鼻中隔；上方連接前額，兩側與臉頰以鼻唇溝為界', 'Below are the two nostrils separated by the septum; above it joins the forehead, and at the sides it is separated from the cheek by the nasolabial fold'),
+    血液供應: e('來自眼動脈的鼻背動脈與篩前動脈的外鼻支，以及顏面動脈的外側鼻支與上唇動脈', 'From the dorsal nasal branch of the ophthalmic artery, the external nasal branch of the anterior ethmoidal artery, and the lateral nasal and superior labial branches of the facial artery'),
+    神經支配: e('感覺來自眼神經的滑車下神經與篩前神經外鼻支，以及上頜神經的眶下神經；鼻肌由面神經支配', 'Sensation from the infratrochlear and external nasal branches of the ophthalmic nerve and the infraorbital nerve of the maxillary nerve; the nasal muscles are supplied by the facial nerve'),
+    作用: e('引導空氣進入鼻腔，是顏面的主要外形標誌', 'Guides air into the nasal cavity and is a main feature of the shape of the face'),
+  },
+  'nostril': {
+    位置: e('外鼻下方的開口，左右各一，是鼻腔通向外界的前口', 'The opening on the underside of the external nose, one on each side, forming the front entrance of the nasal cavity'),
+    組成: e('外側為鼻翼，內側為鼻中隔下端與鼻小柱，後方通鼻前庭', 'Bounded laterally by the ala of the nose and medially by the lower end of the septum and the columella, and leading behind into the nasal vestibule'),
+    毗鄰: e('上方為鼻尖，下方為上唇', 'The tip of the nose lies above and the upper lip below'),
+    神經支配: e('鼻翼肌（鼻肌）由面神經支配，使鼻孔擴大或縮小；皮膚感覺來自眼神經與上頜神經', 'The muscles of the ala (nasalis) are supplied by the facial nerve and widen or narrow the nostril; skin sensation comes from the ophthalmic and maxillary nerves'),
+    作用: e('讓空氣進出鼻腔；鼻翼肌活動可調節開口大小', 'Lets air enter and leave the nasal cavity, with the muscles of the ala adjusting its size'),
+  },
+  'eyelid': {
+    位置: e('覆蓋眼球前方的可活動皮膚皺襞，分為上瞼與下瞼', 'The movable folds of skin covering the front of the eyeball, divided into the upper and lower lids'),
+    組成: e('由外向內為皮膚、皮下組織、眼輪匝肌、眶隔、瞼板（含瞼板腺）與瞼結膜；上瞼另有提上瞼肌，瞼緣有睫毛與睫毛腺', 'From outside in: skin, subcutaneous tissue, orbicularis oculi, orbital septum, tarsal plate (with tarsal glands) and palpebral conjunctiva; the upper lid also has levator palpebrae superioris, and the margin bears eyelashes and ciliary glands'),
+    毗鄰: e('兩瞼在內眥與外眥相接，閉合時完全覆蓋角膜，內眥側有淚點', 'The lids meet at the medial and lateral angles of the eye and cover the cornea when closed, with the lacrimal puncta at the medial side'),
+    血液供應: e('來自眼動脈的眼瞼內側動脈與淚腺動脈的眼瞼外側動脈，形成上下瞼弓，並與顏面動脈和顳淺動脈吻合', 'From the medial palpebral branches of the ophthalmic artery and the lateral palpebral branches of the lacrimal artery, forming arcades in each lid and anastomosing with branches of the facial and superficial temporal arteries'),
+    神經支配: e('感覺來自眼神經（上瞼）與上頜神經（下瞼）；眼輪匝肌由面神經支配，提上瞼肌由動眼神經支配', 'Sensation from the ophthalmic nerve (upper lid) and the maxillary nerve (lower lid); orbicularis oculi is supplied by the facial nerve and levator palpebrae superioris by the oculomotor nerve'),
+    作用: e('保護眼球，眨眼時把淚液抹勻在角膜表面，並控制進入眼睛的光線', 'The eyelids protect the eyeball, spread tears over the cornea when blinking and control the light entering the eye'),
+  },
+  'palpebral fissure': {
+    位置: e('上瞼緣與下瞼緣之間的橢圓形開口，露出眼球前部', 'The elliptical opening between the margins of the upper and lower lids that exposes the front of the eyeball'),
+    組成: e('兩端為內眥與外眥；睜眼時露出角膜與部分鞏膜', 'Its ends are the medial and lateral angles; when the eye is open it shows the cornea and part of the sclera'),
+    毗鄰: e('上下方為上、下瞼緣與睫毛；內眥處有淚阜與半月皺襞', 'Above and below are the margins of the lids with the lashes; at the medial angle are the lacrimal caruncle and semilunar fold'),
+    神經支配: e('提上瞼肌（動眼神經）與眼輪匝肌（面神經）共同決定開合的程度', 'The size of the opening is set by levator palpebrae superioris (oculomotor nerve) and orbicularis oculi (facial nerve)'),
+    作用: e('讓光線進入眼睛；其大小改變可提示動眼神經麻痺（眼裂變窄）或甲狀腺相關眼病（眼裂變寬）', 'Allows light to enter the eye; a change in size can suggest oculomotor palsy (narrowed) or thyroid eye disease (widened)'),
+  },
+  'conjunctival sac': {
+    位置: e('眼瞼與眼球之間的潛在腔隙', 'The potential space between the eyelids and the eyeball'),
+    組成: e('由瞼結膜與球結膜在上下穹窿反折而成的囊；睜眼時可容納少量淚液，眼睛閉合時為完整的腔', 'A sac formed where the palpebral conjunctiva turns back onto the bulbar conjunctiva at the superior and inferior fornices; it holds a small amount of tear fluid and is a complete cavity when the eye is closed'),
+    毗鄰: e('前為瞼結膜與瞼緣，後為球結膜與角膜；上穹窿有淚腺的導管開口', 'In front, the palpebral conjunctiva and lid margins; behind, the bulbar conjunctiva and cornea; ducts of the lacrimal gland open into the upper fornix'),
+    作用: e('保持角膜與眼球表面濕潤並讓眼球自由轉動；滴眼藥水時下結膜囊是常用的給藥位置', 'Keeps the cornea and eye surface moist and allows the eyeball to move freely; the lower sac is the usual place to instil eye drops'),
+  },
+  'lacrimal punctum': {
+    位置: e('位於上下瞼緣內側端的小圓孔，各位於淚乳頭的頂端，靠近內眥', 'A tiny round opening at the medial end of the margin of each lid, on the top of a small lacrimal papilla near the medial angle of the eye'),
+    組成: e('由纖維環支撐，使開口保持開放，通向上、下淚小管', 'Held open by a fibrous ring and leads into the upper and lower lacrimal canaliculi'),
+    毗鄰: e('位於淚湖的邊緣，與淚阜相近，眼睛閉合時兩點相對浸在淚湖中', 'Lies at the edge of the lacrimal lake near the caruncle, with the two points dipping into the lake when the lids close'),
+    作用: e('淚液排出的入口，淚液經淚點、淚小管、淚囊與鼻淚管流入下鼻道', 'The entrance of tear drainage: tears pass through the punctum, canaliculus, lacrimal sac and nasolacrimal duct into the inferior meatus of the nose'),
+  },
+});
+// ===== S1 end =====
 
 // ===== H3 begin =====
 Object.assign(CARD_EXTRAS, {
@@ -4206,9 +4431,9 @@ Object.assign(CARD_EXTRAS, {
     附著肌肉: e('內翼肌的部分纖維起於此', 'Some fibres of medial pterygoid arise from it'),
   },
   'ala of vomer': {
-    主要標誌: e('犁骨上緣向兩側展開的薄骨片，位於鼻中隔後上部，嵌在蝶骨體下面', 'The thin flange of bone spreading to each side along the upper border of the vomer, in the back and upper part of the nasal septum, fitting against the lower surface of the sphenoid body'),
+    主要標誌: e('犁骨上緣向兩側展開的薄骨片，位於鼻中膈後上部，嵌在蝶骨體下面', 'The thin flange of bone spreading to each side along the upper border of the vomer, in the back and upper part of the nasal septum, fitting against the lower surface of the sphenoid body'),
     相關關節: e('與蝶骨體下面的蝶嘴及翼突的鞘突相接，也與顎骨蝶突相鄰', 'Meets the rostrum on the lower surface of the sphenoid body and the vaginal process of the pterygoid process, and lies next to the sphenoidal process of the palatine bone'),
-    附著肌肉: e('肌肉：無；構成鼻中隔骨部的後上緣', 'Muscles: none; it forms the back and upper edge of the bony part of the nasal septum'),
+    附著肌肉: e('肌肉：無；構成鼻中膈骨部的後上緣', 'Muscles: none; it forms the back and upper edge of the bony part of the nasal septum'),
   },
   'choanae': {
     主要標誌: e('鼻腔後方通向鼻咽的左右兩個開口；內側為犁骨後緣，外側為翼突內側板，上方為蝶骨體與犁骨翼，下方為顎骨水平板後緣', 'The two openings at the back of the nasal cavity into the nasopharynx; the back edge of the vomer lies medially, the medial pterygoid plate laterally, the body of the sphenoid and the ala of the vomer above, and the back edge of the horizontal plate of the palatine bone below'),
@@ -4478,227 +4703,177 @@ Object.assign(CARD_EXTRAS, {
   },
 });
 // ===== F1 end =====
-// ===== S1 begin: head and neck spaces, triangles, cranial fossae, orbit, nasal cavity and eyelid parts (card batch S1). Standard anatomy only; a field we are not sure of stays out. =====
+// ===== B2 begin: head and neck bone landmarks (foramina, canals, grooves, margins, atlas tubercles, sphenoid and palatine parts, hyoid, laryngeal and sternal landmarks) (card batch B2). Standard anatomy only; a field we are not sure of stays out. =====
 Object.assign(CARD_EXTRAS, {
-  'anterior cranial fossa': {
-    位置: e('顱底最前方、最高的一個凹窩，向後以蝶骨小翼後緣與中顱窩分界', 'The most anterior and highest hollow of the cranial base, separated from the middle cranial fossa behind by the posterior edge of the lesser wing of the sphenoid'),
-    邊界: e('前方與側方為額骨；底由額骨眶部（眼眶頂）、篩骨篩板與蝶骨小翼及蝶骨體前部構成，後界為蝶骨小翼後緣與視神經溝前緣', 'Bounded in front and at the sides by the frontal bone; the floor is formed by the orbital part of the frontal bone (roof of the orbit), the cribriform plate of the ethmoid, the lesser wing and front of the body of the sphenoid; the back edge is the posterior border of the lesser wing and the front of the optic groove'),
-    內容物: e('大腦額葉及其下方的嗅球與嗅束；經篩板的嗅神經纖維與篩前動脈、靜脈及神經進入鼻腔，盲孔位於正中', 'The frontal lobes of the cerebrum with the olfactory bulbs and tracts beneath them; olfactory nerve fibres pass through the cribriform plate and the anterior ethmoidal vessels and nerve run to the nasal cavity, with the foramen cecum in the midline'),
-    臨床意義: e('篩板很薄，顱底骨折可累及此處，造成腦脊髓液自鼻漏出並可能傷及嗅神經而喪失嗅覺', 'The cribriform plate is thin, so fractures here can cause cerebrospinal fluid rhinorrhoea and injure the olfactory fibres, causing loss of smell'),
+  'zygomaticotemporal foramen': {
+    主要標誌: e('顴骨顳面上的小孔，是顴骨管內顴顳管的外口，位於顴骨額突後方、顳窩前壁', 'A small opening on the temporal surface of the zygomatic bone, the outer end of the zygomaticotemporal canal within the zygomatic canal, on the front wall of the temporal fossa behind the frontal process'),
+    相關關節: e('不是關節面；位於顴骨體，顴骨與額骨、上頜骨、顳骨和蝶骨相接', 'Not an articular surface; it lies in the body of the zygomatic bone, which meets the frontal bone, maxilla, temporal bone and sphenoid'),
+    附著肌肉: e('肌肉：無；容納：顴顳神經的終末支與小血管穿出，分布於顳部前方的皮膚', 'Muscles: none; it transmits: the terminal branch of the zygomaticotemporal nerve and small vessels, which pass out to the skin of the front of the temple'),
   },
-  'middle cranial fossa': {
-    位置: e('位於前顱窩與後顱窩之間，外形似蝴蝶，中央為蝶骨體，兩側向外下延伸', 'Lies between the anterior and posterior cranial fossae, shaped like a butterfly with the body of the sphenoid in the centre and a deep lateral part on each side'),
-    邊界: e('前界為蝶骨小翼後緣；後界為顳骨岩部上緣與鞍背；外側壁由蝶骨大翼與顳骨鱗部構成，底由蝶骨大翼與顳骨岩部前面構成', 'In front, the posterior border of the lesser wing of the sphenoid; behind, the superior border of the petrous temporal bone and the dorsum sellae; the side walls are the greater wing of the sphenoid and the squamous temporal bone, and the floor is the greater wing and the anterior surface of the petrous temporal bone'),
-    內容物: e('中央的蝶鞍容納腦下垂體，兩側為海綿竇；側部容納顳葉；通道有視神經管、上眶裂、圓孔、卵圓孔、棘孔、破裂孔與頸動脈管的內口', 'The sella turcica in the centre holds the pituitary gland with the cavernous sinus on each side; the lateral parts hold the temporal lobes; the openings are the optic canal, superior orbital fissure, foramen rotundum, foramen ovale, foramen spinosum, foramen lacerum and the internal opening of the carotid canal'),
-    臨床意義: e('中腦膜動脈經棘孔入顱，沿顳骨鱗部內面行走；翼點一帶骨質薄，外傷時易傷及此動脈而形成硬膜外血腫', 'The middle meningeal artery enters through the foramen spinosum and runs on the inner surface of the squamous temporal bone; the bone is thin at the pterion, so injury here can tear the artery and cause an extradural haematoma'),
+  'hiatus for greater petrosal nerve': {
+    主要標誌: e('顳骨岩部前上面的小裂孔，位於弓狀隆起前外側，向前內延續為岩大神經溝', 'A small opening on the front and upper surface of the petrous temporal bone, in front of and lateral to the arcuate eminence, continuing forward and inward as the groove for the greater petrosal nerve'),
+    相關關節: e('位於顳骨岩部，不形成關節', 'Lies on the petrous temporal bone and forms no joint'),
+    附著肌肉: e('肌肉：無；容納：岩大神經（面神經的分支）與中腦膜動脈的岩支從顱中窩穿入或穿出此裂孔', 'Muscles: none; it transmits: the greater petrosal nerve, a branch of the facial nerve, and the petrosal branch of the middle meningeal artery'),
   },
-  'posterior cranial fossa': {
-    位置: e('三個顱窩中最後方、最深的一個，位於小腦幕下方，容納後腦', 'The most posterior and deepest of the three cranial fossae, lying below the tentorium cerebelli and housing the hindbrain'),
-    邊界: e('前上方以顳骨岩部上緣與鞍背為界，後方與外側為枕骨與顳骨乳突部，底主要由枕骨構成，中央為枕骨大孔，後方以枕骨內粗隆為標誌', 'Bounded in front and above by the upper border of the petrous temporal bone and the dorsum sellae; behind and at the sides by the occipital bone and the mastoid part of the temporal bone; the floor is chiefly occipital bone with the foramen magnum in the centre and the internal occipital protuberance behind'),
-    內容物: e('小腦、腦橋與延腦；通道有枕骨大孔、內耳道、頸靜脈孔與舌下神經管，橫竇與乙狀竇的溝也位於此窩', 'The cerebellum, pons and medulla oblongata; the openings are the foramen magnum, internal acoustic meatus, jugular foramen and hypoglossal canal, and the grooves for the transverse and sigmoid sinuses lie here'),
-    臨床意義: e('此窩空間有限，後顱窩的腫瘤或出血可壓迫腦幹與第四腦室，阻礙腦脊髓液流動；枕骨大孔處壓力過高可造成小腦扁桃疝出', 'Space here is limited, so a mass or bleed can compress the brainstem and fourth ventricle and obstruct cerebrospinal fluid flow; high pressure can force the cerebellar tonsils down through the foramen magnum'),
+  'hiatus for lesser petrosal nerve': {
+    主要標誌: e('顳骨岩部前上面的小裂孔，位於岩大神經裂孔的外側，向前內延續為小岩神經溝', 'A small opening on the front and upper surface of the petrous temporal bone, lateral to the hiatus for the greater petrosal nerve, continuing forward and inward as the groove for the lesser petrosal nerve'),
+    相關關節: e('位於顳骨岩部，不形成關節', 'Lies on the petrous temporal bone and forms no joint'),
+    附著肌肉: e('肌肉：無；容納：小岩神經，由鼓室叢發出的副交感纖維經此入顱中窩，之後前行至耳神經節', 'Muscles: none; it transmits: the lesser petrosal nerve, carrying parasympathetic fibres from the tympanic plexus into the middle cranial fossa on their way to the otic ganglion'),
   },
-  'anterior triangle of the neck': {
-    位置: e('頸部前外側的三角形區域，位於下頜骨下方與頸前正中線之間', 'The triangular area of the front and side of the neck between the lower border of the mandible and the midline'),
-    邊界: e('前界為頸前正中線；後界為胸鎖乳突肌前緣；上界為下頜骨下緣與其向耳後的延長線；頂為頸部淺層的皮膚與頸闊肌，底為咽、喉與甲狀腺所在的臟器層', 'In front, the midline of the neck; behind, the anterior border of sternocleidomastoid; above, the lower border of the mandible and its line toward the mastoid; the roof is skin and platysma, and the floor is the layer of pharynx, larynx and thyroid gland'),
-    內容物: e('分為頜下三角、頦下三角、頸動脈三角與肌三角；含舌骨上肌群與舌骨下肌群、頸總動脈與內頸靜脈、迷走神經、舌下神經、甲狀腺與副甲狀腺及頸前淋巴結', 'Divided into the submandibular, submental, carotid and muscular triangles; contains the suprahyoid and infrahyoid muscles, the common carotid artery and internal jugular vein, the vagus and hypoglossal nerves, the thyroid and parathyroid glands and anterior cervical lymph nodes'),
-    臨床意義: e('氣管切開、頸動脈探查與甲狀腺手術都由此區進入；此區也用來觸診頸動脈搏動，並在正中定位氣管與甲狀腺', 'Tracheostomy, carotid exploration and thyroid surgery are approached through this region; it is also where the carotid pulse is felt and the trachea and thyroid gland are palpated in the midline'),
+  'anterior tubercle of atlas': {
+    主要標誌: e('寰椎前弓前面正中的小隆起，位於前弓外面；前弓後面有與樞椎齒突相接的關節面', 'A small midline elevation on the front of the anterior arch of the atlas; the back of the arch carries the facet for the dens of the axis'),
+    相關關節: e('不是關節面；所在的前弓與樞椎齒突構成寰齒關節，兩側的外側塊與枕骨髁、樞椎相接', 'Not an articular surface; the arch carrying it forms the atlanto-dental joint with the dens, and its lateral masses join the occipital condyles and the axis'),
+    附著肌肉: e('肌肉：頸長肌上斜部的纖維附著；其他附著：前縱韌帶的上端附著於其上', 'Muscles: the fibres of the superior oblique part of longus colli attach; other attachment: the upper end of the anterior longitudinal ligament is fixed here'),
   },
-  'posterior triangle of the neck': {
-    位置: e('頸部側方，胸鎖乳突肌後方的三角形區域', 'The triangular area at the side of the neck behind sternocleidomastoid'),
-    邊界: e('前界為胸鎖乳突肌後緣，後界為斜方肌前緣，底邊為鎖骨中三分之一；頂為深筋膜淺層與皮膚，底由頭夾肌、提肩胛肌與前、中、後斜角肌及其覆蓋的椎前筋膜構成', 'In front, the posterior border of sternocleidomastoid; behind, the anterior border of trapezius; below, the middle third of the clavicle; the roof is the investing fascia with skin, and the floor is formed by splenius capitis, levator scapulae and the scalene muscles covered by prevertebral fascia'),
-    內容物: e('副神經、頸神經叢的皮支（耳大神經、枕小神經、頸橫神經、鎖骨上神經）、臂神經叢的幹、肩胛上與頸橫動脈、外頸靜脈、鎖骨下動脈第三段與淋巴結', 'The accessory nerve, cutaneous branches of the cervical plexus (great auricular, lesser occipital, transverse cervical and supraclavicular nerves), the trunks of the brachial plexus, the suprascapular and transverse cervical arteries, the external jugular vein, the third part of the subclavian artery and lymph nodes'),
-    臨床意義: e('副神經位置表淺，此區的手術或外傷可傷及該神經而使斜方肌無力；也是做鎖骨上臂神經叢阻斷與頸淋巴結切片的區域', 'The accessory nerve lies superficially here, so surgery or injury can paralyse trapezius; the region is also used for supraclavicular brachial plexus block and cervical node biopsy'),
+  'posterior tubercle of atlas': {
+    主要標誌: e('寰椎後弓後面正中的小隆起，相當於退化的棘突，使寰椎沒有明顯的棘突', 'A small midline elevation on the back of the posterior arch of the atlas, representing a rudimentary spinous process, so the atlas has no prominent spine'),
+    相關關節: e('不是關節面；所在的後弓連接兩側外側塊，上緣與枕骨之間有寰枕後膜', 'Not an articular surface; the arch carrying it joins the two lateral masses, and the posterior atlanto-occipital membrane stretches from its upper border to the occipital bone'),
+    附著肌肉: e('肌肉：頭後小直肌附著；其他附著：項韌帶附著於其上', 'Muscles: rectus capitis posterior minor attaches; other attachment: the ligamentum nuchae is fixed here'),
   },
-  'carotid triangle': {
-    位置: e('頸前三角的一部分，位於喉與舌骨外側，是觸摸頸動脈搏動的位置', 'A part of the anterior triangle of the neck lying lateral to the larynx and hyoid bone, where the carotid pulse is felt'),
-    邊界: e('後界為胸鎖乳突肌前緣，前下界為肩胛舌骨肌上腹，上界為二腹肌後腹與莖突舌骨肌', 'Behind, the anterior border of sternocleidomastoid; in front and below, the superior belly of omohyoid; above, the posterior belly of digastric with stylohyoid'),
-    內容物: e('頸總動脈及其分叉成頸內、外頸動脈處與頸動脈體、內頸靜脈、迷走神經、舌下神經與其降支（頸襻上根）、副神經，以及甲狀腺上動脈、舌動脈與顏面動脈的起始部', 'The common carotid artery and its division into internal and external carotid arteries with the carotid body, the internal jugular vein, the vagus and hypoglossal nerves with the descending branch forming the upper root of the ansa cervicalis, the accessory nerve, and the origins of the superior thyroid, lingual and facial arteries'),
-    臨床意義: e('頸動脈內膜切除術與頸動脈竇、頸動脈體相關的檢查皆由此區進行；表淺的血管與神經在此區易受外傷', 'Carotid endarterectomy is approached here and the carotid sinus and body lie within it; the vessels and nerves are superficial and vulnerable to injury'),
+  'groove for greater petrosal nerve': {
+    主要標誌: e('顳骨岩部前上面的淺溝，起自岩大神經裂孔，向前內走向破裂孔方向', 'A shallow groove on the front and upper surface of the petrous temporal bone, starting at the hiatus for the greater petrosal nerve and running forward and inward toward the foramen lacerum'),
+    相關關節: e('位於顳骨岩部，不形成關節', 'Lies on the petrous temporal bone and forms no joint'),
+    附著肌肉: e('肌肉：無；容納：岩大神經，為面神經的分支，攜帶副交感節前纖維，在破裂孔處與岩深神經會合成翼管神經', 'Muscles: none; it lodges: the greater petrosal nerve, a branch of the facial nerve carrying parasympathetic preganglionic fibres that join the deep petrosal nerve at the foramen lacerum to form the nerve of the pterygoid canal'),
   },
-  'submandibular triangle': {
-    位置: e('頸前三角的一部分，位於下頜骨體下方，又稱二腹肌三角', 'A part of the anterior triangle lying below the body of the mandible, also called the digastric triangle'),
-    邊界: e('上界為下頜骨下緣；前下界為二腹肌前腹；後下界為二腹肌後腹與莖突舌骨肌；底為下頜舌骨肌與舌骨舌肌', 'Above, the lower border of the mandible; in front and below, the anterior belly of digastric; behind and below, the posterior belly of digastric with stylohyoid; the floor is mylohyoid and hyoglossus'),
-    內容物: e('頜下腺（淺部）、頜下淋巴結、顏面動脈與靜脈、舌下神經、下頜舌骨肌神經與頦下動脈', 'The superficial part of the submandibular gland, submandibular lymph nodes, facial artery and vein, hypoglossal nerve, nerve to mylohyoid and submental artery'),
-    臨床意義: e('頜下腺結石與口底、牙齒感染引起的淋巴結腫大常在此區表現；顏面動脈走過頜下腺後，在咬肌前緣繞過下頜骨下緣，該處可觸及搏動', 'Salivary stones of the submandibular gland and nodal swelling from mouth and teeth infection present here; after passing the submandibular gland the facial artery winds around the lower border of the mandible at the front edge of masseter, where its pulse can be felt'),
+  'groove for lesser petrosal nerve': {
+    主要標誌: e('顳骨岩部前上面的細淺溝，起自小岩神經裂孔，位於岩大神經溝的外側，向前內延伸', 'A fine shallow groove on the front and upper surface of the petrous temporal bone, beginning at the hiatus for the lesser petrosal nerve, lateral to the groove for the greater petrosal nerve, and running forward and inward'),
+    相關關節: e('位於顳骨岩部，不形成關節', 'Lies on the petrous temporal bone and forms no joint'),
+    附著肌肉: e('肌肉：無；容納：小岩神經，由舌咽神經經鼓室叢發出的副交感纖維組成', 'Muscles: none; it lodges: the lesser petrosal nerve, made up of parasympathetic fibres of the glossopharyngeal nerve that pass through the tympanic plexus'),
   },
-  'submental region': {
-    位置: e('頸前部上方正中，位於下巴下方與舌骨之間', 'The upper midline of the front of the neck between the chin and the hyoid bone'),
-    邊界: e('兩側為左右二腹肌前腹，下界為舌骨體，頂為頦部皮膚與淺筋膜，底為左右下頜舌骨肌及其縫', 'On each side the anterior bellies of the two digastric muscles, below the body of the hyoid bone; the roof is the skin and superficial fascia of the chin and the floor is the two mylohyoid muscles and their raphe'),
-    內容物: e('頦下淋巴結、頦下動脈與靜脈、下頜舌骨肌神經的小支與少量脂肪', 'Submental lymph nodes, submental artery and vein, small branches of the nerve to mylohyoid and some fat'),
-    臨床意義: e('收納下唇中央、下頜門牙區與口底前部的淋巴，這些部位的感染或腫瘤可使頦下淋巴結腫大', 'Receives lymph from the middle of the lower lip, the lower front teeth region and the front of the floor of the mouth, so infections or tumours there can enlarge the submental nodes'),
+  'groove for vertebral artery': {
+    主要標誌: e('寰椎後弓上面外側段的淺溝，位於外側塊後方，椎動脈繞過外側塊後方經此再向上入枕骨大孔', 'A shallow groove on the upper surface of the posterior arch of the atlas, behind the lateral mass, where the vertebral artery winds backward before going up through the foramen magnum'),
+    相關關節: e('位於寰椎後弓，不形成關節；後弓與枕骨之間有寰枕後膜', 'Lies on the posterior arch of the atlas and forms no joint; the posterior atlanto-occipital membrane stretches between the arch and the occipital bone'),
+    附著肌肉: e('肌肉：無；容納：椎動脈的寰椎段與第一頸神經的後支（枕下神經），其上覆有寰枕後膜的邊緣', 'Muscles: none; it carries: the atlas part of the vertebral artery and the posterior ramus of the first cervical nerve (suboccipital nerve), with the edge of the posterior atlanto-occipital membrane arching over them'),
   },
-  'submandibular region': {
-    位置: e('位於下頜骨體與舌骨之間的頸前外側區，包含頜下三角及其淺面', 'The area of the front and side of the neck between the body of the mandible and the hyoid bone, including the submandibular triangle and the tissue over it'),
-    邊界: e('前方至下頜骨正中的頦部，後方達下頜角與腮腺下緣，下方至舌骨；深面為下頜舌骨肌，淺面為頸闊肌與皮膚', 'In front to the chin at the midline of the mandible, behind to the angle of the mandible and the lower edge of the parotid gland, below to the hyoid bone; deep is mylohyoid and superficial are platysma and skin'),
-    內容物: e('頜下腺、頜下淋巴結、顏面動脈與靜脈、舌下神經、舌神經（連結頜下神經節）', 'The submandibular gland, submandibular lymph nodes, facial artery and vein, hypoglossal nerve and the lingual nerve (connected to the submandibular ganglion)'),
-    臨床意義: e('口底與下排牙齒的感染可經此區擴散；切除頜下腺時需避開顏面動脈、舌下神經與下頜緣支（面神經）', 'Infection of the floor of the mouth and the lower teeth can spread through this area; removal of the submandibular gland must spare the facial artery, hypoglossal nerve and the marginal mandibular branch of the facial nerve'),
+  'infraorbital margin': {
+    主要標誌: e('眶下緣，是眶口的下緣，內側段由上頜骨、外側段由顴骨構成；眶下孔位於其下方', 'The lower edge of the orbital opening, formed by the maxilla medially and the zygomatic bone laterally, with the infraorbital foramen lying below it'),
+    相關關節: e('由上頜骨與顴骨相接的顴上頜縫穿過，不形成可動關節', 'The zygomaticomaxillary suture crosses it; it forms no movable joint'),
+    附著肌肉: e('肌肉：眼輪匝肌的眶部纖維繞其周圍；提上唇肌起於其下方的上頜骨；其他附著：眶隔附著於其邊緣', 'Muscles: the orbital part of orbicularis oculi runs around it and levator labii superioris arises from the maxilla just below; other attachment: the orbital septum is fixed to its edge'),
   },
-  'infratemporal fossa': {
-    位置: e('位於下頜支內側、顱底下方的不規則空間，在顳窩的下方與其相續', 'An irregular space beneath the base of the skull, medial to the ramus of the mandible and continuous above with the temporal fossa'),
-    邊界: e('外側為下頜支與喙突；內側為翼外板與咽側壁；前方為上頜骨後面；上方為蝶骨大翼的顳下面；後方為鼓板、乳突與莖突，腮腺在後外側；下方開放，以內翼肌下緣為界，向下續於頸部', 'Lateral, the ramus and coronoid process of the mandible; medial, the lateral pterygoid plate and the side wall of the pharynx; in front, the back of the maxilla; above, the infratemporal surface of the greater wing of the sphenoid; behind, the tympanic plate, mastoid process and styloid process, with the parotid gland behind and lateral; below it is open, limited by the lower border of medial pterygoid, and continues down into the neck'),
-    內容物: e('內翼肌與外翼肌、上頜動脈及其分支、翼靜脈叢、下頜神經及其分支（下齒槽神經、舌神經、頰神經、耳顳神經）、鼓索與耳神經節', 'The medial and lateral pterygoid muscles, the maxillary artery and its branches, the pterygoid venous plexus, the mandibular nerve and its branches (inferior alveolar, lingual, buccal, auriculotemporal), the chorda tympani and the otic ganglion'),
-    臨床意義: e('下齒槽神經阻斷麻醉的針尖即進入此窩；此窩經翼上頜裂通翼顎窩，經卵圓孔與棘孔通中顱窩，所以感染可能向顱內擴散', 'The needle of an inferior alveolar nerve block enters this fossa; it communicates with the pterygopalatine fossa through the pterygomaxillary fissure and with the middle cranial fossa through the foramen ovale and foramen spinosum, so infection can spread into the skull'),
+  'infratemporal surface of sphenoid': {
+    主要標誌: e('蝶骨大翼朝向顳下窩的凸面，被顳下嵴與顳面分開；卵圓孔與棘孔開口於此面', 'The convex surface of the greater wing of the sphenoid facing the infratemporal fossa, separated from the temporal surface by the infratemporal crest, with the foramen ovale and foramen spinosum opening on it'),
+    相關關節: e('位於蝶骨大翼，不形成關節；後方與顳骨鱗部、前方與上頜骨相鄰', 'Part of the greater wing and forms no joint; it lies near the squamous temporal bone behind and the maxilla in front'),
+    附著肌肉: e('肌肉：外翼肌上頭起於此面；其他：卵圓孔通過下頜神經，棘孔通過中腦膜動脈', 'Muscles: the upper head of lateral pterygoid arises from this surface; other: the foramen ovale transmits the mandibular nerve and the foramen spinosum the middle meningeal artery'),
   },
-  'pterygopalatine fossa': {
-    位置: e('位於顱底下方、上頜骨後方與翼突之間的狹小錐形空間，在顳下窩內側深處', 'A small pyramidal space beneath the base of the skull between the back of the maxilla and the pterygoid process, deep and medial to the infratemporal fossa'),
-    邊界: e('前方為上頜骨後面；後方為翼突基部與蝶骨大翼前面；內側為顎骨垂直板；上方為蝶骨體與大翼；外側經翼上頜裂通顳下窩', 'In front, the back of the maxilla; behind, the root of the pterygoid process and front of the greater wing of the sphenoid; medially, the perpendicular plate of the palatine bone; above, the body and greater wing of the sphenoid; laterally it opens into the infratemporal fossa through the pterygomaxillary fissure'),
-    內容物: e('翼顎神經節、上頜神經及其分支、上頜動脈第三段及其分支與翼管神經', 'The pterygopalatine ganglion, the maxillary nerve and its branches, the third part of the maxillary artery with its branches and the nerve of the pterygoid canal'),
-    臨床意義: e('是通向多個區域的交通點：經圓孔通中顱窩，經下眶裂通眼眶，經蝶顎孔通鼻腔，經大顎管通口腔；腫瘤或感染可經這些通道擴散', 'A crossroads linking several regions: through the foramen rotundum to the middle cranial fossa, the inferior orbital fissure to the orbit, the sphenopalatine foramen to the nasal cavity and the greater palatine canal to the mouth; tumour or infection can spread along these routes'),
+  'jugular tubercle': {
+    主要標誌: e('枕骨側部上面（顱內面）的圓鈍隆起，位於舌下神經管內口上方，在頸靜脈孔的內側', 'A rounded elevation on the inner (cranial) surface of the lateral part of the occipital bone, above the internal opening of the hypoglossal canal and medial to the jugular foramen'),
+    相關關節: e('位於枕骨側部，不形成關節；外側與顳骨岩部之間為頸靜脈孔', 'Lies on the lateral part of the occipital bone and forms no joint; the jugular foramen lies between it and the petrous temporal bone laterally'),
+    附著肌肉: e('肌肉：無；其他：舌咽神經、迷走神經與副神經在通往頸靜脈孔的途中經過其上方', 'Muscles: none; other: the glossopharyngeal, vagus and accessory nerves pass over it on the way to the jugular foramen'),
   },
-  'orbit': {
-    位置: e('位於顏面上部、顱前部下方的四面錐形骨腔，左右各一，尖端朝向後內側的視神經管', 'A four-sided pyramidal bony cavity in the upper face below the front of the cranium, one on each side, with its apex pointing back and medially to the optic canal'),
-    邊界: e('頂為額骨眶部與蝶骨小翼；底（下壁）為上頜骨、顴骨與顎骨眶突；內側壁為上頜骨額突、淚骨、篩骨眶板與蝶骨體；外側壁為顴骨與蝶骨大翼', 'The roof is the orbital part of the frontal bone and the lesser wing of the sphenoid; the floor is the maxilla, zygomatic bone and orbital process of the palatine; the medial wall is the frontal process of the maxilla, lacrimal bone, orbital plate of the ethmoid and body of the sphenoid; the lateral wall is the zygomatic bone and greater wing of the sphenoid'),
-    內容物: e('眼球、六條眼外肌與提上瞼肌、視神經、動眼神經、滑車神經、外旋神經、眼神經的分支、眼動脈與眼靜脈、淚腺與眶脂肪', 'The eyeball, six extraocular muscles and levator palpebrae superioris, the optic, oculomotor, trochlear and abducens nerves, branches of the ophthalmic nerve, the ophthalmic artery and veins, the lacrimal gland and orbital fat'),
-    臨床意義: e('眶壁下壁與內側壁較薄，眼眶受到鈍傷時容易發生爆裂性骨折，眼外肌可能被夾住而造成複視；眶隔後方的感染可向海綿竇擴散', 'The floor and medial wall are thin, so a blow to the orbit can cause a blow-out fracture with trapped extraocular muscle and double vision; infection behind the orbital septum can spread to the cavernous sinus'),
+  'lateral pterygoid lamina': {
+    主要標誌: e('翼突兩片骨板中外側較寬而薄的一片，其外側面朝向顳下窩，內側面朝向翼窩', 'The broader, thinner outer plate of the pterygoid process, whose outer surface faces the infratemporal fossa and whose inner surface faces the pterygoid fossa'),
+    相關關節: e('位於蝶骨翼突，不形成關節；前緣上部與上頜骨後面相鄰，構成翼上頜裂的後界', 'Part of the pterygoid process of the sphenoid and forms no joint; its front edge lies near the back of the maxilla and bounds the pterygomaxillary fissure behind'),
+    附著肌肉: e('肌肉：外翼肌下頭起於其外側面；內翼肌深頭起於其內側面', 'Muscles: the lower head of lateral pterygoid arises from its outer surface and the deep head of medial pterygoid from its inner surface'),
   },
-  'floor of orbit': {
-    位置: e('眼眶的下壁，是眼眶與上頜竇之間的薄骨板，向後略向上傾斜', 'The lower wall of the orbit, a thin plate of bone between the orbit and the maxillary sinus that slopes slightly upward behind'),
-    邊界: e('主要由上頜骨眶面構成，外側前部為顴骨，後方有小部分為顎骨眶突；後外側緣為下眶裂', 'Formed mainly by the orbital surface of the maxilla, with the zygomatic bone at the front lateral part and a small part of the orbital process of the palatine behind; its back lateral edge is the inferior orbital fissure'),
-    內容物: e('眶下溝續為眶下管，眶下神經與眶下動脈、靜脈經此向前出眶下孔；眼下斜肌起於眶底前內側', 'The infraorbital groove continues as the infraorbital canal, carrying the infraorbital nerve, artery and vein forward to the infraorbital foramen; inferior oblique arises from the front medial part of the floor'),
-    臨床意義: e('最容易發生爆裂性骨折的一面：眶內容物可向下陷入上頜竇，下直肌與眶下神經被牽扯而造成向上注視困難與臉頰麻木', 'The commonest site of blow-out fracture: orbital contents can drop into the maxillary sinus, trapping inferior rectus and the infraorbital nerve, causing limited upward gaze and numbness of the cheek'),
+  'medial pterygoid lamina': {
+    主要標誌: e('翼突兩片骨板中內側較窄而長的一片，下端向外彎成翼鉤；內側面構成後鼻孔的外側緣', 'The narrower, longer inner plate of the pterygoid process, whose lower end curls outward as the pterygoid hamulus and whose inner surface forms the side margin of the choana'),
+    相關關節: e('位於蝶骨翼突，不形成關節；前方與顎骨錐突、上方與蝶骨體相接', 'Part of the pterygoid process of the sphenoid and forms no joint; it meets the pyramidal process of the palatine bone in front and the sphenoid body above'),
+    附著肌肉: e('肌肉：張顎帆肌起於基部的舟狀窩；其他附著：翼鉤供翼下頜縫附著，張顎帆肌的肌腱繞過翼鉤', 'Muscles: tensor veli palatini arises from the scaphoid fossa at its base; other attachment: the pterygomandibular raphe is fixed to the hamulus and the tendon of tensor veli palatini turns around it'),
   },
-  'danger space': {
-    位置: e('頸部深層筋膜之間的潛在間隙，在咽後間隙的後方，從顱底向下延伸', 'A potential space between layers of deep cervical fascia, behind the retropharyngeal space and extending down from the base of the skull'),
-    邊界: e('前方為翼狀筋膜，後方為椎前筋膜；兩側延伸到頸動脈鞘附近', 'In front, the alar fascia; behind, the prevertebral fascia; at the sides it reaches toward the carotid sheath'),
-    內容物: e('疏鬆結締組織，沒有重要結構通過', 'Loose connective tissue with no major structures passing through it'),
-    臨床意義: e('向下通過後縱隔直到橫膈附近，沒有阻擋；咽後或頸部感染可經此快速蔓延至縱隔，所以稱為危險空間', 'It continues down through the posterior mediastinum to about the level of the diaphragm without a barrier, so pharyngeal or neck infection can spread quickly to the chest, hence the name'),
+  'opening of carotid canal': {
+    主要標誌: e('顳骨岩部下面的圓形開口，位於頸靜脈窩前方，為頸動脈管的外口，在顱底外面可見', 'The round opening on the lower surface of the petrous temporal bone, in front of the jugular fossa, being the outer end of the carotid canal and visible on the outside of the skull base'),
+    相關關節: e('位於顳骨岩部，不形成關節；內側鄰近破裂孔', 'Lies in the petrous temporal bone and forms no joint; the foramen lacerum lies close to it medially'),
+    附著肌肉: e('肌肉：無；容納：內頸動脈及其周圍的交感神經叢（內頸神經叢）與靜脈叢', 'Muscles: none; it transmits: the internal carotid artery with the surrounding sympathetic plexus (internal carotid plexus) and venous plexus'),
   },
-  'prevertebral space': {
-    位置: e('椎前筋膜後方、頸椎前方的潛在間隙', 'A potential space behind the prevertebral fascia and in front of the cervical vertebrae'),
-    邊界: e('前方為椎前筋膜，後方為頸椎與其前方的肌肉（頸長肌、頭長肌）；上達顱底，向下可延伸到尾骨', 'In front, the prevertebral fascia; behind, the cervical vertebrae with longus colli and longus capitis; it reaches up to the base of the skull and can extend down as far as the coccyx'),
-    內容物: e('疏鬆結締組織，並有椎前肌群與椎旁的小血管與淋巴管通過', 'Loose connective tissue with small vessels and lymphatics running beside the prevertebral muscles'),
-    臨床意義: e('頸椎結核或骨髓炎可在此形成膿瘍，向側方進入頸後三角，或向下沿椎前筋膜擴散', 'Tuberculosis or osteomyelitis of the cervical spine can form an abscess here, spreading to the posterior triangle or downward along the prevertebral fascia'),
+  'orbital margin': {
+    主要標誌: e('眶緣，是眶口周圍的骨緣，上方由額骨、下內側由上頜骨、下外側由顴骨構成', 'The bony rim around the opening of the orbit, formed by the frontal bone above, the maxilla below and medially, and the zygomatic bone below and laterally'),
+    相關關節: e('由顴上頜縫與顴額縫等縫穿過，不形成可動關節', 'Crossed by the sutures between the frontal bone, maxilla and zygomatic bone; it forms no movable joint'),
+    附著肌肉: e('肌肉：眼輪匝肌眶部繞其周圍；其他附著：眶隔附著於其邊緣', 'Muscles: the orbital part of orbicularis oculi runs around it; other attachment: the orbital septum is fixed to its edge'),
   },
-  'anterior visceral space': {
-    位置: e('頸部前方正中的間隙，位於舌骨下肌群後方、頸臟器周圍', 'A midline space in the front of the neck behind the infrahyoid muscles and surrounding the cervical viscera'),
-    邊界: e('前方為氣管前筋膜與舌骨下肌群的後方；後方為頰咽筋膜（及其後的咽後間隙）；上方達舌骨與甲狀軟骨，下方通向前縱隔', 'In front, the pretracheal fascia and the back of the infrahyoid muscles; behind, the buccopharyngeal fascia (and the retropharyngeal space behind it); above it reaches the hyoid and thyroid cartilage, and below it opens into the anterior mediastinum'),
-    內容物: e('甲狀腺、副甲狀腺、氣管、食道頸段、喉返神經與甲狀腺下動脈', 'The thyroid and parathyroid glands, trachea, cervical oesophagus, recurrent laryngeal nerves and inferior thyroid arteries'),
-    臨床意義: e('此間隙內的感染（例如食道穿孔）可向下進入縱隔，甲狀腺腫大時被氣管前筋膜限制而向胸骨後生長', 'Infection in this space, for example from oesophageal perforation, can pass down into the mediastinum, and an enlarging thyroid is limited by the pretracheal fascia and may grow behind the sternum'),
+  'palatine canal': {
+    主要標誌: e('由上頜骨、顎骨垂直板與蝶骨翼突之間的溝合成的骨管，自翼顎窩向下走行', 'A bony canal made from grooves between the maxilla, the perpendicular plate of the palatine bone and the pterygoid process of the sphenoid, running downward from the pterygopalatine fossa'),
+    相關關節: e('由數塊顱骨共同圍成，管壁為縫線，不形成可動關節', 'Walled by several skull bones joined at sutures; it forms no movable joint'),
+    附著肌肉: e('肌肉：無；容納：降顎動脈與顎大神經，向下出顎大孔；顎小神經經分出的小管出顎小孔', 'Muscles: none; it transmits: the descending palatine artery and the greater palatine nerve, which leave through the greater palatine foramen, while the lesser palatine nerves pass out through small side canals to the lesser palatine foramina'),
   },
-  'suprasternal space': {
-    位置: e('頸前下方正中，位於胸骨柄上緣的上方', 'In the lower midline of the front of the neck, just above the upper border of the manubrium of the sternum'),
-    邊界: e('由頸深筋膜淺層在胸骨柄上方分為前後兩層，圍成的間隙；前層附著於胸骨柄前緣，後層附著於其後緣', 'The space enclosed where the investing layer of deep cervical fascia splits just above the manubrium into a layer attached to the front edge and a layer attached to the back edge'),
-    內容物: e('頸靜脈弓（連接左右前頸靜脈）、胸鎖乳突肌胸骨頭的下端、少量淋巴結與脂肪', 'The jugular venous arch joining the two anterior jugular veins, the lower ends of the sternal heads of sternocleidomastoid, a few lymph nodes and fat'),
-    臨床意義: e('氣管切開時要小心避免割破頸靜脈弓；此間隙的感染局限於胸骨上方，但可擴散到頸部其他間隙', 'The jugular venous arch must be avoided at tracheostomy; infection here is limited above the sternum but may spread to other neck spaces'),
+  'palatovaginal canal': {
+    主要標誌: e('位於蝶骨翼突內側板的鞘突與顎骨蝶突之間的細管，沿鼻咽頂向後走行', 'A fine canal between the vaginal process of the medial pterygoid plate and the sphenoidal process of the palatine bone, running backward along the roof of the nasopharynx'),
+    相關關節: e('由蝶骨與顎骨共同圍成，不形成可動關節', 'Walled by the sphenoid and palatine bones; it forms no movable joint'),
+    附著肌肉: e('肌肉：無；容納：上頜動脈的咽支與翼顎神經節的咽神經，分布於鼻咽部上部', 'Muscles: none; it transmits: the pharyngeal branch of the maxillary artery and the pharyngeal nerve from the pterygopalatine ganglion, which supply the upper nasopharynx'),
   },
-  'paralingual space': {
-    位置: e('位於舌體兩側的口底間隙，在下頜舌骨肌的上方、舌的外側', 'The space of the floor of the mouth beside the body of the tongue, above mylohyoid and lateral to the tongue'),
-    邊界: e('內側為舌肌（頦舌肌與舌骨舌肌），外側為下頜骨內面，下方為下頜舌骨肌，上方為口底黏膜', 'Medially, the muscles of the tongue (genioglossus and hyoglossus); laterally, the inner surface of the mandible; below, mylohyoid; above, the mucosa of the floor of the mouth'),
-    內容物: e('舌下腺、舌下神經、舌神經、頜下腺管與舌動脈、靜脈的分支', 'The sublingual gland, hypoglossal nerve, lingual nerve, submandibular duct and branches of the lingual artery and vein'),
-    臨床意義: e('下排磨牙的牙源性感染可擴散到此間隙，使口底腫起而推高舌頭；腫脹向後延伸可影響呼吸道', 'Infection from the lower molars can spread here, raising the floor of the mouth and pushing the tongue up; swelling that spreads back can threaten the airway'),
+  'perpendicular plate of ethmoid': {
+    主要標誌: e('篩骨在正中的薄骨板，自篩板向下，構成骨性鼻中隔的上部', 'The thin median plate of the ethmoid bone that descends from the cribriform plate and forms the upper part of the bony nasal septum'),
+    相關關節: e('下方與犁骨、前下方與鼻中隔軟骨、前上方與額骨鼻棘及鼻骨、後方與蝶骨嵴相接', 'Joins the vomer below, the septal cartilage in front and below, the nasal spine of the frontal bone and the nasal bones in front and above, and the sphenoidal crest behind'),
+    附著肌肉: e('肌肉：無；其他：兩側被覆鼻中隔黏膜，嗅神經纖維分布於其上部黏膜', 'Muscles: none; other: it is covered on both sides by the mucosa of the nasal septum, and olfactory fibres supply the mucosa of its upper part'),
   },
-  'epidural space': {
-    位置: e('位於硬膜外側的潛在間隙；在顱內介於顱骨內面與硬膜之間，在脊柱則介於硬膜囊與椎管骨壁之間', 'The potential space outside the dura mater: in the skull it lies between the inner surface of the cranial bones and the dura, and in the vertebral canal between the dural sac and the bony wall'),
-    邊界: e('顱內空間極小，硬膜緊貼顱骨；脊柱的硬膜外腔前方為後縱韌帶與椎體，後方為椎板與黃韌帶，內側為硬膜囊，向上到枕骨大孔，向下到薦管裂孔', 'Cranially the space is minimal because the dura is attached to the skull; in the spine, in front are the posterior longitudinal ligament and vertebral bodies, behind the laminae and ligamenta flava, medially the dural sac, reaching up to the foramen magnum and down to the sacral hiatus'),
-    內容物: e('顱內有中腦膜動脈與靜脈；脊柱內有脂肪、內椎靜脈叢、脊神經根與其鞘及淋巴管', 'In the skull, the middle meningeal vessels; in the spine, fat, the internal vertebral venous plexus, spinal nerve roots with their sleeves and lymphatics'),
-    臨床意義: e('顱內中腦膜動脈破裂造成硬膜外血腫，常為凸透鏡狀；脊柱硬膜外腔是硬膜外麻醉與止痛的給藥位置', 'Rupture of the middle meningeal artery causes an extradural haematoma, typically lens-shaped; the spinal epidural space is where epidural anaesthesia and analgesia are given'),
+  'perpendicular plate of palatine bone': {
+    主要標誌: e('顎骨的垂直骨板，貼在鼻腔外側壁後部，上端有蝶顎切跡，分出眶突與蝶突', 'The vertical plate of the palatine bone applied to the back of the lateral wall of the nasal cavity, with the sphenopalatine notch at its upper end between the orbital and sphenoidal processes'),
+    相關關節: e('前方與上頜骨、後方與蝶骨翼突、下方與水平板相接', 'Joins the maxilla in front, the pterygoid process of the sphenoid behind and the horizontal plate below'),
+    附著肌肉: e('肌肉：無；其他：外側面有溝與上頜骨共同形成顎管，鼻面構成鼻腔外側壁的一部分', 'Muscles: none; other: a groove on its outer surface helps form the palatine canal with the maxilla, and its inner surface forms part of the lateral wall of the nasal cavity'),
   },
-  'subdural space': {
-    位置: e('硬膜與蛛網膜之間的潛在間隙', 'The potential space between the dura mater and the arachnoid mater'),
-    邊界: e('外側為硬膜內層，內側為蛛網膜；兩者平時緊貼，只有受損時才成為真正的腔隙', 'The outer boundary is the inner layer of the dura and the inner boundary is the arachnoid; the two lie together unless injury opens the space'),
-    內容物: e('只有薄層液體；腦表面的橋靜脈穿過蛛網膜下腔與此間隙進入硬膜靜脈竇', 'Only a thin film of fluid; the bridging veins cross the subarachnoid space and this space from the cerebral surface to the dural venous sinuses'),
-    臨床意義: e('橋靜脈撕裂造成硬膜下血腫，多見於頭部外傷後，尤其是老年人與酗酒者，血腫沿腦表面呈新月形擴散', 'Tearing of the bridging veins causes a subdural haematoma after head injury, especially in older people and heavy drinkers, spreading in a crescent over the surface of the brain'),
+  'posterior surface of maxilla': {
+    主要標誌: e('上頜骨朝向顳下窩的凸面，向後外側，下方有上頜結節；上有細孔供上齒槽後神經與血管穿入', 'The convex surface of the maxilla facing the infratemporal fossa, directed backward and outward, with the maxillary tuberosity below and small openings for the posterior superior alveolar nerves and vessels'),
+    相關關節: e('不是關節面；後方與顎骨錐突及蝶骨翼突相接，內側為翼上頜裂', 'Not an articular surface; it meets the pyramidal process of the palatine bone and the pterygoid process behind, and the pterygomaxillary fissure lies at its medial side'),
+    附著肌肉: e('肌肉：無；其他：構成顳下窩前壁，少數內翼肌深頭的纖維可起自上頜結節', 'Muscles: none; other: it forms the front wall of the infratemporal fossa, and a few fibres of the deep head of medial pterygoid may arise from the maxillary tuberosity'),
   },
-  'subarachnoid space': {
-    位置: e('蛛網膜與軟腦膜之間的腔隙，覆蓋腦與脊髓表面', 'The space between the arachnoid mater and the pia mater covering the surface of the brain and spinal cord'),
-    邊界: e('外層為蛛網膜，內層為軟腦膜；兩者之間有細小的蛛網膜小樑相連；脊髓段向下到第二薦椎高度結束', 'The outer boundary is the arachnoid and the inner is the pia; fine arachnoid trabeculae cross between them; in the spinal part the space ends at about the second sacral vertebra'),
-    內容物: e('腦脊髓液、腦與脊髓表面的動脈與靜脈、腦神經與脊神經根；在腦底處擴大成腦池，在腰部形成腰池，內有終絲與馬尾', 'Cerebrospinal fluid, the arteries and veins on the surface of the brain and cord, and the cranial and spinal nerve roots; it widens into cisterns at the base of the brain and forms the lumbar cistern containing the filum terminale and cauda equina'),
-    臨床意義: e('腦動脈瘤破裂造成蛛網膜下腔出血；腰椎穿刺在腰池取腦脊髓液，因為這裡沒有脊髓，風險較低', 'Rupture of a cerebral aneurysm causes subarachnoid haemorrhage; lumbar puncture samples cerebrospinal fluid from the lumbar cistern, where there is no spinal cord, which makes it relatively safe'),
+  'pterygoid fovea': {
+    主要標誌: e('下頜頸前面內側份的凹陷，位於下頜頭下方', 'A depression on the medial part of the front of the neck of the mandible, just below the head of the mandible'),
+    相關關節: e('位於下頜頸，緊鄰顳下頜關節；不形成關節面', 'Lies on the neck of the mandible beside the temporomandibular joint and is not an articular surface'),
+    附著肌肉: e('肌肉：外翼肌下頭止於此凹；上頭另止於關節盤與關節囊', 'Muscles: the lower head of lateral pterygoid inserts into this pit, while the upper head inserts separately into the articular disc and joint capsule'),
   },
-  'danger triangle zone': {
-    位置: e('顏面中部的三角形區域，由鼻根兩側延伸到上唇兩側的嘴角', 'A triangular area of the middle of the face running from the root of the nose to the corners of the mouth'),
-    邊界: e('頂點在鼻根與內眥附近，底邊為上唇，兩側大致沿鼻唇溝向外', 'The apex is near the root of the nose and medial angle of the eye, the base is the upper lip, and the sides run roughly along the nasolabial folds'),
-    內容物: e('顏面靜脈與內眥靜脈，經眼上靜脈與翼靜脈叢與海綿竇相通；這些靜脈沒有瓣膜', 'The facial and angular veins, which connect with the cavernous sinus through the superior ophthalmic veins and the pterygoid venous plexus; these veins have no valves'),
-    臨床意義: e('此區的癤或感染若被擠壓，細菌可經無瓣膜的靜脈逆流入海綿竇，造成海綿竇血栓性靜脈炎，所以稱為危險三角', 'A boil or infection here, if squeezed, can send bacteria backward along the valveless veins into the cavernous sinus and cause cavernous sinus thrombophlebitis, hence the name'),
+  'sphenoidal concha': {
+    主要標誌: e('蝶骨體前下方成對的薄而彎曲的骨片，構成蝶竇的前壁與底的一小部分', 'The thin curved paired bony plates at the front and lower part of the sphenoid body, forming a small part of the front wall and floor of the sphenoidal sinus'),
+    相關關節: e('隨年齡與篩骨及顎骨的眶突、蝶突相接融合；上方為蝶竇的開口', 'With age they fuse or join with the ethmoid and with the orbital and sphenoidal processes of the palatine bone; the opening of the sphenoidal sinus lies above them'),
+    附著肌肉: e('肌肉：無；其他：構成蝶竇開口周圍的骨壁，覆有鼻腔與蝶竇黏膜', 'Muscles: none; other: they form the bony wall around the opening of the sphenoidal sinus, covered by the mucosa of the nasal cavity and the sinus'),
   },
-  'nerve point of neck': {
-    位置: e('胸鎖乳突肌後緣的中點附近，是頸神經叢皮支穿出深筋膜的地方', 'Near the middle of the posterior border of sternocleidomastoid, where the cutaneous branches of the cervical plexus emerge from the deep fascia'),
-    邊界: e('位於胸鎖乳突肌後緣，頸後三角前緣；上方為耳大神經上行處，下方為鎖骨上神經下行處', 'On the posterior border of sternocleidomastoid at the front edge of the posterior triangle; the great auricular nerve ascends from it and the supraclavicular nerves descend from it'),
-    內容物: e('枕小神經、耳大神經、頸橫神經與鎖骨上神經由此繞出', 'The lesser occipital, great auricular, transverse cervical and supraclavicular nerves turn around the muscle here'),
-    臨床意義: e('做頸淺神經叢阻斷麻醉時於此點注射，可同時麻醉頸前外側與耳周皮膚', 'This is the injection point for a superficial cervical plexus block, which numbs the skin of the front and side of the neck and around the ear'),
+  'sphenoidal crest': {
+    主要標誌: e('蝶骨體前面正中的垂直骨嵴，向下突出為蝶嘴，與篩骨垂直板相接', 'The vertical midline ridge on the front of the sphenoid body, whose lower end projects as the rostrum and meets the perpendicular plate of the ethmoid'),
+    相關關節: e('上方與篩骨垂直板相接，下端的蝶嘴嵌入兩側犁骨翼之間', 'Joins the perpendicular plate of the ethmoid in front, and its lower rostrum fits between the alae of the vomer'),
+    附著肌肉: e('肌肉：無；其他：兩側為蝶竇開口，構成鼻中隔後上端的骨性支架', 'Muscles: none; other: the openings of the sphenoidal sinuses lie on either side, and it forms part of the bony support at the back and top of the nasal septum'),
   },
-  'parotid bed': {
-    位置: e('位於下頜支後方、耳前下方與乳突之間的凹陷，容納腮腺', 'The hollow behind the ramus of the mandible between the front and below the ear and the mastoid process, which holds the parotid gland'),
-    邊界: e('前方為下頜支與其覆蓋的咬肌與內翼肌；後方為乳突、胸鎖乳突肌與二腹肌後腹；內側為莖突與其附著的肌肉及頸動脈鞘；外側為皮膚與腮腺筋膜', 'In front, the ramus of the mandible with masseter and medial pterygoid; behind, the mastoid process, sternocleidomastoid and posterior belly of digastric; medially, the styloid process with its muscles and the carotid sheath; laterally, skin and the parotid fascia'),
-    內容物: e('腮腺、面神經分支、外頸動脈與其終末分支起始、下頜後靜脈與腮腺淋巴結', 'The parotid gland, branches of the facial nerve, the external carotid artery with the start of its terminal branches, the retromandibular vein and parotid lymph nodes'),
-    臨床意義: e('腮腺由堅韌的筋膜包住，感染腫脹時疼痛明顯；腮腺手術需辨認面神經以免傷及', 'The gland is enclosed in tough fascia, so swelling is painful; surgery on the gland requires identification of the facial nerve to avoid injuring it'),
+  'sphenoidal fontanelle': {
+    附著: e('嬰兒顱骨前外側角的膜性間隙，位於額骨、頂骨、顳骨鱗部與蝶骨大翼相會處，約出生後數個月內閉合', 'A membranous gap at the anterolateral corner of the infant skull where the frontal, parietal, squamous temporal and greater wing of the sphenoid meet, closing within a few months after birth'),
+    毗鄰: e('周圍是頂骨前下角、額骨、蝶骨大翼與顳骨鱗部；相當於成人的翼點', 'Surrounded by the front-lower angle of the parietal bone, the frontal bone, the greater wing of the sphenoid and the squamous temporal bone; it corresponds to the pterion of the adult'),
+    作用: e('使顱骨在分娩時能稍微重疊變形，並容許出生後腦的生長；其深面有中腦膜動脈的前支通過', 'Lets the skull bones overlap slightly during birth and allows the brain to grow afterward; the anterior branch of the middle meningeal artery lies deep to it'),
   },
-  'nasal cavity': {
-    位置: e('位於顏面中央、顱底下方與口腔上方，被鼻中隔分為左右兩側，前方經鼻孔開口，後方經後鼻孔通鼻咽', 'In the middle of the face below the base of the skull and above the mouth, divided by the nasal septum into right and left halves, opening in front at the nostrils and behind into the nasopharynx through the choanae'),
-    組成: e('外側壁有上、中、下鼻甲及其下方的上、中、下鼻道；頂為篩板，底為硬顎；分為鼻前庭、呼吸區與嗅覺區', 'The lateral wall carries the superior, middle and inferior conchae with the meatuses beneath them; the roof is the cribriform plate and the floor the hard palate; it is divided into the vestibule, the respiratory region and the olfactory region'),
-    毗鄰: e('上方為前顱窩，兩側為眼眶與上頜竇，下方為口腔，後方為鼻咽；鼻竇與淚管開口於外側壁', 'Above lies the anterior cranial fossa, at the sides the orbits and maxillary sinuses, below the mouth and behind the nasopharynx; the paranasal sinuses and the nasolacrimal duct open into the lateral wall'),
-    血液供應: e('來自蝶顎動脈、篩前與篩後動脈、大顎動脈與上唇動脈的鼻中隔支；前鼻中隔的小動脈匯成動脈叢（位於鼻中隔前下部），是鼻出血最常見的位置', 'From the sphenopalatine, anterior and posterior ethmoidal, greater palatine and superior labial arteries; arteries on the front of the septum meet in a plexus on the lower front of the septum, the commonest site of nosebleed'),
-    神經支配: e('嗅覺由嗅神經，一般感覺由眼神經的篩前神經與上頜神經的鼻顎神經和後鼻神經，腺體的分泌來自翼管神經', 'Smell by the olfactory nerves, general sensation by the anterior ethmoidal branch of the ophthalmic nerve and the nasopalatine and posterior nasal branches of the maxillary nerve, and gland secretion through the nerve of the pterygoid canal'),
-    作用: e('空氣的通道，負責過濾、加溫與加濕吸入的空氣，並容納嗅覺感受器', 'The passage for air, which filters, warms and humidifies what is breathed in, and houses the olfactory receptors'),
+  'supraorbital margin': {
+    主要標誌: e('眶上緣，是眶口的上緣，由額骨構成；內側三分之一附近有眶上切跡或眶上孔', 'The upper edge of the orbital opening, formed by the frontal bone, with the supraorbital notch or foramen near the junction of its medial third with the rest'),
+    相關關節: e('外側端與顴骨相接成顴額縫，不形成可動關節', 'Its lateral end meets the zygomatic bone at the frontozygomatic suture and forms no movable joint'),
+    附著肌肉: e('肌肉：皺眉肌與眼輪匝肌的纖維附著於其內側部；其他附著：眶隔附著於其邊緣', 'Muscles: fibres of corrugator supercilii and orbicularis oculi attach near its medial part; other attachment: the orbital septum is fixed to its edge'),
   },
-  'inferior meatus of nasal cavity': {
-    位置: e('鼻腔外側壁，位於下鼻甲與鼻腔底之間的通道', 'The passage on the lateral wall of the nasal cavity between the inferior concha and the floor'),
-    組成: e('是三個鼻道中最長最寬的一個，外側壁為上頜骨與顎骨的骨壁，前方是淚管的開口', 'The longest and widest of the three meatuses, with a lateral wall of maxilla and palatine bone and the opening of the nasolacrimal duct in its front part'),
-    毗鄰: e('上方為下鼻甲，外側壁後方與上頜竇之間的骨壁較薄', 'Above is the inferior concha, and the bony wall between the back part of its lateral wall and the maxillary sinus is thin'),
-    作用: e('淚道出口：鼻淚管開口於此，淚液由此排入鼻腔，所以哭時鼻腔分泌增多', 'The outlet of the tear drainage: the nasolacrimal duct opens here, so tears pass into the nose, which is why the nose runs when crying'),
+  'temporal line': {
+    主要標誌: e('起自額骨顴突的弓形骨嵴，向後越過頂骨，分成上下兩條顳線，下顳線再延伸到顳骨鱗部', 'An arched ridge starting at the zygomatic process of the frontal bone and sweeping back over the parietal bone, where it divides into superior and inferior temporal lines, the lower one continuing onto the squamous temporal bone'),
+    相關關節: e('位於額骨與頂骨外面，不形成關節', 'Lies on the outer surface of the frontal and parietal bones and forms no joint'),
+    附著肌肉: e('肌肉：顳肌起自下顳線以下的顳窩；其他附著：顳筋膜附著於上顳線', 'Muscles: temporalis arises from the temporal fossa below the inferior temporal line; other attachment: the temporal fascia is fixed to the superior temporal line'),
   },
-  'nasal vestibule': {
-    位置: e('鼻腔最前方的擴大部分，位於鼻孔後方、鼻腔固有部之前', 'The widened front part of the nasal cavity, just inside the nostril and in front of the nasal cavity proper'),
-    組成: e('由外鼻的軟骨（大翼軟骨與側鼻軟骨）圍成，內襯皮膚，有鼻毛與皮脂腺和汗腺', 'Surrounded by the cartilages of the external nose (alar and lateral nasal cartilages) and lined by skin with hairs, sebaceous and sweat glands'),
-    毗鄰: e('後上方以鼻閾（鼻緣）與鼻腔固有部分界，內側為鼻中隔軟骨，外側為鼻翼', 'Behind and above it is separated from the nasal cavity proper by the limen nasi, with the septal cartilage medially and the ala of the nose laterally'),
-    作用: e('以鼻毛擋住較大的灰塵與異物；毛囊感染可形成鼻前庭癤', 'Its hairs trap larger dust particles; infection of the hair follicles can form a vestibular boil'),
+  'groove for occipital artery': {
+    主要標誌: e('顳骨乳突內側面的淺溝，位於乳突切跡的內側，由前向後走行', 'A shallow groove on the inner side of the mastoid part of the temporal bone, medial to the mastoid notch, running from front to back'),
+    相關關節: e('位於顳骨乳突部，不形成關節', 'Lies on the mastoid part of the temporal bone and forms no joint'),
+    附著肌肉: e('肌肉：無；容納：枕動脈，外側有二腹肌後腹附著的乳突切跡', 'Muscles: none; it lodges: the occipital artery, with the mastoid notch for the posterior belly of digastric lying lateral to it'),
   },
-  'olfactory region': {
-    位置: e('鼻腔頂部，包括上鼻甲及與其相對的鼻中隔上部，以及篩板下方的黏膜', 'The roof of the nasal cavity: the mucosa over the superior concha and the opposite upper part of the nasal septum, and beneath the cribriform plate'),
-    組成: e('覆有嗅上皮，內含嗅受器細胞、支持細胞與基底細胞；嗅受器細胞的軸突穿過篩板形成嗅神經', 'Covered by olfactory epithelium containing olfactory receptor cells, supporting cells and basal cells; the axons of the receptor cells pass through the cribriform plate to form the olfactory nerves'),
-    毗鄰: e('上方隔著篩板為前顱窩的嗅球，下方續於呼吸區', 'Above, separated by the cribriform plate, lie the olfactory bulbs in the anterior cranial fossa; below it continues into the respiratory region'),
-    神經支配: e('嗅覺由嗅神經（第一對腦神經）負責；一般感覺來自眼神經與上頜神經的分支', 'Smell is carried by the olfactory nerve (cranial nerve I); general sensation comes from branches of the ophthalmic and maxillary nerves'),
-    作用: e('感受氣味；範圍小，所以需要吸氣時氣流向上才能聞到', 'Detects odours; it is small, so air must be drawn up toward it to smell well'),
+  'body of hyoid bone': {
+    主要標誌: e('舌骨中央的四邊形骨板，前面凸、後面凹，兩側與大角相連，與小角則在上緣外側相接', 'The central quadrilateral plate of the hyoid bone, convex in front and concave behind, continuous at each side with the greater horn and bearing the lesser horn near its upper border'),
+    相關關節: e('兩側與大角之間起初為軟骨結合，成年後多融合；小角以滑膜關節與其相接', 'It is joined to each greater horn by a synchondrosis that usually fuses in adults, and to each lesser horn by a small synovial joint'),
+    附著肌肉: e('肌肉：頦舌骨肌、下頜舌骨肌、胸骨舌骨肌、肩胛舌骨肌與甲狀舌骨肌附著，舌骨舌肌起於其外側部', 'Muscles: geniohyoid, mylohyoid, sternohyoid, omohyoid and thyrohyoid attach, and hyoglossus arises from its outer part'),
   },
-  'respiratory region': {
-    位置: e('鼻腔中除嗅覺區以外的大部分，包括中、下鼻甲與鼻腔底及鼻中隔的大部分', 'Most of the nasal cavity apart from the olfactory region, including the middle and inferior conchae, the floor and most of the septum'),
-    組成: e('覆有呼吸上皮（假複層纖毛柱狀上皮，含杯狀細胞），黏膜下有豐富的靜脈叢與黏液腺', 'Covered by respiratory epithelium (pseudostratified ciliated columnar with goblet cells), with rich venous plexuses and mucous glands beneath'),
-    血液供應: e('來自蝶顎動脈與篩動脈、大顎動脈和上唇動脈，黏膜血流豐富', 'From the sphenopalatine and ethmoidal arteries, the greater palatine and superior labial arteries, giving a rich blood flow to the mucosa'),
-    神經支配: e('一般感覺來自眼神經與上頜神經；副交感與交感纖維控制黏液分泌與血管', 'General sensation from the ophthalmic and maxillary nerves; parasympathetic and sympathetic fibres control mucus secretion and the blood vessels'),
-    作用: e('為吸入的空氣加溫、加濕並黏附微粒，纖毛將黏液向後推向咽部', 'Warms and moistens inspired air and traps particles, with cilia moving mucus backward toward the pharynx'),
+  'greater horn of hyoid': {
+    主要標誌: e('舌骨體兩側向後外方伸出的長骨突，末端形成小結節', 'The long bony process extending backward and outward from each side of the hyoid body, ending in a small knob'),
+    相關關節: e('與舌骨體起初為軟骨結合，成年後多融合；末端藉外側甲狀舌骨韌帶與甲狀軟骨上角相連', 'Joined to the body by a synchondrosis that usually fuses in adults; its tip is tied to the superior horn of the thyroid cartilage by the lateral thyrohyoid ligament'),
+    附著肌肉: e('肌肉：舌骨舌肌起於其上緣，中咽縮肌與甲狀舌骨肌附著；其他附著：甲狀舌骨膜附著於上緣', 'Muscles: hyoglossus arises from its upper edge, and middle pharyngeal constrictor and thyrohyoid attach; other attachment: the thyrohyoid membrane is fixed to its upper border'),
   },
-  'external portion of nose': {
-    位置: e('突出於顏面中央的錐形部分，由鼻根向下延伸到鼻尖', 'The pyramid projecting from the middle of the face from the root of the nose down to the tip'),
-    組成: e('上部由鼻骨與上頜骨額突構成骨架，下部由側鼻軟骨、大翼軟骨與鼻中隔軟骨構成軟骨架，表面覆有皮膚與肌肉；包括鼻根、鼻背、鼻尖與鼻翼', 'The upper part has a bony framework of the nasal bones and frontal processes of the maxillae and the lower part a cartilaginous framework of the lateral nasal, alar and septal cartilages, covered by skin and muscle; it includes the root, dorsum, apex and alae'),
-    毗鄰: e('下方有兩個鼻孔，中間隔著鼻中隔；上方連接前額，兩側與臉頰以鼻唇溝為界', 'Below are the two nostrils separated by the septum; above it joins the forehead, and at the sides it is separated from the cheek by the nasolabial fold'),
-    血液供應: e('來自眼動脈的鼻背動脈與篩前動脈的外鼻支，以及顏面動脈的外側鼻支與上唇動脈', 'From the dorsal nasal branch of the ophthalmic artery, the external nasal branch of the anterior ethmoidal artery, and the lateral nasal and superior labial branches of the facial artery'),
-    神經支配: e('感覺來自眼神經的滑車下神經與篩前神經外鼻支，以及上頜神經的眶下神經；鼻肌由面神經支配', 'Sensation from the infratrochlear and external nasal branches of the ophthalmic nerve and the infraorbital nerve of the maxillary nerve; the nasal muscles are supplied by the facial nerve'),
-    作用: e('引導空氣進入鼻腔，是顏面的主要外形標誌', 'Guides air into the nasal cavity and is a main feature of the shape of the face'),
+  'lesser horn of hyoid': {
+    主要標誌: e('舌骨體與大角相接處向上突出的小圓錐形骨突', 'The small conical projection that rises from the junction of the body and greater horn of the hyoid bone'),
+    相關關節: e('與舌骨體以小的滑膜關節相連，老年時常融合', 'Joined to the body by a small synovial joint that often fuses in old age'),
+    附著肌肉: e('肌肉：中咽縮肌的一部分纖維（軟骨咽部）起於其上；其他附著：莖突舌骨韌帶附著於其尖端', 'Muscles: the chondropharyngeal fibres of middle pharyngeal constrictor arise from it; other attachment: the stylohyoid ligament is fixed to its tip'),
   },
-  'nostril': {
-    位置: e('外鼻下方的開口，左右各一，是鼻腔通向外界的前口', 'The opening on the underside of the external nose, one on each side, forming the front entrance of the nasal cavity'),
-    組成: e('外側為鼻翼，內側為鼻中隔下端與鼻小柱，後方通鼻前庭', 'Bounded laterally by the ala of the nose and medially by the lower end of the septum and the columella, and leading behind into the nasal vestibule'),
-    毗鄰: e('上方為鼻尖，下方為上唇', 'The tip of the nose lies above and the upper lip below'),
-    神經支配: e('鼻翼肌（鼻肌）由面神經支配，使鼻孔擴大或縮小；皮膚感覺來自眼神經與上頜神經', 'The muscles of the ala (nasalis) are supplied by the facial nerve and widen or narrow the nostril; skin sensation comes from the ophthalmic and maxillary nerves'),
-    作用: e('讓空氣進出鼻腔；鼻翼肌活動可調節開口大小', 'Lets air enter and leave the nasal cavity, with the muscles of the ala adjusting its size'),
+  'sternal angle': {
+    主要標誌: e('胸骨柄與胸骨體相接處形成的橫行隆起，在體表可摸到，是胸骨前面的明顯標誌', 'The transverse ridge at the junction of the manubrium and body of the sternum, easily felt through the skin as a landmark on the front of the sternum'),
+    相關關節: e('胸骨柄結合（胸骨柄與胸骨體之間的軟骨連結），兩側與第二肋軟骨相接', 'The manubriosternal joint, a cartilaginous joint between the manubrium and the body, with the second costal cartilage meeting the sternum at each side'),
+    附著肌肉: e('肌肉：無；其他：水平約相當第四與第五胸椎間，常與氣管分叉及主動脈弓的起止處同一水平，是計數肋骨的起點', 'Muscles: none; other: it lies at about the level of the disc between the fourth and fifth thoracic vertebrae, usually level with the bifurcation of the trachea and the beginning and end of the aortic arch, and it is the starting point for counting ribs'),
   },
-  'eyelid': {
-    位置: e('覆蓋眼球前方的可活動皮膚皺襞，分為上瞼與下瞼', 'The movable folds of skin covering the front of the eyeball, divided into the upper and lower lids'),
-    組成: e('由外向內為皮膚、皮下組織、眼輪匝肌、眶隔、瞼板（含瞼板腺）與瞼結膜；上瞼另有提上瞼肌，瞼緣有睫毛與睫毛腺', 'From outside in: skin, subcutaneous tissue, orbicularis oculi, orbital septum, tarsal plate (with tarsal glands) and palpebral conjunctiva; the upper lid also has levator palpebrae superioris, and the margin bears eyelashes and ciliary glands'),
-    毗鄰: e('兩瞼在內眥與外眥相接，閉合時完全覆蓋角膜，內眥側有淚點', 'The lids meet at the medial and lateral angles of the eye and cover the cornea when closed, with the lacrimal puncta at the medial side'),
-    血液供應: e('來自眼動脈的眼瞼內側動脈與淚腺動脈的眼瞼外側動脈，形成上下瞼弓，並與顏面動脈和顳淺動脈吻合', 'From the medial palpebral branches of the ophthalmic artery and the lateral palpebral branches of the lacrimal artery, forming arcades in each lid and anastomosing with branches of the facial and superficial temporal arteries'),
-    神經支配: e('感覺來自眼神經（上瞼）與上頜神經（下瞼）；眼輪匝肌由面神經支配，提上瞼肌由動眼神經支配', 'Sensation from the ophthalmic nerve (upper lid) and the maxillary nerve (lower lid); orbicularis oculi is supplied by the facial nerve and levator palpebrae superioris by the oculomotor nerve'),
-    作用: e('保護眼球，眨眼時把淚液抹勻在角膜表面，並控制進入眼睛的光線', 'The eyelids protect the eyeball, spread tears over the cornea when blinking and control the light entering the eye'),
+  'thyroid notch': {
+    主要標誌: e('甲狀軟骨上緣正中的淺 V 形凹陷，位於兩側甲狀軟骨板在前方相接之處，喉結的上方', 'The shallow V-shaped notch in the midline of the upper border of the thyroid cartilage, where the two laminae meet in front, above the laryngeal prominence'),
+    相關關節: e('位於甲狀軟骨，不形成關節；上方為舌骨', 'Lies on the thyroid cartilage and forms no joint; the hyoid bone lies above it'),
+    附著肌肉: e('肌肉：無；其他附著：甲狀舌骨膜附著於甲狀軟骨上緣，正中增厚成正中甲狀舌骨韌帶', 'Muscles: none; other attachment: the thyrohyoid membrane is fixed to the upper border of the thyroid cartilage, and thickens in the midline as the median thyrohyoid ligament'),
   },
-  'palpebral fissure': {
-    位置: e('上瞼緣與下瞼緣之間的橢圓形開口，露出眼球前部', 'The elliptical opening between the margins of the upper and lower lids that exposes the front of the eyeball'),
-    組成: e('兩端為內眥與外眥；睜眼時露出角膜與部分鞏膜', 'Its ends are the medial and lateral angles; when the eye is open it shows the cornea and part of the sclera'),
-    毗鄰: e('上下方為上、下瞼緣與睫毛；內眥處有淚阜與半月皺襞', 'Above and below are the margins of the lids with the lashes; at the medial angle are the lacrimal caruncle and semilunar fold'),
-    神經支配: e('提上瞼肌（動眼神經）與眼輪匝肌（面神經）共同決定開合的程度', 'The size of the opening is set by levator palpebrae superioris (oculomotor nerve) and orbicularis oculi (facial nerve)'),
-    作用: e('讓光線進入眼睛；其大小改變可提示動眼神經麻痺（眼裂變窄）或甲狀腺相關眼病（眼裂變寬）', 'Allows light to enter the eye; a change in size can suggest oculomotor palsy (narrowed) or thyroid eye disease (widened)'),
-  },
-  'conjunctival sac': {
-    位置: e('眼瞼與眼球之間的潛在腔隙', 'The potential space between the eyelids and the eyeball'),
-    組成: e('由瞼結膜與球結膜在上下穹窿反折而成的囊；睜眼時可容納少量淚液，眼睛閉合時為完整的腔', 'A sac formed where the palpebral conjunctiva turns back onto the bulbar conjunctiva at the superior and inferior fornices; it holds a small amount of tear fluid and is a complete cavity when the eye is closed'),
-    毗鄰: e('前為瞼結膜與瞼緣，後為球結膜與角膜；上穹窿有淚腺的導管開口', 'In front, the palpebral conjunctiva and lid margins; behind, the bulbar conjunctiva and cornea; ducts of the lacrimal gland open into the upper fornix'),
-    作用: e('保持角膜與眼球表面濕潤並讓眼球自由轉動；滴眼藥水時下結膜囊是常用的給藥位置', 'Keeps the cornea and eye surface moist and allows the eyeball to move freely; the lower sac is the usual place to instil eye drops'),
-  },
-  'lacrimal punctum': {
-    位置: e('位於上下瞼緣內側端的小圓孔，各位於淚乳頭的頂端，靠近內眥', 'A tiny round opening at the medial end of the margin of each lid, on the top of a small lacrimal papilla near the medial angle of the eye'),
-    組成: e('由纖維環支撐，使開口保持開放，通向上、下淚小管', 'Held open by a fibrous ring and leads into the upper and lower lacrimal canaliculi'),
-    毗鄰: e('位於淚湖的邊緣，與淚阜相近，眼睛閉合時兩點相對浸在淚湖中', 'Lies at the edge of the lacrimal lake near the caruncle, with the two points dipping into the lake when the lids close'),
-    作用: e('淚液排出的入口，淚液經淚點、淚小管、淚囊與鼻淚管流入下鼻道', 'The entrance of tear drainage: tears pass through the punctum, canaliculus, lacrimal sac and nasolacrimal duct into the inferior meatus of the nose'),
+  'thyroid prominence': {
+    主要標誌: e('甲狀軟骨兩片軟骨板在前方相合所形成的垂直隆起，即喉結，男性較明顯，女性夾角較大', 'The vertical projection formed where the two laminae of the thyroid cartilage meet in front, known as the laryngeal prominence, more marked in men because the angle between the laminae is smaller than in women'),
+    相關關節: e('位於甲狀軟骨，不形成關節；下方連接環甲正中韌帶與環狀軟骨', 'Lies on the thyroid cartilage and forms no joint; below it the median cricothyroid ligament leads to the cricoid cartilage'),
+    附著肌肉: e('肌肉：無；其他附著：甲狀會厭韌帶與兩側聲帶韌帶、前庭韌帶的前端附著於其內面', 'Muscles: none; other attachment: the thyroepiglottic ligament and the front ends of the vocal and vestibular ligaments are fixed to its inner surface'),
   },
 });
-// ===== S1 end =====
+CARD_EXTRAS['zygomatico-orbital foramen'] = CARD_EXTRAS['zygomaticoorbital foramen'];
+CARD_EXTRAS['groove for middle meningeal artery'] = CARD_EXTRAS['groove for middle meningeal vessels'];
+CARD_EXTRAS['infraorbital groove and canal'] = CARD_EXTRAS['infraorbital groove'];
+CARD_EXTRAS['spine of sphenoid'] = CARD_EXTRAS['spine of sphenoid bone'];
+CARD_EXTRAS['sphenoidal spine'] = CARD_EXTRAS['spine of sphenoid bone'];
+// ===== B2 end =====
