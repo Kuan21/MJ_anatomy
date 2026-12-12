@@ -4602,7 +4602,7 @@ Object.assign(CARD_EXTRAS, {
     附著肌肉: e('肌肉：無；其他附著：蝶下頜韌帶止於此；鄰近的下頜孔有下齒槽神經與血管進入，是下齒槽神經阻滯的標誌', 'Muscles: none; other attachments: the sphenomandibular ligament is inserted here; the adjoining mandibular foramen admits the inferior alveolar nerve and vessels, and the lingula is a landmark for inferior alveolar nerve block'),
   },
   'transverse foramen': {
-    主要標誌: e('頸椎橫突上的圓孔，位於橫突前、後結節之間，第一至第六頸椎的橫突孔通過椎動脈、椎靜脈與交感神經叢；第七頸椎的橫突孔較小，通常只有靜脈通過', 'The round hole in the transverse process of a cervical vertebra between its anterior and posterior tubercles; in the first six cervical vertebrae it transmits the vertebral artery, vertebral veins and a sympathetic plexus, while that of the seventh is smaller and usually carries only a vein'),
+    主要標誌: e('頸椎橫突上的圓孔，位於橫突內、介於前根與後根之間，外側為前、後結節，第一至第六頸椎的橫突孔通過椎動脈、椎靜脈與交感神經叢；第七頸椎的橫突孔較小，通常只有靜脈通過', 'The round hole in the transverse process of a cervical vertebra between its anterior and posterior tubercles; in the first six cervical vertebrae it transmits the vertebral artery, vertebral veins and a sympathetic plexus, while that of the seventh is smaller and usually carries only a vein'),
     相關關節: e('位於頸椎，不形成關節；上下橫突孔排成縱行管道，椎動脈由第六頸椎向上入此管道', 'Part of the cervical vertebrae and forms no joint; the foramina line up as a vertical canal, which the vertebral artery enters at the sixth cervical vertebra'),
     附著肌肉: e('肌肉：無；其他附著：孔周圍的前後結節有頸長肌、斜角肌、肩胛提肌等附著', 'Muscles: none; other attachments: longus colli, the scalenes and levator scapulae are attached to the tubercles around the foramen'),
   },
