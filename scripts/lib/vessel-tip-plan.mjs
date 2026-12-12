@@ -18,6 +18,8 @@ export const tipKey = row => `${row.id}@${row.at.map(x => Math.round(x * 1e5)).j
 export const PELVIC_VESSELS = /iliac|gluteal|pudendal|obturator|sacral|vesical|rectal|uterine|vaginal|ovarian|testicular|prostat|penile|clitoral|perineal|iliolumbar|labial|scrotal|bulb|crural/i;
 /** The vessels of the abdominal organs, by name (the region label puts the liver's veins at the height of the chest). */
 export const ABDOMINAL_VISCERAL_VESSELS = /hepatic|portal|splenic|gastric|gastroepiploic|mesenteric|renal|celiac|cystic|pancreat|duoden|colic|jejunal|ileal|ileocolic|adrenal/i;
+/** Vessels whose end of 1.8–2.8 mm radius is left as it was: narrowed over its bend the end folds over itself (the top of the left internal iliac artery FJ3468 and the trunk of the right renal artery FJ3576 showed a creased flap in the 3D check). */
+export const NO_ABDOMEN_STUB = ['FJ3468', 'FJ3576'];
 export const ABDOMEN_STUB_RADIUS = .0028;   // abdomen and pelvis: up to 2.8 mm (a taper moves a vertex by about one radius; the loading test allows 3 mm)
 export const STUB_RADIUS = .0032, LOST_GAP_RADIUS = .005;   // head and neck, neck root: an end of up to 3.2 mm radius is rounded too, down to half a radius long
 export const FADE_RADIUS = .0018, FLARE_MAX_RADIUS = .0018, FLARE_END_CLEAR = .003, GAP_MM = 12;
@@ -77,7 +79,7 @@ export async function planTips(rows = auditEnds()) {
   const keep = await keepOldEnds(), {anatomicalRegion, anatomicalSubregion} = await regionTools(), parts = new Map(atlas.parts.map(p => [p.id, p])), surfaces = new Map();
   // head and neck, the neck root, the abdominal cavity and the pelvis and perineum (second exam): any end of up to 3.2 mm radius (2.8 mm in the abdomen and pelvis) is rounded, not only those up to 1.8 mm
   const stubScope = new Map(); const inStubScope = id => {
-    if (!stubScope.has(id)) { const p = parts.get(id), region = anatomicalRegion(p); stubScope.set(id, region === 'head-neck' || NECK_ROOT_ARM_RIG.includes(id) ? STUB_RADIUS : (region === 'trunk' && /^(abdomen|pelvis)$/.test(anatomicalSubregion(p))) || PELVIC_VESSELS.test(p.name) || ABDOMINAL_VISCERAL_VESSELS.test(p.name) ? ABDOMEN_STUB_RADIUS : 0); }
+    if (!stubScope.has(id)) { const p = parts.get(id), region = anatomicalRegion(p); stubScope.set(id, NO_ABDOMEN_STUB.includes(id) ? 0 : region === 'head-neck' || NECK_ROOT_ARM_RIG.includes(id) ? STUB_RADIUS : (region === 'trunk' && /^(abdomen|pelvis)$/.test(anatomicalSubregion(p))) || PELVIC_VESSELS.test(p.name) || ABDOMINAL_VISCERAL_VESSELS.test(p.name) ? ABDOMEN_STUB_RADIUS : 0); }
     return stubScope.get(id);
   };
   const surface = id => { if (!surfaces.has(id)) { const g = geom(parts.get(id)); surfaces.set(id, weldSurface(g.pos, g.idx)); } return surfaces.get(id); };
