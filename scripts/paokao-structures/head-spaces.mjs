@@ -1,9 +1,12 @@
-// Spaces of the head (schematic, 2026-12 batch): the orbit, the anterior and middle cranial fossae, the temporal fossa, the infratemporal fossa and the pterygopalatine fossa.
+// Spaces of the head (schematic, 2026-12 batch): the orbit, the anterior and middle cranial fossae, the temporal fossa, the infratemporal fossa, the pterygopalatine fossa, and the superior, middle and
+// inferior nasal meatuses with the semilunar hiatus.
 // Each space is a translucent, closed, rounded solid that lies against the bony walls that bound it (nothing is moved); it is found from the skull meshes themselves, so it follows the skull:
 //   - orbit, infratemporal fossa, pterygopalatine fossa: rays from a point inside the space to the bones around it; the solid is the star-shaped body up to the first bone hit (0.3–0.6 mm clear of it),
 //     and where a ray meets no bone (the opening of the orbit, the open side of the infratemporal fossa) the body ends at a plane or distance given for that space (the orbit: the plane of the orbital rim, and not wider than about 21 mm from its axis);
 //   - cranial fossae: the inner surface of the skull base is read as a height field (rays down from inside the cranial cavity); a fossa is the part of it that lies between the borders named below,
 //     lifted 20-24 mm above the floor (and kept below the vault);
+//   - nasal meatuses and semilunar hiatus: a loft of small star-shaped slices (rays in the cross-section plane) along the nasal cavity, from a centre line measured under and beside the conchae; the slice stops at the
+//     bone where there is one (lateral wall, conchae, floor) and at 2-3 mm where the channel is open towards the septum;
 //   - temporal fossa: the side of the skull (temporal squama, parietal, frontal, greater wing of the sphenoid, zygomatic bone) between the temporal line above and the zygomatic arch below, thickened outwards.
 // The outlines are smoothed (Taubin) so the solids are continuous; the positions were measured on the BodyParts3D skull (metres; x is the patient's left, y up, z forward) and checked on the 3D model;
 // they are approximate to a few millimetres. scripts/check-schematic-models.mjs and the stability checks run on them like on the other schematic spaces.
@@ -48,6 +51,21 @@ function surfaceBody(U, bones, keepFn, thick, round = .006) {
   }
   return merge(parts);
 }
+
+/** Loft of 2-D star slices (rays in the x-y plane) along z: a channel along the nasal cavity. `centre(z)` is [x, y]; `cap` is the radius where a ray meets no bone. */
+function loft(U, bones, zs, centre, {cap = .003, rmax = .008, inset = .0003, M = 24} = {}) {
+  const pos = [], rings = [], idx = [];
+  for (const z of zs) { const [cx, cy] = centre(z), ring = [];
+    for (let j = 0; j < M; j++) { const th = 2 * Math.PI * j / M, d = [Math.cos(th), Math.sin(th), 0]; let best = Infinity; for (const b of bones) { const h = U.rayHit(b, [cx, cy, z], d); if (h) { const t = len(sub(h.point, [cx, cy, z])); if (t < best) best = t; } }
+      ring.push(Number.isFinite(best) && best <= rmax ? Math.max(.0008, best - inset) : cap); }
+    rings.push({cx, cy, z, ring}); }
+  for (let p = 0; p < 2; p++) { const old = rings.map(r => r.ring.slice()); rings.forEach((r, k) => { r.ring = r.ring.map((v, j) => (old[k][j] * 2 + old[k][(j + 1) % M] + old[k][(j + M - 1) % M] + (old[k - 1]?.[j] ?? old[k][j]) + (old[k + 1]?.[j] ?? old[k][j])) / 6); }); }
+  rings.forEach((r, k) => { const s = k === 0 || k === rings.length - 1 ? .35 : 1; r.ring.forEach((v, j) => { const th = 2 * Math.PI * j / M; pos.push(r.cx + Math.cos(th) * v * s, r.cy + Math.sin(th) * v * s, r.z); }); });
+  for (let k = 0; k + 1 < rings.length; k++) for (let j = 0; j < M; j++) { const a = k * M + j, b = k * M + (j + 1) % M, c = (k + 1) * M + j, d = (k + 1) * M + (j + 1) % M; idx.push(a, c, b, b, c, d); }
+  for (const [k, flip] of [[0, true], [rings.length - 1, false]]) { const ci = pos.length / 3; pos.push(rings[k].cx, rings[k].cy, rings[k].z); for (let j = 0; j < M; j++) { const a = k * M + j, b = k * M + (j + 1) % M; if (flip) idx.push(ci, b, a); else idx.push(ci, a, b); } }
+  return {positions: Float32Array.from(pos), indices: Uint32Array.from(idx)};
+}
+const zrange = (a, b, n) => Array.from({length: n}, (_, i) => a + (b - a) * i / (n - 1));
 
 const card = (origin, course, supply) => ({origin, course, supply});
 
@@ -120,6 +138,26 @@ export default function headSpaces(U) {
       ['A small pyramid-shaped space below the apex of the orbit: bounded in front by the back of the maxilla, behind by the root of the pterygoid process of the sphenoid, medially by the perpendicular plate of the palatine bone; it is open laterally to the infratemporal fossa through the pterygomaxillary fissure', '位在眼眶尖端下方的小錐形空間：前界是上頜骨後面，後界是蝶骨翼突根部，內側界是顎骨垂直板；外側經翼上頜裂向顳下窩開放'],
       ['Seven openings connect it with the surrounding spaces: the foramen rotundum to the middle cranial fossa, the pterygoid canal to the foramen lacerum, the inferior orbital fissure to the orbit, the sphenopalatine foramen to the nasal cavity, the greater and lesser palatine canals to the palate, and the pterygomaxillary fissure to the infratemporal fossa. Drawn here as a small schematic solid', '有七個開口與周圍空間相通：圓孔通中顱窩、翼管通破裂孔、眶下裂通眼眶、蝶腭孔通鼻腔、大小腭管通口蓋、翼上頜裂通顳下窩。這裡畫成小型示意立體'],
       ['It holds the third part of the maxillary artery, the maxillary nerve with its branches and the pterygopalatine ganglion; it is a crossroads between the cranium, orbit, nose, mouth and infratemporal fossa, so infection and tumours can spread through it', '內有上頜動脈第三段、上頜神經及其分支與翼腭神經節；是顱腔、眼眶、鼻腔、口腔與顳下窩的交會處，感染與腫瘤可由此擴散']));
+
+    // ---- nasal meatuses (channels between a concha and the lateral wall of the nasal cavity) and the semilunar hiatus, as lofts along the cavity; centre lines measured on the conchae
+    const nb = bonesOf(S, ['*maxilla', '*palatine bone', '*inferior nasal concha', 'Ethmoid', 'Vomer', 'Sphenoid bone', '*lacrimal bone', '*nasal bone']), X = v => S.sx * v;
+    const meatus = (name, zh, zs, cx, cy, o, c) => space(`${S.w} ${name}`, `${S.zh}${zh}`, taubin(loft(U, nb, zs, () => [X(cx), cy], o), 6), c);
+    meatus('superior nasal meatus', '上鼻道', zrange(.026, .044, 7), .0085, 1.5975, {cap: .003}, card(
+      ['The narrow channel below and lateral to the superior nasal concha, in the back and upper part of the lateral wall of the nasal cavity, between the superior and the middle conchae', '位在上鼻甲下方與外側的狹窄通道，在鼻腔外側壁後上部，介於上鼻甲與中鼻甲之間'],
+      ['Drawn here as a short schematic channel (about 18 mm long) lying against the ethmoid; the sphenoethmoidal recess, which receives the opening of the sphenoid sinus, lies above the superior concha', '這裡畫成貼著篩骨的短示意通道（約 18 mm 長）；接收蝶竇開口的蝶篩隱窩位在上鼻甲上方'],
+      ['The posterior ethmoidal air cells open into it, so infection of those cells drains here', '後篩竇開口於此，後篩竇的分泌物由此引流']));
+    meatus('middle nasal meatus', '中鼻道', zrange(.032, .062, 10), .0128, 1.581, {cap: .003}, card(
+      ['The channel below and lateral to the middle nasal concha, above the inferior concha, along the lateral wall of the nasal cavity', '位在中鼻甲下方與外側、下鼻甲上方、沿著鼻腔外側壁走的通道'],
+      ['Drawn here as a schematic channel about 30 mm long between the concha and the lateral wall; on its lateral wall are the ethmoidal bulla and the semilunar hiatus, with the uncinate process below it', '這裡畫成介於鼻甲與外側壁之間、約 30 mm 長的示意通道；外側壁上有篩泡與半月裂孔，下方是鉤突'],
+      ['The frontal sinus, the maxillary sinus and the anterior and middle ethmoidal air cells open into it, so it is the main drainage route of these sinuses and blockage here causes sinusitis', '額竇、上頜竇與前、中篩竇開口於此，是這些鼻竇的主要引流通道，這裡阻塞會造成鼻竇炎']));
+    meatus('inferior nasal meatus', '下鼻道', zrange(.034, .064, 10), .0112, 1.5548, {cap: .0025}, card(
+      ['The longest and widest channel: it lies below the inferior nasal concha, between the concha and the floor of the nasal cavity, along the lateral wall', '最長也最寬的通道：位在下鼻甲下方，介於下鼻甲與鼻腔底之間，沿外側壁走'],
+      ['Drawn here as a schematic channel about 30 mm long; the nasolacrimal duct opens into the front part of it under a small mucosal fold', '這裡畫成約 30 mm 長的示意通道；鼻淚管在它的前部開口，開口上有一個小的黏膜皺襞'],
+      ['Tears drain through the nasolacrimal duct into this meatus; the lateral wall is thin where the maxillary sinus can be entered for drainage', '淚液經鼻淚管流入此道；外側壁在上頜竇一側很薄，可由此進入引流上頜竇']));
+    space(`${S.w} semilunar hiatus`, `${S.zh}半月裂孔`, taubin(loft(U, nb, zrange(.040, .056, 6), () => [X(.0158), 1.5838], {cap: .002, rmax: .005}), 4), card(
+      ['A curved, crescent-shaped cleft on the lateral wall of the middle nasal meatus, between the ethmoidal bulla above and the uncinate process of the ethmoid below', '鼻腔外側壁中鼻道上的彎月形裂隙，上方是篩泡，下方是篩骨鉤突'],
+      ['Drawn here as a short schematic channel (about 16 mm long) on the lateral wall of the middle meatus; it leads into a funnel-shaped passage, the ethmoidal infundibulum', '這裡畫成位在中鼻道外側壁上的短示意通道（約 16 mm 長）；通向漏斗狀的篩漏斗'],
+      ['The maxillary sinus opens into it (and the frontal sinus through the infundibulum), so it is the key drainage point for these sinuses; its blockage is the usual start of sinusitis', '上頜竇開口於此（額竇則經篩漏斗），是這些鼻竇引流的關鍵點，這裡阻塞是鼻竇炎的常見起點']));
   }
   return out;
 }
