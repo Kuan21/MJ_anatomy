@@ -4501,19 +4501,19 @@ Object.assign(CARD_EXTRAS, {
   'anterior triangle of the neck': {
     位置: e('頸部前外側的三角形區域，位於下頜骨下方與頸前正中線之間', 'The triangular area of the front and side of the neck between the lower border of the mandible and the midline'),
     邊界: e('前界為頸前正中線；後界為胸鎖乳突肌前緣；上界為下頜骨下緣與其向耳後的延長線；頂為頸部淺層的皮膚與頸闊肌，底為咽、喉與甲狀腺所在的臟器層', 'In front, the midline of the neck; behind, the anterior border of sternocleidomastoid; above, the lower border of the mandible and its line toward the mastoid; the roof is skin and platysma, and the floor is the layer of pharynx, larynx and thyroid gland'),
-    內容物: e('分為頜下三角、頦下三角、頸動脈三角與肌三角；含舌骨上肌群與舌骨下肌群、頸總動脈與頸內靜脈、迷走神經、舌下神經、甲狀腺與副甲狀腺及頸前淋巴結', 'Divided into the submandibular, submental, carotid and muscular triangles; contains the suprahyoid and infrahyoid muscles, the common carotid artery and internal jugular vein, the vagus and hypoglossal nerves, the thyroid and parathyroid glands and anterior cervical lymph nodes'),
+    內容物: e('分為頜下三角、頦下三角、頸動脈三角與肌三角；含舌骨上肌群與舌骨下肌群、頸總動脈與內頸靜脈、迷走神經、舌下神經、甲狀腺與副甲狀腺及頸前淋巴結', 'Divided into the submandibular, submental, carotid and muscular triangles; contains the suprahyoid and infrahyoid muscles, the common carotid artery and internal jugular vein, the vagus and hypoglossal nerves, the thyroid and parathyroid glands and anterior cervical lymph nodes'),
     臨床意義: e('氣管切開、頸動脈探查與甲狀腺手術都由此區進入；臨床上以此三角內的標誌估計重要血管與神經的位置', 'Tracheostomy, carotid exploration and thyroid surgery are all approached through this region, and its landmarks guide the position of the major vessels and nerves'),
   },
   'posterior triangle of the neck': {
     位置: e('頸部側方，胸鎖乳突肌後方的三角形區域', 'The triangular area at the side of the neck behind sternocleidomastoid'),
     邊界: e('前界為胸鎖乳突肌後緣，後界為斜方肌前緣，底邊為鎖骨中三分之一；頂為深筋膜淺層與皮膚，底由頭夾肌、提肩胛肌與前、中、後斜角肌及其覆蓋的椎前筋膜構成', 'In front, the posterior border of sternocleidomastoid; behind, the anterior border of trapezius; below, the middle third of the clavicle; the roof is the investing fascia with skin, and the floor is formed by splenius capitis, levator scapulae and the scalene muscles covered by prevertebral fascia'),
-    內容物: e('副神經、頸神經叢的皮支（耳大神經、枕小神經、頸橫神經、鎖骨上神經）、臂神經叢的幹、肩胛上與頸橫動脈、頸外靜脈、鎖骨下動脈第三段與淋巴結', 'The accessory nerve, cutaneous branches of the cervical plexus (great auricular, lesser occipital, transverse cervical and supraclavicular nerves), the trunks of the brachial plexus, the suprascapular and transverse cervical arteries, the external jugular vein, the third part of the subclavian artery and lymph nodes'),
+    內容物: e('副神經、頸神經叢的皮支（耳大神經、枕小神經、頸橫神經、鎖骨上神經）、臂神經叢的幹、肩胛上與頸橫動脈、外頸靜脈、鎖骨下動脈第三段與淋巴結', 'The accessory nerve, cutaneous branches of the cervical plexus (great auricular, lesser occipital, transverse cervical and supraclavicular nerves), the trunks of the brachial plexus, the suprascapular and transverse cervical arteries, the external jugular vein, the third part of the subclavian artery and lymph nodes'),
     臨床意義: e('副神經位置表淺，此區的手術或外傷可傷及該神經而使斜方肌無力；也是做鎖骨上臂神經叢阻斷與頸淋巴結切片的區域', 'The accessory nerve lies superficially here, so surgery or injury can paralyse trapezius; the region is also used for supraclavicular brachial plexus block and cervical node biopsy'),
   },
   'carotid triangle': {
     位置: e('頸前三角的一部分，位於喉與舌骨外側，是觸摸頸動脈搏動的位置', 'A part of the anterior triangle of the neck lying lateral to the larynx and hyoid bone, where the carotid pulse is felt'),
     邊界: e('後界為胸鎖乳突肌前緣，前下界為肩胛舌骨肌上腹，上界為二腹肌後腹與莖突舌骨肌', 'Behind, the anterior border of sternocleidomastoid; in front and below, the superior belly of omohyoid; above, the posterior belly of digastric with stylohyoid'),
-    內容物: e('頸總動脈及其分叉成頸內、頸外動脈處與頸動脈體、頸內靜脈、迷走神經、舌下神經與其降支（頸襻上根）、副神經，以及甲狀腺上動脈、舌動脈與顏面動脈的起始部', 'The common carotid artery and its division into internal and external carotid arteries with the carotid body, the internal jugular vein, the vagus and hypoglossal nerves with the descending branch forming the upper root of the ansa cervicalis, the accessory nerve, and the origins of the superior thyroid, lingual and facial arteries'),
+    內容物: e('頸總動脈及其分叉成頸內、外頸動脈處與頸動脈體、內頸靜脈、迷走神經、舌下神經與其降支（頸襻上根）、副神經，以及甲狀腺上動脈、舌動脈與顏面動脈的起始部', 'The common carotid artery and its division into internal and external carotid arteries with the carotid body, the internal jugular vein, the vagus and hypoglossal nerves with the descending branch forming the upper root of the ansa cervicalis, the accessory nerve, and the origins of the superior thyroid, lingual and facial arteries'),
     臨床意義: e('頸動脈內膜切除術與頸動脈竇、頸動脈體相關的檢查皆由此區進行；表淺的血管與神經在此區易受外傷', 'Carotid endarterectomy is approached here and the carotid sinus and body lie within it; the vessels and nerves are superficial and vulnerable to injury'),
   },
   'submandibular triangle': {
@@ -4597,14 +4597,14 @@ Object.assign(CARD_EXTRAS, {
   'subdural space': {
     位置: e('硬膜與蜘蛛膜之間的潛在間隙', 'The potential space between the dura mater and the arachnoid mater'),
     邊界: e('外層為硬膜內層（邊界細胞層），內層為蜘蛛膜；兩者平時緊貼，只有受損時才成為真正的腔隙', 'The outer boundary is the inner layer of the dura (the dural border cell layer) and the inner boundary is the arachnoid; the two lie together unless injury opens the space'),
-    內容物: e('只有薄層液體；腦表面的橋靜脈穿過此間隙由蛛網膜下腔進入硬膜靜脈竇', 'Only a thin film of fluid; the bridging veins cross it from the cerebral surface to the dural venous sinuses'),
+    內容物: e('只有薄層液體；腦表面的橋靜脈穿過此間隙由蜘蛛膜下腔進入硬膜靜脈竇', 'Only a thin film of fluid; the bridging veins cross it from the cerebral surface to the dural venous sinuses'),
     臨床意義: e('橋靜脈撕裂造成硬膜下血腫，多見於頭部外傷後，尤其是老年人與酗酒者，血腫沿腦表面呈新月形擴散', 'Tearing of the bridging veins causes a subdural haematoma after head injury, especially in older people and heavy drinkers, spreading in a crescent over the surface of the brain'),
   },
   'subarachnoid space': {
     位置: e('蜘蛛膜與軟腦膜之間的腔隙，覆蓋腦與脊髓表面', 'The space between the arachnoid mater and the pia mater covering the surface of the brain and spinal cord'),
     邊界: e('外層為蜘蛛膜，內層為軟腦膜；兩者之間有細小的蜘蛛膜小樑相連；脊髓段向下到第二薦椎高度結束', 'The outer boundary is the arachnoid and the inner is the pia; fine arachnoid trabeculae cross between them; in the spinal part the space ends at about the second sacral vertebra'),
     內容物: e('腦脊髓液、腦與脊髓表面的動脈與靜脈、腦神經與脊神經根；在腦底處擴大成腦池，在腰部形成腰池，內有終絲與馬尾', 'Cerebrospinal fluid, the arteries and veins on the surface of the brain and cord, and the cranial and spinal nerve roots; it widens into cisterns at the base of the brain and forms the lumbar cistern containing the filum terminale and cauda equina'),
-    臨床意義: e('腦動脈瘤破裂造成蛛網膜下腔出血；腰椎穿刺在腰池取腦脊髓液，因為這裡沒有脊髓，風險較低', 'Rupture of a cerebral aneurysm causes subarachnoid haemorrhage; lumbar puncture samples cerebrospinal fluid from the lumbar cistern, where there is no spinal cord, which makes it relatively safe'),
+    臨床意義: e('腦動脈瘤破裂造成蜘蛛膜下腔出血；腰椎穿刺在腰池取腦脊髓液，因為這裡沒有脊髓，風險較低', 'Rupture of a cerebral aneurysm causes subarachnoid haemorrhage; lumbar puncture samples cerebrospinal fluid from the lumbar cistern, where there is no spinal cord, which makes it relatively safe'),
   },
   'danger triangle zone': {
     位置: e('顏面中部的三角形區域，由鼻根兩側延伸到上唇兩側的嘴角', 'A triangular area of the middle of the face running from the root of the nose to the corners of the mouth'),
@@ -4621,7 +4621,7 @@ Object.assign(CARD_EXTRAS, {
   'parotid bed': {
     位置: e('位於下頜支後方、耳前下方與乳突之間的凹陷，容納腮腺', 'The hollow behind the ramus of the mandible between the front and below the ear and the mastoid process, which holds the parotid gland'),
     邊界: e('前方為下頜支與其覆蓋的咬肌與內翼肌；後方為乳突、胸鎖乳突肌與二腹肌後腹；內側為莖突與其附著的肌肉及頸動脈鞘；外側為皮膚與腮腺筋膜', 'In front, the ramus of the mandible with masseter and medial pterygoid; behind, the mastoid process, sternocleidomastoid and posterior belly of digastric; medially, the styloid process with its muscles and the carotid sheath; laterally, skin and the parotid fascia'),
-    內容物: e('腮腺、面神經分支、頸外動脈與其終末分支起始、下頜後靜脈與腮腺淋巴結', 'The parotid gland, branches of the facial nerve, the external carotid artery with the start of its terminal branches, the retromandibular vein and parotid lymph nodes'),
+    內容物: e('腮腺、面神經分支、外頸動脈與其終末分支起始、下頜後靜脈與腮腺淋巴結', 'The parotid gland, branches of the facial nerve, the external carotid artery with the start of its terminal branches, the retromandibular vein and parotid lymph nodes'),
     臨床意義: e('腮腺由堅韌的筋膜包住，感染腫脹時疼痛明顯；腮腺手術需辨認面神經以免傷及', 'The gland is enclosed in tough fascia, so swelling is painful; surgery on the gland requires identification of the facial nerve to avoid injuring it'),
   },
   'nasal cavity': {
@@ -4675,7 +4675,7 @@ Object.assign(CARD_EXTRAS, {
   },
   'eyelid': {
     位置: e('覆蓋眼球前方的可活動皮膚皺襞，分為上瞼與下瞼', 'The movable folds of skin covering the front of the eyeball, divided into the upper and lower lids'),
-    組成: e('由外向內為皮膚、皮下組織、眼輪匝肌、眼眶隔、瞼板（含瞼板腺）與瞼結膜；上瞼另有提上瞼肌，瞼緣有睫毛與睫毛腺', 'From outside in: skin, subcutaneous tissue, orbicularis oculi, orbital septum, tarsal plate (with tarsal glands) and palpebral conjunctiva; the upper lid also has levator palpebrae superioris, and the margin bears eyelashes and ciliary glands'),
+    組成: e('由外向內為皮膚、皮下組織、眼輪匝肌、眶隔、瞼板（含瞼板腺）與瞼結膜；上瞼另有提上瞼肌，瞼緣有睫毛與睫毛腺', 'From outside in: skin, subcutaneous tissue, orbicularis oculi, orbital septum, tarsal plate (with tarsal glands) and palpebral conjunctiva; the upper lid also has levator palpebrae superioris, and the margin bears eyelashes and ciliary glands'),
     毗鄰: e('兩瞼在內眥與外眥相接，閉合時完全覆蓋角膜，內眥側有淚點', 'The lids meet at the medial and lateral angles of the eye and cover the cornea when closed, with the lacrimal puncta at the medial side'),
     血液供應: e('來自眼動脈的眼瞼內側動脈與淚腺動脈的眼瞼外側動脈，形成上下瞼弓，並與顏面動脈和顳淺動脈吻合', 'From the medial palpebral branches of the ophthalmic artery and the lateral palpebral branches of the lacrimal artery, forming arcades in each lid and anastomosing with branches of the facial and superficial temporal arteries'),
     神經支配: e('感覺來自眼神經（上瞼）與上頜神經（下瞼）；眼輪匝肌由面神經支配，提上瞼肌由動眼神經支配', 'Sensation from the ophthalmic nerve (upper lid) and the maxillary nerve (lower lid); orbicularis oculi is supplied by the facial nerve and levator palpebrae superioris by the oculomotor nerve'),
