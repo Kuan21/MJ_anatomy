@@ -34,11 +34,12 @@ const proxy=/^https:/.test(site)&&process.env.HTTPS_PROXY?{server:process.env.HT
  for(const n of ['Right sternocleidomastoid','Left sternocleidomastoid'])await hide(n);
  // views (right side has x < 0): from the front and a little to the side, and from the side; the target is the meeting of the roots with the nerve (about C4, y 1.49 m)
  const V=s=>({front:[[s*.034,1.488,-.006],[s*.35,.05,1],.075],side:[[s*.034,1.488,-.010],[s*1,.05,.25],.075]});
+ // a body-system switch clears the selection, so each switch comes before the search that selects the nerve
  for(const [side,s] of [['right',-1],['left',1]]){
   const q=`${side[0].toUpperCase()+side.slice(1)} phrenic nerve`,v=V(s);
+  await setSys('muscles',false);
   try{await pick(q);}catch(e){console.log('nopick',q,e.message.slice(0,80));continue;}
-  await setSys('muscles',true);await look(...v.front.slice(0,2),v.front[2]*K);await shot(`${side}-front-muscles`);
-  await setSys('muscles',false);for(const k of ['front','side']){await look(v[k][0],v[k][1],v[k][2]*K);await shot(`${side}-${k}`);}
+  for(const k of ['front','side']){await look(v[k][0],v[k][1],v[k][2]*K);await shot(`${side}-${k}`);}
   const iso=p.locator('button',{hasText:'Isolate'}).first();if(await iso.isVisible().catch(()=>false)){await iso.click();await sleep(3000);await look(v.front[0],v.front[1],v.front[2]*K);await shot(`${side}-isolated`);await iso.click().catch(()=>{});await sleep(3000);}else console.log('no isolate',side);
  }
  await b.close();console.log('done');

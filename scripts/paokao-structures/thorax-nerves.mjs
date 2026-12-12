@@ -21,16 +21,16 @@ export default function thoraxNerves(U) {
       for (const [y, dz] of [[1.372, 0], [1.336, 0], [1.300, 0], [1.268, 0]]) pts.push(U.onSurface(peri, P(S.sx * .085, y, .035 + dz), .0022));
       pts.push(U.onSurface('Diaphragm', P(S.sx * .05, 1.262, .018), .0010));
       // Roots (NV-02): the ventral rami of C3, C4 and C5 each send a root that comes round the lateral border of scalenus anterior and joins the nerve on the front of the muscle;
-      // C3 and C4 meet at the upper end of the nerve, C5 a little lower. Each root starts at the lateral end of the schematic spinal nerve, so the nerve is continuous with
+      // C3 and C4 meet at the upper end of the nerve, C5 lower down, running down and in across the lateral border. Each root starts at the lateral end of the schematic spinal nerve, so the nerve is continuous with
       // C3–C5 instead of ending free beside the vagus nerve. Waypoints (mm, x away from the midline) were measured on the scalene muscles, longus capitis and the spinal nerves.
       // (the cervical spinal nerves are built later in the same run, so their course is taken from the function that builds them)
       const root = c => cervicalNervePath(U, S, +c.slice(1) - 1).pts.at(-1);
       const mm = (x, y, z) => P(S.sx * x / 1000, y / 1000, z / 1000);
-      const c5Join = lerp(a, b, (a[1] - 1.477) / (a[1] - b[1]));
+      const c5Join = lerp(a, b, (a[1] - 1.467) / (a[1] - b[1]));
       const roots = [
         {pts: [root('C3'), mm(31, 1503, -15.5), mm(32.5, 1494, -12.5), a], r: [.0007, .0010]},
         {pts: [root('C4'), mm(31.5, 1492.5, -14), a], r: [.0008, .0010]},
-        {pts: [root('C5'), mm(34.5, 1480.5, -15.3), mm(36.5, 1478, -11.5), mm(35.5, 1476.5, -8), c5Join], r: [.0007, .0010]}];
+        {pts: [root('C5'), mm(35, 1479, -15.5), mm(38, 1473.5, -11), mm(37, 1470, -7.5), c5Join], r: [.0007, .0010]}];
       out.push({
         name: `${S.w} phrenic nerve`, zh: `${S.zh}膈神經`, system: 'nervous', kind: 'nerve',
         tubes: [{pts, r: [.0013, .0011], samples: 44}, ...roots.map(t => ({...t, samples: 16}))],
