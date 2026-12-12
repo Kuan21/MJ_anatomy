@@ -12,13 +12,16 @@ const catalogue = JSON.parse(fs.readFileSync(path.join(root, 'public/models/quiz
 let hooks = [], cursor = 0, effects = [], dirty = true, tree;
 const changed = (a, b) => !a || !b || a.length !== b.length || a.some((x, i) => x !== b[i]);
 const react = {
+  forwardRef: render => props => render(props, null),
+  useCallback: fn => fn,
+  useImperativeHandle() {},
   useState(initial) {const i = cursor++; hooks[i] ??= {value: typeof initial === 'function' ? initial() : initial}; return [hooks[i].value, next => {const value = typeof next === 'function' ? next(hooks[i].value) : next; if (!Object.is(value, hooks[i].value)) {hooks[i].value = value; dirty = true;}}];},
   useRef(value) {const i = cursor++; return hooks[i] ??= {current: value};},
   useMemo(fn, dependencies) {const i = cursor++; if (!hooks[i] || changed(hooks[i].deps, dependencies)) hooks[i] = {value: fn(), deps: dependencies}; return hooks[i].value;},
   useEffect(fn, dependencies) {const i = cursor++; if (!hooks[i] || changed(hooks[i].deps, dependencies)) {const old = hooks[i]; hooks[i] = {deps: dependencies}; effects.push(() => {old?.cleanup?.(); hooks[i].cleanup = fn();});}},
 };
 const jsx = (type, props) => ({type, props: props ?? {}});
-const icons = ['AlertCircle', 'Maximize2', 'Pencil', 'Shuffle', 'Trash2', 'ArrowLeft', 'ArrowRight', 'Check', 'CheckCircle2', 'ChevronRight', 'Eye', 'Layers', 'RotateCcw', 'Target', 'X', 'XCircle', 'Volume2'];
+const icons = ['AlertCircle', 'Maximize2', 'Pencil', 'Shuffle', 'Trash2', 'ArrowLeft', 'ArrowRight', 'Check', 'CheckCircle2', 'ChevronRight', 'Eye', 'Layers', 'RotateCcw', 'Target', 'X', 'XCircle', 'Volume2', 'Eraser', 'Keyboard', 'PenLine', 'Undo2'];
 const external = {
   react, 'react/jsx-runtime': {jsx, jsxs: jsx, Fragment: 'fragment'},
   'lucide-react': Object.fromEntries(icons.map(name => [name, name])),
