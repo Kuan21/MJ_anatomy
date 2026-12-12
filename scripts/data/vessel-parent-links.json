@@ -306,6 +306,12 @@
    "parent": "% thyrocervical trunk",
    "sided": true,
    "why": "The inferior thyroid artery is a branch of the thyrocervical trunk of the subclavian artery."
+   },
+   {
+   "child": "% paraumbilical veins",
+   "parent": "Trunk of left portal vein",
+   "sided": true,
+   "why": "The paraumbilical veins run in the round ligament of the liver and end in the left portal vein; at the umbilicus they also join the superficial epigastric veins, so they link the portal and systemic venous systems."
   }
  ]
 }

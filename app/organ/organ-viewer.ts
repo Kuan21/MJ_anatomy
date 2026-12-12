@@ -21,7 +21,7 @@ const AXIS = {sagittal: new T.Vector3(1, 0, 0), coronal: new T.Vector3(0, 0, 1),
 export function createOrganViewer(host: HTMLDivElement, def: OrganDef, callbacks: Callbacks) {
   const tap = new PointerTap(), abort = new AbortController();
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(32, 1, .002, 20);
-  const renderer = new T.WebGLRenderer({antialias: true, alpha: false, powerPreference: 'low-power', preserveDrawingBuffer: false});
+  const renderer = new T.WebGLRenderer({antialias: true, alpha: false, stencil: !!def.partCuts, powerPreference: 'low-power', preserveDrawingBuffer: false});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setClearColor('#cbd2d6'); renderer.outputColorSpace = T.SRGBColorSpace; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1; renderer.localClippingEnabled = true;
   const canvas = renderer.domElement;
@@ -33,7 +33,9 @@ export function createOrganViewer(host: HTMLDivElement, def: OrganDef, callbacks
   const key = new T.DirectionalLight('#fff6e6', 2.5); key.position.set(-1.5, 3, 4); scene.add(key);
   const fill = new T.DirectionalLight('#a8c8e3', 1.3); fill.position.set(3, 1, -3); scene.add(fill);
   const raycaster = new T.Raycaster(), plane = new T.Plane(new T.Vector3(1, 0, 0), 0);
-  type Item = {def: OrganPartDef; mesh: T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>; cap?: T.Mesh; box: T.Box3; host?: Item; faint?: boolean};
+  // the one place where the section plane is given to a material (every cut surface of this viewer goes through it)
+  const setClip = (mat: T.Material, on: boolean) => { mat.clippingPlanes = on ? [plane] : []; };
+  type Item = {def: OrganPartDef; mesh: T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>; cap?: T.Mesh; stencil?: {back: T.Mesh; front: T.Mesh; quad: T.Mesh<T.PlaneGeometry, T.MeshStandardMaterial>}; box: T.Box3; host?: Item; faint?: boolean};
   const items = new Map<string, Item>(), hostLabels = new Map<string, {zone?: Uint8Array; line?: Uint8Array}>(), markFor = new Map<string, string>();
   const core = new T.Box3();
   const groups = new Map(def.groups.map(g => [g.id, g]));
@@ -70,10 +72,20 @@ export function createOrganViewer(host: HTMLDivElement, def: OrganDef, callbacks
       }
       it.mesh.visible = visible;
       const m = it.mesh.material;
-      m.clippingPlanes = clip ? [plane] : []; const edge = !!d.term && d.mark?.channel === 'line', look = edge ? ORGAN_EDGE_LINE : selected ? ORGAN_SELECT : null;
+      setClip(m, clip); const edge = !!d.term && d.mark?.channel === 'line', look = edge ? ORGAN_EDGE_LINE : selected ? ORGAN_SELECT : null;
       m.color.set(look ? look.fill : d.color); m.emissive.set(look ? look.emissive : '#000000');
       m.opacity = opacity; m.transparent = opacity < 1; m.depthWrite = opacity >= .6;
-      if (it.cap) { it.cap.visible = visible && clip && opacity >= 1 && !d.mark; (it.cap.material as T.MeshStandardMaterial).clippingPlanes = clip ? [plane] : []; }
+      if (it.cap) { it.cap.visible = visible && clip && opacity >= 1 && !d.mark; setClip(it.cap.material as T.Material, clip); }
+      if (it.stencil) {
+        const on = visible && clip && opacity >= 1 && !d.mark, st = it.stencil;
+        st.back.visible = st.front.visible = st.quad.visible = on;
+        setClip(st.back.material as T.Material, clip); setClip(st.front.material as T.Material, clip);
+        if (on) {
+          const centre = it.box.getCenter(new T.Vector3()); plane.projectPoint(centre, st.quad.position);
+          st.quad.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), plane.normal);
+          const size = it.box.getSize(new T.Vector3()).length() * 1.2; st.quad.scale.set(size, size, 1);
+        }
+      }
     }
     dirty = true;
   };
@@ -116,8 +128,22 @@ export function createOrganViewer(host: HTMLDivElement, def: OrganDef, callbacks
         if (d.mark) continue;
         const g = geoms.get(d.key); if (!g || !byId.has(d.key)) throw new Error(`organ package lacks ${d.key}`);
         const mesh = new T.Mesh(g, makeMat(d)); mesh.userData.key = d.key; scene.add(mesh);
-        const cap = new T.Mesh(g, new T.MeshStandardMaterial({color: CUT_COLOR, roughness: .8, side: T.BackSide})); cap.visible = false; scene.add(cap);
-        items.set(d.key, {def: d, mesh, cap, box: g.boundingBox!.clone()});
+        if (def.partCuts) {
+          // each part has its own cut surface in its own colour: the inside of the part is found with the stencil buffer (back faces count up, front faces count down behind the cut plane) and a plane
+          // drawn where the count is not zero closes the cut. The parts of one organ do not overlap, so the cut shows each layer (cortex, columns, pyramids, sinus, calyces, vessels) in its own colour; if two
+          // overlap, the one in the deeper layer is drawn over the other.
+          const layer = groups.get(d.group)?.layer ?? 0, order = 10 + (8 - layer) * 3;
+          const stencilMat = (side: T.Side, op: T.StencilOp) => new T.MeshBasicMaterial({side, depthWrite: false, depthTest: false, colorWrite: false, stencilWrite: true, stencilFunc: T.AlwaysStencilFunc, stencilFail: op, stencilZFail: op, stencilZPass: op});
+          const back = new T.Mesh(g, stencilMat(T.BackSide, T.IncrementWrapStencilOp)), front = new T.Mesh(g, stencilMat(T.FrontSide, T.DecrementWrapStencilOp));
+          const quadMat = new T.MeshStandardMaterial({color: new T.Color(d.color).lerp(new T.Color('#ffffff'), .06), roughness: .8, side: T.DoubleSide, depthFunc: T.LessEqualDepth, stencilWrite: true, stencilRef: 0, stencilFunc: T.NotEqualStencilFunc, stencilFail: T.ReplaceStencilOp, stencilZFail: T.ReplaceStencilOp, stencilZPass: T.ReplaceStencilOp});
+          const quad = new T.Mesh(new T.PlaneGeometry(1, 1), quadMat);
+          for (const o of [back, front]) { o.visible = false; o.renderOrder = order; o.frustumCulled = false; scene.add(o); }
+          quad.visible = false; quad.renderOrder = order + 1; quad.frustumCulled = false; scene.add(quad);
+          items.set(d.key, {def: d, mesh, stencil: {back, front, quad}, box: g.boundingBox!.clone()});
+        } else {
+          const cap = new T.Mesh(g, new T.MeshStandardMaterial({color: CUT_COLOR, roughness: .8, side: T.BackSide})); cap.visible = false; scene.add(cap);
+          items.set(d.key, {def: d, mesh, cap, box: g.boundingBox!.clone()});
+        }
         if (def.coreGroups.includes(d.group)) core.union(g.boundingBox!);
       }
       for (const d of def.parts) {
@@ -188,7 +214,7 @@ export function createOrganViewer(host: HTMLDivElement, def: OrganDef, callbacks
       disposed = true; abort.abort(); cancelAnimationFrame(frame); observer.disconnect(); controls.dispose();
       canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move); canvas.removeEventListener('pointerup', up); canvas.removeEventListener('pointercancel', cancel); canvas.removeEventListener('webglcontextlost', lost);
       const geometries = new Set<T.BufferGeometry>();
-      for (const it of items.values()) { geometries.add(it.mesh.geometry); it.mesh.material.dispose(); (it.cap?.material as T.Material | undefined)?.dispose(); }
+      for (const it of items.values()) { geometries.add(it.mesh.geometry); it.mesh.material.dispose(); (it.cap?.material as T.Material | undefined)?.dispose(); if (it.stencil) { (it.stencil.back.material as T.Material).dispose(); (it.stencil.front.material as T.Material).dispose(); it.stencil.quad.material.dispose(); it.stencil.quad.geometry.dispose(); } }
       for (const g of geometries) g.dispose();
       renderer.dispose(); canvas.remove();
     },

@@ -109,6 +109,25 @@ function smoothPatch(mesh, keep, off) {
   for (let i = 0; i < positions.length; i += 3) { const l = Math.hypot(n[i], n[i + 1], n[i + 2]) || 1; for (let k = 0; k < 3; k++) positions[i + k] += n[i + k] / l * off; }
   return {positions, indices};
 }
+// Centripetal Catmull-Rom through the key points, resampled to n control points at equal arc length (round bends, no overshoot or kinks between close points).
+export function smoothPts(K, n) {
+  const d = (a, b) => Math.sqrt(len(sub(a, b))), ext = [add(K[0], sub(K[0], K[1])), ...K, add(K[K.length - 1], sub(K[K.length - 1], K[K.length - 2]))], dense = [];
+  for (let s = 1; s < ext.length - 2; s++) {
+    const [p0, p1, p2, p3] = [ext[s - 1], ext[s], ext[s + 1], ext[s + 2]], t1 = d(p0, p1), t2 = t1 + d(p1, p2), t3 = t2 + d(p2, p3);
+    for (let k = 0; k < 24; k++) {
+      const t = t1 + (t2 - t1) * k / 24, L = (a, b, ta, tb) => a.map((x, i) => (tb - t) / (tb - ta) * x + (t - ta) / (tb - ta) * b[i]);
+      const A1 = L(p0, p1, 0, t1), A2 = L(p1, p2, t1, t2), A3 = L(p2, p3, t2, t3);
+      dense.push(L(L(A1, A2, 0, t2), L(A2, A3, t1, t3), t1, t2));
+    }
+  }
+  dense.push(K[K.length - 1]);
+  const cum = [0]; for (let i = 1; i < dense.length; i++) cum.push(cum[i - 1] + len(sub(dense[i], dense[i - 1])));
+  return Array.from({length: n}, (_, j) => {
+    const target = cum[cum.length - 1] * j / (n - 1); let i = 1; while (i < cum.length - 1 && cum[i] < target) i++;
+    return lerp(dense[i - 1], dense[i], (target - cum[i - 1]) / (cum[i] - cum[i - 1] || 1));
+  });
+}
+
 export function makeUtil(w) {
   const verts = name => { const m = w.mesh(name), out = []; for (let i = 0; i < m.positions.length; i += 3) out.push([m.positions[i], m.positions[i + 1], m.positions[i + 2]]); return out; };
   const vcache = new Map(), V = name => (vcache.has(name) ? vcache.get(name) : (vcache.set(name, verts(name)), vcache.get(name)));
