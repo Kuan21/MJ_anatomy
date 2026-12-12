@@ -528,3 +528,9 @@ button.quiz-review-item:hover{background:#f4f7f9}
   .is-exam.is-hand .quiz-question-card{padding-block:10px}.is-exam.is-hand .exam-side{margin:8px 0}
 }
 @media(max-width:700px){.hand-pad{height:180px}.hand-columns{grid-template-columns:1fr}}
+
+/* 答案核對：左右寫反時標紅並寫明哪一側才對 */
+.quiz-side-warning{display:flex;gap:8px;align-items:flex-start;margin:8px 0;padding:9px 11px;border-radius:9px;background:#fdeceb;border:1px solid #d9626d;color:#9c2b36;font-size:13px;line-height:1.45}
+.quiz-side-warning svg{flex:none;margin-top:2px}
+.quiz-side-warning b{color:#8a1f2b}
+.quiz-side-warning small{display:block;font-size:11px;color:#a1555d}

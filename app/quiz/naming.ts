@@ -159,6 +159,15 @@ export function relationOf(a: Named, b: Named): 'part' | 'whole' | null {
 }
 export type NameRelation = 'typed-part' | 'typed-whole';
 
+/** The side the learner wrote when it is the opposite of a paired structure's side (null when no side was written, it matches, or the structure is not paired). The verdict itself stays as judged: a side only scores when the setting asks for it. */
+export function sideConflict(typed: string, structure: Pick<Named, 'side'>): {written: 'left' | 'right'; actual: 'left' | 'right'} | null {
+  if (!isPaired(structure)) return null;
+  const left = /\bleft\b|左/i.test(typed), right = /\bright\b|右/i.test(typed);
+  if (left === right) return null;
+  const written = left ? 'left' : 'right', actual = structure.side as 'left' | 'right';
+  return written === actual ? null : {written, actual};
+}
+
 /** `correct`: equals an accepted name. `close`: within the limit of one. Anything else is `wrong`. */
 export function judgeName(typed: string, structure: Named, options: NameOptions, related: Named[] = []): {result: NameResult; best?: string; relation?: NameRelation; relatedName?: string} {
   // Only a laterality word of a paired structure may be left out; "left atrium" is a different structure from "right atrium".
