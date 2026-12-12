@@ -4502,7 +4502,7 @@ Object.assign(CARD_EXTRAS, {
     位置: e('頸部前外側的三角形區域，位於下頜骨下方與頸前正中線之間', 'The triangular area of the front and side of the neck between the lower border of the mandible and the midline'),
     邊界: e('前界為頸前正中線；後界為胸鎖乳突肌前緣；上界為下頜骨下緣與其向耳後的延長線；頂為頸部淺層的皮膚與頸闊肌，底為咽、喉與甲狀腺所在的臟器層', 'In front, the midline of the neck; behind, the anterior border of sternocleidomastoid; above, the lower border of the mandible and its line toward the mastoid; the roof is skin and platysma, and the floor is the layer of pharynx, larynx and thyroid gland'),
     內容物: e('分為頜下三角、頦下三角、頸動脈三角與肌三角；含舌骨上肌群與舌骨下肌群、頸總動脈與內頸靜脈、迷走神經、舌下神經、甲狀腺與副甲狀腺及頸前淋巴結', 'Divided into the submandibular, submental, carotid and muscular triangles; contains the suprahyoid and infrahyoid muscles, the common carotid artery and internal jugular vein, the vagus and hypoglossal nerves, the thyroid and parathyroid glands and anterior cervical lymph nodes'),
-    臨床意義: e('氣管切開、頸動脈探查與甲狀腺手術都由此區進入；臨床上以此三角內的標誌估計重要血管與神經的位置', 'Tracheostomy, carotid exploration and thyroid surgery are all approached through this region, and its landmarks guide the position of the major vessels and nerves'),
+    臨床意義: e('氣管切開、頸動脈探查與甲狀腺手術都由此區進入；此區也用來觸診頸動脈搏動，並在正中定位氣管與甲狀腺', 'Tracheostomy, carotid exploration and thyroid surgery are approached through this region; it is also where the carotid pulse is felt and the trachea and thyroid gland are palpated in the midline'),
   },
   'posterior triangle of the neck': {
     位置: e('頸部側方，胸鎖乳突肌後方的三角形區域', 'The triangular area at the side of the neck behind sternocleidomastoid'),
@@ -4520,7 +4520,7 @@ Object.assign(CARD_EXTRAS, {
     位置: e('頸前三角的一部分，位於下頜骨體下方，又稱二腹肌三角', 'A part of the anterior triangle lying below the body of the mandible, also called the digastric triangle'),
     邊界: e('上界為下頜骨下緣；前下界為二腹肌前腹；後下界為二腹肌後腹與莖突舌骨肌；底為下頜舌骨肌與舌骨舌肌', 'Above, the lower border of the mandible; in front and below, the anterior belly of digastric; behind and below, the posterior belly of digastric with stylohyoid; the floor is mylohyoid and hyoglossus'),
     內容物: e('頜下腺（淺部）、頜下淋巴結、顏面動脈與靜脈、舌下神經、下頜舌骨肌神經與頦下動脈', 'The superficial part of the submandibular gland, submandibular lymph nodes, facial artery and vein, hypoglossal nerve, nerve to mylohyoid and submental artery'),
-    臨床意義: e('頜下腺結石與口底、牙齒感染引起的淋巴結腫大常在此區表現；顏面動脈在此區繞過下頜骨下緣可觸及搏動', 'Salivary stones of the submandibular gland and nodal swelling from mouth and teeth infection present here; the facial artery can be felt as it crosses the lower border of the mandible'),
+    臨床意義: e('頜下腺結石與口底、牙齒感染引起的淋巴結腫大常在此區表現；顏面動脈走過頜下腺後，在咬肌前緣繞過下頜骨下緣，該處可觸及搏動', 'Salivary stones of the submandibular gland and nodal swelling from mouth and teeth infection present here; after passing the submandibular gland the facial artery winds around the lower border of the mandible at the front edge of masseter, where its pulse can be felt'),
   },
   'submental region': {
     位置: e('頸前部上方正中，位於下巴下方與舌骨之間', 'The upper midline of the front of the neck between the chin and the hyoid bone'),
@@ -4530,13 +4530,13 @@ Object.assign(CARD_EXTRAS, {
   },
   'submandibular region': {
     位置: e('位於下頜骨體與舌骨之間的頸前外側區，包含頜下三角及其淺面', 'The area of the front and side of the neck between the body of the mandible and the hyoid bone, including the submandibular triangle and the tissue over it'),
-    邊界: e('上界為下頜骨體下緣，前下界為二腹肌前腹，後下界為二腹肌後腹與莖突舌骨肌，底為下頜舌骨肌與舌骨舌肌', 'Above, the lower border of the body of the mandible; in front and below, the anterior belly of digastric; behind and below, the posterior belly of digastric and stylohyoid; the floor is mylohyoid and hyoglossus'),
-    內容物: e('頜下腺、頜下淋巴結、顏面動脈與靜脈、舌下神經、舌神經與頜下神經節的部分關係', 'The submandibular gland, submandibular lymph nodes, facial artery and vein, hypoglossal nerve and the lingual nerve with its relation to the submandibular ganglion'),
+    邊界: e('前方至下頜骨正中的頦部，後方達下頜角與腮腺下緣，下方至舌骨；深面為下頜舌骨肌，淺面為頸闊肌與皮膚', 'In front to the chin at the midline of the mandible, behind to the angle of the mandible and the lower edge of the parotid gland, below to the hyoid bone; deep is mylohyoid and superficial are platysma and skin'),
+    內容物: e('頜下腺、頜下淋巴結、顏面動脈與靜脈、舌下神經、舌神經（連結頜下神經節）', 'The submandibular gland, submandibular lymph nodes, facial artery and vein, hypoglossal nerve and the lingual nerve (connected to the submandibular ganglion)'),
     臨床意義: e('口底與下排牙齒的感染可經此區擴散；切除頜下腺時需避開顏面動脈、舌下神經與下頜緣支（面神經）', 'Infection of the floor of the mouth and the lower teeth can spread through this area; removal of the submandibular gland must spare the facial artery, hypoglossal nerve and the marginal mandibular branch of the facial nerve'),
   },
   'infratemporal fossa': {
     位置: e('位於下頜支內側、顱底下方的不規則空間，在顳窩的下方與其相續', 'An irregular space beneath the base of the skull, medial to the ramus of the mandible and continuous above with the temporal fossa'),
-    邊界: e('外側為下頜支與喙突；內側為翼外板與咽側壁；前方為上頜骨後面；上方為蝶骨大翼的顳下面；後方為腮腺與莖突；下方經內翼肌與下頜支的間隙向下續於頸部', 'Lateral, the ramus and coronoid process of the mandible; medial, the lateral pterygoid plate and the side wall of the pharynx; in front, the back of the maxilla; above, the infratemporal surface of the greater wing of the sphenoid; behind, the parotid region and styloid process; below it opens toward the neck between medial pterygoid and the ramus'),
+    邊界: e('外側為下頜支與喙突；內側為翼外板與咽側壁；前方為上頜骨後面；上方為蝶骨大翼的顳下面；後方為鼓板、乳突與莖突，腮腺在後外側；下方開放，以內翼肌下緣為界，向下續於頸部', 'Lateral, the ramus and coronoid process of the mandible; medial, the lateral pterygoid plate and the side wall of the pharynx; in front, the back of the maxilla; above, the infratemporal surface of the greater wing of the sphenoid; behind, the tympanic plate, mastoid process and styloid process, with the parotid gland behind and lateral; below it is open, limited by the lower border of medial pterygoid, and continues down into the neck'),
     內容物: e('內翼肌與外翼肌、上頜動脈及其分支、翼靜脈叢、下頜神經及其分支（下齒槽神經、舌神經、頰神經、耳顳神經）、鼓索與耳神經節', 'The medial and lateral pterygoid muscles, the maxillary artery and its branches, the pterygoid venous plexus, the mandibular nerve and its branches (inferior alveolar, lingual, buccal, auriculotemporal), the chorda tympani and the otic ganglion'),
     臨床意義: e('下齒槽神經阻斷麻醉的針尖即進入此窩；此窩經翼上頜裂通翼顎窩，經卵圓孔與棘孔通中顱窩，所以感染可能向顱內擴散', 'The needle of an inferior alveolar nerve block enters this fossa; it communicates with the pterygopalatine fossa through the pterygomaxillary fissure and with the middle cranial fossa through the foramen ovale and foramen spinosum, so infection can spread into the skull'),
   },
@@ -4565,14 +4565,14 @@ Object.assign(CARD_EXTRAS, {
     臨床意義: e('向下通過後縱隔直到橫膈附近，沒有阻擋；咽後或頸部感染可經此快速蔓延至縱隔，所以稱為危險空間', 'It continues down through the posterior mediastinum to about the level of the diaphragm without a barrier, so pharyngeal or neck infection can spread quickly to the chest, hence the name'),
   },
   'prevertebral space': {
-    位置: e('頸椎與椎前肌群前方的潛在間隙，位於椎前筋膜的前後之間', 'A potential space in front of the cervical vertebrae and the prevertebral muscles, enclosed by the prevertebral fascia'),
+    位置: e('椎前筋膜後方、頸椎前方的潛在間隙', 'A potential space behind the prevertebral fascia and in front of the cervical vertebrae'),
     邊界: e('前方為椎前筋膜，後方為頸椎與其前方的肌肉（頸長肌、頭長肌）；上達顱底，向下可延伸到尾骨', 'In front, the prevertebral fascia; behind, the cervical vertebrae with longus colli and longus capitis; it reaches up to the base of the skull and can extend down as far as the coccyx'),
-    內容物: e('頸長肌、頭長肌、斜角肌與椎骨及其周圍的疏鬆組織', 'Longus colli, longus capitis, the scalene muscles and the vertebrae with loose tissue around them'),
+    內容物: e('疏鬆結締組織，並有椎前肌群與椎旁的小血管與淋巴管通過', 'Loose connective tissue with small vessels and lymphatics running beside the prevertebral muscles'),
     臨床意義: e('頸椎結核或骨髓炎可在此形成膿瘍，向側方進入頸後三角，或向下沿椎前筋膜擴散', 'Tuberculosis or osteomyelitis of the cervical spine can form an abscess here, spreading to the posterior triangle or downward along the prevertebral fascia'),
   },
   'anterior visceral space': {
     位置: e('頸部前方正中的間隙，位於舌骨下肌群後方、頸臟器周圍', 'A midline space in the front of the neck behind the infrahyoid muscles and surrounding the cervical viscera'),
-    邊界: e('前方為氣管前筋膜的前層，後方為頰咽筋膜與椎前筋膜前方的間隙；上方達舌骨與甲狀軟骨，下方通向前縱隔', 'In front, the pretracheal fascia; behind, the buccopharyngeal fascia and the space in front of the prevertebral fascia; above it reaches the hyoid and thyroid cartilage, and below it opens into the anterior mediastinum'),
+    邊界: e('前方為氣管前筋膜與舌骨下肌群的後方；後方為頰咽筋膜（及其後的咽後間隙）；上方達舌骨與甲狀軟骨，下方通向前縱隔', 'In front, the pretracheal fascia and the back of the infrahyoid muscles; behind, the buccopharyngeal fascia (and the retropharyngeal space behind it); above it reaches the hyoid and thyroid cartilage, and below it opens into the anterior mediastinum'),
     內容物: e('甲狀腺、副甲狀腺、氣管、食道頸段、喉返神經與甲狀腺下動脈', 'The thyroid and parathyroid glands, trachea, cervical oesophagus, recurrent laryngeal nerves and inferior thyroid arteries'),
     臨床意義: e('此間隙內的感染（例如食道穿孔）可向下進入縱隔，甲狀腺腫大時被氣管前筋膜限制而向胸骨後生長', 'Infection in this space, for example from oesophageal perforation, can pass down into the mediastinum, and an enlarging thyroid is limited by the pretracheal fascia and may grow behind the sternum'),
   },
@@ -4596,8 +4596,8 @@ Object.assign(CARD_EXTRAS, {
   },
   'subdural space': {
     位置: e('硬膜與蜘蛛膜之間的潛在間隙', 'The potential space between the dura mater and the arachnoid mater'),
-    邊界: e('外層為硬膜內層（邊界細胞層），內層為蜘蛛膜；兩者平時緊貼，只有受損時才成為真正的腔隙', 'The outer boundary is the inner layer of the dura (the dural border cell layer) and the inner boundary is the arachnoid; the two lie together unless injury opens the space'),
-    內容物: e('只有薄層液體；腦表面的橋靜脈穿過此間隙由蜘蛛膜下腔進入硬膜靜脈竇', 'Only a thin film of fluid; the bridging veins cross it from the cerebral surface to the dural venous sinuses'),
+    邊界: e('外側為硬膜內層，內側為蜘蛛膜；兩者平時緊貼，只有受損時才成為真正的腔隙', 'The outer boundary is the inner layer of the dura and the inner boundary is the arachnoid; the two lie together unless injury opens the space'),
+    內容物: e('只有薄層液體；腦表面的橋靜脈穿過蜘蛛膜下腔與此間隙進入硬膜靜脈竇', 'Only a thin film of fluid; the bridging veins cross the subarachnoid space and this space from the cerebral surface to the dural venous sinuses'),
     臨床意義: e('橋靜脈撕裂造成硬膜下血腫，多見於頭部外傷後，尤其是老年人與酗酒者，血腫沿腦表面呈新月形擴散', 'Tearing of the bridging veins causes a subdural haematoma after head injury, especially in older people and heavy drinkers, spreading in a crescent over the surface of the brain'),
   },
   'subarachnoid space': {
@@ -4645,7 +4645,7 @@ Object.assign(CARD_EXTRAS, {
     作用: e('以鼻毛擋住較大的灰塵與異物；毛囊感染可形成鼻前庭癤', 'Its hairs trap larger dust particles; infection of the hair follicles can form a vestibular boil'),
   },
   'olfactory region': {
-    位置: e('鼻腔頂部，包括上鼻甲及其對側鼻中隔上部與篩板下方的黏膜', 'The roof of the nasal cavity: the mucosa over the superior concha, the opposite upper part of the nasal septum and the cribriform plate'),
+    位置: e('鼻腔頂部，包括上鼻甲及與其相對的鼻中隔上部，以及篩板下方的黏膜', 'The roof of the nasal cavity: the mucosa over the superior concha and the opposite upper part of the nasal septum, and beneath the cribriform plate'),
     組成: e('覆有嗅上皮，內含嗅受器細胞、支持細胞與基底細胞；嗅受器細胞的軸突穿過篩板形成嗅神經', 'Covered by olfactory epithelium containing olfactory receptor cells, supporting cells and basal cells; the axons of the receptor cells pass through the cribriform plate to form the olfactory nerves'),
     毗鄰: e('上方隔著篩板為前顱窩的嗅球，下方續於呼吸區', 'Above, separated by the cribriform plate, lie the olfactory bulbs in the anterior cranial fossa; below it continues into the respiratory region'),
     神經支配: e('嗅覺由嗅神經（第一對腦神經）負責；一般感覺來自眼神經與上頜神經的分支', 'Smell is carried by the olfactory nerve (cranial nerve I); general sensation comes from branches of the ophthalmic and maxillary nerves'),
@@ -4679,7 +4679,7 @@ Object.assign(CARD_EXTRAS, {
     毗鄰: e('兩瞼在內眥與外眥相接，閉合時完全覆蓋角膜，內眥側有淚點', 'The lids meet at the medial and lateral angles of the eye and cover the cornea when closed, with the lacrimal puncta at the medial side'),
     血液供應: e('來自眼動脈的眼瞼內側動脈與淚腺動脈的眼瞼外側動脈，形成上下瞼弓，並與顏面動脈和顳淺動脈吻合', 'From the medial palpebral branches of the ophthalmic artery and the lateral palpebral branches of the lacrimal artery, forming arcades in each lid and anastomosing with branches of the facial and superficial temporal arteries'),
     神經支配: e('感覺來自眼神經（上瞼）與上頜神經（下瞼）；眼輪匝肌由面神經支配，提上瞼肌由動眼神經支配', 'Sensation from the ophthalmic nerve (upper lid) and the maxillary nerve (lower lid); orbicularis oculi is supplied by the facial nerve and levator palpebrae superioris by the oculomotor nerve'),
-    作用: e('保護眼球，眨眼時把淚液抹勻在角膜表面，並控制進入眼睛的光線', 'Protect the eyeball, spread tears over the cornea when blinking and control the light entering the eye'),
+    作用: e('保護眼球，眨眼時把淚液抹勻在角膜表面，並控制進入眼睛的光線', 'The eyelids protect the eyeball, spread tears over the cornea when blinking and control the light entering the eye'),
   },
   'palpebral fissure': {
     位置: e('上瞼緣與下瞼緣之間的橢圓形開口，露出眼球前部', 'The elliptical opening between the margins of the upper and lower lids that exposes the front of the eyeball'),
