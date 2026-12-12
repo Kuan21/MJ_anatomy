@@ -1,11 +1,11 @@
 # PROGRESS（自動排程交接檔）
 
-最後更新：2026-12-12。分支：`claude/local-auto`（不推 main、不刪檔）。
+最後更新：2026-12-13。分支：`claude/local-auto`（不推 main、不刪檔）。
 依據：`ROADMAP.md`「穩定期」、`CLAUDE.md`、`git log`、開放 PR 清單。
 
 ## 目前狀態
 - 專案處於**穩定期**（2026-11-08 起）：暫停新功能，只修顯示錯誤；所有 PR 都要使用者人工審核，不可自行 merge。
-- main 最新：#628（f822b929）。本分支已合併 main 到 f822b929（2026-12-12 第二百一十五次）。
+- main 最新：#629（d7d22b4a）。本分支已合併 main 到 d7d22b4a（2026-12-13 第二百一十六次）。
 - **main 已經有中心線連續性檢查**（#281、#328：`scripts/check-centerlines.mjs`、基準 `docs/centerline-known.json` 57 條，已在 `npm run check` 內）。本分支的 `check-centreline-continuity.mjs` 是另一套做法，見「待我決定」。
 - 開放 PR（下列是 2026-11-11 的清單；本機沒有 `gh`，之後沒有再查，main 已合併到 #338，清單很可能已過時）：
   - #223 心臟腔內構造與標籤（部分完成）
@@ -1049,6 +1049,11 @@
   - `git fetch` 後 main 前進到 f822b929（#626 整合使用者已批准的 12 個 PR、#628 區域標示缺項表）。`git merge-tree` 確認無衝突、main 沒有刪檔或改名，已用一般 merge 併入本分支（32ab669f）。
   - main 新增的腳本（`report-nerve-names`、`test-bulbourethral-glands`、`test-renal-artery-trunks`、`patch-renal-artery-trunks`、`lib/vessel-clear`、`organ-atlas/diaphragm`、`organ-atlas/esophagus` 等）沒有 `URL.pathname` 或以絕對路徑字串 `import()` 的寫法，不用改。
   - 本機通過：七個 `test-centreline-*`、`test-vessel-resweep`、`check-no-notes`、`check:zh`（399 個檔）。`work/`、`supplement-stream.json.gz` 仍缺，其餘仍等「待我決定」。
+
+- 2026-12-13（第二百一十六次）：只合併 main 與查狀態，沒有改程式、模型、解剖內容或網站。
+  - `git fetch` 後 main 前進到 d7d22b4a（#629 Quiz 左右寫反標紅、#630 審核紀錄與登記表文件）。`git merge-tree` 確認無衝突、main 沒有刪檔或改名，已用一般 merge 併入本分支（a16b05e3）。
+  - main 新增的 `scripts/test-quiz-side-conflict.mjs` 沒有 `URL.pathname` 寫法，本機執行通過。
+  - 本機通過：七個 `test-centreline-*`、`test-vessel-resweep`、`test-quiz-side-conflict`、`check-no-notes`、`check:zh`（399 個檔）。`work/`、`supplement-stream.json.gz` 仍缺，其餘仍等「待我決定」。
 
 ## 進行中／等審核
 - S2 A–G、S3、S4、S6 相關工作都已有 PR（見上），等使用者審核。
