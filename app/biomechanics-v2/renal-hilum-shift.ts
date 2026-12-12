@@ -104,9 +104,17 @@ export function roleOf(id: string): {side: Side; role: Role} | null {
   return null;
 }
 export const isHilumPart = (id: string) => roleOf(id) !== null;
+/**
+ * The trunks of the renal arteries (scripts/patch-renal-artery-trunks.mjs) are round tubes built in place, with the hilum shift already applied to each ring as a whole (a field applied vertex by
+ * vertex would shear a thin round tube), so the load-time shift leaves them alone. They stay renal artery parts for every other purpose (role, tests, end pieces).
+ * Their vertices come in rings of BAKED_RING_SIDES vertices, from the aorta to the hilum, followed by one centre vertex for each closed end.
+ */
+export const BAKED = ['FJ2046', 'FJ3476', 'FJ2038', 'FJ3576'];
+export const BAKED_RING_SIDES = 10;
 /** Moves the vertices of a part in place (metres). Returns true when the part is one of the hilum parts. */
 export function shiftHilumPart(id: string, positions: Float32Array): boolean {
   const r = roleOf(id); if (!r) return false;
+  if (BAKED.includes(id.endsWith('-END') ? id.slice(0, -4) : id)) return true;
   // vertices inside a kidney that would be carried out through its surface stop 0.5 mm short of it, and their neighbours are eased towards them (at most 2.5 mm of shift
   // per mm along the mesh), caps from scripts/derive-renal-hilum-depth.mjs
   const capList = (DEPTH as unknown as {caps: Record<string, number[]>}).caps[id], cap = new Map<number, number>();
