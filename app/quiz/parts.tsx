@@ -4,7 +4,7 @@ import {PronounceButton} from '../pronunciation/PronounceButton';
 import {createQuizViewer, type QuizViewState} from './viewer';
 import {structureCard} from './card';
 import {ContentPending} from './learn-info';
-import {acceptedNames, preferredName, type AnswerLanguage} from './naming';
+import {acceptedNames, judgeName, preferredName, sideConflict, type AnswerLanguage} from './naming';
 import type {QuizCatalogue, QuizStructure} from './catalogue';
 
 export function QuizScene({catalogue, view, onReady, onShown, onDirection, onProgress, onError, onPick, onMessage}: {
@@ -81,14 +81,18 @@ const FIELD_ORDER: Record<string, string[]> = {
 const order = (system: string) => FIELD_ORDER[system] ?? [];
 
 
+const SIDE_ZH = {left: '左', right: '右'} as const;
 /** Feedback of a typed answer (level 3 and the lessons): verdict, your answer against the correct name, close-answer notes and the other accepted names. */
 export function NameFeedback({result, typed, relation, target, language, onZoom}: {
   result: 'correct' | 'close' | 'wrong' | 'skipped'; typed?: string; relation?: 'typed-part' | 'typed-whole'; target: QuizStructure; language: AnswerLanguage; onZoom: () => void;
 }) {
+  // only when the rest of the name is right: a wrong name needs no side note
+  const conflict = typed && sideConflict(typed, target) && judgeName(typed, target, {language, needSide: false}).result !== 'wrong' ? sideConflict(typed, target) : null;
   const names = acceptedNames(target), primary = new Set([target.name.toLowerCase(), target.chinese ?? '']);
   const extra = [...names.en, ...names.zh].filter(n => !primary.has(n.toLowerCase()) && n !== target.name);
   return <div className={`quiz-feedback is-${result === 'correct' ? 'correct' : result === 'close' ? 'close' : 'wrong'}`} role="status" aria-live="polite" aria-atomic="true">
     <div className="quiz-feedback-title">{result === 'correct' ? <CheckCircle2 size={21}/> : result === 'close' ? <AlertCircle size={21}/> : result === 'skipped' ? <Eye size={21}/> : <XCircle size={21}/>}<strong>{result === 'correct' ? '正確！' : result === 'close' ? '接近正確，請留意拼法。' : result === 'skipped' ? '已顯示答案，列入錯題。' : '答錯了。'}</strong></div>
+    {conflict && <p className="quiz-side-warning" role="alert"><AlertCircle size={16}/><span>左右不一致：你寫的是{SIDE_ZH[conflict.written]}側，正確答案是<b>{SIDE_ZH[conflict.actual]}側</b>。{result === 'correct' && '未開啟「需要答出左右」，此題仍算對。'}<small>Wrong side: you wrote {conflict.written}, the answer is {conflict.actual}.</small></span></p>}
     {result !== 'correct' && <div className="quiz-compare"><div><span>你的答案</span><b>{typed || '（未作答）'}</b></div><div><span>正確答案</span><b><Name structure={target}/></b></div></div>}
     {result === 'close' && relation && <p className="quiz-close-note">{relation === 'typed-part' ? '你寫的是題目的其中一部分，題目要的是整體。' : '你寫的是整體，題目要的是其中一部分。'}此題列入錯題。</p>}
     {result === 'close' && !relation && <p className="quiz-close-note">正確拼法：<b lang={/[\u3400-\u9fff]/.test(typed ?? '') ? 'zh-Hant' : 'en'}>{preferredName(target, typed ?? '', language)}</b>。此題列入錯題。</p>}
