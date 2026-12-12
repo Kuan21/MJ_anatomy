@@ -6,9 +6,9 @@
 
 | 類別 | 不重複詞數 | 意思 |
 |---|---|---|
-| 一、已有 | 1381 | 模型有，而且可以用搜尋／圖層揀到 |
+| 一、已有 | 1382 | 模型有，而且可以用搜尋／圖層揀到 |
 | 二、模型有但 UI 搵唔到 | 0 | 模型有幾何，但搜尋唔到（見下面清單；已修好者會喺「修復」一節列明） |
-| 三、模型冇 | 1007 | 交俾第 2 部分補模型 |
+| 三、模型冇 | 1006 | 交俾第 2 部分補模型 |
 | 骨性標誌 | 215 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
 | 雜訊（已略去） | 650 | 唔係解剖結構 |
 
@@ -168,7 +168,7 @@
 
 ## 生殖系統＋喉　`20250411_解剖_生殖系統_曾__喉部_陳___W8`
 
-已有 40　·　UI 搵唔到 0　·　模型冇 58　·　骨標誌 6　·　雜訊 17
+已有 41　·　UI 搵唔到 0　·　模型冇 57　·　骨標誌 6　·　雜訊 17
 
 **三、模型冇**
 
@@ -182,7 +182,6 @@
 - pampiniform venous plexus（內有蔓狀靜脈叢）
 - Vaginal cavity
 - Ejaculatory Duct
-- bulbo-urethral glands
 - spiral artery
 - Modified sweat gland（皮膚系統的特化汗腺）
 - Tubuloalveolar exocrine gland（泡狀的複合式外分泌腺）
@@ -841,7 +840,7 @@
 
 ## 頸部 II　`解剖_1020`
 
-已有 103　·　UI 搵唔到 0　·　模型冇 56　·　骨標誌 16　·　雜訊 45
+已有 102　·　UI 搵唔到 0　·　模型冇 57　·　骨標誌 16　·　雜訊 45
 
 **三、模型冇**
 
@@ -873,6 +872,7 @@
 - Superficial cervical lymph nodes
 - deep cervical lymph nodes
 - inthe patient after thyroid gland
+- inferior laryngeal nerve
 - cervicalis D. transverse cervical nerve
 - middle thyroid a
 - ansa cervicalis D. sympathetic trunk
@@ -1103,7 +1103,7 @@
 
 ## 頸部 III　`解剖_1124-2_頸III_`
 
-已有 70　·　UI 搵唔到 0　·　模型冇 39　·　骨標誌 3　·　雜訊 27
+已有 69　·　UI 搵唔到 0　·　模型冇 40　·　骨標誌 3　·　雜訊 27
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -1126,6 +1126,7 @@
 - Sup. Cervical sympathetic ganglion（交感神經的上頸神經節）
 - Otic ganglion（腮腺中的耳下腺）
 - Carotid triangle A
+- inferior laryngeal nerve
 - thoracic duct B. thyrocervical trunk
 - intrinsic laryngeal muscles
 - Superficial cervical lymph nodes
@@ -1153,7 +1154,7 @@
 
 ## 骨盆會陰 II　`解剖_1201`
 
-已有 104　·　UI 搵唔到 0　·　模型冇 142　·　骨標誌 24　·　雜訊 54
+已有 105　·　UI 搵唔到 0　·　模型冇 141　·　骨標誌 24　·　雜訊 54
 
 **三、模型冇**
 
@@ -1207,7 +1208,6 @@
 - superficial perineal pouch（會陰淺陷凹）
 - Compressor urethrae muscle（生是尿道壓迫肌）
 - Obturator fascia（閉孔筋膜）
-- Bulbourethral glands（尿道球腺）
 - Compressor urethrae m（兩條斜走的尿道壓迫肌）
 - Urethrovaginal sphincter m（尿道陰道括約肌）
 - Perineal branches

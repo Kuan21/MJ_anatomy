@@ -1061,7 +1061,6 @@
 | 松果體 | Pineal body；pineal gland |
 | 腹腔動脈幹 | Celiac artery；Celiac trunk |
 | 結腸邊緣動脈 | Marginal colic artery；Marginal artery of colon |
-| 腋神經 | maxillary nerve；meningeal branch of maxillary nerve；axillary nerve |
 | 正中神經 | communicating branch of median nerve with ulnar nerve；median nerve |
 
 （`muscle-layers.json` 本身將 Extensor/Flexor pollicis longus 與 Extensor/Flexor hallucis longus 都寫成「伸拇長肌」「屈拇長肌」，手部與足部同名，請確認是否要改為「伸拇趾長肌」「屈拇趾長肌」。）
@@ -2108,8 +2107,8 @@
 | posterior division of mandibular nerve | 台灣解剖學名詞（程式內建對照表） | 下頜神經後股 |
 | anterior division of mandibular nerve | 台灣解剖學名詞（程式內建對照表） | 下頜神經前股 |
 | lingual nerve | glossary.json（其他筆記） | 舌神經 |
-| maxillary nerve | 台灣解剖學名詞（程式內建對照表） | 腋神經 |
-| meningeal branch of maxillary nerve | 台灣解剖學名詞（程式內建對照表） | 腋神經 |
+| maxillary nerve | 台灣解剖學名詞（程式內建對照表） | 上頜神經 |
+| meningeal branch of maxillary nerve | 台灣解剖學名詞（程式內建對照表） | 上頜神經腦膜支 |
 | motor root of trigeminal nerve | 台灣解剖學名詞（程式內建對照表） | 三叉神經運動根 |
 | facial nerve (VII) | 台灣解剖學名詞（程式內建對照表） | 顏面神經（第七對腦神經） |
 | vestibular nerve | 台灣解剖學名詞（程式內建對照表） | 前庭神經 |

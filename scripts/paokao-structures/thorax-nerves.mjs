@@ -83,8 +83,9 @@ export default function thoraxNerves(U) {
     {
       const vert = n => U.extreme(n, P(0, 0, 1), {x: [-.02, .02]});
       const bodyZ = y => (y > 1.2 ? vert('Eleventh thoracic vertebra')[2] : vert('Twelfth thoracic vertebra')[2]) - .003;
+      // the aorticorenal ganglion lies beside the origin of the renal artery, on the front of the aorta level with it (a fixed spot near the midline: the renal artery is a rebuilt tube whose position does not tie the ganglion any more)
       const celiac = axis('Celiac artery', 1.160, P(.006, 1.16, .02)), sma = axis('Superior mesenteric artery', 1.128, P(0, 1.128, .03)), renal = axis(`${S.w} renal artery`, 1.114, P(S.sx * .02, 1.115, .005));
-      const gCeliac = add(celiac, P(S.sx * .0115, .001, -.003)), gAort = add(renal, P(S.sx * -.021, .008, .012)), gSma = add(sma, P(S.sx * .0065, .004, -.004)), gRenal = add(renal, P(S.sx * .016, .0, .0));
+      const gCeliac = add(celiac, P(S.sx * .0115, .001, -.003)), gAort = P(S.sx * .0012, 1.1235, .019), gSma = add(sma, P(S.sx * .0065, .004, -.004)), gRenal = add(renal, P(S.sx * .016, .0, .0));
       const at = (y) => { const t = axis(trunk, y, P(S.sx * .016, y, -.05)); return t; };
       const greater = [at(1.292), add(at(1.250), P(S.sx * -.003, 0, .006)), P(S.sx * .0155, 1.205, bodyZ(1.2)), P(S.sx * .0140, 1.180, bodyZ(1.2) + .003), gCeliac];
       const lesser = [at(1.215), add(at(1.190), P(S.sx * -.003, 0, .006)), P(S.sx * .0150, 1.165, bodyZ(1.16)), P(S.sx * .0150, 1.140, bodyZ(1.16) + .004), gAort];
