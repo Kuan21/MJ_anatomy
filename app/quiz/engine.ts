@@ -1,7 +1,7 @@
 import type {QuizStructure} from './catalogue';
 
 /** Level 1 records the structure that was picked; levels 2 and 3 record the typed name and how it was judged (a close answer is not scored as correct but is shown with its correct spelling). */
-export type QuizAnswer = {targetId: string; pickedId: string | null; correct: boolean; typed?: string; result?: 'correct' | 'close' | 'wrong' | 'skipped'; relation?: 'typed-part' | 'typed-whole'; relatedName?: string};
+export type QuizAnswer = {targetId: string; pickedId: string | null; correct: boolean; typed?: string; result?: 'correct' | 'close' | 'wrong' | 'skipped'; relation?: 'typed-part' | 'typed-whole'; relatedName?: string; /** A handwritten answer: how the student graded it (全對 / 部分對 / 錯 / 不知道); a partly right one scores 0.5 and goes to the mistakes. */ hand?: 'correct' | 'partial' | 'wrong' | 'unknown'; /** Key of the handwriting picture in this browser's IndexedDB. */ inkKey?: string};
 export interface QuizSession {queue: string[]; answers: QuizAnswer[]}
 
 function shuffled<T>(values: readonly T[], random: () => number) {
@@ -41,6 +41,13 @@ export function recordAnswer(session: QuizSession, index: number, pickedId: stri
 export function recordTyped(session: QuizSession, index: number, typed: string | null, result: 'correct' | 'close' | 'wrong' | 'skipped', relation?: 'typed-part' | 'typed-whole', relatedName?: string): QuizSession {
   if (index !== session.answers.length || !session.queue[index]) return session;
   return {...session, answers: [...session.answers, {targetId: session.queue[index], pickedId: null, correct: result === 'correct', typed: typed ?? undefined, result, relation, relatedName}]};
+}
+
+/** A handwritten answer of level 3, as the student graded it after seeing the correct answer. It counts like a typed answer: correct, close (partly right, half a point) or wrong (skipped when the answer was only looked at). */
+export function recordHand(session: QuizSession, index: number, hand: 'correct' | 'partial' | 'wrong' | 'unknown', inkKey?: string): QuizSession {
+  if (index !== session.answers.length || !session.queue[index]) return session;
+  const result = hand === 'correct' ? 'correct' : hand === 'partial' ? 'close' : hand === 'unknown' ? 'skipped' : 'wrong';
+  return {...session, answers: [...session.answers, {targetId: session.queue[index], pickedId: null, correct: hand === 'correct', result, hand, inkKey}]};
 }
 
 /** A session made of chosen structures (the saved mistakes), in random order. */

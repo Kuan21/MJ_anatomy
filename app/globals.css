@@ -1361,3 +1361,10 @@ h1 .edition{font-family:inherit;font-weight:500;font-size:10px;letter-spacing:.0
 .layers-panel .system-row{gap:5px}
 
 .search-related-note{font-size:12px;line-height:1.6;color:#4d5a67;padding:10px 12px;border-bottom:1px solid #18253612;background:#18253606}.search-related-note p{margin:0}.search-related-note .search-related-reason{margin-top:6px;color:#78838f}
+
+/* Phone header: the header block (title, 3D badge) used to reach under the Learn and Quiz buttons, so taps on them hit the title, and below about 380 px wide the title and the buttons drew over each other.
+   The header takes taps only on its own controls (the title button and the area selector set pointer-events:auto themselves), the 3D badge steps aside on phones, and the five buttons share the width left beside the title (34 to 44 px). */
+@media(max-width:767px){.identity{pointer-events:none}.identity [data-slot=badge]{display:none}}
+@media(max-width:430px){nav.top-actions{gap:4px;right:max(12px,env(safe-area-inset-right))}nav.top-actions>.top-link.top-link,nav.top-actions>button,nav.top-actions>.icon-button,nav.top-actions>.hover-toggle,nav.top-actions>.top-link.quiz-link{width:clamp(32px,calc((100vw - 176px) / 5),44px);min-width:0}}
+@media(max-width:430px){.identity-meta{max-width:112px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media(max-width:340px){.identity .title-reset{font-size:15px}}
