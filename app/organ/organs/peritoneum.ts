@@ -56,6 +56,11 @@ const parts: OrganPartDef[] = [
   }, {schematic: true, opacity: .35, quiz: false}),
 
   // ---- mesenteries
+  part('Splenocolic ligament', 'Splenocolic ligament', '脾結腸韌帶', 'omenta', LIG, {
+    loc: b('A short fold of peritoneum from the lower pole of the spleen to the left colic (splenic) flexure, where the two lie almost in contact.', '由脾下極連到左大腸彎（脾彎）的一段短腹膜皺襞，兩者在此幾乎相貼。'),
+    rel: b('It is continuous with the left end of the greater omentum and with the phrenicocolic ligament, which supports the lower pole of the spleen from below.', '與大網膜左端及橫膈結腸韌帶相連；橫膈結腸韌帶由下方托住脾下極。'),
+    note: b('Traction on the colon during an operation on the left colic flexure can tear the capsule of the spleen through this ligament.', '手術牽拉左大腸彎時，可能經由這條韌帶撕裂脾被膜。'),
+  }, {schematic: true}),
   part('Mesentery', 'Mesentery', '小腸繫膜', 'mesenteries', PERI, {
     loc: b('The fan-shaped double fold of peritoneum that suspends the jejunum and ileum from the posterior abdominal wall.', '把空腸與迴腸懸掛在後腹壁上、呈扇形的雙層腹膜皺襞。'),
     contents: b('The jejunal and ileal vessels with their arcades and vasa recta, lymph nodes, nerves and fat.', '空腸與迴腸的血管（含動脈弓與直小動脈）、淋巴結、神經與脂肪。'),
@@ -116,6 +121,20 @@ const parts: OrganPartDef[] = [
     rel: b('Front: the free edge of the hepatoduodenal ligament (portal vein, hepatic artery proper, bile duct). Back: the inferior vena cava. Above: the caudate process of the liver. Below: the first part of the duodenum.', '前壁：肝十二指腸韌帶游離緣（肝門靜脈、肝固有動脈、總膽管）；後壁：下腔靜脈；上壁：肝尾狀突；下壁：十二指腸第一部。'),
     fn: b('The only natural way into the lesser sac; a finger passed into it lies behind the portal triad.', '進入網膜囊唯一的天然通道；手指伸入時位於肝門三聯後方。'),
   }, {schematic: true, opacity: .5}),
+  part('Paraduodenal fossa', 'Paraduodenal fossa', '十二指腸旁窩', 'spaces', SPACE, {
+    loc: b('A small pocket of the peritoneal cavity just left of the duodenojejunal flexure, on the posterior abdominal wall over the left psoas major; present in only some people. A special space: drawn as a translucent body.',
+      '位在十二指腸空腸彎曲左側、後腹壁左腰大肌前方的腹膜腔小凹陷，只有部分人有。屬於特殊空間：這裡畫成半透明立體。'),
+    rel: b('Its front wall is the paraduodenal fold, whose free right edge holds the inferior mesenteric vein (and often the ascending branch of the left colic artery); it opens to the right, towards the flexure.',
+      '前壁是十二指腸旁襞，皺襞右側的游離緣內有下腸繫膜靜脈（常伴有左結腸動脈升支）；開口朝右，向著十二指腸空腸彎曲。'),
+    note: b('A loop of small intestine can slip into it and be trapped (left paraduodenal hernia); the inferior mesenteric vein in its edge must be kept in mind when the neck is opened.',
+      '小腸可能滑入其中而被卡住（左十二指腸旁疝氣）；手術擴大開口時要注意游離緣內的下腸繫膜靜脈。'),
+  }, {schematic: true, opacity: .5}),
+  part('Paraduodenal fold', 'Paraduodenal fold', '十二指腸旁襞', 'spaces', FOLD, {
+    loc: b('A crescent fold of peritoneum just left of the duodenojejunal flexure, raised by the inferior mesenteric vein.', '十二指腸空腸彎曲左側的半月形腹膜皺襞，由下腸繫膜靜脈撐起。'),
+    course: b('Its free right edge runs up over the inferior mesenteric vein; from there it arches to the left in front of the paraduodenal fossa and blends with the parietal peritoneum of the posterior wall.',
+      '右側游離緣沿下腸繫膜靜脈向上；由此向左彎過十二指腸旁窩前方，與後腹壁的壁層腹膜相連。'),
+    contents: b('The inferior mesenteric vein, often with the ascending branch of the left colic artery.', '下腸繫膜靜脈，常伴有左結腸動脈升支。'),
+  }, {schematic: true}),
   part('Rectovesical pouch', 'Rectovesical pouch', '直腸膀胱陷凹', 'spaces', SPACE, {
     loc: b('In the male, the recess of the peritoneal cavity between the back of the bladder and the front of the rectum. A special space: drawn as a translucent body filling the recess.', '男性腹膜腔在膀胱後面與直腸前面之間的陷凹。屬於特殊空間：這裡畫成填滿陷凹的半透明立體。'),
     rel: b('Its floor lies at about the level of the upper ends of the seminal vesicles, about 7–8 cm above the anus.', '底部約在精囊上端的高度，距肛門約 7 至 8 公分。'),
@@ -292,6 +311,11 @@ const parts: OrganPartDef[] = [
     rel: b('The root of the mesentery crosses in front of it.', '腸繫膜根部越過它的前方。'),
     note: b('Shown as a landmark on the posterior wall.', '作為後腹壁的定位標誌。'),
   }),
+  vessel('Inferior mesenteric vein', 'Inferior mesenteric vein', '下腸繫膜靜脈', VEIN, {
+    loc: b('Runs up on the posterior abdominal wall left of the duodenojejunal flexure and ends behind the pancreas, usually in the splenic vein.', '沿後腹壁在十二指腸空腸彎曲左側上行，在胰臟後方終止，通常注入脾靜脈。'),
+    rel: b('It raises the paraduodenal fold and lies in the free edge of the paraduodenal fossa.', '撐起十二指腸旁襞，位在十二指腸旁窩開口的游離緣。'),
+    note: b('Only the stretch near the flexure is shown.', '這裡只顯示靠近十二指腸空腸彎曲的一段。'),
+  }),
   vessel('Inferior epigastric arteries', 'Inferior epigastric artery', '下腹壁動脈', ART, {
     loc: b('A branch of the external iliac artery on each side that runs up on the back of the anterior abdominal wall into the rectus sheath.', '左右各一，由外髂動脈發出，沿腹前壁後面上行進入腹直肌鞘。'),
     rel: b('It raises the lateral umbilical fold and runs medial to the deep inguinal ring.', '撐起外側臍襞，走在深腹股溝環內側。'),
@@ -318,6 +342,6 @@ export const PERITONEUM: OrganDef = {
   scope: [
     '器官與血管取自胃、肝、腸的詳細模型與圖譜，淡化顯示作為定位；小腸繫膜與橫結腸繫膜是圖譜模型。',
     '大網膜、小網膜（含肝胃韌帶、肝十二指腸韌帶與游離緣）、乙狀結腸繫膜、臍韌帶與臍襞，是依一般解剖描述、貼著周圍器官生成的示意模型，有厚度但形狀為示意。',
-    '網膜孔與直腸膀胱陷凹是特殊空間，以半透明立體表示所在位置，邊界由周圍結構決定。模型為男性；女性的子宮直腸陷凹與膀胱子宮陷凹在主圖譜的女性骨盆有立體標示，這裡只有資訊卡。',
+    '網膜孔、十二指腸旁窩與直腸膀胱陷凹是特殊空間，以半透明立體表示所在位置，邊界由周圍結構決定；十二指腸旁襞與脾結腸韌帶是示意薄片。模型為男性；女性的子宮直腸陷凹與膀胱子宮陷凹在主圖譜的女性骨盆有立體標示，這裡只有資訊卡。',
   ],
 };

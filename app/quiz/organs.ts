@@ -9,6 +9,12 @@ const WIDE: [number, number] = [0, 2];
 const section = (id: string, label: string, english: string): QuizSectionDef => ({id, label, english, range: WIDE});
 interface OrganQuiz {label: string; english: string; tag: string; blurb: string; scope: string; frame: QuizRegionDef['frame']; sections: QuizSectionDef[]; /** quiz systems of the organ (default: the structures, arteries, veins and nerves of the supply groups) */ systems?: QuizRegionDef['systems']}
 export const ORGAN_QUIZ: Record<OrganId, OrganQuiz> = {
+  esophagus: {
+    label: '食道', english: 'Esophagus', tag: '食道篇', blurb: '食道的三個狹窄（頸部、胸部支氣管主動脈、橫膈）、環咽肌（上食道括約肌）、下食道括約肌與食道胃交界（Z 線）',
+    scope: '採用食道詳細模型（解剖姿勢）。三個狹窄、下食道括約肌與食道胃交界是標示在同一個食道模型表面上的環帶，環咽肌是標示在下咽縮肌最下方的區域；位置依圖譜中各結構的接觸處決定，帶的長度為示意。喉、呼吸道、主動脈、心臟、橫膈、胃與椎骨只作定位，不出題。',
+    systems: ['viscera'], frame: {x: .08, z: [-.1, .1], organ: true},
+    sections: [section('all', '全部', 'All'), section('narrowings', '狹窄', 'Constrictions'), section('sphincters', '括約肌與交界', 'Sphincters and junction')],
+  },
   stomach: {
     label: '胃', english: 'Stomach', tag: '胃篇', blurb: '胃的分區（賁門、胃底、胃體、幽門竇、幽門管）、大小彎、胃角切跡、幽門括約肌、相連的食道與十二指腸，以及胃的動脈、靜脈（含門靜脈屬支）與神經',
     scope: '採用胃詳細模型（解剖姿勢，由前方觀看）。胃的分區與彎、切跡、括約肌都是標示在同一個胃模型表面上的位置，邊界為示意；短胃動脈與靜脈、後胃動脈與靜脈、前迷走神經幹、胃前支、腹腔叢是依一般描述畫成的示意管。問血管與神經時，胃壁與相鄰器官會變成半透明；肌層、皺襞、胃管與淋巴結沒有模型，不出題。',
@@ -86,6 +92,12 @@ export const ORGAN_QUIZ: Record<OrganId, OrganQuiz> = {
     scope: '採用腹部淋巴詳細模型（解剖姿勢，由前方觀看）。乳糜池、胸管起始段、腸幹與左右腰幹都是示意圓管，依一般解剖描述畫在主動脈、下腔靜脈與腰椎之間。各群淋巴結沒有模型，只能在學習時查看資訊卡，不出點選題；主動脈、下腔靜脈與椎骨只作定位參考，不出題。',
     systems: ['viscera'], frame: {x: .1, z: [-.06, .08], organ: true},
     sections: [section('all', '全部腹部淋巴', 'Abdominal lymphatics'), section('trunks', '淋巴幹、乳糜池與胸管', 'Lymph trunks, cisterna chyli and thoracic duct')],
+  },
+  diaphragm: {
+    label: '橫膈', english: 'Diaphragm', tag: '橫膈篇', blurb: '橫膈中央肌腱、胸骨部、肋骨部、腰部與左右橫膈腳，食道裂孔與腔靜脈裂孔，正中、內側、外側弓狀韌帶與橫膈食道韌帶',
+    scope: '採用橫膈詳細模型（解剖姿勢）。橫膈各部是標示在同一個橫膈模型表面上的區域，邊界為示意；兩個裂孔以表面環帶標示邊緣；弓狀韌帶與橫膈食道韌帶是依一般描述畫成的示意帶與示意薄套。主動脈裂孔只有資訊卡；食道、胃、大血管、腰大肌與骨骼只作定位，不出題。',
+    systems: ['viscera'], frame: {x: .13, z: [-.08, .11], organ: true},
+    sections: [section('all', '全部', 'All'), section('parts', '橫膈各部', 'Parts of the diaphragm'), section('openings', '裂孔', 'Openings'), section('ligaments', '韌帶', 'Ligaments')],
   },
   prostate: {
     label: '前列腺與精囊', english: 'Prostate and seminal vesicles', tag: '前列腺篇', blurb: '前列腺的各帶、底與尖，前列腺管、射精管、前列腺小囊與精阜，精囊與輸精管骨盆段',

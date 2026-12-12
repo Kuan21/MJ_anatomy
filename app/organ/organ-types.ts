@@ -66,6 +66,8 @@ export interface OrganDef {
   presets?: OrganPreset[];
   /** Default state of the surface-zone colouring. */
   zonesDefault?: boolean;
+  /** Cut surfaces drawn per part in the part's own colour (stencil caps), so a section shows the layers one by one; default: one cut colour for every part. */
+  partCuts?: boolean;
 }
 export type OrganView = 'front' | 'back' | 'left' | 'right' | 'top' | 'bottom' | 'fit';
 export interface OrganViewState {

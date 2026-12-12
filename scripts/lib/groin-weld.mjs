@@ -29,9 +29,44 @@ const ringAround = (pts, p, axis) => {
   const c = mean(r); return {c, r: r.reduce((a, v) => a + len(sub(v, c)), 0) / r.length, n: r.length};
 };
 
-/** Removes the triangles of a mesh that have a vertex on the far side of the plane (normal `n`, offset `d`: keep when dot(vertex, n) >= d for all three). Vertices no remaining triangle uses are dropped.
+/** Cuts a mesh at the plane (normal `n`, offset `d`: the kept side has dot(vertex, n) >= d): triangles on the far side go, triangles across it are clipped at the plane. Vertices no remaining triangle uses are dropped.
  *  `normals` (any per-vertex array of `nStride` numbers, may be null) is subset the same way. Returns the new arrays, the number of removed triangles, the removed triangle centroids and the cut rim. */
-export function cutBeyondPlane(positions, indices, normals, n, d, nStride = 3) {
+function clipAtPlane(positions, indices, normals, n, d, nStride = 3) {
+  const nTri = indices.length / 3, P = positions, sd = v => P[v * 3] * n[0] + P[v * 3 + 1] * n[1] + P[v * 3 + 2] * n[2] - d;
+  // a triangle that crosses the plane is clipped at the plane (two new vertices on it, shared with the neighbour across the edge), so the rim is a straight edge and not a ragged line of whole triangles (2026-12-08: the ragged rim showed through the weld)
+  const outPos = [], outNormals = [], outIdx = [], used = new Map(), cutV = new Map(), rimIdx = new Set(), removed = [];
+  const addOld = v => { let m = used.get(v); if (m === undefined) { m = outPos.length / 3; used.set(v, m); outPos.push(P[v * 3], P[v * 3 + 1], P[v * 3 + 2]); if (normals) for (let q = 0; q < nStride; q++) outNormals.push(normals[v * nStride + q]); } return m; };
+  const addCut = (a, b) => {   // the point of the edge a-b on the plane (a on the kept side, b on the far side)
+    const key = a * 4294967296 + b; let m = cutV.get(key); if (m !== undefined) return m;
+    const sa = sd(a), sb = sd(b), t = sa / (sa - sb); m = outPos.length / 3; cutV.set(key, m); rimIdx.add(m);
+    for (let q = 0; q < 3; q++) outPos.push(P[a * 3 + q] + (P[b * 3 + q] - P[a * 3 + q]) * t);
+    if (normals) { const nv = []; let la = 0, lm = 0; for (let q = 0; q < nStride; q++) { const x = normals[a * nStride + q], y = normals[b * nStride + q]; la += x * x; nv.push(x + (y - x) * t); lm += nv[q] * nv[q]; } const k = lm > 0 ? Math.sqrt(la / lm) : 1; for (const x of nv) outNormals.push(Math.round(x * k)); }
+    return m;
+  };
+  const edgeKey = (a, b) => a < b ? a * 4294967296 + b : b * 4294967296 + a;
+  const cutEdge = new Map();   // an edge shared by two clipped triangles must give both the same new vertex (keyed on the unordered pair, then oriented to the kept end)
+  const cutAt = (a, b) => { const k = edgeKey(a, b); let m = cutEdge.get(k); if (m === undefined) { m = sd(a) >= 0 ? addCut(a, b) : addCut(b, a); cutEdge.set(k, m); } return m; };
+  let removedCount = 0;
+  for (let t = 0; t < nTri; t++) {
+    const v = [indices[t * 3], indices[t * 3 + 1], indices[t * 3 + 2]], s = v.map(sd), nk = s.filter(x => x >= 0).length;
+    if (nk === 3) { for (const x of v) outIdx.push(addOld(x)); continue; }
+    removedCount++; removed.push(v);
+    if (nk === 0) continue;
+    // 1 or 2 vertices on the kept side: walk the triangle and keep the polygon on that side
+    const poly = [];
+    for (let k = 0; k < 3; k++) {
+      const a = v[k], b = v[(k + 1) % 3], sa = s[k], sb = s[(k + 1) % 3];
+      if (sa >= 0) poly.push(addOld(a));
+      if ((sa >= 0) !== (sb >= 0)) poly.push(cutAt(a, b));
+    }
+    for (let k = 1; k + 1 < poly.length; k++) outIdx.push(poly[0], poly[k], poly[k + 1]);
+  }
+  const removedPts = [], removedTris = []; for (const tri of removed) { const t = tri.map(v => [P[v * 3], P[v * 3 + 1], P[v * 3 + 2]]); removedTris.push(t); for (const v of t) removedPts.push(v); }
+  const rimPts = [...rimIdx].map(m => [outPos[m * 3], outPos[m * 3 + 1], outPos[m * 3 + 2]]);
+  return {positions: Float32Array.from(outPos), indices: Uint32Array.from(outIdx), normals: normals ? Int16Array.from(outNormals) : null, removedTriangles: removedCount, removedPts, removedTris, rimPts};
+}
+
+function cutWholeTriangles(positions, indices, normals, n, d, nStride = 3) {
   const nTri = indices.length / 3, keep = new Uint8Array(nTri), P = positions;
   for (let t = 0; t < nTri; t++) {
     const a = indices[t * 3] * 3, b = indices[t * 3 + 1] * 3, c = indices[t * 3 + 2] * 3;
@@ -58,6 +93,11 @@ export function cutBeyondPlane(positions, indices, normals, n, d, nStride = 3) {
   return {positions: Float32Array.from(outPos), indices: Uint32Array.from(outIdx), normals: normals ? Int16Array.from(outNormals) : null, removedTriangles: removed.length, removedPts, removedTris, rimPts};
 }
 
+/** The cut used for a groin pair: the arteries are cut along the plane (triangles across it are clipped); the veins keep the whole-triangle cut (a straight rim on the vein also changes which vessel the deep femoral vein end finds beside it, a pair the motion check has not seen). */
+export function cutBeyondPlane(positions, indices, normals, n, d, nStride = 3, clip = true) {
+  return clip ? clipAtPlane(positions, indices, normals, n, d, nStride) : cutWholeTriangles(positions, indices, normals, n, d, nStride);
+}
+
 /** For each of the four pairs: ids, the femoral top ring (centre F0, axis `af` pointing up, radius rF) and the cut plane, or `status` when the pair cannot be planned.
  *  parts: [{id, name}], load(id) => {positions, indices} in metres. A part name can occur in several parts (the external iliac vein has four): the one nearest the femoral top is the vessel. */
 export function groinPlans(parts, load) {
@@ -71,7 +111,7 @@ export function groinPlans(parts, load) {
     let ip = null, best = Infinity;
     for (const c of cands) { for (const v of vertsOf(load(c.id).positions)) { const dd = len(sub(v, F0)); if (dd < best) { best = dd; ip = c; } } }
     const g = load(ip.id), d = dot(F0, af) + CUT_MARGIN;
-    const cut = cutBeyondPlane(g.positions, g.indices, null, af, d);
+    const clip = /artery/i.test(iName), cut = cutBeyondPlane(g.positions, g.indices, null, af, d, 3, clip);
     if (!cut.removedTriangles || cut.rimPts.length < 4) { plans.push({iName, fName, iId: ip.id, fId: fp.id, status: 'nothing beyond the femoral top'}); continue; }
     // the axis of the iliac vessel at the rim, pointing out of the remaining mesh: from the remaining vertices around the rim to the rim
     const Rc0 = mean(cut.rimPts), keptV = vertsOf(cut.positions), rimR0 = cut.rimPts.reduce((a, v) => a + len(sub(v, Rc0)), 0) / cut.rimPts.length;
@@ -80,7 +120,7 @@ export function groinPlans(parts, load) {
     const slab = keptV.filter(v => { const a = dot(sub(v, Rc0), ar); return a < .001 && a > -.008 && len(sub(v, Rc0)) < .016; });
     const Rc = slab.length >= 4 ? add(mean(slab), ar, dot(sub(Rc0, mean(slab)), ar)) : Rc0, perp = slab.map(v => { const d = sub(v, Rc), a = dot(d, ar); return len([d[0] - a * ar[0], d[1] - a * ar[1], d[2] - a * ar[2]]); }).sort((x, y) => x - y);
     const rimR = perp.length >= 4 ? perp[Math.floor(perp.length / 2)] : rimR0;
-    plans.push({iName, fName, iId: ip.id, fId: fp.id, status: 'ok', F0, af, rF, rim: {c: Rc, r: rimR, axis: ar, n: cut.rimPts.length, raggedRadius: rimR0}, plane: {n: af, d}, removedTriangles: cut.removedTriangles, removedPts: cut.removedPts, removedTris: cut.removedTris});
+    plans.push({iName, fName, iId: ip.id, fId: fp.id, status: 'ok', F0, af, rF, rim: {c: Rc, r: rimR, axis: ar, n: cut.rimPts.length, raggedRadius: rimR0}, plane: {n: af, d, clip}, removedTriangles: cut.removedTriangles, removedPts: cut.removedPts, removedTris: cut.removedTris});
   }
   return plans;
 }
