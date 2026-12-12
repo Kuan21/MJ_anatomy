@@ -305,11 +305,12 @@ const parts: OrganPartDef[] = [
     note: b('It is the lowest part of the abdominal cavity when lying on the back, so fluid and pus collect here.', '平躺時是腹腔最低的部位，液體與膿常積在這裡。'),
     links: ['Right kidney'],
   }, {members: ['Right kidney'], opacity: .45, schematic: true}),
-  note('Subphrenic recess', 'Subphrenic recess', '膈下隱窩', {
+  part('Subphrenic recess', 'Subphrenic recess', '膈下隱窩', 'spaces', '#5ec4d8', {
     loc: b('The space between the diaphragm and the diaphragmatic surface of the liver, divided into right and left parts by the falciform ligament.', '橫膈與肝橫膈面之間的間隙，被鐮狀韌帶分成左、右兩部分。'),
     rel: b('Behind it is limited by the coronary and triangular ligaments.', '後方以冠狀韌帶與三角韌帶為界。'),
     note: b('Abscesses can form here after abdominal infection.', '腹腔感染後可在這裡形成膿瘍。'),
-  }),
+    links: ['Hepatorenal recess'],
+  }, {members: ['Diaphragm'], opacity: .4, schematic: true}),
   part('Diaphragmatic surface of liver', 'Diaphragmatic surface of liver', '肝橫膈面', 'marks', '#d9c27a', {
     loc: b('The smooth convex front, upper and right surface that lies under the diaphragm.', '位在橫膈下方、平滑凸起的前面、上面與右面。'),
     rel: b('The falciform ligament attaches to it; the bare area is on its back part.', '鐮狀韌帶附著在這一面；後部有裸區。'),

@@ -153,6 +153,10 @@ export function build({atlasPart, writer}) {
     // the parietal peritoneum of the lower anterior wall, as a faint sheet the folds rise from
     const GW = []; for (let i = 0; i < 16; i++) { const y = .905 + (umb + .01 - .905) * i / 15, row = []; for (let j = 0; j < 17; j++) { const x = -.065 + .13 * j / 16; row.push([x, y, S(x, y) + .0005]); } GW.push(row); }
     meshes.set('Parietal peritoneum (anterior wall)', slab(GW, .0008));
+    // preperitoneal space: the layer of loose tissue and fat between the transversalis fascia and the parietal peritoneum of the anterior wall (the fascia lies against the back of the
+    // abdominal wall muscles, the peritoneum is the sheet above). A curved layer 5 mm thick just in front of that sheet, from above the pubis to above the umbilicus.
+    { const linS = y => { let t = 0, n = 0; for (let k = -8; k <= 8; k++) { t += lin(Math.min(1.2, Math.max(.88, y + k * .004))); n++; } return t / n; }, GQ = []; for (let i = 0; i < 24; i++) { const y = .885 + (umb + .06 - .885) * i / 23, row = []; for (let j = 0; j < 21; j++) { const x = -.075 + .15 * j / 20; row.push([x, y, linS(y) - .0035 - 2.6 * x * x]); } GQ.push(row); }
+      meshes.set('Preperitoneal space', slab(smoothGrid(GQ, 4), .005)); }
     if (process.env.DBG) console.error('umb', U.map(x => x.toFixed(3)).join(','), 'apex', apex.map(x => x.toFixed(3)).join(','));
   }
 
@@ -198,6 +202,18 @@ export function build({atlasPart, writer}) {
       G.push(row); }
     meshes.set('Paraduodenal fold', slab(smoothGrid(G, 2, (i, j) => j === 0), .0008));
     report.paraduodenal = {rows: G.length}; }
+
+  // ---- paracolic gutters: the grooves of the peritoneal cavity on the outer side of the ascending and of the descending colon (between the colon and the side wall of the abdomen).
+  // The outer surface of each colon facing sideways, thickened outwards by 8 mm; the right gutter leads up to the hepatorenal recess, the left is closed above by the phrenicocolic ligament.
+  { const parts = [], co = meshes.get('Colon');
+    for (const side of [-1, 1]) {
+      const m = simplify(co.positions, co.indices, .3, .01), adj = graphOf(m.positions, m.indices), N0 = vertexNormals(m.positions, m.indices), n2 = m.positions.length / 3, keep = new Uint8Array(n2), thick = new Float32Array(n2), dirs = [];
+      for (let v = 0; v < n2; v++) { const x = m.positions[v * 3], y = m.positions[v * 3 + 1], nx = N0[v * 3] * side; dirs.push([side, 0, 0]);
+        if (nx > .5 && x * side > .06 && y < 1.1 && y > .96) { keep[v] = 1; thick[v] = .008; } }
+      smoothLabels(adj, keep, 3);
+      if (keep.some(Boolean)) parts.push(patchBody(m, adj, keep, thick, dirs, dijkstra, {round: .008, lift: -.0004})); }
+    meshes.set('Paracolic gutters', merge(parts));
+    report.gutters = parts.map(p => p.indices.length / 3); }
 
   // ---- the three big spaces, as translucent rounded bodies made from a height field (scripts/lib/organ-space.mjs): the front and the back surface of each space are read from the
   // meshes that bound it, so the body hugs them. x runs to the left of the body, y up, z forwards.

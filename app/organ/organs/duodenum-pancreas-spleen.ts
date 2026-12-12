@@ -178,7 +178,7 @@ const parts: OrganPartDef[] = [
   part('Sphincter of ampulla', 'Sphincter of ampulla (sphincter of Oddi)', '肝胰壺腹括約肌', 'ducts', '#2e7a4f', {
     loc: b('A ring of smooth muscle around the hepatopancreatic ampulla and the ends of the bile and pancreatic ducts, in the wall of the duodenum.', '在十二指腸壁內、環繞肝胰壺腹以及膽管與胰管末端的一圈平滑肌。'),
     fn: b('It controls the flow of bile and pancreatic juice into the duodenum and stops duodenal contents from going back up the ducts; when it is closed, bile backs up into the gallbladder.', '控制膽汁與胰液流入十二指腸，並防止十二指腸內容物逆流入管；關閉時膽汁回流儲存在膽囊。'),
-  }, {cardOnly: true, quizSystem: 'viscera'}),
+  }, {members: ['Hepatopancreatic ampulla'], cardOnly: true, quizSystem: 'viscera'}),
 
   // ---- arteries
   art('Abdominal aorta', '腹主動脈', {

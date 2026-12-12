@@ -152,26 +152,31 @@ const parts: OrganPartDef[] = [
   }, {cardOnly: true}),
 
   // ---- terms with no separate model (card only)
-  note('Peritoneum', 'Peritoneum', '腹膜', {
+  part('Peritoneum', 'Peritoneum', '腹膜', 'cardonly', '#e8d9a8', {
     loc: b('The serous membrane of the abdomen and pelvis: one continuous sheet that lines the walls and covers many of the organs.', '腹部與骨盆的漿膜：一整片連續的膜，襯在腹壁內面並包覆許多器官。'),
     rel: b('Its two parts are the parietal peritoneum on the walls and the visceral peritoneum on the organs; the potential space between them is the peritoneal cavity.', '分為貼在腹壁的壁層腹膜與包覆器官的臟層腹膜，兩者之間的潛在空間就是腹膜腔。'),
     fn: b('Lets the organs glide on one another and on the walls; its folds carry vessels and nerves to the organs.', '讓器官彼此之間及與腹壁之間能滑動；它形成的皺襞帶著血管與神經到器官。'),
-  }),
-  note('Visceral peritoneum', 'Visceral peritoneum', '臟層腹膜', {
+  }, {members: ['Greater omentum', 'Lesser omentum', 'Mesentery', 'Transverse mesocolon', 'Sigmoid mesocolon', 'Parietal peritoneum (anterior wall)'], cardOnly: true, quiz: false}),
+  part('Visceral peritoneum', 'Visceral peritoneum', '臟層腹膜', 'cardonly', '#e8d9a8', {
     loc: b('The layer of peritoneum that covers the surfaces of the organs, such as the stomach, intestine and liver.', '包覆胃、腸、肝等器官表面的一層腹膜。'),
     rel: b('It is continuous with the parietal peritoneum through the mesenteries, omenta and ligaments.', '經由腸繫膜、網膜與各韌帶，與壁層腹膜相連續。'),
     nerve: b('Its nerves are visceral (autonomic) nerves of the organ it covers, so pain from it is dull and poorly localised.', '神經來自所包覆器官的內臟（自主）神經，所以痛覺鈍、定位不清。'),
-  }),
+  }, {members: ['Liver', 'Stomach', 'Spleen', 'Colon', 'Jejunum', 'Ileum'], cardOnly: true, quiz: false}),
+  part('Paracolic gutters', 'Paracolic gutters', '結腸旁溝', 'spaces', '#2aa8c8', {
+    loc: b('Grooves of the peritoneal cavity lateral to the ascending and descending colon.', '升結腸與降結腸外側的腹膜腔溝槽。'),
+    rel: b('The right gutter leads up to the hepatorenal recess; the left is closed above by the phrenicocolic ligament.', '右側溝向上通到肝腎隱窩；左側溝上方被膈結腸韌帶封住。'),
+    note: b('Fluid and infection can spread along them.', '液體與感染可沿溝擴散。'),
+  }, {opacity: .45, schematic: true}),
   part('Peritoneal cavity', 'Peritoneal cavity', '腹膜腔', 'spaces', '#5ec4d8', {
     loc: b('The potential space between the parietal and visceral peritoneum; it contains only a thin film of fluid, not organs.', '壁層與臟層腹膜之間的潛在空間，內含少量液體，器官並不在腔內。'),
     rel: b('It is divided into the greater sac and the lesser sac (omental bursa), which communicate through the omental foramen.', '分為大囊與小囊（網膜囊），兩者經網膜孔相通。'),
     note: b('In the male it is closed; in the female it opens to the exterior through the uterine tubes, uterus and vagina.', '男性為封閉腔；女性經輸卵管、子宮與陰道與外界相通。'),
   }, {opacity: 0.3, schematic: true}),
-  note('Greater sac', 'Greater sac', '大囊', {
+  part('Greater sac', 'Greater sac', '大囊', 'cardonly', '#5ec4d8', {
     loc: b('The main part of the peritoneal cavity, extending from the diaphragm down into the pelvis.', '腹膜腔的主要部分，由橫膈向下延伸到骨盆。'),
     rel: b('The transverse colon and its mesocolon divide it into supracolic and infracolic compartments.', '橫結腸與橫結腸繫膜把它分為結腸上區與結腸下區。'),
     note: b('It communicates with the lesser sac only through the omental foramen.', '只經網膜孔與小囊相通。'),
-  }),
+  }, {members: ['Peritoneal cavity'], cardOnly: true, quiz: false}),
   part('Lesser sac (omental bursa)', 'Lesser sac (omental bursa)', '小囊（網膜囊）', 'spaces', '#2aa8c8', {
     loc: b('The part of the peritoneal cavity behind the stomach and lesser omentum.', '位在胃與小網膜後方的腹膜腔部分。'),
     rel: b('In front: the lesser omentum and the stomach. Behind: the pancreas, left kidney and left suprarenal gland, covered by parietal peritoneum. Its only opening is the omental foramen on the right.', '前方是小網膜與胃；後方是胰臟、左腎與左腎上腺（覆有壁層腹膜）。唯一開口是右側的網膜孔。'),
@@ -182,11 +187,11 @@ const parts: OrganPartDef[] = [
     contents: b('The kidneys, suprarenal glands, ureters, abdominal aorta, inferior vena cava, most of the duodenum, the pancreas, and the ascending and descending colon.', '腎、腎上腺、輸尿管、腹主動脈、下腔靜脈、十二指腸大部分、胰臟，以及升結腸與降結腸。'),
     note: b('Organs here are covered by peritoneum only on their front surface.', '這裡的器官只有前面覆有腹膜。'),
   }, {members: ['Left kidney', 'Right kidney', 'Pancreas', 'Duodenum', 'Abdominal aorta', 'Inferior vena cava'], opacity: 0.3, schematic: true}),
-  note('Preperitoneal space', 'Preperitoneal (properitoneal) space', '腹膜前腔', {
+  part('Preperitoneal space', 'Preperitoneal (properitoneal) space', '腹膜前腔', 'spaces', '#7ec8a0', {
     loc: b('The layer of extraperitoneal fat between the transversalis fascia and the parietal peritoneum of the anterior abdominal wall.', '腹前壁的腹橫筋膜與壁層腹膜之間，一層腹膜外脂肪所在的空間。'),
     contents: b('The inferior epigastric vessels and the median and medial umbilical ligaments run in it.', '下腹壁動靜脈以及正中、內側臍韌帶走在其中。'),
     note: b('Behind the pubis it continues into the retropubic space in front of the bladder.', '在恥骨後方延續為膀胱前方的恥骨後間隙。'),
-  }),
+  }, {opacity: .4, schematic: true}),
   note('Extraperitoneal fascia', 'Extraperitoneal fascia', '腹膜外筋膜', {
     loc: b('The layer of loose connective tissue and fat between the parietal peritoneum and the fascia lining the abdominal and pelvic walls.', '壁層腹膜與腹壁、骨盆壁內面筋膜之間的一層疏鬆結締組織與脂肪。'),
     rel: b('It is thick round the kidneys and in the pelvis, and thin under the diaphragm.', '在腎周圍與骨盆內較厚，在橫膈下方較薄。'),

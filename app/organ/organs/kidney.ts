@@ -136,6 +136,7 @@ const parts: OrganPartDef[] = [
       fn: {en: 'Keeps the shape of the kidney and limits swelling.', zh: '維持腎的形狀並限制腫脹。'}, links: ['Left kidney', 'Right kidney']},
   },
   {key: 'Renal medulla', en: 'Renal medulla', zh: '腎髓質', group: 'info', color: '#a65e56', cardOnly: true, side: 'midline',
+    members: ['Left renal pyramids', 'Right renal pyramids', 'Left renal papillae', 'Right renal papillae'],
     card: {
       loc: {en: 'The inner zone of the kidney, made of the renal pyramids; the cortex surrounds it and dips between the pyramids as the columns.', zh: '腎的內層，由腎錐體組成；皮質包圍它，並在錐體之間下伸成腎柱。'},
       rel: {en: 'Outside it lies the cortex; each pyramid ends in a papilla that is cupped by a minor calyx.', zh: '外側是皮質；每個錐體的尖端是乳頭，被一個腎小盞包住。'},

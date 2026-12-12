@@ -413,11 +413,6 @@ const parts: OrganPartDef[] = [
     contents: b('The colic vessels, nerves and lymph nodes.', '結腸的血管、神經與淋巴結。'),
     rel: b('Fusion leaves the ascending and descending colon retroperitoneal.', '融合後升結腸與降結腸位在腹膜後。'),
   }),
-  note('Paracolic gutters', 'Paracolic gutters', '結腸旁溝', {
-    loc: b('Grooves of the peritoneal cavity lateral to the ascending and descending colon.', '升結腸與降結腸外側的腹膜腔溝槽。'),
-    rel: b('The right gutter leads up to the hepatorenal recess; the left is closed above by the phrenicocolic ligament.', '右側溝向上通到肝腎隱窩；左側溝上方被膈結腸韌帶封住。'),
-    note: b('Fluid and infection can spread along them.', '液體與感染可沿溝擴散。'),
-  }),
   note('Phrenicocolic ligament', 'Phrenicocolic ligament', '橫膈結腸韌帶', {
     loc: b('A fold of peritoneum from the left colic flexure to the diaphragm.', '由左結腸彎曲連到橫膈的腹膜皺襞。'),
     rel: b('The lower pole of the spleen rests on it.', '脾的下端靠在它上面。'),

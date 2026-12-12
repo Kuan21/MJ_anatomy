@@ -229,6 +229,18 @@ export function build({atlasPart, paokaoPart, writer}) {
     meshes.set('Hepatorenal recess', merge(parts));
     if (process.env.LIVER_DEBUG) console.log('recess', parts.map(p => p.indices.length / 3)); }
 
+  // ---- subphrenic recess: the part of the peritoneal cavity between the diaphragm and the diaphragmatic surface of the liver (divided into a right and a left part by the falciform
+  // ligament). The upper and front surface of the liver, on the outside of the organ only, thickened outwards by 5 mm (the diaphragm lies directly on it).
+  { const parts = [], LVs = LV;
+    for (const sid of ['FJ2818', 'FJ2819', 'FJ2820', 'FJ2821', 'FJ2822', 'FJ2823', 'FJ2824']) { const m0 = segMeshes.get(sid), m = simplify(m0.positions, m0.indices, .3, .01), adj = graphOf(m.positions, m.indices), N0 = vertexNormals(m.positions, m.indices), n2 = m.positions.length / 3;
+      const keep = new Uint8Array(n2), thick = new Float32Array(n2), dirs = [];
+      for (let v = 0; v < n2; v++) { const p = [m.positions[v * 3], m.positions[v * 3 + 1], m.positions[v * 3 + 2]], d = [N0[v * 3], N0[v * 3 + 1], N0[v * 3 + 2]]; dirs.push(d);
+        if (!(d[1] > .25 || d[2] > .5)) continue; const q = add(p, mul(d, .004)); if (D(nearest(LVs, q), q) < .0028) continue; keep[v] = 1; thick[v] = .005; }
+      smoothLabels(adj, keep, 3);
+      if (keep.some(Boolean)) parts.push(patchBody(m, adj, keep, thick, dirs, dijkstra, {round: .006, lift: -.0004})); }
+    meshes.set('Subphrenic recess', merge(parts));
+    if (process.env.LIVER_DEBUG) console.log('subphrenic', parts.map(p => p.indices.length / 3)); }
+
   for (const [key, m] of meshes) writer.addMesh(key, m.positions, m.indices);
   return {stats: {liverVertices: nv, segments: [1, 2, 3, 4, 5, 6, 7, 8, 9].map(sg => [...tz].filter(z => z > 0 && (z - 1) % 9 === sg - 1).length), lines: [1, 2, 3, 4, 5, 6].map(l => count([...tl], l)), gallbladder: [1, 2, 3].map(z => count([...gz], z)),
     round: roundV.length, venosum: venosumV.length, meshes: meshes.size + 2, tidy: report.length}, landmarks: {porta, neckPt, fundusPt, leftTip}};
