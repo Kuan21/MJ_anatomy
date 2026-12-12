@@ -4479,12 +4479,12 @@ Object.assign(CARD_EXTRAS, {
 });
 // ===== F1 end =====
 
-// ===== AB1 begin: abdomen and trunk (grades A to C): right crus and parts of the diaphragm, abdominal wall and renal fasciae, oesophageal constrictions and sphincters, ureterovesical junction, peritoneal spaces and gutters, rectus sheath walls, thoraco-abdominal nerves, white ramus, thoracic lymph nodes (card batch AB1). Standard anatomy only; a field we are not sure of stays out. =====
+// ===== AB1 begin: abdomen and trunk (grades A to C): right crus and parts of the diaphragm, abdominal wall and renal fasciae, esophageal constrictions and sphincters, ureterovesical junction, peritoneal spaces and gutters, rectus sheath walls, thoraco-abdominal nerves, white ramus, thoracic lymph nodes (card batch AB1). Standard anatomy only; a field we are not sure of stays out. =====
 Object.assign(CARD_EXTRAS, {
   'right crus of diaphragm': {
     起點: e('第 1 至 3 腰椎椎體的前面與其間的椎間盤，比左腳長而粗', 'The front of the bodies of L1 to L3 and the discs between them; it is longer and thicker than the left crus'),
-    止點: e('肌束向上、向前，止於橫膈中心腱的後緣；內側部分的肌束在食道裂孔處分成兩束環繞食道，並在主動脈前方與左腳以正中弓狀韌帶相連', 'Fibres pass up and forward to the back of the central tendon; medial fibres split to encircle the oesophagus at the oesophageal hiatus, and the crus is joined to the left crus in front of the aorta by the median arcuate ligament'),
-    作用: e('是橫膈腰部的一部分，收縮時協助下拉中心腱使胸腔擴大（吸氣）；環繞食道的肌束像鉗子般夾住食道下端，有助防止胃內容物逆流；也與左腳共同圍成主動脈裂孔', 'Part of the lumbar portion of the diaphragm; contraction helps draw the central tendon down to enlarge the thorax in inspiration, its fibres around the lower oesophagus act like a pinch that helps resist reflux, and with the left crus it bounds the aortic hiatus'),
+    止點: e('肌束向上、向前，止於橫膈中心腱的後緣；內側部分的肌束在食道裂孔處分成兩束環繞食道，並在主動脈前方與左膈腳以正中弓狀韌帶相連', 'Fibres pass up and forward to the back of the central tendon; medial fibres split to encircle the esophagus at the esophageal hiatus, and the crus is joined to the left crus in front of the aorta by the median arcuate ligament'),
+    作用: e('是橫膈腰部的一部分，收縮時協助下拉中心腱使胸腔擴大（吸氣）；環繞食道的肌束像鉗子般夾住食道下端，有助防止胃內容物逆流；也與左膈腳共同圍成主動脈裂孔', 'Part of the lumbar portion of the diaphragm; contraction helps draw the central tendon down to enlarge the thorax in inspiration, its fibres around the lower esophagus act like a pinch that helps resist reflux, and with the left crus it bounds the aortic hiatus'),
     神經支配: e('運動為膈神經；周邊部感覺由下位肋間神經與肋下神經', 'Motor supply from the phrenic nerve; sensation from the peripheral part by the lower intercostal and subcostal nerves'),
     血液供應: e('主要為下膈動脈；膈的其他部分另有肌膈動脈、心包膜膈動脈與上膈動脈的分支', 'Mainly the inferior phrenic artery; other parts of the diaphragm also receive branches of the musculophrenic, pericardiacophrenic and superior phrenic arteries'),
   },
@@ -4503,9 +4503,9 @@ Object.assign(CARD_EXTRAS, {
     血液供應: e('肌膈動脈、下膈動脈、心包膜膈動脈與下位肋間動脈', 'Musculophrenic, inferior phrenic and pericardiacophrenic arteries and the lower posterior intercostal arteries'),
   },
   'lumbar part of diaphragm': {
-    起點: e('由左右膈腳（起自上位腰椎椎體）與內側、外側弓狀韌帶（跨越腰大肌與腰方肌上方，附於第 12 肋）構成', 'Made up of the right and left crura (from the upper lumbar vertebral bodies) and the medial and lateral arcuate ligaments arching over psoas major and quadratus lumborum toward the 12th rib'),
+    起點: e('由左右膈腳（起自上位腰椎椎體）與內側、外側弓狀韌帶構成；內側弓狀韌帶跨過腰大肌，連到第 1 腰椎椎體與橫突，外側弓狀韌帶跨過腰方肌，連到第 12 肋', 'Made up of the right and left crura (from the upper lumbar vertebral bodies) and the medial and lateral arcuate ligaments; the medial arcuate ligament arches over psoas major to the body and transverse process of L1, and the lateral arcuate ligament arches over quadratus lumborum to the 12th rib'),
     止點: e('肌束向上匯集，止於橫膈中心腱的後緣', 'Fibres converge upward into the back of the central tendon'),
-    作用: e('收縮時下拉中心腱使胸腔擴大（吸氣）；兩側膈腳與正中弓狀韌帶圍成主動脈裂孔，並環繞食道裂孔', 'Contraction draws the central tendon down to enlarge the thorax in inspiration; the crura with the median arcuate ligament bound the aortic hiatus and also encircle the oesophageal hiatus'),
+    作用: e('收縮時下拉中心腱使胸腔擴大（吸氣）；兩側膈腳與正中弓狀韌帶圍成主動脈裂孔，並環繞食道裂孔', 'Contraction draws the central tendon down to enlarge the thorax in inspiration; the crura with the median arcuate ligament bound the aortic hiatus and also encircle the esophageal hiatus'),
     神經支配: e('膈神經', 'Phrenic nerve'),
     血液供應: e('下膈動脈為主，並有肋下動脈與上位腰動脈的分支', 'Mainly the inferior phrenic arteries, with branches of the subcostal and upper lumbar arteries'),
   },
@@ -4521,12 +4521,12 @@ Object.assign(CARD_EXTRAS, {
   },
   'renal fascia': {
     附著: e('包裹腎、腎上腺及其周圍脂肪的結締組織鞘，分前層與後層；兩層在外側合併，並向外與腹橫筋膜相連', 'A connective tissue sheath enclosing the kidney, the suprarenal gland and the perirenal fat, in anterior and posterior layers that fuse laterally and continue outward with the transversalis fascia'),
-    毗鄰: e('內側前層越過腎血管、主動脈與下腔靜脈前方，後層附於腰大肌與腰方肌的筋膜；上方兩層包住腎上腺後在橫膈處癒合，下方兩層在髂窩附近鬆散相接而未完全封閉', 'Medially the anterior layer passes in front of the renal vessels, aorta and inferior vena cava and the posterior layer attaches to the fascia over psoas and quadratus lumborum; the layers close above the suprarenal gland at the diaphragm but remain loosely open below, near the iliac fossa'),
+    毗鄰: e('內側前層越過腎血管、主動脈與下腔靜脈前方，後層附於腰大肌與腰方肌的筋膜；上方兩層包住腎上腺後在橫膈處癒合，下方兩層在髂窩附近鬆散相接而未完全封閉，向骨盆的腹膜外間隙開放', 'Medially the anterior layer passes in front of the renal vessels, aorta and inferior vena cava and the posterior layer attaches to the fascia over psoas and quadratus lumborum; the layers close above the suprarenal gland at the diaphragm but remain loosely open below, near the iliac fossa, opening into the extraperitoneal space of the pelvis'),
     作用: e('把腎與腎周脂肪固定在後腹壁，並把腎周間隙與其外的腎旁脂肪分開；腎周的血液、膿液或尿液多被局限在鞘內', 'Fixes the kidney and perirenal fat to the posterior abdominal wall and separates the perirenal space from the pararenal fat outside it; blood, pus or urine around the kidney tends to be contained within the sheath'),
   },
   'pararenal fat': {
     位置: e('位於腎筋膜外面、腹膜後方的脂肪層，主要集中在腎的後方與後外側，向外與腹膜外脂肪相連', 'The fat lying outside the renal fascia behind the peritoneum, collected mainly behind and behind-and-lateral to the kidney and continuous with the extraperitoneal fat'),
-    毗鄰: e('前面為腎筋膜前層，後面為腹橫筋膜、腰方肌與腹壁後面；外側向升結腸與降結腸後方延伸', 'Its inner face is the renal fascia and its back is the transversalis fascia, quadratus lumborum and posterior abdominal wall; laterally it extends behind the ascending and descending colon'),
+    毗鄰: e('內面為腎筋膜後層，後面為腹橫筋膜、腰方肌與腹壁後面；外側向升結腸與降結腸後方延伸', 'Its inner face is the posterior layer of the renal fascia and its back is the transversalis fascia, quadratus lumborum and posterior abdominal wall; laterally it extends behind the ascending and descending colon'),
     作用: e('與腎周脂肪一起墊托並支持腎臟；腎旁的出血或膿瘍可沿此層向下擴散到骨盆的腹膜外間隙', 'Cushions and supports the kidney together with the perirenal fat; bleeding or abscess here can spread downward into the extraperitoneal space of the pelvis'),
   },
   'renal medulla': {
@@ -4553,38 +4553,38 @@ Object.assign(CARD_EXTRAS, {
     支配範圍: e('運動支配腹外斜肌、腹內斜肌、腹橫肌與腹直肌；感覺支配前外側腹壁的皮膚（臍周為第 10 胸神經區）與壁層腹膜', 'Motor to external oblique, internal oblique, transversus abdominis and rectus abdominis; sensory to the skin of the anterolateral abdominal wall (the umbilical region is T10) and the parietal peritoneum'),
   },
   'cervical constriction of esophagus': {
-    位置: e('食道的第一個狹窄處，位於食道起始部，約在第 6 頸椎高度、環狀軟骨下緣，也就是咽與食道的交界', 'The first constriction of the oesophagus, at its beginning at about the level of C6 behind the lower border of the cricoid cartilage, where the pharynx becomes the oesophagus'),
+    位置: e('食道的第一個狹窄處，位於食道起始部，約在第 6 頸椎高度、環狀軟骨下緣，也就是咽與食道的交界', 'The first constriction of the esophagus, at its beginning at about the level of C6 behind the lower border of the cricoid cartilage, where the pharynx becomes the esophagus'),
     毗鄰: e('由環咽肌圍成，前方為環狀軟骨與氣管，兩側為甲狀腺側葉與頸總動脈，後方為椎前筋膜與頸椎', 'Formed by the cricopharyngeus; the cricoid cartilage and trachea lie in front, the thyroid lobes and common carotid arteries at the sides and the prevertebral fascia and cervical spine behind'),
-    臨床意義: e('是食道最窄的部位之一；吞下的異物（如魚骨、硬幣）與內視鏡、鼻胃管最容易卡在這裡，穿孔也最常發生於此', 'One of the narrowest parts of the oesophagus; swallowed foreign bodies, endoscopes and nasogastric tubes most often lodge here, and perforation is commonest at this level'),
+    臨床意義: e('是食道最窄的部位之一；吞下的異物（如魚骨、硬幣）與內視鏡、鼻胃管最容易卡在這裡，穿孔也最常發生於此', 'One of the narrowest parts of the esophagus; swallowed foreign bodies, endoscopes and nasogastric tubes most often lodge here, and perforation is commonest at this level'),
   },
   'thoracic (broncho-aortic) constriction of esophagus': {
-    位置: e('食道的第二個狹窄處，位於胸段，約在第 4 至第 5 胸椎高度（胸骨角附近），由主動脈弓與左主支氣管從前方跨過食道所造成', 'The second constriction of the oesophagus, in its thoracic part at about T4 to T5 near the sternal angle, produced where the aortic arch and the left main bronchus cross in front of it'),
+    位置: e('食道的第二個狹窄處，位於胸段，約在第 4 至第 5 胸椎高度（胸骨角附近），由主動脈弓與左主支氣管從前方跨過食道所造成', 'The second constriction of the esophagus, in its thoracic part at about T4 to T5 near the sternal angle, produced where the aortic arch and the left main bronchus cross in front of it'),
     毗鄰: e('前方為主動脈弓與左主支氣管，後方為胸椎，左側為降主動脈的起始部', 'In front are the aortic arch and left main bronchus, behind are the thoracic vertebrae, and to the left is the beginning of the descending aorta'),
-    臨床意義: e('由外部結構壓迫形成，異物容易滯留；左心房增大時也可能從前方壓迫此處，吞鋇檢查可見壓跡', 'The narrowing is caused by pressure from outside, so foreign bodies may lodge here; an enlarged left atrium can also press on the oesophagus here, shown as an indentation on a barium swallow'),
+    臨床意義: e('由外部結構壓迫形成，異物容易滯留；左心房增大時也可能從前方壓迫此處，吞鋇檢查可見壓跡', 'The narrowing is caused by pressure from outside, so foreign bodies may lodge here; an enlarged left atrium can also press on the esophagus here, shown as an indentation on a barium swallow'),
   },
   'diaphragmatic (esophagogastric) constriction of esophagus': {
-    位置: e('食道的第三個狹窄處，位於食道穿過橫膈食道裂孔之處，約在第 10 胸椎高度', 'The third constriction of the oesophagus, where it passes through the oesophageal hiatus of the diaphragm at about the level of T10'),
-    毗鄰: e('由橫膈右腳肌束環繞形成，下方緊接胃的賁門，上方為胸段食道；前後有迷走神經的前幹與後幹伴行', 'Formed by the encircling fibres of the right crus of the diaphragm, with the cardia of the stomach immediately below and the thoracic oesophagus above; the anterior and posterior vagal trunks accompany it'),
-    臨床意義: e('食道與胃之間的狹窄，管腔較易受肌肉收縮影響；食道裂孔疝時胃的上部經此裂孔進入胸腔', 'A narrowing between oesophagus and stomach whose lumen is easily influenced by muscle contraction; in a hiatal hernia the upper stomach passes up through this opening into the thorax'),
+    位置: e('食道的第三個狹窄處，位於食道穿過橫膈食道裂孔之處，約在第 10 胸椎高度', 'The third constriction of the esophagus, where it passes through the esophageal hiatus of the diaphragm at about the level of T10'),
+    毗鄰: e('由橫膈右腳肌束環繞形成，下方緊接胃的賁門，上方為胸段食道；前後有迷走神經的前幹與後幹伴行', 'Formed by the encircling fibres of the right crus of the diaphragm, with the cardia of the stomach immediately below and the thoracic esophagus above; the anterior and posterior vagal trunks accompany it'),
+    臨床意義: e('膈腳肌束的收縮可使此處變窄；食道裂孔疝時胃的上部經此裂孔進入胸腔', 'Contraction of the crural muscle fibres can narrow this site; in a hiatal hernia the upper stomach passes up through this opening into the thorax'),
   },
   'cricopharyngeus (upper esophageal sphincter)': {
     起點: e('環狀軟骨兩側的外面，是下咽縮肌最下方、肌束水平走行的部分', 'The outer sides of the cricoid cartilage; it is the lowest, horizontally running part of the inferior pharyngeal constrictor'),
-    止點: e('肌束環繞咽的後壁，於後方的咽縫相接，下緣與食道上端的環肌層相續', 'Its fibres wrap around the back of the pharynx and meet at the pharyngeal raphe, while its lower border continues into the circular muscle of the upper oesophagus'),
-    作用: e('平時保持收縮，關閉食道入口以防空氣吸入與食物逆流；吞嚥時放鬆讓食團通過。它與上方斜行的甲咽部之間有一個肌束較薄的三角區，是咽食道憩室的好發處', 'Normally held contracted to close the entrance of the oesophagus against air and reflux, and relaxing in swallowing to let the bolus pass; between it and the obliquely running thyropharyngeal part above lies a thin triangular gap, the usual site of a pharyngo-oesophageal diverticulum'),
+    止點: e('肌束環繞咽的後壁，於後方的咽縫相接，下緣與食道上端的環肌層相續', 'Its fibres wrap around the back of the pharynx and meet at the pharyngeal raphe, while its lower border continues into the circular muscle of the upper esophagus'),
+    作用: e('平時保持收縮，關閉食道入口以防空氣吸入與食物逆流；吞嚥時放鬆讓食團通過。它與上方斜行的甲咽部之間有一個肌束較薄的三角區，是咽食道憩室的好發處', 'Normally held contracted to close the entrance of the esophagus against air and reflux, and relaxing in swallowing to let the bolus pass; between it and the obliquely running thyropharyngeal part above lies a thin triangular gap, the usual site of a pharyngo-esophageal diverticulum'),
     神經支配: e('迷走神經（經咽神經叢與喉返神經）', 'Vagus nerve, through the pharyngeal plexus and the recurrent laryngeal nerve'),
     血液供應: e('甲狀腺下動脈與上行咽動脈的咽支', 'Pharyngeal branches of the inferior thyroid and ascending pharyngeal arteries'),
   },
   'lower esophageal sphincter': {
-    位置: e('食道最下端數公分，位於橫膈食道裂孔附近，在食道與胃交界處（賁門）的上方', 'The last few centimetres of the oesophagus, around the oesophageal hiatus just above the oesophagogastric junction (cardia)'),
-    組成: e('屬生理性括約肌，沒有明顯的獨立肌環：由食道下端環肌層本身的張力、橫膈右腳的外在夾壓、食道與胃之間的銳角（賁門切跡），以及黏膜皺襞共同形成', 'A physiological rather than an anatomical sphincter, with no distinct muscle ring; it is produced by the tone of the circular muscle of the lower oesophagus, the external pinch of the right crus of the diaphragm, the acute angle between oesophagus and stomach (the cardiac notch) and the mucosal folds'),
-    血液供應: e('左胃動脈與下膈動脈的食道支', 'Oesophageal branches of the left gastric and inferior phrenic arteries'),
+    位置: e('食道最下端數公分，位於橫膈食道裂孔附近，在食道與胃交界處（賁門）的上方', 'The last few centimetres of the esophagus, around the esophageal hiatus just above the esophagogastric junction (cardia)'),
+    組成: e('屬生理性括約肌，沒有明顯的獨立肌環：由食道下端環肌層本身的張力、橫膈右腳的外在夾壓、食道與胃之間的銳角（賁門切跡），以及黏膜皺襞共同形成', 'A physiological rather than an anatomical sphincter, with no distinct muscle ring; it is produced by the tone of the circular muscle of the lower esophagus, the external pinch of the right crus of the diaphragm, the acute angle between esophagus and stomach (the cardiac notch) and the mucosal folds'),
+    血液供應: e('左胃動脈與下膈動脈的食道支', 'Esophageal branches of the left gastric and inferior phrenic arteries'),
     神經支配: e('迷走神經（含促使放鬆的抑制性纖維與增強收縮的膽鹼性纖維）與交感神經，並有腸神經系統參與', 'Vagus nerves (inhibitory fibres that relax it and cholinergic fibres that increase its tone), sympathetic nerves and the enteric nervous system'),
-    作用: e('平時維持關閉，吞嚥時鬆弛讓食團進入胃，防止胃酸逆流入食道；功能不全造成胃食道逆流，過度不鬆弛則為弛緩不能', 'Stays closed at rest and relaxes in swallowing to admit the bolus to the stomach, preventing acid reflux into the oesophagus; failure of the barrier causes reflux, and failure to relax causes achalasia'),
+    作用: e('平時維持關閉，吞嚥時鬆弛讓食團進入胃，防止胃酸逆流入食道；功能不全造成胃食道逆流，過度不鬆弛則為弛緩不能', 'Stays closed at rest and relaxes in swallowing to admit the bolus to the stomach, preventing acid reflux into the esophagus; failure of the barrier causes reflux, and failure to relax causes achalasia'),
   },
   'phrenico-esophageal ligament': {
-    附著: e('由橫膈下面的筋膜向上延伸、穿過食道裂孔而形成的彈性結締組織膜，分成上下兩層，附於食道壁約在賁門上方', 'An elastic connective tissue membrane formed by the fascia on the underside of the diaphragm passing up through the oesophageal hiatus, splitting into upper and lower leaves that attach to the oesophageal wall a little above the cardia'),
-    毗鄰: e('包繞食道下端，外側是橫膈右腳肌束圍成的食道裂孔邊緣，下方續接胃賁門周圍的腹膜與腹內筋膜', 'It surrounds the lower oesophagus; outside it lie the margins of the oesophageal hiatus formed by the right crus, and below it continues with the peritoneum and fascia around the cardia'),
-    作用: e('把食道下端固定在裂孔上，同時容許食道在吞嚥與呼吸時上下滑動；此膜鬆弛或變薄是造成食道裂孔疝的原因之一', 'Anchors the lower oesophagus to the hiatus while allowing it to slide up and down with swallowing and breathing; laxity or thinning of this membrane is one cause of hiatal hernia'),
+    附著: e('由橫膈下面的筋膜向上延伸、穿過食道裂孔而形成的彈性結締組織膜，分成上下兩層，附於食道壁約在賁門上方', 'An elastic connective tissue membrane formed by the fascia on the underside of the diaphragm passing up through the esophageal hiatus, splitting into upper and lower leaves that attach to the esophageal wall a little above the cardia'),
+    毗鄰: e('包繞食道下端，外側是橫膈右腳肌束圍成的食道裂孔邊緣，下方續接胃賁門周圍的腹膜與腹內筋膜', 'It surrounds the lower esophagus; outside it lie the margins of the esophageal hiatus formed by the right crus, and below it continues with the peritoneum and fascia around the cardia'),
+    作用: e('把食道下端固定在裂孔上，同時容許食道在吞嚥與呼吸時上下滑動；此膜鬆弛或變薄是造成食道裂孔疝的原因之一', 'Anchors the lower esophagus to the hiatus while allowing it to slide up and down with swallowing and breathing; laxity or thinning of this membrane is one cause of hiatal hernia'),
   },
   'splenocolic ligament': {
     附著: e('腹膜皺襞，連於脾的下極與結腸左曲（脾曲）之間', 'A fold of peritoneum extending between the lower pole of the spleen and the left colic (splenic) flexure of the colon'),
@@ -4611,9 +4611,9 @@ Object.assign(CARD_EXTRAS, {
   },
   'esophageal branch of left inferior phrenic artery': {
     來源: e('左下膈動脈的小分支，下膈動脈多直接起自腹主動脈（有時起自腹腔動脈）', 'A small branch of the left inferior phrenic artery, which usually arises directly from the abdominal aorta (sometimes from the celiac trunk)'),
-    走向: e('在橫膈下面接近食道裂孔處發出，沿橫膈向上走到食道的腹段', 'Arises on the underside of the diaphragm near the oesophageal hiatus and runs upward along the diaphragm to the abdominal part of the oesophagus'),
-    主要分支: e('細小的食道壁分支，不另有命名的分支', 'Small twigs to the oesophageal wall with no named branches'),
-    供應範圍: e('食道腹段與下端，並與左胃動脈的食道支相吻合', 'The abdominal and lowest part of the oesophagus, anastomosing with the oesophageal branch of the left gastric artery'),
+    走向: e('在橫膈下面接近食道裂孔處發出，沿橫膈向上走到食道的腹段', 'Arises on the underside of the diaphragm near the esophageal hiatus and runs upward along the diaphragm to the abdominal part of the esophagus'),
+    主要分支: e('細小的食道壁分支，不另有命名的分支', 'Small twigs to the esophageal wall with no named branches'),
+    供應範圍: e('食道腹段與下端，並與左胃動脈的食道支相吻合', 'The abdominal and lowest part of the esophagus, anastomosing with the esophageal branch of the left gastric artery'),
   },
   "hepatorenal recess (morison's pouch)": {
     位置: e('位於右肝葉下面與右腎、右腎上腺之間的腹膜隱窩，在腹膜腔上腹部的後下方', 'A peritoneal recess between the undersurface of the right lobe of the liver and the right kidney and suprarenal gland, in the posterior part of the upper abdominal peritoneal cavity'),
@@ -4641,7 +4641,7 @@ Object.assign(CARD_EXTRAS, {
   'gastric canal': {
     位置: e('沿胃小彎、由賁門通向幽門的縱行溝道，位於胃的右緣內面', 'A longitudinal channel along the lesser curvature on the inside of the right border of the stomach, leading from the cardia to the pylorus'),
     組成: e('由小彎處數條縱行的黏膜皺襞圍成，皺襞在此較固定，不像胃體其他部位那樣在胃脹滿時完全展平', 'Bounded by several longitudinal mucosal folds along the lesser curvature, which are more fixed here and do not flatten completely when the stomach is distended as the other rugae do'),
-    作用: e('液體可沿此溝道直接由食道下端流向幽門，不需先進入胃底與胃體的大腔', 'Allows liquids to run along this channel from the lower oesophagus toward the pylorus without first filling the main cavity of the fundus and body'),
+    作用: e('液體可沿此溝道直接由食道下端流向幽門，不需先進入胃底與胃體的大腔', 'Allows liquids to run along this channel from the lower esophagus toward the pylorus without first filling the main cavity of the fundus and body'),
   },
   'subphrenic recess': {
     位置: e('位於橫膈與肝上面之間的腹膜腔間隙，被鐮狀韌帶分為左右兩部分', 'The part of the peritoneal cavity between the diaphragm and the upper surface of the liver, divided into right and left parts by the falciform ligament'),
@@ -4664,7 +4664,7 @@ Object.assign(CARD_EXTRAS, {
   'ureterovesical junction (entrance to bladder)': {
     位置: e('輸尿管穿入膀胱壁的位置，位於膀胱底的後外側角，輸尿管斜行穿過膀胱壁一小段後開口於膀胱內面的輸尿管口', 'Where the ureter enters the bladder wall at the posterolateral corner of the base of the bladder, running obliquely through the wall for a short distance before opening at the ureteric orifice on the inner surface'),
     組成: e('輸尿管壁內段的平滑肌與膀胱三角的肌層相接；壁內段被膀胱壁壓扁，並且膀胱充盈時管腔更被壓閉，形成瓣狀活門，是輸尿管的第三個狹窄處', 'The smooth muscle of the intramural ureter blends with the muscle of the trigone; the intramural part is flattened by the bladder wall and compressed further when the bladder fills, forming a flap valve, and it is the third constriction of the ureter'),
-    毗鄰: e('男性在此被輸精管從上方越過，後方有精囊；女性在此位於陰道側穹隆上方，被子宮動脈越過其前上方', 'In men the vas deferens crosses over it and the seminal vesicle lies behind; in women it lies near the lateral vaginal fornix and is crossed above by the uterine artery'),
+    毗鄰: e('男性在此被輸精管從上方越過，後方有精囊；女性在此位於陰道側穹隆的前外側，上方有子宮動脈越過', 'In men the vas deferens crosses over it and the seminal vesicle lies behind; in women it lies anterolateral to the lateral vaginal fornix and is crossed above by the uterine artery'),
     血液供應: e('膀胱上動脈與膀胱下動脈的輸尿管支', 'Ureteric branches of the superior and inferior vesical arteries'),
     作用: e('讓尿液單向由輸尿管流入膀胱，並在膀胱收縮時被壓閉以防尿液逆流到輸尿管；腎結石常卡在此狹窄處，瓣膜功能不全則造成膀胱輸尿管逆流', 'Lets urine pass one way from ureter to bladder and is compressed shut when the bladder contracts to prevent reflux; kidney stones often lodge at this narrowing, and a faulty valve causes vesicoureteric reflux'),
   },
