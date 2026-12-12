@@ -202,6 +202,10 @@ The testis detail package (`models/organ/testis/`, built by `scripts/organ-atlas
 - Model: BodyParts3D (DBCLS), https://dbarchive.biosciencedbc.jp/en/bodyparts3d/ , license CC BY 4.0 (the same atlas meshes as the main anatomy view).
 - Modified: the testes are welded and subdivided twice for a smooth surface. The epididymides and the start of the vasa deferentia are schematic tubes (示意) built in this project along the back border of each testis (the atlas epididymis is only a small cap); the head, body and tail are marked on the tube.
 
+## Abdominal wall layers detail mode (腹前壁層次)
+
+The abdominal wall package (`models/organ/abdominal-wall/`, built by `scripts/organ-atlas/abdominal-wall.mjs`) shows the layers of the front and sides of the abdominal wall. The skin (cut to the trunk and upper thighs), the external oblique, the linea alba, the psoas major, the iliacus, the muscles of the upper thigh and buttock (merged per side) and the bones are BodyParts3D 4.0 meshes already in this viewer (CC BY 4.0); the internal oblique, transversus abdominis, rectus abdominis, pyramidalis and quadratus lumborum come from the BodyParts3D supplement of this viewer. The superficial fascia of the abdomen (with Camper's fascia marked on it), Scarpa's fascia, the deep fascia of the abdomen, the fascia lata, Colles' fascia and the psoas minor are schematic solids built by this project in the space between the skin and the muscles (示意模型; no external model). The tendinous intersections and the semilunar lines are labels on the triangles of the rectus abdominis and external oblique meshes.
+
 ## Fox loading animation images
 
 The fox sprite sheets in `public/assets/fox/` (`walk.webp`, `turn-right.webp`, `turn-left.webp`, `sweep7.webp`) are used for the loading animation and the desk picture in the bottom-right corner. Images: provided by the project owner (使用者提供); used as supplied.

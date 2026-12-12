@@ -81,6 +81,13 @@ export const ORGAN_QUIZ: Record<OrganId, OrganQuiz> = {
     systems: ['viscera'], frame: {x: .2, z: [-.05, .14]},
     sections: [section('all', '全部', 'All'), section('regions', '九個分區', 'The nine regions'), section('planes', '平面與線', 'Planes and lines'), section('points', '臍與麥氏點', "Umbilicus and McBurney's point")],
   },
+  'abdominal-wall': {
+    label: '腹前壁層次', english: 'Abdominal wall layers', tag: '腹壁層次篇',
+    blurb: '腹前壁由淺到深的各層：淺筋膜（坎伯氏筋膜與斯卡帕氏筋膜）、深筋膜、闊筋膜與淺會陰筋膜，腹前壁的肌肉、腱劃與半月線，以及腹後壁的腰大肌、腰小肌、腰方肌與髂肌',
+    scope: '採用腹前壁層次模型（男性，解剖姿勢，由前方觀看）。皮膚、肌肉與骨骼取自圖譜；淺筋膜、斯卡帕氏筋膜、深筋膜、闊筋膜、淺會陰筋膜與腰小肌是依一般描述、在皮膚與肌肉之間生成的示意模型；坎伯氏筋膜、腱劃與半月線是標示在淺筋膜、腹直肌與腹外斜肌表面上的區域與線。皮膚、骨骼與大腿肌肉只作定位，不出題。',
+    systems: ['viscera'], frame: {x: .2, z: [-.12, .14]},
+    sections: [section('all', '全部', 'All'), section('superficial', '淺筋膜', 'Superficial fascia'), section('deep', '深筋膜與闊筋膜', 'Deep fascia and fascia lata'), section('muscles', '腹前壁的肌肉', 'Muscles of the front wall'), section('posterior', '腹後壁的肌肉', 'Muscles of the posterior wall')],
+  },
   'abdominal-lymph': {
     label: '腹部淋巴', english: 'Abdominal lymphatics', tag: '腹部淋巴篇', blurb: '乳糜池、腸幹、左右腰幹與胸管下段',
     scope: '採用腹部淋巴詳細模型（解剖姿勢，由前方觀看）。乳糜池、胸管起始段、腸幹與左右腰幹都是示意圓管，依一般解剖描述畫在主動脈、下腔靜脈與腰椎之間。各群淋巴結沒有模型，只能在學習時查看資訊卡，不出點選題；主動脈、下腔靜脈與椎骨只作定位參考，不出題。',
