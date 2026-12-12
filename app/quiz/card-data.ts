@@ -4478,3 +4478,200 @@ Object.assign(CARD_EXTRAS, {
   },
 });
 // ===== F1 end =====
+
+// ===== AB1 begin: abdomen and trunk (grades A to C): right crus and parts of the diaphragm, abdominal wall and renal fasciae, oesophageal constrictions and sphincters, ureterovesical junction, peritoneal spaces and gutters, rectus sheath walls, thoraco-abdominal nerves, white ramus, thoracic lymph nodes (card batch AB1). Standard anatomy only; a field we are not sure of stays out. =====
+Object.assign(CARD_EXTRAS, {
+  'right crus of diaphragm': {
+    起點: e('第 1 至 3 腰椎椎體的前面與其間的椎間盤，比左腳長而粗', 'The front of the bodies of L1 to L3 and the discs between them; it is longer and thicker than the left crus'),
+    止點: e('肌束向上、向前，止於橫膈中心腱的後緣；內側部分的肌束在食道裂孔處分成兩束環繞食道，並在主動脈前方與左腳以正中弓狀韌帶相連', 'Fibres pass up and forward to the back of the central tendon; medial fibres split to encircle the oesophagus at the oesophageal hiatus, and the crus is joined to the left crus in front of the aorta by the median arcuate ligament'),
+    作用: e('是橫膈腰部的一部分，收縮時協助下拉中心腱使胸腔擴大（吸氣）；環繞食道的肌束像鉗子般夾住食道下端，有助防止胃內容物逆流；也與左腳共同圍成主動脈裂孔', 'Part of the lumbar portion of the diaphragm; contraction helps draw the central tendon down to enlarge the thorax in inspiration, its fibres around the lower oesophagus act like a pinch that helps resist reflux, and with the left crus it bounds the aortic hiatus'),
+    神經支配: e('運動為膈神經；周邊部感覺由下位肋間神經與肋下神經', 'Motor supply from the phrenic nerve; sensation from the peripheral part by the lower intercostal and subcostal nerves'),
+    血液供應: e('主要為下膈動脈；膈的其他部分另有肌膈動脈、心包膜膈動脈與上膈動脈的分支', 'Mainly the inferior phrenic artery; other parts of the diaphragm also receive branches of the musculophrenic, pericardiacophrenic and superior phrenic arteries'),
+  },
+  'sternal part of diaphragm': {
+    起點: e('劍突後面的兩小束肌纖維，有時缺如', 'Two small slips from the back of the xiphoid process, sometimes absent'),
+    止點: e('向後上走，止於橫膈中心腱的前緣', 'Pass backward and upward to the front edge of the central tendon'),
+    作用: e('橫膈肌束的一部分，收縮時下拉中心腱使胸腔擴大（吸氣）；與肋部之間的小間隙內有上腹壁血管通過', 'A small part of the diaphragm; contraction draws the central tendon down to enlarge the thorax in inspiration; the small gap between it and the costal part transmits the superior epigastric vessels'),
+    神經支配: e('膈神經', 'Phrenic nerve'),
+    血液供應: e('肌膈動脈、上膈動脈與心包膜膈動脈的分支', 'Branches of the musculophrenic, superior phrenic and pericardiacophrenic arteries'),
+  },
+  'costal part of diaphragm': {
+    起點: e('下六個肋軟骨與相鄰肋骨的內面，肌束與腹橫肌的起始齒狀交錯', 'The inner surfaces of the lower six costal cartilages and adjacent ribs, interdigitating with the origin of transversus abdominis'),
+    止點: e('肌束向內上方匯集，止於橫膈中心腱的外側緣', 'Fibres converge upward and inward into the lateral part of the central tendon'),
+    作用: e('橫膈的最大部分，構成圓頂的兩側；收縮時下拉中心腱並抬高下位肋骨，增加胸腔橫徑與垂直徑，是主要的吸氣動作', 'The largest part of the diaphragm, forming the sides of the domes; contraction draws the central tendon down and lifts the lower ribs, enlarging the thorax in both diameters, and is the main driver of inspiration'),
+    神經支配: e('膈神經；周邊部感覺由下位肋間神經與肋下神經', 'Phrenic nerve; peripheral sensation by the lower intercostal and subcostal nerves'),
+    血液供應: e('肌膈動脈、下膈動脈、心包膜膈動脈與下位肋間動脈', 'Musculophrenic, inferior phrenic and pericardiacophrenic arteries and the lower posterior intercostal arteries'),
+  },
+  'lumbar part of diaphragm': {
+    起點: e('由左右膈腳（起自上位腰椎椎體）與內側、外側弓狀韌帶（跨越腰大肌與腰方肌上方，附於第 12 肋）構成', 'Made up of the right and left crura (from the upper lumbar vertebral bodies) and the medial and lateral arcuate ligaments arching over psoas major and quadratus lumborum toward the 12th rib'),
+    止點: e('肌束向上匯集，止於橫膈中心腱的後緣', 'Fibres converge upward into the back of the central tendon'),
+    作用: e('收縮時下拉中心腱使胸腔擴大（吸氣）；兩側膈腳與正中弓狀韌帶圍成主動脈裂孔，並環繞食道裂孔', 'Contraction draws the central tendon down to enlarge the thorax in inspiration; the crura with the median arcuate ligament bound the aortic hiatus and also encircle the oesophageal hiatus'),
+    神經支配: e('膈神經', 'Phrenic nerve'),
+    血液供應: e('下膈動脈為主，並有肋下動脈與上位腰動脈的分支', 'Mainly the inferior phrenic arteries, with branches of the subcostal and upper lumbar arteries'),
+  },
+  "camper's fascia": {
+    附著: e('腹壁皮下的淺層脂肪組織，含數量不定的脂肪，向上與胸部、向下與大腿的皮下脂肪相連續，沒有明顯的固定附著線', 'The superficial fatty layer of the subcutaneous tissue of the abdominal wall, containing a variable amount of fat; it is continuous with the subcutaneous fat of the chest above and of the thigh below, with no firm line of attachment'),
+    毗鄰: e('淺面貼著皮膚，深面是較薄的膜性層；向下進入陰囊，與陰囊皮下組織相連（陰囊內脂肪消失）', 'Its outer surface lies against the skin and its deep surface against the thinner membranous layer; below, it passes into the scrotum, where the fat disappears'),
+    作用: e('儲存脂肪、保溫並緩衝外力；脂肪量決定腹壁的厚薄', 'Stores fat, insulates and cushions the abdominal wall; its fat content determines the thickness of the wall'),
+  },
+  "scarpa's fascia": {
+    附著: e('腹壁皮下較深的一層膜性組織，在臍以下才明顯；中線處附於白線與恥骨聯合，向外側延伸到腹壁兩側', 'The deeper membranous layer of the subcutaneous tissue of the abdominal wall, distinct below the umbilicus; in the midline it attaches to the linea alba and the pubic symphysis and it spreads out over the sides of the wall'),
+    毗鄰: e('淺面為淺層脂肪層，深面是腹外斜肌與其腱膜；向下在腹股溝韌帶下方約一指寬處與大腿的闊筋膜相連，並向內下延續為陰囊與陰莖的肉膜及會陰淺筋膜', 'Superficial to it is the fatty layer and deep to it the external oblique with its aponeurosis; about a finger breadth below the inguinal ligament it fuses with the fascia lata of the thigh, and it continues down and medially as the dartos of the scrotum and penis and as the superficial perineal fascia'),
+    作用: e('限制皮下液體的蔓延：尿道破裂外漏的尿液可由會陰上行到下腹壁，但因為與闊筋膜相連而不會進入大腿', 'Directs the spread of fluid in the subcutaneous plane: urine from a torn urethra can pass from the perineum up into the lower abdominal wall but not into the thigh, because the layer is fused to the fascia lata'),
+  },
+  'renal fascia': {
+    附著: e('包裹腎、腎上腺及其周圍脂肪的結締組織鞘，分前層與後層；兩層在外側合併，並向外與腹橫筋膜相連', 'A connective tissue sheath enclosing the kidney, the suprarenal gland and the perirenal fat, in anterior and posterior layers that fuse laterally and continue outward with the transversalis fascia'),
+    毗鄰: e('內側前層越過腎血管、主動脈與下腔靜脈前方，後層附於腰大肌與腰方肌的筋膜；上方兩層包住腎上腺後在橫膈處癒合，下方兩層在髂窩附近鬆散相接而未完全封閉', 'Medially the anterior layer passes in front of the renal vessels, aorta and inferior vena cava and the posterior layer attaches to the fascia over psoas and quadratus lumborum; the layers close above the suprarenal gland at the diaphragm but remain loosely open below, near the iliac fossa'),
+    作用: e('把腎與腎周脂肪固定在後腹壁，並把腎周間隙與其外的腎旁脂肪分開；腎周的血液、膿液或尿液多被局限在鞘內', 'Fixes the kidney and perirenal fat to the posterior abdominal wall and separates the perirenal space from the pararenal fat outside it; blood, pus or urine around the kidney tends to be contained within the sheath'),
+  },
+  'pararenal fat': {
+    位置: e('位於腎筋膜外面、腹膜後方的脂肪層，主要集中在腎的後方與後外側，向外與腹膜外脂肪相連', 'The fat lying outside the renal fascia behind the peritoneum, collected mainly behind and behind-and-lateral to the kidney and continuous with the extraperitoneal fat'),
+    毗鄰: e('前面為腎筋膜前層，後面為腹橫筋膜、腰方肌與腹壁後面；外側向升結腸與降結腸後方延伸', 'Its inner face is the renal fascia and its back is the transversalis fascia, quadratus lumborum and posterior abdominal wall; laterally it extends behind the ascending and descending colon'),
+    作用: e('與腎周脂肪一起墊托並支持腎臟；腎旁的出血或膿瘍可沿此層向下擴散到骨盆的腹膜外間隙', 'Cushions and supports the kidney together with the perirenal fat; bleeding or abscess here can spread downward into the extraperitoneal space of the pelvis'),
+  },
+  'renal medulla': {
+    位置: e('腎實質的內層，位於腎皮質深處，由多個圓錐形的腎錐體組成，彼此之間被伸入的皮質（腎柱）隔開', 'The inner part of the renal parenchyma, deep to the cortex, made up of several cone-shaped renal pyramids separated by inward extensions of cortex called renal columns'),
+    組成: e('腎錐體的底朝向皮質，尖端形成腎乳頭並突入腎小盞；內含腎小管的髓袢、集合管與直血管，外觀呈縱行條紋', 'The base of each pyramid faces the cortex and its apex forms a renal papilla projecting into a minor calyx; it contains the loops of the nephron, the collecting ducts and the vasa recta, giving a striped appearance'),
+    血液供應: e('來自弓狀動脈的小分支與出球小動脈延伸而成的直血管，與周圍的直靜脈形成逆流排列', 'Small branches from the arcuate arteries and the vasa recta that continue from the efferent arterioles of the deep nephrons, running beside the venous vasa recta in a countercurrent arrangement'),
+    神經支配: e('腎神經叢（交感神經為主，含內臟感覺纖維）', 'The renal plexus, mainly sympathetic with visceral afferent fibres'),
+    作用: e('濃縮尿液：髓質的滲透壓梯度使集合管能再吸收水分；集合管匯成乳頭管，把尿液送進腎小盞', 'Concentrates urine: the osmotic gradient of the medulla lets the collecting ducts reabsorb water, and the collecting ducts empty through the papilla into the minor calyx'),
+  },
+  "colles' fascia (superficial perineal fascia)": {
+    附著: e('會陰淺層的膜性筋膜，是腹壁膜性層在會陰的延續；兩側附於恥骨弓與坐骨恥骨枝，後方附於會陰膜的後緣', 'The membranous layer of the superficial fascia of the perineum, continuous with the membranous layer of the abdominal wall; it attaches on each side to the pubic arch and ischiopubic ramus and behind to the posterior edge of the perineal membrane'),
+    毗鄰: e('淺面為會陰皮下脂肪，深面為會陰淺隙及其內的陰莖（或陰蒂）根部、球海綿體肌與坐骨海綿體肌；向前延續為陰囊的肉膜與陰莖的筋膜，並向上與腹壁的膜性層相通', 'Superficial to it is the subcutaneous fat of the perineum and deep to it the superficial perineal pouch with the root of the penis (or clitoris) and the bulbospongiosus and ischiocavernosus muscles; it continues forward as the dartos of the scrotum and the fascia of the penis and upward into the membranous layer of the abdominal wall'),
+    作用: e('構成會陰淺隙的下壁並限制液體的蔓延：尿道球部破裂後外漏的尿液被局限在淺隙內，只能向前上方進入陰囊與下腹壁，而不會進入大腿或肛門三角', 'Forms the lower wall of the superficial perineal pouch and directs the spread of fluid: urine escaping from a ruptured bulbar urethra is confined to the pouch and can pass only forward and upward into the scrotum and lower abdominal wall, not into the thigh or the anal triangle'),
+  },
+  'fascia lata': {
+    附著: e('大腿的深筋膜，像一層圍住全部大腿肌肉的堅韌鞘；上方附於腹股溝韌帶、恥骨弓、髂脊、薦骨與尾骨及坐骨結節，下方與膝部的骨與支持帶相連', 'The deep fascia of the thigh, a strong sheath surrounding all the thigh muscles; above it attaches to the inguinal ligament, the pubic arch, the iliac crest, the sacrum and coccyx and the ischial tuberosity, and below it blends with the bones and retinacula around the knee'),
+    毗鄰: e('淺面是皮下組織與大隱靜脈，深面向肌肉之間伸出肌間隔，附於股骨粗線；外側增厚成髂脛束，前上方有卵圓窩（隱靜脈裂孔），大隱靜脈由此匯入股靜脈', 'Its outer surface faces the subcutaneous tissue and great saphenous vein, and deep septa pass between the muscle groups to the linea aspera of the femur; laterally it thickens into the iliotibial tract, and in the upper front there is the saphenous opening through which the great saphenous vein drains into the femoral vein'),
+    作用: e('包束並支持大腿肌肉，增加肌肉收縮時的效率並幫助下肢靜脈回流；髂脛束協助穩定髖與膝關節；分隔出前、後與內側三個肌室', 'Contains and supports the thigh muscles, making their contraction more efficient and aiding venous return from the limb; the iliotibial tract helps stabilise the hip and knee; it separates the anterior, posterior and medial compartments'),
+  },
+  'thoraco-abdominal nerves': {
+    來源: e('下位肋間神經，即第 7 至第 11 胸神經（T7–T11）的前支，自肋間隙向下進入腹壁', 'The lower intercostal nerves, the ventral rami of T7 to T11, which pass from the intercostal spaces into the abdominal wall'),
+    走向: e('越過肋弓後行於腹內斜肌與腹橫肌之間的平面，向前走向腹直肌鞘，穿入腹直肌後出前鞘成為前皮支', 'After crossing the costal margin they run in the plane between internal oblique and transversus abdominis toward the rectus sheath, enter the rectus muscle and pierce its front as anterior cutaneous branches'),
+    主要分支: e('外側皮支（在腋中線附近穿出）、前皮支與肌支', 'Lateral cutaneous branches (emerging near the midaxillary line), anterior cutaneous branches and muscular branches'),
+    支配範圍: e('運動支配腹外斜肌、腹內斜肌、腹橫肌與腹直肌；感覺支配前外側腹壁的皮膚（臍周為第 10 胸神經區）與壁層腹膜', 'Motor to external oblique, internal oblique, transversus abdominis and rectus abdominis; sensory to the skin of the anterolateral abdominal wall (the umbilical region is T10) and the parietal peritoneum'),
+  },
+  'cervical constriction of esophagus': {
+    位置: e('食道的第一個狹窄處，位於食道起始部，約在第 6 頸椎高度、環狀軟骨下緣，也就是咽與食道的交界', 'The first constriction of the oesophagus, at its beginning at about the level of C6 behind the lower border of the cricoid cartilage, where the pharynx becomes the oesophagus'),
+    毗鄰: e('由環咽肌圍成，前方為環狀軟骨與氣管，兩側為甲狀腺側葉與頸總動脈，後方為椎前筋膜與頸椎', 'Formed by the cricopharyngeus; the cricoid cartilage and trachea lie in front, the thyroid lobes and common carotid arteries at the sides and the prevertebral fascia and cervical spine behind'),
+    臨床意義: e('是食道最窄的部位之一；吞下的異物（如魚骨、硬幣）與內視鏡、鼻胃管最容易卡在這裡，穿孔也最常發生於此', 'One of the narrowest parts of the oesophagus; swallowed foreign bodies, endoscopes and nasogastric tubes most often lodge here, and perforation is commonest at this level'),
+  },
+  'thoracic (broncho-aortic) constriction of esophagus': {
+    位置: e('食道的第二個狹窄處，位於胸段，約在第 4 至第 5 胸椎高度（胸骨角附近），由主動脈弓與左主支氣管從前方跨過食道所造成', 'The second constriction of the oesophagus, in its thoracic part at about T4 to T5 near the sternal angle, produced where the aortic arch and the left main bronchus cross in front of it'),
+    毗鄰: e('前方為主動脈弓與左主支氣管，後方為胸椎，左側為降主動脈的起始部', 'In front are the aortic arch and left main bronchus, behind are the thoracic vertebrae, and to the left is the beginning of the descending aorta'),
+    臨床意義: e('由外部結構壓迫形成，異物容易滯留；左心房增大時也可能從前方壓迫此處，吞鋇檢查可見壓跡', 'The narrowing is caused by pressure from outside, so foreign bodies may lodge here; an enlarged left atrium can also press on the oesophagus here, shown as an indentation on a barium swallow'),
+  },
+  'diaphragmatic (esophagogastric) constriction of esophagus': {
+    位置: e('食道的第三個狹窄處，位於食道穿過橫膈食道裂孔之處，約在第 10 胸椎高度', 'The third constriction of the oesophagus, where it passes through the oesophageal hiatus of the diaphragm at about the level of T10'),
+    毗鄰: e('由橫膈右腳肌束環繞形成，下方緊接胃的賁門，上方為胸段食道；前後有迷走神經的前幹與後幹伴行', 'Formed by the encircling fibres of the right crus of the diaphragm, with the cardia of the stomach immediately below and the thoracic oesophagus above; the anterior and posterior vagal trunks accompany it'),
+    臨床意義: e('食道與胃之間的狹窄，管腔較易受肌肉收縮影響；食道裂孔疝時胃的上部經此裂孔進入胸腔', 'A narrowing between oesophagus and stomach whose lumen is easily influenced by muscle contraction; in a hiatal hernia the upper stomach passes up through this opening into the thorax'),
+  },
+  'cricopharyngeus (upper esophageal sphincter)': {
+    起點: e('環狀軟骨兩側的外面，是下咽縮肌最下方、肌束水平走行的部分', 'The outer sides of the cricoid cartilage; it is the lowest, horizontally running part of the inferior pharyngeal constrictor'),
+    止點: e('肌束環繞咽的後壁，於後方的咽縫相接，下緣與食道上端的環肌層相續', 'Its fibres wrap around the back of the pharynx and meet at the pharyngeal raphe, while its lower border continues into the circular muscle of the upper oesophagus'),
+    作用: e('平時保持收縮，關閉食道入口以防空氣吸入與食物逆流；吞嚥時放鬆讓食團通過。它與上方斜行的甲咽部之間有一個肌束較薄的三角區，是咽食道憩室的好發處', 'Normally held contracted to close the entrance of the oesophagus against air and reflux, and relaxing in swallowing to let the bolus pass; between it and the obliquely running thyropharyngeal part above lies a thin triangular gap, the usual site of a pharyngo-oesophageal diverticulum'),
+    神經支配: e('迷走神經（經咽神經叢與喉返神經）', 'Vagus nerve, through the pharyngeal plexus and the recurrent laryngeal nerve'),
+    血液供應: e('甲狀腺下動脈與上行咽動脈的咽支', 'Pharyngeal branches of the inferior thyroid and ascending pharyngeal arteries'),
+  },
+  'lower esophageal sphincter': {
+    位置: e('食道最下端數公分，位於橫膈食道裂孔附近，在食道與胃交界處（賁門）的上方', 'The last few centimetres of the oesophagus, around the oesophageal hiatus just above the oesophagogastric junction (cardia)'),
+    組成: e('屬生理性括約肌，沒有明顯的獨立肌環：由食道下端環肌層本身的張力、橫膈右腳的外在夾壓、食道與胃之間的銳角（賁門切跡），以及黏膜皺襞共同形成', 'A physiological rather than an anatomical sphincter, with no distinct muscle ring; it is produced by the tone of the circular muscle of the lower oesophagus, the external pinch of the right crus of the diaphragm, the acute angle between oesophagus and stomach (the cardiac notch) and the mucosal folds'),
+    血液供應: e('左胃動脈與下膈動脈的食道支', 'Oesophageal branches of the left gastric and inferior phrenic arteries'),
+    神經支配: e('迷走神經（含促使放鬆的抑制性纖維與增強收縮的膽鹼性纖維）與交感神經，並有腸神經系統參與', 'Vagus nerves (inhibitory fibres that relax it and cholinergic fibres that increase its tone), sympathetic nerves and the enteric nervous system'),
+    作用: e('平時維持關閉，吞嚥時鬆弛讓食團進入胃，防止胃酸逆流入食道；功能不全造成胃食道逆流，過度不鬆弛則為弛緩不能', 'Stays closed at rest and relaxes in swallowing to admit the bolus to the stomach, preventing acid reflux into the oesophagus; failure of the barrier causes reflux, and failure to relax causes achalasia'),
+  },
+  'phrenico-esophageal ligament': {
+    附著: e('由橫膈下面的筋膜向上延伸、穿過食道裂孔而形成的彈性結締組織膜，分成上下兩層，附於食道壁約在賁門上方', 'An elastic connective tissue membrane formed by the fascia on the underside of the diaphragm passing up through the oesophageal hiatus, splitting into upper and lower leaves that attach to the oesophageal wall a little above the cardia'),
+    毗鄰: e('包繞食道下端，外側是橫膈右腳肌束圍成的食道裂孔邊緣，下方續接胃賁門周圍的腹膜與腹內筋膜', 'It surrounds the lower oesophagus; outside it lie the margins of the oesophageal hiatus formed by the right crus, and below it continues with the peritoneum and fascia around the cardia'),
+    作用: e('把食道下端固定在裂孔上，同時容許食道在吞嚥與呼吸時上下滑動；此膜鬆弛或變薄是造成食道裂孔疝的原因之一', 'Anchors the lower oesophagus to the hiatus while allowing it to slide up and down with swallowing and breathing; laxity or thinning of this membrane is one cause of hiatal hernia'),
+  },
+  'splenocolic ligament': {
+    附著: e('腹膜皺襞，連於脾的下極與結腸左曲（脾曲）之間', 'A fold of peritoneum extending between the lower pole of the spleen and the left colic (splenic) flexure of the colon'),
+    毗鄰: e('位於脾的下端與結腸左曲之間，鄰近膈結腸韌帶與胃結腸韌帶的左端', 'Lies between the lower end of the spleen and the left colic flexure, near the phrenicocolic ligament and the left end of the gastrocolic ligament'),
+    作用: e('輔助把脾的下端與結腸左曲相連；在左側結腸游離手術中過度牽拉可撕裂脾被膜而造成出血', 'Helps link the lower end of the spleen to the left colic flexure; excessive traction in mobilising the left colon can tear the splenic capsule and cause bleeding'),
+  },
+  'white ramus communicans': {
+    來源: e('第 1 胸神經至第 2 腰神經（T1–L2）脊神經前支發出的短支，含有髓鞘的交感節前纖維；這些節段才有，其他節段的脊神經沒有白交通支', 'A short branch of the ventral ramus of each spinal nerve from T1 to L2, carrying myelinated sympathetic preganglionic fibres; only these segments have white rami'),
+    走向: e('由脊神經前支向前走到同節段的交感神經節，連到交感神經幹；因含髓鞘纖維而呈白色', 'Passes forward from the ventral ramus of the spinal nerve to the sympathetic ganglion of the same segment, joining the sympathetic trunk; it appears white because its fibres are myelinated'),
+    主要分支: e('沒有獨立命名的分支；節前纖維進入交感神經幹後，可在同節神經節交換神經元、上行或下行到其他節段交換，或不交換而穿出成為內臟神經', 'No separately named branches; once in the sympathetic trunk the preganglionic fibres may synapse in the ganglion of the same level, ascend or descend to synapse at other levels, or pass through without synapsing to form splanchnic nerves'),
+    支配範圍: e('把交感節前纖維送入交感神經幹，並帶回內臟感覺纖維；節後纖維再經灰交通支回到脊神經，分布到體壁的汗腺、豎毛肌與血管', 'Carries preganglionic fibres into the sympathetic trunk and visceral afferent fibres back out; the postganglionic fibres return to the spinal nerve through grey rami to supply the sweat glands, arrector pili muscles and blood vessels of the body wall'),
+  },
+  'axillary nodes': {
+    位置: e('位於腋窩的脂肪組織內，沿腋動脈與腋靜脈及其分支分布，上方到鎖骨下方，下方到第 6 肋高度', 'Lie in the fat of the axilla along the axillary artery and vein and their branches, from just below the clavicle down to about the level of the sixth rib'),
+    組成: e('分為前群（胸肌群，沿胸外側血管）、後群（肩胛下群）、外側群（沿腋靜脈）、中央群（在腋窩深部脂肪中）與尖群（腋窩頂端、鎖骨下方）五群，淋巴由前、後、外側群依序流向中央群，再到尖群', 'Five groups: anterior (pectoral, along the lateral thoracic vessels), posterior (subscapular), lateral (along the axillary vein), central (in the deep axillary fat) and apical (at the top of the axilla below the clavicle); the anterior, posterior and lateral groups drain to the central group and then to the apical group'),
+    引流範圍: e('上肢、胸壁與乳房的外側部分及中央部分、上腹壁（臍以上）與背部上部的皮膚與淺層組織', 'The upper limb, the lateral and central parts of the breast and the chest wall, and the skin and superficial tissues of the upper abdominal wall (above the umbilicus) and upper back'),
+    臨床意義: e('輸出淋巴管匯成鎖骨下淋巴幹；乳癌常最先轉移到腋淋巴結，前哨淋巴結切片與腋淋巴結廓清手術可能傷及胸長神經、胸背神經與肋間臂神經', 'Efferents form the subclavian lymphatic trunk; breast cancer commonly spreads first to these nodes, and sentinel biopsy or axillary clearance can endanger the long thoracic, thoracodorsal and intercostobrachial nerves'),
+  },
+  'parasternal nodes': {
+    位置: e('位於胸骨兩側的肋間隙前部，沿內乳動脈與靜脈排列，在胸內筋膜的外面', 'Lie in the front of the intercostal spaces beside the sternum, along the internal thoracic artery and vein, outside the endothoracic fascia'),
+    組成: e('左右各一串小淋巴結，每個肋間隙約有一至數個', 'A chain of small nodes on each side, with one or a few in each intercostal space'),
+    引流範圍: e('乳房內側部（以及部分外側部）、前胸壁與前外側胸壁的深層、臍以上的前腹壁、橫膈上面與肝的上面（經橫膈的淋巴管）', 'The medial (and part of the lateral) breast, the deep tissues of the anterior chest wall, the anterior abdominal wall above the umbilicus, the upper surface of the diaphragm and the upper surface of the liver through diaphragmatic lymphatics'),
+    臨床意義: e('輸出淋巴管匯成支氣管縱隔淋巴幹，再注入胸管或右淋巴管；乳癌經此途徑轉移到縱隔，且左右乳房的淋巴可經中線相互溝通', 'Efferents form the bronchomediastinal trunk, which ends in the thoracic duct or the right lymphatic duct; breast cancer can spread to the mediastinum by this route, and lymph from the two breasts can cross the midline'),
+  },
+  'esophageal branch of left inferior phrenic artery': {
+    來源: e('左下膈動脈的小分支，下膈動脈多直接起自腹主動脈（有時起自腹腔動脈）', 'A small branch of the left inferior phrenic artery, which usually arises directly from the abdominal aorta (sometimes from the celiac trunk)'),
+    走向: e('在橫膈下面接近食道裂孔處發出，沿橫膈向上走到食道的腹段', 'Arises on the underside of the diaphragm near the oesophageal hiatus and runs upward along the diaphragm to the abdominal part of the oesophagus'),
+    主要分支: e('細小的食道壁分支，不另有命名的分支', 'Small twigs to the oesophageal wall with no named branches'),
+    供應範圍: e('食道腹段與下端，並與左胃動脈的食道支相吻合', 'The abdominal and lowest part of the oesophagus, anastomosing with the oesophageal branch of the left gastric artery'),
+  },
+  "hepatorenal recess (morison's pouch)": {
+    位置: e('位於右肝葉下面與右腎、右腎上腺之間的腹膜隱窩，在腹膜腔上腹部的後下方', 'A peritoneal recess between the undersurface of the right lobe of the liver and the right kidney and suprarenal gland, in the posterior part of the upper abdominal peritoneal cavity'),
+    邊界: e('前上方為肝右葉與膽囊；後方為右腎、右腎上腺前面的壁層腹膜；下方向右結腸旁溝與結腸右曲開放；上方為冠狀韌帶的下層', 'In front and above lie the right lobe of the liver and the gallbladder; behind is the parietal peritoneum over the right kidney and suprarenal gland; below it opens into the right paracolic gutter near the hepatic flexure; above is the lower layer of the coronary ligament'),
+    內容物: e('只有潛在腔隙與少量漿液；經網膜孔與小囊相通，向上與右膈下隱窩相通', 'Only a potential space with a little serous fluid; it communicates with the lesser sac through the omental foramen and with the right subphrenic recess above'),
+    臨床意義: e('平躺時是腹膜腔最低的部位之一，腹腔內出血或積液最先積聚於此，所以創傷超音波首先檢查這個位置；也是膿液積聚的好發處', 'The most dependent part of the peritoneal cavity when lying supine, so intraperitoneal blood or fluid collects here first and it is the first place examined on trauma ultrasound; also a common site for pus to collect'),
+  },
+  'peritoneum': {
+    位置: e('襯於腹腔與骨盆腔壁並包被腹內器官的漿膜，分壁層與臟層，兩層之間為腹膜腔', 'The serous membrane lining the walls of the abdominal and pelvic cavities and covering the abdominal organs, in parietal and visceral layers enclosing the peritoneal cavity'),
+    組成: e('表面為單層間皮細胞，下方有薄層結締組織；壁層反折成繫膜、網膜與韌帶，把器官固定在腹壁上，並成為血管、神經與淋巴管通過的途徑', 'A single layer of mesothelial cells on a thin layer of connective tissue; the parietal layer reflects as mesenteries, omenta and ligaments that attach organs to the wall and carry their vessels, nerves and lymphatics'),
+    血液供應: e('壁層來自鄰近腹壁的動脈（肋間、肋下、腰、下腹壁與旋髂動脈）；臟層來自所覆蓋器官的動脈', 'The parietal layer from arteries of the adjacent wall (intercostal, subcostal, lumbar, inferior epigastric and circumflex iliac arteries); the visceral layer from the arteries of the organ it covers'),
+    神經支配: e('壁層由體神經（肋間、肋下與腰神經，膈部為膈神經）支配，疼痛定位明確；臟層由自主神經的內臟感覺纖維支配，對牽拉敏感而定位模糊', 'The parietal layer by somatic nerves (intercostal, subcostal and lumbar, with the phrenic nerve for the diaphragmatic part), giving well localised pain; the visceral layer by visceral afferents of the autonomic nerves, sensitive to stretch and poorly localised'),
+    作用: e('分泌漿液使器官互相滑動、限制感染擴散，並能吸收液體（腹膜透析的原理）', 'Secretes fluid so that organs glide on one another, helps to limit spread of infection and can absorb fluid, which is the basis of peritoneal dialysis'),
+  },
+  'anterior wall of rectus sheath': {
+    附著: e('腹直肌鞘的前壁，在弓狀線以上由腹外斜肌腱膜與腹內斜肌腱膜的前層組成；弓狀線以下三層腱膜（腹外斜肌、腹內斜肌、腹橫肌）都在腹直肌前方通過', 'The front wall of the rectus sheath; above the arcuate line it is formed by the external oblique aponeurosis and the anterior layer of the internal oblique aponeurosis, and below the arcuate line all three aponeuroses (external oblique, internal oblique and transversus abdominis) pass in front of the rectus'),
+    毗鄰: e('在腹直肌的腱劃處與肌肉緊密相連，其他部位容易分離；內側在中線形成白線，外側緣為半月線', 'It is firmly attached to the rectus at the tendinous intersections but separates easily elsewhere; medially it forms the linea alba in the midline and its lateral edge is the semilunar line'),
+    作用: e('包被腹直肌，使肌肉保持在位並傳導腹壁肌肉的力量；前壁的完整性對腹壁手術的縫合十分重要', 'Encloses the rectus muscle, keeping it in place and transmitting the pull of the other abdominal wall muscles; the integrity of the front wall matters for closing abdominal incisions'),
+  },
+  'posterior wall of rectus sheath': {
+    附著: e('腹直肌鞘的後壁，在弓狀線以上由腹內斜肌腱膜的後層與腹橫肌腱膜組成；在肋弓以上沒有後壁，腹直肌直接貼在第 5 至第 7 肋軟骨上', 'The back wall of the rectus sheath; above the arcuate line it is formed by the posterior layer of the internal oblique aponeurosis and the transversus abdominis aponeurosis, and above the costal margin it is absent so the rectus lies directly on the 5th to 7th costal cartilages'),
+    毗鄰: e('下緣呈弧形游離，即弓狀線，約在臍與恥骨之間的中點；此線以下沒有腱膜組成的後壁，腹直肌直接貼在腹橫筋膜上，腹壁下動脈與靜脈在此進入腹直肌後面', 'Its lower edge is a free curved margin, the arcuate line, about midway between the umbilicus and the pubis; below it the rectus rests directly on the transversalis fascia, and the inferior epigastric vessels enter the back of the muscle there'),
+    作用: e('隔開腹直肌與腹腔，在弓狀線以上為腹壁提供後方的強度；後壁缺如處較易發生疝', 'Separates the rectus from the abdominal cavity and gives strength to the back of the wall above the arcuate line; the lower part, where the wall is absent, is more prone to hernia'),
+  },
+  'gastric canal': {
+    位置: e('沿胃小彎、由賁門通向幽門的縱行溝道，位於胃的右緣內面', 'A longitudinal channel along the lesser curvature on the inside of the right border of the stomach, leading from the cardia to the pylorus'),
+    組成: e('由小彎處數條縱行的黏膜皺襞圍成，皺襞在此較固定，不像胃體其他部位那樣在胃脹滿時完全展平', 'Bounded by several longitudinal mucosal folds along the lesser curvature, which are more fixed here and do not flatten completely when the stomach is distended as the other rugae do'),
+    作用: e('液體可沿此溝道直接由食道下端流向幽門，不需先進入胃底與胃體的大腔', 'Allows liquids to run along this channel from the lower oesophagus toward the pylorus without first filling the main cavity of the fundus and body'),
+  },
+  'subphrenic recess': {
+    位置: e('位於橫膈與肝上面之間的腹膜腔間隙，被鐮狀韌帶分為左右兩部分', 'The part of the peritoneal cavity between the diaphragm and the upper surface of the liver, divided into right and left parts by the falciform ligament'),
+    邊界: e('上方為橫膈下面的壁層腹膜；下方為肝的膈面；後方受冠狀韌帶限制（其內側的裸區無腹膜）；右側與肝腎隱窩相通', 'Above is the parietal peritoneum under the diaphragm and below is the diaphragmatic surface of the liver; behind it is limited by the coronary ligament (the bare area within it has no peritoneum); on the right it communicates with the hepatorenal recess'),
+    內容物: e('只有潛在腔隙與少量漿液，沒有器官', 'Only a potential space with a little serous fluid and no organs'),
+    臨床意義: e('腹腔感染的液體或膿液可積聚在此成為膈下膿瘍，刺激橫膈可引起肩尖的牽涉痛（膈神經 C3–C5）', 'Infected fluid or pus from the abdomen can collect here as a subphrenic abscess, and irritation of the diaphragm can cause referred pain at the shoulder tip (phrenic nerve C3 to C5)'),
+  },
+  'paracolic gutters': {
+    位置: e('升結腸與降結腸外側、結腸與腹側壁壁層腹膜之間的縱行淺溝，左右各一', 'The shallow longitudinal grooves lateral to the ascending and descending colon, between the colon and the parietal peritoneum of the lateral abdominal wall, one on each side'),
+    邊界: e('內側為升結腸或降結腸，外側為腹側壁的壁層腹膜；右側較寬，向上通肝腎隱窩，向下通骨盆；左側上方被膈結腸韌帶部分阻隔', 'The ascending or descending colon is medial and the parietal peritoneum of the lateral abdominal wall is lateral; the right gutter is wider, communicating above with the hepatorenal recess and below with the pelvis, while on the left the phrenicocolic ligament partly blocks the way upward'),
+    內容物: e('只有潛在腔隙與少量漿液', 'Only a potential space with a little serous fluid'),
+    臨床意義: e('腹腔內的液體、膿液或血液可沿結腸旁溝在骨盆與膈下之間擴散；右側較通暢，闌尾炎穿孔的膿液可由此上行至肝下與膈下', 'Fluid, pus or blood in the peritoneal cavity can spread along the gutters between the pelvis and the subphrenic space; the right is more open, so pus from a perforated appendix can pass up to the subhepatic and subphrenic regions'),
+  },
+  'preperitoneal (properitoneal) space': {
+    位置: e('位於腹橫筋膜與壁層腹膜之間的疏鬆結締組織層，在前下腹壁特別明顯，向下通到恥骨後方', 'The layer of loose connective tissue between the transversalis fascia and the parietal peritoneum, most obvious on the lower anterior abdominal wall and extending down behind the pubis'),
+    邊界: e('前方為腹橫筋膜，後方為壁層腹膜；下方續接恥骨後間隙與膀胱前間隙', 'The transversalis fascia lies in front and the parietal peritoneum behind; below, it continues into the retropubic and prevesical spaces'),
+    內容物: e('含不等量的腹膜外脂肪、結締組織與淋巴管，並有膀胱上部、臍正中韌帶等結構位於其中或緊貼其後', 'Contains a variable amount of extraperitoneal fat, connective tissue and lymphatics, with the upper bladder and the median umbilical ligament lying in or against it'),
+    臨床意義: e('是腹腔鏡腹股溝疝修補的手術面，從腹膜外將網片放在肌恥骨孔前方而不進入腹膜腔；血腫與尿液外漏可在此間隙擴散', 'The operating plane for laparoscopic inguinal hernia repair, in which mesh is placed over the myopectineal orifice without entering the peritoneal cavity; blood and urine can spread within this space'),
+  },
+  'ureterovesical junction (entrance to bladder)': {
+    位置: e('輸尿管穿入膀胱壁的位置，位於膀胱底的後外側角，輸尿管斜行穿過膀胱壁一小段後開口於膀胱內面的輸尿管口', 'Where the ureter enters the bladder wall at the posterolateral corner of the base of the bladder, running obliquely through the wall for a short distance before opening at the ureteric orifice on the inner surface'),
+    組成: e('輸尿管壁內段的平滑肌與膀胱三角的肌層相接；壁內段被膀胱壁壓扁，並且膀胱充盈時管腔更被壓閉，形成瓣狀活門，是輸尿管的第三個狹窄處', 'The smooth muscle of the intramural ureter blends with the muscle of the trigone; the intramural part is flattened by the bladder wall and compressed further when the bladder fills, forming a flap valve, and it is the third constriction of the ureter'),
+    毗鄰: e('男性在此被輸精管從上方越過，後方有精囊；女性在此位於陰道側穹隆上方，被子宮動脈越過其前上方', 'In men the vas deferens crosses over it and the seminal vesicle lies behind; in women it lies near the lateral vaginal fornix and is crossed above by the uterine artery'),
+    血液供應: e('膀胱上動脈與膀胱下動脈的輸尿管支', 'Ureteric branches of the superior and inferior vesical arteries'),
+    作用: e('讓尿液單向由輸尿管流入膀胱，並在膀胱收縮時被壓閉以防尿液逆流到輸尿管；腎結石常卡在此狹窄處，瓣膜功能不全則造成膀胱輸尿管逆流', 'Lets urine pass one way from ureter to bladder and is compressed shut when the bladder contracts to prevent reflux; kidney stones often lodge at this narrowing, and a faulty valve causes vesicoureteric reflux'),
+  },
+});
+CARD_EXTRAS['lesser sac (omental bursa)'] = CARD_EXTRAS['lesser sac'];
+CARD_EXTRAS['hepatorenal recess'] = CARD_EXTRAS["hepatorenal recess (morison's pouch)"];
+CARD_EXTRAS['superficial perineal fascia'] = CARD_EXTRAS["colles' fascia (superficial perineal fascia)"];
+CARD_EXTRAS['cricopharyngeus'] = CARD_EXTRAS['cricopharyngeus (upper esophageal sphincter)'];
+CARD_EXTRAS['preperitoneal space'] = CARD_EXTRAS['preperitoneal (properitoneal) space'];
+// ===== AB1 end =====
