@@ -138,9 +138,9 @@
 
 ## 骨盆與會陰 → 骨盆壁
 
-125 個網格，39 個名稱。
+122 個網格，39 個名稱。
 
-- **動脈**（6）：deep branch of superior gluteal artery ×2；external iliac artery ×3；inferior gluteal artery ×2；internal iliac artery ×4；superficial branch of superior gluteal artery ×2；superior gluteal artery ×2
+- **動脈**（6）：deep branch of superior gluteal artery ×2；external iliac artery ×2；inferior gluteal artery ×2；internal iliac artery ×2；superficial branch of superior gluteal artery ×2；superior gluteal artery ×2
 - **結締組織**（1）：Tendinous arch of levator ani ×2
 - **體表**（1）：Skin ×2
 - **肌肉**（7）：coccygeus ×2；iliococcygeus ×4；obturator externus ×2；obturator internus ×2；piriformis ×2；pubococcygeus ×4；puborectalis ×4
