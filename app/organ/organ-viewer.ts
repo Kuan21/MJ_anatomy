@@ -59,7 +59,7 @@ export function createOrganViewer(host: HTMLDivElement, def: OrganDef, callbacks
       plane.normal.copy(a).multiplyScalar(sign); plane.constant = -sign * at;
     }
     for (const it of items.values()) {
-      const d = it.def, ghost = ghosts.has(d.group) && !d.mark, hidden = isHidden(it) && !ghost && !forced.has(d.key), selected = sel.has(d.key), glass = state.glass && glassGroups.includes(d.group) && !d.mark;
+      const d = it.def, ghost = ghosts.has(d.group) && !d.mark, selected = sel.has(d.key), hidden = isHidden(it) && !ghost && !forced.has(d.key) && !(selected && groups.get(d.group)?.showSelected), glass = state.glass && glassGroups.includes(d.group) && !d.mark;
       let visible = !hidden;
       if (visible && it.def.mark?.channel === 'zone') visible = state.zones || selected;
       // a position term (curvature, notch, surface) is only a name for part of the outline: its thin line is drawn only while it is selected

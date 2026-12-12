@@ -80,7 +80,7 @@ function OrganDetailView({def}: {def: OrganDef}) {
     if (axis === 'none') { patch({section: {...section, axis}}); return; }
     setView(v => ({...v, section: {axis, offset: .5, flip: ORGAN_CUT[axis].flip}, command: {id: v.command.id + 1, view: ORGAN_CUT[axis].view}}));
   };
-  const outOfView = !!selected && !selected.cardOnly && ((view.hiddenGroups.includes(selected.group) && !view.ghost.includes(selected.group)) || view.hiddenParts.includes(selected.key) || (groupOf(selected.group).layer >= 0 && groupOf(selected.group).layer < view.peel) || (!!view.isolate && !view.isolate.includes(selected.key)));
+  const outOfView = !!selected && !selected.cardOnly && ((view.hiddenGroups.includes(selected.group) && !view.ghost.includes(selected.group) && !groupOf(selected.group).showSelected) || view.hiddenParts.includes(selected.key) || (groupOf(selected.group).layer >= 0 && groupOf(selected.group).layer < view.peel) || (!!view.isolate && !view.isolate.includes(selected.key)));
   const field = (label: string, bi?: {en: string; zh: string}): ReactNode => bi ? <><dt>{label}</dt><dd lang="en">{bi.en}</dd><dd lang="zh-Hant">{bi.zh}</dd></> : null;
   const info = selected ? <>
     {outOfView && <p className="organ-out-of-view" role="status" lang="zh-Hant">不在目前視野，按 Focus 查看</p>}

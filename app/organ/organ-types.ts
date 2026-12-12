@@ -19,7 +19,7 @@ export interface OrganCard {
   /** Keys of related structures (shown as links). */
   links?: string[];
 }
-export interface OrganGroupDef {id: string; en: string; zh: string; /** peel order: layer < peel is removed; -1 = never peeled */ layer: number; on: boolean}
+export interface OrganGroupDef {id: string; en: string; zh: string; /** peel order: layer < peel is removed; -1 = never peeled */ layer: number; on: boolean; /** The parts of this group show while one of them is selected even when the group is switched off (large translucent bodies that would hide the organs if they were always on). */ showSelected?: boolean}
 export interface OrganPartDef {
   key: string;
   en: string;
