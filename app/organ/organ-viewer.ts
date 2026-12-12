@@ -17,6 +17,34 @@ const CUT_COLOR = '#d9928a';
 export const ORGAN_CUT: Record<'sagittal' | 'coronal' | 'horizontal', {flip: boolean; view: OrganView}> = {sagittal: {flip: false, view: 'right'}, coronal: {flip: true, view: 'front'}, horizontal: {flip: true, view: 'top'}};
 const AXIS = {sagittal: new T.Vector3(1, 0, 0), coronal: new T.Vector3(0, 0, 1), horizontal: new T.Vector3(0, 1, 0)};
 
+/** Share of a surface marking at each vertex of its host: the fraction of the triangles round the vertex that carry the marking, then averaged with the neighbours
+ *  `passes` times. The marking is drawn where the share, interpolated over the triangles, passes a threshold (with a soft edge), so its border runs smoothly across
+ *  the triangles instead of following their edges in steps, and a lone unmarked triangle inside it is covered. */
+export function markShare(index: ArrayLike<number>, vertexCount: number, labels: Uint8Array, values: number[], passes: number): Float32Array {
+  const hit = new Float32Array(vertexCount), n = new Float32Array(vertexCount);
+  for (let t = 0; t < labels.length; t++) { const inside = values.includes(labels[t]) ? 1 : 0; for (let k = 0; k < 3; k++) { const v = index[t * 3 + k]; hit[v] += inside; n[v]++; } }
+  let w = hit.map((h, v) => n[v] ? h / n[v] : 0);
+  for (let p = 0; p < passes; p++) {
+    const sum = new Float32Array(vertexCount), cnt = new Float32Array(vertexCount);
+    for (let t = 0; t < labels.length; t++) for (let k = 0; k < 3; k++) { const a = index[t * 3 + k], b = index[t * 3 + (k + 1) % 3]; sum[a] += w[b]; cnt[a]++; sum[b] += w[a]; cnt[b]++; }
+    w = w.map((x, v) => cnt[v] ? .5 * x + .5 * sum[v] / cnt[v] : x);
+  }
+  return w;
+}
+
+/** Which faces of a host to draw its markings on: the outer side of a closed surface (front faces when it is wound outwards, back faces when inwards); both sides of
+ *  an open sheet. Drawing only the outer side keeps a marking on the far side of a see-through organ from showing through it as a dark patch. */
+export function outerSide(position: ArrayLike<number>, index: ArrayLike<number>): T.Side {
+  const edges = new Set<string>(); let vol = 0;
+  for (let t = 0; t < index.length; t += 3) {
+    const a = index[t], b = index[t + 1], c = index[t + 2]; edges.add(`${a}_${b}`); edges.add(`${b}_${c}`); edges.add(`${c}_${a}`);
+    const [ax, ay, az, bx, by, bz, cx, cy, cz] = [a, b, c].flatMap(v => [position[v * 3], position[v * 3 + 1], position[v * 3 + 2]]);
+    vol += (ax * (by * cz - bz * cy) - ay * (bx * cz - bz * cx) + az * (bx * cy - by * cx)) / 6;
+  }
+  for (const e of edges) { const [a, b] = e.split('_'); if (!edges.has(`${b}_${a}`)) return T.DoubleSide; }
+  return vol >= 0 ? T.FrontSide : T.BackSide;
+}
+
 /** Isolated viewer of one organ detail mode (any organ package built by scripts/build-organ-atlas.mjs). It never touches the atlas scene. */
 export function createOrganViewer(host: HTMLDivElement, def: OrganDef, callbacks: Callbacks) {
   const tap = new PointerTap(), abort = new AbortController();
@@ -72,7 +100,7 @@ export function createOrganViewer(host: HTMLDivElement, def: OrganDef, callbacks
       const m = it.mesh.material;
       m.clippingPlanes = clip ? [plane] : []; const edge = !!d.term && d.mark?.channel === 'line', look = edge ? ORGAN_EDGE_LINE : selected ? ORGAN_SELECT : null;
       m.color.set(look ? look.fill : d.color); m.emissive.set(look ? look.emissive : '#000000');
-      m.opacity = opacity; m.transparent = opacity < 1; m.depthWrite = opacity >= .6;
+      m.opacity = opacity; m.transparent = opacity < 1 || !!d.mark; m.depthWrite = opacity >= .6 && !d.mark;   // a marking always blends (its border fades out)
       if (it.cap) { it.cap.visible = visible && clip && opacity >= 1 && !d.mark; (it.cap.material as T.MeshStandardMaterial).clippingPlanes = clip ? [plane] : []; }
     }
     dirty = true;
@@ -109,8 +137,18 @@ export function createOrganViewer(host: HTMLDivElement, def: OrganDef, callbacks
         g.computeBoundingBox(); geoms.set(p.id, g);
         if (p.triZone !== undefined || p.triLine !== undefined) hostLabels.set(p.id, {zone: p.triZone !== undefined ? new Uint8Array(bin, p.triZone, p.indexCount / 3) : undefined, line: p.triLine !== undefined ? new Uint8Array(bin, p.triLine, p.indexCount / 3) : undefined});
       }
-      // a position term is drawn over the other markings of the same triangles (a surface of the liver over its lobes)
-      const makeMat = (d: OrganPartDef) => new T.MeshStandardMaterial({color: d.color, roughness: .55, metalness: 0, side: T.DoubleSide, polygonOffset: !!d.mark, polygonOffsetFactor: d.mark ? (d.term ? -4 : -2) : 0, polygonOffsetUnits: d.mark ? (d.term ? -4 : -2) : 0});
+      // a marking lies on its host's own triangles, so only a constant depth offset is needed to draw it over them (an offset that grows with the slope, as before,
+      // pulled marked triangles of the far side or of inner walls in front of the near surface at grazing angles, where they showed as dark jagged patches);
+      // a position term is drawn over the other markings of the same triangles (a surface of the liver over its lobes) by its render order
+      const makeMat = (d: OrganPartDef, side: T.Side = T.DoubleSide) => new T.MeshStandardMaterial({color: d.color, roughness: .55, metalness: 0, side, polygonOffset: !!d.mark, polygonOffsetFactor: 0, polygonOffsetUnits: d.mark ? (d.term ? -4 : -2) : 0});
+      // the marking's share per vertex reaches the fragment shader, which fades the marking out across its border (zones: wide, smoothed border; strips: narrow)
+      const markMat = (d: OrganPartDef, side: T.Side) => { const m = makeMat(d, side), [lo, hi] = d.mark!.channel === 'zone' ? [.35, .6] : [.18, .4];
+        m.onBeforeCompile = sh => {
+          sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float markShare;\nvarying float vMarkShare;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvMarkShare = markShare;');
+          sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vMarkShare;').replace('#include <alphatest_fragment>', `diffuseColor.a *= smoothstep(${lo.toFixed(2)}, ${hi.toFixed(2)}, vMarkShare);\nif (diffuseColor.a < .01) discard;\n#include <alphatest_fragment>`);
+        };
+        m.customProgramCacheKey = () => `mark-${lo}-${hi}`; return m; };
+      const hostSide = new Map<string, T.Side>();
       for (const d of def.parts) {
         if (d.cardOnly) continue;
         if (d.mark) continue;
@@ -125,10 +163,12 @@ export function createOrganViewer(host: HTMLDivElement, def: OrganDef, callbacks
         const host = items.get(d.mark.host); if (!host) throw new Error(`mark host ${d.mark.host} missing`);
         const lab = hostLabels.get(d.mark.host)?.[d.mark.channel]; if (!lab) throw new Error(`no ${d.mark.channel} labels on ${d.mark.host}`);
         const src = host.mesh.geometry.getIndex()!.array as Uint32Array, idx: number[] = [], box = new T.Box3(), pos = host.mesh.geometry.getAttribute('position');
-        for (let t = 0; t < lab.length; t++) if (d.mark.values.includes(lab[t])) for (let k = 0; k < 3; k++) { const v = src[t * 3 + k]; idx.push(v); box.expandByPoint(new T.Vector3().fromBufferAttribute(pos, v)); }
+        const share = markShare(src, pos.count, lab, d.mark.values, d.mark.channel === 'zone' ? 3 : 1);
+        if (!hostSide.has(d.mark.host)) hostSide.set(d.mark.host, outerSide(pos.array, src));
+        for (let t = 0; t < lab.length; t++) if (share[src[t * 3]] > .02 || share[src[t * 3 + 1]] > .02 || share[src[t * 3 + 2]] > .02) for (let k = 0; k < 3; k++) { const v = src[t * 3 + k]; idx.push(v); box.expandByPoint(new T.Vector3().fromBufferAttribute(pos, v)); }
         if (!idx.length) throw new Error(`mark ${d.key} has no triangles`);
-        const g = new T.BufferGeometry(); g.setAttribute('position', pos); g.setAttribute('normal', host.mesh.geometry.getAttribute('normal')); g.setIndex(idx);
-        const mesh = new T.Mesh(g, makeMat(d)); mesh.userData.key = d.key; mesh.renderOrder = 1; scene.add(mesh);
+        const g = new T.BufferGeometry(); g.setAttribute('position', pos); g.setAttribute('normal', host.mesh.geometry.getAttribute('normal')); g.setAttribute('markShare', new T.BufferAttribute(share, 1)); g.setIndex(idx);
+        const mesh = new T.Mesh(g, markMat(d, hostSide.get(d.mark.host)!)); mesh.userData.key = d.key; mesh.renderOrder = d.term ? 2 : 1; scene.add(mesh);
         items.set(d.key, {def: d, mesh, box, host});
         // a click on the surface picks the part (a lobe), not a position term that shares its triangles
         for (const v of d.mark.values) { const k = `${d.mark.host}|${d.mark.channel}|${v}`; if (!d.term || !markFor.has(k)) markFor.set(k, d.key); }
