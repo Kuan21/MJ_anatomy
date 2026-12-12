@@ -25,6 +25,7 @@ import perinealDeep from '../paokao-structures/perineal-deep.mjs';
 import ovarianVessels from '../paokao-structures/ovarian-vessels.mjs';
 import crusPenis from '../paokao-structures/crus-penis.mjs';
 import membranousUrethra from '../paokao-structures/membranous-urethra.mjs';
+import bulbourethralGlands from '../paokao-structures/bulbourethral-glands.mjs';
 import headBoneLandmarks from '../paokao-structures/head-bone-landmarks.mjs';
 import occipitalAponeurosis from '../paokao-structures/occipital-aponeurosis.mjs';
 import neckLymphatics from '../paokao-structures/neck-lymphatics.mjs';
@@ -52,6 +53,7 @@ export function buildAll() {
   lateSpecs.push(...ovarianVessels(U));   // left and right ovarian artery and vein (female): upper course from the testicular partners, then the suspensory ligament of the ovary (scripts/paokao-structures/ovarian-vessels.mjs)
   lateSpecs.push(...crusPenis(U));   // last again: ids of everything before stay as they are
   lateSpecs.push(...membranousUrethra(U, [...specs, ...lateSpecs]));   // membranous urethra (patches on the urethra): after the sphincters it reads
+  lateSpecs.push(...bulbourethralGlands(U, [...specs, ...lateSpecs]));   // bulbourethral glands (schematic ovoids beside the membranous urethra), after the sphincter they are placed from; ids of everything before stay
   lateSpecs.push(...headneckGlands());   // thyroid, parathyroid and parotid glands from the Z-Anatomy visceral model (scripts/paokao-structures/headneck-glands.mjs), last so earlier ids stay
   lateSpecs.push(...headneckNeckParts(U));   // sternal and clavicular heads of sternocleidomastoid (marks) and the three cervical sympathetic ganglia (schematic), last so earlier ids stay
   lateSpecs.push(...neckSchematic(U));   // external and anterior jugular veins, ansa cervicalis and its roots, superior laryngeal nerve and its branches (scripts/paokao-structures/neck-schematic.mjs)
