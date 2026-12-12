@@ -17,6 +17,8 @@ const SIDES = [{w: 'Right', zh: '右', sx: -1}, {w: 'Left', zh: '左', sx: 1}];
 const W = .00075, THIN = {maxEdge: .0005};
 const LIFT = {area: .0005, wall: .0007, part: .0009, rim: .0011, band: .0013, line: .0015, point: .0017};
 
+const extras = new WeakMap();
+
 export default function pelvisRegions(U) {
   const out = [];
   const meshes = new Map(), M = n => meshes.get(n) ?? meshes.set(n, U.mesh(n)).get(n);
@@ -37,13 +39,16 @@ export default function pelvisRegions(U) {
   // single pieces, and the viewer selects every piece of a mark together (app/mj-mark-unit.ts). Specks (under 30 triangles or 3 % of the patch on that bone) are dropped.
   const boneParent = b => b.replace(/ @(male|female)$/, '');
   const split = (geometry, parent) => (geometry.pieces ?? [{bone: parent, geometry}]).flatMap(({bone, geometry: g}) => islands(g).map(x => ({parent: boneParent(bone), geometry: x})));
-  const emit = (sex, {name, zh, parent, geometry, card}) => {
+  const extra = [];   // the bony landmarks added later (pelvisBoneLandmarks below)
+  const emitTo = target => (sex, {name, zh, parent, geometry, card}) => {
     const list = split(geometry, parent);
     if (!list.length) throw new Error(`pelvis region ${name} (${sex}): empty patch`);
     if (sex === 'male') { const s = {name, zh, system: 'skeletal', kind: 'landmark', parent: list[0].parent, sex: 'male', geometry: [list[0].geometry], errorAbs: geometry.errAbs ?? .0004, card, refs: [],
-      siblings: list.slice(1).map(x => ({geometry: [x.geometry], sex: 'male', parent: x.parent}))}; specs.set(name, s); out.push(s); }
+      siblings: list.slice(1).map(x => ({geometry: [x.geometry], sex: 'male', parent: x.parent}))}; specs.set(name, s); target.push(s); }
     else { const s = specs.get(name); if (!s) throw new Error(`pelvis region ${name}: female patch without a male one`); s.siblings.push(...list.map(x => ({geometry: [x.geometry], sex: 'female', parent: x.parent}))); }
   };
+  const emit = emitTo(out), emitX = emitTo(extra);
+
 
 
   for (const sex of ['male', 'female']) {
@@ -196,6 +201,7 @@ export default function pelvisRegions(U) {
       const rimSmooth = smoothLine([...rimLine.slice(-3), ...rimLine, ...rimLine.slice(0, 3)], 1, 2).slice(3, 3 + rimLine.length).map(p => U.onSurface(hb, p, 0));
       // a 2.2 mm tube round that line takes the edge of the hole on both faces too, so the margin is seen from in front and from behind (on the inner wall alone it
       // was hidden in the views of the hip bone)
+      k.rim = rimSmooth; k.ang = ang;
       const margin = near([...rimSmooth, rimSmooth[0]], .0022);
       emit(sex, {name: nm('obturator foramen'), zh: zz('閉孔'), parent, geometry: patch([hb], margin, LIFT.rim, THIN),
         card: hipCard(S, ['The large opening of the hip bone between the pubis and the ischium, below the acetabulum; the coloured band is its bony margin', '髖骨上恥骨與坐骨之間、髖臼下方的大孔；著色帶為其骨緣'], ['Closed by the obturator membrane except at the obturator canal; obturator internus and externus arise around it', '除閉孔管外由閉孔膜封閉；閉孔內、外肌起於其周圍'])});
@@ -336,6 +342,120 @@ export default function pelvisRegions(U) {
       card: sCard(['The two small projections at the lower end of the back of the sacrum on either side of the sacral hiatus (sacral cornua), the remains of the inferior articular processes of S5', '薦骨背面下端、薦骨裂孔兩側的兩個小突起（薦骨角），為 S5 下關節突的遺跡'], ['Articulate with the coccygeal horns; palpable guides to the sacral hiatus', '與尾骨角相接；可摸到，用以定位薦骨裂孔'])});
     emit(sex, {name: 'Tip of coccyx', zh: '尾骨尖端', parent: sex === 'female' ? 'Coccyx' : 'Sacrum', geometry: patch([coccyx], ball(tip, .005), LIFT.point),
       card: card(sex === 'female' ? 'coccyx' : 'coccyx (part of the sacrum mesh in this model)', '尾骨', ['The lowest point of the coccyx', '尾骨的最下端'], ['The posterior point of the pelvic outlet; attachment of the anococcygeal body and external anal sphincter', '骨盆出口的後點；肛尾體與肛門外括約肌附著'])});
+    // ---------- bony landmarks of the exam list (RS-P; 使用者 2026-12-12 via 總管: coloured on the bone surface, no free-standing models). They go to their own list
+    // (`extra`, exported as pelvisBoneLandmarks and built after every other structure, so earlier ids stay).
+    {
+      const dirF = d => () => unit(d), sCard = (where, role) => card('sacrum', '薦骨', where, role);
+      const at = (list, f) => { let s = [0, 0, 0], c = 0; for (const p of list) if (f(p)) { s = add(s, p); c++; } return c ? mul(s, 1 / c) : null; };
+      // a line drawn on the surface that faces `out`, through the points where rays along -out from the given points (moved 15 cm outwards) first meet the bone
+      const onFace = (bone, pts, outDir) => pts.map(q => U.rayHit(bone, add(q, mul(unit(outDir), .15)), mul(outDir, -1))?.point).filter(Boolean);
+      const lerpN = (a, b, n, bulge = [0, 0, 0]) => Array.from({length: n + 1}, (_, i) => { const t = i / n; return add(add(a, mul(sub(b, a), t)), mul(bulge, Math.sin(Math.PI * t))); });
+      const toSac = U.distTo(sacrum), aurS = {};
+      // the atlas hip bone and sacrum touch only in places (the gap across the sacro-iliac joint is 0 to 19 mm): the auricular surfaces are the facing parts within
+      // 7 mm of the other bone, the tuberosities the rough parts behind and above them, 9 to 18 mm away (distances are measured only up to 20 mm)
+      const AUR = .007, TUB = [.009, .018];
+      for (const S of SIDES) {
+        const k = K[S.w], hb = k.hb, sx = S.sx, parent = `${S.w} hip bone`, nm = n => `${S.w} ${n}`, zz = z => `${S.zh}${z}`, toHip = U.distTo(hb);
+        const hc = (where, role) => card('hip bone', '髖骨', where, role), outer = facing(dirF([sx, 0, 0]), -.3);
+        // the auricular surfaces: the faces of the ilium and the sacrum that meet (within 3 mm of each other), as the sacro-iliac joint mark but as two landmarks
+        const aurC = at(k.pts, p => toSac(p) < AUR);
+        aurS[S.w] = at(sPts, p => p[0] * sx > 0 && toHip(p) < AUR);
+        emitX(sex, {name: nm('auricular surface of ilium'), zh: zz('髂骨耳狀面'), parent, geometry: patch([hb], all(p => AUR - toSac(p), facing(dirF([-sx, 0, 0]), 0)), LIFT.part),
+          card: hc(['The ear-shaped articular surface on the medial side of the ilium, behind the iliac fossa (coloured where it faces the sacrum within 7 mm in this model)', '髂骨內側面、髂窩後方的耳狀關節面（著色為本模型中與薦骨相距 7 公釐以內的相對面）'], ['Articulates with the auricular surface of the sacrum at the sacro-iliac joint', '與薦骨耳狀面構成薦髂關節'])});
+        emitX(sex, {name: nm('iliac tuberosity'), zh: zz('髂粗隆'), parent, geometry: patch([hb], all(p => toSac(p) - TUB[0], p => TUB[1] - toSac(p), p => aurC[2] + .004 - p[2], p => p[1] - aurC[1] + .006, facing(dirF([-sx, .2, -.5]), .1)), LIFT.part),
+          card: hc(['The rough area on the medial side of the ilium above and behind the auricular surface', '髂骨內側面、耳狀面後上方的粗糙區'], ['Attachment of the interosseous and posterior sacro-iliac ligaments, the strongest bond between the hip bone and the sacrum', '骨間薦髂韌帶與薦髂後韌帶附著，是髖骨與薦骨間最強的連結'])});
+        // spines of the anterior and posterior borders of the ilium
+        const aiis = extremeOf(k.pts, unit([0, -.1, 1]), p => p[0] * sx > 0 && p[1] > k.c[1] + k.r + .004 && p[1] < k.ASIS[1] - .02 && Math.abs(p[0]) > Math.abs(k.SC[0]) + .04);
+        emitX(sex, {name: nm('anterior inferior iliac spine'), zh: zz('髂前下棘'), parent, geometry: patch([hb], ball(aiis, .006), LIFT.point),
+          card: hc(['A blunt projection on the anterior border of the ilium, below the anterior superior iliac spine and just above the acetabulum', '髂骨前緣、前上髂棘下方、髖臼正上方的鈍突'], ['Origin of the straight head of rectus femoris; the iliofemoral ligament attaches below it', '股直肌直頭起點；其下方有髂股韌帶附著'])});
+        const psis = extremeOf(k.pts, unit([sx * .1, .15, -1]), p => p[0] * sx > 0 && p[1] > aurC[1] - .01);
+        emitX(sex, {name: nm('posterior superior iliac spine'), zh: zz('髂後上棘'), parent, geometry: patch([hb], ball(psis, .007), LIFT.point),
+          card: hc(['The posterior end of the iliac crest, at the level of S2 (the dimple of the lower back)', '髂脊的後端，約平第二薦椎（下背部的小凹）'], ['Attachment of the posterior sacro-iliac ligaments and the sacrotuberous ligament; a landmark for the sacro-iliac joint and for bone-marrow biopsy', '薦髂後韌帶與薦粗隆韌帶附著；為薦髂關節與骨髓穿刺的定位標誌'])});
+        emitX(sex, {name: nm('posterior inferior iliac spine'), zh: zz('髂後下棘'), parent, geometry: patch([hb], ball(k.PB.piis, .006), LIFT.point),
+          card: hc(['A small projection on the posterior border of the ilium below the posterior superior iliac spine, at the upper end of the greater sciatic notch', '髂骨後緣、髂後上棘下方、坐骨大切跡上端的小突'], ['Marks the lower end of the auricular surface; the sacrotuberous ligament attaches nearby', '標示耳狀面下端；薦粗隆韌帶附著於其附近'])});
+        // gluteal lines on the outer surface of the ilium (not ridges of this mesh: drawn between measured points, 使用者 2026-11-21 lines rule)
+        const crestAt = z => extremeOf(k.pts, [0, 1, 0], p => p[0] * sx > 0 && Math.abs(p[2] - z) < .004);
+        const deep = k.PB.deep, side = q => [q[0] + sx * .03, q[1], q[2]];
+        const glut = (a, b, bulge) => smoothLine(onFace(hb, lerpN(a, b, 14, bulge).map(side), [sx, 0, 0]), 1, 2).map(p => U.onSurface(hb, p, 0));
+        const lineP = glut(add(crestAt(psis[2] + .045), [0, -.006, 0]), add(k.PB.piis, [0, .006, .012]), [0, 0, 0]);
+        const lineA = glut(add(crestAt(k.ASIS[2] - .04), [0, -.008, 0]), add(deep, [0, .02, .012]), [0, .012, -.01]);
+        const lineI = glut([0, (k.ASIS[1] + aiis[1]) / 2, aiis[2] - .008], [0, k.c[1] + k.r + .01, deep[2] + .02], [0, .006, 0]);
+        for (const [key, zh, line, where, role] of [
+          ['posterior gluteal line', '臀後線', lineP, ['The shortest of the three gluteal lines, running down from the iliac crest about 5 cm in front of the posterior superior iliac spine towards the greater sciatic notch', '三條臀線中最短的一條，由髂後上棘前方約 5 公分的髂脊向下走向坐骨大切跡'], ['Gluteus maximus arises behind it', '臀大肌起於其後方']],
+          ['anterior gluteal line', '臀前線', lineA, ['A curved line on the outer surface of the ilium, from the iliac crest about 4 cm behind the anterior superior iliac spine arching back and down to the greater sciatic notch', '髂骨外面的弧線，由前上髂棘後方約 4 公分的髂脊向後下彎到坐骨大切跡'], ['Gluteus medius arises between it and the posterior gluteal line', '臀中肌起於它與臀後線之間']],
+          ['inferior gluteal line', '臀下線', lineI, ['The lowest gluteal line, from just above the anterior inferior iliac spine running back above the acetabulum towards the greater sciatic notch', '最下方的臀線，由髂前下棘稍上方向後、經髖臼上方走向坐骨大切跡'], ['Gluteus minimus arises between it and the anterior gluteal line', '臀小肌起於它與臀前線之間']],
+        ]) emitX(sex, {name: nm(key), zh: zz(zh), parent, geometry: patch([hb], all(near(line, .001), outer), LIFT.line, THIN), card: hc(where, role)});
+        // pubis: the symphyseal face, the obturator groove and crest
+        const xm = Math.abs(k.SC[0]) - .0015;
+        emitX(sex, {name: nm('symphyseal surface of pubis'), zh: zz('恥骨聯合面'), parent, geometry: patch([hb], all(ball(k.SC, .028), facing(dirF([-sx, 0, 0]), .5), p => .003 - (Math.abs(p[0]) - xm)), LIFT.part),
+          card: hc(['The oval medial face of the body of the pubis', '恥骨體內側的橢圓形面'], ['Joined to its fellow by the fibrocartilaginous interpubic disc at the pubic symphysis', '以纖維軟骨性的恥骨間盤與對側相連，構成恥骨聯合'])});
+        const sectorK = (lo, hi) => p => { const a = k.ang(p); return Math.min(a - lo, hi - a) * .0004; };
+        emitX(sex, {name: nm('obturator groove'), zh: zz('閉孔溝'), parent, geometry: patch([hb], all(near(k.rim, .005), sectorK(60, 120), facing(dirF([0, -1, 0]), .15)), LIFT.line),
+          card: hc(['The groove on the under side of the superior pubic ramus at the top of the obturator foramen', '上恥骨枝下面、閉孔頂部的溝'], ['With the free edge of the obturator membrane it forms the obturator canal for the obturator nerve and vessels', '與閉孔膜的游離緣圍成閉孔管，供閉孔神經與血管通過'])});
+        // acetabulum: the socket is the sphere fitted to it (centre k.c, radius k.r); the fossa lies deeper than the sphere, the lunate surface on it
+        const toC = p => len(sub(p, k.c)), inSocket = facing(p => unit(sub(k.c, p)), .35);
+        const notch = extremeOf(k.H.tris.filter(t => Math.abs(toC(t.mid) - k.r) < .006 && dot(t.n, unit(sub(k.c, t.mid))) > .2).map(t => t.mid), [0, -1, 0]);
+        // the floor of the socket: the axis from the centre of the sphere to the middle of the socket surface; the fossa is the part of the floor within 28° of
+        // that axis tilted towards the notch, joined to the notch by a band 7 mm wide; the lunate surface is the rest of the socket
+        const sock = k.H.tris.filter(t => Math.abs(toC(t.mid) - k.r) < .004 && dot(t.n, unit(sub(k.c, t.mid))) > .35);
+        const axis = unit(sock.reduce((s, t) => add(s, sub(t.mid, k.c)), [0, 0, 0])), fd = unit(add(axis, mul(unit(sub(notch, k.c)), .6))), floorP = add(k.c, mul(fd, k.r));
+        const fossa = p => Math.max((Math.cos(28 * Math.PI / 180) - dot(unit(sub(p, k.c)), fd)) * -.05, .007 - polylineDistance([floorP, notch], p));
+        const sockF = all(p => k.r + .012 - toC(p), p => toC(p) - k.r + .004, inSocket);
+        emitX(sex, {name: nm('acetabular fossa'), zh: zz('髖臼窩'), parent, geometry: patch([hb], all(fossa, sockF), LIFT.part),
+          card: hc(['The rough, non-articular floor of the acetabulum, in the middle and lower part of the socket and open below into the acetabular notch', '髖臼底部粗糙、無關節面的部分，位於髖臼中下部，向下通到髖臼切跡'], ['Holds the fat pad and the ligament of the head of the femur', '容納脂肪墊與股骨頭韌帶'])});
+        emitX(sex, {name: nm('lunate surface of acetabulum'), zh: zz('髖臼月狀面'), parent, geometry: patch([hb], all(p => -fossa(p), sockF, p => len(sub(p, notch)) - .01), LIFT.part),
+          card: hc(['The horseshoe-shaped articular surface of the acetabulum around the fossa, open below at the acetabular notch', '髖臼圍繞髖臼窩的馬蹄形關節面，下方在髖臼切跡處開口'], ['Covered with hyaline cartilage; bears the head of the femur', '覆有透明軟骨，承托股骨頭'])});
+        // the margin: the lip just outside the cup (within 6 mm of the socket surface but not on it), not across the notch
+        const cupPts = sock.map(t => t.mid), nearCup = p => { let m = Infinity; for (const q of cupPts) { const d = len(sub(p, q)); if (d < m) m = d; } return m; };
+        emitX(sex, {name: nm('acetabular margin'), zh: zz('髖臼緣'), parent, geometry: patch([hb], (p, n) => { if (Math.abs(toC(p) - k.r) < .004 && n && dot(n, unit(sub(k.c, p))) > .35) return -.001;
+          return Math.min(.006 - nearCup(p), k.r + .015 - toC(p), len(sub(p, notch)) - .012); }, LIFT.rim),
+          card: hc(['The raised rim of the acetabulum, interrupted below by the acetabular notch', '髖臼隆起的邊緣，下方由髖臼切跡中斷'], ['Attachment of the acetabular labrum, which deepens the socket', '髖臼唇附著，加深髖臼'])});
+        emitX(sex, {name: nm('acetabular notch'), zh: zz('髖臼切跡'), parent, geometry: patch([hb], all(ball(notch, .009), p => .006 - Math.abs(toC(p) - k.r - .002)), LIFT.point),
+          card: hc(['The gap in the lower margin of the acetabulum, continuous with the acetabular fossa', '髖臼下緣的缺口，與髖臼窩相連'], ['Bridged by the transverse acetabular ligament; the acetabular branch of the obturator artery passes under it to the head of the femur', '由髖臼橫韌帶跨越；閉孔動脈髖臼支由其下方進入至股骨頭'])});
+        const seg = k.rim.filter(p => { const a = k.ang(p); return a > 15 && a < 110; }).sort((p, q) => k.ang(p) - k.ang(q));
+        const crest = smoothLine([k.PT, ...onFace(hb, seg.map(p => add(p, [0, .004, 0])), [0, -.2, 1])], 1, 2).map(p => U.onSurface(hb, p, 0));
+        emitX(sex, {name: nm('obturator crest'), zh: zz('閉孔嵴'), parent, geometry: patch([hb], all(near(crest, .001), facing(dirF([0, -.2, 1]), -.2)), LIFT.line, THIN),
+          card: hc(['A ridge from the pubic tubercle back to the acetabular notch, the lower border of the front of the superior pubic ramus just above the obturator foramen', '由恥骨結節向後到髖臼切跡的骨嵴，為上恥骨枝前面的下緣、位於閉孔上方'], ['Attachment of the pubofemoral ligament', '恥股韌帶附著'])});
+      }
+      // sacrum: auricular surfaces and tuberosities, base and apex, crests on the back, ridges on the front, the canal
+      const sideOf = p => p[0] > 0 ? 'Left' : 'Right', hipOf = p => K[sideOf(p)].hb;
+      emitX(sex, {name: 'Auricular surface of sacrum', zh: '薦骨耳狀面', parent: 'Sacrum', geometry: patch([sacrum], all(p => AUR - U.distTo(hipOf(p))(p), (p, n) => n ? (dot(n, [Math.sign(p[0]), 0, 0])) * .01 : .01), LIFT.part),
+        card: sCard(['The ear-shaped articular surface on each side of the sacrum (coloured where it faces the ilium within 7 mm in this model)', '薦骨兩側的耳狀關節面（著色為本模型中與髂骨相距 7 公釐以內的相對面）'], ['Articulates with the auricular surface of the ilium at the sacro-iliac joint', '與髂骨耳狀面構成薦髂關節'])});
+      emitX(sex, {name: 'Sacral tuberosity', zh: '薦骨粗隆', parent: 'Sacrum', geometry: patch([sacrum], all(p => U.distTo(hipOf(p))(p) - TUB[0], p => TUB[1] - U.distTo(hipOf(p))(p), p => aurS[sideOf(p)][2] + .004 - p[2], (p, n) => n ? (dot(n, unit([Math.sign(p[0]), 0, -1])) - .1) * .01 : .01), LIFT.part),
+        card: sCard(['The rough area on each side of the back of the sacrum behind the auricular surface', '薦骨背面兩側、耳狀面後方的粗糙區'], ['Attachment of the interosseous and posterior sacro-iliac ligaments, facing the iliac tuberosity', '骨間與後薦髂韌帶附著，與髂粗隆相對'])});
+      emitX(sex, {name: 'Base of sacrum', zh: '薦骨底', parent: 'Sacrum', geometry: patch([sacrum], all(p => sBody - Math.abs(p[0]), p => p[1] - (PR[1] - .012), p => p[2] - (PR[2] - .035), facing(dirF([0, 1, .3]), .6)), LIFT.area),
+        card: sCard(['The upper surface of the first sacral vertebra, facing up and forwards; its anterior edge is the sacral promontory (coloured on the body of S1: the alae on each side have their own mark)', '第一薦椎的上面，朝向前上方；前緣即薦骨岬（著色於第一薦椎椎體上面；兩側的薦骨翼另有標示）'], ['Joined to the fifth lumbar vertebra by the lumbosacral intervertebral disc', '以腰薦椎間盤與第五腰椎相接'])});
+      const supArt = [-1, 1].map(s => extremeOf(sPts, unit([0, 1, -.2]), p => p[0] * s > .012 && p[0] * s < .035 && p[2] < PR[2] - .035));
+      emitX(sex, {name: 'Superior articular process of sacrum', zh: '薦骨上關節突', parent: 'Sacrum', geometry: patch([sacrum], p => Math.max(...supArt.map(q => .008 - len(sub(p, q)))), LIFT.point),
+        card: sCard(['The two processes rising from the back of the base of the sacrum, behind the alae', '由薦骨底後部、薦骨翼後方向上伸出的兩個突起'], ['Articulate with the inferior articular processes of the fifth lumbar vertebra (lumbosacral facet joints)', '與第五腰椎下關節突構成腰薦小面關節'])});
+      const apex = sex === 'female' ? extremeOf(sPts, [0, -1, 0]) : U.onSurface(sacrum, at(sPts, p => Math.abs(p[0]) < .01 && Math.abs(p[1] - tipY) < .002), 0);
+      emitX(sex, {name: 'Apex of sacrum', zh: '薦骨尖', parent: 'Sacrum', geometry: patch([sacrum], ball(apex, .006), LIFT.point),
+        card: sCard(['The narrow lower end of the sacrum (in male mode the coccyx is part of the same mesh: the mark sits at the junction)', '薦骨窄小的下端（男性模式中尾骨與薦骨為同一網格，標示位於兩者交界）'], ['Articulates with the coccyx at the sacrococcygeal joint', '於薦尾關節與尾骨相接'])});
+      // crests on the back: the median crest on the midline, the intermediate crests just medial to the posterior foramina, the lateral crests just lateral to them
+      const pf = sPts.filter(p => back.has(p) && back.seen(p) && lateralCols(p, .010, .036) > 0 && p[1] > tipY + .004 && p[1] < sTop - .015).map(p => Math.abs(p[0])).sort((a, b) => a - b);
+      const xin = pf[Math.floor(pf.length * .1)], xout = pf[Math.floor(pf.length * .9)], ys = Array.from({length: 16}, (_, i) => tipY + .025 + (sTop - .03 - tipY - .025) * i / 15);
+      const backLine = x => smoothLine(onFace(sacrum, ys.map(y => [x, y, Sa.lo[2]]), [0, .2, -1]), 1, 2).map(p => U.onSurface(sacrum, p, 0)), backF = facing(dirF([0, .2, -1]), .2);
+      const crests = [['Median sacral crest', '薦正中嵴', [backLine(0)], ['The ridge on the midline of the back of the sacrum, the fused spinous processes of the upper sacral vertebrae', '薦骨背面正中的骨嵴，為上位薦椎棘突的癒合'], ['Attachment of the thoracolumbar fascia and erector spinae', '胸腰筋膜與豎脊肌附著']],
+        ['Intermediate sacral crest', '薦中間嵴', [backLine(xin - .003), backLine(-(xin - .003))], ['The row of tubercles on each side of the back of the sacrum just medial to the posterior sacral foramina, the fused articular processes', '薦骨背面兩側、後薦孔內側的一列結節，為關節突的癒合'], ['Its lower end forms the sacral cornua; attachment of the multifidus', '其下端形成薦角；多裂肌附著']],
+        ['Lateral sacral crest', '薦外側嵴', [backLine(xout + .004), backLine(-(xout + .004))], ['The row of tubercles on each side of the back of the sacrum lateral to the posterior sacral foramina, the fused transverse processes', '薦骨背面兩側、後薦孔外側的一列結節，為橫突的癒合'], ['Attachment of the posterior sacro-iliac and sacrotuberous ligaments', '薦髂後韌帶與薦粗隆韌帶附著']]];
+      for (const [name, zh, lines, where, role] of crests) emitX(sex, {name, zh, parent: 'Sacrum', geometry: patch([sacrum], all(p => Math.max(...lines.map(l => near(l, .001)(p))), backF), LIFT.line, THIN), card: sCard(where, role)});
+      // transverse ridges on the pelvic surface: one across the fused bodies at the level of each pair of anterior foramina
+      // the anterior foramina: the pits of the front, per 1.5 mm of height; the levels are the peaks of that profile at least 8 mm apart (four pairs)
+      const ff = sPts.filter(p => front.has(p) && front.seen(p) && lateralCols(p, .008, .042) > 0 && p[1] > tipY + .004 && p[1] < PR[1] - .012);
+      const BIN = .0015, y0 = Math.min(...ff.map(p => p[1])), prof = [];
+      for (const p of ff) { const b = Math.floor((p[1] - y0) / BIN); prof[b] = (prof[b] ?? 0) + 1; }
+      const sm = Array.from({length: prof.length}, (_, i) => [-2, -1, 0, 1, 2].reduce((t, d) => t + (prof[i + d] ?? 0), 0)), top = Math.max(...sm);
+      const peaks = sm.map((v, i) => ({v, y: y0 + (i + .5) * BIN})).filter((q, i) => q.v >= top * .08 && q.v >= (sm[i - 1] ?? 0) && q.v >= (sm[i + 1] ?? 0)).sort((a, b) => b.v - a.v);
+      const levels = []; for (const q of peaks) if (levels.length < 4 && levels.every(y => Math.abs(y - q.y) >= .008)) levels.push(q.y);
+      const nF = unit([0, -.25, 1]), ridges = levels.map(y => { const xi = Math.min(...ff.filter(p => Math.abs(p[1] - y) < .002).map(p => Math.abs(p[0])));
+        return smoothLine(onFace(sacrum, Array.from({length: 9}, (_, i) => [-xi + 2 * xi * i / 8, y, PR[2]]), nF), 1, 2).map(p => U.onSurface(sacrum, p, 0)); });
+      emitX(sex, {name: 'Transverse ridges of sacrum', zh: '薦骨橫線', parent: 'Sacrum', geometry: patch([sacrum], all(p => Math.max(...ridges.map(l => near(l, .001)(p))), facing(dirF(nF), .2)), LIFT.line, THIN),
+        card: sCard(['Four transverse ridges across the pelvic surface of the sacrum, ending at the anterior sacral foramina (drawn at the level of each pair of foramina)', '薦骨盆面上的四條橫嵴，兩端止於前薦孔（畫在每對前薦孔的高度）'], ['Mark the fusion of the bodies of the five sacral vertebrae', '標示五個薦椎椎體的癒合處'])});
+      // the sacral canal inside the bone cannot be seen: its upper opening behind the body of S1 is coloured (its lower opening is the sacral hiatus)
+      const topView = foramina([0, 1, -.4]);
+      emitX(sex, {name: 'Sacral canal', zh: '薦管', parent: 'Sacrum', geometry: patch([sacrum], (p, n) => Math.min(topView.has(p) && topView.seen(p) ? .002 : -.002, .012 - Math.abs(p[0]), p[1] - (sTop - .035), PR[2] - .02 - p[2], p[2] - (PR[2] - .05)), LIFT.rim),
+        card: sCard(['The continuation of the vertebral canal through the sacrum (inside the bone; the coloured part is its upper opening behind the body of S1, the lower opening is the sacral hiatus)', '椎管在薦骨內的延續（位於骨內；著色為其在第一薦椎椎體後方的上口，下口即薦骨裂孔）'], ['Contains the cauda equina, the filum terminale and the lower end of the dural sac; the sacral nerves leave it through the sacral foramina', '容納馬尾、終絲與硬膜囊下端；薦神經由薦孔離開'])});
+    }
   }
   // ---------- landmarks of the abdominal wall on the thoracic cage (one set of bones for both sexes)
   // `bridges`: thin schematic lines that join the patches of one mark across a gap where the atlas has no bone (the costal cartilages of ribs 8 to 10; 使用者
@@ -369,5 +489,12 @@ export default function pelvisRegions(U) {
     thor('Jugular notch', '頸靜脈切跡', man, null, patch([man], ball(notch, .0075), LIFT.point),
       card('manubrium of the sternum', '胸骨柄', ['The notch in the upper border of the manubrium between the medial ends of the clavicles (suprasternal notch)', '胸骨柄上緣、兩側鎖骨內側端之間的切跡（胸骨上切跡）'], ['Lies at the level of T2; the trachea can be felt just above it; a reference point of the anterior trunk', '約平 T2；其上方可摸到氣管；前胸壁的參考點']));
   }
+  extras.set(U, extra);
   return out;
+}
+
+/** The bony landmarks of the exam list added on 2026-12-12 (built with the marks above, returned separately so they can go after every other structure). */
+export function pelvisBoneLandmarks(U) {
+  if (!extras.has(U)) pelvisRegions(U);
+  return extras.get(U);
 }

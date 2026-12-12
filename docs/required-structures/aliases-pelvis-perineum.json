@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "aliases": [
+  {
+   "id": "RS-P-0011",
+   "site": "Left arcuate line",
+   "kind": "synonym"
+  },
+  {
+   "id": "RS-P-0034",
+   "site": "Sacral horns",
+   "kind": "synonym"
+  }
+ ]
+}
