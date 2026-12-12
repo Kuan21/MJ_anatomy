@@ -100,7 +100,9 @@ for(const part of atlas.parts){
   if(drift<.0015){positions=Buffer.from(m.positions.buffer);normals=Buffer.from(m.normals.buffer);indices=Buffer.from(m.indices.buffer);part.vertexCount=m.positions.length/3;part.indexCount=m.indices.length;part.smoothed=true;smoothedParts++;}
   else skippedParts.push(part.name);
  }
- if(!part.resweep&&(tapersBy.has(part.id)||flaresBy.has(part.id))&&(part.system==='arterial'||part.system==='venous')&&!hashBound.has(part.id)&&!hashBound.has(part.name)){
+ // an external iliac vessel cut at the top of the femoral vessel (groinCut) has a mesh of its own (other vertices than the source): its ends keep the old cone, as before the abdomen and pelvis ends were rounded
+ if(part.groinCut)for(const t of [...(tapersBy.get(part.id)??[]),...(flaresBy.get(part.id)??[])])unshaped.push(tipKey(t.row));
+ else if(!part.resweep&&(tapersBy.has(part.id)||flaresBy.has(part.id))&&(part.system==='arterial'||part.system==='venous')&&!hashBound.has(part.id)&&!hashBound.has(part.name)){
   const f32=new Float32Array(positions.buffer.slice(positions.byteOffset,positions.byteOffset+positions.length)),u32=new Uint32Array(indices.buffer.slice(indices.byteOffset,indices.byteOffset+indices.length));
   const moved=shapeVesselTips(f32,tapersBy.get(part.id),flaresBy.get(part.id),u32);
   if(!moved.size)for(const t of tapersBy.get(part.id)??[])unshaped.push(tipKey(t.row));

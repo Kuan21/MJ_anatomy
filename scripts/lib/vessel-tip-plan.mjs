@@ -16,6 +16,8 @@ const root = new URL('../../', import.meta.url), file = f => fileURLToPath(new U
 export const tipKey = row => `${row.id}@${row.at.map(x => Math.round(x * 1e5)).join(',')}`;
 /** The vessels of the pelvis and perineum, by name (the region label puts most of them in the abdomen or the hip; owner's decision 2026-11-17: the name decides, 41 vessels in the atlas). app/biomechanics-v2/body-motion.ts keeps the same list for the hip skinning. */
 export const PELVIC_VESSELS = /iliac|gluteal|pudendal|obturator|sacral|vesical|rectal|uterine|vaginal|ovarian|testicular|prostat|penile|clitoral|perineal|iliolumbar|labial|scrotal|bulb|crural/i;
+/** The vessels of the abdominal organs, by name (the region label puts the liver's veins at the height of the chest). */
+export const ABDOMINAL_VISCERAL_VESSELS = /hepatic|portal|splenic|gastric|gastroepiploic|mesenteric|renal|celiac|cystic|pancreat|duoden|colic|jejunal|ileal|ileocolic|adrenal/i;
 export const STUB_RADIUS = .0032, LOST_GAP_RADIUS = .005;   // head and neck, neck root: an end of up to 3.2 mm radius is rounded too, down to half a radius long
 export const FADE_RADIUS = .0018, FLARE_MAX_RADIUS = .0018, FLARE_END_CLEAR = .003, GAP_MM = 12;
 
@@ -71,8 +73,12 @@ const vesselContinues = (parts, id, frame, ahead) => continuesAhead(geom(parts.g
  * @returns {buried: [{id, row, center, radius}] (ends inside the vessel's own trunk: left alone), tapers: [{id, row, center, dir, radius, length}], flares: [{id, row, center, dir, radius, reach}], keep}
  */
 export async function planTips(rows = auditEnds()) {
-  const keep = await keepOldEnds(), {anatomicalRegion} = await regionTools(), parts = new Map(atlas.parts.map(p => [p.id, p])), surfaces = new Map();
-  const stubScope = new Map(); const inStubScope = id => { if (!stubScope.has(id)) stubScope.set(id, anatomicalRegion(parts.get(id)) === 'head-neck' || NECK_ROOT_ARM_RIG.includes(id)); return stubScope.get(id); };
+  const keep = await keepOldEnds(), {anatomicalRegion, anatomicalSubregion} = await regionTools(), parts = new Map(atlas.parts.map(p => [p.id, p])), surfaces = new Map();
+  // head and neck, the neck root, the abdominal cavity and the pelvis and perineum (second exam): any end of up to 3.2 mm radius is rounded, not only those up to 1.8 mm
+  const stubScope = new Map(); const inStubScope = id => {
+    if (!stubScope.has(id)) { const p = parts.get(id), region = anatomicalRegion(p); stubScope.set(id, region === 'head-neck' || NECK_ROOT_ARM_RIG.includes(id) || (region === 'trunk' && /^(abdomen|pelvis)$/.test(anatomicalSubregion(p))) || PELVIC_VESSELS.test(p.name) || ABDOMINAL_VISCERAL_VESSELS.test(p.name)); }
+    return stubScope.get(id);
+  };
   const surface = id => { if (!surfaces.has(id)) { const g = geom(parts.get(id)); surfaces.set(id, weldSurface(g.pos, g.idx)); } return surfaces.get(id); };
   const tapers = [], flares = [], buried = [];
   for (const row of rows) {
