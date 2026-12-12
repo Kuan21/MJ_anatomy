@@ -70,7 +70,7 @@ const parts: OrganPartDef[] = [
     rel: b('It lies in the upper recess of the lesser sac; its caudate process joins it to the right lobe behind the porta.', '位在網膜囊上隱窩內；尾狀突在肝門後方把它與右葉連起來。'),
     blood: b('Branches from both the right and left hepatic arteries and portal branches; it drains directly into the inferior vena cava by small veins.', '同時接受左、右肝動脈與門靜脈分支；以小靜脈直接注入下腔靜脈。'),
   }, {mark: zone('Liver', 41, 42), schematic: true}),
-  part('Porta hepatis', 'Porta hepatis', '肝門', 'marks', '#2f3437', {
+  part('Porta hepatis', 'Porta hepatis', '肝門', 'marks', '#5a2e24', {
     loc: b('A transverse fissure about 5 cm long on the visceral surface, between the quadrate lobe in front and the caudate lobe behind. Marked here around the division of the portal vein.', '臟面上長約 5 公分的橫裂，前方是方形葉，後方是尾葉。這裡標示在肝門靜脈分叉處周圍。'),
     contents: b('The portal vein (behind), the right and left hepatic arteries and the hepatic ducts (in front), hepatic nerves and lymph vessels; the lesser omentum attaches to its edges.', '肝門靜脈（後方）、左右肝動脈與左右肝管（前方）、肝神經與淋巴管；小網膜附著在它的邊緣。'),
     rel: b('It is the hilum of the liver: all structures except the hepatic veins enter or leave here.', '它是肝的門：除了肝靜脈以外，所有結構都由此出入。'),

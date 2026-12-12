@@ -122,7 +122,7 @@ const parts: OrganPartDef[] = [
     fn: b('Slows the passage of contents into the caecum and limits reflux from it.', '減慢內容物進入盲腸，並限制逆流。'),
     rel: b('It lies at the junction of the caecum and ascending colon.', '位在盲腸與升結腸交界處。'),
   }, {mark: line('Colon', 4), schematic: true}),
-  part('Anus', 'Anus', '肛門', 'marks', '#2f3437', {
+  part('Anus', 'Anus', '肛門', 'marks', '#6e4038', {
     loc: b('The lower opening of the anal canal, in the perineum about 4 cm in front of the tip of the coccyx. Marked here around the lower end of the model.', '肛管的下開口，位在會陰、尾骨尖前方約 4 公分處。這裡標示在模型下端周圍。'),
     rel: b('Surrounded by the external anal sphincter and the skin of the perineum.', '周圍有肛門外括約肌與會陰皮膚。'),
     nerve: b('Inferior rectal nerves (from the pudendal nerve).', '下直腸神經（來自陰部神經）。'),
