@@ -1041,6 +1041,10 @@
   - `git fetch` 後 main 前進到 ff072b01（#627 核對報告，只改 `docs/qa-report.md` 與核對工作階段的登記檔），`git merge-tree` 確認無衝突、main 沒有刪檔或改名，已用一般 merge 併入本分支；`work/`、`supplement-stream.json.gz` 仍缺。
   - 本機通過：七個 `test-centreline-*`、`test-vessel-resweep`、`check-no-notes`、`check:zh`（395 個檔）。其餘仍等「待我決定」。
 
+- 2026-12-12（第二百一十四次）：只查狀態，沒有改程式、模型、解剖內容或網站。
+  - `git fetch` 後 main 仍是 ff072b01（已在本分支），不用合併；`work/`、`supplement-stream.json.gz` 仍缺。
+  - 本機通過：七個 `test-centreline-*`、`test-vessel-resweep`、`check-no-notes`、`check:zh`（395 個檔）。不需生成檔、不改網站的 S5 工作已做完，其餘仍等「待我決定」。
+
 ## 進行中／等審核
 - S2 A–G、S3、S4、S6 相關工作都已有 PR（見上），等使用者審核。
 
