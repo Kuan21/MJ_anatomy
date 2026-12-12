@@ -46,9 +46,12 @@ export default function pelvisOrganRegions(U) {
     const urTop = extremeOf(pointsOf(M(ur)), [0, 1, 0]), N = bp.reduce((a, p) => len(sub(p, urTop)) < len(sub(a, urTop)) ? p : a);
     const A = extremeOf(bp, unit([0, .5, 1]));
     // the ureteric orifices lie at the upper lateral corners of the trigone, on the base of the bladder; the ureterovesical junction is where the ureter meets the bladder
-    const uv = side => { const u = `${side} ureter @${sex}`, sx = side === 'Left' ? 1 : -1, low = extremeOf(pointsOf(M(u)), [0, -1, 0]);
-      // the two meshes may not quite touch: the junction is drawn where they come nearest (gap = their distance there)
-      return {u, low, gap: Math.min(.008, U.distTo(bl)(low)), at: extremeOf(bp, unit([sx * .55, -.25, -1]), p => p[1] < B.c[1] + .15 * s)}; };
+    const uv = side => { const u = `${side} ureter @${sex}`, sx = side === 'Left' ? 1 : -1;
+      // the two meshes may not quite touch: the junction is drawn where they come nearest (the point of the ureter nearest the bladder; gap = their distance there).
+      // (not the lowest point of the ureter: the male ureters of the atlas run on below and behind the bladder, 5 mm from it on the left and 16 mm on the right, so the
+      // left mark spread over the whole posterior wall and the right one found no bladder within reach)
+      const up = pointsOf(M(u)), toBl = U.distTo(bl), dd = up.map(p => toBl(p)), gap = Math.min(...dd), low = up[dd.indexOf(gap)];
+      return {u, low, gap: Math.min(.008, gap), at: extremeOf(bp, unit([sx * .55, -.25, -1]), p => p[1] < B.c[1] + .15 * s)}; };
     const UL = uv('Left'), UR = uv('Right');
     const sys = 'urinary', parent = 'Urinary bladder', bc = (where, role) => card('Urinary bladder', '膀胱', where, role);
     const apex = ball(A, .3 * s), neck = ball(N, .22 * s), fundus = all(facing([0, -.3, -1], .3), p => B.c[1] + .1 * s - p[1]);
