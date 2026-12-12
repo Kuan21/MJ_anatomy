@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1380,
+  "have": 1383,
   "findability": 0,
-  "missing": 1008,
+  "missing": 1005,
   "landmark": 215,
   "noise": 650
  },
@@ -6781,6 +6781,14 @@
      "system": "arterial"
     },
     {
+     "term": "Ovarian arteries",
+     "zh": "卵巢動脈",
+     "kind": "exact",
+     "model": "Right ovarian artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "pyramidal right gland",
      "zh": "金字塔形右腺",
      "kind": "contained",
@@ -7766,10 +7774,6 @@
     {
      "term": "gonadal artery",
      "zh": "生殖腺的分支"
-    },
-    {
-     "term": "Ovarian arteries",
-     "zh": "卵巢動脈"
     },
     {
      "term": "crescent-shaped left gland",
@@ -15025,6 +15029,14 @@
      "system": "serous"
     },
     {
+     "term": "Ovarian a",
+     "zh": "卵巢動脈",
+     "kind": "exact",
+     "model": "Right ovarian artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Superior rectal a",
      "zh": "上直腸動脈",
      "kind": "exact",
@@ -15231,6 +15243,14 @@
      "model": "Right lumbosacral trunk",
      "source": "paokao",
      "system": "nervous"
+    },
+    {
+     "term": "Ovarian artery",
+     "zh": "卵巢動脈",
+     "kind": "exact",
+     "model": "Right ovarian artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "Ovarian br",
@@ -15712,10 +15732,6 @@
      "zh": null
     },
     {
-     "term": "Ovarian a",
-     "zh": "卵巢動脈"
-    },
-    {
      "term": "Median sacral a",
      "zh": "正中薦動脈"
     },
@@ -15798,10 +15814,6 @@
     {
      "term": "Nutrient artery",
      "zh": null
-    },
-    {
-     "term": "Ovarian artery",
-     "zh": "卵巢動脈"
     },
     {
      "term": "brim. B. The pubic arch",
@@ -17981,11 +17993,27 @@
    "lecture": "骨盆會陰 II",
    "have": [
     {
+     "term": "Ovarian a",
+     "zh": "卵巢動脈",
+     "kind": "exact",
+     "model": "Right ovarian artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Sup. rectal a",
      "zh": "上直腸動脈",
      "kind": "exact",
      "model": "Superior rectal artery",
      "source": "atlas",
+     "system": "arterial"
+    },
+    {
+     "term": "Ovarian artery",
+     "zh": "卵巢動脈",
+     "kind": "exact",
+     "model": "Right ovarian artery",
+     "source": "paokao",
      "system": "arterial"
     },
     {
@@ -18816,16 +18844,8 @@
    "findability": [],
    "missing": [
     {
-     "term": "Ovarian a",
-     "zh": "卵巢動脈"
-    },
-    {
      "term": "Median sacral a",
      "zh": "正中薦動脈"
-    },
-    {
-     "term": "Ovarian artery",
-     "zh": "卵巢動脈"
     },
     {
      "term": "Sup. Vesical a",

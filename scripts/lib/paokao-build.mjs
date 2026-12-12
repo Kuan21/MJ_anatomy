@@ -22,6 +22,7 @@ import ligamentsLowerLimb from '../paokao-structures/ligaments-lower-limb.mjs';
 
 import perinealMuscles from '../paokao-structures/perineal-muscles.mjs';
 import perinealDeep from '../paokao-structures/perineal-deep.mjs';
+import ovarianVessels from '../paokao-structures/ovarian-vessels.mjs';
 import crusPenis from '../paokao-structures/crus-penis.mjs';
 import membranousUrethra from '../paokao-structures/membranous-urethra.mjs';
 import headBoneLandmarks from '../paokao-structures/head-bone-landmarks.mjs';
@@ -48,6 +49,7 @@ export function buildAll() {
   lateSpecs.push(...perinealDeep(U, specs));   // after the muscles: last in the list, ids of everything before stay as they are
   lateSpecs.push(...pelvisRegions(U));   // the region marks of the pelvis (scripts/paokao-structures/pelvis-regions.mjs), after everything else so earlier ids stay
   lateSpecs.push(...lumbosacralPlexus(U));   // lumbar and sacral plexuses, lumbosacral trunk, lumbar/sacral sympathetic trunk, pelvic plexus (scripts/paokao-structures/lumbosacral-plexus.mjs)
+  lateSpecs.push(...ovarianVessels(U));   // left and right ovarian artery and vein (female): upper course from the testicular partners, then the suspensory ligament of the ovary (scripts/paokao-structures/ovarian-vessels.mjs)
   lateSpecs.push(...crusPenis(U));   // last again: ids of everything before stay as they are
   lateSpecs.push(...membranousUrethra(U, [...specs, ...lateSpecs]));   // membranous urethra (patches on the urethra): after the sphincters it reads
   lateSpecs.push(...headneckGlands());   // thyroid, parathyroid and parotid glands from the Z-Anatomy visceral model (scripts/paokao-structures/headneck-glands.mjs), last so earlier ids stay
