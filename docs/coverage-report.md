@@ -166,7 +166,7 @@
 
 ## 生殖系統＋喉　`20250411_解剖_生殖系統_曾__喉部_陳___W8`
 
-已有 40　·　UI 搵唔到 0　·　模型冇 58　·　骨標誌 6　·　雜訊 17
+已有 41　·　UI 搵唔到 0　·　模型冇 57　·　骨標誌 6　·　雜訊 17
 
 **三、模型冇**
 
@@ -180,7 +180,6 @@
 - pampiniform venous plexus（內有蔓狀靜脈叢）
 - Vaginal cavity
 - Ejaculatory Duct
-- bulbo-urethral glands
 - spiral artery
 - Modified sweat gland（皮膚系統的特化汗腺）
 - Tubuloalveolar exocrine gland（泡狀的複合式外分泌腺）
@@ -1121,7 +1120,7 @@
 
 ## 骨盆會陰 II　`解剖_1201`
 
-已有 104　·　UI 搵唔到 0　·　模型冇 142　·　骨標誌 24　·　雜訊 54
+已有 105　·　UI 搵唔到 0　·　模型冇 141　·　骨標誌 24　·　雜訊 54
 
 **三、模型冇**
 
@@ -1175,7 +1174,6 @@
 - superficial perineal pouch（會陰淺陷凹）
 - Compressor urethrae muscle（生是尿道壓迫肌）
 - Obturator fascia（閉孔筋膜）
-- Bulbourethral glands（尿道球腺）
 - Compressor urethrae m（兩條斜走的尿道壓迫肌）
 - Urethrovaginal sphincter m（尿道陰道括約肌）
 - Perineal branches

@@ -99,7 +99,13 @@ export default function perinealDeep(U, prior) {
     const holes = [hole(uret, female ? .0045 : .0050, female ? .0045 : .0050)]; if (female) holes.push(hole([vag[0], vag[1], vag[2] - .003], .0105, .0070));
     // the membrane: a trapezoid between the rami (top edge at the symphysis, base along the line of the tuberosities), inset 3 mm from the bone
     const tl = uv(TL), tr = uv(TR), sl = uv(SL), sr = uv(SR);
-    const contour = [[sr[0] + .003, sr[1]], [sl[0] - .003, sl[1]], [tl[0] - .004, tl[1] - .003], [tr[0] + .004, tr[1] - .003]];
+    let contour = [[sr[0] + .003, sr[1]], [sl[0] - .003, sl[1]], [tl[0] - .004, tl[1] - .003], [tr[0] + .004, tr[1] - .003]];
+    // the female membrane is cut short at its two back corners: each acute lateral angle is replaced by a short cut that starts 30 % up the side before the corner and ends 12 % along the back edge,
+    // so the back edge is narrower and the angles open out; the free back border of the membrane does not reach the tuberosities in the female
+    if (female) {
+      const lerp2 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], [c0, c1, c2, c3] = contour;
+      contour = [c0, c1, lerp2(c1, c2, .7), lerp2(c2, c3, .12), lerp2(c3, c2, .12), lerp2(c0, c3, .7)];
+    }
     // winding for ShapeUtils: any, it is reordered inside; the slab fixes the triangle winding itself
     out.push({name: 'Perineal membrane', zh: '會陰膜', system: 'connective', kind: 'fascia-dense', ...tag, geometry: [slab(O, eu, ev, n, contour, holes, .002)], card: female ? CARD.membrane : CARD.membraneMale, refs: []});
 
