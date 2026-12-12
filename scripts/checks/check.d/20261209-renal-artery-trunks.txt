@@ -1,0 +1,1 @@
+node scripts/patch-renal-artery-trunks.mjs --report >/dev/null && node scripts/test-renal-artery-trunks.mjs
