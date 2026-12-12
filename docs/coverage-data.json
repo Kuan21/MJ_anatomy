@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1382,
+  "have": 1383,
   "findability": 0,
-  "missing": 1006,
+  "missing": 1005,
   "landmark": 215,
   "noise": 650
  },
@@ -11947,6 +11947,14 @@
      "model": "Right ramus of mandible",
      "source": "paokao",
      "system": "skeletal"
+    },
+    {
+     "term": "glabella",
+     "zh": "眉間",
+     "kind": "exact",
+     "model": "Glabella",
+     "source": "paokao",
+     "system": "skeletal"
     }
    ],
    "findability": [],
@@ -12146,10 +12154,6 @@
     {
      "term": "communication",
      "zh": "交通"
-    },
-    {
-     "term": "glabella",
-     "zh": "眉間"
     },
     {
      "term": "meningitis",
@@ -12623,8 +12627,8 @@
     {
      "term": "Pterygoid process",
      "zh": "翼突",
-     "kind": "contained",
-     "model": "Right medial plate of pterygoid process",
+     "kind": "exact",
+     "model": "Right pterygoid process",
      "source": "paokao",
      "system": "skeletal"
     },
