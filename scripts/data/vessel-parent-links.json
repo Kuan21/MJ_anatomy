@@ -306,6 +306,12 @@
    "parent": "% internal pudendal artery",
    "sided": true,
    "why": "The internal pudendal artery ends in the deep perineal pouch by dividing into the dorsal artery of the penis and the deep artery of the penis."
+  },
+  {
+   "child": "% paraumbilical veins",
+   "parent": "Trunk of left portal vein",
+   "sided": true,
+   "why": "The paraumbilical veins run in the round ligament of the liver and end in the left portal vein; at the umbilicus they also join the superficial epigastric veins, so they link the portal and systemic venous systems."
   }
  ]
 }
