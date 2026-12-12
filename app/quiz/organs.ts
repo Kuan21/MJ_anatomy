@@ -45,7 +45,7 @@ export const ORGAN_QUIZ: Record<OrganId, OrganQuiz> = {
     blurb: '肝的四葉、肝門、裸區與韌帶、膽囊各部、肝內外膽管，以及肝的動脈、門靜脈、肝靜脈與神經',
     scope: '採用肝、膽囊與膽道的詳細模型（解剖姿勢，由前方觀看）。肝葉、膽囊各部、肝門、裸區與韌帶附著處都是標示在同一個器官模型表面上的位置，邊界為示意；肝圓韌帶、靜脈韌帶、膽囊動脈、膽囊靜脈與肝叢是依一般描述畫成的示意索或示意管。',
     frame: {x: .15, z: [-.06, .12]},
-    sections: [section('all', '全部', 'All'), section('zones', '肝葉與膽囊各部', 'Lobes and parts'), section('marks', '肝門、裸區與腹膜附著', 'Porta hepatis, bare area and peritoneal attachments'), section('ligaments', '肝的韌帶', 'Ligaments of the liver'), section('ducts', '膽管', 'Bile ducts'), section('arteries', '動脈', 'Arteries'), section('veins', '靜脈', 'Veins'), section('nerves', '神經', 'Nerves')],
+    sections: [section('all', '全部', 'All'), section('zones', '肝葉與膽囊各部', 'Lobes and parts'), section('segments', '肝段（表面著色）', 'Couinaud segments'), section('spaces', '三角與隱窩', 'Triangle and recesses'), section('marks', '肝門、裸區與腹膜附著', 'Porta hepatis, bare area and peritoneal attachments'), section('ligaments', '肝的韌帶', 'Ligaments of the liver'), section('ducts', '膽管', 'Bile ducts'), section('arteries', '動脈', 'Arteries'), section('veins', '靜脈', 'Veins'), section('nerves', '神經', 'Nerves')],
   },
   bladder: {
     label: '膀胱', english: 'Urinary bladder', tag: '膀胱篇', blurb: '膀胱的尖、體、底、頸，膀胱三角、輸尿管間嵴、左右輸尿管口與頸部平滑肌',
@@ -71,7 +71,7 @@ export const ORGAN_QUIZ: Record<OrganId, OrganQuiz> = {
     blurb: '大網膜、小網膜（肝胃韌帶、肝十二指腸韌帶）、小腸繫膜與其根部、橫結腸繫膜、乙狀結腸繫膜、臍襞與臍韌帶，以及網膜孔與直腸膀胱陷凹',
     scope: '採用腹膜的詳細模型（解剖姿勢，由前方觀看）。器官淡化作為定位；大網膜、小網膜、乙狀結腸繫膜、臍韌帶與臍襞是依一般描述生成的示意模型；網膜孔與直腸膀胱陷凹以半透明立體表示位置。',
     systems: ['viscera'], frame: {x: .17, z: [-.1, .12]},
-    sections: [section('all', '全部', 'All'), section('omenta', '網膜與網膜韌帶', 'Omenta'), section('mesenteries', '腸繫膜', 'Mesenteries'), section('wall', '臍襞與臍韌帶', 'Umbilical folds and ligaments'), section('spaces', '陷凹與網膜孔', 'Recesses and omental foramen')],
+    sections: [section('all', '全部', 'All'), section('omenta', '網膜與網膜韌帶', 'Omenta'), section('mesenteries', '腸繫膜', 'Mesenteries'), section('wall', '臍襞與臍韌帶', 'Umbilical folds and ligaments'), section('spaces', '陷凹、網膜孔與腹膜腔各部', 'Recesses, omental foramen and spaces')],
   },
   inguinal: {
     label: '腹股溝管', english: 'Inguinal canal', tag: '腹股溝篇',
