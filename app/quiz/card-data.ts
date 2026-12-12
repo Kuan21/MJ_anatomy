@@ -1601,7 +1601,7 @@ Object.assign(CARD_EXTRAS, {
   'sympathetic trunk': {
     來源: e('由脊柱兩側的一串交感神經節以神經幹相連而成，自顱底延伸到尾骨前方；節前纖維由胸髓 T1 至 L2 側角經白交通支進入', 'A chain of sympathetic ganglia joined by nerve cords on each side of the vertebral column from the skull base to the front of the coccyx; preganglionic fibres enter from the lateral horn of T1 to L2 through white rami communicantes'),
     走向: e('頸段位於頸動脈鞘的後方、椎前筋膜的前方，在頸椎橫突與頸長肌的前面，有上、中、下三個神經節（中神經節常缺）；下神經節常與第一胸神經節合成星狀神經節（頸胸神經節）；其後續為胸、腰、薦段', 'The cervical part lies behind the carotid sheath and in front of the prevertebral fascia, on the front of the transverse processes of the cervical vertebrae and longus colli, with superior, middle (often absent) and inferior ganglia; the inferior often fuses with the first thoracic ganglion as the stellate (cervicothoracic) ganglion; below it continues as the thoracic, lumbar and sacral parts'),
-    主要分支: e('灰交通支（到頸神經）、頸內動脈神經叢、頸外動脈神經叢、上、中、下心神經、咽支與喉咽支', 'Grey rami communicantes (to the cervical nerves), internal and external carotid plexuses, the superior, middle and inferior cardiac nerves, and pharyngeal branches'),
+    主要分支: e('灰交通支（到頸神經）、頸內動脈神經叢、外頸動脈神經叢、上、中、下心神經、咽支與喉咽支', 'Grey rami communicantes (to the cervical nerves), internal and external carotid plexuses, the superior, middle and inferior cardiac nerves, and pharyngeal branches'),
     支配範圍: e('頭頸部的汗腺、豎毛肌、血管平滑肌，瞳孔開大肌與上瞼板肌，以及心臟與唾液腺等；節後纖維循動脈或隨脊神經分布', 'Sweat glands, arrector pili muscles and vascular smooth muscle of the head and neck, dilator pupillae and superior tarsal muscle, and the heart and salivary glands; postganglionic fibres follow arteries or travel with spinal nerves'),
   },
   'esophagus': {
@@ -2382,7 +2382,7 @@ Object.assign(CARD_EXTRAS, {
   'superior cervical ganglion': {
     來源: e('頸部交感神經幹最上端的神經節，也是最大的一個；節前纖維來自胸髓上段側角（T1–T2），經交感神經幹上行到此換神經元', 'The uppermost and largest ganglion of the cervical sympathetic trunk; preganglionic fibres come from the lateral horn of the upper thoracic cord (T1–T2) and ascend in the sympathetic trunk to synapse here'),
     走向: e('約長 2.5 公分，位於第二、三頸椎橫突前方、頭長肌前面；前方是頸內動脈，外側是頸內靜脈（兩者在頸動脈鞘內），迷走神經與舌下神經在其前外側；節後纖維循動脈或隨頸神經上行下行', 'About 2.5 cm long, in front of the transverse processes of C2 and C3 and in front of longus capitis; the internal carotid artery lies in front and the internal jugular vein lateral to it (both in the carotid sheath), with the vagus and hypoglossal nerves anterolateral; postganglionic fibres travel along arteries or with the cervical nerves'),
-    主要分支: e('頸內動脈神經叢、頸外動脈神經叢、灰交通支（到 C1–C4）、上心神經與咽支', 'Internal and external carotid plexuses, grey rami communicantes (to C1–C4), the superior cardiac nerve and pharyngeal branches'),
+    主要分支: e('頸內動脈神經叢、外頸動脈神經叢、灰交通支（到 C1–C4）、上心神經與咽支', 'Internal and external carotid plexuses, grey rami communicantes (to C1–C4), the superior cardiac nerve and pharyngeal branches'),
     支配範圍: e('頭頸部的汗腺、豎毛肌與血管平滑肌，瞳孔開大肌與上瞼板肌；損傷會造成霍納氏症候群', 'Sweat glands, arrector pili muscles and vascular smooth muscle of the head and neck, dilator pupillae and the superior tarsal muscle; injury causes Horner syndrome'),
   },
   'middle cervical ganglion': {
@@ -3400,7 +3400,7 @@ Object.assign(CARD_EXTRAS, {
     組成: e('由腺內小導管逐級匯合而成；管壁較厚，外層為纖維層，內襯黏膜，管徑約 3 毫米', 'Formed by the successive union of small ducts within the gland; the wall is thick, with an outer fibrous coat and an inner mucosal lining, and the calibre is about 3 mm'),
     毗鄰: e('上方常見副腮腺與顏面橫動脈；顏面神經頰支在其上、下方伴行；咬肌前緣處可由皮膚外觸及', 'Accessory parotid tissue and the transverse facial artery are often above it, and buccal branches of the facial nerve accompany it above and below; it can be felt through the skin at the anterior border of the masseter'),
     血液供應: e('由腮腺區鄰近的小動脈（如顏面橫動脈）分支供應', 'Small arterial branches from the parotid region, such as the transverse facial artery'),
-    神經支配: e('腺體的分泌神經：舌咽神經→小岩神經→耳神經節→耳顳神經，交感纖維來自頸外動脈周圍神經叢', 'Secretomotor supply of the gland: glossopharyngeal nerve, lesser petrosal nerve, otic ganglion, then the auriculotemporal nerve; sympathetic fibres come from the plexus around the external carotid artery'),
+    神經支配: e('腺體的分泌神經：舌咽神經→小岩神經→耳神經節→耳顳神經，交感纖維來自外頸動脈周圍神經叢', 'Secretomotor supply of the gland: glossopharyngeal nerve, lesser petrosal nerve, otic ganglion, then the auriculotemporal nerve; sympathetic fibres come from the plexus around the external carotid artery'),
     作用: e('把腮腺分泌的唾液送入口腔前庭，與咀嚼時咬肌的收縮有關；管口位置可作為腮腺炎與結石的檢查標誌', 'Carries saliva from the parotid gland into the vestibule of the mouth, aided by contraction of the masseter during chewing; its opening is a landmark when examining for parotitis or stones'),
   },
   'temporalis fascia': {
@@ -4487,7 +4487,7 @@ Object.assign(CARD_EXTRAS, {
     作用: e('杓會厭肌收縮時把兩側皺襞拉近，縮窄喉口，吞嚥時協助防止食物進入氣道', 'When the aryepiglottic muscle contracts it draws the two folds together and narrows the laryngeal inlet, helping to keep food out of the airway during swallowing'),
   },
   auricle: {
-    位置: e('外耳露在頭側的部分，位於外耳道口周圍，下端的耳垂不含軟骨', 'The part of the external ear that projects from the side of the head around the opening of the external acoustic meatus; the lobule at its lower end contains no cartilage'),
+    位置: e('外耳露在頭側的部分，位於外耳道口周圍，下端的耳垂不含軟骨', 'The part of the external ear that projects from the side of the head around the opening of the external auditory meatus; the lobule at its lower end contains no cartilage'),
     組成: e('以彈性軟骨為支架、外覆皮膚；表面有耳輪、對耳輪、耳屏、對耳屏與耳甲等隆起和凹陷', 'A framework of elastic cartilage covered by skin, with its surface relief of helix, antihelix, tragus, antitragus and concha'),
     血液供應: e('顳淺動脈與後耳動脈', 'Superficial temporal and posterior auricular arteries'),
     神經支配: e('大耳神經、耳顳神經與枕小神經分布於耳廓；迷走神經耳支分布於耳甲與外耳道一帶', 'Great auricular, auriculotemporal and lesser occipital nerves supply the auricle; the auricular branch of the vagus supplies the concha and part of the external meatus'),
@@ -4520,7 +4520,7 @@ Object.assign(CARD_EXTRAS, {
     臨床意義: e('魚刺等異物容易卡在此處；黏膜下的喉上神經內支可能受傷，影響喉黏膜的感覺', 'Fish bones and other foreign bodies often lodge here; the superficial internal laryngeal nerve can be injured, impairing sensation of the laryngeal mucosa'),
   },
   'tympanic cavity': {
-    位置: e('顳骨岩部內的含氣腔，位於外耳道與內耳之間，屬中耳的主體', 'An air-filled space in the petrous part of the temporal bone between the external acoustic meatus and the inner ear; the main part of the middle ear'),
+    位置: e('顳骨岩部內的含氣腔，位於外耳道與內耳之間，屬中耳的主體', 'An air-filled space in the petrous part of the temporal bone between the external auditory meatus and the inner ear; the main part of the middle ear'),
     邊界: e('外側壁是鼓膜，內側壁是內耳的外壁（有岬、卵圓窗與圓窗）；前壁通耳咽管，後壁通乳突竇，上壁是鼓室蓋，下壁近頸靜脈球', 'The lateral wall is the tympanic membrane and the medial wall is the outer wall of the inner ear (promontory, oval and round windows); the front wall opens to the pharyngotympanic tube, the back wall to the mastoid antrum, the roof is the tegmen tympani and the floor lies near the jugular bulb'),
     內容物: e('錘骨、砧骨與鐙骨，鼓膜張肌與鐙骨肌的肌腱，鼓索，以及鼓室神經叢', 'The malleus, incus and stapes, the tendons of tensor tympani and stapedius, the chorda tympani and the tympanic plexus'),
     臨床意義: e('中耳感染可經耳咽管進入，並向後擴散到乳突，向上可波及顱中窩', 'Infection enters through the pharyngotympanic tube and can spread backwards to the mastoid and upwards towards the middle cranial fossa'),
@@ -4535,19 +4535,7 @@ Object.assign(CARD_EXTRAS, {
     位置: e('小腦下面與延腦背側之間的蛛網膜下腔擴大處，在枕骨大孔上方，又稱大池', 'The expansion of the subarachnoid space between the lower surface of the cerebellum and the back of the medulla, just above the foramen magnum; also called the cisterna magna'),
     邊界: e('上方是小腦下面（蚓部與小腦扁桃體），前方是延腦背面，後方是蛛網膜與硬腦膜', 'Bounded above by the underside of the cerebellum (vermis and tonsils), in front by the back of the medulla and behind by the arachnoid and dura'),
     內容物: e('腦脊髓液、後下小腦動脈的分支；第四腦室正中孔開口於此', 'Cerebrospinal fluid and branches of the posterior inferior cerebellar artery; the median aperture of the fourth ventricle opens into it'),
-    臨床意義: e('可由枕骨下穿刺取得腦脊髓液；腦脊髓液由第四腦室經此流入蛛網膜下腔', 'Cerebrospinal fluid can be sampled here by suboccipital puncture; fluid leaves the fourth ventricle through it into the subarachnoid space'),
-  },
-  'cisterna magna': {
-    位置: e('小腦下面與延腦背側之間、枕骨大孔上方的蛛網膜下腔擴大處，即小腦延腦池的另一名稱', 'The expansion of the subarachnoid space between the underside of the cerebellum and the back of the medulla above the foramen magnum; another name for the cerebellomedullary cistern'),
-    邊界: e('上方是小腦下面，前方是延腦背面，後方是蛛網膜與硬腦膜', 'Bounded above by the underside of the cerebellum, in front by the back of the medulla and behind by the arachnoid and dura'),
-    內容物: e('腦脊髓液、後下小腦動脈的分支；第四腦室正中孔開口於此', 'Cerebrospinal fluid and branches of the posterior inferior cerebellar artery; the median aperture of the fourth ventricle opens into it'),
-    臨床意義: e('可由枕骨下穿刺取得腦脊髓液；此處擴大時可被誤認為後顱窩病灶', 'Cerebrospinal fluid can be sampled here by suboccipital puncture; an enlarged cistern can be mistaken for a lesion of the posterior fossa'),
-  },
-  'posterior cerebellomedullary cistern': {
-    位置: e('小腦與延腦背側之間的蛛網膜下腔，位在枕骨大孔上方的中線後方，即小腦延腦池（大池）', 'The subarachnoid space behind the medulla and below the cerebellum, behind the midline above the foramen magnum; the cerebellomedullary cistern or cisterna magna'),
-    邊界: e('上方是小腦蚓部與扁桃體，前方是延腦背面，後方是枕骨下的蛛網膜與硬腦膜', 'Bounded above by the vermis and tonsils of the cerebellum, in front by the back of the medulla and behind by the arachnoid and dura beneath the occipital bone'),
-    內容物: e('腦脊髓液與後下小腦動脈的分支；第四腦室正中孔開口於此', 'Cerebrospinal fluid and branches of the posterior inferior cerebellar artery; the median aperture of the fourth ventricle opens here'),
-    臨床意義: e('枕骨下穿刺的目標；與腰池一樣可取得腦脊髓液', 'The target of suboccipital puncture; like the lumbar cistern it can be used to obtain cerebrospinal fluid'),
+    臨床意義: e('腦脊髓液經第四腦室正中孔流入此池（外側孔則通向外側小腦延腦池）；可由枕下穿刺取得腦脊髓液，池腔特別大時可被誤認為後顱窩病灶', 'Cerebrospinal fluid enters it through the median aperture of the fourth ventricle (the lateral apertures lead to the lateral cerebellomedullary cistern); fluid can be sampled here by suboccipital puncture, and a very large cistern can be mistaken for a lesion of the posterior fossa'),
   },
   'chiasmatic cistern': {
     位置: e('視交叉周圍的蛛網膜下腔擴大處，位於蝶骨體與鞍膈的上方', 'The expansion of the subarachnoid space around the optic chiasm, above the body of the sphenoid and the diaphragma sellae'),
@@ -4556,7 +4544,7 @@ Object.assign(CARD_EXTRAS, {
     臨床意義: e('鄰近腦垂體的腫瘤向上生長時可壓迫視交叉，造成視野缺損', 'Tumours rising from the pituitary can press on the chiasm here and cause visual field defects'),
   },
   'interpeduncular cistern': {
-    位置: e('位於兩側大腦腳之間的蛛網膜下腔擴大處，在乳頭體後方、腦橋上緣前上方', 'The expansion of the subarachnoid space between the two cerebral peduncles, behind the mammillary bodies and above the upper edge of the pons'),
+    位置: e('位於兩側大腦腳之間的蛛網膜下腔擴大處，在乳頭體後方、腦橋上緣之上', 'The expansion of the subarachnoid space between the two cerebral peduncles, behind the mammillary bodies and above the upper edge of the pons'),
     邊界: e('後方是腦橋上部與大腦腳，前方是乳頭體與視交叉區，向兩側續接環池', 'Bounded behind by the upper pons and cerebral peduncles and in front by the mammillary bodies and chiasmatic region; it continues on each side into the ambient cistern'),
     內容物: e('腦脊髓液、基底動脈分叉處、後大腦動脈與上小腦動脈的起始部、後交通支與動眼神經', 'Cerebrospinal fluid, the bifurcation of the basilar artery, the origins of the posterior cerebral and superior cerebellar arteries, the posterior communicating artery and the oculomotor nerve'),
     臨床意義: e('基底動脈頂端與後交通支的動脈瘤破裂時，血液常先充填此池', 'Blood often fills this cistern first when an aneurysm of the basilar tip or posterior communicating artery ruptures'),
@@ -4574,7 +4562,7 @@ Object.assign(CARD_EXTRAS, {
   },
   'lumbar cistern': {
     位置: e('脊髓圓錐以下至硬膜囊末端之間的蛛網膜下腔擴大處，約從第一、二腰椎延伸到第二薦椎', 'The enlarged subarachnoid space below the conus medullaris down to the end of the dural sac, roughly from the L1–L2 level to the second sacral vertebra'),
-    邊界: e('前後是硬脊膜與蛛網膜，外側有椎管內的硬膜外腔與椎弓根', 'Bounded by dura and arachnoid, with the epidural space and pedicles of the vertebral canal outside it'),
+    邊界: e('外圍是硬脊膜囊，其外是硬膜外腔，再外為椎管骨壁', 'Enclosed by the dural sac, outside which lies the epidural space and then the bony wall of the vertebral canal'),
     內容物: e('腦脊髓液、終絲與馬尾神經根', 'Cerebrospinal fluid, the filum terminale and the nerve roots of the cauda equina'),
     臨床意義: e('腰椎穿刺在第三、四或第四、五腰椎之間進針，位置低於脊髓末端，神經根會漂開，較不易受傷', 'Lumbar puncture is done between L3–L4 or L4–L5, below the end of the cord, where the nerve roots float away from the needle and are seldom injured'),
   },
@@ -4636,7 +4624,7 @@ Object.assign(CARD_EXTRAS, {
     臨床意義: e('中耳感染可經此擴散到乳突小房，造成乳突炎，也可能向上侵犯顱中窩', 'Middle ear infection can spread through it into the mastoid air cells causing mastoiditis, and may extend upwards to the middle cranial fossa'),
   },
   'middle ear': {
-    位置: e('位於顳骨岩部內，外耳道與內耳之間', 'Lies in the petrous part of the temporal bone between the external acoustic meatus and the inner ear'),
+    位置: e('位於顳骨岩部內，外耳道與內耳之間', 'Lies in the petrous part of the temporal bone between the external auditory meatus and the inner ear'),
     組成: e('鼓室腔、鼓膜、三塊聽小骨（錘骨、砧骨、鐙骨）、鼓膜張肌與鐙骨肌，並以耳咽管通鼻咽、以乳突竇通乳突小房', 'The tympanic cavity, tympanic membrane, three ossicles (malleus, incus and stapes), tensor tympani and stapedius; it connects to the nasopharynx by the pharyngotympanic tube and to the mastoid air cells by the mastoid antrum'),
     毗鄰: e('外側是鼓膜，內側是內耳，前方是頸動脈管，上方是顱中窩，下方是頸靜脈球，後方是乳突', 'Bounded laterally by the tympanic membrane, medially by the inner ear, in front by the carotid canal, above by the middle cranial fossa, below by the jugular bulb and behind by the mastoid'),
     血液供應: e('上頜動脈的鼓室前動脈、上行咽動脈的鼓室下動脈與後耳動脈的莖乳動脈', 'The anterior tympanic branch of the maxillary artery, the inferior tympanic branch of the ascending pharyngeal artery and the stylomastoid branch of the posterior auricular artery'),
@@ -4772,7 +4760,7 @@ Object.assign(CARD_EXTRAS, {
     位置: e('位於舌後部兩側緣，界溝前方的平行黏膜皺褶', 'Parallel folds of mucosa on the sides of the back of the tongue in front of the terminal sulcus'),
     組成: e('由數條垂直排列的黏膜皺襞組成，皺襞間的溝壁上有味蕾', 'Made of several vertical mucosal ridges with taste buds on the walls of the clefts between them'),
     神經支配: e('味覺前部由顏面神經的鼓索傳導，後部由舌咽神經傳導；一般感覺由舌神經與舌咽神經分擔', 'Taste is carried by the chorda tympani of the facial nerve anteriorly and by the glossopharyngeal nerve posteriorly; general sensation is shared by the lingual and glossopharyngeal nerves'),
-    作用: e('味覺感受器，主要感受酸味與其他味道', 'Taste receptors, especially for sour and other tastes'),
+    作用: e('味覺感受器，味蕾位於皺襞之間溝壁的上皮內', 'Taste receptors, with taste buds in the epithelium of the walls of the clefts between the ridges'),
   },
   'fungiform papillae': {
     位置: e('散布在舌背前部，尤其在舌尖與舌緣，夾雜在絲狀乳突之間', 'Scattered over the front of the back of the tongue, especially at the tip and sides, among the filiform papillae'),
@@ -4789,11 +4777,11 @@ Object.assign(CARD_EXTRAS, {
     位置: e('排成 V 形，位於界溝前方，數量不多但體積最大', 'Arranged in a V-shaped row just in front of the terminal sulcus; few in number but the largest of the papillae'),
     組成: e('大而圓的突起，周圍環繞凹陷的環溝；溝壁上有味蕾，溝底有漿液腺的開口，沖洗溝內的食物殘渣', 'Large rounded projections each surrounded by a trench; the walls of the trench carry taste buds and serous glands open into its floor, rinsing the trench'),
     神經支配: e('味覺與一般感覺都由舌咽神經傳導，雖然它們位在舌體後緣', 'Both taste and general sensation are carried by the glossopharyngeal nerve, although the papillae lie at the back of the body of the tongue'),
-    作用: e('味覺感受器，對苦味特別敏感', 'Taste receptors, especially sensitive to bitter tastes'),
+    作用: e('味覺感受器，味蕾位於環溝壁的上皮內', 'Taste receptors, with taste buds in the epithelium of the walls of the surrounding trench'),
   },
   'carotid body': {
-    位置: e('位於頸總動脈分叉處後方，緊貼內頸動脈與頸外動脈之間的小而紅褐色的卵圓形小體', 'A small reddish-brown oval body behind the bifurcation of the common carotid artery, lying against the angle between the internal and external carotid arteries'),
-    血液供應: e('由分叉附近頸外動脈的細小分支供應，血流量相對於體積極大', 'Supplied by small branches near the bifurcation, chiefly from the external carotid artery, with a very large blood flow for its size'),
+    位置: e('位於頸總動脈分叉處後方，緊貼內頸動脈與外頸動脈之間的小而紅褐色的卵圓形小體', 'A small reddish-brown oval body behind the bifurcation of the common carotid artery, lying against the angle between the internal and external carotid arteries'),
+    血液供應: e('由分叉附近外頸動脈的細小分支供應，血流量相對於體積極大', 'Supplied by small branches near the bifurcation, chiefly from the external carotid artery, with a very large blood flow for its size'),
     神經支配: e('傳入纖維由舌咽神經的頸動脈竇神經與迷走神經傳導，另有交感纖維分布', 'Afferent fibres run in the carotid sinus branch of the glossopharyngeal nerve and in the vagus, with sympathetic fibres also supplying it'),
     作用: e('化學感受器，偵測血中氧分壓下降、二氧化碳升高與酸度增加，反射性使呼吸加深加快', 'A chemoreceptor that detects a fall in blood oxygen and a rise in carbon dioxide and acidity, reflexly deepening and quickening breathing'),
   },
@@ -4820,16 +4808,16 @@ Object.assign(CARD_EXTRAS, {
   },
   'axial skeleton': {
     位置: e('構成身體中軸的骨骼，支撐頭、頸與軀幹', 'The bones forming the central axis of the body, supporting the head, neck and trunk'),
-    組成: e('頭骨（顱骨與下頜骨）、舌骨、聽小骨、脊柱（椎骨、薦骨與尾骨）、胸骨與肋骨', 'The skull (cranium and mandible), hyoid bone, ear ossicles, vertebral column (vertebrae, sacrum and coccyx), sternum and ribs'),
+    組成: e('頭骨（神經顱與臟顱，含下頜骨）、舌骨、聽小骨、脊柱（椎骨、薦骨與尾骨）、胸骨與肋骨', 'The skull (neurocranium and viscerocranium, including the mandible), hyoid bone, ear ossicles, vertebral column (vertebrae, sacrum and coccyx), sternum and ribs'),
     毗鄰: e('外側以肩帶與骨盆帶連接上肢與下肢（附肢骨骼）；保護腦、脊髓與胸腔內臟', 'Laterally the pectoral and pelvic girdles connect it to the upper and lower limbs (appendicular skeleton); it protects the brain, spinal cord and thoracic organs'),
   },
   cranium: {
-    位置: e('頭骨的主要部分，位於脊柱上端，容納腦並構成臉部的骨性支架', 'The main part of the skull, sitting on the upper end of the vertebral column, housing the brain and forming the bony framework of the face'),
-    組成: e('由容納腦的神經顱與構成臉部的臟顱組成；下頜骨是否併入顱骨依定義而異，常與顱骨合稱頭骨', 'Made up of the neurocranium, which houses the brain, and the viscerocranium, which forms the face; whether the mandible is counted depends on the definition, and with the cranium it forms the skull'),
-    毗鄰: e('下方以枕髁與寰椎組成寰枕關節；下頜骨以顳顎關節與顳骨相連', 'Below, the occipital condyles form the atlanto-occipital joints with the atlas; the mandible joins the temporal bone at the temporomandibular joint'),
+    位置: e('頭骨的上後部，位於脊柱上端，包圍並保護腦', 'The upper and back part of the skull, sitting on the upper end of the vertebral column and enclosing and protecting the brain'),
+    組成: e('顱骨即神經顱，共 8 塊：額骨、左右頂骨、枕骨、蝶骨、左右顳骨與篩骨；與臟顱（14 塊，含下頜骨）合稱頭骨', 'The cranium is the neurocranium, 8 bones: frontal, two parietal, occipital, sphenoid, two temporal and ethmoid; with the viscerocranium (14 bones, including the mandible) it forms the skull'),
+    毗鄰: e('前下方接臟顱；下方以枕髁與寰椎組成寰枕關節', 'Joins the viscerocranium in front and below; below, the occipital condyles form the atlanto-occipital joints with the atlas'),
   },
   neurocranium: {
-    位置: e('顱骨中包圍並保護腦的部分，分成上方的顱蓋與下方的顱底', 'The part of the cranium that encloses and protects the brain, divided into the calvaria above and the base of the skull below'),
+    位置: e('頭骨中包圍並保護腦的部分，分成上方的顱蓋與下方的顱底', 'The part of the skull that encloses and protects the brain, divided into the calvaria above and the base of the skull below'),
     組成: e('額骨、左右頂骨、枕骨、蝶骨、左右顳骨與篩骨；各骨之間以冠狀縫、矢狀縫、人字縫等相連', 'The frontal, two parietal, occipital, sphenoid, two temporal and ethmoid bones, joined by sutures such as the coronal, sagittal and lambdoid'),
     毗鄰: e('前下方接臟顱，後下方的枕骨大孔通向椎管並連接脊髓', 'Joins the viscerocranium in front and below; the foramen magnum behind and below opens into the vertebral canal and continues to the spinal cord'),
   },
@@ -4845,18 +4833,20 @@ Object.assign(CARD_EXTRAS, {
   },
   skull: {
     位置: e('位於脊柱上端的頭部骨骼，容納腦與感覺器並支撐臉部', 'The skeleton of the head on top of the vertebral column, housing the brain and sense organs and supporting the face'),
-    組成: e('由顱骨與下頜骨組成；顱骨又分神經顱與臟顱', 'Made up of the cranium and the mandible; the cranium is divided into the neurocranium and viscerocranium'),
+    組成: e('頭骨共 22 塊，由神經顱 8 塊與臟顱 14 塊（含下頜骨）組成', 'The skull has 22 bones: the 8 of the neurocranium and the 14 of the viscerocranium, which include the mandible'),
     毗鄰: e('下方以枕髁與寰椎連成寰枕關節；下頜骨以顳顎關節與顳骨連接，是頭骨中唯一能活動的骨', 'Below, the occipital condyles articulate with the atlas at the atlanto-occipital joints; the mandible meets the temporal bone at the temporomandibular joint and is the only freely movable bone of the skull'),
   },
   'vertebral column': {
     位置: e('位於身體後正中線的骨性中軸，上承顱骨，下接骨盆', 'The bony axis along the back midline, carrying the skull above and joined to the pelvis below'),
-    組成: e('七節頸椎、十二節胸椎、五節腰椎，加上由數節癒合的薦骨與尾骨；椎骨之間有椎間盤；側面觀有頸、腰前凸與胸、薦後凸的彎曲', 'Seven cervical, twelve thoracic and five lumbar vertebrae plus the sacrum and coccyx, each made of fused segments; intervertebral discs lie between the vertebrae, and in side view there are forward curves in the neck and lower back and backward curves in the thorax and sacrum'),
+    組成: e('七節頸椎、十二節胸椎、五節腰椎，加上各由數節癒合而成的薦骨與尾骨；椎骨之間有椎間盤；側面觀有頸、腰前凸與胸、薦後凸的彎曲', 'Seven cervical, twelve thoracic and five lumbar vertebrae plus the sacrum and coccyx, each formed by fused segments; intervertebral discs lie between the vertebrae, and in side view there are forward curves in the neck and lower back and backward curves in the thorax and sacrum'),
     毗鄰: e('上方以寰枕關節接顱骨，胸椎與肋骨相連，下方以薦髂關節連接骨盆帶；椎管內容納脊髓與其被膜', 'Above it joins the skull at the atlanto-occipital joints, the thoracic vertebrae articulate with the ribs, and below it joins the pelvic girdle at the sacroiliac joints; the vertebral canal contains the spinal cord and its coverings'),
   },
   viscerocranium: {
-    位置: e('顱骨的前下部，構成臉部的骨性支架', 'The front and lower part of the cranium forming the bony framework of the face'),
-    組成: e('上頜骨、顴骨、鼻骨、淚骨、下鼻甲、犁骨、顎骨與下頜骨', 'The maxillae, zygomatic, nasal, lacrimal bones, inferior nasal conchae, vomer, palatine bones and mandible'),
+    位置: e('頭骨的前下部，構成臉部的骨性支架', 'The front and lower part of the skull forming the bony framework of the face'),
+    組成: e('共 14 塊：左右上頜骨、顴骨、鼻骨、淚骨、下鼻甲、顎骨，加上犁骨與下頜骨', '14 bones: the paired maxillae, zygomatic, nasal and lacrimal bones, inferior nasal conchae and palatine bones, plus the vomer and mandible'),
     毗鄰: e('上方與後方接神經顱的額骨、篩骨與蝶骨；圍成眼眶、鼻腔與口腔', 'Joined above and behind to the frontal, ethmoid and sphenoid bones of the neurocranium; it encloses the orbits, nasal cavity and oral cavity'),
   },
 });
+CARD_EXTRAS['cisterna magna'] = CARD_EXTRAS['cerebellomedullary cistern'];
+CARD_EXTRAS['posterior cerebellomedullary cistern'] = CARD_EXTRAS['cerebellomedullary cistern'];
 // ===== O1 end =====
