@@ -128,7 +128,7 @@ function OrganDetailView({def}: {def: OrganDef}) {
     stage={<OrganStage ready={ready} error={error} percent={percent} loadingName={`${def.zh}模型`} onView={id => go(id as OrganView)} onReset={() => setView(v => ({...defaults, command: {id: v.command.id + 1, view: 'front'}}))}
       canvas={<OrganScene def={def} view={view} exportRef={exportRef} onReady={() => setReady(true)} onError={m => setError(m)} onProgress={setPercent} onPick={choose}/>}/>}
     panel={<OrganPanel info={info}
-      section={{axes: AXES, value: section, onAxis: chooseAxis, onChange: next => patch({section: next}), note: <small>切面為模型的剖開示意，剖面以單色表示；拖動滑桿即時更新。</small>}}
+      section={{axes: AXES, value: section, onAxis: chooseAxis, onChange: next => patch({section: next}), note: <small>{def.partCuts ? '切面為模型的剖開示意，各層以自己的顏色表示；拖動滑桿即時更新。' : '切面為模型的剖開示意，剖面以單色表示；拖動滑桿即時更新。'}</small>}}
       layers={{peel: view.peel, max: maxPeel, onPeel: peel => patch({peel}), note: <small>{def.peelNote}目前已剝除 {view.peel} 層。</small>}}
       scope={{text: <>{def.scope.map((t, i) => <p key={i}>{t}</p>)}</>, source: <p className="organ-source">模型來源與授權見圖譜首頁的 Source & credits。</p>}}/>}/>;
 }
