@@ -4478,3 +4478,143 @@ Object.assign(CARD_EXTRAS, {
   },
 });
 // ===== F1 end =====
+
+// ===== B1 begin: head and neck skull-surface landmarks (first batch): ethmoidal foramina, fontanelles, sutures, sphenoid wings and pterygoid plates, mandibular landmarks, clivus and sellar landmarks, frontal orbital part, alveolar process, apical foramen (card batch B1). Standard anatomy only; a field we are not sure of stays out. =====
+Object.assign(CARD_EXTRAS, {
+  'anterior ethmoidal foramen': {
+    主要標誌: e('位於眶內側壁上緣，在額骨與篩骨的接縫處，開口向顱前窩；孔的位置略有個體差異', 'An opening high on the medial wall of the orbit at the junction of the frontal and ethmoid bones, leading toward the anterior cranial fossa; its exact position varies a little between individuals'),
+    相關關節: e('位於額篩縫上，本身不形成關節', 'Lies on the frontoethmoidal suture and forms no joint itself'),
+    附著肌肉: e('肌肉：無；容納／通過：前篩神經與前篩動脈、靜脈，經此由眶進入顱前窩，再下行經篩板進入鼻腔', 'Muscles: none; transmits: the anterior ethmoidal nerve with the anterior ethmoidal artery and vein, which pass from the orbit into the anterior cranial fossa and then descend through the cribriform plate into the nasal cavity'),
+  },
+  'posterior ethmoidal foramen': {
+    主要標誌: e('位於眶內側壁，在額骨與篩骨的接縫處，居前篩孔後方、靠近視神經管；孔的位置略有個體差異，有時缺如', 'An opening on the medial wall of the orbit at the junction of the frontal and ethmoid bones, behind the anterior ethmoidal foramen and close to the optic canal; its position varies and it is sometimes absent'),
+    相關關節: e('位於額篩縫上，本身不形成關節', 'Lies on the frontoethmoidal suture and forms no joint itself'),
+    附著肌肉: e('肌肉：無；容納／通過：後篩神經與後篩動脈、靜脈，供應後組篩竇', 'Muscles: none; transmits: the posterior ethmoidal nerve with the posterior ethmoidal artery and vein, which supply the posterior ethmoidal air cells'),
+  },
+  'anterior fontanelle': {
+    附著: e('嬰兒顱頂的菱形膜性間隙，位於額骨兩半與兩側頂骨之間，是冠狀縫、矢狀縫與額縫的交會處', 'The diamond-shaped membranous gap of the infant skull vault between the two halves of the frontal bone and the two parietal bones, where the coronal, sagittal and frontal sutures meet'),
+    毗鄰: e('位於前方的額縫與後方的矢狀縫之間，外側為冠狀縫；下方為硬腦膜與大腦，閉合後的位置即成人的前囟點', 'Lies between the frontal suture in front and the sagittal suture behind, with the coronal suture at its sides; the dura and brain lie beneath, and after closure its site becomes the bregma'),
+    作用: e('使顱骨在分娩時能擠壓重疊，並容許出生後腦的快速生長；約在出生後 18 至 24 個月閉合，臨床上可用來評估顱內壓與脫水', 'Lets the skull bones overlap during birth and allows rapid brain growth afterwards; it usually closes at about 18 to 24 months of age, and is used clinically to judge intracranial pressure and hydration'),
+  },
+  'posterior fontanelle': {
+    附著: e('嬰兒顱頂後方的三角形膜性間隙，位於兩側頂骨與枕骨鱗部之間，是矢狀縫與人字縫的交會處', 'The triangular membranous gap at the back of the infant skull vault between the two parietal bones and the occipital squama, where the sagittal and lambdoid sutures meet'),
+    毗鄰: e('前接矢狀縫，兩側為人字縫；下方為硬腦膜與大腦枕葉，閉合後的位置即成人的人字點', 'Continues forward into the sagittal suture, with the lambdoid sutures at its sides; the dura and occipital lobes lie beneath, and after closure its site becomes the lambda'),
+    作用: e('使顱骨在分娩時能變形通過產道；比前囟小，通常在出生後最初幾個月內閉合', 'Allows the skull to be moulded as it passes through the birth canal; it is smaller than the anterior fontanelle and usually closes within the first few months after birth'),
+  },
+  'mastoid fontanelle': {
+    附著: e('位於嬰兒顱骨側後方的膜性間隙，在頂骨、枕骨與顳骨乳突部之間，是人字縫、枕乳縫與頂乳縫的交會處', 'A membranous gap at the back of the side of the infant skull between the parietal, occipital and temporal bones (mastoid part), where the lambdoid, occipitomastoid and parietomastoid sutures meet'),
+    毗鄰: e('位於後囟門的外側下方，成對出現，閉合後的位置即成人的星點', 'Lies below and to the side of the posterior fontanelle, one on each side; after closure its site becomes the asterion'),
+    作用: e('使顱骨在分娩時能變形並容許腦的生長；多在出生後第一至二年內閉合', 'Permits moulding of the skull at birth and brain growth; it usually closes during the first or second year after birth'),
+  },
+  'metopic suture': {
+    附著: e('連接左右兩半額骨的中線骨縫，自鼻根的鼻根點向上延伸到前囟點', 'The midline suture joining the two halves of the frontal bone, running from the nasion at the root of the nose up to the bregma'),
+    毗鄰: e('上端接冠狀縫與矢狀縫，下端與額鼻縫相接；嬰兒時期是前囟門的前緣', 'Meets the coronal and sagittal sutures at its upper end and the frontonasal suture at its lower end; in the infant it forms the front edge of the anterior fontanelle'),
+    作用: e('使嬰兒額骨能隨腦生長而擴大；多在嬰兒期閉合為單一額骨，少數成人仍殘留，影像上要與骨折線區分', 'Lets the two halves of the frontal bone expand with the growing brain; it usually closes during infancy to leave a single frontal bone, but persists in a few adults, where it must be told apart from a fracture line on imaging'),
+  },
+  'frontonasal suture': {
+    附著: e('連接額骨鼻部與兩側鼻骨上緣的橫行骨縫', 'The transverse suture joining the nasal part of the frontal bone to the upper borders of the two nasal bones'),
+    毗鄰: e('位於鼻根，正中處為鼻根點，與鼻間縫和兩側的額上頜縫相接', 'Lies at the root of the nose, its midpoint being the nasion, and meets the internasal suture and the frontomaxillary sutures at each side'),
+    作用: e('為不動關節，連結額骨與鼻骨並構成鼻梁上端；鼻根的外傷可使此縫分離', 'A fixed joint that unites the frontal and nasal bones and forms the upper end of the bridge of the nose; injury to the root of the nose can separate it'),
+  },
+  'internasal suture': {
+    附著: e('連接左右兩塊鼻骨內側緣的中線骨縫', 'The midline suture joining the medial borders of the two nasal bones'),
+    毗鄰: e('上端在鼻根點與額鼻縫相接，兩側各與鼻骨和上頜骨額突之間的鼻上頜縫相鄰；下方接鼻中隔的前緣', 'Meets the frontonasal suture at the nasion above, has the nasomaxillary sutures between the nasal bones and the frontal processes of the maxillae at its sides, and is related below to the front edge of the nasal septum'),
+    作用: e('為不動關節，使兩側鼻骨在中線結合成鼻梁；鼻骨骨折時常沿此縫或鄰近處分離', 'A fixed joint that unites the two nasal bones into the bridge of the nose; fractures of the nasal bones often separate along or near it'),
+  },
+  'squamous suture': {
+    附著: e('連接顳骨鱗部上緣與頂骨下緣的弓形骨縫，顳骨鱗部的邊緣呈斜面，疊在頂骨下緣外面', 'The arched suture joining the upper border of the squamous part of the temporal bone to the lower border of the parietal bone, the bevelled edge of the temporal squama overlapping the outside of the parietal'),
+    毗鄰: e('前端靠近翼點，後端延續為頂乳縫；上方是頂骨，下方是顳骨鱗部，內面有中腦膜動脈的分支經過附近', 'Its front end is near the pterion and its back end continues as the parietomastoid suture; the parietal bone lies above and the temporal squama below, and branches of the middle meningeal artery run close to it on the inside'),
+    作用: e('為不動關節，使顱側壁的兩骨緊密相接並容許兒童期的顱骨生長', 'A fixed joint binding the two bones of the side of the skull and allowing skull growth in childhood'),
+  },
+  'greater wing of sphenoid': {
+    主要標誌: e('由蝶骨體向外伸出的寬大骨板，有大腦面（構成中顱窩前外側部）、眶面、顳面與顳下面；大腦面上有圓孔、卵圓孔與棘孔，後端有向下的蝶骨棘，顳下面的下緣為顳下嵴', 'The broad plate projecting outward from the sphenoid body, with a cerebral surface (forming the front and side of the middle cranial fossa), an orbital surface, a temporal surface and an infratemporal surface; the foramen rotundum, foramen ovale and foramen spinosum lie in it, the spine of the sphenoid projects downward at its back, and the lower edge of the infratemporal surface is the infratemporal crest'),
+    相關關節: e('與額骨、頂骨、顳骨與顴骨相接；與顳骨鱗部相接處為蝶鱗縫，與頂骨相接處為蝶頂縫，與額骨相接處為蝶額縫，在翼點附近', 'Articulates with the frontal, parietal, temporal and zygomatic bones, at the sphenosquamosal, sphenoparietal, sphenofrontal and sphenozygomatic sutures, meeting near the pterion'),
+    附著肌肉: e('顳肌上部起自顳面；外翼肌上頭起自顳下面與顳下嵴', 'The upper part of temporalis arises from the temporal surface, and the upper head of lateral pterygoid from the infratemporal surface and infratemporal crest'),
+  },
+  'lesser wing of sphenoid': {
+    主要標誌: e('由蝶骨體前上部向兩側伸出的薄三角形骨板，以前後兩根與蝶骨體相連，兩根之間圍成視神經管；內側端向後突出為前床突，後緣游離，構成顱前窩與中顱窩的分界，下緣與大翼之間形成上眶裂', 'The thin triangular plate projecting sideways from the upper front of the sphenoid body, joined to the body by two roots that enclose the optic canal; its inner end projects backward as the anterior clinoid process, its free posterior border marks the boundary between the anterior and middle cranial fossae, and its lower border with the greater wing bounds the superior orbital fissure'),
+    相關關節: e('前緣與額骨眶部相接；內側根連於蝶骨體，與蝶骨大翼之間隔著上眶裂', 'Its front border meets the orbital part of the frontal bone; its inner root is continuous with the sphenoid body, and it is separated from the greater wing by the superior orbital fissure'),
+    附著肌肉: e('肌肉：無；容納／通過：兩根之間的視神經管通過視神經與眼動脈；總腱環附著於其下根附近', 'Muscles: none; transmits: the optic canal between its two roots carries the optic nerve and ophthalmic artery, and the common tendinous ring is attached near its lower root'),
+  },
+  'inferior orbital fissure': {
+    主要標誌: e('位於眶外側壁與眶底之間的裂隙，前外側以上頜骨與顴骨為界，後上方以蝶骨大翼為界，向後通到翼顎窩與顳下窩', 'The cleft between the lateral wall and the floor of the orbit, bounded in front and below by the maxilla and zygomatic bone and above and behind by the greater wing of the sphenoid, leading back to the pterygopalatine and infratemporal fossae'),
+    相關關節: e('由蝶骨大翼、上頜骨與顴骨圍成，不形成關節', 'Enclosed by the greater wing of the sphenoid, the maxilla and the zygomatic bone, and forms no joint'),
+    附著肌肉: e('肌肉：無；容納／通過：眶下神經與眶下血管、顴神經，以及下眼靜脈與翼靜脈叢之間的交通支；裂隙被眶肌（平滑肌）與骨膜封閉', 'Muscles: none; transmits: the infraorbital nerve and vessels, the zygomatic nerve, and communications between the inferior ophthalmic vein and the pterygoid venous plexus; the cleft is closed by the orbitalis muscle (smooth muscle) and periosteum'),
+  },
+  'orbital part of frontal bone': {
+    主要標誌: e('額骨向後水平伸出的兩片薄三角形骨板，構成眶頂的大部分，兩片之間為篩切跡；外前角有容納淚腺的淚腺窩，內前角近鼻側有滑車凹，上方隔著薄骨板即顱前窩與額葉', 'The two thin triangular plates of the frontal bone that run backward to form most of the orbital roof, separated by the ethmoidal notch; the fossa for the lacrimal gland lies at the outer front, the trochlear fovea near the inner front, and the anterior cranial fossa and frontal lobe lie above the thin plate'),
+    相關關節: e('後緣與蝶骨小翼相接，內側與篩骨眶板相接，外側與顴骨及蝶骨大翼相接', 'Its back edge meets the lesser wing of the sphenoid, its inner edge the orbital plate of the ethmoid, and its outer edge the zygomatic bone and the greater wing of the sphenoid'),
+    附著肌肉: e('肌肉：無；其他附著：滑車附於滑車凹，上斜肌的肌腱經過滑車，淚腺位於淚腺窩', 'Muscles: none; other attachments: the trochlea is fixed to the trochlear fovea, the tendon of superior oblique passes through it, and the lacrimal gland lies in its fossa'),
+  },
+  'lateral pterygoid plate': {
+    主要標誌: e('翼突向後外側伸出的寬薄骨板，外側面構成顳下窩的內側壁，內側面構成翼窩的外側壁；前緣與翼突內側板相連，後緣游離', 'The broad thin plate of the pterygoid process projecting backward and outward; its outer surface forms the medial wall of the infratemporal fossa and its inner surface the lateral wall of the pterygoid fossa; its front edge is joined to the medial plate and its back edge is free'),
+    相關關節: e('位於蝶骨，不形成關節；上方連接蝶骨體與大翼交界處，前方與上頜結節及顎骨錐突相鄰', 'Part of the sphenoid and forms no joint; it arises at the junction of the body and greater wing, and is related in front to the maxillary tuberosity and the pyramidal process of the palatine bone'),
+    附著肌肉: e('外翼肌下頭起自外側面；內翼肌的深頭起自內側面', 'The lower head of lateral pterygoid arises from its outer surface, and the deep head of medial pterygoid from its inner surface'),
+  },
+  'medial pterygoid plate': {
+    主要標誌: e('翼突內側較窄而長的骨板，上部有舟狀窩，下端向外鉤成翼鉤；內側面構成鼻腔後外側壁的延續，與後鼻孔的外側緣相接', 'The narrower and longer inner plate of the pterygoid process, with the scaphoid fossa at its upper part and a hook-like pterygoid hamulus at its lower end; its inner surface continues the lateral wall of the nasal cavity and forms the outer margin of the choana'),
+    相關關節: e('位於蝶骨，不形成關節；前緣與翼突外側板相連，下端相鄰顎骨錐突，翼鉤向下伸出至軟顎外側', 'Part of the sphenoid and forms no joint; its front edge joins the lateral plate, its lower end lies next to the pyramidal process of the palatine bone, and the hamulus projects down beside the soft palate'),
+    附著肌肉: e('張顎帆肌起自舟狀窩，其肌腱繞過翼鉤；上咽縮肌的一部分起自翼鉤及其鄰近的翼突內側板後緣', 'Tensor veli palatini arises from the scaphoid fossa and its tendon turns around the hamulus; part of the superior pharyngeal constrictor arises from the hamulus and the adjoining back edge of the plate'),
+  },
+  'pterygoid fissure': {
+    主要標誌: e('翼突下部兩片骨板（翼突內側板與翼突外側板）之間的裂隙，使兩板在下方分開，上方與前方兩板相連', 'The gap between the two plates of the pterygoid process at its lower part, where the medial and lateral plates are separated, while they are joined above and in front'),
+    相關關節: e('裂隙內嵌入顎骨的錐突，錐突與兩片骨板之間為骨縫連結', 'The pyramidal process of the palatine bone is wedged into the gap and is joined to both plates by sutures'),
+    附著肌肉: e('肌肉：無；其他附著：內翼肌的少部分纖維起自嵌在裂隙中的顎骨錐突', 'Muscles: none; other attachments: a few fibres of medial pterygoid arise from the pyramidal process of the palatine bone that fills the gap'),
+  },
+  'clivus': {
+    主要標誌: e('顱後窩前方向後下傾斜的骨面，由蝶骨體後部與枕骨基底部合成，上端接鞍背，下端到枕骨大孔前緣；上方有腦橋、延髓與基底動脈，外旋神經貼其上行', 'The sloping bony surface at the front of the posterior cranial fossa formed by the back of the sphenoid body and the basilar part of the occipital bone, running from the dorsum sellae to the front of the foramen magnum; the pons, medulla and basilar artery lie against it and the abducens nerve climbs over it'),
+    相關關節: e('蝶骨與枕骨基底部之間為蝶枕軟骨結合，成年後骨性融合', 'The sphenoid and the basilar part of the occipital bone are joined by the spheno-occipital synchondrosis, which fuses in the adult'),
+    附著肌肉: e('肌肉：無；其他附著：覆膜附於斜坡下部，硬腦膜覆蓋其表面', 'Muscles: none; other attachments: the tectorial membrane is fixed to its lower part and the dura covers its surface'),
+  },
+  'chiasmatic sulcus': {
+    主要標誌: e('位於蝶骨體上面的橫行淺溝，前方是蝶骨平面，後方是鞍結節，兩端通向左右視神經管；視交叉位於其後上方，並不嵌在溝內', 'A shallow transverse groove on the upper surface of the sphenoid body, with the planum sphenoidale in front and the tuberculum sellae behind, leading at each end to the optic canal; the optic chiasma lies above and behind it and does not sit in the groove'),
+    相關關節: e('位於蝶骨體，不形成關節', 'Lies on the sphenoid body and forms no joint'),
+    附著肌肉: e('肌肉：無；其他：硬腦膜覆蓋此溝，與視神經管的硬膜相續', 'Muscles: none; other: dura covers the groove and is continuous with that of the optic canal'),
+  },
+  'middle clinoid process': {
+    主要標誌: e('位於鞍結節兩側、垂體窩前外側的小骨突，位於前床突與後床突之間；大小不一，有些人缺如', 'A small bony projection on each side of the tuberculum sellae at the front and side of the hypophyseal fossa, lying between the anterior and posterior clinoid processes; its size varies and in some people it is absent'),
+    相關關節: e('位於蝶骨體，不形成關節；有時與前床突以骨橋相連，圍成頸動脈床突孔', 'Part of the sphenoid body and forms no joint; it sometimes joins the anterior clinoid process by a bony bridge that encloses a caroticoclinoid foramen'),
+    附著肌肉: e('肌肉：無；其他：位於頸動脈溝內側，與海綿竇內的內頸動脈相鄰', 'Muscles: none; other: lies medial to the carotid groove, near the internal carotid artery in the cavernous sinus'),
+  },
+  'inion': {
+    主要標誌: e('位於枕骨外面正中、枕外隆凸最突出的一點，在頸後上方皮下可摸到，是顱骨的後方標誌，內面約對應竇匯', 'The most prominent midline point of the external occipital protuberance on the outer surface of the occipital bone, felt under the skin at the back of the upper neck as a posterior landmark of the skull; on the inside it lies roughly opposite the confluence of the sinuses'),
+    相關關節: e('位於枕骨，不形成關節', 'Lies on the occipital bone and forms no joint'),
+    附著肌肉: e('斜方肌上部纖維起於枕外隆凸；項韌帶也附於此', 'The upper fibres of trapezius arise from the external occipital protuberance, and the ligamentum nuchae is also attached to it'),
+  },
+  'vertex': {
+    主要標誌: e('顱骨正常姿勢時顱頂的最高點，約位於矢狀縫中部附近，是測量頭部高度的標誌', 'The highest point of the skull vault in the normal standing position, lying near the middle of the sagittal suture, used as a landmark for measuring head height'),
+    相關關節: e('位於矢狀縫附近的頂骨，不形成關節', 'Lies on the parietal bones near the sagittal suture and forms no joint'),
+    附著肌肉: e('肌肉：無；其他：帽狀腱膜覆蓋其上', 'Muscles: none; other: the epicranial aponeurosis covers it'),
+  },
+  'condylar process': {
+    主要標誌: e('下頜支後上方的突起，位於下頜切跡後方，上端膨大為下頜頭，下方較細處為下頜頸；前面有翼肌凹', 'The projection at the back and top of the ramus of the mandible behind the mandibular notch, swollen above as the head and narrowed below as the neck, with the pterygoid fovea on its front surface'),
+    相關關節: e('下頜頭與顳骨的下頜窩及兩者之間的關節盤構成顳顎關節', 'The head forms the temporomandibular joint with the mandibular fossa of the temporal bone, with the articular disc between them'),
+    附著肌肉: e('外翼肌止於下頜頸前面的翼肌凹，並有少部分止於關節盤與關節囊；顳顎關節外側韌帶附於下頜頸外側', 'Lateral pterygoid is inserted into the pterygoid fovea on the front of the neck, with a few fibres into the disc and capsule; the temporomandibular ligament is attached to the outer side of the neck'),
+  },
+  'neck of mandible': {
+    主要標誌: e('下頜頭下方縮窄的部分，連接下頜頭與下頜支；前面有翼肌凹，是下頜骨較脆弱處，常見骨折部位', 'The narrowed part below the head of the mandible joining it to the ramus, with the pterygoid fovea on its front; it is a relatively weak part of the mandible and a common site of fracture'),
+    相關關節: e('位於顳顎關節下方，關節囊附於其周圍', 'Lies below the temporomandibular joint, with the joint capsule attached around it'),
+    附著肌肉: e('外翼肌止於前面的翼肌凹；顳顎關節外側韌帶附於外側', 'Lateral pterygoid is inserted into the pterygoid fovea on the front, and the temporomandibular ligament is attached to the outer side'),
+  },
+  'lingula of mandible': {
+    主要標誌: e('下頜支內面、下頜孔前內側緣的小舌狀骨突，部分遮蓋下頜孔', 'The small tongue-shaped spur on the inner surface of the ramus at the front inner edge of the mandibular foramen, partly overhanging the foramen'),
+    相關關節: e('位於下頜骨，不形成關節', 'Part of the mandible and forms no joint'),
+    附著肌肉: e('肌肉：無；其他附著：蝶下頜韌帶止於此；鄰近的下頜孔有下齒槽神經與血管進入，是下齒槽神經阻滯的標誌', 'Muscles: none; other attachments: the sphenomandibular ligament is inserted here; the adjoining mandibular foramen admits the inferior alveolar nerve and vessels, and the lingula is a landmark for inferior alveolar nerve block'),
+  },
+  'transverse foramen': {
+    主要標誌: e('頸椎橫突上的圓孔，位於橫突前、後結節之間，第一至第六頸椎的橫突孔通過椎動脈、椎靜脈與交感神經叢；第七頸椎的橫突孔較小，通常只有靜脈通過', 'The round hole in the transverse process of a cervical vertebra between its anterior and posterior tubercles; in the first six cervical vertebrae it transmits the vertebral artery, vertebral veins and a sympathetic plexus, while that of the seventh is smaller and usually carries only a vein'),
+    相關關節: e('位於頸椎，不形成關節；上下橫突孔排成縱行管道，椎動脈由第六頸椎向上入此管道', 'Part of the cervical vertebrae and forms no joint; the foramina line up as a vertical canal, which the vertebral artery enters at the sixth cervical vertebra'),
+    附著肌肉: e('肌肉：無；其他附著：孔周圍的前後結節有頸長肌、斜角肌、肩胛提肌等附著', 'Muscles: none; other attachments: longus colli, the scalenes and levator scapulae are attached to the tubercles around the foramen'),
+  },
+  'alveolar process': {
+    主要標誌: e('上頜骨與下頜骨承載牙齒的部分，內有容納牙根的齒槽，齒槽之間以齒槽間隔分開；外側與內側各有一層緻密骨板，中間為海綿骨，牙齒脫落後會逐漸萎縮', 'The tooth-bearing part of the maxilla and mandible, containing the sockets for the tooth roots separated by interalveolar septa; it has an outer and an inner plate of compact bone with cancellous bone between, and shrinks gradually after tooth loss'),
+    相關關節: e('牙根與齒槽之間是釘狀關節，由牙周韌帶連接', 'The tooth roots are held in the sockets by a peg-and-socket joint with the periodontal ligament'),
+    附著肌肉: e('頰肌起自上、下頜骨齒槽突外面對著磨牙的部位', 'Buccinator arises from the outer surface of the alveolar processes of the maxilla and mandible opposite the molar teeth'),
+  },
+  'apical foramen': {
+    位置: e('牙根尖端的小孔，是牙根管的開口，常稍偏離解剖上的根尖', 'The small opening at the tip of a tooth root, where the root canal opens, often slightly off the anatomical apex'),
+    組成: e('由牙根尖的牙本質與牙骨質圍成，供牙動脈、牙靜脈、淋巴管與牙神經的分支通過，這些分支來自上、下齒槽動脈與神經', 'Bounded by the dentine and cementum at the root tip, and transmits the dental arteries, veins, lymphatics and nerve branches that come from the superior and inferior alveolar vessels and nerves'),
+    作用: e('是血管與神經進出牙髓的通道，維持牙髓的營養與感覺；根管治療時以根尖孔作為清創與充填的終點，牙髓感染也由此擴散到根尖周組織', 'The passage by which vessels and nerves enter and leave the dental pulp, supplying its nutrition and sensation; in root canal treatment it is the end point of cleaning and filling, and infection of the pulp spreads through it to the tissues around the root tip'),
+  },
+});
+// ===== B1 end =====
