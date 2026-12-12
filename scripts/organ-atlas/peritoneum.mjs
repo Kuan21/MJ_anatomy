@@ -6,6 +6,9 @@
 //   Lesser omentum    from the lesser curvature of the stomach and the first part of the duodenum up to the fissure for the ligamentum venosum and the porta hepatis;
 //                     zone 1 hepatogastric ligament, 2 hepatoduodenal ligament (the right part, whose free edge holds the portal vein, hepatic artery proper and bile duct).
 //   Omental foramen   a special space: the short passage behind the free edge of the lesser omentum (in front of the inferior vena cava), drawn as a translucent body.
+//   Splenocolic ligament  a short band from the lower pole of the spleen to the left colic flexure, where the two come closest (they are about 4 mm apart in the models).
+//   Paraduodenal fold and fossa  the fold is a fold of peritoneum raised by the inferior mesenteric vein just left of the duodenojejunal flexure; the fossa is the small pocket
+//                     behind and to the left of it, on the left psoas major, opening to the right towards the flexure, drawn as a translucent body.
 import {weld, clipPlane, smoothPolyline, graphOf, dijkstra} from '../lib/organ-mesh.mjs';
 import {add, sub, mul, lerp, len, unit, cross, verticesOf, nearest, merge, tubeThrough, centreline, alongPolyline} from '../lib/organ-supply.mjs';
 import {organPart, labelledVertices} from '../lib/organ-package.mjs';
@@ -22,6 +25,7 @@ const FROM_PACKAGES = [
   ['Rectum', 'intestines', 'Rectum'], ['Mesentery', 'intestines', 'Mesentery'], ['Transverse mesocolon', 'intestines', 'Transverse mesocolon'],
   ['Inferior vena cava', 'liver-gallbladder', 'Inferior vena cava'], ['Hepatic portal vein', 'liver-gallbladder', 'Hepatic portal vein'], ['Bile duct', 'liver-gallbladder', 'Bile duct'],
   ['Hepatic artery proper', 'liver-gallbladder', 'Hepatic artery proper'], ['Common hepatic duct', 'liver-gallbladder', 'Common hepatic duct'], ['Abdominal aorta', 'intestines', 'Abdominal aorta'],
+  ['Inferior mesenteric vein', 'duodenum-pancreas-spleen', 'Inferior mesenteric vein'],
 ];
 
 /** Points of a set ordered along their main direction in the plane of axes a, b around centre c (by angle), averaged in bins of `step` degrees from `from` to `to` (going down in angle). */
@@ -36,7 +40,7 @@ const byAngle = (pts, c, from, to, step = 6) => {
 const resample = (pts, n) => { const out = []; for (let i = 0; i < n; i++) out.push(alongPolyline(pts, i / (n - 1))); return out; };
 
 export function build({atlasPart, writer}) {
-  const meshes = new Map(), W = m => weld(m.positions, m.indices, 1e-6);
+  const meshes = new Map(), W = m => weld(m.positions, m.indices, 1e-6), report = {};
   const pk = {}; for (const [key, organ, there] of FROM_PACKAGES) pk[key] = organPart(organ, there);
   for (const [key] of FROM_PACKAGES) if (key !== 'Mesentery') meshes.set(key, W(plain(pk[key])));
   const V = key => verticesOf(meshes.get(key));
@@ -164,8 +168,37 @@ export function build({atlasPart, writer}) {
     meshes.set('Rectovesical pouch', slab(smoothGrid(GP, 2), (i, j) => TP[i][j]));
     if (process.env.DBG) console.error('pouch', floor.toFixed(3), ceil.toFixed(3), TP.map(r => (Math.max(...r) * 1e3).toFixed(1)).join(' ')); }
 
+  // ---- splenocolic ligament: a band 2 mm thick across the gap between the lower pole of the spleen and the top of the left colic flexure (transverse/descending colon junction)
+  { const S = V('Spleen'), co = pk.Colon, C = [];
+    for (let t = 0; t < co.indices.length / 3; t++) if (co.zone[t] === 3 || co.zone[t] === 4) for (let k = 0; k < 3; k++) { const v = co.indices[t * 3 + k]; C.push([co.positions[v * 3], co.positions[v * 3 + 1], co.positions[v * 3 + 2]]); }
+    const Cf = C.filter(p => p[0] > .06 && p[1] > 1.10);
+    let best = [Infinity]; for (const a of S) if (a[1] < 1.16) for (const c of Cf) { const d = D(a, c); if (d < best[0]) best = [d, a, c]; }
+    const p0 = mul(add(best[1], best[2]), .5), gapDir = unit(sub(best[1], best[2])), e = unit(cross(gapDir, [1, 0, 0])), G = [];
+    for (let i = 0; i <= 10; i++) { const q = add(p0, mul(e, -.016 + .032 * i / 10)), a = nearest(S, q), c = nearest(Cf, q), row = [];
+      const a1 = add(a, mul(unit(sub(a, c)), -.0006)), c1 = add(c, mul(unit(sub(c, a)), -.0006));
+      for (let j = 0; j < 6; j++) row.push(lerp(a1, c1, j / 5)); G.push(row); }
+    meshes.set('Splenocolic ligament', slab(smoothGrid(G, 2, (i, j) => j === 0 || j === 5), .002));
+    report.splenocolic = {gap: +(best[0] * 1e3).toFixed(1), at: p0.map(v => Math.round(v * 1e3))}; }
+
+  // ---- paraduodenal fossa: a small pocket on the left psoas major just left of the duodenojejunal flexure (translucent body), and the paraduodenal fold that forms its
+  // front wall: a thin sheet whose free right edge lies over the inferior mesenteric vein and which arches in front of the pocket to the posterior wall on its left
+  { const imv = V('Inferior mesenteric vein'), cen = [.037, 1.108, .009], rad = [.009, .013, .007];
+    const NU = 24, NV = 14, pos = [], idx = [];
+    for (let a = 0; a <= NV; a++) for (let b = 0; b < NU; b++) { const th = Math.PI * a / NV, ph = 2 * Math.PI * b / NU; pos.push(cen[0] + rad[0] * Math.sin(th) * Math.cos(ph), cen[1] + rad[1] * Math.cos(th), cen[2] + rad[2] * Math.sin(th) * Math.sin(ph)); }
+    for (let a = 0; a < NV; a++) for (let b = 0; b < NU; b++) { const p = a * NU + b, q = a * NU + (b + 1) % NU; idx.push(p, p + NU, q, q, p + NU, q + NU); }
+    meshes.set('Paraduodenal fossa', weld(Float32Array.from(pos), Uint32Array.from(idx), 1e-7));
+    const G = [];
+    for (let y = cen[1] - rad[1] - .002; y <= cen[1] + rad[1] + .002; y += .0025) {
+      const s = imv.filter(p => Math.abs(p[1] - y) < .002); if (!s.length) continue;
+      const v = centroid(s), front = [v[0], y, Math.max(...s.map(p => p[2])) + .0012], dy = Math.min(1, Math.abs(y - cen[1]) / (rad[1] + .003)), k = Math.sqrt(1 - dy * dy);
+      const Rx = rad[0] * k + .0025, Rz = rad[2] * k + .0025, f0 = Math.atan2((front[2] - cen[2]) / Rz, (front[0] - cen[0]) / Rx), f1 = -Math.PI / 6, row = [front];
+      for (let j = 1; j < 10; j++) { const f = f0 + (f1 - f0) * j / 9, e = [cen[0] + Rx * Math.cos(f), y, cen[2] + Rz * Math.sin(f)]; row.push(j === 1 ? lerp(front, e, .6) : e); }
+      G.push(row); }
+    meshes.set('Paraduodenal fold', slab(smoothGrid(G, 2, (i, j) => j === 0), .0008));
+    report.paraduodenal = {rows: G.length}; }
+
   for (const k of ['Gallbladder', 'Common hepatic duct']) meshes.delete(k);   // used for the shapes only
   for (const [key, m] of meshes) writer.addMesh(key, m.positions, m.indices);
   { const me = pk.Mesentery, mp = writer.addMesh('Mesentery', me.positions, me.indices, {}); mp.triLine = writer.addBytes(me.line); }
-  return {stats: {attach: attach.length, lesser: lower.length, rim: +(Math.max(...rimR) * 1e3).toFixed(1), foramenGap: +(gap * 1e3).toFixed(1)}};
+  return {stats: {...report, attach: attach.length, lesser: lower.length, rim: +(Math.max(...rimR) * 1e3).toFixed(1), foramenGap: +(gap * 1e3).toFixed(1)}};
 }
