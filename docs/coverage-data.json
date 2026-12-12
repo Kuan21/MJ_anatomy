@@ -1,10 +1,10 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1382,
+  "have": 1388,
   "findability": 0,
-  "missing": 1006,
-  "landmark": 215,
+  "missing": 1003,
+  "landmark": 212,
   "noise": 650
  },
  "lectures": [
@@ -4429,6 +4429,14 @@
      "system": "sensory"
     },
     {
+     "term": "Pterygopalatine ganglion",
+     "zh": null,
+     "kind": "contained",
+     "model": "Right pterygopalatine fossa",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "Vestibulocochlear nerve",
      "zh": null,
      "kind": "exact",
@@ -4605,6 +4613,14 @@
      "system": "nervous"
     },
     {
+     "term": "orbits",
+     "zh": "眼眶",
+     "kind": "exact",
+     "model": "Right orbit",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "lateral rectus",
      "zh": "眼部以支配外直肌",
      "kind": "exact",
@@ -4677,10 +4693,6 @@
     },
     {
      "term": "lacrimal and salivary glands",
-     "zh": null
-    },
-    {
-     "term": "Pterygopalatine ganglion",
      "zh": null
     },
     {
@@ -4866,10 +4878,6 @@
     {
      "term": "dorsal midbrain",
      "zh": "中腦的背側面"
-    },
-    {
-     "term": "orbits",
-     "zh": "眼眶"
     },
     {
      "term": "ateral aspect of the face",
@@ -11757,6 +11765,14 @@
      "system": "digestive"
     },
     {
+     "term": "pterygopalatine ganglion",
+     "zh": null,
+     "kind": "contained",
+     "model": "Right pterygopalatine fossa",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "submandibular glands",
      "zh": null,
      "kind": "exact",
@@ -12064,10 +12080,6 @@
      "zh": null
     },
     {
-     "term": "pterygopalatine ganglion",
-     "zh": null
-    },
-    {
      "term": "sublingual salivary gland",
      "zh": null
     },
@@ -12221,6 +12233,14 @@
    "lecture": "頭部 II",
    "have": [
     {
+     "term": "Pterygopalatine fossa",
+     "zh": "翼顎窩",
+     "kind": "exact",
+     "model": "Right pterygopalatine fossa",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "Temporomandibular Joint",
      "zh": null,
      "kind": "contained",
@@ -12259,6 +12279,14 @@
      "model": "Left zygomatic bone",
      "source": "atlas",
      "system": "skeletal"
+    },
+    {
+     "term": "temporal fossa",
+     "zh": "顳窩",
+     "kind": "exact",
+     "model": "Right temporal fossa",
+     "source": "paokao",
+     "system": "connective"
     },
     {
      "term": "temporalis muscle",
@@ -12315,6 +12343,14 @@
      "model": "Right parotid gland",
      "source": "paokao",
      "system": "digestive"
+    },
+    {
+     "term": "infratemporal fossa",
+     "zh": "顳下窩",
+     "kind": "exact",
+     "model": "Right infratemporal fossa",
+     "source": "paokao",
+     "system": "connective"
     },
     {
      "term": "styloid process",
@@ -12683,6 +12719,14 @@
      "model": "Maxillary nerve",
      "source": "nerve",
      "system": "nervous"
+    },
+    {
+     "term": "Pterygopalatine ganglion",
+     "zh": "翼顎神經節",
+     "kind": "contained",
+     "model": "Right pterygopalatine fossa",
+     "source": "paokao",
+     "system": "connective"
     },
     {
      "term": "part of the maxillary artery",
@@ -13288,10 +13332,6 @@
      "zh": "口腔頂部"
     },
     {
-     "term": "Pterygopalatine ganglion",
-     "zh": "翼顎神經節"
-    },
-    {
      "term": "Zygomaticotemporal nerve",
      "zh": "顴顳神經"
     },
@@ -13618,16 +13658,8 @@
      "zh": null
     },
     {
-     "term": "Pterygopalatine fossa",
-     "zh": "翼顎窩"
-    },
-    {
      "term": "temporal line",
      "zh": "顳線"
-    },
-    {
-     "term": "temporal fossa",
-     "zh": "顳窩"
     },
     {
      "term": "superior temporal line",
@@ -13636,10 +13668,6 @@
     {
      "term": "inferior temporal line",
      "zh": "下顳線"
-    },
-    {
-     "term": "infratemporal fossa",
-     "zh": "顳下窩"
     },
     {
      "term": "Pterygoid venous plexus",
@@ -16809,6 +16837,14 @@
      "system": "muscular"
     },
     {
+     "term": "orbit",
+     "zh": "眼睛由眼眶",
+     "kind": "exact",
+     "model": "Right orbit",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "eyeball",
      "zh": "其中內部包含了眼球",
      "kind": "contained",
@@ -17006,10 +17042,6 @@
     {
      "term": "Dilator pupillae",
      "zh": "瞳孔擴張肌"
-    },
-    {
-     "term": "orbit",
-     "zh": "眼睛由眼眶"
     },
     {
      "term": "pyramid-shaped",

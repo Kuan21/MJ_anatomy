@@ -71,7 +71,7 @@ const card = (origin, course, supply) => ({origin, course, supply});
 
 export default function headSpaces(U) {
   const out = [];
-  const space = (name, zh, geometry, c) => out.push({name, zh, system: 'connective', kind: 'space', geometry: [geometry], card: c, refs: []});
+  const space = (name, zh, geometry, c) => out.push({name, zh, system: 'connective', kind: 'space', cap: 1e9, geometry: [geometry], card: c, refs: []});   // cap: no simplification, the solids are already smooth and a coarse copy would no longer lie against the bone
   const bonesOf = (S, names) => names.map(n => n.startsWith('*') ? `${S.w} ${n.slice(1)}` : n);
 
   // ---- orbit (both sides): the bony pyramid that holds the eyeball. Rays from the middle of the orbit; the opening is closed by the plane of the orbital rim (z = 0.080).
