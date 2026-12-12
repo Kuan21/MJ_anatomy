@@ -10,9 +10,11 @@ const {QUIZ_REGIONS, QUIZ_CATEGORIES, QUIZ_SYSTEMS, categoryOf} = await quizModu
 const {structureCard} = await quizModule('app/quiz/card.ts');
 const report = JSON.parse(fs.readFileSync('.sites-runtime/quiz-head-neck-report.json', 'utf8'));
 const catalogue = JSON.parse(fs.readFileSync('public/models/quiz-head-neck.json', 'utf8'));
+// a structure that is only drawn with another one (the manubrium behind a surface mark) is never asked: it is not part of this pool
+catalogue.structures = catalogue.structures.filter(s => !s.viewOnly);
 const sections = QUIZ_REGIONS['head-neck'].sections.filter(s => s.id !== 'all');
 const key = s => s.name.toLowerCase().replace(/\b(left|right)\b/g, '').replace(/\s+/g, ' ').trim();
-assert.equal(catalogue.structures.filter(s => !s.viewOnly).length, report.asked.length, 'catalogue and report disagree on the number of asked structures');
+assert.equal(catalogue.structures.length, report.asked.length, 'catalogue and report disagree on the number of asked structures');
 
 const cats = QUIZ_CATEGORIES.filter(c => catalogue.structures.some(s => categoryOf(s) === c.id));
 const cell = (sec, cat) => {
@@ -55,5 +57,5 @@ assert.ok(report.excluded.every(e => reasons[e.reason]), 'an exclusion has no do
 const text = lines.join('\n') + '\n', file = 'docs/quiz-head-neck-pool.md';
 if (process.argv.includes('--check')) {
   assert.equal(fs.existsSync(file) && fs.readFileSync(file, 'utf8'), text, `${file} is stale: run node scripts/report-quiz-headneck.mjs`);
-  console.log(`Quiz head-neck pool passed: ${catalogue.structures.filter(s => !s.viewOnly).length} asked, ${report.excluded.length} excluded with a reason, report is current.`);
-} else {fs.writeFileSync(file, text); console.log(`wrote ${file}: ${catalogue.structures.filter(s => !s.viewOnly).length} asked, ${report.excluded.length} excluded`);}
+  console.log(`Quiz head-neck pool passed: ${catalogue.structures.length} asked, ${report.excluded.length} excluded with a reason, report is current.`);
+} else {fs.writeFileSync(file, text); console.log(`wrote ${file}: ${catalogue.structures.length} asked, ${report.excluded.length} excluded`);}
