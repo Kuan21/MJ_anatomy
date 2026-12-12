@@ -567,7 +567,7 @@
 | 362 | Coccygeal plexus | 尾神經叢 |  | 1201 W14 | 兩者 | 1 | 3D模型 |  |
 | 363 | Anococcygeal nerve | 肛尾神經 |  | 1201 W14 | 兩者 | 1 | 3D模型 |  |
 | 364 | Sacral sympathetic trunk | 薦交感神經幹 |  | 1201 W14 | 兩者 | 2 | 3D模型 |  |
-| 365 | Ganglion impar | 奇神經節（尾神經節） |  | 1201 W14 | 兩者 | 2 | 區域標示 |  |
+| 365 | Ganglion impar | 奇神經節（尾神經節） |  | 1201 W14 | 兩者 | 2 | 示意模型（⑤） | 使用者 2026-12-12：不是骨性標誌，不用骨面著色；在 ⑤ 做成連接左右交感神經幹末端的示意神經節；⑤ 未完成前只有資訊卡 |
 | 366 | Periarterial plexus | 動脈周壁神經叢 |  | 1201 W14 | 兩者 | 1 | 僅資訊卡 |  |
 | 367 | Superior hypogastric plexus | 上腹下神經叢 |  | 1201 W14 | 兩者 | 2 | 3D模型 |  |
 | 368 | Inferior hypogastric plexus | 下腹下神經叢 |  | 1201 W14 | 兩者 | 2 | 3D模型 |  |

@@ -184,10 +184,6 @@ export default function pelvisPerineumRegions(U) {
       const sa = `Sacrum @${sex}`, S = box(sa);
       emit(sex, {name: 'Sacral nodes', zh: '薦淋巴結', system: 'lymphatic', parent: 'Sacrum', geometry: patch([sa], (p, n) => Math.min(.008 - Math.abs(p[0]), p[1] - S.c[1], S.hi[1] - .02 - p[1], facing([0, -.2, 1], .4)(p, n)), LIFT.part),
         card: lc(['Nodes in the hollow of the sacrum along the median sacral vessels (coloured on the bone)', '薦骨凹面沿薦正中血管排列的淋巴結（著色於骨面）'], ['Drain the rectum and the posterior pelvic wall to the internal or common iliac nodes', '收集直腸與骨盆後壁的淋巴，回流至髂內或髂總淋巴結'], 'Sacrum', '薦骨')});
-      // ganglion impar: in front of the coccyx where the two sympathetic trunks end (the male coccyx is part of the sacrum mesh)
-      const host = sex === 'female' ? 'Coccyx' : 'Sacrum @male', hp = pointsOf(M(host)), lo = Math.min(...hp.map(p => p[1])), gi = extremeOf(hp, unit([0, .2, 1]), p => p[1] < lo + (sex === 'female' ? .03 : .035) && p[1] > lo + .008);
-      emit(sex, {name: 'Ganglion impar', zh: '奇神經節（尾神經節）', system: 'nervous', parent: sex === 'female' ? 'Coccyx' : 'Sacrum', geometry: patch([host], ball(gi, .004), LIFT.point),
-        card: card('Coccyx', '尾骨', ['The single small ganglion in front of the coccyx where the two sympathetic trunks end and join (coloured on the bone in front of which it lies)', '尾骨前方兩側交感神經幹終止並相接處的單一小神經節（著色於其前方所在的骨面）'], ['A target for nerve block in chronic perineal and coccygeal pain', '慢性會陰與尾骨痛時可作神經阻斷'])});
     }
     const l1 = 'First lumbar vertebra', l2 = 'Second lumbar vertebra';
     emit(null, {name: 'Cisterna chyli', zh: '乳糜池', system: 'lymphatic', parent: l1, geometry: patch([l1, l2], (p, n) => Math.min(facing([0, 0, 1], .5)(p, n), -.002 - p[0], p[0] + .02), LIFT.part),
