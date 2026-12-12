@@ -70,12 +70,14 @@ export function build({atlasPart, paokaoPart, writer}) {
   const mus = {};
   for (const [side, m] of SIDES) {
     mus[side] = {
-      eo: A('FJ1452' + m), io: S(`${side} internal oblique`), ta: S(`${side} transversus abdominis`), ra: S(`${side} rectus abdominis`), py: S(`${side} pyramidalis`), ql: S(`${side} quadratus lumborum`),
+      // cut at the top of the skin (the muscles of the atlas run on up the chest, past the cut edge of the skin)
+      eo: clip(A('FJ1452' + m), BELOW(1.262)), io: clip(S(`${side} internal oblique`), BELOW(1.262)), ta: clip(S(`${side} transversus abdominis`), BELOW(1.262)), ra: clip(S(`${side} rectus abdominis`), BELOW(1.262)),
+      py: S(`${side} pyramidalis`), ql: S(`${side} quadratus lumborum`),
       psoas: A('FJ1431' + m), iliacus: A('FJ1422' + m),
       thigh: ['FJ1434', 'FJ1438', 'FJ1433', 'FJ1402', 'FJ1427', 'FJ1421', 'FJ1401', 'FJ1403', 'FJ1442', 'FJ1443', 'FJ1441', 'FJ1418', 'FJ1419', 'FJ1420', 'FJ1423'].map(s => A(s + m)),
     };
   }
-  const linea = A('FJ1448');
+  const linea = clip(A('FJ1448'), BELOW(1.262));
   const boneIds = ['FJ3152', 'FJ3288', 'FJ3393', 'FJ3153', 'FJ3156', 'FJ3157', 'FJ3159', 'FJ3162', 'FJ3165', 'FJ3168', 'FJ3212', 'FJ3214', 'FJ3215', 'FJ3216', 'FJ3217', 'FJ3330', 'FJ3331', 'FJ3332', 'FJ3225', 'FJ3226', 'FJ3227']
     .filter(s => { try { atlasPart(s); return true; } catch { return false; } });
   const femurIds = ['FJ3365', 'FJ3259'].filter(s => { try { atlasPart(s); return true; } catch { return false; } });
@@ -227,6 +229,23 @@ export function build({atlasPart, paokaoPart, writer}) {
     for (let t = 0; t < eo.indices.length / 3; t++) { const {c, n} = nOf(eo, t); if (n[2] > .3 && c[1] < yTop && c[1] > yBot && Math.abs(c[0] - xLat(c[1])) < HL) eo.line[t] = LINES.externalOblique.semilunar; }
     marked[side] = {ra, eo};
   }
+
+  // ---- muscles of the atlas that reach the skin: in a few places (the flank, the side of the hip and thigh) a muscle of the atlas comes out through the skin. Each vertex is
+  // kept at least 1.8 mm inside the first skin surface met on a horizontal ray from an axis inside the body (the trunk below the waist, each thigh lower down) through it.
+  const sliceAxis = (y, sx) => { const sg = skinS.seg(y).filter(([x1, , x2]) => (sx ? Math.sign(x1 + x2) === sx : true) && Math.abs(x1 + x2) / 2 < .168);
+    const L = sg.reduce((s, [x1, z1, x2, z2]) => s + Math.hypot(x2 - x1, z2 - z1), 0), c = [0, 0];
+    for (const [x1, z1, x2, z2] of sg) { const l = Math.hypot(x2 - x1, z2 - z1); c[0] += (x1 + x2) / 2 * l; c[1] += (z1 + z2) / 2 * l; }
+    return L > 0 ? [c[0] / L, c[1] / L] : null; };
+  let pushed = 0;
+  const inside = m => { const P = Float32Array.from(m.positions), cache = new Map();
+    for (let v = 0; v < P.length; v += 3) { const y = P[v + 1], sx = y < .95 ? Math.sign(P[v]) || 1 : 0, key = Math.round(y / .004) + ':' + sx;
+      if (!cache.has(key)) cache.set(key, sliceAxis(y, sx)); const ax = cache.get(key); if (!ax) continue;
+      const dx = P[v] - ax[0], dz = P[v + 2] - ax[1], d = Math.hypot(dx, dz); if (d < .01) continue;
+      const h = rayDistances(skinS.seg(y), ax[0], ax[1], dx / d, dz / d)[0]; if (h === undefined || h < .02 || d <= h - .0018) continue;
+      const r = h - .0018; P[v] = ax[0] + dx / d * r; P[v + 2] = ax[1] + dz / d * r; pushed++; }
+    return {...m, positions: P}; };
+  for (const [side] of SIDES) { const M = mus[side]; for (const k of ['io', 'py', 'thigh']) M[k] = k === 'thigh' ? M[k].map(inside) : inside(M[k]); marked[side].eo = inside(marked[side].eo); marked[side].ra = inside(marked[side].ra); }
+  stats.verticesPushedInsideSkin = pushed;
 
   // ---- write
   const put = (key, m, zone, line) => { const p = writer.addMesh(key, m.positions, m.indices); if (zone) p.triZone = writer.addBytes(zone); if (line) p.triLine = writer.addBytes(line); };
