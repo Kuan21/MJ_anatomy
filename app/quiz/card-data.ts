@@ -4490,7 +4490,7 @@ Object.assign(CARD_EXTRAS, {
     位置: e('位於前顱窩與後顱窩之間，外形似蝴蝶，中央為蝶骨體，兩側向外下延伸', 'Lies between the anterior and posterior cranial fossae, shaped like a butterfly with the body of the sphenoid in the centre and a deep lateral part on each side'),
     邊界: e('前界為蝶骨小翼後緣；後界為顳骨岩部上緣與鞍背；外側壁由蝶骨大翼與顳骨鱗部構成，底由蝶骨大翼與顳骨岩部前面構成', 'In front, the posterior border of the lesser wing of the sphenoid; behind, the superior border of the petrous temporal bone and the dorsum sellae; the side walls are the greater wing of the sphenoid and the squamous temporal bone, and the floor is the greater wing and the anterior surface of the petrous temporal bone'),
     內容物: e('中央的蝶鞍容納腦下垂體，兩側為海綿竇；側部容納顳葉；通道有視神經管、上眶裂、圓孔、卵圓孔、棘孔、破裂孔與頸動脈管的內口', 'The sella turcica in the centre holds the pituitary gland with the cavernous sinus on each side; the lateral parts hold the temporal lobes; the openings are the optic canal, superior orbital fissure, foramen rotundum, foramen ovale, foramen spinosum, foramen lacerum and the internal opening of the carotid canal'),
-    臨床意義: e('腦膜中動脈經棘孔入顱，沿顳骨鱗部內面行走；翼點一帶骨質薄，外傷時易傷及此動脈而形成硬膜外血腫', 'The middle meningeal artery enters through the foramen spinosum and runs on the inner surface of the squamous temporal bone; the bone is thin at the pterion, so injury here can tear the artery and cause an extradural haematoma'),
+    臨床意義: e('中腦膜動脈經棘孔入顱，沿顳骨鱗部內面行走；翼點一帶骨質薄，外傷時易傷及此動脈而形成硬膜外血腫', 'The middle meningeal artery enters through the foramen spinosum and runs on the inner surface of the squamous temporal bone; the bone is thin at the pterion, so injury here can tear the artery and cause an extradural haematoma'),
   },
   'posterior cranial fossa': {
     位置: e('三個顱窩中最後方、最深的一個，位於小腦幕下方，容納後腦', 'The most posterior and deepest of the three cranial fossae, lying below the tentorium cerebelli and housing the hindbrain'),
@@ -4591,8 +4591,8 @@ Object.assign(CARD_EXTRAS, {
   'epidural space': {
     位置: e('位於硬膜外側的潛在間隙；在顱內介於顱骨內面與硬膜之間，在脊柱則介於硬膜囊與椎管骨壁之間', 'The potential space outside the dura mater: in the skull it lies between the inner surface of the cranial bones and the dura, and in the vertebral canal between the dural sac and the bony wall'),
     邊界: e('顱內空間極小，硬膜緊貼顱骨；脊柱的硬膜外腔前方為後縱韌帶與椎體，後方為椎板與黃韌帶，內側為硬膜囊，向上到枕骨大孔，向下到薦管裂孔', 'Cranially the space is minimal because the dura is attached to the skull; in the spine, in front are the posterior longitudinal ligament and vertebral bodies, behind the laminae and ligamenta flava, medially the dural sac, reaching up to the foramen magnum and down to the sacral hiatus'),
-    內容物: e('顱內有腦膜中動脈與靜脈；脊柱內有脂肪、內椎靜脈叢、脊神經根與其鞘及淋巴管', 'In the skull, the middle meningeal vessels; in the spine, fat, the internal vertebral venous plexus, spinal nerve roots with their sleeves and lymphatics'),
-    臨床意義: e('顱內腦膜中動脈破裂造成硬膜外血腫，常為凸透鏡狀；脊柱硬膜外腔是硬膜外麻醉與止痛的給藥位置', 'Rupture of the middle meningeal artery causes an extradural haematoma, typically lens-shaped; the spinal epidural space is where epidural anaesthesia and analgesia are given'),
+    內容物: e('顱內有中腦膜動脈與靜脈；脊柱內有脂肪、內椎靜脈叢、脊神經根與其鞘及淋巴管', 'In the skull, the middle meningeal vessels; in the spine, fat, the internal vertebral venous plexus, spinal nerve roots with their sleeves and lymphatics'),
+    臨床意義: e('顱內中腦膜動脈破裂造成硬膜外血腫，常為凸透鏡狀；脊柱硬膜外腔是硬膜外麻醉與止痛的給藥位置', 'Rupture of the middle meningeal artery causes an extradural haematoma, typically lens-shaped; the spinal epidural space is where epidural anaesthesia and analgesia are given'),
   },
   'subdural space': {
     位置: e('硬膜與蛛網膜之間的潛在間隙', 'The potential space between the dura mater and the arachnoid mater'),
