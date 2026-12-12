@@ -1365,6 +1365,35 @@ h1 .edition{font-family:inherit;font-weight:500;font-size:10px;letter-spacing:.0
 /* Phone header: the header block (title, 3D badge) used to reach under the Learn and Quiz buttons, so taps on them hit the title, and below about 380 px wide the title and the buttons drew over each other.
    The header takes taps only on its own controls (the title button and the area selector set pointer-events:auto themselves), the 3D badge steps aside on phones, and the five buttons share the width left beside the title (34 to 44 px). */
 @media(max-width:767px){.identity{pointer-events:none}.identity [data-slot=badge]{display:none}}
-@media(max-width:430px){nav.top-actions{gap:4px;right:max(12px,env(safe-area-inset-right))}nav.top-actions>.top-link.top-link,nav.top-actions>button,nav.top-actions>.icon-button,nav.top-actions>.hover-toggle,nav.top-actions>.top-link.quiz-link{width:clamp(32px,calc((100vw - 176px) / 5),44px);min-width:0}}
+@media(max-width:430px){nav.top-actions{gap:4px;right:max(12px,env(safe-area-inset-right))}nav.top-actions>.top-link.top-link,nav.top-actions>button,nav.top-actions>.icon-button,nav.top-actions>.hover-toggle,nav.top-actions>.top-link.quiz-link{width:clamp(30px,calc((100vw - 190px) / 6),44px);min-width:0}}
 @media(max-width:430px){.identity-meta{max-width:112px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 @media(max-width:340px){.identity .title-reset{font-size:15px}}
+
+/* 主頁版面（2026-12-13）：部位分頁搬到左側面板；詳細模式改成獨立入口頁 */
+.left-workspace .region-tabs-panel{display:flex;flex-direction:column;gap:6px;padding:8px 0 4px;margin-top:3px;border-top:1px solid #18253610}
+.left-workspace .region-tab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.left-workspace .region-tabs-panel button{min-height:34px;height:34px;padding:0 4px;border-radius:8px;background:#f1f4f5;color:#44515c;font-size:12px;font-weight:500;white-space:nowrap;border:0}
+.left-workspace .region-tabs-panel button:hover{background:#e8edef;color:#263b48}
+.left-workspace .region-tabs-panel button[aria-pressed=true]{background:#263b48;color:#fff}
+.left-workspace .region-tabs-panel .tab-subs,.left-workspace .region-tabs-panel .tab-sides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.left-workspace .region-tabs-panel .tab-subs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.left-workspace .region-tabs-panel .tab-subs button,.left-workspace .region-tabs-panel .tab-sides button{min-height:30px;height:30px;font-size:11px;white-space:normal;line-height:1.15}
+.left-workspace .region-tabs-panel .side-fade-toggle{display:flex;align-items:center;gap:6px;font-size:12px;color:#44515c;cursor:pointer;padding:0 2px}
+.left-workspace .region-tabs-panel .side-fade-toggle input{accent-color:#263b48}
+.detail-hub{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;background:#f6f8f9;color:#182536;overflow:hidden}
+.detail-hub-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(18px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) 14px max(24px,env(safe-area-inset-left));border-bottom:1px solid #1825361a;background:#fffffff2}
+.detail-hub-head h2{margin:0;font-size:24px;font-weight:600;letter-spacing:.02em}
+.detail-hub-head p{margin:2px 0 0;font-size:12px;color:#66727f}
+.detail-hub .detail-hub-close{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #1825362e;border-radius:12px;background:#fff;color:#44515c}
+.detail-hub .detail-hub-close:hover{background:#eef2f3;color:#182536}
+.detail-hub-body{flex:1;min-height:0;overflow:auto;padding:20px max(24px,env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));width:100%;max-width:1120px;margin:0 auto}
+.detail-hub-group{margin-bottom:26px}
+.detail-hub-group h3{margin:0 0 10px;font-size:16px;font-weight:600;display:flex;align-items:baseline;gap:10px}
+.detail-hub-group h3 small{font-size:12px;font-weight:400;color:#66727f}
+.detail-hub-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.detail-hub .detail-card{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:92px;padding:13px 15px;border:1px solid #1825361f;border-radius:12px;background:#fff;color:#182536;text-align:left;text-decoration:none;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.detail-hub .detail-card:hover,.detail-hub .detail-card:focus-visible{border-color:#94bfb0;box-shadow:0 2px 10px #1825361a;outline:none}
+.detail-hub .detail-card b{font-size:18px;font-weight:600;line-height:1.25}
+.detail-hub .detail-card small{font-size:12px;color:#66727f;line-height:1.3}
+.detail-hub .detail-card span{margin-top:6px;font-size:12px;color:#515d69;line-height:1.45}
+@media(max-width:700px){.detail-hub-cards{grid-template-columns:1fr}.detail-hub-head h2{font-size:21px}.detail-hub .detail-card{min-height:0}}
