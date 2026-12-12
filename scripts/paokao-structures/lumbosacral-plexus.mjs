@@ -104,7 +104,9 @@ export default function lumbosacralPlexus(U) {
     const sgPts = pointsOf(U.mesh(sg)), sgMed = extremeOf(sgPts, [-sx, 0, 0]), sgAt = sgPts.reduce((a, p) => Math.abs(len(sub(p, sgMed)) - .028) < Math.abs(len(sub(a, sgMed)) - .028) ? p : a);
     const sgRing = sgPts.filter(p => len(sub(p, sgAt)) < .003), sgEnd = mul(sgRing.reduce(add, [0, 0, 0]), 1 / sgRing.length);
     // (the S1 root joins the trunk's branch halfway, in front of the sacroiliac joint, and leaves with it through the greater sciatic notch above piriformis)
-    const sgPath = curve(lst[3], sgEnd, P(0, 0, -.003));
+    // (the path bows 5 mm down as well as 3 mm back: straight across, its middle ran through the roof of the greater sciatic notch and the bone clearance pushed one
+    // point out through the far face, a 139° hairpin on the left and 127° on the right, #615 NV-08 follow-up)
+    const sgPath = curve(lst[3], sgEnd, P(0, -.005, -.003));
     sacralTubes.push({pts: sgPath, r: [.0013, .0012], samples: 16});
     if (F[0]) sacralTubes.push({pts: curve(out2(F[0]), sgPath[2], P(0, .002, .002)), r: [.0013, .0012], samples: 14});
     tubeSpec(`${S.w} sacral plexus`, `${S.zh}薦神經叢`, sacralTubes, nerveCard(['Lumbosacral trunk (L4–L5) and the anterior rami of S1–S4, on the front of piriformis', '腰薦神經幹（L4–L5）與第一至第四薦神經前支，位於梨狀肌前面'],
