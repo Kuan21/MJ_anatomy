@@ -202,3 +202,6 @@ The testis detail package (`models/organ/testis/`, built by `scripts/organ-atlas
 - Model: BodyParts3D (DBCLS), https://dbarchive.biosciencedbc.jp/en/bodyparts3d/ , license CC BY 4.0 (the same atlas meshes as the main anatomy view).
 - Modified: the testes are welded and subdivided twice for a smooth surface. The epididymides and the start of the vasa deferentia are schematic tubes (示意) built in this project along the back border of each testis (the atlas epididymis is only a small cap); the head, body and tail are marked on the tube.
 
+## Fox loading animation images
+
+The fox sprite sheets in `public/assets/fox/` (`walk.webp`, `turn-right.webp`, `turn-left.webp`, `sweep7.webp`) are used for the loading animation and the desk picture in the bottom-right corner. Images: provided by the project owner (使用者提供); used as supplied.

@@ -6,9 +6,9 @@
 
 | 類別 | 不重複詞數 | 意思 |
 |---|---|---|
-| 一、已有 | 1377 | 模型有，而且可以用搜尋／圖層揀到 |
+| 一、已有 | 1380 | 模型有，而且可以用搜尋／圖層揀到 |
 | 二、模型有但 UI 搵唔到 | 0 | 模型有幾何，但搜尋唔到（見下面清單；已修好者會喺「修復」一節列明） |
-| 三、模型冇 | 1011 | 交俾第 2 部分補模型 |
+| 三、模型冇 | 1008 | 交俾第 2 部分補模型 |
 | 骨性標誌 | 215 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
 | 雜訊（已略去） | 650 | 唔係解剖結構 |
 
@@ -662,7 +662,7 @@
 
 ## 頭部 I（顏面、腮腺、頭皮）　`解剖_0929`
 
-已有 96　·　UI 搵唔到 0　·　模型冇 60　·　骨標誌 7　·　雜訊 35
+已有 98　·　UI 搵唔到 0　·　模型冇 58　·　骨標誌 7　·　雜訊 35
 
 **三、模型冇**
 
@@ -671,7 +671,6 @@
 - Upper group of oral muscles
 - Lower group of oral muscles
 - Auricular muscles（耳肌）
-- Marginal mandibular branch（邊緣下頷支）
 - supratrochlear v（滑車上靜脈）
 - Lateral nasal v（走一路收集鼻外側靜脈）
 - Superior labial v（上唇靜脈）
@@ -700,7 +699,6 @@
 - lacrimal gland D. IX nerve
 - submandibular ganglion
 - palpate the facial artery
-- buccal artery
 - middle meningeal artery
 - descending palatine artery
 - inferior alveolar artery
@@ -729,7 +727,7 @@
 
 ## 頭部 II　`解剖_1013`
 
-已有 117　·　UI 搵唔到 0　·　模型冇 110　·　骨標誌 20　·　雜訊 57
+已有 120　·　UI 搵唔到 0　·　模型冇 107　·　骨標誌 20　·　雜訊 57
 
 **三、模型冇**
 
@@ -754,7 +752,6 @@
 - inferior alveolar a
 - masseteric a
 - deep temporal a
-- buccal a
 - Inferior ophthalmic v（下眼靜脈）
 - emissary v（導靜脈）
 - retromandibular v（匯流至下頷後靜脈）
@@ -806,13 +803,11 @@
 - fibers innervating the sublingual gland
 - great petrosal n
 - chorda tympani n
-- buccal artery
 - inferior alveolar artery
 - mandible. B. The synovial joint
 - belongs to the hinge joint
 - The deep auricular artery
 - parotid space
-- Marginal mandibular branch
 - lies behind the facial artery
 - Meninges B. Masseter muscle
 - combinations of cranial nerves
@@ -846,7 +841,7 @@
 
 ## 頸部 II　`解剖_1020`
 
-已有 101　·　UI 搵唔到 0　·　模型冇 58　·　骨標誌 16　·　雜訊 45
+已有 102　·　UI 搵唔到 0　·　模型冇 57　·　骨標誌 16　·　雜訊 45
 
 **三、模型冇**
 
@@ -865,7 +860,6 @@
 - Middle Scalene m（中斜角肌）
 - Spinal accessory n（副神經）
 - Commom facial v（匯入總顏面靜脈）
-- marginal mandibular branch（下頷緣支）
 - supraclavicular space
 - superior thoracic aperture
 - brachiocephalic trunk

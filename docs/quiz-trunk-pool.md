@@ -54,7 +54,7 @@
 
 ### 名稱的其他接受寫法
 
-21 個構造另有可接受的寫法（來自必考清單的用詞，顯示名稱仍是主站的名稱）。
+25 個構造另有可接受的寫法（來自必考清單的用詞，顯示名稱仍是主站的名稱）。
 
 ### 不出題的構造（逐項）
 
@@ -152,7 +152,7 @@
 
 ### 必考清單的覆蓋
 
-必考清單要求 3D 的 431 項：本區出題 123 項；沒有出題 308 項（主站沒有該構造的模型，或屬器官詳細模式／其他區域的 Quiz；缺項記入 ROADMAP，考試後才做）。
+必考清單要求 3D 的 431 項：本區出題 127 項；沒有出題 304 項（主站沒有該構造的模型，或屬器官詳細模式／其他區域的 Quiz；缺項記入 ROADMAP，考試後才做）。
 
 沒有出題的項目：
 
@@ -211,7 +211,6 @@
 - Jejunal arteries（空腸動脈）
 - Superior rectal artery（上直腸動脈）
 - Superior suprarenal artery（上腎上腺動脈）
-- Gonadal artery（生殖腺動脈）
 - Ovarian artery（卵巢動脈）
 - Median sacral artery（正中薦動脈）
 - Internal iliac artery（內髂動脈）
@@ -223,8 +222,6 @@
 - Cremasteric artery（提睪肌動脈）
 - Inferior vesical artery（下膀胱動脈）
 - Hepatic veins（肝靜脈）
-- Right gonadal vein（右生殖腺靜脈）
-- Left gonadal vein（左生殖腺靜脈）
 - Ovarian vein（卵巢靜脈）
 - Azygos vein（奇靜脈）
 - Hemiazygos vein（半奇靜脈）
@@ -282,7 +279,6 @@
 - Intercostal nerves（肋間神經）
 - Cremaster（提睪肌）
 - Psoas minor（腰小肌）
-- Iliopsoas（髂腰肌）
 - Right crus of diaphragm（橫膈右腳）
 - Left crus of diaphragm（橫膈左腳）
 - Central tendon of diaphragm（橫膈中央肌腱）

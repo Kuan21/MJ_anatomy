@@ -47,6 +47,8 @@ for (const p of json(new URL('scripts/supplement-parts.json', root)).parts) add(
 const cleanNode = n => n.replace(/\.(?:[lr]|j|g)(?=\.|$)/g, '').replace(/\.\d{3}$/, '').replace(/\.(?:[lr])$/, '').trim();
 for (const n of glbJson(new URL('nervous.glb', models)).nodes) if (n.mesh !== undefined && n.name) add('nervous', [cleanNode(n.name)], {system: 'nervous'});
 for (const n of glbJson(new URL('joints.glb', models)).nodes) if (n.name) add('joints', [cleanNode(n.extras?.za_name ?? n.name)], {system: 'connective'});
+// branches split off an atlas nerve mesh at build time (scripts/lib/nerve-split.mjs: the facial nerve's five branches) are meshes of the nerve stream
+if (fs.existsSync(new URL('nerve-stream.json', models))) for (const c of json(new URL('nerve-stream.json', models)).chunks) for (const m of c.meshes) if (m.splitFrom) add('nervous', [cleanNode(m.name)], {system: 'nervous'});
 // 4. neck vessels, vessel trees, heart, schematic models, special regions
 for (const v of gz(new URL('neck-vessels.json.gz', models)).vessels) add('neck-vessels', [cleanNode(v.name)], {system: v.system});
 for (const f of fs.readdirSync(new URL('app/data/vessel-tree/', root)).filter(f => f.endsWith('.json'))) for (const v of json(new URL(`app/data/vessel-tree/${f}`, root)).vessels) add('vessel-tree', [v.en], {zh: v.zh, system: v.kind === 'vein' ? 'venous' : 'arterial'});

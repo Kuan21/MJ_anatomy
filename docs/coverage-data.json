@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1377,
+  "have": 1380,
   "findability": 0,
-  "missing": 1011,
+  "missing": 1008,
   "landmark": 215,
   "noise": 650
  },
@@ -11409,6 +11409,14 @@
      "system": "nervous"
     },
     {
+     "term": "Marginal mandibular branch",
+     "zh": "邊緣下頷支",
+     "kind": "contained",
+     "model": "Marginal mandibular branch of facial nerve",
+     "source": "nerve",
+     "system": "nervous"
+    },
+    {
      "term": "External carotid a",
      "zh": "外頸動脈",
      "kind": "exact",
@@ -11769,6 +11777,14 @@
      "system": "arterial"
     },
     {
+     "term": "buccal artery",
+     "zh": null,
+     "kind": "contained",
+     "model": "Buccal branch of facial nerve",
+     "source": "nerve",
+     "system": "nervous"
+    },
+    {
      "term": "CN V C. Mandibular branch",
      "zh": null,
      "kind": "contained",
@@ -11952,10 +11968,6 @@
      "zh": "耳肌"
     },
     {
-     "term": "Marginal mandibular branch",
-     "zh": "邊緣下頷支"
-    },
-    {
      "term": "supratrochlear v",
      "zh": "滑車上靜脈"
     },
@@ -12065,10 +12077,6 @@
     },
     {
      "term": "palpate the facial artery",
-     "zh": null
-    },
-    {
-     "term": "buccal artery",
      "zh": null
     },
     {
@@ -12577,6 +12585,14 @@
      "system": "muscular"
     },
     {
+     "term": "buccal a",
+     "zh": null,
+     "kind": "contained",
+     "model": "Buccal branch of facial nerve",
+     "source": "nerve",
+     "system": "nervous"
+    },
+    {
      "term": "cavernous sinus",
      "zh": "海綿竇",
      "kind": "exact",
@@ -12961,6 +12977,14 @@
      "system": "skeletal"
     },
     {
+     "term": "buccal artery",
+     "zh": null,
+     "kind": "contained",
+     "model": "Buccal branch of facial nerve",
+     "source": "nerve",
+     "system": "nervous"
+    },
+    {
      "term": "optic nerve",
      "zh": null,
      "kind": "exact",
@@ -12991,6 +13015,14 @@
      "model": "Right buccinator",
      "source": "facial",
      "system": "muscular"
+    },
+    {
+     "term": "Marginal mandibular branch",
+     "zh": null,
+     "kind": "contained",
+     "model": "Marginal mandibular branch of facial nerve",
+     "source": "nerve",
+     "system": "nervous"
     },
     {
      "term": "Buccal branch",
@@ -13232,10 +13264,6 @@
      "zh": null
     },
     {
-     "term": "buccal a",
-     "zh": null
-    },
-    {
      "term": "Inferior ophthalmic v",
      "zh": "下眼靜脈"
     },
@@ -13440,10 +13468,6 @@
      "zh": null
     },
     {
-     "term": "buccal artery",
-     "zh": null
-    },
-    {
      "term": "inferior alveolar artery",
      "zh": null
     },
@@ -13461,10 +13485,6 @@
     },
     {
      "term": "parotid space",
-     "zh": null
-    },
-    {
-     "term": "Marginal mandibular branch",
      "zh": null
     },
     {
@@ -14093,6 +14113,14 @@
      "system": "venous"
     },
     {
+     "term": "marginal mandibular branch",
+     "zh": "下頷緣支",
+     "kind": "contained",
+     "model": "Marginal mandibular branch of facial nerve",
+     "source": "nerve",
+     "system": "nervous"
+    },
+    {
      "term": "Lingual n",
      "zh": "舌神經",
      "kind": "exact",
@@ -14546,10 +14574,6 @@
     {
      "term": "Commom facial v",
      "zh": "匯入總顏面靜脈"
-    },
-    {
-     "term": "marginal mandibular branch",
-     "zh": "下頷緣支"
     },
     {
      "term": "supraclavicular space",

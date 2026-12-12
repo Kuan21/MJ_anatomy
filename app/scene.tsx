@@ -52,6 +52,7 @@ import {GALEA_COLOR,GALEA_EDGE_MM,GALEA_FRAG} from './mj-galea-shader';
 import {APONEUROSIS_COLOR,TENDON_COLOR} from './mj-tissue-colors';
 import {buildOwners,referenceMuscles} from './mj-owners';
 import {partVisibility,visibilityChanged} from './mj-part-visibility';
+import {perfMark,perfEnabled,startPerf} from './perf-marks';
 const bodyNerveBindings=bodyNerveData as Record<string,BodyRegion>;
 export interface AnatomyLoadStatus {loaded:number;total:number;systems:Record<string,number>;failed:string[];busy:boolean;interactive:boolean;supplementaryPending:number}
 // Selection colours: soft mint (#5DB89A) at 85 % strength; hover is a lighter tint of the same hue.
@@ -62,7 +63,7 @@ export default function AnatomyScene({atlas,state,onSelect,onClear,onLabelPick,o
  const host=useRef<HTMLDivElement>(null),latest=useRef(state),select=useRef(onSelect),clearSel=useRef(onClear),labelPick=useRef(onLabelPick),selectNerve=useRef(onSelectNerve),selectionView=useRef(onSelectionView),hoverNamesRef=useRef(hoverNames),selectedNerve=useRef<string|null>(selectedExternalNerve),jointDrag=useRef(onJointDrag),viewerContext=useRef({region,focusSide,motionActive,jointMotionEnabled,bodyArea,selectionPath});
  latest.current=state;select.current=onSelect;clearSel.current=onClear;labelPick.current=onLabelPick;selectNerve.current=onSelectNerve;selectionView.current=onSelectionView;hoverNamesRef.current=hoverNames;selectedNerve.current=selectedExternalNerve;jointDrag.current=onJointDrag;viewerContext.current={region,focusSide,motionActive,jointMotionEnabled,bodyArea,selectionPath};
  useEffect(()=>{
-  const el=host.current!;let disposed=false,frame=0,dirty=true,ready=false,lastView='',lastReset=-1,lastIsolate='',layoutKey='',amount=0,lastCameraFocus=-1,lastFocusBox:T.Box3|null=null,autoFade:Set<string>|null=null,autoFadeDirty=false,nerveFocusWait=0;
+  startPerf();perfMark('場景開始建立');const el=host.current!;let disposed=false,frame=0,dirty=true,ready=false,lastView='',lastReset=-1,lastIsolate='',layoutKey='',amount=0,lastCameraFocus=-1,lastFocusBox:T.Box3|null=null,autoFade:Set<string>|null=null,autoFadeDirty=false,nerveFocusWait=0;
   let lastState:SceneState|null=null,lastPathUsed:{ids:Set<string>;nerves:Set<string>}|null=null;
   const abort=new AbortController();
   let workerAvailable=typeof Worker!=='undefined';
@@ -98,8 +99,8 @@ export default function AnatomyScene({atlas,state,onSelect,onClear,onLabelPick,o
   // used to download and decode beside it, which could push iPad Safari over
   // its per-tab memory limit before the progress card disappeared.
   const supplementaryQueue=createAssetQueue(abort.signal,2);
-  // Nerves and veins of the nerve layer are bound to the motion skeleton by weights that arrive in separate packages (skin weights, nerve packages).
-  // Until every one of them has been applied they stay hidden, so a nerve never shows in an unweighted, wrongly placed state.
+  // Nerves and veins of the nerve layer arrive in 63 packages. Each mesh is bound to the motion skeleton when it is installed (installNerve), so it is shown
+  // from that moment; `settling` only tells when the last package is in (used by the loading measurement).
   const settling={nerves:0,skin:0};
   const settlingKey=(label:string):keyof typeof settling|null=>label.startsWith('周邊神經')?'nerves':label==='皮膚權重'?'skin':null;
   const nervesReady=()=>settling.nerves===0&&settling.skin===0;
@@ -111,7 +112,7 @@ export default function AnatomyScene({atlas,state,onSelect,onClear,onLabelPick,o
     let error:unknown;
     for(let attempt=0;attempt<2;attempt++){try{await task();error=undefined;break;}catch(e){error=e;if(disposed)return;}}
     if(error!==undefined){failedSupplementary.push({task,onFailure,label});console.warn(label+' unavailable',error);}
-    supplementaryPending--;if(group)settling[group]--;lastState=null;dirty=true;reportLoading();await cooperativeYield();
+    supplementaryPending--;if(group)settling[group]--;if(group&&nervesReady())perfMark('神經全部顯示');lastState=null;dirty=true;reportLoading();await cooperativeYield();
    });
   };
   const fetchSupplementaryJson=async(path:string)=>JSON.parse(new TextDecoder().decode(await fetchModelBuffer(`${import.meta.env.BASE_URL}models/${path}`,0,path.endsWith('.gz'),abort.signal)));
@@ -192,6 +193,8 @@ export default function AnatomyScene({atlas,state,onSelect,onClear,onLabelPick,o
    materials.push(material);nerveMaterials.set(key,material);return material;
   };
   const nerveBaseLook=(spinalCordLike:boolean,vein:boolean):Pick<NerveLook,'color'|'emissive'|'intensity'>=>spinalCordLike?{color:0xe8d9b8,emissive:0x493f2d,intensity:.10}:vein?{color:0x3f7bd0,emissive:0x0f2c5c,intensity:.28}:{color:0xf1cb4f,emissive:0x6b5100,intensity:.28};
+  // ?perf=1 only: a position fingerprint per nerve mesh and whether it is drawn, to check that a mesh shown early sits exactly where it sits after everything has loaded.
+  if(perfEnabled())(window as unknown as {__mjNerveHash?:()=>Record<string,[number,boolean]>}).__mjNerveHash=()=>{const out:Record<string,[number,boolean]>={};nerveMeshes.forEach((o,i)=>{const a=o.geometry.getAttribute('position').array as Float32Array;let h=0;for(let k=0;k<a.length;k++)h=(h*31+Math.round(a[k]*1e5))|0;out[`${i}:${o.name}`]=[h,o.visible&&nerveRoot.visible];});return out;};
   const installNerves=async(root:T.Group)=>{if(disposed)return;root.updateMatrixWorld(true);const sources:T.Mesh[]=[];root.traverse(o=>{if(o instanceof T.Mesh)sources.push(o);});
    let sliceStart=performance.now();
    for(const o of sources){
@@ -249,7 +252,8 @@ export default function AnatomyScene({atlas,state,onSelect,onClear,onLabelPick,o
    catalogue.chunks.forEach((chunk,i)=>scheduleSupplementary(async()=>{
     const bytes=await fetchModelBuffer(`${import.meta.env.BASE_URL}${chunk.url.replace(/^\//,'')}`,chunk.bytes,true,abort.signal);
     const group=nerveChunkScene(chunk,bytes,false);
-    try{await installNerves(group);}finally{group.traverse(o=>{if(o instanceof T.Mesh){o.geometry.dispose();const materials=Array.isArray(o.material)?o.material:[o.material];materials.forEach(m=>m.dispose());}});}
+    perfMark('第一包神經下載完');
+    try{await installNerves(group);perfMark(`神經包 ${i+1}/${catalogue.chunks.length} 安裝完`);}finally{group.traverse(o=>{if(o instanceof T.Mesh){o.geometry.dispose();const materials=Array.isArray(o.material)?o.material:[o.material];materials.forEach(m=>m.dispose());}});}
    },()=>{},`周邊神經 ${i+1}/${catalogue.chunks.length}`));
   },()=>{},'周邊神經目錄');
   // The pinned Brain Project asset ships with the site. No runtime CDN or
@@ -741,10 +745,14 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
     const fade=new T.Mesh(fadeGeometry,fadeMatFor(material));fade.frustumCulled=false;fade.renderOrder=-1;fade.visible=false;scene.add(fade);renderBatches.push({mesh,fade,parts,mask:'pending'});});
    for(const [i,pick] of pendingPickers)if((!workerAvailable&&tissueBindings[atlas.parts[i].id])||(atlas.parts[i].system==='connective'&&anatomicalRegion(atlas.parts[i])==='upper-limb'))warmBindings.push(pick);
    if(warmBindings.length)scheduleWarm();
-   loadedChunks.add(ci);failedChunks.delete(ci);lastState=null;ready=true;dirty=true;reportLoading();
+   loadedChunks.add(ci);failedChunks.delete(ci);lastState=null;ready=true;dirty=true;perfMark('首批組織包顯示（可操作）');if(bodyChunks.length&&bodyChunks.every(i=>loadedChunks.has(i)))releaseSupplementary('補充檔案開始下載（主體 54 包完成後提早）');reportLoading();
    }finally{loadingChunks.delete(ci);}
   };
   let supplementaryReleased=false;
+  // The supplementary queue (skin weights, neck vessels, joints, peripheral nerves) only needs the part catalogue, which is already in memory, not the other geometry packages.
+  // Once the whole-body packages are in, release it beside the remaining packages (facial, supplementary muscles, schematic structures) instead of after them: nerves used to start last.
+  const bodyChunks=atlas.chunks.map((c,i)=>/\/stream\/body-/.test(c.gzip??c.url)?i:-1).filter(i=>i>=0);
+  const releaseSupplementary=(why:string)=>{if(supplementaryReleased||disposed)return;supplementaryReleased=true;perfMark(why);supplementaryQueue.start();};
   const loadAllMissing=async()=>{
    if(loadBusy||disposed)return;
    loadBusy=true;reportLoading();
@@ -752,7 +760,8 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
    await loadMissingChunks(missing,loadChunk,abort.signal,(ci,error)=>{failedChunks.set(ci,`組織包 ${ci+1}: ${error instanceof Error?error.message:'載入失敗'}`);console.error(`組織包 ${ci+1} 載入失敗（${atlas.chunks[ci].gzip??atlas.chunks[ci].url}）`,error);reportLoading();},constrainedDevice?2:3);
    if(disposed)return;
    primaryAtlasReady=orderedChunks.every(ci=>loadedChunks.has(ci));
-   if(!supplementaryReleased){supplementaryReleased=true;supplementaryQueue.start();}
+   perfMark('主圖譜全部處理完');
+   releaseSupplementary('補充檔案開始下載');
    // Failed packages are retried independently; success never gets discarded.
    const retryTasks=failedSupplementary.splice(0);retryTasks.forEach(({task,onFailure,label})=>scheduleSupplementary(task,onFailure,label));
    await supplementaryQueue.drain();
@@ -1300,9 +1309,11 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
     const nervesOn=s.visible.includes('nervous')&&(!s.isolate||!!selectedNerve.current);
     // Schematic veins (suboccipital plexus) live in the nerve mesh group but belong to the Veins system.
     const veinsOn=s.visible.includes('venous')&&!s.isolate;
-    nerveRoot.visible=(nervesOn||veinsOn)&&nervesReady();
+    // Every nerve mesh is fully bound (rest displacement, skin, body and spine carriers) when it is added, from the part catalogue alone and independent of the other
+    // packages, so each package shows as soon as it is installed instead of all 63 at once.
+    nerveRoot.visible=nervesOn||veinsOn;if(nervesOn||veinsOn)perfMark('第一批神經顯示');
     nerveMeshes.forEach(o=>{
-     if(!nervesReady()||(o.userData.mjVein?!veinsOn:!nervesOn)){o.visible=false;return;}
+     if(o.userData.mjVein?!veinsOn:!nervesOn){o.visible=false;return;}
      const name=(o.userData.mjExactName as string|undefined)||o.name,side=nerveSide(name),boundRegion=o.userData.bodyRegion as BodyRegion|undefined;
      const sideOk=ctx.focusSide==='both'||side==='both'||side===ctx.focusSide;
      if(s.nerveFilter&&!s.bodyMotion)o.visible=sideOk&&s.nerveFilter(name);

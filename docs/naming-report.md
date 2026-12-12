@@ -12,14 +12,14 @@
 
 ## 一、結果摘要
 
-- 涵蓋結構名稱（去除左右後）：1475 個
+- 涵蓋結構名稱（去除左右後）：1480 個
 - 採用來源 1（muscle-layers.json）改名：33 個；來源 2（跑考摘要）：13 個；來源 3（其他筆記）：22 個
 - 全站固定修正：「背闊肌」→「闊背肌」、「頷」→「頜」、「腭」→「顎」
 - 仍缺中文名或含英文：0 個
 
 | 來源 | 結構數 |
 |---|---|
-| 台灣解剖學名詞（程式內建對照表） | 1226 |
+| 台灣解剖學名詞（程式內建對照表） | 1231 |
 | muscle-layers.json | 88 |
 | glossary.json（其他筆記） | 68 |
 | 必考清單用詞（app/mj-required-names.json） | 62 |
@@ -1072,7 +1072,7 @@
 
 ## 五、全部結構命名一覽
 
-<details><summary>展開 1475 項</summary>
+<details><summary>展開 1480 項</summary>
 
 | 結構 | 使用來源 | 中文名 |
 |---|---|---|
@@ -2230,6 +2230,11 @@
 | lesser occipital nerve | glossary.json（其他筆記） | 枕小神經 |
 | great auricular nerve | glossary.json（其他筆記） | 耳大神經 |
 | suboccipital venous plexus | 台灣解剖學名詞（程式內建對照表） | 枕下靜脈叢 |
+| marginal mandibular branch of facial nerve | 台灣解剖學名詞（程式內建對照表） | 顏面神經下頜緣支 |
+| cervical branch of facial nerve | 台灣解剖學名詞（程式內建對照表） | 顏面神經頸支 |
+| buccal branch of facial nerve | 台灣解剖學名詞（程式內建對照表） | 顏面神經頰支 |
+| zygomatic branch of facial nerve | 台灣解剖學名詞（程式內建對照表） | 顏面神經顴支 |
+| temporal branch of facial nerve | 台灣解剖學名詞（程式內建對照表） | 顏面神經顳支 |
 | anterior tibiofibular ligament | 台灣解剖學名詞（程式內建對照表） | 前脛腓韌帶 |
 | posterior tibiofibular ligament | 台灣解剖學名詞（程式內建對照表） | 後脛腓韌帶 |
 | transverse tibiofibular ligament | 台灣解剖學名詞（程式內建對照表） | 脛腓橫韌帶 |
