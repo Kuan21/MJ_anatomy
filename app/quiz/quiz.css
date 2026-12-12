@@ -480,3 +480,51 @@ button.quiz-review-item:hover{background:#f4f7f9}
   .quiz-setup-options .setup-custom{margin-top:6px}
   .quiz-setup-options .quiz-category-tools{margin-top:2px}
 }
+
+/* Handwriting answers (Quiz level 3 and the mock exam): board, check-answer view, self-grade buttons, typing/handwriting switch */
+.hand-pad{position:relative;height:220px;margin-top:8px;border:1.5px dashed #a9b4bf;border-radius:12px;background:#fbfcfd;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+.hand-pad.is-disabled{opacity:.55}
+.hand-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+.hand-hint{position:absolute;left:12px;top:9px;margin:0;display:grid;gap:1px;font-size:13px;color:#8b96a2;pointer-events:none}
+.hand-hint small{font-size:11px;color:#a2abb5}
+.hand-tools{position:absolute;right:8px;top:6px;display:flex;gap:4px}
+.hand-tool{display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:0 9px;border:1px solid var(--quiz-line);border-radius:8px;background:#ffffffe6;color:#3c4956;font-size:12px}
+.hand-tool:disabled{opacity:.45;cursor:default}
+.hand-switch{display:flex;justify-content:flex-end;margin-top:8px}
+.hand-switch .quiz-text-button{display:inline-flex;align-items:center;gap:6px}
+.hand-switch small,.hand-grade small,.hand-col-label small,.quiz-name-actions small{margin-left:5px;font-size:11px;color:inherit;opacity:.7}
+.hand-form .quiz-name-actions .quiz-primary small{display:inline}.hand-form .quiz-name-actions{margin-top:10px;flex-wrap:wrap}.hand-form .quiz-name-actions button{flex:1 1 auto;white-space:nowrap}
+.hand-compare{display:grid;gap:12px;margin-top:8px}
+.hand-columns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hand-columns>div{display:grid;align-content:start;gap:6px;min-width:0;padding:10px;border:1px solid var(--quiz-line);border-radius:12px;background:#fff}
+.hand-col-label{font-size:12px;font-weight:600;color:#556372}
+.hand-columns img{width:100%;max-height:170px;object-fit:contain;border-radius:8px;background:#fff}
+.hand-blank{margin:0;color:#8b96a2;font-size:13px}
+.hand-correct{display:grid;gap:3px;word-break:break-word}
+.hand-last summary{cursor:pointer;font-size:12px;color:#556372}
+.hand-last img{margin-top:6px;max-height:110px}
+.hand-grade{display:grid;gap:8px}
+.hand-grade>p{margin:0;font-size:13px;color:#445260}
+.hand-grade-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hand-grade-button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;min-height:56px;padding:8px 6px;border:1.5px solid var(--quiz-line);border-radius:12px;background:#fff;color:var(--quiz-ink)}
+.hand-grade-button b{font-size:15px;white-space:nowrap}.hand-grade-button small{margin:0}.hand-grade-button kbd{position:absolute;top:4px;right:6px;font-size:10px;opacity:.55}
+.hand-grade-button.is-correct{border-color:#7cc49b;background:#f1faf5}.hand-grade-button.is-partial{border-color:#e2c46a;background:#fdf8e8}.hand-grade-button.is-wrong{border-color:#e39a96;background:#fdf1f0}
+.hand-grade-button:hover{filter:brightness(.97)}
+.hand-previous{justify-self:start}
+.hand-graded{margin:0;font-size:14px;font-weight:600}
+.hand-graded.is-correct{color:#1f7a4d}.hand-graded.is-partial{color:#9a7413}.hand-graded.is-wrong,.hand-graded.is-unknown{color:#b3382f}
+.hand-thumb{display:block;max-width:240px;max-height:90px;margin-top:6px;border:1px solid var(--quiz-line);border-radius:8px;background:#fff}
+.exam-grading .exam-summary{max-width:760px;margin-inline:auto}
+.exam-grading h1 small{display:block;margin-top:2px;font-size:13px;font-weight:400;color:#667583}
+/* tablets: a wider answer column in landscape; in portrait the picture takes the upper part and the board the lower third */
+@media(min-width:900px) and (orientation:landscape){.quiz-play-layout.is-hand{grid-template-columns:minmax(0,1fr) minmax(380px,38%)}}
+@media(min-width:700px) and (max-width:1100px) and (orientation:portrait){
+  .quiz-play-layout.is-hand{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) clamp(440px,44%,560px)}
+  .is-hand .quiz-target-hidden,.is-hand .quiz-naming-tools,.is-hand .quiz-message,.is-hand:not(.is-exam) .quiz-progress,.is-hand .exam-note{display:none}
+  .is-hand .quiz-question-card{border-left:0;border-top:1px solid var(--quiz-line);padding:12px 22px;max-height:none}
+  .is-hand .hand-pad{height:260px}
+  .is-exam.is-hand{grid-template-rows:minmax(0,1fr) clamp(500px,48%,620px)}
+  .is-exam.is-hand .exam-clock{display:flex;align-items:baseline;gap:10px;margin:0}.is-exam.is-hand .exam-clock b{font-size:26px}
+  .is-exam.is-hand .quiz-question-card{padding-block:10px}.is-exam.is-hand .exam-side{margin:8px 0}
+}
+@media(max-width:700px){.hand-pad{height:180px}.hand-columns{grid-template-columns:1fr}}

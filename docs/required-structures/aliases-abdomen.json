@@ -30,6 +30,46 @@
    "id": "RS-A-0457",
    "site": "Greater splanchnic nerve",
    "kind": "member"
+  },
+  {
+   "id": "RS-A-0036",
+   "site": "Left renal papillae",
+   "kind": "member"
+  },
+  {
+   "id": "RS-A-0047",
+   "site": "Parietal peritoneum of anterior abdominal wall",
+   "kind": "member"
+  },
+  {
+   "id": "RS-A-0109",
+   "site": "Testicular artery",
+   "kind": "member"
+  },
+  {
+   "id": "RS-A-0135",
+   "site": "Right testicular vein",
+   "kind": "member"
+  },
+  {
+   "id": "RS-A-0136",
+   "site": "Left testicular vein",
+   "kind": "member"
+  },
+  {
+   "id": "RS-A-0234",
+   "site": "Psoas major",
+   "kind": "member"
+  },
+  {
+   "id": "RS-A-0234",
+   "site": "Iliacus",
+   "kind": "member"
+  },
+  {
+   "id": "RS-A-0289",
+   "site": "Lesser pelvis",
+   "kind": "synonym"
   }
  ]
 }
