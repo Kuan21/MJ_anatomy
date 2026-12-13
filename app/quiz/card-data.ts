@@ -3600,6 +3600,65 @@ Object.assign(CARD_EXTRAS, {
 });
 // ===== PB1 end =====
 
+// ===== PC1 begin: pelvic and vertebral venous plexuses (card batch PC1). Standard anatomy only; a field we are not sure of stays out. =====
+Object.assign(CARD_EXTRAS, {
+  'vesical venous plexus': {
+    來源: e('膀胱壁（尤其膀胱底與側面）的小靜脈在膀胱周圍互相吻合成網；男性與前列腺靜脈叢、陰部靜脈叢相通，女性與子宮、陰道的靜脈叢相通', 'Small veins of the bladder wall, especially at the base and sides, anastomose around the bladder; in the male the network communicates with the prostatic and pudendal venous plexuses, and in the female with the uterine and vaginal venous plexuses'),
+    走向: e('沿膀胱下外側向後上，匯成數條膀胱靜脈，向後沿骨盆側壁注入內髂靜脈；男性與前列腺靜脈叢連續', 'Passes backward and upward along the inferolateral bladder to form several vesical veins, which run along the pelvic side wall to the internal iliac vein; in the male it is continuous with the prostatic venous plexus'),
+    主要分支: e('膀胱靜脈；男性另有來自前列腺靜脈叢與精囊的屬支，並經陰莖深背靜脈與前列腺靜脈叢連通', 'The vesical veins; in the male also tributaries from the prostatic venous plexus and seminal vesicles, connected through the deep dorsal vein of the penis to the prostatic plexus'),
+    引流範圍: e('膀胱、男性的前列腺與精囊周圍（女性為尿道與陰道前壁附近）；因與椎靜脈叢相通，骨盆腫瘤可經此轉移到脊柱', 'The bladder, together with the prostate and seminal vesicles in the male (and the region of the urethra and anterior vaginal wall in the female); because it communicates with the vertebral plexuses, pelvic tumors can spread to the spine by this route'),
+  },
+  'sacral venous plexus': {
+    來源: e('位於薦骨前面的靜脈網，由外側薦靜脈與正中薦靜脈的屬支互相吻合而成', 'A venous network on the front of the sacrum formed by the anastomosis of the lateral sacral veins and tributaries of the median sacral vein'),
+    走向: e('在薦骨前方、梨狀肌與薦神經前支的表面形成網狀，經薦前孔與椎管內的靜脈叢相通，向外匯入內髂靜脈；部分血液經正中薦靜脈入左總髂靜脈', 'Forms a network on the front of the sacrum over piriformis and the anterior rami of the sacral nerves, communicates through the anterior sacral foramina with the venous plexuses in the vertebral canal, and drains laterally into the internal iliac vein; some blood also drains by the median sacral vein to the left common iliac vein'),
+    主要分支: e('外側薦靜脈與正中薦靜脈的屬支', 'The lateral sacral veins and tributaries of the median sacral vein'),
+    引流範圍: e('薦骨與薦神經根周圍組織；是椎靜脈叢與內髂靜脈系統之間的連通路徑', 'The sacrum and the tissues around the sacral nerve roots; it forms a communication between the vertebral plexuses and the internal iliac venous system'),
+  },
+  'rectal venous plexus': {
+    來源: e('直腸與肛管壁內的靜脈網，分為黏膜下的內叢與肌層外的外叢，兩者以穿過肌層的小靜脈相通', 'The venous network of the rectal and anal wall, divided into an internal plexus beneath the mucosa and an external plexus outside the muscle coat, joined by small veins that pierce the muscle'),
+    走向: e('上部經上直腸靜脈入下腸繫膜靜脈，再入門靜脈系統；中部經中直腸靜脈入內髂靜脈；下部經下直腸靜脈入內陰靜脈，再入內髂靜脈', 'The upper part drains through the superior rectal vein to the inferior mesenteric vein and so to the portal system; the middle part through the middle rectal veins to the internal iliac vein; the lower part through the inferior rectal veins to the internal pudendal vein and then the internal iliac vein'),
+    主要分支: e('上直腸靜脈、中直腸靜脈與下直腸靜脈', 'The superior, middle and inferior rectal veins'),
+    引流範圍: e('直腸與肛管；此處是門靜脈系統與腔靜脈系統的吻合處，門脈高壓時可擴張成直腸靜脈曲張', 'The rectum and anal canal; this is a site of anastomosis between the portal and caval systems, and in portal hypertension the veins may dilate as rectal varices'),
+  },
+  'internal rectal venous plexus': {
+    來源: e('位於直腸與肛管黏膜下層的靜脈網，在肛管上部的肛柱處特別明顯，形成內痔叢', 'The venous network in the submucosa of the rectum and anal canal, most prominent in the anal columns of the upper canal, where it forms the internal hemorrhoidal plexus'),
+    走向: e('向上主要匯入上直腸靜脈；向外穿過肌層與外叢相通，下部與經中直腸靜脈、下直腸靜脈引流的小靜脈相連', 'Drains upward mainly into the superior rectal vein; it communicates through the muscle coat with the external plexus, and its lower part connects with veins draining through the middle and inferior rectal veins'),
+    主要分支: e('上直腸靜脈的屬支與穿過肌層的交通支', 'Tributaries of the superior rectal vein and communicating veins through the muscle coat'),
+    引流範圍: e('直腸與肛管的黏膜與黏膜下層；齒狀線以上的內叢血管團擴張與下垂形成內痔', 'The mucosa and submucosa of the rectum and anal canal; internal hemorrhoids arise from enlargement and prolapse of the vascular cushions of this plexus'),
+  },
+  'external rectal venous plexus': {
+    來源: e('位於直腸與肛管肌層外的靜脈網，沿直腸外壁與肛門括約肌周圍分布', 'The venous network outside the muscle coat of the rectum and anal canal, lying on the outer wall and around the anal sphincters'),
+    走向: e('上部接上直腸靜脈，中部經中直腸靜脈入內髂靜脈，下部經下直腸靜脈入內陰靜脈；並藉穿肌層的小靜脈與內叢相通', 'The upper part joins the superior rectal vein, the middle part drains through the middle rectal veins to the internal iliac vein, and the lower part through the inferior rectal veins to the internal pudendal vein; it communicates with the internal plexus through veins piercing the muscle'),
+    主要分支: e('上、中、下直腸靜脈的屬支', 'Tributaries of the superior, middle and inferior rectal veins'),
+    引流範圍: e('直腸肌層與肛管周圍的肛門括約肌；齒狀線以下的外叢擴張可形成外痔', 'The muscle coat of the rectum and the anal sphincters around the canal; dilatation of the external plexus below the pectinate (dentate) line forms external hemorrhoids'),
+  },
+  'uterine venous plexus': {
+    來源: e('位於子宮兩側、子宮頸與陰道上部旁的靜脈網，在闊韌帶基部的疏鬆結締組織內', 'A venous network on both sides of the uterus beside the cervix and upper vagina, in the loose connective tissue at the base of the broad ligament'),
+    走向: e('向外沿骨盆側壁匯成子宮靜脈，注入內髂靜脈；向下與陰道靜脈叢、向上與卵巢靜脈叢相通', 'Drains laterally along the pelvic side wall as the uterine veins into the internal iliac vein; it communicates below with the vaginal venous plexus and above with the ovarian venous plexus'),
+    主要分支: e('子宮靜脈；並有來自子宮體與輸卵管的屬支', 'The uterine veins, with tributaries from the body of the uterus and the uterine tube'),
+    引流範圍: e('子宮與輸卵管內側部；懷孕時明顯擴大', 'The uterus and medial part of the uterine tube; the plexus enlarges markedly in pregnancy'),
+  },
+  'vaginal venous plexus': {
+    來源: e('包繞陰道兩側壁的靜脈網，由陰道壁內的小靜脈匯成', 'A venous network surrounding the sides of the vagina, formed by small veins of the vaginal wall'),
+    走向: e('向上與子宮靜脈叢相通，向後外沿骨盆側壁匯成陰道靜脈，注入內髂靜脈；也與膀胱靜脈叢、直腸靜脈叢相通', 'Communicates above with the uterine venous plexus and drains backward and laterally along the pelvic side wall as the vaginal veins into the internal iliac vein; it also communicates with the vesical and rectal venous plexuses'),
+    主要分支: e('陰道靜脈', 'The vaginal veins'),
+    引流範圍: e('陰道', 'The vagina'),
+  },
+  'ovarian venous plexus': {
+    來源: e('位於卵巢門與卵巢懸韌帶內的靜脈網，與蔓狀靜脈叢相對應，在輸卵管與卵巢周圍吻合', 'A venous network at the ovarian hilum and within the suspensory ligament of the ovary, corresponding to the pampiniform plexus of the male, anastomosing around the ovary and uterine tube'),
+    走向: e('向上匯成卵巢靜脈，經卵巢懸韌帶越過骨盆緣；右側注入下腔靜脈，左側注入左腎靜脈；向內與子宮靜脈叢相通', 'Gathers into the ovarian vein, which passes through the suspensory ligament over the pelvic brim; the right vein enters the inferior vena cava and the left enters the left renal vein; medially the plexus communicates with the uterine venous plexus'),
+    主要分支: e('卵巢靜脈', 'The ovarian vein'),
+    引流範圍: e('卵巢、輸卵管與子宮上部', 'The ovary, uterine tube and upper part of the uterus'),
+  },
+  'internal vertebral venous plexus': {
+    來源: e('位於椎管內、硬膜外腔的靜脈網，由前內側與後內側兩組縱向靜脈叢組成，在各椎體水平以橫向交通支相連', 'A venous network in the epidural space of the vertebral canal, made of anterior and posterior longitudinal plexuses joined by transverse connections at each vertebral level'),
+    走向: e('前叢在椎體後面、後縱韌帶兩側縱行，後叢在椎弓內面；向上經枕骨大孔與顱內靜脈竇相通，向下到薦管，並經椎間孔以椎間靜脈與椎外靜脈叢及腰靜脈、肋間後靜脈、薦靜脈相通', 'The anterior plexus runs along the back of the vertebral bodies on each side of the posterior longitudinal ligament, and the posterior plexus lies on the inner surface of the vertebral arches; above it communicates through the foramen magnum with the intracranial venous sinuses, below it reaches the sacral canal, and through the intervertebral foramina it connects by intervertebral veins with the external vertebral plexus and the lumbar, posterior intercostal and sacral veins'),
+    主要分支: e('椎間靜脈與來自椎體的靜脈', 'The intervertebral veins and veins draining the vertebral bodies'),
+    引流範圍: e('脊髓、脊膜與椎骨；此叢沒有瓣膜，血流方向可隨胸腹腔壓力改變，是骨盆與腹部腫瘤或感染擴散到脊柱與顱內的可能途徑', 'The spinal cord, meninges and vertebrae; the plexus has no valves and its flow can reverse with changes in thoracic and abdominal pressure, so it is a possible route for spread of pelvic and abdominal tumors or infection to the spine and cranium'),
+  },
+});
+// ===== PC1 end =====
+
 // ===== CA2 begin: abdominal grade-C items: colon wall features, sigmoid colon, splenic ligaments, duodenal fossae, small-bowel mucosa, pancreatic islets, splenic hilum, diaphragm crus, central tendon and hiatuses (card batch CA2). Standard anatomy only; a field we are not sure of stays out. =====
 Object.assign(CARD_EXTRAS, {
   'taenia coli': {
