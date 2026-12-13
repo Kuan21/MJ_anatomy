@@ -439,7 +439,7 @@ const KIND_LABEL:Record<string,[string,string]>={artery:['Artery','動脈'],vein
 const SCHEMATIC_NOTE_ZH2='示意模型：公開人體圖譜（BodyParts3D、Z-Anatomy）沒有此構造的三維模型，這裡依教科書走行與位置以簡化形態繪製；粗細、彎曲與分支僅供辨認方向，不是實測形狀。';
 const SCHEMATIC_NOTE_EN2='Schematic model: neither BodyParts3D nor Z-Anatomy has a 3D model of this structure. It is drawn in simplified form from the textbook course and position; calibre, curvature and branching are for orientation only, not measured.';
 const HEAD_MUCOSA_RE=/^(?:soft palate|fauces|(?:right |left )?palatopharyngeal arch|(?:right |left )?aryepiglottic fold|laryngeal inlet|(?:right |left )?piriform recess|nasal septum|external portion of nose|oral vestibule|foramen cecum)$/i;
-const HEAD_SPACE_RE=/(?:orbit|cranial fossa|temporal fossa|infratemporal fossa|pterygopalatine fossa|nasal meatus|semilunar hiatus)$/;
+const HEAD_SPACE_RE=/(?:orbit|cranial fossa|temporal fossa|infratemporal fossa|pterygopalatine fossa|nasal meatus|nasal cavity|semilunar hiatus)$/;
 function paokaoProfile(rawName:string,system:SystemId,part?:Part):StructureProfile{
  const card=part?PAOKAO[part.id]:undefined;
  if(!card)return baseStructureProfile(rawName,system,part);
