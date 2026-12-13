@@ -4,8 +4,8 @@
 // them, so the abdominal-wall part of each is coloured instead). Every tube starts and ends on a structure that is already on the site.
 //   - ganglion impar: where the two sacral sympathetic trunks of scripts/paokao-structures/lumbosacral-plexus.mjs end, in front of the lower sacrum and coccyx
 //     (使用者 12-12: not a bony landmark; a schematic ganglion joining the ends of the two trunks)
-//   - aortic plexus: from just below the superior mesenteric ganglia (scripts/paokao-structures/thorax-nerves.mjs, not joined to them: that junction belongs to the
-//     abdominal-viscera work, NV-04) down the front and sides of the abdominal aorta to the superior hypogastric plexus below the bifurcation
+//   - aortic plexus: from just below the superior mesenteric ganglia (scripts/paokao-structures/thorax-nerves.mjs; the front strands begin at their lowest
+//     points, the junction given by the abdominal-viscera work for NV-04) down the front and sides of the abdominal aorta to the superior hypogastric plexus below the bifurcation
 //   - renal plexus: strands round the renal artery from the aorticorenal ganglion past the renal ganglion to the hilum
 //   - white rami communicantes: short rami from the anterior rami of T10–L2 to the sympathetic trunk (T10–T12: to the trunk ganglia of the atlas; L1–L2: to the lumbar part
 //     of the trunk of lumbosacral-plexus.mjs)
@@ -16,6 +16,8 @@ import {clearTubes} from './lumbosacral-plexus.mjs';
 
 const SIDES = [{w: 'Right', zh: '右', sx: -1, s: 'r'}, {w: 'Left', zh: '左', sx: 1, s: 'l'}];
 const NOTE = ['schematic model', '示意模型'];
+// the lowest points of the superior mesenteric ganglia (m), given by the abdominal-viscera work (NV-04) as the junction of the aortic plexus with them
+const SMG_LOW = {Right: [-.0037, 1.1287, .0268], Left: [.0093, 1.1287, .0268]};
 
 /** Connected pieces of a mesh (vertices joined by triangles or by sharing a position), each {pts, lo, hi}, from the highest down. */
 export function pieces(m) {
@@ -71,7 +73,10 @@ export default function abdomenNerves(U, specs) {
       // two strands a side: one on the front of the aorta beside the midline (35° from the front) and one on its side (75°); below the aorta they run on to the
       // superior hypogastric plexus
       const front = ys.map(y => on(y, sx, 35)), side = ys.map(y => on(y, sx, 75));
-      tubes.push({pts: [...front, lerp(front[N], shpEnd(sx), .5), shpEnd(sx)], r: [.0009, .0008], samples: 40});
+      // the front strand begins at the lowest point of the superior mesenteric ganglion of its side (the junction point the abdominal-viscera work keeps for
+      // the plexus, NV-04, in world mm), and runs down onto the front of the aorta
+      const smgLow = SMG_LOW[sx < 0 ? 'Right' : 'Left'];
+      tubes.push({pts: [smgLow, lerp(smgLow, front[0], .5), ...front, lerp(front[N], shpEnd(sx), .5), shpEnd(sx)], r: [.0009, .0008], samples: 44});
       tubes.push({pts: [...side, lerp(side[N], shpEnd(sx), .55)], r: [.0008, .0007], samples: 36});
       // oblique links between the side and the front strand of each side
       for (const i of [1, 3, 5, 7]) tubes.push({pts: [side[i], on((ys[i] + ys[i + 1]) / 2, sx, 55, .0019), front[i + 1]], r: [.0006, .0006], samples: 8});
@@ -79,7 +84,7 @@ export default function abdomenNerves(U, specs) {
     // links across the front of the aorta (one at the level of the inferior mesenteric artery, where the inferior mesenteric plexus leaves the aortic plexus)
     for (const i of [2, 5]) tubes.push({pts: [-35, -18, 0, 18, 35].map(d => on(ys[i] - Math.abs(d) * .00006, Math.sign(d) || 1, Math.abs(d), .0019)), r: [.0006, .0006], samples: 12});
     tubeSpec('Aortic plexus', '主動脈叢', tubes, nerveCard(['Coeliac and superior mesenteric plexuses above, with the lumbar splanchnic nerves (also called the intermesenteric plexus)', '上接腹腔神經叢與腸繫膜上神經叢，並接受腰內臟神經（又稱腸繫膜間神經叢）'],
-      [`A network of strands on the front and sides of the abdominal aorta between the origins of the superior and inferior mesenteric arteries, continuing below the bifurcation as the superior hypogastric plexus (${NOTE[0]}: begins just below the superior mesenteric ganglia; the junction with them is drawn with the abdominal viscera)`, `腹主動脈前面與兩側、在腸繫膜上動脈與腸繫膜下動脈起點之間的神經網，在分叉以下延續為上腹下神經叢（${NOTE[1]}：從腸繫膜上神經節稍下方開始；與神經節的連接由腹部內臟部分處理）`],
+      [`A network of strands on the front and sides of the abdominal aorta between the origins of the superior and inferior mesenteric arteries, continuing below the bifurcation as the superior hypogastric plexus (${NOTE[0]}: the front strand of each side begins at the lowest point of the superior mesenteric ganglion)`, `腹主動脈前面與兩側、在腸繫膜上動脈與腸繫膜下動脈起點之間的神經網，在分叉以下延續為上腹下神經叢（${NOTE[1]}：兩側前方的神經束由腸繫膜上神經節最低點開始）`],
       ['Gives the inferior mesenteric, testicular or ovarian and ureteric plexuses; sympathetic supply of the hindgut and pelvis', '發出腸繫膜下神經叢、睪丸或卵巢神經叢與輸尿管神經叢；後腸與骨盆的交感支配']));
   }
 
