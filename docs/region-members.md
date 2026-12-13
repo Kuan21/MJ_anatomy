@@ -150,10 +150,10 @@
 
 ## 骨盆與會陰 → 會陰
 
-74 個網格，36 個名稱。
+73 個網格，35 個名稱。
 
 - **動脈**（4）：deep external pudendal artery ×2；dorsal artery of penis ×4；internal pudendal artery ×2；superficial external pudendal artery ×2
-- **結締組織**（3）：Oral vestibule；Perineal body ×2；Perineal membrane ×2
+- **結締組織**（2）：Perineal body ×2；Perineal membrane ×2
 - **體表**（2）：Pubic hair ×2；Skin ×2
 - **肌肉**（6）：bulbospongiosus ×4；deep transverse perineal muscle ×4；External anal sphincter ×2；External urethral sphincter ×2；ischiocavernosus ×4；superficial transverse perineal muscle ×4
 - **生殖**（14）：Body of clitoris；Bulb of penis；bulb of vestibule ×2；bulbourethral gland ×2；Corpus cavernosum of penis；Corpus spongiosum of penis；crus of clitoris ×2；crus of penis ×2；epididymis ×2；Glans of clitoris；Glans penis；greater vestibular gland ×2；testis ×2；Vagina
