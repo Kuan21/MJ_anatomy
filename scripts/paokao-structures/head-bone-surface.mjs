@@ -22,7 +22,7 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
     if (!live.length) throw new Error(`head-bone surface ${name}: empty patch`);
     live.forEach((p, i) => {
       const geometry = largest(p.geometry);
-      out.push({name, zh, system: 'skeletal', kind: 'landmark', parent: p.bone, geometry: [geometry], cap: geometry.indices.length / 3 > 3000 ? 1500 : undefined, ...(i ? {sibling: true} : {}),
+      out.push({name, zh, system: 'skeletal', kind: 'landmark', parent: p.bone, geometry: [geometry], cap: /suture|margin|crest|line/i.test(name) ? 1500 : geometry.indices.length / 3 > 12000 ? 1000 : undefined, ...(i ? {sibling: true} : {}),
         card: {origin: [bonePhrase, boneZh], course: [descEn, descZh], supply: [relEn, relZh]}, refs: []});
     });
   };
@@ -274,7 +274,7 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
       ['The thin, tongue-shaped flap of bone at the front edge of the mandibular foramen', '下頜孔前緣的薄舌狀骨片'],
       ['The sphenomandibular ligament attaches to it', '蝶下頜韌帶附著於其上']);
   }
-  mark('Mental protuberance', '下頜隆突', () => [{bone: MAND, geometry: where(MAND, ([x, y, z]) => Math.abs(x) <= 13 && y <= 1517 && z >= 62, ([x, y, z]) => Math.abs(x) <= 16 && y <= 1521 && z >= 58)}], ['On the front of the body of the mandible, in the midline', '下頜體前方正中線'],
+  mark('Mental protuberance', '下頜隆突', () => [{bone: MAND, geometry: where(MAND, ([x, y, z]) => y <= 1514 && Math.abs(x) <= 12 - (y - 1500) * .62 && z >= 62, ([x, y, z]) => y <= 1517 && Math.abs(x) <= 14 - (y - 1500) * .62 && z >= 58)}], ['On the front of the body of the mandible, in the midline', '下頜體前方正中線'],
     ['The triangular bump at the lower midline of the front of the mandible, which forms the point of the chin', '下頜體前方下緣正中的三角形隆起，構成下巴尖端'],
     ['The mental tubercles at its lower corners give origin to the depressor labii inferioris and the depressor anguli oris; the mentalis arises just above it', '兩下角的頦結節為降下唇肌與降口角肌的起點；頦肌起於其上方']);
   mark('Body of mandible', '下頜體', () => [{bone: MAND, geometry: where(MAND, ([x, y, z]) => z >= 19 && y <= 1552, ([x, y, z]) => z >= 15 && y <= 1556, {off: .0002, edge: .0018})}], ['The horizontal, horseshoe-shaped part of the mandible', '下頜骨水平的馬蹄形部分'],
@@ -282,7 +282,7 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
     ['The mental foramen opens on its outer surface; the mylohyoid and digastric attach to its inner and lower surfaces', '頦孔開口於其外面；下頜舌骨肌與二腹肌附著於其內面與下緣']);
 
   // piriform aperture: the pear-shaped front opening of the nasal cavity, marked as the rim of the maxillae and the nasal bones
-  const pir = ([x, y, z]) => z >= 58 && Math.hypot(x / (y > 1567.5 ? Math.max(3, 13 - (y - 1567.5) * .8) : 13), (y - 1567.5) / 10.5);
+  const pir = ([x, y, z]) => z >= 58 && Math.hypot(x / (y > 1568 ? Math.max(3.5, 13 - (y - 1568) * .72) : 13), (y - 1568) / 11.5);
   mark('Piriform aperture', '梨狀孔徑', () => ['Left maxilla', 'Right maxilla', 'Left nasal bone', 'Right nasal bone'].map(bone => ({bone, geometry: where(bone, c => { const e = pir(c); return e && e > .8 && e < 1.18; }, c => { const e = pir(c); return e && e > .6 && e < 1.4; })})), ['The edge of the maxillae and the nasal bones that surrounds the front opening of the skull', '圍繞顱骨前方鼻腔開口的上頜骨與鼻骨邊緣'],
     ['The pear-shaped opening in the front of the skull, narrow above and wide below, bounded above by the nasal bones and at the sides and below by the maxillae', '顱骨前方的梨形開口，上窄下寬，上緣為鼻骨，兩側與下緣為上頜骨'],
     ['It leads into the nasal cavity; the anterior nasal spine projects forward from the middle of its lower margin', '通向鼻腔；前鼻棘由其下緣正中向前突出']);
@@ -338,7 +338,7 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
     mark(...sided(S, 'temporal fossa', '顳窩'), () => [PB(S), 'Frontal bone', TB, 'Sphenoid bone', `${S.w} zygomatic bone`].map(bone => ({bone, geometry: where(bone, ([x, y, z]) => sx * x > 20 && out2(x, y, z) && inPoly(FOSSA, z, y), ([x, y, z]) => sx * x > 20 && out2(x, y, z) && (inPoly(FOSSA, z, y) || nearYZ(FOSSA.concat([FOSSA[0]]), 3)([x, y, z])), {off: .0002, edge: .0016})})), ['On the side of the skull, formed by the frontal, parietal, temporal, sphenoid and zygomatic bones', '顱骨側面，由額骨、頂骨、顳骨、蝶骨與顴骨構成'],
       ['The shallow, fan-shaped hollow on the side of the skull, bounded above by the superior temporal line and below by the zygomatic arch, and continuing below the arch into the infratemporal fossa', '顱骨側面淺而呈扇形的凹陷，上界為上顳線，下界為顴弓，並在顴弓下方延續為顳下窩'],
       ['It is filled by the temporalis muscle, which arises from its floor; the middle temporal vessels and the auriculotemporal nerve run in or near it', '內有顳肌，肌肉起於其底部；顳中血管與耳顳神經在其內或其附近走行']);
-    mark(...sided(S, 'mastoid part of temporal bone', '顳骨乳突部'), () => [{bone: TB, geometry: where(TB, ([x, y, z]) => sx * x > 30 && z <= -22 && y <= 1596, ([x, y, z]) => sx * x > 28 && z <= -19 && y <= 1600, {off: .0002, edge: .0012})}], ['The back and lower part of the temporal bone', '顳骨的後下部'],
+    mark(...sided(S, 'mastoid part of temporal bone', '顳骨乳突部'), () => [{bone: TB, geometry: where(TB, ([x, y, z]) => sx * x > 30 && z <= -22 && Math.hypot(sx * x - 44.5, y - 1564, z + 36) < 25, ([x, y, z]) => sx * x > 28 && z <= -19 && Math.hypot(sx * x - 44.5, y - 1564, z + 36) < 28, {off: .0002, edge: .0012})}], ['The back and lower part of the temporal bone', '顳骨的後下部'],
       ['The part of the temporal bone behind the ear canal that carries the mastoid process; it is filled with air cells that open into the middle ear', '外耳道後方、帶有乳突的顳骨部分，內含與中耳相通的氣房'],
       ['The sternocleidomastoid, splenius capitis and longissimus capitis attach to the mastoid process, and the posterior belly of the digastric arises from the groove on its inner side', '胸鎖乳突肌、頭夾肌與頭最長肌附著於乳突；二腹肌後腹起於其內側的溝']);
     mark(...sided(S, 'petrous part of temporal bone', '顳骨岩部'), () => [{bone: TB, geometry: where(TB, ([x, y, z]) => sx * x < 40 && z >= -42 && z <= 6 && y <= 1597, ([x, y, z]) => sx * x < 43 && z >= -45 && z <= 9 && y <= 1600, {off: .0002, edge: .0014})}], ['The wedge-shaped inner part of the temporal bone in the base of the skull', '顱底內側呈楔形的顳骨部分'],
@@ -416,6 +416,27 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
       ['The four-sided rim that surrounds the front opening of the orbit and protects the eyeball', '圍繞眼眶前方開口、保護眼球的四邊形骨緣'],
       ['The orbital septum attaches to it', '眶隔附著於其上']);
   }
+
+
+  // ================= Fifth batch (2026-12): the mental tubercles, the jugum and the chiasmatic sulcus of the sphenoid, the frontal process of the maxilla and the squamous part of the temporal bone
+  for (const S of SIDES) {
+    const sx = S.sx, TB = `${S.w} temporal bone`, MB = sx > 0 ? ML : MR;
+    mark(...sided(S, 'mental tubercle', '頦結節'), () => [{bone: MAND, geometry: dot(MAND, sx * 9, 1501, 66, 3, .0007)}], ['At the lower border of the mandible, on each side of the midline', '下頜骨下緣，正中線兩側'],
+      ['The small rounded bump at each lower corner of the mental protuberance', '位於下頜隆突兩下角的小圓形結節'],
+      ['The depressor labii inferioris and the depressor anguli oris arise near it', '降下唇肌與降口角肌起於其附近']);
+    mark(...sided(S, 'frontal process of maxilla', '上頜骨額突'), () => [{bone: MB, geometry: where(MB, ([x, y, z]) => sx * x >= 8 && sx * x <= 22 && y >= 1578 && z >= 52, ([x, y, z]) => sx * x >= 6 && sx * x <= 24 && y >= 1575 && z >= 48, {off: .0002})}], ['The upward projection of the maxilla beside the nasal bone', '上頜骨在鼻骨旁向上的突起'],
+      ['The thick plate that rises from the upper part of the maxilla between the nasal bone and the lacrimal bone, forming part of the side of the bridge of the nose and the inner wall of the orbit', '由上頜骨上部在鼻骨與淚骨之間向上升起的厚板，構成鼻樑側面與眼眶內側壁的一部分'],
+      ['The medial palpebral ligament and part of the orbicularis oculi attach to it; the lacrimal sac lies in the groove behind its front border', '內眥韌帶與眼輪匝肌的一部分附著於其上；淚囊位於其前緣後方的溝內']);
+    mark(...sided(S, 'squamous part of temporal bone', '顳骨鱗部'), () => [{bone: TB, geometry: where(TB, ([x, y, z]) => sx * x > 30 && y >= 1593 && z >= -30 && z <= 30, ([x, y, z]) => sx * x > 28 && y >= 1590 && z >= -33 && z <= 33, {off: .0002, edge: .0014})}], ['The thin, upper and side part of the temporal bone', '顳骨上方與側方的薄板'],
+      ['The thin, fan-shaped plate that forms the lower part of the side wall of the skull above the ear canal; its zygomatic process runs forward as part of the zygomatic arch', '構成外耳道上方顱骨側壁下部的薄扇形骨板；其顴突向前延伸，構成顴弓的一部分'],
+      ['The temporalis arises from its outer surface, and the middle meningeal vessels groove its inner surface', '顳肌起於其外面，中腦膜血管在其內面留下壓溝']);
+  }
+  mark('Jugum sphenoidale', '蝶骨軛', () => [{bone: SPH_B, geometry: where(SPH_B, ([x, y, z]) => Math.abs(x) <= 8 && z >= 16.5 && z <= 28 && y >= 1608, ([x, y, z]) => Math.abs(x) <= 10 && z >= 14.5 && z <= 30 && y >= 1605)}], ['On the upper surface of the body of the sphenoid bone, in front of the chiasmatic groove', '蝶骨體上面、視叉溝前方'],
+    ['The flat, slightly raised plate of bone between the two lesser wings, in front of the chiasmatic sulcus', '位於兩側小翼之間、視叉溝前方的扁平且略隆起的骨板'],
+    ['The frontal lobes of the brain lie on it, with the olfactory tracts nearby; it joins the cribriform plate of the ethmoid bone in front', '大腦額葉位於其上，嗅徑在其附近；前方與篩骨篩板相接']);
+  mark('Chiasmatic sulcus', '視叉溝', () => [{bone: SPH_B, geometry: where(SPH_B, ([x, y, z]) => Math.abs(x) <= 7.5 && z >= 14.5 && z <= 17.8 && y >= 1604, ([x, y, z]) => Math.abs(x) <= 9.5 && z >= 12.5 && z <= 19.5 && y >= 1601)}], ['On the upper surface of the body of the sphenoid bone, in front of the tuberculum sellae', '蝶骨體上面、鞍結節前方'],
+    ['The shallow groove that runs across the upper surface of the body of the sphenoid bone between the two optic canals', '橫過蝶骨體上面、介於兩側視神經管之間的淺溝'],
+    ['The optic chiasm lies above it (not in it)', '視交叉位於其上方（並不在溝內）']);
 
   return out;
 }

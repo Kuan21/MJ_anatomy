@@ -1,18 +1,13 @@
 [
  {
   "region": "spine",
-  "belong": 2493,
-  "still": [
-   "PK-1012 Right transverse foramen",
-   "PK-1013 Right transverse foramen",
-   "PK-1018 Left transverse foramen",
-   "PK-1019 Left transverse foramen"
-  ],
+  "belong": 2527,
+  "still": [],
   "flung": []
  },
  {
   "region": "head",
-  "belong": 858,
+  "belong": 892,
   "still": [],
   "flung": []
  },
