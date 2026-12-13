@@ -172,7 +172,7 @@ export default function pelvisOrganRegions(U) {
         card: vc('Sacrum', '薦骨', ['The network of veins on the pelvic surface of the sacrum, around the median and lateral sacral veins (coloured on the bone)', '薦骨盆面上、圍繞薦正中與外側薦靜脈的靜脈網（著色於骨面）'], ['Joins the internal vertebral venous plexus through the sacral foramina; can bleed heavily in rectal surgery', '經薦孔與椎內靜脈叢相通；直腸手術時可大量出血'])});
     }
     // rectal venous plexuses (one set): around the anal canal and lower rectum
-    const re = 'Rectum', R = box(re), eas = 'External anal sphincter', E = box(eas), top = E.hi[1], bot = R.lo[1], pect = bot + .5 * (top - bot);
+    const re = 'Rectum', R = box(re), eas = 'External anal sphincter', E = box(eas), easIds = U.find(eas).map(e => e.id).filter(id => !/M$/.test(id)), top = E.hi[1], bot = R.lo[1], pect = bot + .5 * (top - bot);
     emit(null, {name: 'Rectal venous plexus', zh: '直腸靜脈叢', system: 'venous', parent: re, geometry: patch([re], p => top + .03 - p[1], LIFT.area),
       card: vc('Rectum', '直腸', ['The veins around the lower rectum and anal canal, in an internal (submucous) and an external part (coloured on the rectal surface)', '直腸下段與肛管周圍的靜脈，分內（黏膜下）、外兩部（著色於直腸表面）'], ['Drains above to the superior rectal vein (portal system) and below to the middle and inferior rectal veins (systemic): a portosystemic anastomosis', '上經上直腸靜脈入門靜脈系統，下經直腸中、下靜脈入體循環：門體靜脈吻合處'])});
     emit(null, {name: 'Internal rectal venous plexus', zh: '內直腸靜脈叢', system: 'venous', parent: re, geometry: patch([re], p => Math.min(p[1] - pect, top + .004 - p[1]), LIFT.band),
