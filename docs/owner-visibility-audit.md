@@ -56,49 +56,49 @@
 
 ## 腹腔 → 腹腔器官
 
-開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon、digestive、lymphatic；區域內血管與神經 152 個網格。
+開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon、digestive、lymphatic；區域內血管與神經 153 個網格。
 
-- 關閉消化：隨之消失的血管與神經 109 個網格：Anterior cecal artery；Anterior inferior pancreaticoduodenal artery；Anterior inferior segmental branch of portal vein；Anterior inferior segmental hepatic artery；Anterior inferior segmental tributary of middle hepatic vein ×4；Anterior superior pancreaticoduodenal artery；Anterior superior segmental branch of portal vein；Anterior superior segmental hepatic artery；Anterior superior segmental tributary of hepatic vein ×2；Appendicular artery；Ascending branch of colic artery；Ascending branch of inferior branch of ileocolic artery；Caudal pancreatic artery；Caudate lobe branch of hepatic artery ×3；Caudate lobe branch of portal vein ×2；Descending branch of colic artery；Dorsal pancreatic artery；Great pancreatic artery；Ileal artery；Ileal branch of inferior branch of ileocolic artery；Ileal vein；Ileocolic artery ×2；Ileocolic vein ×4；Inferior pancreatic artery；Inferior pancreaticoduodenal artery；Lateral inferior segmental branch of portal vein；Lateral inferior segmental hepatic artery；Lateral inferior segmental tributary of hepatic vein ×5；Lateral superior segmental branch of portal vein；Lateral superior segmental hepatic artery ×2；Lateral superior segmental tributary of hepatic vein；Marginal artery of colon；Marginal colic artery；Medial inferior segmental branch of portal vein；Medial inferior segmental hepatic artery；Medial inferior segmental tributary of middle hepatic vein ×4；Medial superior segmental branch of portal vein；Medial superior segmental hepatic artery；Medial superior segmental tributary of hepatic vein；Middle colic artery；Middle colic vein；Middle hepatic vein ×2；Pancreaticoduodenal vein ×3；Posterior cecal artery；Posterior inferior pancreaticoduodenal artery；Posterior inferior segmental branch of portal vein；Posterior inferior segmental hepatic artery；Posterior inferior segmental tributary of hepatic vein ×4；Posterior superior pancreaticoduodenal artery；Posterior superior segmental branch of portal vein ×2；Posterior superior segmental hepatic artery ×2；Posterior superior segmental tributary of hepatic vein ×2；Sigmoid artery ×2；Sigmoid vein；Tributary of middle hepatic vein ×2；colic artery ×2；colic vein ×4；gastric artery ×4；gastric vein ×3；gastro-epiploic artery ×2；gastroepiploic vein ×2；hepatic vein ×4；lobe branch of hepatic artery ×3
+- 關閉消化：隨之消失的血管與神經 110 個網格：Anterior cecal artery；Anterior inferior pancreaticoduodenal artery；Anterior inferior segmental branch of portal vein；Anterior inferior segmental hepatic artery；Anterior inferior segmental tributary of middle hepatic vein ×4；Anterior superior pancreaticoduodenal artery；Anterior superior segmental branch of portal vein；Anterior superior segmental hepatic artery；Anterior superior segmental tributary of hepatic vein ×2；Appendicular artery；Ascending branch of colic artery；Ascending branch of inferior branch of ileocolic artery；Caudal pancreatic artery；Caudate lobe branch of hepatic artery ×3；Caudate lobe branch of portal vein ×2；Descending branch of colic artery；Dorsal pancreatic artery；Esophageal branch of gastric artery；Great pancreatic artery；Ileal artery；Ileal branch of inferior branch of ileocolic artery；Ileal vein；Ileocolic artery ×2；Ileocolic vein ×4；Inferior pancreatic artery；Inferior pancreaticoduodenal artery；Lateral inferior segmental branch of portal vein；Lateral inferior segmental hepatic artery；Lateral inferior segmental tributary of hepatic vein ×5；Lateral superior segmental branch of portal vein；Lateral superior segmental hepatic artery ×2；Lateral superior segmental tributary of hepatic vein；Marginal artery of colon；Marginal colic artery；Medial inferior segmental branch of portal vein；Medial inferior segmental hepatic artery；Medial inferior segmental tributary of middle hepatic vein ×4；Medial superior segmental branch of portal vein；Medial superior segmental hepatic artery；Medial superior segmental tributary of hepatic vein；Middle colic artery；Middle colic vein；Middle hepatic vein ×2；Pancreaticoduodenal vein ×3；Posterior cecal artery；Posterior inferior pancreaticoduodenal artery；Posterior inferior segmental branch of portal vein；Posterior inferior segmental hepatic artery；Posterior inferior segmental tributary of hepatic vein ×4；Posterior superior pancreaticoduodenal artery；Posterior superior segmental branch of portal vein ×2；Posterior superior segmental hepatic artery ×2；Posterior superior segmental tributary of hepatic vein ×2；Sigmoid artery ×2；Sigmoid vein；Tributary of middle hepatic vein ×2；colic artery ×2；colic vein ×4；gastric artery ×4；gastric vein ×3；gastro-epiploic artery ×2；gastroepiploic vein ×2；hepatic vein ×4；lobe branch of hepatic artery ×3
 - 關閉淋巴：隨之消失的血管與神經 0 個網格（沒有；此區域沒有歸屬於它的血管或神經）
 - 全部器官關閉：仍顯示 42 個網格（經過、沿著的構造）：Abdominal aorta；Celiac artery ×2；Celiac trunk；Common hepatic artery ×2；Descending aorta；Hepatic artery proper ×2；Hepatic portal vein；Inferior mesenteric artery ×2；Inferior mesenteric vein；Inferior vena cava ×3；Pre-hepatic portal vein；Splenic artery ×6；Splenic vein；Superior mesenteric artery ×2；Superior mesenteric vein；Trunk of gastroduodenal artery；Trunk of hepatic artery ×2；Trunk of portal vein ×2；Trunk of superior mesenteric artery；celiac ganglion ×2；portal vein ×5；superior mesenteric ganglion ×2
 - 肌肉關閉：肌腱、腱鞘與掌腱膜（跟著肌肉的）0 個網格；其餘結締組織中肌腱樣、筋膜樣、韌帶樣構造 0 個網格
 
 ## 腹腔 → 腹壁
 
-開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon；區域內血管與神經 26 個網格。
+開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon；區域內血管與神經 28 個網格。
 
-- 全部器官關閉：仍顯示 26 個網格（經過、沿著的構造）：inferior epigastric artery ×4；inferior epigastric vein ×4；subcostal artery ×2；subcostal vein ×2；superficial circumflex iliac artery ×2；superficial epigastric artery ×4；superficial epigastric vein ×2；superior epigastric artery ×4；superior epigastric vein ×2
+- 全部器官關閉：仍顯示 28 個網格（經過、沿著的構造）：inferior epigastric artery ×4；inferior epigastric vein ×4；subcostal artery ×2；subcostal vein ×2；superficial circumflex iliac artery ×2；superficial circumflex iliac vein ×2；superficial epigastric artery ×4；superficial epigastric vein ×2；superior epigastric artery ×4；superior epigastric vein ×2
 - 肌肉關閉：肌腱、腱鞘與掌腱膜（跟著肌肉的）0 個網格；其餘結締組織中肌腱樣、筋膜樣、韌帶樣構造 3 個網格：inguinal ligament ×2；rectus sheath
 
 ## 腹腔 → 後腹壁（腎、大血管）
 
-開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon、urinary、endocrine、lymphatic、digestive；區域內血管與神經 140 個網格。
+開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon、urinary、endocrine、lymphatic、digestive；區域內血管與神經 144 個網格。
 
 - 關閉消化：隨之消失的血管與神經 0 個網格（沒有；此區域沒有歸屬於它的血管或神經）
 - 關閉泌尿：隨之消失的血管與神經 14 個網格：Inferior segmental branch of renal artery ×4；Posterior segmental branch of renal artery ×5；Superior segmental branch of renal artery ×3；anterior segmental artery ×2
 - 關閉淋巴：隨之消失的血管與神經 0 個網格（沒有；此區域沒有歸屬於它的血管或神經）
 - 關閉內分泌：隨之消失的血管與神經 0 個網格（沒有；此區域沒有歸屬於它的血管或神經）
-- 全部器官關閉：仍顯示 125 個網格（經過、沿著的構造）：Abdominal aorta；Anterior division of renal artery ×13；Ascending lumbar vein；Descending aorta；Inferior phrenic vein ×6；Inferior vena cava ×3；Lumbar artery ×2；Lumbar vein ×2；Median sacral vein ×2；Posterior division of renal artery ×8；Superior phrenic vein ×8；Trunk of renal artery ×2；Ureteric segment of renal artery ×4；aorticorenal ganglion ×2；ascending lumbar vein ×3；celiac ganglion ×2；common iliac artery ×2；common iliac vein ×2；greater splanchnic nerve ×2；iliolumbar vein ×4；inferior phrenic artery ×17；inferior suprarenal artery ×3；least splanchnic nerve ×2；lesser splanchnic nerve ×2；lumbar part of sympathetic trunk ×2；middle suprarenal artery ×2；pelvic splanchnic nerves ×2；renal artery ×2；renal ganglion ×2；renal vein ×6；sacral sympathetic trunk ×2；superior mesenteric ganglion ×2；superior phrenic artery ×2；suprarenal vein ×2；testicular artery ×4；testicular vein ×3
+- 全部器官關閉：仍顯示 129 個網格（經過、沿著的構造）：Abdominal aorta；Anterior division of renal artery ×13；Ascending lumbar vein；Descending aorta；Esophageal branch of inferior phrenic artery；Inferior phrenic vein ×6；Inferior vena cava ×3；Lumbar artery ×2；Lumbar vein ×2；Median sacral artery；Median sacral vein ×2；Posterior division of renal artery ×8；Superior phrenic vein ×8；Trunk of renal artery ×2；Ureteric segment of renal artery ×4；aorticorenal ganglion ×2；ascending lumbar vein ×3；celiac ganglion ×2；common iliac artery ×2；common iliac vein ×2；greater splanchnic nerve ×2；iliolumbar artery ×2；iliolumbar vein ×4；inferior phrenic artery ×17；inferior suprarenal artery ×3；least splanchnic nerve ×2；lesser splanchnic nerve ×2；lumbar part of sympathetic trunk ×2；middle suprarenal artery ×2；pelvic splanchnic nerves ×2；renal artery ×2；renal ganglion ×2；renal vein ×6；sacral sympathetic trunk ×2；superior mesenteric ganglion ×2；superior phrenic artery ×2；suprarenal vein ×2；testicular artery ×4；testicular vein ×3
 - 肌肉關閉：肌腱、腱鞘與掌腱膜（跟著肌肉的）0 個網格；其餘結締組織中肌腱樣、筋膜樣、韌帶樣構造 5 個網格：Intervertebral disk of fifth lumbar vertebra；Intervertebral disk of first lumbar vertebra；Intervertebral disk of fourth lumbar vertebra；Intervertebral disk of second lumbar vertebra；Intervertebral disk of third lumbar vertebra
 
 ## 骨盆與會陰 → 骨盆器官
 
-開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon、urinary、reproductive、digestive、serous；區域內血管與神經 14 個網格。
+開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon、urinary、reproductive、digestive、serous；區域內血管與神經 16 個網格。
 
 - 關閉消化：隨之消失的血管與神經 5 個網格：Sigmoid artery ×2；Sigmoid vein；Superior rectal artery；Superior rectal vein
 - 關閉泌尿：隨之消失的血管與神經 0 個網格（沒有；此區域沒有歸屬於它的血管或神經）
 - 關閉生殖：隨之消失的血管與神經 4 個網格：uterine artery ×2；uterine vein ×2
 - 關閉漿膜：隨之消失的血管與神經 0 個網格（沒有；此區域沒有歸屬於它的血管或神經）
-- 全部器官關閉：仍顯示 5 個網格（經過、沿著的構造）：Superior hypogastric plexus；hypogastric nerve ×2；inferior hypogastric plexus ×2
+- 全部器官關閉：仍顯示 7 個網格（經過、沿著的構造）：Superior hypogastric plexus；hypogastric nerve ×2；inferior hypogastric plexus ×2；inferior vesical artery ×2
 - 肌肉關閉：肌腱、腱鞘與掌腱膜（跟著肌肉的）0 個網格；其餘結締組織中肌腱樣、筋膜樣、韌帶樣構造 2 個網格：Tendinous arch of levator ani ×2
 
 ## 骨盆與會陰 → 骨盆壁
 
-開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon、urinary、reproductive；區域內血管與神經 63 個網格。
+開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon、urinary、reproductive；區域內血管與神經 66 個網格。
 
 - 關閉泌尿：隨之消失的血管與神經 0 個網格（沒有；此區域沒有歸屬於它的血管或神經）
 - 關閉生殖：隨之消失的血管與神經 0 個網格（沒有；此區域沒有歸屬於它的血管或神經）
-- 全部器官關閉：仍顯示 63 個網格（經過、沿著的構造）：Median sacral vein ×2；accessory obturator nerve ×2；common iliac artery ×2；common iliac vein ×2；deep branch of superior gluteal artery ×2；external iliac artery ×2；external iliac vein ×6；iliolumbar vein ×4；inferior gluteal artery ×2；inferior gluteal nerve ×2；inferior gluteal vein ×3；internal iliac artery ×2；internal iliac vein ×13；lateral sacral vein ×3；lumbosacral trunk ×2；nerve to obturator internus ×2；obturator vein ×4；sacral plexus ×2；superficial branch of superior gluteal artery ×2；superior gluteal artery ×2；superior gluteal vein ×2
+- 全部器官關閉：仍顯示 66 個網格（經過、沿著的構造）：Median sacral artery；Median sacral vein ×2；accessory obturator nerve ×2；common iliac artery ×2；common iliac vein ×2；deep branch of superior gluteal artery ×2；external iliac artery ×2；external iliac vein ×6；iliolumbar artery ×2；iliolumbar vein ×4；inferior gluteal artery ×2；inferior gluteal nerve ×2；inferior gluteal vein ×3；internal iliac artery ×2；internal iliac vein ×13；lateral sacral vein ×3；lumbosacral trunk ×2；nerve to obturator internus ×2；obturator vein ×4；sacral plexus ×2；superficial branch of superior gluteal artery ×2；superior gluteal artery ×2；superior gluteal vein ×2
 - 肌肉關閉：肌腱、腱鞘與掌腱膜（跟著肌肉的）0 個網格；其餘結締組織中肌腱樣、筋膜樣、韌帶樣構造 2 個網格：Tendinous arch of levator ani ×2
 
 ## 骨盆與會陰 → 會陰
