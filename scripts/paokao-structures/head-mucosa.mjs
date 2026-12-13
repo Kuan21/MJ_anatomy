@@ -74,7 +74,8 @@ export default function headMucosa(U) {
     const sp = {x0: -.020, y0: -.008, h: .001, nx: 41, ny: 43}, N = sp.nx * sp.ny, front = new Float32Array(N).fill(NaN), back = new Float32Array(N).fill(NaN);
     for (let j = 0; j < sp.ny; j++) for (let i = 0; i < sp.nx; i++) {
       const x = sp.x0 + i * sp.h, z = sp.y0 + j * sp.h, ax = Math.abs(x);
-      const zb = ax < .0045 ? PALATE.zUvula : lerp(PALATE.zb, PALATE.zb + .003, Math.min(1, (ax - .0045) / .012));   // free edge: the uvula in the middle, the arches at the sides
+      const u = Math.min(1, Math.max(0, (ax - .0045) / (PALATE.halfW - .0045))), zb = ax < .0045 ? PALATE.zUvula : lerp(PALATE.zb, PALATE.zb + .004, Math.sin(u * Math.PI / 2) ** 2);   // free edge: the uvula in the middle, curving forward into the arches at the sides
+      if (ax > PALATE.halfW - .0045 && z > PALATE.zf - .0045 && Math.hypot(ax - (PALATE.halfW - .0045), z - (PALATE.zf - .0045)) > .0045) continue;   // rounded front corners
       if (ax > PALATE.halfW || z > PALATE.zf || z < zb) continue;
       const yc = palateY(z), half = ax < .0045 && z < .006 ? PALATE.halfUvula : PALATE.half;
       front[j * sp.nx + i] = yc + half; back[j * sp.nx + i] = yc - half;
@@ -103,12 +104,12 @@ export default function headMucosa(U) {
     const g = tubeAlong(U, `${S.w} palatopharyngeus`, {pad: .001, minR: .0022, K: 14, M: 16, scale: .8, keep: p => p[1] > 1.505});
     add1(`${S.w} palatopharyngeal arch`, `${S.zh}顎咽弓`, taubin(g, 6), card(
       ['The back pillar of the fauces: a fold of mucous membrane raised by the palatopharyngeus that runs from the soft palate down the side wall of the pharynx to the thyroid cartilage', '咽門的後柱：由顎咽肌隆起的黏膜皺襞，從軟顎沿咽側壁向下到甲狀軟骨'],
-      ['It lies behind the palatine tonsil and the palatoglossal arch; the muscle inside it raises the pharynx and the larynx and narrows the isthmus. Drawn here as a schematic rounded ridge round the palatopharyngeus, from the soft palate down to about the level of the hyoid bone', '位於顎扁桃與顎舌弓之後；其中的肌肉可提高咽與喉並縮窄咽門。這裡畫成貼在顎咽肌表面、厚約 3 mm 的示意層，從軟顎一直畫到舌骨高度'],
+      ['It lies behind the palatine tonsil and the palatoglossal arch; the muscle inside it raises the pharynx and the larynx and narrows the isthmus. Drawn here as a schematic rounded ridge round the palatopharyngeus, from the soft palate down to about the level of the hyoid bone', '位於顎扁桃與顎舌弓之後；其中的肌肉可提高咽與喉並縮窄咽門。這裡畫成包住顎咽肌上部的圓柱狀示意隆起，從軟顎一直畫到約舌骨高度'],
       ['Motor supply from the pharyngeal plexus (vagus and glossopharyngeal nerves), sensation from the glossopharyngeal nerve; the blood comes from the ascending palatine, the ascending pharyngeal and the lesser palatine arteries', '運動由咽叢（迷走神經與舌咽神經）供應，感覺由舌咽神經供應；血液來自升顎動脈、升咽動脈與小顎動脈']));
     const f = tubeAlong(U, `${S.w} aryepiglotticus`, {pad: .0009, minR: .0019});
     add1(`${S.w} aryepiglottic fold`, `${S.zh}杓會厭襞`, taubin(f, 6), card(
       ['The fold of mucous membrane that runs from the side of the epiglottis to the arytenoid cartilage on each side; it is the side wall of the laryngeal inlet', '由會厭側緣連到杓狀軟骨的黏膜皺襞，是喉口的側壁'],
-      ['It covers the aryepiglotticus muscle and the cuneiform and corniculate cartilages (their small elevations appear on its edge); lateral to it lies the piriform recess. Drawn here as a schematic rounded band round the aryepiglotticus, about 4 mm across', '覆蓋杓會厭肌及楔狀軟骨、小角軟骨（它們在皺襞邊緣形成小隆起）；外側是梨狀隱窩。這裡畫成貼在杓會厭肌表面、厚約 1.6 mm 的示意層'],
+      ['It covers the aryepiglotticus muscle and the cuneiform and corniculate cartilages (their small elevations appear on its edge); lateral to it lies the piriform recess. Drawn here as a schematic rounded band round the aryepiglotticus, about 4 mm across', '覆蓋杓會厭肌及楔狀軟骨、小角軟骨（它們在皺襞邊緣形成小隆起）；外側是梨狀隱窩。這裡畫成包住杓會厭肌、寬約 4 mm 的圓柱狀示意帶'],
       ['Sensation from the internal laryngeal nerve (vagus); the blood comes from the superior laryngeal artery. It helps to close the inlet in swallowing so that food passes to the side into the piriform recesses', '感覺由內喉神經（迷走神經）供應；血液來自上喉動脈。吞嚥時協助關閉喉口，使食物從兩側流入梨狀隱窩']));
   }
 
@@ -143,6 +144,7 @@ export default function headMucosa(U) {
     for (let p = 0; p < 2; p++) { const m2 = mask.slice(); for (let j = 1; j < sp.ny - 1; j++) for (let i = 1; i < sp.nx - 1; i++) { if (mask[j * sp.nx + i]) continue; let s = 0; for (const [a, b] of [[i - 1, j], [i + 1, j], [i, j - 1], [i, j + 1]]) s += mask[b * sp.nx + a]; if (s >= 3) m2[j * sp.nx + i] = 1; } mask.set(m2); }
     // the plates of the model do not quite touch (the septal cartilage ends short of the ethmoid and the vomer): close the gaps that are less than 4 cm along z
     for (let i = 0; i < sp.nx; i++) { let last = -1; for (let j = 0; j < sp.ny; j++) if (mask[j * sp.nx + i]) { if (last >= 0 && j - last > 1 && j - last <= 40) for (let q = last + 1; q < j; q++) mask[q * sp.nx + i] = 1; last = j; } }
+    for (let j = 0; j < sp.ny; j++) { let last = -1; for (let i = 0; i < sp.nx; i++) if (mask[j * sp.nx + i]) { if (last >= 0 && i - last > 1 && i - last <= 8) for (let q = last + 1; q < i; q++) mask[j * sp.nx + q] = 1; last = i; } }
     const front = new Float32Array(N).fill(NaN), back = new Float32Array(N).fill(NaN); for (let c = 0; c < N; c++) if (mask[c]) { front[c] = .0012; back[c] = -.0012; }
     const b = spaceBody({...sp, front, back}, {round: .003, passes: 2, minThick: .001});
     add1('Nasal septum', '鼻中隔', taubin(cyc(b), 5), card(
@@ -159,18 +161,23 @@ export default function headMucosa(U) {
     const g = tube(U, bones.filter(b => b !== 'Septal nasal cartilage'), range(1.5575, 1.6105, 11), 'y', y => [0, mids(y)], {rmax: .03, inset: -.0032, M: 28, capFn: () => .007, ends: .5});
     add1('External portion of nose', '外鼻部', taubin(g, 6), card(
       ['The part of the nose that stands out from the face: the root and the bridge are supported by the nasal bones, the sides and the tip by the lateral nasal, septal and major alar cartilages', '突出於臉部的鼻：鼻根與鼻背由鼻骨支撐，鼻側與鼻尖由外側鼻軟骨、鼻中隔軟骨與大翼軟骨支撐'],
-      ['The skin over the bones is thin and loose, over the cartilages thicker and rich in sebaceous glands; the nostrils open at the base. Drawn here as a schematic solid that stands about 3 mm proud of the bones and cartilages', '骨性部分的皮膚薄而鬆，軟骨部分的皮膚較厚、皮脂腺豐富；鼻孔開口在底部。這裡畫成覆蓋在骨與軟骨前方及兩側、厚約 3.5 mm 的示意層'],
+      ['The skin over the bones is thin and loose, over the cartilages thicker and rich in sebaceous glands; the nostrils open at the base. Drawn here as a schematic solid that stands about 3 mm proud of the bones and cartilages', '骨性部分的皮膚薄而鬆，軟骨部分的皮膚較厚、皮脂腺豐富；鼻孔開口在底部。這裡畫成比骨與軟骨表面高出約 3 mm 的示意立體'],
       ['The muscles are the nasalis, procerus and depressor septi (facial nerve); the skin is supplied by the infraorbital and the external nasal nerve (trigeminal), the blood comes from the facial and the ophthalmic arteries (dorsal nasal artery)', '肌肉有鼻肌、降眉間肌與降鼻中隔肌（顏面神經）；皮膚由眶下神經與外鼻神經（三叉神經）供應，血液來自顏面動脈與眼動脈（鼻背動脈）']));
   }
 
   // ---- oral vestibule: the inner face of the lips
   {
-    // the inner face of the lips (the lining that bounds the vestibule in front): faces that look into the mouth, seen from the middle of the dental arch
-    const keep = (p, n) => { const rx = p[0], rz = p[2] - .045, r = Math.hypot(rx, rz) || 1; return (n[0] * rx + n[2] * rz) / r < -.35; };
-    const g = surfaceBody(U, ['Lip'], keep, .003, .004, -.0012);
+    // the inner face of the lips (the lining that bounds the vestibule in front), read in polar coordinates round the middle of the dental arch: for each direction (angle th) and height y, a ray from the
+    // arch finds the inner face of the lip (radius rL); the layer is 2 mm thick and lies just inside that face. A grid in (arc length, height) is made into a rounded solid and wrapped round the arch.
+    const R0 = .04, C = [0, .045], sp = {x0: -.075, y0: 1.522, h: .0008, nx: 190, ny: 32}, N = sp.nx * sp.ny, front = new Float32Array(N).fill(NaN), back = new Float32Array(N).fill(NaN);
+    for (let j = 0; j < sp.ny; j++) for (let i = 0; i < sp.nx; i++) { const th = (sp.x0 + i * sp.h) / R0, y = sp.y0 + j * sp.h, o = [C[0], y, C[1]], h = U.rayHit('Lip', o, [Math.sin(th), 0, Math.cos(th)]);
+      if (!h || len(sub(h.point, o)) > .06) continue; const r = len(sub(h.point, o)); front[j * sp.nx + i] = r - .0004; back[j * sp.nx + i] = r - .0024; }
+    const vb = spaceBody({...sp, front, back}, {round: .003, passes: 3, minThick: .0012}), VP = Float32Array.from(vb.positions);
+    for (let k = 0; k < VP.length; k += 3) { const th = VP[k] / R0, y = VP[k + 1], r = VP[k + 2]; VP[k] = C[0] + r * Math.sin(th); VP[k + 1] = y; VP[k + 2] = C[1] + r * Math.cos(th); }
+    const g = {positions: VP, indices: vb.indices};
     add1('Oral vestibule', '口腔前庭', taubin(g, 6), card(
       ['The slit-like space of the mouth between the teeth and gums inside and the lips and cheeks outside; it continues into the oral cavity proper behind the last molar', '口腔中位於內側牙齒與牙齦、外側唇與頰之間的裂隙狀空間；在最後一顆臼齒後方與固有口腔相通'],
-      ['The mucous membrane turns from the lips and cheeks onto the gums in the vestibular fornices; the duct of the parotid gland opens opposite the second upper molar. Drawn here as a schematic layer about 2 mm thick on the inner face of the lips, which is the front wall of the vestibule', '黏膜由唇與頰轉折到牙齦處形成前庭穹窿；腮腺管開口在上顎第二大臼齒對面。這裡畫成貼在上下顎牙齦外側面、厚約 3 mm 的示意層'],
+      ['The mucous membrane turns from the lips and cheeks onto the gums in the vestibular fornices; the duct of the parotid gland opens opposite the second upper molar. Drawn here as a schematic layer about 2 mm thick on the inner face of the lips, which is the front wall of the vestibule', '黏膜由唇與頰轉折到牙齦處形成前庭穹窿；腮腺管開口在上顎第二大臼齒對面。這裡畫成貼在唇內面、厚約 2 mm 的示意層（前庭的前壁）'],
       ['The sensation of the lips and cheeks is carried by the infraorbital, mental and buccal nerves (trigeminal); the blood comes from the labial branches of the facial artery and the buccal and alveolar arteries', '唇與頰的感覺由眶下神經、頦神經與頰神經（三叉神經）傳遞；血液來自顏面動脈的唇支及頰動脈、齒槽動脈']));
   }
 
