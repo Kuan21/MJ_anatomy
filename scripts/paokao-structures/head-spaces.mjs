@@ -40,14 +40,14 @@ function cavity(U, bones, c, {rmax = .05, inset = .0006, cap = () => .01, nu = 2
 }
 
 /** The surface of some bones that passes `keepFn(point, normal)`, thickened outwards (along the surface normal) by `thick` metres, with a soft edge. */
-function surfaceBody(U, bones, keepFn, thick, round = .006) {
+export function surfaceBody(U, bones, keepFn, thick, round = .006, lift = -.0004) {
   const parts = [];
   for (const b of bones) {
     const m0 = U.mesh(b), W = weld(m0.positions, m0.indices, 1e-6), m = simplify(W.positions, W.indices, .5, .004), adj = graphOf(m.positions, m.indices), N = vertexNormals(m.positions, m.indices), n = m.positions.length / 3;
     const keep = new Uint8Array(n), th = new Float32Array(n), dirs = [];
     for (let v = 0; v < n; v++) { const p = [m.positions[v * 3], m.positions[v * 3 + 1], m.positions[v * 3 + 2]], nr = [N[v * 3], N[v * 3 + 1], N[v * 3 + 2]]; dirs.push(nr); if (keepFn(p, nr)) { keep[v] = 1; th[v] = thick; } }
     smoothLabels(adj, keep, 4);
-    if (keep.some(Boolean)) parts.push(patchBody(m, adj, keep, th, dirs, dijkstra, {round, lift: -.0004}));
+    if (keep.some(Boolean)) parts.push(patchBody(m, adj, keep, th, dirs, dijkstra, {round, lift}));
   }
   return merge(parts);
 }
@@ -119,10 +119,10 @@ export default function headSpaces(U) {
   for (const S of SIDES) {
     // ---- temporal fossa: the side of the skull between the temporal line above and the zygomatic arch below
     const tb = bonesOf(S, ['*temporal bone', '*parietal bone', 'Frontal bone', 'Sphenoid bone', '*zygomatic bone']);
-    const tf = surfaceBody(U, tb, (p, n) => p[0] * S.sx > .05 && p[1] > 1.623 && p[1] < 1.70 && p[2] > -.03 && p[2] < .066 && n[0] * S.sx > .45, .012, .007);
+    const tf = surfaceBody(U, tb, (p, n) => p[0] * S.sx > .05 && p[1] > 1.623 && p[1] < 1.70 && p[2] > -.03 && p[2] < .066 && n[0] * S.sx > .45, .011, .007, -.0004);
     space(`${S.w} temporal fossa`, `${S.zh}顳窩`, taubin(tf, 8), card(
       ['The shallow hollow on the side of the skull: its floor is the frontal, parietal and temporal bones and the greater wing of the sphenoid; it is limited above by the temporal lines and below by the zygomatic arch, and in front by the frontal process of the zygomatic bone', '顱側的淺窩：底為額骨、頂骨、顳骨與蝶骨大翼；上界是顳線，下界是顴弓，前界是顴骨額突'],
-      ['It is filled by the temporalis muscle and its fascia; the muscle passes down deep to the zygomatic arch into the infratemporal fossa to reach the coronoid process of the mandible. The deep temporal vessels and nerves and the temporal branches lie in it. Drawn here as a schematic layer about 12 mm thick', '被顳肌與顳筋膜填滿；顳肌由顴弓深面向下進入顳下窩，附著在下頜骨喙突。深顳血管、神經與顳淺血管分支位在其中。這裡畫成約 12 mm 厚的示意層'],
+      ['It is filled by the temporalis muscle and its fascia; the muscle passes down deep to the zygomatic arch into the infratemporal fossa to reach the coronoid process of the mandible. The deep temporal vessels and nerves and the temporal branches lie in it. Drawn here as a schematic layer about 11 mm thick', '被顳肌與顳筋膜填滿；顳肌由顴弓深面向下進入顳下窩，附著在下頜骨喙突。深顳血管、神經與顳淺血管分支位在其中。這裡畫成約 11 mm 厚的示意層'],
       ['The pterion, where the frontal, parietal, temporal and sphenoid bones meet, is the thinnest part of the floor; a blow here can tear the anterior branch of the middle meningeal artery just under the bone', '額骨、頂骨、顳骨與蝶骨交會的翼點是這個窩底最薄處；此處受擊可能撕裂緊貼骨內面的腦膜中動脈前支']));
 
     // ---- infratemporal fossa: behind the maxilla, medial to the ramus of the mandible, lateral to the lateral pterygoid plate; open below and in front
