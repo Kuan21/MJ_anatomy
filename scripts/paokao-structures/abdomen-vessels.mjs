@@ -93,13 +93,13 @@ export default function abdomenVessels(U, built = []) {
       const o = startOn(iia, add(top, [0, -.012, -.008]), []), bend = gap([`${S.w} psoas major`, 'Sacrum'], [S.sx * .045, 1.0, -.03], [`${S.w} hip bone`]);
       const iliac = wall(`${S.w} hip bone`, [S.sx * .075, .99, -.02], .002), lumbar = wall(`${S.w} psoas major`, [S.sx * .03, 1.0, -.015], .002);
       artery(`${S.w} iliolumbar artery`, `${S.zh}髂腰動脈`, iia, [{pts: [o, lerp(o, bend, .5), bend, iliac], r: [.0016, .0009]}, {pts: [bend, wall(`${S.w} psoas major`, lerp(bend, lumbar, .5), .003), lumbar], r: [.0011, .0007]}],
-        {origin: ['Posterior trunk of the internal iliac artery', '髂內動脈後幹'], course: ['Ascends laterally in front of the sacro-iliac joint and behind the obturator nerve and the external iliac vessels, to the medial border of psoas, and divides into lumbar and iliac branches', '在薦髂關節前方、閉孔神經與髂外血管後方向外上行至腰大肌內側緣，分為腰支與髂支'], supply: ['Psoas major, quadratus lumborum and iliacus, the ilium and the cauda equina (spinal branch)', '腰大肌、腰方肌與髂肌、髂骨及馬尾（脊支）']});
+        {origin: ['Posterior trunk of the internal iliac artery', '內髂動脈後幹'], course: ['Ascends laterally in front of the sacro-iliac joint and behind the obturator nerve and the external iliac vessels, to the medial border of psoas, and divides into lumbar and iliac branches', '在薦髂關節前方、閉孔神經與髂外血管後方向外上行至腰大肌內側緣，分為腰支與髂支'], supply: ['Psoas major, quadratus lumborum and iliacus, the ilium and the cauda equina (spinal branch)', '腰大肌、腰方肌與髂肌、髂骨及馬尾（脊支）']});
     }
     // inferior vesical (male): to the base of the bladder, the seminal vesicle and the prostate
     {
       const sv = `${S.w} seminal vesicle`, o = startOn(iia, [S.sx * .03, .95, -.035], []), t = wall(sv, [S.sx * .03, .885, -.03], .0008), t2 = wall('Prostate', [S.sx * .015, .865, -.015], .0008);
       artery(`${S.w} inferior vesical artery`, `${S.zh}下膀胱動脈`, iia, [{pts: [o, gap([sv, 'Urinary bladder'], lerp(o, t, .5), ['Rectum']), t, t2], r: [.0010, .0006]}],
-        {origin: ['Anterior trunk of the internal iliac artery (male; in the female the vaginal artery takes its place)', '髂內動脈前幹（男性；女性由陰道動脈取代）'], course: ['Runs medially and down to the base of the bladder', '向內下走到膀胱底'], supply: ['The base of the bladder, the lower ureter, the seminal vesicle, the ductus deferens and the prostate', '膀胱底、輸尿管下段、精囊、輸精管與前列腺']}, {sex: 'male'});
+        {origin: ['Anterior trunk of the internal iliac artery (male; in the female the vaginal artery takes its place)', '內髂動脈前幹（男性；女性由陰道動脈取代）'], course: ['Runs medially and down to the base of the bladder', '向內下走到膀胱底'], supply: ['The base of the bladder, the lower ureter, the seminal vesicle, the ductus deferens and the prostate', '膀胱底、輸尿管下段、精囊、輸精管與前列腺']}, {sex: 'male'});
     }
   }
 

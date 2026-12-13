@@ -717,6 +717,6 @@
 | Superior rectal artery (FJ3656) | enters × 1 | 0 | 5.3 | 1.2 |
 | Superior rectal vein (FJ3657) | enters × 1 | 0 | 11.1 | 2.3 |
 | Inferior vena cava (FJ3659) | gap × 1 | 2.8 | 2.7 | 11.9 |
-| Inferior vena cava (FJ3659) | enters × 19 | 0 | 3.5 | 0 |
+| Inferior vena cava (FJ3659) | enters × 19 | 0 | 3.6 | 0 |
 
 重新產生：`node scripts/prepare-vessel-ends.mjs`（輸入變動時自動重跑）。
