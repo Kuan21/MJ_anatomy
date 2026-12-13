@@ -59,7 +59,9 @@ const {anatomicalRegion} = await regionTools(), limbIds = new Set(atlas.parts.fi
 // Round connectors: 12 sides on limb vessels and on the vessels of the abdominal and chest wall (the ones in front of the camera there), 8 elsewhere. The light 5-sided prisms of the first version read as faceted, segmented
 // vessels where a wall vessel meets its end piece.
 // Intercostal and subcostal vessels end beside ribs and discs: as 12-sided prisms their end pieces sank 2-3 mm into the 9th/12th ribs and the intervertebral disk (stability check), so they keep the light end pieces.
-const WALL_VESSELS = /epigastric|circumflex iliac|musculophrenic|lumbar (?:artery|vein)|thoracoepigastric/i;
+// The iliac arteries are round as well (2026-12-09, user: the connector at the top of the internal iliac artery read as a six-sided stub sitting on the common iliac artery): the end pieces and connectors of the common, external and internal iliac arteries have 12 sides.
+const ILIAC_ARTERY = /^(?:Left|Right) (?:common|external|internal) iliac artery$/i;
+const WALL_VESSELS = /epigastric|circumflex iliac|musculophrenic|lumbar (?:artery|vein)|thoracoepigastric|^(?:Left|Right) (?:common|external|internal) iliac artery$/i;
 // Kept light until the stability check passes with round ones (2026-11-14, split out of this change): the inferior epigastric end piece overlapped the femoral artery connector end (112 coincident faces).
 // The medial occipital artery (cerebral, inside the skull) keeps the light end pieces as well: its two meshes (FJ1691 and FJ1691M) have end pieces of the same shape, and as 12-sided prisms they coincide (182 faces, stability check).
 const LIGHT_ENDS = /inferior epigastric|medial occipital artery/i, lightIds = new Set(atlas.parts.filter(p => LIGHT_ENDS.test(p.name)).map(p => p.id));
@@ -205,8 +207,14 @@ for (const row of rows) {
       action = 'gap';
       farEnds.push({id: row.id, join: row.nearestSame, at: through});
       const bend = add(row.at, chord, d * .5), mid = add(bend, frame.dir, d * .18);
+      // An iliac artery whose open end lies inside the iliac artery it comes from (the internal and external iliac artery tops inside the common iliac artery, 2026-12-09, user: the connector read as a six-sided stub sitting on the wall):
+      // the end is already joined there, and a connector from it to the nearest wall would only push out through the wall. No connector.
+      const parentGeo = ILIAC_ARTERY.test(row.name) && ILIAC_ARTERY.test(vesselParts.find(q => q.id === strip(row.nearestSame))?.name ?? '') ? vesselGeoOf(vesselParts.find(q => q.id === strip(row.nearestSame))) : null;
+      if (parentGeo && pointInside(row.at, parentGeo)) { farEnds.pop(); action = 'enters'; }
+      else {
       const gapPath = [add(row.at, frame.dir, -.0015), row.at, mid, through];   // the bend point of a pelvic connector leaves the bone as well
       piece(row.id, tube(PELVIC_VESSELS.test(row.name) ? clearOfBone(gapPath, frame.radius, 1) : gapPath, frame.radius * .95, frame.radius * .75, roundTip(row) ? 12 : 6, sides(row)), row.at, 'gap'); built = true;
+      }
       }
     }
     if (built) { /* the connector is the end */ } else if (frame.radius <= FADE_RADIUS) {
