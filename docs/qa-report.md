@@ -636,6 +636,63 @@
 - #433（未合併）：HN-31、HN-32 已修正，HN-33 的 7 個名稱已改成必考清單寫法；已合併 main，無衝突。HN-34（眶上裂／上眶裂兩種寫法）由 #446 處理。
 - #446（未合併）：與 main 有衝突；胃詳細模式約 12 個舊名（腹腔幹、胃左動脈、肝總動脈、門靜脈、脾、胰等）未改；使用者 2026-11-21 已決定髂脊、坐骨粗隆、恥骨粗隆、第十一肋骨、第十二肋骨、陰蒂體（陰蒂海綿體）照必考清單，舊寫法留作別名，已轉交總管派回原作者。
 
+## 12/13 顏面神經五支與模型 PR 3D 截圖檢查（總管轉交）
+
+- 測試環境：最新 main（d7d22b4a，含 #626 整合的 12 個 PR）本機正式 build（vite build + vite preview），headless 瀏覽器軟體繪圖，桌面 1440×900；iPad 為 Playwright 觸控模擬（不是真機）。每次只開一個瀏覽器。
+- 方法：在網站搜尋該結構 → 選取 → Focus → 由固定角度（側面、正面、後面或下面）截圖；部分加「單獨顯示」。器官詳細模式用頁面的六個視角按鈕，再選 3–4 個 PR 新增的構造。
+- 位置與形狀依公開資料（Gray's Anatomy 1918、OpenStax）核對，**請使用者核對**；細小構造在這個距離只看得到大概位置，形狀細節未判斷。核對結果不是使用者批准。
+- 截圖（拼圖）：`https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/<檔名>`，檔名列在各項。
+
+### (a) 顏面神經五支（#578）：存在、可見、可點選、可單獨顯示，沒有缺
+
+| 項目 | 桌面 | iPad 橫向（模擬） |
+|---|---|---|
+| 搜尋（左右兩側都有選項） | 五支都找到，資訊卡標題正確 | 頰支正常 |
+| 3D 畫面直接點選 | 五支都點中，資訊卡正確 | 觸控點中（右側頰支），標題正確 |
+| 單獨顯示（Isolate／Unisolate） | 五支都只剩該支，可恢復 | 頰支正常 |
+| 頁面錯誤 | 0 | 0 |
+
+截圖：[顳支選取](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/fn-temporal-selected.jpg)、[顳支單獨顯示](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/fn-temporal-isolate.jpg)、[頰支](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/fn-buccal-selected.jpg)、[頸支](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/fn-cervical-selected.jpg)。形狀由圖譜原網格切出，未逐支對照公開資料，請使用者核對。
+
+小問題（外觀，不影響溫書）：單獨顯示神經時，系統面板底部寫「可見 0 件」（神經圖層不計入件數）；五支資訊卡的 Region 欄，頸支寫 head and neck，其他四支寫 nervous system。
+
+### (b) 發現的問題（交總管分派）
+
+| 編號 | 嚴重程度 | 類別 | 問題 | 截圖 | 建議 |
+|---|---|---|---|---|---|
+| HN-42 | 影響使用（可能令人誤會） | 第一類（介面） | 由搜尋選「喉室」會進入特殊區域顯示（全身淡化、標籤「前庭襞 — 上界」「聲帶襞 — 下界」）。之後再搜尋選其他結構（例如左外頸動脈），特殊區域**不會離開**：兩個標籤繼續顯示在不相關的資訊卡旁邊，系統開關也不生效。程式上 `spaceId` 只在切換區域、重設或再按同一個區域時才清除，一般結構的選取（`choose`）沒有清除；所以應該所有由搜尋進入的特殊區域都會這樣（實測喉室、坐骨肛門窩）。重現：搜尋「laryngeal ventricle」選左喉室 → 搜尋「external carotid artery」選左側。 | [hn2c.jpg](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/hn2c.jpg)（下排左：喉室；下排右：之後選外頸動脈，標籤仍在） | 選取一般結構時離開特殊區域，或保留區域但隱藏不相關的標籤 |
+| HN-43 | 請使用者核對（可能令溫書學錯） | 第二類（模型形狀） | 鼻黏膜（#573）：側面看大部分位於骨性梨狀孔之前，佔了外鼻的範圍，向前凸出面部骨骼約 2 cm；正面看只見於一側鼻腔。依公開資料，鼻黏膜襯在鼻腔內（鼻中隔、外側壁、鼻甲），鼻前庭是皮膚。 | [muc.jpg](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/muc.jpg) | 請使用者確認形狀與範圍 |
+| PP-07 | 請使用者核對（可能令溫書學錯） | 第二類（模型形狀） | 子宮詳細模式（#550）：子宮下方的陰道（顏色與資料核對為 Vagina）呈大型梨形，寬度約為子宮體兩倍，下端膨大，側面看垂直向下。依公開資料，陰道是前後壓扁的肌性管道，由前庭向上向後走；子宮通常前傾前屈。子宮體、子宮底、子宮頸、圓韌帶、闊韌帶、卵巢、輸卵管的選取與位置未見問題。 | [ut2.jpg](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/ut2.jpg)、[ut3.jpg](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/ut3.jpg) | 請使用者確認陰道大小與方向 |
+| PP-08 | 請使用者核對 | 第二類（模型位置） | 左下臀靜脈（#548）有 2 件，其中一段沿大腿後面向下延伸到約股骨中段；右下臀靜脈只有 1 件。另：左內髂靜脈 4 件、右 9 件（件數不同不一定是錯）。 | [pp1.jpg](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/pp1.jpg)（上排第 3、4 張） | 請使用者確認左側長段是否應保留、左右是否應一致 |
+| PP-09 | 外觀小問題（請核對） | 第一類（資料分組） | 坐骨肛門窩（#564）：資料把「髖骨（坐骨）」放在「底」分組，但畫面標籤寫「外側骨壁」。依公開資料，此窩的底是會陰皮膚與淺筋膜，坐骨在外側壁。若面板以「底」標示就會不一致；面板分組顯示未截圖確認。 | [pp4.jpg](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/pp4.jpg) | 改放外側界分組 |
+
+### (b) 已看過、未見問題的 PR
+
+位置大致符合公開資料（請使用者核對）；「未判斷」表示這次的角度或距離看不清楚。
+
+| 區域 | PR | 看了什麼 | 結果 | 截圖 |
+|---|---|---|---|---|
+| 頭頸 | #578 | 見 (a) | 未見問題 | 見 (a) |
+| 頭頸 | #573 | 上頜竇、額竇、蝶竇、中篩竇、鼻咽、口咽、喉咽、顎扁桃、聲帶襞、前庭襞、中鼻甲、上鼻甲、鼻黏膜 | 除 HN-43 外未見問題；聲帶襞在前庭襞下方。鼻甲在側面被骨遮住，只看單獨顯示（形狀未判斷）；喉室見 HN-42 | [573a](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/573a.jpg)、[573b](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/573b.jpg)、[hn2a](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/hn2a.jpg) |
+| 頭頸 | #509 | 外頸動脈（下頜支後方）與上甲狀腺、舌、顏面、升咽、枕、後耳、上頜、淺顳動脈 | 未見問題（由下面看的兩張鏡頭在體內，不算） | [hn2a](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/hn2a.jpg)、[hn2b](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/hn2b.jpg) |
+| 頭頸 | #528 | 顴小肌（左） | 未見問題：起於顴骨、止於上唇，與顴大肌平行 | [hn2c](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/hn2c.jpg) 上排 |
+| 腹部 | #502 | 十二指腸、胰、脾詳細模式六視角；大十二指腸乳突、主胰管、脾門 | 未見問題（乳突細節未判斷） | [org-duodenum-pancreas-spleen](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/org-duodenum-pancreas-spleen.jpg) |
+| 腹部 | #523、#559 | 肝、膽詳細模式六視角；肝裸區、肝靜脈、膽管、肝門 | 未見問題 | [org-liver-gallbladder](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/org-liver-gallbladder.jpg) |
+| 腹部 | #514、#540、#565 | 腎詳細模式六視角；腎錐體、腎動脈、腎盂、腎靜脈 | 未見問題（12/12 已看過腎門血管次序） | [org-kidney](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/org-kidney.jpg) |
+| 腹部 | #542 | 腎上腺詳細模式六視角；髓質、球狀帶、腎上腺靜脈 | 未見問題；髓質與球狀帶在內部，被膜遮住，選取後看不到高亮（未判斷） | [org-adrenal](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/org-adrenal.jpg) |
+| 腹部 | #531 | 小腸與大腸詳細模式六視角；迴盲部、結腸帶、肛管 | 未見問題 | [org-intestines](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/org-intestines.jpg) |
+| 骨盆與會陰 | #551 | 中、下直腸動脈與靜脈（在小腸與大腸詳細模式，主畫面搜尋不到是設計如此） | 四條都可搜尋、選取，接到直腸下段與肛管一帶；細節未判斷 | [int](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/int.jpg) |
+| 骨盆與會陰 | #548 | 上臀靜脈、下臀靜脈、內髂靜脈 | 上臀靜脈未見問題；下臀靜脈見 PP-08 | [pp1](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/pp1.jpg) |
+| 骨盆與會陰 | #571 | 內陰動脈（側、後、下面） | 未見問題：出坐骨大孔、繞坐骨棘、沿坐骨肛門窩外側壁向前 | [pp1](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/pp1.jpg) |
+| 骨盆與會陰 | #570 | 陰莖背動脈（男） | 未見問題：沿陰莖背面，未見穿入髖骨 | [pp1](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/pp1.jpg) |
+| 骨盆與會陰 | #541 | 陰莖腳（男，下面、側面、單獨顯示） | 未見問題：沿坐骨恥骨枝 | [pp2](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/pp2.jpg) |
+| 骨盆與會陰 | #498 | 坐骨棘（男、女）、坐骨粗隆的骨面標示 | 未見問題：坐骨棘在坐骨大、小切跡之間 | [pp2](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/pp2.jpg)、[pp5](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/pp5.jpg) |
+| 骨盆與會陰 | #529 | 腰神經叢、薦神經叢、腰薦神經幹、上腹下神經叢、下腹下神經叢 | 前四項未見問題（示意圓管）；下腹下神經叢被骨遮住，未判斷 | [pp2](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/pp2.jpg)、[pp5](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/pp5.jpg) |
+| 骨盆與會陰 | #564 | 坐骨肛門窩特殊區域 | 可開啟，邊界、頂、內容物標籤正常；見 PP-09 | [pp4](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/pp4.jpg) |
+| 骨盆與會陰 | #550 | 子宮詳細模式六視角；卵巢、輸卵管、闊韌帶、子宮頸、子宮底、子宮體、圓韌帶 | 見 PP-07 | [org-uterus](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d28be1a9a4d0fd94fa515c2c6c904d386ed06ba/qa-1213-model-check/org-uterus.jpg) |
+
+未做：(c) 12/16 晚全範圍回歸與完整模擬跑考。
+
 ## 12/12 補做回歸（12/11 暫停後；總管轉交）
 
 本機最新 main（#622）`vite build` + `vite preview`。核對結果不是使用者批准。iPad 是觸控模擬，不是真機。12/11 起凍結，只核「會令溫書學錯」的問題。
