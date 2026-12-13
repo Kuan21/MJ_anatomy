@@ -417,14 +417,16 @@ export default function pelvisRegions(U) {
         const seg = k.rim.filter(p => { const a = k.ang(p); return a > 15 && a < 110; }).sort((p, q) => k.ang(p) - k.ang(q));
         const crest = smoothLine([k.PT, ...onFace(hb, seg.map(p => add(p, [0, .004, 0])), [0, -.2, 1])], 1, 2).map(p => U.onSurface(hb, p, 0));
         emitX(sex, {name: nm('obturator crest'), zh: zz('閉孔嵴'), parent, geometry: patch([hb], all(near(crest, .001), facing(dirF([0, -.2, 1]), -.2)), LIFT.line, THIN),
-          card: hc(['A ridge from the pubic tubercle back to the acetabular notch, the lower border of the front of the superior pubic ramus just above the obturator foramen', '由恥骨結節向後到髖臼切跡的骨嵴，為上恥骨枝前面的下緣、位於閉孔上方'], ['Attachment of the pubofemoral ligament', '恥股韌帶附著'])});
+          card: hc(['A ridge from the pubic tubercle back to the acetabular notch, the lower border of the front of the superior pubic ramus just above the obturator foramen', '由恥骨粗隆向後到髖臼切跡的骨嵴，為上恥骨枝前面的下緣、位於閉孔上方'], ['Attachment of the pubofemoral ligament', '恥股韌帶附著'])});
       }
       // sacrum: auricular surfaces and tuberosities, base and apex, crests on the back, ridges on the front, the canal
       const sideOf = p => p[0] > 0 ? 'Left' : 'Right', hipOf = p => K[sideOf(p)].hb;
-      emitX(sex, {name: 'Auricular surface of sacrum', zh: '薦骨耳狀面', parent: 'Sacrum', geometry: patch([sacrum], all(p => AUR - U.distTo(hipOf(p))(p), (p, n) => n ? (dot(n, [Math.sign(p[0]), 0, 0])) * .01 : .01), LIFT.part),
+      // kept within 3 cm in front of and behind the centre of each auricular surface: further back the facing parts run onto the tuberosity (the female mark was 65 mm
+      // deep, over the size limit of a mark on its bone)
+      emitX(sex, {name: 'Auricular surface of sacrum', zh: '薦骨耳狀面', parent: 'Sacrum', geometry: patch([sacrum], all(p => AUR - U.distTo(hipOf(p))(p), p => .03 - Math.abs(p[2] - aurS[sideOf(p)][2]), (p, n) => n ? (dot(n, [Math.sign(p[0]), 0, 0])) * .01 : .01), LIFT.part),
         card: sCard(['The ear-shaped articular surface on each side of the sacrum (coloured where it faces the ilium within 7 mm in this model)', '薦骨兩側的耳狀關節面（著色為本模型中與髂骨相距 7 公釐以內的相對面）'], ['Articulates with the auricular surface of the ilium at the sacro-iliac joint', '與髂骨耳狀面構成薦髂關節'])});
       emitX(sex, {name: 'Sacral tuberosity', zh: '薦骨粗隆', parent: 'Sacrum', geometry: patch([sacrum], all(p => U.distTo(hipOf(p))(p) - TUB[0], p => TUB[1] - U.distTo(hipOf(p))(p), p => aurS[sideOf(p)][2] + .004 - p[2], (p, n) => n ? (dot(n, unit([Math.sign(p[0]), 0, -1])) - .1) * .01 : .01), LIFT.part),
-        card: sCard(['The rough area on each side of the back of the sacrum behind the auricular surface', '薦骨背面兩側、耳狀面後方的粗糙區'], ['Attachment of the interosseous and posterior sacro-iliac ligaments, facing the iliac tuberosity', '骨間與後薦髂韌帶附著，與髂粗隆相對'])});
+        card: sCard(['The rough area on each side of the back of the sacrum behind the auricular surface', '薦骨背面兩側、耳狀面後方的粗糙區'], ['Attachment of the interosseous and posterior sacro-iliac ligaments, facing the iliac tuberosity', '骨間薦髂韌帶與薦髂後韌帶附著，與髂粗隆相對'])});
       emitX(sex, {name: 'Base of sacrum', zh: '薦骨底', parent: 'Sacrum', geometry: patch([sacrum], all(p => sBody - Math.abs(p[0]), p => p[1] - (PR[1] - .012), p => p[2] - (PR[2] - .035), facing(dirF([0, 1, .3]), .6)), LIFT.area),
         card: sCard(['The upper surface of the first sacral vertebra, facing up and forwards; its anterior edge is the sacral promontory (coloured on the body of S1: the alae on each side have their own mark)', '第一薦椎的上面，朝向前上方；前緣即薦骨岬（著色於第一薦椎椎體上面；兩側的薦骨翼另有標示）'], ['Joined to the fifth lumbar vertebra by the lumbosacral intervertebral disc', '以腰薦椎間盤與第五腰椎相接'])});
       const supArt = [-1, 1].map(s => extremeOf(sPts, unit([0, 1, -.2]), p => p[0] * s > .012 && p[0] * s < .035 && p[2] < PR[2] - .035));
