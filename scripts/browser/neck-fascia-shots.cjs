@@ -1,4 +1,4 @@
-// Prevertebral and pretracheal fascia (schematic sheets): the same views before and after, then each new structure picked and shown alone.
+// Prevertebral and pretracheal fascia (schematic): the same views before and after (the pretracheal fascia also with the infrahyoid muscles in place), then each structure picked and shown alone.
 // usage: node scripts/browser/neck-fascia-shots.cjs <siteUrl> <outDir> <desktop|ipad> <before|after>
 //   siteUrl: the page to open, e.g. http://127.0.0.1:5800/MJ_anatomy/ (a production build served by vite preview) or the deployed site for the "before" shots.
 // Thyroid cartilage is picked first in both runs (it exists before and after), so the two runs use the same settings.
@@ -34,7 +34,13 @@ const proxy=/^https:/.test(site)&&process.env.HTTPS_PROXY?{server:process.env.HT
  const all=async t=>{for(const v of V){const undo=await view(v);await shot(`${t}-${v[0]}`);await undo();}};
  // vessels and nerves off (they run over the larynx and the floor of the mouth), the same in both runs
  for(const sys of ['arteries','veins','nervous system']){const sw=p.locator(`[aria-label="Show ${sys}"]`).first();if(await sw.getAttribute('aria-checked').catch(()=>null)==='true'||await sw.getAttribute('data-state').catch(()=>null)==='checked'){await sw.click();await sleep(1500);console.log('off',sys);}}
- for(const n of HIDE)await hide(n);
+ // the pretracheal fascia with the infrahyoid muscles still in place (it must lie deep to them): the outer layers are hidden first, the fascia is picked (exists before and after),
+ // shot from the front, from the front-right and close up, then the infrahyoid muscles are hidden too
+ const INFRA=['Right sternohyoid','Left sternohyoid','Right sternothyroid','Left sternothyroid','Right omohyoid','Left omohyoid'];
+ for(const n of HIDE.filter(n=>!INFRA.includes(n)))await hide(n);
+ await pick('Pretracheal fascia');
+ for(const [n,t,d,r] of [['front',[0,1.452,0.01],[0.1,0.05,1],.13],['oblique',[0,1.452,0.006],[-0.75,0.1,0.65],.13],['close',[0,1.462,0.012],[0.2,0.05,1],.07]]){await look(t,d,r*K);await shot(`pretracheal-muscles-${n}`);}
+ for(const n of INFRA)await hide(n);
  await pick('Thyroid cartilage');await all('thyroid');
  // each new structure: the systems of its view are set first (switching a system clears the selection), then it is picked, shot in that view and alone (Isolate);
  // the duct is a digestive structure, so the digestive organs are switched on for it

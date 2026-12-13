@@ -1,6 +1,8 @@
 // Prevertebral and pretracheal fascia (schematic). Each is a thin sheet with thickness, laid on the front of the structures it covers; nothing around it is moved.
 //   Prevertebral fascia: over the front of longus capitis, longus colli, the cervical vertebral bodies and the anterior and middle scalenes, from just below the skull base down to about T1.
-//   Pretracheal fascia (its anterior layer): in front of the thyroid gland, the lower larynx and the trachea, deep to the infrahyoid muscles, from the thyroid cartilage down to behind the manubrium.
+//   Pretracheal fascia (the visceral layer): a sleeve that encloses the thyroid gland, the trachea and the oesophagus (with the lower larynx and pharynx at its upper end), deep to the infrahyoid
+//   muscles, from the lower thyroid cartilage down to just above the manubrium. It is built slice by slice (fasciaSleeve below), not laid on the front of the gland: a sheet laid from the front
+//   ended up in front of sternothyroid and thyrohyoid wherever those muscles touch the gland.
 // The sheet surface is found by rays from the front against the covered structures only (the frontmost hit), smoothed so that it bridges small gaps between them, but never pushed into them.
 // Vertices that would land inside a neighbour that the sheet must not enter (vessels, nerves, pharynx and oesophagus for the prevertebral fascia; infrahyoid muscles for the pretracheal fascia)
 // are pulled back towards the covered surface while that keeps them outside it; where neither is possible the cell is dropped (scripts/measure-neck-fasciae.mjs lists what is left).
@@ -19,11 +21,14 @@ export const PREVERTEBRAL = {
   x: [-.046, .046], y: [1.433, 1.568], dx: .0025, dy: .0025, gap: .0006, thick: .0005,
 };
 export const PRETRACHEAL = {
-  cover: ['Thyroid gland', 'Isthmus of thyroid gland', 'Pyramidal lobe of thyroid gland', 'Trachea', 'Cricoid cartilage', 'Median cricothyroid ligament', 'Oblique part of left cricothyroid', 'Straight part of left cricothyroid',
-    'Oblique part of right cricothyroid', 'Straight part of right cricothyroid', 'Thyroid cartilage'],
-  avoid: ['Left sternothyroid', 'Right sternothyroid', 'Left sternohyoid', 'Right sternohyoid', 'Left common carotid artery', 'Right common carotid artery', 'Left internal jugular vein', 'Right internal jugular vein',
-    'Left anterior jugular vein', 'Right anterior jugular vein'],
-  x: [-.024, .024], y: [1.396, 1.490], dx: .002, dy: .0025, gap: .0005, thick: .0004,
+  enclose: ['Thyroid gland', 'Isthmus of thyroid gland', 'Pyramidal lobe of thyroid gland', 'Trachea', 'Cricoid cartilage', 'Thyroid cartilage', 'Esophagus',
+    'Left inferior pharyngeal constrictor', 'Right inferior pharyngeal constrictor'],
+  // the sleeve keeps this far (m) from each: the infrahyoid muscles stay outside it, the carotid sheath contents beside it, and behind it there is room for the prevertebral fascia
+  avoid: [['Left sternothyroid', .0003], ['Right sternothyroid', .0003], ['Left sternohyoid', .0003], ['Right sternohyoid', .0003], ['Left thyrohyoid', .0003], ['Right thyrohyoid', .0003],
+    ['Left omohyoid', .0003], ['Right omohyoid', .0003], ['Left common carotid artery', .0003], ['Right common carotid artery', .0003], ['Left internal jugular vein', .0003], ['Right internal jugular vein', .0003],
+    ['Vagus nerve (X).l', .0003], ['Vagus nerve (X).r', .0003], ['Left anterior jugular vein', .0003], ['Right anterior jugular vein', .0003], ['Sympathetic trunk.l', .0003], ['Sympathetic trunk.r', .0003], ['Seventh cervical vertebra', .0013], ['Retropharyngeal space', .0002], ['Inferior oblique part of left longus colli', .0013], ['Inferior oblique part of right longus colli', .0013],
+    ['Vertical intermediate part of left longus colli', .0013], ['Vertical intermediate part of right longus colli', .0013], ['Left longus capitis', .0013], ['Right longus capitis', .0013]],
+  y: [1.401, 1.485], dy: .0025, band: .0015, sides: 56, gap: .0006, thick: .0004, deep: .012,
 };
 
 const inside = (m, p) => { const votes = [0, .0002, -.0002].map(dy => { let c = 0, from = [p[0], p[1] + dy, p[2]]; for (let k = 0; k < 12; k++) { const h = ray(m, from, [1, 0, 0]); if (!h) break; c++; from = [h.point[0] + 1e-6, from[1], from[2]]; } return c % 2; }); return votes.reduce((a, b) => a + b, 0) >= 2; };
@@ -81,6 +86,61 @@ export function fasciaSheet(U, {cover, avoid, x: [x0, x1], y: [y0, y1], dx, dy, 
   return {positions: Float32Array.from(positions), indices: Uint32Array.from(indices), contact: contact.filter(k => idx.has(k)).length, missing: hit.filter(h => h === null).length, dropped};
 }
 
+/** A closed sleeve around the `enclose` meshes, built from horizontal slices: in each slice the outline is the convex hull (x, z) of the enclosed meshes' vertices within `band` of the slice,
+ *  pushed out by `gap` + `thick`; where that would enter or come too close to an `avoid` mesh the outline is pulled in, if need be inside the hull (by up to `deep`), and counted as contact.
+ *  The outline is sampled at `sides` angles round the slice centre, smoothed round the ring and between slices (never past the pulled-in limit), and given `thick` thickness inwards.
+ *  Returns {positions, indices, contact, slices}; the ends are open rings joined by a wall across the thickness. */
+export function fasciaSleeve(U, {enclose, avoid, y: [y0, y1], dy, band, sides, gap, thick, deep}) {
+  const pts = enclose.filter(n => U.has(n)).map(n => U.mesh(n)), shun = avoid.filter(([n]) => U.has(n)).map(([nm, d]) => ({nm, d, m: U.mesh(nm)}));
+  const hull2 = P => { P = P.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), lo = [], up = [];
+    for (const p of P) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+    for (const p of P.slice().reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
+    return lo.slice(0, -1).concat(up.slice(0, -1)); };
+  // distance from c along direction (dx, dz) to the hull edge
+  const reach = (H, c, dx, dz) => { let best = 0; for (let i = 0; i < H.length; i++) { const a = H[i], b = H[(i + 1) % H.length], ex = b[0] - a[0], ez = b[1] - a[1], den = dx * ez - dz * ex;
+    if (Math.abs(den) < 1e-12) continue; const t = ((a[0] - c[0]) * ez - (a[1] - c[1]) * ex) / den, u = ((a[0] - c[0]) * dz - (a[1] - c[1]) * dx) / den; if (t > 0 && u >= -1e-9 && u <= 1 + 1e-9) best = Math.max(best, t); } return best; };
+  const inside = (m, p) => { const votes = [0, .0002, -.0002].map(d => { let c = 0, from = [p[0], p[1] + d, p[2]]; for (let k = 0; k < 12; k++) { const h = ray(m, from, [1, 0, 0]); if (!h) break; c++; from = [h.point[0] + 1e-6, from[1], from[2]]; } return c % 2; }); return votes.reduce((a, b) => a + b, 0) >= 2; };
+  const blockedBy = (list, p) => list.some(({nm, d, m}) => { const q = U.dist(nm, p); return q < d || (q < .02 && inside(m, p)); }), blocked = p => blockedBy(shun, p);
+  const under = shun.filter(({nm}) => /sternothyroid|sternohyoid|thyrohyoid|omohyoid/.test(nm));
+  const rings = [];
+  for (let y = y1; y >= y0 - 1e-9; y -= dy) {
+    // the cross-section: vertices within `band` of the slice, plus the points where triangle edges cross it (long triangles have no vertex near the slice)
+    const P = []; for (const {positions: pos, indices: I} of pts) { for (let i = 0; i < pos.length; i += 3) if (Math.abs(pos[i + 1] - y) <= band) P.push([pos[i], pos[i + 2]]);
+      for (let i = 0; i < I.length; i += 3) for (const [a, b] of [[I[i], I[i + 1]], [I[i + 1], I[i + 2]], [I[i + 2], I[i]]]) { const ya = pos[3 * a + 1], yb = pos[3 * b + 1];
+        if ((ya - y) * (yb - y) < 0) { const t = (y - ya) / (yb - ya); P.push([pos[3 * a] + t * (pos[3 * b] - pos[3 * a]), pos[3 * a + 2] + t * (pos[3 * b + 2] - pos[3 * a + 2])]); } } }
+    if (P.length < 12) continue;
+    const H = hull2(P), c = H.reduce((a, p) => [a[0] + p[0] / H.length, a[1] + p[1] / H.length], [0, 0]);
+    const r = [], lim = [];
+    for (let a = 0; a < sides; a++) { const t = a / sides * 2 * Math.PI, dx = Math.cos(t), dz = Math.sin(t), h = reach(H, c, dx, dz); r.push(h);
+      // the farthest the outer face may go: hull + gap + thick, pulled in while it (or the inner face) is blocked. Where a neighbour (an infrahyoid muscle on the gland, longus colli behind the
+      // oesophagus) already overlaps the enclosed meshes, the outline goes inside the hull, under the neighbour, rather than through it: down to `deep` inside the hull
+      let R = h + gap + thick; const at = R => [c[0] + dx * R, y, c[1] + dz * R], low = Math.max(h - deep, .3 * h);
+      // a muscle the sleeve must lie deep to (`under`) anywhere along this line: start below its deepest point, so that the sleeve passes under it, not round its front
+      for (let q = R; q > low + 1e-9; q -= .0002) if (blockedBy(under, at(q)) || blockedBy(under, at(q - thick))) R = q - .0002;
+      while (R > low + 1e-9 && (blocked(at(R)) || blocked(at(R - thick)))) R -= .0002;
+      lim.push(Math.max(R, low)); }
+    rings.push({y, c, r, lim});
+  }
+  // smooth the outer radius round each ring and between neighbouring slices (three passes), never past the limit
+  let R = rings.map(g => g.lim.slice());
+  for (let pass = 0; pass < 3; pass++) R = R.map((row, j) => row.map((v, a) => { let s = 0, n = 0;
+    for (const [jj, aa] of [[j, a], [j, a - 1], [j, a + 1], [j - 1, a], [j + 1, a]]) { if (jj < 0 || jj >= R.length) continue; s += R[jj][(aa + sides) % sides]; n++; }
+    return Math.min(s / n, rings[j].lim[a]); }));
+  // smoothing can carry a point back into a neighbour that sits partly inside the hull: step such points further in (to `low`) until both faces are clear
+  R = R.map((row, j) => row.map((v, a) => { const t = a / sides * 2 * Math.PI, g = rings[j], at = R => [g.c[0] + Math.cos(t) * R, g.y, g.c[1] + Math.sin(t) * R], low = Math.max(g.r[a] - deep, .3 * g.r[a]);
+    while (v > low + 1e-9 && (blocked(at(v)) || blocked(at(v - thick)))) v -= .0002; return v; }));
+  let contact = 0; R.forEach((row, j) => row.forEach((v, a) => { if (v < rings[j].r[a] + gap + thick - 1e-6) contact++; }));
+  const positions = [], indices = [], S = sides, n = rings.length, outer = (j, a) => j * S + a, inner = (j, a) => n * S + j * S + a;
+  for (const pass of [0, 1]) rings.forEach((g, j) => { for (let a = 0; a < S; a++) { const t = a / S * 2 * Math.PI, rr = R[j][a] - (pass ? thick : 0);
+    positions.push(g.c[0] + Math.cos(t) * rr, g.y, g.c[1] + Math.sin(t) * rr); } });
+  for (let j = 0; j < n - 1; j++) for (let a = 0; a < S; a++) { const b = (a + 1) % S;
+    indices.push(outer(j, a), outer(j + 1, a), outer(j + 1, b), outer(j, a), outer(j + 1, b), outer(j, b));
+    indices.push(inner(j, a), inner(j + 1, b), inner(j + 1, a), inner(j, a), inner(j, b), inner(j + 1, b)); }
+  for (const j of [0, n - 1]) for (let a = 0; a < S; a++) { const b = (a + 1) % S, f = j === 0;
+    indices.push(...(f ? [outer(j, a), outer(j, b), inner(j, b), outer(j, a), inner(j, b), inner(j, a)] : [outer(j, a), inner(j, b), outer(j, b), outer(j, a), inner(j, a), inner(j, b)])); }
+  return {positions: Float32Array.from(positions), indices: Uint32Array.from(indices), contact, slices: n};
+}
+
 export default function headneckFasciae(U) {
   return [{
     name: 'Prevertebral fascia', zh: '椎前筋膜', system: 'connective', kind: 'fascia', cap: 20000, geometry: [fasciaSheet(U, PREVERTEBRAL)], note: NOTE, refs: [],
@@ -90,10 +150,10 @@ export default function headneckFasciae(U) {
       supply: ['Encloses the prevertebral muscles and the vertebral column; laterally it forms the floor of the posterior triangle and is carried down over the subclavian artery and brachial plexus as the axillary sheath; behind the pharynx it bounds the danger space', '包住椎前肌群與脊柱；外側構成頸後三角的底，並隨鎖骨下動脈與臂神經叢向下延伸為腋鞘；在咽後方構成危險間隙的後界'],
     },
   }, {
-    name: 'Pretracheal fascia', zh: '氣管前筋膜', system: 'connective', kind: 'fascia', cap: 20000, geometry: [fasciaSheet(U, PRETRACHEAL)], note: NOTE, refs: [],
+    name: 'Pretracheal fascia', zh: '氣管前筋膜', system: 'connective', kind: 'fascia', cap: 20000, geometry: [fasciaSleeve(U, PRETRACHEAL)], note: NOTE, refs: [],
     card: {
       origin: ['Attached above to the thyroid and cricoid cartilages (and, with the infrahyoid muscles, to the hyoid bone); below it passes behind the manubrium into the superior mediastinum and blends with the fibrous pericardium', '上端附著於甲狀軟骨與環狀軟骨（並隨舌骨下肌群附著於舌骨）；下端經胸骨柄後方進入上縱隔，與纖維心包融合'],
-      course: ['Drawn here as a thin schematic sheet (its front part only) in front of the thyroid gland, the lower larynx and the trachea, deep to sternothyroid and sternohyoid; at the sides it reaches the carotid sheath', '這裡以示意薄層只畫出前面部分：位於甲狀腺、喉下部與氣管前方，在胸骨甲狀肌與胸骨舌骨肌深面；兩側到達頸動脈鞘'],
+      course: ['Drawn here as a thin schematic sleeve round the thyroid gland, the trachea and the oesophagus, deep to the infrahyoid muscles (sternohyoid, sternothyroid, thyrohyoid, omohyoid); at the sides it meets the carotid sheath, and behind the oesophagus it lies in front of the prevertebral fascia', '這裡以示意薄層畫成包住甲狀腺、氣管與食道的筒狀；位於舌骨下肌群（胸骨舌骨肌、胸骨甲狀肌、甲狀舌骨肌、肩胛舌骨肌）深面，兩側與頸動脈鞘相接，食道後方位於椎前筋膜前方'],
       supply: ['Part of the visceral layer of the deep cervical fascia: it splits to enclose the thyroid gland, so that the gland moves with the larynx and trachea when swallowing; it limits the spread of infection in front of the trachea', '屬於頸深筋膜的臟層，分開包住甲狀腺，使甲狀腺在吞嚥時隨喉與氣管上下移動；也限制氣管前方感染的擴散'],
     },
   }];
