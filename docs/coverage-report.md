@@ -6,10 +6,10 @@
 
 | 類別 | 不重複詞數 | 意思 |
 |---|---|---|
-| 一、已有 | 1382 | 模型有，而且可以用搜尋／圖層揀到 |
+| 一、已有 | 1391 | 模型有，而且可以用搜尋／圖層揀到 |
 | 二、模型有但 UI 搵唔到 | 0 | 模型有幾何，但搜尋唔到（見下面清單；已修好者會喺「修復」一節列明） |
-| 三、模型冇 | 1006 | 交俾第 2 部分補模型 |
-| 骨性標誌 | 215 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
+| 三、模型冇 | 1001 | 交俾第 2 部分補模型 |
+| 骨性標誌 | 211 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
 | 雜訊（已略去） | 650 | 唔係解剖結構 |
 
 ## 闊背肌（Latissimus dorsi）點解搵唔到
@@ -272,7 +272,7 @@
 
 ## 腹部 III　`20250606_解剖_腹部III_謝___W16`
 
-已有 137　·　UI 搵唔到 0　·　模型冇 118　·　骨標誌 4　·　雜訊 33
+已有 138　·　UI 搵唔到 0　·　模型冇 117　·　骨標誌 4　·　雜訊 33
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -300,7 +300,6 @@
 - crescent-shaped left gland（新月形左腺）
 - Superior suprarenal artery（上腎上腺）
 - Somatic Arteries
-- Median sacral a（正中薦動脈）
 - iliolumbar artery
 - Visceral Arteries for GI Tract（供應消化道的動脈）
 - Left gastro-omental a（左胃網膜動脈）
@@ -405,11 +404,13 @@
 
 ## 下肢 I（骨、臀部）　`Anatomy_Lower_Limb_Lin_CH_Part_I_bones_and_gluteal_region_bb15ebc7f24f0b132626748650ed9648_2`
 
-已有 46　·　UI 搵唔到 0　·　模型冇 48　·　骨標誌 39　·　雜訊 42
+已有 50　·　UI 搵唔到 0　·　模型冇 48　·　骨標誌 35　·　雜訊 42
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
 - superior and inferior gluteal a → Right superior gluteal artery［specific］
+- anterior and posterior gluteal line → Right posterior gluteal line［specific］
+- anterior and inferior gluteal line → Right anterior gluteal line［specific］
 - deep to sciatic n → Sciatic nerve［specific］
 
 **三、模型冇**
@@ -593,7 +594,7 @@
 
 ## 胸部 I（胸壁、乳房）　`解剖_0908-3`
 
-已有 57　·　UI 搵唔到 0　·　模型冇 54　·　骨標誌 25　·　雜訊 28
+已有 58　·　UI 搵唔到 0　·　模型冇 53　·　骨標誌 25　·　雜訊 28
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -615,7 +616,6 @@
 - broncomediastinal trunk（膈淋巴幹）
 - synovial joint
 - Intercostal space（肋間）
-- Transverse ridge（橫脊）
 - Costal joints and ligaments（肋骨相關的關節和韌帶）
 - costovertebral joints
 - synovial joints（屬於滑液關節）
@@ -661,7 +661,7 @@
 
 ## 頭部 I（顏面、腮腺、頭皮）　`解剖_0929`
 
-已有 98　·　UI 搵唔到 0　·　模型冇 58　·　骨標誌 7　·　雜訊 35
+已有 99　·　UI 搵唔到 0　·　模型冇 57　·　骨標誌 7　·　雜訊 35
 
 **三、模型冇**
 
@@ -669,7 +669,6 @@
 - Mimetic muscle
 - Upper group of oral muscles
 - Lower group of oral muscles
-- Auricular muscles（耳肌）
 - supratrochlear v（滑車上靜脈）
 - Lateral nasal v（走一路收集鼻外側靜脈）
 - Superior labial v（上唇靜脈）
@@ -904,7 +903,7 @@
 
 ## 骨盆會陰 I　`解剖_1110`
 
-已有 102　·　UI 搵唔到 0　·　模型冇 111　·　骨標誌 13　·　雜訊 33
+已有 105　·　UI 搵唔到 0　·　模型冇 108　·　骨標誌 13　·　雜訊 33
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -933,7 +932,6 @@
 - Rectovesical pouch（直腸膀胱陷凹）
 - broad and round ligaments
 - Ovarian a（卵巢動脈）
-- Median sacral a（正中薦動脈）
 - Umbilical a（臍動脈）
 - Inferior vesical a（下膀胱動脈）
 - Vaginal a（陰道動脈）
@@ -958,7 +956,6 @@
 - brim. B. The pubic arch
 - bladder B. Pubovesical ligament
 - Douglas D. Rectovesical pouch
-- Median sacral artery
 - Inferior vesical artery
 - Middle rectal artery
 - Pubovesical ligament
@@ -1022,7 +1019,6 @@
 - sup. part of vagina（上半部陰道）
 - dorsal a. to the penis/clitoris（陰蒂背動脈）
 - deep a. to the penis/clitoris（陰蒂深動脈）
-- ilium（髂骨）
 - cauda equina（供應馬尾）
 
 ## 頭部 IV　`解剖_1117`
@@ -1154,12 +1150,11 @@
 
 ## 骨盆會陰 II　`解剖_1201`
 
-已有 105　·　UI 搵唔到 0　·　模型冇 141　·　骨標誌 24　·　雜訊 54
+已有 107　·　UI 搵唔到 0　·　模型冇 139　·　骨標誌 24　·　雜訊 54
 
 **三、模型冇**
 
 - Ovarian a（卵巢動脈）
-- Median sacral a（正中薦動脈）
 - Ovarian artery（卵巢動脈）
 - Sup. Vesical a
 - Inf. Vesical a（男性）
@@ -1224,7 +1219,6 @@
 - Inf. rectal n（下直腸神經）
 - bodies of pubic bones（恥骨體）
 - labial n
-- Median sacral artery
 - Inferior vesical artery
 - Middle rectal artery
 - Inferior vesical vein
