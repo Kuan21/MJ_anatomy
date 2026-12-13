@@ -3,7 +3,6 @@
 // walks the whole tree, so a gap in the middle of a chain (e.g. between the palmar arch and a digital artery) cannot hide behind two parts that each touch something.
 // It also reports the mean radius of each limb vessel along the main chains and fails when a branch is wider than its parent by more than 40 %.
 //   node scripts/check-vessel-tree.mjs [--write]      --write refreshes docs/vessel-tree.md
-import {isSurfaceMark} from './lib/surface-mark-id.mjs';
 import fs from 'node:fs';
 import {loadWorld} from './lib/paokao-world.mjs';
 import {closest} from './lib/heart-geom.mjs';
@@ -14,7 +13,7 @@ const w = loadWorld({paokao: true});
 // The neck-vessel tubes the viewer draws in place of the atlas carotid arteries and internal jugular veins (after the load-time rebuild of the bifurcation) take part in the tree:
 // the branches of the external carotid artery start on them.
 const neck = (await loadNeckVessels()).map(v => ({id: `neckvessel:${v.name}`, name: v.name, system: v.system, load: () => ({positions: Float32Array.from(v.positions), indices: Uint32Array.from(v.indices)})}));
-const vessels = [...w.entries.filter(e => (e.system === 'arterial' || e.system === 'venous') && !/^extra:/.test(e.id) && !isSurfaceMark(e.id)), ...neck];
+const vessels = [...w.entries.filter(e => (e.system === 'arterial' || e.system === 'venous') && !/^extra:/.test(e.id)), ...neck];
 const geom = new Map(), bb = new Map(), radius = new Map();
 for (const e of vessels) {
   const g = e.load(); geom.set(e.id, g);

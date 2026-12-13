@@ -10,7 +10,6 @@
 //   and diameter mismatch (ratio of the two diameters). A gap larger than half the vessel's diameter is listed; docs/vessel-segments-baseline.json holds the known ones,
 //   and a new one, or a known one that grows by more than 1 mm, fails. Regions: upper, lower (done); thorax, head, trunk are not covered yet.
 //   --write refreshes docs/vessel-segments.md and the baseline, --ends measures with another vessel-ends manifest (e.g. the one before the bridges), --list prints the gaps.
-import {isSurfaceMark} from './lib/surface-mark-id.mjs';
 import fs from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {loadWorld} from './lib/paokao-world.mjs';
@@ -28,7 +27,7 @@ function split(name, id, pos, idx, side) {
   for (const g of groups.values()) pieces.push({name, id, verts: g.length, pts: g.map(i => [pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]]), end: side});
 }
 for (const e of w.entries) {
-  if ((e.system !== 'arterial' && e.system !== 'venous') || isSurfaceMark(e.id)) continue;
+  if (e.system !== 'arterial' && e.system !== 'venous') continue;
   const g = e.load(); split(e.name, e.id, g.positions, g.indices, false);
 }
 // end pieces
@@ -52,7 +51,7 @@ const touches = pc => {
 };
 // Vertex-to-vertex distance misses a tip that sits inside a coarse neighbour (a 100-vertex artery has vertices 30 mm apart): a piece that fails it is re-checked against the
 // neighbours' surfaces, and counts as joined when one of its vertices lies within 1.5 mm of another vessel mesh.
-const SURFACE_TOL = .0015, meshNames = [...new Set(w.entries.filter(e => (e.system === 'arterial' || e.system === 'venous') && !/^extra:/.test(e.id) && !isSurfaceMark(e.id)).map(e => e.name))];
+const SURFACE_TOL = .0015, meshNames = [...new Set(w.entries.filter(e => (e.system === 'arterial' || e.system === 'venous') && !/^extra:/.test(e.id)).map(e => e.name))];
 const bounds = new Map(); for (const n of meshNames) { let lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity]; for (const e of w.find(n)) { const g = e.load(); for (let i = 0; i < g.positions.length; i += 3) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], g.positions[i + k]); hi[k] = Math.max(hi[k], g.positions[i + k]); } } bounds.set(n, [lo, hi]); }
 const touchesSurface = pc => {
   const own = pc.name.replace(/ \(end piece\)$/, '');

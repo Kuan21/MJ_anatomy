@@ -36,8 +36,7 @@ const T = .0025, C = T;
 // The neck-vessel tubes the viewer draws (carotid arteries and internal jugular veins after the load-time rebuild of the bifurcation) replace the atlas meshes of the same vessels, so the branches of the
 // external carotid artery start on them; they take part in the touching test as neighbours only (they are not listed as floating).
 const neck = (await loadNeckVessels()).map(v => ({id: `neckvessel:${v.name}`, name: v.name, system: v.system, neighbourOnly: true, load: () => ({positions: Float32Array.from(v.positions)})}));
-import {isSurfaceMark} from './lib/surface-mark-id.mjs';
-const vessels = [...w.entries.filter(e => (e.system === 'arterial' || e.system === 'venous') && !/^extra:/.test(e.id) && !isSurfaceMark(e.id)), ...neck];
+const vessels = [...w.entries.filter(e => (e.system === 'arterial' || e.system === 'venous') && !/^extra:/.test(e.id)), ...neck];
 const grid = new Map(), cells = new Map(), verts = new Map();
 const cellOf = (x, y, z) => `${Math.floor(x / C)},${Math.floor(y / C)},${Math.floor(z / C)}`;
 for (const e of vessels) { const g = e.load(); verts.set(e.id, g.positions); for (let i = 0; i < g.positions.length; i += 3) { const k = cellOf(g.positions[i], g.positions[i + 1], g.positions[i + 2]); (grid.get(k) ?? grid.set(k, []).get(k)).push([e.id, i]); } }
