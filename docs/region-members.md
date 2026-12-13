@@ -85,9 +85,9 @@
 
 ## 腹腔 → 腹腔器官
 
-266 個網格，140 個名稱；內部視圖中 14 個骨骼半透明。
+267 個網格，141 個名稱；內部視圖中 14 個骨骼半透明。
 
-- **動脈**（47）：Abdominal aorta；Anterior cecal artery；Anterior inferior pancreaticoduodenal artery；Anterior inferior segmental hepatic artery；Anterior superior pancreaticoduodenal artery；Anterior superior segmental hepatic artery；Appendicular artery；Ascending branch of colic artery；Ascending branch of inferior branch of ileocolic artery；Caudal pancreatic artery；Caudate lobe branch of hepatic artery ×3；Celiac artery ×2；Celiac trunk；colic artery ×2；Common hepatic artery ×2；Descending aorta；Descending branch of colic artery；Dorsal pancreatic artery；gastric artery ×4；gastro-epiploic artery ×2；Great pancreatic artery；Hepatic artery proper ×2；Ileal artery；Ileal branch of inferior branch of ileocolic artery；Ileocolic artery ×2；Inferior mesenteric artery ×2；Inferior pancreatic artery；Inferior pancreaticoduodenal artery；Lateral inferior segmental hepatic artery；Lateral superior segmental hepatic artery ×2；lobe branch of hepatic artery ×3；Marginal artery of colon；Marginal colic artery；Medial inferior segmental hepatic artery；Medial superior segmental hepatic artery；Middle colic artery；Posterior cecal artery；Posterior inferior pancreaticoduodenal artery；Posterior inferior segmental hepatic artery；Posterior superior pancreaticoduodenal artery；Posterior superior segmental hepatic artery ×2；Sigmoid artery ×2；Splenic artery ×6；Superior mesenteric artery ×2；Trunk of gastroduodenal artery；Trunk of hepatic artery ×2；Trunk of superior mesenteric artery
+- **動脈**（48）：Abdominal aorta；Anterior cecal artery；Anterior inferior pancreaticoduodenal artery；Anterior inferior segmental hepatic artery；Anterior superior pancreaticoduodenal artery；Anterior superior segmental hepatic artery；Appendicular artery；Ascending branch of colic artery；Ascending branch of inferior branch of ileocolic artery；Caudal pancreatic artery；Caudate lobe branch of hepatic artery ×3；Celiac artery ×2；Celiac trunk；colic artery ×2；Common hepatic artery ×2；Descending aorta；Descending branch of colic artery；Dorsal pancreatic artery；Esophageal branch of gastric artery；gastric artery ×4；gastro-epiploic artery ×2；Great pancreatic artery；Hepatic artery proper ×2；Ileal artery；Ileal branch of inferior branch of ileocolic artery；Ileocolic artery ×2；Inferior mesenteric artery ×2；Inferior pancreatic artery；Inferior pancreaticoduodenal artery；Lateral inferior segmental hepatic artery；Lateral superior segmental hepatic artery ×2；lobe branch of hepatic artery ×3；Marginal artery of colon；Marginal colic artery；Medial inferior segmental hepatic artery；Medial superior segmental hepatic artery；Middle colic artery；Posterior cecal artery；Posterior inferior pancreaticoduodenal artery；Posterior inferior segmental hepatic artery；Posterior superior pancreaticoduodenal artery；Posterior superior segmental hepatic artery ×2；Sigmoid artery ×2；Splenic artery ×6；Superior mesenteric artery ×2；Trunk of gastroduodenal artery；Trunk of hepatic artery ×2；Trunk of superior mesenteric artery
 - **消化**（38）：Anterior inferior tributary of hepatic biliary tree；Anterior superior tributary of hepatic biliary tree；Appendix；Ascending colon；Caudate lobe of liver；Caudate lobe tributary of hepatic biliary tree；Common hepatic duct；Cystic duct；Descending colon；Distal part of ileum ×11；Distal part of jejunum ×10；duct of caudate lobe of liver；Duodenum；Gallbladder；hepatic duct ×2；Ileocecal junction；Lateral inferior tributary of hepatic biliary tree；Lateral superior tributary of hepatic biliary tree ×2；Medial inferior tributary of hepatic biliary tree；Medial superior tributary of hepatic biliary tree ×2；Mesentery of small intestine；Mesoappendix；Middle part of ileum ×10；Middle part of jejunum ×5；Pancreas；Pancreatic duct；Pancreatic duct tree；Parenchyma of pancreas；Posterior inferior tributary of hepatic biliary tree；Posterior superior tributary of hepatic biliary tree ×2；Proximal part of ileum ×10；Proximal part of jejunum ×8；Stomach；Taenia libera；Taenia mesocolica；Taenia omentalis；Transverse colon；Transverse mesocolon
 - **淋巴**（1）：Spleen
 - **肌肉**（1）：Diaphragm
@@ -97,20 +97,20 @@
 
 ## 腹腔 → 腹壁
 
-59 個網格，27 個名稱。
+61 個網格，28 個名稱。
 
 - **動脈**（5）：inferior epigastric artery ×4；subcostal artery ×2；superficial circumflex iliac artery ×2；superficial epigastric artery ×4；superior epigastric artery ×4
 - **結締組織**（3）：inguinal ligament ×2；Linea alba；rectus sheath
 - **體表**（1）：Skin ×2
 - **肌肉**（7）：Diaphragm；external oblique ×2；internal oblique ×2；latissimus dorsi ×2；pyramidalis ×2；rectus abdominis ×2；transversus abdominis ×2
 - **骨**（7）：eighth rib ×2；eleventh rib ×2；ninth rib ×2；seventh costal cartilage ×2；seventh rib ×2；tenth rib ×2；twelfth rib ×2
-- **靜脈**（4）：inferior epigastric vein ×4；subcostal vein ×2；superficial epigastric vein ×2；superior epigastric vein ×2
+- **靜脈**（5）：inferior epigastric vein ×4；subcostal vein ×2；superficial circumflex iliac vein ×2；superficial epigastric vein ×2；superior epigastric vein ×2
 
 ## 腹腔 → 後腹壁（腎、大血管）
 
-188 個網格，68 個名稱；內部視圖中 24 個骨骼半透明。
+192 個網格，71 個名稱；內部視圖中 24 個骨骼半透明。
 
-- **動脈**（19）：Abdominal aorta；Anterior division of renal artery ×13；anterior segmental artery ×2；common iliac artery ×2；Descending aorta；inferior phrenic artery ×17；Inferior segmental branch of renal artery ×4；inferior suprarenal artery ×3；Lumbar artery ×2；middle suprarenal artery ×2；ovarian artery ×2；Posterior division of renal artery ×8；Posterior segmental branch of renal artery ×5；renal artery ×2；superior phrenic artery ×2；Superior segmental branch of renal artery ×3；testicular artery ×4；Trunk of renal artery ×2；Ureteric segment of renal artery ×4
+- **動脈**（22）：Abdominal aorta；Anterior division of renal artery ×13；anterior segmental artery ×2；common iliac artery ×2；Descending aorta；Esophageal branch of inferior phrenic artery；iliolumbar artery ×2；inferior phrenic artery ×17；Inferior segmental branch of renal artery ×4；inferior suprarenal artery ×3；Lumbar artery ×2；Median sacral artery；middle suprarenal artery ×2；ovarian artery ×2；Posterior division of renal artery ×8；Posterior segmental branch of renal artery ×5；renal artery ×2；superior phrenic artery ×2；Superior segmental branch of renal artery ×3；testicular artery ×4；Trunk of renal artery ×2；Ureteric segment of renal artery ×4
 - **結締組織**（1）：Aortic hiatus
 - **內分泌**（1）：adrenal gland ×2
 - **淋巴**（1）：Thoracic duct
@@ -123,9 +123,9 @@
 
 ## 骨盆與會陰 → 骨盆器官
 
-97 個網格，54 個名稱；內部視圖中 7 個骨骼半透明。
+99 個網格，55 個名稱；內部視圖中 7 個骨骼半透明。
 
-- **動脈**（4）：ovarian artery ×2；Sigmoid artery ×2；Superior rectal artery；uterine artery ×2
+- **動脈**（5）：inferior vesical artery ×2；ovarian artery ×2；Sigmoid artery ×2；Superior rectal artery；uterine artery ×2
 - **結締組織**（1）：Tendinous arch of levator ani ×2
 - **消化**（1）：Rectum
 - **肌肉**（5）：coccygeus ×2；External urethral sphincter ×2；iliococcygeus ×4；pubococcygeus ×4；puborectalis ×4
@@ -138,9 +138,9 @@
 
 ## 骨盆與會陰 → 骨盆壁
 
-122 個網格，39 個名稱。
+125 個網格，41 個名稱。
 
-- **動脈**（6）：deep branch of superior gluteal artery ×2；external iliac artery ×2；inferior gluteal artery ×2；internal iliac artery ×2；superficial branch of superior gluteal artery ×2；superior gluteal artery ×2
+- **動脈**（8）：deep branch of superior gluteal artery ×2；external iliac artery ×2；iliolumbar artery ×2；inferior gluteal artery ×2；internal iliac artery ×2；Median sacral artery；superficial branch of superior gluteal artery ×2；superior gluteal artery ×2
 - **結締組織**（1）：Tendinous arch of levator ani ×2
 - **體表**（1）：Skin ×2
 - **肌肉**（7）：coccygeus ×2；iliococcygeus ×4；obturator externus ×2；obturator internus ×2；piriformis ×2；pubococcygeus ×4；puborectalis ×4
