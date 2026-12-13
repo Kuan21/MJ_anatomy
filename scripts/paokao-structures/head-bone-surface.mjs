@@ -127,7 +127,7 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
       ['The tentorium cerebelli attaches to the posterior clinoid processes; the clivus slopes down from the back of the dorsum', '小腦幕附著於後床突；斜坡由鞍背後面向下延伸']);
     mark('Tuberculum sellae', '鞍結節', [{bone: SPH, geometry: where(SPH, ([x, y, z]) => (x / 6.5) ** 2 + ((z - 12.5) / 2.3) ** 2 < 1 && y >= 1603, ([x, y, z]) => (x / 8.5) ** 2 + ((z - 12.5) / 4.5) ** 2 < 1 && y >= 1600, {off: .0007})}], ['At the front of the sella turcica', '蝶鞍前方'],
       ['The low rounded ridge in the midline at the front edge of the hypophysial fossa, between the two optic canals', '垂體窩前緣正中線上低矮的圓形隆起，位於兩側視神經管之間'],
-      ['The optic chiasm lies just above and behind it, in the chiasmatic groove; a tumour here can press on the chiasm', '視交叉位於其後上方的視叉溝處；此處腫瘤可壓迫視交叉']);
+      ['The chiasmatic sulcus lies in front of it; the optic chiasm lies above the diaphragma sellae behind and above it, so a pituitary tumour growing upward can press on the chiasm', '視叉溝位於其前方；視交叉位於其後上方的鞍膈上方，因此向上生長的腦下垂體腫瘤可壓迫視交叉']);
     for (const S of SIDES) {
       const sx = S.sx;
       mark(...sided(S, 'posterior clinoid process', '後床突'), [{bone: SPH, geometry: dot(SPH, sx * 7, 1603, -3.5, 3.2, .0010)}], ['At the upper corner of the dorsum sellae', '鞍背上方的角'],
