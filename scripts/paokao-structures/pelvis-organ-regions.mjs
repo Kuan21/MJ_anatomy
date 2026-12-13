@@ -123,7 +123,7 @@ export default function pelvisOrganRegions(U) {
 
   // ---------- rectum and anal canal (one set for both sexes)
   {
-    const re = 'Rectum', R = box(re), eas = 'External anal sphincter', easIds = U.find(eas).map(e => e.id) /* the atlas draws it as three meshes of one name (left and right halves): the marks lie on all of them */, E = box(eas), top = E.hi[1], bot = R.lo[1], Lc = top - bot, rc = (where, role) => card('Rectum', '直腸', where, role);
+    const re = 'Rectum', R = box(re), eas = 'External anal sphincter', easIds = U.find(eas).map(e => e.id).filter(id => !/M$/.test(id)) /* the atlas draws it as meshes of one name (left and right halves; FJ…M is a duplicate the viewer's atlas leaves out): the marks lie on all of them */, E = box(eas), top = E.hi[1], bot = R.lo[1], Lc = top - bot, rc = (where, role) => card('Rectum', '直腸', where, role);
     const band = (y0, y1) => p => Math.min(p[1] - y0, y1 - p[1]);
     const pect = bot + .5 * Lc, hilton = bot + .25 * Lc;
     const side = sx => p => (p[0] - R.c[0]) * sx - .002;
