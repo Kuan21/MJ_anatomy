@@ -9,7 +9,7 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | check | violations |
 |---|---|
 | Fragments | 31 |
-| Vessel, nerve and tendon walls inside bone | 415 |
+| Vessel, nerve and tendon walls inside bone | 413 |
 | Coincident faces (z-fighting) | 72 |
 | Straight cuts in meshes | 35 |
 | Triangle stretch over 2x in the limit poses | 133 |
@@ -51,7 +51,7 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Acromial branch of left thoraco-acromial artery | 1 | 使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項 |
 | Right ulnar artery | 1 | 使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項 |
 
-## Vessel, nerve and tendon walls inside bone (415)
+## Vessel, nerve and tendon walls inside bone (413)
 
 | structure | size | detail |
 |---|---|---|
@@ -231,8 +231,6 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Left tendon of tibialis anterior | 4.7 | tendon end overlaps the bone face at its attachment; to be re-seated on the attachment footprint |
 | Left tendon of triceps brachii | 4.5 | tendon end overlaps the bone face at its attachment; to be re-seated on the attachment footprint |
 | Left tendon of triceps brachii | 6.5 | tendon end overlaps the bone face at its attachment; to be re-seated on the attachment footprint |
-| Posterior vagal trunk | 5.9 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
-| Posterior vagal trunk | 3.4 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
 | Right C3 spinal nerve | 4 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
 | Right C4 spinal nerve | 3.2 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
 | Right C5 spinal nerve | 4 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
