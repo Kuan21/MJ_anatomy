@@ -103,14 +103,15 @@ function bind(id, s) {
 const roundedPlans = new Map(), roundedStats = {tapered: 0, kept: 0, tooWide: 0, parts: 0};
 {
   const isVessel = x => x.system === 'arterial' || x.system === 'venous', surfaces = [];
-  for (const p of rawAtlas.parts) if (isVessel(p)) { const g = rawGeom(p); surfaces.push({tag: p.id, bounds: p.bounds, positions: g.pos, indices: g.idx}); }
-  for (const s of built) if (isVessel(s)) surfaces.push({tag: s, bounds: boundsOf(s.geometry), positions: s.geometry.positions, indices: s.geometry.indices});
+  for (const p of rawAtlas.parts) if (isVessel(p)) { const g = rawGeom(p); surfaces.push({tag: p.id, system: p.system, bounds: p.bounds, positions: g.pos, indices: g.idx}); }
+  for (const s of built) if (isVessel(s)) surfaces.push({tag: s, system: s.system, bounds: boundsOf(s.geometry), positions: s.geometry.positions, indices: s.geometry.indices});
   const tPlan = Date.now();
   for (const s of built) {
     if (!s.vesselEnds) continue;
     const probe = {id: 'PK', name: s.name, system: s.system, bounds: boundsOf(s.geometry)}, region = anatomicalRegion(probe), sub = anatomicalSubregion(probe);
-    if (!(region === 'head-neck' || (region === 'trunk' && (sub === 'abdomen' || sub === 'pelvis')))) continue;
-    const plan = planFreeEnds({positions: s.geometry.positions, indices: s.geometry.indices, vesselEnds: s.vesselEnds}, surfaces.filter(o => o.tag !== s));
+    if (!(s.roundEnds || region === 'head-neck' || (region === 'trunk' && (sub === 'abdomen' || sub === 'pelvis')))) continue;
+    // a structure flagged roundEnds (the new abdominal vessels at chest height or beside a vessel of the other kind) is joined only to vessels of its own kind
+    const plan = planFreeEnds({positions: s.geometry.positions, indices: s.geometry.indices, vesselEnds: s.vesselEnds}, surfaces.filter(o => o.tag !== s && (!s.roundEnds || o.system === s.system)));
     roundedPlans.set(s, plan); roundedStats.kept += plan.kept; roundedStats.tooWide += plan.tooWide; roundedStats.parts++;
   }
   console.log(`Schematic vessel ends planned in ${((Date.now() - tPlan) / 1000).toFixed(1)} s.`);
