@@ -1270,9 +1270,8 @@
 - 尿道外括約肌（External urethral sphincter）：缺 起點、止點、作用、神經支配、血液供應
 - 會陰深橫肌（deep transverse perineal muscle）：缺 起點、止點、作用、神經支配、血液供應
 
-### 神經：4 / 12 項資料完整
+### 神經：5 / 12 項資料完整
 
-- 閉孔內肌神經（nerve to obturator internus）：缺 來源、走向、主要分支、支配範圍
 - 薦神經叢（sacral plexus）：缺 來源、走向、主要分支、支配範圍
 - 下腹下神經叢（inferior hypogastric plexus）：缺 來源、走向、主要分支、支配範圍
 - 上腹下神經叢（Superior hypogastric plexus）：缺 來源、走向、主要分支、支配範圍
