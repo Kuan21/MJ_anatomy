@@ -136,6 +136,20 @@ const parts: OrganPartDef[] = [
     note: b('They are the nodes that can be felt in the groin; an enlarged node here points to a source in this drainage area.', '是在鼠蹊部摸得到的淋巴結；這裡腫大時，要在它的引流範圍找病灶。'),
     links: ['External iliac nodes'],
   }),
+  node('Axillary nodes', '腋淋巴結', {
+    loc: b('About 20–30 nodes in the fat of the axilla, in five groups: pectoral (anterior) along the lateral thoracic vessels, lateral along the axillary vein, subscapular (posterior), central in the middle of the axilla and apical at its top, below the clavicle.', '腋窩脂肪內約二十到三十個淋巴結，分成五群：沿外胸血管的胸肌群（前群）、沿腋靜脈的外側群、肩胛下群（後群）、腋窩中央的中央群，以及鎖骨下方腋窩頂端的尖群。'),
+    course: b('Lymph passes from the pectoral, lateral and subscapular groups to the central and then the apical nodes; the apical nodes form the subclavian trunk, which ends at the junction of the internal jugular and subclavian veins (or in the thoracic duct on the left).', '淋巴由胸肌群、外側群與肩胛下群流到中央群，再到尖群；尖群的輸出管匯成鎖骨下幹，注入內頸靜脈與鎖骨下靜脈的交會處（左側也可注入胸管）。'),
+    fn: b('Drain the upper limb, most of the breast and the skin and superficial tissue of the trunk wall above the umbilicus, front and back; the superficial lymph of the abdominal wall above the umbilicus reaches the pectoral group.', '引流上肢、乳房的大部分，以及臍以上前後軀幹壁的皮膚與淺層組織；臍以上腹壁的淺層淋巴到達胸肌群。'),
+    note: b('The umbilicus is roughly the watershed of the superficial lymph of the abdominal wall: above it to the axillary nodes, below it to the superficial inguinal nodes. Axillary nodes are examined in breast cancer staging.', '臍部大致是腹壁淺層淋巴的分水嶺：臍以上流到腋淋巴結，臍以下流到淺腹股溝淋巴結。乳癌分期時要檢查腋淋巴結。'),
+    links: ['Superficial inguinal nodes', 'Parasternal nodes'],
+  }),
+  node('Parasternal nodes', '胸骨旁淋巴結', {
+    loc: b('A chain of small nodes along the internal thoracic artery and veins, at the front ends of the upper intercostal spaces, just beside the sternum and behind the costal cartilages.', '沿胸廓內動靜脈排列的一串小淋巴結，位在上位肋間隙前端、胸骨兩旁、肋軟骨後方。'),
+    course: b('Their efferent vessels join the bronchomediastinal trunk of each side, or open directly into the great veins at the root of the neck.', '輸出管匯入各側的支氣管縱膈幹，或直接注入頸根部的大靜脈。'),
+    fn: b('Drain the medial part of the breast, the front of the chest wall and the deep tissue of the anterior abdominal wall above the umbilicus (following the superior epigastric vessels up behind rectus abdominis), as well as part of the upper surface of the liver through the diaphragm.', '引流乳房內側部、前胸壁，以及臍以上前腹壁的深層組織（沿上腹壁血管在腹直肌後方向上），並經橫膈引流肝上面的一部分。'),
+    note: b('Because the deep lymph of the upper abdominal wall runs with the superior epigastric vessels, disease of the upper abdominal wall or the medial breast can spread to these nodes inside the chest.', '上腹壁深層淋巴沿上腹壁血管上行，所以上腹壁或乳房內側的病變可以擴散到胸腔內的這群淋巴結。'),
+    links: ['Axillary nodes'],
+  }),
 
   // ---- context: vessels and vertebrae
   context('Abdominal aorta', '腹主動脈', 'arteries', '#b03a2e', b('The aorta enters the abdomen through the aortic hiatus at T12 and divides at L4 into the two common iliac arteries.', '主動脈在第十二胸椎經主動脈裂孔進入腹部，在第四腰椎分為左右總髂動脈。'),
@@ -180,5 +194,5 @@ export const ABDOMINAL_LYMPH: OrganDef = {
   ],
   peelNote: '由前而後：主動脈及其分支、下腔靜脈與左腎靜脈 → 淋巴幹、乳糜池與胸管 → 下胸椎與腰椎。淋巴結群只有資訊卡。',
   scope: ['乳糜池、胸管起始段、腸幹與左右腰幹都是示意圓管，依一般解剖描述的走向畫在主動脈、下腔靜脈、橫膈腳與腰椎之間的空隙，並貼合空隙的形狀。本模型第一腰椎前方被腎動脈占滿，所以乳糜池畫在第二腰椎前方，胸管在腎動脈高度走在下腔靜脈與主動脈之間。實際的淋巴幹很細、常成雙或呈叢狀，高低因人而異。',
-    '各群淋巴結（主動脈前、腹腔、上腸繫膜、下腸繫膜、側主動脈、側腰、腰、主動脈旁、總髂、外髂、內髂與淺腹股溝）只有資訊卡，沒有模型。主動脈及其分支、下腔靜脈、左腎靜脈與椎骨是圖譜既有的模型，只作定位參考。模型來源與授權見圖譜首頁的 Source & credits。'],
+    '各群淋巴結（主動脈前、腹腔、上腸繫膜、下腸繫膜、側主動脈、側腰、腰、主動脈旁、總髂、外髂、內髂、淺腹股溝，以及引流上腹壁的腋與胸骨旁淋巴結）只有資訊卡，沒有模型。主動脈及其分支、下腔靜脈、左腎靜脈與椎骨是圖譜既有的模型，只作定位參考。模型來源與授權見圖譜首頁的 Source & credits。'],
 };

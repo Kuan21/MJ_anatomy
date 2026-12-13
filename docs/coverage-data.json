@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1391,
+  "have": 1385,
   "findability": 0,
-  "missing": 997,
+  "missing": 1003,
   "landmark": 215,
   "noise": 650
  },
@@ -6785,6 +6785,14 @@
      "system": "arterial"
     },
     {
+     "term": "Ovarian arteries",
+     "zh": "卵巢動脈",
+     "kind": "exact",
+     "model": "Right ovarian artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "pyramidal right gland",
      "zh": "金字塔形右腺",
      "kind": "contained",
@@ -6854,22 +6862,6 @@
      "kind": "exact",
      "model": "Left inferior phrenic artery",
      "source": "atlas",
-     "system": "arterial"
-    },
-    {
-     "term": "Median sacral a",
-     "zh": "正中薦動脈",
-     "kind": "exact",
-     "model": "Median sacral artery",
-     "source": "paokao",
-     "system": "arterial"
-    },
-    {
-     "term": "iliolumbar artery",
-     "zh": null,
-     "kind": "exact",
-     "model": "Right iliolumbar artery",
-     "source": "paokao",
      "system": "arterial"
     },
     {
@@ -7788,10 +7780,6 @@
      "zh": "生殖腺的分支"
     },
     {
-     "term": "Ovarian arteries",
-     "zh": "卵巢動脈"
-    },
-    {
      "term": "crescent-shaped left gland",
      "zh": "新月形左腺"
     },
@@ -7801,6 +7789,14 @@
     },
     {
      "term": "Somatic Arteries",
+     "zh": null
+    },
+    {
+     "term": "Median sacral a",
+     "zh": "正中薦動脈"
+    },
+    {
+     "term": "iliolumbar artery",
      "zh": null
     },
     {
@@ -9173,14 +9169,6 @@
      "system": "venous"
     },
     {
-     "term": "Superficial circumflex iliac v",
-     "zh": null,
-     "kind": "exact",
-     "model": "Right superficial circumflex iliac vein",
-     "source": "paokao",
-     "system": "venous"
-    },
-    {
      "term": "Femoral v",
      "zh": null,
      "kind": "exact",
@@ -9226,14 +9214,6 @@
      "kind": "exact",
      "model": "Left inferior epigastric vein",
      "source": "atlas",
-     "system": "venous"
-    },
-    {
-     "term": "Deep circumflex iliac v",
-     "zh": null,
-     "kind": "exact",
-     "model": "Right deep circumflex iliac vein",
-     "source": "paokao",
      "system": "venous"
     },
     {
@@ -9323,14 +9303,6 @@
      "model": "Right transversus abdominis",
      "source": "supplement",
      "system": "muscular"
-    },
-    {
-     "term": "Inf. vesical a",
-     "zh": null,
-     "kind": "exact",
-     "model": "Right inferior vesical artery",
-     "source": "paokao",
-     "system": "arterial"
     },
     {
      "term": "Testicular artery",
@@ -9452,6 +9424,14 @@
      "zh": null
     },
     {
+     "term": "Superficial circumflex iliac v",
+     "zh": null
+    },
+    {
+     "term": "Deep circumflex iliac v",
+     "zh": null
+    },
+    {
      "term": "Superficial inguinal nodes",
      "zh": null
     },
@@ -9553,6 +9533,10 @@
     },
     {
      "term": "Int. spermatic fascia Smooth m",
+     "zh": null
+    },
+    {
+     "term": "Inf. vesical a",
      "zh": null
     },
     {
@@ -15049,19 +15033,19 @@
      "system": "serous"
     },
     {
+     "term": "Ovarian a",
+     "zh": "卵巢動脈",
+     "kind": "exact",
+     "model": "Right ovarian artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Superior rectal a",
      "zh": "上直腸動脈",
      "kind": "exact",
      "model": "Superior rectal artery",
      "source": "atlas",
-     "system": "arterial"
-    },
-    {
-     "term": "Median sacral a",
-     "zh": "正中薦動脈",
-     "kind": "exact",
-     "model": "Median sacral artery",
-     "source": "paokao",
      "system": "arterial"
     },
     {
@@ -15071,14 +15055,6 @@
      "model": "Right obturator externus",
      "source": "atlas",
      "system": "muscular"
-    },
-    {
-     "term": "Inferior vesical a",
-     "zh": "下膀胱動脈",
-     "kind": "exact",
-     "model": "Right inferior vesical artery",
-     "source": "paokao",
-     "system": "arterial"
     },
     {
      "term": "Uterine a",
@@ -15109,14 +15085,6 @@
      "zh": "上臀動脈",
      "kind": "exact",
      "model": "Right superior gluteal artery",
-     "source": "paokao",
-     "system": "arterial"
-    },
-    {
-     "term": "Iliolumbar a",
-     "zh": "髂腰動脈",
-     "kind": "exact",
-     "model": "Right iliolumbar artery",
      "source": "paokao",
      "system": "arterial"
     },
@@ -15265,14 +15233,6 @@
      "system": "connective"
     },
     {
-     "term": "Iliolumbar artery",
-     "zh": "髂腰動脈",
-     "kind": "exact",
-     "model": "Right iliolumbar artery",
-     "source": "paokao",
-     "system": "arterial"
-    },
-    {
      "term": "Superior gluteal artery",
      "zh": "上臀動脈",
      "kind": "exact",
@@ -15287,6 +15247,14 @@
      "model": "Right lumbosacral trunk",
      "source": "paokao",
      "system": "nervous"
+    },
+    {
+     "term": "Ovarian artery",
+     "zh": "卵巢動脈",
+     "kind": "exact",
+     "model": "Right ovarian artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "Ovarian br",
@@ -15349,22 +15317,6 @@
      "zh": null,
      "kind": "exact",
      "model": "Right internal pudendal artery",
-     "source": "paokao",
-     "system": "arterial"
-    },
-    {
-     "term": "Median sacral artery",
-     "zh": null,
-     "kind": "exact",
-     "model": "Median sacral artery",
-     "source": "paokao",
-     "system": "arterial"
-    },
-    {
-     "term": "Inferior vesical artery",
-     "zh": null,
-     "kind": "exact",
-     "model": "Right inferior vesical artery",
      "source": "paokao",
      "system": "arterial"
     },
@@ -15784,12 +15736,16 @@
      "zh": null
     },
     {
-     "term": "Ovarian a",
-     "zh": "卵巢動脈"
+     "term": "Median sacral a",
+     "zh": "正中薦動脈"
     },
     {
      "term": "Umbilical a",
      "zh": "臍動脈"
+    },
+    {
+     "term": "Inferior vesical a",
+     "zh": "下膀胱動脈"
     },
     {
      "term": "Vaginal a",
@@ -15798,6 +15754,10 @@
     {
      "term": "Middle rectal a",
      "zh": "中直腸動脈"
+    },
+    {
+     "term": "Iliolumbar a",
+     "zh": "髂腰動脈"
     },
     {
      "term": "Deep circumflex iliac a",
@@ -15852,12 +15812,12 @@
      "zh": "下直腸動脈"
     },
     {
-     "term": "Nutrient artery",
-     "zh": null
+     "term": "Iliolumbar artery",
+     "zh": "髂腰動脈"
     },
     {
-     "term": "Ovarian artery",
-     "zh": "卵巢動脈"
+     "term": "Nutrient artery",
+     "zh": null
     },
     {
      "term": "brim. B. The pubic arch",
@@ -15869,6 +15829,14 @@
     },
     {
      "term": "Douglas D. Rectovesical pouch",
+     "zh": null
+    },
+    {
+     "term": "Median sacral artery",
+     "zh": null
+    },
+    {
+     "term": "Inferior vesical artery",
      "zh": null
     },
     {
@@ -18029,6 +17997,14 @@
    "lecture": "骨盆會陰 II",
    "have": [
     {
+     "term": "Ovarian a",
+     "zh": "卵巢動脈",
+     "kind": "exact",
+     "model": "Right ovarian artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Sup. rectal a",
      "zh": "上直腸動脈",
      "kind": "exact",
@@ -18037,10 +18013,10 @@
      "system": "arterial"
     },
     {
-     "term": "Median sacral a",
-     "zh": "正中薦動脈",
+     "term": "Ovarian artery",
+     "zh": "卵巢動脈",
      "kind": "exact",
-     "model": "Median sacral artery",
+     "model": "Right ovarian artery",
      "source": "paokao",
      "system": "arterial"
     },
@@ -18085,28 +18061,12 @@
      "system": "arterial"
     },
     {
-     "term": "Inf. Vesical a",
-     "zh": "男性",
-     "kind": "exact",
-     "model": "Right inferior vesical artery",
-     "source": "paokao",
-     "system": "arterial"
-    },
-    {
      "term": "Vagina a",
      "zh": "陰道動脈",
      "kind": "exact",
      "model": "Vagina",
      "source": "female",
      "system": "reproductive"
-    },
-    {
-     "term": "Inferior Vesical a",
-     "zh": "下膀胱動脈",
-     "kind": "exact",
-     "model": "Right inferior vesical artery",
-     "source": "paokao",
-     "system": "arterial"
     },
     {
      "term": "Internal Pudendal a",
@@ -18565,22 +18525,6 @@
      "system": "arterial"
     },
     {
-     "term": "Median sacral artery",
-     "zh": null,
-     "kind": "exact",
-     "model": "Median sacral artery",
-     "source": "paokao",
-     "system": "arterial"
-    },
-    {
-     "term": "Inferior vesical artery",
-     "zh": null,
-     "kind": "exact",
-     "model": "Right inferior vesical artery",
-     "source": "paokao",
-     "system": "arterial"
-    },
-    {
      "term": "Iliolumbar vein",
      "zh": null,
      "kind": "exact",
@@ -18611,14 +18555,6 @@
      "model": "Right pelvic splanchnic nerves",
      "source": "paokao",
      "system": "nervous"
-    },
-    {
-     "term": "Iliolumbar artery",
-     "zh": null,
-     "kind": "exact",
-     "model": "Right iliolumbar artery",
-     "source": "paokao",
-     "system": "arterial"
     },
     {
      "term": "Obturator artery",
@@ -18920,16 +18856,20 @@
    "findability": [],
    "missing": [
     {
-     "term": "Ovarian a",
-     "zh": "卵巢動脈"
-    },
-    {
-     "term": "Ovarian artery",
-     "zh": "卵巢動脈"
+     "term": "Median sacral a",
+     "zh": "正中薦動脈"
     },
     {
      "term": "Sup. Vesical a",
      "zh": null
+    },
+    {
+     "term": "Inf. Vesical a",
+     "zh": "男性"
+    },
+    {
+     "term": "Inferior Vesical a",
+     "zh": "下膀胱動脈"
     },
     {
      "term": "Middle Rectal a",
@@ -19172,6 +19112,14 @@
      "zh": null
     },
     {
+     "term": "Median sacral artery",
+     "zh": null
+    },
+    {
+     "term": "Inferior vesical artery",
+     "zh": null
+    },
+    {
      "term": "Middle rectal artery",
      "zh": null
     },
@@ -19213,6 +19161,10 @@
     },
     {
      "term": "Vaginal artery",
+     "zh": null
+    },
+    {
+     "term": "Iliolumbar artery",
      "zh": null
     },
     {
