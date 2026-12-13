@@ -1172,7 +1172,7 @@
 - 薦交感神經幹（sacral sympathetic trunk）：缺 來源、走向、主要分支、支配範圍
 - 髂腹股溝神經（ilio-inguinal nerve）：缺 來源、走向、主要分支、支配範圍
 
-### 動脈：19 / 47 項資料完整
+### 動脈：21 / 51 項資料完整
 
 - 腹腔動脈幹（Celiac artery）：缺 來源、走向、主要分支、供應範圍
 - 肋下動脈（subcostal artery）：缺 主要分支
@@ -1202,8 +1202,10 @@
 - 腰動脈（Lumbar artery）：缺 來源、走向、主要分支、供應範圍
 - 乙狀結腸動脈（Sigmoid artery）：缺 來源、走向、主要分支、供應範圍
 - 淺旋髂動脈（superficial circumflex iliac artery）：缺 來源、走向、主要分支、供應範圍
+- 左胃動脈食道支（Esophageal branch of left gastric artery）：缺 主要分支
+- 下膈動脈食道支（Esophageal branch of left inferior phrenic artery）：缺 來源、走向、主要分支、供應範圍
 
-### 靜脈：9 / 34 項資料完整
+### 靜脈：9 / 35 項資料完整
 
 - 左門靜脈（Left portal vein）：缺 來源、走向、主要分支、引流範圍
 - 右門靜脈（Right portal vein）：缺 來源、走向、主要分支、引流範圍
@@ -1230,6 +1232,7 @@
 - 右胃網膜靜脈（Right gastroepiploic vein）：缺 來源、走向、主要分支、引流範圍
 - 腰靜脈（Lumbar vein）：缺 來源、走向、主要分支、引流範圍
 - 乙狀結腸靜脈（Sigmoid vein）：缺 來源、走向、主要分支、引流範圍
+- 淺旋髂靜脈（superficial circumflex iliac vein）：缺 主要分支
 
 ### 腹盆器官構造：16 / 30 項資料完整
 
@@ -1280,7 +1283,7 @@
 - 梨狀肌神經（nerve to piriformis muscle）：缺 來源、走向、主要分支、支配範圍
 - 陰部神經（pudendal nerve）：缺 來源、走向、主要分支、支配範圍
 
-### 動脈：2 / 6 項資料完整
+### 動脈：5 / 9 項資料完整
 
 - 陰莖背動脈（dorsal artery of penis）：缺 來源、走向、主要分支、供應範圍
 - 上直腸動脈（Superior rectal artery）：缺 主要分支

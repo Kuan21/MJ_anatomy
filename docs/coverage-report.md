@@ -6,9 +6,9 @@
 
 | 類別 | 不重複詞數 | 意思 |
 |---|---|---|
-| 一、已有 | 1382 | 模型有，而且可以用搜尋／圖層揀到 |
+| 一、已有 | 1391 | 模型有，而且可以用搜尋／圖層揀到 |
 | 二、模型有但 UI 搵唔到 | 0 | 模型有幾何，但搜尋唔到（見下面清單；已修好者會喺「修復」一節列明） |
-| 三、模型冇 | 1006 | 交俾第 2 部分補模型 |
+| 三、模型冇 | 997 | 交俾第 2 部分補模型 |
 | 骨性標誌 | 215 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
 | 雜訊（已略去） | 650 | 唔係解剖結構 |
 
@@ -272,7 +272,7 @@
 
 ## 腹部 III　`20250606_解剖_腹部III_謝___W16`
 
-已有 137　·　UI 搵唔到 0　·　模型冇 118　·　骨標誌 4　·　雜訊 33
+已有 139　·　UI 搵唔到 0　·　模型冇 116　·　骨標誌 4　·　雜訊 33
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -300,8 +300,6 @@
 - crescent-shaped left gland（新月形左腺）
 - Superior suprarenal artery（上腎上腺）
 - Somatic Arteries
-- Median sacral a（正中薦動脈）
-- iliolumbar artery
 - Visceral Arteries for GI Tract（供應消化道的動脈）
 - Left gastro-omental a（左胃網膜動脈）
 - Greater pancreatic a（大胰動脈）
@@ -465,7 +463,7 @@
 
 ## 腹部 I　`Med_Abdomen_I_20250519_14ba0910260399815d92ca495866ae39`
 
-已有 52　·　UI 搵唔到 0　·　模型冇 51　·　骨標誌 18　·　雜訊 57
+已有 55　·　UI 搵唔到 0　·　模型冇 48　·　骨標誌 18　·　雜訊 57
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -489,8 +487,6 @@
 - drains into the subclavian v
 - Lower superficial circumflex iliac a
 - intercostal a. Subcostal a
-- Superficial circumflex iliac v
-- Deep circumflex iliac v
 - Superficial inguinal nodes
 - Parasternal nodes
 - along the int. thoracic a
@@ -517,7 +513,6 @@
 - Int. oblique abdominis m
 - Cremasteric m. and fascia
 - Int. spermatic fascia Smooth m
-- Inf. vesical a
 - Pampiniform venous plexus（蔓狀靜脈叢）
 - Cremasteric a
 - Cremaster m
@@ -904,7 +899,7 @@
 
 ## 骨盆會陰 I　`解剖_1110`
 
-已有 102　·　UI 搵唔到 0　·　模型冇 111　·　骨標誌 13　·　雜訊 33
+已有 108　·　UI 搵唔到 0　·　模型冇 105　·　骨標誌 13　·　雜訊 33
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -933,12 +928,9 @@
 - Rectovesical pouch（直腸膀胱陷凹）
 - broad and round ligaments
 - Ovarian a（卵巢動脈）
-- Median sacral a（正中薦動脈）
 - Umbilical a（臍動脈）
-- Inferior vesical a（下膀胱動脈）
 - Vaginal a（陰道動脈）
 - Middle rectal a（中直腸動脈）
-- Iliolumbar a（髂腰動脈）
 - Deep circumflex iliac a（深旋髂動脈）
 - Medial umbilical lig（內側臍韌帶）
 - Sup. vesical a（分出上膀胱動脈）
@@ -952,14 +944,11 @@
 - Tubal br. of ovarian a（卵巢動脈的輸卵管支）
 - Prostatic branch（前列腺支）
 - inferior rectal a（下直腸動脈）
-- Iliolumbar artery（髂腰動脈）
 - Nutrient artery
 - Ovarian artery（卵巢動脈）
 - brim. B. The pubic arch
 - bladder B. Pubovesical ligament
 - Douglas D. Rectovesical pouch
-- Median sacral artery
-- Inferior vesical artery
 - Middle rectal artery
 - Pubovesical ligament
 - Median umbilical ligament
@@ -1154,16 +1143,13 @@
 
 ## 骨盆會陰 II　`解剖_1201`
 
-已有 105　·　UI 搵唔到 0　·　模型冇 141　·　骨標誌 24　·　雜訊 54
+已有 111　·　UI 搵唔到 0　·　模型冇 135　·　骨標誌 24　·　雜訊 54
 
 **三、模型冇**
 
 - Ovarian a（卵巢動脈）
-- Median sacral a（正中薦動脈）
 - Ovarian artery（卵巢動脈）
 - Sup. Vesical a
-- Inf. Vesical a（男性）
-- Inferior Vesical a（下膀胱動脈）
 - Middle Rectal a（中直腸動脈）
 - Prostatic br（前列腺分支）
 - Vaginal a
@@ -1224,8 +1210,6 @@
 - Inf. rectal n（下直腸神經）
 - bodies of pubic bones（恥骨體）
 - labial n
-- Median sacral artery
-- Inferior vesical artery
 - Middle rectal artery
 - Inferior vesical vein
 - Where does the hypogastric nerve
@@ -1237,7 +1221,6 @@
 - Anterior scrotal nerve
 - Inferior rectal nerve
 - Vaginal artery
-- Iliolumbar artery
 - prostatic artery
 - Umbilical artery
 - Inferior mesenteric lymph nodes

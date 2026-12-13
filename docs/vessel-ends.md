@@ -632,7 +632,7 @@
 | Left inferior epigastric vein (FJ3512) | enters × 8 | 0 | 32.2 | 0.1 |
 | Left inferior epigastric vein (FJ3512) | gap × 2 | 1.7 | 5.5 | 4 |
 | Left inferior gluteal vein (FJ3513) | enters × 3 | 2 | 4.4 | 0.7 |
-| Left inferior phrenic artery (FJ3514) | gap × 1 | 1.8 | 6.5 | 5.3 |
+| Left inferior phrenic artery (FJ3514) | gap × 1 | 1.8 | 8.8 | 5.3 |
 | Left inferior phrenic artery (FJ3514) | enters × 3 | 2.1 | 3.9 | 0.8 |
 | Left inferior phrenic artery (FJ3515) | enters × 2 | 0 | 5.5 | 0.7 |
 | Left inferior phrenic artery (FJ3517) | enters × 1 | 0 | 18.6 | 0.2 |
