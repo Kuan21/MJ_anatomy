@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1405,
+  "have": 1407,
   "findability": 0,
-  "missing": 983,
+  "missing": 981,
   "landmark": 215,
   "noise": 650
  },
