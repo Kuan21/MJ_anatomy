@@ -163,7 +163,7 @@ export const SPACES:SpaceDef[]=[
   relatedStructures:[m('Sternohyoid','胸骨舌骨肌',/^(?:left |right )sternohyoid$/,'相關結構（肌三角）'),m('Sternothyroid','胸骨甲狀肌',/^(?:left |right )sternothyroid$/,'相關結構（肌三角）'),
    m('Thyroid gland','甲狀腺',/^thyroid gland$/,'相關結構（肌三角深面）'),m('Hyoid bone','舌骨',/^hyoid bone$/,'相關結構（分隔舌骨上與舌骨下部分）')],
   missing:['Midline of the neck 頸部正中線（前界；沒有模型，以兩側三角相接處表示）','Investing layer of deep cervical fascia 頸深筋膜淺層（頂；模型沒有）','External carotid artery 頸外動脈（模型在頸部血管層，未能在此高亮；其分支另列於頸動脈三角）']},
- {id:'posterior-triangle-neck',en:'Posterior triangle of the neck',zh:'頸後三角',group:'head',part:'posterior triangle of the neck',r:.07,look:[1,.12,-.1],solid:true,
+ {id:'posterior-triangle-neck',en:'Posterior triangle of the neck',zh:'頸後三角',group:'head',part:'posterior triangle of the neck',r:.07,look:[.8,.1,.55],solid:true,
   related:['anterior-triangle-neck'],
   boundaries:[scm('前界（後緣）'),m('Trapezius (descending part)','斜方肌（下降部）',/^descending part of (?:left|right) trapezius$/,'後界（前緣）'),m('Clavicle','鎖骨',/^(?:left |right )clavicle$/,'下界（中三分之一）')],
   roof:[platysma('頂（下部）')],
