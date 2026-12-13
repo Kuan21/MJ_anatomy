@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1388,
+  "have": 1389,
   "findability": 0,
-  "missing": 1003,
+  "missing": 1002,
   "landmark": 212,
   "noise": 650
  },
@@ -12697,6 +12697,14 @@
      "system": "skeletal"
     },
     {
+     "term": "Nasal cavity",
+     "zh": "鼻腔",
+     "kind": "exact",
+     "model": "Right nasal cavity",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "Greater palatine foramen",
      "zh": "腭大孔",
      "kind": "exact",
@@ -13322,10 +13330,6 @@
     {
      "term": "retromandibular v",
      "zh": "匯流至下頷後靜脈"
-    },
-    {
-     "term": "Nasal cavity",
-     "zh": "鼻腔"
     },
     {
      "term": "roof of oral cavity",
