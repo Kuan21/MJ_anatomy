@@ -18,7 +18,7 @@
   "urinary": 6
  },
  "searchExtras": 545,
- "have": 1389,
+ "have": 1393,
  "missing": [
   "a-p axis",
   "abdomen pei-ling hsieh",
@@ -64,7 +64,6 @@
   "apocrine",
   "aqueous humor",
   "arachnoid mater",
-  "aryepiglottic ligament",
   "ascending aorta branches",
   "ascending palatine a",
   "ascites",
@@ -618,7 +617,6 @@
   "paired medial umbilical ligaments",
   "palatine aponeurosis",
   "palatoglossal arch",
-  "palatopharyngeal arch",
   "palmar interosseous m",
   "palpate the facial artery",
   "palpebral conjunctiva",
@@ -670,7 +668,6 @@
   "pigment cell",
   "pigment layer",
   "pilomotor",
-  "piriform recess",
   "piriformis descends to sacrospinous ligament",
   "piriformis innervates gluteus maximus m",
   "plane. superior vena cava arch",
@@ -827,7 +824,6 @@
   "sigmoid colon",
   "skin deep br",
   "smooth articular part",
-  "soft palate",
   "somatic arteries",
   "somatic nerves",
   "spermatic cord",
@@ -1026,8 +1022,8 @@
  "lectures": {
   "115-1_第一次跑考摘要": 443,
   "20250228_解剖_上肢__W2": 51,
-  "20250321_解剖_神經系統__W5_2": 50,
-  "20250411_解剖_生殖系統_曾__喉部_陳___W8": 41,
+  "20250321_解剖_神經系統__W5_2": 51,
+  "20250411_解剖_生殖系統_曾__喉部_陳___W8": 43,
   "20250513_解剖_背部II_魏___W13": 23,
   "20250523_解剖_上肢II_張___W14": 95,
   "20250606_解剖_腹部III_謝___W16": 137,
@@ -1040,7 +1036,7 @@
   "解剖_1020": 102,
   "解剖_1110": 102,
   "解剖_1117": 98,
-  "解剖_1124-2_頸III_": 69,
+  "解剖_1124-2_頸III_": 71,
   "解剖_1201": 105
  }
 }
