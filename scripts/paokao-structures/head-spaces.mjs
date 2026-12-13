@@ -46,7 +46,7 @@ export function orient(m) {
 }
 
 /** Star-shaped body round a centre point: first bone hit along each ray (minus `inset`), or `cap(dir)` metres when none is hit within `rmax`. */
-function cavity(U, bones, c, {rmax = .05, inset = .0006, cap = () => .01, nu = 26, nv = 52, smooth = 2} = {}) {
+export function cavity(U, bones, c, {rmax = .05, inset = .0006, cap = () => .01, nu = 26, nv = 52, smooth = 2} = {}) {
   const D = [], R = [], rows = []; let k = 0;
   for (let i = 0; i <= nu; i++) { const th = Math.PI * i / nu, cnt = i === 0 || i === nu ? 1 : nv; rows.push([k, cnt]); k += cnt; for (let j = 0; j < cnt; j++) { const ph = 2 * Math.PI * j / nv; D.push([Math.sin(th) * Math.cos(ph), Math.cos(th), Math.sin(th) * Math.sin(ph)]); } }
   for (const d of D) { let best = Infinity; for (const b of bones) { const h = U.rayHit(b, c, d); if (h) { const t = len(sub(h.point, c)); if (t < best) best = t; } }
@@ -72,7 +72,7 @@ export function surfaceBody(U, bones, keepFn, thick, round = .006, lift = -.0004
 }
 
 /** Loft of 2-D star slices (rays in the x-y plane) along z: a channel along the nasal cavity. `centre(z)` is [x, y]; `cap` is the radius where a ray meets no bone. */
-function loft(U, bones, zs, centre, {cap = .003, rmax = .008, inset = .0003, M = 24} = {}) {
+export function loft(U, bones, zs, centre, {cap = .003, rmax = .008, inset = .0003, M = 24} = {}) {
   const pos = [], rings = [], idx = [];
   for (const z of zs) { const [cx, cy] = centre(z), ring = [];
     for (let j = 0; j < M; j++) { const th = 2 * Math.PI * j / M, d = [Math.cos(th), Math.sin(th), 0]; let best = Infinity; for (const b of bones) { const h = U.rayHit(b, [cx, cy, z], d); if (h) { const t = len(sub(h.point, [cx, cy, z])); if (t < best) best = t; } }
