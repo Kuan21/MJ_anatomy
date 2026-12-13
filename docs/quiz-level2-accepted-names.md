@@ -341,9 +341,9 @@
 | --- | --- | --- | --- |
 | Right hip bone | 右髖骨 | Right coxal bone |  |
 | Right greater vestibular gland | 右大前庭腺 | 右大前庭腺（巴氏腺） |  |
-| Subcutaneous part of external anal sphincter | 肛門外括約肌皮下部 | external anal sphincter／肛門外括約肌（整條肌肉） |  |
-| Superficial part of external anal sphincter | 肛門外括約肌淺部 | external anal sphincter／肛門外括約肌（整條肌肉） |  |
-| Deep part of external anal sphincter | 肛門外括約肌深部 | external anal sphincter／肛門外括約肌（整條肌肉） |  |
+| Subcutaneous part of external anal sphincter | 肛門外括約肌皮下部 |  | external anal sphincter（整條肌肉，必須寫頭） |
+| Superficial part of external anal sphincter | 肛門外括約肌淺部 |  | external anal sphincter（整條肌肉，必須寫頭） |
+| Deep part of external anal sphincter | 肛門外括約肌深部 |  | external anal sphincter（整條肌肉，必須寫頭） |
 | Right infundibulum of uterine tube | 右輸卵管漏斗 | 右輸卵管漏斗部 |  |
 | Left levator ani | 左提肛肌 | 左肌肉（levator ani） |  |
 

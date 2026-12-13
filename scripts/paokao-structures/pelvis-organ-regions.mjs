@@ -31,11 +31,11 @@ export default function pelvisOrganRegions(U) {
   // One part per separate piece (per organ the mark spans and per island), selected together in the viewer (app/mj-mark-unit.ts); specks dropped.
   // The male patch (or the only one) is the structure; further pieces and the female set are its siblings.
   const owner = o => o.replace(/ @(male|female)$/, '');
-  const emit = (sex, {name, zh, system, parent, geometry, card: c}) => {
+  const emit = (sex, {name, zh, system, parent, geometry, card: c, hostIds}) => {
     const list = (geometry.pieces ?? [{bone: parent, geometry}]).flatMap(({bone, geometry: g}) => islands(g).map(x => ({parent: owner(bone), geometry: x})));
     if (!list.length) throw new Error(`organ region ${name} (${sex ?? 'both'}): empty patch`);
     const base = {kind: 'region', system, errorAbs: geometry.errAbs ?? .0004, refs: []};
-    if (sex !== 'female' || !specs.has(name)) { const s = {name, zh, ...base, parent: list[0].parent, ...(sex ? {sex} : {}), geometry: [list[0].geometry], card: c, siblings: list.slice(1).map(x => ({geometry: [x.geometry], ...(sex ? {sex} : {}), parent: x.parent}))}; specs.set(name, s); out.push(s); }
+    if (sex !== 'female' || !specs.has(name)) { const s = {name, zh, ...base, parent: list[0].parent, ...(sex ? {sex} : {}), geometry: [list[0].geometry], card: c, ...(hostIds ? {hostIds} : {}), siblings: list.slice(1).map(x => ({geometry: [x.geometry], ...(sex ? {sex} : {}), ...(hostIds ? {hostIds} : {}), parent: x.parent}))}; specs.set(name, s); out.push(s); }
     else specs.get(name).siblings.push(...list.map(x => ({geometry: [x.geometry], sex: 'female', parent: x.parent})));
   };
   const box = n => { const m = M(n); return {lo: m.lo, hi: m.hi, c: mul(add(m.lo, m.hi), .5), size: Math.max(...m.hi.map((v, k) => v - m.lo[k]))}; };
@@ -123,7 +123,7 @@ export default function pelvisOrganRegions(U) {
 
   // ---------- rectum and anal canal (one set for both sexes)
   {
-    const re = 'Rectum', R = box(re), eas = 'External anal sphincter', E = box(eas), top = E.hi[1], bot = R.lo[1], Lc = top - bot, rc = (where, role) => card('Rectum', '直腸', where, role);
+    const re = 'Rectum', R = box(re), eas = 'External anal sphincter', easIds = U.find(eas).map(e => e.id).filter(id => !/M$/.test(id)) /* the atlas draws it as meshes of one name (left and right halves; FJ…M is a duplicate the viewer's atlas leaves out): the marks lie on all of them */, E = box(eas), top = E.hi[1], bot = R.lo[1], Lc = top - bot, rc = (where, role) => card('Rectum', '直腸', where, role);
     const band = (y0, y1) => p => Math.min(p[1] - y0, y1 - p[1]);
     const pect = bot + .5 * Lc, hilton = bot + .25 * Lc;
     const side = sx => p => (p[0] - R.c[0]) * sx - .002;
@@ -153,9 +153,10 @@ export default function pelvisOrganRegions(U) {
     if (ea[1] < 0) ea = mul(ea, -1);
     const et = p => dot(sub(p, em), ea), tLo = Math.min(...ep.map(et)), tHi = Math.max(...ep.map(et)), eh = tHi - tLo;
     const ec = (where, role) => card('External anal sphincter', '肛門外括約肌', where, role), eb = (a, b) => p => Math.min(et(p) - (tLo + a * eh), (tLo + b * eh) - et(p));
-    emit(null, {name: 'Subcutaneous part of external anal sphincter', zh: '肛門外括約肌皮下部', system: 'muscular', parent: eas, geometry: patch([eas], eb(-.01, .33), LIFT.part), card: ec(['The lowest ring of the external anal sphincter, around the lower end of the anal canal under the skin', '肛門外括約肌最下的環，在皮下環繞肛管下端'], ['No bony attachment; lies below the internal sphincter', '無骨性附著；位於肛門內括約肌下方'])});
-    emit(null, {name: 'Superficial part of external anal sphincter', zh: '肛門外括約肌淺部', system: 'muscular', parent: eas, geometry: patch([eas], eb(.33, .66), LIFT.part), card: ec(['The middle part of the external anal sphincter, running from the perineal body in front to the anococcygeal body behind', '肛門外括約肌中間部，由前方會陰體延至後方肛尾體'], ['The only part attached to bone (via the anococcygeal ligament to the coccyx)', '唯一附著於骨的部分（經肛尾韌帶至尾骨）'])});
-    emit(null, {name: 'Deep part of external anal sphincter', zh: '肛門外括約肌深部', system: 'muscular', parent: eas, geometry: patch([eas], eb(.66, 1.01), LIFT.part), card: ec(['The upper ring of the external anal sphincter, blending with puborectalis', '肛門外括約肌最上的環，與恥骨直腸肌融合'], ['Forms part of the anorectal ring', '構成肛門直腸環的一部分'])});
+    const ew = p => (E.hi[0] - E.lo[0]) / 2 - .0008 - Math.abs(p[0] - E.c[0]);   // 0.8 mm short of each side: with its lift the patch is no wider than the muscle (landmark size check)
+    emit(null, {name: 'Subcutaneous part of external anal sphincter', hostIds: easIds, zh: '肛門外括約肌皮下部', system: 'muscular', parent: eas, geometry: patch([eas], all(eb(-.01, .33), ew), LIFT.part), card: ec(['The lowest ring of the external anal sphincter, around the lower end of the anal canal under the skin', '肛門外括約肌最下的環，在皮下環繞肛管下端'], ['No bony attachment; lies below the internal sphincter', '無骨性附著；位於肛門內括約肌下方'])});
+    emit(null, {name: 'Superficial part of external anal sphincter', hostIds: easIds, zh: '肛門外括約肌淺部', system: 'muscular', parent: eas, geometry: patch([eas], all(eb(.33, .66), ew), LIFT.part), card: ec(['The middle part of the external anal sphincter, running from the perineal body in front to the anococcygeal body behind', '肛門外括約肌中間部，由前方會陰體延至後方肛尾體'], ['The only part attached to bone (via the anococcygeal ligament to the coccyx)', '唯一附著於骨的部分（經肛尾韌帶至尾骨）'])});
+    emit(null, {name: 'Deep part of external anal sphincter', hostIds: easIds, zh: '肛門外括約肌深部', system: 'muscular', parent: eas, geometry: patch([eas], eb(.66, 1.01), LIFT.part), card: ec(['The upper ring of the external anal sphincter, blending with puborectalis', '肛門外括約肌最上的環，與恥骨直腸肌融合'], ['Forms part of the anorectal ring', '構成肛門直腸環的一部分'])});
   }
 
   // ---------- venous plexuses, coloured on the organs (or bones) they surround
