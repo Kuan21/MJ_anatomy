@@ -28,10 +28,10 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
   };
   /** Triangle budget of a patch after the build's simplification (the border is kept): small marks need few triangles, long thin ones (sutures, margins, lines, crests) more. */
   const capFor = (name, g) => {
-    if (/suture|margin|crest|line/i.test(name)) return 800;
+    if (/suture|margin|crest|line/i.test(name)) return 1200;
     const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let i = 0; i < g.positions.length; i += 3) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], g.positions[i + k]); hi[k] = Math.max(hi[k], g.positions[i + k]); }
     const diag = Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) * 1000;   // millimetres
-    return /alveolar/i.test(name) ? 300 : diag < 20 ? 150 : diag < 45 ? 250 : diag < 90 ? 400 : 600;
+    return /alveolar/i.test(name) ? 400 : diag < 20 ? 200 : diag < 45 ? 350 : diag < 90 ? 600 : 900;
   };
   const sided = (S, en, zh) => [`${S.w} ${en}`, `${S.zh}${zh}`];
   /** Disc of surface around a point (the point is moved onto the bone first when it is not on it). */
