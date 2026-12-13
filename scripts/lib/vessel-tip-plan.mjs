@@ -16,6 +16,11 @@ const root = new URL('../../', import.meta.url), file = f => fileURLToPath(new U
 export const tipKey = row => `${row.id}@${row.at.map(x => Math.round(x * 1e5)).join(',')}`;
 /** The vessels of the pelvis and perineum, by name (the region label puts most of them in the abdomen or the hip; owner's decision 2026-11-17: the name decides, 41 vessels in the atlas). app/biomechanics-v2/body-motion.ts keeps the same list for the hip skinning. */
 export const PELVIC_VESSELS = /iliac|gluteal|pudendal|obturator|sacral|vesical|rectal|uterine|vaginal|ovarian|testicular|prostat|penile|clitoral|perineal|iliolumbar|labial|scrotal|bulb|crural/i;
+/** The vessels of the abdominal organs, by name (the region label puts the liver's veins at the height of the chest). */
+export const ABDOMINAL_VISCERAL_VESSELS = /hepatic|portal|splenic|gastric|gastroepiploic|mesenteric|renal|celiac|cystic|pancreat|duoden|colic|jejunal|ileal|ileocolic|adrenal/i;
+/** Vessels whose end of 1.8–2.8 mm radius is left as it was: narrowed over its bend the end folds over itself (the top of the left internal iliac artery FJ3468 and the trunk of the right renal artery FJ3576 showed a creased flap in the 3D check). */
+export const NO_ABDOMEN_STUB = ['FJ3468', 'FJ3576'];
+export const ABDOMEN_STUB_RADIUS = .0028;   // abdomen and pelvis: up to 2.8 mm (a taper moves a vertex by about one radius; the loading test allows 3 mm)
 export const STUB_RADIUS = .0032, LOST_GAP_RADIUS = .005;   // head and neck, neck root: an end of up to 3.2 mm radius is rounded too, down to half a radius long
 export const FADE_RADIUS = .0018, FLARE_MAX_RADIUS = .0018, FLARE_END_CLEAR = .003, GAP_MM = 12;
 
@@ -71,8 +76,12 @@ const vesselContinues = (parts, id, frame, ahead) => continuesAhead(geom(parts.g
  * @returns {buried: [{id, row, center, radius}] (ends inside the vessel's own trunk: left alone), tapers: [{id, row, center, dir, radius, length}], flares: [{id, row, center, dir, radius, reach}], keep}
  */
 export async function planTips(rows = auditEnds()) {
-  const keep = await keepOldEnds(), {anatomicalRegion} = await regionTools(), parts = new Map(atlas.parts.map(p => [p.id, p])), surfaces = new Map();
-  const stubScope = new Map(); const inStubScope = id => { if (!stubScope.has(id)) stubScope.set(id, anatomicalRegion(parts.get(id)) === 'head-neck' || NECK_ROOT_ARM_RIG.includes(id)); return stubScope.get(id); };
+  const keep = await keepOldEnds(), {anatomicalRegion, anatomicalSubregion} = await regionTools(), parts = new Map(atlas.parts.map(p => [p.id, p])), surfaces = new Map();
+  // head and neck, the neck root, the abdominal cavity and the pelvis and perineum (second exam): any end of up to 3.2 mm radius (2.8 mm in the abdomen and pelvis) is rounded, not only those up to 1.8 mm
+  const stubScope = new Map(); const inStubScope = id => {
+    if (!stubScope.has(id)) { const p = parts.get(id), region = anatomicalRegion(p); stubScope.set(id, NO_ABDOMEN_STUB.includes(id) ? 0 : region === 'head-neck' || NECK_ROOT_ARM_RIG.includes(id) ? STUB_RADIUS : (region === 'trunk' && /^(abdomen|pelvis)$/.test(anatomicalSubregion(p))) || PELVIC_VESSELS.test(p.name) || ABDOMINAL_VISCERAL_VESSELS.test(p.name) ? ABDOMEN_STUB_RADIUS : 0); }
+    return stubScope.get(id);
+  };
   const surface = id => { if (!surfaces.has(id)) { const g = geom(parts.get(id)); surfaces.set(id, weldSurface(g.pos, g.idx)); } return surfaces.get(id); };
   const tapers = [], flares = [], buried = [];
   for (const row of rows) {
@@ -87,9 +96,9 @@ export async function planTips(rows = auditEnds()) {
     } else {
       const frame = endFrame(surface(row.id), row.at); if (!frame) continue;
       if (row.kind === 'dangling' && row.toSameMm <= GAP_MM && row.closest) continue;   // a connector is built there
-      const stub = inStubScope(row.id) || row.lostGap;   // head and neck, neck root: any end of up to 3.2 mm radius is rounded, whatever the length of its branch (the suprascapular vein ends flat 28 mm out)
+      const stubRadius = inStubScope(row.id), stub = stubRadius > 0 || row.lostGap;   // head and neck, neck root: any end of up to 3.2 mm radius is rounded, whatever the length of its branch (the suprascapular vein ends flat 28 mm out)
       // an end that used to be joined to an unrelated vessel (scripts/lib/vessel-relation.mjs) is rounded off instead, up to 5 mm radius, wherever it is
-      if (frame.radius > (row.lostGap ? LOST_GAP_RADIUS : stub ? STUB_RADIUS : FADE_RADIUS)) continue;
+      if (frame.radius > (row.lostGap ? LOST_GAP_RADIUS : stub ? stubRadius || STUB_RADIUS : FADE_RADIUS)) continue;
       // a ring in the middle of the vessel, or the open cap of a branch root inside its own trunk: the vessel carries on past it. Not an end at all, so neither narrowed nor given a cone.
       if (vesselContinues(parts, row.id, frame, Math.min(taperLength(frame.radius), row.branchMm == null ? Infinity : .85 * row.branchMm / 1000))) { buried.push({id: row.id, row, center: frame.center, radius: frame.radius}); continue; }
       const length = Math.min(taperLength(frame.radius), row.branchMm == null ? Infinity : .85 * row.branchMm / 1000);
