@@ -2,6 +2,11 @@
  "version": 1,
  "aliases": [
   {
+   "id": "RS-0007",
+   "site": "Alveolar process of mandible",
+   "kind": "member"
+  },
+  {
    "id": "RS-0018",
    "site": "Anterior chamber of eyeball",
    "kind": "synonym"
@@ -175,6 +180,11 @@
    "id": "RS-0608",
    "site": "First upper molar tooth",
    "kind": "member"
+  },
+  {
+   "id": "RS-0609",
+   "site": "Perpendicular plate of ethmoid bone",
+   "kind": "synonym"
   },
   {
    "id": "RS-0627",
