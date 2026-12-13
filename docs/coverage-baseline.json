@@ -18,7 +18,7 @@
   "urinary": 6
  },
  "searchExtras": 545,
- "have": 1386,
+ "have": 1385,
  "missing": [
   "a-p axis",
   "abdomen pei-ling hsieh",
@@ -613,9 +613,6 @@
   "outer tunica",
   "outer tunica bulges",
   "outside pelvis",
-  "ovarian a",
-  "ovarian arteries",
-  "ovarian artery",
   "ovarian venous plexus",
   "oxytocin",
   "paired medial umbilical ligaments",
@@ -718,6 +715,10 @@
   "prepuce of the clitoris",
   "pressure of anterior abdominal cavity",
   "presynaptic",
+  "pretracheal fascia",
+  "prevertebral",
+  "prevertebral fascia",
+  "prevertebral ganglion",
   "primary olfactory cortex",
   "primary sex organs",
   "primordial follicle",
@@ -1026,7 +1027,7 @@
  "lectures": {
   "115-1_第一次跑考摘要": 443,
   "20250228_解剖_上肢__W2": 51,
-  "20250321_解剖_神經系統__W5_2": 49,
+  "20250321_解剖_神經系統__W5_2": 48,
   "20250411_解剖_生殖系統_曾__喉部_陳___W8": 41,
   "20250513_解剖_背部II_魏___W13": 23,
   "20250523_解剖_上肢II_張___W14": 95,
@@ -1037,10 +1038,10 @@
   "解剖_0908-3": 57,
   "解剖_0929": 98,
   "解剖_1013": 120,
-  "解剖_1020": 104,
-  "解剖_1110": 102,
+  "解剖_1020": 102,
+  "解剖_1110": 104,
   "解剖_1117": 97,
-  "解剖_1124-2_頸III_": 70,
-  "解剖_1201": 105
+  "解剖_1124-2_頸III_": 69,
+  "解剖_1201": 107
  }
 }

@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1386,
+  "have": 1385,
   "findability": 0,
-  "missing": 1002,
+  "missing": 1003,
   "landmark": 215,
   "noise": 650
  },
@@ -4485,14 +4485,6 @@
      "system": "nervous"
     },
     {
-     "term": "prevertebral ganglion",
-     "zh": null,
-     "kind": "contained",
-     "model": "Prevertebral fascia",
-     "source": "paokao",
-     "system": "connective"
-    },
-    {
      "term": "pelvic splanchnic nerve",
      "zh": "骨盆內臟神經",
      "kind": "exact",
@@ -4741,6 +4733,10 @@
     },
     {
      "term": "Postganglionic neuron Automatic ganglion",
+     "zh": null
+    },
+    {
+     "term": "prevertebral ganglion",
      "zh": null
     },
     {
@@ -6789,6 +6785,14 @@
      "system": "arterial"
     },
     {
+     "term": "Ovarian arteries",
+     "zh": "卵巢動脈",
+     "kind": "exact",
+     "model": "Right ovarian artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "pyramidal right gland",
      "zh": "金字塔形右腺",
      "kind": "contained",
@@ -7653,14 +7657,6 @@
      "system": "muscular"
     },
     {
-     "term": "prevertebral",
-     "zh": "椎前",
-     "kind": "contained",
-     "model": "Prevertebral fascia",
-     "source": "paokao",
-     "system": "connective"
-    },
-    {
      "term": "pubic region",
      "zh": "恥骨區",
      "kind": "contained",
@@ -7782,10 +7778,6 @@
     {
      "term": "gonadal artery",
      "zh": "生殖腺的分支"
-    },
-    {
-     "term": "Ovarian arteries",
-     "zh": "卵巢動脈"
     },
     {
      "term": "crescent-shaped left gland",
@@ -8130,6 +8122,10 @@
     {
      "term": "postsynaptic",
      "zh": "突觸後"
+    },
+    {
+     "term": "prevertebral",
+     "zh": "椎前"
     },
     {
      "term": "preaortic",
@@ -13725,22 +13721,6 @@
      "system": "muscular"
     },
     {
-     "term": "Prevertebral Fascia",
-     "zh": "頸部深筋膜的椎前層",
-     "kind": "exact",
-     "model": "Prevertebral fascia",
-     "source": "paokao",
-     "system": "connective"
-    },
-    {
-     "term": "Pretracheal Fascia",
-     "zh": "頸部深筋膜的氣管前層",
-     "kind": "exact",
-     "model": "Pretracheal fascia",
-     "source": "paokao",
-     "system": "connective"
-    },
-    {
      "term": "Digastric m",
      "zh": null,
      "kind": "exact",
@@ -14568,6 +14548,14 @@
      "zh": "頸部深筋膜的包覆層"
     },
     {
+     "term": "Prevertebral Fascia",
+     "zh": "頸部深筋膜的椎前層"
+    },
+    {
+     "term": "Pretracheal Fascia",
+     "zh": "頸部深筋膜的氣管前層"
+    },
+    {
      "term": "greater Occipital triangle cervical a",
      "zh": null
     },
@@ -15045,6 +15033,14 @@
      "system": "serous"
     },
     {
+     "term": "Ovarian a",
+     "zh": "卵巢動脈",
+     "kind": "exact",
+     "model": "Right ovarian artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Superior rectal a",
      "zh": "上直腸動脈",
      "kind": "exact",
@@ -15251,6 +15247,14 @@
      "model": "Right lumbosacral trunk",
      "source": "paokao",
      "system": "nervous"
+    },
+    {
+     "term": "Ovarian artery",
+     "zh": "卵巢動脈",
+     "kind": "exact",
+     "model": "Right ovarian artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "Ovarian br",
@@ -15732,10 +15736,6 @@
      "zh": null
     },
     {
-     "term": "Ovarian a",
-     "zh": "卵巢動脈"
-    },
-    {
      "term": "Median sacral a",
      "zh": "正中薦動脈"
     },
@@ -15818,10 +15818,6 @@
     {
      "term": "Nutrient artery",
      "zh": null
-    },
-    {
-     "term": "Ovarian artery",
-     "zh": "卵巢動脈"
     },
     {
      "term": "brim. B. The pubic arch",
@@ -17545,14 +17541,6 @@
      "system": "muscular"
     },
     {
-     "term": "prevertebral fascia",
-     "zh": null,
-     "kind": "exact",
-     "model": "Prevertebral fascia",
-     "source": "paokao",
-     "system": "connective"
-    },
-    {
      "term": "common carotid artery",
      "zh": null,
      "kind": "exact",
@@ -17908,6 +17896,10 @@
      "zh": null
     },
     {
+     "term": "prevertebral fascia",
+     "zh": null
+    },
+    {
      "term": "cricopharyngeus m",
      "zh": null
     },
@@ -18005,11 +17997,27 @@
    "lecture": "骨盆會陰 II",
    "have": [
     {
+     "term": "Ovarian a",
+     "zh": "卵巢動脈",
+     "kind": "exact",
+     "model": "Right ovarian artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Sup. rectal a",
      "zh": "上直腸動脈",
      "kind": "exact",
      "model": "Superior rectal artery",
      "source": "atlas",
+     "system": "arterial"
+    },
+    {
+     "term": "Ovarian artery",
+     "zh": "卵巢動脈",
+     "kind": "exact",
+     "model": "Right ovarian artery",
+     "source": "paokao",
      "system": "arterial"
     },
     {
@@ -18848,16 +18856,8 @@
    "findability": [],
    "missing": [
     {
-     "term": "Ovarian a",
-     "zh": "卵巢動脈"
-    },
-    {
      "term": "Median sacral a",
      "zh": "正中薦動脈"
-    },
-    {
-     "term": "Ovarian artery",
-     "zh": "卵巢動脈"
     },
     {
      "term": "Sup. Vesical a",
