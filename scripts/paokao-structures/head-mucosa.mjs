@@ -11,7 +11,7 @@
 //     arytenoid, corniculate and cuneiform cartilages (inlet) or against the thyroid cartilage, the thyrohyoid membrane, the aryepiglottic muscle and the pharyngeal constrictors (recess);
 //   - nasal septum: the part of the plane x = 0 that is filled by the vomer, the perpendicular plate of the ethmoid and the septal cartilage, as a 2.4 mm plate (the plates themselves are thinner);
 //   - external nose: the surface of the nasal bones and the nasal cartilages facing the front and the sides, thickened outwards by 3.5 mm (the skin and the soft tissue over them);
-//   - oral vestibule: the outer faces of the gingiva of the upper and lower jaw thickened outwards by 3 mm (the cleft between the teeth and the lips and cheeks).
+//   - oral vestibule: the outer faces of the front part of the gingiva of the upper and lower jaw (z > 0.045) as a layer 1.5 mm proud of them, its inner face 3 mm inside the gum so that it does not coincide with the orbicularis oris (the cleft between the teeth and the lips and cheeks).
 import {sub, add, mul, len, dot, cross, unit} from '../lib/paokao-util.mjs';
 import {spaceBody} from '../lib/organ-space.mjs';
 import {taubin, orient, surfaceBody} from './head-spaces.mjs';
@@ -165,11 +165,11 @@ export default function headMucosa(U) {
 
   // ---- oral vestibule: the outer faces of the gingiva
   {
-    const keep = (p, n) => { const rx = p[0], rz = p[2] - .045, r = Math.hypot(rx, rz) || 1; return (n[0] * rx + n[2] * rz) / r > .45; };
-    const g = surfaceBody(U, ['Gingiva of upper jaw', 'Gingiva of lower jaw'], keep, .003, .004, -.0004);
+    const keep = (p, n) => { if (p[2] < .045) return false; const rx = p[0], rz = p[2] - .045, r = Math.hypot(rx, rz) || 1; return (n[0] * rx + n[2] * rz) / r > .45; };
+    const g = surfaceBody(U, ['Gingiva of upper jaw', 'Gingiva of lower jaw'], keep, .0045, .004, -.003);
     add1('Oral vestibule', '口腔前庭', taubin(g, 6), card(
       ['The slit-like space of the mouth between the teeth and gums inside and the lips and cheeks outside; it continues into the oral cavity proper behind the last molar', '口腔中位於內側牙齒與牙齦、外側唇與頰之間的裂隙狀空間；在最後一顆臼齒後方與固有口腔相通'],
-      ['The mucous membrane turns from the lips and cheeks onto the gums in the vestibular fornices; the duct of the parotid gland opens opposite the second upper molar. Drawn here as a schematic layer 3 mm thick on the outer face of the gums of both jaws', '黏膜由唇與頰轉折到牙齦處形成前庭穹窿；腮腺管開口在上顎第二大臼齒對面。這裡畫成貼在上下顎牙齦外側面、厚約 3 mm 的示意層'],
+      ['The mucous membrane turns from the lips and cheeks onto the gums in the vestibular fornices; the duct of the parotid gland opens opposite the second upper molar. Drawn here as a schematic layer about 1.5 mm proud of the outer face of the gums of both jaws, over the front part of the arches', '黏膜由唇與頰轉折到牙齦處形成前庭穹窿；腮腺管開口在上顎第二大臼齒對面。這裡畫成貼在上下顎牙齦外側面、厚約 3 mm 的示意層'],
       ['The sensation of the lips and cheeks is carried by the infraorbital, mental and buccal nerves (trigeminal); the blood comes from the labial branches of the facial artery and the buccal and alveolar arteries', '唇與頰的感覺由眶下神經、頦神經與頰神經（三叉神經）傳遞；血液來自顏面動脈的唇支及頰動脈、齒槽動脈']));
   }
 
