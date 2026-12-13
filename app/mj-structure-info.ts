@@ -438,12 +438,15 @@ const LOBES:Record<string,{loc:[string,string];seg:[string,string];bound:[string
 const KIND_LABEL:Record<string,[string,string]>={artery:['Artery','動脈'],vein:['Vein','靜脈'],nerve:['Nerve','神經'],vessel:['Lymphatic vessel','淋巴管'],ligament:['Ligament','韌帶'],tendon:['Tendon','肌腱'],fascia:['Fascia','筋膜'],'fascia-dense':['Fascia','筋膜'],retinaculum:['Retinaculum','支持帶'],aponeurosis:['Aponeurosis','腱膜'],membrane:['Membrane','膜'],sheath:['Sheath','鞘'],ganglion:['Ganglion','神經節'],plexus:['Plexus','神經叢'],space:['Space','間隙'],landmark:['Bone landmark','骨性標誌'],region:['Organ part','器官部位'],muscle:['Muscle','肌肉'],surface:['Surface mark','表面標記'],gland:['Gland','腺體'],organ:['Organ','器官']};
 const SCHEMATIC_NOTE_ZH2='示意模型：公開人體圖譜（BodyParts3D、Z-Anatomy）沒有此構造的三維模型，這裡依教科書走行與位置以簡化形態繪製；粗細、彎曲與分支僅供辨認方向，不是實測形狀。';
 const SCHEMATIC_NOTE_EN2='Schematic model: neither BodyParts3D nor Z-Anatomy has a 3D model of this structure. It is drawn in simplified form from the textbook course and position; calibre, curvature and branching are for orientation only, not measured.';
+const HEAD_SPACE_RE=/(?:orbit|cranial fossa|temporal fossa|infratemporal fossa|pterygopalatine fossa|nasal meatus|semilunar hiatus)$/;
 function paokaoProfile(rawName:string,system:SystemId,part?:Part):StructureProfile{
  const card=part?PAOKAO[part.id]:undefined;
  if(!card)return baseStructureProfile(rawName,system,part);
  // a part of a muscle marked on its surface (the two heads of sternocleidomastoid) shows the muscle card of that part (app/mj-muscle-facts-parts.ts), like every other muscle
  if(card.kind==='region'&&system==='muscular')return baseStructureProfile(rawName,system,part);
- const [en,zh]=KIND_LABEL[card.kind]??['Structure','構造'];
+ // the solids of the head spaces (orbit, cranial fossae …) are stored as sheaths so that the viewer draws them translucent while picked; their card is the card of a space
+ const kind=card.kind==='sheath'&&HEAD_SPACE_RE.test(card.name)?'space':card.kind;
+ const [en,zh]=KIND_LABEL[kind]??['Structure','構造'];
 
  // Lung structures: the category and the fields follow the type of structure (see scripts/paokao-structures/lung-cards.mjs); fields without content are not shown.
  if(card.lung){
@@ -455,7 +458,7 @@ function paokaoProfile(rawName:string,system:SystemId,part?:Part):StructureProfi
  // supply; spaces boundaries / location / contents; organs and glands location / structure and relations / blood supply and nerves; ligaments, fasciae and the like attachments /
  // course / function; bone landmarks description / attachments / related structures. The card holds three fields (origin, course, supply) that are read as these.
  const L=(en:string,zh:string,v?:[string,string])=>{if(v&&(v[0]||v[1]))facts.push({labelEn:en,labelZh:zh,valueEn:v[0],valueZh:v[1]});};
- const k=card.kind,vessel=k==='artery'||k==='vein'||k==='vessel';
+ const k=kind,vessel=k==='artery'||k==='vein'||k==='vessel';
  if(k==='muscle'){L('Origin','起點',card.origin);L('Insertion','止點',card.insertion);L('Innervation','神經支配',card.nerve);L('Action','作用',card.action);}
  else if(k==='tendon'){L('Origin','起點',card.origin);L('Course','走向與通道',card.course);L('Insertion','止點',card.insertion);L('Function','功能',card.action);}
  else if((card.model==='cut'||card.model==='zanatomy'||card.model==='procedural')&&k!=='organ'&&k!=='gland'){L('Attachments','附著',card.origin);L('Course and relations','走向／位置關係',card.course);if(card.insertion)L('Insertion','止點',card.insertion);L('Function','功能',card.action??card.supply);}
