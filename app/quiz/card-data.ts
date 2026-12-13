@@ -3323,6 +3323,181 @@ Object.assign(CARD_EXTRAS, {
 CARD_EXTRAS['renal hilum'] = CARD_EXTRAS['hilum of kidney'];
 // ===== LS1 end =====
 
+// ===== PA1 begin: bladder surfaces and parts, ureteric and urethral landmarks, male urethral segments, prostatic zones (card batch PA1). Standard anatomy only. =====
+Object.assign(CARD_EXTRAS, {
+  'apex of bladder': {
+    位置: e('膀胱最前上方的尖端，朝向恥骨聯合上緣的後方；膀胱空虛時位於恥骨聯合之後，充盈時隨膀胱上升到恥骨聯合之上', 'The anterosuperior tip of the bladder, directed towards the upper edge of the pubic symphysis; behind the symphysis when the bladder is empty and rising above it as the bladder fills'),
+    組成: e('由頂部的肌壁組成，尖端有一條纖維索（正中臍韌帶，是胎兒臍尿管的殘跡）沿腹前壁內面上行到臍', 'Formed by the muscular wall at the top, with a fibrous cord (the median umbilical ligament, remnant of the fetal urachus) running from it up the inner surface of the anterior abdominal wall to the umbilicus'),
+    毗鄰: e('前方為恥骨聯合與恥骨後間隙；上方被腹膜覆蓋，腹膜在正中臍韌帶上抬起成正中臍襞', 'In front lie the pubic symphysis and retropubic space; above it is covered by peritoneum, which is raised over the median umbilical ligament as the median umbilical fold'),
+    血液供應: e('膀胱上動脈的分支；靜脈注入膀胱靜脈叢，再入內髂靜脈', 'Branches of the superior vesical arteries; veins drain to the vesical venous plexus and then to the internal iliac vein'),
+    作用: e('是辨認膀胱位置的標誌，也是臍尿管殘跡的附著處；臍尿管未閉合時尿液可由臍漏出', 'A landmark for the position of the bladder and the attachment of the urachal remnant; if the urachus stays open urine can leak at the umbilicus'),
+  },
+  'body of bladder': {
+    位置: e('膀胱的主要部分，介於前上方的尖與後下方的底之間，位於骨盆腔前部、恥骨聯合的後方', 'The main part of the bladder, lying between the apex in front and above and the fundus behind and below, in the front of the pelvic cavity behind the pubic symphysis'),
+    組成: e('壁由逼尿肌（三層交織的平滑肌）構成，內襯移行上皮；空虛時黏膜呈皺褶，充盈時皺褶展平，容積可大幅增加', 'The wall is made of the detrusor, interlacing smooth muscle in three layers, lined by transitional epithelium; the mucosa is folded when empty and flattens as the bladder fills'),
+    毗鄰: e('上面被腹膜覆蓋，男性鄰乙狀結腸與迴腸襻，女性鄰子宮；前面隔著恥骨後間隙對向恥骨聯合；下外側面貼閉孔內肌與肛提肌', 'The upper surface is covered by peritoneum and faces sigmoid colon and ileal loops in men or the uterus in women; the front faces the pubic symphysis across the retropubic space; the inferolateral surfaces lie on obturator internus and levator ani'),
+    血液供應: e('膀胱上動脈供應上部，膀胱下動脈（女性另有陰道動脈分支）供應下部與底；靜脈注入膀胱靜脈叢', 'Superior vesical arteries supply the upper part and inferior vesical arteries (with vaginal branches in women) supply the lower part and base; veins drain to the vesical venous plexus'),
+    神經支配: e('下腹下神經叢：副交感神經來自骨盆內臟神經（S2–S4），使逼尿肌收縮；交感神經來自下胸段與上腰段；膀胱脹痛的感覺隨副交感神經傳入', 'Inferior hypogastric plexus: parasympathetic fibres from the pelvic splanchnic nerves (S2–S4) contract the detrusor, sympathetic fibres come from the lower thoracic and upper lumbar cord, and the sensation of fullness travels with the parasympathetic fibres'),
+    作用: e('儲存尿液，並在排尿時由逼尿肌收縮把尿液排入尿道', 'Stores urine and, in voiding, contracts through the detrusor to expel urine into the urethra'),
+  },
+  'fundus of bladder': {
+    位置: e('膀胱朝向後下方的部分，也就是膀胱底，位於膀胱頸之上、兩側輸尿管口之間與其後方', 'The part of the bladder facing backward and downward, also called the base, lying behind and above the neck and including the area between the ureteric orifices'),
+    組成: e('壁的內面有光滑的膀胱三角，頂點是尿道內口，兩個上外側角是輸尿管口；此處黏膜與肌層緊貼，不形成皺褶', 'Its inner surface contains the smooth trigone, whose apex is the internal urethral orifice and whose upper lateral corners are the ureteric orifices; the mucosa is bound to the muscle here and forms no folds'),
+    毗鄰: e('男性後方為直腸，其間有精囊、輸精管壺腹與直腸膀胱筋膜；女性後方貼陰道前壁與子宮頸', 'In men the rectum lies behind, separated by the seminal vesicles, ampullae of the vasa deferentia and rectovesical fascia; in women the anterior vaginal wall and cervix lie behind'),
+    血液供應: e('膀胱下動脈為主，女性並有陰道動脈的分支', 'Mainly the inferior vesical artery, with vaginal branches in women'),
+    神經支配: e('下腹下神經叢；三角區對牽張與疼痛特別敏感', 'Inferior hypogastric plexus; the trigone is especially sensitive to stretch and pain'),
+    作用: e('是尿液進入膀胱後匯集的最低處，膀胱三角使尿液被導向尿道內口', 'The lowest region where urine collects, with the trigone guiding it towards the internal urethral orifice'),
+  },
+  'neck of bladder': {
+    位置: e('膀胱最下方、最固定的部分，在恥骨聯合下部的後方，是膀胱移行為尿道的地方，尿道內口開在此處', 'The lowest and most fixed part of the bladder, behind the lower part of the pubic symphysis, where it passes into the urethra at the internal urethral orifice'),
+    組成: e('逼尿肌纖維在此環繞尿道內口；男性形成平滑肌的尿道內括約肌，女性的環狀肌束較不明顯', 'Detrusor fibres encircle the internal urethral orifice; in men they form the smooth-muscle internal urethral sphincter, while in women the circular bundles are less distinct'),
+    毗鄰: e('男性與前列腺底相連，藉前列腺固定；女性坐落於骨盆底的筋膜與尿道上，前方隔著恥骨後間隙對向恥骨聯合', 'In men it is continuous with the base of the prostate, which holds it in place; in women it rests on the pelvic fascia and urethra, facing the pubic symphysis across the retropubic space'),
+    血液供應: e('膀胱下動脈的分支；靜脈注入膀胱靜脈叢', 'Branches of the inferior vesical artery; veins drain to the vesical venous plexus'),
+    神經支配: e('主要為交感神經（下腹神經），使男性膀胱頸收縮而閉合；另有副交感神經分布', 'Mainly sympathetic fibres (hypogastric nerves), which close the male bladder neck, with some parasympathetic supply'),
+    作用: e('平時保持閉合以留住尿液；男性射精時收縮，防止精液逆流入膀胱', 'Stays closed to retain urine; in men it contracts during ejaculation to prevent semen from flowing back into the bladder'),
+  },
+  'superior surface of bladder': {
+    位置: e('膀胱朝上的三角形表面，由尖向兩側與後方展開，是膀胱唯一大面積被腹膜覆蓋的面', 'The upward-facing triangular surface of the bladder, spreading from the apex to the sides and back, and the only large surface covered by peritoneum'),
+    毗鄰: e('男性隔著腹膜與乙狀結腸、迴腸襻相鄰；女性則有子宮體向前倒伏其上，腹膜在兩者間形成膀胱子宮陷凹', 'In men it faces sigmoid colon and ileal loops across the peritoneum; in women the body of the uterus leans forward over it, with the vesicouterine pouch of peritoneum between them'),
+    作用: e('膀胱充盈時此面隆起上升，使腹膜與腹前壁分離，因此可經恥骨上方穿刺膀胱而不進入腹膜腔', 'It rises as the bladder fills and lifts the peritoneum off the anterior abdominal wall, so the bladder can be punctured above the pubis without entering the peritoneal cavity'),
+  },
+  'anterior surface of bladder': {
+    位置: e('膀胱朝向前下方的面，位於恥骨聯合與恥骨體的後方，沒有腹膜覆蓋', 'The surface of the bladder facing forward and downward behind the pubic symphysis and bodies of the pubic bones, with no peritoneal covering'),
+    毗鄰: e('隔著恥骨後間隙（內含脂肪與靜脈叢）對向恥骨聯合；男性下部與前列腺相連，兩側有恥骨前列腺韌帶（女性為恥骨膀胱韌帶）固定', 'Faces the pubic symphysis across the retropubic space, which contains fat and veins; below, it is joined to the prostate in men, and the puboprostatic ligaments (pubovesical ligaments in women) fix it at the sides'),
+    作用: e('是經恥骨後方進入膀胱手術的途徑；骨盆骨折時此間隙出血或尿液外漏會積在其中', 'The route of approach to the bladder in retropubic surgery; bleeding or urine leaking after pelvic fracture collects in the space in front of it'),
+  },
+  'inferior surface of bladder': {
+    位置: e('膀胱朝向下外側的面，成對，位於膀胱前面與底之間的兩側，沒有腹膜覆蓋', 'The paired surfaces of the bladder facing downward and outward, on either side between the front surface and the base, without peritoneal covering'),
+    毗鄰: e('貼著肛提肌與閉孔內肌上的筋膜，其間隔著疏鬆的脂肪結締組織；男性前下方與前列腺相連', 'Rest on the fascia over levator ani and obturator internus with loose fatty connective tissue between; in men the front and lower part joins the prostate'),
+    作用: e('膀胱充盈時此面以疏鬆組織與盆壁分開，容許膀胱脹大；盆底肌肉支托膀胱', 'Loose tissue between these surfaces and the pelvic wall allows the bladder to expand, and the pelvic floor muscles support it from below'),
+  },
+  'posterior surface (base) of bladder': {
+    位置: e('膀胱朝向後方的三角形面，即膀胱底，位於膀胱頸之上、輸尿管口的後方', 'The triangular surface of the bladder facing backward, also called the base, lying above the neck and behind the ureteric orifices'),
+    毗鄰: e('男性：上部被直腸膀胱陷凹的腹膜覆蓋並鄰直腸，下部無腹膜，隔著輸精管壺腹、精囊與直腸膀胱筋膜貼近直腸；女性：幾乎全面無腹膜，貼著陰道前壁與子宮頸，以膀胱陰道中隔相隔', 'Men: the upper part is covered by peritoneum of the rectovesical pouch and faces the rectum, while the lower part lacks peritoneum and lies near the rectum across the ampullae of the vasa deferentia, seminal vesicles and rectovesical fascia. Women: mostly without peritoneum, resting on the anterior vaginal wall and cervix, separated by the vesicovaginal septum'),
+    血液供應: e('膀胱下動脈（女性另有陰道動脈）；靜脈入膀胱靜脈叢', 'Inferior vesical artery (and vaginal artery in women); veins drain to the vesical venous plexus'),
+    作用: e('是輸尿管進入與尿道出口所在的面；直腸指診或陰道檢查可觸到此面的病變', 'The surface where the ureters enter and the urethra leaves; lesions here may be felt on rectal or vaginal examination'),
+  },
+  'internal urethral orifice': {
+    位置: e('尿道在膀胱內的開口，位於膀胱頸的最低處，是膀胱三角的前下頂點', 'The opening of the urethra inside the bladder, at the lowest point of the bladder neck and the anteroinferior apex of the trigone'),
+    組成: e('呈略為新月形或圓形的小孔，周圍有環狀的逼尿肌纖維；男性在此形成平滑肌的尿道內括約肌，開口後緣常有膀胱懸雍垂隆起', 'A small slightly crescentic or round opening surrounded by circular detrusor fibres; in men these form the smooth-muscle internal urethral sphincter, and a bulge, the uvula of the bladder, often lies behind the opening'),
+    毗鄰: e('男性在前列腺底的上方，女性在尿道上端；三角的兩個後外側角為輸尿管口', 'Above the base of the prostate in men, and at the upper end of the urethra in women; the two posterolateral corners of the trigone are the ureteric orifices'),
+    神經支配: e('交感神經（下腹神經）使括約肌收縮；副交感神經使逼尿肌收縮而幫助開放', 'Sympathetic fibres (hypogastric nerves) contract the sphincter, while parasympathetic fibres contract the detrusor and help open the orifice'),
+    作用: e('控制尿液由膀胱流入尿道；男性射精時閉合以防精液逆流', 'Controls the flow of urine from the bladder into the urethra, and in men closes during ejaculation to prevent backflow of semen'),
+  },
+  'ureteric orifice': {
+    位置: e('輸尿管在膀胱內的開口，位於膀胱三角的左右後外側角，空虛的膀胱中兩口約相距二點五公分，膀胱充盈時距離增大', 'The opening of each ureter into the bladder at the left and right posterolateral corners of the trigone, about 2.5 cm apart in an empty bladder and farther apart when it is full'),
+    組成: e('呈裂隙狀，輸尿管斜穿膀胱壁一小段後開口於此，內面黏膜平滑；兩口之間由輸尿管間嵴相連', 'A slit-like opening where the ureter, after running obliquely through the bladder wall, opens onto the smooth mucosa; the two are joined by the interureteric crest'),
+    毗鄰: e('位於膀胱底的上方，男性後方鄰精囊與輸精管壺腹，女性鄰陰道前壁', 'On the upper part of the base of the bladder, with the seminal vesicle and ampulla of the vas behind in men and the anterior vaginal wall in women'),
+    血液供應: e('輸尿管下段由膀胱上動脈與膀胱下動脈的輸尿管支供應', 'Supplied by ureteric branches of the superior and inferior vesical arteries'),
+    作用: e('尿液由此噴入膀胱；斜行穿壁的構造與膀胱收縮時被壓閉，構成防止尿液逆流的活門', 'Urine spurts into the bladder here, and the oblique course through the wall, which is compressed when the bladder contracts, acts as a valve against reflux'),
+  },
+  'interureteric crest': {
+    位置: e('膀胱三角的上緣，是橫過膀胱底、連接左右兩個輸尿管口的黏膜隆起', 'The upper edge of the trigone, a ridge of mucosa across the base of the bladder joining the two ureteric orifices'),
+    組成: e('由輸尿管末段的肌纖維向內延伸並與三角肌層相連，使黏膜隆起成嵴', 'Raised by muscle fibres of the lower ureters that run inward and blend with the muscle of the trigone'),
+    毗鄰: e('嵴的前方是光滑的膀胱三角，後方是有皺褶的膀胱底其餘黏膜', 'In front of the crest lies the smooth trigone and behind it the folded mucosa of the rest of the base'),
+    作用: e('膀胱鏡下是尋找輸尿管口的標誌；肌纖維收縮可帶動輸尿管口並助其閉合', 'A landmark for finding the ureteric orifices at cystoscopy; contraction of its fibres helps draw the orifices closed'),
+  },
+  'proximal urethra': {
+    位置: e('尿道靠近膀胱的一段，起自尿道內口：男性包括壁內部（前列腺前部）與前列腺部，女性為尿道上段', 'The part of the urethra nearest the bladder, beginning at the internal orifice: in men it includes the preprostatic and prostatic parts, in women the upper part of the urethra'),
+    組成: e('管壁內襯移行上皮，周圍有平滑肌；男性被前列腺環繞，並有尿道內括約肌在上端', 'Lined by transitional epithelium with surrounding smooth muscle; in men it is surrounded by the prostate with the internal urethral sphincter at its upper end'),
+    毗鄰: e('男性被前列腺包圍；女性前方為恥骨聯合，後方貼陰道前壁', 'Enclosed by the prostate in men; in women the pubic symphysis is in front and the anterior vaginal wall behind'),
+    血液供應: e('膀胱下動脈與前列腺動脈（女性為陰道動脈與內陰動脈的分支）', 'Inferior vesical and prostatic arteries (in women, branches of the vaginal and internal pudendal arteries)'),
+    神經支配: e('下腹下神經叢的自主神經纖維', 'Autonomic fibres from the inferior hypogastric plexus'),
+    作用: e('接收膀胱排出的尿液；男性在射精時還接收精液，並因括約肌收縮而防止逆流', 'Receives urine from the bladder; in men it also receives semen during ejaculation, with the sphincter preventing backflow'),
+  },
+  'distal urethra': {
+    位置: e('尿道遠離膀胱的一段，通過骨盆底與會陰直到外口：男性包括膜部與海綿體部，女性為尿道下段', 'The part of the urethra farthest from the bladder, passing through the pelvic floor and perineum to the external opening: in men the membranous and spongy parts, in women the lower part of the urethra'),
+    組成: e('管壁在膜部被尿道外括約肌環繞；上皮由移行上皮漸轉為柱狀，近外口處為複層鱗狀上皮', 'The wall is surrounded by the external urethral sphincter at the membranous part, and the epithelium changes from transitional to columnar and, near the opening, to stratified squamous'),
+    毗鄰: e('男性經會陰膜後被尿道海綿體包裹並進入陰莖；女性開口於陰道前庭，位於陰蒂下方與陰道口上方', 'In men it passes through the perineal membrane and is then enclosed by the corpus spongiosum into the penis; in women it opens in the vestibule below the clitoris and above the vaginal opening'),
+    血液供應: e('內陰動脈的分支（尿道球動脈、尿道動脈與陰莖背動脈）', 'Branches of the internal pudendal artery, including the artery of the bulb, urethral artery and dorsal artery of the penis'),
+    神經支配: e('陰部神經的分支，尿道外括約肌由其會陰支支配', 'Branches of the pudendal nerve, with the external urethral sphincter supplied by its perineal branch'),
+    作用: e('把尿液（男性亦含精液）送出體外，並由外括約肌讓人可隨意控制排尿', 'Carries urine (and semen in men) to the exterior, with the external sphincter allowing voluntary control of voiding'),
+  },
+  'uvula of bladder': {
+    位置: e('男性膀胱尿道內口後緣的小隆起，位於膀胱三角的前下頂端', 'A small elevation behind the internal urethral orifice in men, at the anteroinferior apex of the trigone'),
+    組成: e('由前列腺中葉向上頂起膀胱黏膜形成，表面被覆與三角相同的光滑黏膜', 'Produced by the median lobe of the prostate pushing up the bladder mucosa, covered by the same smooth mucosa as the trigone'),
+    毗鄰: e('位於尿道內口後方，下方是前列腺中葉', 'Behind the internal urethral orifice, with the median lobe of the prostate below it'),
+    作用: e('前列腺中葉增生時此隆起增大，像活門般阻塞尿道內口而造成排尿困難', 'When the median lobe enlarges the bulge grows and can block the internal urethral orifice like a valve, causing difficulty in passing urine'),
+  },
+  'intramural (preprostatic) part of urethra': {
+    位置: e('男性尿道的起始段，位於膀胱頸壁內與前列腺底之上，故稱壁內部（前列腺前部），長約一公分以內', 'The first part of the male urethra, within the wall of the bladder neck above the base of the prostate, which is why it is called intramural or preprostatic; only about a centimetre long or less'),
+    組成: e('周圍由平滑肌環繞，形成尿道內括約肌；管壁內襯移行上皮', 'Surrounded by smooth muscle forming the internal urethral sphincter, and lined by transitional epithelium'),
+    毗鄰: e('上接尿道內口，下續前列腺部；周圍被前列腺底與膀胱頸的肌層包圍', 'Continuous above with the internal urethral orifice and below with the prostatic urethra, surrounded by muscle of the bladder neck and the base of the prostate'),
+    血液供應: e('膀胱下動脈的分支', 'Branches of the inferior vesical artery'),
+    神經支配: e('交感神經（下腹神經）使括約肌收縮；來自下腹下神經叢', 'Sympathetic fibres from the hypogastric nerves and inferior hypogastric plexus contract the sphincter'),
+    作用: e('射精時收縮閉合，防止精液逆流入膀胱；此括約肌受損可造成逆行射精', 'Contracts during ejaculation to stop semen flowing back into the bladder; damage to it can cause retrograde ejaculation'),
+  },
+  'intermediate (membranous) part of urethra': {
+    位置: e('男性尿道穿過會陰膜與會陰深袋的一段，位於前列腺尖與陰莖球之間，約一至二公分，是男性尿道最短也最固定的部分', 'The part of the male urethra that passes through the perineal membrane and deep perineal pouch between the apex of the prostate and the bulb of the penis, about 1–2 cm long, the shortest and most fixed part'),
+    組成: e('管壁被尿道外括約肌（骨骼肌）環繞，可隨意控制排尿；管腔窄，內襯柱狀上皮', 'The wall is surrounded by the external urethral sphincter, a skeletal muscle under voluntary control; the lumen is narrow and lined by columnar epithelium'),
+    毗鄰: e('上方接前列腺尖，下方續為陰莖球內的球部尿道；後外側有尿道球腺，其導管穿過會陰膜', 'The apex of the prostate lies above and the bulbar urethra in the bulb of the penis below; the bulbourethral glands lie behind and to the sides, their ducts passing through the perineal membrane'),
+    血液供應: e('內陰動脈的分支，並有膀胱下動脈與前列腺動脈的分支', 'Branches of the internal pudendal artery and of the inferior vesical and prostatic arteries'),
+    神經支配: e('外括約肌由陰部神經的會陰支支配', 'The external sphincter is supplied by the perineal branch of the pudendal nerve'),
+    作用: e('輸送尿液並以外括約肌控制排尿；骨盆骨折時此段較易撕裂', 'Conducts urine and controls voiding through the external sphincter; this part is prone to tearing in pelvic fractures'),
+  },
+  'bulbar urethra': {
+    位置: e('男性尿道海綿體部的起始段，位於會陰淺袋內的陰莖球中，起自會陰膜下方，管腔在此稍為擴大', 'The first part of the spongy urethra, within the bulb of the penis in the superficial perineal pouch, beginning below the perineal membrane, where the lumen is slightly dilated'),
+    組成: e('被尿道海綿體包圍；尿道球腺的導管開口於此段的管壁', 'Surrounded by the corpus spongiosum; the ducts of the bulbourethral glands open into its wall'),
+    毗鄰: e('上方緊接會陰膜，下方覆有球海綿體肌，位置在會陰中央腱前方、會陰皮膚之下', 'The perineal membrane lies above, bulbospongiosus covers it below, and it lies in front of the perineal body just under the skin of the perineum'),
+    血液供應: e('尿道球動脈與尿道動脈（內陰動脈的分支）', 'The artery of the bulb and the urethral artery, branches of the internal pudendal artery'),
+    神經支配: e('陰部神經的會陰支與陰莖背神經傳導感覺', 'Sensation travels in the perineal branch of the pudendal nerve and the dorsal nerve of the penis'),
+    作用: e('輸送尿液與精液；位置貼近會陰表面，騎跨傷容易使此段受傷，造成尿液外漏到會陰淺袋', 'Conveys urine and semen; being close to the perineal surface it is liable to injury in straddle injuries, with urine leaking into the superficial perineal pouch'),
+  },
+  'navicular fossa': {
+    位置: e('男性尿道末端在龜頭內的擴大部分，位於尿道外口之內，是尿道最靠近外口的一段', 'The dilated terminal part of the male urethra within the glans penis, just inside the external urethral orifice'),
+    組成: e('管腔在此向上下略擴張，內襯複層鱗狀上皮；頂壁有小的黏膜陷凹與尿道腺的開口', 'The lumen widens here, lined by stratified squamous epithelium, with small mucosal pits and openings of urethral glands in its roof'),
+    毗鄰: e('被龜頭的海綿組織包圍，遠端以尿道外口與外界相通', 'Surrounded by the erectile tissue of the glans and opening to the exterior at the external urethral orifice'),
+    血液供應: e('陰莖背動脈與尿道動脈（內陰動脈的分支）', 'The dorsal artery of the penis and the urethral artery, branches of the internal pudendal artery'),
+    神經支配: e('陰莖背神經（陰部神經的分支）', 'The dorsal nerve of the penis, a branch of the pudendal nerve'),
+    作用: e('輸送尿液與精液到外口；插入導尿管時應注意此處的陷凹，避免器械損傷黏膜', 'Carries urine and semen to the opening; when a catheter is passed the pits here should be borne in mind to avoid mucosal injury'),
+  },
+  'urethral crest': {
+    位置: e('男性前列腺部尿道後壁正中的縱行黏膜隆起，由膀胱頸向下延伸到膜部尿道的上端', 'A longitudinal ridge of mucosa in the midline of the back wall of the prostatic urethra, running down from the bladder neck to the top of the membranous urethra'),
+    組成: e('由黏膜與其下的結締組織及肌纖維隆起而成；中段隆起最高的地方是精阜，兩側的凹溝是前列腺竇', 'Raised by mucosa with underlying connective tissue and muscle fibres; its highest point in the middle is the seminal colliculus, and the grooves on either side are the prostatic sinuses'),
+    毗鄰: e('兩側的前列腺竇有前列腺導管開口，嵴位於前列腺後葉的前方', 'The prostatic ducts open into the sinuses on either side, and the crest lies in front of the posterior part of the prostate'),
+    作用: e('使尿道管腔呈新月形；是經尿道內視鏡檢查與前列腺手術時辨認位置的標誌', 'Gives the lumen a crescent shape and serves as a landmark during urethroscopy and prostate surgery'),
+  },
+  'seminal colliculus': {
+    位置: e('男性前列腺部尿道後壁的圓形隆起，位於尿道嵴的中段，大約在前列腺部尿道的中點', 'A rounded elevation on the back wall of the prostatic urethra, at the middle of the urethral crest, about the midpoint of the prostatic urethra'),
+    組成: e('頂端中央有前列腺小囊的開口，兩側各有一個射精管開口', 'The opening of the prostatic utricle lies at its centre, with an opening of an ejaculatory duct on each side'),
+    毗鄰: e('兩側的前列腺竇有前列腺導管開口；其下方是前列腺的後葉與外圍區', 'The prostatic ducts open into the sinuses on either side, and the posterior part and peripheral zone of the prostate lie beneath it'),
+    作用: e('射精時精子與精囊液由射精管在此進入尿道；是前列腺部尿道內視鏡檢查的重要標誌，也是切除前列腺時保護括約肌的定位點', 'Sperm and seminal fluid enter the urethra here from the ejaculatory ducts during ejaculation; it is an important landmark at urethroscopy and a guide for protecting the sphincter in prostate surgery'),
+  },
+  'prostatic utricle': {
+    位置: e('位於精阜中央、向上深入前列腺內的小盲囊，開口於前列腺部尿道的後壁', 'A small blind pouch opening at the centre of the seminal colliculus on the back wall of the prostatic urethra and extending up into the prostate'),
+    組成: e('長度只有數毫米的黏膜囊袋，兩側是射精管的開口；是胚胎時期副中腎管末端的殘跡，相當於女性的子宮與陰道上部', 'A mucosal sac only a few millimetres long with the ejaculatory ducts opening on either side; a remnant of the lower ends of the paramesonephric ducts, corresponding to the uterus and upper vagina in women'),
+    毗鄰: e('位於前列腺的中央，前方是前列腺的前方肌纖維基質，後方為射精管與前列腺後部', 'In the middle of the prostate, with the fibromuscular stroma in front and the ejaculatory ducts and posterior prostate behind'),
+    作用: e('沒有明確的生理功能；囊腫或感染時可造成不適，並可能影響射精管通暢', 'No definite physiological function; a cyst or infection can cause symptoms and may obstruct the ejaculatory ducts'),
+  },
+  'peripheral zone of prostate': {
+    位置: e('前列腺位於後方與兩側的區域，包繞中央區與尿道的後外側，直腸指診時可由直腸前壁摸到', 'The part of the prostate at the back and sides, wrapping behind and around the central zone and urethra, and reachable through the anterior rectal wall on digital rectal examination'),
+    組成: e('腺體組織，約占腺體的七成，導管開口於精阜兩側的前列腺竇', 'Glandular tissue making up roughly seven tenths of the gland, with ducts opening into the prostatic sinuses beside the seminal colliculus'),
+    毗鄰: e('後方隔著直腸膀胱筋膜緊貼直腸前壁；前方與內側鄰中央區與過渡區', 'Behind it the rectovesical fascia separates it from the front wall of the rectum; in front and medially lie the central and transition zones'),
+    血液供應: e('膀胱下動脈與直腸中動脈的前列腺支', 'Prostatic branches of the inferior vesical and middle rectal arteries'),
+    神經支配: e('前列腺神經叢（下腹下神經叢的延續）', 'The prostatic plexus, a continuation of the inferior hypogastric plexus'),
+    作用: e('分泌前列腺液；是前列腺癌最常發生的區域，也是慢性前列腺炎常波及的部位', 'Secretes prostatic fluid; it is the region where prostate cancer most often arises and is commonly affected in chronic prostatitis'),
+  },
+  'central zone of prostate': {
+    位置: e('位於前列腺底部、呈楔形，包圍兩條射精管通過前列腺的部分，在外圍區的前方與過渡區的後上方', 'A wedge of tissue in the base of the prostate surrounding the ejaculatory ducts as they pass through the gland, in front of the peripheral zone and behind and above the transition zone'),
+    組成: e('腺體組織，約占腺體的四分之一；射精管穿過其中並開口於精阜', 'Glandular tissue making up about a quarter of the gland, traversed by the ejaculatory ducts that open at the seminal colliculus'),
+    毗鄰: e('上方鄰膀胱底與精囊；後方與外側被外圍區包繞；前方是過渡區', 'The base of the bladder and the seminal vesicles lie above it, the peripheral zone surrounds it behind and to the sides, and the transition zone lies in front'),
+    血液供應: e('膀胱下動脈的前列腺支', 'Prostatic branches of the inferior vesical artery'),
+    神經支配: e('前列腺神經叢', 'The prostatic plexus'),
+    作用: e('分泌前列腺液並與射精管的排出有關；這個區域發生癌的機會比外圍區低', 'Secretes prostatic fluid and is related to the discharge of the ejaculatory ducts; cancer arises here less often than in the peripheral zone'),
+  },
+  'transition zone of prostate': {
+    位置: e('位於前列腺中央、環繞尿道在精阜以上的一段（前列腺近端部），兩側各一葉', 'The central part of the prostate surrounding the urethra above the seminal colliculus, with one lobe on each side'),
+    組成: e('腺體組織，在年輕成人只占很小一部分（約百分之五）；隨年齡增生而明顯增大', 'Glandular tissue forming only a small proportion in young adults (about five per cent) that enlarges markedly with age'),
+    毗鄰: e('位於尿道兩側，後方為中央區與外圍區，前方為前方的纖維肌肉基質', 'Lies on either side of the urethra, with the central and peripheral zones behind and the anterior fibromuscular stroma in front'),
+    血液供應: e('膀胱下動脈的尿道支與前列腺支', 'Urethral and prostatic branches of the inferior vesical artery'),
+    神經支配: e('前列腺神經叢', 'The prostatic plexus'),
+    作用: e('是良性前列腺增生最常發生的區域，增大後壓迫前列腺部尿道而造成排尿困難；也可發生癌，但比外圍區少', 'The usual site of benign prostatic hyperplasia, whose enlargement compresses the prostatic urethra and makes urination difficult; cancer can also arise here but less often than in the peripheral zone'),
+  },
+});
+CARD_EXTRAS['left ureteric orifice'] = CARD_EXTRAS['ureteric orifice'];
+CARD_EXTRAS['right ureteric orifice'] = CARD_EXTRAS['ureteric orifice'];
+// ===== PA1 end =====
+
 // ===== CA2 begin: abdominal grade-C items: colon wall features, sigmoid colon, splenic ligaments, duodenal fossae, small-bowel mucosa, pancreatic islets, splenic hilum, diaphragm crus, central tendon and hiatuses (card batch CA2). Standard anatomy only; a field we are not sure of stays out. =====
 Object.assign(CARD_EXTRAS, {
   'taenia coli': {
@@ -4021,6 +4196,9 @@ Object.assign(CARD_EXTRAS, {
   },
 });
 CARD_EXTRAS['lesser sac (omental bursa)'] = CARD_EXTRAS['lesser sac'];
+// PA1: left/right aliases of the ureterovesical junction card (defined above)
+CARD_EXTRAS['left ureterovesical junction'] = CARD_EXTRAS['ureterovesical junction (entrance to bladder)'];
+CARD_EXTRAS['right ureterovesical junction'] = CARD_EXTRAS['ureterovesical junction (entrance to bladder)'];
 CARD_EXTRAS['hepatorenal recess'] = CARD_EXTRAS["hepatorenal recess (morison's pouch)"];
 CARD_EXTRAS['superficial perineal fascia'] = CARD_EXTRAS["colles' fascia (superficial perineal fascia)"];
 CARD_EXTRAS['cricopharyngeus'] = CARD_EXTRAS['cricopharyngeus (upper esophageal sphincter)'];
