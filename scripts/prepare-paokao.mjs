@@ -81,6 +81,8 @@ function bind(id, s) {
   if (s.kind === 'landmark' && host && /^(?:(?:Left|Right) hip bone|Sacrum|Coccyx)$/.test(host.name)) return;
   // A landmark on a rib, costal cartilage or the sternum (costal margin, jugular notch) bends with the thoracic cage in trunk motion like the bone under it (app/biomechanics-v2/body-motion.ts blends those by height).
   if (s.kind === 'landmark' && host && /\b(rib|costal cartilage|sternum|manubrium|xiphoid)\b/i.test(host.name)) { bindings.trunkBlend[id] = {name: s.name, host: host.id, hostName: host.name}; return; }
+  // A landmark on a cervical vertebra rides that vertebra's frame of the head rig, also where its centre lies below the band the region rule below calls head and neck (the transverse foramina of C6 and C7).
+  if (s.kind === 'landmark' && host && /^(?:Atlas|Axis|(?:Third|Fourth|Fifth|Sixth|Seventh) cervical vertebra)$/.test(host.name) && bodyJson[host.id]) { bindings.body[id] = {name: s.name, rig: 'head', frame: bodyJson[host.id].frame}; return; }
   if ((region === 'upper-limb' || hostWord || axillaryBranch) && (side === 'left' || side === 'right')) {
     bindings.tissue[id] = {name: s.name, side, profile: ARM_PROFILE[hostWord] ?? 'path'};
   } else if (region === 'lower-limb' && (side === 'left' || side === 'right')) {

@@ -363,5 +363,59 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
     ['The small triangular soft area at the back of the top of the infant skull, where the sagittal suture meets the lambdoid suture; it closes within the first two to three months of life', '嬰兒顱頂後方、矢狀縫與人字縫相會處的小三角形軟區；多在出生後兩至三個月內閉合'],
     ['It is much smaller than the anterior fontanelle and is not easily felt after the first few weeks', '遠小於前囟門，出生數週後不易摸到']);
 
+
+  // ================= Fourth batch (2026-12): more sutures, spines, eminences, the orbital margin, the external occipital crest and others (all measured on the mesh, approximate)
+  const SPH_B = 'Sphenoid bone', NL = 'Left nasal bone', NR = 'Right nasal bone', ML = 'Left maxilla', MR = 'Right maxilla', PLT = 'Left palatine bone', PRT = 'Right palatine bone';
+  mark('Frontonasal suture', '額鼻縫', () => [{bone: FR, geometry: contact(FR, [NL, NR], 1.3, ([x, y, z]) => z > 55)}, {bone: NL, geometry: contact(NL, [FR], 1.3)}, {bone: NR, geometry: contact(NR, [FR], 1.3)}], ['Between the frontal bone and the two nasal bones', '額骨與兩側鼻骨之間'],
+    ['The joint across the root of the nose, between the lower edge of the frontal bone and the upper edges of the two nasal bones; its midpoint is the nasion', '橫過鼻根的骨縫，介於額骨下緣與兩側鼻骨上緣之間；其中點為鼻根點'],
+    ['It meets the internasal suture and the frontomaxillary sutures at the nasion', '在鼻根點與鼻間縫及額上頜縫相會']);
+  mark('Internasal suture', '鼻間縫', () => [{bone: NL, geometry: contact(NL, [NR], 1.3)}, {bone: NR, geometry: contact(NR, [NL], 1.3)}], ['Between the two nasal bones', '兩側鼻骨之間'],
+    ['The vertical joint in the midline between the inner edges of the two nasal bones', '位於正中線、兩側鼻骨內緣之間的垂直骨縫'],
+    ['It runs down from the nasion along the bridge of the nose', '由鼻根點沿鼻樑向下走行']);
+  mark('Intermaxillary suture', '頜間縫', () => [{bone: ML, geometry: contact(ML, [MR], 1.3)}, {bone: MR, geometry: contact(MR, [ML], 1.3)}], ['Between the two maxillae', '兩側上頜骨之間'],
+    ['The midline joint between the two maxillae, running from the lower edge of the piriform aperture down between the central incisor teeth and back along the middle of the hard palate', '兩側上頜骨在正中線相接的骨縫，由梨狀孔徑下緣向下經上中門齒之間，再沿硬顎正中向後'],
+    ['The anterior nasal spine lies on it; the incisive foramen opens on it', '前鼻棘位於其上；門齒孔開口於其上']);
+  for (const S of SIDES) {
+    const MB = S.sx > 0 ? ML : MR, PB2 = S.sx > 0 ? PLT : PRT;
+    mark(...sided(S, 'palatomaxillary suture', '顎上頜縫'), () => [{bone: MB, geometry: contact(MB, [PB2], 1.3, ([x, y, z]) => y < 1575)}, {bone: PB2, geometry: contact(PB2, [MB], 1.3, ([x, y, z]) => y < 1575)}], ['Between the maxilla and the palatine bone', '上頜骨與顎骨之間'],
+      ['The transverse joint across the hard palate, between the palatine process of the maxilla in front and the horizontal plate of the palatine bone behind', '橫過硬顎的骨縫，前方為上頜骨顎突，後方為顎骨水平板'],
+      ['It lies in front of the greater palatine foramen', '位於顎大孔前方']);
+    mark(...sided(S, 'spine of sphenoid bone', '蝶骨棘'), () => [{bone: SPH_B, geometry: dot(SPH_B, S.sx * 30.2, 1581, -8, 3.4)}], ['At the back of the greater wing of the sphenoid bone', '蝶骨大翼後方'],
+      ['The small pointed spur at the back and lower edge of the greater wing, just behind the foramen spinosum', '蝶骨大翼後下緣、棘孔後方的小尖突'],
+      ['The sphenomandibular ligament and the tensor veli palatini attach near it; the chorda tympani and the auriculotemporal nerve pass close to it', '蝶下頜韌帶與顎帆張肌附著於其附近；鼓索神經與耳顳神經由其旁經過']);
+    mark(...sided(S, 'superciliary arch', '眉弓'), () => [{bone: FR, geometry: dot(FR, S.sx * 19, 1634, 76, 7.5, .0004)}], ['On the frontal bone, above the medial part of the orbit', '額骨，眼眶內側上方'],
+      ['The curved ridge above the medial end of each orbital margin, that gives the eyebrow its bony support; usually more marked in men', '位於眼眶內側上緣上方的弧形隆起，為眉毛提供骨性支撐；男性通常較明顯'],
+      ['The corrugator supercilii arises from it and the orbicularis oculi attaches near it', '皺眉肌起於其上，眼輪匝肌附著於其附近']);
+    mark(...sided(S, 'frontal eminence', '額隆突'), () => [{bone: FR, geometry: dot(FR, S.sx * 18, 1658, 72, 9)}], ['On the frontal bone, above the superciliary arch', '額骨，眉弓上方'],
+      ['The rounded bulge on each side of the forehead, about 3 cm above the eyebrow; it is the point of greatest growth of the frontal bone in the child', '前額兩側、約在眉上 3 公分的圓形隆起；是兒童時期額骨生長最明顯的部位'],
+      ['It is most obvious in the infant and the child', '以嬰兒與兒童最明顯']);
+    mark(...sided(S, 'parietal eminence', '頂骨隆突'), () => [{bone: PB(S), geometry: dot(PB(S), S.sx * 75.5, 1638.5, -37, 9)}], ['On the outer surface of the parietal bone', '頂骨外面'],
+      ['The rounded bulge in the middle of the outer surface of the parietal bone, where the bone grows most in the infant; the widest part of the skull is near it', '頂骨外面中央的圓形隆起，是嬰兒時期頂骨生長最明顯處；顱骨最寬處就在其附近'],
+      ['The superior and inferior temporal lines curve below it', '上、下顳線在其下方彎過']);
+  }
+  mark('Anterior nasal spine', '前鼻棘', () => [{bone: ML, geometry: dot(ML, 0, 1556.7, 79, 3.2)}], ['At the lower margin of the piriform aperture, in the midline', '梨狀孔徑下緣正中'],
+    ['The sharp bony point that projects forward in the midline at the lower edge of the piriform aperture, formed by the two maxillae', '梨狀孔徑下緣正中向前突出的尖形骨點，由兩側上頜骨構成'],
+    ['The nasal septum and the depressor septi nasi attach to it', '鼻中隔與降鼻中隔肌附著於其上']);
+  mark('Posterior nasal spine', '後鼻棘', () => [{bone: PLT, geometry: dot(PLT, 0, 1556, 27.7, 3.2)}], ['At the back of the hard palate, in the midline', '硬顎後緣正中'],
+    ['The sharp point that projects backward in the midline at the back of the hard palate, formed by the two palatine bones', '硬顎後緣正中向後突出的尖點，由兩側顎骨構成'],
+    ['The musculus uvulae arises from it and the soft palate is attached to the edge beside it', '懸壅垂肌起於其上；軟顎附著於其旁的邊緣']);
+  mark('External occipital crest', '枕外嵴', () => [{bone: OCC, geometry: along(OCC, [[0, 1594, -110.6], [0, 1586, -106], [0, 1578, -98], [0, 1570, -86], [0, 1565, -76]].map(([x, y, z]) => surf(OCC, P(x, y, z))), .0022)}], ['On the outer surface of the occipital bone, in the midline', '枕骨外面正中線'],
+    ['The ridge that runs down in the midline from the external occipital protuberance to the foramen magnum', '由枕外隆凸沿正中線向下延伸到枕骨大孔的骨嵴'],
+    ['The nuchal ligament attaches along it', '項韌帶附著於其上']);
+  // orbital margins: an oval centred at x 30, y 1601 (millimetres, seen from the front), at the front of the orbit
+  for (const S of SIDES) {
+    const sx = S.sx, ob = ([x, y, z]) => z >= 36 && Math.hypot((sx * x - 30) / 19.5, (y - 1601) / 20.5), bonesUp = [FR], bonesLow = [S.sx > 0 ? ML : MR, `${S.w} zygomatic bone`];
+    const ring = (bones, sel, off = .0004) => bones.map(bone => ({bone, geometry: where(bone, c => { const e = ob(c); return e && e > .86 && e < 1.14 && sel(c[1]); }, c => { const e = ob(c); return e && e > .7 && e < 1.3 && sel(c[1]); }, {off})}));
+    mark(...sided(S, 'supraorbital margin', '眶上緣'), () => ring(bonesUp, y => y >= 1601), ['The upper edge of the orbit, on the frontal bone', '眼眶上緣，位於額骨'],
+      ['The sharp upper rim of the orbit, which carries the supraorbital foramen or notch at about the junction of its inner and middle thirds', '眼眶銳利的上緣，在內側與中間三分之一交界附近有眶上孔或眶上切跡'],
+      ['The eyebrow lies along it; the supraorbital nerve and vessels cross it to the forehead', '眉毛位於其上；眶上神經與血管越過它到前額']);
+    mark(...sided(S, 'infraorbital margin', '眶下緣'), () => ring(bonesLow, y => y < 1601), ['The lower edge of the orbit, formed by the maxilla and the zygomatic bone', '眼眶下緣，由上頜骨與顴骨構成'],
+      ['The lower rim of the orbit; the infraorbital foramen lies about a centimetre below it, in line with the supraorbital notch', '眼眶的下緣；眶下孔位於其下方約 1 公分，與眶上切跡約在同一垂直線上'],
+      ['The levator labii superioris arises just below it', '上唇提肌起於其下方']);
+    mark(...sided(S, 'orbital margin', '眶緣'), () => ring([...bonesUp, ...bonesLow], () => true, .0002), ['The edge of the entrance of the orbit, formed by the frontal bone, the maxilla and the zygomatic bone', '眼眶入口的邊緣，由額骨、上頜骨與顴骨構成'],
+      ['The four-sided rim that surrounds the front opening of the orbit and protects the eyeball', '圍繞眼眶前方開口、保護眼球的四邊形骨緣'],
+      ['The orbital septum attaches to it', '眶隔附著於其上']);
+  }
+
   return out;
 }

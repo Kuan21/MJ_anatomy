@@ -78,7 +78,7 @@ const expected = {
     plain: ['Right atrium', 'Right ventricle', 'Left atrium', 'Left ventricle', 'Right coronary artery', 'Left coronary artery', 'Anterior interventricular artery', 'Circumflex artery', 'Great cardiac vein', 'Middle cardiac vein', 'Coronary sinus', 'Superior vena cava', 'Inferior vena cava', 'Pulmonary trunk', 'Ascending aorta', 'Anterior papillary muscle of right ventricle', 'Posterior papillary muscle of left ventricle'],
   },
   'head-neck': {
-    count: [520, 680],   // the atlas, face and neck packages plus the head-and-neck structures of the course-summary package
+    count: [520, 780],   // the atlas, face and neck packages plus the head-and-neck structures of the course-summary package (including the bone-surface marks of the skull)
     names: ['Maxilla', 'Temporal bone', 'Sternocleidomastoid', 'Masseter', 'Temporalis', 'Optic nerve (II)', 'Facial nerve (VII)', 'Vagus nerve (X)', 'External carotid artery', 'Internal jugular vein', 'Vertebral artery', 'Sclera', 'Lens'],
     plain: ['Frontal bone', 'Mandible', 'Occipital bone', 'Hyoid bone', 'Atlas', 'Axis', 'Tongue', 'Thyroid cartilage', 'Epiglottis'],
   },

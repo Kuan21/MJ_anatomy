@@ -2,13 +2,13 @@
 
 此檔由 `node scripts/report-quiz-headneck.mjs` 產生，請勿手改（排除與分組由 `scripts/prepare-quiz.mjs` 依 `app/quiz/headneck.ts` 的規則決定；說明見 `docs/quiz-head-neck.md`）。來源是主站已有的頭頸構造（圖譜、面部與補充肌肉、神經疊圖、頸部血管、補充結構包、關節組織），沒有新增或修改任何 3D 模型。腦的構造不在這裡（有獨立的「腦」Quiz）。
 
-可出題：689 個構造（左右分開計），去掉左右後 384 個名稱。不出題：298 項（逐項列在下方，原因見各小節）。
+可出題：710 個構造（左右分開計），去掉左右後 397 個名稱。不出題：309 項（逐項列在下方，原因見各小節）。
 
 ## 各區段 × 類別（格內為「構造數 / 去掉左右後的名稱數」）
 
 | 區段 | 骨 | 肌肉 | 神經 | 動脈 | 靜脈 | 韌帶與筋膜 | 關節 | 特殊空間與孔 | 器官結構 | 合計 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 顱骨與下頜 | 131 / 82 | — | — | — | — | — | 10 / 5 | 41 / 22 | — | 182 / 109 |
+| 顱骨與下頜 | 152 / 95 | — | — | — | — | — | 10 / 5 | 41 / 22 | — | 203 / 122 |
 | 頸椎與舌骨 | 19 / 17 | — | — | — | — | 2 / 1 | — | — | — | 21 / 18 |
 | 面部與咀嚼肌 | — | 51 / 26 | — | — | — | 1 / 1 | — | — | — | 52 / 27 |
 | 頸部肌肉 | — | 77 / 39 | — | — | — | — | — | 2 / 1 | — | 79 / 40 |
@@ -16,17 +16,17 @@
 | 口、鼻、咽與喉 | — | 38 / 20 | — | — | — | 13 / 9 | 2 / 1 | — | 79 / 48 | 132 / 78 |
 | 腦神經與頸神經 | — | — | 117 / 59 | — | — | — | — | — | — | 117 / 59 |
 | 頭頸血管 | — | — | — | 48 / 24 | 2 / 1 | — | — | — | — | 50 / 25 |
-| 全部頭頸 | 150 / 99 | 180 / 92 | 117 / 59 | 48 / 24 | 2 / 1 | 22 / 14 | 12 / 6 | 43 / 23 | 115 / 66 | 689 / 384 |
+| 全部頭頸 | 171 / 112 | 180 / 92 | 117 / 59 | 48 / 24 | 2 / 1 | 22 / 14 | 12 / 6 | 43 / 23 | 115 / 66 | 710 / 397 |
 
 類別對照：顱骨、頸椎、舌骨與鼻甲 → 骨；面部、咀嚼、頸部、眼外、咽喉與舌肌 → 肌肉；腦神經與頸神經 → 神經；動脈、靜脈 → 動脈、靜脈；顳顎關節的關節囊、關節盤與韌帶 → 關節；莖突舌骨韌帶、甲狀舌骨膜、聲帶韌帶、咽縫、帽狀腱膜與眼的制止韌帶等 → 韌帶與筋膜；眼球與淚器、舌、牙與牙齦、唾液腺、喉軟骨、鼻軟骨、會厭、氣管 → 器官結構；枕下三角 → 特殊空間與孔。沿用現有類別，沒有新增類別。
 
 ## 資料卡
 
-資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：502 / 689；部分欄位有資料：125；完全沒有資料：62。完整的缺漏清單在 `docs/quiz-card-gaps.md`。
+資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：523 / 710；部分欄位有資料：125；完全沒有資料：62。完整的缺漏清單在 `docs/quiz-card-gaps.md`。
 
 | 系統 | 構造數 | 欄位齊全 | 部分有資料 | 完全沒有資料 |
 | --- | --- | --- | --- | --- |
-| 骨骼 | 191 | 156 | 29 | 6 |
+| 骨骼 | 212 | 177 | 29 | 6 |
 | 肌肉 | 180 | 168 | 12 | 0 |
 | 神經 | 117 | 30 | 82 | 5 |
 | 動脈 | 48 | 42 | 2 | 4 |
@@ -251,17 +251,23 @@
 - Right internal carotid artery [right]
 - Right internal jugular vein [right]
 
-### 另一個來源已經有同一條構造（神經串流的完整走向取代圖譜較短的一段），只保留一個（32）
+### 另一個來源已經有同一條構造（神經串流的完整走向取代圖譜較短的一段），只保留一個（41）
 
 - Anterior fontanelle（前囟門）
 - Clivus（斜坡）
+- Frontonasal suture（額鼻縫）
+- Intermaxillary suture（頜間縫）
+- Internasal suture（鼻間縫）
 - Left anterior ethmoidal foramen（左前篩孔） [left]
 - Left choana（左後鼻孔） [left]
 - Left hard palate（左硬顎） [left]
 - Left inferior orbital fissure（左下眶裂） [left]
 - Left inferior temporal line（左下顳線） [left]
+- Left infraorbital margin（左眶下緣） [left]
 - Left ophthalmic nerve [left]
 - Left optic nerve [left]
+- Left orbital margin（左眶緣） [left]
+- Left palatomaxillary suture（左顎上頜縫） [left]
 - Left posterior ethmoidal foramen（左後篩孔） [left]
 - Left squamous suture（左鱗狀縫） [left]
 - Left superior temporal line（左上顳線） [left]
@@ -275,8 +281,11 @@
 - Right hard palate（右硬顎） [right]
 - Right inferior orbital fissure（右下眶裂） [right]
 - Right inferior temporal line（右下顳線） [right]
+- Right infraorbital margin（右眶下緣） [right]
 - Right ophthalmic nerve [right]
 - Right optic nerve [right]
+- Right orbital margin（右眶緣） [right]
+- Right palatomaxillary suture（右顎上頜縫） [right]
 - Right posterior ethmoidal foramen（右後篩孔） [right]
 - Right squamous suture（右鱗狀縫） [right]
 - Right superior temporal line（右上顳線） [right]
@@ -357,16 +366,18 @@
 
 沒有。
 
-### 名稱與同部位其他構造重複（打出名稱沒有唯一答案）（10）
+### 名稱與同部位其他構造重複（打出名稱沒有唯一答案）（12）
 
 - Anterior fontanelle（前囟門）
 - Coronal suture（冠狀縫）
+- Frontonasal suture（額鼻縫）
 - Lambdoid suture（人字縫）
 - Left coronal suture（左冠狀縫） [left]
 - Left lambdoid suture（左人字縫） [left]
 - Posterior fontanelle（後囟門）
 - Right anterior fontanelle（右前囟門） [right]
 - Right coronal suture（右冠狀縫） [right]
+- Right frontonasal suture（右額鼻縫） [right]
 - Right lambdoid suture（右人字縫） [right]
 - Right posterior fontanelle（右後囟門） [right]
 

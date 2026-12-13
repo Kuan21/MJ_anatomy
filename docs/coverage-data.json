@@ -18264,9 +18264,9 @@
      "term": "Parietal plexus",
      "zh": "動脈周壁神經叢",
      "kind": "contained",
-     "model": "Left superior parietal lobule",
-     "source": "atlas",
-     "system": "nervous"
+     "model": "Right parietal eminence",
+     "source": "paokao",
+     "system": "skeletal"
     },
     {
      "term": "Inf. hypogastric plexus",

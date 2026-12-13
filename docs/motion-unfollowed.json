@@ -2140,41 +2140,5 @@
   "region": "trunk",
   "side": "midline",
   "y": 0.898
- },
- {
-  "id": "PK-1012",
-  "name": "Right transverse foramen",
-  "system": "skeletal",
-  "stream": "paokao",
-  "region": "trunk",
-  "side": "right",
-  "y": 1.473
- },
- {
-  "id": "PK-1013",
-  "name": "Right transverse foramen",
-  "system": "skeletal",
-  "stream": "paokao",
-  "region": "trunk",
-  "side": "right",
-  "y": 1.461
- },
- {
-  "id": "PK-1018",
-  "name": "Left transverse foramen",
-  "system": "skeletal",
-  "stream": "paokao",
-  "region": "trunk",
-  "side": "left",
-  "y": 1.473
- },
- {
-  "id": "PK-1019",
-  "name": "Left transverse foramen",
-  "system": "skeletal",
-  "stream": "paokao",
-  "region": "trunk",
-  "side": "left",
-  "y": 1.461
  }
 ]
