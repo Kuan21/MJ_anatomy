@@ -3498,6 +3498,108 @@ CARD_EXTRAS['left ureteric orifice'] = CARD_EXTRAS['ureteric orifice'];
 CARD_EXTRAS['right ureteric orifice'] = CARD_EXTRAS['ureteric orifice'];
 // ===== PA1 end =====
 
+// ===== PB1 begin: anorectal lines and flexures, rectal ampulla and folds, mesorectum, parts of the external anal sphincter (card batch PB1). Standard anatomy only; a field we are not sure of stays out. =====
+Object.assign(CARD_EXTRAS, {
+  'anorectal line': {
+    位置: e('直腸與肛管的交界，約在直腸穿過骨盆底、被恥骨直腸肌環繞處；從肛管內面看，是肛柱上端連成的環形界線', 'The junction of the rectum and the anal canal, roughly where the gut passes through the pelvic floor and is looped by puborectalis; seen from inside the canal it is the ring joining the upper ends of the anal columns'),
+    組成: e('黏膜上由直腸的平滑黏膜轉為肛柱的縱行皺襞；管壁外，肛門內括約肌的上緣、肛門外括約肌深部與恥骨直腸肌在此匯合，構成肛直腸環', 'In the mucosa it is the change from the smooth rectal lining to the longitudinal anal columns; outside the wall the upper edge of the internal anal sphincter, the deep part of the external sphincter and puborectalis meet here to form the anorectal ring'),
+    毗鄰: e('後方與下方是肛尾韌帶與坐骨肛門窩，前方在男性隔著直腸膀胱筋膜鄰近前列腺，在女性鄰近陰道下段；向下約 3–4 公分的肛管終於肛門', 'Behind and below lie the anococcygeal ligament and the ischioanal fossa; in front, the rectovesical fascia separates it from the prostate in men and the lower vagina lies near in women; the anal canal runs down from here to the anus'),
+    作用: e('是直腸與肛管功能上的分界，肛直腸環是自制的重要肌環；手術切除直腸時，此線與括約肌的關係決定能否保留肛門', 'Marks the functional boundary between rectum and anal canal; the anorectal ring is an important muscular ring for continence, and its relation to this line decides whether the sphincter can be preserved in rectal surgery'),
+  },
+  'pectinate line': {
+    位置: e('肛管內面的環形界線，由各肛瓣的下緣連成，位於肛管上、中三分之一的交界附近', 'The circular line on the inner surface of the anal canal formed by the lower margins of the anal valves, lying near the junction of the upper and middle thirds of the canal'),
+    組成: e('線以上黏膜為柱狀上皮，有肛柱與肛竇；線以下為複層鱗狀上皮，覆於肛梳。此線相當於胚胎時內胚層與外胚層構成肛管的交接處', 'Above it the mucosa is columnar with anal columns and sinuses; below it the lining is stratified squamous covering the pecten. The line corresponds to where the endodermal and ectodermal parts of the canal meet in development'),
+    毗鄰: e('上接肛柱與肛竇，下接肛梳；其深面是肛門內括約肌，並與肛門外括約肌各部相鄰', 'Anal columns and sinuses lie above and the pecten below; the internal anal sphincter lies deep to it, close to the parts of the external anal sphincter'),
+    作用: e('是肛管血管、淋巴與神經分布的分界：線以上由上直腸動脈供應，靜脈回流入門靜脈，淋巴入髂內淋巴結，屬自主神經，對痛不敏感；線以下由下直腸動脈供應，靜脈回流入腔靜脈，淋巴入腹股溝淺淋巴結，由下直腸神經支配，對痛敏感。內痔與外痔、肛門癌類型也依此線區分', 'Separates the vascular, lymphatic and nerve territories of the canal: above it the superior rectal artery supplies, veins drain to the portal system, lymph goes to the internal iliac nodes and the nerves are autonomic and insensitive to pain; below it the inferior rectal artery supplies, veins drain to the caval system, lymph goes to the superficial inguinal nodes and the inferior rectal nerve supplies a pain-sensitive lining. It also separates internal from external haemorrhoids and the types of anal cancer'),
+  },
+  'anal pecten': {
+    位置: e('肛管下段、齒狀線與肛門皮膚線之間的一圈光滑帶狀區', 'The smooth ring-shaped zone of the lower anal canal between the pectinate line and the anocutaneous line'),
+    組成: e('覆以無角質的複層鱗狀上皮，沒有毛髮與皮脂腺；上緣連接肛瓣，下緣與皮膚相續', 'Lined by non-keratinised stratified squamous epithelium without hair or sebaceous glands; its upper edge joins the anal valves and its lower edge is continuous with the skin'),
+    毗鄰: e('深面是肛門內括約肌的下部與肛門外括約肌的皮下部、淺部；外側是坐骨肛門窩', 'Deep to it lie the lower part of the internal anal sphincter and the subcutaneous and superficial parts of the external anal sphincter; laterally lies the ischioanal fossa'),
+    血液供應: e('下直腸動脈（內陰動脈的分支）；靜脈經下直腸靜脈回流至腔靜脈系統，淋巴入腹股溝淺淋巴結', 'The inferior rectal artery, a branch of the internal pudendal artery; veins drain by the inferior rectal veins to the caval system and lymph goes to the superficial inguinal nodes'),
+    神經支配: e('下直腸神經（陰部神經的分支），對痛、溫、觸都敏感', 'The inferior rectal nerve, a branch of the pudendal nerve; it is sensitive to pain, temperature and touch'),
+    作用: e('構成肛管下段平滑而耐磨的內襯；肛裂多發生於此區，因感覺敏感而疼痛明顯', 'Forms the smooth, hard-wearing lining of the lower canal; anal fissures usually occur here and are painful because of its rich sensation'),
+  },
+  'anocutaneous line': {
+    位置: e('肛管下端內襯與肛門周圍皮膚的交界線，位於肛管最下緣，約與括約肌間溝同高', 'The line at the lower end of the anal canal where its lining meets the perianal skin, about level with the intersphincteric groove'),
+    組成: e('由無角質的鱗狀上皮轉為有角質、具毛髮與汗腺的皮膚；肛門內括約肌的下緣大致位於此線', 'The non-keratinised squamous lining changes to keratinised skin with hair and sweat glands; the lower border of the internal anal sphincter lies roughly at this line'),
+    毗鄰: e('上方是肛梳，下方為肛門周圍皮膚；其深面是肛門外括約肌皮下部', 'The pecten lies above and the perianal skin below; the subcutaneous part of the external anal sphincter lies deep to it'),
+    作用: e('是肛管與皮膚的分界，可由視診與觸診辨認；肛管上皮癌的部位與淋巴引流以此線劃分', 'Marks the boundary between canal and skin, recognisable on inspection and palpation; it helps decide the site and lymphatic spread of anal cancers'),
+  },
+  'perineal (anorectal) flexure': {
+    位置: e('直腸末段與肛管之間向前凸的彎曲，位於直腸穿過骨盆底處，在肛直腸交界附近', 'The forward-convex bend between the lower rectum and the anal canal, lying where the gut passes through the pelvic floor near the anorectal junction'),
+    組成: e('由恥骨直腸肌的肌帶從後方向前牽拉肛直腸交界而成，使直腸向下前走、肛管轉向下後方；平時形成近似直角的肛直腸角', 'Produced by the sling of puborectalis pulling the anorectal junction forward, so that the rectum runs down and forward while the canal turns down and backward, giving the roughly right-angled anorectal angle at rest'),
+    毗鄰: e('前方在男性是前列腺與會陰體，在女性是陰道下段與會陰體；後方是肛尾韌帶', 'In front lie the prostate and perineal body in men, or the lower vagina and perineal body in women; behind lies the anococcygeal ligament'),
+    作用: e('是維持排便自制的重要機制，與括約肌共同發揮作用；排便時恥骨直腸肌鬆弛，此角變大、肛管拉直，使糞便排出', 'An important mechanism of faecal continence together with the sphincters; at defecation puborectalis relaxes, the angle opens and the canal straightens so that stool can pass'),
+  },
+  'rectal ampulla': {
+    位置: e('直腸下段膨大的部分，位於直腸穿過骨盆底、移行為肛管之前，大部分在腹膜反折以下', 'The widened lower part of the rectum above the anorectal junction, lying mostly below the peritoneal reflection'),
+    組成: e('管腔寬大、管壁可擴張；內面有橫向的直腸橫褶，壁內有直腸內靜脈叢；外周包有直腸繫膜與直腸固有筋膜', 'A wide, distensible lumen with transverse rectal folds on its inner surface and the internal rectal venous plexus in its wall; surrounded by the mesorectum and its fascia'),
+    毗鄰: e('前方在男性隔著直腸膀胱筋膜鄰近膀胱底、精囊、輸精管壺腹與前列腺，在女性鄰近陰道後壁與子宮頸；後方是薦骨與尾骨前面；兩側是肛提肌', 'In front, the rectovesical fascia separates it from the bladder base, seminal vesicles, ampullae of the ductus deferens and prostate in men; in women the posterior vaginal wall and cervix lie in front. Behind lie the sacrum and coccyx, and at the sides the levator ani'),
+    血液供應: e('上、中、下直腸動脈；靜脈經上直腸靜脈入門靜脈系統，並經中、下直腸靜脈入腔靜脈系統', 'Superior, middle and inferior rectal arteries; veins drain by the superior rectal vein to the portal system and by the middle and inferior rectal veins to the caval system'),
+    神經支配: e('下腹下神經叢的交感與副交感纖維；骨盆內臟神經的感覺纖維傳導糞便擴張所引起的便意', 'Sympathetic and parasympathetic fibres from the inferior hypogastric plexus; sensory fibres in the pelvic splanchnic nerves carry the urge to defecate caused by distension'),
+    作用: e('暫時儲存糞便；糞便進入使其擴張，引起便意；直腸指診可在此觸到前列腺、子宮頸等鄰近構造', 'Holds stool temporarily; distension by stool causes the urge to defecate; on rectal examination the prostate, cervix and other neighbouring structures can be felt through its wall'),
+  },
+  'sacral flexure of rectum': {
+    位置: e('直腸沿薦骨與尾骨前面形成的彎曲，從直腸與乙狀結腸交界起，向下到直腸末段', 'The curve of the rectum along the front of the sacrum and coccyx, running from the rectosigmoid junction down to the lower rectum'),
+    組成: e('向前凹，與薦骨前面的凹度一致；直腸沿此曲線先向下後行，再向前行', 'Concave forward, following the hollow of the front of the sacrum; the rectum first runs downward and backward and then forward along it'),
+    毗鄰: e('後方是薦骨、尾骨與直腸後方的疏鬆結締組織間隙，內有薦前神經與血管；前方在男性是膀胱與精囊，在女性是子宮與陰道後穹窿', 'Behind lie the sacrum, coccyx and the loose connective tissue space behind the rectum with presacral nerves and vessels; in front are the bladder and seminal vesicles in men, or the uterus and posterior vaginal fornix in women'),
+    作用: e('使直腸容納於骨盆後部的凹面內；此彎曲與側方的彎曲共同使直腸內容物下行速度減緩。乙狀結腸鏡與直腸造影檢查時須順著此彎曲進行', 'Fits the rectum into the hollow of the posterior pelvis; with its side-to-side curves it slows the passage of contents. Sigmoidoscopes and rectal examinations must follow this curve'),
+  },
+  'inferior transverse rectal fold': {
+    位置: e('位於直腸壺腹下部的橫向黏膜皺襞，在三條橫褶中位置最低，多偏向左側壁；左右位置有個體差異', 'The lowest of the three transverse folds, in the lower part of the rectal ampulla, usually on the left wall, though side and level vary between people'),
+    組成: e('由黏膜、黏膜下層與環肌層構成的半月形皺襞，不含縱走肌層；只突入腸腔的一部分周徑', 'A semilunar fold of mucosa, submucosa and circular muscle without the longitudinal layer, projecting across only part of the circumference of the lumen'),
+    毗鄰: e('在中橫褶下方，位於腹膜反折以下的腹膜外直腸內；其外面是直腸繫膜與直腸固有筋膜', 'Below the middle fold, within the extraperitoneal rectum below the peritoneal reflection; outside it lie the mesorectum and its fascia'),
+    作用: e('與其他橫褶一同分段支撐糞便，避免糞便直接壓向肛管；直腸鏡檢查時是辨認深度的標誌，操作器械時須避免損傷', 'With the other folds it supports the faecal mass in stages and keeps its full weight from pressing on the anal canal; a depth landmark on proctoscopy that must be passed with care'),
+  },
+  'middle transverse rectal fold': {
+    位置: e('直腸壺腹上部的橫向黏膜皺襞，三條橫褶中最大、最恆定，位於右側前壁，約與直腸膀胱陷凹（女性為子宮直腸陷凹）底部的腹膜反折同高', 'The largest and most constant of the three transverse folds, in the upper part of the ampulla on the right anterior wall, at about the level of the peritoneal reflection at the floor of the rectovesical (in women rectouterine) pouch'),
+    組成: e('由黏膜、黏膜下層與環肌層構成的半月形皺襞，肌層較其他兩褶厚', 'A semilunar fold of mucosa, submucosa and circular muscle, with a thicker muscle layer than the other two'),
+    毗鄰: e('前方腹膜外鄰近膀胱底與精囊（女性鄰近陰道後壁）；腹膜反折的位置可作為標誌；其外面是直腸繫膜', 'In front, outside the peritoneum, it is close to the bladder base and seminal vesicles (the posterior vaginal wall in women); the peritoneal reflection is a guide to its level; the mesorectum lies outside it'),
+    作用: e('分段支撐糞便；因為與腹膜反折同高，可作為直腸鏡檢查與直腸癌手術判斷腹膜內外的參考', 'Supports the faecal mass in stages; being level with the peritoneal reflection it is a reference for judging intraperitoneal versus extraperitoneal rectum at proctoscopy and rectal cancer surgery'),
+  },
+  'superior transverse rectal fold': {
+    位置: e('位於直腸上段的橫向黏膜皺襞，在三條橫褶中位置最高，靠近直腸與乙狀結腸交界處，多偏向左側壁；左右位置有個體差異', 'The highest of the three transverse folds, in the upper rectum near the rectosigmoid junction, usually on the left wall, though side and level vary between people'),
+    組成: e('由黏膜、黏膜下層與環肌層構成的半月形皺襞；直腸上段仍有腹膜覆蓋前壁與兩側', 'A semilunar fold of mucosa, submucosa and circular muscle; at this level peritoneum still covers the front and sides of the rectum'),
+    毗鄰: e('位於直腸薦曲的上段，外面有腹膜覆蓋；其下方是中橫褶', 'Lies in the upper part of the sacral flexure and has peritoneum on its outer surface; the middle fold lies below it'),
+    作用: e('與其他橫褶一同分段支撐糞便；乙狀結腸鏡檢查時須越過此褶才能進入乙狀結腸', 'Supports the faecal mass in stages with the other folds; a sigmoidoscope must pass it to enter the sigmoid colon'),
+  },
+  'rectal valves': {
+    位置: e('直腸內面三條橫向的半月形黏膜皺襞（上、中、下橫褶）的總稱，位於直腸上段至壺腹下部，在管腔內交錯排列於左右兩側', 'The collective name for the three transverse semilunar folds (superior, middle and inferior) on the inside of the rectum, from the upper rectum to the lower ampulla, alternating between the two sides of the lumen'),
+    組成: e('每條由黏膜、黏膜下層與環肌層構成，不含縱走肌層；與直腸壁外側向內凹入的側彎相對應', 'Each is made of mucosa, submucosa and circular muscle, without the longitudinal layer, and corresponds to an inward indentation of the rectal wall at a side curve'),
+    毗鄰: e('三條橫褶由上向下依序為上橫褶、中橫褶與下橫褶；其外面是直腸繫膜與直腸固有筋膜；下方緊接肛柱與肛管', 'Taken from above downward they are the superior, middle and inferior folds; outside them lie the mesorectum and its fascia, and below them the anal columns and the anal canal'),
+    作用: e('使糞便分段停留，並支撐其重量，避免直接壓向肛管；直腸鏡與大腸鏡檢查時是辨認層面的標誌，也需小心通過以免穿孔', 'Hold the faeces in stages and bear their weight so they do not press directly on the anal canal; they are landmarks on endoscopy and must be passed carefully to avoid perforation'),
+  },
+  'mesorectum': {
+    位置: e('包繞腹膜外直腸後方與兩側的脂肪與結締組織層，從直腸與乙狀結腸交界向下，漸薄，終於骨盆底的提肛肌附近', 'The envelope of fat and connective tissue around the back and sides of the extraperitoneal rectum, running from the rectosigmoid junction down and thinning out near the levator ani on the pelvic floor'),
+    組成: e('主要為脂肪，內有上直腸動脈與靜脈的分支、直腸旁淋巴結、淋巴管與自主神經纖維；外包骨盆臟層筋膜形成的直腸固有筋膜', 'Mostly fat containing branches of the superior rectal vessels, pararectal lymph nodes, lymphatics and autonomic nerve fibres, wrapped by the visceral pelvic fascia as the fascia propria of the rectum'),
+    毗鄰: e('後方隔著骨盆壁層筋膜（薦前筋膜）與薦骨、尾骨，兩者之間為疏鬆的間隙，內有薦前靜脈叢；前方在男性隔直腸膀胱筋膜鄰近精囊與前列腺，在女性鄰近陰道後壁', 'Behind it the parietal pelvic (presacral) fascia lies on the sacrum and coccyx, with a loose plane between them containing the presacral venous plexus; in front the rectovesical fascia separates it from the seminal vesicles and prostate in men, and the posterior vaginal wall lies close in women'),
+    臨床意義: e('直腸癌的局部擴散與淋巴轉移多局限在此筋膜內，因此全直腸繫膜切除沿直腸固有筋膜與壁層筋膜之間的疏鬆層面剝離，完整切除直腸連同繫膜；此層面也容許保留位於其外的下腹下神經，減少排尿與性功能損傷', 'Local spread and lymphatic metastasis of rectal cancer tend to stay within this fascia, so total mesorectal excision dissects in the loose plane between the fascia propria and the parietal fascia and removes the rectum with its mesorectum intact; the same plane lets the hypogastric nerves outside it be preserved, limiting urinary and sexual injury'),
+  },
+  'subcutaneous part of external anal sphincter': {
+    起點: e('環繞肛管最下端的皮下，由環形肌束組成，沒有骨性附著；前後有部分纖維附於會陰體與肛尾韌帶', 'Circular fibres around the lowest end of the anal canal just under the skin, with no bony attachment; some fibres blend in front with the perineal body and behind with the anococcygeal ligament'),
+    止點: e('環形肌束在肛管下端周圍自行閉合，部分纖維止於肛門周圍皮膚', 'The fibres close in a ring around the lower end of the canal, and some end in the perianal skin'),
+    作用: e('環繞肛管下端，收縮時關閉肛門，是隨意控制排便的最下方一層', 'Surrounds the lower end of the canal and closes the anus when it contracts, the lowest layer for voluntary control of defecation'),
+    神經支配: e('下直腸神經與第四薦神經的會陰支', 'The inferior rectal nerve and the perineal branch of the fourth sacral nerve'),
+    血液供應: e('下直腸動脈（內陰動脈的分支）', 'The inferior rectal artery, a branch of the internal pudendal artery'),
+  },
+  'superficial part of external anal sphincter': {
+    起點: e('尾骨尖，經肛尾韌帶附著；是外括約肌中唯一有骨性附著的部分', 'The tip of the coccyx, through the anococcygeal ligament; it is the only part of the external sphincter attached to bone'),
+    止點: e('肌束呈橢圓形環繞肛管，向前止於會陰體，與會陰淺橫肌、球海綿體肌等的肌束相接', 'Its fibres form an oval around the canal and end in front in the perineal body, where they meet fibres of the superficial transverse perineal and bulbospongiosus muscles'),
+    作用: e('收縮時把肛管向後牽拉，關閉肛門，維持排便自制；在肛管周圍的括約肌中力量最強', 'Pulls the canal backward and closes the anus to maintain continence; it is the strongest part of the sphincter complex around the canal'),
+    神經支配: e('下直腸神經與第四薦神經的會陰支', 'The inferior rectal nerve and the perineal branch of the fourth sacral nerve'),
+    血液供應: e('下直腸動脈（內陰動脈的分支）', 'The inferior rectal artery, a branch of the internal pudendal artery'),
+  },
+  'deep part of external anal sphincter': {
+    起點: e('環繞肛管上部，環形肌束，沒有骨性附著；後方的纖維與肛尾韌帶相連，肌束與恥骨直腸肌混合', 'Circular fibres around the upper part of the anal canal without bony attachment; its fibres blend behind with the anococcygeal ligament and mix with puborectalis'),
+    止點: e('肌束在肛管上部周圍閉合成環，前方部分纖維與會陰體及會陰橫肌相交織', 'The fibres close in a ring around the upper canal, and some in front intermingle with the perineal body and transverse perineal muscles'),
+    作用: e('環繞肛管上部並與恥骨直腸肌共同構成肛直腸環，維持糞便自制；排便時放鬆', 'Encircles the upper canal and with puborectalis forms the anorectal ring that keeps continence, and relaxes at defecation'),
+    神經支配: e('下直腸神經與第四薦神經的會陰支；恥骨直腸肌部分另由提肛肌神經分支支配', 'The inferior rectal nerve and the perineal branch of the fourth sacral nerve; the adjoining puborectalis part also receives branches of the nerve to levator ani'),
+    血液供應: e('下直腸動脈（內陰動脈的分支）；上部另有中直腸動脈的小分支', 'The inferior rectal artery, a branch of the internal pudendal artery; small branches of the middle rectal artery reach its upper part'),
+  },
+});
+// ===== PB1 end =====
+
 // ===== CA2 begin: abdominal grade-C items: colon wall features, sigmoid colon, splenic ligaments, duodenal fossae, small-bowel mucosa, pancreatic islets, splenic hilum, diaphragm crus, central tendon and hiatuses (card batch CA2). Standard anatomy only; a field we are not sure of stays out. =====
 Object.assign(CARD_EXTRAS, {
   'taenia coli': {
