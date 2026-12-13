@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1405,
+  "have": 1407,
   "findability": 0,
-  "missing": 983,
+  "missing": 981,
   "landmark": 215,
   "noise": 650
  },
@@ -4977,6 +4977,14 @@
      "system": "nervous"
     },
     {
+     "term": "bulbo-urethral glands",
+     "zh": null,
+     "kind": "exact",
+     "model": "Right bulbourethral gland",
+     "source": "paokao",
+     "system": "reproductive"
+    },
+    {
      "term": "urethral Glands",
      "zh": null,
      "kind": "contained",
@@ -5313,10 +5321,6 @@
     },
     {
      "term": "Ejaculatory Duct",
-     "zh": null
-    },
-    {
-     "term": "bulbo-urethral glands",
      "zh": null
     },
     {
@@ -18437,6 +18441,14 @@
      "system": "muscular"
     },
     {
+     "term": "Bulbourethral glands",
+     "zh": "尿道球腺",
+     "kind": "exact",
+     "model": "Right bulbourethral gland",
+     "source": "paokao",
+     "system": "reproductive"
+    },
+    {
      "term": "Deep transverse perineal m",
      "zh": "會陰深橫肌",
      "kind": "exact",
@@ -19150,10 +19162,6 @@
     {
      "term": "Obturator fascia",
      "zh": "閉孔筋膜"
-    },
-    {
-     "term": "Bulbourethral glands",
-     "zh": "尿道球腺"
     },
     {
      "term": "Compressor urethrae m",
