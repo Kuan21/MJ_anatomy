@@ -1,10 +1,10 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1382,
+  "have": 1426,
   "findability": 0,
-  "missing": 1006,
-  "landmark": 215,
+  "missing": 970,
+  "landmark": 207,
   "noise": 650
  },
  "lectures": [
@@ -1011,6 +1011,14 @@
      "model": "Lateral pectoral nerve",
      "source": "nerve",
      "system": "nervous"
+    },
+    {
+     "term": "peripheral nerve",
+     "zh": null,
+     "kind": "contained",
+     "model": "Peripheral zone of prostate",
+     "source": "paokao",
+     "system": "reproductive"
     },
     {
      "term": "medial pectoral n",
@@ -3640,10 +3648,6 @@
      "zh": null
     },
     {
-     "term": "peripheral nerve",
-     "zh": null
-    },
-    {
      "term": "Subscapular m",
      "zh": null
     },
@@ -4969,6 +4973,14 @@
      "system": "nervous"
     },
     {
+     "term": "Urethral crest",
+     "zh": null,
+     "kind": "exact",
+     "model": "Urethral crest",
+     "source": "paokao",
+     "system": "urinary"
+    },
+    {
      "term": "bulbo-urethral glands",
      "zh": null,
      "kind": "exact",
@@ -4977,12 +4989,20 @@
      "system": "reproductive"
     },
     {
+     "term": "Navicular fossa",
+     "zh": null,
+     "kind": "exact",
+     "model": "Navicular fossa",
+     "source": "paokao",
+     "system": "urinary"
+    },
+    {
      "term": "urethral Glands",
      "zh": null,
      "kind": "contained",
-     "model": "External urethral sphincter",
+     "model": "Urethral crest",
      "source": "paokao",
-     "system": "muscular"
+     "system": "urinary"
     },
     {
      "term": "suspensory ligament",
@@ -5204,9 +5224,9 @@
      "term": "ampulla",
      "zh": "壺腹",
      "kind": "contained",
-     "model": "Right ampulla of uterine tube",
-     "source": "female",
-     "system": "reproductive"
+     "model": "Rectal ampulla",
+     "source": "paokao",
+     "system": "digestive"
     },
     {
      "term": "isthmus",
@@ -5505,14 +5525,6 @@
     }
    ],
    "landmark": [
-    {
-     "term": "Urethral crest",
-     "zh": null
-    },
-    {
-     "term": "Navicular fossa",
-     "zh": null
-    },
     {
      "term": "superior thyroid notch",
      "zh": null
@@ -7233,12 +7245,28 @@
      "system": "venous"
     },
     {
+     "term": "Middle rectal veins",
+     "zh": null,
+     "kind": "contained",
+     "model": "Middle transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
      "term": "Superior rectal vein",
      "zh": null,
      "kind": "exact",
      "model": "Superior rectal vein",
      "source": "atlas",
      "system": "venous"
+    },
+    {
+     "term": "Inferior rectal veins",
+     "zh": "下直腸靜脈",
+     "kind": "contained",
+     "model": "Inferior transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
     },
     {
      "term": "Left subclavian vein",
@@ -7850,14 +7878,6 @@
     {
      "term": "Bile duct",
      "zh": "膽汁則會由膽管"
-    },
-    {
-     "term": "Middle rectal veins",
-     "zh": null
-    },
-    {
-     "term": "Inferior rectal veins",
-     "zh": "下直腸靜脈"
     },
     {
      "term": "Right jugular trunk",
@@ -15005,6 +15025,54 @@
      "system": "connective"
     },
     {
+     "term": "Bladder body",
+     "zh": "膀胱體",
+     "kind": "exact",
+     "model": "Body of bladder",
+     "source": "paokao",
+     "system": "urinary"
+    },
+    {
+     "term": "Interureteric crest",
+     "zh": null,
+     "kind": "exact",
+     "model": "Interureteric crest",
+     "source": "paokao",
+     "system": "urinary"
+    },
+    {
+     "term": "Internal urethral orifice",
+     "zh": "下方頂點為內尿道開口",
+     "kind": "exact",
+     "model": "Internal urethral orifice",
+     "source": "paokao",
+     "system": "urinary"
+    },
+    {
+     "term": "Urethral crest",
+     "zh": "尿道脊",
+     "kind": "exact",
+     "model": "Urethral crest",
+     "source": "paokao",
+     "system": "urinary"
+    },
+    {
+     "term": "Navicular fossa",
+     "zh": "舟狀窩",
+     "kind": "exact",
+     "model": "Navicular fossa",
+     "source": "paokao",
+     "system": "urinary"
+    },
+    {
+     "term": "External urethral orifice",
+     "zh": "尿道外口",
+     "kind": "exact",
+     "model": "External urethral orifice",
+     "source": "paokao",
+     "system": "urinary"
+    },
+    {
      "term": "Puborectalis m",
      "zh": null,
      "kind": "exact",
@@ -15051,6 +15119,14 @@
      "model": "Left uterine artery",
      "source": "female",
      "system": "arterial"
+    },
+    {
+     "term": "Middle rectal a",
+     "zh": "中直腸動脈",
+     "kind": "contained",
+     "model": "Middle transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
     },
     {
      "term": "Internal pudendal a",
@@ -15141,6 +15217,14 @@
      "system": "nervous"
     },
     {
+     "term": "prostatic a",
+     "zh": "前列腺動脈",
+     "kind": "contained",
+     "model": "Prostatic urethra",
+     "source": "paokao",
+     "system": "urinary"
+    },
+    {
      "term": "a. to seminal gland",
      "zh": null,
      "kind": "contained",
@@ -15197,6 +15281,14 @@
      "system": "reproductive"
     },
     {
+     "term": "Prostatic branch",
+     "zh": "前列腺支",
+     "kind": "contained",
+     "model": "Prostatic urethra",
+     "source": "paokao",
+     "system": "urinary"
+    },
+    {
      "term": "Seminal branch",
      "zh": "精囊支",
      "kind": "contained",
@@ -15211,6 +15303,14 @@
      "model": "Inferior mesenteric artery",
      "source": "atlas",
      "system": "arterial"
+    },
+    {
+     "term": "inferior rectal a",
+     "zh": "下直腸動脈",
+     "kind": "contained",
+     "model": "Inferior transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
     },
     {
      "term": "perineal a",
@@ -15301,6 +15401,14 @@
      "system": "arterial"
     },
     {
+     "term": "Middle rectal artery",
+     "zh": null,
+     "kind": "contained",
+     "model": "Middle transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
      "term": "Inferior pubic ligament",
      "zh": null,
      "kind": "exact",
@@ -15323,6 +15431,14 @@
      "model": "Left inferior epigastric artery",
      "source": "atlas",
      "system": "arterial"
+    },
+    {
+     "term": "prostatic artery",
+     "zh": null,
+     "kind": "contained",
+     "model": "Prostatic urethra",
+     "source": "paokao",
+     "system": "urinary"
     },
     {
      "term": "Piriformis muscle",
@@ -15423,9 +15539,9 @@
     {
      "term": "proximal urethra",
      "zh": "端尿道",
-     "kind": "specific",
-     "model": "Urethra",
-     "source": "atlas",
+     "kind": "exact",
+     "model": "Proximal urethra",
+     "source": "paokao",
      "system": "urinary"
     },
     {
@@ -15533,6 +15649,54 @@
      "system": "urinary"
     },
     {
+     "term": "intramural part",
+     "zh": "間質肌部",
+     "kind": "contained",
+     "model": "Intramural (preprostatic) part of urethra",
+     "source": "paokao",
+     "system": "urinary"
+    },
+    {
+     "term": "uvula of bladder",
+     "zh": "膀胱懸壅垂",
+     "kind": "exact",
+     "model": "Uvula of bladder",
+     "source": "paokao",
+     "system": "urinary"
+    },
+    {
+     "term": "prostatic urethra",
+     "zh": "前列腺尿道",
+     "kind": "exact",
+     "model": "Prostatic urethra",
+     "source": "paokao",
+     "system": "urinary"
+    },
+    {
+     "term": "prostatic utricle",
+     "zh": "小囊開口",
+     "kind": "exact",
+     "model": "Prostatic utricle",
+     "source": "paokao",
+     "system": "urinary"
+    },
+    {
+     "term": "spongy urethra",
+     "zh": "海綿體尿道",
+     "kind": "exact",
+     "model": "Spongy urethra",
+     "source": "paokao",
+     "system": "urinary"
+    },
+    {
+     "term": "bulbar urethra",
+     "zh": "尿道球腺",
+     "kind": "exact",
+     "model": "Bulbar urethra",
+     "source": "paokao",
+     "system": "urinary"
+    },
+    {
      "term": "membranous part",
      "zh": "膜性部",
      "kind": "contained",
@@ -15547,6 +15711,46 @@
      "model": "External urethral sphincter",
      "source": "paokao",
      "system": "muscular"
+    },
+    {
+     "term": "rectal ampulla",
+     "zh": "直腸壺腹",
+     "kind": "exact",
+     "model": "Rectal ampulla",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
+     "term": "transverse rectal folds",
+     "zh": "直腸橫褶",
+     "kind": "contained",
+     "model": "Inferior transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
+     "term": "superior transverse rectal fold",
+     "zh": "上橫褶",
+     "kind": "exact",
+     "model": "Superior transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
+     "term": "middle transverse rectal fold",
+     "zh": "中橫褶",
+     "kind": "exact",
+     "model": "Middle transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
+     "term": "inferior transverse rectal fold",
+     "zh": "下橫褶",
+     "kind": "exact",
+     "model": "Inferior transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
     },
     {
      "term": "mesosalpinx",
@@ -15578,6 +15782,14 @@
      "kind": "contained",
      "model": "Urinary bladder",
      "source": "atlas",
+     "system": "urinary"
+    },
+    {
+     "term": "fundus of bladder",
+     "zh": "膀胱底",
+     "kind": "exact",
+     "model": "Fundus of bladder",
+     "source": "paokao",
      "system": "urinary"
     },
     {
@@ -15688,20 +15900,12 @@
      "zh": "逼尿肌"
     },
     {
-     "term": "Internal urethral orifice",
-     "zh": "下方頂點為內尿道開口"
-    },
-    {
      "term": "Pubovesical lig",
      "zh": "恥骨膀胱韌帶"
     },
     {
      "term": "Puboprostatic lig",
      "zh": "恥骨前列腺韌帶"
-    },
-    {
-     "term": "External urethral orifice",
-     "zh": "尿道外口"
     },
     {
      "term": "Paraurethral glands",
@@ -15736,10 +15940,6 @@
      "zh": "陰道動脈"
     },
     {
-     "term": "Middle rectal a",
-     "zh": "中直腸動脈"
-    },
-    {
      "term": "Iliolumbar a",
      "zh": "髂腰動脈"
     },
@@ -15764,10 +15964,6 @@
      "zh": "發出的副閉孔動脈"
     },
     {
-     "term": "prostatic a",
-     "zh": "前列腺動脈"
-    },
-    {
      "term": "Vaginal br",
      "zh": "陰道分支"
     },
@@ -15786,14 +15982,6 @@
     {
      "term": "Tubal br. of ovarian a",
      "zh": "卵巢動脈的輸卵管支"
-    },
-    {
-     "term": "Prostatic branch",
-     "zh": "前列腺支"
-    },
-    {
-     "term": "inferior rectal a",
-     "zh": "下直腸動脈"
     },
     {
      "term": "Iliolumbar artery",
@@ -15828,10 +16016,6 @@
      "zh": null
     },
     {
-     "term": "Middle rectal artery",
-     "zh": null
-    },
-    {
      "term": "Pubovesical ligament",
      "zh": null
     },
@@ -15853,10 +16037,6 @@
     },
     {
      "term": "Vaginal artery",
-     "zh": null
-    },
-    {
-     "term": "prostatic artery",
      "zh": null
     },
     {
@@ -15944,30 +16124,6 @@
      "zh": "膀胱褶"
     },
     {
-     "term": "intramural part",
-     "zh": "間質肌部"
-    },
-    {
-     "term": "uvula of bladder",
-     "zh": "膀胱懸壅垂"
-    },
-    {
-     "term": "prostatic urethra",
-     "zh": "前列腺尿道"
-    },
-    {
-     "term": "prostatic utricle",
-     "zh": "小囊開口"
-    },
-    {
-     "term": "spongy urethra",
-     "zh": "海綿體尿道"
-    },
-    {
-     "term": "bulbar urethra",
-     "zh": "尿道球腺"
-    },
-    {
      "term": "spongy urethra in bulb of penis",
      "zh": "尿道球部"
     },
@@ -16002,26 +16158,6 @@
     {
      "term": "flexura perinealis",
      "zh": "肛管直腸曲"
-    },
-    {
-     "term": "rectal ampulla",
-     "zh": "直腸壺腹"
-    },
-    {
-     "term": "transverse rectal folds",
-     "zh": "直腸橫褶"
-    },
-    {
-     "term": "superior transverse rectal fold",
-     "zh": "上橫褶"
-    },
-    {
-     "term": "middle transverse rectal fold",
-     "zh": "中橫褶"
-    },
-    {
-     "term": "inferior transverse rectal fold",
-     "zh": "下橫褶"
     },
     {
      "term": "germinal epithelium",
@@ -16060,10 +16196,6 @@
      "zh": "開放部"
     },
     {
-     "term": "fundus of bladder",
-     "zh": "膀胱底"
-    },
-    {
      "term": "sup. part of vagina",
      "zh": "上半部陰道"
     },
@@ -16088,22 +16220,6 @@
     {
      "term": "Urogenital hiatus",
      "zh": "泌尿生殖裂口"
-    },
-    {
-     "term": "Bladder body",
-     "zh": "膀胱體"
-    },
-    {
-     "term": "Interureteric crest",
-     "zh": null
-    },
-    {
-     "term": "Urethral crest",
-     "zh": "尿道脊"
-    },
-    {
-     "term": "Navicular fossa",
-     "zh": "舟狀窩"
     },
     {
      "term": "Supravesical fossa",
@@ -17281,6 +17397,14 @@
      "system": "muscular"
     },
     {
+     "term": "Orifice",
+     "zh": null,
+     "kind": "contained",
+     "model": "Left ureteric orifice",
+     "source": "paokao",
+     "system": "urinary"
+    },
+    {
      "term": "salpingopharyngeus m",
      "zh": null,
      "kind": "exact",
@@ -17772,9 +17896,9 @@
      "term": "uvula",
      "zh": "懸雍垂",
      "kind": "contained",
-     "model": "Uvula of vermis",
-     "source": "brain",
-     "system": "nervous"
+     "model": "Uvula of bladder",
+     "source": "paokao",
+     "system": "urinary"
     },
     {
      "term": "b. tubal tonsil",
@@ -17817,10 +17941,6 @@
     },
     {
      "term": "Levator veli palatine m",
-     "zh": null
-    },
-    {
-     "term": "Orifice",
      "zh": null
     },
     {
@@ -18041,6 +18161,22 @@
      "system": "reproductive"
     },
     {
+     "term": "Middle Rectal a",
+     "zh": "中直腸動脈",
+     "kind": "contained",
+     "model": "Middle transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
+     "term": "Prostatic br",
+     "zh": "前列腺分支",
+     "kind": "contained",
+     "model": "Prostatic urethra",
+     "source": "paokao",
+     "system": "urinary"
+    },
+    {
      "term": "Internal Pudendal a",
      "zh": "內陰動脈",
      "kind": "exact",
@@ -18063,6 +18199,14 @@
      "model": "Superior rectal artery",
      "source": "atlas",
      "system": "arterial"
+    },
+    {
+     "term": "Inferior Rectal a",
+     "zh": "下直腸動脈",
+     "kind": "contained",
+     "model": "Inferior transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
     },
     {
      "term": "Testicular a",
@@ -18103,6 +18247,22 @@
      "model": "Left internal pudendal vein",
      "source": "atlas",
      "system": "venous"
+    },
+    {
+     "term": "Middle Rectal v",
+     "zh": "中直腸靜脈",
+     "kind": "contained",
+     "model": "Middle transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
+     "term": "Inferior rectal v",
+     "zh": "下直腸靜脈",
+     "kind": "contained",
+     "model": "Inferior transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
     },
     {
      "term": "Uterine vein",
@@ -18151,6 +18311,14 @@
      "model": "Pudendal nerve",
      "source": "nerve",
      "system": "nervous"
+    },
+    {
+     "term": "Inferior rectal n",
+     "zh": "首先分出下直腸神經",
+     "kind": "contained",
+     "model": "Inferior transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
     },
     {
      "term": "Perineal n",
@@ -18441,20 +18609,44 @@
      "system": "connective"
     },
     {
+     "term": "anorectal line",
+     "zh": "肛門直腸腺",
+     "kind": "exact",
+     "model": "Anorectal line",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
      "term": "Anal valve",
      "zh": "肛瓣",
-     "kind": "contained",
-     "model": "External anal sphincter",
-     "source": "atlas",
-     "system": "muscular"
+     "kind": "exact",
+     "model": "Anal valves",
+     "source": "paokao",
+     "system": "digestive"
     },
     {
      "term": "Anal sinus",
      "zh": "肛竇",
      "kind": "contained",
-     "model": "External anal sphincter",
-     "source": "atlas",
-     "system": "muscular"
+     "model": "Anal columns",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
+     "term": "Pectinate line",
+     "zh": null,
+     "kind": "exact",
+     "model": "Pectinate line",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
+     "term": "anocutaneous line",
+     "zh": "肛門皮膚線",
+     "kind": "exact",
+     "model": "Anocutaneous line",
+     "source": "paokao",
+     "system": "digestive"
     },
     {
      "term": "Sup. rectal v",
@@ -18463,6 +18655,30 @@
      "model": "Superior rectal vein",
      "source": "atlas",
      "system": "venous"
+    },
+    {
+     "term": "Inf. rectal a",
+     "zh": "下直腸動脈",
+     "kind": "contained",
+     "model": "Inferior transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
+     "term": "Inf. rectal v",
+     "zh": "下直腸靜脈",
+     "kind": "contained",
+     "model": "Inferior transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
+     "term": "Inf. rectal n",
+     "zh": "下直腸神經",
+     "kind": "contained",
+     "model": "Inferior transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
     },
     {
      "term": "labial a",
@@ -18497,6 +18713,14 @@
      "system": "arterial"
     },
     {
+     "term": "Middle rectal artery",
+     "zh": null,
+     "kind": "contained",
+     "model": "Middle transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
      "term": "Iliolumbar vein",
      "zh": null,
      "kind": "exact",
@@ -18529,6 +18753,14 @@
      "system": "nervous"
     },
     {
+     "term": "Inferior rectal nerve",
+     "zh": null,
+     "kind": "contained",
+     "model": "Inferior transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
      "term": "Obturator artery",
      "zh": null,
      "kind": "contained",
@@ -18543,6 +18775,14 @@
      "model": "Left inferior epigastric artery",
      "source": "atlas",
      "system": "arterial"
+    },
+    {
+     "term": "prostatic artery",
+     "zh": null,
+     "kind": "contained",
+     "model": "Prostatic urethra",
+     "source": "paokao",
+     "system": "urinary"
     },
     {
      "term": "Hypogastric nerve",
@@ -18561,12 +18801,20 @@
      "system": "muscular"
     },
     {
-     "term": "Anal valves",
+     "term": "The inferior rectal artery",
      "zh": null,
      "kind": "contained",
-     "model": "External anal sphincter",
-     "source": "atlas",
-     "system": "muscular"
+     "model": "Inferior transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
+     "term": "Anal valves",
+     "zh": null,
+     "kind": "exact",
+     "model": "Anal valves",
+     "source": "paokao",
+     "system": "digestive"
     },
     {
      "term": "Genitofemoral nerve",
@@ -18617,11 +18865,27 @@
      "system": "urinary"
     },
     {
+     "term": "spongy urethra",
+     "zh": "海綿體尿道",
+     "kind": "exact",
+     "model": "Spongy urethra",
+     "source": "paokao",
+     "system": "urinary"
+    },
+    {
      "term": "rectum",
      "zh": "供應直腸",
      "kind": "exact",
      "model": "Rectum",
      "source": "atlas",
+     "system": "digestive"
+    },
+    {
+     "term": "mesorectum",
+     "zh": "收直腸繫膜",
+     "kind": "exact",
+     "model": "Mesorectum",
+     "source": "paokao",
      "system": "digestive"
     },
     {
@@ -18817,6 +19081,30 @@
      "system": "muscular"
     },
     {
+     "term": "subcutaneous part",
+     "zh": "皮下層",
+     "kind": "contained",
+     "model": "Subcutaneous part of external anal sphincter",
+     "source": "paokao",
+     "system": "muscular"
+    },
+    {
+     "term": "anal column",
+     "zh": "肛柱",
+     "kind": "exact",
+     "model": "Anal columns",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
+     "term": "anal pecten",
+     "zh": "肛梳",
+     "kind": "exact",
+     "model": "Anal pecten",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
      "term": "artery to the bulb",
      "zh": "前庭球動脈",
      "kind": "contained",
@@ -18852,20 +19140,8 @@
      "zh": "下膀胱動脈"
     },
     {
-     "term": "Middle Rectal a",
-     "zh": "中直腸動脈"
-    },
-    {
-     "term": "Prostatic br",
-     "zh": "前列腺分支"
-    },
-    {
      "term": "Vaginal a",
      "zh": null
-    },
-    {
-     "term": "Inferior Rectal a",
-     "zh": "下直腸動脈"
     },
     {
      "term": "Spermatic Cord",
@@ -18892,10 +19168,6 @@
      "zh": "恥骨靜脈"
     },
     {
-     "term": "Middle Rectal v",
-     "zh": "中直腸靜脈"
-    },
-    {
      "term": "Rectal Venous Plexus",
      "zh": "藉直腸靜脈叢"
     },
@@ -18906,10 +19178,6 @@
     {
      "term": "External Rectal Plexus",
      "zh": "而外直腸靜脈叢"
-    },
-    {
-     "term": "Inferior rectal v",
-     "zh": "下直腸靜脈"
     },
     {
      "term": "superior and inferior vesical veins",
@@ -18962,10 +19230,6 @@
     {
      "term": "Somatic nerves",
      "zh": "非自主神經"
-    },
-    {
-     "term": "Inferior rectal n",
-     "zh": "首先分出下直腸神經"
     },
     {
      "term": "Posterior scrotal n",
@@ -19072,18 +19336,6 @@
      "zh": "連至尾骨形成肛尾韌帶"
     },
     {
-     "term": "Inf. rectal a",
-     "zh": "下直腸動脈"
-    },
-    {
-     "term": "Inf. rectal v",
-     "zh": "下直腸靜脈"
-    },
-    {
-     "term": "Inf. rectal n",
-     "zh": "下直腸神經"
-    },
-    {
      "term": "bodies of pubic bones",
      "zh": "恥骨體"
     },
@@ -19097,10 +19349,6 @@
     },
     {
      "term": "Inferior vesical artery",
-     "zh": null
-    },
-    {
-     "term": "Middle rectal artery",
      "zh": null
     },
     {
@@ -19136,19 +19384,11 @@
      "zh": null
     },
     {
-     "term": "Inferior rectal nerve",
-     "zh": null
-    },
-    {
      "term": "Vaginal artery",
      "zh": null
     },
     {
      "term": "Iliolumbar artery",
-     "zh": null
-    },
-    {
-     "term": "prostatic artery",
      "zh": null
     },
     {
@@ -19181,10 +19421,6 @@
     },
     {
      "term": "contained inside the deep fascia",
-     "zh": null
-    },
-    {
-     "term": "The inferior rectal artery",
      "zh": null
     },
     {
@@ -19236,20 +19472,12 @@
      "zh": null
     },
     {
-     "term": "spongy urethra",
-     "zh": "海綿體尿道"
-    },
-    {
      "term": "outside pelvis",
      "zh": "骨盆腔外"
     },
     {
      "term": "pelvic viscera",
      "zh": "骨盆腔內臟器的靜脈叢"
-    },
-    {
-     "term": "mesorectum",
-     "zh": "收直腸繫膜"
     },
     {
      "term": "internal vertebral venous plexus, ivvs",
@@ -19352,14 +19580,6 @@
      "zh": "肛門內括約肌"
     },
     {
-     "term": "subcutaneous part",
-     "zh": "皮下層"
-    },
-    {
-     "term": "anal column",
-     "zh": "肛柱"
-    },
-    {
      "term": "hindgut",
      "zh": "後腸"
     },
@@ -19422,18 +19642,6 @@
      "zh": "會陰體"
     },
     {
-     "term": "anorectal line",
-     "zh": "肛門直腸腺"
-    },
-    {
-     "term": "Pectinate line",
-     "zh": null
-    },
-    {
-     "term": "anocutaneous line",
-     "zh": "肛門皮膚線"
-    },
-    {
      "term": "anatomical anal canal",
      "zh": "解剖肛管"
     },
@@ -19484,10 +19692,6 @@
     {
      "term": "dental/pectinate line",
      "zh": "梳狀線"
-    },
-    {
-     "term": "anal pecten",
-     "zh": "肛梳"
     }
    ],
    "noise": 54
