@@ -1,0 +1,2 @@
+# The joined ends of the new abdominal and pelvic schematic vessels stay joined at the hip poses (the superficial circumflex iliac veins follow the saphenous vein); the negative control is the vein left unbound.
+node scripts/test-schematic-vessel-joints.mjs

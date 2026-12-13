@@ -81,6 +81,9 @@ function bind(id, s) {
   if (s.kind === 'landmark' && host && /^(?:(?:Left|Right) hip bone|Sacrum|Coccyx)$/.test(host.name)) return;
   // A landmark on a rib, costal cartilage or the sternum (costal margin, jugular notch) bends with the thoracic cage in trunk motion like the bone under it (app/biomechanics-v2/body-motion.ts blends those by height).
   if (s.kind === 'landmark' && host && /\b(rib|costal cartilage|sternum|manubrium|xiphoid)\b/i.test(host.name)) { bindings.trunkBlend[id] = {name: s.name, host: host.id, hostName: host.name}; return; }
+  // The superficial circumflex iliac veins drain into the great saphenous vein at the saphenous opening, which moves with the thigh; the iliac crest end stays on the pelvis (the soft hip blend, app/biomechanics-v2/body-motion.ts).
+  // Left unbound the vein stayed in place while the saphenous vein followed the thigh, 85 mm apart at hip 120 + knee 130.
+  if (s.system === 'venous' && /^(?:Left|Right) superficial circumflex iliac vein$/.test(s.name) && (side === 'left' || side === 'right')) { bindings.body[id] = {name: s.name, rig: side === 'left' ? 'leftLeg' : 'rightLeg', frame: null}; return; }
   if ((region === 'upper-limb' || hostWord || axillaryBranch) && (side === 'left' || side === 'right')) {
     bindings.tissue[id] = {name: s.name, side, profile: ARM_PROFILE[hostWord] ?? 'path'};
   } else if (region === 'lower-limb' && (side === 'left' || side === 'right')) {
