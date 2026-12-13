@@ -6,9 +6,9 @@
 
 | 類別 | 不重複詞數 | 意思 |
 |---|---|---|
-| 一、已有 | 1391 | 模型有，而且可以用搜尋／圖層揀到 |
+| 一、已有 | 1394 | 模型有，而且可以用搜尋／圖層揀到 |
 | 二、模型有但 UI 搵唔到 | 0 | 模型有幾何，但搜尋唔到（見下面清單；已修好者會喺「修復」一節列明） |
-| 三、模型冇 | 997 | 交俾第 2 部分補模型 |
+| 三、模型冇 | 994 | 交俾第 2 部分補模型 |
 | 骨性標誌 | 215 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
 | 雜訊（已略去） | 650 | 唔係解剖結構 |
 
@@ -272,7 +272,7 @@
 
 ## 腹部 III　`20250606_解剖_腹部III_謝___W16`
 
-已有 139　·　UI 搵唔到 0　·　模型冇 116　·　骨標誌 4　·　雜訊 33
+已有 140　·　UI 搵唔到 0　·　模型冇 115　·　骨標誌 4　·　雜訊 33
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -296,7 +296,6 @@
 - Extraperitoneal fascia
 - Transversalis fascia（連結腹橫筋膜）
 - gonadal artery（生殖腺的分支）
-- Ovarian arteries（卵巢動脈）
 - crescent-shaped left gland（新月形左腺）
 - Superior suprarenal artery（上腎上腺）
 - Somatic Arteries
@@ -899,7 +898,7 @@
 
 ## 骨盆會陰 I　`解剖_1110`
 
-已有 108　·　UI 搵唔到 0　·　模型冇 105　·　骨標誌 13　·　雜訊 33
+已有 110　·　UI 搵唔到 0　·　模型冇 103　·　骨標誌 13　·　雜訊 33
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -927,7 +926,6 @@
 - Paraurethral glands
 - Rectovesical pouch（直腸膀胱陷凹）
 - broad and round ligaments
-- Ovarian a（卵巢動脈）
 - Umbilical a（臍動脈）
 - Vaginal a（陰道動脈）
 - Middle rectal a（中直腸動脈）
@@ -945,7 +943,6 @@
 - Prostatic branch（前列腺支）
 - inferior rectal a（下直腸動脈）
 - Nutrient artery
-- Ovarian artery（卵巢動脈）
 - brim. B. The pubic arch
 - bladder B. Pubovesical ligament
 - Douglas D. Rectovesical pouch
@@ -1143,12 +1140,10 @@
 
 ## 骨盆會陰 II　`解剖_1201`
 
-已有 111　·　UI 搵唔到 0　·　模型冇 135　·　骨標誌 24　·　雜訊 54
+已有 113　·　UI 搵唔到 0　·　模型冇 133　·　骨標誌 24　·　雜訊 54
 
 **三、模型冇**
 
-- Ovarian a（卵巢動脈）
-- Ovarian artery（卵巢動脈）
 - Sup. Vesical a
 - Middle Rectal a（中直腸動脈）
 - Prostatic br（前列腺分支）
