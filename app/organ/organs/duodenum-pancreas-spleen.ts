@@ -143,7 +143,7 @@ const parts: OrganPartDef[] = [
     loc: b('The small flat area at the lower front end of the visceral surface, resting on the left colic flexure. Here it is the part of the spleen that faces the colon.', '臟面前下端的小平面，靠在左結腸彎上。這裡標示的是脾臟面向結腸的部分。'),
     rel: b('The splenocolic and phrenicocolic ligaments lie below it.', '下方有脾結腸韌帶與膈結腸韌帶。'),
   }, {mark: zone('Spleen', 4), schematic: true, quizSystem: 'viscera'}),
-  part('Hilum of spleen', 'Hilum of spleen (splenic hilum)', '脾門', 'marks', '#5e3340', {
+  part('Hilum of spleen', 'Hilum of spleen (splenic hilum)', '脾門', 'marks', '#c9822e', {
     loc: b('A long slit on the visceral surface, between the gastric and renal surfaces, where the splenic vessels and nerves enter and leave. Marked here around the end of the splenic artery and vein.', '臟面上胃面與腎面之間的長裂隙，脾血管與神經由此出入。這裡標示在脾動脈與脾靜脈末端周圍。'),
     contents: b('Branches of the splenic artery, tributaries of the splenic vein, lymph vessels and the splenic plexus; the tail of the pancreas usually reaches it.', '脾動脈的分支、脾靜脈的屬支、淋巴管與脾神經叢；胰尾通常伸到這裡。'),
   }, {mark: line('Spleen', 1), schematic: true, quizSystem: 'viscera'}),
