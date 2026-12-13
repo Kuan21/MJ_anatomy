@@ -5643,3 +5643,13 @@ CARD_EXTRAS['sphenoidal spine'] = CARD_EXTRAS['spine of sphenoid bone'];
 // ===== LS2 begin: spelling alias =====
 CARD_EXTRAS['hypophysial fossa'] = CARD_EXTRAS['hypophyseal fossa'];
 // ===== LS2 end =====
+// ===== NO1 begin: nerve to obturator internus (card batch NO1). =====
+Object.assign(CARD_EXTRAS, {
+  'nerve to obturator internus': {
+    來源: e('薦神經叢前股，由第五腰神經與第一、二薦神經的前支組成', 'From the anterior divisions of the sacral plexus, formed by the anterior rami of L5, S1 and S2'),
+    走向: e('經坐骨大孔、梨狀肌下緣出骨盆，繞過坐骨棘的後方，再經坐骨小孔回到骨盆側，從內側面進入閉孔內肌', 'It leaves the pelvis through the greater sciatic foramen below piriformis, passes behind the ischial spine, and re-enters the pelvic side through the lesser sciatic foramen to reach the inner surface of obturator internus'),
+    主要分支: e('在出骨盆時發出一支到上孖肌', 'A branch to superior gemellus is given off as it leaves the pelvis'),
+    支配範圍: e('閉孔內肌與上孖肌；純運動神經', 'Obturator internus and superior gemellus; purely motor'),
+  },
+});
+// ===== NO1 end =====
