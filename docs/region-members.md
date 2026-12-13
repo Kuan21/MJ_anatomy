@@ -123,7 +123,7 @@
 
 ## 骨盆與會陰 → 骨盆器官
 
-126 個網格，70 個名稱；內部視圖中 7 個骨骼半透明。
+136 個網格，74 個名稱；內部視圖中 7 個骨骼半透明。
 
 - **動脈**（3）：Sigmoid artery ×2；Superior rectal artery；uterine artery ×2
 - **結締組織**（1）：Tendinous arch of levator ani ×2
@@ -134,7 +134,7 @@
 - **漿膜**（3）：Pelvic peritoneum；Rectouterine pouch；Vesicouterine pouch
 - **骨**（3）：Coccyx；hip bone ×4；Sacrum ×2
 - **泌尿**（19）：Bulbar urethra；Distal urethra ×2；External urethral orifice ×2；Female urethra；Intermediate (membranous) part of urethra；Internal urethral orifice ×2；Interureteric crest ×2；Intramural (preprostatic) part of urethra；Membranous urethra ×2；Prostatic urethra；Proximal urethra ×2；Spongy urethra；Trigone of urinary bladder；ureter ×4；ureteric orifice ×4；ureterovesical junction ×8；Urethra；Urethral crest；Urinary bladder ×2
-- **靜脈**（3）：Sigmoid vein；Superior rectal vein；uterine vein ×2
+- **靜脈**（7）：Ovarian venous plexus ×2；Sigmoid vein；Superior rectal vein；uterine vein ×2；Uterine venous plexus ×4；Vaginal venous plexus ×2；Vesical venous plexus ×2
 
 ## 骨盆與會陰 → 骨盆壁
 

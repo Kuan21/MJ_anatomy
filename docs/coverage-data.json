@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1426,
+  "have": 1437,
   "findability": 0,
-  "missing": 970,
+  "missing": 959,
   "landmark": 207,
   "noise": 650
  },
@@ -12364,9 +12364,9 @@
      "term": "Venous Plexus",
      "zh": "靜脈叢",
      "kind": "contained",
-     "model": "Suboccipital venous plexus",
-     "source": "nerve",
-     "system": "nervous"
+     "model": "Vesical venous plexus",
+     "source": "paokao",
+     "system": "venous"
     },
     {
      "term": "Lateral pterygoid muscle",
@@ -15233,6 +15233,14 @@
      "system": "reproductive"
     },
     {
+     "term": "Vaginal br",
+     "zh": "陰道分支",
+     "kind": "contained",
+     "model": "Vaginal venous plexus",
+     "source": "paokao",
+     "system": "venous"
+    },
+    {
      "term": "Arcuate a",
      "zh": "弓狀動脈",
      "kind": "exact",
@@ -15255,6 +15263,14 @@
      "model": "Straight part of left cricothyroid",
      "source": "atlas",
      "system": "muscular"
+    },
+    {
+     "term": "Vaginal branch",
+     "zh": "陰道分支",
+     "kind": "contained",
+     "model": "Vaginal venous plexus",
+     "source": "paokao",
+     "system": "venous"
     },
     {
      "term": "Ovarian branch",
@@ -15964,20 +15980,12 @@
      "zh": "發出的副閉孔動脈"
     },
     {
-     "term": "Vaginal br",
-     "zh": "陰道分支"
-    },
-    {
      "term": "Badal a",
      "zh": "基底動脈"
     },
     {
      "term": "Spiral a",
      "zh": "螺旋動脈"
-    },
-    {
-     "term": "Vaginal branch",
-     "zh": "陰道分支"
     },
     {
      "term": "Tubal br. of ovarian a",
@@ -18257,6 +18265,30 @@
      "system": "digestive"
     },
     {
+     "term": "Rectal Venous Plexus",
+     "zh": "藉直腸靜脈叢",
+     "kind": "exact",
+     "model": "Rectal venous plexus",
+     "source": "paokao",
+     "system": "venous"
+    },
+    {
+     "term": "Internal Rectal Plexus",
+     "zh": "內直腸靜脈叢",
+     "kind": "contained",
+     "model": "Internal rectal venous plexus",
+     "source": "paokao",
+     "system": "venous"
+    },
+    {
+     "term": "External Rectal Plexus",
+     "zh": "而外直腸靜脈叢",
+     "kind": "contained",
+     "model": "External rectal venous plexus",
+     "source": "paokao",
+     "system": "venous"
+    },
+    {
      "term": "Inferior rectal v",
      "zh": "下直腸靜脈",
      "kind": "contained",
@@ -18265,11 +18297,59 @@
      "system": "digestive"
     },
     {
+     "term": "Vesical Plexus",
+     "zh": "藉膀胱上的膀胱靜脈叢",
+     "kind": "contained",
+     "model": "Vesical venous plexus",
+     "source": "paokao",
+     "system": "venous"
+    },
+    {
      "term": "Uterine vein",
      "zh": "子宮靜脈",
      "kind": "exact",
      "model": "Left uterine vein",
      "source": "female",
+     "system": "venous"
+    },
+    {
+     "term": "Uterine Venous Plexus",
+     "zh": "子宮中段的子宮靜脈叢",
+     "kind": "exact",
+     "model": "Uterine venous plexus",
+     "source": "paokao",
+     "system": "venous"
+    },
+    {
+     "term": "Vaginal Venous Plexus",
+     "zh": "段的陰道靜脈叢",
+     "kind": "exact",
+     "model": "Vaginal venous plexus",
+     "source": "paokao",
+     "system": "venous"
+    },
+    {
+     "term": "Ovarian Venous Plexus",
+     "zh": "其中也包括卵巢靜脈叢",
+     "kind": "exact",
+     "model": "Ovarian venous plexus",
+     "source": "paokao",
+     "system": "venous"
+    },
+    {
+     "term": "Sacral Venous Plexus",
+     "zh": "枝流聚集成的薦靜脈叢",
+     "kind": "exact",
+     "model": "Sacral venous plexus",
+     "source": "paokao",
+     "system": "venous"
+    },
+    {
+     "term": "Internal Vertebral Venous Plexus",
+     "zh": null,
+     "kind": "exact",
+     "model": "Internal vertebral venous plexus",
+     "source": "paokao",
      "system": "venous"
     },
     {
@@ -19168,48 +19248,12 @@
      "zh": "恥骨靜脈"
     },
     {
-     "term": "Rectal Venous Plexus",
-     "zh": "藉直腸靜脈叢"
-    },
-    {
-     "term": "Internal Rectal Plexus",
-     "zh": "內直腸靜脈叢"
-    },
-    {
-     "term": "External Rectal Plexus",
-     "zh": "而外直腸靜脈叢"
-    },
-    {
      "term": "superior and inferior vesical veins",
      "zh": "下膀胱靜脈"
     },
     {
-     "term": "Vesical Plexus",
-     "zh": "藉膀胱上的膀胱靜脈叢"
-    },
-    {
      "term": "Vaginal vein",
      "zh": "陰道靜脈"
-    },
-    {
-     "term": "Uterine Venous Plexus",
-     "zh": "子宮中段的子宮靜脈叢"
-    },
-    {
-     "term": "Vaginal Venous Plexus",
-     "zh": "段的陰道靜脈叢"
-    },
-    {
-     "term": "Ovarian Venous Plexus",
-     "zh": "其中也包括卵巢靜脈叢"
-    },
-    {
-     "term": "Sacral Venous Plexus",
-     "zh": "枝流聚集成的薦靜脈叢"
-    },
-    {
-     "term": "Internal Vertebral Venous Plexus",
-     "zh": null
     },
     {
      "term": "Inguinal nodes",

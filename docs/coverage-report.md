@@ -6,9 +6,9 @@
 
 | 類別 | 不重複詞數 | 意思 |
 |---|---|---|
-| 一、已有 | 1426 | 模型有，而且可以用搜尋／圖層揀到 |
+| 一、已有 | 1437 | 模型有，而且可以用搜尋／圖層揀到 |
 | 二、模型有但 UI 搵唔到 | 0 | 模型有幾何，但搜尋唔到（見下面清單；已修好者會喺「修復」一節列明） |
-| 三、模型冇 | 970 | 交俾第 2 部分補模型 |
+| 三、模型冇 | 959 | 交俾第 2 部分補模型 |
 | 骨性標誌 | 207 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
 | 雜訊（已略去） | 650 | 唔係解剖結構 |
 
@@ -901,7 +901,7 @@
 
 ## 骨盆會陰 I　`解剖_1110`
 
-已有 126　·　UI 搵唔到 0　·　模型冇 91　·　骨標誌 9　·　雜訊 33
+已有 128　·　UI 搵唔到 0　·　模型冇 89　·　骨標誌 9　·　雜訊 33
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -937,10 +937,8 @@
 - Sup. vesical a（分出上膀胱動脈）
 - Nutrient a
 - accessory obturator a（發出的副閉孔動脈）
-- Vaginal br（陰道分支）
 - Badal a（基底動脈）
 - Spiral a（螺旋動脈）
-- Vaginal branch（陰道分支）
 - Tubal br. of ovarian a（卵巢動脈的輸卵管支）
 - Iliolumbar artery（髂腰動脈）
 - Nutrient artery
@@ -1129,7 +1127,7 @@
 
 ## 骨盆會陰 II　`解剖_1201`
 
-已有 126　·　UI 搵唔到 0　·　模型冇 124　·　骨標誌 20　·　雜訊 54
+已有 135　·　UI 搵唔到 0　·　模型冇 115　·　骨標誌 20　·　雜訊 54
 
 **三、模型冇**
 
@@ -1146,17 +1144,8 @@
 - Cremaster m
 - Deferential a（輸精管動脈）
 - Pubic Tributary vein（恥骨靜脈）
-- Rectal Venous Plexus（藉直腸靜脈叢）
-- Internal Rectal Plexus（內直腸靜脈叢）
-- External Rectal Plexus（而外直腸靜脈叢）
 - superior and inferior vesical veins（下膀胱靜脈）
-- Vesical Plexus（藉膀胱上的膀胱靜脈叢）
 - Vaginal vein（陰道靜脈）
-- Uterine Venous Plexus（子宮中段的子宮靜脈叢）
-- Vaginal Venous Plexus（段的陰道靜脈叢）
-- Ovarian Venous Plexus（其中也包括卵巢靜脈叢）
-- Sacral Venous Plexus（枝流聚集成的薦靜脈叢）
-- Internal Vertebral Venous Plexus
 - Inguinal nodes（鼠蹊淋巴結）
 - Inferior mesenteric nodes（脈流向下腸繫膜淋巴結）
 - Superficial inguinal nodes（淺鼠蹊淋巴結）

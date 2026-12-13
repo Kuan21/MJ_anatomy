@@ -1231,7 +1231,7 @@
 - 腰靜脈（Lumbar vein）：缺 來源、走向、主要分支、引流範圍
 - 乙狀結腸靜脈（Sigmoid vein）：缺 來源、走向、主要分支、引流範圍
 
-### 腹盆器官構造：16 / 35 項資料完整
+### 腹盆器官構造：19 / 35 項資料完整
 
 - 胰臟（Pancreas）：缺 說明
 - 胰管（Pancreatic duct）：缺 說明
@@ -1247,9 +1247,6 @@
 - 小腸繫膜（Mesentery of small intestine）：缺 說明
 - 腹直肌鞘（Rectus sheath）：缺 說明
 - 主動脈裂孔（Aortic hiatus）：缺 說明
-- 輸尿管開口（ureteric orifice）：缺 說明
-- 輸尿管膀胱交界（ureterovesical junction）：缺 說明
-- 輸尿管間嵴（Interureteric crest）：缺 說明
 - 上橫褶（直腸）（Superior transverse rectal fold）：缺 說明
 - 直腸橫褶（Rectal valves）：缺 說明
 
@@ -1291,7 +1288,7 @@
 - 內陰動脈（internal pudendal artery）：缺 來源、走向、主要分支、供應範圍
 - 子宮動脈（uterine artery）：缺 來源、走向、主要分支、供應範圍
 
-### 靜脈：1 / 10 項資料完整
+### 靜脈：1 / 14 項資料完整
 
 - 陰莖深背靜脈（Deep dorsal vein of penis）：缺 來源、走向、主要分支、引流範圍
 - 陰莖淺背靜脈（Superficial dorsal vein of penis）：缺 來源、走向、主要分支、引流範圍
@@ -1301,9 +1298,13 @@
 - 閉孔靜脈（obturator vein）：缺 來源、走向、主要分支、引流範圍
 - 正中薦靜脈（Median sacral vein）：缺 主要分支
 - 上直腸靜脈（Superior rectal vein）：缺 主要分支
+- 膀胱靜脈叢（Vesical venous plexus）：缺 來源、走向、主要分支、引流範圍
+- 子宮靜脈叢（Uterine venous plexus）：缺 來源、走向、主要分支、引流範圍
+- 陰道靜脈叢（Vaginal venous plexus）：缺 來源、走向、主要分支、引流範圍
+- 卵巢靜脈叢（Ovarian venous plexus）：缺 來源、走向、主要分支、引流範圍
 - 子宮靜脈（uterine vein）：缺 來源、走向、主要分支、引流範圍
 
-### 腹盆器官構造：41 / 68 項資料完整
+### 腹盆器官構造：54 / 68 項資料完整
 
 - 提肛肌腱弓（Tendinous arch of levator ani）：缺 說明
 - 直腸（Rectum）：缺 說明
@@ -1316,19 +1317,6 @@
 - 會陰體（Perineal body）：缺 說明
 - 陰莖腳（crus of penis）：缺 說明
 - 尿道球腺（bulbourethral gland）：缺 說明
-- 內尿道口（Internal urethral orifice）：缺 說明
-- 輸尿管開口（ureteric orifice）：缺 說明
-- 輸尿管膀胱交界（ureterovesical junction）：缺 說明
-- 輸尿管間嵴（Interureteric crest）：缺 說明
-- 近端尿道（Proximal urethra）：缺 說明
-- 遠端尿道（Distal urethra）：缺 說明
-- 尿道壁內部（間質部）（Intramural (preprostatic) part of urethra）：缺 說明
-- 尿道中間部（膜部）（Intermediate (membranous) part of urethra）：缺 說明
-- 尿道球部（Bulbar urethra）：缺 說明
-- 尿道脊（Urethral crest）：缺 說明
-- 前列腺外圍區（Peripheral zone of prostate）：缺 說明
-- 前列腺中央區（Central zone of prostate）：缺 說明
-- 前列腺過渡區（Transition zone of prostate）：缺 說明
 - 肛管直腸曲（Perineal (anorectal) flexure）：缺 說明
 - 直腸薦曲（Sacral flexure of rectum）：缺 說明
 - 直腸繫膜（Mesorectum）：缺 說明
