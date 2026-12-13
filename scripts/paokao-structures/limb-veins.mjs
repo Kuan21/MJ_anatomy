@@ -1,6 +1,6 @@
 // Veins the atlas lacks in the arm and the chest wall: the lateral brachial vein (the second vena comitans of the brachial artery), the anterior and posterior interosseous
 // veins (venae comitantes of the interosseous arteries) and the thoracoepigastric vein. Positions follow the atlas meshes they accompany (U.axisAt), so they move with them.
-import {sub, add, mul, unit, len, lerp} from '../lib/paokao-util.mjs';
+import {sub, add, mul, unit, len, lerp, smoothPts} from '../lib/paokao-util.mjs';
 
 const GRAYS_1918 = 'Gray’s Anatomy (1918), the veins of the thorax and abdomen';
 const OPENSTAX = 'OpenStax, Anatomy and Physiology (CC BY 4.0), veins of the thorax and abdomen';
@@ -86,16 +86,27 @@ export default function limbVeins(U) {
         refs: [GRAYS_1918, OPENSTAX],
       });
       // Paraumbilical (periumbilical) veins: small subcutaneous veins radiating from the umbilicus; they drain to the thoracoepigastric and superficial epigastric veins and, through
-      // the round ligament of the liver, communicate with the portal system. Drawn as the half of the ring on this side.
+      // the round ligament of the liver, communicate with the portal system. Drawn as the half of the ring on this side: four radiating branches that all start at one point at
+      // the umbilicus (their outer ends are the ends of the cross-links above, so they join the plexus), and one deep trunk that leaves the same point through the umbilical ring,
+      // runs up the midline on the back of the linea alba (the free edge of the falciform ligament, 2-4 mm behind the abdominal wall, clear of the bowel and stomach) and, below the
+      // liver, turns back to end in the left portal vein (the open end of its trunk, where the round ligament joins it).
       {
-        const y0 = 1.035, ring = (a, l) => { const r = .008; return [front(r * Math.sin(a) + .004, y0 + r * Math.cos(a)), ...[.33, .66, 1].map(f => front((r + l * f) * Math.sin(a) + .004, y0 + (r + l * f) * Math.cos(a)))]; };
-        const rad = [[20, .045], [65, .05], [105, .045], [155, .04], [-15, .03]].map(([deg, l]) => ring(deg * Math.PI / 180, l));
-        rad[0][3] = front(.046, 1.075); rad[1][3] = front(.046, 1.043); rad[2][3] = front(.048, 1.025); rad[3][3] = front(.04, .99);
+        const y0 = 1.035, hub = front(.004, y0), pv = U.tips('Trunk of left portal vein', .004).reduce((a, v) => v[2] > a[2] ? v : a);
+        const ring = (a, l) => { const r = .008; return [hub, front(r * Math.sin(a) + .004, y0 + r * Math.cos(a)), ...[.33, .66, 1].map(f => front((r + l * f) * Math.sin(a) + .004, y0 + (r + l * f) * Math.cos(a)))]; };
+        const rad = [[20, .045], [65, .05], [105, .045], [155, .04]].map(([deg, l]) => ring(deg * Math.PI / 180, l));
+        rad[0][4] = front(.046, 1.075); rad[1][4] = front(.046, 1.043); rad[2][4] = front(.048, 1.025); rad[3][4] = front(.04, .99);
+        // The back of the linea alba on this side of the midline, at height y: the trunk follows it, a few mm behind.
+        const wall = y => { const h = U.rayHit('Linea alba', P(S.sx * .0015, y, 0), P(0, 0, 1)); if (!h) throw new Error(`paraumbilical veins: no linea alba at y=${y}`); return h.point[2]; };
+        // Offsets (mm into the wall, + = towards the skin) were chosen so that the centre line keeps at least 2 mm from the bowel and stomach, which press against the back of the wall here.
+        const at = (y, into) => P(S.sx * .0015, y, wall(y) + into * 1e-3), yEnd = pv[1], yTurn = 1.165, zTurn = wall(yTurn) + .005, along = y => zTurn + (pv[2] - zTurn) * (y - yTurn) / (yEnd - yTurn);
+        const K = [hub, P(S.sx * .0035, 1.0355, (hub[2] + wall(1.04) + .0055) / 2), at(1.04, 5.5), at(1.06, 6), at(1.075, 4.5), at(1.088, 3), at(1.098, 2.8), at(1.108, 5), at(1.14, 5), P(S.sx * .0015, yTurn, zTurn),
+          P(S.sx * .0013, 1.182, along(1.182)), P(S.sx * .0011, 1.198, along(1.198)), pv];
+        const trunk = smoothPts(K, 36);
         out.push({
           name: `${S.w} paraumbilical veins`, zh: `${S.zh}臍旁靜脈`, system: 'venous', kind: 'vein', parent: sev,
-          tubes: rad.map(pts => ({pts, r: [.0007, .0006], samples: 30})),
-          card: {origin: ['Subcutaneous veins around the umbilicus', '臍周皮下的小靜脈'],
-            course: ['Fine veins radiate from the umbilicus over the anterior abdominal wall and join the thoracoepigastric and superficial epigastric veins; along the round ligament of the liver they also communicate with the portal vein', '細小靜脈由臍部向外放射，分布於前腹壁，與胸腹壁靜脈、淺腹壁靜脈相連；並經肝圓韌帶與肝門靜脈相通'],
+          tubes: [...rad.map(pts => ({pts, r: [.0007, .0006], samples: 36})), {pts: trunk, r: [.0011, .0009], samples: 105}],
+          card: {origin: ['Subcutaneous veins around the umbilicus (and, at its other end, the left portal vein)', '臍周皮下的小靜脈（另一端連接門靜脈左支）'],
+            course: ['Fine veins radiate from the umbilicus over the anterior abdominal wall and join the thoracoepigastric and superficial epigastric veins; a deeper vein passes through the umbilical ring, runs up behind the linea alba along the round ligament of the liver and ends in the left portal vein', '細小靜脈由臍部向外放射，分布於前腹壁，與胸腹壁靜脈、淺腹壁靜脈相連；另有一條較深的靜脈穿過臍環，沿肝圓韌帶在白線後方向上，注入門靜脈左支'],
             supply: ['Drains the skin and subcutaneous tissue around the umbilicus; a portal-to-systemic collateral route that can dilate when the portal vein is obstructed', '回收臍周皮膚與皮下組織的血液；為門靜脈與體循環之間的側枝，門靜脈阻塞時可擴張']},
           refs: [GRAYS_1918, OPENSTAX],
         });

@@ -181,6 +181,9 @@
   "Left descending genicular artery": [
    "Left femoral artery"
   ],
+  "Left dorsal artery of penis": [
+   "Left internal pudendal artery"
+  ],
   "Left dorsal scapular artery": [
    "Left transverse cervical artery"
   ],
@@ -325,7 +328,8 @@
    "Sciatic nerve.l"
   ],
   "Left paraumbilical veins": [
-   "Left superficial epigastric vein"
+   "Left superficial epigastric vein",
+   "Trunk of left portal vein"
   ],
   "Left perforating branch of deep femoral artery": [
    "Left deep femoral artery"
@@ -636,6 +640,9 @@
   "Right descending genicular artery": [
    "Right femoral artery"
   ],
+  "Right dorsal artery of penis": [
+   "Right internal pudendal artery"
+  ],
   "Right dorsal scapular artery": [
    "Right transverse cervical artery"
   ],
@@ -783,7 +790,8 @@
    "Sciatic nerve.r"
   ],
   "Right paraumbilical veins": [
-   "Right superficial epigastric vein"
+   "Right superficial epigastric vein",
+   "Trunk of left portal vein"
   ],
   "Right perforating branch of deep femoral artery": [
    "Right deep femoral artery"

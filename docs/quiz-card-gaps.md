@@ -1269,9 +1269,8 @@
 - 尿道外括約肌（External urethral sphincter）：缺 起點、止點、作用、神經支配、血液供應
 - 會陰深橫肌（deep transverse perineal muscle）：缺 起點、止點、作用、神經支配、血液供應
 
-### 神經：4 / 12 項資料完整
+### 神經：5 / 12 項資料完整
 
-- 閉孔內肌神經（nerve to obturator internus）：缺 來源、走向、主要分支、支配範圍
 - 薦神經叢（sacral plexus）：缺 來源、走向、主要分支、支配範圍
 - 下腹下神經叢（inferior hypogastric plexus）：缺 來源、走向、主要分支、支配範圍
 - 上腹下神經叢（Superior hypogastric plexus）：缺 來源、走向、主要分支、支配範圍
@@ -1299,7 +1298,7 @@
 - 上直腸靜脈（Superior rectal vein）：缺 主要分支
 - 子宮靜脈（uterine vein）：缺 來源、走向、主要分支、引流範圍
 
-### 腹盆器官構造：38 / 48 項資料完整
+### 腹盆器官構造：38 / 49 項資料完整
 
 - 提肛肌腱弓（Tendinous arch of levator ani）：缺 說明
 - 直腸（Rectum）：缺 說明
@@ -1311,11 +1310,18 @@
 - 大前庭腺（greater vestibular gland）：缺 說明
 - 會陰體（Perineal body）：缺 說明
 - 陰莖腳（crus of penis）：缺 說明
+- 尿道球腺（bulbourethral gland）：缺 說明
 
 ### 關節構造：9 / 11 項資料完整
 
 - 恥骨間盤（Interpubic disc）：缺 所屬關節、附著與連結、功能
 - 薦尾聯合（Sacrococcygeal symphysis）：缺 所屬關節、附著與連結、功能
+
+## 食道（Esophagus）
+
+### 內臟器官構造：6 / 6 項資料完整
+
+（全部完整）
 
 ## 胃（Stomach）
 
@@ -1433,7 +1439,7 @@
 
 ## 腹膜（Peritoneum）
 
-### 內臟器官構造：13 / 13 項資料完整
+### 內臟器官構造：16 / 16 項資料完整
 
 （全部完整）
 
@@ -1464,6 +1470,12 @@
 ## 腹部淋巴（Abdominal lymphatics）
 
 ### 內臟器官構造：4 / 4 項資料完整
+
+（全部完整）
+
+## 橫膈（Diaphragm）
+
+### 內臟器官構造：11 / 11 項資料完整
 
 （全部完整）
 

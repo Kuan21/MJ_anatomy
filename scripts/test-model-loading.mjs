@@ -126,7 +126,10 @@ for(let i=0;i<atlas.parts.length;i++){
   const d=delivered[after.chunk],s=sourceBuffers[before.chunk],pos=positionsOf(d,after),idx=indicesOf(d,after),srcPos=new Float32Array(s.buffer.slice(s.byteOffset+before.positions,s.byteOffset+before.positions+before.vertexCount*12));
   assert.ok(idx.every(v=>v<after.vertexCount),`${before.name}: index out of range`);
   const key=(x,y,z)=>`${Math.round(x*2e4)},${Math.round(y*2e4)},${Math.round(z*2e4)}`,known=new Set();for(let v=0;v<srcPos.length;v+=3)for(const dx of[-1,0,1])for(const dy of[-1,0,1])for(const dz of[-1,0,1])known.add(`${Math.round(srcPos[v]*2e4)+dx},${Math.round(srcPos[v+1]*2e4)+dy},${Math.round(srcPos[v+2]*2e4)+dz}`);
-  for(let v=0;v<pos.length;v+=3)assert.ok(known.has(key(pos[v],pos[v+1],pos[v+2])),`${before.name}: a vertex that is not in the source mesh`);
+  // a vessel cut along the plane (the arteries, 2026-12-08: triangles across the plane are clipped) declares the plane in `groinPlane` [nx, ny, nz, d]: its only new vertices lie on that plane (within 0.2 mm, the quantisation step); a vessel without the plane keeps every delivered vertex a source vertex
+  const pl=after.groinPlane;if(pl)assert.ok(Math.abs(Math.hypot(pl[0],pl[1],pl[2])-1)<1e-6,`${before.name}: the cut plane normal is not a unit vector`);
+  let onPlane=0;for(let v=0;v<pos.length;v+=3){if(known.has(key(pos[v],pos[v+1],pos[v+2])))continue;assert.ok(pl&&Math.abs(pos[v]*pl[0]+pos[v+1]*pl[1]+pos[v+2]*pl[2]-pl[3])<2e-4,`${before.name}: a vertex that is not in the source mesh`);onPlane++;}
+  assert.ok(!pl||onPlane>0,`${before.name}: a clipped cut has vertices on its plane`);
   for(let k=0;k<3;k++){let lo=Infinity,hi=-Infinity;for(let v=k;v<pos.length;v+=3){lo=Math.min(lo,pos[v]);hi=Math.max(hi,pos[v]);}assert.ok(lo>=before.bounds[0][k]-1e-4&&hi<=before.bounds[1][k]+1e-4,`${before.name}: cut vessel left its source bounds`);}
   continue;
  }
