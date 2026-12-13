@@ -69,7 +69,6 @@ The rule is only a guess from the shapes, and many of the guesses are wrong (a v
 | Left apical segmental vein | Left superior pulmonary vein |
 | Left colic vein | Inferior mesenteric vein |
 | Left costocervical trunk | Left subclavian artery |
-| Left dorsal artery of penis | Left internal pudendal artery |
 | Left dorsal carpal branch of ulnar artery | Left ulnar artery |
 | Left genicular vein | Left popliteal vein |
 | Left iliolumbar vein | Left external iliac vein |
