@@ -24,8 +24,8 @@ export default function clitoralDorsalNerve(U, prior) {
   const verts = P => { const v = []; for (let i = 0; i < P.length; i += 3) v.push([P[i], P[i + 1], P[i + 2]]); return v; };
   const bodyV = verts(body), glansV = verts(glans);
   const mean = (V, k) => V.reduce((t, v) => t + v[k], 0) / V.length, midX = (mean(bodyV, 0) + mean(glansV, 0)) / 2;
-  // the highest point of the vertices of `V` inside the box (z in [a, b), |x - cx| < w)
-  const topIn = (V, a, b, cx, w) => { let best = null; for (const v of V) if (v[2] >= a && v[2] < b && Math.abs(v[0] - cx) < w && (!best || v[1] > best[1])) best = v; return best; };
+  // the highest point of the vertices of `V` with z in [a, b) that lie on side `sx` of x = cx, between `lo` and `hi` away from it (so the two nerves never share a vertex on the body or the glans)
+  const topIn = (V, a, b, cx, sx, lo, hi) => { let best = null; for (const v of V) { const off = sx * (v[0] - cx); if (v[2] >= a && v[2] < b && off >= lo && off < hi && (!best || v[1] > best[1])) best = v; } return best; };
   for (const S of SIDES) {
     const ipa = find(`${S.w} internal pudendal artery`), crus = find(`${S.w} crus of clitoris`, 'female');
     if (!ipa) throw new Error(`dorsal nerve of clitoris: no ${S.w} internal pudendal artery`);
@@ -38,12 +38,12 @@ export default function clitoralDorsalNerve(U, prior) {
     let zlo = 9, zhi = -9; for (const v of CV) { zlo = Math.min(zlo, v[2]); zhi = Math.max(zhi, v[2]); }
     // on the crus: the upper face, slice by slice from its back end to its front end (the nerve follows the middle of the crus' width)
     const cx = mean(CV, 0), crusTop = [], N = 7;
-    for (let k = 0; k < N; k++) { const a = zlo + (zhi - zlo) * k / N, b = zlo + (zhi - zlo) * (k + 1) / N, v = topIn(CV, a, b, cx + S.sx * (k < N / 2 ? 0 : 0), .012); if (v) crusTop.push(add(v, [0, R_START * .6, 0])); }
+    for (let k = 0; k < N; k++) { const a = zlo + (zhi - zlo) * k / N, b = zlo + (zhi - zlo) * (k + 1) / N, v = topIn(CV, a, b, cx, S.sx, -.012, .012); if (v) crusTop.push(add(v, [0, R_START * .6, 0])); }
     // on the body: the upper face, one side of the midline each (1.8 mm)
     let bz0 = 9, bz1 = -9; for (const v of bodyV) { bz0 = Math.min(bz0, v[2]); bz1 = Math.max(bz1, v[2]); }
-    const bx = midX + S.sx * .0018, bodyTop = [], M = 5;
-    for (let k = 0; k < M; k++) { const a = bz0 + (bz1 - bz0) * k / M, b = bz0 + (bz1 - bz0) * (k + 1) / M, v = topIn(bodyV, a, b, bx, .003); if (v) bodyTop.push(add(v, [0, R_END * .8, 0])); }
-    const gEnd = topIn(glansV, -9, 9, bx, .003);
+    const bodyTop = [], M = 5;
+    for (let k = 0; k < M; k++) { const a = bz0 + (bz1 - bz0) * k / M, b = bz0 + (bz1 - bz0) * (k + 1) / M, v = topIn(bodyV, a, b, midX, S.sx, .0012, .006); if (v) bodyTop.push(add(v, [0, R_END * .8, 0])); }
+    const gEnd = topIn(glansV, -9, 9, midX, S.sx, .0008, .005);
     const end = add(gEnd, [0, R_END * .5, 0]);
     const keys = [start, ...along, ...crusTop, ...bodyTop, end];
     const bones = [`${S.w} hip bone @female`, `${S.w} hip bone @male`];
