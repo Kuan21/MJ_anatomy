@@ -1172,7 +1172,7 @@
 - 薦交感神經幹（sacral sympathetic trunk）：缺 來源、走向、主要分支、支配範圍
 - 髂腹股溝神經（ilio-inguinal nerve）：缺 來源、走向、主要分支、支配範圍
 
-### 動脈：21 / 51 項資料完整
+### 動脈：22 / 51 項資料完整
 
 - 腹腔動脈幹（Celiac artery）：缺 來源、走向、主要分支、供應範圍
 - 肋下動脈（subcostal artery）：缺 主要分支
@@ -1203,7 +1203,6 @@
 - 乙狀結腸動脈（Sigmoid artery）：缺 來源、走向、主要分支、供應範圍
 - 淺旋髂動脈（superficial circumflex iliac artery）：缺 來源、走向、主要分支、供應範圍
 - 左胃動脈食道支（Esophageal branch of left gastric artery）：缺 主要分支
-- 下膈動脈食道支（Esophageal branch of left inferior phrenic artery）：缺 來源、走向、主要分支、供應範圍
 
 ### 靜脈：9 / 35 項資料完整
 
