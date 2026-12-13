@@ -1,10 +1,10 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1401,
+  "have": 1426,
   "findability": 0,
-  "missing": 991,
-  "landmark": 211,
+  "missing": 970,
+  "landmark": 207,
   "noise": 650
  },
  "lectures": [
@@ -5224,9 +5224,9 @@
      "term": "ampulla",
      "zh": "壺腹",
      "kind": "contained",
-     "model": "Right ampulla of uterine tube",
-     "source": "female",
-     "system": "reproductive"
+     "model": "Rectal ampulla",
+     "source": "paokao",
+     "system": "digestive"
     },
     {
      "term": "isthmus",
@@ -7245,12 +7245,28 @@
      "system": "venous"
     },
     {
+     "term": "Middle rectal veins",
+     "zh": null,
+     "kind": "contained",
+     "model": "Middle transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
      "term": "Superior rectal vein",
      "zh": null,
      "kind": "exact",
      "model": "Superior rectal vein",
      "source": "atlas",
      "system": "venous"
+    },
+    {
+     "term": "Inferior rectal veins",
+     "zh": "下直腸靜脈",
+     "kind": "contained",
+     "model": "Inferior transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
     },
     {
      "term": "Left subclavian vein",
@@ -7862,14 +7878,6 @@
     {
      "term": "Bile duct",
      "zh": "膽汁則會由膽管"
-    },
-    {
-     "term": "Middle rectal veins",
-     "zh": null
-    },
-    {
-     "term": "Inferior rectal veins",
-     "zh": "下直腸靜脈"
     },
     {
      "term": "Right jugular trunk",
@@ -15113,6 +15121,14 @@
      "system": "arterial"
     },
     {
+     "term": "Middle rectal a",
+     "zh": "中直腸動脈",
+     "kind": "contained",
+     "model": "Middle transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
      "term": "Internal pudendal a",
      "zh": "內陰動脈",
      "kind": "exact",
@@ -15289,6 +15305,14 @@
      "system": "arterial"
     },
     {
+     "term": "inferior rectal a",
+     "zh": "下直腸動脈",
+     "kind": "contained",
+     "model": "Inferior transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
      "term": "perineal a",
      "zh": "會陰動脈",
      "kind": "contained",
@@ -15375,6 +15399,14 @@
      "model": "Right internal pudendal artery",
      "source": "paokao",
      "system": "arterial"
+    },
+    {
+     "term": "Middle rectal artery",
+     "zh": null,
+     "kind": "contained",
+     "model": "Middle transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
     },
     {
      "term": "Inferior pubic ligament",
@@ -15681,6 +15713,46 @@
      "system": "muscular"
     },
     {
+     "term": "rectal ampulla",
+     "zh": "直腸壺腹",
+     "kind": "exact",
+     "model": "Rectal ampulla",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
+     "term": "transverse rectal folds",
+     "zh": "直腸橫褶",
+     "kind": "contained",
+     "model": "Inferior transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
+     "term": "superior transverse rectal fold",
+     "zh": "上橫褶",
+     "kind": "exact",
+     "model": "Superior transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
+     "term": "middle transverse rectal fold",
+     "zh": "中橫褶",
+     "kind": "exact",
+     "model": "Middle transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
+     "term": "inferior transverse rectal fold",
+     "zh": "下橫褶",
+     "kind": "exact",
+     "model": "Inferior transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
      "term": "mesosalpinx",
      "zh": "分別為輸卵管繫膜",
      "kind": "exact",
@@ -15868,10 +15940,6 @@
      "zh": "陰道動脈"
     },
     {
-     "term": "Middle rectal a",
-     "zh": "中直腸動脈"
-    },
-    {
      "term": "Iliolumbar a",
      "zh": "髂腰動脈"
     },
@@ -15916,10 +15984,6 @@
      "zh": "卵巢動脈的輸卵管支"
     },
     {
-     "term": "inferior rectal a",
-     "zh": "下直腸動脈"
-    },
-    {
      "term": "Iliolumbar artery",
      "zh": "髂腰動脈"
     },
@@ -15949,10 +16013,6 @@
     },
     {
      "term": "Inferior vesical artery",
-     "zh": null
-    },
-    {
-     "term": "Middle rectal artery",
      "zh": null
     },
     {
@@ -16098,26 +16158,6 @@
     {
      "term": "flexura perinealis",
      "zh": "肛管直腸曲"
-    },
-    {
-     "term": "rectal ampulla",
-     "zh": "直腸壺腹"
-    },
-    {
-     "term": "transverse rectal folds",
-     "zh": "直腸橫褶"
-    },
-    {
-     "term": "superior transverse rectal fold",
-     "zh": "上橫褶"
-    },
-    {
-     "term": "middle transverse rectal fold",
-     "zh": "中橫褶"
-    },
-    {
-     "term": "inferior transverse rectal fold",
-     "zh": "下橫褶"
     },
     {
      "term": "germinal epithelium",
@@ -18121,6 +18161,14 @@
      "system": "reproductive"
     },
     {
+     "term": "Middle Rectal a",
+     "zh": "中直腸動脈",
+     "kind": "contained",
+     "model": "Middle transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
      "term": "Prostatic br",
      "zh": "前列腺分支",
      "kind": "contained",
@@ -18151,6 +18199,14 @@
      "model": "Superior rectal artery",
      "source": "atlas",
      "system": "arterial"
+    },
+    {
+     "term": "Inferior Rectal a",
+     "zh": "下直腸動脈",
+     "kind": "contained",
+     "model": "Inferior transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
     },
     {
      "term": "Testicular a",
@@ -18191,6 +18247,22 @@
      "model": "Left internal pudendal vein",
      "source": "atlas",
      "system": "venous"
+    },
+    {
+     "term": "Middle Rectal v",
+     "zh": "中直腸靜脈",
+     "kind": "contained",
+     "model": "Middle transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
+     "term": "Inferior rectal v",
+     "zh": "下直腸靜脈",
+     "kind": "contained",
+     "model": "Inferior transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
     },
     {
      "term": "Uterine vein",
@@ -18239,6 +18311,14 @@
      "model": "Pudendal nerve",
      "source": "nerve",
      "system": "nervous"
+    },
+    {
+     "term": "Inferior rectal n",
+     "zh": "首先分出下直腸神經",
+     "kind": "contained",
+     "model": "Inferior transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
     },
     {
      "term": "Perineal n",
@@ -18529,20 +18609,44 @@
      "system": "connective"
     },
     {
+     "term": "anorectal line",
+     "zh": "肛門直腸腺",
+     "kind": "exact",
+     "model": "Anorectal line",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
      "term": "Anal valve",
      "zh": "肛瓣",
-     "kind": "contained",
-     "model": "External anal sphincter",
-     "source": "atlas",
-     "system": "muscular"
+     "kind": "exact",
+     "model": "Anal valves",
+     "source": "paokao",
+     "system": "digestive"
     },
     {
      "term": "Anal sinus",
      "zh": "肛竇",
      "kind": "contained",
-     "model": "External anal sphincter",
-     "source": "atlas",
-     "system": "muscular"
+     "model": "Anal columns",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
+     "term": "Pectinate line",
+     "zh": null,
+     "kind": "exact",
+     "model": "Pectinate line",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
+     "term": "anocutaneous line",
+     "zh": "肛門皮膚線",
+     "kind": "exact",
+     "model": "Anocutaneous line",
+     "source": "paokao",
+     "system": "digestive"
     },
     {
      "term": "Sup. rectal v",
@@ -18551,6 +18655,30 @@
      "model": "Superior rectal vein",
      "source": "atlas",
      "system": "venous"
+    },
+    {
+     "term": "Inf. rectal a",
+     "zh": "下直腸動脈",
+     "kind": "contained",
+     "model": "Inferior transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
+     "term": "Inf. rectal v",
+     "zh": "下直腸靜脈",
+     "kind": "contained",
+     "model": "Inferior transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
+     "term": "Inf. rectal n",
+     "zh": "下直腸神經",
+     "kind": "contained",
+     "model": "Inferior transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
     },
     {
      "term": "labial a",
@@ -18585,6 +18713,14 @@
      "system": "arterial"
     },
     {
+     "term": "Middle rectal artery",
+     "zh": null,
+     "kind": "contained",
+     "model": "Middle transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
      "term": "Iliolumbar vein",
      "zh": null,
      "kind": "exact",
@@ -18615,6 +18751,14 @@
      "model": "Right pelvic splanchnic nerves",
      "source": "paokao",
      "system": "nervous"
+    },
+    {
+     "term": "Inferior rectal nerve",
+     "zh": null,
+     "kind": "contained",
+     "model": "Inferior transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
     },
     {
      "term": "Obturator artery",
@@ -18657,12 +18801,20 @@
      "system": "muscular"
     },
     {
-     "term": "Anal valves",
+     "term": "The inferior rectal artery",
      "zh": null,
      "kind": "contained",
-     "model": "External anal sphincter",
-     "source": "atlas",
-     "system": "muscular"
+     "model": "Inferior transverse rectal fold",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
+     "term": "Anal valves",
+     "zh": null,
+     "kind": "exact",
+     "model": "Anal valves",
+     "source": "paokao",
+     "system": "digestive"
     },
     {
      "term": "Genitofemoral nerve",
@@ -18726,6 +18878,14 @@
      "kind": "exact",
      "model": "Rectum",
      "source": "atlas",
+     "system": "digestive"
+    },
+    {
+     "term": "mesorectum",
+     "zh": "收直腸繫膜",
+     "kind": "exact",
+     "model": "Mesorectum",
+     "source": "paokao",
      "system": "digestive"
     },
     {
@@ -18921,6 +19081,30 @@
      "system": "muscular"
     },
     {
+     "term": "subcutaneous part",
+     "zh": "皮下層",
+     "kind": "contained",
+     "model": "Subcutaneous part of external anal sphincter",
+     "source": "paokao",
+     "system": "muscular"
+    },
+    {
+     "term": "anal column",
+     "zh": "肛柱",
+     "kind": "exact",
+     "model": "Anal columns",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
+     "term": "anal pecten",
+     "zh": "肛梳",
+     "kind": "exact",
+     "model": "Anal pecten",
+     "source": "paokao",
+     "system": "digestive"
+    },
+    {
      "term": "artery to the bulb",
      "zh": "前庭球動脈",
      "kind": "contained",
@@ -18956,16 +19140,8 @@
      "zh": "下膀胱動脈"
     },
     {
-     "term": "Middle Rectal a",
-     "zh": "中直腸動脈"
-    },
-    {
      "term": "Vaginal a",
      "zh": null
-    },
-    {
-     "term": "Inferior Rectal a",
-     "zh": "下直腸動脈"
     },
     {
      "term": "Spermatic Cord",
@@ -18992,10 +19168,6 @@
      "zh": "恥骨靜脈"
     },
     {
-     "term": "Middle Rectal v",
-     "zh": "中直腸靜脈"
-    },
-    {
      "term": "Rectal Venous Plexus",
      "zh": "藉直腸靜脈叢"
     },
@@ -19006,10 +19178,6 @@
     {
      "term": "External Rectal Plexus",
      "zh": "而外直腸靜脈叢"
-    },
-    {
-     "term": "Inferior rectal v",
-     "zh": "下直腸靜脈"
     },
     {
      "term": "superior and inferior vesical veins",
@@ -19062,10 +19230,6 @@
     {
      "term": "Somatic nerves",
      "zh": "非自主神經"
-    },
-    {
-     "term": "Inferior rectal n",
-     "zh": "首先分出下直腸神經"
     },
     {
      "term": "Posterior scrotal n",
@@ -19172,18 +19336,6 @@
      "zh": "連至尾骨形成肛尾韌帶"
     },
     {
-     "term": "Inf. rectal a",
-     "zh": "下直腸動脈"
-    },
-    {
-     "term": "Inf. rectal v",
-     "zh": "下直腸靜脈"
-    },
-    {
-     "term": "Inf. rectal n",
-     "zh": "下直腸神經"
-    },
-    {
      "term": "bodies of pubic bones",
      "zh": "恥骨體"
     },
@@ -19197,10 +19349,6 @@
     },
     {
      "term": "Inferior vesical artery",
-     "zh": null
-    },
-    {
-     "term": "Middle rectal artery",
      "zh": null
     },
     {
@@ -19233,10 +19381,6 @@
     },
     {
      "term": "Anterior scrotal nerve",
-     "zh": null
-    },
-    {
-     "term": "Inferior rectal nerve",
      "zh": null
     },
     {
@@ -19277,10 +19421,6 @@
     },
     {
      "term": "contained inside the deep fascia",
-     "zh": null
-    },
-    {
-     "term": "The inferior rectal artery",
      "zh": null
     },
     {
@@ -19338,10 +19478,6 @@
     {
      "term": "pelvic viscera",
      "zh": "骨盆腔內臟器的靜脈叢"
-    },
-    {
-     "term": "mesorectum",
-     "zh": "收直腸繫膜"
     },
     {
      "term": "internal vertebral venous plexus, ivvs",
@@ -19444,14 +19580,6 @@
      "zh": "肛門內括約肌"
     },
     {
-     "term": "subcutaneous part",
-     "zh": "皮下層"
-    },
-    {
-     "term": "anal column",
-     "zh": "肛柱"
-    },
-    {
      "term": "hindgut",
      "zh": "後腸"
     },
@@ -19514,18 +19642,6 @@
      "zh": "會陰體"
     },
     {
-     "term": "anorectal line",
-     "zh": "肛門直腸腺"
-    },
-    {
-     "term": "Pectinate line",
-     "zh": null
-    },
-    {
-     "term": "anocutaneous line",
-     "zh": "肛門皮膚線"
-    },
-    {
      "term": "anatomical anal canal",
      "zh": "解剖肛管"
     },
@@ -19576,10 +19692,6 @@
     {
      "term": "dental/pectinate line",
      "zh": "梳狀線"
-    },
-    {
-     "term": "anal pecten",
-     "zh": "肛梳"
     }
    ],
    "noise": 54

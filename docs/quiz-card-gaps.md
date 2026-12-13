@@ -1231,7 +1231,7 @@
 - 腰靜脈（Lumbar vein）：缺 來源、走向、主要分支、引流範圍
 - 乙狀結腸靜脈（Sigmoid vein）：缺 來源、走向、主要分支、引流範圍
 
-### 腹盆器官構造：16 / 33 項資料完整
+### 腹盆器官構造：16 / 35 項資料完整
 
 - 胰臟（Pancreas）：缺 說明
 - 胰管（Pancreatic duct）：缺 說明
@@ -1250,6 +1250,8 @@
 - 輸尿管開口（ureteric orifice）：缺 說明
 - 輸尿管膀胱交界（ureterovesical junction）：缺 說明
 - 輸尿管間嵴（Interureteric crest）：缺 說明
+- 上橫褶（直腸）（Superior transverse rectal fold）：缺 說明
+- 直腸橫褶（Rectal valves）：缺 說明
 
 ## 骨盆與會陰（Pelvis and perineum）
 
@@ -1264,7 +1266,7 @@
 - 閉孔管（obturator canal）：缺 主要標誌、相關關節、附著肌肉
 - 尾骨（Coccyx）：缺 主要標誌、相關關節、附著肌肉
 
-### 肌肉：8 / 13 項資料完整
+### 肌肉：11 / 16 項資料完整
 
 - 坐骨海綿體肌（ischiocavernosus）：缺 起點、止點、作用、神經支配、血液供應
 - 球海綿體肌（bulbospongiosus）：缺 起點、止點、作用、神經支配、血液供應
@@ -1301,7 +1303,7 @@
 - 上直腸靜脈（Superior rectal vein）：缺 主要分支
 - 子宮靜脈（uterine vein）：缺 來源、走向、主要分支、引流範圍
 
-### 腹盆器官構造：41 / 65 項資料完整
+### 腹盆器官構造：41 / 68 項資料完整
 
 - 提肛肌腱弓（Tendinous arch of levator ani）：缺 說明
 - 直腸（Rectum）：缺 說明
@@ -1327,6 +1329,9 @@
 - 前列腺外圍區（Peripheral zone of prostate）：缺 說明
 - 前列腺中央區（Central zone of prostate）：缺 說明
 - 前列腺過渡區（Transition zone of prostate）：缺 說明
+- 肛管直腸曲（Perineal (anorectal) flexure）：缺 說明
+- 直腸薦曲（Sacral flexure of rectum）：缺 說明
+- 直腸繫膜（Mesorectum）：缺 說明
 
 ### 關節構造：9 / 11 項資料完整
 

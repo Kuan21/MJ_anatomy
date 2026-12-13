@@ -4,26 +4,26 @@
 
 ## 腹部（Abdomen）
 
-可出題：221 個構造（左右分開計），去掉左右後 150 個名稱。不出題：75 項（逐項列在下方）。
+可出題：223 個構造（左右分開計），去掉左右後 152 個名稱。不出題：75 項（逐項列在下方）。
 
 ### 各區段 × 類別（格內為「構造數 / 去掉左右後的名稱數」）
 
 | 區段 | 骨 | 肌肉 | 神經 | 動脈 | 靜脈 | 韌帶與筋膜 | 特殊空間與孔 | 器官結構 | 合計 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 腹壁與腹股溝 | — | 10 / 5 | — | 8 / 4 | 8 / 4 | 4 / 3 | — | — | 30 / 16 |
-| 胃腸與腹膜 | — | — | — | — | — | 3 / 3 | — | 12 / 12 | 15 / 15 |
+| 胃腸與腹膜 | — | — | — | — | — | 4 / 4 | — | 13 / 13 | 17 / 17 |
 | 肝、膽、胰、脾 | — | — | — | — | — | — | — | 8 / 7 | 8 / 7 |
 | 後腹壁、腎與腎上腺 | — | 7 / 4 | — | — | — | — | 1 / 1 | 11 / 6 | 19 / 11 |
 | 腹部血管 | — | — | — | 50 / 39 | 36 / 25 | — | — | — | 86 / 64 |
 | 腹部神經與神經叢 | — | — | 36 / 18 | — | — | — | — | — | 36 / 18 |
 | 腰椎、肋骨與骨盆骨 | 27 / 19 | — | — | — | — | — | — | — | 27 / 19 |
-| 全部 | 27 / 19 | 17 / 9 | 36 / 18 | 58 / 43 | 44 / 29 | 7 / 6 | 1 / 1 | 31 / 25 | 221 / 150 |
+| 全部 | 27 / 19 | 17 / 9 | 36 / 18 | 58 / 43 | 44 / 29 | 8 / 7 | 1 / 1 | 32 / 26 | 223 / 152 |
 
 ### 各區段的構造
 
 **腹壁與腹股溝（16）**：External oblique（腹外斜肌）；Inferior epigastric artery（下腹壁動脈）；Inferior epigastric vein（下腹壁靜脈）；Inguinal ligament（腹股溝韌帶）；Internal oblique（腹內斜肌）；Linea alba（白線）；Pyramidalis（錐狀肌）；Rectus abdominis（腹直肌）；Rectus sheath（腹直肌鞘）；Subcostal artery（肋下動脈）；Subcostal vein（肋下靜脈）；Superficial epigastric artery（淺腹壁動脈）；Superficial epigastric vein（淺腹壁靜脈）；Superior epigastric artery（上腹壁動脈）；Superior epigastric vein（上腹壁靜脈）；Transversus abdominis（腹橫肌）
 
-**胃腸與腹膜（15）**：Appendix（闌尾）；Ascending colon（升結腸）；Descending colon（降結腸）；Duodenum（十二指腸）；Ileocecal junction（迴盲部）；Ileum（迴腸）；Jejunum（空腸）；Mesentery of small intestine（小腸繫膜）；Mesoappendix（闌尾繫膜）；Stomach（胃）；Taenia libera（游離結腸帶）；Taenia mesocolica（結腸繫膜帶）；Taenia omentalis（網膜帶）；Transverse colon（橫結腸）；Transverse mesocolon（橫結腸繫膜）
+**胃腸與腹膜（17）**：Appendix（闌尾）；Ascending colon（升結腸）；Descending colon（降結腸）；Duodenum（十二指腸）；Ileocecal junction（迴盲部）；Ileum（迴腸）；Jejunum（空腸）；Mesentery of small intestine（小腸繫膜）；Mesoappendix（闌尾繫膜）；Rectal valves（直腸橫褶）；Stomach（胃）；Superior transverse rectal fold（上橫褶（直腸））；Taenia libera（游離結腸帶）；Taenia mesocolica（結腸繫膜帶）；Taenia omentalis（網膜帶）；Transverse colon（橫結腸）；Transverse mesocolon（橫結腸繫膜）
 
 **肝、膽、胰、脾（7）**：Common hepatic duct（總肝管）；Cystic duct（膽囊管）；Gallbladder（膽囊）；Hepatic duct（肝管）；Pancreas（胰臟）；Pancreatic duct（胰管）；Spleen（脾臟）
 
@@ -37,7 +37,7 @@
 
 ### 資料卡
 
-資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：96 / 221；部分欄位有資料：38；完全沒有資料：87。
+資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：96 / 223；部分欄位有資料：38；完全沒有資料：89。
 
 | 系統 | 構造數 | 欄位齊全 | 部分有資料 | 完全沒有資料 |
 | --- | --- | --- | --- | --- |
@@ -46,7 +46,7 @@
 | 神經 | 36 | 18 | 0 | 18 |
 | 動脈 | 58 | 27 | 13 | 18 |
 | 靜脈 | 44 | 12 | 19 | 13 |
-| 腹盆器官構造 | 39 | 18 | 0 | 21 |
+| 腹盆器官構造 | 41 | 18 | 0 | 23 |
 
 ### 內臟的前後層次（前方的內臟變半透明）
 
@@ -462,26 +462,26 @@
 
 ## 骨盆與會陰（Pelvis and perineum）
 
-可出題：200 個構造（左右分開計），去掉左右後 128 個名稱。不出題：24 項（逐項列在下方）。
+可出題：206 個構造（左右分開計），去掉左右後 134 個名稱。不出題：24 項（逐項列在下方）。
 
 ### 各區段 × 類別（格內為「構造數 / 去掉左右後的名稱數」）
 
 | 區段 | 骨 | 肌肉 | 神經 | 動脈 | 靜脈 | 韌帶與筋膜 | 關節 | 特殊空間與孔 | 器官結構 | 合計 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 骨盆骨與韌帶 | 15 / 9 | — | — | — | — | — | 18 / 11 | 4 / 2 | — | 37 / 22 |
-| 盆壁與盆底肌 | — | 24 / 13 | — | — | — | 1 / 1 | — | — | 2 / 2 | 27 / 16 |
+| 盆壁與盆底肌 | — | 27 / 16 | — | — | — | 1 / 1 | — | — | 2 / 2 | 30 / 19 |
 | 盆腔血管 | — | — | — | 11 / 6 | 16 / 10 | — | — | — | — | 27 / 16 |
 | 盆腔神經 | — | — | 23 / 12 | — | — | — | — | — | — | 23 / 12 |
 | 男性生殖 | — | — | — | — | — | — | — | — | 18 / 13 | 18 / 13 |
 | 女性生殖 | — | — | — | — | — | 15 / 8 | — | 2 / 2 | 25 / 17 | 42 / 27 |
-| 泌尿、直腸與腹膜 | — | — | — | — | — | 1 / 1 | — | — | 25 / 21 | 26 / 22 |
-| 全部 | 15 / 9 | 24 / 13 | 23 / 12 | 11 / 6 | 16 / 10 | 17 / 10 | 18 / 11 | 6 / 4 | 70 / 53 | 200 / 128 |
+| 泌尿、直腸與腹膜 | — | — | — | — | — | 1 / 1 | — | — | 28 / 24 | 29 / 25 |
+| 全部 | 15 / 9 | 27 / 16 | 23 / 12 | 11 / 6 | 16 / 10 | 17 / 10 | 18 / 11 | 6 / 4 | 73 / 56 | 206 / 134 |
 
 ### 各區段的構造
 
 **骨盆骨與韌帶（22）**：Anterior sacro-iliac ligament（薦髂前韌帶）；Coccyx（尾骨）；Hip bone（髖骨）；Iliac crest（髂脊）；Iliolumbar ligament（髂腰韌帶）；Inferior pubic ligament（恥骨下韌帶）；Intercornual ligament（角間韌帶）；Interosseous sacro-iliac ligament（薦髂骨間韌帶）；Interpubic disc（恥骨間盤）；Ischial tuberosity（坐骨粗隆）；Obturator canal（閉孔管）；Obturator foramen（閉孔）；Posterior sacro-iliac ligament（薦髂後韌帶）；Pubic symphysis（恥骨聯合）；Pubic tubercle（恥骨粗隆）；Sacrococcygeal symphysis（薦尾聯合）；Sacrospinous ligament（薦棘韌帶）；Sacrotuberous ligament（薦粗隆韌帶）；Sacrum（薦骨）；Spine of ischium（坐骨棘）；Superior pubic ligament（恥骨上韌帶）；Tubercle of iliac crest（髂脊結節）
 
-**盆壁與盆底肌（16）**：Bulbospongiosus（球海綿體肌）；Coccygeus（尾骨肌）；Deep transverse perineal muscle（會陰深橫肌）；External anal sphincter（肛門外括約肌）；External urethral sphincter（尿道外括約肌）；Iliococcygeus（髂骨尾骨肌）；Ischiocavernosus（坐骨海綿體肌）；Levator ani（提肛肌）；Obturator internus（閉孔內肌）；Perineal body（會陰體）；Perineal membrane（會陰膜）；Piriformis（梨狀肌）；Pubococcygeus（恥骨尾骨肌）；Puborectalis（恥骨直腸肌）；Superficial transverse perineal muscle（會陰淺橫肌）；Tendinous arch of levator ani（提肛肌腱弓）
+**盆壁與盆底肌（19）**：Bulbospongiosus（球海綿體肌）；Coccygeus（尾骨肌）；Deep part of external anal sphincter（肛門外括約肌深部）；Deep transverse perineal muscle（會陰深橫肌）；External anal sphincter（肛門外括約肌）；External urethral sphincter（尿道外括約肌）；Iliococcygeus（髂骨尾骨肌）；Ischiocavernosus（坐骨海綿體肌）；Levator ani（提肛肌）；Obturator internus（閉孔內肌）；Perineal body（會陰體）；Perineal membrane（會陰膜）；Piriformis（梨狀肌）；Pubococcygeus（恥骨尾骨肌）；Puborectalis（恥骨直腸肌）；Subcutaneous part of external anal sphincter（肛門外括約肌皮下部）；Superficial part of external anal sphincter（肛門外括約肌淺部）；Superficial transverse perineal muscle（會陰淺橫肌）；Tendinous arch of levator ani（提肛肌腱弓）
 
 **盆腔血管（16）**：Deep dorsal vein of penis（陰莖深背靜脈）；Dorsal artery of penis（陰莖背動脈）；External iliac artery（外髂動脈）；External iliac vein（外髂靜脈）；Internal iliac artery（內髂動脈）；Internal iliac vein（內髂靜脈）；Internal pudendal artery（內陰動脈）；Internal pudendal vein（內陰靜脈）；Lateral sacral vein（外側薦靜脈）；Median sacral vein（正中薦靜脈）；Obturator vein（閉孔靜脈）；Superficial dorsal vein of penis（陰莖淺背靜脈）；Superior rectal artery（上直腸動脈）；Superior rectal vein（上直腸靜脈）；Uterine artery（子宮動脈）；Uterine vein（子宮靜脈）
 
@@ -491,25 +491,25 @@
 
 **女性生殖（27）**：Ampulla of uterine tube（輸卵管壺腹）；Body of clitoris（陰蒂體）；Body of uterus（子宮體）；Broad ligament of uterus（子宮闊韌帶）；Bulb of vestibule（前庭球）；Cardinal ligament of uterus（子宮主韌帶（子宮頸橫韌帶））；Cervicovaginal junction（子宮頸陰道交界）；Cervix of uterus（子宮頸）；Crus of clitoris（陰蒂腳）；Fimbriae of uterine tube（輸卵管繖）；Fundus of uterus（子宮底）；Glans of clitoris（陰蒂頭）；Greater vestibular gland（大前庭腺）；Infundibulum of uterine tube（輸卵管漏斗）；Isthmus of uterine tube（輸卵管峽部）；Lower uterine segment（子宮下段）；Mesosalpinx（輸卵管繫膜）；Mesovarium（卵巢繫膜）；Ovarian ligament（卵巢韌帶）；Ovary（卵巢）；Rectouterine pouch（子宮直腸陷凹）；Round ligament of uterus（子宮圓韌帶）；Suspensory ligament of ovary（卵巢懸韌帶）；Uterine cornua（子宮角）；Uterosacral ligament（子宮骶韌帶）；Vagina（陰道）；Vesicouterine pouch（膀胱子宮陷凹）
 
-**泌尿、直腸與腹膜（22）**：Bulbar urethra（尿道球部）；Bulbourethral gland（尿道球腺）；Distal urethra（遠端尿道）；External urethral orifice（尿道外口）；Female urethra（女性尿道）；Intermediate (membranous) part of urethra（尿道中間部（膜部））；Internal urethral orifice（內尿道口）；Interureteric crest（輸尿管間嵴）；Intramural (preprostatic) part of urethra（尿道壁內部（間質部））；Membranous urethra（膜性尿道）；Pelvic peritoneum（盆腔腹膜）；Prostatic urethra（前列腺部尿道）；Proximal urethra（近端尿道）；Rectum（直腸）；Spongy urethra（海綿體部尿道）；Trigone of urinary bladder（膀胱三角）；Ureter（輸尿管）；Ureteric orifice（輸尿管開口）；Ureterovesical junction（輸尿管膀胱交界）；Urethra（尿道）；Urethral crest（尿道脊）；Urinary bladder（膀胱）
+**泌尿、直腸與腹膜（25）**：Bulbar urethra（尿道球部）；Bulbourethral gland（尿道球腺）；Distal urethra（遠端尿道）；External urethral orifice（尿道外口）；Female urethra（女性尿道）；Intermediate (membranous) part of urethra（尿道中間部（膜部））；Internal urethral orifice（內尿道口）；Interureteric crest（輸尿管間嵴）；Intramural (preprostatic) part of urethra（尿道壁內部（間質部））；Membranous urethra（膜性尿道）；Mesorectum（直腸繫膜）；Pelvic peritoneum（盆腔腹膜）；Perineal (anorectal) flexure（肛管直腸曲）；Prostatic urethra（前列腺部尿道）；Proximal urethra（近端尿道）；Rectum（直腸）；Sacral flexure of rectum（直腸薦曲）；Spongy urethra（海綿體部尿道）；Trigone of urinary bladder（膀胱三角）；Ureter（輸尿管）；Ureteric orifice（輸尿管開口）；Ureterovesical junction（輸尿管膀胱交界）；Urethra（尿道）；Urethral crest（尿道脊）；Urinary bladder（膀胱）
 
 ### 資料卡
 
-資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：110 / 200；部分欄位有資料：6；完全沒有資料：84。
+資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：113 / 206；部分欄位有資料：6；完全沒有資料：87。
 
 | 系統 | 構造數 | 欄位齊全 | 部分有資料 | 完全沒有資料 |
 | --- | --- | --- | --- | --- |
 | 骨骼 | 19 | 5 | 3 | 11 |
-| 肌肉 | 24 | 15 | 0 | 9 |
+| 肌肉 | 27 | 18 | 0 | 9 |
 | 神經 | 23 | 10 | 0 | 13 |
 | 動脈 | 11 | 4 | 1 | 6 |
 | 靜脈 | 16 | 2 | 2 | 12 |
-| 腹盆器官構造 | 89 | 58 | 0 | 31 |
+| 腹盆器官構造 | 92 | 58 | 0 | 34 |
 | 關節構造 | 18 | 16 | 0 | 2 |
 
 ### 內臟的前後層次（前方的內臟變半透明）
 
-共 68 個構造有「層」的標記（前層：3、中層：64、深層：1）：題目是較深層的內臟時，位於它前方的內臟改為淡色半透明、不能被點選。
+共 70 個構造有「層」的標記（前層：3、中層：64、深層：3）：題目是較深層的內臟時，位於它前方的內臟改為淡色半透明、不能被點選。
 
 ### 名稱的其他接受寫法
 

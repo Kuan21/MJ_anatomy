@@ -6,10 +6,10 @@
 
 | 類別 | 不重複詞數 | 意思 |
 |---|---|---|
-| 一、已有 | 1401 | 模型有，而且可以用搜尋／圖層揀到 |
+| 一、已有 | 1426 | 模型有，而且可以用搜尋／圖層揀到 |
 | 二、模型有但 UI 搵唔到 | 0 | 模型有幾何，但搜尋唔到（見下面清單；已修好者會喺「修復」一節列明） |
-| 三、模型冇 | 991 | 交俾第 2 部分補模型 |
-| 骨性標誌 | 211 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
+| 三、模型冇 | 970 | 交俾第 2 部分補模型 |
+| 骨性標誌 | 207 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
 | 雜訊（已略去） | 650 | 唔係解剖結構 |
 
 ## 闊背肌（Latissimus dorsi）點解搵唔到
@@ -271,7 +271,7 @@
 
 ## 腹部 III　`20250606_解剖_腹部III_謝___W16`
 
-已有 137　·　UI 搵唔到 0　·　模型冇 118　·　骨標誌 4　·　雜訊 33
+已有 139　·　UI 搵唔到 0　·　模型冇 116　·　骨標誌 4　·　雜訊 33
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -315,8 +315,6 @@
 - Right gonadal vein（右生殖腺靜脈）
 - Cystic vein（膽囊靜脈）
 - Bile duct（膽汁則會由膽管）
-- Middle rectal veins
-- Inferior rectal veins（下直腸靜脈）
 - Right jugular trunk（頭部和頸部的右側）
 - Left jugular trunk（頭部和頸部的左側）
 - Right subclavian trunk（右鎖骨下幹）
@@ -903,7 +901,7 @@
 
 ## 骨盆會陰 I　`解剖_1110`
 
-已有 118　·　UI 搵唔到 0　·　模型冇 99　·　骨標誌 9　·　雜訊 33
+已有 126　·　UI 搵唔到 0　·　模型冇 91　·　骨標誌 9　·　雜訊 33
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -933,7 +931,6 @@
 - Umbilical a（臍動脈）
 - Inferior vesical a（下膀胱動脈）
 - Vaginal a（陰道動脈）
-- Middle rectal a（中直腸動脈）
 - Iliolumbar a（髂腰動脈）
 - Deep circumflex iliac a（深旋髂動脈）
 - Medial umbilical lig（內側臍韌帶）
@@ -945,7 +942,6 @@
 - Spiral a（螺旋動脈）
 - Vaginal branch（陰道分支）
 - Tubal br. of ovarian a（卵巢動脈的輸卵管支）
-- inferior rectal a（下直腸動脈）
 - Iliolumbar artery（髂腰動脈）
 - Nutrient artery
 - Ovarian artery（卵巢動脈）
@@ -954,7 +950,6 @@
 - Douglas D. Rectovesical pouch
 - Median sacral artery
 - Inferior vesical artery
-- Middle rectal artery
 - Pubovesical ligament
 - Median umbilical ligament
 - Puboprostatic ligament
@@ -991,11 +986,6 @@
 - compressor urethra（尿道壓迫肌）
 - flexura sacralis（直腸薦曲）
 - flexura perinealis（肛管直腸曲）
-- rectal ampulla（直腸壺腹）
-- transverse rectal folds（直腸橫褶）
-- superior transverse rectal fold（上橫褶）
-- middle transverse rectal fold（中橫褶）
-- inferior transverse rectal fold（下橫褶）
 - germinal epithelium（外面由一層生殖上皮）
 - mesometrium（子宮繫膜）
 - peritoneal reflections（腹膜反摺）
@@ -1139,7 +1129,7 @@
 
 ## 骨盆會陰 II　`解剖_1201`
 
-已有 108　·　UI 搵唔到 0　·　模型冇 138　·　骨標誌 24　·　雜訊 54
+已有 126　·　UI 搵唔到 0　·　模型冇 124　·　骨標誌 20　·　雜訊 54
 
 **三、模型冇**
 
@@ -1149,20 +1139,16 @@
 - Sup. Vesical a
 - Inf. Vesical a（男性）
 - Inferior Vesical a（下膀胱動脈）
-- Middle Rectal a（中直腸動脈）
 - Vaginal a
-- Inferior Rectal a（下直腸動脈）
 - Spermatic Cord（供應精索）
 - External Spermatic a（外精索動脈）
 - Cremasteric a
 - Cremaster m
 - Deferential a（輸精管動脈）
 - Pubic Tributary vein（恥骨靜脈）
-- Middle Rectal v（中直腸靜脈）
 - Rectal Venous Plexus（藉直腸靜脈叢）
 - Internal Rectal Plexus（內直腸靜脈叢）
 - External Rectal Plexus（而外直腸靜脈叢）
-- Inferior rectal v（下直腸靜脈）
 - superior and inferior vesical veins（下膀胱靜脈）
 - Vesical Plexus（藉膀胱上的膀胱靜脈叢）
 - Vaginal vein（陰道靜脈）
@@ -1176,7 +1162,6 @@
 - Superficial inguinal nodes（淺鼠蹊淋巴結）
 - para-aortic nodes
 - Somatic nerves（非自主神經）
-- Inferior rectal n（首先分出下直腸神經）
 - Posterior scrotal n
 - Posterior labial n
 - Coccygeal plexus（尾神經叢）
@@ -1203,14 +1188,10 @@
 - Paraurethral gland
 - Fundiform lig
 - anococcygeal lig（連至尾骨形成肛尾韌帶）
-- Inf. rectal a（下直腸動脈）
-- Inf. rectal v（下直腸靜脈）
-- Inf. rectal n（下直腸神經）
 - bodies of pubic bones（恥骨體）
 - labial n
 - Median sacral artery
 - Inferior vesical artery
-- Middle rectal artery
 - Inferior vesical vein
 - Where does the hypogastric nerve
 - plexuses C. Superior hypogastric plexus
@@ -1219,7 +1200,6 @@
 - not branches
 - penis B. Perineal nerve
 - Anterior scrotal nerve
-- Inferior rectal nerve
 - Vaginal artery
 - Iliolumbar artery
 - Umbilical artery
@@ -1230,7 +1210,6 @@
 - sphincters C. Greater vestibular glands
 - If the pudendal nerve
 - contained inside the deep fascia
-- The inferior rectal artery
 - contributes to the perineal membrane
 - diaphragm B. Perineal superficial fascia
 - Superior perineal deep fascia
@@ -1245,7 +1224,6 @@
 - Compressor urethrae
 - outside pelvis（骨盆腔外）
 - pelvic viscera（骨盆腔內臟器的靜脈叢）
-- mesorectum（收直腸繫膜）
 - internal vertebral venous plexus, ivvs（薦管中的內側椎靜脈叢）
 - vas deferens（輸尿管）
 - lumbar/para-aortic nodes（上移到腰淋巴結）
@@ -1271,8 +1249,6 @@
 - tunica albuginea（白膜）
 - suspension of the penis（陰莖韌帶）
 - int. anal sphincter（肛門內括約肌）
-- subcutaneous part（皮下層）
-- anal column（肛柱）
 - hindgut（後腸）
 - proctodeum（發育自原肛）
 - recesses（坐骨肛門窩的隱窩）
