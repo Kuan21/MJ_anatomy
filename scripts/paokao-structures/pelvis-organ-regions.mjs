@@ -164,7 +164,7 @@ export default function pelvisOrganRegions(U) {
     const vc = (organ, zhOrgan, where, role) => card(organ, zhOrgan, where, role);
     for (const sex of ['male', 'female']) {
       const bl = `Urinary bladder @${sex}`, B = box(bl);
-      emit(sex, {name: 'Vesical venous plexus', zh: '膀胱靜脈叢', system: 'venous', parent: 'Urinary bladder', geometry: patch([bl], p => B.c[1] - p[1], LIFT.area),
+      emit(sex, {name: 'Vesical venous plexus', zh: '膀胱靜脈叢', system: 'venous', parent: 'Urinary bladder', geometry: patch([bl], all(p => B.c[1] - p[1], p => Math.min(U.distTo('Right hip bone')(p), U.distTo('Left hip bone')(p)) - .003), LIFT.area),   /* 3 mm clear of the hip bones: the bladder wall touches the bone at the sides and the patch would lie inside it */
         card: vc('Urinary bladder', '膀胱', ['The network of veins around the lower part and neck of the bladder (coloured on the bladder surface it surrounds)', '環繞膀胱下部與膀胱頸的靜脈網（著色於其包繞的膀胱表面）'], [sex === 'male' ? 'Continuous with the prostatic venous plexus; drains to the internal iliac veins' : 'Continuous with the vaginal venous plexus; drains to the internal iliac veins', sex === 'male' ? '與前列腺靜脈叢相連；回流至內髂靜脈' : '與陰道靜脈叢相連；回流至內髂靜脈'])});
       // sacral venous plexus on the pelvic surface of the sacrum, between the anterior sacral foramina
       const sa = `Sacrum @${sex}`, S = box(sa), SP = projection([M(sa)], [0, -.3, 1], [0, 1, 0], .0005), seen = p => { const [x, y] = SP.toCell(p); return -dot(p, SP.f) - SP.depthAt(x, y)[0] < .003; };
