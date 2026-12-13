@@ -253,7 +253,7 @@ function targetOutOfBone(r, t, to) {
   }
   return best?.to ?? null;
 }
-const planned = gapRows.filter(bridgeable).filter(r => !onRemovedTail(r.id, r.capAt)), mutual = new Set();   // a vessel swept again keeps only the bridges at the ends of its new tube
+const planned = gapRows.filter(bridgeable).filter(r => !onRemovedTail(r.id, r.capAt)).filter(r => onNewTube(r.id, r.capAt)), mutual = new Set();   // a vessel swept again keeps only the bridges at the ends of its new tube (the segment ends of the source mesh along the way are gone with the old surface: a bridge for one of them is the stacked collars beside the left inferior gluteal vein)
 
 let bridged = 0;
 for (const r of planned) {
