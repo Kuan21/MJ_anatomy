@@ -1172,7 +1172,7 @@
 - 薦交感神經幹（sacral sympathetic trunk）：缺 來源、走向、主要分支、支配範圍
 - 髂腹股溝神經（ilio-inguinal nerve）：缺 來源、走向、主要分支、支配範圍
 
-### 動脈：19 / 47 項資料完整
+### 動脈：20 / 48 項資料完整
 
 - 腹腔動脈幹（Celiac artery）：缺 來源、走向、主要分支、供應範圍
 - 肋下動脈（subcostal artery）：缺 主要分支
@@ -1203,7 +1203,7 @@
 - 乙狀結腸動脈（Sigmoid artery）：缺 來源、走向、主要分支、供應範圍
 - 淺旋髂動脈（superficial circumflex iliac artery）：缺 來源、走向、主要分支、供應範圍
 
-### 靜脈：9 / 34 項資料完整
+### 靜脈：9 / 35 項資料完整
 
 - 左門靜脈（Left portal vein）：缺 來源、走向、主要分支、引流範圍
 - 右門靜脈（Right portal vein）：缺 來源、走向、主要分支、引流範圍
@@ -1230,6 +1230,7 @@
 - 右胃網膜靜脈（Right gastroepiploic vein）：缺 來源、走向、主要分支、引流範圍
 - 腰靜脈（Lumbar vein）：缺 來源、走向、主要分支、引流範圍
 - 乙狀結腸靜脈（Sigmoid vein）：缺 來源、走向、主要分支、引流範圍
+- 卵巢靜脈（ovarian vein）：缺 主要分支
 
 ### 腹盆器官構造：16 / 30 項資料完整
 
@@ -1269,9 +1270,8 @@
 - 尿道外括約肌（External urethral sphincter）：缺 起點、止點、作用、神經支配、血液供應
 - 會陰深橫肌（deep transverse perineal muscle）：缺 起點、止點、作用、神經支配、血液供應
 
-### 神經：4 / 12 項資料完整
+### 神經：5 / 12 項資料完整
 
-- 閉孔內肌神經（nerve to obturator internus）：缺 來源、走向、主要分支、支配範圍
 - 薦神經叢（sacral plexus）：缺 來源、走向、主要分支、支配範圍
 - 下腹下神經叢（inferior hypogastric plexus）：缺 來源、走向、主要分支、支配範圍
 - 上腹下神經叢（Superior hypogastric plexus）：缺 來源、走向、主要分支、支配範圍
@@ -1287,7 +1287,7 @@
 - 內陰動脈（internal pudendal artery）：缺 來源、走向、主要分支、供應範圍
 - 子宮動脈（uterine artery）：缺 來源、走向、主要分支、供應範圍
 
-### 靜脈：1 / 10 項資料完整
+### 靜脈：1 / 11 項資料完整
 
 - 陰莖深背靜脈（Deep dorsal vein of penis）：缺 來源、走向、主要分支、引流範圍
 - 陰莖淺背靜脈（Superficial dorsal vein of penis）：缺 來源、走向、主要分支、引流範圍
@@ -1297,6 +1297,7 @@
 - 閉孔靜脈（obturator vein）：缺 來源、走向、主要分支、引流範圍
 - 正中薦靜脈（Median sacral vein）：缺 主要分支
 - 上直腸靜脈（Superior rectal vein）：缺 主要分支
+- 卵巢靜脈（ovarian vein）：缺 主要分支
 - 子宮靜脈（uterine vein）：缺 來源、走向、主要分支、引流範圍
 
 ### 腹盆器官構造：38 / 49 項資料完整

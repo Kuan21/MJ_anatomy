@@ -72,43 +72,43 @@
 
 ## 腹腔 → 後腹壁（腎、大血管）
 
-開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon、urinary、endocrine、lymphatic、digestive；區域內血管與神經 140 個網格。
+開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon、urinary、endocrine、lymphatic、digestive；區域內血管與神經 144 個網格。
 
 - 關閉消化：隨之消失的血管與神經 0 個網格（沒有；此區域沒有歸屬於它的血管或神經）
 - 關閉泌尿：隨之消失的血管與神經 14 個網格：Inferior segmental branch of renal artery ×4；Posterior segmental branch of renal artery ×5；Superior segmental branch of renal artery ×3；anterior segmental artery ×2
 - 關閉淋巴：隨之消失的血管與神經 0 個網格（沒有；此區域沒有歸屬於它的血管或神經）
 - 關閉內分泌：隨之消失的血管與神經 0 個網格（沒有；此區域沒有歸屬於它的血管或神經）
-- 全部器官關閉：仍顯示 125 個網格（經過、沿著的構造）：Abdominal aorta；Anterior division of renal artery ×13；Ascending lumbar vein；Descending aorta；Inferior phrenic vein ×6；Inferior vena cava ×3；Lumbar artery ×2；Lumbar vein ×2；Median sacral vein ×2；Posterior division of renal artery ×8；Superior phrenic vein ×8；Trunk of renal artery ×2；Ureteric segment of renal artery ×4；aorticorenal ganglion ×2；ascending lumbar vein ×3；celiac ganglion ×2；common iliac artery ×2；common iliac vein ×2；greater splanchnic nerve ×2；iliolumbar vein ×4；inferior phrenic artery ×17；inferior suprarenal artery ×3；least splanchnic nerve ×2；lesser splanchnic nerve ×2；lumbar part of sympathetic trunk ×2；middle suprarenal artery ×2；pelvic splanchnic nerves ×2；renal artery ×2；renal ganglion ×2；renal vein ×6；sacral sympathetic trunk ×2；superior mesenteric ganglion ×2；superior phrenic artery ×2；suprarenal vein ×2；testicular artery ×4；testicular vein ×3
+- 全部器官關閉：仍顯示 129 個網格（經過、沿著的構造）：Abdominal aorta；Anterior division of renal artery ×13；Ascending lumbar vein；Descending aorta；Inferior phrenic vein ×6；Inferior vena cava ×3；Lumbar artery ×2；Lumbar vein ×2；Median sacral vein ×2；Posterior division of renal artery ×8；Superior phrenic vein ×8；Trunk of renal artery ×2；Ureteric segment of renal artery ×4；aorticorenal ganglion ×2；ascending lumbar vein ×3；celiac ganglion ×2；common iliac artery ×2；common iliac vein ×2；greater splanchnic nerve ×2；iliolumbar vein ×4；inferior phrenic artery ×17；inferior suprarenal artery ×3；least splanchnic nerve ×2；lesser splanchnic nerve ×2；lumbar part of sympathetic trunk ×2；middle suprarenal artery ×2；ovarian artery ×2；ovarian vein ×2；pelvic splanchnic nerves ×2；renal artery ×2；renal ganglion ×2；renal vein ×6；sacral sympathetic trunk ×2；superior mesenteric ganglion ×2；superior phrenic artery ×2；suprarenal vein ×2；testicular artery ×4；testicular vein ×3
 - 肌肉關閉：肌腱、腱鞘與掌腱膜（跟著肌肉的）0 個網格；其餘結締組織中肌腱樣、筋膜樣、韌帶樣構造 5 個網格：Intervertebral disk of fifth lumbar vertebra；Intervertebral disk of first lumbar vertebra；Intervertebral disk of fourth lumbar vertebra；Intervertebral disk of second lumbar vertebra；Intervertebral disk of third lumbar vertebra
 
 ## 骨盆與會陰 → 骨盆器官
 
-開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon、urinary、reproductive、digestive、serous；區域內血管與神經 14 個網格。
+開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon、urinary、reproductive、digestive、serous；區域內血管與神經 18 個網格。
 
 - 關閉消化：隨之消失的血管與神經 5 個網格：Sigmoid artery ×2；Sigmoid vein；Superior rectal artery；Superior rectal vein
 - 關閉泌尿：隨之消失的血管與神經 0 個網格（沒有；此區域沒有歸屬於它的血管或神經）
 - 關閉生殖：隨之消失的血管與神經 4 個網格：uterine artery ×2；uterine vein ×2
 - 關閉漿膜：隨之消失的血管與神經 0 個網格（沒有；此區域沒有歸屬於它的血管或神經）
-- 全部器官關閉：仍顯示 5 個網格（經過、沿著的構造）：Superior hypogastric plexus；hypogastric nerve ×2；inferior hypogastric plexus ×2
+- 全部器官關閉：仍顯示 9 個網格（經過、沿著的構造）：Superior hypogastric plexus；hypogastric nerve ×2；inferior hypogastric plexus ×2；ovarian artery ×2；ovarian vein ×2
 - 肌肉關閉：肌腱、腱鞘與掌腱膜（跟著肌肉的）0 個網格；其餘結締組織中肌腱樣、筋膜樣、韌帶樣構造 2 個網格：Tendinous arch of levator ani ×2
 
 ## 骨盆與會陰 → 骨盆壁
 
-開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon、urinary、reproductive；區域內血管與神經 66 個網格。
+開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon、urinary、reproductive；區域內血管與神經 63 個網格。
 
 - 關閉泌尿：隨之消失的血管與神經 0 個網格（沒有；此區域沒有歸屬於它的血管或神經）
 - 關閉生殖：隨之消失的血管與神經 0 個網格（沒有；此區域沒有歸屬於它的血管或神經）
-- 全部器官關閉：仍顯示 66 個網格（經過、沿著的構造）：Median sacral vein ×2；accessory obturator nerve ×2；common iliac artery ×2；common iliac vein ×2；deep branch of superior gluteal artery ×2；external iliac artery ×3；external iliac vein ×6；iliolumbar vein ×4；inferior gluteal artery ×2；inferior gluteal nerve ×2；inferior gluteal vein ×3；internal iliac artery ×4；internal iliac vein ×13；lateral sacral vein ×3；lumbosacral trunk ×2；nerve to obturator internus ×2；obturator vein ×4；sacral plexus ×2；superficial branch of superior gluteal artery ×2；superior gluteal artery ×2；superior gluteal vein ×2
+- 全部器官關閉：仍顯示 63 個網格（經過、沿著的構造）：Median sacral vein ×2；accessory obturator nerve ×2；common iliac artery ×2；common iliac vein ×2；deep branch of superior gluteal artery ×2；external iliac artery ×2；external iliac vein ×6；iliolumbar vein ×4；inferior gluteal artery ×2；inferior gluteal nerve ×2；inferior gluteal vein ×3；internal iliac artery ×2；internal iliac vein ×13；lateral sacral vein ×3；lumbosacral trunk ×2；nerve to obturator internus ×2；obturator vein ×4；sacral plexus ×2；superficial branch of superior gluteal artery ×2；superior gluteal artery ×2；superior gluteal vein ×2
 - 肌肉關閉：肌腱、腱鞘與掌腱膜（跟著肌肉的）0 個網格；其餘結締組織中肌腱樣、筋膜樣、韌帶樣構造 2 個網格：Tendinous arch of levator ani ×2
 
 ## 骨盆與會陰 → 會陰
 
-開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon、reproductive、urinary、digestive；區域內血管與神經 35 個網格。
+開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon、reproductive、urinary、digestive；區域內血管與神經 31 個網格。
 
 - 關閉消化：隨之消失的血管與神經 0 個網格（沒有；此區域沒有歸屬於它的血管或神經）
 - 關閉泌尿：隨之消失的血管與神經 0 個網格（沒有；此區域沒有歸屬於它的血管或神經）
 - 關閉生殖：隨之消失的血管與神經 4 個網格：Deep dorsal vein of penis；Superficial dorsal vein of penis；superficial dorsal vein of penis ×2
-- 全部器官關閉：仍顯示 31 個網格（經過、沿著的構造）：deep artery of clitoris ×2；deep external pudendal artery ×2；dorsal artery of penis ×4；internal iliac artery ×4；internal iliac vein ×13；internal pudendal artery ×2；internal pudendal vein ×2；superficial external pudendal artery ×2
+- 全部器官關閉：仍顯示 27 個網格（經過、沿著的構造）：deep external pudendal artery ×2；dorsal artery of penis ×4；internal iliac artery ×2；internal iliac vein ×13；internal pudendal artery ×2；internal pudendal vein ×2；superficial external pudendal artery ×2
 - 肌肉關閉：肌腱、腱鞘與掌腱膜（跟著肌肉的）0 個網格；其餘結締組織中肌腱樣、筋膜樣、韌帶樣構造 2 個網格：Perineal membrane ×2
 
 ## 臀區
