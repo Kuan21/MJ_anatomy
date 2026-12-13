@@ -40,10 +40,10 @@ export default function pelvisRegions(U) {
   const boneParent = b => b.replace(/ @(male|female)$/, '');
   const split = (geometry, parent) => (geometry.pieces ?? [{bone: parent, geometry}]).flatMap(({bone, geometry: g}) => islands(g).map(x => ({parent: boneParent(bone), geometry: x})));
   const extra = [];   // the bony landmarks added later (pelvisBoneLandmarks below)
-  const emitTo = target => (sex, {name, zh, parent, geometry, card}) => {
+  const emitTo = target => (sex, {name, zh, parent, geometry, card, mainPiece}) => {
     const list = split(geometry, parent);
     if (!list.length) throw new Error(`pelvis region ${name} (${sex}): empty patch`);
-    if (sex === 'male') { const s = {name, zh, system: 'skeletal', kind: 'landmark', parent: list[0].parent, sex: 'male', geometry: [list[0].geometry], errorAbs: geometry.errAbs ?? .0004, card, refs: [],
+    if (sex === 'male') { const s = {name, zh, system: 'skeletal', kind: 'landmark', parent: list[0].parent, sex: 'male', geometry: [list[0].geometry], errorAbs: geometry.errAbs ?? .0004, card, refs: [], ...(mainPiece ? {mainPiece: true} : {}),
       siblings: list.slice(1).map(x => ({geometry: [x.geometry], sex: 'male', parent: x.parent}))}; specs.set(name, s); target.push(s); }
     else { const s = specs.get(name); if (!s) throw new Error(`pelvis region ${name}: female patch without a male one`); s.siblings.push(...list.map(x => ({geometry: [x.geometry], sex: 'female', parent: x.parent}))); }
   };
@@ -363,8 +363,8 @@ export default function pelvisRegions(U) {
         emitX(sex, {name: nm('auricular surface of ilium'), zh: zz('髂骨耳狀面'), parent, geometry: patch([hb], all(p => AUR - toSac(p), facing(dirF([-sx, 0, 0]), 0)), LIFT.part),
           card: hc(['The ear-shaped articular surface on the medial side of the ilium, behind the iliac fossa (coloured where it faces the sacrum within 7 mm in this model)', '髂骨內側面、髂窩後方的耳狀關節面（著色為本模型中與薦骨相距 7 公釐以內的相對面）'], ['Articulates with the auricular surface of the sacrum at the sacro-iliac joint', '與薦骨耳狀面構成薦髂關節'])});
         // the tuberosity stops 5 mm lateral of the centre of the auricular surface: further out, on the female bone, a lobe on the posterior border joined it by a thin neck that
-        // the mark's simplification cut off as a separate piece (fragments check)
-        emitX(sex, {name: nm('iliac tuberosity'), zh: zz('髂粗隆'), parent, geometry: patch([hb], all(p => toSac(p) - TUB[0], p => TUB[1] - toSac(p), p => aurC[2] + .004 - p[2], p => p[1] - aurC[1] + .006, p => Math.abs(aurC[0]) + .005 - Math.abs(p[0]), facing(dirF([-sx, .2, -.5]), .1)), LIFT.part),
+        // the mark's simplification cut off as a separate piece 8 mm away (fragments check); `mainPiece` keeps only the main patch after that simplification (the lobe is dropped)
+        emitX(sex, {name: nm('iliac tuberosity'), zh: zz('髂粗隆'), parent, mainPiece: true, geometry: patch([hb], all(p => toSac(p) - TUB[0], p => TUB[1] - toSac(p), p => aurC[2] + .004 - p[2], p => p[1] - aurC[1] + .006, p => Math.abs(aurC[0]) + .005 - Math.abs(p[0]), facing(dirF([-sx, .2, -.5]), .1)), LIFT.part),
           card: hc(['The rough area on the medial side of the ilium above and behind the auricular surface', '髂骨內側面、耳狀面後上方的粗糙區'], ['Attachment of the interosseous and posterior sacro-iliac ligaments, the strongest bond between the hip bone and the sacrum', '骨間薦髂韌帶與薦髂後韌帶附著，是髖骨與薦骨間最強的連結'])});
         // spines of the anterior and posterior borders of the ilium
         const aiis = extremeOf(k.pts, unit([0, -.1, 1]), p => p[0] * sx > 0 && p[1] > k.c[1] + k.r + .004 && p[1] < k.ASIS[1] - .02 && Math.abs(p[0]) > Math.abs(k.SC[0]) + .04);
