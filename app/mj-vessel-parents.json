@@ -184,6 +184,9 @@
   "Left descending genicular artery": [
    "Left femoral artery"
   ],
+  "Left dorsal artery of penis": [
+   "Left internal pudendal artery"
+  ],
   "Left dorsal scapular artery": [
    "Left transverse cervical artery"
   ],
@@ -329,6 +332,12 @@
   ],
   "Left nerve to obturator internus": [
    "Sciatic nerve.l"
+  ],
+  "Left ovarian artery": [
+   "Abdominal aorta"
+  ],
+  "Left ovarian vein": [
+   "Left renal vein"
   ],
   "Left paraumbilical veins": [
    "Left superficial epigastric vein",
@@ -646,6 +655,9 @@
   "Right descending genicular artery": [
    "Right femoral artery"
   ],
+  "Right dorsal artery of penis": [
+   "Right internal pudendal artery"
+  ],
   "Right dorsal scapular artery": [
    "Right transverse cervical artery"
   ],
@@ -794,6 +806,12 @@
   ],
   "Right nerve to obturator internus": [
    "Sciatic nerve.r"
+  ],
+  "Right ovarian artery": [
+   "Abdominal aorta"
+  ],
+  "Right ovarian vein": [
+   "Inferior vena cava"
   ],
   "Right paraumbilical veins": [
    "Right superficial epigastric vein",
