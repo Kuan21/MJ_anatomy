@@ -103,6 +103,11 @@ function roundedTips() {
   return tipPlan;
 }
 
+// A vessel the stream step swept again is one tube with two ends (work/resweep-ends.json); the other cap-like rings the tip finder meets along it (stacked collars of the source mesh, stubs of dropped side branches) are no ends, and no
+// segment starts or stops there. An end counts when it lies within 12 mm of one of the two ends of the new tube (the same rule as the vessel-ends step).
+const resweepEnds = (() => { try { return JSON.parse(fs.readFileSync(file('work/resweep-ends.json'), 'utf8')); } catch { return {}; } })();
+const isEnd = (id, p) => { const t = resweepEnds[id]; return !t || t.ends.some(e => Math.hypot(p[0] - e[0], p[1] - e[1], p[2] - e[2]) < .012); };
+
 /** One row per end of every in-scope vessel that has a same-kind segment close enough ahead of it to be the next segment (or the trunk it joins).
  *  Ends without one are counted as terminal (`terminal`), ends that the vessel-ends step tapers to a point as `tapered`. */
 export async function analyse({regions = ['upper'], mode = 'after', V} = {}) {
@@ -117,10 +122,10 @@ export async function analyse({regions = ['upper'], mode = 'after', V} = {}) {
   const near = V.bases.filter(p => [0, 1, 2].every(k => p.bounds[1][k] > lo[k] - .05 && p.bounds[0][k] < hi[k] + .05));
   // every end cap of every nearby vessel: the candidates for "the next segment"
   const caps = {arterial: [], venous: []};
-  for (const p of near) for (const t of V.infoOf(p.id).tips) caps[p.system].push({id: p.id, name: p.name, ...t});
+  for (const p of near) for (const t of V.infoOf(p.id).tips.filter(t => isEnd(p.id, t.center))) caps[p.system].push({id: p.id, name: p.name, ...t});
   stats.vessels = scope.length;
   for (const p of scope) {
-    const rg = V.region(p), {tips} = V.infoOf(p.id), connector = V.ends.get(p.id);
+    const rg = V.region(p), tips = V.infoOf(p.id).tips.filter(t => isEnd(p.id, t.center)), connector = V.ends.get(p.id);
     const rounded = mode === 'after' ? roundedTips()[p.id] ?? [] : [];
     for (const tip of tips) {
       stats.ends++;
