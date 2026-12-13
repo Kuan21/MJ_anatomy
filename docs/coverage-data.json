@@ -1,10 +1,10 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1385,
+  "have": 1394,
   "findability": 0,
-  "missing": 1003,
-  "landmark": 215,
+  "missing": 1001,
+  "landmark": 208,
   "noise": 650
  },
  "lectures": [
@@ -4573,6 +4573,14 @@
      "system": "skeletal"
     },
     {
+     "term": "cribriform plate",
+     "zh": "篩板",
+     "kind": "exact",
+     "model": "Cribriform plate",
+     "source": "paokao",
+     "system": "skeletal"
+    },
+    {
      "term": "retina",
      "zh": "眼睛的視網膜",
      "kind": "contained",
@@ -4828,10 +4836,6 @@
      "zh": "嗅上皮"
     },
     {
-     "term": "cribriform plate",
-     "zh": "篩板"
-    },
-    {
      "term": "olfactorytract",
      "zh": "延伸成兩條直行嗅徑"
     },
@@ -5078,6 +5082,14 @@
      "kind": "exact",
      "model": "Hyoid bone",
      "source": "atlas",
+     "system": "skeletal"
+    },
+    {
+     "term": "superior thyroid notch",
+     "zh": null,
+     "kind": "specific",
+     "model": "Thyroid notch",
+     "source": "paokao",
      "system": "skeletal"
     },
     {
@@ -5511,10 +5523,6 @@
     },
     {
      "term": "Navicular fossa",
-     "zh": null
-    },
-    {
-     "term": "superior thyroid notch",
      "zh": null
     },
     {
@@ -10545,6 +10553,14 @@
      "system": "skeletal"
     },
     {
+     "term": "Sternal angle",
+     "zh": "胸骨角",
+     "kind": "exact",
+     "model": "Sternal angle",
+     "source": "paokao",
+     "system": "skeletal"
+    },
+    {
      "term": "superior costotransverse ligament",
      "zh": null,
      "kind": "specific",
@@ -11096,10 +11112,6 @@
     {
      "term": "Clavicular notch",
      "zh": "鎖骨切跡"
-    },
-    {
-     "term": "Sternal angle",
-     "zh": "胸骨角"
     },
     {
      "term": "sternum and xiphoid process",
@@ -11951,6 +11963,14 @@
      "model": "Right ramus of mandible",
      "source": "paokao",
      "system": "skeletal"
+    },
+    {
+     "term": "glabella",
+     "zh": "眉間",
+     "kind": "exact",
+     "model": "Glabella",
+     "source": "paokao",
+     "system": "skeletal"
     }
    ],
    "findability": [],
@@ -12152,10 +12172,6 @@
      "zh": "交通"
     },
     {
-     "term": "glabella",
-     "zh": "眉間"
-    },
-    {
      "term": "meningitis",
      "zh": "菌帶入顱內造成腦膜炎"
     },
@@ -12233,6 +12249,14 @@
      "system": "connective"
     },
     {
+     "term": "temporal line",
+     "zh": "顳線",
+     "kind": "contained",
+     "model": "Right superior temporal line",
+     "source": "paokao",
+     "system": "skeletal"
+    },
+    {
      "term": "zygomatic arch",
      "zh": "顴弓",
      "kind": "exact",
@@ -12265,12 +12289,36 @@
      "system": "skeletal"
     },
     {
+     "term": "temporal fossa",
+     "zh": "顳窩",
+     "kind": "exact",
+     "model": "Right temporal fossa",
+     "source": "paokao",
+     "system": "skeletal"
+    },
+    {
+     "term": "superior temporal line",
+     "zh": "上顳線",
+     "kind": "exact",
+     "model": "Right superior temporal line",
+     "source": "paokao",
+     "system": "skeletal"
+    },
+    {
      "term": "temporalis muscle",
      "zh": "顳肌",
      "kind": "exact",
      "model": "Right temporalis",
      "source": "facial",
      "system": "muscular"
+    },
+    {
+     "term": "inferior temporal line",
+     "zh": "下顳線",
+     "kind": "exact",
+     "model": "Right inferior temporal line",
+     "source": "paokao",
+     "system": "skeletal"
     },
     {
      "term": "coronoid process",
@@ -12601,6 +12649,14 @@
      "system": "nervous"
     },
     {
+     "term": "inferior orbital fissure",
+     "zh": "眶下裂",
+     "kind": "exact",
+     "model": "Right inferior orbital fissure",
+     "source": "paokao",
+     "system": "skeletal"
+    },
+    {
      "term": "cavernous sinus",
      "zh": "海綿竇",
      "kind": "exact",
@@ -12627,8 +12683,8 @@
     {
      "term": "Pterygoid process",
      "zh": "翼突",
-     "kind": "contained",
-     "model": "Right medial plate of pterygoid process",
+     "kind": "exact",
+     "model": "Right pterygoid process",
      "source": "paokao",
      "system": "skeletal"
     },
@@ -13626,32 +13682,12 @@
      "zh": "翼顎窩"
     },
     {
-     "term": "temporal line",
-     "zh": "顳線"
-    },
-    {
-     "term": "temporal fossa",
-     "zh": "顳窩"
-    },
-    {
-     "term": "superior temporal line",
-     "zh": "上顳線"
-    },
-    {
-     "term": "inferior temporal line",
-     "zh": "下顳線"
-    },
-    {
      "term": "infratemporal fossa",
      "zh": "顳下窩"
     },
     {
      "term": "Pterygoid venous plexus",
      "zh": "翼靜脈叢"
-    },
-    {
-     "term": "inferior orbital fissure",
-     "zh": "眶下裂"
     },
     {
      "term": "Palatine canal",
@@ -16317,6 +16353,14 @@
      "system": "nervous"
     },
     {
+     "term": "Inferior orbital fissure",
+     "zh": null,
+     "kind": "exact",
+     "model": "Right inferior orbital fissure",
+     "source": "paokao",
+     "system": "skeletal"
+    },
+    {
      "term": "Extrinsic Eye Muscles",
      "zh": "眼睛外在肌群",
      "kind": "group",
@@ -17220,10 +17264,6 @@
     {
      "term": "Optical Canal",
      "zh": "視神經管"
-    },
-    {
-     "term": "Inferior orbital fissure",
-     "zh": null
     },
     {
      "term": "Ciliary body",
@@ -18256,9 +18296,9 @@
      "term": "Parietal plexus",
      "zh": "動脈周壁神經叢",
      "kind": "contained",
-     "model": "Left superior parietal lobule",
-     "source": "atlas",
-     "system": "nervous"
+     "model": "Right parietal eminence",
+     "source": "paokao",
+     "system": "skeletal"
     },
     {
      "term": "Inf. hypogastric plexus",

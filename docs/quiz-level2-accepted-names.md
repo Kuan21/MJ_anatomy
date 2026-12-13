@@ -303,7 +303,7 @@
 | Left inferior belly of omohyoid | 左肩胛舌骨肌下腹 | omohyoid／左肩胛舌骨肌（整條肌肉） |  |
 | Right head of mandible | 右下頜頭 | mandible（整條肌肉） |  |
 | Left piriform aperture | 左梨狀孔徑 | 左骨骼構造（piriform aperture） |  |
-| Right cribriform plate | 右篩板 | 右骨骼構造（cribriform plate） |  |
+| Left cribriform plate | 左篩板 | 左骨骼構造（cribriform plate） |  |
 | Right mastoid part of temporal bone | 右顳骨乳突部 | temporal bone（整條肌肉） |  |
 | Right petrous part of temporal bone | 右顳骨岩部 | temporal bone（整條肌肉） |  |
 | Left hard palate | 左硬顎 | 左骨骼構造（hard palate） |  |
