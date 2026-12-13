@@ -36,7 +36,9 @@ const T = .0025, C = T;
 // The neck-vessel tubes the viewer draws (carotid arteries and internal jugular veins after the load-time rebuild of the bifurcation) replace the atlas meshes of the same vessels, so the branches of the
 // external carotid artery start on them; they take part in the touching test as neighbours only (they are not listed as floating).
 const neck = (await loadNeckVessels()).map(v => ({id: `neckvessel:${v.name}`, name: v.name, system: v.system, neighbourOnly: true, load: () => ({positions: Float32Array.from(v.positions)})}));
-const vessels = [...w.entries.filter(e => (e.system === 'arterial' || e.system === 'venous') && !/^extra:/.test(e.id)), ...neck];
+// A surface mark (kind landmark / region: a coloured area of an organ or bone, such as a venous plexus drawn on the uterus) is not a vessel: it lies on the surface of its organ and is not expected to touch a vessel mesh.
+const PAOKAO_CARDS = JSON.parse(fs.readFileSync(new URL('../app/mj-paokao.json', import.meta.url), 'utf8')), isSurfaceMark = id => ['landmark', 'region'].includes(PAOKAO_CARDS[id]?.kind);
+const vessels = [...w.entries.filter(e => (e.system === 'arterial' || e.system === 'venous') && !/^extra:/.test(e.id) && !isSurfaceMark(e.id)), ...neck];
 const grid = new Map(), cells = new Map(), verts = new Map();
 const cellOf = (x, y, z) => `${Math.floor(x / C)},${Math.floor(y / C)},${Math.floor(z / C)}`;
 for (const e of vessels) { const g = e.load(); verts.set(e.id, g.positions); for (let i = 0; i < g.positions.length; i += 3) { const k = cellOf(g.positions[i], g.positions[i + 1], g.positions[i + 2]); (grid.get(k) ?? grid.set(k, []).get(k)).push([e.id, i]); } }
