@@ -90,7 +90,7 @@ export default function headMucosa(U) {
   {
     const zs = range(.016, .030, 8), tongueTop = z => { const h = U.rayHit('Tongue', [0, 1.57, z], [0, -1, 0]); return h ? h.point[1] : 1.53; };
     const ceil = z => palateY(z) - (z > .006 ? PALATE.half : PALATE.halfUvula) - .0006, floor = z => tongueTop(z) + .0006;
-    const bones = ['Tongue', 'Lingual tonsil', 'Right palatine tonsil', 'Left palatine tonsil', 'Right palatopharyngeus', 'Left palatopharyngeus', 'Right palatine bone', 'Left palatine bone'];
+    const bones = ['Tongue', 'Right palatopharyngeus', 'Left palatopharyngeus', 'Right palatine bone', 'Left palatine bone'];
     const g = tube(U, bones, zs, 'z', z => [0, (ceil(z) + floor(z)) / 2], {rmax: .02, inset: .0006, M: 28, capFn: (z, th) => Math.max(.0015, Math.abs(Math.sin(th)) < .3 ? .016 : (ceil(z) - floor(z)) / 2)});
     add1('Fauces', '咽門', taubin(g, 6), card(
       ['The opening between the mouth and the oropharynx: bounded above by the soft palate and the uvula, below by the back of the tongue (the root of the tongue), and at the sides by the palatoglossal arches (the front pillars) and the palatopharyngeal arches (the back pillars)', '口腔通往口咽的開口：上界是軟顎與懸雍垂，下界是舌背後部（舌根），兩側是顎舌弓（前柱）與顎咽弓（後柱）'],
