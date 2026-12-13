@@ -1,7 +1,11 @@
 [
  {
   "region": "spine",
+<<<<<<< HEAD
   "belong": 2535,
+=======
+  "belong": 2368,
+>>>>>>> origin/main
   "still": [],
   "flung": []
  },
