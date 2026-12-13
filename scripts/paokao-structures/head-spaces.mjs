@@ -1,5 +1,6 @@
 // Spaces of the head (schematic, 2026-12 batch): the orbit, the anterior and middle cranial fossae, the temporal fossa, the infratemporal fossa, the pterygopalatine fossa, and the superior, middle and
 // inferior nasal meatuses with the semilunar hiatus.
+// (They are stored with kind 'sheath': the viewer draws a 'space' never, and a 'sheath' as a translucent body while it is picked, which is what these solids are for.)
 // Each space is a translucent, closed, rounded solid that lies against the bony walls that bound it (nothing is moved); it is found from the skull meshes themselves, so it follows the skull:
 //   - orbit, infratemporal fossa, pterygopalatine fossa: rays from a point inside the space to the bones around it; the solid is the star-shaped body up to the first bone hit (0.3–0.6 mm clear of it),
 //     and where a ray meets no bone (the opening of the orbit, the open side of the infratemporal fossa) the body ends at a plane or distance given for that space (the orbit: the plane of the orbital rim, and not wider than about 21 mm from its axis);
@@ -89,7 +90,7 @@ const card = (origin, course, supply) => ({origin, course, supply});
 
 export default function headSpaces(U) {
   const out = [];
-  const space = (name, zh, geometry, c) => out.push({name, zh, system: 'connective', kind: 'space', cap: 1e9, geometry: [orient(geometry)], card: c, refs: []});   // cap: no simplification, the solids are already smooth and a coarse copy would no longer lie against the bone
+  const space = (name, zh, geometry, c) => out.push({name, zh, system: 'connective', kind: 'sheath', cap: 1e9, geometry: [orient(geometry)], card: c, refs: []});   // cap: no simplification, the solids are already smooth and a coarse copy would no longer lie against the bone
   const bonesOf = (S, names) => names.map(n => n.startsWith('*') ? `${S.w} ${n.slice(1)}` : n);
 
   // ---- orbit (both sides): the bony pyramid that holds the eyeball. Rays from the middle of the orbit; the opening is closed by the plane of the orbital rim (z = 0.080).
