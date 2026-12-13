@@ -1,17 +1,18 @@
+import {weld, graphOf} from './organ-mesh.mjs';
 // A "space" body for the organ detail packages (the lesser sac, the retroperitoneal space, the peritoneal cavity, the hepatorenal recess): a closed, rounded solid made from a height
 // field. The caller gives, for each cell of a regular grid in the (x, y) plane, the z of the front surface and of the back surface of the space (or nothing where there is no space);
 // the grid is smoothed, the outline is rounded (the thickness falls to a thin edge over `round` metres, so the body is a soft pillow that hugs the structures that bound it, not a block),
 // and the top, the bottom and the rim are written as one watertight mesh.
 //   spaceBody({x0, y0, h, nx, ny, front: Float32Array(nx*ny), back: Float32Array(nx*ny)}, {round, passes})  -> {positions, indices}
 // A cell has no space where front or back is NaN, or where the front is not at least `minThick` in front of the back.
-export function spaceBody(f, {round = .008, passes = 2, minThick = .0015, edge = .0006} = {}) {
+export function spaceBody(f, {round = .008, passes = 2, minThick = .0015, edge = .0006, maskPasses = 2} = {}) {
   const {x0, y0, h, nx, ny} = f, N = nx * ny, id = (i, j) => j * nx + i;
   let front = Float32Array.from(f.front), back = Float32Array.from(f.back);
   const ok0 = new Uint8Array(N);
   for (let c = 0; c < N; c++) ok0[c] = Number.isFinite(front[c]) && Number.isFinite(back[c]) && front[c] - back[c] >= minThick ? 1 : 0;
   // smooth the mask (majority of the 3 x 3 neighbourhood), twice: removes spikes and pinholes of the outline
   let ok = ok0;
-  for (let p = 0; p < 2; p++) { const nx2 = new Uint8Array(N); for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { let s = 0; for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) { const a = i + di, b = j + dj; if (a >= 0 && b >= 0 && a < nx && b < ny) s += ok[id(a, b)]; } nx2[id(i, j)] = s >= 5 ? 1 : 0; } ok = nx2; }
+  for (let p = 0; p < maskPasses; p++) { const nx2 = new Uint8Array(N); for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { let s = 0; for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) { const a = i + di, b = j + dj; if (a >= 0 && b >= 0 && a < nx && b < ny) s += ok[id(a, b)]; } nx2[id(i, j)] = s >= 5 ? 1 : 0; } ok = nx2; }
   // fill front/back of cells that became inside from the nearest inside neighbours
   for (let pass = 0; pass < 6; pass++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
     const c = id(i, j); if (!ok[c] || (Number.isFinite(front[c]) && Number.isFinite(back[c]) && front[c] - back[c] >= minThick)) continue;
@@ -88,4 +89,13 @@ export function patchBody(mesh, adj, keep, thick, dirs, dijkstra, {round = .006,
   for (let t = 0; t < tris.length; t += 3) { idx.push(top(tris[t]), top(tris[t + 1]), top(tris[t + 2])); idx.push(bot(tris[t]), bot(tris[t + 2]), bot(tris[t + 1])); }
   for (const [a, b] of rim) { const ta = top(a), tb = top(b), ba = bot(a), bb = bot(b); idx.push(ta, ba, tb, tb, ba, bb); }
   return {positions: Float32Array.from(pos), indices: Uint32Array.from(idx)};
+}
+
+/** Taubin smoothing (lambda, mu) of a mesh: rounds the steps of a grid outline and the ridges of a height field without shrinking the body. */
+export function taubin(m, iters = 8, lambda = .5, mu = -.53) {
+  const w = weld(m.positions, m.indices, 1e-6), adj = graphOf(w.positions, w.indices), P = Float32Array.from(w.positions), n = P.length / 3;
+  const step = k => { const nx = Float32Array.from(P); for (let v = 0; v < n; v++) { const nb = [...adj[v].keys()]; if (!nb.length) continue; let sx = 0, sy = 0, sz = 0; for (const u of nb) { sx += P[u * 3]; sy += P[u * 3 + 1]; sz += P[u * 3 + 2]; }
+      nx[v * 3] += k * (sx / nb.length - P[v * 3]); nx[v * 3 + 1] += k * (sy / nb.length - P[v * 3 + 1]); nx[v * 3 + 2] += k * (sz / nb.length - P[v * 3 + 2]); } P.set(nx); };
+  for (let i = 0; i < iters; i++) { step(lambda); step(mu); }
+  return {positions: P, indices: w.indices};
 }

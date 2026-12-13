@@ -14,7 +14,7 @@ import {add, sub, mul, lerp, len, unit, cross, verticesOf, nearest, merge, tubeT
 import {organPart, labelledVertices} from '../lib/organ-package.mjs';
 import {smoothLabels} from '../lib/organ-parts.mjs';
 import {slab, smoothGrid, tubeVar, foldOver} from '../lib/organ-sheet.mjs';
-import {spaceBody, zGrid, fillGrid, patchBody} from '../lib/organ-space.mjs';
+import {spaceBody, zGrid, fillGrid, patchBody, taubin} from '../lib/organ-space.mjs';
 
 export const id = 'peritoneum';
 const D = (a, b) => len(sub(a, b));
@@ -234,18 +234,18 @@ export function build({atlasPart, writer}) {
         for (let it = 0; it < 3; it++) { const nxt = keep.slice(); for (let v = 0; v < nv2; v++) { let a = 0, b = 0; for (const [u] of adj[v]) { b++; a += keep[u]; } if (keep[v] && a * 2 < b) nxt[v] = 0; else if (!keep[v] && a * 3 > b * 2 && N0[v * 3 + 2] < -.1) { nxt[v] = 1; thick[v] = .006; } } keep = nxt; }
         return patchBody(m, adj, keep, thick, [0, 0, -1], dijkstra, {round: .008}); };
       const lomW = weld(lom.positions, lom.indices, 1e-6), sacS = patchOf(meshes.get('Stomach')), sacO = patchOf(lomW);
-      meshes.set('Lesser sac (omental bursa)', merge([sacS, sacO]));
+      meshes.set('Lesser sac (omental bursa)', taubin(merge([sacS, sacO]), 14));
       report.lesserSac = {stomach: sacS.indices.length / 3, omentum: sacO.indices.length / 3}; }
     // (2) retroperitoneal space: a soft hull round the organs behind the peritoneum (kidneys, adrenal glands, pancreas, duodenum, aorta and vena cava) from the diaphragm to the pelvic brim
     { const front = fillGrid(sp, zGrid(sp, retro, 'max'), 5).map(z => z + .004), back = fillGrid(sp, zGrid(sp, retro, 'min'), 5).map(z => z - .004);
-      meshes.set('Retroperitoneal space', spaceBody({...sp, front, back}, {round: .012, passes: 3}));
+      meshes.set('Retroperitoneal space', taubin(spaceBody({...sp, front, back}, {round: .012, passes: 4, maskPasses: 5}), 16));
       report.retro = {cells: front.filter(Number.isFinite).length}; }
     // (3) peritoneal cavity: the space inside the peritoneum, in front of the retroperitoneum and behind the abdominal wall, holding the intraperitoneal organs, from the underside of
     // the diaphragm to the pelvic pouches. Front = in front of the intraperitoneal organs and omentum (the inner surface of the wall); back = the front of the retroperitoneal hull.
     { const intra = [...vs('Liver'), ...vs('Stomach'), ...vs('Spleen'), ...vs('Colon'), ...vs('Jejunum'), ...vs('Ileum'), ...vs('Rectum'), ...verticesOf(meshes.get('Greater omentum'))];
       const rFront = fillGrid(sp, zGrid(sp, retro, 'max'), 5), iFront = fillGrid(sp, zGrid(sp, intra, 'max'), 3), iBack = fillGrid(sp, zGrid(sp, intra, 'min'), 3);
       const front = iFront.map(z => z + .006), back = iBack.map((z, c) => Number.isFinite(rFront[c]) ? Math.max(z, rFront[c] + .004 > iFront[c] ? z : rFront[c] + .004) : z - .004);
-      meshes.set('Peritoneal cavity', spaceBody({...sp, front, back}, {round: .014, passes: 3}));
+      meshes.set('Peritoneal cavity', taubin(spaceBody({...sp, front, back}, {round: .014, passes: 4, maskPasses: 5}), 16));
       report.cavity = {cells: front.filter(Number.isFinite).length}; }
   }
 

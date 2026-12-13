@@ -304,7 +304,7 @@ const parts: OrganPartDef[] = [
     rel: b('It is continuous with the subphrenic space above and the right paracolic gutter below.', '向上與膈下間隙相通，向下與右結腸旁溝相通。'),
     note: b('It is the lowest part of the abdominal cavity when lying on the back, so fluid and pus collect here.', '平躺時是腹腔最低的部位，液體與膿常積在這裡。'),
     links: ['Right kidney'],
-  }, {members: ['Right kidney'], opacity: .45, schematic: true}),
+  }, {members: ['Right kidney'], memberColors: true, opacity: .45, schematic: true}),
   part('Subphrenic recess', 'Subphrenic recess', '膈下隱窩', 'spaces', '#5ec4d8', {
     loc: b('The space between the diaphragm and the diaphragmatic surface of the liver, divided into right and left parts by the falciform ligament.', '橫膈與肝橫膈面之間的間隙，被鐮狀韌帶分成左、右兩部分。'),
     rel: b('Behind it is limited by the coronary and triangular ligaments.', '後方以冠狀韌帶與三角韌帶為界。'),

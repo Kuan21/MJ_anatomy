@@ -9,7 +9,7 @@
 // Built by us (schematic): round ligament of the liver and ligamentum venosum (cords in their fissures), cystic artery and cystic vein, hepatic plexus, the celiac trunk redrawn
 // along its centre line with the first centimetre of the left gastric and splenic arteries.
 import {weld, loopSubdivide, graphOf, dijkstra, clipPlane, vertexNormals, smoothPolyline, simplify} from '../lib/organ-mesh.mjs';
-import {patchBody} from '../lib/organ-space.mjs';
+import {patchBody, taubin} from '../lib/organ-space.mjs';
 import {add, sub, mul, lerp, len, unit, cross, verticesOf, nearest, merge, tubeThrough, centreline, insideMesh} from '../lib/organ-supply.mjs';
 import {tidy} from '../lib/organ-tidy.mjs';
 import {smoothLabels, triangleLabels, band, onSurface, marchOnSurface} from '../lib/organ-parts.mjs';
@@ -223,10 +223,10 @@ export function build({atlasPart, paokaoPart, writer}) {
     for (const sid of ['FJ2821', 'FJ2822']) { const m0 = segMeshes.get(sid), m = simplify(m0.positions, m0.indices, .3, .01), adj = graphOf(m.positions, m.indices), N0 = vertexNormals(m.positions, m.indices), n2 = m.positions.length / 3;
       const keep = new Uint8Array(n2), thick = new Float32Array(n2), dirs = [];
       for (let v = 0; v < n2; v++) { const p = [m.positions[v * 3], m.positions[v * 3 + 1], m.positions[v * 3 + 2]], q = nearest(kid, p), g = D(p, q), d = g > 1e-6 ? unit(sub(q, p)) : [0, -1, 0]; dirs.push(d);
-        if (g < .04 && d[0] * N0[v * 3] + d[1] * N0[v * 3 + 1] + d[2] * N0[v * 3 + 2] > .35) { keep[v] = 1; thick[v] = Math.min(.022, Math.max(.003, g * .85)); } }
-      smoothLabels(adj, keep, 4);
+        if (g < .02 && d[0] * N0[v * 3] + d[1] * N0[v * 3 + 1] + d[2] * N0[v * 3 + 2] > .5) { keep[v] = 1; thick[v] = Math.min(.007, Math.max(.0025, g * .7)); } }
+      smoothLabels(adj, keep, 10);
       if (keep.some(Boolean)) parts.push(patchBody(m, adj, keep, thick, dirs, dijkstra, {round: .007})); }
-    meshes.set('Hepatorenal recess', merge(parts));
+    meshes.set('Hepatorenal recess', taubin(merge(parts), 12));
     if (process.env.LIVER_DEBUG) console.log('recess', parts.map(p => p.indices.length / 3)); }
 
   // ---- subphrenic recess: the part of the peritoneal cavity between the diaphragm and the diaphragmatic surface of the liver (divided into a right and a left part by the falciform

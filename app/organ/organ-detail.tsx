@@ -53,7 +53,7 @@ function OrganDetailView({def}: {def: OrganDef}) {
   };
   const focusOn = (key: string) => {
     const p = byKey.get(key); if (!p || p.cardOnly) return;
-    setView(v => ({...v, hiddenGroups: v.hiddenGroups.filter(g => g !== p.group), hiddenParts: v.hiddenParts.filter(x => x !== key), peel: Math.min(v.peel, groupOf(p.group).layer < 0 ? v.peel : groupOf(p.group).layer), command: {id: v.command.id + 1, view: 'fit', focus: [key]}}));
+    setView(v => ({...v, hiddenGroups: groupOf(p.group).showSelected ? v.hiddenGroups : v.hiddenGroups.filter(g => g !== p.group), hiddenParts: v.hiddenParts.filter(x => x !== key), peel: Math.min(v.peel, groupOf(p.group).layer < 0 ? v.peel : groupOf(p.group).layer), command: {id: v.command.id + 1, view: 'fit', focus: [key]}}));
   };
   useEffect(() => {
     if (!ready) return;
