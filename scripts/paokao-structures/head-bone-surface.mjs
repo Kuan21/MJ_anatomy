@@ -31,7 +31,7 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
     if (/suture|margin|crest|line/i.test(name)) return 1200;
     const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let i = 0; i < g.positions.length; i += 3) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], g.positions[i + k]); hi[k] = Math.max(hi[k], g.positions[i + k]); }
     const diag = Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) * 1000;   // millimetres
-    return diag < 20 ? 200 : diag < 45 ? 350 : diag < 90 ? 600 : 900;
+    return /alveolar/i.test(name) ? 400 : diag < 20 ? 200 : diag < 45 ? 350 : diag < 90 ? 600 : 900;
   };
   const sided = (S, en, zh) => [`${S.w} ${en}`, `${S.zh}${zh}`];
   /** Disc of surface around a point (the point is moved onto the bone first when it is not on it). */
@@ -304,7 +304,7 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
   mark('Crista galli', '雞冠', () => [{bone: ETH, geometry: where(ETH, ([x, y, z]) => Math.abs(x) <= 2.6 && z >= 44 && z <= 61 && y >= 1604, ([x, y, z]) => Math.abs(x) <= 4 && z >= 42 && z <= 63 && y >= 1602)}], ['On the upper surface of the ethmoid bone, in the midline', '篩骨上面正中線'],
     ['The thick, triangular crest that rises in the midline of the cribriform plate, shaped like a cock’s comb', '由篩板正中線向上升起的厚三角形骨嵴，形似雞冠'],
     ['The falx cerebri is attached to its upper end', '大腦鐮附著於其上端']);
-  mark('Cribriform plate', '篩板', () => [{bone: ETH, geometry: where(ETH, ([x, y, z]) => Math.abs(x) > 2.6 && Math.abs(x) <= 10.5 && z >= 26 && z <= 60 && y >= 1597 && y <= 1606, ([x, y, z]) => Math.abs(x) > 1.8 && Math.abs(x) <= 12 && z >= 24 && z <= 62 && y >= 1595 && y <= 1608)}], ['On the ethmoid bone, in the floor of the anterior cranial fossa', '篩骨，前顱窩底'],
+  mark('Cribriform plate', '篩板', [1, -1].map(sx => ({bone: ETH, geometry: where(ETH, ([x, y, z]) => sx * x > 2.6 && sx * x <= 10.5 && z >= 26 && z <= 60 && y >= 1597 && y <= 1606, ([x, y, z]) => sx * x > 1.8 && sx * x <= 12 && z >= 24 && z <= 62 && y >= 1595 && y <= 1608)}))   /* one piece on each side of the crista galli (a patch keeps only its largest connected piece) */, ['On the ethmoid bone, in the floor of the anterior cranial fossa', '篩骨，前顱窩底'],
     ['The thin, sieve-like horizontal plate of the ethmoid bone on each side of the crista galli, forming the roof of the nasal cavity; it is pierced by many small holes', '篩骨位於雞冠兩側的薄而如篩的水平骨板，構成鼻腔頂；上有許多小孔'],
     ['The olfactory nerve fibres pass through its holes from the nasal mucosa to the olfactory bulb', '嗅神經纖維由鼻黏膜穿過其小孔，到達嗅球']);
 
@@ -499,6 +499,10 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
       ['The curved ridge on each side of the external occipital crest, running outward below the superior nuchal line', '位於枕外嵴兩側、在上項線下方向外延伸的弧形骨嵴'],
       ['The rectus capitis posterior major and minor and the obliquus capitis superior attach between the inferior nuchal line and the foramen magnum', '頭後大直肌、頭後小直肌與頭上斜肌附著於下項線與枕骨大孔之間']);
   }
+  // sternal angle: the ridge where the manubrium meets the body of the sternum (bands of the two bones that lie within 1.8 mm of each other)
+  mark('Sternal angle', '胸骨角', () => [{bone: 'Manubrium', geometry: contact('Manubrium', ['Body of sternum'], 1.8)}, {bone: 'Body of sternum', geometry: contact('Body of sternum', ['Manubrium'], 1.8)}], ['At the joint between the manubrium and the body of the sternum', '胸骨柄與胸骨體相接處'],
+    ['The slight transverse ridge on the front of the sternum where the manubrium joins the body at the manubriosternal joint; it can be felt as a bump about 5 cm below the jugular notch', '胸骨柄與胸骨體在胸骨柄胸骨體聯合處相接形成的橫向小隆起，在頸靜脈切跡下方約 5 公分可摸到'],
+    ['The second costal cartilages join the sternum at its sides; it lies at the level of the T4–T5 intervertebral disc, where the aortic arch begins and ends and the trachea divides', '第二肋軟骨在其兩側與胸骨相接；高度約平 T4–T5 椎間盤，是主動脈弓起止與氣管分叉的水平']);
 
   return out;
 }

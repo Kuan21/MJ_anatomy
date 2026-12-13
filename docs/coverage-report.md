@@ -6,10 +6,10 @@
 
 | 類別 | 不重複詞數 | 意思 |
 |---|---|---|
-| 一、已有 | 1390 | 模型有，而且可以用搜尋／圖層揀到 |
+| 一、已有 | 1394 | 模型有，而且可以用搜尋／圖層揀到 |
 | 二、模型有但 UI 搵唔到 | 0 | 模型有幾何，但搜尋唔到（見下面清單；已修好者會喺「修復」一節列明） |
-| 三、模型冇 | 1004 | 交俾第 2 部分補模型 |
-| 骨性標誌 | 209 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
+| 三、模型冇 | 1001 | 交俾第 2 部分補模型 |
+| 骨性標誌 | 208 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
 | 雜訊（已略去） | 650 | 唔係解剖結構 |
 
 ## 闊背肌（Latissimus dorsi）點解搵唔到
@@ -275,7 +275,7 @@
 
 ## 腹部 III　`20250606_解剖_腹部III_謝___W16`
 
-已有 137　·　UI 搵唔到 0　·　模型冇 118　·　骨標誌 4　·　雜訊 33
+已有 138　·　UI 搵唔到 0　·　模型冇 117　·　骨標誌 4　·　雜訊 33
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -299,7 +299,6 @@
 - Extraperitoneal fascia
 - Transversalis fascia（連結腹橫筋膜）
 - gonadal artery（生殖腺的分支）
-- Ovarian arteries（卵巢動脈）
 - crescent-shaped left gland（新月形左腺）
 - Superior suprarenal artery（上腎上腺）
 - Somatic Arteries
@@ -596,7 +595,7 @@
 
 ## 胸部 I（胸壁、乳房）　`解剖_0908-3`
 
-已有 57　·　UI 搵唔到 0　·　模型冇 54　·　骨標誌 25　·　雜訊 28
+已有 58　·　UI 搵唔到 0　·　模型冇 54　·　骨標誌 24　·　雜訊 28
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -906,7 +905,7 @@
 
 ## 骨盆會陰 I　`解剖_1110`
 
-已有 102　·　UI 搵唔到 0　·　模型冇 111　·　骨標誌 13　·　雜訊 33
+已有 104　·　UI 搵唔到 0　·　模型冇 109　·　骨標誌 13　·　雜訊 33
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -934,7 +933,6 @@
 - Paraurethral glands
 - Rectovesical pouch（直腸膀胱陷凹）
 - broad and round ligaments
-- Ovarian a（卵巢動脈）
 - Median sacral a（正中薦動脈）
 - Umbilical a（臍動脈）
 - Inferior vesical a（下膀胱動脈）
@@ -956,7 +954,6 @@
 - inferior rectal a（下直腸動脈）
 - Iliolumbar artery（髂腰動脈）
 - Nutrient artery
-- Ovarian artery（卵巢動脈）
 - brim. B. The pubic arch
 - bladder B. Pubovesical ligament
 - Douglas D. Rectovesical pouch
@@ -1156,13 +1153,11 @@
 
 ## 骨盆會陰 II　`解剖_1201`
 
-已有 105　·　UI 搵唔到 0　·　模型冇 141　·　骨標誌 24　·　雜訊 54
+已有 107　·　UI 搵唔到 0　·　模型冇 139　·　骨標誌 24　·　雜訊 54
 
 **三、模型冇**
 
-- Ovarian a（卵巢動脈）
 - Median sacral a（正中薦動脈）
-- Ovarian artery（卵巢動脈）
 - Sup. Vesical a
 - Inf. Vesical a（男性）
 - Inferior Vesical a（下膀胱動脈）
