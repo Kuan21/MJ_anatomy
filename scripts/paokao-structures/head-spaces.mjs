@@ -7,7 +7,8 @@
 //     lifted 20-24 mm above the floor (and kept below the vault);
 //   - nasal meatuses and semilunar hiatus: a loft of small star-shaped slices (rays in the cross-section plane) along the nasal cavity, from a centre line measured under and beside the conchae; the slice stops at the
 //     bone where there is one (lateral wall, conchae, floor) and at 2-3 mm where the channel is open towards the septum;
-//   - temporal fossa: the side of the skull (temporal squama, parietal, frontal, greater wing of the sphenoid, zygomatic bone) between the temporal line above and the zygomatic arch below, thickened outwards.
+//   - temporal fossa: the side of the skull (temporal squama, parietal, frontal, greater wing of the sphenoid, zygomatic bone) between the temporal line above and the zygomatic arch below, as a dome that rises
+//     from the bone (its inner face 4 mm inside the bone, hidden) to about 18 mm; a layer parallel to the bone would coincide with the temporalis and frontalis surfaces (z-fighting, scripts/check-stability.mjs).
 // The outlines are smoothed (Taubin) so the solids are continuous; the positions were measured on the BodyParts3D skull (metres; x is the patient's left, y up, z forward) and checked on the 3D model;
 // they are approximate to a few millimetres. scripts/check-schematic-models.mjs and the stability checks run on them like on the other schematic spaces.
 import {sub, add, mul, len, merge} from '../lib/paokao-util.mjs';
@@ -26,6 +27,23 @@ export function taubin(m, iters = 6, lambda = .5, mu = -.53) {
   return {positions: P, indices: w.indices};
 }
 
+/** Consistent outward winding of a closed mesh (the patches and lofts above mix windings): orientation is propagated over shared edges, then the whole mesh is flipped when its volume is negative. */
+export function orient(m) {
+  const w = weld(m.positions, m.indices, 1e-7), I = Array.from(w.indices), nt = I.length / 3, P = w.positions, edge = new Map();
+  for (let t = 0; t < nt; t++) for (let k = 0; k < 3; k++) { const a = I[t * 3 + k], b = I[t * 3 + (k + 1) % 3], key = a < b ? a * 4294967296 + b : b * 4294967296 + a; (edge.get(key) ?? edge.set(key, []).get(key)).push(t); }
+  const seen = new Uint8Array(nt), out = [];
+  for (let s0 = 0; s0 < nt; s0++) { if (seen[s0]) continue; seen[s0] = 1; const comp = [s0], stack = [s0];
+    while (stack.length) { const t = stack.pop(); for (let k = 0; k < 3; k++) { const a = I[t * 3 + k], b = I[t * 3 + (k + 1) % 3], key = a < b ? a * 4294967296 + b : b * 4294967296 + a;
+        for (const u of edge.get(key)) { if (u === t || seen[u]) continue; seen[u] = 1;
+          // a consistently wound neighbour traverses the shared edge in the opposite direction (b -> a)
+          let fwd = false; for (let j = 0; j < 3; j++) if (I[u * 3 + j] === a && I[u * 3 + (j + 1) % 3] === b) fwd = true;
+          if (fwd) { const x = I[u * 3 + 1]; I[u * 3 + 1] = I[u * 3 + 2]; I[u * 3 + 2] = x; }
+          comp.push(u); stack.push(u); } } }
+    let vol = 0; for (const t of comp) { const a = I[t * 3] * 3, b = I[t * 3 + 1] * 3, c = I[t * 3 + 2] * 3; vol += P[a] * (P[b + 1] * P[c + 2] - P[b + 2] * P[c + 1]) - P[a + 1] * (P[b] * P[c + 2] - P[b + 2] * P[c]) + P[a + 2] * (P[b] * P[c + 1] - P[b + 1] * P[c]); }
+    for (const t of comp) { if (vol < 0) { const x = I[t * 3 + 1]; I[t * 3 + 1] = I[t * 3 + 2]; I[t * 3 + 2] = x; } out.push(I[t * 3], I[t * 3 + 1], I[t * 3 + 2]); } }
+  return {positions: w.positions, indices: Uint32Array.from(out)};
+}
+
 /** Star-shaped body round a centre point: first bone hit along each ray (minus `inset`), or `cap(dir)` metres when none is hit within `rmax`. */
 function cavity(U, bones, c, {rmax = .05, inset = .0006, cap = () => .01, nu = 26, nv = 52, smooth = 2} = {}) {
   const D = [], R = [], rows = []; let k = 0;
@@ -40,12 +58,12 @@ function cavity(U, bones, c, {rmax = .05, inset = .0006, cap = () => .01, nu = 2
 }
 
 /** The surface of some bones that passes `keepFn(point, normal)`, thickened outwards (along the surface normal) by `thick` metres, with a soft edge. */
-export function surfaceBody(U, bones, keepFn, thick, round = .006, lift = -.0004) {
+export function surfaceBody(U, bones, keepFn, thick, round = .006, lift = -.0004, wave = 0) {
   const parts = [];
   for (const b of bones) {
     const m0 = U.mesh(b), W = weld(m0.positions, m0.indices, 1e-6), m = simplify(W.positions, W.indices, .5, .004), adj = graphOf(m.positions, m.indices), N = vertexNormals(m.positions, m.indices), n = m.positions.length / 3;
     const keep = new Uint8Array(n), th = new Float32Array(n), dirs = [];
-    for (let v = 0; v < n; v++) { const p = [m.positions[v * 3], m.positions[v * 3 + 1], m.positions[v * 3 + 2]], nr = [N[v * 3], N[v * 3 + 1], N[v * 3 + 2]]; dirs.push(nr); if (keepFn(p, nr)) { keep[v] = 1; th[v] = thick; } }
+    for (let v = 0; v < n; v++) { const p = [m.positions[v * 3], m.positions[v * 3 + 1], m.positions[v * 3 + 2]], nr = [N[v * 3], N[v * 3 + 1], N[v * 3 + 2]]; dirs.push(nr); if (keepFn(p, nr)) { keep[v] = 1; th[v] = thick + wave * Math.sin(p[1] * 260 + p[2] * 190) * Math.cos(p[2] * 230 - p[1] * 120); } }
     smoothLabels(adj, keep, 4);
     if (keep.some(Boolean)) parts.push(patchBody(m, adj, keep, th, dirs, dijkstra, {round, lift}));
   }
@@ -71,7 +89,7 @@ const card = (origin, course, supply) => ({origin, course, supply});
 
 export default function headSpaces(U) {
   const out = [];
-  const space = (name, zh, geometry, c) => out.push({name, zh, system: 'connective', kind: 'space', cap: 1e9, geometry: [geometry], card: c, refs: []});   // cap: no simplification, the solids are already smooth and a coarse copy would no longer lie against the bone
+  const space = (name, zh, geometry, c) => out.push({name, zh, system: 'connective', kind: 'space', cap: 1e9, geometry: [orient(geometry)], card: c, refs: []});   // cap: no simplification, the solids are already smooth and a coarse copy would no longer lie against the bone
   const bonesOf = (S, names) => names.map(n => n.startsWith('*') ? `${S.w} ${n.slice(1)}` : n);
 
   // ---- orbit (both sides): the bony pyramid that holds the eyeball. Rays from the middle of the orbit; the opening is closed by the plane of the orbital rim (z = 0.080).
@@ -119,10 +137,10 @@ export default function headSpaces(U) {
   for (const S of SIDES) {
     // ---- temporal fossa: the side of the skull between the temporal line above and the zygomatic arch below
     const tb = bonesOf(S, ['*temporal bone', '*parietal bone', 'Frontal bone', 'Sphenoid bone', '*zygomatic bone']);
-    const tf = surfaceBody(U, tb, (p, n) => p[0] * S.sx > .05 && p[1] > 1.623 && p[1] < 1.70 && p[2] > -.03 && p[2] < .066 && n[0] * S.sx > .45, .011, .007, -.0004);
+    const tf = surfaceBody(U, tb, (p, n) => p[0] * S.sx > .05 && p[1] > 1.623 && p[1] < 1.70 && p[2] > -.03 && p[2] < .066 && n[0] * S.sx > .45, .018, .02, .004);
     space(`${S.w} temporal fossa`, `${S.zh}顳窩`, taubin(tf, 8), card(
       ['The shallow hollow on the side of the skull: its floor is the frontal, parietal and temporal bones and the greater wing of the sphenoid; it is limited above by the temporal lines and below by the zygomatic arch, and in front by the frontal process of the zygomatic bone', '顱側的淺窩：底為額骨、頂骨、顳骨與蝶骨大翼；上界是顳線，下界是顴弓，前界是顴骨額突'],
-      ['It is filled by the temporalis muscle and its fascia; the muscle passes down deep to the zygomatic arch into the infratemporal fossa to reach the coronoid process of the mandible. The deep temporal vessels and nerves and the temporal branches lie in it. Drawn here as a schematic layer about 11 mm thick', '被顳肌與顳筋膜填滿；顳肌由顴弓深面向下進入顳下窩，附著在下頜骨喙突。深顳血管、神經與顳淺血管分支位在其中。這裡畫成約 11 mm 厚的示意層'],
+      ['It is filled by the temporalis muscle and its fascia; the muscle passes down deep to the zygomatic arch into the infratemporal fossa to reach the coronoid process of the mandible. The deep temporal vessels and nerves and the temporal branches lie in it. Drawn here as a schematic dome up to about 18 mm thick', '被顳肌與顳筋膜填滿；顳肌由顴弓深面向下進入顳下窩，附著在下頜骨喙突。深顳血管、神經與顳淺血管分支位在其中。這裡畫成最厚約 18 mm 的示意圓頂'],
       ['The pterion, where the frontal, parietal, temporal and sphenoid bones meet, is the thinnest part of the floor; a blow here can tear the anterior branch of the middle meningeal artery just under the bone', '額骨、頂骨、顳骨與蝶骨交會的翼點是這個窩底最薄處；此處受擊可能撕裂緊貼骨內面的腦膜中動脈前支']));
 
     // ---- infratemporal fossa: behind the maxilla, medial to the ramus of the mandible, lateral to the lateral pterygoid plate; open below and in front
