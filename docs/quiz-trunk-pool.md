@@ -461,7 +461,7 @@
 
 ## 骨盆與會陰（Pelvis and perineum）
 
-可出題：190 個構造（左右分開計），去掉左右後 116 個名稱。不出題：24 項（逐項列在下方）。
+可出題：192 個構造（左右分開計），去掉左右後 117 個名稱。不出題：24 項（逐項列在下方）。
 
 ### 各區段 × 類別（格內為「構造數 / 去掉左右後的名稱數」）
 
@@ -473,8 +473,8 @@
 | 盆腔神經 | — | — | 25 / 13 | — | — | — | — | — | — | 25 / 13 |
 | 男性生殖 | — | — | — | — | — | — | — | — | 15 / 10 | 15 / 10 |
 | 女性生殖 | — | — | — | — | — | 15 / 8 | — | 4 / 3 | 25 / 17 | 44 / 28 |
-| 泌尿、直腸與腹膜 | — | — | — | — | — | 1 / 1 | — | — | 10 / 8 | 11 / 9 |
-| 全部 | 15 / 9 | 24 / 13 | 25 / 13 | 13 / 7 | 18 / 11 | 17 / 10 | 18 / 11 | 8 / 5 | 52 / 37 | 190 / 116 |
+| 泌尿、直腸與腹膜 | — | — | — | — | — | 1 / 1 | — | 2 / 1 | 10 / 8 | 13 / 10 |
+| 全部 | 15 / 9 | 24 / 13 | 25 / 13 | 13 / 7 | 18 / 11 | 17 / 10 | 18 / 11 | 10 / 6 | 52 / 37 | 192 / 117 |
 
 ### 各區段的構造
 
@@ -490,11 +490,11 @@
 
 **女性生殖（28）**：Ampulla of uterine tube（輸卵管壺腹）；Body of clitoris（陰蒂體）；Body of uterus（子宮體）；Broad ligament of uterus（子宮闊韌帶）；Bulb of vestibule（前庭球）；Cardinal ligament of uterus（子宮主韌帶（子宮頸橫韌帶））；Cervicovaginal junction（子宮頸陰道交界）；Cervix of uterus（子宮頸）；Crus of clitoris（陰蒂腳）；Fimbriae of uterine tube（輸卵管繖）；Fundus of uterus（子宮底）；Glans of clitoris（陰蒂頭）；Greater vestibular gland（大前庭腺）；Infundibulum of uterine tube（輸卵管漏斗）；Isthmus of uterine tube（輸卵管峽部）；Lower uterine segment（子宮下段）；Mesosalpinx（輸卵管繫膜）；Mesovarium（卵巢繫膜）；Opening of greater vestibular gland（大前庭腺開口）；Ovarian ligament（卵巢韌帶）；Ovary（卵巢）；Rectouterine pouch（子宮直腸陷凹）；Round ligament of uterus（子宮圓韌帶）；Suspensory ligament of ovary（卵巢懸韌帶）；Uterine cornua（子宮角）；Uterosacral ligament（子宮骶韌帶）；Vagina（陰道）；Vesicouterine pouch（膀胱子宮陷凹）
 
-**泌尿、直腸與腹膜（9）**：Bulbourethral gland（尿道球腺）；Female urethra（女性尿道）；Membranous urethra（膜性尿道）；Pelvic peritoneum（盆腔腹膜）；Rectum（直腸）；Trigone of urinary bladder（膀胱三角）；Ureter（輸尿管）；Urethra（尿道）；Urinary bladder（膀胱）
+**泌尿、直腸與腹膜（10）**：Bulbourethral gland（尿道球腺）；Female urethra（女性尿道）；Membranous urethra（膜性尿道）；Opening of paraurethral duct（旁尿道腺開口）；Pelvic peritoneum（盆腔腹膜）；Rectum（直腸）；Trigone of urinary bladder（膀胱三角）；Ureter（輸尿管）；Urethra（尿道）；Urinary bladder（膀胱）
 
 ### 資料卡
 
-資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：113 / 190；部分欄位有資料：8；完全沒有資料：69。
+資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：113 / 192；部分欄位有資料：8；完全沒有資料：71。
 
 | 系統 | 構造數 | 欄位齊全 | 部分有資料 | 完全沒有資料 |
 | --- | --- | --- | --- | --- |
@@ -503,12 +503,12 @@
 | 神經 | 25 | 12 | 0 | 13 |
 | 動脈 | 13 | 6 | 1 | 6 |
 | 靜脈 | 18 | 2 | 4 | 12 |
-| 腹盆器官構造 | 73 | 57 | 0 | 16 |
+| 腹盆器官構造 | 75 | 57 | 0 | 18 |
 | 關節構造 | 18 | 16 | 0 | 2 |
 
 ### 內臟的前後層次（前方的內臟變半透明）
 
-共 50 個構造有「層」的標記（前層：3、中層：46、深層：1）：題目是較深層的內臟時，位於它前方的內臟改為淡色半透明、不能被點選。
+共 52 個構造有「層」的標記（前層：3、中層：48、深層：1）：題目是較深層的內臟時，位於它前方的內臟改為淡色半透明、不能被點選。
 
 ### 名稱的其他接受寫法
 

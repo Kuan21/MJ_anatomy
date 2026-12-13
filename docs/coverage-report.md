@@ -6,9 +6,9 @@
 
 | 類別 | 不重複詞數 | 意思 |
 |---|---|---|
-| 一、已有 | 1385 | 模型有，而且可以用搜尋／圖層揀到 |
+| 一、已有 | 1388 | 模型有，而且可以用搜尋／圖層揀到 |
 | 二、模型有但 UI 搵唔到 | 0 | 模型有幾何，但搜尋唔到（見下面清單；已修好者會喺「修復」一節列明） |
-| 三、模型冇 | 1003 | 交俾第 2 部分補模型 |
+| 三、模型冇 | 1000 | 交俾第 2 部分補模型 |
 | 骨性標誌 | 215 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
 | 雜訊（已略去） | 650 | 唔係解剖結構 |
 
@@ -1151,7 +1151,7 @@
 
 ## 骨盆會陰 II　`解剖_1201`
 
-已有 107　·　UI 搵唔到 0　·　模型冇 139　·　骨標誌 24　·　雜訊 54
+已有 110　·　UI 搵唔到 0　·　模型冇 136　·　骨標誌 24　·　雜訊 54
 
 **三、模型冇**
 
@@ -1189,7 +1189,6 @@
 - Somatic nerves（非自主神經）
 - Inferior rectal n（首先分出下直腸神經）
 - Posterior scrotal n
-- Posterior labial n
 - Coccygeal plexus（尾神經叢）
 - coccygeal n（尾神經）
 - Anococcygeal n（肛尾神經）
@@ -1218,7 +1217,6 @@
 - Inf. rectal v（下直腸靜脈）
 - Inf. rectal n（下直腸神經）
 - bodies of pubic bones（恥骨體）
-- labial n
 - Median sacral artery
 - Inferior vesical artery
 - Middle rectal artery
@@ -1252,7 +1250,6 @@
 - external and internal diac arteries
 - principal nerve
 - clitoris B. External pudendal nerve
-- Posterior labial nerve
 - Superoposterior rectum
 - Compressor urethrae
 - spongy urethra（海綿體尿道）

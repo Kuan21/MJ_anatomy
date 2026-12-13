@@ -1300,7 +1300,7 @@
 - 卵巢靜脈（ovarian vein）：缺 主要分支
 - 子宮靜脈（uterine vein）：缺 來源、走向、主要分支、引流範圍
 
-### 腹盆器官構造：39 / 50 項資料完整
+### 腹盆器官構造：39 / 51 項資料完整
 
 - 提肛肌腱弓（Tendinous arch of levator ani）：缺 說明
 - 直腸（Rectum）：缺 說明
@@ -1313,6 +1313,7 @@
 - 會陰體（Perineal body）：缺 說明
 - 陰莖腳（crus of penis）：缺 說明
 - 尿道球腺（bulbourethral gland）：缺 說明
+- 旁尿道腺開口（opening of paraurethral duct）：缺 說明
 
 ### 關節構造：9 / 11 項資料完整
 

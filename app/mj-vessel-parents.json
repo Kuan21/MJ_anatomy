@@ -373,6 +373,12 @@
   "Left posterior interosseous vein": [
    "Left ulnar vein"
   ],
+  "Left posterior labial artery": [
+   "Left internal pudendal artery"
+  ],
+  "Left posterior labial nerve": [
+   "Pudendal nerve.l"
+  ],
   "Left posterior tibial artery": [
    "Left popliteal artery"
   ],
@@ -843,6 +849,12 @@
   ],
   "Right posterior interosseous vein": [
    "Right ulnar vein"
+  ],
+  "Right posterior labial artery": [
+   "Right internal pudendal artery"
+  ],
+  "Right posterior labial nerve": [
+   "Pudendal nerve.r"
   ],
   "Right posterior tibial artery": [
    "Right popliteal artery"

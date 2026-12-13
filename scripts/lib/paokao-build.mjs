@@ -28,6 +28,8 @@ import membranousUrethra from '../paokao-structures/membranous-urethra.mjs';
 import bulbourethralGlands from '../paokao-structures/bulbourethral-glands.mjs';
 import clitoralDorsalNerve from '../paokao-structures/clitoral-dorsal-nerve.mjs';
 import vestibularGlandOpenings from '../paokao-structures/vestibular-gland-openings.mjs';
+import posteriorLabial from '../paokao-structures/posterior-labial.mjs';
+import paraurethralOpenings from '../paokao-structures/paraurethral-openings.mjs';
 import headBoneLandmarks from '../paokao-structures/head-bone-landmarks.mjs';
 import occipitalAponeurosis from '../paokao-structures/occipital-aponeurosis.mjs';
 import neckLymphatics from '../paokao-structures/neck-lymphatics.mjs';
@@ -65,6 +67,8 @@ export function buildAll() {
   lateSpecs.push(...headneckLarynxFolds(U));   // vocal and vestibular folds and the laryngeal ventricle (schematic bands), last so earlier ids stay
   lateSpecs.push(...clitoralDorsalNerve(U, [...specs, ...lateSpecs]));   // left and right dorsal nerve of the clitoris (female, schematic): from the pudendal nerve along the internal pudendal artery, the crus and the body to the glans
   lateSpecs.push(...vestibularGlandOpenings(U, [...specs, ...lateSpecs]));   // left and right opening (duct) of the greater vestibular gland (female, schematic): from the gland to the side of the vaginal orifice
+  lateSpecs.push(...posteriorLabial(U, [...specs, ...lateSpecs]));   // left and right posterior labial nerve and artery (female, schematic): from the pudendal nerve and the internal pudendal artery below the bulb of the vestibule, last so earlier ids stay
+  lateSpecs.push(...paraurethralOpenings(U));   // left and right opening of the paraurethral duct (female, schematic): along the lower urethral wall to the vestibule beside the external urethral orifice, last so earlier ids stay
   for (const s of [...specs, ...lateSpecs]) {
     const pieces = [];
     for (const t of s.tubes ?? []) pieces.push(U.tube(t.pts, t.r[0], t.r[1] ?? t.r[0], t.samples ?? 24, t.sides ?? 12));
