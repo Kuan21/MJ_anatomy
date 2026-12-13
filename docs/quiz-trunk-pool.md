@@ -461,7 +461,7 @@
 
 ## 骨盆與會陰（Pelvis and perineum）
 
-可出題：186 個構造（左右分開計），去掉左右後 114 個名稱。不出題：24 項（逐項列在下方）。
+可出題：190 個構造（左右分開計），去掉左右後 116 個名稱。不出題：24 項（逐項列在下方）。
 
 ### 各區段 × 類別（格內為「構造數 / 去掉左右後的名稱數」）
 
@@ -470,11 +470,11 @@
 | 骨盆骨與韌帶 | 15 / 9 | — | — | — | — | — | 18 / 11 | 4 / 2 | — | 37 / 22 |
 | 盆壁與盆底肌 | — | 24 / 13 | — | — | — | 1 / 1 | — | — | 2 / 2 | 27 / 16 |
 | 盆腔血管 | — | — | — | 13 / 7 | 18 / 11 | — | — | — | — | 31 / 18 |
-| 盆腔神經 | — | — | 23 / 12 | — | — | — | — | — | — | 23 / 12 |
+| 盆腔神經 | — | — | 25 / 13 | — | — | — | — | — | — | 25 / 13 |
 | 男性生殖 | — | — | — | — | — | — | — | — | 15 / 10 | 15 / 10 |
-| 女性生殖 | — | — | — | — | — | 15 / 8 | — | 2 / 2 | 25 / 17 | 42 / 27 |
+| 女性生殖 | — | — | — | — | — | 15 / 8 | — | 4 / 3 | 25 / 17 | 44 / 28 |
 | 泌尿、直腸與腹膜 | — | — | — | — | — | 1 / 1 | — | — | 10 / 8 | 11 / 9 |
-| 全部 | 15 / 9 | 24 / 13 | 23 / 12 | 13 / 7 | 18 / 11 | 17 / 10 | 18 / 11 | 6 / 4 | 52 / 37 | 186 / 114 |
+| 全部 | 15 / 9 | 24 / 13 | 25 / 13 | 13 / 7 | 18 / 11 | 17 / 10 | 18 / 11 | 8 / 5 | 52 / 37 | 190 / 116 |
 
 ### 各區段的構造
 
@@ -484,26 +484,26 @@
 
 **盆腔血管（18）**：Deep dorsal vein of penis（陰莖深背靜脈）；Dorsal artery of penis（陰莖背動脈）；External iliac artery（外髂動脈）；External iliac vein（外髂靜脈）；Internal iliac artery（內髂動脈）；Internal iliac vein（內髂靜脈）；Internal pudendal artery（內陰動脈）；Internal pudendal vein（內陰靜脈）；Lateral sacral vein（外側薦靜脈）；Median sacral vein（正中薦靜脈）；Obturator vein（閉孔靜脈）；Ovarian artery（卵巢動脈）；Ovarian vein（卵巢靜脈）；Superficial dorsal vein of penis（陰莖淺背靜脈）；Superior rectal artery（上直腸動脈）；Superior rectal vein（上直腸靜脈）；Uterine artery（子宮動脈）；Uterine vein（子宮靜脈）
 
-**盆腔神經（12）**：Accessory obturator nerve（副閉孔神經）；Anterior branch of obturator nerve（閉孔神經前支）；Hypogastric nerve（腹下神經）；Inferior hypogastric plexus（下腹下神經叢）；Lumbosacral trunk（腰薦神經幹）；Nerve to obturator internus（閉孔內肌神經）；Nerve to piriformis muscle（梨狀肌神經）；Obturator nerve（閉孔神經）；Posterior branch of obturator nerve（閉孔神經後支）；Pudendal nerve（陰部神經）；Sacral plexus（薦神經叢）；Superior hypogastric plexus（上腹下神經叢）
+**盆腔神經（13）**：Accessory obturator nerve（副閉孔神經）；Anterior branch of obturator nerve（閉孔神經前支）；Dorsal nerve of clitoris（陰蒂背神經）；Hypogastric nerve（腹下神經）；Inferior hypogastric plexus（下腹下神經叢）；Lumbosacral trunk（腰薦神經幹）；Nerve to obturator internus（閉孔內肌神經）；Nerve to piriformis muscle（梨狀肌神經）；Obturator nerve（閉孔神經）；Posterior branch of obturator nerve（閉孔神經後支）；Pudendal nerve（陰部神經）；Sacral plexus（薦神經叢）；Superior hypogastric plexus（上腹下神經叢）
 
 **男性生殖（10）**：Bulb of penis（陰莖球）；Corpus cavernosum of penis（陰莖海綿體）；Corpus spongiosum of penis（尿道海綿體）；Crus of penis（陰莖腳）；Deferent duct（輸精管）；Epididymis（副睪）；Glans penis（龜頭）；Prostate（前列腺）；Seminal vesicle（精囊）；Testis（睪丸）
 
-**女性生殖（27）**：Ampulla of uterine tube（輸卵管壺腹）；Body of clitoris（陰蒂體）；Body of uterus（子宮體）；Broad ligament of uterus（子宮闊韌帶）；Bulb of vestibule（前庭球）；Cardinal ligament of uterus（子宮主韌帶（子宮頸橫韌帶））；Cervicovaginal junction（子宮頸陰道交界）；Cervix of uterus（子宮頸）；Crus of clitoris（陰蒂腳）；Fimbriae of uterine tube（輸卵管繖）；Fundus of uterus（子宮底）；Glans of clitoris（陰蒂頭）；Greater vestibular gland（大前庭腺）；Infundibulum of uterine tube（輸卵管漏斗）；Isthmus of uterine tube（輸卵管峽部）；Lower uterine segment（子宮下段）；Mesosalpinx（輸卵管繫膜）；Mesovarium（卵巢繫膜）；Ovarian ligament（卵巢韌帶）；Ovary（卵巢）；Rectouterine pouch（子宮直腸陷凹）；Round ligament of uterus（子宮圓韌帶）；Suspensory ligament of ovary（卵巢懸韌帶）；Uterine cornua（子宮角）；Uterosacral ligament（子宮骶韌帶）；Vagina（陰道）；Vesicouterine pouch（膀胱子宮陷凹）
+**女性生殖（28）**：Ampulla of uterine tube（輸卵管壺腹）；Body of clitoris（陰蒂體）；Body of uterus（子宮體）；Broad ligament of uterus（子宮闊韌帶）；Bulb of vestibule（前庭球）；Cardinal ligament of uterus（子宮主韌帶（子宮頸橫韌帶））；Cervicovaginal junction（子宮頸陰道交界）；Cervix of uterus（子宮頸）；Crus of clitoris（陰蒂腳）；Fimbriae of uterine tube（輸卵管繖）；Fundus of uterus（子宮底）；Glans of clitoris（陰蒂頭）；Greater vestibular gland（大前庭腺）；Infundibulum of uterine tube（輸卵管漏斗）；Isthmus of uterine tube（輸卵管峽部）；Lower uterine segment（子宮下段）；Mesosalpinx（輸卵管繫膜）；Mesovarium（卵巢繫膜）；Opening of greater vestibular gland（大前庭腺開口）；Ovarian ligament（卵巢韌帶）；Ovary（卵巢）；Rectouterine pouch（子宮直腸陷凹）；Round ligament of uterus（子宮圓韌帶）；Suspensory ligament of ovary（卵巢懸韌帶）；Uterine cornua（子宮角）；Uterosacral ligament（子宮骶韌帶）；Vagina（陰道）；Vesicouterine pouch（膀胱子宮陷凹）
 
 **泌尿、直腸與腹膜（9）**：Bulbourethral gland（尿道球腺）；Female urethra（女性尿道）；Membranous urethra（膜性尿道）；Pelvic peritoneum（盆腔腹膜）；Rectum（直腸）；Trigone of urinary bladder（膀胱三角）；Ureter（輸尿管）；Urethra（尿道）；Urinary bladder（膀胱）
 
 ### 資料卡
 
-資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：109 / 186；部分欄位有資料：8；完全沒有資料：69。
+資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：113 / 190；部分欄位有資料：8；完全沒有資料：69。
 
 | 系統 | 構造數 | 欄位齊全 | 部分有資料 | 完全沒有資料 |
 | --- | --- | --- | --- | --- |
 | 骨骼 | 19 | 5 | 3 | 11 |
 | 肌肉 | 24 | 15 | 0 | 9 |
-| 神經 | 23 | 10 | 0 | 13 |
+| 神經 | 25 | 12 | 0 | 13 |
 | 動脈 | 13 | 6 | 1 | 6 |
 | 靜脈 | 18 | 2 | 4 | 12 |
-| 腹盆器官構造 | 71 | 55 | 0 | 16 |
+| 腹盆器官構造 | 73 | 57 | 0 | 16 |
 | 關節構造 | 18 | 16 | 0 | 2 |
 
 ### 內臟的前後層次（前方的內臟變半透明）
