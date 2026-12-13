@@ -1,7 +1,7 @@
 // The three parts of the pharynx, the nasal mucosa, the superior and middle nasal conchae and the four tonsils, which BodyParts3D does not have.
 //  - Nasal mucosa, nasopharynx, oropharynx and laryngopharynx: the Z-Anatomy visceral model (CC BY-SA 4.0), vendored in scripts/data/zanatomy-head-neck.json.gz by
 //    scripts/extract-zanatomy-headneck.mjs and registered to this atlas (the pharynx on the skull base, the cervical vertebrae, the mandible, the hyoid bone and the laryngeal
-//    cartilages; the nasal mucosa on the bones round the nasal cavity). Each is a thin closed wall (the mucosal lining). The model's oropharynx runs on forward as the lining
+//    cartilages; the nasal mucosa on the bones round the nasal cavity, cut at the piriform aperture: APERTURE). Each is a thin closed wall (the mucosal lining). The model's oropharynx runs on forward as the lining
 //    of the mouth, so only the part behind PHARYNX.ORO_FRONT (the level of the palatoglossal arches, about a third of the way forward along the tongue) is kept.
 //  - Superior and middle nasal conchae: the medial surface of the ethmoid of this atlas, marked as regions of the bone (CONCHAE: distance from the midline and height; the
 //    superior concha is the short upper plate of the back half of the labyrinth, the middle concha the long lower plate, just above the inferior nasal concha).
@@ -104,13 +104,28 @@ function almond(c, u, v, n, a, b, t, rings = 14, seg = 22) {
   return {positions: Float32Array.from(positions), indices: Uint32Array.from(indices)};
 }
 
+/** The nasal mucosa lines the nasal cavity behind the piriform aperture: the open model runs on forward into the external nose (about 2 cm in front of the bony rim at the
+ *  lower nose), so only the part behind the front of the bones round the aperture is kept. APERTURE: bones whose front makes the rim, |x| (m) within which they count, height
+ *  band (m) for each sample, and how far behind the rim (m) the lining ends. */
+export const APERTURE = {bones: ['Right maxilla', 'Left maxilla', 'Right nasal bone', 'Left nasal bone'], half: .016, band: .0025, behind: .001};
+function apertureField(U) {
+  const pts = []; for (const n of APERTURE.bones) { const P = U.mesh(n).positions; for (let i = 0; i < P.length; i += 3) if (Math.abs(P[i]) < APERTURE.half) pts.push([P[i + 1], P[i + 2]]); }
+  const y0 = Math.min(...pts.map(p => p[0])), y1 = Math.max(...pts.map(p => p[0])), rows = [];
+  for (let y = y0; y <= y1 + 1e-9; y += APERTURE.band) { let z = -Infinity; for (const [py, pz] of pts) if (Math.abs(py - y) <= APERTURE.band) z = Math.max(z, pz); if (z > -Infinity) rows.push([y, z]); }
+  // the front of the rim at height y (linear between the samples, held at the ends)
+  const front = y => { if (y <= rows[0][0]) return rows[0][1]; if (y >= rows.at(-1)[0]) return rows.at(-1)[1];
+    const k = rows.findIndex(r => r[0] >= y), [ya, za] = rows[k - 1], [yb, zb] = rows[k]; return za + (zb - za) * (y - ya) / (yb - ya); };
+  return p => front(p[1]) - APERTURE.behind - p[2];
+}
+
 export default function headneckPharynx(U) {
   const out = [], walls = {};
   for (const m of data.meshes) {
     const c = CARDS[m.name]; if (!c || c.length !== 3) continue;
     const [zh, system, card] = c, geometry = {positions: f32(m.positions, Float32Array), indices: f32(m.indices, Uint32Array)};
     walls[m.name] = meshOf(geometry.positions, geometry.indices);
-    const g = m.name === 'Oropharynx' ? fieldPatch(geometry, p => PHARYNX.ORO_FRONT - p[2], {off: PHARYNX.LIFT}) : geometry;
+    const g = m.name === 'Oropharynx' ? fieldPatch(geometry, p => PHARYNX.ORO_FRONT - p[2], {off: PHARYNX.LIFT})
+      : m.name === 'Nasal mucosa' ? fieldPatch(geometry, apertureField(U), {off: PHARYNX.LIFT, maxEdge: .003}) : geometry;
     out.push({name: m.name, zh, system, kind: 'organ', model: 'zanatomy', cap: 1e9, ...(m.name === 'Oropharynx' ? {errorAbs: .0004} : {}), geometry: [g], card, refs: [], note: MODEL});
   }
   // the superior and middle conchae: the surface of each ethmoidal labyrinth seen from the nasal cavity (rays cast sideways from beside the septum on a grid over the height and
