@@ -312,6 +312,24 @@
    "parent": "Trunk of left portal vein",
    "sided": true,
    "why": "The paraumbilical veins run in the round ligament of the liver and end in the left portal vein; at the umbilicus they also join the superficial epigastric veins, so they link the portal and systemic venous systems."
+  },
+  {
+   "child": "Left gastric artery",
+   "parent": "Celiac trunk",
+   "sided": false,
+   "why": "The left gastric artery is the smallest branch of the celiac trunk."
+  },
+  {
+   "child": "Left inferior phrenic artery",
+   "parent": "Celiac trunk",
+   "sided": false,
+   "why": "The inferior phrenic arteries arise from the celiac trunk or from the abdominal aorta just above it."
+  },
+  {
+   "child": "Left gastric vein",
+   "parent": "Pre-hepatic portal vein",
+   "sided": false,
+   "why": "The left gastric vein drains the lesser curvature of the stomach and the lower oesophagus into the portal vein."
   }
  ]
 }

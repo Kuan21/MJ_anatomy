@@ -233,6 +233,7 @@
       "origin": "scripts/prepare-paokao.mjs (textbook courses placed on landmarks measured on the BodyParts3D atlas meshes; landmark and lung-surface patches are cut from the atlas bone and lung meshes)",
       "structures": [
         "Branches of the external carotid artery (superior thyroid, ascending pharyngeal, lingual, facial, occipital, posterior auricular, maxillary, superficial temporal, with the labial, lateral nasal and angular arteries and the frontal and parietal branches; scripts/paokao-structures/eca-branches.mjs, docs/eca-branches.md): schematic tubes started inside the wall of the viewer's external carotid artery",
+        "Abdominal and pelvic vessels (oesophageal branches of the left gastric and left inferior phrenic arteries, oesophageal vein, median sacral, iliolumbar and inferior vesical arteries, lumbar azygos vein, superficial and deep circumflex iliac veins; scripts/paokao-structures/abdomen-vessels.mjs): schematic tubes started on the atlas parent vessel",
         "Course-summary vessels, nerves, ganglia, ligaments, retinacula, fasciae, sheaths, spaces, thin muscles, bone landmarks and lung surface marks (docs/paokao-audit.md)",
         "Thin connector tubes that join vessels to their parent (docs/topology-report.json)"
       ]
