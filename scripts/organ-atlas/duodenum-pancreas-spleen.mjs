@@ -9,8 +9,10 @@
 //             line 1 splenic hilum (where the splenic vessels enter).
 // Built by us (schematic, single continuous tubes along a smooth centre line, ends placed on the meshes that are there): the hepatopancreatic ampulla, the accessory pancreatic duct,
 // the supraduodenal artery, the suspensory muscle (ligament) of the duodenum as a flat band with thickness, the celiac and superior mesenteric plexuses.
-import {weld, loopSubdivide, graphOf, dijkstra, clipPlane, distToPolyline, smoothPolyline, vertexNormals} from '../lib/organ-mesh.mjs';
-import {add, sub, mul, lerp, len, unit, cross, verticesOf, nearest, merge, tubeThrough} from '../lib/organ-supply.mjs';
+import {weld, loopSubdivide, graphOf, dijkstra, clipPlane, distToPolyline, smoothPolyline, vertexNormals, compact} from '../lib/organ-mesh.mjs';
+import {add, sub, mul, lerp, len, unit, cross, verticesOf, nearest, merge, tubeThrough, capOpenEnds, trimInside, windingAround} from '../lib/organ-supply.mjs';
+import {kindOf} from '../lib/organ-tidy.mjs';
+import {clearPath} from '../lib/vessel-clear.mjs';
 import {tidy} from '../lib/organ-tidy.mjs';
 import {splitByField, triCentre} from '../lib/organ-parts.mjs';
 
@@ -143,13 +145,19 @@ export function build({atlasPart, nervePart, paokaoPart, writer}) {
   // ---- spleen: hilum where the splenic vessels end; visceral surfaces by the organ they face
   const splV = Array.from({length: spl.n}, (_, v) => P(spl, v)), splN = vertexNormals(spl.positions, spl.indices);
   const hilumPts = [...V('Splenic artery'), ...V('Splenic vein')].filter(p => D(p, nearest(splV, p)) < .006), hilum = centroid(hilumPts);
+  // the long axis of the spleen (principal direction of its vertices) and the direction from its centre to the hilum
+  const splC = centroid(splV), splAxis = (() => { const cov = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]; for (const p of splV) { const d = sub(p, splC); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) cov[i][j] += d[i] * d[j]; }
+    let a = [0, 1, 0]; for (let k = 0; k < 40; k++) a = unit([0, 1, 2].map(i => cov[i][0] * a[0] + cov[i][1] * a[1] + cov[i][2] * a[2])); return a; })(), toHilum = unit(sub(hilum, splC));
   const faces = [['Stomach', 2], ['Left kidney', 3], ['Transverse colon', 4]].map(([k, z]) => [V(k), z]);
   const splZone = new Uint8Array(spl.n).fill(1), splLine = new Uint8Array(spl.n);
   for (let v = 0; v < spl.n; v++) {
     const p = splV[v], n = nrm(spl, splN, v); let best = [.03, 1];
     for (const [pts, z] of faces) { const q = nearest(pts, p), d = D(p, q); if (d < best[0] && n[0] * (q[0] - p[0]) + n[1] * (q[1] - p[1]) + n[2] * (q[2] - p[2]) > .2 * d) best = [d, z]; }
     splZone[v] = best[1];
-    if (D(p, hilum) <= .009) splLine[v] = 1;
+    // the hilum: an oval along the long axis of the spleen (the slit where the vessels enter runs along it), 11 mm along and 6.5 mm across, only on the surface turned
+    // towards the vessels (the walls of the notches around the hilum face sideways; marked, they made a jagged star)
+    { const d = sub(p, hilum), along = d[0] * splAxis[0] + d[1] * splAxis[1] + d[2] * splAxis[2], across = Math.hypot(...sub(d, mul(splAxis, along)));
+      if ((along / .011) ** 2 + (across / .0065) ** 2 <= 1 && n[0] * toHilum[0] + n[1] * toHilum[1] + n[2] * toHilum[2] > .25) splLine[v] = 1; }
   }
   smoothLabels(spl.adj, splZone, 4);
 
@@ -229,11 +237,38 @@ export function build({atlasPart, nervePart, paokaoPart, writer}) {
   smStrands.push(tubeThrough([gR, lerp(gR, smR, .5), smR], R_NERVE * .7, R_NERVE * .7, 6, 8), tubeThrough([gL, lerp(gL, smL, .5), smL], R_NERVE * .7, R_NERVE * .7, 6, 8));
   meshes.set('Superior mesenteric plexus', merge(smStrands));
 
+  // ---- vessels that cut into each other (user 2026-12-09: a ring where an artery crosses a vein below the head of the pancreas)
+  // the inferior pancreaticoduodenal artery: in the atlas its short trunk runs straight through the superior mesenteric vein (seen as a ring where they meet). It passes
+  // behind the vein, so the trunk is redrawn as a round tube along its own centre line (the atlas vertices in 2 mm steps from left to right), with that line moved
+  // 1 mm clear of the vein (scripts/lib/vessel-clear.mjs); it still starts on the superior mesenteric artery and ends where its anterior and posterior branches begin
+  { const ipda = verticesOf(meshes.get('Inferior pancreaticoduodenal artery')), bins = new Map(); for (const p of ipda) { const k = Math.round(p[0] * 500); (bins.get(k) ?? bins.set(k, []).get(k)).push(p); }
+    const line = [...bins.keys()].sort((a, b) => b - a).map(k => centroid(bins.get(k))), r = ipda.reduce((s, p) => s + Math.min(...line.map(q => D(p, q))), 0) / ipda.length;
+    const c = clearPath(line, () => r, [{mesh: meshes.get('Superior mesenteric vein')}], {hold: .002});
+    if (process.env.CLEAR_DEBUG) console.error('ipda radius mm', (r * 1e3).toFixed(2), 'clearance mm', (c.clearance * 1e3).toFixed(2));
+    meshes.set('Inferior pancreaticoduodenal artery', tubeThrough(c.points, r, r, 1, 10)); }
+  // the end of the posterior inferior pancreaticoduodenal artery lies 7 mm deep inside the inferior vena cava (pushed out, it would leave its course): the part
+  // inside the vein is dropped instead, so the artery ends on the vein wall
+  // (the vein is a coarse open tube, so a point counts as inside when the vein's triangles wrap more than half a sphere around it: generalized winding number)
+  const trimInIvc = () => { const wind = windingAround(meshes.get('Inferior vena cava'));
+    const m = meshes.get('Posterior inferior pancreaticoduodenal artery'), P = m.positions, I = m.indices, inn = new Uint8Array(P.length / 3);
+    for (let v = 0; v < inn.length; v++) inn[v] = wind([P[v * 3], P[v * 3 + 1], P[v * 3 + 2]]) > .5;
+    const keep = []; for (let t = 0; t < I.length; t += 3) if (!(inn[I[t]] || inn[I[t + 1]] || inn[I[t + 2]])) keep.push(I[t], I[t + 1], I[t + 2]);
+    meshes.set('Posterior inferior pancreaticoduodenal artery', compact(P, new Uint32Array(keep))); };
+  trimInIvc();
+
   // ---- every vessel and nerve piece must end on something
   const walls = new Map([['Duodenum', duo], ['Pancreas', pan], ['Spleen', spl]]);
   const report = tidy(meshes, {walls, organs: CONTEXT, drain: {'Splenic artery': 'Spleen', 'Splenic vein': 'Spleen', 'Celiac trunk': 'Abdominal aorta', 'Superior mesenteric artery': 'Abdominal aorta'},
     origin: {'Right gastro-omental artery': 'Gastroduodenal artery', 'Right gastro-omental vein': 'Superior mesenteric vein'},
     cutEnd: p => p[1] > 1.175 || p[1] < 1.08, skip: k => /ganglion/i.test(k) || /aorta|vena cava/i.test(k)});
+  // the splenic vessels end at the hilum: their branches running on through the spleen (more than 2 mm under its surface) are dropped, so in the see-through view
+  // they do not show inside the organ; then every open end of a vessel or duct (cut at the edge of the package, or here at the hilum) is closed with a round cap
+  for (const key of ['Splenic artery', 'Splenic vein']) { const t = trimInside(meshes.get(key), spl, .002); meshes.set(key, compact(t.positions, t.indices)); }
+  // (an end cut next to its companion vessel is left open when a dome would push into the companion)
+  const PAIR = {}; for (const [x, y] of [['Right gastro-omental artery', 'Right gastro-omental vein'], ['Anterior superior pancreaticoduodenal artery', 'Anterior pancreaticoduodenal vein'],
+    ['Posterior superior pancreaticoduodenal artery', 'Posterior superior pancreaticoduodenal vein'], ['Dorsal pancreatic artery', 'Splenic vein'], ['Superior mesenteric artery', 'Superior mesenteric vein']]) { PAIR[x] = windingAround(meshes.get(y)); PAIR[y] = windingAround(meshes.get(x)); }
+  for (const [key, m] of meshes) if (kindOf(key) !== 'nerve' && (kindOf(key) !== 'organ' || /duct|ampulla/i.test(key))) meshes.set(key, capOpenEnds(m, 4, PAIR[key] && (pts => pts.slice(-2).some(p => PAIR[key](p) > .15))));
+  trimInIvc();   // (again after capping: the dome over the cut end bulges back into the vein; the open rim left behind sits on the vein wall)
   for (const [key, m] of meshes) writer.addMesh(key, m.positions, m.indices);
   return {stats: {...stats, duodenumLineMm: +(arc.at(-1) * 1e3).toFixed(0), bendsMm: [b1, b2, b3].map(i => +(arc[i] * 1e3).toFixed(0)), meshes: meshes.size + 3, tidy: report.length},
     landmarks: {pylorus: P(duo, pyl), dj, major, minor, hilum, yNeck}};
