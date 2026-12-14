@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1385,
+  "have": 1388,
   "findability": 0,
-  "missing": 1003,
+  "missing": 1000,
   "landmark": 215,
   "noise": 650
  },
@@ -15049,6 +15049,14 @@
      "system": "arterial"
     },
     {
+     "term": "Umbilical a",
+     "zh": "臍動脈",
+     "kind": "contained",
+     "model": "Right patent part of umbilical artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Obturator a",
      "zh": "閉孔動脈",
      "kind": "contained",
@@ -15345,6 +15353,14 @@
      "system": "arterial"
     },
     {
+     "term": "Umbilical artery",
+     "zh": null,
+     "kind": "contained",
+     "model": "Right patent part of umbilical artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Piriformis muscle",
      "zh": null,
      "kind": "exact",
@@ -15593,6 +15609,14 @@
      "system": "arterial"
     },
     {
+     "term": "patent part",
+     "zh": "開放部",
+     "kind": "contained",
+     "model": "Right patent part of umbilical artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "bladder",
      "zh": "膀胱",
      "kind": "contained",
@@ -15740,10 +15764,6 @@
      "zh": "正中薦動脈"
     },
     {
-     "term": "Umbilical a",
-     "zh": "臍動脈"
-    },
-    {
      "term": "Inferior vesical a",
      "zh": "下膀胱動脈"
     },
@@ -15869,10 +15889,6 @@
     },
     {
      "term": "prostatic artery",
-     "zh": null
-    },
-    {
-     "term": "Umbilical artery",
      "zh": null
     },
     {
@@ -16066,10 +16082,6 @@
     {
      "term": "subperitoneal",
      "zh": "腹膜下器官"
-    },
-    {
-     "term": "patent part",
-     "zh": "開放部"
     },
     {
      "term": "fundus of bladder",
@@ -18573,6 +18585,14 @@
      "system": "arterial"
     },
     {
+     "term": "Umbilical artery",
+     "zh": null,
+     "kind": "contained",
+     "model": "Right patent part of umbilical artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Hypogastric nerve",
      "zh": null,
      "kind": "exact",
@@ -19169,10 +19189,6 @@
     },
     {
      "term": "prostatic artery",
-     "zh": null
-    },
-    {
-     "term": "Umbilical artery",
      "zh": null
     },
     {

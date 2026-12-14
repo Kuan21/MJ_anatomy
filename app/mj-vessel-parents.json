@@ -337,6 +337,9 @@
    "Left superficial epigastric vein",
    "Trunk of left portal vein"
   ],
+  "Left patent part of umbilical artery": [
+   "Left internal iliac artery"
+  ],
   "Left perforating branch of deep femoral artery": [
    "Left deep femoral artery"
   ],
@@ -804,6 +807,9 @@
   "Right paraumbilical veins": [
    "Right superficial epigastric vein",
    "Trunk of left portal vein"
+  ],
+  "Right patent part of umbilical artery": [
+   "Right internal iliac artery"
   ],
   "Right perforating branch of deep femoral artery": [
    "Right deep femoral artery"
