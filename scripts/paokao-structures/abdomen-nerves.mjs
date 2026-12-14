@@ -128,7 +128,7 @@ export default function abdomenNerves(U, specs) {
     for (const i of [0, 1]) { const r = along(lp[i].pts, .004); rami.push([r, nearestOf(lumb.filter(p => p[1] < r[1] + .004), add(r, P(0, -.006, .01)))]); }   // L1, L2: forwards and a little down to the trunk
     const tubes = rami.map(([a, b]) => ({pts: curve(a, b, P(0, -.0015, 0), 3), r: [.0006, .0006], samples: 8}));
     tubeSpec(`${S.w} white rami communicantes`, `${S.zh}白交通支`, tubes, nerveCard(['Anterior rami of the thoracic and upper two lumbar spinal nerves (T1–L2)', '第一胸至第二腰脊神經前支（T1–L2）'],
-      [`Short myelinated rami from each anterior ramus just outside its intervertebral foramen to the sympathetic trunk; the five drawn are those of T10–L2 (${NOTE[0]})`, `由各前支在椎間孔外側發出、進入交感神經幹的短有髓鞘交通支；此處畫出 T10–L2 五條（${NOTE[1]}）`],
+      [`Short myelinated rami from each anterior ramus just outside its intervertebral foramen to the sympathetic trunk; the five drawn are those of T10–L2 (${NOTE[0]})`, `由各前支在椎間孔外側發出、進入交感神經幹的短有髓鞘交通支；模型畫出 T10–L2 五條（${NOTE[1]}）`],
       ['Carry preganglionic sympathetic fibres from the lateral horn into the trunk (white: myelinated); grey rami return postganglionic fibres to every spinal nerve', '把脊髓側角的交感節前纖維送入交感神經幹（有髓鞘故呈白色）；灰交通支則把節後纖維送回每一條脊神經']));
   }
 
