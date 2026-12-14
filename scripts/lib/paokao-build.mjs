@@ -41,6 +41,7 @@ import headneckPharynx from '../paokao-structures/headneck-pharynx.mjs';
 import headneckLarynxFolds from '../paokao-structures/headneck-larynx-folds.mjs';
 import headBoneSurface from '../paokao-structures/head-bone-surface.mjs';
 import headneckTongueMuscles from '../paokao-structures/headneck-tongue-muscles.mjs';
+import headneckSmallArteries from '../paokao-structures/headneck-small-arteries.mjs';
 import ecaBranches from '../paokao-structures/eca-branches.mjs';
 import {clearBones} from './nerve-bone-clearance.mjs';
 
@@ -65,6 +66,7 @@ export function buildAll() {
   lateSpecs.push(...headneckLarynxFolds(U));   // vocal and vestibular folds and the laryngeal ventricle (schematic bands), last so earlier ids stay
   lateSpecs.push(...headBoneSurface(U));   // sutures, craniometric points, sella region, pterygoid process and styloid process marked on the skull (scripts/paokao-structures/head-bone-surface.mjs), last so earlier ids stay
   lateSpecs.push(...headneckTongueMuscles(U, [...specs, ...lateSpecs]));   // styloid process (mark), styloglossus and palatoglossus (schematic); reads the palatine tonsils, last so earlier ids stay
+  lateSpecs.push(...headneckSmallArteries(U));   // ascending cervical, ascending palatine and tonsillar arteries (schematic tubes, scripts/paokao-structures/headneck-small-arteries.mjs), last so earlier ids stay
   for (const s of [...specs, ...lateSpecs]) {
     const pieces = [];
     for (const t of s.tubes ?? []) pieces.push(U.tube(t.pts, t.r[0], t.r[1] ?? t.r[0], t.samples ?? 24, t.sides ?? 12));
