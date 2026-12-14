@@ -108,6 +108,18 @@ function roundedTips() {
 const resweepEnds = (() => { try { return JSON.parse(fs.readFileSync(file('work/resweep-ends.json'), 'utf8')); } catch { return {}; } })();
 const isEnd = (id, p) => { const t = resweepEnds[id]; return !t || t.ends.some(e => Math.hypot(p[0] - e[0], p[1] - e[1], p[2] - e[2]) < .012); };
 
+/** The two ends of a swept vessel's new tube, as {at, dir (outward along the tube's own axis)}; the one whose end is nearest this ring when no other ring of the vessel is nearer to it, else null. */
+function sweptEndOf(swept, ring, tips) {
+  const path = swept.path; if (!path?.length || path.length < 2) return null;
+  const cand = [{at: swept.ends[0], next: path[1]}, {at: swept.ends[1], next: path[path.length - 2]}];
+  for (const c of cand) {
+    if (len(sub(ring, c.at)) > .012) continue;
+    if (tips.some(o => o.center !== ring && len(sub(o.center, c.at)) < len(sub(ring, c.at)))) continue;
+    return {at: c.at, dir: unit(sub(c.at, c.next))};
+  }
+  return null;
+}
+
 /** One row per end of every in-scope vessel that has a same-kind segment close enough ahead of it to be the next segment (or the trunk it joins).
  *  Ends without one are counted as terminal (`terminal`), ends that the vessel-ends step tapers to a point as `tapered`. */
 export async function analyse({regions = ['upper'], mode = 'after', V} = {}) {
@@ -135,6 +147,10 @@ export async function analyse({regions = ['upper'], mode = 'after', V} = {}) {
         const c = connectorEnd(connector, V.g, tip);
         if (c && c.lengthMm > 2.5) { if (c.radius < tip.radius * .4) { stats.tapered++; continue; } end = {at: c.center, dir: c.dir, radius: c.radius, connector: true}; }
       }
+      // the proximal end of a swept pelvic branch (the new tube's end that is nearest this ring): the tube may stop beside a vein that is not its trunk, so the trunk lies off to the side of the end's axis (the left inferior gluteal vein ends
+      // against the external iliac vein, 12 mm from the internal iliac vein). The end is measured from the true end of the tube along the tube's own axis, and the trunk counts as ahead of it whatever the angle (2026-12-14, #661)
+      const swept = resweepEnds[p.id], sweptEnd = swept && PELVIC_BRANCH.test(p.name) ? sweptEndOf(swept, tip.center, tips) : null;
+      if (sweptEnd) end = {...end, at: sweptEnd.at, dir: sweptEnd.dir};
       const d2 = end.radius * 2000, limit = adjacentMm(d2) / 1000, skip = new Set([p.id, p.id + '-END']);
       // (1) another end cap that faces this one
       let best = null;
@@ -151,7 +167,7 @@ export async function analyse({regions = ['upper'], mode = 'after', V} = {}) {
         const surf = hit.tag ? hit.d : best.dist; gap = Math.min(best.dist, surf);
         target = {point: best.cap.center, dir: best.cap.dir, radius: best.cap.radius, inward: best.cap.dir.map(v => -v)};
         kind = 'end-to-end'; nId = best.cap.id; nName = best.cap.name; nRadius = best.cap.radius; angle = deg(-dot(end.dir, best.cap.dir));
-      } else if (hit.tag && hit.q && (hit.d < end.radius * 1.2 || deg(dot(end.dir, unit(sub(hit.q, end.at)))) <= 70)) {
+      } else if (hit.tag && hit.q && (hit.d < end.radius * 1.2 || deg(dot(end.dir, unit(sub(hit.q, end.at)))) <= 70 || (sweptEnd && /internal iliac/i.test(V.byId.get(hit.tag.replace(/-END$/, ''))?.name ?? '')))) {
         gap = hit.d; kind = 'junction'; nId = hit.tag.replace(/-END$/, ''); const np = V.byId.get(nId) ?? V.byId.get(hit.tag); nName = np?.name ?? hit.tag;
         const fr = endFrame(V.infoOf(V.byId.has(nId) ? nId : hit.tag).surf, hit.q); nRadius = fr?.radius ?? null; angle = fr ? deg(Math.abs(dot(end.dir, fr.dir))) : null;
         target = {point: hit.q, dir: fr?.dir ?? null, radius: fr?.radius ?? end.radius, inward: fr ? unit(sub(fr.centroid, hit.q)) : unit(sub(hit.q, end.at))};

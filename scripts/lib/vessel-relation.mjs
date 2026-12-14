@@ -24,6 +24,7 @@ const FAMILIES = [
   {peers: /epigastric/i},
   {hub: /external iliac artery|femoral artery/i, spokes: /inferior epigastric/i},   // the inferior epigastric artery leaves the external iliac artery just above the groin, where the model switches to the femoral artery
 ];
+const INTERNAL_ILIAC_BRANCH = /gluteal|pudendal|vesical|middle rectal|uterine|vaginal|lateral sacral|iliolumbar|prostatic/i;   // the pelvic branches of the internal iliac vessel (the obturator vessels are left out: the obturator artery may arise from the inferior epigastric artery)
 const inFamily = (na, nb) => FAMILIES.some(f => f.peers ? f.peers.test(na) && f.peers.test(nb) : (f.hub.test(na) && (f.hub.test(nb) || f.spokes.test(nb))) || (f.hub.test(nb) && f.spokes.test(na)));
 
 const PARTITIVE = /\b(?:branch|branches|tributary|tributaries|part|division|set|of)\b/i;
@@ -57,6 +58,9 @@ export function makeRelation(nameOf, pairs, names = []) {
     if (norm(na) === norm(nb)) return 'yes';
     // two spokes of one hub (the inferior gluteal and the internal pudendal vein, both draining into the internal iliac vein) are not joined to each other, even where their meshes touch
     if (FAMILIES.some(f => f.spokes && !f.hub.test(na) && !f.hub.test(nb) && f.spokes.test(na) && f.spokes.test(nb))) return 'no';
+    // a branch of the internal iliac vessel (gluteal, pudendal, vesical, ...) drains into the internal iliac trunk, never into the external iliac vessel it lies beside: the left inferior gluteal vein touched the left external iliac vein
+    // at its proximal end while the left internal iliac vein stood 15 mm away, so its end was counted as joined to the wrong vein (2026-12-14, #661)
+    if ((INTERNAL_ILIAC_BRANCH.test(na) && /external iliac/i.test(nb)) || (INTERNAL_ILIAC_BRANCH.test(nb) && /external iliac/i.test(na))) return 'no';
     const ta = tokens(na), tb = tokens(nb);
     // one name inside the other (Descending aorta / Descending thoracic aorta); not for "X branch of Y" names, whose words overlap by accident (Acromial branch of … thoraco-acromial artery)
     if (!PARTITIVE.test(na) && !PARTITIVE.test(nb) && ([...ta].every(t => tb.has(t)) || [...tb].every(t => ta.has(t)))) return 'yes';
