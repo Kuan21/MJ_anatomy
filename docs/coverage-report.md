@@ -6,10 +6,10 @@
 
 | 類別 | 不重複詞數 | 意思 |
 |---|---|---|
-| 一、已有 | 1437 | 模型有，而且可以用搜尋／圖層揀到 |
+| 一、已有 | 1446 | 模型有，而且可以用搜尋／圖層揀到 |
 | 二、模型有但 UI 搵唔到 | 0 | 模型有幾何，但搜尋唔到（見下面清單；已修好者會喺「修復」一節列明） |
-| 三、模型冇 | 959 | 交俾第 2 部分補模型 |
-| 骨性標誌 | 207 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
+| 三、模型冇 | 953 | 交俾第 2 部分補模型 |
+| 骨性標誌 | 204 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
 | 雜訊（已略去） | 650 | 唔係解剖結構 |
 
 ## 闊背肌（Latissimus dorsi）點解搵唔到
@@ -271,7 +271,7 @@
 
 ## 腹部 III　`20250606_解剖_腹部III_謝___W16`
 
-已有 139　·　UI 搵唔到 0　·　模型冇 116　·　骨標誌 4　·　雜訊 33
+已有 140　·　UI 搵唔到 0　·　模型冇 115　·　骨標誌 4　·　雜訊 33
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -295,7 +295,6 @@
 - Extraperitoneal fascia
 - Transversalis fascia（連結腹橫筋膜）
 - gonadal artery（生殖腺的分支）
-- Ovarian arteries（卵巢動脈）
 - crescent-shaped left gland（新月形左腺）
 - Superior suprarenal artery（上腎上腺）
 - Somatic Arteries
@@ -901,7 +900,7 @@
 
 ## 骨盆會陰 I　`解剖_1110`
 
-已有 128　·　UI 搵唔到 0　·　模型冇 89　·　骨標誌 9　·　雜訊 33
+已有 135　·　UI 搵唔到 0　·　模型冇 85　·　骨標誌 6　·　雜訊 33
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -924,9 +923,7 @@
 - Pubovesical lig（恥骨膀胱韌帶）
 - Puboprostatic lig（恥骨前列腺韌帶）
 - Paraurethral glands
-- Rectovesical pouch（直腸膀胱陷凹）
 - broad and round ligaments
-- Ovarian a（卵巢動脈）
 - Median sacral a（正中薦動脈）
 - Umbilical a（臍動脈）
 - Inferior vesical a（下膀胱動脈）
@@ -942,7 +939,6 @@
 - Tubal br. of ovarian a（卵巢動脈的輸卵管支）
 - Iliolumbar artery（髂腰動脈）
 - Nutrient artery
-- Ovarian artery（卵巢動脈）
 - brim. B. The pubic arch
 - bladder B. Pubovesical ligament
 - Douglas D. Rectovesical pouch
@@ -987,7 +983,6 @@
 - germinal epithelium（外面由一層生殖上皮）
 - mesometrium（子宮繫膜）
 - peritoneal reflections（腹膜反摺）
-- ureteric fold（輸尿管褶）
 - culdocentesis（後穹窿穿刺）
 - intraperitoneal（腹膜間器官）
 - retroperitoneal（腹膜後器官）
@@ -1127,13 +1122,11 @@
 
 ## 骨盆會陰 II　`解剖_1201`
 
-已有 135　·　UI 搵唔到 0　·　模型冇 115　·　骨標誌 20　·　雜訊 54
+已有 138　·　UI 搵唔到 0　·　模型冇 112　·　骨標誌 20　·　雜訊 54
 
 **三、模型冇**
 
-- Ovarian a（卵巢動脈）
 - Median sacral a（正中薦動脈）
-- Ovarian artery（卵巢動脈）
 - Sup. Vesical a
 - Inf. Vesical a（男性）
 - Inferior Vesical a（下膀胱動脈）
@@ -1172,7 +1165,6 @@
 - Perineal branches of pudendal n（陰部神經的會陰分支）
 - Superior fascia Deep perineal muscles
 - Intermediate layer A
-- Rectovesical septum（直腸膀胱隔膜）
 - Rectovaginal septum（直腸陰道隔膜）
 - Paraurethral gland
 - Fundiform lig

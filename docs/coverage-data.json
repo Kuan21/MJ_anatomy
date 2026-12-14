@@ -1,10 +1,10 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1437,
+  "have": 1446,
   "findability": 0,
-  "missing": 959,
-  "landmark": 207,
+  "missing": 953,
+  "landmark": 204,
   "noise": 650
  },
  "lectures": [
@@ -6797,6 +6797,14 @@
      "system": "arterial"
     },
     {
+     "term": "Ovarian arteries",
+     "zh": "卵巢動脈",
+     "kind": "exact",
+     "model": "Right ovarian artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "pyramidal right gland",
      "zh": "金字塔形右腺",
      "kind": "contained",
@@ -7798,10 +7806,6 @@
     {
      "term": "gonadal artery",
      "zh": "生殖腺的分支"
-    },
-    {
-     "term": "Ovarian arteries",
-     "zh": "卵巢動脈"
     },
     {
      "term": "crescent-shaped left gland",
@@ -15081,6 +15085,38 @@
      "system": "muscular"
     },
     {
+     "term": "Supravesical fossa",
+     "zh": "膀胱上窩",
+     "kind": "exact",
+     "model": "Supravesical fossa",
+     "source": "paokao",
+     "system": "serous"
+    },
+    {
+     "term": "Paravesical fossa",
+     "zh": "膀胱旁窩",
+     "kind": "exact",
+     "model": "Paravesical fossa",
+     "source": "paokao",
+     "system": "serous"
+    },
+    {
+     "term": "Rectovesical pouch",
+     "zh": "直腸膀胱陷凹",
+     "kind": "exact",
+     "model": "Rectovesical pouch",
+     "source": "paokao",
+     "system": "serous"
+    },
+    {
+     "term": "Pararectal fossa",
+     "zh": "直腸旁窩",
+     "kind": "exact",
+     "model": "Pararectal fossa",
+     "source": "paokao",
+     "system": "serous"
+    },
+    {
      "term": "Vesicouterine pouch",
      "zh": "膀胱子宮陷凹",
      "kind": "exact",
@@ -15095,6 +15131,14 @@
      "model": "Rectouterine pouch",
      "source": "female",
      "system": "serous"
+    },
+    {
+     "term": "Ovarian a",
+     "zh": "卵巢動脈",
+     "kind": "exact",
+     "model": "Right ovarian artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "Superior rectal a",
@@ -15351,6 +15395,14 @@
      "model": "Right lumbosacral trunk",
      "source": "paokao",
      "system": "nervous"
+    },
+    {
+     "term": "Ovarian artery",
+     "zh": "卵巢動脈",
+     "kind": "exact",
+     "model": "Right ovarian artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "Ovarian br",
@@ -15785,6 +15837,14 @@
      "system": "reproductive"
     },
     {
+     "term": "ureteric fold",
+     "zh": "輸尿管褶",
+     "kind": "exact",
+     "model": "Ureteric fold",
+     "source": "paokao",
+     "system": "serous"
+    },
+    {
      "term": "abdominal aorta",
      "zh": "腹主動脈",
      "kind": "exact",
@@ -15928,16 +15988,8 @@
      "zh": null
     },
     {
-     "term": "Rectovesical pouch",
-     "zh": "直腸膀胱陷凹"
-    },
-    {
      "term": "broad and round ligaments",
      "zh": null
-    },
-    {
-     "term": "Ovarian a",
-     "zh": "卵巢動脈"
     },
     {
      "term": "Median sacral a",
@@ -15998,10 +16050,6 @@
     {
      "term": "Nutrient artery",
      "zh": null
-    },
-    {
-     "term": "Ovarian artery",
-     "zh": "卵巢動脈"
     },
     {
      "term": "brim. B. The pubic arch",
@@ -16180,10 +16228,6 @@
      "zh": "腹膜反摺"
     },
     {
-     "term": "ureteric fold",
-     "zh": "輸尿管褶"
-    },
-    {
      "term": "culdocentesis",
      "zh": "後穹窿穿刺"
     },
@@ -16228,18 +16272,6 @@
     {
      "term": "Urogenital hiatus",
      "zh": "泌尿生殖裂口"
-    },
-    {
-     "term": "Supravesical fossa",
-     "zh": "膀胱上窩"
-    },
-    {
-     "term": "Paravesical fossa",
-     "zh": "膀胱旁窩"
-    },
-    {
-     "term": "Pararectal fossa",
-     "zh": "直腸旁窩"
     },
     {
      "term": "fundus and neck",
@@ -18113,11 +18145,27 @@
    "lecture": "骨盆會陰 II",
    "have": [
     {
+     "term": "Ovarian a",
+     "zh": "卵巢動脈",
+     "kind": "exact",
+     "model": "Right ovarian artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Sup. rectal a",
      "zh": "上直腸動脈",
      "kind": "exact",
      "model": "Superior rectal artery",
      "source": "atlas",
+     "system": "arterial"
+    },
+    {
+     "term": "Ovarian artery",
+     "zh": "卵巢動脈",
+     "kind": "exact",
+     "model": "Right ovarian artery",
+     "source": "paokao",
      "system": "arterial"
     },
     {
@@ -18655,6 +18703,14 @@
      "model": "Tendinous arch of levator ani",
      "source": "atlas",
      "system": "connective"
+    },
+    {
+     "term": "Rectovesical septum",
+     "zh": "直腸膀胱隔膜",
+     "kind": "contained",
+     "model": "Rectovesical pouch",
+     "source": "paokao",
+     "system": "serous"
     },
     {
      "term": "Greater vestibular gland",
@@ -19196,16 +19252,8 @@
    "findability": [],
    "missing": [
     {
-     "term": "Ovarian a",
-     "zh": "卵巢動脈"
-    },
-    {
      "term": "Median sacral a",
      "zh": "正中薦動脈"
-    },
-    {
-     "term": "Ovarian artery",
-     "zh": "卵巢動脈"
     },
     {
      "term": "Sup. Vesical a",
@@ -19358,10 +19406,6 @@
     {
      "term": "Intermediate layer A",
      "zh": null
-    },
-    {
-     "term": "Rectovesical septum",
-     "zh": "直腸膀胱隔膜"
     },
     {
      "term": "Rectovaginal septum",

@@ -1172,7 +1172,7 @@
 - 薦交感神經幹（sacral sympathetic trunk）：缺 來源、走向、主要分支、支配範圍
 - 髂腹股溝神經（ilio-inguinal nerve）：缺 來源、走向、主要分支、支配範圍
 
-### 動脈：19 / 47 項資料完整
+### 動脈：20 / 48 項資料完整
 
 - 腹腔動脈幹（Celiac artery）：缺 來源、走向、主要分支、供應範圍
 - 肋下動脈（subcostal artery）：缺 主要分支
@@ -1203,7 +1203,7 @@
 - 乙狀結腸動脈（Sigmoid artery）：缺 來源、走向、主要分支、供應範圍
 - 淺旋髂動脈（superficial circumflex iliac artery）：缺 來源、走向、主要分支、供應範圍
 
-### 靜脈：9 / 34 項資料完整
+### 靜脈：9 / 35 項資料完整
 
 - 左門靜脈（Left portal vein）：缺 來源、走向、主要分支、引流範圍
 - 右門靜脈（Right portal vein）：缺 來源、走向、主要分支、引流範圍
@@ -1230,8 +1230,9 @@
 - 右胃網膜靜脈（Right gastroepiploic vein）：缺 來源、走向、主要分支、引流範圍
 - 腰靜脈（Lumbar vein）：缺 來源、走向、主要分支、引流範圍
 - 乙狀結腸靜脈（Sigmoid vein）：缺 來源、走向、主要分支、引流範圍
+- 卵巢靜脈（ovarian vein）：缺 主要分支
 
-### 腹盆器官構造：19 / 35 項資料完整
+### 腹盆器官構造：21 / 36 項資料完整
 
 - 胰臟（Pancreas）：缺 說明
 - 胰管（Pancreatic duct）：缺 說明
@@ -1247,8 +1248,7 @@
 - 小腸繫膜（Mesentery of small intestine）：缺 說明
 - 腹直肌鞘（Rectus sheath）：缺 說明
 - 主動脈裂孔（Aortic hiatus）：缺 說明
-- 上橫褶（直腸）（Superior transverse rectal fold）：缺 說明
-- 直腸橫褶（Rectal valves）：缺 說明
+- 輸尿管褶（Ureteric fold）：缺 說明
 
 ## 骨盆與會陰（Pelvis and perineum）
 
@@ -1281,14 +1281,14 @@
 - 梨狀肌神經（nerve to piriformis muscle）：缺 來源、走向、主要分支、支配範圍
 - 陰部神經（pudendal nerve）：缺 來源、走向、主要分支、支配範圍
 
-### 動脈：2 / 6 項資料完整
+### 動脈：3 / 7 項資料完整
 
 - 陰莖背動脈（dorsal artery of penis）：缺 來源、走向、主要分支、供應範圍
 - 上直腸動脈（Superior rectal artery）：缺 主要分支
 - 內陰動脈（internal pudendal artery）：缺 來源、走向、主要分支、供應範圍
 - 子宮動脈（uterine artery）：缺 來源、走向、主要分支、供應範圍
 
-### 靜脈：1 / 14 項資料完整
+### 靜脈：5 / 15 項資料完整
 
 - 陰莖深背靜脈（Deep dorsal vein of penis）：缺 來源、走向、主要分支、引流範圍
 - 陰莖淺背靜脈（Superficial dorsal vein of penis）：缺 來源、走向、主要分支、引流範圍
@@ -1298,13 +1298,10 @@
 - 閉孔靜脈（obturator vein）：缺 來源、走向、主要分支、引流範圍
 - 正中薦靜脈（Median sacral vein）：缺 主要分支
 - 上直腸靜脈（Superior rectal vein）：缺 主要分支
-- 膀胱靜脈叢（Vesical venous plexus）：缺 來源、走向、主要分支、引流範圍
-- 子宮靜脈叢（Uterine venous plexus）：缺 來源、走向、主要分支、引流範圍
-- 陰道靜脈叢（Vaginal venous plexus）：缺 來源、走向、主要分支、引流範圍
-- 卵巢靜脈叢（Ovarian venous plexus）：缺 來源、走向、主要分支、引流範圍
+- 卵巢靜脈（ovarian vein）：缺 主要分支
 - 子宮靜脈（uterine vein）：缺 來源、走向、主要分支、引流範圍
 
-### 腹盆器官構造：54 / 68 項資料完整
+### 腹盆器官構造：57 / 72 項資料完整
 
 - 提肛肌腱弓（Tendinous arch of levator ani）：缺 說明
 - 直腸（Rectum）：缺 說明
@@ -1317,9 +1314,10 @@
 - 會陰體（Perineal body）：缺 說明
 - 陰莖腳（crus of penis）：缺 說明
 - 尿道球腺（bulbourethral gland）：缺 說明
-- 肛管直腸曲（Perineal (anorectal) flexure）：缺 說明
-- 直腸薦曲（Sacral flexure of rectum）：缺 說明
-- 直腸繫膜（Mesorectum）：缺 說明
+- 膀胱上窩（Supravesical fossa）：缺 說明
+- 膀胱旁窩（Paravesical fossa）：缺 說明
+- 輸尿管褶（Ureteric fold）：缺 說明
+- 直腸膀胱陷凹（Rectovesical pouch）：缺 說明
 
 ### 關節構造：9 / 11 項資料完整
 
