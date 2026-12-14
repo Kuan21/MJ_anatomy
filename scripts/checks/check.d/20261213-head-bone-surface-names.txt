@@ -1,0 +1,1 @@
+node scripts/test-head-bone-surface-names.mjs

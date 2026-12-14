@@ -734,7 +734,7 @@
 
 ## 頭頸（Head and neck）
 
-### 骨骼：45 / 72 項資料完整
+### 骨骼：112 / 139 項資料完整
 
 - 舌骨（Hyoid bone）：缺 附著肌肉
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
@@ -868,7 +868,7 @@
 
 ## 頭（Head）
 
-### 骨骼：45 / 72 項資料完整
+### 骨骼：112 / 139 項資料完整
 
 - 舌骨（Hyoid bone）：缺 附著肌肉
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
@@ -1002,7 +1002,7 @@
 
 ## 頸（Neck）
 
-### 骨骼：45 / 72 項資料完整
+### 骨骼：112 / 139 項資料完整
 
 - 舌骨（Hyoid bone）：缺 附著肌肉
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
