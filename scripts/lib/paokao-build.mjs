@@ -44,6 +44,10 @@ import headneckTongueMuscles from '../paokao-structures/headneck-tongue-muscles.
 import headneckSmallArteries from '../paokao-structures/headneck-small-arteries.mjs';
 import headneckFasciae from '../paokao-structures/headneck-fasciae.mjs';
 import ecaBranches from '../paokao-structures/eca-branches.mjs';
+import faceSmallBranches from '../paokao-structures/face-small-branches.mjs';
+import faceVeins from '../paokao-structures/face-veins.mjs';
+import neckSmallBranches from '../paokao-structures/neck-small-branches.mjs';
+import sphenoparietalSinus from '../paokao-structures/sphenoparietal-sinus.mjs';
 import {clearBones} from './nerve-bone-clearance.mjs';
 
 export function buildAll() {
@@ -69,6 +73,10 @@ export function buildAll() {
   lateSpecs.push(...headneckTongueMuscles(U, [...specs, ...lateSpecs]));   // styloid process (mark), styloglossus and palatoglossus (schematic); reads the palatine tonsils, last so earlier ids stay
   lateSpecs.push(...headneckSmallArteries(U));   // ascending cervical, ascending palatine and tonsillar arteries (schematic tubes, scripts/paokao-structures/headneck-small-arteries.mjs), last so earlier ids stay
   lateSpecs.push(...headneckFasciae(U));   // prevertebral and pretracheal fascia (schematic sheets, scripts/paokao-structures/headneck-fasciae.mjs), last so earlier ids stay
+  lateSpecs.push(...faceSmallBranches(U, w));   // small nerves of the face and the infratemporal and pterygopalatine fossae, their ganglia, the spinal root of XI (scripts/paokao-structures/face-small-branches.mjs), last so earlier ids stay
+  lateSpecs.push(...faceVeins(U, w));   // veins of the face, the temple and the infratemporal fossa (scripts/paokao-structures/face-veins.mjs), last so earlier ids stay
+  lateSpecs.push(...neckSmallBranches(U, w));   // small nerves and arteries of the neck (scripts/paokao-structures/neck-small-branches.mjs), last so earlier ids stay
+  lateSpecs.push(...sphenoparietalSinus(U, w));   // the sphenoparietal sinus along the lesser wing of the sphenoid (scripts/paokao-structures/sphenoparietal-sinus.mjs), last so earlier ids stay
   for (const s of [...specs, ...lateSpecs]) {
     const pieces = [];
     for (const t of s.tubes ?? []) pieces.push(U.tube(t.pts, t.r[0], t.r[1] ?? t.r[0], t.samples ?? 24, t.sides ?? 12));
