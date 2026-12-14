@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1393,
+  "have": 1391,
   "findability": 0,
-  "missing": 998,
+  "missing": 1000,
   "landmark": 212,
   "noise": 650
  },
@@ -4637,14 +4637,6 @@
      "system": "skeletal"
     },
     {
-     "term": "soft palate",
-     "zh": "軟顎",
-     "kind": "exact",
-     "model": "Soft palate",
-     "source": "paokao",
-     "system": "connective"
-    },
-    {
      "term": "sternocleidomastoid",
      "zh": "胸鎖乳突肌",
      "kind": "exact",
@@ -4904,6 +4896,10 @@
      "zh": "控制喉"
     },
     {
+     "term": "soft palate",
+     "zh": "軟顎"
+    },
+    {
      "term": "coccygeal",
      "zh": "尾椎"
     },
@@ -5101,14 +5097,6 @@
      "system": "connective"
     },
     {
-     "term": "aryepiglottic ligament",
-     "zh": null,
-     "kind": "contained",
-     "model": "Right aryepiglottic fold",
-     "source": "paokao",
-     "system": "connective"
-    },
-    {
      "term": "thyrohyoid membrane",
      "zh": null,
      "kind": "exact",
@@ -5154,14 +5142,6 @@
      "kind": "exact",
      "model": "Left vocal ligament",
      "source": "atlas",
-     "system": "connective"
-    },
-    {
-     "term": "piriform recess",
-     "zh": null,
-     "kind": "exact",
-     "model": "Right piriform recess",
-     "source": "paokao",
      "system": "connective"
     },
     {
@@ -5360,7 +5340,15 @@
      "zh": null
     },
     {
+     "term": "aryepiglottic ligament",
+     "zh": null
+    },
+    {
      "term": "lateral cricothyroid ligament",
+     "zh": null
+    },
+    {
+     "term": "piriform recess",
      "zh": null
     },
     {
@@ -6805,6 +6793,14 @@
      "system": "arterial"
     },
     {
+     "term": "Ovarian arteries",
+     "zh": "卵巢動脈",
+     "kind": "exact",
+     "model": "Right ovarian artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "pyramidal right gland",
      "zh": "金字塔形右腺",
      "kind": "contained",
@@ -7790,10 +7786,6 @@
     {
      "term": "gonadal artery",
      "zh": "生殖腺的分支"
-    },
-    {
-     "term": "Ovarian arteries",
-     "zh": "卵巢動脈"
     },
     {
      "term": "crescent-shaped left gland",
@@ -12709,14 +12701,6 @@
      "system": "skeletal"
     },
     {
-     "term": "Nasal cavity",
-     "zh": "鼻腔",
-     "kind": "exact",
-     "model": "Right nasal cavity",
-     "source": "paokao",
-     "system": "connective"
-    },
-    {
      "term": "Greater palatine foramen",
      "zh": "腭大孔",
      "kind": "exact",
@@ -13342,6 +13326,10 @@
     {
      "term": "retromandibular v",
      "zh": "匯流至下頷後靜脈"
+    },
+    {
+     "term": "Nasal cavity",
+     "zh": "鼻腔"
     },
     {
      "term": "roof of oral cavity",
@@ -15073,6 +15061,14 @@
      "system": "serous"
     },
     {
+     "term": "Ovarian a",
+     "zh": "卵巢動脈",
+     "kind": "exact",
+     "model": "Right ovarian artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Superior rectal a",
      "zh": "上直腸動脈",
      "kind": "exact",
@@ -15279,6 +15275,14 @@
      "model": "Right lumbosacral trunk",
      "source": "paokao",
      "system": "nervous"
+    },
+    {
+     "term": "Ovarian artery",
+     "zh": "卵巢動脈",
+     "kind": "exact",
+     "model": "Right ovarian artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "Ovarian br",
@@ -15760,10 +15764,6 @@
      "zh": null
     },
     {
-     "term": "Ovarian a",
-     "zh": "卵巢動脈"
-    },
-    {
      "term": "Median sacral a",
      "zh": "正中薦動脈"
     },
@@ -15846,10 +15846,6 @@
     {
      "term": "Nutrient artery",
      "zh": null
-    },
-    {
-     "term": "Ovarian artery",
-     "zh": "卵巢動脈"
     },
     {
      "term": "brim. B. The pubic arch",
@@ -17337,14 +17333,6 @@
      "system": "muscular"
     },
     {
-     "term": "Palatopharyngeal arch",
-     "zh": "顎咽弓",
-     "kind": "exact",
-     "model": "Right palatopharyngeal arch",
-     "source": "paokao",
-     "system": "connective"
-    },
-    {
      "term": "Palatopharyngeus m",
      "zh": null,
      "kind": "exact",
@@ -17825,14 +17813,6 @@
      "system": "lymphatic"
     },
     {
-     "term": "soft palate",
-     "zh": "軟顎",
-     "kind": "exact",
-     "model": "Soft palate",
-     "source": "paokao",
-     "system": "connective"
-    },
-    {
      "term": "uvula",
      "zh": "懸雍垂",
      "kind": "contained",
@@ -17890,6 +17870,10 @@
     {
      "term": "Palatoglossal arch",
      "zh": "顎舌弓"
+    },
+    {
+     "term": "Palatopharyngeal arch",
+     "zh": "顎咽弓"
     },
     {
      "term": "Tonsillar br. Of facial a",
@@ -18008,6 +17992,10 @@
      "zh": "舌咽神經"
     },
     {
+     "term": "soft palate",
+     "zh": "軟顎"
+    },
+    {
      "term": "vagus nerve, cnx",
      "zh": "條肌肉不是由迷走神經"
     },
@@ -18041,11 +18029,27 @@
    "lecture": "骨盆會陰 II",
    "have": [
     {
+     "term": "Ovarian a",
+     "zh": "卵巢動脈",
+     "kind": "exact",
+     "model": "Right ovarian artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Sup. rectal a",
      "zh": "上直腸動脈",
      "kind": "exact",
      "model": "Superior rectal artery",
      "source": "atlas",
+     "system": "arterial"
+    },
+    {
+     "term": "Ovarian artery",
+     "zh": "卵巢動脈",
+     "kind": "exact",
+     "model": "Right ovarian artery",
+     "source": "paokao",
      "system": "arterial"
     },
     {
@@ -18884,16 +18888,8 @@
    "findability": [],
    "missing": [
     {
-     "term": "Ovarian a",
-     "zh": "卵巢動脈"
-    },
-    {
      "term": "Median sacral a",
      "zh": "正中薦動脈"
-    },
-    {
-     "term": "Ovarian artery",
-     "zh": "卵巢動脈"
     },
     {
      "term": "Sup. Vesical a",
