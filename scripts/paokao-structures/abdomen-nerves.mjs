@@ -135,7 +135,9 @@ export default function abdomenNerves(U, specs) {
   // the tubes keep clear of the vertebrae and ribs beside them, as the lumbosacral plexus does
   clearTubes(U, out.filter(s => s.tubes), ['Tenth thoracic vertebra', 'Eleventh thoracic vertebra', 'Right eleventh rib', 'Left eleventh rib']);
 
-  return [...out, ...thoracoAbdominal(U)];
+  // the thoraco-abdominal nerves (thoracoAbdominal below) are not added yet: one structure coloured on five separate intercostal nerves is five lines, which the centreline
+  // check does not accept as one structure; how to present them waits for a decision (使用者／總管)
+  return out;
 }
 
 /** ---------- thoraco-abdominal nerves: the part of the 7th–11th intercostal nerves of the atlas in the abdominal wall (between the internal oblique and transversus

@@ -16,9 +16,8 @@ assert.equal(mirrorName('Pectoral branch of left thoraco-acromial artery'), 'Pec
 assert.equal(mirrorName('Arch of aorta'), 'Arch of aorta', 'a midline structure is its own mirror');
 assert.equal(plainName('Sciatic nerve.l.001'), 'Sciatic nerve.l');
 
-// the table: every parent chain ends, and each end is a root the anatomy names (the aorta, a vena cava, a spinal nerve root, a plexus-less nerve trunk; the intercostal
-// nerves are the anterior rami of the thoracic spinal nerves themselves, with no plexus: the thoraco-abdominal nerves continue them)
-const ROOTS = /^(Arch of aorta|Superior vena cava|Inferior vena cava|(Right|Left) C[5-8] spinal nerve|Sciatic nerve\.[lr]|Intercostal nerves\.[lr]|Sympathetic trunk\.[lr]|Vagus nerve \(X\)\.[lr]|Posterior interventricular branch of right coronary artery|Trunk of left portal vein)$/;   // the portal venous system has its own root: the paraumbilical veins end in the left portal vein through the round ligament of the liver
+// the table: every parent chain ends, and each end is a root the anatomy names (the aorta, a vena cava, a spinal nerve root, a plexus-less nerve trunk)
+const ROOTS = /^(Arch of aorta|Superior vena cava|Inferior vena cava|(Right|Left) C[5-8] spinal nerve|Sciatic nerve\.[lr]|Sympathetic trunk\.[lr]|Vagus nerve \(X\)\.[lr]|Posterior interventricular branch of right coronary artery|Trunk of left portal vein)$/;   // the portal venous system has its own root: the paraumbilical veins end in the left portal vein through the round ligament of the liver
 const ends = new Set(); let loops = 0;
 for (const c of Object.keys(P)) { const seen = new Set([c]), stack = [...P[c]]; let guard = 0; while (stack.length && guard++ < 1000) { const x = stack.pop(); if (x === c) { loops++; break; } if (seen.has(x)) continue; seen.add(x); if (P[x]) stack.push(...P[x]); else ends.add(x); } }
 assert.equal(loops, 0, 'no parent chain loops back');
