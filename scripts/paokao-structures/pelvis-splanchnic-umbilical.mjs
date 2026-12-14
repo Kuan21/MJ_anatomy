@@ -39,7 +39,7 @@ export default function pelvisSplanchnicUmbilical(U, specs) {
       const a = trunk.reduce((b, p) => Math.abs(p[1] - y) < Math.abs(b[1] - y) ? p : b);
       // the upper branch ends at the top of the plexus, the lower two a third and two thirds of the way down it (the plexus lies on the side of the rectum, below the trunk's S2 level)
       const top = ihp[0][1] > ihp[ihp.length - 1][1] ? ihp : [...ihp].reverse(), b = top[Math.round((top.length - 1) * k / 3)];
-      return {pts: curve(a, b, [sx * .006, -.002, 0]), r: [.0008, .0007], samples: 16};
+      return {pts: curve(a, b, [0, -.002, .006]), r: [.0008, .0007], samples: 16};
     });
     out.push({name: `${S.w} sacral splanchnic nerves`, zh: `${S.zh}薦內臟神經`, system: 'nervous', kind: 'nerve', tubes, card: CARD.nerve, refs: []});
   }
@@ -55,7 +55,9 @@ export default function pelvisSplanchnicUmbilical(U, specs) {
     }
     return p;
   });
-  clearOfBones(U, out);   // (low on the sacrum the rectum lies close in front of the bone: the bone wins)
+  // smooth out the steps the push leaves (ends fixed), then off the bones once more (low on the sacrum the rectum lies close in front of the bone: the bone wins)
+  for (const s of out) for (const t of s.tubes) for (let k = 0; k < 6; k++) t.pts = t.pts.map((p, i, a) => i === 0 || i === a.length - 1 ? p : lerp(p, lerp(a[i - 1], a[i + 1], .5), .6));
+  clearOfBones(U, out);
   for (const S of SIDES) {
     const sx = S.sx, parent = `${S.w} internal iliac artery`;
     // ---------- patent part of the umbilical artery: from the internal iliac artery forwards to the side of the bladder
