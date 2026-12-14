@@ -36,6 +36,8 @@ import headBoneLandmarks from '../paokao-structures/head-bone-landmarks.mjs';
 import occipitalAponeurosis from '../paokao-structures/occipital-aponeurosis.mjs';
 import neckLymphatics from '../paokao-structures/neck-lymphatics.mjs';
 import pelvisRegions from '../paokao-structures/pelvis-regions.mjs';
+import pelvisOrganRegions from '../paokao-structures/pelvis-organ-regions.mjs';
+import pelvisPerineumRegions from '../paokao-structures/pelvis-perineum-regions.mjs';
 import lumbosacralPlexus from '../paokao-structures/lumbosacral-plexus.mjs';
 import abdomenNerves from '../paokao-structures/abdomen-nerves.mjs';
 import neckSchematic from '../paokao-structures/neck-schematic.mjs';
@@ -75,6 +77,8 @@ export function buildAll() {
   lateSpecs.push(...vestibularGlandOpenings(U, [...specs, ...lateSpecs]));   // left and right opening (duct) of the greater vestibular gland (female, schematic): from the gland to the side of the vaginal orifice
   lateSpecs.push(...posteriorLabial(U, [...specs, ...lateSpecs]));   // left and right posterior labial nerve and artery (female, schematic): from the pudendal nerve and the internal pudendal artery below the bulb of the vestibule, last so earlier ids stay
   lateSpecs.push(...paraurethralOpenings(U));   // left and right opening of the paraurethral duct (female, schematic): along the lower urethral wall to the vestibule beside the external urethral orifice, last so earlier ids stay
+  lateSpecs.push(...pelvisOrganRegions(U));   // marks on the pelvic organs (scripts/paokao-structures/pelvis-organ-regions.mjs), last so earlier ids stay
+  lateSpecs.push(...pelvisPerineumRegions(U));   // peritoneal fossae and pouches of the pelvis (scripts/paokao-structures/pelvis-perineum-regions.mjs), last so earlier ids stay
   for (const s of [...specs, ...lateSpecs]) {
     const pieces = [];
     for (const t of s.tubes ?? []) pieces.push(U.tube(t.pts, t.r[0], t.r[1] ?? t.r[0], t.samples ?? 24, t.sides ?? 12));
