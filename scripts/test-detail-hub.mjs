@@ -10,7 +10,7 @@ assert.equal(new Set(cards.map(c => c.id)).size, cards.length, 'no card twice');
 assert.deepEqual(hub.DETAIL_GROUPS.map(g => g.zh), ['頭頸', '胸腔', '腹部', '骨盆與會陰']);
 assert.deepEqual(hub.DETAIL_GROUPS[0].cards.map(c => c.zh), ['腦', '眼', '耳', '吞嚥']);
 assert.deepEqual(hub.DETAIL_GROUPS[1].cards.map(c => c.zh), ['心', '肺', '食道', '橫膈']);
-assert.equal(hub.DETAIL_GROUPS[2].cards.length, 10); assert.equal(hub.DETAIL_GROUPS[3].cards.length, 4);
+assert.equal(hub.DETAIL_GROUPS[2].cards.length, 11); assert.equal(hub.DETAIL_GROUPS[3].cards.length, 4);
 for (const c of cards) {assert.ok(c.zh && c.en && c.note, c.id); assert.ok(!/[㐀-鿿]/.test(c.en), `${c.id}: the English line is English`);}
 assert.equal(hub.detailHref(cards.find(c => c.id === 'kidney')), '#/organ/kidney');
 assert.equal(hub.detailHref(cards.find(c => c.id === 'swallow')), '#/animation/swallow');

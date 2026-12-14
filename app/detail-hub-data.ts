@@ -28,6 +28,7 @@ export const DETAIL_GROUPS: DetailGroup[] = [
     {id: 'peritoneum', organ: 'peritoneum', zh: '腹膜', en: 'Peritoneum', note: '腹膜、網膜與繫膜'},
     {id: 'inguinal', organ: 'inguinal', zh: '腹股溝管', en: 'Inguinal canal', note: '腹股溝管與其內容物'},
     {id: 'abdominal-regions', organ: 'abdominal-regions', zh: '腹部分區', en: 'Abdominal regions', note: '九分區與四分區'},
+    {id: 'abdominal-wall', organ: 'abdominal-wall', zh: '腹前壁層次', en: 'Anterior abdominal wall layers', note: '由皮膚逐層到肌肉'},
     {id: 'abdominal-lymph', organ: 'abdominal-lymph', zh: '腹部淋巴', en: 'Abdominal lymphatics', note: '腹部淋巴結與引流'},
   ]},
   {id: 'pelvis', zh: '骨盆與會陰', en: 'Pelvis and perineum', cards: [
