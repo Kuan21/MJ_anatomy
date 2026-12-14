@@ -1,10 +1,10 @@
-import {ORGAN_IDS,ORGAN_TITLES} from './organ/organ-ids';
+import {DetailHub} from './detail-hub';
 import {SEROUS_LAYERS,PERITONEUM_KEYS} from './mj-serous';
 import {flushSync} from 'react-dom';
 import {registerAtlasTools} from './agent-tools';
 import {Fragment,Suspense,lazy,useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {PronounceButton} from './pronunciation/PronounceButton';
-import {Activity,ArrowUpRight,Play,Maximize2,ChevronRight,EyeOff,BookOpen,GraduationCap,Focus,Tag,Info,Layers3,Pause,RotateCcw,RotateCw,Search,Target,Undo2,X} from 'lucide-react';
+import {Activity,ArrowUpRight,Play,Maximize2,ChevronRight,EyeOff,BookOpen,GraduationCap,Focus,Tag,Info,Layers3,LayoutGrid,Pause,RotateCcw,RotateCw,Search,Target,Undo2,X} from 'lucide-react';
 import {Button} from '@/components/ui/button';
 import {Badge} from '@/components/ui/badge';
 import {Switch} from '@/components/ui/switch';
@@ -176,6 +176,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
  useEffect(()=>{if(microAtlas&&!MICRO_ATLAS_ENTRY[microAtlas])setMicroAtlas(null);},[microAtlas]);// eslint-disable-line react-hooks/exhaustive-deps
  // Thorax focus view (肺 button): the respiratory system, the pleura (off until layer 2) and the rib cage drawn see-through, camera on the front of the chest; 返回 restores what was shown before.
  const THORAX_BONE=/^(?:left |right )?(?:\d+(?:st|nd|rd|th) )?rib\b|\brib\b|costal cartilage|sternum|manubrium|xiphoid|thoracic vertebra|^(?:left |right )?clavicle$/i;
+ const [hubOpen,setHubOpen]=useState(false);
  const [lungView,setLungView]=useState<null|{prev:SceneState;topRegion:TopRegion;studySide:'both'|Side;rightTool:typeof rightTool;motionEnabled:boolean}>(null),[lungSide,setLungSide]=useState<'both'|Side>('both');
  // What the thorax view shows: layer 1 = lobes, trachea, main bronchi, hilum (epiglottis, nasal and pharyngeal pieces stay out; the lobe surface marks are included but drawn in the lobe colour, so they only show when selected); the segmental bronchial tree and the pulmonary arteries and veins are switched on with their own toggles.
  const LUNG_CORE=/^(?:upper|middle|lower) lobe of (?:right |left )?lung$|^trachea$|\bmain bronchus\b|^hilum of (?:left|right) lung$/i,LUNG_BRONCHI=/bronchial tree/i,PULM_VESSEL=/\bsegmental (?:artery|vein)\b|\blingular (?:artery|vein)\b|\bpulmonary (?:artery|vein)\b|^pulmonary trunk$/i;
@@ -545,15 +546,8 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
   {microAtlas?<MicroAtlasScene atlasId={microAtlas} onExit={()=>setMicroAtlas(null)}/>:atlas&&<AnatomyScene atlas={atlas} state={{...sceneState,inspectorOpen:details&&(selectedParts.length>0||!!externalNerve)}} onSelect={choosePart} onClear={clearSelection} onLabelPick={pickLabel} onSelectNerve={chooseNerve} onSelectionView={setSelView} hoverNames={hoverLabels} onProgress={setProgress} onLoadStatus={setLoadStatus} retryNonce={retryNonce} onError={setError} onJointDrag={nudgeJoint} region={region} focusSide={state.focusParts?studySide:'both'} motionActive={motionEdit&&!!state.focusParts} jointMotionEnabled={motionEnabled} selectedExternalNerve={externalNerve} bodyArea={topRegion} selectionPath/>}
   <div className="vignette"/>
   <header className="identity"><div className="eyebrow"><span className="status-dot"/> INTERACTIVE ANATOMY ATLAS</div><h1><button type="button" className="title-reset" title="Reset to default｜回到初始設定" aria-label="Reset to default｜回到初始設定" onClick={reset}>MJ Anatomy</button><Badge variant="outline" className="edition">3D</Badge></h1><div className="identity-meta">{atlas?atlas.parts.length.toLocaleString():'…'} structures <span>·</span> 可點選構造</div></header>
-  {(()=>{const picked=topRegion!=='whole'&&topRegion!=='organs'&&!microAtlas,def=regionDef(topRegion==='organs'?'whole':topRegion as RegionKey);
-   return <nav className={`body-region-nav top-region-nav region-bar ${picked?'limb-picked':''}`} aria-label="身體區域">
-   <Button variant="ghost" className="tab-back" aria-label="返回上一層" tabIndex={picked?0:-1} onClick={backToWhole}>←</Button>
-   {REGION_BAR.map(r=>{const hide=picked&&topRegion!==r.key;return <Button variant="ghost" key={r.key} className={hide?'tab-hidden':''} aria-hidden={hide} tabIndex={hide?-1:0} aria-pressed={topRegion===r.key&&!microAtlas} onClick={()=>picked&&topRegion===r.key?backToWhole():chooseRegion(r.key)}>{r.label}</Button>;})}
-   {picked&&def.subs&&<span className="tab-subs" role="group" aria-label={`${def.label}的深度`}>{def.subs.map(sub=><Button variant="ghost" key={sub.id} aria-pressed={regionSub===sub.id} onClick={()=>applyRegion(topRegion as RegionKey,sub.id,studySide)}>{sub.label}</Button>)}</span>}
-   {picked&&def.paired&&<span className="tab-sides" role="group" aria-label={`${def.label}側別`}>{([['both','雙側'],['left','左側'],['right','右側']] as ['both'|Side,string][]).map(([id,label])=><Button variant="ghost" key={id} aria-pressed={studySide===id} onClick={()=>applySide(id)}>{label}</Button>)}</span>}
-   {picked&&def.paired&&studySide!=='both'&&<label className="side-fade-toggle"><input type="checkbox" checked={fadeOther} onChange={e=>setFadeOther(e.target.checked)}/>淡化另一側</label>}
-  </nav>;})()}
-  <nav className="top-actions" aria-label="工具列"><a className="top-link quiz-link learn-link" href="#/learn" aria-label="開啟學習：關卡地圖" title="學習"><BookOpen size={18}/><span>學習</span></a><a className="top-link quiz-link" href={quizHref} aria-label="開啟 Quiz，先選擇部位" title="Quiz"><GraduationCap size={18}/><span>Quiz</span></a><Button variant="ghost" className="hover-toggle" aria-pressed={hoverLabels} onClick={toggleHoverLabels} aria-label="主動跟隨 Hover labels" title="主動跟隨 Hover labels：滑鼠移到構造上時顯示名稱"><Tag size={18}/><span>主動跟隨 Hover labels</span></Button><Button variant="ghost" className={panel==='search'?'active':''} onClick={()=>openPanel('search')} aria-label="搜尋構造"><Search size={18}/><span>Find a structure｜搜尋</span><kbd>/</kbd></Button><Button variant="ghost" className="icon-button" aria-label="關於本圖譜與來源" onClick={()=>{setDetails(false);setPanel(null);setAbout(true);}}><Info size={18}/></Button></nav>
+   <nav className="top-actions" aria-label="工具列"><a className="top-link quiz-link learn-link" href="#/learn" aria-label="開啟學習：關卡地圖" title="學習"><BookOpen size={18}/><span>學習</span></a><Button variant="ghost" className="top-link quiz-link detail-link" aria-haspopup="dialog" aria-expanded={hubOpen} onClick={()=>{setPanel(null);setHubOpen(true);}} aria-label="開啟詳細模式入口" title="詳細模式"><LayoutGrid size={18}/><span>詳細模式</span></Button><a className="top-link quiz-link" href={quizHref} aria-label="開啟 Quiz，先選擇部位" title="Quiz"><GraduationCap size={18}/><span>Quiz</span></a><Button variant="ghost" className="hover-toggle" aria-pressed={hoverLabels} onClick={toggleHoverLabels} aria-label="主動跟隨 Hover labels" title="主動跟隨 Hover labels：滑鼠移到構造上時顯示名稱"><Tag size={18}/><span>主動跟隨 Hover labels</span></Button><Button variant="ghost" className={panel==='search'?'active':''} onClick={()=>openPanel('search')} aria-label="搜尋構造"><Search size={18}/><span>Find a structure｜搜尋</span><kbd>/</kbd></Button><Button variant="ghost" className="icon-button" aria-label="關於本圖譜與來源" onClick={()=>{setDetails(false);setPanel(null);setAbout(true);}}><Info size={18}/></Button></nav>
+  {hubOpen&&<DetailHub onClose={()=>setHubOpen(false)} onLung={()=>{setHubOpen(false);enterLungView();}}/>}
   <aside className={`left-workspace ${panel==='layers'?'mobile-open':''}`}>
   <section className={`layers-panel glass ${panel==='layers'?'mobile-open':''}`} aria-label="Anatomical layers">
    <Button variant="ghost" className="mobile-only close-systems" onClick={()=>setPanel(null)} aria-label="Close systems"><X size={18}/></Button>
@@ -579,14 +573,13 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
       </Fragment>;})}</div>}
     </div>}
    </div>
-   <div className="detail-atlas-shortcuts" aria-label="Detail atlases">
-    <Button variant="ghost" onClick={()=>{window.location.hash='#/organ/brain';}}>腦</Button>
-    <Button variant="ghost" onClick={()=>{window.location.hash='#/organ/heart';}}>心</Button>
-    {ORGAN_IDS.map(id=><Button key={id} variant="ghost" onClick={()=>{window.location.hash=`#/organ/${id}`;}}>{ORGAN_TITLES[id]}</Button>)}
-    <Button variant="ghost" onClick={enterLungView} aria-pressed={!!lungView}>肺</Button>
-    <Button variant="ghost" onClick={()=>{window.location.hash='#/organ/eye';}}>眼</Button><Button variant="ghost" onClick={()=>{window.location.hash='#/organ/ear';}}>耳</Button>
-    <Button variant="ghost" title="吞嚥動畫｜Swallowing" onClick={()=>{window.location.hash='#/animation/swallow';}}>吞嚥</Button>
-   </div>
+   {(()=>{const picked=topRegion!=='whole'&&topRegion!=='organs'&&!microAtlas,def=regionDef(topRegion==='organs'?'whole':topRegion as RegionKey);
+    return <nav className="region-tabs-panel" aria-label="身體區域">
+     <div className="region-tab-grid">{REGION_BAR.map(r=><Button variant="ghost" key={r.key} aria-pressed={topRegion===r.key&&!microAtlas} onClick={()=>picked&&topRegion===r.key?backToWhole():chooseRegion(r.key)}>{r.label}</Button>)}</div>
+     {picked&&def.subs&&<span className="tab-subs" role="group" aria-label={`${def.label}的深度`}>{def.subs.map(sub=><Button variant="ghost" key={sub.id} aria-pressed={regionSub===sub.id} onClick={()=>applyRegion(topRegion as RegionKey,sub.id,studySide)}>{sub.label}</Button>)}</span>}
+     {picked&&def.paired&&<span className="tab-sides" role="group" aria-label={`${def.label}側別`}>{([['both','雙側'],['left','左側'],['right','右側']] as ['both'|Side,string][]).map(([id,label])=><Button variant="ghost" key={id} aria-pressed={studySide===id} onClick={()=>applySide(id)}>{label}</Button>)}</span>}
+     {picked&&def.paired&&studySide!=='both'&&<label className="side-fade-toggle"><input type="checkbox" checked={fadeOther} onChange={e=>setFadeOther(e.target.checked)}/>淡化另一側</label>}
+    </nav>;})()}
    <div className="panel-foot"><span>可見 {visibleCount.toLocaleString()} 件{((state.hiddenParts?.length??0)+(state.hiddenNerves?.length??0))>0&&<small> · 隱藏 {(state.hiddenParts?.length??0)+(state.hiddenNerves?.length??0)} 件</small>}</span><div className="panel-foot-actions">{((state.hiddenParts?.length??0)+(state.hiddenNerves?.length??0))>0&&<Button variant="ghost" onClick={restoreHidden}><Undo2 size={14}/> 還原隱藏</Button>}<Button variant="ghost" onClick={()=>setState(s=>({...s,visible:[],selected:[],isolate:false}))}>全部隱藏</Button><Button variant="ghost" onClick={reset}><RotateCcw size={14}/> 重設</Button></div></div>{((state.hiddenParts?.length??0)+(state.hiddenNerves?.length??0))>0&&<details className="hidden-structures"><summary>Hidden structures｜已隱藏 <span>{state.hiddenParts?.length}</span></summary><div>{(state.hiddenParts??[]).slice(0,24).map(id=>{const hp=profileForPart(id);return <Button variant="ghost" key={id} onClick={()=>restorePart(id)}><span>{hp?.english??parts.get(id)?.name??id}{hp?.chinese&&<small>{hp.chinese}</small>}</span><Undo2 size={13}/></Button>})}</div></details>}
   </section>
   <footer className="studio-footer workspace-credit"><Button variant="ghost" onClick={()=>{setDetails(false);setPanel(null);setAbout(true);}}>Source & credits｜來源與授權 <ArrowUpRight size={12}/></Button></footer>
