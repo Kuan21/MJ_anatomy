@@ -104,7 +104,9 @@ export default function lumbosacralPlexus(U) {
     const sgPts = pointsOf(U.mesh(sg)), sgMed = extremeOf(sgPts, [-sx, 0, 0]), sgAt = sgPts.reduce((a, p) => Math.abs(len(sub(p, sgMed)) - .028) < Math.abs(len(sub(a, sgMed)) - .028) ? p : a);
     const sgRing = sgPts.filter(p => len(sub(p, sgAt)) < .003), sgEnd = mul(sgRing.reduce(add, [0, 0, 0]), 1 / sgRing.length);
     // (the S1 root joins the trunk's branch halfway, in front of the sacroiliac joint, and leaves with it through the greater sciatic notch above piriformis)
-    const sgPath = curve(lst[3], sgEnd, P(0, 0, -.003));
+    // (the path bows 5 mm down as well as 3 mm back: straight across, its middle ran through the roof of the greater sciatic notch and the bone clearance pushed one
+    // point out through the far face, a 139° hairpin on the left and 127° on the right, #615 NV-08 follow-up)
+    const sgPath = curve(lst[3], sgEnd, P(0, -.005, -.003));
     sacralTubes.push({pts: sgPath, r: [.0013, .0012], samples: 16});
     if (F[0]) sacralTubes.push({pts: curve(out2(F[0]), sgPath[2], P(0, .002, .002)), r: [.0013, .0012], samples: 14});
     tubeSpec(`${S.w} sacral plexus`, `${S.zh}薦神經叢`, sacralTubes, nerveCard(['Lumbosacral trunk (L4–L5) and the anterior rami of S1–S4, on the front of piriformis', '腰薦神經幹（L4–L5）與第一至第四薦神經前支，位於梨狀肌前面'],
@@ -154,16 +156,16 @@ export default function lumbosacralPlexus(U) {
     tubeSpec('Superior hypogastric plexus', '上腹下神經叢', [{pts, r: [.0015, .0015], samples: 16}, {pts: [pts[0], pts[1], pts[2]].map((p, k) => add(p, P(0, -.006, 0))), r: [.0011, .0011], samples: 14}, {pts: [pts[1], down[0]], r: [.0011, .001], samples: 8}, {pts: [pts[1], down[1]], r: [.0011, .001], samples: 8}],
       nerveCard(['Continuation of the aortic plexus below the aortic bifurcation, with the lumbar splanchnic nerves', '腹主動脈分叉以下主動脈叢的延續，並接受腰內臟神經'], ['Lies in front of L5 and the sacral promontory between the common iliac arteries and divides into the right and left hypogastric nerves (schematic model)', '位於 L5 與薦骨岬前方、兩側總髂動脈之間，分為左右腹下神經（示意模型）'], ['Presacral neurectomy for pelvic pain; injured in aortic and rectal surgery (retrograde ejaculation)', '盆腔痛可作薦前神經切除；主動脈與直腸手術損傷可致逆行射精']), {parent: LUMBAR[4]});
   }
-  clearOfBones(U, out);
+  clearTubes(U, out);
   return out;
 }
 
-// (also used by scripts/paokao-structures/pelvis-splanchnic-umbilical.mjs for the nerves added later)
-export function clearOfBones(U, out) {
+/** The bone clearance of the tubes above, also used by scripts/paokao-structures/abdomen-nerves.mjs (`more`: further bones to keep clear of, checked first). */
+export function clearTubes(U, out, more = []) {
   // Keep every tube out of the bones it runs beside (the stability check counts a nerve wall 2 mm or more inside a bone): sample each tube's path as the tube builder does, move
   // any point that is inside (or within its radius plus 1 mm of) a vertebra, disc, the sacrum (both versions) or the 12th rib out along the surface normal, smooth, and repeat;
   // the moved path becomes the tube's control points (one per sample).
-  const obstacles = ['Twelfth thoracic vertebra', ...LUMBAR, ...['first', 'second', 'third', 'fourth', 'fifth'].map(n => `Intervertebral disk of ${n} lumbar vertebra`), 'Sacrum @male', 'Sacrum @female', 'Right twelfth rib', 'Left twelfth rib', 'Right hip bone', 'Left hip bone', 'Right hip bone @female', 'Left hip bone @female'].map(n => {
+  const obstacles = [...more, 'Twelfth thoracic vertebra', ...LUMBAR, ...['first', 'second', 'third', 'fourth', 'fifth'].map(n => `Intervertebral disk of ${n} lumbar vertebra`), 'Sacrum @male', 'Sacrum @female', 'Right twelfth rib', 'Left twelfth rib', 'Right hip bone', 'Left hip bone', 'Right hip bone @female', 'Left hip bone @female'].map(n => {
     const pts = pointsOf(U.mesh(n)), lo = [0, 1, 2].map(a => Math.min(...pts.map(p => p[a])) - .02), hi = [0, 1, 2].map(a => Math.max(...pts.map(p => p[a])) + .02);
     return {n, lo, hi};
   });

@@ -8,7 +8,7 @@
 import {sub, add, mul, unit, len, lerp} from '../lib/paokao-util.mjs';
 import {dot} from '../lib/bone-regions.mjs';
 import {centrelinesOf} from '../lib/leg-centreline.mjs';
-import {clearOfBones} from './lumbosacral-plexus.mjs';
+import {clearTubes} from './lumbosacral-plexus.mjs';
 
 const SIDES = [{w: 'Right', zh: '右', sx: -1}, {w: 'Left', zh: '左', sx: 1}];
 
@@ -43,7 +43,7 @@ export default function pelvisSplanchnicUmbilical(U, specs) {
     });
     out.push({name: `${S.w} sacral splanchnic nerves`, zh: `${S.zh}薦內臟神經`, system: 'nervous', kind: 'nerve', tubes, card: CARD.nerve, refs: []});
   }
-  clearOfBones(U, out);
+  clearTubes(U, out);
   // then off the rectum: the branches pass beside it to the plexus on its side, so any sample point within the tube radius plus 1.5 mm of its wall moves out along the wall's normal
   // (the last point stays on the plexus)
   for (const s of out) for (const t of s.tubes) t.pts = t.pts.map((p, i) => {
@@ -57,7 +57,7 @@ export default function pelvisSplanchnicUmbilical(U, specs) {
   });
   // smooth out the steps the push leaves (ends fixed), then off the bones once more (low on the sacrum the rectum lies close in front of the bone: the bone wins)
   for (const s of out) for (const t of s.tubes) for (let k = 0; k < 6; k++) t.pts = t.pts.map((p, i, a) => i === 0 || i === a.length - 1 ? p : lerp(p, lerp(a[i - 1], a[i + 1], .5), .6));
-  clearOfBones(U, out);
+  clearTubes(U, out);
   for (const S of SIDES) {
     const sx = S.sx, parent = `${S.w} internal iliac artery`;
     // ---------- patent part of the umbilical artery: from the internal iliac artery forwards to the side of the bladder
