@@ -70,7 +70,7 @@ export function buildAll() {
   lateSpecs.push(...headneckPharynx(U));   // pharynx, nasal mucosa (Z-Anatomy), superior and middle conchae (ethmoid regions), tonsils, last so earlier ids stay
   lateSpecs.push(...headneckLarynxFolds(U));   // vocal and vestibular folds and the laryngeal ventricle (schematic bands), last so earlier ids stay
   lateSpecs.push(...headBoneSurface(U));   // sutures, craniometric points, sella region, pterygoid process and styloid process marked on the skull (scripts/paokao-structures/head-bone-surface.mjs), last so earlier ids stay
-  lateSpecs.push(...headneckTongueMuscles(U, [...specs, ...lateSpecs]));   // styloid process (mark), styloglossus and palatoglossus (schematic); reads the palatine tonsils, last so earlier ids stay
+  lateSpecs.push(...headneckTongueMuscles(U, [...specs, ...lateSpecs]));   // styloglossus and palatoglossus (schematic); reads the palatine tonsils, last so earlier ids stay
   lateSpecs.push(...headneckSmallArteries(U));   // ascending cervical, ascending palatine and tonsillar arteries (schematic tubes, scripts/paokao-structures/headneck-small-arteries.mjs), last so earlier ids stay
   lateSpecs.push(...headneckFasciae(U));   // prevertebral and pretracheal fascia (schematic sheets, scripts/paokao-structures/headneck-fasciae.mjs), last so earlier ids stay
   lateSpecs.push(...faceSmallBranches(U, w));   // small nerves of the face and the infratemporal and pterygopalatine fossae, their ganglia, the spinal root of XI (scripts/paokao-structures/face-small-branches.mjs), last so earlier ids stay

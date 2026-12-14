@@ -1,6 +1,6 @@
-// Two extrinsic muscles of the tongue that neither BodyParts3D nor the Z-Anatomy exports contain, built as schematic muscles, and the styloid process marked on the temporal bone:
-//   styloid process   the slender spike on the underside of the temporal bone; in this atlas it is the lowest part of the bone, about 16 mm long, its tip where the stylohyoid
-//                     ligament starts. Marked on the bone surface (kind 'landmark', lifted 0.4 mm), from its base to its tip, so it can be searched, picked and quizzed.
+// Two extrinsic muscles of the tongue that neither BodyParts3D nor the Z-Anatomy exports contain, built as schematic muscles:
+//   (the styloid process itself is marked on the bone in head-bone-surface.mjs as "styloid process of temporal bone"; here only its tip and base are measured,
+//                     the slender spike on the underside of the temporal bone, about 16 mm long, so styloglossus can start near its tip.)
 //   styloglossus      from the front of the styloid process near its tip, forward, down and medially to the side of the tongue, where it runs forward along the side
 //                     of the tongue above hyoglossus.
 //   palatoglossus     from the underside of the soft palate, down and outward in front of the palatine tonsil (it raises the palatoglossal arch), to the side of the root of the tongue.
@@ -18,11 +18,6 @@ export const STYLOID = {x: [.030, .050], z: [-.025, 0], length: .0155, r: .0026}
 export const ARCH = {ahead: .0020, topY: 1.5505, topX: .0065};
 
 const CARD = {
-  styloid: {
-    origin: ['On the temporal bone', '顳骨'],
-    course: ['Slender pointed process that projects downward, forward and medially from the underside of the temporal bone, in front of the stylomastoid foramen; it is usually about 2.5 cm long', '由顳骨下面、莖乳突孔前方向下、向前並向內伸出的細長尖突，一般長約 2.5 公分'],
-    supply: ['Gives attachment to styloglossus, stylohyoid and stylopharyngeus and to the stylohyoid and stylomandibular ligaments', '是莖突舌肌、莖突舌骨肌、莖突咽肌及莖突舌骨韌帶、莖突下頜韌帶的附著處'],
-  },
   styloglossus: {
     origin: ['Front of the styloid process near its tip, and the stylomandibular ligament', '莖突近尖端的前面，以及莖突下頜韌帶'],
     insertion: ['Side of the tongue: one part runs forward along the side towards the tip, the other spreads into the underside and mixes with hyoglossus', '舌的側面：一部分沿舌側向前到舌尖，另一部分散入舌下面並與舌骨舌肌交織'],
@@ -49,11 +44,6 @@ export default function headneckTongueMuscles(U, built) {
     const tip = near.reduce((a, p) => p[1] < a[1] ? p : a);
     const ring = near.filter(p => Math.abs(p[1] - (tip[1] + STYLOID.length)) < .001 && len(sub([p[0], 0, p[2]], [tip[0], 0, tip[2]])) < .008);
     const base = ring.length ? mul(ring.reduce((a, p) => add(a, p), [0, 0, 0]), 1 / ring.length) : add(tip, [0, STYLOID.length, 0]);
-    const axis = [base, lerp(base, tip, .5), tip].map(p => U.onSurface(tb, p, 0));
-    const onRod = U.nearPolyline(axis, STYLOID.r), patch = U.patchWhere(tb, tr => onRod(tr) && tr.mid[1] < base[1] - .0010, .0004, U.nearPolyline(axis, STYLOID.r + .004), .0008);
-    if (!patch.indices.length) throw new Error(`headneck-tongue-muscles: empty styloid patch on ${tb}`);
-    out.push({name: `${S.w} styloid process`, zh: `${S.zh}莖突`, system: 'skeletal', kind: 'landmark', parent: tb, geometry: [patch],
-      card: {origin: CARD.styloid.origin, course: CARD.styloid.course, supply: CARD.styloid.supply}, refs: []});
 
     // ---- styloglossus: from the front of the styloid near the tip to the side of the tongue above hyoglossus, then forward along it
     const tongue = pts('Tongue').filter(p => S.sx * p[0] > 0);
