@@ -10,7 +10,7 @@ const lines = ['# Quiz 第三級（看結構寫名稱）題庫範圍', '', '此�
 let total = 0, kept = 0;
 for (const [id, label] of regions) {
   const catalogue = JSON.parse(fs.readFileSync(`public/models/quiz-${id}.json`, 'utf8')), counts = nameCounts(catalogue);
-  const out = catalogue.structures.map(s => ({s, why: exclusionOf(s, counts)})), left = out.filter(x => x.why), inPool = out.length - left.length;
+  const out = catalogue.structures.filter(s => !s.viewOnly).map(s => ({s, why: exclusionOf(s, counts)})), left = out.filter(x => x.why), inPool = out.length - left.length;
   const sample = catalogue.structures.find(s => !exclusionOf(s, counts));
   if (sample) assert.ok(neighbours(catalogue, sample).every(n => n.id !== sample.id), `${id}: a neighbour is the target itself`);
   assert.ok(inPool > 0, `${id}: empty level 3 pool`);
