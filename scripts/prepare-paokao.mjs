@@ -126,7 +126,8 @@ for (const s of built) {
   if (s.errorAbs && indices.length / 3 > 60) { let lo = Infinity, hi = -Infinity, size = 0; for (let k = 0; k < 3; k++) { lo = Infinity; hi = -Infinity; for (let i = k; i < positions.length; i += 3) { lo = Math.min(lo, positions[i]); hi = Math.max(hi, positions[i]); } size = Math.max(size, hi - lo); }
     const w = weldByPosition(positions, indices); ({positions, indices} = await simplify(w.positions, w.indices, 60, s.errorAbs / Math.max(.005, size), []));
     // simplifying can leave a few triangles cut off from the patch: keep the patch (and any piece of it at least 30 triangles), drop the specks
-    ({positions, indices} = merge(islands({positions, indices})));
+    // `mainPiece` (one mark whose thin neck the simplification cuts): only the main patch is kept, the cut-off lobe is dropped instead of staying as a separate piece
+    ({positions, indices} = merge(s.mainPiece ? islands({positions, indices}).slice(0, 1) : islands({positions, indices})));
   }
   else if (indices.length / 3 > cap) { const w = weldByPosition(positions, indices); ({positions, indices} = await simplify(w.positions, w.indices, cap, s.error ?? .003, ['LockBorder'])); }
   if (roundedPlans.has(s)) { positions = Float32Array.from(positions); roundedStats.tapered += applyFreeEnds(positions, indices, roundedPlans.get(s)); }
