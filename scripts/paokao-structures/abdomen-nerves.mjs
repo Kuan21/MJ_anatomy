@@ -83,8 +83,8 @@ export default function abdomenNerves(U, specs) {
     }
     // links across the front of the aorta (one at the level of the inferior mesenteric artery, where the inferior mesenteric plexus leaves the aortic plexus)
     for (const i of [2, 5]) tubes.push({pts: [-35, -18, 0, 18, 35].map(d => on(ys[i] - Math.abs(d) * .00006, Math.sign(d) || 1, Math.abs(d), .0019)), r: [.0006, .0006], samples: 12});
-    tubeSpec('Aortic plexus', '主動脈叢', tubes, nerveCard(['Coeliac and superior mesenteric plexuses above, with the lumbar splanchnic nerves (also called the intermesenteric plexus)', '上接腹腔神經叢與腸繫膜上神經叢，並接受腰內臟神經（又稱腸繫膜間神經叢）'],
-      [`A network of strands on the front and sides of the abdominal aorta between the origins of the superior and inferior mesenteric arteries, continuing below the bifurcation as the superior hypogastric plexus (${NOTE[0]}: the front strand of each side begins at the lowest point of the superior mesenteric ganglion)`, `腹主動脈前面與兩側、在腸繫膜上動脈與腸繫膜下動脈起點之間的神經網，在分叉以下延續為上腹下神經叢（${NOTE[1]}：兩側前方的神經束由腸繫膜上神經節最低點開始）`],
+    tubeSpec('Aortic plexus', '主動脈叢', tubes, nerveCard(['Coeliac and superior mesenteric plexuses above, with the lumbar splanchnic nerves (also called the intermesenteric plexus)', '上接腹腔叢與腸繫膜上神經叢，並接受腰內臟神經（又稱腸繫膜間神經叢）'],
+      [`A network of strands on the front and sides of the abdominal aorta between the origins of the superior and inferior mesenteric arteries, continuing below the bifurcation as the superior hypogastric plexus (${NOTE[0]}: the front strand of each side begins at the lowest point of the superior mesenteric ganglion)`, `腹主動脈前面與兩側、在腸繫膜上動脈與腸繫膜下動脈起點之間的神經網，在分叉以下延續為上腹下神經叢（${NOTE[1]}：兩側前方的神經束由上腸繫膜神經節最低點開始）`],
       ['Gives the inferior mesenteric, testicular or ovarian and ureteric plexuses; sympathetic supply of the hindgut and pelvis', '發出腸繫膜下神經叢、睪丸或卵巢神經叢與輸尿管神經叢；後腸與骨盆的交感支配']));
   }
 
@@ -107,7 +107,7 @@ export default function abdomenNerves(U, specs) {
       return {pts: [ar, ...pts, lerp(pts[pts.length - 1], hil[j % 2], .5), hil[j % 2]], r: [.0007, .0006], samples: 24};
     });
     tubes.push({pts: [line[Math.floor(line.length / 2)].c, rg].map((p, i) => i ? p : add(p, mul(e1, line[Math.floor(line.length / 2)].r + .0013))), r: [.0006, .0006], samples: 6});
-    tubeSpec(`${S.w} renal plexus`, `${S.zh}腎神經叢`, tubes, nerveCard(['Coeliac plexus, aorticorenal ganglion and aortic plexus, with the least splanchnic nerve', '腹腔神經叢、主動脈腎神經節與主動脈叢，並接受最小內臟神經'],
+    tubeSpec(`${S.w} renal plexus`, `${S.zh}腎神經叢`, tubes, nerveCard(['Coeliac plexus, aorticorenal ganglion and aortic plexus, with the least splanchnic nerve', '腹腔叢、主動脈腎神經節與主動脈叢，並接受最小內臟神經'],
       [`Runs with the renal artery to the hilum of the kidney, carrying the renal ganglia on its course (${NOTE[0]}: three strands round the artery from the aorticorenal ganglion, past the renal ganglion, to the divisions of the artery at the hilum; the hilum end is the start of the divisions of the artery)`, `伴隨腎動脈到達腎門，途中有腎神經節（${NOTE[1]}：三條纖維束從主動脈腎神經節繞腎動脈經腎神經節到腎門處動脈分支）`],
       ['Vasomotor fibres to the renal vessels and fibres to the kidney and the upper ureter; renal denervation targets these nerves', '腎血管的血管運動纖維，以及分布到腎臟與輸尿管上段的纖維；腎去神經術即針對這些神經']));
   }
