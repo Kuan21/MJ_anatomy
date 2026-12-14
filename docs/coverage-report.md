@@ -6,10 +6,10 @@
 
 | 類別 | 不重複詞數 | 意思 |
 |---|---|---|
-| 一、已有 | 1385 | 模型有，而且可以用搜尋／圖層揀到 |
+| 一、已有 | 1391 | 模型有，而且可以用搜尋／圖層揀到 |
 | 二、模型有但 UI 搵唔到 | 0 | 模型有幾何，但搜尋唔到（見下面清單；已修好者會喺「修復」一節列明） |
-| 三、模型冇 | 1003 | 交俾第 2 部分補模型 |
-| 骨性標誌 | 215 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
+| 三、模型冇 | 1000 | 交俾第 2 部分補模型 |
+| 骨性標誌 | 212 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
 | 雜訊（已略去） | 650 | 唔係解剖結構 |
 
 ## 闊背肌（Latissimus dorsi）點解搵唔到
@@ -93,7 +93,7 @@
 
 ## 神經系統　`20250321_解剖_神經系統__W5_2`
 
-已有 48　·　UI 搵唔到 0　·　模型冇 68　·　骨標誌 6　·　雜訊 26
+已有 50　·　UI 搵唔到 0　·　模型冇 66　·　骨標誌 6　·　雜訊 26
 
 **三、模型冇**
 
@@ -107,7 +107,6 @@
 - trigeminal motor nucleus
 - Tympanic membrane
 - lacrimal and salivary glands
-- Pterygopalatine ganglion
 - superior salivary nucleus
 - submandibular ganglion
 - Cochlear nerve Spiral ganglion
@@ -154,7 +153,6 @@
 - ventral midbrain（中腦腹側面）
 - parasympathetic（透過副交感）
 - dorsal midbrain（中腦的背側面）
-- orbits（眼眶）
 - ateral aspect of the face（顏面部外側面）
 - taste buds（味蕾）
 - inner ear（內耳）
@@ -660,7 +658,7 @@
 
 ## 頭部 I（顏面、腮腺、頭皮）　`解剖_0929`
 
-已有 98　·　UI 搵唔到 0　·　模型冇 58　·　骨標誌 7　·　雜訊 35
+已有 99　·　UI 搵唔到 0　·　模型冇 57　·　骨標誌 7　·　雜訊 35
 
 **三、模型冇**
 
@@ -692,7 +690,6 @@
 - whose branches
 - corresponding parasympathetic ganglion
 - parotid gland B. IX nerve
-- pterygopalatine ganglion
 - sublingual salivary gland
 - lacrimal gland D. IX nerve
 - submandibular ganglion
@@ -725,7 +722,7 @@
 
 ## 頭部 II　`解剖_1013`
 
-已有 120　·　UI 搵唔到 0　·　模型冇 107　·　骨標誌 20　·　雜訊 57
+已有 124　·　UI 搵唔到 0　·　模型冇 106　·　骨標誌 17　·　雜訊 57
 
 **三、模型冇**
 
@@ -755,7 +752,6 @@
 - retromandibular v（匯流至下頷後靜脈）
 - Nasal cavity（鼻腔）
 - roof of oral cavity（口腔頂部）
-- Pterygopalatine ganglion（翼顎神經節）
 - Zygomaticotemporal nerve（顴顳神經）
 - Zygomaticofacial nerve（顴面神經）
 - Posterior superior alveolar nerve（後上齒槽神經）
@@ -1024,7 +1020,7 @@
 
 ## 頭部 IV　`解剖_1117`
 
-已有 97　·　UI 搵唔到 0　·　模型冇 69　·　骨標誌 10　·　雜訊 20
+已有 98　·　UI 搵唔到 0　·　模型冇 68　·　骨標誌 10　·　雜訊 20
 
 **三、模型冇**
 
@@ -1049,7 +1045,6 @@
 - Lacrimal sac and nasolacrimal duct
 - Aqueous humor（分泌水樣狀液）
 - Dilator pupillae（瞳孔擴張肌）
-- orbit（眼睛由眼眶）
 - pyramid-shaped（而眼眶為錐狀）
 - superior/ inferior division of oculomotor n（通過總腱環）
 - common tendinous ring/annular ring（共同形成總腱環）
