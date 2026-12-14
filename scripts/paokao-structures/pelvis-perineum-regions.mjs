@@ -12,7 +12,7 @@ export default function pelvisPerineumRegions(U) {
   // ---------- peritoneum of the pelvis, coloured on the organs and walls it covers
   for (const sex of ['male', 'female']) {
     const bl = sexed('Urinary bladder', sex), B = box(bl), hw = (B.hi[0] - B.lo[0]) / 2, bc = (where, role) => card('Urinary bladder', '膀胱', where, role);
-    emit(sex, {name: 'Supravesical fossa', zh: '膀胱上窩', system: 'serous', parent: 'Urinary bladder', geometry: patch([bl], all(facing([0, 1, .2], .4), p => p[2] - B.c[2], p => .55 * hw - Math.abs(p[0] - B.c[0])), LIFT.part + (sex === 'female' ? .0008 : 0)),
+    emit(sex, {name: 'Supravesical fossa', zh: '膀胱上窩', system: 'serous', parent: 'Urinary bladder', geometry: patch([bl], all(facing([0, 1, .2], .4), p => p[2] - B.c[2], p => .55 * hw - Math.abs(p[0] - B.c[0])), LIFT.part + (sex === 'female' ? .0013 : 0)),
       card: bc(['The peritoneal hollow above the bladder, between the median and medial umbilical folds (coloured on the upper surface of the bladder under it)', '膀胱上方、臍正中襞與臍內側襞之間的腹膜凹陷（著色於其下的膀胱上面）'], ['Its depth changes as the bladder fills; a site of external supravesical hernia', '深度隨膀胱充盈改變；膀胱上疝的位置'])});
     emit(sex, {name: 'Paravesical fossa', zh: '膀胱旁窩', system: 'serous', parent: 'Urinary bladder', geometry: patch([bl], all((p, n) => n ? (Math.abs(n[0]) - .5) * .01 : .01, p => p[1] - B.c[1] + .1 * B.size), LIFT.part),
       card: bc(['The peritoneal hollow on each side of the bladder, between it and the lateral pelvic wall (coloured on the side of the bladder it borders)', '膀胱兩側、介於膀胱與骨盆側壁之間的腹膜凹陷（著色於其鄰接的膀胱側面）'], ['The obliterated umbilical artery and the ductus deferens or round ligament run in its lateral boundary', '閉鎖的臍動脈與輸精管或子宮圓韌帶行於其外側界'])});
