@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1394,
+  "have": 1426,
   "findability": 0,
-  "missing": 1001,
+  "missing": 969,
   "landmark": 208,
   "noise": 650
  },
@@ -1255,8 +1255,8 @@
     {
      "term": "styloid process",
      "zh": null,
-     "kind": "exact",
-     "model": "Right styloid process",
+     "kind": "contained",
+     "model": "Right styloid process of radius",
      "source": "paokao",
      "system": "skeletal"
     },
@@ -3883,8 +3883,8 @@
     {
      "term": "styloid process",
      "zh": "莖突",
-     "kind": "exact",
-     "model": "Right styloid process",
+     "kind": "contained",
+     "model": "Right styloid process of radius",
      "source": "paokao",
      "system": "skeletal"
     },
@@ -4429,6 +4429,22 @@
      "system": "sensory"
     },
     {
+     "term": "Pterygopalatine ganglion",
+     "zh": null,
+     "kind": "exact",
+     "model": "Left pterygopalatine ganglion",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
+     "term": "submandibular ganglion",
+     "zh": null,
+     "kind": "exact",
+     "model": "Left submandibular ganglion",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
      "term": "Vestibulocochlear nerve",
      "zh": null,
      "kind": "exact",
@@ -4483,6 +4499,14 @@
      "model": "Roots of brachial plexus",
      "source": "nerve",
      "system": "nervous"
+    },
+    {
+     "term": "prevertebral ganglion",
+     "zh": null,
+     "kind": "contained",
+     "model": "Prevertebral fascia",
+     "source": "paokao",
+     "system": "connective"
     },
     {
      "term": "pelvic splanchnic nerve",
@@ -4688,15 +4712,7 @@
      "zh": null
     },
     {
-     "term": "Pterygopalatine ganglion",
-     "zh": null
-    },
-    {
      "term": "superior salivary nucleus",
-     "zh": null
-    },
-    {
-     "term": "submandibular ganglion",
      "zh": null
     },
     {
@@ -4741,10 +4757,6 @@
     },
     {
      "term": "Postganglionic neuron Automatic ganglion",
-     "zh": null
-    },
-    {
-     "term": "prevertebral ganglion",
      "zh": null
     },
     {
@@ -5548,8 +5560,8 @@
      "term": "Meningeal Branch",
      "zh": null,
      "kind": "contained",
-     "model": "Meningeal branch of maxillary nerve",
-     "source": "nerve",
+     "model": "Left meningeal branch of mandibular nerve",
+     "source": "paokao",
      "system": "nervous"
     },
     {
@@ -7665,6 +7677,14 @@
      "system": "muscular"
     },
     {
+     "term": "prevertebral",
+     "zh": "椎前",
+     "kind": "contained",
+     "model": "Prevertebral fascia",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "pubic region",
      "zh": "恥骨區",
      "kind": "contained",
@@ -8130,10 +8150,6 @@
     {
      "term": "postsynaptic",
      "zh": "突觸後"
-    },
-    {
-     "term": "prevertebral",
-     "zh": "椎前"
     },
     {
      "term": "preaortic",
@@ -11543,18 +11559,50 @@
     {
      "term": "Angular v",
      "zh": "角靜脈",
-     "kind": "contained",
-     "model": "Left angular gyrus",
-     "source": "atlas",
-     "system": "nervous"
+     "kind": "exact",
+     "model": "Left angular vein",
+     "source": "paokao",
+     "system": "venous"
     },
     {
      "term": "supraorbital v",
      "zh": "眶上靜脈",
-     "kind": "contained",
-     "model": "Right supraorbital foramen",
+     "kind": "exact",
+     "model": "Left supraorbital vein",
      "source": "paokao",
-     "system": "skeletal"
+     "system": "venous"
+    },
+    {
+     "term": "supratrochlear v",
+     "zh": "滑車上靜脈",
+     "kind": "exact",
+     "model": "Left supratrochlear vein",
+     "source": "paokao",
+     "system": "venous"
+    },
+    {
+     "term": "Superior labial v",
+     "zh": "上唇靜脈",
+     "kind": "exact",
+     "model": "Left superior labial vein",
+     "source": "paokao",
+     "system": "venous"
+    },
+    {
+     "term": "Inferior labial v",
+     "zh": "下唇靜脈",
+     "kind": "exact",
+     "model": "Left inferior labial vein",
+     "source": "paokao",
+     "system": "venous"
+    },
+    {
+     "term": "Retromandibular vein",
+     "zh": "下頷後靜脈",
+     "kind": "exact",
+     "model": "Left retromandibular vein",
+     "source": "paokao",
+     "system": "venous"
     },
     {
      "term": "Internal jugular vein",
@@ -11575,26 +11623,34 @@
     {
      "term": "Angular vein",
      "zh": "角靜脈",
-     "kind": "contained",
-     "model": "Left angular gyrus",
-     "source": "atlas",
-     "system": "nervous"
+     "kind": "exact",
+     "model": "Left angular vein",
+     "source": "paokao",
+     "system": "venous"
     },
     {
      "term": "Superficial temporal vein",
      "zh": "淺顳靜脈",
-     "kind": "contained",
-     "model": "Left frontal branch of superficial temporal artery",
+     "kind": "exact",
+     "model": "Left superficial temporal vein",
      "source": "paokao",
-     "system": "arterial"
+     "system": "venous"
     },
     {
      "term": "Maxillary vein",
      "zh": "上頷靜脈",
-     "kind": "contained",
-     "model": "Meningeal branch of maxillary nerve",
-     "source": "nerve",
-     "system": "nervous"
+     "kind": "exact",
+     "model": "Left maxillary vein",
+     "source": "paokao",
+     "system": "venous"
+    },
+    {
+     "term": "Posterior auricular vein",
+     "zh": "耳後靜脈",
+     "kind": "exact",
+     "model": "Left posterior auricular vein",
+     "source": "paokao",
+     "system": "venous"
     },
     {
      "term": "External jugular vein",
@@ -11677,11 +11733,27 @@
      "system": "arterial"
     },
     {
+     "term": "Auriculotemporal nerve",
+     "zh": "耳顳神經",
+     "kind": "exact",
+     "model": "Left auriculotemporal nerve",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
      "term": "Great auricular nerve",
      "zh": "大耳神經",
      "kind": "exact",
      "model": "Great auricular nerve",
      "source": "nerve",
+     "system": "nervous"
+    },
+    {
+     "term": "Otic ganglion",
+     "zh": null,
+     "kind": "exact",
+     "model": "Left otic ganglion",
+     "source": "paokao",
      "system": "nervous"
     },
     {
@@ -11771,6 +11843,22 @@
      "model": "Hepatovenous segment VII",
      "source": "atlas",
      "system": "digestive"
+    },
+    {
+     "term": "pterygopalatine ganglion",
+     "zh": null,
+     "kind": "exact",
+     "model": "Left pterygopalatine ganglion",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
+     "term": "submandibular ganglion",
+     "zh": null,
+     "kind": "exact",
+     "model": "Left submandibular ganglion",
+     "source": "paokao",
+     "system": "nervous"
     },
     {
      "term": "submandibular glands",
@@ -11996,43 +12084,15 @@
      "zh": "耳肌"
     },
     {
-     "term": "supratrochlear v",
-     "zh": "滑車上靜脈"
-    },
-    {
      "term": "Lateral nasal v",
      "zh": "走一路收集鼻外側靜脈"
-    },
-    {
-     "term": "Superior labial v",
-     "zh": "上唇靜脈"
-    },
-    {
-     "term": "Inferior labial v",
-     "zh": "下唇靜脈"
-    },
-    {
-     "term": "Retromandibular vein",
-     "zh": "下頷後靜脈"
     },
     {
      "term": "Superior ophthalmic vein",
      "zh": "上眼靜脈"
     },
     {
-     "term": "Posterior auricular vein",
-     "zh": "耳後靜脈"
-    },
-    {
      "term": "Danger Triangle",
-     "zh": null
-    },
-    {
-     "term": "Auriculotemporal nerve",
-     "zh": "耳顳神經"
-    },
-    {
-     "term": "Otic ganglion",
      "zh": null
     },
     {
@@ -12088,19 +12148,11 @@
      "zh": null
     },
     {
-     "term": "pterygopalatine ganglion",
-     "zh": null
-    },
-    {
      "term": "sublingual salivary gland",
      "zh": null
     },
     {
      "term": "lacrimal gland D. IX nerve",
-     "zh": null
-    },
-    {
-     "term": "submandibular ganglion",
      "zh": null
     },
     {
@@ -12305,6 +12357,14 @@
      "system": "skeletal"
     },
     {
+     "term": "auriculotemporal nerve",
+     "zh": "耳顳神經",
+     "kind": "exact",
+     "model": "Left auriculotemporal nerve",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
      "term": "temporalis muscle",
      "zh": "顳肌",
      "kind": "exact",
@@ -12327,6 +12387,14 @@
      "model": "Right coronoid process of mandible",
      "source": "paokao",
      "system": "skeletal"
+    },
+    {
+     "term": "deep temporal nerve",
+     "zh": "深顳神經",
+     "kind": "exact",
+     "model": "Left deep temporal nerve",
+     "source": "paokao",
+     "system": "nervous"
     },
     {
      "term": "nerve to temporalis muscle",
@@ -12371,8 +12439,8 @@
     {
      "term": "styloid process",
      "zh": "莖突",
-     "kind": "exact",
-     "model": "Right styloid process",
+     "kind": "contained",
+     "model": "Right styloid process of radius",
      "source": "paokao",
      "system": "skeletal"
     },
@@ -12407,6 +12475,14 @@
      "model": "Lower head of right lateral pterygoid",
      "source": "facial",
      "system": "muscular"
+    },
+    {
+     "term": "Otic ganglion",
+     "zh": "耳神經節",
+     "kind": "exact",
+     "model": "Left otic ganglion",
+     "source": "paokao",
+     "system": "nervous"
     },
     {
      "term": "mastication m",
@@ -12460,8 +12536,8 @@
      "term": "Meningeal nerve",
      "zh": "腦膜分支",
      "kind": "contained",
-     "model": "Meningeal branch of maxillary nerve",
-     "source": "nerve",
+     "model": "Left meningeal branch of mandibular nerve",
+     "source": "paokao",
      "system": "nervous"
     },
     {
@@ -12555,9 +12631,9 @@
     {
      "term": "geniculate ganglion",
      "zh": "來自膝狀神經節",
-     "kind": "contained",
-     "model": "Left lateral geniculate body",
-     "source": "atlas",
+     "kind": "exact",
+     "model": "Left geniculate ganglion",
+     "source": "paokao",
      "system": "nervous"
     },
     {
@@ -12598,6 +12674,14 @@
      "kind": "exact",
      "model": "Great auricular nerve",
      "source": "nerve",
+     "system": "nervous"
+    },
+    {
+     "term": "Lesser petrosal nerve",
+     "zh": "小岩神經",
+     "kind": "exact",
+     "model": "Left lesser petrosal nerve",
+     "source": "paokao",
      "system": "nervous"
     },
     {
@@ -12667,10 +12751,18 @@
     {
      "term": "maxillary v",
      "zh": "叢血液回流入上頷靜脈",
-     "kind": "contained",
-     "model": "Meningeal branch of maxillary nerve",
-     "source": "nerve",
-     "system": "nervous"
+     "kind": "exact",
+     "model": "Left maxillary vein",
+     "source": "paokao",
+     "system": "venous"
+    },
+    {
+     "term": "retromandibular v",
+     "zh": "匯流至下頷後靜脈",
+     "kind": "exact",
+     "model": "Left retromandibular vein",
+     "source": "paokao",
+     "system": "venous"
     },
     {
      "term": "Sphenoid bone",
@@ -12745,6 +12837,14 @@
      "system": "nervous"
     },
     {
+     "term": "Pterygopalatine ganglion",
+     "zh": "翼顎神經節",
+     "kind": "exact",
+     "model": "Left pterygopalatine ganglion",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
      "term": "part of the maxillary artery",
      "zh": null,
      "kind": "exact",
@@ -12764,17 +12864,33 @@
      "term": "Meningeal branch",
      "zh": "腦膜支",
      "kind": "contained",
-     "model": "Meningeal branch of maxillary nerve",
-     "source": "nerve",
+     "model": "Left meningeal branch of mandibular nerve",
+     "source": "paokao",
      "system": "nervous"
     },
     {
      "term": "Zygomatic nerve",
      "zh": "顴神經",
-     "kind": "contained",
-     "model": "Right zygomaticus major",
-     "source": "facial",
-     "system": "muscular"
+     "kind": "exact",
+     "model": "Left zygomatic nerve",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
+     "term": "Zygomaticotemporal nerve",
+     "zh": "顴顳神經",
+     "kind": "exact",
+     "model": "Left zygomaticotemporal nerve",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
+     "term": "Zygomaticofacial nerve",
+     "zh": "顴面神經",
+     "kind": "exact",
+     "model": "Left zygomaticofacial nerve",
+     "source": "paokao",
+     "system": "nervous"
     },
     {
      "term": "Infraorbital nerve",
@@ -12817,12 +12933,20 @@
      "system": "respiratory"
     },
     {
+     "term": "nasopalatine n",
+     "zh": "鼻顎神經",
+     "kind": "exact",
+     "model": "Left nasopalatine nerve",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
      "term": "Lesser palatine n",
      "zh": null,
-     "kind": "contained",
-     "model": "Right lesser palatine foramen",
+     "kind": "exact",
+     "model": "Left lesser palatine nerve",
      "source": "paokao",
-     "system": "skeletal"
+     "system": "nervous"
     },
     {
      "term": "Lacrimal gland",
@@ -12831,6 +12955,22 @@
      "model": "Left lacrimal gland",
      "source": "atlas",
      "system": "sensory"
+    },
+    {
+     "term": "Deep petrosal nerve",
+     "zh": "深岩神經",
+     "kind": "exact",
+     "model": "Left deep petrosal nerve",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
+     "term": "Greater petrosal nerve",
+     "zh": null,
+     "kind": "exact",
+     "model": "Left greater petrosal nerve",
+     "source": "paokao",
+     "system": "nervous"
     },
     {
      "term": "Nerve of pterygoid canal",
@@ -12846,6 +12986,22 @@
      "kind": "exact",
      "model": "Left lacrimal nerve",
      "source": "atlas",
+     "system": "nervous"
+    },
+    {
+     "term": "Greater petrosal n",
+     "zh": null,
+     "kind": "exact",
+     "model": "Left greater petrosal nerve",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
+     "term": "Deep petrosal n",
+     "zh": null,
+     "kind": "exact",
+     "model": "Left deep petrosal nerve",
+     "source": "paokao",
      "system": "nervous"
     },
     {
@@ -12868,9 +13024,9 @@
      "term": "palatine artery",
      "zh": null,
      "kind": "contained",
-     "model": "Right greater palatine foramen",
+     "model": "Left ascending palatine artery",
      "source": "paokao",
-     "system": "skeletal"
+     "system": "arterial"
     },
     {
      "term": "Lesser palatine artery",
@@ -12961,6 +13117,14 @@
      "system": "arterial"
     },
     {
+     "term": "auriculotemporal n",
+     "zh": "主要以耳顳神經",
+     "kind": "exact",
+     "model": "Left auriculotemporal nerve",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
      "term": "medial pterygoid m",
      "zh": null,
      "kind": "exact",
@@ -12985,12 +13149,36 @@
      "system": "venous"
     },
     {
+     "term": "Retromandibular vein",
+     "zh": null,
+     "kind": "exact",
+     "model": "Left retromandibular vein",
+     "source": "paokao",
+     "system": "venous"
+    },
+    {
      "term": "external jugular vein",
      "zh": null,
      "kind": "exact",
      "model": "Left external jugular vein",
      "source": "paokao",
      "system": "venous"
+    },
+    {
+     "term": "Lesser Petrosal N",
+     "zh": null,
+     "kind": "exact",
+     "model": "Left lesser petrosal nerve",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
+     "term": "N B. Lesser Petrosal N",
+     "zh": null,
+     "kind": "exact",
+     "model": "Left lesser petrosal nerve",
+     "source": "paokao",
+     "system": "nervous"
     },
     {
      "term": "the infraorbital artery",
@@ -13103,6 +13291,14 @@
      "model": "Hepatovenous segment VII",
      "source": "atlas",
      "system": "digestive"
+    },
+    {
+     "term": "submandibular ganglion",
+     "zh": null,
+     "kind": "exact",
+     "model": "Left submandibular ganglion",
+     "source": "paokao",
+     "system": "nervous"
     },
     {
      "term": "submandibular glands",
@@ -13248,10 +13444,6 @@
      "zh": null
     },
     {
-     "term": "auriculotemporal nerve",
-     "zh": "耳顳神經"
-    },
-    {
      "term": "temporalis fascia",
      "zh": null
     },
@@ -13262,14 +13454,6 @@
     {
      "term": "II. III. IV. V",
      "zh": null
-    },
-    {
-     "term": "deep temporal nerve",
-     "zh": "深顳神經"
-    },
-    {
-     "term": "Otic ganglion",
-     "zh": "耳神經節"
     },
     {
      "term": "Trigeminal ganglion",
@@ -13294,10 +13478,6 @@
     {
      "term": "Tympanic plexus",
      "zh": "鼓室神經叢"
-    },
-    {
-     "term": "Lesser petrosal nerve",
-     "zh": "小岩神經"
     },
     {
      "term": "deep auricular a",
@@ -13336,28 +13516,12 @@
      "zh": "導靜脈"
     },
     {
-     "term": "retromandibular v",
-     "zh": "匯流至下頷後靜脈"
-    },
-    {
      "term": "Nasal cavity",
      "zh": "鼻腔"
     },
     {
      "term": "roof of oral cavity",
      "zh": "口腔頂部"
-    },
-    {
-     "term": "Pterygopalatine ganglion",
-     "zh": "翼顎神經節"
-    },
-    {
-     "term": "Zygomaticotemporal nerve",
-     "zh": "顴顳神經"
-    },
-    {
-     "term": "Zygomaticofacial nerve",
-     "zh": "顴面神經"
     },
     {
      "term": "Posterior superior alveolar nerve",
@@ -13376,10 +13540,6 @@
      "zh": null
     },
     {
-     "term": "nasopalatine n",
-     "zh": "鼻顎神經"
-    },
-    {
      "term": "Parasympathetic ganglion",
      "zh": "屬於副交感神經節"
     },
@@ -13392,14 +13552,6 @@
      "zh": null
     },
     {
-     "term": "Deep petrosal nerve",
-     "zh": "深岩神經"
-    },
-    {
-     "term": "Greater petrosal nerve",
-     "zh": null
-    },
-    {
      "term": "Vidian nerve",
      "zh": null
     },
@@ -13408,15 +13560,7 @@
      "zh": "神經節內"
     },
     {
-     "term": "Greater petrosal n",
-     "zh": null
-    },
-    {
      "term": "sup. cervical sympathetic ganglion",
-     "zh": null
-    },
-    {
-     "term": "Deep petrosal n",
      "zh": null
     },
     {
@@ -13456,19 +13600,11 @@
      "zh": "屬於滑關節"
     },
     {
-     "term": "auriculotemporal n",
-     "zh": "主要以耳顳神經"
-    },
-    {
      "term": "infrahyoid m",
      "zh": null
     },
     {
      "term": "deepest in the parotid gland",
-     "zh": null
-    },
-    {
-     "term": "Retromandibular vein",
      "zh": null
     },
     {
@@ -13485,14 +13621,6 @@
     },
     {
      "term": "fibers innvervating the Parotid Gland",
-     "zh": null
-    },
-    {
-     "term": "Lesser Petrosal N",
-     "zh": null
-    },
-    {
-     "term": "N B. Lesser Petrosal N",
      "zh": null
     },
     {
@@ -13585,10 +13713,6 @@
     },
     {
      "term": "lacrimal gland D. IX nerve",
-     "zh": null
-    },
-    {
-     "term": "submandibular ganglion",
      "zh": null
     },
     {
@@ -13757,6 +13881,22 @@
      "system": "muscular"
     },
     {
+     "term": "Prevertebral Fascia",
+     "zh": "頸部深筋膜的椎前層",
+     "kind": "exact",
+     "model": "Prevertebral fascia",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
+     "term": "Pretracheal Fascia",
+     "zh": "頸部深筋膜的氣管前層",
+     "kind": "exact",
+     "model": "Pretracheal fascia",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "Digastric m",
      "zh": null,
      "kind": "exact",
@@ -13866,6 +14006,14 @@
      "kind": "exact",
      "model": "Lesser occipital nerve",
      "source": "nerve",
+     "system": "nervous"
+    },
+    {
+     "term": "Supraclavicular n",
+     "zh": "鎖骨上神經",
+     "kind": "exact",
+     "model": "Left supraclavicular nerves",
+     "source": "paokao",
      "system": "nervous"
     },
     {
@@ -14111,10 +14259,10 @@
     {
      "term": "Superior laryngeal a",
      "zh": "上喉動脈",
-     "kind": "contained",
-     "model": "Left internal branch of superior laryngeal nerve",
+     "kind": "exact",
+     "model": "Left superior laryngeal artery",
      "source": "paokao",
-     "system": "nervous"
+     "system": "arterial"
     },
     {
      "term": "Hypoglossal n",
@@ -14122,6 +14270,14 @@
      "kind": "exact",
      "model": "Hypoglossal nerve (XII)",
      "source": "nerve",
+     "system": "nervous"
+    },
+    {
+     "term": "Spinal accessory n",
+     "zh": "副神經",
+     "kind": "contained",
+     "model": "Left spinal root of accessory nerve",
+     "source": "paokao",
      "system": "nervous"
     },
     {
@@ -14429,6 +14585,14 @@
      "system": "nervous"
     },
     {
+     "term": "Supraclavicular nerve",
+     "zh": null,
+     "kind": "exact",
+     "model": "Left supraclavicular nerves",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
      "term": "Ant. jugular vein",
      "zh": null,
      "kind": "exact",
@@ -14584,14 +14748,6 @@
      "zh": "頸部深筋膜的包覆層"
     },
     {
-     "term": "Prevertebral Fascia",
-     "zh": "頸部深筋膜的椎前層"
-    },
-    {
-     "term": "Pretracheal Fascia",
-     "zh": "頸部深筋膜的氣管前層"
-    },
-    {
      "term": "greater Occipital triangle cervical a",
      "zh": null
     },
@@ -14604,16 +14760,8 @@
      "zh": null
     },
     {
-     "term": "Supraclavicular n",
-     "zh": "鎖骨上神經"
-    },
-    {
      "term": "Middle Scalene m",
      "zh": "中斜角肌"
-    },
-    {
-     "term": "Spinal accessory n",
-     "zh": "副神經"
     },
     {
      "term": "Commom facial v",
@@ -14685,10 +14833,6 @@
     },
     {
      "term": "ansa cervicalis D. sympathetic trunk",
-     "zh": null
-    },
-    {
-     "term": "Supraclavicular nerve",
      "zh": null
     },
     {
@@ -16689,6 +16833,14 @@
      "system": "nervous"
     },
     {
+     "term": "Auriculotemporal n",
+     "zh": "耳顳神經",
+     "kind": "exact",
+     "model": "Left auriculotemporal nerve",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
      "term": "Vagus n",
      "zh": "迷走神經",
      "kind": "exact",
@@ -17040,10 +17192,6 @@
      "zh": "鼓膜"
     },
     {
-     "term": "Auriculotemporal n",
-     "zh": "耳顳神經"
-    },
-    {
      "term": "Superior tarsal muscle",
      "zh": null
     },
@@ -17317,6 +17465,22 @@
      "system": "nervous"
     },
     {
+     "term": "Tonsillar a",
+     "zh": "扁桃體動脈",
+     "kind": "contained",
+     "model": "Left tonsillar branch of facial artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
+     "term": "Ascending palatine a",
+     "zh": "升顎動脈",
+     "kind": "exact",
+     "model": "Left ascending palatine artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Glossopharyngeal n",
      "zh": null,
      "kind": "exact",
@@ -17347,6 +17511,14 @@
      "model": "Left palatopharyngeus",
      "source": "atlas",
      "system": "muscular"
+    },
+    {
+     "term": "Tonsillar br. Of facial a",
+     "zh": null,
+     "kind": "exact",
+     "model": "Left tonsillar branch of facial artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "Sytlopharyngeus m",
@@ -17419,6 +17591,14 @@
      "model": "Right carotid canal",
      "source": "paokao",
      "system": "skeletal"
+    },
+    {
+     "term": "Otic ganglion",
+     "zh": "腮腺中的耳下腺",
+     "kind": "exact",
+     "model": "Left otic ganglion",
+     "source": "paokao",
+     "system": "nervous"
     },
     {
      "term": "ext. laryngeal n",
@@ -17579,6 +17759,14 @@
      "model": "Inferior oblique part of left longus colli",
      "source": "atlas",
      "system": "muscular"
+    },
+    {
+     "term": "prevertebral fascia",
+     "zh": null,
+     "kind": "exact",
+     "model": "Prevertebral fascia",
+     "source": "paokao",
+     "system": "connective"
     },
     {
      "term": "common carotid artery",
@@ -17860,14 +18048,6 @@
      "zh": "內胸動脈分支"
     },
     {
-     "term": "Tonsillar a",
-     "zh": "扁桃體動脈"
-    },
-    {
-     "term": "Ascending palatine a",
-     "zh": "升顎動脈"
-    },
-    {
      "term": "Levator veli palatine m",
      "zh": null
     },
@@ -17882,10 +18062,6 @@
     {
      "term": "Palatopharyngeal arch",
      "zh": "顎咽弓"
-    },
-    {
-     "term": "Tonsillar br. Of facial a",
-     "zh": null
     },
     {
      "term": "Glossalpharyngeal n",
@@ -17906,10 +18082,6 @@
     {
      "term": "Sup. Cervical sympathetic ganglion",
      "zh": "交感神經的上頸神經節"
-    },
-    {
-     "term": "Otic ganglion",
-     "zh": "腮腺中的耳下腺"
     },
     {
      "term": "Carotid triangle A",
@@ -17933,10 +18105,6 @@
     },
     {
      "term": "deep cervical lymph nodes",
-     "zh": null
-    },
-    {
-     "term": "prevertebral fascia",
      "zh": null
     },
     {
