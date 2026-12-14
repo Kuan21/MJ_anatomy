@@ -1,7 +1,7 @@
 # Quiz 第三級額外接受的答案
 
 此檔由 `node scripts/report-quiz-accepted-names.mjs` 產生，請勿手改。除了構造自己的英文名、中文名、括號內別名與同義詞表（`app/quiz/synonyms.ts`，列在 REVIEW_LOG）之外，第三級與學習關卡還接受下列寫法；群名只算「接近」並列入錯題。左右兩側同一規則，只列一側。
-合計 281 個構造有額外接受的寫法。
+合計 284 個構造有額外接受的寫法。
 
 
 ## 下肢（lower）：40 個構造
@@ -336,12 +336,15 @@
 | Right lumbar part of sympathetic trunk | 右交感神經幹腰段 | sympathetic trunk（整條肌肉） |  |
 | Esophageal branch of left gastric artery | 左胃動脈食道支 | Left esophageal branch of gastric artery |  |
 
-## 骨盆與會陰（pelvis）：4 個構造
+## 骨盆與會陰（pelvis）：7 個構造
 
 | 題目 | 中文 | 也接受 | 只算接近 |
 | --- | --- | --- | --- |
 | Right hip bone | 右髖骨 | Right coxal bone |  |
 | Right greater vestibular gland | 右大前庭腺 | 右大前庭腺（巴氏腺） |  |
+| Subcutaneous part of external anal sphincter | 肛門外括約肌皮下部 |  | external anal sphincter（整條肌肉，必須寫頭） |
+| Superficial part of external anal sphincter | 肛門外括約肌淺部 |  | external anal sphincter（整條肌肉，必須寫頭） |
+| Deep part of external anal sphincter | 肛門外括約肌深部 |  | external anal sphincter（整條肌肉，必須寫頭） |
 | Right infundibulum of uterine tube | 右輸卵管漏斗 | 右輸卵管漏斗部 |  |
 | Left levator ani | 左提肛肌 | 左肌肉（levator ani） |  |
 

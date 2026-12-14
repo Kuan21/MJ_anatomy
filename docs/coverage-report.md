@@ -6,10 +6,10 @@
 
 | 類別 | 不重複詞數 | 意思 |
 |---|---|---|
-| 一、已有 | 1398 | 模型有，而且可以用搜尋／圖層揀到 |
+| 一、已有 | 1466 | 模型有，而且可以用搜尋／圖層揀到 |
 | 二、模型有但 UI 搵唔到 | 0 | 模型有幾何，但搜尋唔到（見下面清單；已修好者會喺「修復」一節列明） |
-| 三、模型冇 | 990 | 交俾第 2 部分補模型 |
-| 骨性標誌 | 215 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
+| 三、模型冇 | 937 | 交俾第 2 部分補模型 |
+| 骨性標誌 | 200 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
 | 雜訊（已略去） | 650 | 唔係解剖結構 |
 
 ## 闊背肌（Latissimus dorsi）點解搵唔到
@@ -35,7 +35,7 @@
 
 ## 背部/上肢/胸腔/下肢（跑考摘要）　`115-1_第一次跑考摘要`
 
-已有 443　·　UI 搵唔到 0　·　模型冇 36　·　骨標誌 10　·　雜訊 79
+已有 444　·　UI 搵唔到 0　·　模型冇 35　·　骨標誌 10　·　雜訊 79
 
 **三、模型冇**
 
@@ -59,7 +59,6 @@
 - middle subscapular nerve
 - lower subscapular nerve
 - teres major Terminal branch
-- peripheral nerve
 - Subscapular m
 - Dorsal interosseous m
 - Palmar interosseous m
@@ -168,7 +167,7 @@
 
 ## 生殖系統＋喉　`20250411_解剖_生殖系統_曾__喉部_陳___W8`
 
-已有 41　·　UI 搵唔到 0　·　模型冇 57　·　骨標誌 6　·　雜訊 17
+已有 43　·　UI 搵唔到 0　·　模型冇 57　·　骨標誌 4　·　雜訊 17
 
 **三、模型冇**
 
@@ -272,7 +271,7 @@
 
 ## 腹部 III　`20250606_解剖_腹部III_謝___W16`
 
-已有 140　·　UI 搵唔到 0　·　模型冇 115　·　骨標誌 4　·　雜訊 33
+已有 142　·　UI 搵唔到 0　·　模型冇 113　·　骨標誌 4　·　雜訊 33
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -313,8 +312,6 @@
 - Right gonadal vein（右生殖腺靜脈）
 - Cystic vein（膽囊靜脈）
 - Bile duct（膽汁則會由膽管）
-- Middle rectal veins
-- Inferior rectal veins（下直腸靜脈）
 - Right jugular trunk（頭部和頸部的右側）
 - Left jugular trunk（頭部和頸部的左側）
 - Right subclavian trunk（右鎖骨下幹）
@@ -402,11 +399,13 @@
 
 ## 下肢 I（骨、臀部）　`Anatomy_Lower_Limb_Lin_CH_Part_I_bones_and_gluteal_region_bb15ebc7f24f0b132626748650ed9648_2`
 
-已有 46　·　UI 搵唔到 0　·　模型冇 48　·　骨標誌 39　·　雜訊 42
+已有 50　·　UI 搵唔到 0　·　模型冇 48　·　骨標誌 35　·　雜訊 42
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
 - superior and inferior gluteal a → Right superior gluteal artery［specific］
+- anterior and posterior gluteal line → Right posterior gluteal line［specific］
+- anterior and inferior gluteal line → Right anterior gluteal line［specific］
 - deep to sciatic n → Sciatic nerve［specific］
 
 **三、模型冇**
@@ -587,7 +586,7 @@
 
 ## 胸部 I（胸壁、乳房）　`解剖_0908-3`
 
-已有 57　·　UI 搵唔到 0　·　模型冇 54　·　骨標誌 25　·　雜訊 28
+已有 58　·　UI 搵唔到 0　·　模型冇 53　·　骨標誌 25　·　雜訊 28
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -609,7 +608,6 @@
 - broncomediastinal trunk（膈淋巴幹）
 - synovial joint
 - Intercostal space（肋間）
-- Transverse ridge（橫脊）
 - Costal joints and ligaments（肋骨相關的關節和韌帶）
 - costovertebral joints
 - synovial joints（屬於滑液關節）
@@ -655,7 +653,7 @@
 
 ## 頭部 I（顏面、腮腺、頭皮）　`解剖_0929`
 
-已有 98　·　UI 搵唔到 0　·　模型冇 58　·　骨標誌 7　·　雜訊 35
+已有 99　·　UI 搵唔到 0　·　模型冇 57　·　骨標誌 7　·　雜訊 35
 
 **三、模型冇**
 
@@ -663,7 +661,6 @@
 - Mimetic muscle
 - Upper group of oral muscles
 - Lower group of oral muscles
-- Auricular muscles（耳肌）
 - supratrochlear v（滑車上靜脈）
 - Lateral nasal v（走一路收集鼻外側靜脈）
 - Superior labial v（上唇靜脈）
@@ -898,12 +895,11 @@
 
 ## 骨盆會陰 I　`解剖_1110`
 
-已有 110　·　UI 搵唔到 0　·　模型冇 103　·　骨標誌 13　·　雜訊 33
+已有 142　·　UI 搵唔到 0　·　模型冇 78　·　骨標誌 6　·　雜訊 33
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
 - inferior to the pudendal nerve → Pudendal nerve［specific］
-- proximal urethra → Urethra［specific］
 
 **三、模型冇**
 
@@ -919,41 +915,30 @@
 - Ejaculatory duct（射精管）
 - Median umbilical lig（韌帶）
 - Detrusor m（逼尿肌）
-- Internal urethral orifice（下方頂點為內尿道開口）
 - Pubovesical lig（恥骨膀胱韌帶）
 - Puboprostatic lig（恥骨前列腺韌帶）
-- External urethral orifice（尿道外口）
 - Paraurethral glands
-- Rectovesical pouch（直腸膀胱陷凹）
 - broad and round ligaments
 - Umbilical a（臍動脈）
 - Vaginal a（陰道動脈）
-- Middle rectal a（中直腸動脈）
 - Deep circumflex iliac a（深旋髂動脈）
 - Medial umbilical lig（內側臍韌帶）
 - Sup. vesical a（分出上膀胱動脈）
 - Nutrient a
 - accessory obturator a（發出的副閉孔動脈）
-- prostatic a（前列腺動脈）
-- Vaginal br（陰道分支）
 - Badal a（基底動脈）
 - Spiral a（螺旋動脈）
-- Vaginal branch（陰道分支）
 - Tubal br. of ovarian a（卵巢動脈的輸卵管支）
-- Prostatic branch（前列腺支）
-- inferior rectal a（下直腸動脈）
 - Nutrient artery
 - brim. B. The pubic arch
 - bladder B. Pubovesical ligament
 - Douglas D. Rectovesical pouch
-- Middle rectal artery
 - Pubovesical ligament
 - Median umbilical ligament
 - Puboprostatic ligament
 - flexura perinealis A
 - examined through the rectum A
 - Vaginal artery
-- prostatic artery
 - Umbilical artery
 - Obturator internus C. Sacrotuberous ligament
 - Openings of ejaculatory ducts
@@ -975,12 +960,6 @@
 - serosa（漿膜層）
 - submucosa（組織所構成的黏膜下層）
 - intraureteric fold（膀胱褶）
-- intramural part（間質肌部）
-- uvula of bladder（膀胱懸壅垂）
-- prostatic urethra（前列腺尿道）
-- prostatic utricle（小囊開口）
-- spongy urethra（海綿體尿道）
-- bulbar urethra（尿道球腺）
 - spongy urethra in bulb of penis（尿道球部）
 - curvatura infrapubica（恥骨下彎）
 - curvatura prepubica（恥骨前彎）
@@ -990,25 +969,17 @@
 - compressor urethra（尿道壓迫肌）
 - flexura sacralis（直腸薦曲）
 - flexura perinealis（肛管直腸曲）
-- rectal ampulla（直腸壺腹）
-- transverse rectal folds（直腸橫褶）
-- superior transverse rectal fold（上橫褶）
-- middle transverse rectal fold（中橫褶）
-- inferior transverse rectal fold（下橫褶）
 - germinal epithelium（外面由一層生殖上皮）
 - mesometrium（子宮繫膜）
 - peritoneal reflections（腹膜反摺）
-- ureteric fold（輸尿管褶）
 - culdocentesis（後穹窿穿刺）
 - intraperitoneal（腹膜間器官）
 - retroperitoneal（腹膜後器官）
 - subperitoneal（腹膜下器官）
 - patent part（開放部）
-- fundus of bladder（膀胱底）
 - sup. part of vagina（上半部陰道）
 - dorsal a. to the penis/clitoris（陰蒂背動脈）
 - deep a. to the penis/clitoris（陰蒂深動脈）
-- ilium（髂骨）
 - cauda equina（供應馬尾）
 
 ## 頭部 IV　`解剖_1117`
@@ -1089,7 +1060,7 @@
 
 ## 頸部 III　`解剖_1124-2_頸III_`
 
-已有 69　·　UI 搵唔到 0　·　模型冇 40　·　骨標誌 3　·　雜訊 27
+已有 70　·　UI 搵唔到 0　·　模型冇 39　·　骨標誌 3　·　雜訊 27
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -1101,7 +1072,6 @@
 - Tonsillar a（扁桃體動脈）
 - Ascending palatine a（升顎動脈）
 - Levator veli palatine m
-- Orifice
 - Palatoglossal arch（顎舌弓）
 - Palatopharyngeal arch（顎咽弓）
 - Tonsillar br. Of facial a
@@ -1140,40 +1110,25 @@
 
 ## 骨盆會陰 II　`解剖_1201`
 
-已有 117　·　UI 搵唔到 0　·　模型冇 129　·　骨標誌 24　·　雜訊 54
+已有 148　·　UI 搵唔到 0　·　模型冇 102　·　骨標誌 20　·　雜訊 54
 
 **三、模型冇**
 
 - Sup. Vesical a
-- Middle Rectal a（中直腸動脈）
-- Prostatic br（前列腺分支）
 - Vaginal a
-- Inferior Rectal a（下直腸動脈）
 - Spermatic Cord（供應精索）
 - External Spermatic a（外精索動脈）
 - Cremasteric a
 - Cremaster m
 - Deferential a（輸精管動脈）
 - Pubic Tributary vein（恥骨靜脈）
-- Middle Rectal v（中直腸靜脈）
-- Rectal Venous Plexus（藉直腸靜脈叢）
-- Internal Rectal Plexus（內直腸靜脈叢）
-- External Rectal Plexus（而外直腸靜脈叢）
-- Inferior rectal v（下直腸靜脈）
 - superior and inferior vesical veins（下膀胱靜脈）
-- Vesical Plexus（藉膀胱上的膀胱靜脈叢）
 - Vaginal vein（陰道靜脈）
-- Uterine Venous Plexus（子宮中段的子宮靜脈叢）
-- Vaginal Venous Plexus（段的陰道靜脈叢）
-- Ovarian Venous Plexus（其中也包括卵巢靜脈叢）
-- Sacral Venous Plexus（枝流聚集成的薦靜脈叢）
-- Internal Vertebral Venous Plexus
 - Inguinal nodes（鼠蹊淋巴結）
 - Inferior mesenteric nodes（脈流向下腸繫膜淋巴結）
 - Superficial inguinal nodes（淺鼠蹊淋巴結）
 - para-aortic nodes
 - Somatic nerves（非自主神經）
-- Inferior rectal n（首先分出下直腸神經）
 - Posterior scrotal n
 - Coccygeal plexus（尾神經叢）
 - coccygeal n（尾神經）
@@ -1194,16 +1149,11 @@
 - Perineal branches of pudendal n（陰部神經的會陰分支）
 - Superior fascia Deep perineal muscles
 - Intermediate layer A
-- Rectovesical septum（直腸膀胱隔膜）
 - Rectovaginal septum（直腸陰道隔膜）
 - Paraurethral gland
 - Fundiform lig
 - anococcygeal lig（連至尾骨形成肛尾韌帶）
-- Inf. rectal a（下直腸動脈）
-- Inf. rectal v（下直腸靜脈）
-- Inf. rectal n（下直腸神經）
 - bodies of pubic bones（恥骨體）
-- Middle rectal artery
 - Inferior vesical vein
 - Where does the hypogastric nerve
 - plexuses C. Superior hypogastric plexus
@@ -1212,9 +1162,7 @@
 - not branches
 - penis B. Perineal nerve
 - Anterior scrotal nerve
-- Inferior rectal nerve
 - Vaginal artery
-- prostatic artery
 - Umbilical artery
 - Inferior mesenteric lymph nodes
 - Internal iliac lymph nodes
@@ -1223,7 +1171,6 @@
 - sphincters C. Greater vestibular glands
 - If the pudendal nerve
 - contained inside the deep fascia
-- The inferior rectal artery
 - contributes to the perineal membrane
 - diaphragm B. Perineal superficial fascia
 - Superior perineal deep fascia
@@ -1235,10 +1182,8 @@
 - clitoris B. External pudendal nerve
 - Superoposterior rectum
 - Compressor urethrae
-- spongy urethra（海綿體尿道）
 - outside pelvis（骨盆腔外）
 - pelvic viscera（骨盆腔內臟器的靜脈叢）
-- mesorectum（收直腸繫膜）
 - internal vertebral venous plexus, ivvs（薦管中的內側椎靜脈叢）
 - vas deferens（輸尿管）
 - lumbar/para-aortic nodes（上移到腰淋巴結）
@@ -1263,8 +1208,6 @@
 - tunica albuginea（白膜）
 - suspension of the penis（陰莖韌帶）
 - int. anal sphincter（肛門內括約肌）
-- subcutaneous part（皮下層）
-- anal column（肛柱）
 - hindgut（後腸）
 - proctodeum（發育自原肛）
 - recesses（坐骨肛門窩的隱窩）
