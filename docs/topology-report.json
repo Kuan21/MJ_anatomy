@@ -764,6 +764,75 @@
   "status": "ok"
  },
  {
+  "kind": "artery",
+  "side": {
+   "w": "Right",
+   "l": "right",
+   "s": "r",
+   "sx": -1
+  },
+  "child": "Right iliolumbar artery",
+  "parent": "Right internal iliac artery",
+  "status": "mesh missing: Right iliolumbar artery"
+ },
+ {
+  "kind": "artery",
+  "side": {
+   "w": "Left",
+   "l": "left",
+   "s": "l",
+   "sx": 1
+  },
+  "child": "Left iliolumbar artery",
+  "parent": "Left internal iliac artery",
+  "status": "mesh missing: Left iliolumbar artery"
+ },
+ {
+  "kind": "artery",
+  "side": {
+   "w": "Right",
+   "l": "right",
+   "s": "r",
+   "sx": -1
+  },
+  "child": "Right inferior vesical artery",
+  "parent": "Right internal iliac artery",
+  "status": "mesh missing: Right inferior vesical artery"
+ },
+ {
+  "kind": "artery",
+  "side": {
+   "w": "Left",
+   "l": "left",
+   "s": "l",
+   "sx": 1
+  },
+  "child": "Left inferior vesical artery",
+  "parent": "Left internal iliac artery",
+  "status": "mesh missing: Left inferior vesical artery"
+ },
+ {
+  "kind": "artery",
+  "side": null,
+  "child": "Median sacral artery",
+  "parent": "Abdominal aorta",
+  "status": "mesh missing: Median sacral artery"
+ },
+ {
+  "kind": "artery",
+  "side": null,
+  "child": "Esophageal branch of left gastric artery",
+  "parent": "Left gastric artery",
+  "status": "mesh missing: Esophageal branch of left gastric artery"
+ },
+ {
+  "kind": "artery",
+  "side": null,
+  "child": "Esophageal branch of left inferior phrenic artery",
+  "parent": "Left inferior phrenic artery",
+  "status": "mesh missing: Esophageal branch of left inferior phrenic artery"
+ },
+ {
   "child": "Right axillary vein",
   "parent": "Right subclavian vein",
   "gapMm": 0,
@@ -954,5 +1023,74 @@
   "parent": "Left axillary vein",
   "gapMm": 0,
   "status": "ok"
+ },
+ {
+  "kind": "vein",
+  "side": null,
+  "child": "Esophageal vein",
+  "parent": "Left gastric vein",
+  "status": "mesh missing: Esophageal vein"
+ },
+ {
+  "kind": "vein",
+  "side": null,
+  "child": "Lumbar azygos vein",
+  "parent": "Azygos vein",
+  "status": "mesh missing: Lumbar azygos vein"
+ },
+ {
+  "kind": "vein",
+  "side": null,
+  "child": "Lumbar azygos vein",
+  "parent": "Inferior vena cava",
+  "status": "mesh missing: Lumbar azygos vein"
+ },
+ {
+  "kind": "vein",
+  "side": {
+   "w": "Right",
+   "l": "right",
+   "s": "r",
+   "sx": -1
+  },
+  "child": "Right superficial circumflex iliac vein",
+  "parent": "Right great saphenous vein",
+  "status": "mesh missing: Right superficial circumflex iliac vein"
+ },
+ {
+  "kind": "vein",
+  "side": {
+   "w": "Left",
+   "l": "left",
+   "s": "l",
+   "sx": 1
+  },
+  "child": "Left superficial circumflex iliac vein",
+  "parent": "Left great saphenous vein",
+  "status": "mesh missing: Left superficial circumflex iliac vein"
+ },
+ {
+  "kind": "vein",
+  "side": {
+   "w": "Right",
+   "l": "right",
+   "s": "r",
+   "sx": -1
+  },
+  "child": "Right deep circumflex iliac vein",
+  "parent": "Right external iliac vein",
+  "status": "mesh missing: Right deep circumflex iliac vein"
+ },
+ {
+  "kind": "vein",
+  "side": {
+   "w": "Left",
+   "l": "left",
+   "s": "l",
+   "sx": 1
+  },
+  "child": "Left deep circumflex iliac vein",
+  "parent": "Left external iliac vein",
+  "status": "mesh missing: Left deep circumflex iliac vein"
  }
 ]

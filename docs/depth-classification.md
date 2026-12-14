@@ -124,7 +124,7 @@
 - **結締組織**（20）：clavipectoral triangle〔預設〕；fifth costal cartilage〔預設〕；first costal cartilage〔預設〕；fourth costal cartilage〔預設〕；Intervertebral disk of eighth thoracic vertebra〔預設〕；Intervertebral disk of eleventh thoracic vertebra〔預設〕；Intervertebral disk of fifth thoracic vertebra〔預設〕；Intervertebral disk of first thoracic vertebra〔預設〕；Intervertebral disk of fourth thoracic vertebra〔預設〕；Intervertebral disk of ninth thoracic vertebra〔預設〕；Intervertebral disk of second thoracic vertebra〔預設〕；Intervertebral disk of seventh thoracic vertebra〔預設〕；Intervertebral disk of sixth thoracic vertebra〔預設〕；Intervertebral disk of tenth thoracic vertebra〔預設〕；Intervertebral disk of third thoracic vertebra〔預設〕；second costal cartilage〔預設〕；seventh costal cartilage〔預設〕；sixth costal cartilage〔預設〕；suspensory ligament of breast〔預設〕；third costal cartilage〔預設〕
 - **神經**（2）：dorsal ramus of thoracic spinal nerve；posterior cutaneous branch of dorsal ramus of thoracic spinal nerve
 
-## 腹壁（20 個名稱）
+## 腹壁（21 個名稱）
 
 ### 淺層
 
@@ -142,6 +142,7 @@
 - **肌肉**（1）：transversus abdominis
 - **結締組織**（1）：seventh costal cartilage〔預設〕
 - **動脈**（1）：superficial circumflex iliac artery
+- **靜脈**（1）：superficial circumflex iliac vein
 
 ## 歸類可疑、請使用者確認的肌肉
 

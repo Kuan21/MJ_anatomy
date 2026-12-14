@@ -25,6 +25,10 @@ for (const s of region.sections) assert.ok(/[㐀-鿿]/.test(s.label) && !/[A-Za-
 
 // ---- the generated pool
 const catalogue = JSON.parse(fs.readFileSync('public/models/quiz-head-neck.json', 'utf8'));
+// structures that are only drawn with a surface mark (the manubrium behind the jugular notch) are never asked, in any level, lesson or exam: they are not part of the pool the rest of this test counts
+const drawnOnly = catalogue.structures.filter(s => s.viewOnly);
+for (const s of drawnOnly) assert.deepEqual(s.availability, {levels: [], lessons: false, exam: false}, `${s.name}: a drawn-only structure is never asked`);
+catalogue.structures = catalogue.structures.filter(s => !s.viewOnly);
 const report = JSON.parse(fs.readFileSync('.sites-runtime/quiz-head-neck-report.json', 'utf8'));
 assert.equal(catalogue.region, 'head-neck');
 const counts = nameCounts(catalogue), byCategory = {}, bySection = {};

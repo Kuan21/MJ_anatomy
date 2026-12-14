@@ -122,6 +122,7 @@ assert.ok(/gutter\.left - o\.left/.test(side), 'label boxes are placed inside a 
 assert.ok(anim.includes("import '../organ/organ.css'"), 'loading and error messages are styled');
 const main = fs.readFileSync(path.join(root, 'web/main.tsx'), 'utf8'), page = fs.readFileSync(path.join(root, 'app/page.tsx'), 'utf8');
 assert.ok(/lazy\(\(\) => import\('\.\.\/app\/swallow\/swallow-animation'\)\)/.test(main) && main.includes("'#/animation/swallow'"), 'route #/animation/swallow, loaded only when opened');
-assert.ok(page.includes("'#/animation/swallow'") && page.includes('>吞嚥</Button>'), 'button in the atlas');
+const hubData = fs.readFileSync(path.join(root, 'app/detail-hub-data.ts'), 'utf8');
+assert.ok(hubData.includes("'#/animation/swallow'") && hubData.includes("zh: '吞嚥'") && page.includes('<DetailHub'), 'card on the detail-mode entry page of the atlas');
 
 console.log(`swallowing animation: ${STEP_COUNT} steps, ${texts.length} texts, time line checked, ${chosen.length} atlas structures in ${chunks.size} packages (${(gz / 1e6).toFixed(1)} MB), ${sources.length} source files checked`);
