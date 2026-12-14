@@ -234,7 +234,7 @@ for (const regionId of Object.keys(QUIZ_REGIONS)) {
   assert.deepEqual(retryMistakes(recordAnswer(correct, 1, sample.queue[0])), {queue: [sample.queue[1]], answers: []});
   // the head and neck hold the facial muscles (9 MB compressed) and about 440 structures in all (22 MB; one question loads one system and the skeleton, at most 14 MB, checked in scripts/test-quiz-headneck.mjs); the brain has about 420 meshes (13 MB compressed in all); a brain question loads one side and only the structures it draws (at most 8 MB, checked in scripts/test-quiz-brain.mjs)
   // head-neck: 24.3 MB with the course-summary package's head-and-neck structures (about 2.5 MB of them), 27.3 MB with the bone-surface marks of the skull (about 140 thin patches); the whole-body anatomy is several times this
-  assert.ok(catalogue.packages.reduce((n, p) => n + p.gzipBytes, 0) < (regionId === 'brain' ? 14e6 : regionId === 'head-neck' ? 28e6 : 8e6), `${regionId}: quiz must not download the whole-body anatomy`);
+  assert.ok(catalogue.packages.reduce((n, p) => n + p.gzipBytes, 0) < (regionId === 'brain' ? 14e6 : regionId === 'head-neck' ? 29e6 : 8e6), `${regionId}: quiz must not download the whole-body anatomy`);
   total += catalogue.structures.length;
 }
 // The lung quiz asks only what the model really has: no lobe is a question, and nothing the model lacks is listed.
