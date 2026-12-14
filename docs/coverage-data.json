@@ -1,10 +1,10 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1388,
+  "have": 1385,
   "findability": 0,
   "missing": 1003,
-  "landmark": 212,
+  "landmark": 215,
   "noise": 650
  },
  "lectures": [
@@ -4429,14 +4429,6 @@
      "system": "sensory"
     },
     {
-     "term": "Pterygopalatine ganglion",
-     "zh": null,
-     "kind": "contained",
-     "model": "Right pterygopalatine fossa",
-     "source": "paokao",
-     "system": "connective"
-    },
-    {
      "term": "Vestibulocochlear nerve",
      "zh": null,
      "kind": "exact",
@@ -4613,14 +4605,6 @@
      "system": "nervous"
     },
     {
-     "term": "orbits",
-     "zh": "眼眶",
-     "kind": "exact",
-     "model": "Right orbit",
-     "source": "paokao",
-     "system": "connective"
-    },
-    {
      "term": "lateral rectus",
      "zh": "眼部以支配外直肌",
      "kind": "exact",
@@ -4693,6 +4677,10 @@
     },
     {
      "term": "lacrimal and salivary glands",
+     "zh": null
+    },
+    {
+     "term": "Pterygopalatine ganglion",
      "zh": null
     },
     {
@@ -4878,6 +4866,10 @@
     {
      "term": "dorsal midbrain",
      "zh": "中腦的背側面"
+    },
+    {
+     "term": "orbits",
+     "zh": "眼眶"
     },
     {
      "term": "ateral aspect of the face",
@@ -6793,6 +6785,14 @@
      "system": "arterial"
     },
     {
+     "term": "Ovarian arteries",
+     "zh": "卵巢動脈",
+     "kind": "exact",
+     "model": "Right ovarian artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "pyramidal right gland",
      "zh": "金字塔形右腺",
      "kind": "contained",
@@ -7778,10 +7778,6 @@
     {
      "term": "gonadal artery",
      "zh": "生殖腺的分支"
-    },
-    {
-     "term": "Ovarian arteries",
-     "zh": "卵巢動脈"
     },
     {
      "term": "crescent-shaped left gland",
@@ -11765,14 +11761,6 @@
      "system": "digestive"
     },
     {
-     "term": "pterygopalatine ganglion",
-     "zh": null,
-     "kind": "contained",
-     "model": "Right pterygopalatine fossa",
-     "source": "paokao",
-     "system": "connective"
-    },
-    {
      "term": "submandibular glands",
      "zh": null,
      "kind": "exact",
@@ -12080,6 +12068,10 @@
      "zh": null
     },
     {
+     "term": "pterygopalatine ganglion",
+     "zh": null
+    },
+    {
      "term": "sublingual salivary gland",
      "zh": null
     },
@@ -12233,14 +12225,6 @@
    "lecture": "頭部 II",
    "have": [
     {
-     "term": "Pterygopalatine fossa",
-     "zh": "翼顎窩",
-     "kind": "exact",
-     "model": "Right pterygopalatine fossa",
-     "source": "paokao",
-     "system": "connective"
-    },
-    {
      "term": "Temporomandibular Joint",
      "zh": null,
      "kind": "contained",
@@ -12279,14 +12263,6 @@
      "model": "Left zygomatic bone",
      "source": "atlas",
      "system": "skeletal"
-    },
-    {
-     "term": "temporal fossa",
-     "zh": "顳窩",
-     "kind": "exact",
-     "model": "Right temporal fossa",
-     "source": "paokao",
-     "system": "connective"
     },
     {
      "term": "temporalis muscle",
@@ -12343,14 +12319,6 @@
      "model": "Right parotid gland",
      "source": "paokao",
      "system": "digestive"
-    },
-    {
-     "term": "infratemporal fossa",
-     "zh": "顳下窩",
-     "kind": "exact",
-     "model": "Right infratemporal fossa",
-     "source": "paokao",
-     "system": "connective"
     },
     {
      "term": "styloid process",
@@ -12719,14 +12687,6 @@
      "model": "Maxillary nerve",
      "source": "nerve",
      "system": "nervous"
-    },
-    {
-     "term": "Pterygopalatine ganglion",
-     "zh": "翼顎神經節",
-     "kind": "contained",
-     "model": "Right pterygopalatine fossa",
-     "source": "paokao",
-     "system": "connective"
     },
     {
      "term": "part of the maxillary artery",
@@ -13332,6 +13292,10 @@
      "zh": "口腔頂部"
     },
     {
+     "term": "Pterygopalatine ganglion",
+     "zh": "翼顎神經節"
+    },
+    {
      "term": "Zygomaticotemporal nerve",
      "zh": "顴顳神經"
     },
@@ -13658,8 +13622,16 @@
      "zh": null
     },
     {
+     "term": "Pterygopalatine fossa",
+     "zh": "翼顎窩"
+    },
+    {
      "term": "temporal line",
      "zh": "顳線"
+    },
+    {
+     "term": "temporal fossa",
+     "zh": "顳窩"
     },
     {
      "term": "superior temporal line",
@@ -13668,6 +13640,10 @@
     {
      "term": "inferior temporal line",
      "zh": "下顳線"
+    },
+    {
+     "term": "infratemporal fossa",
+     "zh": "顳下窩"
     },
     {
      "term": "Pterygoid venous plexus",
@@ -15057,6 +15033,14 @@
      "system": "serous"
     },
     {
+     "term": "Ovarian a",
+     "zh": "卵巢動脈",
+     "kind": "exact",
+     "model": "Right ovarian artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Superior rectal a",
      "zh": "上直腸動脈",
      "kind": "exact",
@@ -15263,6 +15247,14 @@
      "model": "Right lumbosacral trunk",
      "source": "paokao",
      "system": "nervous"
+    },
+    {
+     "term": "Ovarian artery",
+     "zh": "卵巢動脈",
+     "kind": "exact",
+     "model": "Right ovarian artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "Ovarian br",
@@ -15744,10 +15736,6 @@
      "zh": null
     },
     {
-     "term": "Ovarian a",
-     "zh": "卵巢動脈"
-    },
-    {
      "term": "Median sacral a",
      "zh": "正中薦動脈"
     },
@@ -15830,10 +15818,6 @@
     {
      "term": "Nutrient artery",
      "zh": null
-    },
-    {
-     "term": "Ovarian artery",
-     "zh": "卵巢動脈"
     },
     {
      "term": "brim. B. The pubic arch",
@@ -16837,14 +16821,6 @@
      "system": "muscular"
     },
     {
-     "term": "orbit",
-     "zh": "眼睛由眼眶",
-     "kind": "exact",
-     "model": "Right orbit",
-     "source": "paokao",
-     "system": "connective"
-    },
-    {
      "term": "eyeball",
      "zh": "其中內部包含了眼球",
      "kind": "contained",
@@ -17042,6 +17018,10 @@
     {
      "term": "Dilator pupillae",
      "zh": "瞳孔擴張肌"
+    },
+    {
+     "term": "orbit",
+     "zh": "眼睛由眼眶"
     },
     {
      "term": "pyramid-shaped",
@@ -18017,11 +17997,27 @@
    "lecture": "骨盆會陰 II",
    "have": [
     {
+     "term": "Ovarian a",
+     "zh": "卵巢動脈",
+     "kind": "exact",
+     "model": "Right ovarian artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Sup. rectal a",
      "zh": "上直腸動脈",
      "kind": "exact",
      "model": "Superior rectal artery",
      "source": "atlas",
+     "system": "arterial"
+    },
+    {
+     "term": "Ovarian artery",
+     "zh": "卵巢動脈",
+     "kind": "exact",
+     "model": "Right ovarian artery",
+     "source": "paokao",
      "system": "arterial"
     },
     {
@@ -18860,16 +18856,8 @@
    "findability": [],
    "missing": [
     {
-     "term": "Ovarian a",
-     "zh": "卵巢動脈"
-    },
-    {
      "term": "Median sacral a",
      "zh": "正中薦動脈"
-    },
-    {
-     "term": "Ovarian artery",
-     "zh": "卵巢動脈"
     },
     {
      "term": "Sup. Vesical a",
