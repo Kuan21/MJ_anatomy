@@ -35,7 +35,6 @@ import paraurethralOpenings from '../paokao-structures/paraurethral-openings.mjs
 import headBoneLandmarks from '../paokao-structures/head-bone-landmarks.mjs';
 import occipitalAponeurosis from '../paokao-structures/occipital-aponeurosis.mjs';
 import neckLymphatics from '../paokao-structures/neck-lymphatics.mjs';
-import pelvisRegions from '../paokao-structures/pelvis-regions.mjs';
 import pelvisOrganRegions from '../paokao-structures/pelvis-organ-regions.mjs';
 import pelvisPerineumRegions from '../paokao-structures/pelvis-perineum-regions.mjs';
 import pelvisRegions, {pelvisBoneLandmarks} from '../paokao-structures/pelvis-regions.mjs';
