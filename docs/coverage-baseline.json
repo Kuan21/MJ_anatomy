@@ -18,7 +18,7 @@
   "urinary": 6
  },
  "searchExtras": 545,
- "have": 1385,
+ "have": 1386,
  "missing": [
   "a-p axis",
   "abdomen pei-ling hsieh",
@@ -309,7 +309,6 @@
   "fuses with the deep fascia",
   "ganglion cell",
   "ganglion cell layer",
-  "ganglion impar",
   "general sensory",
   "germinal epithelium",
   "glabella",
@@ -1042,6 +1041,6 @@
   "解剖_1110": 104,
   "解剖_1117": 97,
   "解剖_1124-2_頸III_": 69,
-  "解剖_1201": 107
+  "解剖_1201": 108
  }
 }

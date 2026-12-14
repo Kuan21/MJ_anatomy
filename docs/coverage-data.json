@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1385,
+  "have": 1386,
   "findability": 0,
-  "missing": 1003,
+  "missing": 1002,
   "landmark": 215,
   "noise": 650
  },
@@ -7331,10 +7331,10 @@
     {
      "term": "Renal plexus",
      "zh": "腎動脈上方",
-     "kind": "contained",
-     "model": "Superior segmental branch of right renal artery",
-     "source": "atlas",
-     "system": "arterial"
+     "kind": "exact",
+     "model": "Right renal plexus",
+     "source": "paokao",
+     "system": "nervous"
     },
     {
      "term": "Celiac plexus",
@@ -7355,10 +7355,10 @@
     {
      "term": "Aortic plexus",
      "zh": "主動脈叢",
-     "kind": "contained",
-     "model": "Abdominal aorta",
-     "source": "atlas",
-     "system": "arterial"
+     "kind": "exact",
+     "model": "Aortic plexus",
+     "source": "paokao",
+     "system": "nervous"
     },
     {
      "term": "Superior hypogastric plexus",
@@ -18693,6 +18693,14 @@
      "system": "reproductive"
     },
     {
+     "term": "ganglion impar",
+     "zh": "匯成一個奇神經節經節",
+     "kind": "exact",
+     "model": "Ganglion impar",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
      "term": "pubic symphysis",
      "zh": "恥骨聯合",
      "kind": "exact",
@@ -19282,10 +19290,6 @@
     {
      "term": "lumbar/para-aortic nodes",
      "zh": "上移到腰淋巴結"
-    },
-    {
-     "term": "ganglion impar",
-     "zh": "匯成一個奇神經節經節"
     },
     {
      "term": "vasomotor",
