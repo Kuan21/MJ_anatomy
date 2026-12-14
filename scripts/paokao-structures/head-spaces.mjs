@@ -138,8 +138,20 @@ export default function headSpaces(U) {
   for (const S of SIDES) {
     // ---- temporal fossa: the side of the skull between the temporal line above and the zygomatic arch below
     const tb = bonesOf(S, ['*temporal bone', '*parietal bone', 'Frontal bone', 'Sphenoid bone', '*zygomatic bone']);
-    const tf = surfaceBody(U, tb, (p, n) => p[0] * S.sx > .05 && p[1] > 1.623 && p[1] < 1.70 && p[2] > -.03 && p[2] < .066 && n[0] * S.sx > .45, .018, .02, .004);
-    space(`${S.w} temporal fossa`, `${S.zh}顳窩`, taubin(tf, 8), card(
+    // one continuous dome: the outer surface of those bones is read by rays along x from outside (a height field over y and z), the part between the temporal line above and the zygomatic arch below
+    // is kept, small holes are closed, and the solid stands 18 mm over the bone with its inner face 4 mm inside it
+    const sp = {x0: 1.62, y0: -.036, h: .0018, nx: 48, ny: 60}, N = sp.nx * sp.ny, tfront = new Float32Array(N).fill(NaN), tback = new Float32Array(N).fill(NaN), tt = new Float32Array(N).fill(NaN);
+    for (let j = 0; j < sp.ny; j++) for (let i = 0; i < sp.nx; i++) { const y = sp.x0 + i * sp.h, z = sp.y0 + j * sp.h; if (((y - 1.66) / .042) ** 2 + ((z - .014) / .05) ** 2 > 1) continue; let best = null;   // a fan: the temporal line above, the zygomatic arch below, the frontal process of the zygomatic bone in front
+      
+      for (const b of tb) { const h = U.rayHit(b, [S.sx * .13, y, z], [-S.sx, 0, 0]); if (h && h.point[0] * S.sx > .045 && h.normal[0] * S.sx > .35 && (!best || h.point[0] * S.sx > best)) best = h.point[0] * S.sx; }
+      if (best !== null) tt[j * sp.nx + i] = best; }
+    for (let i = 0; i < sp.nx; i++) { let last = -1; for (let j = 0; j < sp.ny; j++) if (Number.isFinite(tt[j * sp.nx + i])) { if (last >= 0 && j - last > 1 && j - last <= 5) for (let q = last + 1; q < j; q++) tt[q * sp.nx + i] = (tt[last * sp.nx + i] + tt[j * sp.nx + i]) / 2; last = j; } }
+    for (let j = 0; j < sp.ny; j++) { let last = -1; for (let i = 0; i < sp.nx; i++) if (Number.isFinite(tt[j * sp.nx + i])) { if (last >= 0 && i - last > 1 && i - last <= 5) for (let q = last + 1; q < i; q++) tt[j * sp.nx + q] = (tt[j * sp.nx + last] + tt[j * sp.nx + i]) / 2; last = i; } }
+    for (let c = 0; c < N; c++) if (Number.isFinite(tt[c])) { tfront[c] = tt[c] + .018; tback[c] = tt[c] - .004; }
+    const tb0 = spaceBody({...sp, front: tfront, back: tback}, {round: .02, passes: 4}), TP = Float32Array.from(tb0.positions);
+    for (let k = 0; k < TP.length; k += 3) { const a = TP[k], bb = TP[k + 1], t = TP[k + 2]; TP[k] = S.sx * t; TP[k + 1] = a; TP[k + 2] = bb; }
+    const tf = {positions: TP, indices: tb0.indices};
+    space(`${S.w} temporal fossa`, `${S.zh}顳窩`, taubin(tf, 26), card(
       ['The shallow hollow on the side of the skull: its floor is the frontal, parietal and temporal bones and the greater wing of the sphenoid; it is limited above by the temporal lines and below by the zygomatic arch, and in front by the frontal process of the zygomatic bone', '顱側的淺窩：底為額骨、頂骨、顳骨與蝶骨大翼；上界是顳線，下界是顴弓，前界是顴骨額突'],
       ['It is filled by the temporalis muscle and its fascia; the muscle passes down deep to the zygomatic arch into the infratemporal fossa to reach the coronoid process of the mandible. The deep temporal vessels and nerves and the temporal branches lie in it. Drawn here as a schematic dome up to about 18 mm thick', '被顳肌與顳筋膜填滿；顳肌由顴弓深面向下進入顳下窩，附著在下頜骨喙突。深顳血管、神經與顳淺血管分支位在其中。這裡畫成最厚約 18 mm 的示意圓頂'],
       ['The pterion, where the frontal, parietal, temporal and sphenoid bones meet, is the thinnest part of the floor; a blow here can tear the anterior branch of the middle meningeal artery just under the bone', '額骨、頂骨、顳骨與蝶骨交會的翼點是這個窩底最薄處；此處受擊可能撕裂緊貼骨內面的中腦膜動脈前支']));
