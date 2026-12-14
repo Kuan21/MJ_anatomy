@@ -1272,7 +1272,7 @@
 - 尿道外括約肌（External urethral sphincter）：缺 起點、止點、作用、神經支配、血液供應
 - 會陰深橫肌（deep transverse perineal muscle）：缺 起點、止點、作用、神經支配、血液供應
 
-### 神經：5 / 12 項資料完整
+### 神經：6 / 13 項資料完整
 
 - 薦神經叢（sacral plexus）：缺 來源、走向、主要分支、支配範圍
 - 下腹下神經叢（inferior hypogastric plexus）：缺 來源、走向、主要分支、支配範圍
@@ -1302,7 +1302,7 @@
 - 卵巢靜脈（ovarian vein）：缺 主要分支
 - 子宮靜脈（uterine vein）：缺 來源、走向、主要分支、引流範圍
 
-### 腹盆器官構造：38 / 49 項資料完整
+### 腹盆器官構造：39 / 50 項資料完整
 
 - 提肛肌腱弓（Tendinous arch of levator ani）：缺 說明
 - 直腸（Rectum）：缺 說明

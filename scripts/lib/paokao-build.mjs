@@ -28,6 +28,8 @@ import crusPenis from '../paokao-structures/crus-penis.mjs';
 import membranousUrethra from '../paokao-structures/membranous-urethra.mjs';
 import clitoralArtery from '../paokao-structures/clitoral-artery.mjs';
 import bulbourethralGlands from '../paokao-structures/bulbourethral-glands.mjs';
+import clitoralDorsalNerve from '../paokao-structures/clitoral-dorsal-nerve.mjs';
+import vestibularGlandOpenings from '../paokao-structures/vestibular-gland-openings.mjs';
 import headBoneLandmarks from '../paokao-structures/head-bone-landmarks.mjs';
 import occipitalAponeurosis from '../paokao-structures/occipital-aponeurosis.mjs';
 import neckLymphatics from '../paokao-structures/neck-lymphatics.mjs';
@@ -67,6 +69,8 @@ export function buildAll() {
   lateSpecs.push(...abdomenNerves(U, [...specs, ...lateSpecs]));   // ganglion impar, aortic and renal plexuses, white rami T10–L2 (schematic) and thoraco-abdominal nerves (marks), after the plexuses they join; last so earlier ids stay
   lateSpecs.push(...abdomenVessels(U, [...specs, ...lateSpecs]));   // abdominal and pelvic vessels the atlas lacks (scripts/paokao-structures/abdomen-vessels.mjs), last so earlier ids stay
   lateSpecs.push(...clitoralArtery(U, [...specs, ...lateSpecs]));   // left and right deep artery of the clitoris, from the end of the internal pudendal artery into the crus (scripts/paokao-structures/clitoral-artery.mjs)
+  lateSpecs.push(...clitoralDorsalNerve(U, [...specs, ...lateSpecs]));   // left and right dorsal nerve of the clitoris (female, schematic): from the pudendal nerve along the internal pudendal artery, the crus and the body to the glans
+  lateSpecs.push(...vestibularGlandOpenings(U, [...specs, ...lateSpecs]));   // left and right opening (duct) of the greater vestibular gland (female, schematic): from the gland to the side of the vaginal orifice
   for (const s of [...specs, ...lateSpecs]) {
     const pieces = [];
     for (const t of s.tubes ?? []) pieces.push(U.tube(t.pts, t.r[0], t.r[1] ?? t.r[0], t.samples ?? 24, t.sides ?? 12));
