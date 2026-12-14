@@ -135,9 +135,13 @@ export default function abdomenNerves(U, specs) {
   // the tubes keep clear of the vertebrae and ribs beside them, as the lumbosacral plexus does
   clearTubes(U, out.filter(s => s.tubes), ['Tenth thoracic vertebra', 'Eleventh thoracic vertebra', 'Right eleventh rib', 'Left eleventh rib']);
 
-  // ---------- thoraco-abdominal nerves: the part of the 7th–11th intercostal nerves of the atlas in the abdominal wall (between the internal oblique and transversus
-  // abdominis, then into the rectus sheath), coloured on the nerve
-  const LIFT = {line: .0004};
+  return [...out, ...thoracoAbdominal(U)];
+}
+
+/** ---------- thoraco-abdominal nerves: the part of the 7th–11th intercostal nerves of the atlas in the abdominal wall (between the internal oblique and transversus
+ * abdominis, then into the rectus sheath), coloured on the nerve */
+export function thoracoAbdominal(U) {
+  const LIFT = {line: .0004}, nerveCard = (origin, course, supply) => ({origin, course, supply});
   const {out: marks, patch, emit} = surfaceMarks(U, LIFT, 'region');
   for (const S of SIDES) {
     const nerve = `Intercostal nerves.${S.s}`, low = pieces(U.mesh(nerve)).slice(-5), lowY = Math.max(...low.map(p => p.hi[1])) + .001;
@@ -149,12 +153,14 @@ export default function abdomenNerves(U, specs) {
     // the front, the 11th beyond the tip of the 11th rib on the side of the trunk; nearer the ribs the nerves still lie in their intercostal spaces)
     const ribs = [...['sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'].map(o => `${S.w} ${o} rib`), ...['sixth', 'seventh'].map(o => `${S.w} ${o} costal cartilage`)].filter(n => U.has(n));
     const field = p => p[1] < lowY && p[2] > -.03 && inLow(p) && ribs.every(n => U.dist(n, p) > .010) ? .002 : -.002;
-    emit(null, {name: `${S.w} thoraco-abdominal nerves`, zh: `${S.zh}胸腹神經`, system: 'nervous', parent: nerve, geometry: patch([nerve], field, LIFT.line, {margin: .002}),
+    // (the nerves are about 1 mm thick: the default simplification tolerance of a mark, 0.4 mm, broke the 1.5 mm line round them into pieces up to 20 mm apart;
+    // 0.1 mm keeps each nerve's line whole)
+    emit(null, {name: `${S.w} thoraco-abdominal nerves`, zh: `${S.zh}胸腹神經`, system: 'nervous', parent: nerve, geometry: Object.assign(patch([nerve], field, LIFT.line, {margin: .002}), {errAbs: .0001}),
       card: nerveCard(['Anterior rami of T7–T11: the continuation of the 7th to 11th intercostal nerves beyond the costal margin', '第七至第十一胸神經前支：第七至第十一肋間神經越過肋緣後的延續'],
         [`Leave the intercostal spaces at the costal margin, run forwards between the internal oblique and transversus abdominis and enter the rectus sheath, ending as anterior cutaneous branches (marked on the intercostal nerves of the atlas: the part in the abdominal wall)`, `在肋緣離開肋間隙，於腹內斜肌與腹橫肌之間向前走行，進入腹直肌鞘，終為前皮支（標示在圖譜肋間神經上：位於腹壁的一段）`],
         ['Motor to the anterolateral abdominal muscles; skin of the abdominal wall in bands (T10 at the umbilicus)', '支配前外側腹壁肌；腹壁皮膚呈帶狀分布（T10 在臍部）'])});
   }
-  return [...out, ...marks];
+  return marks;
 }
 
 /** The vertex furthest towards +x (sx 1) or -x (sx -1); with -S.sx, the medial end of a vessel of that side. */
