@@ -1234,7 +1234,7 @@
 - 卵巢靜脈（ovarian vein）：缺 主要分支
 - 淺旋髂靜脈（superficial circumflex iliac vein）：缺 主要分支
 
-### 腹盆器官構造：22 / 36 項資料完整
+### 腹盆器官構造：16 / 30 項資料完整
 
 - 胰臟（Pancreas）：缺 說明
 - 胰管（Pancreatic duct）：缺 說明

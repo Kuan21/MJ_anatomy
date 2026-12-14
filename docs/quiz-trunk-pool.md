@@ -4,30 +4,30 @@
 
 ## 腹部（Abdomen）
 
-可出題：237 個構造（左右分開計），去掉左右後 161 個名稱。不出題：75 項（逐項列在下方）。
+可出題：229 個構造（左右分開計），去掉左右後 155 個名稱。不出題：75 項（逐項列在下方）。
 
 ### 各區段 × 類別（格內為「構造數 / 去掉左右後的名稱數」）
 
 | 區段 | 骨 | 肌肉 | 神經 | 動脈 | 靜脈 | 韌帶與筋膜 | 特殊空間與孔 | 器官結構 | 合計 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 腹壁與腹股溝 | — | 10 / 5 | — | 8 / 4 | 8 / 4 | 4 / 3 | — | — | 30 / 16 |
-| 胃腸與腹膜 | — | — | — | — | — | 4 / 4 | — | 13 / 13 | 17 / 17 |
+| 胃腸與腹膜 | — | — | — | — | — | 3 / 3 | — | 12 / 12 | 15 / 15 |
 | 肝、膽、胰、脾 | — | — | — | — | — | — | — | 8 / 7 | 8 / 7 |
-| 後腹壁、腎與腎上腺 | — | 7 / 4 | — | — | — | 1 / 1 | 1 / 1 | 11 / 6 | 20 / 12 |
+| 後腹壁、腎與腎上腺 | — | 7 / 4 | — | — | — | — | 1 / 1 | 6 / 3 | 14 / 8 |
 | 腹部血管 | — | — | — | 57 / 44 | 40 / 27 | — | — | — | 97 / 71 |
 | 腹部神經與神經叢 | — | — | 38 / 19 | — | — | — | — | — | 38 / 19 |
 | 腰椎、肋骨與骨盆骨 | 27 / 19 | — | — | — | — | — | — | — | 27 / 19 |
-| 全部 | 27 / 19 | 17 / 9 | 38 / 19 | 65 / 48 | 48 / 31 | 9 / 8 | 1 / 1 | 32 / 26 | 237 / 161 |
+| 全部 | 27 / 19 | 17 / 9 | 38 / 19 | 65 / 48 | 48 / 31 | 7 / 6 | 1 / 1 | 26 / 22 | 229 / 155 |
 
 ### 各區段的構造
 
 **腹壁與腹股溝（16）**：External oblique（腹外斜肌）；Inferior epigastric artery（下腹壁動脈）；Inferior epigastric vein（下腹壁靜脈）；Inguinal ligament（腹股溝韌帶）；Internal oblique（腹內斜肌）；Linea alba（白線）；Pyramidalis（錐狀肌）；Rectus abdominis（腹直肌）；Rectus sheath（腹直肌鞘）；Subcostal artery（肋下動脈）；Subcostal vein（肋下靜脈）；Superficial epigastric artery（淺腹壁動脈）；Superficial epigastric vein（淺腹壁靜脈）；Superior epigastric artery（上腹壁動脈）；Superior epigastric vein（上腹壁靜脈）；Transversus abdominis（腹橫肌）
 
-**胃腸與腹膜（17）**：Appendix（闌尾）；Ascending colon（升結腸）；Descending colon（降結腸）；Duodenum（十二指腸）；Ileocecal junction（迴盲部）；Ileum（迴腸）；Jejunum（空腸）；Mesentery of small intestine（小腸繫膜）；Mesoappendix（闌尾繫膜）；Rectal valves（直腸橫褶）；Stomach（胃）；Superior transverse rectal fold（上橫褶（直腸））；Taenia libera（游離結腸帶）；Taenia mesocolica（結腸繫膜帶）；Taenia omentalis（網膜帶）；Transverse colon（橫結腸）；Transverse mesocolon（橫結腸繫膜）
+**胃腸與腹膜（15）**：Appendix（闌尾）；Ascending colon（升結腸）；Descending colon（降結腸）；Duodenum（十二指腸）；Ileocecal junction（迴盲部）；Ileum（迴腸）；Jejunum（空腸）；Mesentery of small intestine（小腸繫膜）；Mesoappendix（闌尾繫膜）；Stomach（胃）；Taenia libera（游離結腸帶）；Taenia mesocolica（結腸繫膜帶）；Taenia omentalis（網膜帶）；Transverse colon（橫結腸）；Transverse mesocolon（橫結腸繫膜）
 
 **肝、膽、胰、脾（7）**：Common hepatic duct（總肝管）；Cystic duct（膽囊管）；Gallbladder（膽囊）；Hepatic duct（肝管）；Pancreas（胰臟）；Pancreatic duct（胰管）；Spleen（脾臟）
 
-**後腹壁、腎與腎上腺（12）**：Adrenal gland（腎上腺）；Aortic hiatus（主動脈裂孔）；Diaphragm（橫膈）；Iliacus（髂肌）；Interureteric crest（輸尿管間嵴）；Kidney（腎臟）；Psoas major（腰大肌）；Quadratus lumborum（腰方肌）；Ureter（輸尿管）；Ureteric fold（輸尿管褶）；Ureteric orifice（輸尿管開口）；Ureterovesical junction（輸尿管膀胱交界）
+**後腹壁、腎與腎上腺（8）**：Adrenal gland（腎上腺）；Aortic hiatus（主動脈裂孔）；Diaphragm（橫膈）；Iliacus（髂肌）；Kidney（腎臟）；Psoas major（腰大肌）；Quadratus lumborum（腰方肌）；Ureter（輸尿管）
 
 **腹部血管（71）**：Abdominal aorta（腹主動脈）；Anterior cecal artery（盲腸前動脈）；Anterior inferior pancreaticoduodenal artery（前下胰十二指腸動脈）；Anterior superior pancreaticoduodenal artery（前上胰十二指腸動脈）；Appendicular artery（闌尾動脈）；Ascending branch of colic artery（結腸動脈升支）；Ascending lumbar vein（升腰靜脈）；Caudal pancreatic artery（胰尾動脈）；Celiac artery（腹腔動脈幹）；Colic artery（結腸動脈）；Colic vein（結腸靜脈）；Common hepatic artery（總肝動脈）；Common iliac artery（總髂動脈）；Common iliac vein（總髂靜脈）；Descending branch of colic artery（結腸動脈降支）；Dorsal pancreatic artery（背胰動脈）；Esophageal branch of gastric artery（胃動脈食道支）；Esophageal branch of inferior phrenic artery（下膈動脈食道支）；Gastric artery（胃動脈）；Gastric vein（胃靜脈）；Gastro-epiploic artery（胃網膜動脈）；Gastroduodenal artery（胃十二指腸動脈）；Gastroepiploic vein（胃網膜靜脈）；Great pancreatic artery（大胰動脈）；Hepatic artery（肝動脈）；Hepatic artery proper（肝固有動脈）；Hepatic portal vein（肝門靜脈）；Hepatic vein（肝靜脈）；Ileal artery（迴腸動脈）；Ileal vein（迴腸靜脈）；Ileocolic artery（迴結腸動脈）；Ileocolic vein（迴結腸靜脈）；Iliolumbar artery（髂腰動脈）；Iliolumbar vein（髂腰靜脈）；Inferior mesenteric artery（下腸繫膜動脈）；Inferior mesenteric vein（下腸繫膜靜脈）；Inferior pancreatic artery（胰下動脈）；Inferior pancreaticoduodenal artery（下胰十二指腸動脈）；Inferior phrenic artery（下膈動脈）；Inferior phrenic vein（下膈靜脈）；Inferior suprarenal artery（下腎上腺動脈）；Inferior vena cava（下腔靜脈）；Lumbar artery（腰動脈）；Lumbar vein（腰靜脈）；Marginal artery of colon（結腸邊緣動脈）；Median sacral artery（正中薦動脈）；Median sacral vein（正中薦靜脈）；Middle colic artery（中結腸動脈）；Middle colic vein（中結腸靜脈）；Middle hepatic vein（中肝靜脈）；Middle suprarenal artery（中腎上腺動脈）；Ovarian artery（卵巢動脈）；Ovarian vein（卵巢靜脈）；Pancreaticoduodenal vein（胰十二指腸靜脈）；Portal vein（門靜脈）；Posterior cecal artery（盲腸後動脈）；Posterior inferior pancreaticoduodenal artery（後下胰十二指腸動脈）；Posterior superior pancreaticoduodenal artery（後上胰十二指腸動脈）；Renal artery（腎動脈）；Renal vein（腎靜脈）；Sigmoid artery（乙狀結腸動脈）；Sigmoid vein（乙狀結腸靜脈）；Splenic artery（脾動脈）；Splenic vein（脾靜脈）；Superficial circumflex iliac artery（淺旋髂動脈）；Superficial circumflex iliac vein（淺旋髂靜脈）；Superior mesenteric artery（上腸繫膜動脈）；Superior mesenteric vein（上腸繫膜靜脈）；Suprarenal vein（腎上腺靜脈）；Testicular artery（睪丸動脈）；Testicular vein（睪丸靜脈）
 
@@ -37,7 +37,7 @@
 
 ### 資料卡
 
-資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：112 / 237；部分欄位有資料：43；完全沒有資料：82。
+資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：104 / 229；部分欄位有資料：43；完全沒有資料：82。
 
 | 系統 | 構造數 | 欄位齊全 | 部分有資料 | 完全沒有資料 |
 | --- | --- | --- | --- | --- |
@@ -46,15 +46,15 @@
 | 神經 | 38 | 20 | 0 | 18 |
 | 動脈 | 65 | 33 | 14 | 18 |
 | 靜脈 | 48 | 12 | 23 | 13 |
-| 腹盆器官構造 | 42 | 26 | 0 | 16 |
+| 腹盆器官構造 | 34 | 18 | 0 | 16 |
 
 ### 內臟的前後層次（前方的內臟變半透明）
 
-共 40 個構造有「層」的標記（前層：13、中層：14、深層：13）：題目是較深層的內臟時，位於它前方的內臟改為淡色半透明、不能被點選。
+共 34 個構造有「層」的標記（前層：13、中層：14、深層：7）：題目是較深層的內臟時，位於它前方的內臟改為淡色半透明、不能被點選。
 
 ### 名稱的其他接受寫法
 
-28 個構造另有可接受的寫法（來自必考清單的用詞，顯示名稱仍是主站的名稱）。
+26 個構造另有可接受的寫法（來自必考清單的用詞，顯示名稱仍是主站的名稱）。
 
 ### 不出題的構造（逐項）
 
@@ -152,7 +152,7 @@
 
 ### 必考清單的覆蓋
 
-必考清單要求 3D 的 431 項：本區出題 136 項；沒有出題 295 項（主站沒有該構造的模型，或屬器官詳細模式／其他區域的 Quiz；缺項記入 ROADMAP，考試後才做）。
+必考清單要求 3D 的 431 項：本區出題 135 項；沒有出題 296 項（主站沒有該構造的模型，或屬器官詳細模式／其他區域的 Quiz；缺項記入 ROADMAP，考試後才做）。
 
 沒有出題的項目：
 
@@ -444,6 +444,7 @@
 - Costal part of diaphragm（橫膈肋骨部）
 - Lumbar part of diaphragm（橫膈腰部）
 - Ureteropelvic junction（腎盂輸尿管連接部）
+- Ureterovesical junction (entrance to bladder)（輸尿管膀胱連接部）
 - Pelvic brim（骨盆緣）
 - Lumbar azygos vein（腰奇靜脈）
 - Lateral lumbar nodes（側腰淋巴結）
