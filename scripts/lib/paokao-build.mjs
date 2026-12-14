@@ -26,6 +26,7 @@ import perinealDeep from '../paokao-structures/perineal-deep.mjs';
 import ovarianVessels from '../paokao-structures/ovarian-vessels.mjs';
 import crusPenis from '../paokao-structures/crus-penis.mjs';
 import membranousUrethra from '../paokao-structures/membranous-urethra.mjs';
+import clitoralArtery from '../paokao-structures/clitoral-artery.mjs';
 import bulbourethralGlands from '../paokao-structures/bulbourethral-glands.mjs';
 import headBoneLandmarks from '../paokao-structures/head-bone-landmarks.mjs';
 import occipitalAponeurosis from '../paokao-structures/occipital-aponeurosis.mjs';
@@ -65,6 +66,7 @@ export function buildAll() {
   lateSpecs.push(...headneckLarynxFolds(U));   // vocal and vestibular folds and the laryngeal ventricle (schematic bands), last so earlier ids stay
   lateSpecs.push(...abdomenNerves(U, [...specs, ...lateSpecs]));   // ganglion impar, aortic and renal plexuses, white rami T10–L2 (schematic) and thoraco-abdominal nerves (marks), after the plexuses they join; last so earlier ids stay
   lateSpecs.push(...abdomenVessels(U, [...specs, ...lateSpecs]));   // abdominal and pelvic vessels the atlas lacks (scripts/paokao-structures/abdomen-vessels.mjs), last so earlier ids stay
+  lateSpecs.push(...clitoralArtery(U, [...specs, ...lateSpecs]));   // left and right deep artery of the clitoris, from the end of the internal pudendal artery into the crus (scripts/paokao-structures/clitoral-artery.mjs)
   for (const s of [...specs, ...lateSpecs]) {
     const pieces = [];
     for (const t of s.tubes ?? []) pieces.push(U.tube(t.pts, t.r[0], t.r[1] ?? t.r[0], t.samples ?? 24, t.sides ?? 12));
