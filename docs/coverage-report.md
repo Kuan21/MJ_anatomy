@@ -6,9 +6,9 @@
 
 | 類別 | 不重複詞數 | 意思 |
 |---|---|---|
-| 一、已有 | 1391 | 模型有，而且可以用搜尋／圖層揀到 |
+| 一、已有 | 1396 | 模型有，而且可以用搜尋／圖層揀到 |
 | 二、模型有但 UI 搵唔到 | 0 | 模型有幾何，但搜尋唔到（見下面清單；已修好者會喺「修復」一節列明） |
-| 三、模型冇 | 1000 | 交俾第 2 部分補模型 |
+| 三、模型冇 | 995 | 交俾第 2 部分補模型 |
 | 骨性標誌 | 212 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
 | 雜訊（已略去） | 650 | 唔係解剖結構 |
 
@@ -93,7 +93,7 @@
 
 ## 神經系統　`20250321_解剖_神經系統__W5_2`
 
-已有 50　·　UI 搵唔到 0　·　模型冇 66　·　骨標誌 6　·　雜訊 26
+已有 51　·　UI 搵唔到 0　·　模型冇 65　·　骨標誌 6　·　雜訊 26
 
 **三、模型冇**
 
@@ -157,7 +157,6 @@
 - taste buds（味蕾）
 - inner ear（內耳）
 - larynx（控制喉）
-- soft palate（軟顎）
 - coccygeal（尾椎）
 - dermatomes（皮節）
 - lateral horn（自主神經節）
@@ -166,7 +165,7 @@
 
 ## 生殖系統＋喉　`20250411_解剖_生殖系統_曾__喉部_陳___W8`
 
-已有 41　·　UI 搵唔到 0　·　模型冇 57　·　骨標誌 6　·　雜訊 17
+已有 43　·　UI 搵唔到 0　·　模型冇 55　·　骨標誌 6　·　雜訊 17
 
 **三、模型冇**
 
@@ -184,9 +183,7 @@
 - Modified sweat gland（皮膚系統的特化汗腺）
 - Tubuloalveolar exocrine gland（泡狀的複合式外分泌腺）
 - vocal cord
-- aryepiglottic ligament
 - lateral cricothyroid ligament
-- piriform recess
 - infraglottic cavity
 - Seminiferous tubules（曲細精管）
 - Colliculus seminalis
@@ -722,7 +719,7 @@
 
 ## 頭部 II　`解剖_1013`
 
-已有 124　·　UI 搵唔到 0　·　模型冇 106　·　骨標誌 17　·　雜訊 57
+已有 125　·　UI 搵唔到 0　·　模型冇 105　·　骨標誌 17　·　雜訊 57
 
 **三、模型冇**
 
@@ -750,7 +747,6 @@
 - Inferior ophthalmic v（下眼靜脈）
 - emissary v（導靜脈）
 - retromandibular v（匯流至下頷後靜脈）
-- Nasal cavity（鼻腔）
 - roof of oral cavity（口腔頂部）
 - Zygomaticotemporal nerve（顴顳神經）
 - Zygomaticofacial nerve（顴面神經）
@@ -1095,7 +1091,7 @@
 
 ## 頸部 III　`解剖_1124-2_頸III_`
 
-已有 69　·　UI 搵唔到 0　·　模型冇 40　·　骨標誌 3　·　雜訊 27
+已有 71　·　UI 搵唔到 0　·　模型冇 38　·　骨標誌 3　·　雜訊 27
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -1109,7 +1105,6 @@
 - Levator veli palatine m
 - Orifice
 - Palatoglossal arch（顎舌弓）
-- Palatopharyngeal arch（顎咽弓）
 - Tonsillar br. Of facial a
 - Glossalpharyngeal n
 - Submandibular triangle
@@ -1139,7 +1134,6 @@
 - roof of pharynx（頂後壁）
 - opening of pharyngotympanic tube（管開口周圍）
 - cn ix, glossopharyngeal n（舌咽神經）
-- soft palate（軟顎）
 - vagus nerve, cnx（條肌肉不是由迷走神經）
 - elevates the pharynx and larynx（參與提升咽部和喉部）
 - pharyngo-esophageal junction（狹窄）
