@@ -47,7 +47,15 @@ import headneckBellies from '../paokao-structures/headneck-bellies.mjs';
 import headneckSinuses from '../paokao-structures/headneck-sinuses.mjs';
 import headneckPharynx from '../paokao-structures/headneck-pharynx.mjs';
 import headneckLarynxFolds from '../paokao-structures/headneck-larynx-folds.mjs';
+import headBoneSurface from '../paokao-structures/head-bone-surface.mjs';
+import headneckTongueMuscles from '../paokao-structures/headneck-tongue-muscles.mjs';
+import headneckSmallArteries from '../paokao-structures/headneck-small-arteries.mjs';
+import headneckFasciae from '../paokao-structures/headneck-fasciae.mjs';
 import ecaBranches from '../paokao-structures/eca-branches.mjs';
+import faceSmallBranches from '../paokao-structures/face-small-branches.mjs';
+import faceVeins from '../paokao-structures/face-veins.mjs';
+import neckSmallBranches from '../paokao-structures/neck-small-branches.mjs';
+import sphenoparietalSinus from '../paokao-structures/sphenoparietal-sinus.mjs';
 import {clearBones} from './nerve-bone-clearance.mjs';
 
 export function buildAll() {
@@ -76,7 +84,15 @@ export function buildAll() {
   lateSpecs.push(...vestibularGlandOpenings(U, [...specs, ...lateSpecs]));   // left and right opening (duct) of the greater vestibular gland (female, schematic): from the gland to the side of the vaginal orifice
   lateSpecs.push(...posteriorLabial(U, [...specs, ...lateSpecs]));   // left and right posterior labial nerve and artery (female, schematic): from the pudendal nerve and the internal pudendal artery below the bulb of the vestibule, last so earlier ids stay
   lateSpecs.push(...paraurethralOpenings(U));   // left and right opening of the paraurethral duct (female, schematic): along the lower urethral wall to the vestibule beside the external urethral orifice, last so earlier ids stay
-  lateSpecs.push(...pelvisSplanchnicUmbilical(U, [...specs, ...lateSpecs]));   // sacral splanchnic nerves and the patent part of the umbilical artery (schematic), last so earlier ids stay
+  lateSpecs.push(...headBoneSurface(U));   // sutures, craniometric points, sella region, pterygoid process and styloid process marked on the skull (scripts/paokao-structures/head-bone-surface.mjs), last so earlier ids stay
+  lateSpecs.push(...headneckTongueMuscles(U, [...specs, ...lateSpecs]));   // styloglossus and palatoglossus (schematic); reads the palatine tonsils, last so earlier ids stay
+  lateSpecs.push(...headneckSmallArteries(U));   // ascending cervical, ascending palatine and tonsillar arteries (schematic tubes, scripts/paokao-structures/headneck-small-arteries.mjs), last so earlier ids stay
+  lateSpecs.push(...headneckFasciae(U));   // prevertebral and pretracheal fascia (schematic sheets, scripts/paokao-structures/headneck-fasciae.mjs), last so earlier ids stay
+  lateSpecs.push(...faceSmallBranches(U, w));   // small nerves of the face and the infratemporal and pterygopalatine fossae, their ganglia, the spinal root of XI (scripts/paokao-structures/face-small-branches.mjs), last so earlier ids stay
+  lateSpecs.push(...faceVeins(U, w));   // veins of the face, the temple and the infratemporal fossa (scripts/paokao-structures/face-veins.mjs), last so earlier ids stay
+  lateSpecs.push(...neckSmallBranches(U, w));   // small nerves and arteries of the neck (scripts/paokao-structures/neck-small-branches.mjs), last so earlier ids stay
+  lateSpecs.push(...sphenoparietalSinus(U, w));   // the sphenoparietal sinus along the lesser wing of the sphenoid (scripts/paokao-structures/sphenoparietal-sinus.mjs), last so earlier ids stay
+  lateSpecs.push(...pelvisSplanchnicUmbilical(U, [...specs, ...lateSpecs]));   // sacral splanchnic nerves and the patent part of the umbilical artery and the superior vesical artery (schematic), last so earlier ids stay
   for (const s of [...specs, ...lateSpecs]) {
     const pieces = [];
     for (const t of s.tubes ?? []) pieces.push(U.tube(t.pts, t.r[0], t.r[1] ?? t.r[0], t.samples ?? 24, t.sides ?? 12));

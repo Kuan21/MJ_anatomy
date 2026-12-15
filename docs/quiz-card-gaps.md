@@ -734,7 +734,7 @@
 
 ## 頭頸（Head and neck）
 
-### 骨骼：45 / 72 項資料完整
+### 骨骼：112 / 139 項資料完整
 
 - 舌骨（Hyoid bone）：缺 附著肌肉
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
@@ -764,7 +764,7 @@
 - 蝶骨（Sphenoid bone）：缺 附著肌肉
 - 犁骨（Vomer）：缺 附著肌肉
 
-### 肌肉：86 / 92 項資料完整
+### 肌肉：88 / 94 項資料完整
 
 - 下咽縮肌（inferior pharyngeal constrictor）：缺 血液供應
 - 中咽縮肌（middle pharyngeal constrictor）：缺 血液供應
@@ -773,7 +773,7 @@
 - 莖突咽肌（stylopharyngeus）：缺 血液供應
 - 上咽縮肌（superior pharyngeal constrictor）：缺 血液供應
 
-### 神經：15 / 59 項資料完整
+### 神經：38 / 82 項資料完整
 
 - 前篩神經（anterior ethmoidal nerve）：缺 主要分支
 - 睫狀神經節（ciliary ganglion）：缺 主要分支
@@ -820,7 +820,7 @@
 - 枕小神經（lesser occipital nerve）：缺 主要分支
 - 耳大神經（great auricular nerve）：缺 主要分支
 
-### 動脈：21 / 24 項資料完整
+### 動脈：31 / 34 項資料完整
 
 - 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂後動脈（posterior parietal artery）：缺 來源、走向、主要分支、供應範圍
@@ -830,7 +830,7 @@
 
 （全部完整）
 
-### 頭頸器官構造：55 / 80 項資料完整
+### 頭頸器官構造：56 / 81 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明
@@ -862,13 +862,15 @@
 
 - 環咽韌帶（cricopharyngeal ligament）：缺 所屬關節、附著與連結、功能
 
-### 特殊空間與孔：1 / 1 項資料完整
+### 特殊空間與孔：1 / 4 項資料完整
 
-（全部完整）
+- 頸後三角（posterior triangle of the neck）：缺 位置
+- 頸動脈三角（carotid triangle）：缺 位置
+- 下頜下三角（submandibular triangle）：缺 位置
 
 ## 頭（Head）
 
-### 骨骼：45 / 72 項資料完整
+### 骨骼：112 / 139 項資料完整
 
 - 舌骨（Hyoid bone）：缺 附著肌肉
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
@@ -898,7 +900,7 @@
 - 蝶骨（Sphenoid bone）：缺 附著肌肉
 - 犁骨（Vomer）：缺 附著肌肉
 
-### 肌肉：86 / 92 項資料完整
+### 肌肉：88 / 94 項資料完整
 
 - 下咽縮肌（inferior pharyngeal constrictor）：缺 血液供應
 - 中咽縮肌（middle pharyngeal constrictor）：缺 血液供應
@@ -907,7 +909,7 @@
 - 莖突咽肌（stylopharyngeus）：缺 血液供應
 - 上咽縮肌（superior pharyngeal constrictor）：缺 血液供應
 
-### 神經：15 / 59 項資料完整
+### 神經：38 / 82 項資料完整
 
 - 前篩神經（anterior ethmoidal nerve）：缺 主要分支
 - 睫狀神經節（ciliary ganglion）：缺 主要分支
@@ -954,7 +956,7 @@
 - 枕小神經（lesser occipital nerve）：缺 主要分支
 - 耳大神經（great auricular nerve）：缺 主要分支
 
-### 動脈：21 / 24 項資料完整
+### 動脈：31 / 34 項資料完整
 
 - 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂後動脈（posterior parietal artery）：缺 來源、走向、主要分支、供應範圍
@@ -964,7 +966,7 @@
 
 （全部完整）
 
-### 頭頸器官構造：55 / 80 項資料完整
+### 頭頸器官構造：56 / 81 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明
@@ -996,13 +998,15 @@
 
 - 環咽韌帶（cricopharyngeal ligament）：缺 所屬關節、附著與連結、功能
 
-### 特殊空間與孔：1 / 1 項資料完整
+### 特殊空間與孔：1 / 4 項資料完整
 
-（全部完整）
+- 頸後三角（posterior triangle of the neck）：缺 位置
+- 頸動脈三角（carotid triangle）：缺 位置
+- 下頜下三角（submandibular triangle）：缺 位置
 
 ## 頸（Neck）
 
-### 骨骼：45 / 72 項資料完整
+### 骨骼：112 / 139 項資料完整
 
 - 舌骨（Hyoid bone）：缺 附著肌肉
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
@@ -1032,7 +1036,7 @@
 - 蝶骨（Sphenoid bone）：缺 附著肌肉
 - 犁骨（Vomer）：缺 附著肌肉
 
-### 肌肉：86 / 92 項資料完整
+### 肌肉：88 / 94 項資料完整
 
 - 下咽縮肌（inferior pharyngeal constrictor）：缺 血液供應
 - 中咽縮肌（middle pharyngeal constrictor）：缺 血液供應
@@ -1041,7 +1045,7 @@
 - 莖突咽肌（stylopharyngeus）：缺 血液供應
 - 上咽縮肌（superior pharyngeal constrictor）：缺 血液供應
 
-### 神經：15 / 59 項資料完整
+### 神經：38 / 82 項資料完整
 
 - 前篩神經（anterior ethmoidal nerve）：缺 主要分支
 - 睫狀神經節（ciliary ganglion）：缺 主要分支
@@ -1088,7 +1092,7 @@
 - 枕小神經（lesser occipital nerve）：缺 主要分支
 - 耳大神經（great auricular nerve）：缺 主要分支
 
-### 動脈：21 / 24 項資料完整
+### 動脈：31 / 34 項資料完整
 
 - 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂後動脈（posterior parietal artery）：缺 來源、走向、主要分支、供應範圍
@@ -1098,7 +1102,7 @@
 
 （全部完整）
 
-### 頭頸器官構造：55 / 80 項資料完整
+### 頭頸器官構造：56 / 81 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明
@@ -1130,9 +1134,11 @@
 
 - 環咽韌帶（cricopharyngeal ligament）：缺 所屬關節、附著與連結、功能
 
-### 特殊空間與孔：1 / 1 項資料完整
+### 特殊空間與孔：1 / 4 項資料完整
 
-（全部完整）
+- 頸後三角（posterior triangle of the neck）：缺 位置
+- 頸動脈三角（carotid triangle）：缺 位置
+- 下頜下三角（submandibular triangle）：缺 位置
 
 ## 腹部（Abdomen）
 
