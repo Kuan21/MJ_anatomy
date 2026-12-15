@@ -18,7 +18,7 @@
   "urinary": 6
  },
  "searchExtras": 545,
- "have": 1507,
+ "have": 1512,
  "missing": [
   "a-p axis",
   "abdomen pei-ling hsieh",
@@ -344,7 +344,6 @@
   "inferior clunial nerve",
   "inferior division of oculomotor n",
   "inferior interosseous a",
-  "inferior laryngeal nerve",
   "inferior left costal cartilage",
   "inferior mesenteric ganglion",
   "inferior mesenteric lymph nodes",
@@ -589,7 +588,6 @@
   "parotid salivery gland",
   "parotid sheath",
   "parotid space",
-  "patent part",
   "pectoralis fascia",
   "pelvic brim/inlet",
   "pelvic diaphragm",
@@ -797,7 +795,6 @@
   "sup. cervical sympathetic ganglion",
   "sup. cervical sympathetic ganglion, deep petrosal n. scg",
   "sup. part of vagina",
-  "sup. vesical a",
   "superficial and deep cardiac plexus",
   "superficial back muscles",
   "superficial cervical lymph nodes",
@@ -876,8 +873,6 @@
   "tympanic membrane",
   "tympanic plexus",
   "typical ribs",
-  "umbilical a",
-  "umbilical artery",
   "umbilical lig",
   "unmyelinated fiber",
   "upper group of oral muscles",
@@ -938,10 +933,10 @@
   "解剖_0908-3": 59,
   "解剖_0929": 109,
   "解剖_1013": 143,
-  "解剖_1020": 107,
-  "解剖_1110": 142,
+  "解剖_1020": 108,
+  "解剖_1110": 146,
   "解剖_1117": 99,
-  "解剖_1124-2_頸III_": 75,
-  "解剖_1201": 148
+  "解剖_1124-2_頸III_": 76,
+  "解剖_1201": 150
  }
 }
