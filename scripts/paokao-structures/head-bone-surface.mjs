@@ -463,7 +463,7 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
   mark('Pharyngeal tubercle', '咽結節', () => [{bone: OCC, geometry: dot(OCC, 3, 1564.8, -17.8, 3.2)}], ['On the underside of the basilar part of the occipital bone, in the midline', '枕骨基底部下面正中'],
     ['The small bump in the midline of the underside of the basilar part, in front of the foramen magnum', '枕骨基底部下面正中、枕骨大孔前方的小隆起'],
     ['The pharyngeal raphe, and with it the superior pharyngeal constrictor, is attached to it', '咽縫（連同上咽縮肌）附著於其上']);
-  mark('Perpendicular plate of ethmoid bone', '篩骨垂直板', () => [{bone: ETH, geometry: where(ETH, ([x, y, z]) => Math.abs(x) <= 2.6 && y <= 1600 && z >= 28 && z <= 56, ([x, y, z]) => Math.abs(x) <= 4 && y <= 1603 && z >= 26 && z <= 58)}], ['Hanging down from the cribriform plate of the ethmoid bone, in the midline', '由篩骨篩板正中向下垂的骨板'],
+  mark('Perpendicular plate of ethmoid bone', '篩骨垂直板', () => [{bone: ETH, geometry: where(ETH, ([x, y, z]) => Math.abs(x) <= 2.6 && y <= 1600 && z >= 30 && z <= 53, ([x, y, z]) => Math.abs(x) <= 4 && y <= 1603 && z >= 28 && z <= 55)}], ['Hanging down from the cribriform plate of the ethmoid bone, in the midline', '由篩骨篩板正中向下垂的骨板'],
     ['The thin vertical plate that hangs down in the midline from the cribriform plate and forms the upper part of the bony nasal septum', '由篩板正中向下垂的薄垂直骨板，構成骨性鼻中隔的上部'],
     ['It joins the vomer below and behind, and the septal cartilage in front', '下方與後方連犁骨，前方連鼻中隔軟骨']);
   for (const S of SIDES) {
@@ -504,10 +504,6 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
       ['The curved ridge on each side of the external occipital crest, running outward below the superior nuchal line', '位於枕外嵴兩側、在上項線下方向外延伸的弧形骨嵴'],
       ['The rectus capitis posterior major and minor and the obliquus capitis superior attach between the inferior nuchal line and the foramen magnum', '頭後大直肌、頭後小直肌與頭上斜肌附著於下項線與枕骨大孔之間']);
   }
-  // sternal angle: the ridge where the manubrium meets the body of the sternum (bands of the two bones that lie within 1.8 mm of each other)
-  mark('Sternal angle', '胸骨角', () => [{bone: 'Manubrium', geometry: contact('Manubrium', ['Body of sternum'], 1.8)}, {bone: 'Body of sternum', geometry: contact('Body of sternum', ['Manubrium'], 1.8)}], ['At the joint between the manubrium and the body of the sternum', '胸骨柄與胸骨體相接處'],
-    ['The slight transverse ridge on the front of the sternum where the manubrium joins the body at the manubriosternal joint; it can be felt as a bump about 5 cm below the jugular notch', '胸骨柄與胸骨體在胸骨柄胸骨體聯合處相接形成的橫向小隆起，在頸靜脈切跡下方約 5 公分可摸到'],
-    ['The second costal cartilages join the sternum at its sides; it lies at the level of the T4–T5 intervertebral disc, where the aortic arch begins and ends and the trachea divides', '第二肋軟骨在其兩側與胸骨相接；高度約平 T4–T5 椎間盤，是主動脈弓起止與氣管分叉的水平']);
 
   return out;
 }
