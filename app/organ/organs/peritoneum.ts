@@ -183,11 +183,6 @@ const parts: OrganPartDef[] = [
     rel: b('In front: the lesser omentum and the stomach. Behind: the pancreas, left kidney and left suprarenal gland, covered by parietal peritoneum. Its only opening is the omental foramen on the right.', '前方是小網膜與胃；後方是胰臟、左腎與左腎上腺（覆有壁層腹膜）。唯一開口是右側的網膜孔。'),
     note: b('Lets the stomach move freely; fluid from an inflamed pancreas or a perforated back wall of the stomach can collect here.', '讓胃可以自由活動；胰臟發炎或胃後壁穿孔時，液體可積聚在此。'),
   }, {members: ['Stomach', 'Pancreas', 'Lesser omentum'], opacity: 0.5, schematic: true}),
-  part('Retroperitoneal space', 'Retroperitoneal space', '腹膜後腔', 'bodies', '#6aa8e0', {
-    loc: b('The space behind the parietal peritoneum of the posterior abdominal wall, in front of the muscles of the back wall.', '位在後腹壁壁層腹膜後方、後腹壁肌肉前方的空間。'),
-    contents: b('The kidneys, suprarenal glands, ureters, abdominal aorta, inferior vena cava, most of the duodenum, the pancreas, and the ascending and descending colon.', '腎、腎上腺、輸尿管、腹主動脈、下腔靜脈、十二指腸大部分、胰臟，以及升結腸與降結腸。'),
-    note: b('Organs here are covered by peritoneum only on their front surface.', '這裡的器官只有前面覆有腹膜。'),
-  }, {members: ['Left kidney', 'Right kidney', 'Pancreas', 'Duodenum', 'Abdominal aorta', 'Inferior vena cava'], opacity: 0.3, schematic: true}),
   part('Preperitoneal space', 'Preperitoneal (properitoneal) space', '腹膜前腔', 'bodies', '#7ec8a0', {
     loc: b('The layer of extraperitoneal fat between the transversalis fascia and the parietal peritoneum of the anterior abdominal wall.', '腹前壁的腹橫筋膜與壁層腹膜之間，一層腹膜外脂肪所在的空間。'),
     contents: b('The inferior epigastric vessels and the median and medial umbilical ligaments run in it.', '下腹壁動靜脈以及正中、內側臍韌帶走在其中。'),

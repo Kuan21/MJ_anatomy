@@ -236,10 +236,7 @@ export function build({atlasPart, writer}) {
       const lomW = weld(lom.positions, lom.indices, 1e-6), sacS = patchOf(meshes.get('Stomach')), sacO = patchOf(lomW);
       meshes.set('Lesser sac (omental bursa)', taubin(merge([sacS, sacO]), 14));
       report.lesserSac = {stomach: sacS.indices.length / 3, omentum: sacO.indices.length / 3}; }
-    // (2) retroperitoneal space: a soft hull round the organs behind the peritoneum (kidneys, adrenal glands, pancreas, duodenum, aorta and vena cava) from the diaphragm to the pelvic brim
-    { const front = fillGrid(sp, zGrid(sp, retro, 'max'), 5).map(z => z + .004), back = fillGrid(sp, zGrid(sp, retro, 'min'), 5).map(z => z - .004);
-      meshes.set('Retroperitoneal space', taubin(spaceBody({...sp, front, back}, {round: .012, passes: 4, maskPasses: 5}), 16));
-      report.retro = {cells: front.filter(Number.isFinite).length}; }
+    // (2) the retroperitoneal space is not drawn (removed after review); its hull of organs `retro` is still the back wall of the peritoneal cavity below
     // (3) peritoneal cavity: the space inside the peritoneum, in front of the retroperitoneum and behind the abdominal wall, holding the intraperitoneal organs, from the underside of
     // the diaphragm to the pelvic pouches. Front = in front of the intraperitoneal organs and omentum (the inner surface of the wall); back = the front of the retroperitoneal hull.
     { const intra = [...vs('Liver'), ...vs('Stomach'), ...vs('Spleen'), ...vs('Colon'), ...vs('Jejunum'), ...vs('Ileum'), ...vs('Rectum'), ...verticesOf(meshes.get('Greater omentum'))];
