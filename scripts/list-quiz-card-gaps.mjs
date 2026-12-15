@@ -13,6 +13,7 @@ for (const region of Object.values(QUIZ_REGIONS)) {
   const catalogue = JSON.parse(fs.readFileSync(new URL(region.file, models), 'utf8'));
   const seen = new Set(), bySystem = {};
   for (const s of catalogue.structures) {
+    if (s.viewOnly) continue;   // a structure that is only drawn with another one (the manubrium behind a surface mark) is never asked, so it has no answer card to complete
     const key = s.system + ':' + (s.side === 'midline' ? s.name.toLowerCase() : s.name.toLowerCase().replace(/\b(left|right)\b/g, '').replace(/\s+/g, ' ').trim());
     if (seen.has(key)) continue; seen.add(key);
     const card = structureCard(s);

@@ -130,6 +130,9 @@
   "Left articular branch of descending genicular artery": [
    "Left descending genicular artery"
   ],
+  "Left ascending cervical artery": [
+   "Left inferior thyroid artery"
+  ],
   "Left axillary artery": [
    "Left subclavian artery"
   ],
@@ -166,6 +169,9 @@
   "Left common interosseous artery": [
    "Left ulnar artery"
   ],
+  "Left deep artery of clitoris": [
+   "Left internal pudendal artery"
+  ],
   "Left deep brachial artery": [
    "Left brachial artery"
   ],
@@ -195,6 +201,9 @@
   ],
   "Left dorsal artery of penis": [
    "Left internal pudendal artery"
+  ],
+  "Left dorsal nerve of clitoris": [
+   "Pudendal nerve.l"
   ],
   "Left dorsal scapular artery": [
    "Left transverse cervical artery"
@@ -255,6 +264,9 @@
   ],
   "Left inferior phrenic artery": [
    "Celiac trunk"
+  ],
+  "Left inferior thyroid artery": [
+   "Left thyrocervical trunk"
   ],
   "Left inferior ulnar collateral artery": [
    "Left brachial artery"
@@ -396,6 +408,12 @@
   ],
   "Left posterior interosseous vein": [
    "Left ulnar vein"
+  ],
+  "Left posterior labial artery": [
+   "Left internal pudendal artery"
+  ],
+  "Left posterior labial nerve": [
+   "Pudendal nerve.l"
   ],
   "Left posterior tibial artery": [
    "Left popliteal artery"
@@ -623,6 +641,9 @@
   "Right articular branch of descending genicular artery": [
    "Right descending genicular artery"
   ],
+  "Right ascending cervical artery": [
+   "Right inferior thyroid artery"
+  ],
   "Right axillary artery": [
    "Right subclavian artery"
   ],
@@ -659,6 +680,9 @@
   "Right common interosseous artery": [
    "Right ulnar artery"
   ],
+  "Right deep artery of clitoris": [
+   "Right internal pudendal artery"
+  ],
   "Right deep brachial artery": [
    "Right brachial artery"
   ],
@@ -688,6 +712,9 @@
   ],
   "Right dorsal artery of penis": [
    "Right internal pudendal artery"
+  ],
+  "Right dorsal nerve of clitoris": [
+   "Pudendal nerve.r"
   ],
   "Right dorsal scapular artery": [
    "Right transverse cervical artery"
@@ -739,6 +766,9 @@
   ],
   "Right inferior medial genicular artery": [
    "Right popliteal artery"
+  ],
+  "Right inferior thyroid artery": [
+   "Right thyrocervical trunk"
   ],
   "Right inferior ulnar collateral artery": [
    "Right brachial artery"
@@ -883,6 +913,12 @@
   ],
   "Right posterior interosseous vein": [
    "Right ulnar vein"
+  ],
+  "Right posterior labial artery": [
+   "Right internal pudendal artery"
+  ],
+  "Right posterior labial nerve": [
+   "Pudendal nerve.r"
   ],
   "Right posterior tibial artery": [
    "Right popliteal artery"

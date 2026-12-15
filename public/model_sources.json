@@ -414,6 +414,16 @@
       "pinned_by": "scripts/organ-atlas/kidney.mjs (sha256 of both source files)"
     },
     {
+      "id": "abdominal-wall-detail",
+      "files": [
+        "models/organ/abdominal-wall/*"
+      ],
+      "license": "CC BY 4.0",
+      "origin": "Abdominal wall layers package. Skin, external oblique, linea alba, psoas major, iliacus, muscles of the upper thigh and buttock, ribs, vertebrae, sacrum, hip bones and femurs: BodyParts3D 4.0 (already in this viewer; skin cut to the trunk and upper thighs, muscles of the thigh merged per side). Internal oblique, transversus abdominis, rectus abdominis, pyramidalis and quadratus lumborum: BodyParts3D supplement of this viewer. Built by this project (schematic, no external model): superficial fascia of the abdomen (Camper's fascia marked on it), Scarpa's fascia, deep fascia of the abdomen, fascia lata, Colles' fascia and psoas minor, placed in the space between the skin and the muscles; tendinous intersections and semilunar lines are labels on the triangles of the rectus abdominis and external oblique.",
+      "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html",
+      "pinned_by": "scripts/build-organ-atlas.mjs abdominal-wall, scripts/organ-atlas/abdominal-wall.mjs"
+    },
+    {
       "id": "adrenal-detail-atlas",
       "files": [
         "models/organ/adrenal/*"
