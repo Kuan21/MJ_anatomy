@@ -76,6 +76,15 @@
   "Descending thoracic aorta": [
    "Arch of aorta"
   ],
+  "Esophageal branch of left gastric artery": [
+   "Left gastric artery"
+  ],
+  "Esophageal branch of left inferior phrenic artery": [
+   "Left inferior phrenic artery"
+  ],
+  "Esophageal vein": [
+   "Left gastric vein"
+  ],
   "Hemiazygos vein": [
    "Azygos vein"
   ],
@@ -160,11 +169,17 @@
   "Left common interosseous artery": [
    "Left ulnar artery"
   ],
+  "Left deep artery of clitoris": [
+   "Left internal pudendal artery"
+  ],
   "Left deep brachial artery": [
    "Left brachial artery"
   ],
   "Left deep branch of superior gluteal artery": [
    "Left superior gluteal artery"
+  ],
+  "Left deep circumflex iliac vein": [
+   "Left external iliac vein"
   ],
   "Left deep external pudendal artery": [
    "Left femoral artery"
@@ -186,6 +201,9 @@
   ],
   "Left dorsal artery of penis": [
    "Left internal pudendal artery"
+  ],
+  "Left dorsal nerve of clitoris": [
+   "Pudendal nerve.l"
   ],
   "Left dorsal scapular artery": [
    "Left transverse cervical artery"
@@ -214,11 +232,20 @@
   "Left fourth common palmar digital artery": [
    "Left superficial palmar arterial arch"
   ],
+  "Left gastric artery": [
+   "Celiac trunk"
+  ],
+  "Left gastric vein": [
+   "Pre-hepatic portal vein"
+  ],
   "Left great saphenous vein": [
    "Left femoral vein"
   ],
   "Left greater splanchnic nerve": [
    "Sympathetic trunk.l"
+  ],
+  "Left iliolumbar artery": [
+   "Left internal iliac artery"
   ],
   "Left inferior epigastric vein": [
    "Left external iliac vein"
@@ -235,11 +262,17 @@
   "Left inferior medial genicular artery": [
    "Left popliteal artery"
   ],
+  "Left inferior phrenic artery": [
+   "Celiac trunk"
+  ],
   "Left inferior thyroid artery": [
    "Left thyrocervical trunk"
   ],
   "Left inferior ulnar collateral artery": [
    "Left brachial artery"
+  ],
+  "Left inferior vesical artery": [
+   "Left internal iliac artery"
   ],
   "Left internal iliac artery": [
    "Left common iliac artery"
@@ -376,6 +409,12 @@
   "Left posterior interosseous vein": [
    "Left ulnar vein"
   ],
+  "Left posterior labial artery": [
+   "Left internal pudendal artery"
+  ],
+  "Left posterior labial nerve": [
+   "Pudendal nerve.l"
+  ],
   "Left posterior tibial artery": [
    "Left popliteal artery"
   ],
@@ -429,6 +468,9 @@
   ],
   "Left superficial circumflex iliac artery": [
    "Left femoral artery"
+  ],
+  "Left superficial circumflex iliac vein": [
+   "Left great saphenous vein"
   ],
   "Left superficial epigastric vein": [
    "Left great saphenous vein"
@@ -487,6 +529,10 @@
   "Left vertebral artery": [
    "Left subclavian artery"
   ],
+  "Lumbar azygos vein": [
+   "Azygos vein",
+   "Inferior vena cava"
+  ],
   "Medial sural cutaneous nerve.l": [
    "Tibial nerve.l"
   ],
@@ -500,6 +546,9 @@
   "Median nerve.r": [
    "Right lateral root of median nerve",
    "Right medial root of median nerve"
+  ],
+  "Median sacral artery": [
+   "Abdominal aorta"
   ],
   "Middle collateral branch of left deep brachial artery": [
    "Left deep brachial artery"
@@ -631,11 +680,17 @@
   "Right common interosseous artery": [
    "Right ulnar artery"
   ],
+  "Right deep artery of clitoris": [
+   "Right internal pudendal artery"
+  ],
   "Right deep brachial artery": [
    "Right brachial artery"
   ],
   "Right deep branch of superior gluteal artery": [
    "Right superior gluteal artery"
+  ],
+  "Right deep circumflex iliac vein": [
+   "Right external iliac vein"
   ],
   "Right deep external pudendal artery": [
    "Right femoral artery"
@@ -657,6 +712,9 @@
   ],
   "Right dorsal artery of penis": [
    "Right internal pudendal artery"
+  ],
+  "Right dorsal nerve of clitoris": [
+   "Pudendal nerve.r"
   ],
   "Right dorsal scapular artery": [
    "Right transverse cervical artery"
@@ -691,6 +749,9 @@
   "Right greater splanchnic nerve": [
    "Sympathetic trunk.r"
   ],
+  "Right iliolumbar artery": [
+   "Right internal iliac artery"
+  ],
   "Right inferior epigastric vein": [
    "Right external iliac vein"
   ],
@@ -711,6 +772,9 @@
   ],
   "Right inferior ulnar collateral artery": [
    "Right brachial artery"
+  ],
+  "Right inferior vesical artery": [
+   "Right internal iliac artery"
   ],
   "Right internal iliac artery": [
    "Right common iliac artery"
@@ -850,6 +914,12 @@
   "Right posterior interosseous vein": [
    "Right ulnar vein"
   ],
+  "Right posterior labial artery": [
+   "Right internal pudendal artery"
+  ],
+  "Right posterior labial nerve": [
+   "Pudendal nerve.r"
+  ],
   "Right posterior tibial artery": [
    "Right popliteal artery"
   ],
@@ -903,6 +973,9 @@
   ],
   "Right superficial circumflex iliac artery": [
    "Right femoral artery"
+  ],
+  "Right superficial circumflex iliac vein": [
+   "Right great saphenous vein"
   ],
   "Right superficial epigastric vein": [
    "Right great saphenous vein"
