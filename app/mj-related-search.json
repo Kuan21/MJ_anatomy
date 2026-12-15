@@ -229,6 +229,25 @@
    ],
    "reasonZh": "額枕肌由額腹與枕腹兩部分組成，中間以帽狀腱膜相連；站上把兩部分分開繪成額肌與枕肌。",
    "reasonEn": "The occipitofrontalis has a frontal belly and an occipital belly joined by the galea aponeurotica; the site draws the two bellies separately as frontalis and occipitalis."
+  },
+  {
+   "en": "Thoraco-abdominal nerves",
+   "zh": "胸腹神經",
+   "more": [
+    "Thoracoabdominal nerves"
+   ],
+   "targets": [
+    {
+     "id": "extra:nerve:Intercostal nerves.l.001",
+     "name": "Left intercostal nerves"
+    },
+    {
+     "id": "extra:nerve:Intercostal nerves.r.001",
+     "name": "Right intercostal nerves"
+    }
+   ],
+   "reasonZh": "胸腹神經是第七至第十一肋間神經離開肋間隙後，在腹壁內斜向前下走的一段，支配腹壁肌肉與皮膚；站上把它畫在肋間神經之內，沒有另外分開。",
+   "reasonEn": "The thoraco-abdominal nerves are the 7th to 11th intercostal nerves after they leave the intercostal spaces and run forwards and down in the abdominal wall, supplying its muscles and skin; the site draws them as part of the intercostal nerves, not separately."
   }
  ]
 }
