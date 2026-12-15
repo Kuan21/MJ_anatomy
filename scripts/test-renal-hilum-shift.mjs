@@ -8,8 +8,9 @@
 //  4. keep inside each kidney what was inside it (no intrarenal branch or part of the ureter is carried out through the kidney surface) and keep 1 mm from the adrenal glands;
 //  5. not push the vessels into the neighbouring organs: wall clearance against the closed neighbour meshes no worse than the source by more than 0.5 mm, unless still clear by 1 mm;
 //     vein and artery may touch only inside the renal sinus (measured clearance >= -1 mm);
-//  6. on the sides where the shift is evened out across each vessel (EVEN_SIDES), squeeze no vessel much more than the plain field does, and keep the right renal vein
-//     at least half its front-to-back depth (reverse test: with the plain field its walls pass through each other above the hilum).
+//  6. on the sides where the shift is evened out across each vessel (EVEN_SIDES, both), squeeze no vessel much more than the plain field does, keep the right renal vein
+//     at least half its front-to-back depth and the posterior division of the left renal artery (FJ3474) from turning inside out (reverse tests: with the plain field the walls
+//     of both pass through each other).
 import assert from 'node:assert/strict';
 import {M, loaded, bandZ, measure, HILUM, ENTRY} from './measure-renal-hilum.mjs';
 import {loadFullAtlas} from './lib/full-atlas.mjs';
@@ -145,4 +146,7 @@ for (const p of all.filter(q => M.EVEN_SIDES.includes(M.roleOf(q.id).side))) {
 { const p = atlas.parts.find(q => q.id === 'FJ3578'), b = squeeze(p, false), a = squeeze(p, true);
   assert.ok(b < 0, `reverse test: without evening the walls of the right renal vein should pass through each other (${b.toFixed(2)})`);
   assert.ok(a >= .5, `right renal vein: squeezed to ${a.toFixed(2)} of its depth`); }
-console.log(`Renal hilum shift: ${all.length} parts; vein, artery, pelvis in order at both hila; no step, branches kept on their parents and organs, no new penetration of neighbours; no vessel squeezed on the evened side.`);
+{ const p = atlas.parts.find(q => q.id === 'FJ3474'), b = squeeze(p, false), a = squeeze(p, true);
+  assert.ok(b < -1, `reverse test: without evening the walls of the posterior division of the left renal artery should pass through each other (${b.toFixed(2)})`);
+  assert.ok(a >= 0, `posterior division of the left renal artery: walls pass through each other (${a.toFixed(2)})`); }
+console.log(`Renal hilum shift: ${all.length} parts; vein, artery, pelvis in order at both hila; no step, branches kept on their parents and organs, no new penetration of neighbours; no vessel squeezed on either side.`);

@@ -17,7 +17,7 @@ import {closest} from '../lib/heart-geom.mjs';
 import {externalCarotid} from '../lib/eca-reference.mjs';
 
 const ECA = await externalCarotid();
-const SIDES = [{w: 'Left', l: 'left', sx: 1, zh: '左', s: 'l', ref: ECA.left}, {w: 'Right', l: 'right', sx: -1, zh: '右', s: 'r', ref: ECA.right}];
+export const SIDES = [{w: 'Left', l: 'left', sx: 1, zh: '左', s: 'l', ref: ECA.left}, {w: 'Right', l: 'right', sx: -1, zh: '右', s: 'r', ref: ECA.right}];
 export const MARGIN = .0004, STEP = .0007, SIDES_OF_TUBE = 12;
 
 /** Where each branch leaves the external carotid artery: arc length (mm) from the bifurcation, and the direction (left side, x mirrored) in which the origin is moved towards the wall. */
@@ -41,7 +41,7 @@ export const ORIGINS = {
 };
 
 const TEETH = ['upper', 'lower'].flatMap(j => [`${j} first secondary molar tooth`, `${j} second secondary molar tooth`, `${j} first secondary premolar tooth`, `${j} second secondary premolar tooth`, `${j} central secondary incisor tooth`, `${j} lateral secondary incisor tooth`, `${j} secondary canine tooth`]);
-const SOLIDS = S => [...TEETH.map(t => `${S.w} ${t}`), 'Mandible', 'Hyoid bone', 'Thyroid cartilage', 'Cricoid cartilage', 'Occipital bone', `${S.w} temporal bone`, `${S.w} maxilla`, `${S.w} zygomatic bone`, `${S.w} nasal bone`, `${S.w} lacrimal bone`, `${S.w} palatine bone`, 'Sphenoid bone', 'Atlas', 'Axis', 'Third cervical vertebra'];
+export const SOLIDS = S => [...TEETH.map(t => `${S.w} ${t}`), 'Mandible', 'Hyoid bone', 'Thyroid cartilage', 'Cricoid cartilage', 'Occipital bone', `${S.w} temporal bone`, `${S.w} maxilla`, `${S.w} zygomatic bone`, `${S.w} nasal bone`, `${S.w} lacrimal bone`, `${S.w} palatine bone`, 'Sphenoid bone', 'Atlas', 'Axis', 'Third cervical vertebra'];
 
 /** Branch specs: name, Chinese name, radii (mm) at the origin and at the end, the waypoints after the origin and the card text. */
 export const BRANCHES = [
@@ -141,7 +141,7 @@ export function spline(P, step = STEP) {
 }
 /** Radius along a path of n points: linear taper, and a rounded end (the last `cap` points shrink as a quarter circle). */
 /** `flare` (optional, for a branch that continues the parent): {r, rings}: the first rings start at the parent's radius r and narrow to the branch's own taper over `rings` rings (smoothstep). */
-const radiusAt = (r0, r1, n, i, flare = null) => {
+export const radiusAt = (r0, r1, n, i, flare = null) => {
   const t = i / (n - 1), cap = 4, k = n - 1 - i; let base = r0 + (r1 - r0) * t;
   if (flare && i < flare.rings) { const u = i / flare.rings, w = u * u * (3 - 2 * u); base = flare.r * (1 - w) + base * w; }
   return k < cap ? base * Math.sqrt(Math.max(0, 1 - ((cap - k) / cap) ** 2)) : base;
@@ -213,8 +213,8 @@ export function roundTube(path, r0, r1, sides = SIDES_OF_TUBE, flare = null) {
 }
 
 /** Resolve the waypoints of one branch on one side to metres. Returns {origin, pts} where origin is the centre of the first ring. */
-export function resolve(U, S, def, built = {}) {
-  const o = ORIGINS[def.key], pts = resolvePts(U, S, def);
+export function resolve(U, S, def, built = {}, origins = ORIGINS) {
+  const o = origins[def.key], pts = resolvePts(U, S, def);
   if (o.end) { const ref = S.ref.at(S.ref.length); return {origin: ref.c, parentRadius: ref.r, pts}; }
   if (o.fromEnd) { const b = built[o.fromEnd], i = b.path.length - 5; return {origin: b.path[i], parentRadius: b.radius(i), pts, parentIndex: i}; }   // the last ring before the rounded end
   if (o.from) {
@@ -246,18 +246,27 @@ function resolvePts(U, S, def) {
   });
 }
 
+/** The branches in `defs` on side S, in order: {key: {path, radius, def}} (a branch can start from one built before it in `built`). Used here and by headneck-small-arteries.mjs. */
+export function buildBranches(U, S, defs, built = {}, origins = ORIGINS, extraSolids = []) {
+  for (const def of defs) {
+    const {origin, pts, parentRadius} = resolve(U, S, def, built, origins), r0 = def.r[0] / 1000, r1 = def.r[1] / 1000;
+    const dense = spline([origin, ...pts]), flare = parentRadius ? {r: parentRadius, rings: 16} : null;
+    // a continuation keeps its first point and the direction of the parent's last stretch: the first two points stay where they are
+    const solids = [...SOLIDS(S), ...extraSolids];
+    let path = relax(U, dense, r0, r1, solids, {flare, fixed: flare ? 2 : 1});
+    if (def.even) path = relax(U, evenly(path), r0, r1, solids, {iterations: 0, flare});   // equal spacing, then pushed clear of bone once more
+    const n = path.length;
+    built[def.key] = {path, r0, r1, flare, def, radius: i => radiusAt(r0, r1, n, i, flare)};
+  }
+  return built;
+}
+
 export default function ecaBranches(U) {
   const out = [];
   for (const S of SIDES) {
-    const built = {};
+    const built = buildBranches(U, S, BRANCHES);
     for (const def of BRANCHES) {
-      const {origin, pts, parentRadius} = resolve(U, S, def, built), r0 = def.r[0] / 1000, r1 = def.r[1] / 1000;
-      const dense = spline([origin, ...pts]), flare = parentRadius ? {r: parentRadius, rings: 16} : null;
-      // a continuation keeps its first point and the direction of the parent's last stretch: the first two points stay where they are
-      let path = relax(U, dense, r0, r1, SOLIDS(S), {flare, fixed: flare ? 2 : 1});
-      if (def.even) path = relax(U, evenly(path), r0, r1, SOLIDS(S), {iterations: 0, flare});   // equal spacing, then pushed clear of bone once more
-      const n = path.length;
-      built[def.key] = {path, radius: i => radiusAt(r0, r1, n, i, flare)};
+      const {path, r0, r1, flare} = built[def.key];
       out.push({
         name: `${S.w} ${def.en}`, zh: `${S.zh}${def.zh}`, system: 'arterial', kind: 'artery', parent: `External carotid artery.${S.s}`,
         geometry: [roundTube(path, r0, r1, SIDES_OF_TUBE, flare)], cap: 1e9, card: def.card, refs: [],
