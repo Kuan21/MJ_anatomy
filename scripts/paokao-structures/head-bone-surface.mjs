@@ -446,6 +446,11 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
     ['The optic chiasm lies above it (not in it)', '視交叉位於其上方（並不在溝內）']);
 
 
+  // sternal angle: the ridge where the manubrium meets the body of the sternum (bands of the two bones that lie within 1.8 mm of each other)
+  mark('Sternal angle', '胸骨角', () => [{bone: 'Manubrium', geometry: contact('Manubrium', ['Body of sternum'], 1.8)}, {bone: 'Body of sternum', geometry: contact('Body of sternum', ['Manubrium'], 1.8)}], ['At the joint between the manubrium and the body of the sternum', '胸骨柄與胸骨體相接處'],
+    ['The slight transverse ridge on the front of the sternum where the manubrium joins the body at the manubriosternal joint; it can be felt as a bump about 5 cm below the jugular notch', '胸骨柄與胸骨體在胸骨柄胸骨體聯合處相接形成的橫向小隆起，在頸靜脈切跡下方約 5 公分可摸到'],
+    ['The second costal cartilages join the sternum at its sides; it lies at the level of the T4–T5 intervertebral disc, where the aortic arch begins and ends and the trachea divides', '第二肋軟骨在其兩側與胸骨相接；高度約平 T4–T5 椎間盤，是主動脈弓起止與氣管分叉的水平']);
+
   // ================= Sixth batch (2026-12): tubercles of the atlas and the occipital bone, plates of the ethmoid and vomer, the tuberosity of the maxilla, the mandibular notch, the alveolar processes,
   // the nuchal lines and the lines of the mandible (positions measured on the mesh, approximate). Lines run on the surface under a polyline given in millimetres: each point is moved onto the bone from a probe point.
   const onBone = (bone, pts) => pts.map(([x, y, z]) => surf(bone, P(x, y, z)));

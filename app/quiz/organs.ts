@@ -22,10 +22,10 @@ export const ORGAN_QUIZ: Record<OrganId, OrganQuiz> = {
     sections: [section('all', '全部胃', 'Stomach'), section('zones', '胃的分區', 'Regions of the stomach'), section('lines', '彎、切跡與括約肌', 'Curvatures, notches and sphincter'), section('arteries', '動脈', 'Arteries'), section('veins', '靜脈（含門靜脈屬支）', 'Veins and portal tributaries'), section('nerves', '神經', 'Nerves'), section('context', '相連的消化管', 'Neighbouring parts of the gut tube')],
   },
   kidney: {
-    label: '腎', english: 'Kidney', tag: '腎篇', blurb: '腎的皮質、腎柱、錐體、乳頭、腎小盞、腎大盞、腎盂、腎竇、腎盂輸尿管連接部，以及腎動脈與腎靜脈',
-    scope: '採用腎詳細模型（左右兩側，解剖姿勢，由前方觀看）。腎表面、皮質、腎柱、錐體、乳頭與腎竇由參考圖譜的腎模型對位到圖譜腎後修改而成；腎小盞、腎大盞與腎盂是依一般描述畫成的連續示意管；腎盂輸尿管連接部是腎盂管上的細帶。被膜、腎門與髓質只有資訊卡，輸尿管與腎上腺只作相鄰構造顯示。',
+    label: '腎', english: 'Kidney', tag: '腎篇', blurb: '腎的皮質、腎柱、錐體、乳頭、腎小盞、腎大盞、腎盂、腎竇、腎盂輸尿管連接部、腎圍脂肪層、腎筋膜與腎旁脂肪層，以及腎動脈與腎靜脈',
+    scope: '採用腎詳細模型（左右兩側，解剖姿勢，由前方觀看）。腎表面、皮質、腎柱、錐體、乳頭與腎竇由參考圖譜的腎模型對位到圖譜腎後修改而成；腎小盞、腎大盞與腎盂是依一般描述畫成的連續示意管；腎盂輸尿管連接部是腎盂管上的細帶；腎圍脂肪層、腎筋膜與腎旁脂肪層是依一般描述畫在腎外圍的示意層。被膜、腎門與髓質只有資訊卡，輸尿管與腎上腺只作相鄰構造顯示。',
     systems: ['viscera', 'arterial', 'venous'], frame: {x: .13, z: [-.06, .08], organ: true},
-    sections: [section('all', '全部腎', 'Kidney'), section('wall', '腎（整體）', 'Kidney (whole organ)'), section('cortex', '皮質與腎柱', 'Cortex and columns'), section('medulla', '錐體與乳頭', 'Pyramids and papillae'), section('collecting', '腎盞與腎盂', 'Calyces and renal pelvis'), section('sinus', '腎竇', 'Renal sinus'), section('arteries', '腎動脈', 'Renal arteries'), section('veins', '腎靜脈', 'Renal veins')],
+    sections: [section('all', '全部腎', 'Kidney'), section('wall', '腎（整體）', 'Kidney (whole organ)'), section('cortex', '皮質與腎柱', 'Cortex and columns'), section('medulla', '錐體與乳頭', 'Pyramids and papillae'), section('collecting', '腎盞與腎盂', 'Calyces and renal pelvis'), section('sinus', '腎竇', 'Renal sinus'), section('arteries', '腎動脈', 'Renal arteries'), section('veins', '腎靜脈', 'Renal veins'), section('coverings', '腎筋膜與脂肪層', 'Renal fascia and fat layers')],
   },
   'duodenum-pancreas-spleen': {
     label: '十二指腸、胰、脾', english: 'Duodenum, pancreas and spleen', tag: '十二指腸胰脾篇',
@@ -48,8 +48,8 @@ export const ORGAN_QUIZ: Record<OrganId, OrganQuiz> = {
     sections: [section('all', '全部', 'All'), section('zones', '肝葉與膽囊各部', 'Lobes and parts'), section('marks', '肝門、裸區與腹膜附著', 'Porta hepatis, bare area and peritoneal attachments'), section('ligaments', '肝的韌帶', 'Ligaments of the liver'), section('ducts', '膽管', 'Bile ducts'), section('arteries', '動脈', 'Arteries'), section('veins', '靜脈', 'Veins'), section('nerves', '神經', 'Nerves')],
   },
   bladder: {
-    label: '膀胱', english: 'Urinary bladder', tag: '膀胱篇', blurb: '膀胱的尖、體、底、頸，膀胱三角、輸尿管間嵴、左右輸尿管口與頸部平滑肌',
-    scope: '採用膀胱詳細模型（男性膀胱，解剖姿勢，由前方觀看）。膀胱壁、三角區、輸尿管口與頸部肌由參考圖譜的膀胱模型對位到圖譜膀胱後修改而成；尖、體、底、頸是標示在同一個膀胱表面上的位置，邊界為示意。壁層、黏膜、正中臍韌帶、膀胱垂與尿道內口只有資訊卡。',
+    label: '膀胱', english: 'Urinary bladder', tag: '膀胱篇', blurb: '膀胱的尖、體、底、頸，膀胱三角、輸尿管間嵴、左右輸尿管口、輸尿管膀胱連接部與頸部平滑肌',
+    scope: '採用膀胱詳細模型（男性膀胱，解剖姿勢，由前方觀看）。膀胱壁、三角區、輸尿管口與頸部肌由參考圖譜的膀胱模型對位到圖譜膀胱後修改而成；尖、體、底、頸是標示在同一個膀胱表面上的位置，邊界為示意；輸尿管膀胱連接部標在輸尿管進入膀胱前的最後一段。壁層、黏膜、正中臍韌帶、膀胱垂與尿道內口只有資訊卡。',
     systems: ['viscera'], frame: {x: .1, z: [-.06, .06], organ: true},
     sections: [section('all', '全部膀胱', 'Urinary bladder'), section('zones', '尖、體、底、頸', 'Apex, body, fundus and neck'), section('interior', '內部：三角區與輸尿管口', 'Inside: trigone and orifices')],
   },
@@ -86,6 +86,13 @@ export const ORGAN_QUIZ: Record<OrganId, OrganQuiz> = {
     scope: '採用腹部分區的模型（解剖姿勢，由前方觀看）。九個分區是皮膚表面的著色區域，平面與線是表面上的細線，臍與麥氏點是表面上的小區域；高度依一般體表定義由骨性標誌計算，位置為示意。',
     systems: ['viscera'], frame: {x: .2, z: [-.05, .14]},
     sections: [section('all', '全部', 'All'), section('regions', '九個分區', 'The nine regions'), section('planes', '平面與線', 'Planes and lines'), section('points', '臍與麥氏點', "Umbilicus and McBurney's point")],
+  },
+  'abdominal-wall': {
+    label: '腹前壁層次', english: 'Abdominal wall layers', tag: '腹壁層次篇',
+    blurb: '腹前壁由淺到深的各層：淺筋膜（坎伯氏筋膜與斯卡帕氏筋膜）、深筋膜、闊筋膜與淺會陰筋膜，腹前壁的肌肉、腱劃與半月線，以及腹後壁的腰大肌、腰小肌、腰方肌與髂肌',
+    scope: '採用腹前壁層次模型（男性，解剖姿勢，由前方觀看）。皮膚、肌肉與骨骼取自圖譜；淺筋膜、斯卡帕氏筋膜、深筋膜、闊筋膜、淺會陰筋膜與腰小肌是依一般描述、在皮膚與肌肉之間生成的示意模型；坎伯氏筋膜、腱劃與半月線是標示在淺筋膜、腹直肌與腹外斜肌表面上的區域與線。皮膚、骨骼與大腿肌肉只作定位，不出題。',
+    systems: ['viscera'], frame: {x: .2, z: [-.12, .14]},
+    sections: [section('all', '全部', 'All'), section('superficial', '淺筋膜', 'Superficial fascia'), section('deep', '深筋膜與闊筋膜', 'Deep fascia and fascia lata'), section('muscles', '腹前壁的肌肉', 'Muscles of the front wall'), section('posterior', '腹後壁的肌肉', 'Muscles of the posterior wall')],
   },
   'abdominal-lymph': {
     label: '腹部淋巴', english: 'Abdominal lymphatics', tag: '腹部淋巴篇', blurb: '乳糜池、腸幹、左右腰幹與胸管下段',
