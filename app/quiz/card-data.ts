@@ -2554,14 +2554,14 @@ CARD_EXTRAS['dorsal lingual artery']=CARD_EXTRAS['dorsal lingual arteries'];
 // ===== CP2 begin: pelvis and perineum — autonomic and perineal nerves, pelvic and perineal arteries (card batch CP2). Standard anatomy only; a field we are not sure of stays out. =====
 Object.assign(CARD_EXTRAS, {
   'hypogastric nerve': {
-    來源: e('上腹下神經叢（位於第 5 腰椎與薦骨岬前方）向下分成左右兩支，即左右腹下神經，主要攜帶來自下位胸髓與上位腰髓的交感纖維', 'The superior hypogastric plexus, in front of L5 and the sacral promontory, divides into right and left hypogastric nerves, which carry mainly sympathetic fibres from the lower thoracic and upper lumbar cord'),
+    來源: e('上腹下神經叢（位於第 5 腰椎與薦骨岬前方）向下分成左右兩支，即左右下腹神經，主要攜帶來自下位胸髓與上位腰髓的交感纖維', 'The superior hypogastric plexus, in front of L5 and the sacral promontory, divides into right and left hypogastric nerves, which carry mainly sympathetic fibres from the lower thoracic and upper lumbar cord'),
     走向: e('左右各一，沿薦骨前面兩側、直腸後外側向下，位於內髂血管內側，在直腸兩側注入同側的下腹下神經叢', 'One on each side, it descends posterolateral to the rectum, in front of the sacrum and medial to the internal iliac vessels, and ends in the inferior hypogastric plexus beside the rectum'),
     主要分支: e('沒有獨立命名的分支；纖維在下腹下神經叢中與骨盆內臟神經混合，再隨神經叢發出的分支分布到各骨盆器官', 'No separately named branches; its fibres mix with the pelvic splanchnic nerves in the inferior hypogastric plexus and are distributed with the plexus branches to the pelvic organs'),
     支配範圍: e('以交感作用為主：使膀胱頸、內尿道括約肌與男性輸精管、精囊、前列腺的平滑肌收縮（參與射精），女性使子宮與陰道的血管收縮，並使骨盆血管收縮；也帶有骨盆內臟的部分傳入纖維', 'Mainly sympathetic: it contracts the bladder neck and internal urethral sphincter and the smooth muscle of the ductus deferens, seminal vesicle and prostate (taking part in ejaculation) in women constricts the vessels of the uterus and vagina, and constricts pelvic vessels; it also carries some visceral afferent fibres from the pelvic organs'),
   },
   'pelvic splanchnic nerves': {
     來源: e('第 2 至第 4 薦神經（S2–S4）的前支，含薦部副交感的節前纖維；不經過交感神經幹', 'The anterior rami of S2–S4, carrying the sacral parasympathetic preganglionic fibres; they do not pass through the sympathetic trunk'),
-    走向: e('由前薦孔穿出後向前外側進入骨盆，加入同側下腹下神經叢；部分纖維再沿腹下神經上行，供應後腸的下段', 'After leaving the anterior sacral foramina they pass forward and laterally into the pelvis and join the inferior hypogastric plexus; some fibres ascend through the hypogastric nerves to the lower hindgut'),
+    走向: e('由前薦孔穿出後向前外側進入骨盆，加入同側下腹下神經叢；部分纖維再沿下腹神經上行，供應後腸的下段', 'After leaving the anterior sacral foramina they pass forward and laterally into the pelvis and join the inferior hypogastric plexus; some fibres ascend through the hypogastric nerves to the lower hindgut'),
     主要分支: e('在下腹下神經叢中與交感纖維混合，經其分支到達膀胱、直腸、子宮與陰道、前列腺、陰莖與陰蒂的海綿體神經；副交感節後神經元位於器官壁內或附近', 'They mix with sympathetic fibres in the inferior hypogastric plexus and reach the bladder, rectum, uterus and vagina, prostate and the cavernous nerves of the penis and clitoris; the postganglionic parasympathetic neurons lie in or near the organ walls'),
     支配範圍: e('使膀胱逼尿肌收縮、內括約肌放鬆而排尿，促進降結腸、乙狀結腸與直腸的蠕動與排便，並引起陰莖與陰蒂勃起；也傳導骨盆內臟的牽張感覺，以及腹膜以下的骨盆內臟（如子宮頸、膀胱下部、直腸）的疼痛感覺', 'They contract the detrusor and relax the internal sphincter for micturition, promote peristalsis of the descending and sigmoid colon and rectum for defaecation, and cause erection of the penis and clitoris; they also carry stretch sensation from the pelvic organs and pain from the pelvic organs below the peritoneum (such as the cervix, lower bladder and rectum)'),
   },
@@ -2569,7 +2569,7 @@ Object.assign(CARD_EXTRAS, {
     來源: e('自骨盆部交感神經幹的薦神經節發出；含自上方沿交感神經幹下行的節前纖維，以及薦神經節發出的節後纖維', 'Arise from the sacral ganglia of the pelvic part of the sympathetic trunk; they carry preganglionic fibres descending in the trunk and postganglionic fibres from the sacral ganglia'),
     走向: e('由交感神經幹內側發出，沿薦骨前方向前內側走，加入同側的下腹下神經叢', 'They leave the medial side of the trunk, pass forward and medially in front of the sacrum and join the inferior hypogastric plexus on the same side'),
     主要分支: e('細小的纖維束，沒有獨立命名的分支；進入下腹下神經叢後隨其分支分布', 'Fine bundles without separately named branches; once in the inferior hypogastric plexus they are distributed with its branches'),
-    支配範圍: e('提供骨盆內臟與骨盆血管的交感支配，與腹下神經的作用相同；也攜帶部分內臟傳入纖維', 'They give the pelvic organs and pelvic vessels their sympathetic supply, acting like the hypogastric nerves, and also carry some visceral afferent fibres'),
+    支配範圍: e('提供骨盆內臟與骨盆血管的交感支配，與下腹神經的作用相同；也攜帶部分內臟傳入纖維', 'They give the pelvic organs and pelvic vessels their sympathetic supply, acting like the hypogastric nerves, and also carry some visceral afferent fibres'),
   },
   'periarterial plexus': {
     來源: e('來自鄰近的交感神經節與自主神經叢；骨盆部主要由下腹下神經叢的分支延伸而來', 'Derived from neighbouring sympathetic ganglia and autonomic plexuses; in the pelvis it extends mainly from branches of the inferior hypogastric plexus'),
@@ -4429,8 +4429,8 @@ Object.assign(CARD_EXTRAS, {
   'inferior mesenteric ganglion': {
     來源: e('腰內臟神經的交感節前纖維（約來自 L1–L2 脊髓節段）與腸繫膜間神經叢，在此交換神經元', 'Receives sympathetic preganglionic fibres through the lumbar splanchnic nerves (roughly cord segments L1–L2) and the intermesenteric plexus, and synapses here'),
     走向: e('位於腹主動脈前方、下腸繫膜動脈起點處（約第三腰椎），包埋在下腸繫膜神經叢內，屬椎前神經節', 'A prevertebral ganglion lying in front of the abdominal aorta at the origin of the inferior mesenteric artery (about L3), embedded in the inferior mesenteric plexus'),
-    主要分支: e('節後纖維沿左結腸動脈、乙狀結腸動脈與上直腸動脈的分支走向後腸，並有纖維經腹下神經加入骨盆神經叢', 'Postganglionic fibres follow the left colic, sigmoid and superior rectal arteries to the hindgut, and others pass through the hypogastric nerves to the pelvic plexus'),
-    支配範圍: e('遠端三分之一橫結腸、降結腸、乙狀結腸與直腸上部的血管與腸壁（抑制蠕動、使血管收縮），部分經腹下神經到骨盆器官；骨盆內臟神經的副交感纖維路過此處但不在此交換神經元', 'The vessels and wall of the distal third of the transverse colon, the descending and sigmoid colon and upper rectum (inhibiting motility and constricting vessels), with some fibres reaching the pelvic organs through the hypogastric nerves; parasympathetic fibres of the pelvic splanchnic nerves pass through without synapsing'),
+    主要分支: e('節後纖維沿左結腸動脈、乙狀結腸動脈與上直腸動脈的分支走向後腸，並有纖維經下腹神經加入骨盆神經叢', 'Postganglionic fibres follow the left colic, sigmoid and superior rectal arteries to the hindgut, and others pass through the hypogastric nerves to the pelvic plexus'),
+    支配範圍: e('遠端三分之一橫結腸、降結腸、乙狀結腸與直腸上部的血管與腸壁（抑制蠕動、使血管收縮），部分經下腹神經到骨盆器官；骨盆內臟神經的副交感纖維路過此處但不在此交換神經元', 'The vessels and wall of the distal third of the transverse colon, the descending and sigmoid colon and upper rectum (inhibiting motility and constricting vessels), with some fibres reaching the pelvic organs through the hypogastric nerves; parasympathetic fibres of the pelvic splanchnic nerves pass through without synapsing'),
   },
   'lumbar splanchnic nerves': {
     來源: e('腰部交感神經幹的節前纖維，起於約第一、第二腰脊髓節段的側角，穿過神經節而不換神經元；通常有四對', 'Preganglionic sympathetic fibres that pass through the lumbar sympathetic trunk without synapsing, arising from the lateral horn of about L1–L2; there are usually four pairs'),

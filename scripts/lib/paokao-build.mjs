@@ -55,6 +55,7 @@ import faceSmallBranches from '../paokao-structures/face-small-branches.mjs';
 import faceVeins from '../paokao-structures/face-veins.mjs';
 import neckSmallBranches from '../paokao-structures/neck-small-branches.mjs';
 import sphenoparietalSinus from '../paokao-structures/sphenoparietal-sinus.mjs';
+import lumbarSplanchnic from '../paokao-structures/lumbar-splanchnic.mjs';
 import {clearBones} from './nerve-bone-clearance.mjs';
 
 export function buildAll() {
@@ -91,6 +92,7 @@ export function buildAll() {
   lateSpecs.push(...faceVeins(U, w));   // veins of the face, the temple and the infratemporal fossa (scripts/paokao-structures/face-veins.mjs), last so earlier ids stay
   lateSpecs.push(...neckSmallBranches(U, w));   // small nerves and arteries of the neck (scripts/paokao-structures/neck-small-branches.mjs), last so earlier ids stay
   lateSpecs.push(...sphenoparietalSinus(U, w));   // the sphenoparietal sinus along the lesser wing of the sphenoid (scripts/paokao-structures/sphenoparietal-sinus.mjs), last so earlier ids stay
+  lateSpecs.push(...lumbarSplanchnic(U, [...specs, ...lateSpecs]));   // lumbar splanchnic nerves L1–L4 (schematic), after the plexuses they join; last so earlier ids stay
   for (const s of [...specs, ...lateSpecs]) {
     const pieces = [];
     for (const t of s.tubes ?? []) pieces.push(U.tube(t.pts, t.r[0], t.r[1] ?? t.r[0], t.samples ?? 24, t.sides ?? 12));
