@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1439,
+  "have": 1440,
   "findability": 0,
-  "missing": 956,
+  "missing": 955,
   "landmark": 208,
   "noise": 650
  },
@@ -14573,6 +14573,14 @@
      "system": "muscular"
     },
     {
+     "term": "inferior laryngeal nerve",
+     "zh": null,
+     "kind": "exact",
+     "model": "Right inferior laryngeal nerve",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
      "term": "branches",
      "zh": null,
      "kind": "contained",
@@ -14837,10 +14845,6 @@
     },
     {
      "term": "inthe patient after thyroid gland",
-     "zh": null
-    },
-    {
-     "term": "inferior laryngeal nerve",
      "zh": null
     },
     {
@@ -17741,6 +17745,14 @@
      "system": "nervous"
     },
     {
+     "term": "inferior laryngeal nerve",
+     "zh": null,
+     "kind": "exact",
+     "model": "Right inferior laryngeal nerve",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
      "term": "internal laryngeal nerve",
      "zh": null,
      "kind": "contained",
@@ -18129,10 +18141,6 @@
     },
     {
      "term": "Carotid triangle A",
-     "zh": null
-    },
-    {
-     "term": "inferior laryngeal nerve",
      "zh": null
     },
     {
