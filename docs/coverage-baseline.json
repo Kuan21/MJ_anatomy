@@ -18,7 +18,7 @@
   "urinary": 6
  },
  "searchExtras": 545,
- "have": 1398,
+ "have": 1401,
  "missing": [
   "a-p axis",
   "abdomen pei-ling hsieh",
@@ -633,7 +633,6 @@
   "parotid salivery gland",
   "parotid sheath",
   "parotid space",
-  "patent part",
   "pectoralis fascia",
   "pelvic brim/inlet",
   "pelvic diaphragm",
@@ -954,8 +953,6 @@
   "tympanic membrane",
   "tympanic plexus",
   "typical ribs",
-  "umbilical a",
-  "umbilical artery",
   "umbilical lig",
   "unmyelinated fiber",
   "upper group of oral muscles",
@@ -1026,9 +1023,9 @@
   "解剖_0929": 98,
   "解剖_1013": 120,
   "解剖_1020": 102,
-  "解剖_1110": 110,
+  "解剖_1110": 113,
   "解剖_1117": 97,
   "解剖_1124-2_頸III_": 69,
-  "解剖_1201": 117
+  "解剖_1201": 118
  }
 }

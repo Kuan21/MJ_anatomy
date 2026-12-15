@@ -108,14 +108,14 @@
 
 ## 腹腔 → 後腹壁（腎、大血管）
 
-194 個網格，72 個名稱；內部視圖中 24 個骨骼半透明。
+196 個網格，73 個名稱；內部視圖中 24 個骨骼半透明。
 
 - **動脈**（22）：Abdominal aorta；Anterior division of renal artery ×13；anterior segmental artery ×2；common iliac artery ×2；Descending aorta；Esophageal branch of inferior phrenic artery；iliolumbar artery ×2；inferior phrenic artery ×17；Inferior segmental branch of renal artery ×4；inferior suprarenal artery ×3；Lumbar artery ×2；Median sacral artery；middle suprarenal artery ×2；ovarian artery ×2；Posterior division of renal artery ×8；Posterior segmental branch of renal artery ×5；renal artery ×2；superior phrenic artery ×2；Superior segmental branch of renal artery ×3；testicular artery ×4；Trunk of renal artery ×2；Ureteric segment of renal artery ×4
 - **結締組織**（1）：Aortic hiatus
 - **內分泌**（1）：adrenal gland ×2
 - **淋巴**（1）：Thoracic duct
 - **肌肉**（4）：Diaphragm；iliacus ×2；psoas major ×2；quadratus lumborum ×2
-- **神經**（11）：aorticorenal ganglion ×2；celiac ganglion ×2；greater splanchnic nerve ×2；least splanchnic nerve ×2；lesser splanchnic nerve ×2；lumbar part of sympathetic trunk ×2；pelvic splanchnic nerves ×2；renal ganglion ×2；renal plexus ×2；sacral sympathetic trunk ×2；superior mesenteric ganglion ×2
+- **神經**（12）：aorticorenal ganglion ×2；celiac ganglion ×2；greater splanchnic nerve ×2；least splanchnic nerve ×2；lesser splanchnic nerve ×2；lumbar part of sympathetic trunk ×2；pelvic splanchnic nerves ×2；renal ganglion ×2；renal plexus ×2；sacral splanchnic nerves ×2；sacral sympathetic trunk ×2；superior mesenteric ganglion ×2
 - **骨**（17）：eighth rib ×2；eleventh rib ×2；Fifth lumbar vertebra；First lumbar vertebra；Fourth lumbar vertebra；Intervertebral disk of fifth lumbar vertebra；Intervertebral disk of first lumbar vertebra；Intervertebral disk of fourth lumbar vertebra；Intervertebral disk of second lumbar vertebra；Intervertebral disk of third lumbar vertebra；ninth rib ×2；Second lumbar vertebra；seventh costal cartilage ×2；seventh rib ×2；tenth rib ×2；Third lumbar vertebra；twelfth rib ×2
 - **肌腱**（1）：tendon of iliopsoas ×4
 - **泌尿**（2）：kidney ×2；ureter ×4
