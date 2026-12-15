@@ -1166,7 +1166,7 @@
 
 （全部完整）
 
-### 神經：10 / 19 項資料完整
+### 神經：11 / 20 項資料完整
 
 - 大內臟神經（greater splanchnic nerve）：缺 來源、走向、主要分支、支配範圍
 - 小內臟神經（lesser splanchnic nerve）：缺 來源、走向、主要分支、支配範圍
@@ -1288,7 +1288,7 @@
 - 梨狀肌神經（nerve to piriformis muscle）：缺 來源、走向、主要分支、支配範圍
 - 陰部神經（pudendal nerve）：缺 來源、走向、主要分支、支配範圍
 
-### 動脈：7 / 11 項資料完整
+### 動脈：8 / 12 項資料完整
 
 - 陰莖背動脈（dorsal artery of penis）：缺 來源、走向、主要分支、供應範圍
 - 上直腸動脈（Superior rectal artery）：缺 主要分支

@@ -118,7 +118,7 @@ export function build({atlasPart, writer}) {
 
   // ---- umbilical ligaments and folds on the back of the anterior abdominal wall below the umbilicus. The wall surface S(x, y) is fitted to the back of the linea alba (midline)
   // and to the inferior epigastric arteries (which lie on it); the umbilicus is where the linea alba is interrupted. The ligaments are cords just behind S; each fold is the
-  // peritoneum raised over a cord. Median: the urachus remnant from the apex of the bladder; medial: the obliterated umbilical arteries from the internal iliac arteries;
+  // peritoneum raised over a cord. Median: the urachus remnant from the apex of the bladder; medial: the obliterated umbilical arteries, from the end of the patent part (schematic models) beside the bladder;
   // lateral folds: over the inferior epigastric vessels, from the deep inguinal ring up to the arcuate line.
   { const la = verticesOf(atlasPart('FJ1448')), ep = [verticesOf(atlasPart('FJ3511')), verticesOf(atlasPart('FJ3604'))], bl = verticesOf(atlasPart('FJ3149'));
     const ring = (pts, y, w = .004) => pts.filter(p => Math.abs(p[1] - y) < w);
@@ -133,8 +133,10 @@ export function build({atlasPart, writer}) {
     meshes.set('Median umbilical ligament', tubeThrough(smoothPolyline(median, 1, 2), cordR, cordR * .8, 6, 10));
     const sides = [];
     for (const sx of [1, -1]) {
-      const iia = verticesOf(atlasPart(sx > 0 ? 'FJ3468' : 'FJ3569')), from = nearest(iia, [sx * .03, .94, -.03]);
-      const path = [from, [sx * .036, .912, -.012], [sx * .036, .905, .008], onWall(sx * .03, .925), ...[.95, .97, .99].filter(y => y < umb - .008).map(y => onWall(sx * (.03 - .027 * (y - .925) / (umb - .925)), y)), add(U, [sx * .002, 0, 0])];
+      // the ligament begins where the patent part of the umbilical artery of the schematic models ends, 5 mm from the upper outer side of the bladder
+      // (scripts/paokao-structures/pelvis-splanchnic-umbilical.mjs; measured there: about [±27, 903, −7] mm)
+      const from = [sx * .027, .903, -.007];
+      const path = [from, [sx * .034, .906, .006], onWall(sx * .03, .925), ...[.95, .97, .99].filter(y => y < umb - .008).map(y => onWall(sx * (.03 - .027 * (y - .925) / (umb - .925)), y)), add(U, [sx * .002, 0, 0])];
       sides.push(smoothPolyline(path, 1, 2));
     }
     meshes.set('Medial umbilical ligament', merge(sides.map(p => tubeThrough(p, cordR, cordR * .8, 6, 10))));
