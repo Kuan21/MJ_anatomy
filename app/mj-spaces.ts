@@ -40,6 +40,9 @@ const femoralVein=m('Femoral vein','股靜脈',/^(?:left |right )femoral vein$/,
 const sartorius=(role:string)=>m('Sartorius','縫匠肌',/^(?:left |right )?sartorius$/,role);
 const adductorLongus=(role:string)=>m('Adductor longus','內收長肌',/^(?:left |right )?adductor longus$/,role);
 const adductorMagnus=(role:string)=>m('Adductor magnus','內收大肌',/^(?:left |right )?adductor magnus$/,role);
+const scm=(role:string)=>m('Sternocleidomastoid','胸鎖乳突肌',/^(?:left |right )sternocleidomastoid$/,role);
+const mandible=(role:string)=>m('Mandible','下頜骨',/^mandible$/,role);
+const platysma=(role:string)=>m('Platysma','闊頸肌',/^(?:left |right )platysma$/,role);
 
 export const SPACES:SpaceDef[]=[
  {id:'quadrangular',en:'Quadrangular space',zh:'四邊孔',group:'shoulder',part:'quadrangular space',r:.04,look:[0,.12,-1],solid:true,through:true,
@@ -148,7 +151,52 @@ export const SPACES:SpaceDef[]=[
  // the recess between the two folds of each side of the larynx: picking it lights the vestibular fold above and the vocal fold below, the gap between them is the ventricle (user 2026-12-08)
  {id:'laryngeal-ventricle',en:'Laryngeal ventricle',zh:'喉室',group:'head',part:'laryngeal ventricle',r:.015,look:[0,.8,.6],
   boundaries:[m('Vestibular fold','前庭襞',/^(?:left |right )vestibular fold$/,'上界'),m('Vocal fold','聲帶襞',/^(?:left |right )vocal fold$/,'下界')],
-  contents:[]}
+  contents:[]},
+ // the triangles of the neck (user 2026-12-12, head and neck regions, grade 甲): the boundaries are the real muscles and bone, nothing is drawn for the triangle itself
+ {id:'anterior-triangle-neck',en:'Anterior triangle of the neck',zh:'頸前三角',group:'head',part:'anterior triangle of the neck',r:.075,look:[.55,.05,1],solid:true,
+  related:['carotid-triangle','submandibular-triangle','posterior-triangle-neck'],
+  boundaries:[scm('後界（前緣）'),mandible('上界（下緣）')],
+  roof:[platysma('頂')],
+  contents:[m('Common carotid artery','頸總動脈',/^(?:left |right )common carotid artery$/),m('Internal carotid artery','頸內動脈',/^(?:left |right )internal carotid artery$/),
+   m('Internal jugular vein','頸內靜脈',/^(?:left |right )internal jugular vein$/),n('Vagus nerve','迷走神經','Vagus nerve (X)'),n('Hypoglossal nerve','舌下神經','Hypoglossal nerve (XII)'),
+   m('Ansa cervicalis','頸袢',/^(?:left |right )ansa cervicalis$/),m('Submandibular gland','下頜下腺',/^(?:left |right )submandibular gland$/,'內容物（下頜下三角內）')],
+  relatedStructures:[m('Sternohyoid','胸骨舌骨肌',/^(?:left |right )sternohyoid$/,'相關結構（肌三角）'),m('Sternothyroid','胸骨甲狀肌',/^(?:left |right )sternothyroid$/,'相關結構（肌三角）'),
+   m('Thyroid gland','甲狀腺',/^thyroid gland$/,'相關結構（肌三角深面）'),m('Hyoid bone','舌骨',/^hyoid bone$/,'相關結構（分隔舌骨上與舌骨下部分）')],
+  missing:['Midline of the neck 頸部正中線（前界；沒有模型，以兩側三角相接處表示）','Investing layer of deep cervical fascia 頸深筋膜淺層（頂；模型沒有）','External carotid artery 頸外動脈（模型在頸部血管層，未能在此高亮；其分支另列於頸動脈三角）']},
+ {id:'posterior-triangle-neck',en:'Posterior triangle of the neck',zh:'頸後三角',group:'head',part:'posterior triangle of the neck',r:.07,look:[.8,.1,.55],solid:true,
+  related:['anterior-triangle-neck'],
+  boundaries:[scm('前界（後緣）'),m('Trapezius (descending part)','斜方肌（下降部）',/^descending part of (?:left|right) trapezius$/,'後界（前緣）'),m('Clavicle','鎖骨',/^(?:left |right )clavicle$/,'下界（中三分之一）')],
+  roof:[platysma('頂（下部）')],
+  floor:[m('Splenius capitis','頭夾肌',/^(?:left |right )splenius capitis$/,'底'),m('Levator scapulae','提肩胛肌',/^(?:left |right )levator scapulae$/,'底'),
+   m('Scalenus posterior','後斜角肌',/^(?:left |right )scalenus posterior$/,'底'),m('Scalenus medius','中斜角肌',/^(?:left |right )scalenus medius$/,'底'),m('Scalenus anterior','前斜角肌',/^(?:left |right )scalenus anterior$/,'底（下內角）')],
+  contents:[n('Accessory nerve','副神經','Accessory nerve (XI)','內容物（斜越三角到斜方肌）'),n('Lesser occipital nerve','枕小神經','Lesser occipital nerve','內容物（頸叢皮支）'),n('Great auricular nerve','耳大神經','Great auricular nerve','內容物（頸叢皮支）'),
+   m('External jugular vein','頸外靜脈',/^(?:left |right )external jugular vein$/,'內容物（穿頂注入鎖骨下靜脈）'),m('Subclavian artery','鎖骨下動脈',/^(?:left |right )subclavian artery$/,'內容物（第三段）'),
+   n('Roots and trunks of brachial plexus','臂神經叢根與幹','Roots of brachial plexus'),n('Superior trunk of brachial plexus','臂神經叢上幹','Superior trunk of brachial plexus'),
+   n('Middle trunk of brachial plexus','臂神經叢中幹','Middle trunk of brachial plexus'),n('Inferior trunk of brachial plexus','臂神經叢下幹','Inferior trunk of brachial plexus'),
+   m('Transverse cervical artery','頸橫動脈',/^(?:left |right )transverse cervical artery$/),m('Suprascapular artery','肩胛上動脈',/^(?:left |right )suprascapular artery$/),
+   m('Omohyoid (inferior belly)','肩胛舌骨肌下腹',/^(?:left |right )inferior belly of omohyoid$/,'內容物（把三角分為枕三角與鎖骨下三角）')],
+  missing:['Investing layer of deep cervical fascia 頸深筋膜淺層（頂；模型沒有）','Supraclavicular and transverse cervical nerves 鎖骨上神經與頸橫神經（頸叢皮支；模型沒有）','Prevertebral fascia 椎前筋膜（底的表面；另見椎前筋膜結構）']},
+ {id:'carotid-triangle',en:'Carotid triangle',zh:'頸動脈三角',group:'head',part:'carotid triangle',r:.032,look:[.85,.05,.55],solid:true,
+  related:['anterior-triangle-neck','submandibular-triangle'],
+  boundaries:[scm('後界（前緣）'),m('Digastric (posterior belly)','二腹肌後腹',/^(?:left |right )posterior belly of digastric$/,'上界'),m('Omohyoid (superior belly)','肩胛舌骨肌上腹',/^(?:left |right )superior belly of omohyoid$/,'下界')],
+  roof:[platysma('頂')],
+  floor:[m('Thyrohyoid','甲狀舌骨肌',/^(?:left |right )thyrohyoid$/,'底'),m('Hyoglossus','舌骨舌肌',/^(?:left |right )hyoglossus$/,'底'),
+   m('Middle pharyngeal constrictor','中咽縮肌',/^(?:left |right )middle pharyngeal constrictor$/,'底'),m('Inferior pharyngeal constrictor','下咽縮肌',/^(?:left |right )inferior pharyngeal constrictor$/,'底')],
+  contents:[m('Common carotid artery','頸總動脈',/^(?:left |right )common carotid artery$/,'內容物（約在甲狀軟骨上緣分叉）'),m('Internal carotid artery','頸內動脈',/^(?:left |right )internal carotid artery$/),
+   m('Superior thyroid artery','甲狀腺上動脈',/^(?:left |right )superior thyroid artery$/,'內容物（頸外動脈分支）'),m('Lingual artery','舌動脈',/^(?:left |right )lingual artery$/,'內容物（頸外動脈分支）'),
+   m('Facial artery','面動脈',/^(?:left |right )facial artery$/,'內容物（頸外動脈分支）'),m('Internal jugular vein','頸內靜脈',/^(?:left |right )internal jugular vein$/),
+   n('Vagus nerve','迷走神經','Vagus nerve (X)'),n('Hypoglossal nerve','舌下神經','Hypoglossal nerve (XII)','內容物（橫越頸內、外動脈前方）'),m('Ansa cervicalis (superior root)','頸袢上根',/^(?:left |right )superior root of ansa cervicalis$/)],
+  missing:['External carotid artery 頸外動脈（模型在頸部血管層，未能在此高亮）','Carotid sinus and carotid body 頸動脈竇與頸動脈體（模型沒有）','Deep cervical lymph nodes 頸深淋巴結（模型沒有）']},
+ {id:'submandibular-triangle',en:'Submandibular triangle',zh:'下頜下三角',group:'head',part:'submandibular triangle',r:.032,look:[.55,-.45,.7],solid:true,
+  related:['anterior-triangle-neck','carotid-triangle'],
+  boundaries:[m('Digastric (anterior belly)','二腹肌前腹',/^(?:left |right )anterior belly of digastric$/,'前界'),m('Digastric (posterior belly)','二腹肌後腹',/^(?:left |right )posterior belly of digastric$/,'後界'),
+   m('Stylohyoid','莖突舌骨肌',/^(?:left |right )stylohyoid$/,'後界（伴隨二腹肌後腹）'),mandible('上界（下緣）')],
+  roof:[platysma('頂')],
+  floor:[m('Mylohyoid','下頜舌骨肌',/^(?:left |right )mylohyoid$/,'底'),m('Hyoglossus','舌骨舌肌',/^(?:left |right )hyoglossus$/,'底（後部）')],
+  contents:[m('Submandibular gland','下頜下腺',/^(?:left |right )submandibular gland$/),m('Facial artery','面動脈',/^(?:left |right )facial artery$/,'內容物（經腺體深面再繞過下頜骨下緣）'),
+   n('Hypoglossal nerve','舌下神經','Hypoglossal nerve (XII)','內容物（在舌骨舌肌表面）'),n('Nerve to mylohyoid','下頜舌骨肌神經','Nerve to mylohyoid muscle')],
+  relatedStructures:[n('Lingual nerve','舌神經','Lingual nerve','相關結構（在下頜舌骨肌深面、腺體上方）')],
+  missing:['Facial vein 面靜脈（模型沒有）','Submandibular lymph nodes 下頜下淋巴結（模型沒有）']}
 ];
 
 export type PartSide='left'|'right';
