@@ -42,6 +42,11 @@
    "kind": "synonym"
   },
   {
+   "id": "RS-0145",
+   "site": "Condylar process of mandible",
+   "kind": "synonym"
+  },
+  {
    "id": "RS-0147",
    "site": "Bulbar conjunctiva",
    "kind": "member"
@@ -67,8 +72,23 @@
    "kind": "member"
   },
   {
+   "id": "RS-0252",
+   "site": "Cribriform plate",
+   "kind": "member"
+  },
+  {
    "id": "RS-0277",
    "site": "Great auricular nerve",
+   "kind": "synonym"
+  },
+  {
+   "id": "RS-0278",
+   "site": "Greater horn of hyoid bone",
+   "kind": "member"
+  },
+  {
+   "id": "RS-0284",
+   "site": "Greater wing of sphenoid bone",
    "kind": "synonym"
   },
   {
@@ -87,8 +107,38 @@
    "kind": "synonym"
   },
   {
+   "id": "RS-0397",
+   "site": "Lateral plate of pterygoid process",
+   "kind": "synonym"
+  },
+  {
+   "id": "RS-0398",
+   "site": "Lateral plate of pterygoid process",
+   "kind": "synonym"
+  },
+  {
+   "id": "RS-0406",
+   "site": "Lesser horn of hyoid bone",
+   "kind": "member"
+  },
+  {
+   "id": "RS-0412",
+   "site": "Lesser wing of sphenoid bone",
+   "kind": "synonym"
+  },
+  {
    "id": "RS-0441",
    "site": "Mandible",
+   "kind": "synonym"
+  },
+  {
+   "id": "RS-0462",
+   "site": "Medial plate of pterygoid process",
+   "kind": "synonym"
+  },
+  {
+   "id": "RS-0463",
+   "site": "Medial plate of pterygoid process",
    "kind": "synonym"
   },
   {
@@ -187,6 +237,11 @@
    "kind": "member"
   },
   {
+   "id": "RS-0849",
+   "site": "Superior temporal line",
+   "kind": "member"
+  },
+  {
    "id": "RS-0917",
    "site": "Vitreous body",
    "kind": "synonym"
@@ -239,6 +294,46 @@
   {
    "id": "RS-0445",
    "site": "Marginal mandibular branch of facial nerve",
+   "kind": "synonym"
+  },
+  {
+   "id": "RS-0950",
+   "site": "Dens",
+   "kind": "synonym"
+  },
+  {
+   "id": "RS-0848",
+   "site": "Deep temporal nerve",
+   "kind": "synonym"
+  },
+  {
+   "id": "RS-0575",
+   "site": "Greater palatine nerve",
+   "kind": "synonym"
+  },
+  {
+   "id": "RS-0473",
+   "site": "Meningeal branch of mandibular nerve",
+   "kind": "synonym"
+  },
+  {
+   "id": "RS-0359",
+   "site": "Internal branch of superior laryngeal nerve",
+   "kind": "synonym"
+  },
+  {
+   "id": "RS-0224",
+   "site": "External branch of superior laryngeal nerve",
+   "kind": "synonym"
+  },
+  {
+   "id": "RS-1037",
+   "site": "Superficial cervical artery",
+   "kind": "synonym"
+  },
+  {
+   "id": "RS-0949",
+   "site": "Dorsal scapular artery",
    "kind": "synonym"
   },
   {
