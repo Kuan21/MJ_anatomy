@@ -734,7 +734,7 @@
 
 ## 頭頸（Head and neck）
 
-### 骨骼：112 / 139 項資料完整
+### 骨骼：115 / 142 項資料完整
 
 - 舌骨（Hyoid bone）：缺 附著肌肉
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
@@ -773,7 +773,7 @@
 - 莖突咽肌（stylopharyngeus）：缺 血液供應
 - 上咽縮肌（superior pharyngeal constrictor）：缺 血液供應
 
-### 神經：38 / 82 項資料完整
+### 神經：39 / 83 項資料完整
 
 - 前篩神經（anterior ethmoidal nerve）：缺 主要分支
 - 睫狀神經節（ciliary ganglion）：缺 主要分支
@@ -830,7 +830,7 @@
 
 （全部完整）
 
-### 頭頸器官構造：56 / 81 項資料完整
+### 頭頸器官構造：57 / 82 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明
@@ -870,7 +870,7 @@
 
 ## 頭（Head）
 
-### 骨骼：112 / 139 項資料完整
+### 骨骼：115 / 142 項資料完整
 
 - 舌骨（Hyoid bone）：缺 附著肌肉
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
@@ -909,7 +909,7 @@
 - 莖突咽肌（stylopharyngeus）：缺 血液供應
 - 上咽縮肌（superior pharyngeal constrictor）：缺 血液供應
 
-### 神經：38 / 82 項資料完整
+### 神經：39 / 83 項資料完整
 
 - 前篩神經（anterior ethmoidal nerve）：缺 主要分支
 - 睫狀神經節（ciliary ganglion）：缺 主要分支
@@ -966,7 +966,7 @@
 
 （全部完整）
 
-### 頭頸器官構造：56 / 81 項資料完整
+### 頭頸器官構造：57 / 82 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明
@@ -1006,7 +1006,7 @@
 
 ## 頸（Neck）
 
-### 骨骼：112 / 139 項資料完整
+### 骨骼：115 / 142 項資料完整
 
 - 舌骨（Hyoid bone）：缺 附著肌肉
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
@@ -1045,7 +1045,7 @@
 - 莖突咽肌（stylopharyngeus）：缺 血液供應
 - 上咽縮肌（superior pharyngeal constrictor）：缺 血液供應
 
-### 神經：38 / 82 項資料完整
+### 神經：39 / 83 項資料完整
 
 - 前篩神經（anterior ethmoidal nerve）：缺 主要分支
 - 睫狀神經節（ciliary ganglion）：缺 主要分支
@@ -1102,7 +1102,7 @@
 
 （全部完整）
 
-### 頭頸器官構造：56 / 81 項資料完整
+### 頭頸器官構造：57 / 82 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明

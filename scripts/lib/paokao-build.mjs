@@ -53,6 +53,7 @@ import headBoneSurface from '../paokao-structures/head-bone-surface.mjs';
 import headneckTongueMuscles from '../paokao-structures/headneck-tongue-muscles.mjs';
 import headneckSmallArteries from '../paokao-structures/headneck-small-arteries.mjs';
 import headneckFasciae from '../paokao-structures/headneck-fasciae.mjs';
+import headneckNeckGaps from '../paokao-structures/headneck-neck-gaps.mjs';
 import ecaBranches from '../paokao-structures/eca-branches.mjs';
 import faceSmallBranches from '../paokao-structures/face-small-branches.mjs';
 import faceVeins from '../paokao-structures/face-veins.mjs';
@@ -98,6 +99,7 @@ export function buildAll() {
   lateSpecs.push(...pelvisPerineumRegions(U));   // peritoneal fossae and pouches of the pelvis (scripts/paokao-structures/pelvis-perineum-regions.mjs), last so earlier ids stay
   lateSpecs.push(...pelvisBoneLandmarks(U));   // bony landmarks of the pelvis added 2026-12-12 (built with pelvis-regions.mjs, returned separately), last so earlier ids stay
   lateSpecs.push(...pelvisSplanchnicUmbilical(U, [...specs, ...lateSpecs]));   // sacral splanchnic nerves and the patent part of the umbilical artery and the superior vesical artery (schematic), last so earlier ids stay
+  lateSpecs.push(...headneckNeckGaps(U, [...specs, ...lateSpecs]));   // superior horn and oblique line of thyroid cartilage, dens of axis (marks), submandibular duct and inferior laryngeal nerve (schematic), last so earlier ids stay
   for (const s of [...specs, ...lateSpecs]) {
     const pieces = [];
     for (const t of s.tubes ?? []) pieces.push(U.tube(t.pts, t.r[0], t.r[1] ?? t.r[0], t.samples ?? 24, t.sides ?? 12));
