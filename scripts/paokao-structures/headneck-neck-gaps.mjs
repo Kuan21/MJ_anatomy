@@ -37,6 +37,20 @@ const CARD = {
   iln: {origin: ['Recurrent laryngeal nerve, where it enters the larynx', '喉返神經進入喉的部分'], course: ['Up behind the cricothyroid joint, deep to the lower border of the inferior constrictor, into the larynx', '在環甲關節後方、咽下縮肌下緣深面上行進入喉'], supply: ['All the intrinsic muscles of the larynx except cricothyroid; the mucosa below the vocal folds', '除環甲肌外的所有喉內肌；聲帶以下的喉黏膜']},
 };
 
+/** Keep only the largest connected piece of a {positions, indices} mesh (triangles joined through shared vertices, positions welded to 1 µm). */
+export function largestPiece(g) {
+  const P = g.positions, I = g.indices, nT = I.length / 3, key = v => `${Math.round(P[3 * v] * 1e6)},${Math.round(P[3 * v + 1] * 1e6)},${Math.round(P[3 * v + 2] * 1e6)}`;
+  const parent = Array.from({length: nT}, (_, i) => i), find = i => parent[i] === i ? i : (parent[i] = find(parent[i])), seen = new Map();
+  for (let t = 0; t < nT; t++) for (let k = 0; k < 3; k++) { const q = key(I[3 * t + k]); if (seen.has(q)) parent[find(t)] = find(seen.get(q)); else seen.set(q, t); }
+  const size = new Map(); for (let t = 0; t < nT; t++) size.set(find(t), (size.get(find(t)) ?? 0) + 1);
+  const best = [...size.entries()].reduce((a, b) => b[1] > a[1] ? b : a)[0], out = [];
+  const remap = new Map(), pos = [];
+  for (let t = 0; t < nT; t++) if (find(t) === best) for (let k = 0; k < 3; k++) {
+    const v = I[3 * t + k]; if (!remap.has(v)) { remap.set(v, pos.length / 3); pos.push(P[3 * v], P[3 * v + 1], P[3 * v + 2]); } out.push(remap.get(v));
+  }
+  return {positions: Float32Array.from(pos), indices: Uint32Array.from(out)};   // unused vertices dropped, so the bounds are those of the kept piece
+}
+
 export default function headneckNeckGaps(U, built) {
   const out = [], X = (S, p) => [S.sx * Math.abs(p[0]), p[1], p[2]];
   const cover = name => { const m = U.mesh(name); return {positions: m.positions, indices: m.indices}; };
@@ -77,6 +91,7 @@ export default function headneckNeckGaps(U, built) {
     out.push({name: `${S.w} inferior laryngeal nerve`, zh: `${S.zh}下喉神經`, system: 'nervous', kind: 'nerve', geometry: [nerve], card: CARD.iln, refs: [], note: NOTE});
   }
   // ---- dens of axis: the process above the body (the triangles near the cut are split first, so the lower edge of the mark is even)
-  mark('Dens of axis', '樞椎齒突', 'Axis', U.patchWhere('Axis', tr => tr.mid[1] > DENS.y, LIFT, p => Math.abs(p[1] - DENS.y) < .002, .0008), CARD.dens);
+  //      only the largest connected piece is kept: two small bits of the body beside the base of the dens also reach above DENS.y and would show as loose fragments
+  mark('Dens of axis', '樞椎齒突', 'Axis', largestPiece(U.patchWhere('Axis', tr => tr.mid[1] > DENS.y, LIFT, p => Math.abs(p[1] - DENS.y) < .002, .0008)), CARD.dens);
   return out;
 }
