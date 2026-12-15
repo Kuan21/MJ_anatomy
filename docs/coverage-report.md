@@ -6,9 +6,9 @@
 
 | 類別 | 不重複詞數 | 意思 |
 |---|---|---|
-| 一、已有 | 1439 | 模型有，而且可以用搜尋／圖層揀到 |
+| 一、已有 | 1443 | 模型有，而且可以用搜尋／圖層揀到 |
 | 二、模型有但 UI 搵唔到 | 0 | 模型有幾何，但搜尋唔到（見下面清單；已修好者會喺「修復」一節列明） |
-| 三、模型冇 | 956 | 交俾第 2 部分補模型 |
+| 三、模型冇 | 952 | 交俾第 2 部分補模型 |
 | 骨性標誌 | 208 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
 | 雜訊（已略去） | 650 | 唔係解剖結構 |
 
@@ -864,7 +864,7 @@
 
 ## 骨盆會陰 I　`解剖_1110`
 
-已有 110　·　UI 搵唔到 0　·　模型冇 103　·　骨標誌 13　·　雜訊 33
+已有 114　·　UI 搵唔到 0　·　模型冇 99　·　骨標誌 13　·　雜訊 33
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -892,12 +892,10 @@
 - Paraurethral glands
 - Rectovesical pouch（直腸膀胱陷凹）
 - broad and round ligaments
-- Umbilical a（臍動脈）
 - Vaginal a（陰道動脈）
 - Middle rectal a（中直腸動脈）
 - Deep circumflex iliac a（深旋髂動脈）
 - Medial umbilical lig（內側臍韌帶）
-- Sup. vesical a（分出上膀胱動脈）
 - Nutrient a
 - accessory obturator a（發出的副閉孔動脈）
 - prostatic a（前列腺動脈）
@@ -920,7 +918,6 @@
 - examined through the rectum A
 - Vaginal artery
 - prostatic artery
-- Umbilical artery
 - Obturator internus C. Sacrotuberous ligament
 - Openings of ejaculatory ducts
 - opening of prostatic duct
@@ -969,7 +966,6 @@
 - intraperitoneal（腹膜間器官）
 - retroperitoneal（腹膜後器官）
 - subperitoneal（腹膜下器官）
-- patent part（開放部）
 - fundus of bladder（膀胱底）
 - sup. part of vagina（上半部陰道）
 - dorsal a. to the penis/clitoris（陰蒂背動脈）
@@ -1100,11 +1096,10 @@
 
 ## 骨盆會陰 II　`解剖_1201`
 
-已有 117　·　UI 搵唔到 0　·　模型冇 129　·　骨標誌 24　·　雜訊 54
+已有 119　·　UI 搵唔到 0　·　模型冇 127　·　骨標誌 24　·　雜訊 54
 
 **三、模型冇**
 
-- Sup. Vesical a
 - Middle Rectal a（中直腸動脈）
 - Prostatic br（前列腺分支）
 - Vaginal a
@@ -1175,7 +1170,6 @@
 - Inferior rectal nerve
 - Vaginal artery
 - prostatic artery
-- Umbilical artery
 - Inferior mesenteric lymph nodes
 - Internal iliac lymph nodes
 - Superficial inguinal lymph nodes

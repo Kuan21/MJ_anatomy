@@ -18,7 +18,7 @@
   "urinary": 6
  },
  "searchExtras": 545,
- "have": 1439,
+ "have": 1443,
  "missing": [
   "a-p axis",
   "abdomen pei-ling hsieh",
@@ -617,7 +617,6 @@
   "parotid salivery gland",
   "parotid sheath",
   "parotid space",
-  "patent part",
   "pectoralis fascia",
   "pelvic brim/inlet",
   "pelvic diaphragm",
@@ -839,7 +838,6 @@
   "sup. cervical sympathetic ganglion",
   "sup. cervical sympathetic ganglion, deep petrosal n. scg",
   "sup. part of vagina",
-  "sup. vesical a",
   "superficial and deep cardiac plexus",
   "superficial back muscles",
   "superficial cervical lymph nodes",
@@ -922,8 +920,6 @@
   "tympanic membrane",
   "tympanic plexus",
   "typical ribs",
-  "umbilical a",
-  "umbilical artery",
   "umbilical lig",
   "unmyelinated fiber",
   "upper group of oral muscles",
@@ -992,9 +988,9 @@
   "解剖_0929": 108,
   "解剖_1013": 143,
   "解剖_1020": 107,
-  "解剖_1110": 110,
+  "解剖_1110": 114,
   "解剖_1117": 99,
   "解剖_1124-2_頸III_": 74,
-  "解剖_1201": 117
+  "解剖_1201": 119
  }
 }
