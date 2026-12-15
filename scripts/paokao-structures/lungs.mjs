@@ -9,7 +9,13 @@ import {lungCard} from './lung-cards.mjs';
 /** `part` 'late' returns only the surface areas added for the name labels: they are listed last in the build so that the ids (PK-n) of every earlier structure stay as they were. */
 let lungMarkLayers = {};
 export const lungLayers = () => lungMarkLayers;
+// The build asks twice (the base structures, then the late ones); both come from one computation, kept per world so the second call does not repeat it.
+const built = new WeakMap();
 export default function lungs(U, part = 'base') {
+  let r = built.get(U); if (!r) built.set(U, r = buildLungs(U));
+  return part === 'late' ? r.late : r.out;
+}
+function buildLungs(U) {
   const out = [], late = [], P = (x, y, z) => [x, y, z];
   const RU = 'Upper lobe of right lung', RM = 'Middle lobe of right lung', RL = 'Lower lobe of right lung', LU = 'Upper lobe of left lung', LL = 'Lower lobe of left lung';
   // Every patch is the zero level of a smooth field on the lobe surface (U.fieldPatch): the lobe triangles are split near the border, the field is taken at the vertices, and the
@@ -175,5 +181,5 @@ export default function lungs(U, part = 'base') {
   for (const s of [...out, ...late]) { const c = lungCard(s.name); if (c) s.card = c; }
   // A surface patch lies 0.4 to 1.3 mm above the lobe: the build may remove flat interior triangles but must not move the patch down into the lobe (that would show the lobe through the colour), so a small error and a high triangle cap.
   for (const s of [...out, ...late]) if (s.kind === 'surface') { s.cap = 2500; s.error = .0008; }
-  return part === 'late' ? late : out;
+  return {out, late};
 }
