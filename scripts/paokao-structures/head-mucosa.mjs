@@ -38,7 +38,7 @@ function tube(U, bones, ts, axis, centre, {capFn = () => .003, rmax = .012, inse
 
 /** Rounded tube round the long axis of a thin structure (principal axis of its vertices): ring radius = spread of the vertices in each slab + `pad`; the tube is closed with rounded ends. */
 function tubeAlong(U, name, {pad = .0008, minR = .0016, K = 12, M = 14, scale = 1.15, keep = () => true} = {}) {
-  const m0 = U.mesh(name), sel = []; for (let i = 0; i < m0.positions.length / 3; i++) if (keep([m0.positions[i * 3], m0.positions[i * 3 + 1], m0.positions[i * 3 + 2]])) sel.push(i);
+  const m0 = typeof name === 'string' ? U.mesh(name) : name, sel = []; for (let i = 0; i < m0.positions.length / 3; i++) if (keep([m0.positions[i * 3], m0.positions[i * 3 + 1], m0.positions[i * 3 + 2]])) sel.push(i);
   const P = new Float32Array(sel.length * 3); sel.forEach((v, i) => { for (let k = 0; k < 3; k++) P[i * 3 + k] = m0.positions[v * 3 + k]; }); const n = sel.length; let c = [0, 0, 0]; for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) c[k] += P[i * 3 + k] / n;
   // principal axis by power iteration on the covariance matrix
   const C = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]; for (let i = 0; i < n; i++) { const d = [0, 1, 2].map(k => P[i * 3 + k] - c[k]); for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) C[a][b] += d[a] * d[b] / n; }
@@ -65,7 +65,7 @@ export const PALATE = {zf: .0315, zb: .002, zUvula: -.003, halfW: .0175, yTopFro
 /** Centre height of the soft palate at depth z. */
 export const palateY = z => lerp(PALATE.yTopFront - PALATE.half, PALATE.yTopFront - PALATE.half - PALATE.drop, Math.min(1, Math.max(0, (PALATE.zf - z) / (PALATE.zf - PALATE.zUvula))));
 
-export default function headMucosa(U) {
+export default function headMucosa(U, built = []) {
   const out = [];
   const add1 = (name, zh, geometry, c, refs = []) => out.push({name, zh, system: 'connective', kind: 'sheath', cap: 1e9, geometry: [orient(geometry)], card: c, refs});
 
@@ -111,6 +111,16 @@ export default function headMucosa(U) {
       ['The fold of mucous membrane that runs from the side of the epiglottis to the arytenoid cartilage on each side; it is the side wall of the laryngeal inlet', '由會厭側緣連到杓狀軟骨的黏膜皺襞，是喉口的側壁'],
       ['It covers the aryepiglotticus muscle and the cuneiform and corniculate cartilages (their small elevations appear on its edge); lateral to it lies the piriform recess. Drawn here as a schematic rounded band round the aryepiglotticus, about 4 mm across', '覆蓋杓會厭肌及楔狀軟骨、小角軟骨（它們在皺襞邊緣形成小隆起）；外側是梨狀隱窩。這裡畫成包住杓會厭肌、寬約 4 mm 的圓柱狀示意帶'],
       ['Sensation from the internal laryngeal nerve (vagus); the blood comes from the superior laryngeal artery. It helps to close the inlet in swallowing so that food passes to the side into the piriform recesses', '感覺由內喉神經（迷走神經）供應；血液來自上喉動脈。吞嚥時協助關閉喉口，使食物從兩側流入梨狀隱窩']));
+  }
+
+  // ---- palatoglossal arches: the front pillar of the fauces, a ridge round the palatoglossus (a schematic muscle built earlier in the same run, from the soft palate down to the side of the tongue root)
+  for (const S of SIDES) {
+    const pg = built.find(b => b.name === `${S.w} palatoglossus`); if (!pg) continue;
+    const g = tubeAlong(U, pg.geometry[0], {pad: .001, minR: .002, K: 10, M: 16, scale: .9});
+    add1(`${S.w} palatoglossal arch`, `${S.zh}顎舌弓`, taubin(g, 6), card(
+      ['The front pillar of the fauces: a fold of mucous membrane raised by the palatoglossus that runs from the soft palate down and outward to the side of the tongue', '咽門的前柱：由顎舌肌隆起的黏膜皺襞，從軟顎向下、向外連到舌側'],
+      ['It lies in front of the palatine tonsil and the palatopharyngeal arch and forms the lateral boundary between the mouth and the oropharynx; the muscle inside it raises the root of the tongue and narrows the isthmus. Drawn here as a schematic rounded ridge round the palatoglossus', '位於顎扁桃與顎咽弓之前，是口腔與口咽之間的外側界；其中的肌肉可抬高舌根並縮窄咽門。這裡畫成包住顎舌肌的圓柱狀示意隆起'],
+      ['Motor supply from the pharyngeal plexus (vagus nerve), sensation from the glossopharyngeal nerve; the blood comes from the ascending palatine, the tonsillar branch of the facial artery and the dorsal lingual arteries', '運動由咽叢（迷走神經）供應，感覺由舌咽神經供應；血液來自升顎動脈、顏面動脈的扁桃支與舌背動脈']));
   }
 
   // ---- laryngeal inlet: loft along y from the notch between the arytenoids up to the rim

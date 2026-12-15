@@ -25,11 +25,15 @@ for (const s of region.sections) assert.ok(/[㐀-鿿]/.test(s.label) && !/[A-Za-
 
 // ---- the generated pool
 const catalogue = JSON.parse(fs.readFileSync('public/models/quiz-head-neck.json', 'utf8'));
+// structures that are only drawn with a surface mark (the manubrium behind the jugular notch) are never asked, in any level, lesson or exam: they are not part of the pool the rest of this test counts
+const drawnOnly = catalogue.structures.filter(s => s.viewOnly);
+for (const s of drawnOnly) assert.deepEqual(s.availability, {levels: [], lessons: false, exam: false}, `${s.name}: a drawn-only structure is never asked`);
+catalogue.structures = catalogue.structures.filter(s => !s.viewOnly);
 const report = JSON.parse(fs.readFileSync('.sites-runtime/quiz-head-neck-report.json', 'utf8'));
 assert.equal(catalogue.region, 'head-neck');
 const counts = nameCounts(catalogue), byCategory = {}, bySection = {};
 const seenIds = new Set();
-const BRAIN_NAME = /gyrus|sulcus|cerebr|cerebell|lobe|ventricle|thalamus|caudate|putamen|pallidus|hippocamp|amygdala|colliculus|geniculate|commissure|fornix|capsule|midbrain|pons|medulla|callos|choroid plexus|aqueduct|falx|tentorium|pineal|pituitary/i;
+const BRAIN_NAME = /gyrus|sulcus|cerebr|cerebell|lobe|ventricle|thalamus|caudate|putamen|pallidus|hippocamp|amygdala|colliculus|geniculate(?! ganglion)|commissure|fornix|capsule|midbrain|pons|medulla|callos|choroid plexus|aqueduct|falx|tentorium|pineal|pituitary/i;
 for (const s of catalogue.structures) {
   assert.ok(!seenIds.has(s.id), `${s.name}: duplicate structure id`); seenIds.add(s.id);
   assert.ok(s.chinese && /[㐀-鿿]/.test(s.chinese), `${s.name}: has a Chinese name`);
@@ -40,7 +44,7 @@ for (const s of catalogue.structures) {
   assert.ok(sectionIds.includes(s.sections[0]), `${s.name}: section ${s.sections[0]} exists`);
   bySection[s.sections[0]] = (bySection[s.sections[0]] ?? 0) + 1;
   assert.equal(s.sections[0], headNeckSection(s.name.toLowerCase().replace(/\b(left|right)\b/g, '').replace(/\s+/g, ' ').trim(), s.system), `${s.name}: the section follows the rule`);
-  assert.ok(!BRAIN_NAME.test(s.name.replace(/choroid$/i, '')) || /(?:eyeball|choroid|capsule of temporomandibular|tarsal|laryngeal ventricle)/i.test(s.name) || /articular capsule/i.test(s.name), `${s.name}: brain structures are not in this pool`);
+  assert.ok(!BRAIN_NAME.test(s.name.replace(/choroid$/i, '')) || /(?:eyeball|choroid|capsule of temporomandibular|tarsal|laryngeal ventricle)/i.test(s.name) || s.name === 'Chiasmatic sulcus' || /articular capsule/i.test(s.name), `${s.name}: brain structures are not in this pool`);
   assert.ok(['skeletal', 'muscular', 'tendon', 'nervous', 'arterial', 'venous', 'headorgan', 'joint', 'space'].includes(s.system), `${s.name}: system ${s.system}`);
   assert.ok(['left', 'right', 'midline'].includes(s.side));
   // paired structures carry Left/Right in the English name and 左/右 in the Chinese name

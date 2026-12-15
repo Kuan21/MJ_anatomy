@@ -2477,7 +2477,7 @@ Object.assign(CARD_EXTRAS, {
     止點: e('舌的側緣，纖維與舌橫肌相混', 'The side of the tongue, where its fibres mingle with the transverse muscle of the tongue'),
     作用: e('抬高舌後部並拉下軟顎使兩者靠近，縮窄口咽峽；構成顎舌弓（咽峽前柱），協助吞嚥的口腔期', 'Elevates the back of the tongue and draws the soft palate down toward it, narrowing the oropharyngeal isthmus; it forms the palatoglossal arch (anterior pillar of the fauces) and helps in the oral phase of swallowing'),
     神經支配: e('咽神經叢（迷走神經咽支，含來自顱根副神經的纖維）；是少數不由舌下神經支配的舌肌', 'The pharyngeal plexus (pharyngeal branch of the vagus, carrying cranial accessory fibres); one of the few tongue muscles not supplied by the hypoglossal nerve'),
-    血液供應: e('升顎動脈與舌背動脈的分支', 'Branches of the ascending palatine artery and the dorsal lingual arteries'),
+    血液供應: e('升顎動脈（顏面動脈的分支）與舌動脈的舌背支', 'The ascending palatine artery (a branch of the facial artery) and the dorsal lingual branches of the lingual artery'),
   },
   'anterior belly of digastric': {
     起點: e('下頜骨下緣內側、靠近中線的二腹肌窩', 'The digastric fossa on the inner side of the lower border of the mandible, near the midline'),
@@ -2498,7 +2498,7 @@ Object.assign(CARD_EXTRAS, {
     止點: e('舌側緣，沿舌側向前走到舌尖，前部纖維與舌骨舌肌交錯', 'The side of the tongue, running forward along its edge toward the tip, where its fibres interlace with hyoglossus'),
     作用: e('向後上拉舌，使舌縮回並抬高，協助吞嚥時把食團推向咽部', 'Draws the tongue back and up, retracting and elevating it and helping to push the food bolus toward the pharynx in swallowing'),
     神經支配: e('舌下神經（第十二對腦神經）', 'The hypoglossal nerve (cranial nerve XII)'),
-    血液供應: e('舌動脈（舌背動脈等分支）', 'The lingual artery (including the dorsal lingual arteries)'),
+    血液供應: e('舌動脈的分支', 'Branches of the lingual artery'),
   },
   'styloid process of temporal bone': {
     主要標誌: e('顳骨下面細長的尖形突起，位於乳突前內側、莖乳孔（顏面神經出顱處）的前方，向前下傾斜；長度因人而異，位於外頸動脈與內頸動脈之間，根部被鼓室部包住', 'A slender pointed process on the underside of the temporal bone, in front of and medial to the mastoid process and in front of the stylomastoid foramen (where the facial nerve leaves the skull), directed forward and downward; its length varies, it lies between the external and internal carotid arteries, and its root is sheathed by the tympanic part'),
@@ -3658,6 +3658,40 @@ Object.assign(CARD_EXTRAS, {
   },
 });
 // ===== PC1 end =====
+
+// ===== PD1 begin: pelvic peritoneal features: supravesical fossa, paravesical fossa, ureteric fold, pararectal fossa, rectovesical pouch (card batch PD1). Standard anatomy only; a field we are not sure of stays out. =====
+Object.assign(CARD_EXTRAS, {
+  'supravesical fossa': {
+    位置: e('位於膀胱頂上方的腹膜凹陷，在前腹壁內面臍正中襞與臍內側襞之間', 'A peritoneal hollow above the apex of the bladder, on the inner surface of the lower anterior abdominal wall between the median umbilical fold and the medial umbilical fold'),
+    邊界: e('內側為臍正中襞（內有臍正中韌帶），外側為臍內側襞（內有臍動脈閉鎖後的纖維索），底部是覆在膀胱頂上的腹膜；膀胱充盈時此窩變淺', 'Medially is the median umbilical fold (containing the median umbilical ligament) and laterally the medial umbilical fold (containing the obliterated umbilical artery); the floor is the peritoneum over the apex of the bladder, and the fossa becomes shallower as the bladder fills'),
+    內容物: e('平時是空的凹陷，沒有固定內容物；偶有小腸袢或網膜進入', 'Normally an empty hollow without fixed contents; a loop of small bowel or omentum may occasionally enter it'),
+    臨床意義: e('腸袢可鑽入此窩形成膀胱上疝（一種少見的內疝）；它在腹壁內面是辨認臍皺襞與腹股溝區窩的位置標誌', 'A loop of bowel can slip into it as a supravesical hernia, a rare internal hernia; on the inner abdominal wall it is a landmark for the umbilical folds and the neighboring inguinal fossae'),
+  },
+  'paravesical fossa': {
+    位置: e('膀胱兩側的腹膜凹陷，位於膀胱上面與骨盆側壁之間，在臍內側襞的外側', 'A peritoneal hollow on each side of the bladder, between the bladder and the pelvic side wall, lateral to the medial umbilical fold'),
+    邊界: e('內側為膀胱上面與臍內側襞，外側與後外側為骨盆側壁的壁層腹膜；後方在男性以薦生殖襞為界，在女性則接近子宮闊韌帶前面', 'Medially are the upper surface of the bladder and the medial umbilical fold, and laterally and posterolaterally the parietal peritoneum of the pelvic side wall; behind, it is limited in men by the sacrogenital fold and in women lies close to the front of the broad ligament of the uterus'),
+    內容物: e('平時是空的凹陷；其下方的腹膜外組織內有輸精管（男）與臍動脈，但不在腔內', 'Normally an empty hollow; the ductus deferens (in men) and the umbilical artery run in the extraperitoneal tissue beneath it but not inside the hollow'),
+    臨床意義: e('膀胱充盈時此窩被推高變淺，排空時加深；骨盆腔感染或積液可暫時積在此窩', 'It is pushed up and becomes shallower as the bladder fills and deepens when it empties; pelvic infection or fluid can collect here for a time'),
+  },
+  'ureteric fold': {
+    附著: e('骨盆側壁壁層腹膜被輸尿管盆部掀起所成的細長隆起，自骨盆入口附近向前下方延伸，下端接近膀胱後外側角', 'A narrow ridge of parietal peritoneum on the pelvic side wall raised by the pelvic part of the ureter, running forward and downward from near the pelvic brim towards the posterolateral corner of the bladder'),
+    毗鄰: e('隆起下方就是輸尿管，並位於內髂動脈及其分支的前方；女性此皺襞構成卵巢窩的後界', 'The ureter lies directly beneath the ridge, in front of the internal iliac artery and its branches; in women the fold forms the posterior boundary of the ovarian fossa'),
+    作用: e('只是腹膜的被動隆起，沒有獨立功能；是術中辨認輸尿管走向的標誌，婦科與骨盆腔手術切開此處腹膜前須先確認輸尿管，避免誤傷或結紮', 'A passive peritoneal ridge with no function of its own; it marks the course of the ureter, which must be identified before the peritoneum here is incised in gynecological or pelvic surgery to avoid injury or ligation'),
+  },
+  'pararectal fossa': {
+    位置: e('直腸兩側的腹膜凹陷，位於直腸與骨盆側壁之間，在直腸膀胱陷凹（男）或子宮直腸陷凹（女）的外側', 'A peritoneal hollow on each side of the rectum, between the rectum and the pelvic side wall, lateral to the rectovesical pouch (men) or rectouterine pouch (women)'),
+    邊界: e('內側為直腸上部的側面，外側為骨盆側壁的壁層腹膜，前方在男性以薦生殖襞為界，在女性以薦子宮襞為界，後方到薦骨前面；腹膜在直腸下段不再包被直腸，窩也隨之結束', 'Medially is the side of the upper rectum and laterally the parietal peritoneum of the pelvic side wall; in front it is limited by the sacrogenital fold in men and by the sacrouterine fold in women, and behind it reaches the front of the sacrum; the hollow ends where the peritoneum leaves the lower part of the rectum'),
+    內容物: e('平時是空的凹陷；小腸袢或乙狀結腸偶爾可進入', 'Normally an empty hollow; loops of small bowel or the sigmoid colon may occasionally enter it'),
+    臨床意義: e('直腸旁窩與中央的陷凹相通，骨盆腔積液可沿此窩向兩側擴散；直腸癌手術游離直腸時，要先辨認骨盆腹膜在直腸兩側的反折位置', 'The fossa communicates with the central pouch, so pelvic fluid can spread sideways along it; in rectal surgery the line where the pelvic peritoneum turns back at the sides of the rectum is identified first during mobilization'),
+  },
+  'rectovesical pouch': {
+    位置: e('男性骨盆內腹膜腔最低的凹陷，腹膜自膀胱上面與後面向後翻到直腸前面所成', 'The lowest recess of the male peritoneal cavity in the pelvis, formed where peritoneum passes from the upper and back surface of the bladder onto the front of the rectum'),
+    邊界: e('前方為膀胱底的上部及精囊上端，後方為直腸前面；兩側延續為直腸旁窩，下方的腹膜反折線約在前列腺底的上方', 'In front are the upper part of the base of the bladder and the top of the seminal vesicles, and behind is the front of the rectum; at the sides it continues into the pararectal fossae, and the floor, where the peritoneum turns back, lies just above the base of the prostate'),
+    內容物: e('平時含少量漿液，可有小腸袢或乙狀結腸進入', 'Normally a little serous fluid, and loops of small bowel or the sigmoid colon may lie in it'),
+    臨床意義: e('站姿或坐姿時，腹腔的膿液、血液或積液最先積在此處；可由肛門指診經直腸前壁觸診，也可由直腸前壁穿刺或引流；其下方隔著直腸膀胱筋膜與前列腺和精囊相鄰', 'Pus, blood or fluid from the abdomen collects here first in the upright or sitting position; it can be felt through the front wall of the rectum on rectal examination and can be aspirated or drained by the same route; below it the rectovesical fascia separates it from the prostate and seminal vesicles'),
+  },
+});
+// ===== PD1 end =====
 
 // ===== CA2 begin: abdominal grade-C items: colon wall features, sigmoid colon, splenic ligaments, duodenal fossae, small-bowel mucosa, pancreatic islets, splenic hilum, diaphragm crus, central tendon and hiatuses (card batch CA2). Standard anatomy only; a field we are not sure of stays out. =====
 Object.assign(CARD_EXTRAS, {

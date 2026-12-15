@@ -734,7 +734,7 @@
 
 ## 頭頸（Head and neck）
 
-### 骨骼：45 / 72 項資料完整
+### 骨骼：112 / 139 項資料完整
 
 - 舌骨（Hyoid bone）：缺 附著肌肉
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
@@ -764,7 +764,7 @@
 - 蝶骨（Sphenoid bone）：缺 附著肌肉
 - 犁骨（Vomer）：缺 附著肌肉
 
-### 肌肉：86 / 92 項資料完整
+### 肌肉：88 / 94 項資料完整
 
 - 下咽縮肌（inferior pharyngeal constrictor）：缺 血液供應
 - 中咽縮肌（middle pharyngeal constrictor）：缺 血液供應
@@ -773,7 +773,7 @@
 - 莖突咽肌（stylopharyngeus）：缺 血液供應
 - 上咽縮肌（superior pharyngeal constrictor）：缺 血液供應
 
-### 神經：15 / 59 項資料完整
+### 神經：38 / 82 項資料完整
 
 - 前篩神經（anterior ethmoidal nerve）：缺 主要分支
 - 睫狀神經節（ciliary ganglion）：缺 主要分支
@@ -820,7 +820,7 @@
 - 枕小神經（lesser occipital nerve）：缺 主要分支
 - 耳大神經（great auricular nerve）：缺 主要分支
 
-### 動脈：21 / 24 項資料完整
+### 動脈：31 / 34 項資料完整
 
 - 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂後動脈（posterior parietal artery）：缺 來源、走向、主要分支、供應範圍
@@ -862,13 +862,15 @@
 
 - 環咽韌帶（cricopharyngeal ligament）：缺 所屬關節、附著與連結、功能
 
-### 特殊空間與孔：1 / 1 項資料完整
+### 特殊空間與孔：1 / 4 項資料完整
 
-（全部完整）
+- 頸後三角（posterior triangle of the neck）：缺 位置
+- 頸動脈三角（carotid triangle）：缺 位置
+- 下頜下三角（submandibular triangle）：缺 位置
 
 ## 頭（Head）
 
-### 骨骼：45 / 72 項資料完整
+### 骨骼：112 / 139 項資料完整
 
 - 舌骨（Hyoid bone）：缺 附著肌肉
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
@@ -898,7 +900,7 @@
 - 蝶骨（Sphenoid bone）：缺 附著肌肉
 - 犁骨（Vomer）：缺 附著肌肉
 
-### 肌肉：86 / 92 項資料完整
+### 肌肉：88 / 94 項資料完整
 
 - 下咽縮肌（inferior pharyngeal constrictor）：缺 血液供應
 - 中咽縮肌（middle pharyngeal constrictor）：缺 血液供應
@@ -907,7 +909,7 @@
 - 莖突咽肌（stylopharyngeus）：缺 血液供應
 - 上咽縮肌（superior pharyngeal constrictor）：缺 血液供應
 
-### 神經：15 / 59 項資料完整
+### 神經：38 / 82 項資料完整
 
 - 前篩神經（anterior ethmoidal nerve）：缺 主要分支
 - 睫狀神經節（ciliary ganglion）：缺 主要分支
@@ -954,7 +956,7 @@
 - 枕小神經（lesser occipital nerve）：缺 主要分支
 - 耳大神經（great auricular nerve）：缺 主要分支
 
-### 動脈：21 / 24 項資料完整
+### 動脈：31 / 34 項資料完整
 
 - 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂後動脈（posterior parietal artery）：缺 來源、走向、主要分支、供應範圍
@@ -996,13 +998,15 @@
 
 - 環咽韌帶（cricopharyngeal ligament）：缺 所屬關節、附著與連結、功能
 
-### 特殊空間與孔：1 / 1 項資料完整
+### 特殊空間與孔：1 / 4 項資料完整
 
-（全部完整）
+- 頸後三角（posterior triangle of the neck）：缺 位置
+- 頸動脈三角（carotid triangle）：缺 位置
+- 下頜下三角（submandibular triangle）：缺 位置
 
 ## 頸（Neck）
 
-### 骨骼：45 / 72 項資料完整
+### 骨骼：112 / 139 項資料完整
 
 - 舌骨（Hyoid bone）：缺 附著肌肉
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
@@ -1032,7 +1036,7 @@
 - 蝶骨（Sphenoid bone）：缺 附著肌肉
 - 犁骨（Vomer）：缺 附著肌肉
 
-### 肌肉：86 / 92 項資料完整
+### 肌肉：88 / 94 項資料完整
 
 - 下咽縮肌（inferior pharyngeal constrictor）：缺 血液供應
 - 中咽縮肌（middle pharyngeal constrictor）：缺 血液供應
@@ -1041,7 +1045,7 @@
 - 莖突咽肌（stylopharyngeus）：缺 血液供應
 - 上咽縮肌（superior pharyngeal constrictor）：缺 血液供應
 
-### 神經：15 / 59 項資料完整
+### 神經：38 / 82 項資料完整
 
 - 前篩神經（anterior ethmoidal nerve）：缺 主要分支
 - 睫狀神經節（ciliary ganglion）：缺 主要分支
@@ -1088,7 +1092,7 @@
 - 枕小神經（lesser occipital nerve）：缺 主要分支
 - 耳大神經（great auricular nerve）：缺 主要分支
 
-### 動脈：21 / 24 項資料完整
+### 動脈：31 / 34 項資料完整
 
 - 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂後動脈（posterior parietal artery）：缺 來源、走向、主要分支、供應範圍
@@ -1130,9 +1134,11 @@
 
 - 環咽韌帶（cricopharyngeal ligament）：缺 所屬關節、附著與連結、功能
 
-### 特殊空間與孔：1 / 1 項資料完整
+### 特殊空間與孔：1 / 4 項資料完整
 
-（全部完整）
+- 頸後三角（posterior triangle of the neck）：缺 位置
+- 頸動脈三角（carotid triangle）：缺 位置
+- 下頜下三角（submandibular triangle）：缺 位置
 
 ## 腹部（Abdomen）
 
@@ -1160,7 +1166,7 @@
 
 （全部完整）
 
-### 神經：9 / 18 項資料完整
+### 神經：10 / 19 項資料完整
 
 - 大內臟神經（greater splanchnic nerve）：缺 來源、走向、主要分支、支配範圍
 - 小內臟神經（lesser splanchnic nerve）：缺 來源、走向、主要分支、支配範圍
@@ -1172,7 +1178,7 @@
 - 薦交感神經幹（sacral sympathetic trunk）：缺 來源、走向、主要分支、支配範圍
 - 髂腹股溝神經（ilio-inguinal nerve）：缺 來源、走向、主要分支、支配範圍
 
-### 動脈：20 / 48 項資料完整
+### 動脈：23 / 52 項資料完整
 
 - 腹腔動脈幹（Celiac artery）：缺 來源、走向、主要分支、供應範圍
 - 肋下動脈（subcostal artery）：缺 主要分支
@@ -1202,8 +1208,9 @@
 - 腰動脈（Lumbar artery）：缺 來源、走向、主要分支、供應範圍
 - 乙狀結腸動脈（Sigmoid artery）：缺 來源、走向、主要分支、供應範圍
 - 淺旋髂動脈（superficial circumflex iliac artery）：缺 來源、走向、主要分支、供應範圍
+- 左胃動脈食道支（Esophageal branch of left gastric artery）：缺 主要分支
 
-### 靜脈：9 / 35 項資料完整
+### 靜脈：9 / 36 項資料完整
 
 - 左門靜脈（Left portal vein）：缺 來源、走向、主要分支、引流範圍
 - 右門靜脈（Right portal vein）：缺 來源、走向、主要分支、引流範圍
@@ -1231,6 +1238,7 @@
 - 腰靜脈（Lumbar vein）：缺 來源、走向、主要分支、引流範圍
 - 乙狀結腸靜脈（Sigmoid vein）：缺 來源、走向、主要分支、引流範圍
 - 卵巢靜脈（ovarian vein）：缺 主要分支
+- 淺旋髂靜脈（superficial circumflex iliac vein）：缺 主要分支
 
 ### 腹盆器官構造：16 / 30 項資料完整
 
@@ -1270,7 +1278,7 @@
 - 尿道外括約肌（External urethral sphincter）：缺 起點、止點、作用、神經支配、血液供應
 - 會陰深橫肌（deep transverse perineal muscle）：缺 起點、止點、作用、神經支配、血液供應
 
-### 神經：5 / 12 項資料完整
+### 神經：6 / 13 項資料完整
 
 - 薦神經叢（sacral plexus）：缺 來源、走向、主要分支、支配範圍
 - 下腹下神經叢（inferior hypogastric plexus）：缺 來源、走向、主要分支、支配範圍
@@ -1280,7 +1288,7 @@
 - 梨狀肌神經（nerve to piriformis muscle）：缺 來源、走向、主要分支、支配範圍
 - 陰部神經（pudendal nerve）：缺 來源、走向、主要分支、支配範圍
 
-### 動脈：3 / 7 項資料完整
+### 動脈：7 / 11 項資料完整
 
 - 陰莖背動脈（dorsal artery of penis）：缺 來源、走向、主要分支、供應範圍
 - 上直腸動脈（Superior rectal artery）：缺 主要分支
@@ -1300,7 +1308,7 @@
 - 卵巢靜脈（ovarian vein）：缺 主要分支
 - 子宮靜脈（uterine vein）：缺 來源、走向、主要分支、引流範圍
 
-### 腹盆器官構造：38 / 49 項資料完整
+### 腹盆器官構造：39 / 51 項資料完整
 
 - 提肛肌腱弓（Tendinous arch of levator ani）：缺 說明
 - 直腸（Rectum）：缺 說明
@@ -1313,6 +1321,7 @@
 - 會陰體（Perineal body）：缺 說明
 - 陰莖腳（crus of penis）：缺 說明
 - 尿道球腺（bulbourethral gland）：缺 說明
+- 旁尿道腺開口（opening of paraurethral duct）：缺 說明
 
 ### 關節構造：9 / 11 項資料完整
 
@@ -1371,7 +1380,7 @@
 
 （全部完整）
 
-### 內臟器官構造：9 / 9 項資料完整
+### 內臟器官構造：12 / 12 項資料完整
 
 （全部完整）
 
@@ -1469,6 +1478,12 @@
 
 （全部完整）
 
+## 腹前壁層次（Abdominal wall layers）
+
+### 內臟器官構造：15 / 15 項資料完整
+
+（全部完整）
+
 ## 腹部淋巴（Abdominal lymphatics）
 
 ### 內臟器官構造：4 / 4 項資料完整
@@ -1483,7 +1498,7 @@
 
 ## 膀胱（Urinary bladder）
 
-### 內臟器官構造：7 / 7 項資料完整
+### 內臟器官構造：8 / 8 項資料完整
 
 （全部完整）
 
