@@ -455,7 +455,7 @@
 
 ## 骨盆與會陰（Pelvis and perineum）
 
-可出題：199 個構造（左右分開計），去掉左右後 121 個名稱。不出題：24 項（逐項列在下方）。
+可出題：201 個構造（左右分開計），去掉左右後 122 個名稱。不出題：24 項（逐項列在下方）。
 
 ### 各區段 × 類別（格內為「構造數 / 去掉左右後的名稱數」）
 
@@ -463,12 +463,12 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 骨盆骨與韌帶 | 15 / 9 | — | — | — | — | — | 18 / 11 | 4 / 2 | — | 37 / 22 |
 | 盆壁與盆底肌 | — | 24 / 13 | — | — | — | 1 / 1 | — | — | 2 / 2 | 27 / 16 |
-| 盆腔血管 | — | — | — | 20 / 11 | 18 / 11 | — | — | — | — | 38 / 22 |
+| 盆腔血管 | — | — | — | 22 / 12 | 18 / 11 | — | — | — | — | 40 / 23 |
 | 盆腔神經 | — | — | 25 / 13 | — | — | — | — | — | — | 25 / 13 |
 | 男性生殖 | — | — | — | — | — | — | — | — | 15 / 10 | 15 / 10 |
 | 女性生殖 | — | — | — | — | — | 15 / 8 | — | 4 / 3 | 25 / 17 | 44 / 28 |
 | 泌尿、直腸與腹膜 | — | — | — | — | — | 1 / 1 | — | 2 / 1 | 10 / 8 | 13 / 10 |
-| 全部 | 15 / 9 | 24 / 13 | 25 / 13 | 20 / 11 | 18 / 11 | 17 / 10 | 18 / 11 | 10 / 6 | 52 / 37 | 199 / 121 |
+| 全部 | 15 / 9 | 24 / 13 | 25 / 13 | 22 / 12 | 18 / 11 | 17 / 10 | 18 / 11 | 10 / 6 | 52 / 37 | 201 / 122 |
 
 ### 各區段的構造
 
@@ -476,7 +476,7 @@
 
 **盆壁與盆底肌（16）**：Bulbospongiosus（球海綿體肌）；Coccygeus（尾骨肌）；Deep transverse perineal muscle（會陰深橫肌）；External anal sphincter（肛門外括約肌）；External urethral sphincter（尿道外括約肌）；Iliococcygeus（髂骨尾骨肌）；Ischiocavernosus（坐骨海綿體肌）；Levator ani（提肛肌）；Obturator internus（閉孔內肌）；Perineal body（會陰體）；Perineal membrane（會陰膜）；Piriformis（梨狀肌）；Pubococcygeus（恥骨尾骨肌）；Puborectalis（恥骨直腸肌）；Superficial transverse perineal muscle（會陰淺橫肌）；Tendinous arch of levator ani（提肛肌腱弓）
 
-**盆腔血管（22）**：Deep artery of clitoris（陰蒂深動脈）；Deep dorsal vein of penis（陰莖深背靜脈）；Dorsal artery of penis（陰莖背動脈）；External iliac artery（外髂動脈）；External iliac vein（外髂靜脈）；Iliolumbar artery（髂腰動脈）；Inferior vesical artery（下膀胱動脈）；Internal iliac artery（內髂動脈）；Internal iliac vein（內髂靜脈）；Internal pudendal artery（內陰動脈）；Internal pudendal vein（內陰靜脈）；Lateral sacral vein（外側薦靜脈）；Median sacral artery（正中薦動脈）；Median sacral vein（正中薦靜脈）；Obturator vein（閉孔靜脈）；Ovarian artery（卵巢動脈）；Ovarian vein（卵巢靜脈）；Superficial dorsal vein of penis（陰莖淺背靜脈）；Superior rectal artery（上直腸動脈）；Superior rectal vein（上直腸靜脈）；Uterine artery（子宮動脈）；Uterine vein（子宮靜脈）
+**盆腔血管（23）**：Deep artery of clitoris（陰蒂深動脈）；Deep dorsal vein of penis（陰莖深背靜脈）；Dorsal artery of penis（陰莖背動脈）；External iliac artery（外髂動脈）；External iliac vein（外髂靜脈）；Iliolumbar artery（髂腰動脈）；Inferior vesical artery（下膀胱動脈）；Internal iliac artery（內髂動脈）；Internal iliac vein（內髂靜脈）；Internal pudendal artery（內陰動脈）；Internal pudendal vein（內陰靜脈）；Lateral sacral vein（外側薦靜脈）；Median sacral artery（正中薦動脈）；Median sacral vein（正中薦靜脈）；Obturator vein（閉孔靜脈）；Ovarian artery（卵巢動脈）；Ovarian vein（卵巢靜脈）；Superficial dorsal vein of penis（陰莖淺背靜脈）；Superior rectal artery（上直腸動脈）；Superior rectal vein（上直腸靜脈）；Superior vesical artery（上膀胱動脈）；Uterine artery（子宮動脈）；Uterine vein（子宮靜脈）
 
 **盆腔神經（13）**：Accessory obturator nerve（副閉孔神經）；Anterior branch of obturator nerve（閉孔神經前支）；Dorsal nerve of clitoris（陰蒂背神經）；Hypogastric nerve（腹下神經）；Inferior hypogastric plexus（下腹下神經叢）；Lumbosacral trunk（腰薦神經幹）；Nerve to obturator internus（閉孔內肌神經）；Nerve to piriformis muscle（梨狀肌神經）；Obturator nerve（閉孔神經）；Posterior branch of obturator nerve（閉孔神經後支）；Pudendal nerve（陰部神經）；Sacral plexus（薦神經叢）；Superior hypogastric plexus（上腹下神經叢）
 
@@ -488,14 +488,14 @@
 
 ### 資料卡
 
-資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：120 / 199；部分欄位有資料：8；完全沒有資料：71。
+資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：122 / 201；部分欄位有資料：8；完全沒有資料：71。
 
 | 系統 | 構造數 | 欄位齊全 | 部分有資料 | 完全沒有資料 |
 | --- | --- | --- | --- | --- |
 | 骨骼 | 19 | 5 | 3 | 11 |
 | 肌肉 | 24 | 15 | 0 | 9 |
 | 神經 | 25 | 12 | 0 | 13 |
-| 動脈 | 20 | 13 | 1 | 6 |
+| 動脈 | 22 | 15 | 1 | 6 |
 | 靜脈 | 18 | 2 | 4 | 12 |
 | 腹盆器官構造 | 75 | 57 | 0 | 18 |
 | 關節構造 | 18 | 16 | 0 | 2 |
@@ -555,7 +555,7 @@
 
 ### 必考清單的覆蓋
 
-必考清單要求 3D 的 169 項：本區出題 78 項；沒有出題 91 項（主站沒有該構造的模型，或屬器官詳細模式／其他區域的 Quiz；缺項記入 ROADMAP，考試後才做）。
+必考清單要求 3D 的 169 項：本區出題 79 項；沒有出題 90 項（主站沒有該構造的模型，或屬器官詳細模式／其他區域的 Quiz；缺項記入 ROADMAP，考試後才做）。
 
 沒有出題的項目：
 
@@ -596,7 +596,6 @@
 - Anal canal（肛管）
 - Internal anal sphincter（肛門內括約肌）
 - Umbilical artery（臍動脈）
-- Superior vesical artery（上膀胱動脈）
 - Vaginal artery（陰道動脈）
 - Middle rectal artery（中直腸動脈）
 - Inferior rectal artery（下直腸動脈）

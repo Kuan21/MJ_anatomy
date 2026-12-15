@@ -18,7 +18,7 @@
   "urinary": 6
  },
  "searchExtras": 545,
- "have": 1401,
+ "have": 1402,
  "missing": [
   "a-p axis",
   "abdomen pei-ling hsieh",
@@ -864,7 +864,6 @@
   "sup. cervical sympathetic ganglion",
   "sup. cervical sympathetic ganglion, deep petrosal n. scg",
   "sup. part of vagina",
-  "sup. vesical a",
   "superficial and deep cardiac plexus",
   "superficial back muscles",
   "superficial cervical lymph nodes",
@@ -1023,9 +1022,9 @@
   "解剖_0929": 98,
   "解剖_1013": 120,
   "解剖_1020": 102,
-  "解剖_1110": 113,
+  "解剖_1110": 114,
   "解剖_1117": 97,
   "解剖_1124-2_頸III_": 69,
-  "解剖_1201": 118
+  "解剖_1201": 119
  }
 }

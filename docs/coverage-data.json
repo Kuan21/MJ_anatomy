@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1401,
+  "have": 1402,
   "findability": 0,
-  "missing": 987,
+  "missing": 986,
   "landmark": 215,
   "noise": 650
  },
@@ -15181,6 +15181,14 @@
      "system": "muscular"
     },
     {
+     "term": "Sup. vesical a",
+     "zh": "分出上膀胱動脈",
+     "kind": "exact",
+     "model": "Right superior vesical artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Pubic branch",
      "zh": null,
      "kind": "contained",
@@ -15842,10 +15850,6 @@
     {
      "term": "Medial umbilical lig",
      "zh": "內側臍韌帶"
-    },
-    {
-     "term": "Sup. vesical a",
-     "zh": "分出上膀胱動脈"
     },
     {
      "term": "Nutrient a",
@@ -18125,6 +18129,14 @@
      "system": "arterial"
     },
     {
+     "term": "Sup. Vesical a",
+     "zh": null,
+     "kind": "exact",
+     "model": "Right superior vesical artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Inf. Vesical a",
      "zh": "男性",
      "kind": "exact",
@@ -18999,10 +19011,6 @@
    ],
    "findability": [],
    "missing": [
-    {
-     "term": "Sup. Vesical a",
-     "zh": null
-    },
     {
      "term": "Middle Rectal a",
      "zh": "中直腸動脈"

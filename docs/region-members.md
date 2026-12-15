@@ -123,9 +123,9 @@
 
 ## 骨盆與會陰 → 骨盆器官
 
-101 個網格，56 個名稱；內部視圖中 7 個骨骼半透明。
+103 個網格，57 個名稱；內部視圖中 7 個骨骼半透明。
 
-- **動脈**（5）：inferior vesical artery ×2；ovarian artery ×2；Sigmoid artery ×2；Superior rectal artery；uterine artery ×2
+- **動脈**（6）：inferior vesical artery ×2；ovarian artery ×2；Sigmoid artery ×2；Superior rectal artery；superior vesical artery ×2；uterine artery ×2
 - **結締組織**（1）：Tendinous arch of levator ani ×2
 - **消化**（1）：Rectum
 - **肌肉**（5）：coccygeus ×2；External urethral sphincter ×2；iliococcygeus ×4；pubococcygeus ×4；puborectalis ×4
