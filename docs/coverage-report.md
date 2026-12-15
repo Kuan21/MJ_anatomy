@@ -6,9 +6,9 @@
 
 | 類別 | 不重複詞數 | 意思 |
 |---|---|---|
-| 一、已有 | 1443 | 模型有，而且可以用搜尋／圖層揀到 |
+| 一、已有 | 1449 | 模型有，而且可以用搜尋／圖層揀到 |
 | 二、模型有但 UI 搵唔到 | 0 | 模型有幾何，但搜尋唔到（見下面清單；已修好者會喺「修復」一節列明） |
-| 三、模型冇 | 954 | 交俾第 2 部分補模型 |
+| 三、模型冇 | 948 | 交俾第 2 部分補模型 |
 | 骨性標誌 | 206 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
 | 雜訊（已略去） | 650 | 唔係解剖結構 |
 
@@ -93,7 +93,7 @@
 
 ## 神經系統　`20250321_解剖_神經系統__W5_2`
 
-已有 53　·　UI 搵唔到 0　·　模型冇 63　·　骨標誌 6　·　雜訊 26
+已有 54　·　UI 搵唔到 0　·　模型冇 62　·　骨標誌 6　·　雜訊 26
 
 **三、模型冇**
 
@@ -154,7 +154,6 @@
 - taste buds（味蕾）
 - inner ear（內耳）
 - larynx（控制喉）
-- soft palate（軟顎）
 - coccygeal（尾椎）
 - dermatomes（皮節）
 - lateral horn（自主神經節）
@@ -163,7 +162,7 @@
 
 ## 生殖系統＋喉　`20250411_解剖_生殖系統_曾__喉部_陳___W8`
 
-已有 42　·　UI 搵唔到 0　·　模型冇 57　·　骨標誌 5　·　雜訊 17
+已有 44　·　UI 搵唔到 0　·　模型冇 55　·　骨標誌 5　·　雜訊 17
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -185,9 +184,7 @@
 - Modified sweat gland（皮膚系統的特化汗腺）
 - Tubuloalveolar exocrine gland（泡狀的複合式外分泌腺）
 - vocal cord
-- aryepiglottic ligament
 - lateral cricothyroid ligament
-- piriform recess
 - infraglottic cavity
 - Seminiferous tubules（曲細精管）
 - Colliculus seminalis
@@ -708,7 +705,7 @@
 
 ## 頭部 II　`解剖_1013`
 
-已有 145　·　UI 搵唔到 0　·　模型冇 89　·　骨標誌 13　·　雜訊 57
+已有 146　·　UI 搵唔到 0　·　模型冇 88　·　骨標誌 13　·　雜訊 57
 
 **三、模型冇**
 
@@ -731,7 +728,6 @@
 - deep temporal a
 - Inferior ophthalmic v（下眼靜脈）
 - emissary v（導靜脈）
-- Nasal cavity（鼻腔）
 - roof of oral cavity（口腔頂部）
 - Posterior superior alveolar nerve（後上齒槽神經）
 - Middle superior alveolar nerve（中上齒槽神經）
@@ -1052,7 +1048,7 @@
 
 ## 頸部 III　`解剖_1124-2_頸III_`
 
-已有 74　·　UI 搵唔到 0　·　模型冇 35　·　骨標誌 3　·　雜訊 27
+已有 77　·　UI 搵唔到 0　·　模型冇 32　·　骨標誌 3　·　雜訊 27
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -1063,8 +1059,6 @@
 - Branches of internal thoracic a（內胸動脈分支）
 - Levator veli palatine m
 - Orifice
-- Palatoglossal arch（顎舌弓）
-- Palatopharyngeal arch（顎咽弓）
 - Glossalpharyngeal n
 - Submandibular triangle
 - palatine aponeurosis
@@ -1091,7 +1085,6 @@
 - roof of pharynx（頂後壁）
 - opening of pharyngotympanic tube（管開口周圍）
 - cn ix, glossopharyngeal n（舌咽神經）
-- soft palate（軟顎）
 - vagus nerve, cnx（條肌肉不是由迷走神經）
 - elevates the pharynx and larynx（參與提升咽部和喉部）
 - pharyngo-esophageal junction（狹窄）
