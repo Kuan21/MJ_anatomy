@@ -985,7 +985,7 @@ Object.assign(CARD_EXTRAS, {
     組成: e('分上部、降部、下部（水平部）與升部四段；黏膜有環狀皺襞與絨毛，十二指腸腺（Brunner 腺）分泌鹼性黏液；膽管與胰管在降部開口', 'Four parts: superior, descending, inferior (horizontal) and ascending; the mucosa has circular folds and villi, and duodenal glands (Brunner glands) secrete alkaline mucus; the bile and pancreatic ducts open into the descending part'),
     毗鄰: e('環抱胰頭；右側鄰肝、膽囊與右腎；後方有下腔靜脈、腹主動脈與右腎血管；前方有橫結腸與其繫膜根；上腸繫膜血管跨過下部前方', 'Wraps the head of the pancreas; on the right lie the liver, gallbladder and right kidney; behind lie the inferior vena cava, abdominal aorta and right renal vessels; in front lie the transverse colon and the root of its mesocolon; the superior mesenteric vessels cross in front of the inferior part'),
     血液供應: e('上半（乳突以上）由胃十二指腸動脈的上胰十二指腸動脈供應，下半由上腸繫膜動脈的下胰十二指腸動脈供應，兩者在胰頭後方吻合', 'The upper half (above the papilla) is supplied by the superior pancreaticoduodenal arteries from the gastroduodenal artery and the lower half by the inferior pancreaticoduodenal arteries from the superior mesenteric artery; the two groups anastomose behind the pancreatic head'),
-    神經支配: e('迷走神經與來自腹腔叢、上腸繫膜神經叢的交感纖維', 'Vagus nerve and sympathetic fibres from the coeliac and superior mesenteric plexuses'),
+    神經支配: e('迷走神經與來自腹腔叢、上腸繫膜叢的交感纖維', 'Vagus nerve and sympathetic fibres from the coeliac and superior mesenteric plexuses'),
   },
   'superior part of duodenum (duodenal cap)': {
     位置: e('自幽門起向右後上方走，約五公分，約在第一腰椎，止於十二指腸上曲', 'Runs from the pylorus backwards, upwards and to the right for about 5 cm at about L1, ending at the superior duodenal flexure'),
@@ -1057,7 +1057,7 @@ Object.assign(CARD_EXTRAS, {
     組成: e('寬而短的囊袋，三條結腸帶在其後內側壁匯集到闌尾根部；通常四面被腹膜包被而沒有繫膜，故活動度較大，也可能有一小段腹膜後固定的變異', 'A wide, short pouch; the three taeniae coli converge on the base of the appendix on its posteromedial wall; it is usually covered by peritoneum on all sides without a mesentery and is therefore fairly mobile, although some are partly fixed to the posterior wall'),
     毗鄰: e('前方貼前腹壁（或被大網膜覆蓋），後方為髂肌、腰大肌與外股皮神經，後方常有盲腸後隱窩；內側有迴腸末段進入', 'In front lies the anterior abdominal wall (or the greater omentum); behind lie iliacus, psoas major and the lateral femoral cutaneous nerve, often with a retrocecal recess; the terminal ileum enters medially'),
     血液供應: e('迴結腸動脈的前、後盲腸動脈；靜脈經迴結腸靜脈回流至上腸繫膜靜脈', 'Anterior and posterior caecal arteries from the ileocolic artery; venous blood drains through the ileocolic vein to the superior mesenteric vein'),
-    神經支配: e('來自腹腔叢與上腸繫膜神經叢的交感纖維，以及迷走神經的副交感纖維', 'Sympathetic fibres from the coeliac and superior mesenteric plexuses and parasympathetic fibres from the vagus nerve'),
+    神經支配: e('來自腹腔叢與上腸繫膜叢的交感纖維，以及迷走神經的副交感纖維', 'Sympathetic fibres from the coeliac and superior mesenteric plexuses and parasympathetic fibres from the vagus nerve'),
     作用: e('接收迴腸排入的內容物，吸收水分與電解質並開始形成糞便', 'Receives the contents of the ileum, absorbs water and electrolytes and begins to form faeces'),
   },
   'ileocecal valve': {
@@ -1071,7 +1071,7 @@ Object.assign(CARD_EXTRAS, {
     位置: e('小腸與大腸相接的部位，在右髂窩，包括迴腸末段、迴盲瓣、盲腸起始部與闌尾根部', 'Where the small intestine meets the large intestine in the right iliac fossa, including the terminal ileum, ileocecal valve, upper caecum and the base of the appendix'),
     組成: e('迴腸末段由內側進入盲腸與升結腸交界處；腸壁上有迴盲瓣，周圍有迴腸上、下隱窩與盲腸後隱窩等腹膜小凹', 'The terminal ileum enters at the medial side of the junction of caecum and ascending colon; the valve lies in the wall, and peritoneal recesses (superior and inferior ileocecal and retrocecal) surround it'),
     血液供應: e('迴結腸動脈（上腸繫膜動脈的分支），含迴腸支、盲腸前後支與闌尾動脈', 'Ileocolic artery (a branch of the superior mesenteric artery), giving ileal, anterior and posterior caecal branches and the appendicular artery'),
-    神經支配: e('腹腔叢、上腸繫膜神經叢的交感纖維與迷走神經的副交感纖維', 'Sympathetic fibres from the coeliac and superior mesenteric plexuses and vagal parasympathetic fibres'),
+    神經支配: e('腹腔叢、上腸繫膜叢的交感纖維與迷走神經的副交感纖維', 'Sympathetic fibres from the coeliac and superior mesenteric plexuses and vagal parasympathetic fibres'),
     作用: e('是小腸排入大腸的通道；克隆氏症與腸結核常侵犯此處，闌尾炎的疼痛與壓痛也常在附近', 'The passage from small to large intestine; Crohn disease and intestinal tuberculosis often involve it, and the pain and tenderness of appendicitis are often found near it'),
   },
   'appendix': {
@@ -1079,7 +1079,7 @@ Object.assign(CARD_EXTRAS, {
     組成: e('壁含大量淋巴組織，腔窄；以闌尾繫膜懸吊於迴腸末段的腸繫膜下方，故為腹膜內位器官，三條結腸帶在其根部匯合', 'The wall is rich in lymphoid tissue and the lumen is narrow; it hangs from the mesentery of the terminal ileum by the mesoappendix, so it is intraperitoneal, and the three taeniae coli meet at its base'),
     毗鄰: e('尖端依位置可貼盲腸後壁、髂肌、骨盆緣、膀胱或右側卵巢與輸卵管', 'Depending on its position the tip can lie against the back of the caecum, iliacus, the pelvic brim, the bladder or the right ovary and uterine tube'),
     血液供應: e('闌尾動脈，來自迴結腸動脈，在迴腸末段後方進入闌尾繫膜；它是終末動脈，血流受阻易造成壞死穿孔', 'Appendicular artery from the ileocolic artery, passing behind the terminal ileum into the mesoappendix; it is an end artery, so obstruction readily leads to gangrene and perforation'),
-    神經支配: e('腹腔叢與上腸繫膜神經叢的交感纖維（痛覺傳入約第十胸椎節段，早期痛在臍周）與迷走神經的副交感纖維', 'Sympathetic fibres from the coeliac and superior mesenteric plexuses (pain afferents enter at about T10, so early pain is felt around the umbilicus) and vagal parasympathetic fibres'),
+    神經支配: e('腹腔叢與上腸繫膜叢的交感纖維（痛覺傳入約第十胸椎節段，早期痛在臍周）與迷走神經的副交感纖維', 'Sympathetic fibres from the coeliac and superior mesenteric plexuses (pain afferents enter at about T10, so early pain is felt around the umbilicus) and vagal parasympathetic fibres'),
     作用: e('富含淋巴組織，屬腸道免疫的一部分；發炎波及壁腹膜時，疼痛會轉移到右下腹', 'Rich in lymphoid tissue and part of gut immunity; when inflammation (appendicitis) reaches the parietal peritoneum the pain shifts to the right lower abdomen'),
   },
   'mesoappendix': {
@@ -2252,7 +2252,7 @@ Object.assign(CARD_EXTRAS, {
     組成: e('長約 45 公分的肌性管道，管壁厚、管腔窄，摸起來像堅硬的繩索；接近膀胱底處膨大成輸精管壺腹，末端與精囊的排泄管會合成射精管', 'A muscular tube about 45 cm long with a thick wall and narrow lumen, feeling like a firm cord; near the base of the bladder it widens into the ampulla, and its end joins the duct of the seminal vesicle to form the ejaculatory duct'),
     毗鄰: e('在精索內位於其他成分的後方；在骨盆內由外向內跨過輸尿管的前方，壺腹位於膀胱底後面、直腸前方，外側是精囊', 'In the spermatic cord it lies behind the other contents; in the pelvis it crosses in front of the ureter, and the ampulla lies on the back of the bladder in front of the rectum, medial to the seminal vesicle'),
     血液供應: e('輸精管動脈（多由膀胱下動脈或臍動脈發出），與睪丸動脈互相吻合；靜脈入蔓狀靜脈叢與膀胱靜脈叢', 'The artery to the ductus deferens (usually from the inferior vesical or umbilical artery), which anastomoses with the testicular artery; veins drain to the pampiniform and vesical plexuses'),
-    神經支配: e('骨盆神經叢的交感神經纖維，使管壁平滑肌收縮', 'Sympathetic fibres from the pelvic plexus, which make the smooth muscle of the wall contract'),
+    神經支配: e('下腹下神經叢的交感神經纖維，使管壁平滑肌收縮', 'Sympathetic fibres from the pelvic plexus, which make the smooth muscle of the wall contract'),
     作用: e('以強力的蠕動把成熟的精子由副睪送往射精管；輸精管結紮即切斷此管而達到絕育', 'Carries mature sperm from the epididymis to the ejaculatory duct by strong peristalsis; vasectomy cuts this tube to cause sterility'),
   },
   'epididymis': {
@@ -2260,7 +2260,7 @@ Object.assign(CARD_EXTRAS, {
     組成: e('一條高度盤曲的單一細管，拉直約 6 公尺，包在結締組織內；管壁襯有帶靜纖毛的假複層柱狀上皮，外有平滑肌', 'A single, highly coiled fine tube about 6 m long when straightened, bound in connective tissue; its wall is lined with pseudostratified columnar epithelium bearing stereocilia and has smooth muscle outside'),
     毗鄰: e('頭部以十餘條輸出小管連到睪丸網；體部與睪丸之間隔著睪丸鞘膜的副睪竇；外面被睪丸鞘膜覆蓋，後內側緣有輸精管上行', 'The head is connected to the rete testis by about a dozen efferent ductules; the sinus of the epididymis (a cleft of the tunica vaginalis) lies between the body and the testis; it is covered by the tunica vaginalis, and the ductus deferens ascends on its posteromedial side'),
     血液供應: e('睪丸動脈與輸精管動脈的分支；靜脈入蔓狀靜脈叢', 'Branches of the testicular artery and the artery to the ductus deferens; veins drain to the pampiniform plexus'),
-    神經支配: e('睪丸神經叢的交感纖維（約 T10–T11，可到 L1），並有骨盆神經叢的纖維；痛覺牽涉到臍周與下腹部', 'Sympathetic fibres of the testicular plexus (about T10–T11, up to L1) and fibres of the pelvic plexus; pain can be referred to the periumbilical region and lower abdomen'),
+    神經支配: e('睪丸神經叢的交感纖維（約 T10–T11，可到 L1），並有下腹下神經叢的纖維；痛覺牽涉到臍周與下腹部', 'Sympathetic fibres of the testicular plexus (about T10–T11, up to L1) and fibres of the pelvic plexus; pain can be referred to the periumbilical region and lower abdomen'),
     作用: e('讓精子在此成熟、獲得活動力並暫時貯存，同時吸收睪丸液；精子在副睪內約停留十餘天', 'Where sperm mature and gain motility and are stored for a time, with reabsorption of testicular fluid; sperm spend roughly a couple of weeks in it'),
   },
   'testis': {
@@ -2554,14 +2554,14 @@ CARD_EXTRAS['dorsal lingual artery']=CARD_EXTRAS['dorsal lingual arteries'];
 // ===== CP2 begin: pelvis and perineum — autonomic and perineal nerves, pelvic and perineal arteries (card batch CP2). Standard anatomy only; a field we are not sure of stays out. =====
 Object.assign(CARD_EXTRAS, {
   'hypogastric nerve': {
-    來源: e('上腹下神經叢（位於第 5 腰椎與薦骨岬前方）向下分成左右兩支，即左右腹下神經，主要攜帶來自下位胸髓與上位腰髓的交感纖維', 'The superior hypogastric plexus, in front of L5 and the sacral promontory, divides into right and left hypogastric nerves, which carry mainly sympathetic fibres from the lower thoracic and upper lumbar cord'),
+    來源: e('上腹下神經叢（位於第 5 腰椎與薦骨岬前方）向下分成左右兩支，即左右下腹神經，主要攜帶來自下位胸髓與上位腰髓的交感纖維', 'The superior hypogastric plexus, in front of L5 and the sacral promontory, divides into right and left hypogastric nerves, which carry mainly sympathetic fibres from the lower thoracic and upper lumbar cord'),
     走向: e('左右各一，沿薦骨前面兩側、直腸後外側向下，位於內髂血管內側，在直腸兩側注入同側的下腹下神經叢', 'One on each side, it descends posterolateral to the rectum, in front of the sacrum and medial to the internal iliac vessels, and ends in the inferior hypogastric plexus beside the rectum'),
     主要分支: e('沒有獨立命名的分支；纖維在下腹下神經叢中與骨盆內臟神經混合，再隨神經叢發出的分支分布到各骨盆器官', 'No separately named branches; its fibres mix with the pelvic splanchnic nerves in the inferior hypogastric plexus and are distributed with the plexus branches to the pelvic organs'),
     支配範圍: e('以交感作用為主：使膀胱頸、內尿道括約肌與男性輸精管、精囊、前列腺的平滑肌收縮（參與射精），女性使子宮與陰道的血管收縮，並使骨盆血管收縮；也帶有骨盆內臟的部分傳入纖維', 'Mainly sympathetic: it contracts the bladder neck and internal urethral sphincter and the smooth muscle of the ductus deferens, seminal vesicle and prostate (taking part in ejaculation) in women constricts the vessels of the uterus and vagina, and constricts pelvic vessels; it also carries some visceral afferent fibres from the pelvic organs'),
   },
   'pelvic splanchnic nerves': {
     來源: e('第 2 至第 4 薦神經（S2–S4）的前支，含薦部副交感的節前纖維；不經過交感神經幹', 'The anterior rami of S2–S4, carrying the sacral parasympathetic preganglionic fibres; they do not pass through the sympathetic trunk'),
-    走向: e('由前薦孔穿出後向前外側進入骨盆，加入同側下腹下神經叢；部分纖維再沿腹下神經上行，供應後腸的下段', 'After leaving the anterior sacral foramina they pass forward and laterally into the pelvis and join the inferior hypogastric plexus; some fibres ascend through the hypogastric nerves to the lower hindgut'),
+    走向: e('由前薦孔穿出後向前外側進入骨盆，加入同側下腹下神經叢；部分纖維再沿下腹神經上行，供應後腸的下段', 'After leaving the anterior sacral foramina they pass forward and laterally into the pelvis and join the inferior hypogastric plexus; some fibres ascend through the hypogastric nerves to the lower hindgut'),
     主要分支: e('在下腹下神經叢中與交感纖維混合，經其分支到達膀胱、直腸、子宮與陰道、前列腺、陰莖與陰蒂的海綿體神經；副交感節後神經元位於器官壁內或附近', 'They mix with sympathetic fibres in the inferior hypogastric plexus and reach the bladder, rectum, uterus and vagina, prostate and the cavernous nerves of the penis and clitoris; the postganglionic parasympathetic neurons lie in or near the organ walls'),
     支配範圍: e('使膀胱逼尿肌收縮、內括約肌放鬆而排尿，促進降結腸、乙狀結腸與直腸的蠕動與排便，並引起陰莖與陰蒂勃起；也傳導骨盆內臟的牽張感覺，以及腹膜以下的骨盆內臟（如子宮頸、膀胱下部、直腸）的疼痛感覺', 'They contract the detrusor and relax the internal sphincter for micturition, promote peristalsis of the descending and sigmoid colon and rectum for defaecation, and cause erection of the penis and clitoris; they also carry stretch sensation from the pelvic organs and pain from the pelvic organs below the peritoneum (such as the cervix, lower bladder and rectum)'),
   },
@@ -2569,7 +2569,7 @@ Object.assign(CARD_EXTRAS, {
     來源: e('自骨盆部交感神經幹的薦神經節發出；含自上方沿交感神經幹下行的節前纖維，以及薦神經節發出的節後纖維', 'Arise from the sacral ganglia of the pelvic part of the sympathetic trunk; they carry preganglionic fibres descending in the trunk and postganglionic fibres from the sacral ganglia'),
     走向: e('由交感神經幹內側發出，沿薦骨前方向前內側走，加入同側的下腹下神經叢', 'They leave the medial side of the trunk, pass forward and medially in front of the sacrum and join the inferior hypogastric plexus on the same side'),
     主要分支: e('細小的纖維束，沒有獨立命名的分支；進入下腹下神經叢後隨其分支分布', 'Fine bundles without separately named branches; once in the inferior hypogastric plexus they are distributed with its branches'),
-    支配範圍: e('提供骨盆內臟與骨盆血管的交感支配，與腹下神經的作用相同；也攜帶部分內臟傳入纖維', 'They give the pelvic organs and pelvic vessels their sympathetic supply, acting like the hypogastric nerves, and also carry some visceral afferent fibres'),
+    支配範圍: e('提供骨盆內臟與骨盆血管的交感支配，與下腹神經的作用相同；也攜帶部分內臟傳入纖維', 'They give the pelvic organs and pelvic vessels their sympathetic supply, acting like the hypogastric nerves, and also carry some visceral afferent fibres'),
   },
   'periarterial plexus': {
     來源: e('來自鄰近的交感神經節與自主神經叢；骨盆部主要由下腹下神經叢的分支延伸而來', 'Derived from neighbouring sympathetic ganglia and autonomic plexuses; in the pelvis it extends mainly from branches of the inferior hypogastric plexus'),
@@ -3574,7 +3574,7 @@ Object.assign(CARD_EXTRAS, {
     位置: e('包繞腹膜外直腸後方與兩側的脂肪與結締組織層，從直腸與乙狀結腸交界向下，漸薄，終於骨盆底的提肛肌附近', 'The envelope of fat and connective tissue around the back and sides of the extraperitoneal rectum, running from the rectosigmoid junction down and thinning out near the levator ani on the pelvic floor'),
     組成: e('主要為脂肪，內有上直腸動脈與靜脈的分支、直腸旁淋巴結、淋巴管與自主神經纖維；外包骨盆臟層筋膜形成的直腸固有筋膜', 'Mostly fat containing branches of the superior rectal vessels, pararectal lymph nodes, lymphatics and autonomic nerve fibres, wrapped by the visceral pelvic fascia as the fascia propria of the rectum'),
     毗鄰: e('後方隔著骨盆壁層筋膜（薦前筋膜）與薦骨、尾骨，兩者之間為疏鬆的間隙，內有薦前靜脈叢；前方在男性隔直腸膀胱筋膜鄰近精囊與前列腺，在女性鄰近陰道後壁', 'Behind it the parietal pelvic (presacral) fascia lies on the sacrum and coccyx, with a loose plane between them containing the presacral venous plexus; in front the rectovesical fascia separates it from the seminal vesicles and prostate in men, and the posterior vaginal wall lies close in women'),
-    臨床意義: e('直腸癌的局部擴散與淋巴轉移多局限在此筋膜內，因此全直腸繫膜切除沿直腸固有筋膜與壁層筋膜之間的疏鬆層面剝離，完整切除直腸連同繫膜；此層面也容許保留位於其外的下腹下神經，減少排尿與性功能損傷', 'Local spread and lymphatic metastasis of rectal cancer tend to stay within this fascia, so total mesorectal excision dissects in the loose plane between the fascia propria and the parietal fascia and removes the rectum with its mesorectum intact; the same plane lets the hypogastric nerves outside it be preserved, limiting urinary and sexual injury'),
+    臨床意義: e('直腸癌的局部擴散與淋巴轉移多局限在此筋膜內，因此全直腸繫膜切除沿直腸固有筋膜與壁層筋膜之間的疏鬆層面剝離，完整切除直腸連同繫膜；此層面也容許保留位於其外的下腹神經，減少排尿與性功能損傷', 'Local spread and lymphatic metastasis of rectal cancer tend to stay within this fascia, so total mesorectal excision dissects in the loose plane between the fascia propria and the parietal fascia and removes the rectum with its mesorectum intact; the same plane lets the hypogastric nerves outside it be preserved, limiting urinary and sexual injury'),
   },
   'subcutaneous part of external anal sphincter': {
     起點: e('環繞肛管最下端的皮下，由環形肌束組成，沒有骨性附著；前後有部分纖維附於會陰體與肛尾韌帶', 'Circular fibres around the lowest end of the anal canal just under the skin, with no bony attachment; some fibres blend in front with the perineal body and behind with the anococcygeal ligament'),
@@ -3693,6 +3693,41 @@ Object.assign(CARD_EXTRAS, {
 });
 // ===== PD1 end =====
 
+// ===== NV1 begin: abdominal and pelvic autonomic ganglia and plexuses (card batch NV1). Standard anatomy only; a field we are not sure of stays out. =====
+Object.assign(CARD_EXTRAS, {
+  'superior hypogastric plexus': {
+    來源: e('主動脈叢（含中腸繫膜叢）向下延續而成，並接受腰內臟神經（尤其下位的兩條）的交感節前纖維，也含少量副交感與內臟傳入纖維', 'The downward continuation of the aortic plexus (including the intermesenteric plexus), receiving sympathetic preganglionic fibres from the lumbar splanchnic nerves (especially the lower two) and carrying a few parasympathetic and visceral afferent fibres'),
+    走向: e('位於第 5 腰椎與薦骨岬前方、主動脈分叉下方，在左右總髂血管之間的腹膜後結締組織中；向下分成左右兩條下腹神經', 'Lies in the retroperitoneal tissue in front of L5 and the sacral promontory, below the aortic bifurcation and between the common iliac vessels; it divides below into the right and left hypogastric nerves'),
+    主要分支: e('左右下腹神經，向下進入骨盆加入同側的下腹下神經叢；另有纖維沿總髂動脈與內髂動脈分布', 'The right and left hypogastric nerves, which descend into the pelvis to join the inferior hypogastric plexus of each side; some fibres also follow the common and internal iliac arteries'),
+    支配範圍: e('骨盆內臟的交感支配來源，經下腹神經與下腹下神經叢到達膀胱、直腸、生殖器官；也傳送骨盆內臟的痛覺纖維，臨床上可做上腹下神經叢阻斷以緩解骨盆癌痛', 'The main route of sympathetic supply to the pelvic organs, reaching the bladder, rectum and genital organs through the hypogastric nerves and the inferior hypogastric plexus; it also carries pelvic visceral pain fibres, so blocking it can relieve pelvic cancer pain'),
+  },
+  'inferior hypogastric plexus': {
+    來源: e('接受下腹神經的交感纖維、骨盆內臟神經（S2–S4）的副交感節前纖維，以及薦內臟神經的交感纖維', 'Receives sympathetic fibres from the hypogastric nerves, parasympathetic preganglionic fibres from the pelvic splanchnic nerves (S2–S4) and sympathetic fibres from the sacral splanchnic nerves'),
+    走向: e('又稱骨盆叢，左右各一，是薄片狀的神經網，位於直腸兩側、骨盆腹膜的深面，向前延伸到膀胱、前列腺或子宮頸與陰道穹窿的側面', 'Also called the pelvic plexus, one on each side as a thin sheet of nerve network lying beside the rectum deep to the pelvic peritoneum, extending forward to the sides of the bladder, prostate, or cervix and vaginal fornix'),
+    主要分支: e('依器官分成直腸叢、膀胱叢、前列腺叢（男）、子宮陰道叢（女），以及到陰莖與陰蒂海綿體的海綿體神經；副交感節後神經元位於器官壁內或附近', 'Subdivided by organ into the rectal, vesical, prostatic (male) and uterovaginal (female) plexuses, together with the cavernous nerves to the penis and clitoris; the postganglionic parasympathetic neurons lie in or near the organ walls'),
+    支配範圍: e('膀胱、直腸、前列腺、精囊、子宮、陰道與陰莖、陰蒂的海綿體；副交感促進膀胱排空、直腸蠕動與勃起，交感則使括約肌收縮、參與射精並使血管收縮', 'The bladder, rectum, prostate, seminal vesicles, uterus, vagina and the erectile tissue of the penis and clitoris; parasympathetic fibres promote bladder emptying, rectal motility and erection, while sympathetic fibres contract sphincters, take part in ejaculation and constrict vessels'),
+  },
+  'celiac ganglion': {
+    來源: e('大內臟神經與小內臟神經的交感節前纖維（約來自 T5–T11 脊髓節段）在此交換神經元；後迷走神經幹的副交感纖維穿過此處而不交換神經元', 'Receives sympathetic preganglionic fibres from the greater and lesser splanchnic nerves (roughly cord segments T5–T11), which synapse here; parasympathetic fibres of the posterior vagal trunk pass through without synapsing'),
+    走向: e('左右各一，屬椎前神經節，位於腹腔動脈根部兩側、膈腳的前面，是腹腔叢的主要神經節；右側的位於下腔靜脈後方，左側的靠近左腎上腺內側', 'One on each side, a prevertebral ganglion lying beside the root of the celiac trunk in front of the crura of the diaphragm; it is the chief ganglion of the celiac plexus, the right one lying behind the inferior vena cava and the left near the medial side of the left suprarenal gland'),
+    主要分支: e('節後纖維隨腹腔動脈及其分支（胃左動脈、肝總動脈、脾動脈）形成血管周圍神經叢，並與主動脈腎神經節、上腸繫膜神經節相連', 'Postganglionic fibres form perivascular plexuses along the celiac trunk and its branches (left gastric, common hepatic and splenic arteries) and connect with the aorticorenal and superior mesenteric ganglia'),
+    支配範圍: e('胃、十二指腸上部、肝、膽道、胰、脾與腎上腺的血管與腸壁，主要作用是使血管收縮並抑制蠕動與分泌', 'The vessels and walls of the stomach, upper duodenum, liver, biliary tract, pancreas, spleen and suprarenal glands, mainly constricting vessels and inhibiting motility and secretion'),
+  },
+  'aorticorenal ganglion': {
+    來源: e('最小內臟神經與腰內臟神經上部纖維的交感節前纖維在此交換神經元；有時也接受小內臟神經的纖維', 'Receives sympathetic preganglionic fibres from the least splanchnic nerve and the upper lumbar splanchnic nerves, and sometimes from the lesser splanchnic nerve, which synapse here'),
+    走向: e('左右各一，屬椎前神經節，位於腎動脈起點附近的主動脈前外側，常與腹腔神經節相連，也可視為其下部的延伸', 'One on each side, a prevertebral ganglion on the anterolateral aspect of the aorta near the origin of the renal artery, often continuous with the celiac ganglion and regarded as its lower part'),
+    主要分支: e('節後纖維隨腎動脈進入腎神經叢，並有纖維加入腎上腺、輸尿管與生殖腺的神經叢', 'Postganglionic fibres enter the renal plexus along the renal artery, and some join the plexuses of the suprarenal gland, ureter and gonad'),
+    支配範圍: e('腎的血管與腎盂，以及上段輸尿管；調節腎血流並影響腎素分泌', 'The renal vessels, renal pelvis and upper ureter, regulating renal blood flow and influencing renin release'),
+  },
+  'celiac plexus': {
+    來源: e('由左右腹腔神經節、主動脈腎神經節與大、小內臟神經纖維組成，並含後迷走神經幹的副交感纖維', 'Formed by the right and left celiac ganglia, the aorticorenal ganglia and fibres of the greater and lesser splanchnic nerves, with parasympathetic fibres from the posterior vagal trunk'),
+    走向: e('又稱太陽神經叢，是腹部最大的自主神經叢，圍繞腹腔動脈與上腸繫膜動脈的根部，位於第 1 腰椎上緣高度、膈腳前面與胰的後方', 'Also called the solar plexus, the largest autonomic plexus of the abdomen, surrounding the roots of the celiac trunk and superior mesenteric artery at about the upper border of L1, in front of the crura of the diaphragm and behind the pancreas'),
+    主要分支: e('膈叢、肝叢、脾叢、胃叢、胰叢、腎上腺叢、腎神經叢與上腸繫膜叢，並向下續為主動脈叢', 'The phrenic, hepatic, splenic, gastric, pancreatic, suprarenal and renal plexuses and the superior mesenteric plexus, continuing below as the aortic plexus'),
+    支配範圍: e('上腹部大多數內臟：胃、肝、膽道、胰、脾、腎上腺與腎，以及中腸的上段；上腹內臟痛覺纖維經此叢傳入，臨床上可做腹腔叢阻斷以緩解胰癌引起的疼痛', 'Most upper abdominal organs: the stomach, liver, biliary tract, pancreas, spleen, suprarenal glands and kidneys, and the upper midgut; visceral pain fibres from the upper abdomen pass through it, so a celiac plexus block can relieve pain from pancreatic cancer'),
+  },
+});
+// ===== NV1 end =====
+
 // ===== CA2 begin: abdominal grade-C items: colon wall features, sigmoid colon, splenic ligaments, duodenal fossae, small-bowel mucosa, pancreatic islets, splenic hilum, diaphragm crus, central tendon and hiatuses (card batch CA2). Standard anatomy only; a field we are not sure of stays out. =====
 Object.assign(CARD_EXTRAS, {
   'taenia coli': {
@@ -3719,7 +3754,7 @@ Object.assign(CARD_EXTRAS, {
     組成: e('有完整腸壁的腸管轉彎處，腸壁含黏膜、黏膜下層、肌層與漿膜；轉彎後橫結腸進入有繫膜的腹膜內位，升結腸段多為後腹膜位，只有前面與兩側有腹膜覆蓋', 'A bend of bowel with a complete wall of mucosa, submucosa, muscle and serosa; the ascending colon is retroperitoneal with peritoneum on its front and sides, while the transverse colon beyond the bend is intraperitoneal with a mesentery'),
     毗鄰: e('上方與前方為肝右葉，內側有十二指腸降部與膽囊；後方為右腎；以肝結腸韌帶連於肝，位置比左側的結腸左曲低且靠前', 'Above and in front lie the right lobe of the liver, medially the descending part of the duodenum and the gallbladder, and behind it the right kidney; it is tethered to the liver by the hepatocolic ligament and lies lower and more anterior than the left colic flexure'),
     血液供應: e('右結腸動脈與中結腸動脈的分支（來自上腸繫膜動脈），靜脈回流到上腸繫膜靜脈', 'Branches of the right colic and middle colic arteries (from the superior mesenteric artery), with venous return to the superior mesenteric vein'),
-    神經支配: e('經上腸繫膜神經叢的交感與副交感（迷走神經）纖維', 'Sympathetic and parasympathetic (vagal) fibres through the superior mesenteric plexus'),
+    神經支配: e('經上腸繫膜叢的交感與副交感（迷走神經）纖維', 'Sympathetic and parasympathetic (vagal) fibres through the superior mesenteric plexus'),
     作用: e('是中腸衍生的升結腸與橫結腸的交接處，內容物在此改為向左橫行；手術中右半結腸切除須處理此處與肝結腸韌帶', 'The junction of the ascending and transverse colon, where contents turn to run leftward; right hemicolectomy must deal with this bend and the hepatocolic ligament'),
   },
   'sigmoid colon': {
@@ -3727,7 +3762,7 @@ Object.assign(CARD_EXTRAS, {
     組成: e('腸壁構造同其他結腸段；結腸帶在下端逐漸變寬，散開成直腸連續的縱走肌層；以乙狀結腸繫膜懸吊於後腹壁，屬腹膜內位，所以活動度大，也易扭轉', 'The wall has the same layers as the rest of the colon, and the taeniae widen and spread out into the continuous longitudinal muscle of the rectum; it hangs from the posterior abdominal wall by the sigmoid mesocolon, an intraperitoneal segment that is mobile and can twist'),
     毗鄰: e('乙狀結腸繫膜根呈倒 V 形，左輸尿管與左總髂動脈分叉處在繫膜根後方；男性蓋在膀胱上方，女性鄰子宮與膀胱；後方為薦骨，下端續成直腸；常與迴腸袢相鄰', 'The root of the sigmoid mesocolon is an inverted V with the left ureter and the bifurcation of the left common iliac artery behind it; in men it lies over the bladder, in women beside the uterus and bladder, with the sacrum behind and the rectum continuing from its lower end; loops of ileum are often alongside'),
     血液供應: e('乙狀結腸動脈（來自腸繫膜下動脈），直腸乙狀結腸交界處有上直腸動脈的分支；靜脈經腸繫膜下靜脈回流至門靜脈系統', 'Sigmoid arteries from the inferior mesenteric artery, with branches of the superior rectal artery at the rectosigmoid junction; veins drain by the inferior mesenteric vein to the portal system'),
-    神經支配: e('交感神經經腰內臟神經與腸繫膜下神經叢；副交感神經來自骨盆內臟神經（S2–S4）', 'Sympathetic supply through lumbar splanchnic nerves and the inferior mesenteric plexus; parasympathetic supply from the pelvic splanchnic nerves (S2–S4)'),
+    神經支配: e('交感神經經腰內臟神經與下腸繫膜叢；副交感神經來自骨盆內臟神經（S2–S4）', 'Sympathetic supply through lumbar splanchnic nerves and the inferior mesenteric plexus; parasympathetic supply from the pelvic splanchnic nerves (S2–S4)'),
     作用: e('暫時貯存並使糞便水分被吸收後排向直腸；常見憩室炎與乙狀結腸扭轉的好發部位', 'Stores faeces and finishes absorbing water before passing them to the rectum; a common site of diverticulitis and of volvulus'),
   },
   'gastrosplenic ligament': {
@@ -4427,21 +4462,21 @@ Object.assign(CARD_EXTRAS, {
     引流範圍: e('橫膈以下全身的淋巴：下肢、骨盆、腹壁與腹部內臟；經胸管注入左靜脈角', 'Lymph from the whole body below the diaphragm: the lower limbs, pelvis, abdominal wall and abdominal organs, which then reaches the left venous angle through the thoracic duct'),
   },
   'inferior mesenteric ganglion': {
-    來源: e('腰內臟神經的交感節前纖維（約來自 L1–L2 脊髓節段）與腸繫膜間神經叢，在此交換神經元', 'Receives sympathetic preganglionic fibres through the lumbar splanchnic nerves (roughly cord segments L1–L2) and the intermesenteric plexus, and synapses here'),
-    走向: e('位於腹主動脈前方、下腸繫膜動脈起點處（約第三腰椎），包埋在下腸繫膜神經叢內，屬椎前神經節', 'A prevertebral ganglion lying in front of the abdominal aorta at the origin of the inferior mesenteric artery (about L3), embedded in the inferior mesenteric plexus'),
-    主要分支: e('節後纖維沿左結腸動脈、乙狀結腸動脈與上直腸動脈的分支走向後腸，並有纖維經腹下神經加入骨盆神經叢', 'Postganglionic fibres follow the left colic, sigmoid and superior rectal arteries to the hindgut, and others pass through the hypogastric nerves to the pelvic plexus'),
-    支配範圍: e('遠端三分之一橫結腸、降結腸、乙狀結腸與直腸上部的血管與腸壁（抑制蠕動、使血管收縮），部分經腹下神經到骨盆器官；骨盆內臟神經的副交感纖維路過此處但不在此交換神經元', 'The vessels and wall of the distal third of the transverse colon, the descending and sigmoid colon and upper rectum (inhibiting motility and constricting vessels), with some fibres reaching the pelvic organs through the hypogastric nerves; parasympathetic fibres of the pelvic splanchnic nerves pass through without synapsing'),
+    來源: e('腰內臟神經的交感節前纖維（約來自 L1–L2 脊髓節段）與中腸繫膜叢，在此交換神經元', 'Receives sympathetic preganglionic fibres through the lumbar splanchnic nerves (roughly cord segments L1–L2) and the intermesenteric plexus, and synapses here'),
+    走向: e('位於腹主動脈前方、下腸繫膜動脈起點處（約第三腰椎），包埋在下腸繫膜叢內，屬椎前神經節', 'A prevertebral ganglion lying in front of the abdominal aorta at the origin of the inferior mesenteric artery (about L3), embedded in the inferior mesenteric plexus'),
+    主要分支: e('節後纖維沿左結腸動脈、乙狀結腸動脈與上直腸動脈的分支走向後腸，並有纖維經下腹神經加入下腹下神經叢', 'Postganglionic fibres follow the left colic, sigmoid and superior rectal arteries to the hindgut, and others pass through the hypogastric nerves to the pelvic plexus'),
+    支配範圍: e('遠端三分之一橫結腸、降結腸、乙狀結腸與直腸上部的血管與腸壁（抑制蠕動、使血管收縮），部分經下腹神經到骨盆器官；骨盆內臟神經的副交感纖維路過此處但不在此交換神經元', 'The vessels and wall of the distal third of the transverse colon, the descending and sigmoid colon and upper rectum (inhibiting motility and constricting vessels), with some fibres reaching the pelvic organs through the hypogastric nerves; parasympathetic fibres of the pelvic splanchnic nerves pass through without synapsing'),
   },
   'lumbar splanchnic nerves': {
     來源: e('腰部交感神經幹的節前纖維，起於約第一、第二腰脊髓節段的側角，穿過神經節而不換神經元；通常有四對', 'Preganglionic sympathetic fibres that pass through the lumbar sympathetic trunk without synapsing, arising from the lateral horn of about L1–L2; there are usually four pairs'),
-    走向: e('由腰交感神經幹向內側發出，沿腰椎體前外側向前下方走，加入腹主動脈神經叢、下腸繫膜神經節與上腹下神經叢', 'Leave the lumbar sympathetic trunk medially and run forward and down along the sides of the lumbar vertebral bodies to join the aortic plexus, the inferior mesenteric ganglion and the superior hypogastric plexus'),
-    主要分支: e('上位的兩條多加入主動脈神經叢與下腸繫膜神經叢，下位的兩條多加入上腹下神經叢', 'The upper two mostly join the aortic and inferior mesenteric plexuses and the lower two mostly the superior hypogastric plexus'),
+    走向: e('由腰交感神經幹向內側發出，沿腰椎體前外側向前下方走，加入主動脈叢、下腸繫膜神經節與上腹下神經叢', 'Leave the lumbar sympathetic trunk medially and run forward and down along the sides of the lumbar vertebral bodies to join the aortic plexus, the inferior mesenteric ganglion and the superior hypogastric plexus'),
+    主要分支: e('上位的兩條多加入主動脈叢與下腸繫膜叢，下位的兩條多加入上腹下神經叢', 'The upper two mostly join the aortic and inferior mesenteric plexuses and the lower two mostly the superior hypogastric plexus'),
     支配範圍: e('後腸（遠端橫結腸到直腸上部）與骨盆內臟的交感支配：抑制腸蠕動、使血管收縮，並使膀胱頸與精管、精囊等收縮而參與射精', 'Sympathetic supply of the hindgut (distal transverse colon to upper rectum) and the pelvic organs: inhibits gut motility, constricts vessels and contracts the bladder neck, ductus deferens and seminal vesicle in ejaculation'),
   },
   'aortic plexus': {
     來源: e('腹腔叢向下延續，並接受腰內臟神經與迷走神經的纖維', 'The downward continuation of the celiac plexus, which also receives the lumbar splanchnic nerves and fibres of the vagus nerve'),
-    走向: e('包繞腹主動脈的前面與兩側，由上腸繫膜動脈起點一直到主動脈分叉；其位於上、下腸繫膜動脈之間的部分稱腸繫膜間神經叢，向下續為上腹下神經叢', 'Surrounds the front and sides of the abdominal aorta from the origin of the superior mesenteric artery to its bifurcation; the part between the origins of the superior and inferior mesenteric arteries is the intermesenteric plexus, and it continues below as the superior hypogastric plexus'),
-    主要分支: e('下腸繫膜神經叢、睪丸（或卵巢）神經叢、腎與輸尿管神經叢、總髂神經叢，以及上腹下神經叢', 'The inferior mesenteric plexus, the testicular or ovarian plexus, plexuses to the kidney and ureter, the common iliac plexuses, and the superior hypogastric plexus'),
+    走向: e('包繞腹主動脈的前面與兩側，由上腸繫膜動脈起點一直到主動脈分叉；其位於上、下腸繫膜動脈之間的部分稱中腸繫膜叢，向下續為上腹下神經叢', 'Surrounds the front and sides of the abdominal aorta from the origin of the superior mesenteric artery to its bifurcation; the part between the origins of the superior and inferior mesenteric arteries is the intermesenteric plexus, and it continues below as the superior hypogastric plexus'),
+    主要分支: e('下腸繫膜叢、睪丸（或卵巢）神經叢、腎與輸尿管神經叢、總髂神經叢，以及上腹下神經叢', 'The inferior mesenteric plexus, the testicular or ovarian plexus, plexuses to the kidney and ureter, the common iliac plexuses, and the superior hypogastric plexus'),
     支配範圍: e('腹主動脈及其分支的血管運動，並傳送到生殖腺、腎與輸尿管、後腸和骨盆器官的自主神經纖維', 'Vasomotor control of the aorta and its branches, and autonomic fibres to the gonads, kidneys and ureters, hindgut and pelvic organs'),
   },
   'superior mesenteric plexus': {
@@ -4451,19 +4486,19 @@ Object.assign(CARD_EXTRAS, {
     支配範圍: e('中腸的小腸、升結腸與近端三分之二橫結腸，以及胰頭的一部分；交感抑制蠕動並使血管收縮，副交感促進分泌與蠕動；內臟痛覺經胸內臟神經傳到約 T9–T10，表現為臍周痛', 'The midgut: small intestine, ascending colon and proximal two thirds of the transverse colon, with part of the pancreatic head; sympathetic fibres inhibit motility and constrict vessels, parasympathetic fibres promote secretion and motility; visceral pain travels with the thoracic splanchnic nerves to about T9–T10 and is felt around the umbilicus'),
   },
   'intermesenteric plexus': {
-    來源: e('腹主動脈神經叢的一部分，由腹腔叢與腰內臟神經的纖維組成', 'Part of the abdominal aortic plexus, formed from fibres of the celiac plexus and the lumbar splanchnic nerves'),
-    走向: e('在腹主動脈前面與兩側，上起上腸繫膜動脈起點，下至下腸繫膜動脈起點，連接兩處的腸繫膜神經叢', 'Lies on the front and sides of the abdominal aorta from the origin of the superior mesenteric artery to that of the inferior mesenteric artery, linking the two mesenteric plexuses'),
-    主要分支: e('發出到睪丸（或卵巢）神經叢、輸尿管神經叢與下腸繫膜神經叢的纖維，向下續為上腹下神經叢', 'Gives fibres to the testicular or ovarian plexus, the ureteric plexus and the inferior mesenteric plexus, and continues below as the superior hypogastric plexus'),
+    來源: e('主動脈叢的一部分，由腹腔叢與腰內臟神經的纖維組成', 'Part of the abdominal aortic plexus, formed from fibres of the celiac plexus and the lumbar splanchnic nerves'),
+    走向: e('在腹主動脈前面與兩側，上起上腸繫膜動脈起點，下至下腸繫膜動脈起點，連接兩處的上、下腸繫膜叢', 'Lies on the front and sides of the abdominal aorta from the origin of the superior mesenteric artery to that of the inferior mesenteric artery, linking the two mesenteric plexuses'),
+    主要分支: e('發出到睪丸（或卵巢）神經叢、輸尿管神經叢與下腸繫膜叢的纖維，向下續為上腹下神經叢', 'Gives fibres to the testicular or ovarian plexus, the ureteric plexus and the inferior mesenteric plexus, and continues below as the superior hypogastric plexus'),
     支配範圍: e('主動脈壁、生殖腺、輸尿管，以及經下腸繫膜與上腹下神經叢到達的後腸與骨盆器官', 'The aortic wall, the gonads and ureters, and through the inferior mesenteric and superior hypogastric plexuses the hindgut and pelvic organs'),
   },
   'inferior mesenteric plexus': {
-    來源: e('由腸繫膜間神經叢與腹主動脈神經叢分出，並接受腰內臟神經', 'Derived from the intermesenteric and aortic plexuses and receiving the lumbar splanchnic nerves'),
+    來源: e('由中腸繫膜叢與主動脈叢分出，並接受腰內臟神經', 'Derived from the intermesenteric and aortic plexuses and receiving the lumbar splanchnic nerves'),
     走向: e('在下腸繫膜動脈起點（約第三腰椎）包繞該動脈，內含下腸繫膜神經節，隨左結腸動脈、乙狀結腸動脈與上直腸動脈向下', 'Surrounds the inferior mesenteric artery from its origin (about L3), contains the inferior mesenteric ganglion, and follows the left colic, sigmoid and superior rectal arteries downward'),
     主要分支: e('沿左結腸動脈、乙狀結腸動脈與上直腸動脈的血管周圍神經叢', 'Perivascular plexuses along the left colic, sigmoid and superior rectal arteries'),
     支配範圍: e('遠端三分之一橫結腸、降結腸、乙狀結腸與直腸上部；交感使血管收縮並抑制蠕動，副交感來自骨盆內臟神經，促進蠕動', 'The distal third of the transverse colon, the descending and sigmoid colon and the upper rectum; sympathetic fibres constrict vessels and inhibit motility, while parasympathetic fibres from the pelvic splanchnic nerves promote motility'),
   },
   'renal plexus': {
-    來源: e('由腹腔叢、腹腔神經節、主動脈腎神經節、大內臟神經與小內臟神經、最小內臟神經及腹主動脈神經叢的纖維組成，另含少量迷走神經副交感纖維', 'Formed from fibres of the celiac plexus and ganglion, the aorticorenal ganglion, the greater, lesser and least splanchnic nerves and the aortic plexus, with a few parasympathetic fibres of the vagus nerve'),
+    來源: e('由腹腔叢、腹腔神經節、主動脈腎神經節、大內臟神經與小內臟神經、最小內臟神經及主動脈叢的纖維組成，另含少量迷走神經副交感纖維', 'Formed from fibres of the celiac plexus and ganglion, the aorticorenal ganglion, the greater, lesser and least splanchnic nerves and the aortic plexus, with a few parasympathetic fibres of the vagus nerve'),
     走向: e('包繞腎動脈，隨其分支從腎門進入腎臟', 'Surrounds the renal artery and enters the kidney with its branches through the hilum'),
     主要分支: e('沿腎動脈分支的血管周圍神經叢，並有分支到睪丸（或卵巢）神經叢與上段輸尿管', 'Perivascular plexuses along the branches of the renal artery, with branches to the testicular or ovarian plexus and the upper ureter'),
     支配範圍: e('腎血管（調節腎血流並影響腎素分泌）與腎盂、上段輸尿管；腎與輸尿管上段的痛覺經交感神經傳到約 T10–L1，表現為腰側到鼠蹊的絞痛', 'The renal vessels (regulating renal blood flow and influencing renin release), the renal pelvis and the upper ureter; pain from the kidney and upper ureter travels with sympathetic fibres to about T10–L1 and is felt from the loin toward the groin'),
@@ -5693,7 +5728,7 @@ Object.assign(CARD_EXTRAS, {
   },
   'superior mesenteric ganglion': {
     來源: e('小內臟神經與最小內臟神經的交感節前纖維（約來自 T10–T12 脊髓節段）在此交換神經元；迷走神經的副交感纖維經過此處但不交換神經元', 'Receives sympathetic preganglionic fibres from the lesser and least splanchnic nerves (roughly cord segments T10–T12), which synapse here; parasympathetic fibres of the vagus pass through without synapsing'),
-    走向: e('屬椎前神經節，位於腹主動脈前方、上腸繫膜動脈起點附近，包埋在上腸繫膜神經叢內，常與腹腔神經節相連成一團', 'A prevertebral ganglion lying in front of the abdominal aorta near the origin of the superior mesenteric artery, embedded in the superior mesenteric plexus and often joined to the celiac ganglion'),
+    走向: e('屬椎前神經節，位於腹主動脈前方、上腸繫膜動脈起點附近，包埋在上腸繫膜叢內，常與腹腔神經節相連成一團', 'A prevertebral ganglion lying in front of the abdominal aorta near the origin of the superior mesenteric artery, embedded in the superior mesenteric plexus and often joined to the celiac ganglion'),
     主要分支: e('節後纖維沿上腸繫膜動脈及其分支（胰十二指腸下動脈、空迴腸動脈、迴結腸動脈、右結腸動脈與中結腸動脈）走向中腸', 'Postganglionic fibres follow the superior mesenteric artery and its branches (inferior pancreaticoduodenal, jejunal and ileal, ileocolic, right colic and middle colic arteries) to the midgut'),
     支配範圍: e('胰頭下部、十二指腸下部、空腸、迴腸、盲腸、闌尾、升結腸與近端橫結腸的血管與腸壁，主要作用是使血管收縮並抑制蠕動與分泌', 'The vessels and walls of the lower pancreatic head, lower duodenum, jejunum, ileum, caecum, appendix, ascending colon and proximal transverse colon, mainly constricting vessels and inhibiting motility and secretion'),
   },
@@ -6026,3 +6061,8 @@ Object.assign(CARD_EXTRAS, {
   },
 });
 // ===== NO1 end =====
+// ===== NV1-alias begin =====
+CARD_EXTRAS['white rami communicantes'] = CARD_EXTRAS['white ramus communicans'];
+CARD_EXTRAS['pelvic splanchnic nerve'] = CARD_EXTRAS['pelvic splanchnic nerves'];
+CARD_EXTRAS['thoracoabdominal nerves'] = CARD_EXTRAS['thoraco-abdominal nerves'];
+// ===== NV1-alias end =====
