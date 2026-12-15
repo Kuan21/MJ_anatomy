@@ -1,7 +1,7 @@
 # Quiz 第三級額外接受的答案
 
 此檔由 `node scripts/report-quiz-accepted-names.mjs` 產生，請勿手改。除了構造自己的英文名、中文名、括號內別名與同義詞表（`app/quiz/synonyms.ts`，列在 REVIEW_LOG）之外，第三級與學習關卡還接受下列寫法；群名只算「接近」並列入錯題。左右兩側同一規則，只列一側。
-合計 280 個構造有額外接受的寫法。
+合計 292 個構造有額外接受的寫法。
 
 
 ## 下肢（lower）：40 個構造
@@ -247,7 +247,7 @@
 | Inferior branch of oculomotor nerve | 動眼神經下支 | inferior division of oculomotor nerve |  |
 | Superior orbital fissure | 上眶裂 | 眶上裂 |  |
 
-## 頭頸（head-neck）：53 個構造
+## 頭頸（head-neck）：64 個構造
 
 | 題目 | 中文 | 也接受 | 只算接近 |
 | --- | --- | --- | --- |
@@ -301,11 +301,22 @@
 | Left posterior belly of digastric | 左二腹肌後腹 | digastric／左二腹肌（整條肌肉） |  |
 | Left superior belly of omohyoid | 左肩胛舌骨肌上腹 | omohyoid／左肩胛舌骨肌（整條肌肉） |  |
 | Left inferior belly of omohyoid | 左肩胛舌骨肌下腹 | omohyoid／左肩胛舌骨肌（整條肌肉） |  |
+| Right head of mandible | 右下頜頭 | mandible（整條肌肉） |  |
+| Left piriform aperture | 左梨狀孔徑 | 左骨骼構造（piriform aperture） |  |
+| Left cribriform plate | 左篩板 | 左骨骼構造（cribriform plate） |  |
+| Right mastoid part of temporal bone | 右顳骨乳突部 | temporal bone（整條肌肉） |  |
+| Right petrous part of temporal bone | 右顳骨岩部 | temporal bone（整條肌肉） |  |
+| Left hard palate | 左硬顎 | 左骨骼構造（hard palate） |  |
+| Right squamous part of temporal bone | 右顳骨鱗部 | temporal bone（整條肌肉） |  |
+| Right meningeal branch of maxillary nerve | 右上頜神經腦膜支 | middle meningeal nerve |  |
 | Left great auricular nerve | 左耳大神經 | greater auricular nerve |  |
 | Left articular capsule of temporomandibular joint | 左顳顎關節囊 | tmj capsule |  |
 | Right lateral temporomandibular ligament | 右顳下頜外側韌帶 | temporomandibular ligament |  |
+| Left posterior triangle of the neck | 左頸後三角 | 左posterior triangle of the neck |  |
+| Left carotid triangle | 左頸動脈三角 | 左carotid triangle |  |
+| Left submandibular triangle | 左下頜下三角 | 左submandibular triangle |  |
 
-## 腹部（abdomen）：25 個構造
+## 腹部（abdomen）：26 個構造
 
 | 題目 | 中文 | 也接受 | 只算接近 |
 | --- | --- | --- | --- |
@@ -334,6 +345,7 @@
 | Right lesser splanchnic nerve | 右小內臟神經 |  | thoracic splanchnic nerve |
 | Right least splanchnic nerve | 右最小內臟神經 |  | thoracic splanchnic nerve |
 | Right lumbar part of sympathetic trunk | 右交感神經幹腰段 | sympathetic trunk（整條肌肉） |  |
+| Esophageal branch of left gastric artery | 左胃動脈食道支 | Left esophageal branch of gastric artery |  |
 
 ## 骨盆與會陰（pelvis）：4 個構造
 

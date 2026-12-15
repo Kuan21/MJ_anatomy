@@ -618,6 +618,36 @@ for (const region of Object.keys(QUIZ_REGIONS)) {
       requiredCoverage: coverage,
     }, null, 1));
   }
+  // A surface mark (groove, notch, tubercle, foramen, a coloured area on a bone or an organ) lies on the structure its package card names as `parent`: the catalogue records which structure of this
+  // region that is (`host`), so a scene never draws the mark without it (app/quiz/catalogue.ts withMarkHosts). A host the region does not ask (the manubrium of a head-and-neck mark) is
+  // added from the atlas as a structure that is drawn but never asked.
+  {
+    const cards = JSON.parse(fs.readFileSync(new URL('app/mj-paokao.json', root), 'utf8'));
+    const cardOf = x => x.meshIds.map(i => cards[i]).find(c => c && (c.kind === 'landmark' || c.kind === 'region') && c.parent);
+    const hostOf = (x, name) => {
+      const found = [...structures.values()].filter(h => h !== x && h.name.toLowerCase() === name && !cardOf(h));
+      const sameSex = found.filter(h => (h.sex ?? 'male') === (x.sex ?? 'male')), pool = sameSex.length ? sameSex : found;
+      return pool.find(h => h.side === x.side) ?? pool.find(h => h.side === 'midline') ?? pool[0];
+    };
+    for (const x of [...structures.values()]) {
+      const card = cardOf(x); if (!card) continue;
+      const want = card.parent.toLowerCase();
+      if (!hostOf(x, want) && region === 'head-neck') {
+        const part = atlas.parts.find(q => cleanName(correctedPartName(q)) === cleanName(card.parent));
+        if (part) {
+          const chunk = atlas.chunks[part.chunk];
+          if (!sourceBuffers.has(part.chunk)) sourceBuffers.set(part.chunk, fs.readFileSync(new URL('public' + chunk.url, root)));
+          const raw = sourceBuffers.get(part.chunk), zh = structureProfile(card.parent, part.system, {...part, name: card.parent}).chinese;
+          add({id: part.id, name: card.parent, chinese: zh && !/[a-z]/i.test(zh) ? zh : undefined, system: 'skeletal', side: 'midline', bounds: part.bounds, source: 'BodyParts3D', availability: {levels: [], lessons: false, exam: false},
+            positions: raw.subarray(part.positions, part.positions + part.vertexCount * 12), normals: raw.subarray(part.normals, part.normals + part.vertexCount * 6), indices: raw.subarray(part.indices, part.indices + part.indexCount * 4)});
+          structures.get(groupId('skeletal', card.parent)).viewOnly = true;
+        }
+      }
+      const host = hostOf(x, want);
+      if (host) x.host = host.id;
+      else console.warn(`quiz ${region}: ${x.name} has no host structure (${card.parent})`);
+    }
+  }
   const packages = [], sides = region === 'thorax' || region === 'back' || region === 'head-neck' || region === 'abdomen' || region === 'pelvis' || region === 'heart' || region === 'lung' || region === 'brain' || ownModel || ORGAN_IDS.includes(region) ? ['left', 'right', 'midline'] : ['left', 'right'];
   for (const {id: system} of QUIZ_SYSTEMS) for (const side of sides) {
     let buffers = [], bytes = 0, meshes = [];

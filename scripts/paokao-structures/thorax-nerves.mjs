@@ -2,12 +2,13 @@
 // intercostobrachial): textbook courses on landmarks measured on the atlas meshes.
 import {sub, add, mul, unit, len, lerp, cross} from '../lib/paokao-util.mjs';
 import {smooth} from '../lib/nerve-corrections.mjs';
+import {cervicalNervePath} from './neck-breast-vulva.mjs';
 import {displaceAlong, grooveLine, resampleByArc, sampleAtHeight} from '../lib/rln-groove.mjs';
 
 const SIDES = [{w: 'Right', l: 'right', sx: -1, zh: '右', s: 'r'}, {w: 'Left', l: 'left', sx: 1, zh: '左', s: 'l'}];
 
 export default function thoraxNerves(U) {
-  const out = [], P = (x, y, z) => [x, y, z];
+  const out = [], P = (x, y, z) => [x, y, z], G = {};
   const axis = (name, y, near) => U.axisAt(name, y, near, .002);
   for (const S of SIDES) {
     const trunk = `Sympathetic trunk.${S.s}`;
@@ -19,9 +20,20 @@ export default function thoraxNerves(U) {
       const pts = [a, b, c];
       for (const [y, dz] of [[1.372, 0], [1.336, 0], [1.300, 0], [1.268, 0]]) pts.push(U.onSurface(peri, P(S.sx * .085, y, .035 + dz), .0022));
       pts.push(U.onSurface('Diaphragm', P(S.sx * .05, 1.262, .018), .0010));
+      // Roots (NV-02): the ventral rami of C3, C4 and C5 each send a root that comes round the lateral border of scalenus anterior and joins the nerve on the front of the muscle;
+      // C3 and C4 meet at the upper end of the nerve, C5 lower down, running down and in across the lateral border. Each root starts at the lateral end of the schematic spinal nerve, so the nerve is continuous with
+      // C3–C5 instead of ending free beside the vagus nerve. Waypoints (mm, x away from the midline) were measured on the scalene muscles, longus capitis and the spinal nerves.
+      // (the cervical spinal nerves are built later in the same run, so their course is taken from the function that builds them)
+      const root = c => cervicalNervePath(U, S, +c.slice(1) - 1).pts.at(-1);
+      const mm = (x, y, z) => P(S.sx * x / 1000, y / 1000, z / 1000);
+      const c5Join = lerp(a, b, (a[1] - 1.467) / (a[1] - b[1]));
+      const roots = [
+        {pts: [root('C3'), mm(31, 1503, -15.5), mm(32.5, 1494, -12.5), a], r: [.0007, .0010]},
+        {pts: [root('C4'), mm(31.5, 1492.5, -14), a], r: [.0008, .0010]},
+        {pts: [root('C5'), mm(35, 1479, -15.5), mm(38, 1473.5, -11), mm(37, 1470, -7.5), c5Join], r: [.0007, .0010]}];
       out.push({
         name: `${S.w} phrenic nerve`, zh: `${S.zh}膈神經`, system: 'nervous', kind: 'nerve',
-        tubes: [{pts, r: [.0013, .0011], samples: 44}],
+        tubes: [{pts, r: [.0013, .0011], samples: 44}, ...roots.map(t => ({...t, samples: 16}))],
         card: {origin: ['Ventral rami of C3–C5 (mainly C4), cervical plexus', '第三至第五頸神經前支（以 C4 為主），頸神經叢'],
           course: ['Descends on the front of scalenus anterior, passes between the subclavian artery and vein, then runs on the fibrous pericardium (with the pericardiophrenic vessels) to the diaphragm', '沿前斜角肌前面下行，經鎖骨下動脈與鎖骨下靜脈之間，再與心包膈血管一起沿纖維心包到橫膈'],
           supply: ['Motor to the diaphragm; sensory to the pleura, pericardium and peritoneum over the diaphragm', '支配橫膈運動；感覺分布於橫膈的胸膜、心包與腹膜']},
@@ -85,7 +97,8 @@ export default function thoraxNerves(U) {
       const bodyZ = y => (y > 1.2 ? vert('Eleventh thoracic vertebra')[2] : vert('Twelfth thoracic vertebra')[2]) - .003;
       // the aorticorenal ganglion lies beside the origin of the renal artery, on the front of the aorta level with it (a fixed spot near the midline: the renal artery is a rebuilt tube whose position does not tie the ganglion any more)
       const celiac = axis('Celiac artery', 1.160, P(.006, 1.16, .02)), sma = axis('Superior mesenteric artery', 1.128, P(0, 1.128, .03)), renal = axis(`${S.w} renal artery`, 1.114, P(S.sx * .02, 1.115, .005));
-      const gCeliac = add(celiac, P(S.sx * .0115, .001, -.003)), gAort = P(S.sx * .0012, 1.1235, .019), gSma = add(sma, P(S.sx * .0065, .004, -.004)), gRenal = add(renal, P(S.sx * .016, .0, .0));
+      const gCeliac = add(celiac, P(S.sx * .0115, .001, -.003)), gAort = P(S.sx * .0012, 1.1235, .019), gSma = add(sma, P(S.sx * .0065, .004, -.001)), gRenal = add(renal, P(S.sx * .016, .0, .0));
+      G[S.s] = {celiac: gCeliac, sma: gSma};
       const at = (y) => { const t = axis(trunk, y, P(S.sx * .016, y, -.05)); return t; };
       const greater = [at(1.292), add(at(1.250), P(S.sx * -.003, 0, .006)), P(S.sx * .0155, 1.205, bodyZ(1.2)), P(S.sx * .0140, 1.180, bodyZ(1.2) + .003), gCeliac];
       const lesser = [at(1.215), add(at(1.190), P(S.sx * -.003, 0, .006)), P(S.sx * .0150, 1.165, bodyZ(1.16)), P(S.sx * .0150, 1.140, bodyZ(1.16) + .004), gAort];
@@ -98,13 +111,16 @@ export default function thoraxNerves(U) {
       base('greater splanchnic nerve', '大內臟神經', 'Thoracic sympathetic trunk, ganglia T5–T9', '胸交感神經幹第五至第九胸節', greater, ['coeliac ganglion', '腹腔神經節']);
       base('lesser splanchnic nerve', '小內臟神經', 'Thoracic sympathetic trunk, ganglia T10–T11', '胸交感神經幹第十至第十一胸節', lesser, ['aorticorenal ganglion', '主動脈腎神經節']);
       base('least splanchnic nerve', '最小內臟神經', 'Thoracic sympathetic trunk, ganglion T12', '胸交感神經幹第十二胸節', least, ['renal plexus (renal ganglion)', '腎神經叢（腎神經節）']);
-      const gang = (nm, zh, c, ax) => out.push({
+      const gang = (nm, zh, c, ax, tubes) => out.push({
         name: `${S.w} ${nm}`, zh: `${S.zh}${zh}`, system: 'nervous', kind: 'ganglion',
-        geometry: [U.ellipsoid(c, ax[0], ax[1], ax[2])],
+        geometry: [U.ellipsoid(c, ax[0], ax[1], ax[2])], ...(tubes ? {tubes} : {}),
         card: {origin: ['Prevertebral sympathetic ganglion on the aorta', '主動脈旁的椎前交感神經節'], course: [`Lies at the origin of the ${ax[3]}`, `位於${ax[4]}起始處`], supply: ['Relay for splanchnic nerve fibres to the abdominal viscera', '內臟神經纖維換元後分布到腹腔內臟']}, refs: []});
       gang('celiac ganglion', '腹腔神經節', gCeliac, [.0058, .0042, .0034, 'coeliac trunk', '腹腔動脈']);
       gang('aorticorenal ganglion', '主動脈腎神經節', gAort, [.0045, .0035, .0030, 'renal artery', '腎動脈']);
-      gang('superior mesenteric ganglion', '上腸繫膜神經節', gSma, [.0040, .0032, .0028, 'superior mesenteric artery', '腸繫膜上動脈']);
+      // The superior mesenteric ganglion is joined to the coeliac ganglion above it by the fibres of the coeliac plexus that continue down the front of the aorta to the origin of the
+      // superior mesenteric artery (before, the ganglion touched no other nerve: QA NV-04). The strand runs a little lateral of the two arteries, on the front of the aorta.
+      const smgLink = [gSma, add(lerp(gSma, gCeliac, .35), P(S.sx * .003, 0, -.001)), add(lerp(gSma, gCeliac, .7), P(S.sx * .002, 0, -.001)), gCeliac];
+      gang('superior mesenteric ganglion', '上腸繫膜神經節', gSma, [.0040, .0032, .0028, 'superior mesenteric artery', '腸繫膜上動脈'], [{pts: smgLink, r: [.0007, .0007], samples: 16}]);
       gang('renal ganglion', '腎神經節', gRenal, [.0035, .0028, .0026, 'renal artery near the renal hilum', '腎動脈靠近腎門處']);
     }
   }
@@ -114,14 +130,20 @@ export default function thoraxNerves(U) {
     const c = ys.map(y => axis('Esophagus', y, P(0, y, -.02)));
     const R = .0108, ring = (cc, ang, r = R) => add(cc, P(Math.sin(ang) * r, 0, Math.cos(ang) * r));
     const trunk = ang => c.map((cc, i) => ring(cc, ang + (i > 1 ? 0 : .0)));
+    // the posterior trunk: behind and to the right of the oesophagus (patient right is -x); at the hiatus, where the oesophagus lies directly on the front of the aorta, it turns to the right side
+    const PV = i => i >= 5 ? 1.5 * Math.PI : i === 4 ? Math.PI + 1.25 : Math.PI + .9, backTrunk = c.map((cc, i) => ring(cc, PV(i)));
     out.push({
       name: 'Anterior vagal trunk', zh: '前迷走神經幹', system: 'nervous', kind: 'nerve',
       tubes: [{pts: trunk(0).slice(1), r: [.0012, .0010], samples: 28}],
       card: {origin: ['Left vagus nerve, mainly, after the oesophageal plexus', '主要來自左側迷走神經，經食道神經叢重組'], course: ['Runs on the front of the oesophagus through the oesophageal hiatus to the stomach', '沿食道前面下行，經食道裂孔到胃'], supply: ['Stomach, liver and biliary tract (anterior gastric and hepatic branches)', '胃、肝與膽道（前胃支與肝支）']}, refs: []});
     out.push({
       name: 'Posterior vagal trunk', zh: '後迷走神經幹', system: 'nervous', kind: 'nerve',
-      tubes: [{pts: trunk(Math.PI).slice(1), r: [.0012, .0010], samples: 28}],
-      card: {origin: ['Right vagus nerve, mainly, after the oesophageal plexus', '主要來自右側迷走神經，經食道神經叢重組'], course: ['Runs on the back of the oesophagus through the oesophageal hiatus to the abdomen', '沿食道後面下行，經食道裂孔入腹腔'], supply: ['Stomach (posterior gastric branches) and the coeliac plexus (coeliac branches)', '胃（後胃支）與腹腔叢（腹腔支）']}, refs: []});
+      // Joined at the top to the oesophageal plexus (the strand that starts on the back of the oesophagus) and continued at the bottom by its coeliac branch to the right coeliac ganglion;
+      // before, it touched no other nerve at either end (QA NV-03).
+      // It lies behind and to the right of the oesophagus, clear of the aorta, which runs down behind and to the left; the coeliac branch runs down in front of the aorta.
+      tubes: [{pts: [ring(c[0], 2.5, R * 1.02), ring(lerp(c[0], c[1], .5), 3.2), ...backTrunk.slice(1)], r: [.0012, .0010], samples: 32},
+        {pts: (() => { const e = backTrunk[5], g = G.r.celiac; return [e, add(lerp(e, g, .3), P(-.004, 0, .004)), add(lerp(e, g, .65), P(-.004, 0, .004)), g]; })(), r: [.0009, .0008], samples: 20}],
+      card: {origin: ['Right vagus nerve, mainly, after the oesophageal plexus', '主要來自右側迷走神經，經食道神經叢重組'], course: ['Runs on the back of the oesophagus through the oesophageal hiatus to the abdomen; its coeliac branch runs to the coeliac ganglion', '沿食道後面下行，經食道裂孔入腹腔；腹腔支走到腹腔神經節'], supply: ['Stomach (posterior gastric branches) and the coeliac plexus (coeliac branches)', '胃（後胃支）與腹腔叢（腹腔支）']}, refs: []});
     // plexus: three interlacing strands wound round the lower oesophagus
     const strand = (phase, turns) => c.map((cc, i) => ring(cc, phase + (i / (c.length - 1)) * turns, R * 1.02));
     out.push({

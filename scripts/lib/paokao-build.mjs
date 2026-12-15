@@ -6,6 +6,7 @@ import thoraxNerves from '../paokao-structures/thorax-nerves.mjs';
 import upperLimb from '../paokao-structures/upper-limb.mjs';
 import limbVeins from '../paokao-structures/limb-veins.mjs';
 import lowerLimb from '../paokao-structures/lower-limb.mjs';
+import abdomenVessels from '../paokao-structures/abdomen-vessels.mjs';
 import thoraxExtra from '../paokao-structures/thorax-extra.mjs';
 import landmarks from '../paokao-structures/landmarks.mjs';
 import membranes from '../paokao-structures/membranes.mjs';
@@ -22,14 +23,21 @@ import ligamentsLowerLimb from '../paokao-structures/ligaments-lower-limb.mjs';
 
 import perinealMuscles from '../paokao-structures/perineal-muscles.mjs';
 import perinealDeep from '../paokao-structures/perineal-deep.mjs';
+import ovarianVessels from '../paokao-structures/ovarian-vessels.mjs';
 import crusPenis from '../paokao-structures/crus-penis.mjs';
 import membranousUrethra from '../paokao-structures/membranous-urethra.mjs';
+import clitoralArtery from '../paokao-structures/clitoral-artery.mjs';
 import bulbourethralGlands from '../paokao-structures/bulbourethral-glands.mjs';
+import clitoralDorsalNerve from '../paokao-structures/clitoral-dorsal-nerve.mjs';
+import vestibularGlandOpenings from '../paokao-structures/vestibular-gland-openings.mjs';
+import posteriorLabial from '../paokao-structures/posterior-labial.mjs';
+import paraurethralOpenings from '../paokao-structures/paraurethral-openings.mjs';
 import headBoneLandmarks from '../paokao-structures/head-bone-landmarks.mjs';
 import occipitalAponeurosis from '../paokao-structures/occipital-aponeurosis.mjs';
 import neckLymphatics from '../paokao-structures/neck-lymphatics.mjs';
 import pelvisRegions from '../paokao-structures/pelvis-regions.mjs';
 import lumbosacralPlexus from '../paokao-structures/lumbosacral-plexus.mjs';
+import abdomenNerves from '../paokao-structures/abdomen-nerves.mjs';
 import neckSchematic from '../paokao-structures/neck-schematic.mjs';
 import retropharyngealSpace from '../paokao-structures/retropharyngeal-space.mjs';
 import headneckGlands from '../paokao-structures/headneck-glands.mjs';
@@ -38,7 +46,15 @@ import headneckBellies from '../paokao-structures/headneck-bellies.mjs';
 import headneckSinuses from '../paokao-structures/headneck-sinuses.mjs';
 import headneckPharynx from '../paokao-structures/headneck-pharynx.mjs';
 import headneckLarynxFolds from '../paokao-structures/headneck-larynx-folds.mjs';
+import headBoneSurface from '../paokao-structures/head-bone-surface.mjs';
+import headneckTongueMuscles from '../paokao-structures/headneck-tongue-muscles.mjs';
+import headneckSmallArteries from '../paokao-structures/headneck-small-arteries.mjs';
+import headneckFasciae from '../paokao-structures/headneck-fasciae.mjs';
 import ecaBranches from '../paokao-structures/eca-branches.mjs';
+import faceSmallBranches from '../paokao-structures/face-small-branches.mjs';
+import faceVeins from '../paokao-structures/face-veins.mjs';
+import neckSmallBranches from '../paokao-structures/neck-small-branches.mjs';
+import sphenoparietalSinus from '../paokao-structures/sphenoparietal-sinus.mjs';
 import {clearBones} from './nerve-bone-clearance.mjs';
 
 export function buildAll() {
@@ -49,6 +65,7 @@ export function buildAll() {
   lateSpecs.push(...perinealDeep(U, specs));   // after the muscles: last in the list, ids of everything before stay as they are
   lateSpecs.push(...pelvisRegions(U));   // the region marks of the pelvis (scripts/paokao-structures/pelvis-regions.mjs), after everything else so earlier ids stay
   lateSpecs.push(...lumbosacralPlexus(U));   // lumbar and sacral plexuses, lumbosacral trunk, lumbar/sacral sympathetic trunk, pelvic plexus (scripts/paokao-structures/lumbosacral-plexus.mjs)
+  lateSpecs.push(...ovarianVessels(U));   // left and right ovarian artery and vein (female): upper course from the testicular partners, then the suspensory ligament of the ovary (scripts/paokao-structures/ovarian-vessels.mjs)
   lateSpecs.push(...crusPenis(U));   // last again: ids of everything before stay as they are
   lateSpecs.push(...membranousUrethra(U, [...specs, ...lateSpecs]));   // membranous urethra (patches on the urethra): after the sphincters it reads
   lateSpecs.push(...bulbourethralGlands(U, [...specs, ...lateSpecs]));   // bulbourethral glands (schematic ovoids beside the membranous urethra), after the sphincter they are placed from; ids of everything before stay
@@ -59,6 +76,21 @@ export function buildAll() {
   lateSpecs.push(...headneckSinuses(U));   // paranasal sinuses (Z-Anatomy; the maxillary sinus built from the maxilla), last so earlier ids stay
   lateSpecs.push(...headneckPharynx(U));   // pharynx, nasal mucosa (Z-Anatomy), superior and middle conchae (ethmoid regions), tonsils, last so earlier ids stay
   lateSpecs.push(...headneckLarynxFolds(U));   // vocal and vestibular folds and the laryngeal ventricle (schematic bands), last so earlier ids stay
+  lateSpecs.push(...abdomenNerves(U, [...specs, ...lateSpecs]));   // ganglion impar, aortic and renal plexuses, white rami T10–L2 (schematic) and thoraco-abdominal nerves (marks), after the plexuses they join; last so earlier ids stay
+  lateSpecs.push(...abdomenVessels(U, [...specs, ...lateSpecs]));   // abdominal and pelvic vessels the atlas lacks (scripts/paokao-structures/abdomen-vessels.mjs), last so earlier ids stay
+  lateSpecs.push(...clitoralArtery(U, [...specs, ...lateSpecs]));   // left and right deep artery of the clitoris, from the end of the internal pudendal artery into the crus (scripts/paokao-structures/clitoral-artery.mjs)
+  lateSpecs.push(...clitoralDorsalNerve(U, [...specs, ...lateSpecs]));   // left and right dorsal nerve of the clitoris (female, schematic): from the pudendal nerve along the internal pudendal artery, the crus and the body to the glans
+  lateSpecs.push(...vestibularGlandOpenings(U, [...specs, ...lateSpecs]));   // left and right opening (duct) of the greater vestibular gland (female, schematic): from the gland to the side of the vaginal orifice
+  lateSpecs.push(...posteriorLabial(U, [...specs, ...lateSpecs]));   // left and right posterior labial nerve and artery (female, schematic): from the pudendal nerve and the internal pudendal artery below the bulb of the vestibule, last so earlier ids stay
+  lateSpecs.push(...paraurethralOpenings(U));   // left and right opening of the paraurethral duct (female, schematic): along the lower urethral wall to the vestibule beside the external urethral orifice, last so earlier ids stay
+  lateSpecs.push(...headBoneSurface(U));   // sutures, craniometric points, sella region, pterygoid process and styloid process marked on the skull (scripts/paokao-structures/head-bone-surface.mjs), last so earlier ids stay
+  lateSpecs.push(...headneckTongueMuscles(U, [...specs, ...lateSpecs]));   // styloglossus and palatoglossus (schematic); reads the palatine tonsils, last so earlier ids stay
+  lateSpecs.push(...headneckSmallArteries(U));   // ascending cervical, ascending palatine and tonsillar arteries (schematic tubes, scripts/paokao-structures/headneck-small-arteries.mjs), last so earlier ids stay
+  lateSpecs.push(...headneckFasciae(U));   // prevertebral and pretracheal fascia (schematic sheets, scripts/paokao-structures/headneck-fasciae.mjs), last so earlier ids stay
+  lateSpecs.push(...faceSmallBranches(U, w));   // small nerves of the face and the infratemporal and pterygopalatine fossae, their ganglia, the spinal root of XI (scripts/paokao-structures/face-small-branches.mjs), last so earlier ids stay
+  lateSpecs.push(...faceVeins(U, w));   // veins of the face, the temple and the infratemporal fossa (scripts/paokao-structures/face-veins.mjs), last so earlier ids stay
+  lateSpecs.push(...neckSmallBranches(U, w));   // small nerves and arteries of the neck (scripts/paokao-structures/neck-small-branches.mjs), last so earlier ids stay
+  lateSpecs.push(...sphenoparietalSinus(U, w));   // the sphenoparietal sinus along the lesser wing of the sphenoid (scripts/paokao-structures/sphenoparietal-sinus.mjs), last so earlier ids stay
   for (const s of [...specs, ...lateSpecs]) {
     const pieces = [];
     for (const t of s.tubes ?? []) pieces.push(U.tube(t.pts, t.r[0], t.r[1] ?? t.r[0], t.samples ?? 24, t.sides ?? 12));
