@@ -18,7 +18,7 @@
   "urinary": 6
  },
  "searchExtras": 545,
- "have": 1439,
+ "have": 1443,
  "missing": [
   "a-p axis",
   "abdomen pei-ling hsieh",
@@ -574,10 +574,8 @@
   "optic radiation fibers",
   "ora serrata",
   "oral group",
-  "orbit",
   "orbital branches",
   "orbital group",
-  "orbits",
   "orifice",
   "orifice of pharyngotympanic tube / eustachian tube",
   "orifice of pulmonary trunk",
@@ -980,7 +978,7 @@
  "lectures": {
   "115-1_第一次跑考摘要": 443,
   "20250228_解剖_上肢__W2": 51,
-  "20250321_解剖_神經系統__W5_2": 52,
+  "20250321_解剖_神經系統__W5_2": 53,
   "20250411_解剖_生殖系統_曾__喉部_陳___W8": 42,
   "20250513_解剖_背部II_魏___W13": 23,
   "20250523_解剖_上肢II_張___W14": 95,
@@ -990,10 +988,10 @@
   "heart-115醫中上課_bc42d7386f0985d8632eb5dd2feacf1f": 62,
   "解剖_0908-3": 58,
   "解剖_0929": 108,
-  "解剖_1013": 143,
+  "解剖_1013": 145,
   "解剖_1020": 107,
   "解剖_1110": 110,
-  "解剖_1117": 99,
+  "解剖_1117": 100,
   "解剖_1124-2_頸III_": 74,
   "解剖_1201": 117
  }
