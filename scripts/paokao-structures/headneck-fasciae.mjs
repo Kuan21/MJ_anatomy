@@ -6,7 +6,29 @@
 // The sheet surface is found by rays from the front against the covered structures only (the frontmost hit), smoothed so that it bridges small gaps between them, but never pushed into them.
 // Vertices that would land inside a neighbour that the sheet must not enter (vessels, nerves, pharynx and oesophagus for the prevertebral fascia; infrahyoid muscles for the pretracheal fascia)
 // are pulled back towards the covered surface while that keeps them outside it; where neither is possible the cell is dropped (scripts/measure-neck-fasciae.mjs lists what is left).
-import {ray} from '../lib/heart-geom.mjs';
+import {sub, cross, dot, add, mul} from '../lib/heart-geom.mjs';
+
+// Exact shortcuts for the two tests the sheets repeat many thousand times; they give the same answers as measuring every triangle, only visiting fewer:
+//   a point more than 2 cm from the bounding box of a mesh is more than 2 cm from each of its triangles, so the distance tests below (all under 2 cm) are false without measuring;
+//   a ray along +x can only hit a triangle whose (y, z) extent holds the ray's (y, z): the ray visits those triangles only, in their original order, with the arithmetic of `ray` in heart-geom.mjs.
+const BOX = new WeakMap(), YZ = new WeakMap(), CELL = .002, EPS = 1e-9, cellKey = (a, b) => (a + 50000) * 100000 + (b + 50000);
+export const far = (m, p) => { let b = BOX.get(m);
+  if (!b) { b = {lo: [Infinity, Infinity, Infinity], hi: [-Infinity, -Infinity, -Infinity]}; for (const tr of m.tris) for (const v of [tr.a, tr.b, tr.c]) for (let k = 0; k < 3; k++) { b.lo[k] = Math.min(b.lo[k], v[k]); b.hi[k] = Math.max(b.hi[k], v[k]); } BOX.set(m, b); }
+  let s = 0; for (let k = 0; k < 3; k++) { const e = Math.max(b.lo[k] - p[k], 0, p[k] - b.hi[k]); s += e * e; } return Math.sqrt(s) > .020001; };
+export const rayX = (m, o) => { let g = YZ.get(m);
+  if (!g) { g = new Map(); m.tris.forEach((tr, i) => { const ys = [tr.a[1], tr.b[1], tr.c[1]], zs = [tr.a[2], tr.b[2], tr.c[2]];
+      for (let y = Math.floor((Math.min(...ys) - EPS) / CELL); y <= Math.floor((Math.max(...ys) + EPS) / CELL); y++) for (let z = Math.floor((Math.min(...zs) - EPS) / CELL); z <= Math.floor((Math.max(...zs) + EPS) / CELL); z++) { const k = cellKey(y, z); let l = g.get(k); if (!l) g.set(k, l = []); l.push(i); } });
+    YZ.set(m, g); }
+  const list = g.get(cellKey(Math.floor(o[1] / CELL), Math.floor(o[2] / CELL))); if (!list) return null;
+  const d = [1, 0, 0]; let best = null;
+  for (const i of list) { const tr = m.tris[i];
+    const e1 = sub(tr.b, tr.a), e2 = sub(tr.c, tr.a), p = cross(d, e2), det = dot(e1, p);
+    if (Math.abs(det) < 1e-14) continue;
+    const inv = 1 / det, t0 = sub(o, tr.a), u = dot(t0, p) * inv; if (u < 0 || u > 1) continue;
+    const q = cross(t0, e1), v = dot(d, q) * inv; if (v < 0 || u + v > 1) continue;
+    const t = dot(e2, q) * inv; if (t > 1e-7 && (!best || t < best.t)) best = {t, point: add(o, mul(d, t)), normal: tr.n};
+  }
+  return best; };
 
 const NOTE = '示意模型：依周圍結構位置自行建立的薄層，厚度與範圍為示意，非實際測量；周圍結構沒有移動。';
 
@@ -31,7 +53,7 @@ export const PRETRACHEAL = {
   y: [1.401, 1.485], dy: .0025, band: .0015, sides: 56, gap: .0006, thick: .0004, deep: .012,
 };
 
-const inside = (m, p) => { const votes = [0, .0002, -.0002].map(dy => { let c = 0, from = [p[0], p[1] + dy, p[2]]; for (let k = 0; k < 12; k++) { const h = ray(m, from, [1, 0, 0]); if (!h) break; c++; from = [h.point[0] + 1e-6, from[1], from[2]]; } return c % 2; }); return votes.reduce((a, b) => a + b, 0) >= 2; };
+const inside = (m, p) => { const votes = [0, .0002, -.0002].map(dy => { let c = 0, from = [p[0], p[1] + dy, p[2]]; for (let k = 0; k < 12; k++) { const h = rayX(m, from); if (!h) break; c++; from = [h.point[0] + 1e-6, from[1], from[2]]; } return c % 2; }); return votes.reduce((a, b) => a + b, 0) >= 2; };
 
 /** A sheet on the front of `cover`: {positions, indices}, front face first (n vertices), then the back face. */
 export function fasciaSheet(U, {cover, avoid, x: [x0, x1], y: [y0, y1], dx, dy, gap, thick}) {
@@ -57,7 +79,7 @@ export function fasciaSheet(U, {cover, avoid, x: [x0, x1], y: [y0, y1], dx, dy, 
     return Math.max(s / c, floor[k]); });
   // neighbours the sheet must not enter: pull the vertex back towards the covered surface, then make it thinner and closer (down to 0.2 mm gap, 0.2 mm thick) while that clears them
   const dropped = [], contact = [], th = hit.map(() => thick), front = k => { const i = k % (nx + 1), j = Math.floor(k / (nx + 1)); return [x0 + i * dx, y1 - j * dy, z[k]]; };
-  const blocked = p => shun.some(({nm, m}) => { const d = U.dist(nm, p); return d < .00015 || (d < .02 && inside(m, p)); });
+  const blocked = p => shun.some(({nm, m}) => { if (far(m, p)) return false; const d = U.dist(nm, p); return d < .00015 || (d < .02 && inside(m, p)); });
   const clear = (k, zz, t) => { const p = [...front(k).slice(0, 2), zz]; return !blocked(p) && !blocked([p[0], p[1], zz - t]); };
   for (let k = 0; k < z.length; k++) { if (!ok[k] || clear(k, z[k], th[k])) continue; let found = false;
     for (const [g, t] of [[gap, thick], [.0003, .0003], [.0002, .0002]]) { for (let zz = z[k]; zz >= hit[k] + g + t - 1e-9 && !found; zz -= .0002) if (clear(k, zz, t)) { z[k] = zz; th[k] = t; found = true; } if (found) break; }
@@ -99,8 +121,8 @@ export function fasciaSleeve(U, {enclose, avoid, y: [y0, y1], dy, band, sides, g
   // distance from c along direction (dx, dz) to the hull edge
   const reach = (H, c, dx, dz) => { let best = 0; for (let i = 0; i < H.length; i++) { const a = H[i], b = H[(i + 1) % H.length], ex = b[0] - a[0], ez = b[1] - a[1], den = dx * ez - dz * ex;
     if (Math.abs(den) < 1e-12) continue; const t = ((a[0] - c[0]) * ez - (a[1] - c[1]) * ex) / den, u = ((a[0] - c[0]) * dz - (a[1] - c[1]) * dx) / den; if (t > 0 && u >= -1e-9 && u <= 1 + 1e-9) best = Math.max(best, t); } return best; };
-  const inside = (m, p) => { const votes = [0, .0002, -.0002].map(d => { let c = 0, from = [p[0], p[1] + d, p[2]]; for (let k = 0; k < 12; k++) { const h = ray(m, from, [1, 0, 0]); if (!h) break; c++; from = [h.point[0] + 1e-6, from[1], from[2]]; } return c % 2; }); return votes.reduce((a, b) => a + b, 0) >= 2; };
-  const blockedBy = (list, p) => list.some(({nm, d, m}) => { const q = U.dist(nm, p); return q < d || (q < .02 && inside(m, p)); }), blocked = p => blockedBy(shun, p);
+  const inside = (m, p) => { const votes = [0, .0002, -.0002].map(d => { let c = 0, from = [p[0], p[1] + d, p[2]]; for (let k = 0; k < 12; k++) { const h = rayX(m, from); if (!h) break; c++; from = [h.point[0] + 1e-6, from[1], from[2]]; } return c % 2; }); return votes.reduce((a, b) => a + b, 0) >= 2; };
+  const blockedBy = (list, p) => list.some(({nm, d, m}) => { if (far(m, p)) return false; const q = U.dist(nm, p); return q < d || (q < .02 && inside(m, p)); }), blocked = p => blockedBy(shun, p);
   const under = shun.filter(({nm}) => /sternothyroid|sternohyoid|thyrohyoid|omohyoid/.test(nm));
   const rings = [];
   for (let y = y1; y >= y0 - 1e-9; y -= dy) {
