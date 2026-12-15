@@ -49,26 +49,34 @@ export default function lumbarSplanchnic(U, specs) {
         // L4: to the top corner of the superior hypogastric plexus; on the left the common iliac vein lies against that corner, so the branch joins the front strand 6 mm above it
         : sx < 0 ? shp[0] : nearestY(front, Math.max(...shp.map(p => p[1])) + .006);
       // the L4 branch runs down behind the common iliac vessels to the plexus over L5, so it keeps close to the vertebral bodies rather than bulging forward into the vessels
-      return {pts: curve(a, b, k === 3 ? [0, 0, -.002] : [0, -.002, .006], 8), r: R, samples: 24};
+      return {pts: curve(a, b, k === 3 ? [0, 0, -.002] : [0, -.002, .006], 8), r: R, samples: 24, from: trunk, to: k < 2 ? side : k === 2 || sx > 0 ? front : shp};
     });
     out.push({name: `${S.w} lumbar splanchnic nerves`, zh: `${S.zh}腰內臟神經`, system: 'nervous', kind: 'nerve', tubes, card: CARD, refs: []});
   }
   // off the great vessels: any sample point within the tube radius plus 1.5 mm of a vessel wall moves out along its normal (both ends stay on the plexus and the trunk),
   // smoothed, then off the bones (clearTubes), then off the vessels once more
-  const offVessels = () => { for (const s of out) for (const t of s.tubes) t.pts = t.pts.map((p, i) => {
-    if (i === 0 || i === t.pts.length - 1) return p;
-    for (let it = 0; it < 6; it++) {
-      let move = [0, 0, 0], any = false;
-      for (const n of vessels) {
-        const c = U.surf(n, p); if (len(sub(p, c)) > .015) continue;
-        const nrm = unit(sub(U.onSurface(n, p, 1), c)), h = dot(sub(p, c), nrm);
-        if (h < R[0] + .0015) { move = add(move, mul(nrm, R[0] + .0018 - h)); any = true; }
+  // near each end the clearance asked for tapers to the end's own (the trunk and the plexus strands themselves lie against these vessels), so the push does not
+  // leave a sharp bend just beside the end
+  const hOf = (n, p) => { const c = U.surf(n, p); if (len(sub(p, c)) > .015) return Infinity; return dot(sub(p, c), unit(sub(U.onSurface(n, p, 1), c))); };
+  const offVessels = () => { for (const s of out) for (const t of s.tubes) {
+    const P = t.pts, d = [0]; for (let i = 1; i < P.length; i++) d.push(d[i - 1] + len(sub(P[i], P[i - 1])));
+    const h0 = vessels.map(n => hOf(n, P[0])), h1 = vessels.map(n => hOf(n, P[P.length - 1]));
+    t.pts = P.map((p, i) => {
+      if (i === 0 || i === P.length - 1) return p;
+      const need = vessels.map((_, v) => Math.max(0, Math.min(R[0] + .0015, h0[v] + .5 * d[i], h1[v] + .5 * (d.at(-1) - d[i]))));
+      for (let it = 0; it < 6; it++) {
+        let move = [0, 0, 0], any = false;
+        vessels.forEach((n, v) => {
+          const c = U.surf(n, p); if (len(sub(p, c)) > .015) return;
+          const nrm = unit(sub(U.onSurface(n, p, 1), c)), h = dot(sub(p, c), nrm);
+          if (h < need[v]) { move = add(move, mul(nrm, need[v] + .0003 - h)); any = true; }
+        });
+        if (!any) break;
+        p = add(p, move);
       }
-      if (!any) break;
-      p = add(p, move);
-    }
-    return p;
-  }); };
+      return p;
+    });
+  } };
   const smooth = (times, w) => { for (const s of out) for (const t of s.tubes) for (let k = 0; k < times; k++) t.pts = t.pts.map((p, i, a) => i === 0 || i === a.length - 1 ? p : lerp(p, lerp(a[i - 1], a[i + 1], .5), w)); };
   for (let pass = 0; pass < 3; pass++) { offVessels(); smooth(3, .5); }
   clearTubes(U, out);
@@ -77,7 +85,21 @@ export default function lumbarSplanchnic(U, specs) {
     const P = t.pts, d = [0]; for (let i = 1; i < P.length; i++) d.push(d[i - 1] + len(sub(P[i], P[i - 1])));
     t.pts = P.map((_, i) => { const L = d.at(-1) * i / (P.length - 1); let j = 1; while (j < P.length - 1 && d[j] < L) j++; const f = (L - d[j - 1]) / ((d[j] - d[j - 1]) || 1); return lerp(P[j - 1], P[j], Math.min(1, Math.max(0, f))); });
   } };
-  for (let pass = 0; pass < 3; pass++) { offVessels(); smooth(2, .3); resample(); }
+  // relax: alternate light smoothing with the vessel push until the bends left by the pushes are rounded off, evening the spacing now and then
+  for (let pass = 0; pass < 40; pass++) { smooth(1, .5); offVessels(); if (pass % 8 === 7) resample(); }
+  clearTubes(U, out);
+  for (let pass = 0; pass < 10; pass++) { smooth(1, .5); offVessels(); }
+  // the pushes leave the end points where they started, so the path can bend sharply just beside the trunk or the plexus: move each end along its own nerve to the
+  // point nearest the next point of the path (so the branch leaves the trunk and meets the plexus squarely), then relax once more
+  const nearestOn = (line, p) => { let best = line[0], bd = Infinity;
+    for (let i = 1; i < line.length; i++) { const a = line[i - 1], ab = sub(line[i], a), t = Math.max(0, Math.min(1, dot(sub(p, a), ab) / (dot(ab, ab) || 1))), q = add(a, mul(ab, t)), d = len(sub(p, q)); if (d < bd) { bd = d; best = q; } }
+    return best; };
+  for (let round = 0; round < 3; round++) {
+    for (const s of out) for (const t of s.tubes) { const P = t.pts; P[0] = nearestOn(t.from, P[2]); P[P.length - 1] = nearestOn(t.to, P[P.length - 3]); }
+    for (let pass = 0; pass < 10; pass++) { smooth(1, .5); offVessels(); }
+    resample();
+  }
   offVessels();
+  for (const s of out) for (const t of s.tubes) { delete t.from; delete t.to; }
   return out;
 }
