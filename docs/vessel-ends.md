@@ -630,7 +630,7 @@
 | Left inferior epigastric vein (FJ3512) | enters × 8 | 0 | 32.2 | 0.1 |
 | Left inferior epigastric vein (FJ3512) | gap × 2 | 1.7 | 5.5 | 4 |
 | Left inferior gluteal vein (FJ3513) | enters × 3 | 2 | 4.4 | 0.7 |
-| Left inferior phrenic artery (FJ3514) | gap × 1 | 1.8 | 6.5 | 5.3 |
+| Left inferior phrenic artery (FJ3514) | gap × 1 | 1.8 | 8.8 | 5.3 |
 | Left inferior phrenic artery (FJ3514) | enters × 3 | 2.1 | 3.9 | 0.8 |
 | Left inferior phrenic artery (FJ3515) | enters × 2 | 0 | 5.5 | 0.7 |
 | Left inferior phrenic artery (FJ3517) | enters × 1 | 0 | 18.6 | 0.2 |
@@ -714,6 +714,6 @@
 | Superior rectal artery (FJ3656) | enters × 1 | 0 | 5.3 | 1.2 |
 | Superior rectal vein (FJ3657) | enters × 1 | 0 | 11.1 | 2.3 |
 | Inferior vena cava (FJ3659) | gap × 1 | 2.8 | 2.7 | 11.9 |
-| Inferior vena cava (FJ3659) | enters × 19 | 0 | 3.5 | 0 |
+| Inferior vena cava (FJ3659) | enters × 19 | 0 | 3.6 | 0 |
 
 重新產生：`node scripts/prepare-vessel-ends.mjs`（輸入變動時自動重跑）。
