@@ -31,7 +31,7 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
     if (/suture|margin|crest|line/i.test(name)) return 1200;
     const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let i = 0; i < g.positions.length; i += 3) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], g.positions[i + k]); hi[k] = Math.max(hi[k], g.positions[i + k]); }
     const diag = Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) * 1000;   // millimetres
-    return diag < 20 ? 200 : diag < 45 ? 350 : diag < 90 ? 600 : 900;
+    return /alveolar/i.test(name) ? 400 : diag < 20 ? 200 : diag < 45 ? 350 : diag < 90 ? 600 : 900;
   };
   const sided = (S, en, zh) => [`${S.w} ${en}`, `${S.zh}${zh}`];
   /** Disc of surface around a point (the point is moved onto the bone first when it is not on it). */
@@ -450,6 +450,60 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
   mark('Sternal angle', '胸骨角', () => [{bone: 'Manubrium', geometry: contact('Manubrium', ['Body of sternum'], 1.8)}, {bone: 'Body of sternum', geometry: contact('Body of sternum', ['Manubrium'], 1.8)}], ['At the joint between the manubrium and the body of the sternum', '胸骨柄與胸骨體相接處'],
     ['The slight transverse ridge on the front of the sternum where the manubrium joins the body at the manubriosternal joint; it can be felt as a bump about 5 cm below the jugular notch', '胸骨柄與胸骨體在胸骨柄胸骨體聯合處相接形成的橫向小隆起，在頸靜脈切跡下方約 5 公分可摸到'],
     ['The second costal cartilages join the sternum at its sides; it lies at the level of the T4–T5 intervertebral disc, where the aortic arch begins and ends and the trachea divides', '第二肋軟骨在其兩側與胸骨相接；高度約平 T4–T5 椎間盤，是主動脈弓起止與氣管分叉的水平']);
+
+  // ================= Sixth batch (2026-12): tubercles of the atlas and the occipital bone, plates of the ethmoid and vomer, the tuberosity of the maxilla, the mandibular notch, the alveolar processes,
+  // the nuchal lines and the lines of the mandible (positions measured on the mesh, approximate). Lines run on the surface under a polyline given in millimetres: each point is moved onto the bone from a probe point.
+  const onBone = (bone, pts) => pts.map(([x, y, z]) => surf(bone, P(x, y, z)));
+  mark('Anterior tubercle of atlas', '寰椎前結節', () => [{bone: 'Atlas', geometry: dot('Atlas', 0, 1546, -12.4, 3.6)}], ['On the front of the anterior arch of the atlas, in the midline', '寰椎前弓前面正中'],
+    ['The small bump in the middle of the front of the anterior arch of the atlas', '寰椎前弓前面正中的小隆起'],
+    ['The longus colli attaches to it, and the anterior atlanto-occipital membrane to the arch above it', '頸長肌附著於其上；前寰枕膜附著於其上方的前弓']);
+  mark('Posterior tubercle of atlas', '寰椎後結節', () => [{bone: 'Atlas', geometry: dot('Atlas', 0, 1545.9, -59.4, 3.6)}], ['On the back of the posterior arch of the atlas, in the midline', '寰椎後弓後面正中'],
+    ['The small bump in the middle of the back of the posterior arch of the atlas, which replaces the spinous process', '寰椎後弓後面正中的小隆起，取代棘突的位置'],
+    ['The rectus capitis posterior minor and the nuchal ligament attach to it', '頭後小直肌與項韌帶附著於其上']);
+  mark('Pharyngeal tubercle', '咽結節', () => [{bone: OCC, geometry: dot(OCC, 3, 1564.8, -17.8, 3.2)}], ['On the underside of the basilar part of the occipital bone, in the midline', '枕骨基底部下面正中'],
+    ['The small bump in the midline of the underside of the basilar part, in front of the foramen magnum', '枕骨基底部下面正中、枕骨大孔前方的小隆起'],
+    ['The pharyngeal raphe, and with it the superior pharyngeal constrictor, is attached to it', '咽縫（連同上咽縮肌）附著於其上']);
+  mark('Perpendicular plate of ethmoid bone', '篩骨垂直板', () => [{bone: ETH, geometry: where(ETH, ([x, y, z]) => Math.abs(x) <= 2.6 && y <= 1600 && z >= 30 && z <= 53, ([x, y, z]) => Math.abs(x) <= 4 && y <= 1603 && z >= 28 && z <= 55)}], ['Hanging down from the cribriform plate of the ethmoid bone, in the midline', '由篩骨篩板正中向下垂的骨板'],
+    ['The thin vertical plate that hangs down in the midline from the cribriform plate and forms the upper part of the bony nasal septum', '由篩板正中向下垂的薄垂直骨板，構成骨性鼻中隔的上部'],
+    ['It joins the vomer below and behind, and the septal cartilage in front', '下方與後方連犁骨，前方連鼻中隔軟骨']);
+  for (const S of SIDES) {
+    const sx = S.sx, MB = sx > 0 ? ML : MR;
+    mark(...sided(S, 'ala of vomer', '犁骨翼'), () => [{bone: 'Vomer', geometry: where('Vomer', ([x, y, z]) => sx * x >= -.5 && y >= 1586, ([x, y, z]) => sx * x >= -2 && y >= 1583)}], ['At the upper edge of the vomer', '犁骨上緣'],
+      ['The thin wing of bone that spreads out to each side from the upper edge of the vomer and fits against the underside of the body of the sphenoid bone', '由犁骨上緣向兩側展開、貼在蝶骨體下面的薄翼狀骨片'],
+      ['The sphenoidal rostrum fits between the two alae', '蝶骨嘴嵌在兩側犁骨翼之間']);
+    mark(...sided(S, 'tuberosity of maxilla', '上頜結節'), () => [{bone: MB, geometry: dot(MB, sx > 0 ? 21.7 : -22.3, sx > 0 ? 1559.2 : 1567.9, sx > 0 ? 28.5 : 29.4, 5)}], ['At the back of the maxilla, behind the last molar', '上頜骨後方、最後一顆臼齒後面'],
+      ['The rounded back end of the alveolar process of the maxilla behind the last molar tooth; it faces the infratemporal fossa and meets the pyramidal process of the palatine bone', '上頜骨齒槽突在最後一顆臼齒後面的圓形末端；朝向顳下窩，與顎骨錐突相接'],
+      ['The medial pterygoid muscle (a few fibres) arises from it; the posterior superior alveolar nerves and vessels enter small holes on it', '內翼肌（少數纖維）起於其上；後上牙槽神經與血管由其上的小孔進入']);
+    // mandibular notch: the curved lower edge between the coronoid and condylar processes
+    const nb = ([x, y, z]) => sx * x > 30 && z >= 10 && z <= 30 && y >= 1563 + .03 * (z - 20) ** 2 - 4.5;
+    mark(...sided(S, 'mandibular notch', '下頜切跡'), () => [{bone: MAND, geometry: where(MAND, c => nb(c) && c[1] <= 1563 + .03 * (c[2] - 20) ** 2 + 2, c => sx * c[0] > 28 && c[2] >= 8 && c[2] <= 32 && c[1] >= 1563 + .03 * (c[2] - 20) ** 2 - 7.5 && c[1] <= 1563 + .03 * (c[2] - 20) ** 2 + 5)}], ['On the upper border of the ramus of the mandible', '下頜骨支上緣'],
+      ['The curved dip in the upper border of the ramus, between the coronoid process in front and the condylar process behind', '下頜骨支上緣的弧形凹陷，位於前方冠狀突與後方髁突之間'],
+      ['The masseteric nerve and vessels pass through it from the infratemporal fossa to the masseter', '咬肌神經與血管由顳下窩經此到達咬肌']);
+  }
+  // alveolar processes: the part of the jaw that holds the teeth, taken as the bone within 5 mm of the tooth models
+  const toothPts = re => { const pts = []; for (const n of TOOTH_NAMES.filter(x => re.test(x))) for (const v of U.V(n)) pts.push([v[0] / MM, v[1] / MM, v[2] / MM]); return pts; };
+  const TOOTH_NAMES = [];
+  for (const side of ['Left', 'Right']) for (const jaw of ['upper', 'lower']) for (const tn of ['central secondary incisor', 'lateral secondary incisor', 'secondary canine', 'first secondary premolar', 'second secondary premolar', 'first secondary molar', 'second secondary molar']) { const nm = `${side} ${jaw} ${tn} tooth`; if (U.has(nm)) TOOTH_NAMES.push(nm); }
+  for (const S of SIDES) {
+    const MB = S.sx > 0 ? ML : MR;
+    mark(...sided(S, 'alveolar process of maxilla', '上頜骨齒槽突'), () => [{bone: MB, geometry: byPoints(MB, toothPts(new RegExp(`^${S.w} upper`)).filter((_, i) => i % 4 === 0), 4.5)}], ['The lower border of the maxilla, around the roots of the upper teeth', '上頜骨下緣、上排牙根周圍'],
+      ['The curved ridge of the maxilla that carries the sockets (alveoli) of the upper teeth', '上頜骨承載上排牙齒牙槽的弧形骨嵴'],
+      ['The two alveolar processes meet in the midline; the bone is resorbed after the loss of the teeth', '兩側齒槽突在正中相接；牙齒脫落後此處骨質會吸收']);
+  }
+  mark('Alveolar process of mandible', '下頜骨齒槽突', () => [{bone: MAND, geometry: byPoints(MAND, toothPts(/ lower /).filter((_, i) => i % 4 === 0), 4.5)}], ['The upper border of the body of the mandible, around the roots of the lower teeth', '下頜體上緣、下排牙根周圍'],
+    ['The curved ridge on the upper border of the body of the mandible that carries the sockets (alveoli) of the lower teeth', '下頜體上緣承載下排牙齒牙槽的弧形骨嵴'],
+    ['It is thin on the outer side and thicker on the inner side in the molar region; the bone is resorbed after the loss of the teeth', '臼齒區外側較薄、內側較厚；牙齒脫落後骨質會吸收']);
+  // nuchal lines of the occipital bone (from behind: x, y in millimetres, the surface taken from a probe behind the skull)
+  const NUC = (sx, pts) => pts.map(([x, y]) => surf(OCC, P(sx * x, y, -160)));
+  for (const S of SIDES) {
+    const sx = S.sx;
+    mark(...sided(S, 'superior nuchal line', '上項線'), () => [{bone: OCC, geometry: along(OCC, NUC(sx, [[0, 1594], [12, 1594], [26, 1592], [40, 1587], [52, 1580], [58, 1573]]), .0022)}], ['On the outer surface of the occipital bone', '枕骨外面'],
+      ['The curved ridge that runs outward on each side from the external occipital protuberance towards the mastoid process', '由枕外隆凸向兩側朝乳突方向延伸的弧形骨嵴'],
+      ['The trapezius and the sternocleidomastoid attach to its inner part and the splenius capitis to its outer part, and the epicranial aponeurosis (galea) is attached above it', '斜方肌與胸鎖乳突肌附著於其內側，頭夾肌附著於其外側；帽狀腱膜附著於其上方']);
+    mark(...sided(S, 'inferior nuchal line', '下項線'), () => [{bone: OCC, geometry: along(OCC, NUC(sx, [[3, 1576], [12, 1575], [26, 1573], [40, 1569]]), .0022)}], ['On the outer surface of the occipital bone, below the superior nuchal line', '枕骨外面，位於上項線下方'],
+      ['The curved ridge on each side of the external occipital crest, running outward below the superior nuchal line', '位於枕外嵴兩側、在上項線下方向外延伸的弧形骨嵴'],
+      ['The rectus capitis posterior major and minor and the obliquus capitis superior attach between the inferior nuchal line and the foramen magnum', '頭後大直肌、頭後小直肌與頭上斜肌附著於下項線與枕骨大孔之間']);
+  }
 
   return out;
 }

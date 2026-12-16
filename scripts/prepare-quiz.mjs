@@ -420,7 +420,7 @@ for (const region of Object.keys(QUIZ_REGIONS)) {
     const pk = JSON.parse(gunzipSync(fs.readFileSync(new URL('paokao/paokao-stream.json.gz', models))));
     const pkChunks = pk.chunks.map(c => fs.readFileSync(new URL('public' + c.url, root)));
     // a region marked on another structure (kind 'surface') is not a structure of its own, except the few that app/quiz/trunk.ts names (the bulb of the penis on the corpus spongiosum)
-    const packageParts = pk.parts.filter(p => p.kind === 'surface' ? region === 'pelvis' && !!TRUNK_SURFACE_PARTS[p.name.toLowerCase()] : !['connector', 'tendon', ...(region === 'abdomen' ? ['landmark'] : [])].includes(p.kind));
+    const packageParts = pk.parts.filter(p => p.kind === 'surface' ? region === 'pelvis' && !!TRUNK_SURFACE_PARTS[p.name.toLowerCase()] : !['connector', 'tendon', ...(region === 'abdomen' ? ['landmark', 'region'] : [])].includes(p.kind));
     // the pelvis also draws the female organs and the pelvic peritoneum (their own packages)
     const female = region === 'pelvis' ? JSON.parse(gunzipSync(fs.readFileSync(new URL('female/female-stream.json.gz', models)))) : {parts: [], chunks: []};
     const serous = region === 'pelvis' ? JSON.parse(gunzipSync(fs.readFileSync(new URL('serous/serous-stream.json.gz', models)))) : {parts: [], chunks: []};

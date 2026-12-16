@@ -22,7 +22,9 @@ export function loadWorld({paokao = false} = {}) {
   }
   if (paokao) {
     const m = JSON.parse(gunzipSync(read('paokao/paokao-stream.json.gz')));
-    for (const p of m.parts) entries.push({name: p.name, id: p.id, concept: p.conceptId, system: p.system, load: () => { const b = buffer(m.chunks[p.chunk].url); return {positions: f32(b, p.positions, p.vertexCount * 3), indices: u32(b, p.indices, p.indexCount)}; }});
+    // A surface mark (kind landmark / region: a coloured area of an organ or bone, e.g. a venous plexus drawn on the uterus) is not a vessel even when its system is arterial or venous: the vessel checks
+    // (touching, continuity, tree, centrelines) read these entries by system, so a mark is given its own system here.
+    for (const p of m.parts) entries.push({name: p.name, id: p.id, concept: p.conceptId, system: (p.kind === 'region' || p.kind === 'landmark') && (p.system === 'arterial' || p.system === 'venous') ? 'surface-mark' : p.system, load: () => { const b = buffer(m.chunks[p.chunk].url); return {positions: f32(b, p.positions, p.vertexCount * 3), indices: u32(b, p.indices, p.indexCount)}; }});
   }
   const nerves = JSON.parse(read('nerve-stream.json').toString());
   for (const c of nerves.chunks) for (const m of c.meshes) entries.push({name: m.name.replace(/\.[lr]\.001$/, m.name.endsWith('.l.001') ? '.l' : '.r').replace(/\.001$/, ''), id: m.name, system: 'nervous', raw: m.name, load: () => { const b = buffer(c.url, true); return {positions: f32(b, m.positions, m.vertexCount * 3), indices: u32(b, m.indices, m.indexCount)}; }});
