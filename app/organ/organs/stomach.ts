@@ -160,7 +160,7 @@ const parts: OrganPartDef[] = [
       course: {en: 'They flatten when the stomach is filled and reappear when it empties. Unlike the circular folds of the small intestine, they do not exist to enlarge the absorbing surface.', zh: '胃充盈時皺襞變平，排空後再現；與小腸的環狀皺襞不同，它的作用不是增加吸收面積。'},
       fn: {en: 'Let the stomach wall stretch to hold a meal.', zh: '讓胃壁能伸展以容納食物。'}},
   },
-  {key: 'Gastric canal', en: 'Gastric canal', zh: '胃管', group: 'info', color: '#e0a8a0', cardOnly: true,
+  {key: 'Gastric canal', en: 'Gastric canal', zh: '胃管', group: 'info', color: '#e0a8a0', cardOnly: true, members: ['Lesser curvature'],
     card: {
       loc: {en: 'A channel between the folds along the lesser curvature, from the cardia towards the pylorus.', zh: '沿胃小彎、位於皺襞之間的通道，從賁門通向幽門。'},
       course: {en: 'A small amount of liquid can slide along it to the pylorus without being held in the rest of the stomach.', zh: '少量液體可沿它直接滑向幽門，不必停留在胃的其他部分。'},

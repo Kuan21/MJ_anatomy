@@ -10,6 +10,16 @@ const SIDES = [{w: 'Right', l: 'right', sx: -1, zh: '右', s: 'r'}, {w: 'Left', 
 const CERVICAL = ['Atlas', 'Axis', 'Third cervical vertebra', 'Fourth cervical vertebra', 'Fifth cervical vertebra', 'Sixth cervical vertebra', 'Seventh cervical vertebra', 'First thoracic vertebra'];
 const NUM_ZH = ['一', '二', '三', '四', '五', '六', '七', '八'];
 
+/** The course of the cervical spinal nerve C(n+1) on side S: from the cord out through the foramen to just beyond it (its last point is where the ventral ramus goes on;
+ *  the phrenic nerve roots in thorax-nerves.mjs start there). */
+export function cervicalNervePath(U, S, n) {
+  const P = (x, y, z) => [x, y, z];
+  const v = U.mesh(CERVICAL[n]), top = v.hi[1] - (n === 0 ? .004 : .0045), cord = U.axisAt('White matter of spinal cord', top, null, .002);
+  const lateral = n < 2 ? .0225 : .0165;                       // C1 and C2 leave behind the lateral mass, C3–C8 through the intervertebral foramen
+  const root = add(cord, P(S.sx * .0045, 0, .0)), fo = add(cord, P(S.sx * lateral, -.002, .0)), beyond = add(cord, P(S.sx * (lateral + .010), -.010, .004));
+  return {cord, lateral, pts: [root, lerp(root, fo, .5), fo, beyond]};
+}
+
 export default function neckBreastVulva(U) {
   const out = [], P = (x, y, z) => [x, y, z];
 
@@ -17,10 +27,7 @@ export default function neckBreastVulva(U) {
   for (const S of SIDES) {
     const nerves = [], rami = [];
     for (let n = 0; n < 8; n++) {
-      const v = U.mesh(CERVICAL[n]), top = v.hi[1] - (n === 0 ? .004 : .0045), cord = U.axisAt('White matter of spinal cord', top, null, .002);
-      const lateral = n < 2 ? .0225 : .0165;                       // C1 and C2 leave behind the lateral mass, C3–C8 through the intervertebral foramen
-      const root = add(cord, P(S.sx * .0045, 0, .0)), fo = add(cord, P(S.sx * lateral, -.002, .0)), beyond = add(cord, P(S.sx * (lateral + .010), -.010, .004));
-      const pts = [root, lerp(root, fo, .5), fo, beyond];
+      const {cord, lateral, pts} = cervicalNervePath(U, S, n);
       const dorsalStart = add(cord, P(S.sx * (lateral + .003), -.004, -.001));
       let end;
       if (n === 1) {

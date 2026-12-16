@@ -4,9 +4,9 @@
 
 | 處理 | 數量 | 說明 |
 | --- | ---: | --- |
-| 原本已相連 | 3048 | 末端接到同類型的上游或分支血管，不處理 |
+| 原本已相連 | 3047 | 末端接到同類型的上游或分支血管，不處理 |
 | 補接（connector） | 484 | 12 mm 內有同類型血管，加一條細而彎的連接管，接回母血管 |
-| 樣條橋接（bridge） | 285 | 上肢與下肢：下一段血管距離大於本段管徑一半者，加一條口徑漸變的樣條連接管（半徑由本段漸變到下一段），取代簡單連接管 |
+| 樣條橋接（bridge） | 286 | 上肢與下肢：下一段血管距離大於本段管徑一半者，加一條口徑漸變的樣條連接管（半徑由本段漸變到下一段），取代簡單連接管 |
 | 漸細（fade） | 2808 | 半徑 1.8 mm 以下的小血管，真實解剖上止於肌肉、器官或筋膜；末端收成尖端，資料卡註明「末端逐漸變細，進入周圍組織」 |
 | 進入器官／其他（enters） | 3211 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
 
@@ -630,7 +630,7 @@
 | Left inferior epigastric vein (FJ3512) | enters × 8 | 0 | 32.2 | 0.1 |
 | Left inferior epigastric vein (FJ3512) | gap × 2 | 1.7 | 5.5 | 4 |
 | Left inferior gluteal vein (FJ3513) | enters × 3 | 2 | 4.4 | 0.7 |
-| Left inferior phrenic artery (FJ3514) | gap × 1 | 1.8 | 6.5 | 5.3 |
+| Left inferior phrenic artery (FJ3514) | gap × 1 | 1.8 | 8.8 | 5.3 |
 | Left inferior phrenic artery (FJ3514) | enters × 3 | 2.1 | 3.9 | 0.8 |
 | Left inferior phrenic artery (FJ3515) | enters × 2 | 0 | 5.5 | 0.7 |
 | Left inferior phrenic artery (FJ3517) | enters × 1 | 0 | 18.6 | 0.2 |
@@ -714,6 +714,6 @@
 | Superior rectal artery (FJ3656) | enters × 1 | 0 | 5.3 | 1.2 |
 | Superior rectal vein (FJ3657) | enters × 1 | 0 | 11.1 | 2.3 |
 | Inferior vena cava (FJ3659) | gap × 1 | 2.8 | 2.7 | 11.9 |
-| Inferior vena cava (FJ3659) | enters × 19 | 0 | 3.5 | 0 |
+| Inferior vena cava (FJ3659) | enters × 19 | 0 | 3.6 | 0 |
 
 重新產生：`node scripts/prepare-vessel-ends.mjs`（輸入變動時自動重跑）。

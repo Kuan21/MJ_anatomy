@@ -119,6 +119,10 @@
 
 - 主動脈裂孔（Aortic hiatus）
 
+### 各邊界構造的交會處不明確（交會距離超過 5 公分），畫面無法指出空間位置（1 個空間）
+
+- 頸前三角（Anterior triangle of the neck），undefined；交會距離 0.0545 公尺
+
 ### 題庫裡畫得出來的邊界、頂與底構造不到兩個，或所列邊界、頂與底項目有一半以上題庫沒有（3 個空間）
 
 - 坐骨小孔（Lesser sciatic foramen），下肢；畫得出：Hip bone (ischium)、Obturator internus；題庫沒有：Spine of ischium、Ischial tuberosity、Pudendal nerve、Internal pudendal artery、Internal pudendal vein、Nerve to obturator internus

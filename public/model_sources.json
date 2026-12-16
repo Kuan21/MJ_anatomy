@@ -233,6 +233,7 @@
       "origin": "scripts/prepare-paokao.mjs (textbook courses placed on landmarks measured on the BodyParts3D atlas meshes; landmark and lung-surface patches are cut from the atlas bone and lung meshes)",
       "structures": [
         "Branches of the external carotid artery (superior thyroid, ascending pharyngeal, lingual, facial, occipital, posterior auricular, maxillary, superficial temporal, with the labial, lateral nasal and angular arteries and the frontal and parietal branches; scripts/paokao-structures/eca-branches.mjs, docs/eca-branches.md): schematic tubes started inside the wall of the viewer's external carotid artery",
+        "Abdominal and pelvic vessels (oesophageal branches of the left gastric and left inferior phrenic arteries, oesophageal vein, median sacral, iliolumbar and inferior vesical arteries, lumbar azygos vein, superficial and deep circumflex iliac veins; scripts/paokao-structures/abdomen-vessels.mjs): schematic tubes started on the atlas parent vessel",
         "Course-summary vessels, nerves, ganglia, ligaments, retinacula, fasciae, sheaths, spaces, thin muscles, bone landmarks and lung surface marks (docs/paokao-audit.md)",
         "Thin connector tubes that join vessels to their parent (docs/topology-report.json)"
       ]
@@ -411,6 +412,16 @@
       "origin": "Kidney detail package (left and right). Outer surface, cortex, renal columns, medullary pyramids, papillae and renal sinus: 3D Reference Object Library, kidney-male-left and kidney-male-right v1.3, HuBMAP / Human Reference Atlas (Cyberinfrastructure for Network Science Center, Indiana University), Visible Human male; modified: each kidney registered onto the BodyParts3D kidney (principal axes, affine fit, thin-plate warp; mean surface distance about 0.3 mm), meshes welded and renamed. Minor calyces, major calyces and renal pelvis: schematic tubes built in this project (no external model). Ureter, suprarenal gland and renal arteries and veins: BodyParts3D 4.0 (vessels and ureter shifted to the hilum order of the main atlas).",
       "url": "https://humanatlas.io",
       "pinned_by": "scripts/organ-atlas/kidney.mjs (sha256 of both source files)"
+    },
+    {
+      "id": "abdominal-wall-detail",
+      "files": [
+        "models/organ/abdominal-wall/*"
+      ],
+      "license": "CC BY 4.0",
+      "origin": "Abdominal wall layers package. Skin, external oblique, linea alba, psoas major, iliacus, muscles of the upper thigh and buttock, ribs, vertebrae, sacrum, hip bones and femurs: BodyParts3D 4.0 (already in this viewer; skin cut to the trunk and upper thighs, muscles of the thigh merged per side). Internal oblique, transversus abdominis, rectus abdominis, pyramidalis and quadratus lumborum: BodyParts3D supplement of this viewer. Built by this project (schematic, no external model): superficial fascia of the abdomen (Camper's fascia marked on it), Scarpa's fascia, deep fascia of the abdomen, fascia lata, Colles' fascia and psoas minor, placed in the space between the skin and the muscles; tendinous intersections and semilunar lines are labels on the triangles of the rectus abdominis and external oblique.",
+      "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html",
+      "pinned_by": "scripts/build-organ-atlas.mjs abdominal-wall, scripts/organ-atlas/abdominal-wall.mjs"
     },
     {
       "id": "adrenal-detail-atlas",

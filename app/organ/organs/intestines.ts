@@ -122,7 +122,7 @@ const parts: OrganPartDef[] = [
     fn: b('Slows the passage of contents into the caecum and limits reflux from it.', '減慢內容物進入盲腸，並限制逆流。'),
     rel: b('It lies at the junction of the caecum and ascending colon.', '位在盲腸與升結腸交界處。'),
   }, {mark: line('Colon', 4), schematic: true}),
-  part('Anus', 'Anus', '肛門', 'marks', '#2f3437', {
+  part('Anus', 'Anus', '肛門', 'marks', '#6e4038', {
     loc: b('The lower opening of the anal canal, in the perineum about 4 cm in front of the tip of the coccyx. Marked here around the lower end of the model.', '肛管的下開口，位在會陰、尾骨尖前方約 4 公分處。這裡標示在模型下端周圍。'),
     rel: b('Surrounded by the external anal sphincter and the skin of the perineum.', '周圍有肛門外括約肌與會陰皮膚。'),
     nerve: b('Inferior rectal nerves (from the pudendal nerve).', '下直腸神經（來自陰部神經）。'),
@@ -412,11 +412,6 @@ const parts: OrganPartDef[] = [
     loc: b('The peritoneal folds that suspend the colon: the transverse and sigmoid mesocolon persist; those of the ascending and descending colon fuse with the back wall during development.', '懸掛結腸的腹膜皺襞：橫結腸繫膜與乙狀結腸繫膜保留下來；升結腸與降結腸的繫膜在發育中與後腹壁融合。'),
     contents: b('The colic vessels, nerves and lymph nodes.', '結腸的血管、神經與淋巴結。'),
     rel: b('Fusion leaves the ascending and descending colon retroperitoneal.', '融合後升結腸與降結腸位在腹膜後。'),
-  }),
-  note('Paracolic gutters', 'Paracolic gutters', '結腸旁溝', {
-    loc: b('Grooves of the peritoneal cavity lateral to the ascending and descending colon.', '升結腸與降結腸外側的腹膜腔溝槽。'),
-    rel: b('The right gutter leads up to the hepatorenal recess; the left is closed above by the phrenicocolic ligament.', '右側溝向上通到肝腎隱窩；左側溝上方被膈結腸韌帶封住。'),
-    note: b('Fluid and infection can spread along them.', '液體與感染可沿溝擴散。'),
   }),
   note('Phrenicocolic ligament', 'Phrenicocolic ligament', '橫膈結腸韌帶', {
     loc: b('A fold of peritoneum from the left colic flexure to the diaphragm.', '由左結腸彎曲連到橫膈的腹膜皺襞。'),

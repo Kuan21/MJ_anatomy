@@ -380,6 +380,8 @@ export interface QuizStructure {
   contextOnly?: true;
   /** A view region (頭 / 頸): a structure of the other part, drawn as context and never asked. */
   viewOnly?: true;
+  /** A surface mark (groove, notch, tubercle, foramen, a coloured area of a bone or an organ): the id of the structure of this catalogue it lies on. The mark is drawn and picked only with it. */
+  host?: string;
   /** Abdomen and pelvis quizzes: the body system of the main site the structure's information card is read from (digestive, urinary, endocrine…); the quiz system is 'trunkorgan' for all of them. */
   cardSystem?: string;
   /** Other wordings of the structure's name that are right answers too (the names of the required-structure list when they differ from the model's, the model's own other spelling). */
@@ -717,6 +719,25 @@ export function focusStructures(scene: QuizStructure[], target: QuizStructure, f
   const near = new Set(scene.filter(s => !fixed(s)).sort((a, b) => boxGap(a, target) - boxGap(b, target) || centreGap(a, target) - centreGap(b, target) || (a.id < b.id ? -1 : 1))
     .slice(0, focus.count).map(s => s.id));
   return scene.filter(s => fixed(s) || near.has(s.id));
+}
+
+/**
+ * A surface mark lies on a bone (or an organ): drawn without it, it floats in the air. In every scene a mark whose host is not in the scene is left out (not drawn, not pickable),
+ * and when the mark is the question itself its host is added, so it is shown (a bone is drawn faint like the rest of the context) with the mark.
+ */
+export function withMarkHosts(scene: QuizStructure[], catalogue: Pick<QuizCatalogue, 'structures'>, target: QuizStructure): QuizStructure[] {
+  const ids = new Set(scene.map(s => s.id));
+  let byId: Map<string, QuizStructure> | undefined;
+  const missing: QuizStructure[] = [];
+  const kept = scene.filter(s => {
+    if (!s.host || ids.has(s.host)) return true;
+    if (s.id !== target.id) return false;
+    byId ??= new Map(catalogue.structures.map(x => [x.id, x]));
+    const host = byId.get(s.host);
+    if (host) missing.push(host);
+    return true;
+  });
+  return missing.length ? [...kept, ...missing] : kept;
 }
 
 /** The three study modes share the region list above (adding a region to QUIZ_REGIONS makes it appear in the learning map, the Quiz chooser and the mock exam). */

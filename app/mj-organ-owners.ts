@@ -48,4 +48,4 @@ export function organOwner(p:Part):SystemId|null{
 
 
 /** Brain tissue (gyri, nuclei, tracts ...) is the organ itself, not a nerve that runs to it: it takes part in no owner rule. */
-export const isBrainTissue=(p:Part)=>p.system==='nervous'&&/gyrus|lobe|lobule|nucleus|colliculus|geniculate|commissure|capsule|fornix|hippocampus|amygdal|caudate|putamen|pallidus|thalamus|hypothalamus|mammillary|midbrain|pons|medulla|cerebell|corpus|habenula|insula|matter|body of|optic (?:chiasm|tract)|tuber|lamina|interpeduncular|aqueduct|canal|septum|stria|brachium|tentorium|peduncle/i.test(p.name)&&!/ganglion|plexus|nerve|trunk/i.test(p.name);
+export const isBrainTissue=(p:Part)=>p.system==='nervous'&&/gyrus|lobe|lobule|nucleus|colliculus|geniculate(?! ganglion)|commissure|capsule|fornix|hippocampus|amygdal|caudate|putamen|pallidus|thalamus|hypothalamus|mammillary|midbrain|pons|medulla|cerebell|corpus|habenula|insula|matter|body of|optic (?:chiasm|tract)|tuber|lamina|interpeduncular|aqueduct|canal|septum|stria|brachium|tentorium|peduncle/i.test(p.name)&&!/ganglion|plexus|nerve|trunk/i.test(p.name);

@@ -4,9 +4,12 @@
 //     bladder of the atlas (principal axes, affine fit, thin-plate warp: scripts/lib/surface-register.mjs), so the wall lies on the atlas bladder (modified);
 //   - the ureters, the urethra, the prostate and the seminal vesicles are copied from the atlas as context.
 // The parts of the wall (apex, body, fundus, neck) are marked on the wall mesh (zone channel); the interureteric ridge is a thin line on the trigone (line channel, shown only when chosen).
+// The ureterovesical junction is the last 12 mm of each ureter before its orifice (the part that runs through the wall and the part just outside it), marked on the ureter (zone 1), cut along the
+// 12 mm level of the distance to the orifice so the border is a smooth ring.
 import {readGlb, weld, loopSubdivide, vertexNormals, clipPlane} from '../lib/organ-mesh.mjs';
 import {registerSurface} from '../lib/surface-register.mjs';
 import {sub, len, unit, merge, verticesOf} from '../lib/organ-supply.mjs';
+import {splitByField} from '../lib/organ-parts.mjs';
 
 export const id = 'bladder';
 const SOURCE = {url: 'https://cdn.humanatlas.io/digital-objects/ref-organ/urinary-bladder-male/v1.2/assets/3d-vh-m-urinary-bladder.glb', sha: '070893aea9139d9a2c4f8da3aa66ca309a3c683a599d93a37dd7031c7d71021d'};
@@ -48,6 +51,9 @@ export async function build({atlasPart, writer, download}) {
     const E = [sx / n, sy / n, sz / n], d = sub(orif, E);
     for (let i = 0; i < P.length; i += 3) { const k = Math.min(1, Math.max(0, (P[i + 1] - lo) / .058)), w = 1 - k * k * (3 - 2 * k); P[i] += w * d[0]; P[i + 1] += w * d[1]; P[i + 2] += w * d[2]; }
     return c; };
-  part('Left ureter', lowerUreter('FJ3144', cL)); part('Right ureter', lowerUreter('FJ3146', cR)); part('Urethra', atlasPart('FJ3148')); part('Prostate', atlasPart('FJ3139')); part('Left seminal vesicle', atlasPart('FJ3137')); part('Right seminal vesicle', atlasPart('FJ3143'));
-  return {stats: {...reg.report, zone: [1, 2, 3, 4].map(z => zone.reduce((a, x) => a + (x === z), 0)), ridgeTriangles: ridge.reduce((a, x) => a + x, 0), orificesMm: +(sl * 1000).toFixed(1)}};
+  const UVJ = .012, junction = (key, m, orif) => { const w = weld(m.positions, m.indices, 1e-6), n = w.indices.length / 3, cut = splitByField({...w, zone: new Uint8Array(n), line: new Uint8Array(n)}, p => len(sub(p, orif)) - UVJ);
+    for (let t = 0; t < cut.indices.length / 3; t++) { const q = [0, 1, 2].map(k => (cut.positions[cut.indices[t * 3] * 3 + k] + cut.positions[cut.indices[t * 3 + 1] * 3 + k] + cut.positions[cut.indices[t * 3 + 2] * 3 + k]) / 3); cut.zone[t] = len(sub(q, orif)) < UVJ ? 1 : 0; }
+    const pp = writer.addMesh(key, cut.positions, cut.indices, {}); pp.triZone = writer.addBytes(cut.zone); return cut.zone.reduce((a, x) => a + x, 0); };
+  const uvj = [junction('Left ureter', lowerUreter('FJ3144', cL), cL), junction('Right ureter', lowerUreter('FJ3146', cR), cR)]; part('Urethra', atlasPart('FJ3148')); part('Prostate', atlasPart('FJ3139')); part('Left seminal vesicle', atlasPart('FJ3137')); part('Right seminal vesicle', atlasPart('FJ3143'));
+  return {stats: {...reg.report, zone: [1, 2, 3, 4].map(z => zone.reduce((a, x) => a + (x === z), 0)), ridgeTriangles: ridge.reduce((a, x) => a + x, 0), orificesMm: +(sl * 1000).toFixed(1), ureterovesicalTriangles: uvj}};
 }

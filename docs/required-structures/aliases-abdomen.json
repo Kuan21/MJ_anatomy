@@ -70,6 +70,21 @@
    "id": "RS-A-0289",
    "site": "Lesser pelvis",
    "kind": "synonym"
+  },
+  {
+   "id": "RS-A-0459",
+   "site": "Left white rami communicantes",
+   "kind": "synonym"
+  },
+  {
+   "id": "RS-A-0332",
+   "site": "Left intercostal nerves",
+   "kind": "member"
+  },
+  {
+   "id": "RS-A-0332",
+   "site": "Right intercostal nerves",
+   "kind": "member"
   }
  ]
 }

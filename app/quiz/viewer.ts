@@ -13,7 +13,7 @@ import {coversHeadNeckTarget} from './headneck';
 import {coversTrunkTarget} from './trunk';
 import {SPACES} from '../mj-spaces';
 import {SPACE_OPENING_MARGIN, openingView} from './spaces';
-import {QUIZ_REGIONS, QUIZ_SYSTEMS, focusStructures, targetMeshOwners, ownerMuscleNames, regionSections, sceneStructures, type QuizCatalogue, type SceneFocus, type QuizSection, type QuizSide, type QuizStructure} from './catalogue';
+import {QUIZ_REGIONS, QUIZ_SYSTEMS, focusStructures, targetMeshOwners, ownerMuscleNames, regionSections, sceneStructures, withMarkHosts, type QuizCatalogue, type SceneFocus, type QuizSection, type QuizSide, type QuizStructure} from './catalogue';
 
 export type QuizView = 'front' | 'back' | 'side' | 'medial' | 'top' | 'bottom' | 'fit' | 'answer' | 'space' | 'random' | 'direction' | 'know';
 export interface QuizViewState {
@@ -171,7 +171,7 @@ const coversTarget = (region: QuizCatalogue['region'], target: QuizStructure, st
 /** The structures a question draws: the whole scene of the region, or (mode 'name' with `focus`) the reduced one. */
 export function questionScene(catalogue: QuizCatalogue, target: QuizStructure, section: QuizSection, side: QuizSide, focus?: SceneFocus): QuizStructure[] {
   const sec = section === 'all' ? target.sections[0] : section, full = sceneStructures(catalogue, target, sec, side);
-  return focus ? focusStructures(full, target, focus, s => coversTarget(catalogue.region, target, s) || (target.system === 'tendon' && s.system === 'muscular' && ownerMuscleNames(target.name).includes(s.name))) : full;
+  return withMarkHosts(focus ? focusStructures(full, target, focus, s => coversTarget(catalogue.region, target, s) || (target.system === 'tendon' && s.system === 'muscular' && ownerMuscleNames(target.name).includes(s.name))) : full, catalogue, target);
 }
 /** The package indices of one question in loading order (what the viewer loads for it). */
 export function questionPackages(catalogue: QuizCatalogue, target: QuizStructure, section: QuizSection, side: QuizSide, focus?: SceneFocus): number[] {

@@ -29,7 +29,7 @@ export const cleanKey = (name: string) => name.toLowerCase().replace(SIDE_EN, ''
  * A part of a muscle named "<part> part|head|belly of <muscle>". For most muscles the parts are a description of one muscle (clavicular part of pectoralis major,
  * humeral head of pronator teres), so the name of the whole muscle is a right answer for a part. Muscles whose heads are learned as separate structures keep asking for the head.
  */
-export const HEADS_REQUIRED = new Set(['biceps brachii', 'triceps brachii', 'biceps femoris', 'quadriceps femoris']);
+export const HEADS_REQUIRED = new Set(['biceps brachii', 'triceps brachii', 'biceps femoris', 'quadriceps femoris', 'external anal sphincter']);
 const PART_OF_MUSCLE = /^(.+?) (?:part|head|belly) of (?:(?:right|left) )?(.+)$/i;
 export interface WholeMuscle {en: string; zh?: string; muscle: string; headsRequired: boolean}
 export function wholeMuscleOf(structure: Named): WholeMuscle | null {

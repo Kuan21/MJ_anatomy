@@ -39,6 +39,9 @@ export const ARTERIES = [
   ['% medial plantar artery', '% posterior tibial artery'], ['% lateral plantar artery', '% posterior tibial artery'],
   ['% superior gluteal artery', '% internal iliac artery'], ['% inferior gluteal artery', '% internal iliac artery'], ['% internal pudendal artery', '% internal iliac artery'],
   ['% descending genicular artery', '% femoral artery'],
+  // abdomen and pelvis: schematic branches built by scripts/paokao-structures/abdomen-vessels.mjs
+  ['% iliolumbar artery', '% internal iliac artery'], ['% inferior vesical artery', '% internal iliac artery'], ['Median sacral artery', 'Abdominal aorta'],
+  ['Esophageal branch of left gastric artery', 'Left gastric artery'], ['Esophageal branch of left inferior phrenic artery', 'Left inferior phrenic artery'],
 ];
 export const VEINS = [
   ['% axillary vein', '% subclavian vein'], ['% cephalic vein', '% axillary vein'], ['% basilic vein', '% axillary vein'],
@@ -49,6 +52,9 @@ export const VEINS = [
   ['% median cubital vein', '% cephalic vein'], ['% median cubital vein', '% basilic vein'],
   ['% superficial palmar venous arch', '% ulnar vein'], ['% deep palmar venous arch', '% radial vein'],
   ['% thoracoepigastric vein', '% lateral thoracic vein'], ['% lateral thoracic vein', '% axillary vein'],
+  // abdomen and pelvis: schematic veins built by scripts/paokao-structures/abdomen-vessels.mjs
+  ['Esophageal vein', 'Left gastric vein'], ['Lumbar azygos vein', 'Azygos vein'], ['Lumbar azygos vein', 'Inferior vena cava'],
+  ['% superficial circumflex iliac vein', '% great saphenous vein'], ['% deep circumflex iliac vein', '% external iliac vein'],
 ];
 /** Nerve branches (stream names carry a .l/.r suffix): [child, parent]. */
 export const NERVES = [

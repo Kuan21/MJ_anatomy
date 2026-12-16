@@ -10,6 +10,8 @@ const {QUIZ_REGIONS, QUIZ_CATEGORIES, QUIZ_SYSTEMS, categoryOf} = await quizModu
 const {structureCard} = await quizModule('app/quiz/card.ts');
 const report = JSON.parse(fs.readFileSync('.sites-runtime/quiz-head-neck-report.json', 'utf8'));
 const catalogue = JSON.parse(fs.readFileSync('public/models/quiz-head-neck.json', 'utf8'));
+// a structure that is only drawn with another one (the manubrium behind a surface mark) is never asked: it is not part of this pool
+catalogue.structures = catalogue.structures.filter(s => !s.viewOnly);
 const sections = QUIZ_REGIONS['head-neck'].sections.filter(s => s.id !== 'all');
 const key = s => s.name.toLowerCase().replace(/\b(left|right)\b/g, '').replace(/\s+/g, ' ').trim();
 assert.equal(catalogue.structures.length, report.asked.length, 'catalogue and report disagree on the number of asked structures');

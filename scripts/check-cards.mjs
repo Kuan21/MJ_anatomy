@@ -27,7 +27,8 @@ for (const p of atlas.parts) {
     const extra = got.filter(l => !LABELS[card.kind].includes(l) && l !== '模型末端' && !(l in own)), empty = profile.facts.filter(f => !f.valueEn || !f.valueZh).map(f => f.labelZh);
     if (extra.length || empty.length) bad.push(`${part.id} ${card.name} (${card.kind}) has fields ${got.join('／')}${empty.length ? '; empty: ' + empty.join('／') : ''}`);
     if (card.kind === 'landmark' && !(got.includes('所在骨骼') && got.includes('描述'))) bad.push(`${part.id} ${card.name} must show its bone and a description`);
-    if (card.kind === 'muscle' && got.length !== 4) bad.push(`${part.id} ${card.name} must show origin, insertion, innervation and action`);
+    // a muscle shows all four fields; the 血液供應 field of its own quiz card text may be added (user 2026-12-09), the way `own` fields are accepted above
+    if (card.kind === 'muscle' && (!LABELS.muscle.every(l => got.includes(l)) || got.some(l => !LABELS.muscle.includes(l) && !(l === '血液供應' && l in own)))) bad.push(`${part.id} ${card.name} must show origin, insertion, innervation and action`);
   }
 }
 // No card of any structure of the runtime atlas shows a field without content (in either language): the build of every card drops them.
