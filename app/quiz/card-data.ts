@@ -4468,9 +4468,9 @@ Object.assign(CARD_EXTRAS, {
     支配範圍: e('遠端三分之一橫結腸、降結腸、乙狀結腸與直腸上部的血管與腸壁（抑制蠕動、使血管收縮），部分經下腹神經到骨盆器官；骨盆內臟神經的副交感纖維路過此處但不在此交換神經元', 'The vessels and wall of the distal third of the transverse colon, the descending and sigmoid colon and upper rectum (inhibiting motility and constricting vessels), with some fibres reaching the pelvic organs through the hypogastric nerves; parasympathetic fibres of the pelvic splanchnic nerves pass through without synapsing'),
   },
   'lumbar splanchnic nerves': {
-    來源: e('腰部交感神經幹的節前纖維，起於約第一、第二腰脊髓節段的側角，穿過神經節而不換神經元；通常有四對', 'Preganglionic sympathetic fibres that pass through the lumbar sympathetic trunk without synapsing, arising from the lateral horn of about L1–L2; there are usually four pairs'),
-    走向: e('由腰交感神經幹向內側發出，沿腰椎體前外側向前下方走，加入主動脈叢、下腸繫膜神經節與上腹下神經叢', 'Leave the lumbar sympathetic trunk medially and run forward and down along the sides of the lumbar vertebral bodies to join the aortic plexus, the inferior mesenteric ganglion and the superior hypogastric plexus'),
-    主要分支: e('上位的兩條多加入主動脈叢與下腸繫膜叢，下位的兩條多加入上腹下神經叢', 'The upper two mostly join the aortic and inferior mesenteric plexuses and the lower two mostly the superior hypogastric plexus'),
+    來源: e('腰部交感神經幹的節前纖維，起於約第一、第二腰脊髓節段的側角，穿過神經節而不換神經元；通常有二至四對（L1–L4）', 'Preganglionic sympathetic fibres that pass through the lumbar sympathetic trunk without synapsing, arising from the lateral horn of about L1–L2; there are usually two to four pairs (L1–L4)'),
+    走向: e('由腰交感神經幹向內側發出，沿腰椎體前外側向前內側走（右側經下腔靜脈後方），加入主動脈叢、下腸繫膜叢（及其神經節）與上腹下神經叢', 'Leave the lumbar sympathetic trunk medially and run forward and medially along the sides of the lumbar vertebral bodies (on the right behind the inferior vena cava) to join the aortic plexus, the inferior mesenteric plexus (and its ganglion) and the superior hypogastric plexus'),
+    主要分支: e('上方的幾條加入主動脈叢，中間一條加入下腸繫膜叢，最下一條加入上腹下神經叢', 'The upper ones join the aortic plexus, a middle one the inferior mesenteric plexus, and the lowest one the superior hypogastric plexus'),
     支配範圍: e('後腸（遠端橫結腸到直腸上部）與骨盆內臟的交感支配：抑制腸蠕動、使血管收縮，並使膀胱頸與精管、精囊等收縮而參與射精', 'Sympathetic supply of the hindgut (distal transverse colon to upper rectum) and the pelvic organs: inhibits gut motility, constricts vessels and contracts the bladder neck, ductus deferens and seminal vesicle in ejaculation'),
   },
   'aortic plexus': {
