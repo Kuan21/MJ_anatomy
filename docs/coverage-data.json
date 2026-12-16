@@ -1,10 +1,10 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1512,
+  "have": 1516,
   "findability": 0,
-  "missing": 898,
-  "landmark": 193,
+  "missing": 896,
+  "landmark": 191,
   "noise": 650
  },
  "lectures": [
@@ -4641,6 +4641,14 @@
      "system": "nervous"
     },
     {
+     "term": "orbits",
+     "zh": "眼眶",
+     "kind": "exact",
+     "model": "Right orbit",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "lateral rectus",
      "zh": "眼部以支配外直肌",
      "kind": "exact",
@@ -4886,10 +4894,6 @@
     {
      "term": "dorsal midbrain",
      "zh": "中腦的背側面"
-    },
-    {
-     "term": "orbits",
-     "zh": "眼眶"
     },
     {
      "term": "ateral aspect of the face",
@@ -12357,6 +12361,14 @@
    "lecture": "頭部 II",
    "have": [
     {
+     "term": "Pterygopalatine fossa",
+     "zh": "翼顎窩",
+     "kind": "exact",
+     "model": "Right pterygopalatine fossa",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "Temporomandibular Joint",
      "zh": null,
      "kind": "contained",
@@ -12499,6 +12511,14 @@
      "model": "Right parotid gland",
      "source": "paokao",
      "system": "digestive"
+    },
+    {
+     "term": "infratemporal fossa",
+     "zh": "顳下窩",
+     "kind": "exact",
+     "model": "Right infratemporal fossa",
+     "source": "paokao",
+     "system": "connective"
     },
     {
      "term": "styloid process",
@@ -13864,14 +13884,6 @@
     {
      "term": "II Head",
      "zh": null
-    },
-    {
-     "term": "Pterygopalatine fossa",
-     "zh": "翼顎窩"
-    },
-    {
-     "term": "infratemporal fossa",
-     "zh": "顳下窩"
     },
     {
      "term": "Pterygoid venous plexus",
@@ -17253,6 +17265,14 @@
      "system": "muscular"
     },
     {
+     "term": "orbit",
+     "zh": "眼睛由眼眶",
+     "kind": "exact",
+     "model": "Right orbit",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "eyeball",
      "zh": "其中內部包含了眼球",
      "kind": "contained",
@@ -17446,10 +17466,6 @@
     {
      "term": "Dilator pupillae",
      "zh": "瞳孔擴張肌"
-    },
-    {
-     "term": "orbit",
-     "zh": "眼睛由眼眶"
     },
     {
      "term": "pyramid-shaped",

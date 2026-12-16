@@ -53,7 +53,7 @@ function OrganDetailView({def}: {def: OrganDef}) {
   };
   const focusOn = (key: string) => {
     const p = byKey.get(key); if (!p || p.cardOnly) return;
-    setView(v => ({...v, hiddenGroups: v.hiddenGroups.filter(g => g !== p.group), hiddenParts: v.hiddenParts.filter(x => x !== key), peel: Math.min(v.peel, groupOf(p.group).layer < 0 ? v.peel : groupOf(p.group).layer), command: {id: v.command.id + 1, view: 'fit', focus: [key]}}));
+    setView(v => ({...v, hiddenGroups: groupOf(p.group).showSelected ? v.hiddenGroups : v.hiddenGroups.filter(g => g !== p.group), hiddenParts: v.hiddenParts.filter(x => x !== key), peel: Math.min(v.peel, groupOf(p.group).layer < 0 ? v.peel : groupOf(p.group).layer), command: {id: v.command.id + 1, view: 'fit', focus: [key]}}));
   };
   useEffect(() => {
     if (!ready) return;
@@ -73,20 +73,20 @@ function OrganDetailView({def}: {def: OrganDef}) {
   };
   const q = query.trim().toLowerCase();
   const found = q ? def.parts.filter(p => p.en.toLowerCase().includes(q) || p.zh.includes(query.trim()) || chineseMatches(p.zh, query)) : [];
-  const row = (p: OrganPartDef) => <OrganPartRow key={p.key} selected={view.selectedIds.includes(p.key)} en={p.en} zh={<>{p.zh}{p.cardOnly ? '　〔只有資訊卡〕' : ''}</>} onSelect={() => choose(p.key)}
+  const row = (p: OrganPartDef) => <OrganPartRow key={p.key} selected={view.selectedIds.includes(p.key)} en={p.en} zh={<>{p.zh}{p.cardOnly && !p.members ? '　〔只有資訊卡〕' : ''}</>} onSelect={() => choose(p.key)}
     visible={partVisible(p)} onVisible={p.cardOnly ? undefined : () => togglePart(p)}/>;
   const section = view.section;
   const chooseAxis = (axis: OrganSectionAxis) => {
     if (axis === 'none') { patch({section: {...section, axis}}); return; }
     setView(v => ({...v, section: {axis, offset: .5, flip: ORGAN_CUT[axis].flip}, command: {id: v.command.id + 1, view: ORGAN_CUT[axis].view}}));
   };
-  const outOfView = !!selected && !selected.cardOnly && ((view.hiddenGroups.includes(selected.group) && !view.ghost.includes(selected.group)) || view.hiddenParts.includes(selected.key) || (groupOf(selected.group).layer >= 0 && groupOf(selected.group).layer < view.peel) || (!!view.isolate && !view.isolate.includes(selected.key)));
+  const outOfView = !!selected && !selected.cardOnly && ((view.hiddenGroups.includes(selected.group) && !view.ghost.includes(selected.group) && !groupOf(selected.group).showSelected) || view.hiddenParts.includes(selected.key) || (groupOf(selected.group).layer >= 0 && groupOf(selected.group).layer < view.peel) || (!!view.isolate && !view.isolate.includes(selected.key)));
   const field = (label: string, bi?: {en: string; zh: string}): ReactNode => bi ? <><dt>{label}</dt><dd lang="en">{bi.en}</dd><dd lang="zh-Hant">{bi.zh}</dd></> : null;
   const info = selected ? <>
     {outOfView && <p className="organ-out-of-view" role="status" lang="zh-Hant">不在目前視野，按 Focus 查看</p>}
     <h2 className="organ-info-title" lang="en">{selected.en}</h2>
     <p className="organ-info-zh" lang="zh-Hant">{selected.zh}</p>
-    <p lang="zh-Hant">分區：{groupOf(selected.group).zh}{selected.mark ? '｜表面標示' : ''}{selected.cardOnly ? '｜只有資訊卡，沒有模型' : ''}</p>
+    <p lang="zh-Hant">分區：{groupOf(selected.group).zh}{selected.mark ? '｜表面標示' : ''}{selected.cardOnly && !selected.members ? '｜只有資訊卡，沒有模型' : ''}{selected.members ? '｜選取時一併標示它的組成構造' : ''}</p>
     {selected.card ? <dl className="organ-facts">
       {field('Location｜位置', selected.card.loc)}{field('Course｜走向', selected.card.course)}{field('Contents｜內容', selected.card.contents)}{field('Relations｜毗鄰', selected.card.rel)}
       {field('Blood supply｜血液供應', selected.card.blood)}{field('Nerve supply｜神經支配', selected.card.nerve)}{field('Function｜作用', selected.card.fn)}{field('Note｜說明', selected.card.note)}

@@ -24,10 +24,15 @@ export default function pelvisPerineumRegions(U) {
     const re = 'Rectum', R = box(re), top = box('External anal sphincter').hi[1], rhw = (R.hi[0] - R.lo[0]) / 2;
     emit(null, {name: 'Pararectal fossa', zh: '直腸旁窩', system: 'serous', parent: re, geometry: patch([re], all((p, n) => n ? (Math.abs(n[0]) - .55) * .01 : .01, p => p[1] - top - .035, p => R.hi[1] - .008 - p[1]), LIFT.part),
       card: card('Rectum', '直腸', ['The peritoneal hollow on each side of the upper rectum, behind the ureteric fold (coloured on the side of the rectum it borders)', '直腸上段兩側、輸尿管褶後方的腹膜凹陷（著色於其鄰接的直腸側面）'], ['Bounded behind by the sacrogenital fold', '後方以薦生殖褶為界'])});
-    // male: the rectovesical pouch between the rectum and the bladder
-    const bl = 'Urinary bladder @male', B = box(bl);
-    emit('male', {name: 'Rectovesical pouch', zh: '直腸膀胱陷凹', system: 'serous', parent: re, geometry: patch([re, bl], (p, n, o) => o === re ? Math.min(facing([0, .3, 1], .3)(p, n), p[1] - top - .04, p[2] - R.c[2]) : Math.min(facing([0, .2, -1], .35)(p, n), p[1] - B.c[1]), LIFT.part),
-      card: card('Rectum and urinary bladder', '直腸與膀胱', ['The lowest recess of the male peritoneal cavity, between the rectum behind and the bladder in front (coloured on the facing surfaces of the two organs)', '男性腹膜腔最低的隱窩，介於後方直腸與前方膀胱之間（著色於兩器官相對的表面）'], ['Fluid, blood or pus in the pelvis collects here; felt on rectal examination', '盆腔積液、積血或膿液聚集處；直腸指診可觸及'])});
+    // male: the rectovesical pouch between the rectum and the bladder. Only its lowest part is coloured: a band from just below the upper ends of the seminal vesicles
+    // (where the peritoneum turns from the back of the bladder onto the front of the rectum) upwards, on the back of the bladder (below its upper surface, which is the
+    // supravesical fossa) and on the front of the rectum, within the width of the bladder.
+    const bl = 'Urinary bladder @male', B = box(bl), bhw = (B.hi[0] - B.lo[0]) / 2;
+    const floor = Math.max(box('Left seminal vesicle').hi[1], box('Right seminal vesicle').hi[1]) - .004, midline = p => .6 * bhw - Math.abs(p[0] - B.c[0]);
+    emit('male', {name: 'Rectovesical pouch', zh: '直腸膀胱陷凹', system: 'serous', parent: re, geometry: patch([re, bl], (p, n, o) => o === re
+      ? Math.min(facing([0, .3, 1], .3)(p, n), p[1] - floor, floor + .02 - p[1], p[2] - R.c[2], B.lo[2] + .002 - p[2], midline(p))
+      : Math.min(facing([0, 0, -1], .5)(p, n), p[1] - floor, floor + .01 - p[1], midline(p)), LIFT.part),
+      card: card('Rectum and urinary bladder', '直腸與膀胱', ['The lowest recess of the male peritoneal cavity, between the rectum behind and the bladder in front (coloured low on the facing surfaces of the two organs, not on the top of the bladder)', '男性腹膜腔最低的隱窩，介於後方直腸與前方膀胱之間（著色於兩器官相對表面的最低處，不包括膀胱頂）'], ['Fluid, blood or pus in the pelvis collects here; felt on rectal examination', '盆腔積液、積血或膿液聚集處；直腸指診可觸及'])});
   }
   return out;
 }
