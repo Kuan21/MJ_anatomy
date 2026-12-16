@@ -19,7 +19,7 @@ export interface OrganCard {
   /** Keys of related structures (shown as links). */
   links?: string[];
 }
-export interface OrganGroupDef {id: string; en: string; zh: string; /** peel order: layer < peel is removed; -1 = never peeled */ layer: number; on: boolean}
+export interface OrganGroupDef {id: string; en: string; zh: string; /** peel order: layer < peel is removed; -1 = never peeled */ layer: number; on: boolean; /** The parts of this group show while one of them is selected even when the group is switched off (large translucent bodies that would hide the organs if they were always on). */ showSelected?: boolean}
 export interface OrganPartDef {
   key: string;
   en: string;
@@ -39,6 +39,10 @@ export interface OrganPartDef {
   quizSystem?: 'viscera' | 'arterial' | 'venous' | 'nervous';
   /** Quiz side of a paired structure (default midline). */
   side?: 'left' | 'right' | 'midline';
+  /** Keys of structures that are highlighted together with this one while it is selected (a space or group named by its boundary or contents); they show even when their group is hidden. */
+  members?: string[];
+  /** With `members`: the highlighted members keep their own colours (instead of the selection colour). */
+  memberColors?: boolean;
   /** No mesh: the card only. */
   cardOnly?: boolean;
   card?: OrganCard;
