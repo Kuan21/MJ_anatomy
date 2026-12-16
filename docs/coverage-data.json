@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1507,
+  "have": 1512,
   "findability": 0,
-  "missing": 903,
+  "missing": 898,
   "landmark": 193,
   "noise": 650
  },
@@ -14617,6 +14617,14 @@
      "system": "muscular"
     },
     {
+     "term": "inferior laryngeal nerve",
+     "zh": null,
+     "kind": "exact",
+     "model": "Right inferior laryngeal nerve",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
      "term": "branches",
      "zh": null,
      "kind": "contained",
@@ -14881,10 +14889,6 @@
     },
     {
      "term": "inthe patient after thyroid gland",
-     "zh": null
-    },
-    {
-     "term": "inferior laryngeal nerve",
      "zh": null
     },
     {
@@ -15381,6 +15385,14 @@
      "system": "arterial"
     },
     {
+     "term": "Umbilical a",
+     "zh": "臍動脈",
+     "kind": "contained",
+     "model": "Right patent part of umbilical artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Obturator a",
      "zh": "閉孔動脈",
      "kind": "contained",
@@ -15483,6 +15495,14 @@
      "model": "Right iliacus",
      "source": "atlas",
      "system": "muscular"
+    },
+    {
+     "term": "Sup. vesical a",
+     "zh": "分出上膀胱動脈",
+     "kind": "exact",
+     "model": "Right superior vesical artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "Pubic branch",
@@ -15779,6 +15799,14 @@
      "model": "Prostatic urethra",
      "source": "paokao",
      "system": "urinary"
+    },
+    {
+     "term": "Umbilical artery",
+     "zh": null,
+     "kind": "contained",
+     "model": "Right patent part of umbilical artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "Piriformis muscle",
@@ -16125,6 +16153,14 @@
      "system": "arterial"
     },
     {
+     "term": "patent part",
+     "zh": "開放部",
+     "kind": "contained",
+     "model": "Right patent part of umbilical artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "bladder",
      "zh": "膀胱",
      "kind": "contained",
@@ -16272,10 +16308,6 @@
      "zh": null
     },
     {
-     "term": "Umbilical a",
-     "zh": "臍動脈"
-    },
-    {
      "term": "Vaginal a",
      "zh": "陰道動脈"
     },
@@ -16286,10 +16318,6 @@
     {
      "term": "Medial umbilical lig",
      "zh": "內側臍韌帶"
-    },
-    {
-     "term": "Sup. vesical a",
-     "zh": "分出上膀胱動脈"
     },
     {
      "term": "Nutrient a",
@@ -16349,10 +16377,6 @@
     },
     {
      "term": "Vaginal artery",
-     "zh": null
-    },
-    {
-     "term": "Umbilical artery",
      "zh": null
     },
     {
@@ -16498,10 +16522,6 @@
     {
      "term": "subperitoneal",
      "zh": "腹膜下器官"
-    },
-    {
-     "term": "patent part",
-     "zh": "開放部"
     },
     {
      "term": "sup. part of vagina",
@@ -17921,6 +17941,14 @@
      "system": "nervous"
     },
     {
+     "term": "inferior laryngeal nerve",
+     "zh": null,
+     "kind": "exact",
+     "model": "Right inferior laryngeal nerve",
+     "source": "paokao",
+     "system": "nervous"
+    },
+    {
      "term": "internal laryngeal nerve",
      "zh": null,
      "kind": "contained",
@@ -18308,10 +18336,6 @@
      "zh": null
     },
     {
-     "term": "inferior laryngeal nerve",
-     "zh": null
-    },
-    {
      "term": "thoracic duct B. thyrocervical trunk",
      "zh": null
     },
@@ -18494,6 +18518,14 @@
      "kind": "exact",
      "model": "Inferior mesenteric artery",
      "source": "atlas",
+     "system": "arterial"
+    },
+    {
+     "term": "Sup. Vesical a",
+     "zh": null,
+     "kind": "exact",
+     "model": "Right superior vesical artery",
+     "source": "paokao",
      "system": "arterial"
     },
     {
@@ -19265,6 +19297,14 @@
      "system": "urinary"
     },
     {
+     "term": "Umbilical artery",
+     "zh": null,
+     "kind": "contained",
+     "model": "Right patent part of umbilical artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Hypogastric nerve",
      "zh": null,
      "kind": "exact",
@@ -19612,10 +19652,6 @@
    "findability": [],
    "missing": [
     {
-     "term": "Sup. Vesical a",
-     "zh": null
-    },
-    {
      "term": "Vaginal a",
      "zh": null
     },
@@ -19805,10 +19841,6 @@
     },
     {
      "term": "Vaginal artery",
-     "zh": null
-    },
-    {
-     "term": "Umbilical artery",
      "zh": null
     },
     {

@@ -6,9 +6,9 @@
 
 | 類別 | 不重複詞數 | 意思 |
 |---|---|---|
-| 一、已有 | 1507 | 模型有，而且可以用搜尋／圖層揀到 |
+| 一、已有 | 1512 | 模型有，而且可以用搜尋／圖層揀到 |
 | 二、模型有但 UI 搵唔到 | 0 | 模型有幾何，但搜尋唔到（見下面清單；已修好者會喺「修復」一節列明） |
-| 三、模型冇 | 903 | 交俾第 2 部分補模型 |
+| 三、模型冇 | 898 | 交俾第 2 部分補模型 |
 | 骨性標誌 | 193 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
 | 雜訊（已略去） | 650 | 唔係解剖結構 |
 
@@ -802,7 +802,7 @@
 
 ## 頸部 II　`解剖_1020`
 
-已有 107　·　UI 搵唔到 0　·　模型冇 52　·　骨標誌 16　·　雜訊 45
+已有 108　·　UI 搵唔到 0　·　模型冇 51　·　骨標誌 16　·　雜訊 45
 
 **三、模型冇**
 
@@ -830,7 +830,6 @@
 - Superficial cervical lymph nodes
 - deep cervical lymph nodes
 - inthe patient after thyroid gland
-- inferior laryngeal nerve
 - cervicalis D. transverse cervical nerve
 - middle thyroid a
 - ansa cervicalis D. sympathetic trunk
@@ -861,7 +860,7 @@
 
 ## 骨盆會陰 I　`解剖_1110`
 
-已有 142　·　UI 搵唔到 0　·　模型冇 78　·　骨標誌 6　·　雜訊 33
+已有 146　·　UI 搵唔到 0　·　模型冇 74　·　骨標誌 6　·　雜訊 33
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -885,11 +884,9 @@
 - Puboprostatic lig（恥骨前列腺韌帶）
 - Paraurethral glands
 - broad and round ligaments
-- Umbilical a（臍動脈）
 - Vaginal a（陰道動脈）
 - Deep circumflex iliac a（深旋髂動脈）
 - Medial umbilical lig（內側臍韌帶）
-- Sup. vesical a（分出上膀胱動脈）
 - Nutrient a
 - accessory obturator a（發出的副閉孔動脈）
 - Badal a（基底動脈）
@@ -905,7 +902,6 @@
 - flexura perinealis A
 - examined through the rectum A
 - Vaginal artery
-- Umbilical artery
 - Obturator internus C. Sacrotuberous ligament
 - Openings of ejaculatory ducts
 - opening of prostatic duct
@@ -942,7 +938,6 @@
 - intraperitoneal（腹膜間器官）
 - retroperitoneal（腹膜後器官）
 - subperitoneal（腹膜下器官）
-- patent part（開放部）
 - sup. part of vagina（上半部陰道）
 - dorsal a. to the penis/clitoris（陰蒂背動脈）
 - deep a. to the penis/clitoris（陰蒂深動脈）
@@ -1025,7 +1020,7 @@
 
 ## 頸部 III　`解剖_1124-2_頸III_`
 
-已有 75　·　UI 搵唔到 0　·　模型冇 34　·　骨標誌 3　·　雜訊 27
+已有 76　·　UI 搵唔到 0　·　模型冇 33　·　骨標誌 3　·　雜訊 27
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -1043,7 +1038,6 @@
 - Pharyngobasilar fascia
 - Sup. Cervical sympathetic ganglion（交感神經的上頸神經節）
 - Carotid triangle A
-- inferior laryngeal nerve
 - thoracic duct B. thyrocervical trunk
 - intrinsic laryngeal muscles
 - Superficial cervical lymph nodes
@@ -1070,11 +1064,10 @@
 
 ## 骨盆會陰 II　`解剖_1201`
 
-已有 148　·　UI 搵唔到 0　·　模型冇 102　·　骨標誌 20　·　雜訊 54
+已有 150　·　UI 搵唔到 0　·　模型冇 100　·　骨標誌 20　·　雜訊 54
 
 **三、模型冇**
 
-- Sup. Vesical a
 - Vaginal a
 - Spermatic Cord（供應精索）
 - External Spermatic a（外精索動脈）
@@ -1123,7 +1116,6 @@
 - penis B. Perineal nerve
 - Anterior scrotal nerve
 - Vaginal artery
-- Umbilical artery
 - Inferior mesenteric lymph nodes
 - Internal iliac lymph nodes
 - Superficial inguinal lymph nodes
