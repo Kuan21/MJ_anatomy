@@ -35,9 +35,12 @@ import paraurethralOpenings from '../paokao-structures/paraurethral-openings.mjs
 import headBoneLandmarks from '../paokao-structures/head-bone-landmarks.mjs';
 import occipitalAponeurosis from '../paokao-structures/occipital-aponeurosis.mjs';
 import neckLymphatics from '../paokao-structures/neck-lymphatics.mjs';
-import pelvisRegions from '../paokao-structures/pelvis-regions.mjs';
+import pelvisOrganRegions from '../paokao-structures/pelvis-organ-regions.mjs';
+import pelvisPerineumRegions from '../paokao-structures/pelvis-perineum-regions.mjs';
+import pelvisRegions, {pelvisBoneLandmarks} from '../paokao-structures/pelvis-regions.mjs';
 import lumbosacralPlexus from '../paokao-structures/lumbosacral-plexus.mjs';
 import abdomenNerves from '../paokao-structures/abdomen-nerves.mjs';
+import pelvisSplanchnicUmbilical from '../paokao-structures/pelvis-splanchnic-umbilical.mjs';
 import neckSchematic from '../paokao-structures/neck-schematic.mjs';
 import retropharyngealSpace from '../paokao-structures/retropharyngeal-space.mjs';
 import headneckGlands from '../paokao-structures/headneck-glands.mjs';
@@ -50,6 +53,7 @@ import headBoneSurface from '../paokao-structures/head-bone-surface.mjs';
 import headneckTongueMuscles from '../paokao-structures/headneck-tongue-muscles.mjs';
 import headneckSmallArteries from '../paokao-structures/headneck-small-arteries.mjs';
 import headneckFasciae from '../paokao-structures/headneck-fasciae.mjs';
+import headneckNeckGaps from '../paokao-structures/headneck-neck-gaps.mjs';
 import ecaBranches from '../paokao-structures/eca-branches.mjs';
 import faceSmallBranches from '../paokao-structures/face-small-branches.mjs';
 import faceVeins from '../paokao-structures/face-veins.mjs';
@@ -92,6 +96,11 @@ export function buildAll() {
   lateSpecs.push(...faceVeins(U, w));   // veins of the face, the temple and the infratemporal fossa (scripts/paokao-structures/face-veins.mjs), last so earlier ids stay
   lateSpecs.push(...neckSmallBranches(U, w));   // small nerves and arteries of the neck (scripts/paokao-structures/neck-small-branches.mjs), last so earlier ids stay
   lateSpecs.push(...sphenoparietalSinus(U, w));   // the sphenoparietal sinus along the lesser wing of the sphenoid (scripts/paokao-structures/sphenoparietal-sinus.mjs), last so earlier ids stay
+  lateSpecs.push(...pelvisOrganRegions(U));   // marks on the pelvic organs (scripts/paokao-structures/pelvis-organ-regions.mjs), last so earlier ids stay
+  lateSpecs.push(...pelvisPerineumRegions(U));   // peritoneal fossae and pouches of the pelvis (scripts/paokao-structures/pelvis-perineum-regions.mjs), last so earlier ids stay
+  lateSpecs.push(...pelvisBoneLandmarks(U));   // bony landmarks of the pelvis added 2026-12-12 (built with pelvis-regions.mjs, returned separately), last so earlier ids stay
+  lateSpecs.push(...pelvisSplanchnicUmbilical(U, [...specs, ...lateSpecs]));   // sacral splanchnic nerves and the patent part of the umbilical artery and the superior vesical artery (schematic), last so earlier ids stay
+  lateSpecs.push(...headneckNeckGaps(U, [...specs, ...lateSpecs]));   // superior horn and oblique line of thyroid cartilage, dens of axis (marks), submandibular duct and inferior laryngeal nerve (schematic), last so earlier ids stay
   lateSpecs.push(...lumbarSplanchnic(U, [...specs, ...lateSpecs]));   // lumbar splanchnic nerves L1–L4 (schematic), after the plexuses they join; last so earlier ids stay
   for (const s of [...specs, ...lateSpecs]) {
     const pieces = [];
