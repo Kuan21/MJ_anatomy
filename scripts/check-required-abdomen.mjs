@@ -76,7 +76,7 @@ const {ORGAN_IDS} = await quizModule('app/organ/organ-ids.ts');
 for (const f of fs.readdirSync(new URL('app/organ/organs/', root)).filter(f => f.endsWith('.ts'))) {
   for (const def of Object.values(await quizModule(`app/organ/organs/${f}`))) {
     if (!def || typeof def !== 'object' || !Array.isArray(def.parts) || !ORGAN_IDS.includes(def.id)) continue;
-    for (const p of def.parts) add('organ-detail', [p.en], {zh: p.zh, status: p.cardOnly ? 'CARD-ONLY' : 'PRESENT'});
+    for (const p of def.parts) add('organ-detail', [p.en], {zh: p.zh, status: p.cardOnly && !p.members ? 'CARD-ONLY' : 'PRESENT'});
   }
 }
 
