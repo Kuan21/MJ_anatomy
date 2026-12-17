@@ -204,7 +204,7 @@ for(const part of orbit){
 //   the maxilla (infraorbital canal) and comes out on the face at the infraorbital foramen, about 1 cm below the infraorbital margin
 //   on the vertical line of the supraorbital notch, where it spreads into inferior palpebral, nasal and superior labial branches.
 const INFRAORBITAL='infraorbital-nerve';
-let infraorbitalExit;
+let infraorbitalExit,tubeMesh,toWorld;// the tube builder and the globe-frame mapping are reused by the ophthalmic veins below
 {
  const bone=id=>orbit.find(p=>p.id===id),tris=[];
  for(const id of ['FJ3269','FJ3287']){const b=bone(id),pos=b.positions,ix=b.indices,v=i=>[pos[i*3],pos[i*3+1],pos[i*3+2]];for(let i=0;i<ix.length;i+=3)tris.push([v(ix[i]),v(ix[i+1]),v(ix[i+2])]);}
@@ -244,6 +244,7 @@ let infraorbitalExit;
   for(const [ring,p,flip] of [[0,path[0],true],[(path.length-1)*SIDES,path[path.length-1],false]]){const centre=pos.length/3;pos.push(...p);for(let k=0;k<SIDES;k++){const a=ring+k,b=ring+(k+1)%SIDES;idx.push(...(flip?[centre,b,a]:[centre,a,b]));}}
   return {pos,idx};
  };
+ tubeMesh=tube;toWorld=at;
  // the fissure end: behind, below and a little to the nasal side of the back of the groove, in the gap between the sphenoid and the maxilla
  const first=groove[0],start=[first[0]+3.5,first[1]-4.5,first[2]-8.5];
  const pieces=[tube([start,...groove,...canal,exit],1.15,1.05)];
@@ -305,6 +306,55 @@ const medialEnd=id=>{const list=pointsOf(id),side=Math.sign(center[0])||1,edge=s
 {const picked=around(maxilla,[infraorbitalExit],5*MM);openings.push({id:'infraorbital-foramen',center:infraorbitalExit.map(round),bones:{[MAXILLA]:picked}});}
 openings.push(marked('anterior-ethmoidal-foramen',medialEnd('FJ1283'),4.5*MM),marked('posterior-ethmoidal-foramen',medialEnd('FJ1315'),4.5*MM));
 for(const o of openings)if(!Object.keys(o.bones).length||Object.values(o.bones).reduce((n,list)=>n+list.length,0)<8)throw new Error(`Opening ${o.id} was not found on the bone`);
+
+// ---- ophthalmic veins: not in the sources, so built here as tubes (schematic), through the gaps between the modelled muscles and nerves.
+//   superior ophthalmic vein: begins at the superomedial angle of the orbit near the trochlea, runs back under the roof, crosses above the optic nerve
+//     and below the superior rectus from the medial to the lateral side, and leaves above the lateral rectus through the superior orbital fissure
+//     (outside the common tendinous ring) toward the cavernous sinus;
+//   inferior ophthalmic vein: begins on the front of the orbital floor, runs back on the floor beside the inferior rectus (in this model the muscle lies
+//     against the medial wall, so the vein takes its lateral side) and leaves through the inferior orbital fissure, lateral to the infraorbital nerve,
+//     toward the pterygoid venous plexus. Its usual second branch to the cavernous sinus is described on its card, not modelled.
+// Points are mm in the globe frame (x toward the nose, y up, z forward), placed through the gaps found between the modelled structures; each tube keeps
+// at least 0.2 mm from the muscles, nerves, globe and bones around it, checked below on the exact surfaces.
+const VEINS={
+ 'superior-ophthalmic-vein':{radius:[.6,.6],paths:[[[13,18,9],[12.5,17.4,7.7],[11.9,16.9,6.3],[11.4,16.3,5],[10.9,15.8,3.7],[10.4,15.2,2.4],[9.8,14.6,1],[9.3,14.1,-0.3],[8.8,13.5,-1.6],[8.2,12.9,-2.9],[7.7,12.4,-4.3],[7.2,11.8,-5.6],[6.7,11.3,-6.9],[6.1,10.8,-8.3],[5.5,10.5,-9.7],[4.9,10.1,-11],[4.4,9.7,-12.4],[3.8,9.4,-13.8],[3.5,9.5,-15.3],[3.2,9.8,-16.8],[3.1,10.3,-18.2],[3.1,10.9,-19.6],[3.5,11.6,-20.9],[3.9,12.2,-22.3],[4.6,12.8,-23.5],[4.8,13.3,-25],[4.6,13.3,-26.5],[4.3,12.8,-27.9],[4.1,12.3,-29.4],[3.8,11.9,-30.8],[3.6,11.4,-32.2],[3.3,10.9,-33.7],[3.1,10.4,-35.1],[2.8,10,-36.6],[2.6,9.5,-38]]]},
+ 'inferior-ophthalmic-vein':{radius:[.6,.6],paths:[[[5.5,-15.8,3.5],[4.8,-15.7,2.5],[4.2,-15.6,1.5],[3.5,-15.5,0.5],[2.9,-15.4,-0.5],[2.3,-15.2,-1.5],[1.8,-15.2,-2.6],[1.6,-15.2,-3.8],[1.5,-15,-5],[1.4,-14.8,-6.1],[1.3,-14.6,-7.3],[1.3,-14.3,-8.5],[1.2,-14.2,-9.7],[1.2,-14.2,-10.9],[1.2,-14.1,-12.1],[1.2,-14.1,-13.3],[1.2,-14.1,-14.5],[1.3,-14.1,-15.7],[1.4,-14.3,-16.9],[1.8,-14.7,-17.9],[2.2,-15.1,-19],[2.7,-15.6,-19.9],[3.3,-16.1,-20.9],[3.8,-16.6,-21.8],[4.3,-17.1,-22.8],[4.9,-17.6,-23.8],[5.4,-18,-24.7],[5.9,-18.5,-25.7],[6.5,-19,-26.6],[7,-19.5,-27.6]]]},
+};
+{
+ const neighbours=['FJ1323','FJ1295','FJ1308','FJ1304','FJ1322','FJ1294','FJ1306','FJ1313','FJ1695M','FJ1290','FJ1300','FJ1310','FJ1321','FJ1293','FJ1330','FJ1288','FJ1311','FJ1319','FJ1318','FJ1326','FJ1325','FJ1296','FJ1283','FJ1315',INFRAORBITAL,'FJ3200','FJ3269','FJ3394','FJ3199','FJ3287','FJ3265','FJ3273'];
+ const sclera=registered.get('VH_M_sclera_L');
+ // nearest distance from a point to a triangle mesh (exact point-triangle distance)
+ const closest=(q,pos,ix)=>{let best=Infinity;for(let t=0;t<ix.length;t+=3){const a=ix[t]*3,b=ix[t+1]*3,c=ix[t+2]*3;
+   const A=[pos[a],pos[a+1],pos[a+2]],B=[pos[b],pos[b+1],pos[b+2]],Cc=[pos[c],pos[c+1],pos[c+2]];
+   if(Math.min(Math.abs(A[0]-q[0]),Math.abs(B[0]-q[0]),Math.abs(Cc[0]-q[0]))>Math.min(best,.02))continue;
+   const d=pointTriangle(q,A,B,Cc);if(d<best)best=d;}return best;};
+ const sub3=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+ function pointTriangle(p,a,b,c){
+  // Ericson, closest point on triangle
+  const ab=sub3(b,a),ac=sub3(c,a),ap=sub3(p,a),d1=dot3(ab,ap),d2=dot3(ac,ap);if(d1<=0&&d2<=0)return Math.hypot(...ap);
+  const bp=sub3(p,b),d3=dot3(ab,bp),d4=dot3(ac,bp);if(d3>=0&&d4<=d3)return Math.hypot(...bp);
+  const vc=d1*d4-d3*d2;if(vc<=0&&d1>=0&&d3<=0){const v=d1/(d1-d3);return Math.hypot(...sub3(p,a.map((x,k)=>x+ab[k]*v)));}
+  const cp=sub3(p,c),d5=dot3(ab,cp),d6=dot3(ac,cp);if(d6>=0&&d5<=d6)return Math.hypot(...cp);
+  const vb=d5*d2-d1*d6;if(vb<=0&&d2>=0&&d6<=0){const w=d2/(d2-d6);return Math.hypot(...sub3(p,a.map((x,k)=>x+ac[k]*w)));}
+  const va=d3*d6-d5*d4;if(va<=0&&d4-d3>=0&&d5-d6>=0){const w=(d4-d3)/((d4-d3)+(d5-d6));return Math.hypot(...sub3(p,b.map((x,k)=>x+(c[k]-b[k])*w)));}
+  const den=1/(va+vb+vc),v=vb*den,w=vc*den;return Math.hypot(...sub3(p,a.map((x,k)=>x+ab[k]*v+ac[k]*w)));
+ }
+ for(const [id,{radius:[r0,r1],paths}] of Object.entries(VEINS)){
+  const pieces=paths.map(points=>tubeMesh(points,r1,r0)),clear={};
+  // clearance along each centre line, sampled every 0.5 mm: distance to the surface of each neighbour minus the tube radius
+  for(const points of paths){
+   for(let i=0;i+1<points.length;i++){const [a,b]=[points[i],points[i+1]],len=Math.hypot(...sub3(b,a)),steps=Math.max(1,Math.ceil(len/.5));
+    for(let s=0;s<=steps;s++){const t=s/steps,q=toWorld(...a.map((v,k)=>v+(b[k]-v)*t)),r=r1*MM;
+     for(const n of [...neighbours,'VH_M_sclera_L']){const part=n==='VH_M_sclera_L'?{positions:sclera,indices:globeParts.find(g=>g.id===n).indices}:orbit.find(p=>p.id===n);const d=(closest(q,part.positions,part.indices)-r)/MM;if(!(n in clear)||d<clear[n])clear[n]=d;}}}
+  }
+  const worst=Object.entries(clear).sort((a,b)=>a[1]-b[1]).slice(0,4);
+  if(worst[0][1]<.2)throw new Error(`${id}: tube meets ${worst[0][0]} (clearance ${worst[0][1].toFixed(2)} mm)`);
+  const count=pieces.reduce((m,q)=>m+q.pos.length,0),positions=new Float32Array(count),indices=new Uint32Array(pieces.reduce((m,q)=>m+q.idx.length,0));
+  let v=0,i=0;for(const q of pieces){for(let k=0;k<q.pos.length;k+=3)positions.set(toWorld(q.pos[k],q.pos[k+1],q.pos[k+2]),v+k);for(const x of q.idx)indices[i++]=x+v/3;v+=q.pos.length;}
+  add(id,positions,vertexNormals(positions,indices),indices);
+  fitted[id]={built:'tube through the gaps of the orbit (schematic)',nearestMm:Object.fromEntries(worst.map(([n,d])=>[n,+d.toFixed(2)]))};
+ }
+}
 
 const bin=Buffer.concat(segments),gz=gzipSync(bin,{level:9});
 fs.mkdirSync(out,{recursive:true});
