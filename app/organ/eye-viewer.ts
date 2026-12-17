@@ -3,7 +3,7 @@ import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
 import {decodeModelResponse} from '../model-download';
 import {EYE_LAYERS, EYE_PARTS} from '../mj-eye-atlas';
 import {EYE_OPENINGS} from '../mj-eye-openings';
-import {EYE_MOVEMENTS, EYE_MUSCLE_IDS, followWeight, gazeQuaternion} from '../mj-eye-movement';
+import {EYE_FADE_LAYERS, EYE_MOVEMENTS, EYE_MUSCLE_IDS, fadedOpacity, followWeight, gazeQuaternion} from '../mj-eye-movement';
 import {peelStepOf, type EyePartInfo, type EyeView, type EyeViewState} from './eye-catalogue';
 
 /**
@@ -95,6 +95,10 @@ export function createEyeViewer(host: HTMLDivElement, cb: Callbacks) {
 
   // ---- camera
   let tween: {start: number; fromPosition: T.Vector3; fromTarget: T.Vector3; toPosition: T.Vector3; toTarget: T.Vector3} | null = null;
+  /** camera before a movement turned it to the front; dropped as soon as the user moves the camera, so it is only restored when untouched */
+  let beforeMovement: {position: T.Vector3; target: T.Vector3} | null = null;
+  /** 0–1: how far the eyelids, conjunctiva and lacrimal apparatus have faded out (eased towards 1 while a movement is shown) */
+  let fade = 0, fadeTarget = 0, fadeFrom = 0, fadeStart = 0;
   const sizeCanvas = () => {
     const w = host.clientWidth, h = Math.max(host.clientHeight, 1);
     camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h); invalidate();
@@ -143,10 +147,26 @@ export function createEyeViewer(host: HTMLDivElement, cb: Callbacks) {
     return true;
   };
   let markKey = '', lastMovement: string | null = null;
+  const covering = (r: Rec) => EYE_FADE_LAYERS.includes(r.info.layer);
+  /** Paints the opacity of a part; the covering layers follow `fade`. Switching a material between opaque and transparent is done only when it changes. */
+  const paintOpacity = (r: Rec, chosen: boolean, openingFaded: boolean) => {
+    const m = r.mesh.material;
+    const base = covering(r) && !chosen ? fadedOpacity(r.opacity, fade) : r.opacity;
+    const opacity = chosen ? Math.max(r.opacity, .9) : openingFaded ? Math.min(base, .07) : base, transparent = opacity < 1;
+    if (m.transparent !== transparent) {m.transparent = transparent; m.depthWrite = !transparent; m.needsUpdate = true;}
+    m.opacity = opacity;
+  };
+  let openingOn = false;
+  /** One step of the fade: only the covering parts are touched, so it stays cheap while the camera and the globe are also moving. */
+  const paintFade = () => {
+    for (const r of recs.values()) if (covering(r)) paintOpacity(r, r.info.id === state?.selectedId, openingOn && r.info.layer !== 0 && !(r.info.id === state?.selectedId));
+  };
   const apply = () => {
     if (!state || !loaded) return;
     const cutting = placePlane(), movement = EYE_MOVEMENTS.find(m => m.id === state!.movementId);
     const opening = state.openingsOpen ? EYE_OPENINGS.find(o => o.id === state!.openingId) : undefined;
+    openingOn = !!opening;
+    fadeTarget = movement ? 1 : 0;
     for (const r of recs.values()) {
       const chosen = r.info.id === state.selectedId, m = r.mesh.material;
       r.mesh.visible = visibleIn(r);
@@ -155,9 +175,7 @@ export function createEyeViewer(host: HTMLDivElement, cb: Callbacks) {
       const passing = !!opening?.contents.includes(r.info.id), faded = !!opening && !chosen && !passing && r.info.layer !== 0;
       m.color.copy(chosen ? SELECTED : passing ? OPENING_CONTENT : movement?.paralysed?.includes(r.info.id) ? PARALYSED : r.color);
       m.emissive.set(chosen ? '#193b18' : '#000000');
-      const opacity = chosen ? Math.max(r.opacity, .9) : faded ? Math.min(r.opacity, .07) : r.opacity, transparent = opacity < 1;
-      if (m.transparent !== transparent) {m.transparent = transparent; m.depthWrite = !transparent; m.needsUpdate = true;}
-      m.opacity = opacity;
+      paintOpacity(r, chosen, faded);
       const planes = cutting && !state.isolate ? [plane] : [];
       if ((m.clippingPlanes?.length ?? 0) !== planes.length) m.needsUpdate = true;
       m.clippingPlanes = planes;
@@ -167,7 +185,15 @@ export function createEyeViewer(host: HTMLDivElement, cb: Callbacks) {
     const nextKey = (state.openingsOpen ? 'on' : 'off') + '|' + (state.openingsOpen ? state.openingId ?? '' : '');
     if (nextKey !== markKey) {markKey = nextKey; markOpenings(state.openingsOpen ? EYE_OPENINGS.map(o => o.id) : [], state.openingsOpen ? state.openingId : null);}
     if ((movement?.id ?? null) !== lastMovement) {
-      lastMovement = movement?.id ?? null;
+      const was = lastMovement; lastMovement = movement?.id ?? null;
+      if (fadeTarget !== fade) {fadeFrom = fade; fadeStart = performance.now();}
+      if (movement && !was) {
+        // a movement starts: look at the eye from the front, and remember where the camera was
+        beforeMovement = {position: camera.position.clone(), target: controls.target.clone()};
+        frameParts(true, DIRECTIONS.front);
+      } else if (!movement && was && beforeMovement) {
+        tween = {start: performance.now(), fromPosition: camera.position.clone(), fromTarget: controls.target.clone(), toPosition: beforeMovement.position, toTarget: beforeMovement.target}; beforeMovement = null;
+      }
       const to = new T.Quaternion().fromArray(gazeQuaternion(movement?.rotation ?? {abduct: 0, elevate: 0, intort: 0})), pupil = movement?.pupil ?? 1;
       poseTween = {start: performance.now(), from: gaze.clone(), to, fromPupil: pupilSize, toPupil: pupil};
     }
@@ -195,7 +221,7 @@ export function createEyeViewer(host: HTMLDivElement, cb: Callbacks) {
       geometry.setIndex(new T.BufferAttribute(new Uint32Array(buffer, p.indices, p.indexCount), 1));
       geometry.computeBoundingBox();
       const mesh = new T.Mesh(geometry, standardMaterial(color, opacity));
-      mesh.userData.partId = p.id; if (opacity < 1) mesh.renderOrder = 100 - part.layer;
+      mesh.userData.partId = p.id; if (opacity < 1 || EYE_FADE_LAYERS.includes(part.layer)) mesh.renderOrder = 100 - part.layer;
       root.add(mesh);
       const info: EyePartInfo = {id: p.id, name: part.name, zh: part.zh, text: part.text, textZh: part.textZh, layer: part.layer, group: layer.name, groupZh: layer.zh};
       const rec: Rec = {info, mesh, center: geometry.boundingBox!.getCenter(new T.Vector3()), spread: new T.Vector3(), color, opacity};
@@ -271,7 +297,7 @@ export function createEyeViewer(host: HTMLDivElement, cb: Callbacks) {
 
   // ---- picking
   const raycaster = new T.Raycaster(), pointer = new T.Vector2(); let down: {x: number; y: number} | null = null;
-  const pointerDown = (e: PointerEvent) => {down = {x: e.clientX, y: e.clientY}; tween = null;};
+  const pointerDown = (e: PointerEvent) => {down = {x: e.clientX, y: e.clientY}; tween = null; beforeMovement = null;};
   const pointerUp = (e: PointerEvent) => {
     if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 7) {down = null; return;} down = null;
     const rect = canvas.getBoundingClientRect();
@@ -283,7 +309,7 @@ export function createEyeViewer(host: HTMLDivElement, cb: Callbacks) {
     const hit = raycaster.intersectObjects(candidates, false).find(i => !sectioned || plane.distanceToPoint(i.point) >= 0);
     cb.pick(hit ? String(hit.object.userData.partId) : null);
   };
-  const wheel = () => {tween = null;};
+  const wheel = () => {tween = null; beforeMovement = null;};
   canvas.addEventListener('pointerdown', pointerDown); canvas.addEventListener('pointerup', pointerUp); canvas.addEventListener('wheel', wheel, {passive: true});
 
   const animate = () => {
@@ -292,6 +318,10 @@ export function createEyeViewer(host: HTMLDivElement, cb: Callbacks) {
       const k = Math.min(1, (performance.now() - tween.start) / 420), e = 1 - Math.pow(1 - k, 3);
       camera.position.lerpVectors(tween.fromPosition, tween.toPosition, e); controls.target.lerpVectors(tween.fromTarget, tween.toTarget, e);
       if (k >= 1) tween = null; dirty = true;
+    }
+    if (fade !== fadeTarget) {
+      const k = Math.min(1, (performance.now() - fadeStart) / 380), e = 1 - Math.pow(1 - k, 3);
+      fade = k >= 1 ? fadeTarget : fadeFrom + (fadeTarget - fadeFrom) * e; paintFade(); dirty = true;
     }
     if (poseTween) {
       const k = Math.min(1, (performance.now() - poseTween.start) / 650), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
