@@ -534,3 +534,77 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .quiz-side-warning svg{flex:none;margin-top:2px}
 .quiz-side-warning b{color:#8a1f2b}
 .quiz-side-warning small{display:block;font-size:11px;color:#a1555d}
+
+/* Setup pages of Learn, Quiz and the mock exam (2026-12-17): the settings column is about 38 % and the scope column about 62 %; the settings run top to bottom with one small gap (no stretching to the height of the scope card); content-type chips hug their content (tick box beside the text); regions and organs are three columns; the start button stays at the bottom of the scope card, and only the list inside the card scrolls when the screen is too short. Single column on an iPad in portrait and on a phone. */
+@media(min-width:901px){
+  .quiz-setup-page{display:flex;flex-direction:column;overflow:hidden}
+  .quiz-setup-page>.quiz-setup-wide{flex:1 1 auto;min-height:0;width:100%;max-width:1680px;display:flex;flex-direction:column;gap:0;padding:18px 32px 20px}
+  .quiz-setup-wide>.quiz-intro-wide{flex:none;margin-bottom:12px}
+  .quiz-intro-wide>h1{margin:4px 0 6px;font-size:26px}
+  .quiz-setup-wide>.quiz-setup-split{flex:1 1 auto;min-height:0;grid-template-columns:minmax(0,38fr) minmax(0,62fr);grid-template-rows:minmax(0,1fr);gap:28px;align-items:stretch}
+  .quiz-setup-split>.quiz-setup-options{display:flex;flex-direction:column;justify-content:flex-start;gap:12px;padding:0 6px 0 0;min-height:0;overflow-y:auto}
+  .quiz-setup-options fieldset,.quiz-setup-options .quiz-options-row fieldset{margin:0}
+  .quiz-setup-options .quiz-options-row{gap:12px}
+  /* content types: an even grid, three columns, every cell the same size; tick box on the left, name in the middle, count on the right */
+  .quiz-setup-options .quiz-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .quiz-setup-options .quiz-category-grid>button{width:100%;height:var(--cell-h);min-height:0;padding:0 10px;gap:8px;justify-content:flex-start;border:1px solid var(--quiz-line);border-radius:var(--cell-r);background:#fff}
+  .quiz-setup-options .quiz-category-grid>button>.quiz-checkbox{order:-1;flex:none}
+  .quiz-setup-options .quiz-category-grid>button>i{display:none}
+  .quiz-setup-options .quiz-category-grid>button>span:not(.quiz-count):not(.quiz-checkbox){display:flex;align-items:baseline;gap:6px;min-width:0;flex:1;white-space:nowrap;line-height:1.2}
+  .quiz-setup-options .quiz-category-grid>button>span:not(.quiz-count):not(.quiz-checkbox)>small{display:inline;flex:1 1 0;min-width:0;margin:0;overflow:hidden;text-overflow:ellipsis}
+  .quiz-setup-options .quiz-category-grid>button>.quiz-count{margin-left:auto;min-width:1.6em;text-align:right;flex:none}
+  .quiz-region-group .quiz-setup-regions{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .quiz-setup-split>.quiz-setup-scopecard{display:flex;flex-direction:column;align-self:start;max-height:100%;min-height:0;padding:14px 20px 14px}
+  .quiz-setup-scopecard>.quiz-setup-scope{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+  .quiz-setup-scopecard>.quiz-start-row{flex:none;margin-top:12px;padding-top:14px}
+  .quiz-region-groups{gap:10px}
+  .quiz-setup-scopecard .quiz-app .setup-region-main,.quiz-setup-scopecard .setup-region-main{min-height:40px;padding:5px 10px;gap:9px}
+  .quiz-setup-scopecard .setup-expand{width:40px;min-height:38px}
+  .quiz-setup-scopecard .quiz-setup-regions{gap:6px}
+  .quiz-setup-scopecard .quiz-region-group-title{margin-bottom:6px}
+  .quiz-intro-wide>p,.quiz-intro-wide>ul{font-size:12px;line-height:1.55;margin:0 0 2px}
+  .quiz-intro-wide>.exam-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:2px 0 4px;padding-left:16px;font-size:12px;line-height:1.5}
+  .quiz-setup-scopecard .setup-region-main{min-height:32px;padding:3px 10px}
+  .quiz-setup-scopecard .setup-region-main small{display:inline;margin:0 0 0 6px}
+  .quiz-setup-scopecard .setup-expand{min-height:30px}
+  .quiz-setup-scopecard>.quiz-start-row{margin-top:8px;padding-top:10px}
+  .quiz-setup-wide>.quiz-intro-wide>.quiz-kicker{display:none}
+  .quiz-setup-scopecard .setup-region-main>span:not(.quiz-checkbox){display:flex;align-items:baseline;gap:6px;min-width:0;flex:1;white-space:nowrap}
+  .quiz-setup-scopecard .setup-region-main small{flex:1 1 0;min-width:0;margin:0;overflow:hidden;text-overflow:ellipsis}
+  .quiz-hub-content .quiz-intro-wide>h1{font-size:26px}
+  .quiz-hub-regions .quiz-hub-card{min-height:58px;padding:8px 16px;border-radius:14px}
+  .quiz-hub-regions .quiz-hub-text{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+  .quiz-hub-regions .quiz-hub-text>b{font-size:15px}
+  .quiz-hub-regions .quiz-hub-text>em{flex-basis:100%;font-size:11px}
+  .quiz-hub-regions.quiz-setup-bigcard{padding:18px 22px 22px}
+  .quiz-hub-regions .quiz-region-groups{gap:10px}
+  .quiz-hub-regions .quiz-region-group-title{margin:6px 0 8px;font-size:13px}
+}
+/* The line "此範圍共 N 題" (Quiz) and "已選 … 共 N 題" (mock exam) sits beside the start button, so the count is always in view while the list above scrolls */
+.quiz-setup-scopecard>.quiz-start-row{justify-content:space-between}
+.quiz-start-row>.quiz-start-text{flex:1;min-width:0}
+.quiz-start-row>.quiz-start-text>p{margin:0;font-size:12px;color:var(--quiz-muted)}
+.quiz-start-row .quiz-start-warn{display:flex;align-items:center;gap:5px;margin-top:2px;color:#a13f50}
+@media(max-width:900px){.quiz-start-row>.quiz-start-text{flex-basis:100%;margin-bottom:6px}}
+
+@media(min-width:901px){
+  .quiz-setup-wide{--cell-h:36px;--cell-r:10px;--head-gap:8px}
+  .quiz-setup-options legend,.quiz-setup-scopecard legend{margin-bottom:var(--head-gap)}
+  .quiz-setup-options .quiz-level-grid>button{border-radius:var(--cell-r)}
+  .quiz-setup-scopecard .setup-region{border-radius:var(--cell-r);border:1px solid var(--quiz-line)}
+  .quiz-setup-scopecard .setup-region-main{min-height:var(--cell-h)}
+  .quiz-setup-scopecard .setup-expand{min-height:calc(var(--cell-h) - 2px);border-radius:0 var(--cell-r) var(--cell-r) 0}
+  .quiz-setup-scopecard .quiz-region-group-title{margin:0 0 var(--head-gap)}
+  .quiz-setup-wide>.quiz-setup-split{flex:0 1 auto;align-items:stretch}
+  .quiz-setup-split>.quiz-setup-scopecard{align-self:stretch}
+}
+@media(min-width:901px){
+  /* tops line up: the first card of the settings column (below its 20 px heading) and the white scope card start at the same height */
+  .quiz-setup-split>.quiz-setup-scopecard{margin-top:calc(20px + var(--head-gap))}
+  /* intro text on one line where it fits */
+  .quiz-setup-wide>.quiz-intro-wide{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px}
+  .quiz-setup-wide>.quiz-intro-wide>h1{flex-basis:100%}
+  .quiz-setup-wide>.quiz-intro-wide>.exam-rules{flex-basis:100%}
+  /* Quiz: the extra height of the scope card is shared evenly between the sections of the settings column, so its last line ends level with the card */
+  .quiz-setup-page:not(.exam-setup-page) .quiz-setup-split>.quiz-setup-options{justify-content:space-between}
+}
