@@ -25,7 +25,7 @@ export const EYE_LAYERS:EyeLayer[] = [
  {name:'Lacrimal apparatus',zh:'淚器',color:'#6fb3ad'},
  {name:'Extraocular muscles',zh:'眼外肌',color:'#a85b50'},
  {name:'Orbital nerves',zh:'眼眶神經',color:'#d8b565'},
- {name:'Ophthalmic artery',zh:'眼動脈',color:'#c05245'},
+ {name:'Orbital vessels',zh:'眼眶血管',color:'#c05245'},
  {name:'Optic nerve & visual pathway',zh:'視神經與視覺路徑',color:'#e9cf86'},
  {name:'Fibrous coat',zh:'纖維層',color:'#f1efe9'},
  {name:'Aqueous outflow',zh:'房水排出路徑',color:'#6f98c9'},
@@ -226,6 +226,12 @@ export const EYE_PARTS:Record<string,EyePart> = {
  FJ1695M:{name:'Ophthalmic artery',zh:'眼動脈',layer:5,
   text:'Branch of the internal carotid artery, given off after that artery leaves the cavernous sinus. It runs with the optic nerve and enters the orbit through the optic canal below the optic nerve. Its branches include the central artery of the retina, which supplies the inner retina, and the posterior ciliary arteries, which supply the choroid and the outer retina; the lacrimal, supraorbital and ethmoidal arteries also arise from it. These branches are not modelled separately.',
   textZh:'內頸動脈離開海綿竇之後發出的分支，與視神經同行，在其下方經視神經管進入眼眶。分支包括供應視網膜內層的視網膜中央動脈、供應脈絡膜與視網膜外層的後睫動脈，以及淚腺、眶上與篩動脈等（本模型未個別呈現）。'},
+ 'superior-ophthalmic-vein':{name:'Superior ophthalmic vein',zh:'上眼靜脈',layer:5,color:'#3f6fc4',
+  text:'Schematic model; its path and calibre are simplified to fit between the structures of this model. The main vein of the orbit. It begins at the upper medial corner of the orbit, where it joins the angular vein of the face, runs back above the optic nerve under the superior rectus, and leaves through the superior orbital fissure outside the common tendinous ring to end in the cavernous sinus. It drains the eyeball, the extraocular muscles and the eyelids. Its veins have no valves, so an infection of the face can spread along it into the cavernous sinus.',
+  textZh:'示意模型，路徑與粗細經過簡化，以配合本模型中相鄰的構造。眼眶的主要靜脈：起於眼眶內上角，在此與面部的內眥靜脈相連，於上直肌下方、視神經上方向後走，由上眶裂在總腱環外側穿出，注入海綿竇。收集眼球、眼外肌與眼瞼的血液。這些靜脈沒有瓣膜，面部的感染可沿它蔓延到海綿竇。'},
+ 'inferior-ophthalmic-vein':{name:'Inferior ophthalmic vein',zh:'下眼靜脈',layer:5,color:'#5a86d6',
+  text:'Schematic model; its path and calibre are simplified to fit between the structures of this model, so in this model it runs on the lateral side of the inferior rectus. It begins in a venous network at the front of the orbital floor, collects blood from the inferior rectus, the inferior oblique, the lacrimal sac and the lower eyelid, and runs back on the floor. It communicates through the inferior orbital fissure with the pterygoid venous plexus (the part shown here); it usually also ends in the cavernous sinus, either directly or by joining the superior ophthalmic vein (not modelled).',
+  textZh:'示意模型，路徑與粗細經過簡化，以配合本模型中相鄰的構造，因此在本模型中走在下直肌的外側。起於眶底前部的靜脈網，收集下直肌、下斜肌、淚囊與下眼瞼的血液，沿眶底向後走；經下眶裂與翼靜脈叢相通（模型呈現的就是這一段），通常也直接或併入上眼靜脈後注入海綿竇（本模型未呈現）。'},
 
  // ---- Visual pathway
  FJ1313:{name:'Optic nerve',zh:'視神經',layer:6,

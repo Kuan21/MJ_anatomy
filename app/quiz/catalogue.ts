@@ -255,7 +255,7 @@ const EYE_SECTIONS: QuizSectionDef[] = [
   {id: 'orbit', label: '眼眶骨', english: 'Bony orbit', range: EYE_RANGE},
   {id: 'adnexa', label: '眼瞼與淚器', english: 'Eyelids and lacrimal apparatus', range: EYE_RANGE},
   {id: 'muscles', label: '眼外肌', english: 'Extraocular muscles', range: EYE_RANGE},
-  {id: 'nerves', label: '眼眶神經與眼動脈', english: 'Orbital nerves and ophthalmic artery', range: EYE_RANGE},
+  {id: 'nerves', label: '眼眶神經與血管', english: 'Orbital nerves and vessels', range: EYE_RANGE},
   {id: 'visual', label: '視神經與視覺路徑', english: 'Optic nerve and visual pathway', range: EYE_RANGE},
   {id: 'wall', label: '眼球壁', english: 'Wall of the eyeball', range: EYE_RANGE},
   {id: 'retina', label: '視網膜', english: 'Retina', range: EYE_RANGE},
