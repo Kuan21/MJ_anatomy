@@ -109,9 +109,11 @@ export default function ExamPage() {
           <RegionPicker regions={setup.regions} open={open} setOpen={setOpen} onRegion={id => update({regions: toggleRegionIn(setup.regions, id)})} onSection={(id, sec) => update({regions: toggleSectionIn(setup.regions, id, sec)})}/>
         </fieldset>
         {problem && <div className="quiz-error" role="alert">{problem}</div>}
-        <p className="quiz-pool-note" role="status">{chosen.length ? `已選 ${chosen.length} 個區域，共 ${setup.count} 題，每題 ${setup.seconds} 秒（約 ${clock(setup.count * setup.seconds)}）` : '請先選擇至少一個區域。'}</p>
         </div>
-        <div className="quiz-start-row"><button data-slot="quiz-button" className="quiz-primary" disabled={!chosen.length || !setup.categories.length || phase === 'loading'} onClick={() => void begin()}>{phase === 'loading' ? (prep.total ? `準備考試 ${prep.done} / ${prep.total}` : '正在準備題庫…') : '開始考試'} <ArrowRight size={18}/></button></div>
+        <div className="quiz-start-row"><div className="quiz-start-text">
+          <p className="quiz-pool-note" role="status">{chosen.length ? `已選 ${chosen.length} 個區域，共 ${setup.count} 題，每題 ${setup.seconds} 秒（約 ${clock(setup.count * setup.seconds)}）` : '請先選擇至少一個區域。'}</p>
+        </div>
+          <button data-slot="quiz-button" className="quiz-primary" disabled={!chosen.length || !setup.categories.length || phase === 'loading'} onClick={() => void begin()}>{phase === 'loading' ? (prep.total ? `準備考試 ${prep.done} / ${prep.total}` : '正在準備題庫…') : '開始考試'} <ArrowRight size={18}/></button></div>
       </section>
       </div>
     </div>
