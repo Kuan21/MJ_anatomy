@@ -38,7 +38,7 @@ export interface EyeViewState {
  */
 export const EYE_PEEL: {layers: number[]; en: string; zh: string}[] = [
   {layers: [0, 1, 2], en: 'Eyelids, conjunctiva, lacrimal apparatus', zh: '眼瞼與結膜、淚器'},
-  {layers: [3, 4, 5], en: 'Extraocular muscles, orbital nerves, ophthalmic artery', zh: '眼外肌、眼眶神經、眼動脈'},
+  {layers: [3, 4, 5], en: 'Extraocular muscles, orbital nerves and vessels', zh: '眼外肌、眼眶神經與血管'},
   {layers: [7, 8], en: 'Fibrous coat (sclera and cornea), aqueous outflow', zh: '纖維層（鞏膜與角膜）、房水排出路徑'},
   {layers: [9, 12], en: 'Iris and ciliary body, choroid', zh: '虹膜與睫狀體、脈絡膜'},
   {layers: [13, 14], en: 'Retina and its landmarks', zh: '視網膜與視網膜標誌'},
