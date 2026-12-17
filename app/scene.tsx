@@ -83,7 +83,7 @@ export default function AnatomyScene({atlas,state,onSelect,onClear,onLabelPick,o
   const failedSupplementary:SupplementaryTask[]=[];
   let renderer:T.WebGLRenderer;
   try{renderer=new T.WebGLRenderer({antialias:!lowPower,alpha:false,powerPreference:'high-performance'});}catch{onError('這個瀏覽器無法啟動 3D 檢視器，請改用支援 WebGL 的瀏覽器。');return;}
-  renderer.setPixelRatio(dprNow);renderer.setClearColor('#cbd2d6');renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;el.appendChild(renderer.domElement);
+  renderer.setPixelRatio(dprNow);renderer.setClearColor('#cbd2d6');renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.localClippingEnabled=true;el.appendChild(renderer.domElement);
   renderer.domElement.setAttribute('aria-label','互動式人體解剖：拖曳旋轉、捏合或滾輪縮放、點選構造查看說明。');
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(34,1,.005,100),controls=new OrbitControls(camera,renderer.domElement);
   type NerveMesh=T.Mesh<T.BufferGeometry,T.MeshStandardMaterial>;
@@ -174,12 +174,25 @@ export default function AnatomyScene({atlas,state,onSelect,onClear,onLabelPick,o
   // Nerve materials are shared (Bug Audit P3-11): one MeshStandardMaterial per look (base / vein / spinal cord / selected / hovered) × drag-preview flag × special-region flag ×
   // lifted-when-selected, instead of one per nerve mesh. The shader needs the two flags as uniforms, and a uniform belongs to the material, so each flag value is its own material;
   // a mesh switches material when its state changes (a swap, not a per-mesh clone). All variants compile to the same program.
-  type NerveLook={color:number;emissive:number;intensity:number;lift:boolean;preview:0|1;range:0|1};
+  // The 頭頸 view draws a nerve-layer mesh whole when it belongs to the head (spinal cord, vagus, phrenic, sympathetic trunk, cervical nerves), so those meshes ran on
+  // down the trunk. In that view they are cut at the root of the neck: an oblique plane from the top of the manubrium (jugular notch) in front to the C7/T1 disc
+  // behind. Only the nerve layer is cut; the atlas parts are already chosen whole by level, and other views and the whole body are unchanged.
+  const neckBasePlane=(()=>{
+   const box=(re:RegExp)=>atlas.parts.find(p=>p.system==='skeletal'&&re.test(p.name))?.bounds;
+   const man=box(/^manubrium$/i),c7=box(/^seventh cervical vertebra$/i),t1=box(/^first thoracic vertebra$/i);
+   const front=man?[man[1][1],(man[0][2]+man[1][2])/2]:[1.403,.055];
+   const back=c7&&t1?[(c7[0][1]+t1[1][1])/2,(c7[1][2]+t1[0][2])/2]:[1.449,-.045];
+   // normal (0,1,k) with k = -dy/dz keeps the side above the line through both points
+   const k=-(back[0]-front[0])/(back[1]-front[1]),n=new T.Vector3(0,1,k).normalize();
+   return new T.Plane(n,-n.dot(new T.Vector3(0,front[0],front[1])));
+  })();
+  type NerveLook={color:number;emissive:number;intensity:number;lift:boolean;preview:0|1;range:0|1;clip?:0|1};
   const nerveMaterials=new Map<string,T.MeshStandardMaterial>();
   const nerveMaterialFor=(look:NerveLook)=>{
-   const key=`${look.color}|${look.emissive}|${look.intensity}|${look.lift?1:0}|${look.preview}|${look.range}`;let material=nerveMaterials.get(key);if(material)return material;
+   const key=`${look.color}|${look.emissive}|${look.intensity}|${look.lift?1:0}|${look.preview}|${look.range}|${look.clip?1:0}`;let material=nerveMaterials.get(key);if(material)return material;
    const {preview,range}=look;
    material=new T.MeshStandardMaterial({color:look.color,metalness:0,roughness:.42,emissive:look.emissive,emissiveIntensity:look.intensity,depthTest:true,depthWrite:true,transparent:false,opacity:1,polygonOffset:look.lift,polygonOffsetFactor:look.lift?-4:0,polygonOffsetUnits:look.lift?-4:0});
+   if(look.clip)material.clippingPlanes=[neckBasePlane];
    material.customProgramCacheKey=()=>'mj-nerve';
    material.onBeforeCompile=shader=>{shader.uniforms.paletteState={value:paletteTexture};shader.uniforms.paletteWidth={value:PALETTE_WIDTH};shader.uniforms.nervePreview={value:preview};Object.assign(shader.uniforms,rangeU,{rangeSel:{value:range}});
       // inside a special region's sphere a picked nerve glows with a bright outline; outside it fades back to pale
@@ -1110,7 +1123,7 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
    if(!nerveRoot.visible||!selectNerve.current)return null;
    const rect=renderer.domElement.getBoundingClientRect();pointer.set((clientX-rect.left)/rect.width*2-1,-(clientY-rect.top)/rect.height*2+1);raycaster.setFromCamera(pointer,camera);
    let nearest=Infinity,found:NerveMesh|null=null;
-   for(const mesh of nerveMeshes){if(!mesh.visible)continue;const hits=raycaster.intersectObject(mesh,false);if(hits[0]&&hits[0].distance<nearest){nearest=hits[0].distance;found=mesh;}}
+   for(const mesh of nerveMeshes){if(!mesh.visible)continue;const clip=mesh.material.clippingPlanes?.[0];const hit=raycaster.intersectObject(mesh,false).find(h=>!clip||clip.distanceToPoint(h.point)>=0);if(hit&&hit.distance<nearest){nearest=hit.distance;found=mesh;}}
    return found?{name:found.name,distance:nearest}:null;
   };
   const pickJointAt=(clientX:number,clientY:number)=>{
@@ -1342,6 +1355,8 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
      const isPathNerve=!isSelectedNerve&&pathNow.nerves.has(plainName(name));
      const look:NerveLook=isSelectedNerve?{color:SELECT_COLOR,emissive:SELECT_COLOR,intensity:.4,lift:true,preview:0,range:0}:isPathNerve?{color:PATH_COLOR,emissive:PATH_COLOR,intensity:.3,lift:false,preview:0,range:0}:isHoverNerve?{color:HOVER_COLOR,emissive:HOVER_COLOR,intensity:.3,lift:false,preview:0,range:0}:{...base,lift:false,preview:0,range:0};
      look.preview=(o.userData.previewFlag as {value:number}|undefined)?.value?1:0;look.range=ranged?1:0;
+     // 頭頸 view: a head-bound nerve stops at the root of the neck (a nerve picked from elsewhere stays whole)
+     look.clip=ctx.bodyArea==='head'&&s.bodyMotion?.region!=='spine'&&boundRegion==='head'?1:0;
      const want=nerveMaterialFor(look);if((o as T.Mesh).material!==want){(o as T.Mesh).material=want;dirty=true;}
     });
    }
