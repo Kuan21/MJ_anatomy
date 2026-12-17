@@ -545,11 +545,14 @@ button.quiz-review-item:hover{background:#f4f7f9}
   .quiz-setup-split>.quiz-setup-options{display:flex;flex-direction:column;justify-content:flex-start;gap:12px;padding:0 6px 0 0;min-height:0;overflow-y:auto}
   .quiz-setup-options fieldset,.quiz-setup-options .quiz-options-row fieldset{margin:0}
   .quiz-setup-options .quiz-options-row{gap:12px}
-  .quiz-setup-options .quiz-category-grid{display:flex;flex-wrap:wrap;gap:6px}
-  .quiz-setup-options .quiz-category-grid>button{flex:0 0 auto;width:auto;min-height:0;padding:6px 11px;gap:7px}
-  .quiz-setup-options .quiz-category-grid>button>.quiz-count{margin-left:2px}
-  .quiz-setup-options .quiz-category-grid>button>.quiz-checkbox{order:-1;margin-right:-1px}
+  /* content types: an even grid, three columns, every cell the same size; tick box on the left, name in the middle, count on the right */
+  .quiz-setup-options .quiz-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .quiz-setup-options .quiz-category-grid>button{width:100%;height:var(--cell-h);min-height:0;padding:0 10px;gap:8px;justify-content:flex-start;border:1px solid var(--quiz-line);border-radius:var(--cell-r);background:#fff}
+  .quiz-setup-options .quiz-category-grid>button>.quiz-checkbox{order:-1;flex:none}
   .quiz-setup-options .quiz-category-grid>button>i{display:none}
+  .quiz-setup-options .quiz-category-grid>button>span:not(.quiz-count):not(.quiz-checkbox){display:flex;align-items:baseline;gap:6px;min-width:0;flex:1;white-space:nowrap;line-height:1.2}
+  .quiz-setup-options .quiz-category-grid>button>span:not(.quiz-count):not(.quiz-checkbox)>small{display:inline;flex:1 1 0;min-width:0;margin:0;overflow:hidden;text-overflow:ellipsis}
+  .quiz-setup-options .quiz-category-grid>button>.quiz-count{margin-left:auto;min-width:1.6em;text-align:right;flex:none}
   .quiz-region-group .quiz-setup-regions{grid-template-columns:repeat(3,minmax(0,1fr))}
   .quiz-setup-split>.quiz-setup-scopecard{display:flex;flex-direction:column;align-self:start;max-height:100%;min-height:0;padding:14px 20px 14px}
   .quiz-setup-scopecard>.quiz-setup-scope{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
@@ -583,3 +586,25 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .quiz-start-row>.quiz-start-text>p{margin:0;font-size:12px;color:var(--quiz-muted)}
 .quiz-start-row .quiz-start-warn{display:flex;align-items:center;gap:5px;margin-top:2px;color:#a13f50}
 @media(max-width:900px){.quiz-start-row>.quiz-start-text{flex-basis:100%;margin-bottom:6px}}
+
+@media(min-width:901px){
+  .quiz-setup-wide{--cell-h:36px;--cell-r:10px;--head-gap:8px}
+  .quiz-setup-options legend,.quiz-setup-scopecard legend{margin-bottom:var(--head-gap)}
+  .quiz-setup-options .quiz-level-grid>button{border-radius:var(--cell-r)}
+  .quiz-setup-scopecard .setup-region{border-radius:var(--cell-r);border:1px solid var(--quiz-line)}
+  .quiz-setup-scopecard .setup-region-main{min-height:var(--cell-h)}
+  .quiz-setup-scopecard .setup-expand{min-height:calc(var(--cell-h) - 2px);border-radius:0 var(--cell-r) var(--cell-r) 0}
+  .quiz-setup-scopecard .quiz-region-group-title{margin:0 0 var(--head-gap)}
+  .quiz-setup-wide>.quiz-setup-split{flex:0 1 auto;align-items:stretch}
+  .quiz-setup-split>.quiz-setup-scopecard{align-self:stretch}
+}
+@media(min-width:901px){
+  /* tops line up: the first card of the settings column (below its 20 px heading) and the white scope card start at the same height */
+  .quiz-setup-split>.quiz-setup-scopecard{margin-top:calc(20px + var(--head-gap))}
+  /* intro text on one line where it fits */
+  .quiz-setup-wide>.quiz-intro-wide{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px}
+  .quiz-setup-wide>.quiz-intro-wide>h1{flex-basis:100%}
+  .quiz-setup-wide>.quiz-intro-wide>.exam-rules{flex-basis:100%}
+  /* Quiz: the extra height of the scope card is shared evenly between the sections of the settings column, so its last line ends level with the card */
+  .quiz-setup-page:not(.exam-setup-page) .quiz-setup-split>.quiz-setup-options{justify-content:space-between}
+}
