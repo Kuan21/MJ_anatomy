@@ -138,5 +138,8 @@ export default function abdomenVessels(U, built = []) {
         {origin: ['Deep veins of the abdominal wall muscles along the iliac crest (usually two veins with the deep circumflex iliac artery, joining into one near the end)', '沿髂脊的腹壁肌肉深靜脈（通常兩條伴行深旋髂動脈，近末端合為一條）'], course: ['Runs forwards along the inner side of the iliac crest to the anterior superior iliac spine, then medially behind the inguinal ligament, crossing in front of the external iliac artery, and ends in the external iliac vein', '沿髂脊內側向前走到髂前上棘，再於腹股溝韌帶後方向內走，越過外髂動脈前面，注入外髂靜脈'], supply: ['The lower lateral abdominal wall muscles, iliacus and the iliac crest', '下外側腹壁肌肉、髂肌與髂脊']});
     }
   }
+  // Free ends are rounded for these three as well (scripts/prepare-paokao.mjs reads roundEnds): the oesophageal vein and the lumbar azygos vein lie at chest height, which the end rounding skipped, and the end of the median sacral artery
+  // lies beside the median sacral vein, which made the planner take it for a joint. Only a vessel of the same kind counts as a joint for them.
+  for (const s of out) if (/^(?:Esophageal vein|Median sacral artery|Lumbar azygos vein)$/.test(s.name)) s.roundEnds = true;
   return out;
 }
