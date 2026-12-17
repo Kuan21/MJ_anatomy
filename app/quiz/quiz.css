@@ -534,3 +534,46 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .quiz-side-warning svg{flex:none;margin-top:2px}
 .quiz-side-warning b{color:#8a1f2b}
 .quiz-side-warning small{display:block;font-size:11px;color:#a1555d}
+
+/* Setup pages of Learn, Quiz and the mock exam (2026-12-17): the settings column is about 38 % and the scope column about 62 %; the settings run top to bottom with one small gap (no stretching to the height of the scope card); content-type chips hug their content (tick box beside the text); regions and organs are three columns; the start button stays at the bottom of the scope card, and only the list inside the card scrolls when the screen is too short. Single column on an iPad in portrait and on a phone. */
+@media(min-width:901px){
+  .quiz-setup-page{display:flex;flex-direction:column;overflow:hidden}
+  .quiz-setup-page>.quiz-setup-wide{flex:1 1 auto;min-height:0;width:100%;max-width:1680px;display:flex;flex-direction:column;gap:0;padding:18px 32px 20px}
+  .quiz-setup-wide>.quiz-intro-wide{flex:none;margin-bottom:12px}
+  .quiz-intro-wide>h1{margin:4px 0 6px;font-size:26px}
+  .quiz-setup-wide>.quiz-setup-split{flex:1 1 auto;min-height:0;grid-template-columns:minmax(0,38fr) minmax(0,62fr);grid-template-rows:minmax(0,1fr);gap:28px;align-items:stretch}
+  .quiz-setup-split>.quiz-setup-options{display:flex;flex-direction:column;justify-content:flex-start;gap:12px;padding:0 6px 0 0;min-height:0;overflow-y:auto}
+  .quiz-setup-options fieldset,.quiz-setup-options .quiz-options-row fieldset{margin:0}
+  .quiz-setup-options .quiz-options-row{gap:12px}
+  .quiz-setup-options .quiz-category-grid{display:flex;flex-wrap:wrap;gap:6px}
+  .quiz-setup-options .quiz-category-grid>button{flex:0 0 auto;width:auto;min-height:0;padding:6px 11px;gap:7px}
+  .quiz-setup-options .quiz-category-grid>button>.quiz-count{margin-left:2px}
+  .quiz-setup-options .quiz-category-grid>button>.quiz-checkbox{order:-1;margin-right:-1px}
+  .quiz-setup-options .quiz-category-grid>button>i{display:none}
+  .quiz-region-group .quiz-setup-regions{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .quiz-setup-split>.quiz-setup-scopecard{display:flex;flex-direction:column;align-self:start;max-height:100%;min-height:0;padding:14px 20px 14px}
+  .quiz-setup-scopecard>.quiz-setup-scope{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+  .quiz-setup-scopecard>.quiz-start-row{flex:none;margin-top:12px;padding-top:14px}
+  .quiz-region-groups{gap:10px}
+  .quiz-setup-scopecard .quiz-app .setup-region-main,.quiz-setup-scopecard .setup-region-main{min-height:40px;padding:5px 10px;gap:9px}
+  .quiz-setup-scopecard .setup-expand{width:40px;min-height:38px}
+  .quiz-setup-scopecard .quiz-setup-regions{gap:6px}
+  .quiz-setup-scopecard .quiz-region-group-title{margin-bottom:6px}
+  .quiz-intro-wide>p,.quiz-intro-wide>ul{font-size:12px;line-height:1.55;margin:0 0 2px}
+  .quiz-intro-wide>.exam-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:2px 0 4px;padding-left:16px;font-size:12px;line-height:1.5}
+  .quiz-setup-scopecard .setup-region-main{min-height:32px;padding:3px 10px}
+  .quiz-setup-scopecard .setup-region-main small{display:inline;margin:0 0 0 6px}
+  .quiz-setup-scopecard .setup-expand{min-height:30px}
+  .quiz-setup-scopecard>.quiz-start-row{margin-top:8px;padding-top:10px}
+  .quiz-setup-wide>.quiz-intro-wide>.quiz-kicker{display:none}
+  .quiz-setup-scopecard .setup-region-main>span:not(.quiz-checkbox){display:flex;align-items:baseline;gap:6px;min-width:0;flex:1;white-space:nowrap}
+  .quiz-setup-scopecard .setup-region-main small{flex:1 1 0;min-width:0;margin:0;overflow:hidden;text-overflow:ellipsis}
+  .quiz-hub-content .quiz-intro-wide>h1{font-size:26px}
+  .quiz-hub-regions .quiz-hub-card{min-height:58px;padding:8px 16px;border-radius:14px}
+  .quiz-hub-regions .quiz-hub-text{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+  .quiz-hub-regions .quiz-hub-text>b{font-size:15px}
+  .quiz-hub-regions .quiz-hub-text>em{flex-basis:100%;font-size:11px}
+  .quiz-hub-regions.quiz-setup-bigcard{padding:18px 22px 22px}
+  .quiz-hub-regions .quiz-region-groups{gap:10px}
+  .quiz-hub-regions .quiz-region-group-title{margin:6px 0 8px;font-size:13px}
+}
