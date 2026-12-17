@@ -8,7 +8,7 @@ import {namingPool} from './level2';
 import {useCatalogues} from './use-catalogue';
 import './quiz.css';
 
-/** Quiz: the setup screen. Regions come from the question data; sections of several regions can be mixed, the kinds of structure are a multi-choice, the count is free, and the setup is remembered. */
+/** Quiz: the setup screen (shared layout with the mock exam and learn: settings left about 38%, scope right about 62%, the start bar stays at the bottom of the screen). Regions come from the question data; sections of several regions can be mixed, the kinds of structure are a multi-choice, the count is free, and the setup is remembered. */
 export default function QuizSetupPage() {
   const [setup, setSetup] = useState<QuizSetup>(() => loadSetup()), [open, setOpen] = useState<string[]>([]), [custom, setCustom] = useState('');
   useEffect(() => {document.title = 'Quiz · MJ Anatomy';}, []);
@@ -42,11 +42,11 @@ export default function QuizSetupPage() {
       <ModeNav current="quiz"/>
       <span className="quiz-header-tag">自選範圍</span>
     </header>
-    <div className="quiz-setup-content quiz-setup-wide">
+    <div className="quiz-setup-content quiz-setup-wide quiz-setup-layout">
       <section className="quiz-intro quiz-intro-wide">
         <div className="quiz-kicker"><Target size={15}/> CHECK YOURSELF</div>
         <h1 tabIndex={-1}>想考哪些範圍？</h1>
-        <p>左邊選怎樣考，右邊選考哪裡：可以同時選多個區域、區段與多種構造，題目由選好的範圍隨機抽出、不重複。作答沒有提示，隨時可以提早結束，做過的題目照樣計分。</p>
+        <p>設定怎樣考，再選考哪裡：可以同時選多個區域、區段與多種構造，題目由選好的範圍隨機抽出、不重複。作答沒有提示，隨時可以提早結束，做過的題目照樣計分。</p>
         <p className="quiz-scope">還沒學過這個區域？先到<a href="#/learn">學習</a>走一遍關卡，再回來檢測。</p>
       </section>
       <div className="quiz-setup-split">
@@ -77,16 +77,18 @@ export default function QuizSetupPage() {
         <label className="quiz-context-toggle setup-remember"><input type="checkbox" checked={setup.remember} onChange={e => update({remember: e.target.checked})}/>記住這次的設定，下次預設用回</label>
         </div>
       <section className="quiz-setup-card quiz-setup-scopecard" aria-label="設定 Quiz">
-          <div className="quiz-setup-scope">
         <fieldset><legend>範圍 <small>可多選區域、器官與區段</small></legend>
           <RegionPicker regions={setup.regions} open={open} setOpen={setOpen} onRegion={toggleRegion} onSection={toggleSection}/>
         </fieldset>
         {failed.length > 0 && <div className="quiz-error" role="alert">{failed.map(id => QUIZ_REGIONS[id].label).join('、')}的題庫未能載入。<button data-slot="quiz-button" onClick={reload}>重新載入</button></div>}
-        <p className={`quiz-pool-note quiz-scope-count ${total || !chosen.length ? '' : 'is-empty'}`} role="status" aria-live="polite" data-count={total}>{!chosen.length ? '請先選擇至少一個區域。' : waiting ? '正在準備題庫…' : total ? <>此範圍共 <b>{total}</b> 題，本回抽 <b>{asked}</b> 題</> : '此範圍暫無題目，請調整區段、內容類型或左右側。'}</p>
-          </div>
-        <div className="quiz-start-row"><button data-slot="quiz-button" className="quiz-primary" disabled={!total || waiting || !setup.categories.length} onClick={start}>開始測驗 <ArrowRight size={18}/></button>
-          {!setup.categories.length && <p><AlertCircle size={13}/> 請至少選一種內容類型。</p>}</div>
       </section>
+      </div>
+      <div className="quiz-start-row quiz-start-bar">
+        <div className="quiz-start-text">
+          <p className={`quiz-pool-note quiz-scope-count ${total || !chosen.length ? '' : 'is-empty'}`} role="status" aria-live="polite" data-count={total}>{!chosen.length ? '請先選擇至少一個區域。' : waiting ? '正在準備題庫…' : total ? <>此範圍共 <b>{total}</b> 題，本回抽 <b>{asked}</b> 題</> : '此範圍暫無題目，請調整區段、內容類型或左右側。'}</p>
+          {!setup.categories.length && <p className="quiz-start-warn"><AlertCircle size={13}/> 請至少選一種內容類型。</p>}
+        </div>
+        <button data-slot="quiz-button" className="quiz-primary" disabled={!total || waiting || !setup.categories.length} onClick={start}>開始測驗 <ArrowRight size={18}/></button>
       </div>
     </div>
   </main>;
