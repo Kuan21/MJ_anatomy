@@ -20,6 +20,6 @@ const page = fs.readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8'
 assert.ok(!page.includes('detail-atlas-shortcuts'), 'the organ button grid is gone from the left panel');
 assert.ok(!page.includes('top-region-nav'), 'the region tabs are no longer in the top bar');
 assert.ok(page.includes('region-tabs-panel') && page.includes('REGION_BAR.map'), 'the region tabs are in the left panel');
-const order = ['href="#/learn"', 'detail-link', 'href={quizHref}', 'hover-toggle', "openPanel('search')"].map(t => page.indexOf(t));
-assert.ok(order.every(i => i > 0) && order.every((v, i) => !i || v > order[i - 1]), 'top buttons: 學習, 詳細模式, Quiz, 標籤, 搜尋 (then 資訊)');
-console.log(`PASS: detail hub: ${cards.length} cards in 4 groups cover every detail mode; region tabs moved to the left panel; top buttons in order`);
+const order = ['href="#/learn"', 'href={quizHref}', 'detail-link', 'hover-toggle', "openPanel('search')"].map(t => page.indexOf(t));
+assert.ok(order.every(i => i > 0) && order.every((v, i) => !i || v > order[i - 1]), 'top buttons: 學習, Quiz, 詳細模式, 標籤, 搜尋 (the 資訊 button sits under the title)');
+console.log(`PASS: detail hub: ${cards.length} cards in 4 groups cover every detail mode; region tabs moved to the left panel; top buttons in order (學習, Quiz, 詳細模式, 標籤, 搜尋)`);
