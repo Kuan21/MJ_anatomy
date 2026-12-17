@@ -58,6 +58,17 @@ export const EYE_MOVEMENTS:EyeMovement[] = [
   textZh:'外直肌失去作用，眼球靜止時偏向內側，無法外展。複視為水平方向，向患側看時最明顯。'},
 ];
 
+/**
+ * While a movement or a palsy is shown, the structures that cover the muscles from the front fade out so the muscle can be seen:
+ * indexes of EYE_LAYERS (eyelids and conjunctiva, lacrimal apparatus) and the opacity they fade to (15 %).
+ */
+export const EYE_FADE_LAYERS:readonly number[]=[1,2];
+export const EYE_FADE_OPACITY=.15;
+/** Opacity of a covering structure: `base` at fade 0, at most EYE_FADE_OPACITY at fade 1. */
+export function fadedOpacity(base:number,fade:number){
+ return base+(Math.min(base,EYE_FADE_OPACITY)-base)*Math.max(0,Math.min(1,fade));
+}
+
 const rad=(degrees:number)=>degrees*Math.PI/180;
 type Quaternion=[number,number,number,number];
 const multiply=(a:Quaternion,b:Quaternion):Quaternion=>[

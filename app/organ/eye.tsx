@@ -165,7 +165,7 @@ export default function EyeDetail() {
           <div className="eye-buttons">{EYE_MOVEMENTS.filter(m => m.kind === 'muscle').map(m => <button key={m.id} aria-pressed={view.movementId === m.id} aria-label={m.zh + '的動作'} title={m.name + ' ' + m.zh} onClick={() => playMovement(m.id)}><b>{m.label}</b><small lang="zh-Hant">{m.zh}</small></button>)}</div>
           <div className="eye-buttons palsy">{EYE_MOVEMENTS.filter(m => m.kind === 'palsy').map(m => <button key={m.id} aria-pressed={view.movementId === m.id} aria-label={m.zh + '的眼位'} title={m.name + ' ' + m.zh} onClick={() => playMovement(m.id)}><b>{m.label}</b><small lang="zh-Hant">{m.zh.replace('神經麻痺', '麻痺')}</small></button>)}</div>
           {movement && <div className="eye-note" aria-live="polite"><strong>{movement.name}<em lang="zh-Hant">{movement.zh}</em></strong>{movement.kind === 'palsy' && <p lang="en">{movement.text}</p>}<p lang="zh-Hant">{movement.textZh}</p></div>}
-          <small className="eye-foot" lang="zh-Hant">按下動作後，眼球轉到該位置；拉開「分離」會結束動作。</small>
+          <small className="eye-foot" lang="zh-Hant">按下動作後，眼球轉到該位置，眼瞼、結膜與淚器淡化，鏡頭轉到正面；再按一次同一鈕或拉開「分離」會結束動作，恢復原本顯示。</small>
         </EyeBlock>
         <EyeBlock id="eye-openings" en="Orbital openings" zh="眼眶的孔、管與裂" open={openingBlock} summary={opening?.zh} onToggle={() => toggleOpenings(!openingBlock)}>
           <div className="eye-buttons openings">{EYE_OPENINGS.map(o => <button key={o.id} aria-pressed={view.openingId === o.id} aria-label={'標示' + o.zh} title={o.name + ' ' + o.zh + (o.aliasZh ? '（又稱' + o.aliasZh + '）' : '')} onClick={() => chooseOpening(o.id)}><b><i style={{background: o.color}}/>{o.label}</b><small lang="zh-Hant">{o.zh}</small></button>)}</div>
