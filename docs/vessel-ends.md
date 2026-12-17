@@ -6,9 +6,9 @@
 | --- | ---: | --- |
 | 原本已相連 | 3047 | 末端接到同類型的上游或分支血管，不處理 |
 | 補接（connector） | 484 | 12 mm 內有同類型血管，加一條細而彎的連接管，接回母血管 |
-| 樣條橋接（bridge） | 286 | 上肢與下肢：下一段血管距離大於本段管徑一半者，加一條口徑漸變的樣條連接管（半徑由本段漸變到下一段），取代簡單連接管 |
+| 樣條橋接（bridge） | 292 | 上肢與下肢：下一段血管距離大於本段管徑一半者，加一條口徑漸變的樣條連接管（半徑由本段漸變到下一段），取代簡單連接管 |
 | 漸細（fade） | 2808 | 半徑 1.8 mm 以下的小血管，真實解剖上止於肌肉、器官或筋膜；末端收成尖端，資料卡註明「末端逐漸變細，進入周圍組織」 |
-| 進入器官／其他（enters） | 3211 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
+| 進入器官／其他（enters） | 3205 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
 
 ## 補接與未處理清單
 
@@ -135,7 +135,7 @@
 | Set of perforating arteries (FJ2090) | enters × 2 | 0 | 3.7 | 0.9 |
 | Left ascending and transverse branches of lateral circumflex femoral artery (FJ2091) | enters × 8 | 2.6 | 2.7 | 0.5 |
 | Left ascending and transverse branches of lateral circumflex femoral artery (FJ2091) | gap × 1 | 2.2 | 6.8 | 5.3 |
-| Left fibular artery (FJ2093) | enters × 22 | 2.9 | 5.7 | 0.2 |
+| Left fibular artery (FJ2093) | enters × 21 | 2.2 | 5.7 | 0.2 |
 | Set of perforating arteries (FJ2094) | enters × 20 | 2.5 | 2.6 | 0 |
 | Set of perforating arteries (FJ2094) | gap × 2 | 2.5 | 5.2 | 5.3 |
 | Set of plantar digital arteries proper (FJ2095) | enters × 1 | 0 | 4 | 0.5 |
@@ -147,7 +147,7 @@
 | Left femoral vein (FJ2102) | enters × 27 | 0 | 3.4 | 0.1 |
 | Left great saphenous vein (FJ2103) | enters × 19 | 2 | 23.1 | 0.3 |
 | Left great saphenous vein (FJ2103) | gap × 1 | 2.5 | 11 | 6.5 |
-| Left popliteal vein (FJ2117) | enters × 19 | 3.1 | 2.5 | 0.2 |
+| Left popliteal vein (FJ2117) | enters × 18 | 3.1 | 2.5 | 0.2 |
 | Left popliteal vein (FJ2117) | gap × 2 | 2.3 | 3.5 | 5.7 |
 | Left posterior tibial vein (FJ2118) | enters × 21 | 2.9 | 2.9 | 0.7 |
 | Left posterior tibial vein (FJ2118) | gap × 2 | 2.9 | 4.2 | 4.3 |
@@ -186,13 +186,13 @@
 | Right popliteal vein (FJ2171) | enters × 13 | 2.8 | 2.6 | 0 |
 | Right popliteal vein (FJ2171) | gap × 2 | 2.2 | 4.6 | 4.5 |
 | Right posterior tibial artery (FJ2172) | enters × 20 | 2 | 5.8 | 0 |
-| Right posterior tibial vein (FJ2173) | enters × 22 | 2.5 | 2.6 | 0.8 |
+| Right posterior tibial vein (FJ2173) | enters × 21 | 2.5 | 2.6 | 0.8 |
 | Set of plantar digital veins (FJ2175) | enters × 2 | 0 | 18.5 | 1.4 |
 | Right small saphenous vein (FJ2176) | enters × 25 | 2.4 | 12.5 | 0.2 |
 | Right genicular vein (FJ2181) | enters × 3 | 2.7 | 3.2 | 0.3 |
 | Left anterior tibial vein (FJ2183) | enters × 22 | 2.8 | 4.3 | 0 |
 | Left anterior tibial vein (FJ2183) | gap × 1 | 2.3 | 3.9 | 4.1 |
-| Left fibular vein (FJ2187) | enters × 28 | 2.9 | 8.8 | 0 |
+| Left fibular vein (FJ2187) | enters × 26 | 2.9 | 8.8 | 0 |
 | Left lateral circumflex femoral vein (FJ2188) | enters × 9 | 2.2 | 19.9 | 0.2 |
 | Left lateral circumflex femoral vein (FJ2188) | gap × 2 | 2.3 | 9.7 | 6 |
 | Left medial circumflex femoral vein (FJ2189) | enters × 3 | 0 | 19.4 | 6.1 |
@@ -205,7 +205,7 @@
 | Right fibular artery (FJ2197) | enters × 25 | 2.7 | 4.6 | 0.1 |
 | Set of dorsal digital veins (FJ2198) | enters × 1 | 0 | 7.8 | 0.9 |
 | Right dorsal metatarsal vein (FJ2199) | enters × 4 | 0 | 5.6 | 0.9 |
-| Right fibular vein (FJ2200) | enters × 26 | 2.8 | 16.9 | 0.4 |
+| Right fibular vein (FJ2200) | enters × 25 | 2.8 | 16.9 | 0.4 |
 | Right lateral circumflex femoral vein (FJ2201) | enters × 12 | 2.5 | 7.1 | 0.1 |
 | Right lateral circumflex femoral vein (FJ2201) | gap × 1 | 1.3 | 9.8 | 6.2 |
 | Right medial circumflex femoral vein (FJ2202) | enters × 2 | 0 | 15.6 | 0 |

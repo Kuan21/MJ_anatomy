@@ -191,7 +191,8 @@ export const bigGaps = rows => rows.filter(r => r.gapMm > r.diameterMm * GAP_FAC
 /** Which gaps the vessel-ends step bridges with a connector: a continuation (end facing end) within reach, or a branch that runs into its trunk within a few diameters.
  *  Small branches that stop short of a trunk are left alone: they end in muscle or fascia, and joining them would invent anatomy. */
 export function bridgeable(r) {
-  if (r.sub === 'hand') return false;   // the hand and fingers have their own digit rig (finger motion): connectors there would not follow the phalanges, so those ends keep their original connector and are listed instead
+  if (r.sub === 'hand') return false;
+  if (LIMB_BRIDGES.some(b => b.id === r.id && Math.hypot(b.at[0] - r.capAt[0], b.at[1] - r.capAt[1], b.at[2] - r.capAt[2]) < .003)) return true;   // listed in scripts/data/limb-bridges.json: joined across any gap (checked in 3D)   // the hand and fingers have their own digit rig (finger motion): connectors there would not follow the phalanges, so those ends keep their original connector and are listed instead
   if (r.gapMm <= r.diameterMm * GAP_FACTOR) return false;
   if (r.kind === 'end-to-end') return r.tangentDeg <= 120 && r.gapMm <= adjacentMm(r.diameterMm);
   // the proximal end of a pelvic branch of the internal iliac vessel always joins the trunk, however far the model's branch stops from it (check VS-09, 2026-11-22: it used to be joined to a neighbouring branch instead);
@@ -199,4 +200,5 @@ export function bridgeable(r) {
   if (r.proximal) return r.gapMm <= adjacentMm(r.diameterMm);
   return (r.diameterMm > 3.6 || r.gapMm <= 1.5 * r.diameterMm + 1) && r.gapMm <= 2 + 3 * r.diameterMm;
 }
+const LIMB_BRIDGES = JSON.parse(fs.readFileSync(file('scripts/data/limb-bridges.json'), 'utf8')).bridges;
 const PELVIC_BRANCH = /gluteal|pudendal|obturator|vesical|middle rectal|uterine|vaginal|lateral sacral|iliolumbar|prostatic/i;
