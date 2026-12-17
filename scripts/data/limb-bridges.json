@@ -1,77 +1,68 @@
 {
-  "_note": "Limb vessel ends that are joined to their next segment across more than the usual reach (2026-12-17). One entry per end: the vessel id, a point within 3 mm of the end cap, and why. Only ends whose joint is anatomical (the two vessels are continuous or communicate) and that were checked in 3D.",
-  "bridges": [
-    {
-      "id": "FJ2173",
-      "at": [
-        -0.0609,
-        0.324,
-        -0.037
-      ],
-      "why": "Right posterior tibial vein communicates with the fibular vein"
-    },
-    {
-      "id": "FJ2200",
-      "at": [
-        -0.0896,
-        0.3168,
-        -0.0427
-      ],
-      "why": "Right fibular vein communicates with the posterior tibial vein"
-    },
-    {
-      "id": "FJ2200",
-      "at": [
-        -0.0861,
-        0.3169,
-        -0.04
-      ],
-      "why": "Right fibular vein communicates with the posterior tibial vein"
-    },
-    {
-      "id": "FJ2187",
-      "at": [
-        0.0877,
-        0.3062,
-        -0.0471
-      ],
-      "why": "Left fibular vein communicates with the posterior tibial vein"
-    },
-    {
-      "id": "FJ2187",
-      "at": [
-        0.0855,
-        0.3095,
-        -0.044
-      ],
-      "why": "Left fibular vein communicates with the posterior tibial vein"
-    },
-    {
-      "id": "PK-66",
-      "at": [
-        -0.0671,
-        0.7052,
-        0.0247
-      ],
-      "why": "Right deep femoral artery leaves the femoral artery"
-    },
-    {
-      "id": "FJ2117",
-      "at": [
-        0.084,
-        0.5278,
-        -0.0247
-      ],
-      "why": "Left popliteal vein is joined to the genicular vein it receives"
-    },
-    {
-      "id": "FJ2093",
-      "at": [
-        0.0977,
-        0.3078,
-        -0.0467
-      ],
-      "why": "Left fibular artery leaves the posterior tibial artery"
-    }
-  ]
+ "_note": "Limb vessel ends that are joined to their next segment across more than the usual reach (2026-12-17). One entry per end: the vessel id, a point within 3 mm of the end cap, and why. Only ends whose joint is anatomical (the two vessels are continuous or communicate) and that were checked in 3D.",
+ "bridges": [
+  {
+   "id": "FJ2173",
+   "at": [
+    -0.0609,
+    0.324,
+    -0.037
+   ],
+   "why": "Right posterior tibial vein communicates with the fibular vein"
+  },
+  {
+   "id": "FJ2200",
+   "at": [
+    -0.0896,
+    0.3168,
+    -0.0427
+   ],
+   "why": "Right fibular vein communicates with the posterior tibial vein"
+  },
+  {
+   "id": "FJ2200",
+   "at": [
+    -0.0861,
+    0.3169,
+    -0.04
+   ],
+   "why": "Right fibular vein communicates with the posterior tibial vein"
+  },
+  {
+   "id": "FJ2187",
+   "at": [
+    0.0877,
+    0.3062,
+    -0.0471
+   ],
+   "why": "Left fibular vein communicates with the posterior tibial vein"
+  },
+  {
+   "id": "FJ2187",
+   "at": [
+    0.0855,
+    0.3095,
+    -0.044
+   ],
+   "why": "Left fibular vein communicates with the posterior tibial vein"
+  },
+  {
+   "id": "PK-66",
+   "at": [
+    -0.0671,
+    0.7052,
+    0.0247
+   ],
+   "why": "Right deep femoral artery leaves the femoral artery"
+  },
+  {
+   "id": "FJ2117",
+   "at": [
+    0.084,
+    0.5278,
+    -0.0247
+   ],
+   "why": "Left popliteal vein is joined to the genicular vein it receives"
+  }
+ ]
 }
