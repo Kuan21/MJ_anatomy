@@ -454,63 +454,99 @@ button.quiz-review-item:hover{background:#f4f7f9}
   .quiz-setup-split .quiz-level-grid>button>.quiz-level-copy>small{grid-column:auto}
 }
 
-/* Learn, Quiz and mock exam entrances share one layout (.quiz-setup-layout): the heading across the page; the settings on the grey page at the left (about 38%, packed from the top, never stretched to the card's height); the scope in a white card at the right (about 62%, 區域 and 器官 tiles in three columns); the start bar stays at the bottom of the screen while the page scrolls. One column on an iPad (either way up) and on a phone. */
+/* Learn, Quiz and mock exam entrances share one layout (.quiz-setup-layout): the heading across the page; the settings at the left (about 38%) in their natural order with one small, even gap between sections (never stretched to the height of the right column); the scope at the right (about 62%) in a white card, 區域 and 器官 in three columns, with the start button fixed at the card's bottom. On a desktop screen the page itself does not scroll: when the lists do not fit, only the card's list scrolls inside the card. One column on an iPad in portrait and on narrow screens. */
 .quiz-setup-layout{max-width:1240px}
-.quiz-setup-layout .quiz-setup-split{grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:36px;align-items:start}
-.quiz-setup-layout .quiz-setup-split>.quiz-setup-options{display:block;margin:0;padding:0}
-.quiz-setup-layout .quiz-setup-options fieldset{margin-bottom:16px}
-.quiz-setup-layout .quiz-setup-options legend{margin-bottom:8px}
+.quiz-setup-layout .quiz-intro-wide>h1{font-size:clamp(26px,2.2vw,32px);line-height:1.25;letter-spacing:-1px;margin:3px 0 4px}
+.quiz-setup-layout .quiz-intro-wide>p,.quiz-setup-layout .quiz-intro-wide>.exam-rules{margin-bottom:2px;font-size:12.5px;line-height:1.55}
+.quiz-setup-layout .quiz-setup-split{grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:32px;align-items:start}
+.quiz-setup-layout .quiz-setup-split>.quiz-setup-options{display:flex;flex-direction:column;gap:11px;margin:0;padding:0}
+.quiz-setup-layout .quiz-setup-options fieldset,.quiz-setup-layout .quiz-setup-options .quiz-options-row fieldset{margin:0}
+.quiz-setup-layout .quiz-setup-options legend{margin-bottom:7px}
 .quiz-setup-layout .quiz-setup-options .quiz-options-row{gap:12px}
-.quiz-setup-layout .quiz-setup-options .quiz-options-row fieldset{margin-bottom:16px}
-.quiz-setup-layout .quiz-level-grid>button{min-height:60px;padding:8px 13px}
-.quiz-setup-layout .quiz-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.quiz-setup-layout .quiz-category-grid>button{min-height:44px;padding:5px 10px;gap:7px;border-radius:9px}
-.quiz-setup-layout .quiz-category-grid>button>span:not(.quiz-count):not(.quiz-checkbox){min-width:0;line-height:1.3}
-.quiz-setup-layout .quiz-category-grid small{font-size:9.5px;margin-top:1px}
-.quiz-setup-layout .quiz-category-grid>button>.quiz-checkbox{flex:none;margin-left:auto}
-.quiz-setup-layout .quiz-category-grid>button>.quiz-count+.quiz-checkbox{margin-left:0}
-.quiz-setup-layout .quiz-category-tools{margin-top:4px}
-.quiz-setup-layout .setup-custom{margin-top:6px}
-.quiz-setup-layout .setup-remember{margin:2px 0 0}
-.quiz-setup-layout .quiz-setup-scopecard{padding:24px 24px 20px;border-radius:24px}
-.quiz-setup-layout .quiz-setup-scopecard>fieldset:last-child{margin-bottom:0}
-.quiz-setup-layout .quiz-setup-scopecard .quiz-region-groups{margin-bottom:0;gap:18px}
-.quiz-setup-layout .quiz-region-group .quiz-setup-regions{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.quiz-setup-layout .quiz-region-group .setup-region-main{gap:9px;padding:7px 10px;font-size:12.5px}
-.quiz-setup-layout .quiz-region-group .setup-expand{width:40px}
-.quiz-setup-layout .setup-sections{grid-template-columns:repeat(3,minmax(0,1fr))}
+.quiz-setup-layout .quiz-setup-options .quiz-context-toggle{margin-top:0}
+.quiz-setup-layout .quiz-level-grid>button{min-height:0;padding:7px 12px;line-height:1.35}
+.quiz-setup-layout .quiz-level-grid>button>.quiz-level-copy{grid-template-columns:1fr;row-gap:0}
+.quiz-setup-layout .quiz-level-grid>button>.quiz-level-copy>small{grid-column:auto}
+.quiz-setup-layout .quiz-segmented>button{min-height:40px}
+/* content type: chips as wide as their text, the tick box right next to it */
+.quiz-setup-layout .quiz-category-grid{display:flex;flex-wrap:wrap;gap:5px}
+.quiz-setup-layout .quiz-category-grid>button{flex:none;width:auto;min-height:34px;padding:3px 9px 3px 7px;gap:6px;border-radius:9px}
+.quiz-setup-layout .quiz-category-grid>button>.quiz-checkbox{order:-1;flex:none}
+.quiz-setup-layout .quiz-category-grid>button>span:not(.quiz-count):not(.quiz-checkbox){line-height:1.25;white-space:nowrap}
+.quiz-setup-layout .quiz-category-grid small{display:inline;font-size:9.5px;margin:0 0 0 4px}
+.quiz-setup-layout .quiz-category-grid .quiz-count{margin-left:2px}
+.quiz-setup-layout .quiz-category-tools{margin-top:2px}
+.quiz-setup-layout .quiz-category-tools .quiz-text-button{min-height:32px;padding:4px 6px}
+.quiz-setup-layout .quiz-count-field>.quiz-count-body{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.quiz-setup-layout .quiz-count-field .quiz-segmented{flex:1 1 220px;min-width:0}
+.quiz-setup-layout .setup-custom{margin-top:0;gap:6px;white-space:nowrap}
+.quiz-setup-layout .setup-custom input{width:80px;min-height:40px}
+.quiz-setup-layout .setup-remember{margin:0;min-height:32px}
+/* the scope card: the list, then the start button at the bottom */
+.quiz-setup-layout .quiz-setup-scopecard{display:flex;flex-direction:column;padding:0;border-radius:24px;overflow:hidden}
+.quiz-setup-layout .quiz-scope-list{padding:13px 18px 11px}
+.quiz-setup-layout .quiz-scope-list>fieldset{margin:0}
+.quiz-setup-layout .quiz-scope-list>fieldset>legend{margin-bottom:8px}
+.quiz-setup-layout .quiz-scope-list .quiz-region-groups{margin:0;gap:10px}
+.quiz-setup-layout .quiz-region-group-title{margin:0 0 5px}
+.quiz-setup-layout .quiz-region-group .quiz-setup-regions{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.quiz-setup-layout .quiz-region-group .setup-region-main{min-height:34px;gap:8px;padding:3px 9px;font-size:12.5px;line-height:1.3}
+.quiz-setup-layout .quiz-region-group .setup-region-main>span:not(.quiz-checkbox){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.quiz-setup-layout .quiz-region-group .setup-region-main small{display:inline;margin:0 0 0 5px}
+.quiz-setup-layout .quiz-region-group .setup-region-main>.quiz-checkbox{flex:none}
+.quiz-setup-layout .quiz-region-group .setup-expand{width:34px;min-height:34px}
+.quiz-setup-layout .setup-sections{grid-template-columns:repeat(3,minmax(0,1fr));padding:8px 10px 10px}
+.quiz-setup-layout .setup-sections>button{min-height:38px}
 .quiz-setup-layout .quiz-hub-regions .quiz-region-group-title{margin-top:0}
-.quiz-setup-layout .quiz-hub-regions .quiz-hub-card{min-height:84px;padding:14px 16px;border-radius:14px;box-shadow:none;border-color:var(--quiz-line);background:#fff}
-.quiz-setup-layout .quiz-hub-regions .quiz-hub-text b{font-size:16px}
-.quiz-setup-layout .quiz-hub-regions .quiz-hub-text em{margin-top:4px}
-.quiz-start-bar{position:sticky;bottom:12px;z-index:5;display:flex;align-items:center;justify-content:flex-end;gap:18px;margin:18px 0 0;padding:12px 12px 12px 20px;border:1px solid #18253618;border-radius:16px;background:#ffffffee;box-shadow:0 10px 34px #18253626;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.quiz-start-bar>.quiz-start-text{flex:1;min-width:0}
-.quiz-start-bar p{margin:0;font-size:12px;color:var(--quiz-muted)}
-.quiz-start-bar .quiz-pool-note{margin:0}
-.quiz-start-bar .quiz-start-warn{display:flex;align-items:center;gap:5px;margin-top:2px;color:#a13f50}
-.quiz-start-bar .quiz-primary{width:auto;min-width:230px;justify-content:space-between}
+.quiz-setup-layout .quiz-hub-regions .quiz-hub-card{min-height:40px;gap:6px;padding:4px 10px 4px 12px;border-radius:11px;box-shadow:none;border-color:var(--quiz-line);background:#fff}
+.quiz-setup-layout .quiz-hub-regions .quiz-hub-text{display:flex;flex-direction:row;align-items:baseline;gap:6px;min-width:0;flex:1;line-height:1.35;white-space:nowrap}
+.quiz-setup-layout .quiz-hub-regions .quiz-hub-text b{font-size:14px}
+.quiz-setup-layout .quiz-hub-regions .quiz-hub-text small{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:9.5px}
+.quiz-setup-layout .quiz-hub-regions .quiz-hub-text em{flex:none;margin:0 0 0 auto;font-size:11px;line-height:1.4}
+.quiz-setup-layout .quiz-hub-regions .quiz-hub-text b{flex:none}
+.quiz-setup-layout .quiz-setup-scopecard>.quiz-start-row{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:16px;margin:0;padding:10px 14px 10px 20px;border-top:1px solid var(--quiz-line);background:#fffffff2}
+.quiz-start-row>.quiz-start-text{flex:1;min-width:0}
+.quiz-start-row>.quiz-start-text>p{margin:0;font-size:12px;color:var(--quiz-muted)}
+.quiz-start-row .quiz-start-warn{display:flex;align-items:center;gap:5px;margin-top:2px;color:#a13f50}
+.quiz-setup-layout .quiz-setup-scopecard>.quiz-start-row .quiz-primary{width:auto;min-width:220px;justify-content:space-between}
 .learn-step-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.learn-step-list>li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--quiz-line);border-radius:12px;background:#ffffffb3}
+.learn-step-list>li{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--quiz-line);border-radius:12px;background:#ffffffb3}
 .learn-step-list>li>b{font-size:10px;font-weight:500;color:#91a19a;letter-spacing:.7px;padding-top:3px}
 .learn-step-list>li>span{display:flex;flex-direction:column;gap:2px;font-size:12px;line-height:1.6;color:var(--quiz-muted)}
 .learn-step-list strong{font-size:14px;font-weight:600;color:var(--quiz-ink)}
 .learn-hub-note{margin:0;font-size:12px;line-height:1.7;color:var(--quiz-muted)}
-@media(max-width:1199px),(pointer:coarse) and (max-width:1400px){
+/* desktop (two columns and a screen tall enough): the page fills the screen; the scope cell takes the height that is left (contain:size keeps the card's list out of the page height) and the card in it is as tall as its list, up to that height, beyond which only the list scrolls. The settings column is never cut: on a screen too short for it the whole page scrolls instead. */
+@media(min-width:901px) and (min-height:680px){
+  .quiz-app.quiz-setup-page,.quiz-app.learn-hub-page{display:flex;flex-direction:column}
+  .quiz-app.quiz-setup-page>.quiz-header,.quiz-app.learn-hub-page>.quiz-header{flex:none}
+  .quiz-app .quiz-setup-layout{flex:1 0 auto;width:100%;display:flex;flex-direction:column;gap:0;padding:18px 42px 16px}
+  .quiz-setup-layout>.quiz-intro{flex:none;margin-bottom:14px}
+  .quiz-setup-layout>.quiz-setup-split{flex:1 1 auto;align-items:stretch}
+  .quiz-setup-layout .quiz-setup-split>.quiz-setup-options{align-self:start}
+  .quiz-setup-layout .quiz-setup-scopecell{contain:size;align-self:stretch;min-height:240px;display:flex;flex-direction:column}
+  .quiz-setup-layout .quiz-setup-scopecard{flex:0 1 auto;min-height:0;max-height:100%;overflow:clip}
+  .quiz-setup-layout .quiz-scope-list{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
+  .quiz-setup-layout .quiz-setup-scopecard>.quiz-start-row{position:sticky;bottom:0;z-index:2}
+  .quiz-setup-layout .exam-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+}
+/* iPad in portrait and narrow screens: one column, the page scrolls, the start button stays at the bottom of the card */
+@media(max-width:900px){
   .quiz-setup-layout .quiz-setup-split{grid-template-columns:minmax(0,1fr);gap:22px}
-  .quiz-setup-layout .quiz-category-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+  .quiz-setup-layout .quiz-setup-scopecard>.quiz-start-row{position:sticky;bottom:0}
+  .quiz-setup-layout .quiz-setup-scopecard{overflow:visible}
   .quiz-setup-layout .learn-step-list{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:700px){
-  .quiz-setup-layout .quiz-category-grid,.quiz-setup-layout .quiz-region-group .quiz-setup-regions,.quiz-setup-layout .setup-sections{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quiz-setup-layout .quiz-region-group .quiz-setup-regions,.quiz-setup-layout .setup-sections{grid-template-columns:repeat(2,minmax(0,1fr))}
   .quiz-setup-layout .learn-step-list{grid-template-columns:minmax(0,1fr)}
-  .quiz-setup-layout .quiz-setup-scopecard{padding:18px 16px 16px}
-  .quiz-start-bar{bottom:8px;padding:10px 10px 10px 14px;gap:10px}
-  .quiz-start-bar .quiz-primary{min-width:0}
+  .quiz-setup-layout .quiz-scope-list{padding:16px 14px 12px}
+  .quiz-setup-layout .quiz-setup-scopecard>.quiz-start-row{padding:10px 12px;gap:10px}
+  .quiz-setup-layout .quiz-setup-scopecard>.quiz-start-row .quiz-primary{min-width:0}
 }
 @media(max-width:420px){
   .quiz-setup-layout .quiz-region-group .quiz-setup-regions,.quiz-setup-layout .setup-sections{grid-template-columns:minmax(0,1fr)}
-  .quiz-start-bar{flex-direction:column;align-items:stretch}
-  .quiz-start-bar .quiz-primary{width:100%}
+  .quiz-setup-layout .quiz-setup-scopecard>.quiz-start-row{flex-direction:column;align-items:stretch}
+  .quiz-setup-layout .quiz-setup-scopecard>.quiz-start-row .quiz-primary{width:100%}
 }
 
 /* Handwriting answers (Quiz level 3 and the mock exam): board, check-answer view, self-grade buttons, typing/handwriting switch */

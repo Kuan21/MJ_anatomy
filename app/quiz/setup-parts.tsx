@@ -15,7 +15,7 @@ export function RegionPicker({regions: picked, open, setOpen, onRegion, onSectio
     const chosen = picked[r.id], expanded = open.includes(r.id), sections = chosen ?? [];
     return <div key={r.id} className={`setup-region ${chosen ? 'is-on' : ''} ${expanded ? 'is-open' : ''}`} data-region={r.id}>
       <div className="setup-region-row">
-        <button type="button" data-slot="quiz-button" className="setup-region-main" aria-pressed={!!chosen} onClick={() => onRegion(r.id)}><span className="quiz-checkbox">{chosen && <Check size={12}/>}</span><span>{r.label}<small>{r.english}</small></span>
+        <button type="button" data-slot="quiz-button" className="setup-region-main" aria-pressed={!!chosen} title={`${r.label} ${r.english}`} onClick={() => onRegion(r.id)}><span className="quiz-checkbox">{chosen && <Check size={12}/>}</span><span>{r.label}<small>{r.english}</small></span>
           {chosen && <em>{sections.includes('all') ? '整區' : `${sections.length} 個區段`}</em>}</button>
         <button type="button" data-slot="quiz-button" className="setup-expand" aria-expanded={expanded} aria-label={`${r.label}的區段`} onClick={() => setOpen(o => o.includes(r.id) ? o.filter(x => x !== r.id) : [...o, r.id])}>{expanded ? <ChevronDown size={16}/> : <ChevronRight size={16}/>}</button>
       </div>

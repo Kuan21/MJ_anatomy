@@ -8,7 +8,7 @@ import {namingPool} from './level2';
 import {useCatalogues} from './use-catalogue';
 import './quiz.css';
 
-/** Quiz: the setup screen (shared layout with the mock exam and learn: settings left about 38%, scope right about 62%, the start bar stays at the bottom of the screen). Regions come from the question data; sections of several regions can be mixed, the kinds of structure are a multi-choice, the count is free, and the setup is remembered. */
+/** Quiz: the setup screen (shared layout with the mock exam and learn: settings left about 38%, scope right about 62% with the start button at its bottom). Regions come from the question data; sections of several regions can be mixed, the kinds of structure are a multi-choice, the count is free, and the setup is remembered. */
 export default function QuizSetupPage() {
   const [setup, setSetup] = useState<QuizSetup>(() => loadSetup()), [open, setOpen] = useState<string[]>([]), [custom, setCustom] = useState('');
   useEffect(() => {document.title = 'Quiz · MJ Anatomy';}, []);
@@ -69,26 +69,30 @@ export default function QuizSetupPage() {
           <CategoryPicker value={setup.categories} onChange={categories => update({categories})} count={c => chosen.length && !waiting ? countOf(c) : null}/>
           <div className="quiz-category-tools"><button type="button" data-slot="quiz-button" className="quiz-text-button" onClick={() => update({categories: QUIZ_CATEGORIES.map(c => c.id)})}>全選</button><button type="button" data-slot="quiz-button" className="quiz-text-button" onClick={() => update({categories: []})}>全部取消</button><span>灰色的類別在選定範圍內暫無題目</span></div>
         </fieldset>
-        <fieldset><legend><b>03</b> 題數</legend>
-          <div className="quiz-segmented">{COUNT_CHOICES.map(n => <button type="button" data-slot="quiz-button" key={n} aria-pressed={setup.count === n && !custom} onClick={() => setCount(n)}>{n}</button>)}
+        <fieldset className="quiz-count-field"><legend><b>03</b> 題數</legend>
+          <div className="quiz-count-body"><div className="quiz-segmented">{COUNT_CHOICES.map(n => <button type="button" data-slot="quiz-button" key={n} aria-pressed={setup.count === n && !custom} onClick={() => setCount(n)}>{n}</button>)}
             <button type="button" data-slot="quiz-button" aria-pressed={setup.count === 'all'} onClick={() => setCount('all')}>全部</button></div>
-          <label className="setup-custom">自訂題數<input type="number" inputMode="numeric" min={1} max={MAX_COUNT} value={custom} placeholder="例如 15" onChange={e => {setCustom(e.target.value); const n = Math.floor(Number(e.target.value)); if (n >= 1) update({count: Math.min(n, MAX_COUNT)});}}/></label>
+          <label className="setup-custom">自訂題數<input type="number" inputMode="numeric" min={1} max={MAX_COUNT} value={custom} placeholder="例如 15" onChange={e => {setCustom(e.target.value); const n = Math.floor(Number(e.target.value)); if (n >= 1) update({count: Math.min(n, MAX_COUNT)});}}/></label></div>
         </fieldset>
         <label className="quiz-context-toggle setup-remember"><input type="checkbox" checked={setup.remember} onChange={e => update({remember: e.target.checked})}/>記住這次的設定，下次預設用回</label>
         </div>
+      <div className="quiz-setup-scopecell">
       <section className="quiz-setup-card quiz-setup-scopecard" aria-label="設定 Quiz">
-        <fieldset><legend>範圍 <small>可多選區域、器官與區段</small></legend>
-          <RegionPicker regions={setup.regions} open={open} setOpen={setOpen} onRegion={toggleRegion} onSection={toggleSection}/>
-        </fieldset>
-        {failed.length > 0 && <div className="quiz-error" role="alert">{failed.map(id => QUIZ_REGIONS[id].label).join('、')}的題庫未能載入。<button data-slot="quiz-button" onClick={reload}>重新載入</button></div>}
+        <div className="quiz-scope-list">
+          <fieldset><legend>範圍 <small>可多選區域、器官與區段</small></legend>
+            <RegionPicker regions={setup.regions} open={open} setOpen={setOpen} onRegion={toggleRegion} onSection={toggleSection}/>
+          </fieldset>
+          {failed.length > 0 && <div className="quiz-error" role="alert">{failed.map(id => QUIZ_REGIONS[id].label).join('、')}的題庫未能載入。<button data-slot="quiz-button" onClick={reload}>重新載入</button></div>}
+        </div>
+        <div className="quiz-start-row">
+          <div className="quiz-start-text">
+            <p className={`quiz-pool-note quiz-scope-count ${total || !chosen.length ? '' : 'is-empty'}`} role="status" aria-live="polite" data-count={total}>{!chosen.length ? '請先選擇至少一個區域。' : waiting ? '正在準備題庫…' : total ? <>此範圍共 <b>{total}</b> 題，本回抽 <b>{asked}</b> 題</> : '此範圍暫無題目，請調整區段、內容類型或左右側。'}</p>
+            {!setup.categories.length && <p className="quiz-start-warn"><AlertCircle size={13}/> 請至少選一種內容類型。</p>}
+          </div>
+          <button data-slot="quiz-button" className="quiz-primary" disabled={!total || waiting || !setup.categories.length} onClick={start}>開始測驗 <ArrowRight size={18}/></button>
+        </div>
       </section>
       </div>
-      <div className="quiz-start-row quiz-start-bar">
-        <div className="quiz-start-text">
-          <p className={`quiz-pool-note quiz-scope-count ${total || !chosen.length ? '' : 'is-empty'}`} role="status" aria-live="polite" data-count={total}>{!chosen.length ? '請先選擇至少一個區域。' : waiting ? '正在準備題庫…' : total ? <>此範圍共 <b>{total}</b> 題，本回抽 <b>{asked}</b> 題</> : '此範圍暫無題目，請調整區段、內容類型或左右側。'}</p>
-          {!setup.categories.length && <p className="quiz-start-warn"><AlertCircle size={13}/> 請至少選一種內容類型。</p>}
-        </div>
-        <button data-slot="quiz-button" className="quiz-primary" disabled={!total || waiting || !setup.categories.length} onClick={start}>開始測驗 <ArrowRight size={18}/></button>
       </div>
     </div>
   </main>;

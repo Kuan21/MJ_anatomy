@@ -37,7 +37,7 @@ export default function LearnHub() {
           </fieldset>
           <p className="learn-hub-note">在 Quiz 常答錯的構造會在關卡地圖上標示，提醒你重溫。</p>
         </div>
-        <section className="quiz-hub-regions quiz-setup-card quiz-setup-scopecard" aria-label="選擇區域"><RegionGroups tile={card}/></section>
+        <div className="quiz-setup-scopecell"><section className="quiz-hub-regions quiz-setup-card quiz-setup-scopecard" aria-label="選擇區域"><div className="quiz-scope-list"><RegionGroups tile={card}/></div></section></div>
       </div>
     </div>
   </main>;

@@ -103,16 +103,20 @@ export default function ExamPage() {
         </div>
         <label className="quiz-context-toggle setup-remember"><input type="checkbox" checked={setup.remember} onChange={e => update({remember: e.target.checked})}/>記住這次的設定</label>
         </div>
+      <div className="quiz-setup-scopecell">
       <section className="quiz-setup-card quiz-setup-scopecard" aria-label="設定模擬考試">
-        <fieldset><legend>範圍 <small>可多選區域與區段；選了整區，區內所有構造都在題庫裡</small></legend>
-          <RegionPicker regions={setup.regions} open={open} setOpen={setOpen} onRegion={id => update({regions: toggleRegionIn(setup.regions, id)})} onSection={(id, sec) => update({regions: toggleSectionIn(setup.regions, id, sec)})}/>
-        </fieldset>
-        {problem && <div className="quiz-error" role="alert">{problem}</div>}
+        <div className="quiz-scope-list">
+          <fieldset><legend>範圍 <small>可多選區域與區段；選了整區，區內所有構造都在題庫裡</small></legend>
+            <RegionPicker regions={setup.regions} open={open} setOpen={setOpen} onRegion={id => update({regions: toggleRegionIn(setup.regions, id)})} onSection={(id, sec) => update({regions: toggleSectionIn(setup.regions, id, sec)})}/>
+          </fieldset>
+          {problem && <div className="quiz-error" role="alert">{problem}</div>}
+        </div>
+        <div className="quiz-start-row">
+          <div className="quiz-start-text"><p className="quiz-pool-note" role="status">{chosen.length ? `已選 ${chosen.length} 個區域，共 ${setup.count} 題，每題 ${setup.seconds} 秒（約 ${clock(setup.count * setup.seconds)}）` : '請先選擇至少一個區域。'}</p></div>
+          <button data-slot="quiz-button" className="quiz-primary" disabled={!chosen.length || !setup.categories.length || phase === 'loading'} onClick={() => void begin()}>{phase === 'loading' ? (prep.total ? `準備考試 ${prep.done} / ${prep.total}` : '正在準備題庫…') : '開始考試'} <ArrowRight size={18}/></button>
+        </div>
       </section>
       </div>
-      <div className="quiz-start-row quiz-start-bar">
-        <div className="quiz-start-text"><p className="quiz-pool-note" role="status">{chosen.length ? `已選 ${chosen.length} 個區域，共 ${setup.count} 題，每題 ${setup.seconds} 秒（約 ${clock(setup.count * setup.seconds)}）` : '請先選擇至少一個區域。'}</p></div>
-        <button data-slot="quiz-button" className="quiz-primary" disabled={!chosen.length || !setup.categories.length || phase === 'loading'} onClick={() => void begin()}>{phase === 'loading' ? (prep.total ? `準備考試 ${prep.done} / ${prep.total}` : '正在準備題庫…') : '開始考試'} <ArrowRight size={18}/></button>
       </div>
     </div>
   </main>;
