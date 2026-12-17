@@ -2,6 +2,7 @@ import {useEffect, useMemo, useRef, useState} from 'react';
 import {AlertCircle, ArrowLeft, ArrowRight, Check, Target, X} from 'lucide-react';
 import {FOCUS_COUNT_EXAM, QUIZ_CATEGORIES, QUIZ_REGIONS, categoryOf, learnHashOf, type QuizCatalogue, type QuizRegionId, type QuizStructure} from './catalogue';
 import {ModeNav} from './mode-nav';
+import {addHistory} from '../study-records/store';
 import {CategoryPicker, RegionPicker, toggleRegionIn, toggleSectionIn} from './setup-parts';
 import {EXAM_DEFAULTS, EXAM_LIMITS, clock, loadExamSetup, saveExamSetup, remainingSeconds, withSide, type ExamSetup} from './exam-setup';
 import {composeExam, difficultyMap, examEligible, needsSide, type Difficulty, type ExamQuestion} from './exam-difficulty';
@@ -59,15 +60,17 @@ export default function ExamPage() {
   const finish = (all: Station[], spent: number) => {
     setElapsed(spent);
     if (all.some(st => st.hand && st.ink)) {setStations(all); setPhase('grading'); return;}
-    settle(all);
+    settle(all, spent);
   };
-  const settle = (all: Station[]) => {
+  const settle = (all: Station[], spent: number = elapsed) => {
     for (const st of all) {
       if (st.hand && st.ink) void saveInk(scopeOf(st.question.region, 3), st.question.structure.id, st.ink);
       const scope = scopeOf(st.question.region, 3), ok = st.result === 'correct';
       addMistakes(scope, ok ? [] : [st.question.structure.id], ok ? [st.question.structure.id] : []);
     }
     setStations(all); setPhase('result');
+    // the result goes into the history of 學習記錄 (kept in this browser only)
+    addHistory({kind: 'exam', scope: [...new Set(all.map(st => QUIZ_REGIONS[st.question.region].label))].join('、'), count: all.length, score: all.reduce((n, st) => n + stationScore(st), 0), seconds: Math.round(spent)});
   };
 
   if (phase === 'grading') return <ExamGrading stations={stations} onDone={settle}/>;

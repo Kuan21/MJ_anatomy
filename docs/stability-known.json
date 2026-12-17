@@ -176,6 +176,11 @@
    "measure": 1,
    "reason": "section plane of the shared organ detail mode only (none, sagittal, coronal, horizontal; same cut feature as the brain, eye and ear detail modes; the main atlas is not affected): a cut view on purpose; the user decided 2026-11-16 that sections follow the shared template and approved this exception 2026-11-17"
   },
+  "cuts|runtime:scene.tsx": {
+   "name": "renderer clipping plane in scene.tsx",
+   "measure": 1,
+   "reason": "neck-base plane of the head-and-neck region view only: the nerve-layer meshes bound to the head (spinal cord, vagus, phrenic, sympathetic trunk, cervical nerves) are cut obliquely from the top of the manubrium to the C7/T1 disc so they stop at the root of the neck; other regions, the whole body and the atlas parts are not cut; fix method approved by the user 2026-12-17"
+  },
   "detached|FJ1981|shoulder flexion 150": {
    "name": "Accessory hemiazygos vein",
    "measure": 13,

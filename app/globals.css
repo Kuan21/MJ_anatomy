@@ -1399,3 +1399,23 @@ h1 .edition{font-family:inherit;font-weight:500;font-size:10px;letter-spacing:.0
 @media(max-width:700px){.detail-hub-cards{grid-template-columns:1fr}.detail-hub-head h2{font-size:21px}.detail-hub .detail-card{min-height:0}}
 /* 手機：部位分頁放在系統抽屜最上面（原本在頂部列，不用往下捲才找到） */
 @media(max-width:767px){.layers-panel.mobile-open{display:flex;flex-direction:column}.layers-panel.mobile-open .region-tabs-panel{order:-1;margin-top:34px;margin-bottom:6px;padding-top:2px;border-top:0;border-bottom:1px solid #18253610}.layers-panel.mobile-open .close-systems{position:absolute;top:6px;right:8px}}
+
+/* Home top bar (2026-12-17): the right-hand card (體位 | 分層解剖 | 組織深度) has the same width and the same left and right edges as the button row above it; the info button sits under the title, on the line of "structures · 可點選構造". */
+@media(min-width:768px){
+  .top-actions{width:330px;justify-content:space-between}
+  .right-workspace{width:330px;padding-right:0}
+  .identity-row{display:flex;align-items:flex-start;gap:12px;margin-top:2px;pointer-events:auto}
+  .identity-row>.identity-meta{margin:0;padding-top:2px}
+  .identity .info-button{flex:none;width:42px;min-width:42px;height:42px;border:1px solid var(--border);background:#ffffffd9;border-radius:10px;padding:0;margin-left:auto;margin-top:-10px}
+  .identity .info-button:hover{background:white}
+  .left-workspace{top:140px!important}
+  .left-workspace .layers-panel{height:calc(100dvh - 198px)!important}
+}
+@media(min-width:768px) and (max-width:1000px){
+  .right-workspace,.top-actions{right:20px!important}
+}
+@media(max-width:767px){
+  .identity-row{display:flex;align-items:flex-start;gap:10px;margin-top:4px}
+  .identity-row>.identity-meta{margin:0;padding-top:2px;min-width:0}
+  .identity .info-button{flex:none;width:38px;min-width:38px;height:38px;border:1px solid var(--border);background:#ffffffd9;border-radius:9px;padding:0;margin-top:6px}
+}
