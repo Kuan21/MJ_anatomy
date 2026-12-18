@@ -684,8 +684,10 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
     // HN-23: the subclavian arteries and the branches that arise from them are moved back into the interscalene gap at load (never in the source data); the part's box and centre follow
     // AB-01: at the renal hilum the veins are moved forward, the arteries back and the renal pelvis slightly back at load (never in the source data); the part's box and centre follow
     // (the motion bindings get the unshifted source positions, as for HN-23)
-    // the back wall of the inferior vena cava is moved forward off the L2–L3 vertebral bodies at load (never in the source data), so the right lumbar splanchnic nerves pass behind it
-    if(shiftSubclavianPart(p.id,decoded)||shiftHilumPart(p.id,decoded)||shiftIvcPart(p.id,decoded)){bounds[i].setFromArray(decoded);bounds[i].getCenter(centers[i]);}
+    // the back wall of the inferior vena cava is moved forward off the L1–L3 vertebral bodies at load (never in the source data), so the right lumbar splanchnic nerves pass behind it;
+    // the right renal and suprarenal veins move with it at their junctions, after their own hilum shift (both apply to the right renal vein)
+    const hilumOrSubclavian=shiftSubclavianPart(p.id,decoded)||shiftHilumPart(p.id,decoded);
+    if(shiftIvcPart(p.id,decoded)||hilumOrSubclavian){bounds[i].setFromArray(decoded);bounds[i].getCenter(centers[i]);}
     g.setAttribute('position',new T.BufferAttribute(decoded,3));
     // GPU normalized signed-short normals keep the complete atlas compact in memory.
     g.setAttribute('normal',new T.BufferAttribute(normalArray(buffer,p),3,true));g.setIndex(new T.BufferAttribute(indexArray(buffer,p),1));

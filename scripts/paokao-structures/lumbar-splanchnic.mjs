@@ -6,18 +6,18 @@
 //   L4      to the superior hypogastric plexus below the aortic bifurcation, passing behind the common iliac vessels (on the left it joins the plexus 6 mm above
 //           its top corner, where the left common iliac vein lies).
 // Both ends of every branch lie on schematic nerves that are already on the site. Every branch is kept clear of the great vessels beside it as well as of the bones (clearTubes).
-// On the right the L2 and L3 branches pass behind the inferior vena cava (user 2026-12-18): each crosses at the height below its ganglion where the gap between the moved back wall of the
-// vena cava and the vertebral bodies is widest, through the middle of that gap. The right L1 branch still passes in front of the vena cava: at its level the right renal vein joins the
-// back of the vena cava in this atlas, so the back wall there is not moved.
+// On the right the L1–L3 branches pass behind the inferior vena cava (user 2026-12-18 and 2026-12-19): each crosses below its ganglion, at the highest height where the gap between
+// the moved back wall of the vena cava and the vertebral bodies (less the renal, suprarenal and lumbar vessels in it) holds the branch, through that gap.
 // Appended last in scripts/lib/paokao-build.mjs so no earlier structure changes its id.
 import {sub, add, mul, unit, len, lerp} from '../lib/paokao-util.mjs';
 import {dot} from '../lib/bone-regions.mjs';
 import {clearTubes} from './lumbosacral-plexus.mjs';
 import {meshOf, closest} from '../lib/heart-geom.mjs';
 import {quizModule} from '../quiz-modules.mjs';
-// the back wall of the inferior vena cava is moved forward off the L2–L3 vertebral bodies at load time (app/biomechanics-v2/ivc-shift.ts, the code the viewer runs): the right L2 and L3
+// the back wall of the inferior vena cava is moved forward off the L1–L3 vertebral bodies at load time (app/biomechanics-v2/ivc-shift.ts, the code the viewer runs): the right L1–L3
 // branches are routed against the moved wall, through the gap it leaves in front of the vertebral bodies
 const {shiftIvcPart} = await quizModule('app/biomechanics-v2/ivc-shift.ts');
+const {shiftHilumPart} = await quizModule('app/biomechanics-v2/renal-hilum-shift.ts');
 const IVC = 'Inferior vena cava';
 
 const SIDES = [{w: 'Right', zh: '右', sx: -1}, {w: 'Left', zh: '左', sx: 1}];
@@ -40,9 +40,16 @@ export default function lumbarSplanchnic(U, specs) {
   const ap = byName('Aortic plexus').tubes, shp = byName('Superior hypogastric plexus').tubes[0].pts;
   // the great vessels the branches pass beside (those the world has)
   const vessels = ['Abdominal aorta', 'Inferior vena cava', 'Right common iliac artery', 'Left common iliac artery', 'Right common iliac vein', 'Left common iliac vein'].filter(n => U.has(n));
-  const ivcMoved = (() => { let pos = [], idx = []; for (const e of U.find(IVC)) { const g = e.load(), q = Float32Array.from(g.positions), base = pos.length / 3; shiftIvcPart(e.id, q); pos = pos.concat(Array.from(q)); for (const i of g.indices) idx.push(i + base); } return meshOf(Float32Array.from(pos), Uint32Array.from(idx)); })();
-  // nearest surface point and outward normal; the vena cava is the moved one
-  const near = (n, p) => { if (n === IVC) { const c = closest(ivcMoved, p); return {c: c.point, nrm: unit(c.normal)}; } const c = U.surf(n, p); return {c, nrm: unit(sub(U.onSurface(n, p, 1), c))}; };
+  // as the viewer shows them: the renal vessels after their hilum shift (app/biomechanics-v2/renal-hilum-shift.ts), then the vena cava and its moved tributaries after
+  // app/biomechanics-v2/ivc-shift.ts
+  const shown = n => { let pos = [], idx = []; for (const e of U.find(n)) { const g = e.load(), q = Float32Array.from(g.positions), base = pos.length / 3; shiftHilumPart(e.id, q); shiftIvcPart(e.id, q); pos = pos.concat(Array.from(q)); for (const i of g.indices) idx.push(i + base); } return meshOf(Float32Array.from(pos), Uint32Array.from(idx)); };
+  // on the right, behind the vena cava, the branches also pass the right renal vessels and the right suprarenal vessels (in front of them or below them) and the lumbar and
+  // ascending lumbar vessels on the vertebral bodies
+  const BEHIND = ['Right renal vein', 'Right suprarenal vein', 'Right renal artery', 'Trunk of right renal artery', 'Right middle suprarenal artery', 'Left ascending lumbar vein', 'Ascending lumbar vein', 'Lumbar artery', 'Lumbar vein'].filter(n => U.has(n));
+  const SHOWN = new Map([IVC, ...BEHIND].map(n => [n, shown(n)]));
+  const ivcMoved = SHOWN.get(IVC);
+  // nearest surface point and outward normal (of the meshes as shown)
+  const near = (n, p) => { if (SHOWN.has(n)) { const c = closest(SHOWN.get(n), p); return {c: c.point, nrm: unit(c.normal)}; } const c = U.surf(n, p); return {c, nrm: unit(sub(U.onSurface(n, p, 1), c))}; };
   const hSigned = (n, p) => { const {c, nrm} = near(n, p); if (len(sub(p, c)) > .015) return Infinity; return dot(sub(p, c), nrm); };
   const BONES = [...LUMBAR, 'Fifth lumbar vertebra', ...['first', 'second', 'third', 'fourth'].map(n => `Intervertebral disk of ${n} lumbar vertebra`)].filter(n => U.has(n));
   // where a front-to-back line at (x, y) crosses a mesh's surface (exact triangle crossings, as the disc meshes' normals are not reliable)
@@ -59,12 +66,17 @@ export default function lumbarSplanchnic(U, specs) {
     return zs;
   };
   const boneMeshes = BONES.map(n => U.mesh(n));
-  // the gap behind the vena cava at (x, y): its back wall (its hindmost crossing) and the front of the bones there (their foremost crossing); null where there is no vena cava
+  // the gap behind the vena cava at (x, y): from the front of the bones there (their foremost crossing) to its back wall (its hindmost crossing), less the vessels in between
+  // (each the span of its crossings); the widest free stretch {bone: its back end, back: its front end, gap}; null where there is no vena cava
+  const behindMeshes = BEHIND.map(n => SHOWN.get(n));
   const gapAt = (x, y) => {
     const iv = crossings(ivcMoved, x, y); if (!iv.length) return null;
     const back = Math.min(...iv), bz = boneMeshes.flatMap(m => crossings(m, x, y)).filter(z => z < back + .002);
     const bone = bz.length ? Math.max(...bz) : back - .02;
-    return {back, bone, gap: back - bone};
+    const taken = behindMeshes.map(m => crossings(m, x, y).filter(z => z > bone - .003 && z < back + .003)).filter(z => z.length).map(z => [Math.min(...z), Math.max(...z)]).sort((a, b) => a[0] - b[0]);
+    let lo = bone, best = {bone, back: bone, gap: 0};
+    for (const [z0, z1] of [...taken, [back, back]]) { if (z0 - lo > best.gap) best = {bone: lo, back: z0, gap: z0 - lo}; lo = Math.max(lo, z1); }
+    return best;
   };
   const CROSS_X = [-.014, -.012, -.010, -.008, -.006], ROOM = 2 * R[0] + .0016 + .0004 + .0004;
   let crossY = null;
@@ -85,26 +97,30 @@ export default function lumbarSplanchnic(U, specs) {
         // L4: to the top corner of the superior hypogastric plexus; on the left the common iliac vein lies against that corner, so the branch joins the front strand 6 mm above it
         : sx < 0 ? shp[0] : nearestY(front, Math.max(...shp.map(p => p[1])) + .006);
       // the L4 branch runs down behind the common iliac vessels to the plexus over L5, so it keeps close to the vertebral bodies rather than bulging forward into the vessels
-      if (sx < 0 && (k === 1 || k === 2)) {
-        // right L2, L3: behind the vena cava. The crossing height is the highest one, from 2 to 34 mm below the ganglion (and below the right L2 branch's), whose narrowest gap
+      if (sx < 0 && k < 3) {
+        // right L1–L3: behind the vena cava. The crossing height is the highest one, from 2 to 34 mm below the ganglion (and 4 mm below the branch above), whose narrowest gap
         // across the vena cava's width holds the tube with the clearances kept below (vena cava wall: the tube radius plus 0.4 mm; bones: the tube radius plus 1.2 mm);
         // failing that, the widest one
-        let best = null;
+        let best = null; const room = ROOM;
         for (let dy = .002; dy <= .034; dy += .001) {
-          const y = yMid - dy; if (k === 2 && crossY !== null && y > crossY - .004) continue; const g = CROSS_X.map(x => gapAt(x, y)); if (g.some(v => !v)) continue;
+          const y = yMid - dy; if (crossY !== null && y > crossY - .004) continue; const g = CROSS_X.map(x => gapAt(x, y)); if (g.some(v => !v)) continue;
           const score = Math.min(...g.map(v => v.gap));
-          if (!best || (best.score < ROOM && score > best.score)) best = {y, score, g};
-          if (best.score >= ROOM) break;
+          if (!best || (best.score < room && score > best.score)) best = {y, score, g};
+          if (best.score >= room) break;
         }
         if (!best || best.score < 2 * (R[0] + .0003)) throw new Error(`lumbar-splanchnic: no room behind the inferior vena cava for the right L${k + 1} branch`);
-        if (k === 1) crossY = best.y;
+        crossY = best.y;
         // the tube sits nearer the vena cava than the middle of the gap, the bones asking for more room
         const mids = [0, 2, 4].map(i => [CROSS_X[i], best.y + (1 - i / 2) * .001, best.g[i].bone + (best.g[i].back - best.g[i].bone) * .6]);
-        const end = k === 1 ? nearestY(side, best.y - .002) : b;
-        const way = [a, ...mids, end], pts = [];
+        const end = k < 2 ? nearestY(side, best.y - .002) : b;
+        // then forwards round the left (medial) side of the vena cava to the plexus, on a quarter circle of 3 mm radius beside that side (from medial to forwards)
+        const xMed = (() => { let m = -Infinity; const P = ivcMoved.positions; for (let i = 0; i < P.length; i += 3) if (Math.abs(P[i + 1] - best.y) < .004) m = Math.max(m, P[i]); return m; })();
+        const last = mids.at(-1), xc = Math.min(xMed + R[0] + .0008, end[0]), rho = .003;
+        const round = xc - rho > last[0] + .001 ? [0, 1, 2, 3, 4].map(i => { const t = i / 4 * Math.PI / 2; return [xc - rho + rho * Math.sin(t), last[1] + (end[1] - last[1]) * .25 * i / 4, last[2] + rho - rho * Math.cos(t)]; }) : [];
+        const way = [a, ...mids, ...round, end], pts = [];
         for (let i = 0; i < way.length - 1; i++) for (let j = 0; j < 3; j++) pts.push(lerp(way[i], way[i + 1], j / 3));
         pts.push(end);
-        return {pts, r: R, samples: 24, from: trunk, to: k === 1 ? side : front, behind: true};
+        return {pts, r: R, samples: 24, from: trunk, to: k < 2 ? side : front, behind: true};
       }
       return {pts: curve(a, b, k === 3 ? [0, 0, -.002] : [0, -.002, .006], 8), r: R, samples: 24, from: trunk, to: k < 2 ? side : k === 2 || sx > 0 ? front : shp};
     });
@@ -117,13 +133,13 @@ export default function lumbarSplanchnic(U, specs) {
   const hOf = hSigned;
   const offVessels = () => { for (const s of out) for (const t of s.tubes) {
     const P = t.pts, d = [0]; for (let i = 1; i < P.length; i++) d.push(d[i - 1] + len(sub(P[i], P[i - 1])));
-    const h0 = vessels.map(n => hOf(n, P[0])), h1 = vessels.map(n => hOf(n, P[P.length - 1]));
+    const vs = t.behind ? [...vessels, ...BEHIND] : vessels, h0 = vs.map(n => hOf(n, P[0])), h1 = vs.map(n => hOf(n, P[P.length - 1]));
     t.pts = P.map((p, i) => {
       if (i === 0 || i === P.length - 1) return p;
-      const need = vessels.map((n, v) => Math.max(0, Math.min(t.behind && n === IVC ? R[0] + .0004 : R[0] + .0015, h0[v] + .5 * d[i], h1[v] + .5 * (d.at(-1) - d[i]))));
+      const need = vs.map((n, v) => Math.max(0, Math.min(t.behind && (n === IVC || BEHIND.includes(n)) ? R[0] + .0004 : R[0] + .0015, h0[v] + .5 * d[i], h1[v] + .5 * (d.at(-1) - d[i]))));
       for (let it = 0; it < 6; it++) {
         let move = [0, 0, 0], any = false;
-        vessels.forEach((n, v) => {
+        vs.forEach((n, v) => {
           const {c, nrm} = near(n, p); if (len(sub(p, c)) > .015) return;
           const h = dot(sub(p, c), nrm);
           if (h < need[v]) { move = add(move, mul(nrm, need[v] + .0003 - h)); any = true; }
@@ -157,6 +173,29 @@ export default function lumbarSplanchnic(U, specs) {
     resample();
   }
   offVessels();
+  // fair the branches behind the vena cava: in the narrow gaps there the pushes above (which keep a margin) can leave a sharp bend; smooth each such branch while pushing a
+  // point out only where the tube would touch a vessel (0.3 mm margin), then off the bones once more (clearTubes), and keep the result only if its sharpest bend is gentler
+  // and it still clears every vessel and bone by 0.1 mm (else the branch stays as it was)
+  // (near each end the margin tapers to the end's own, as above: the trunk lies against the vena cava)
+  const touchFree = t => { const vs = [...vessels, ...BEHIND], P0 = t.pts, d = [0]; for (let i = 1; i < P0.length; i++) d.push(d[i - 1] + len(sub(P0[i], P0[i - 1])));
+    const h0 = vs.map(n => hOf(n, P0[0])), h1 = vs.map(n => hOf(n, P0.at(-1)));
+    t.pts = P0.map((p, i, a) => {
+    if (i === 0 || i === a.length - 1) return p;
+    const need = vs.map((_, v) => Math.max(0, Math.min(R[0] + .0003, h0[v] + .5 * d[i], h1[v] + .5 * (d.at(-1) - d[i]))));
+    for (let it = 0; it < 6; it++) {
+      let move = [0, 0, 0], any = false;
+      vs.forEach((n, v) => { const {c, nrm} = near(n, p); if (len(sub(p, c)) > .01) return; const h = dot(sub(p, c), nrm); if (h < need[v]) { move = add(move, mul(nrm, need[v] + .0001 - h)); any = true; } });
+      if (!any) break; p = add(p, move);
+    }
+    return p; }); };
+  const fair = (t, times) => { for (let k = 0; k < times; k++) { t.pts = t.pts.map((p, i, a) => i === 0 || i === a.length - 1 ? p : lerp(p, lerp(a[i - 1], a[i + 1], .5), .5)); touchFree(t); } };
+  const sharpest = P => { let g = 0; for (let i = 1; i < P.length - 1; i++) { const u = sub(P[i], P[i - 1]), v = sub(P[i + 1], P[i]); g = Math.max(g, Math.acos(Math.max(-1, Math.min(1, dot(u, v) / (len(u) * len(v) || 1))))); } return g; };
+  const clears = P => P.slice(2, -2).every(p => [...vessels, ...BEHIND].every(n => hOf(n, p) >= R[0] + .0001) && BONES.every(n => U.dist(n, p) >= R[0] + .0001));
+  for (const s of out) for (const t of s.tubes) if (t.behind) {
+    const before = t.pts.map(p => [...p]);
+    fair(t, 60); clearTubes(U, [{tubes: [t]}]); fair(t, 20); clearTubes(U, [{tubes: [t]}]); touchFree(t);
+    if (!(sharpest(t.pts) < sharpest(before) && clears(t.pts))) t.pts = before;
+  }
   for (const s of out) for (const t of s.tubes) { delete t.from; delete t.to; delete t.behind; }
   return out;
 }
