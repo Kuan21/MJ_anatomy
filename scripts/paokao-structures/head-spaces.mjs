@@ -72,13 +72,13 @@ export function surfaceBody(U, bones, keepFn, thick, round = .006, lift = -.0004
 }
 
 /** Loft of 2-D star slices (rays in the x-y plane) along z: a channel along the nasal cavity. `centre(z)` is [x, y]; `cap` is the radius where a ray meets no bone. */
-export function loft(U, bones, zs, centre, {cap = .003, rmax = .008, inset = .0003, M = 24} = {}) {
+export function loft(U, bones, zs, centre, {cap = .003, rmax = .008, inset = .0003, M = 24, minR = .0008, passes = 2} = {}) {
   const pos = [], rings = [], idx = [];
   for (const z of zs) { const [cx, cy] = centre(z), ring = [];
     for (let j = 0; j < M; j++) { const th = 2 * Math.PI * j / M, d = [Math.cos(th), Math.sin(th), 0]; let best = Infinity; for (const b of bones) { const h = U.rayHit(b, [cx, cy, z], d); if (h) { const t = len(sub(h.point, [cx, cy, z])); if (t < best) best = t; } }
-      ring.push(Number.isFinite(best) && best <= rmax ? Math.max(.0008, best - inset) : cap); }
+      ring.push(Number.isFinite(best) && best <= rmax ? Math.max(minR, best - inset) : cap); }
     rings.push({cx, cy, z, ring}); }
-  for (let p = 0; p < 2; p++) { const old = rings.map(r => r.ring.slice()); rings.forEach((r, k) => { r.ring = r.ring.map((v, j) => (old[k][j] * 2 + old[k][(j + 1) % M] + old[k][(j + M - 1) % M] + (old[k - 1]?.[j] ?? old[k][j]) + (old[k + 1]?.[j] ?? old[k][j])) / 6); }); }
+  for (let p = 0; p < passes; p++) { const old = rings.map(r => r.ring.slice()); rings.forEach((r, k) => { r.ring = r.ring.map((v, j) => (old[k][j] * 2 + old[k][(j + 1) % M] + old[k][(j + M - 1) % M] + (old[k - 1]?.[j] ?? old[k][j]) + (old[k + 1]?.[j] ?? old[k][j])) / 6); }); }
   rings.forEach((r, k) => { const s = k === 0 || k === rings.length - 1 ? .35 : 1; r.ring.forEach((v, j) => { const th = 2 * Math.PI * j / M; pos.push(r.cx + Math.cos(th) * v * s, r.cy + Math.sin(th) * v * s, r.z); }); });
   for (let k = 0; k + 1 < rings.length; k++) for (let j = 0; j < M; j++) { const a = k * M + j, b = k * M + (j + 1) % M, c = (k + 1) * M + j, d = (k + 1) * M + (j + 1) % M; idx.push(a, c, b, b, c, d); }
   for (const [k, flip] of [[0, true], [rings.length - 1, false]]) { const ci = pos.length / 3; pos.push(rings[k].cx, rings[k].cy, rings[k].z); for (let j = 0; j < M; j++) { const a = k * M + j, b = k * M + (j + 1) % M; if (flip) idx.push(ci, b, a); else idx.push(ci, a, b); } }

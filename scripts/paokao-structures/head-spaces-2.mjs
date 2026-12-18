@@ -40,8 +40,8 @@ export default function headSpaces2(U) {
   // ---- nasal cavity (each side): between the septum and the lateral wall, from the choana to the piriform aperture
   for (const S of SIDES) {
     const nb = ['*maxilla', '*palatine bone', '*inferior nasal concha', 'Ethmoid', 'Vomer', 'Sphenoid bone', '*lacrimal bone', '*nasal bone', 'Frontal bone'].map(n => n.startsWith('*') ? `${S.w} ${n.slice(1)}` : n);
-    const zs = Array.from({length: 14}, (_, i) => .006 + (.078 - .006) * i / 13);
-    const g = taubin(loft(U, nb, zs, () => [S.sx * .0085, 1.578], {cap: .004, rmax: .014, inset: .001, M: 32}), 6);
+    const zs = Array.from({length: 22}, (_, i) => .006 + (.078 - .006) * i / 21);
+    const g = taubin(loft(U, nb, zs, () => [S.sx * .0085, 1.578], {cap: .005, rmax: .014, inset: .001, M: 36, minR: .0035, passes: 9}), 14);
     space(`${S.w} nasal cavity`, `${S.zh}鼻腔`, g, card(
       ['The space on each side of the nasal septum, between the nostril in front and the choana behind: bounded medially by the nasal septum (the perpendicular plate of the ethmoid, the vomer and the septal cartilage), laterally by the lateral wall with the conchae (maxilla, ethmoid, inferior concha, lacrimal and palatine bones), above by the nasal bone and the cribriform plate and below by the hard palate', '鼻中隔兩側、前起鼻孔、後至後鼻孔的空間：內側界是鼻中隔（篩骨垂直板、犁骨與鼻中隔軟骨），外側界是帶有鼻甲的外側壁（上頜骨、篩骨、下鼻甲、淚骨與顎骨），上界是鼻骨與篩板，下界是硬顎'],
       ['The superior, middle and inferior nasal conchae divide the lateral wall into the superior, middle and inferior meatuses; the paranasal sinuses and the nasolacrimal duct open into them. Drawn here as a schematic solid that stops about 1 mm short of the walls, from the choana to the piriform aperture', '上、中、下鼻甲把外側壁分成上、中、下鼻道；鼻竇與鼻淚管開口於這些鼻道。這裡畫成離壁約 1 mm 的示意立體，由後鼻孔畫到梨狀孔'],

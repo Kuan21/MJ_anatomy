@@ -21,7 +21,7 @@ const card = (origin, course, supply) => ({origin, course, supply});
 const lerp = (a, b, t) => a + (b - a) * t;
 
 /** Loft of small star slices along an axis: 'z' (rings in the x-y plane) or 'y' (rings in the x-z plane). centre(t) = [u, v]; capFn(t, th) is the radius where a ray meets nothing. */
-function tube(U, bones, ts, axis, centre, {capFn = () => .003, rmax = .012, inset = .0005, M = 28, ends = .4} = {}) {
+function tube(U, bones, ts, axis, centre, {capFn = () => .003, rmax = .012, inset = .0005, M = 28, ends = .4, grow = 0, open = false} = {}) {
   const pos = [], idx = [], rings = [];
   const at = (u, v, t) => axis === 'z' ? [u, v, t] : [u, t, v], dir = th => axis === 'z' ? [Math.cos(th), Math.sin(th), 0] : [Math.cos(th), 0, Math.sin(th)];
   for (const t of ts) { const [u, v] = centre(t), ring = [], o = at(u, v, t);
@@ -30,7 +30,7 @@ function tube(U, bones, ts, axis, centre, {capFn = () => .003, rmax = .012, inse
       ring.push(Number.isFinite(best) && best <= rmax ? Math.max(.0008, best - inset) : capFn(t, th)); }
     rings.push({u, v, t, ring}); }
   for (let p = 0; p < 2; p++) { const old = rings.map(r => r.ring.slice()); rings.forEach((r, k) => { r.ring = r.ring.map((x, j) => (old[k][j] * 2 + old[k][(j + 1) % M] + old[k][(j + M - 1) % M] + (old[k - 1]?.[j] ?? old[k][j]) + (old[k + 1]?.[j] ?? old[k][j])) / 6); }); }
-  rings.forEach((r, k) => { const s = k === 0 || k === rings.length - 1 ? ends : 1; r.ring.forEach((x, j) => { const th = 2 * Math.PI * j / M; pos.push(...at(r.u + Math.cos(th) * x * s, r.v + Math.sin(th) * x * s, r.t)); }); });
+  rings.forEach((r, k) => { const s = !open && (k === 0 || k === rings.length - 1) ? ends : 1; r.ring.forEach((x, j) => { const th = 2 * Math.PI * j / M; pos.push(...at(r.u + Math.cos(th) * (x * s + grow), r.v + Math.sin(th) * (x * s + grow), r.t)); }); });
   for (let k = 0; k + 1 < rings.length; k++) for (let j = 0; j < M; j++) { const a = k * M + j, b = k * M + (j + 1) % M, c = (k + 1) * M + j, d = (k + 1) * M + (j + 1) % M; idx.push(a, c, b, b, c, d); }
   for (const [k, flip] of [[0, true], [rings.length - 1, false]]) { const ci = pos.length / 3; pos.push(...at(rings[k].u, rings[k].v, rings[k].t)); for (let j = 0; j < M; j++) { const a = k * M + j, b = k * M + (j + 1) % M; if (flip) idx.push(ci, b, a); else idx.push(ci, a, b); } }
   return {positions: Float32Array.from(pos), indices: Uint32Array.from(idx)};
@@ -71,17 +71,19 @@ export default function headMucosa(U, built = []) {
 
   // ---- soft palate: grid in (x, z), thickness along y
   {
-    const sp = {x0: -.020, y0: -.008, h: .001, nx: 41, ny: 43}, N = sp.nx * sp.ny, front = new Float32Array(N).fill(NaN), back = new Float32Array(N).fill(NaN);
+    const sp = {x0: -.020, y0: -.008, h: .0007, nx: 58, ny: 62}, N = sp.nx * sp.ny, front = new Float32Array(N).fill(NaN), back = new Float32Array(N).fill(NaN);
     for (let j = 0; j < sp.ny; j++) for (let i = 0; i < sp.nx; i++) {
       const x = sp.x0 + i * sp.h, z = sp.y0 + j * sp.h, ax = Math.abs(x);
       const u = Math.min(1, Math.max(0, (ax - .0045) / (PALATE.halfW - .0045))), zb = ax < .0045 ? PALATE.zUvula : lerp(PALATE.zb, PALATE.zb + .004, Math.sin(u * Math.PI / 2) ** 2);   // free edge: the uvula in the middle, curving forward into the arches at the sides
       if (ax > PALATE.halfW - .0045 && z > PALATE.zf - .0045 && Math.hypot(ax - (PALATE.halfW - .0045), z - (PALATE.zf - .0045)) > .0045) continue;   // rounded front corners
       if (ax > PALATE.halfW || z > PALATE.zf || z < zb) continue;
-      const yc = palateY(z), half = ax < .0045 && z < .006 ? PALATE.halfUvula : PALATE.half;
-      front[j * sp.nx + i] = yc + half; back[j * sp.nx + i] = yc - half;
+      // a vault, not a flat plate: the middle stays up and the sides droop towards the arches (3 mm over the half width), 7 mm thick in front, thinner behind, and the uvula hangs below the free edge
+      const taper = (PALATE.zf - z) / (PALATE.zf - PALATE.zUvula); const zc = .0145, wz = z >= zc ? PALATE.halfW : PALATE.halfW * Math.sqrt(Math.max(0, 1 - ((zc - z) / (zc - PALATE.zUvula - .002)) ** 2)); if (ax > wz) continue;   // full width in front, rounded off behind
+      const yc = palateY(z) - .003 * (ax / PALATE.halfW) ** 2, uv = ax < .0045 && z < .006 ? (1 - ax / .0045) * .0022 : 0, half = lerp(.0036, .0027, taper) + uv;
+      front[j * sp.nx + i] = yc + half - uv * .5; back[j * sp.nx + i] = yc - half - uv * .5;
     }
-    const b = spaceBody({...sp, front, back}, {round: .004, passes: 3});
-    add1('Soft palate', '軟顎', taubin(swapYZ(b), 6), card(
+    const b = spaceBody({...sp, front, back}, {round: .007, passes: 4});
+    add1('Soft palate', '軟顎', taubin(swapYZ(b), 12), card(
       ['The back, movable part of the palate: it continues backwards from the hard palate (the palatine bones) and ends in a free edge with the uvula in the middle; its sides run down into the palatoglossal and palatopharyngeal arches', '口蓋後方、可活動的部分：由硬顎（顎骨）向後延續，後緣游離，正中是懸雍垂；兩側向下連到顎舌弓與顎咽弓'],
       ['It is a fold of mucous membrane that holds a sheet of fibrous tissue (the palatine aponeurosis) and the muscles of the palate (levator and tensor veli palatini, palatoglossus, palatopharyngeus, musculus uvulae); it hangs between the nasopharynx above and the oropharynx below. Drawn here as a schematic plate about 6 mm thick', '是一片黏膜皺襞，內含纖維性的顎腱膜與顎肌（提顎帆肌、張顎帆肌、顎舌肌、顎咽肌、懸雍垂肌）；介於上方的鼻咽與下方的口咽之間。這裡畫成約 6 mm 厚的示意板'],
       ['On swallowing it is raised by the levator veli palatini and tensed by the tensor veli palatini and shuts the nasopharynx; it is supplied by the greater and lesser palatine nerves, the pharyngeal plexus and the ascending palatine and the greater and lesser palatine arteries', '吞嚥時由提顎帆肌抬高、張顎帆肌拉緊，關閉鼻咽；感覺由大、小顎神經與咽叢供應，血液來自升顎動脈與大、小顎動脈']));
@@ -90,12 +92,18 @@ export default function headMucosa(U, built = []) {
   // ---- fauces: between the free edge of the soft palate and the back of the tongue
   {
     const zs = range(.016, .030, 8), tongueTop = z => { const h = U.rayHit('Tongue', [0, 1.57, z], [0, -1, 0]); return h ? h.point[1] : 1.53; };
-    const ceil = z => palateY(z) - (z > .006 ? PALATE.half : PALATE.halfUvula) - .0006, floor = z => tongueTop(z) + .0006;
+    const th = z => lerp(.0036, .0027, (PALATE.zf - z) / (PALATE.zf - PALATE.zUvula)), ceil = z => palateY(z) - th(z) - .0006, floor = z => tongueTop(z) + .0006;
     const bones = ['Tongue', 'Right palatopharyngeus', 'Left palatopharyngeus', 'Right palatine bone', 'Left palatine bone'];
-    const g = tube(U, bones, zs, 'z', z => [0, (ceil(z) + floor(z)) / 2], {rmax: .02, inset: .0006, M: 28, capFn: (z, th) => Math.max(.0015, Math.abs(Math.sin(th)) < .3 ? .016 : (ceil(z) - floor(z)) / 2)});
+    // the fauces is an opening: its wall is a ring 4 mm thick round the opening that was measured (palate above, tongue below, the arches at the sides); the middle is left open
+    const opts = {rmax: .02, inset: .0006, M: 28, open: true, capFn: (z, th2) => Math.max(.0015, Math.abs(Math.sin(th2)) < .3 ? .016 : (ceil(z) - floor(z)) / 2)};
+    const inner = tube(U, bones, zs, 'z', z => [0, (ceil(z) + floor(z)) / 2], opts), outer = tube(U, bones, zs, 'z', z => [0, (ceil(z) + floor(z)) / 2], {...opts, grow: .004});
+    const nI = inner.positions.length / 3, Mm = inner.M, Kk = inner.K, ip = Array.from(inner.indices), op = Array.from(outer.indices), idx2 = [...op];
+    for (let t = 0; t < ip.length; t += 3) idx2.push(nI + ip[t], nI + ip[t + 2], nI + ip[t + 1]);   // inner wall faces the opening
+    for (const [k, flip] of [[0, true], [Kk - 1, false]]) for (let j = 0; j < Mm; j++) { const a = k * Mm + j, b = k * Mm + (j + 1) % Mm, A = nI + a, B = nI + b; if (flip) idx2.push(a, b, A, b, B, A); else idx2.push(a, A, b, b, A, B); }   // the two end rings
+    const g = {positions: Float32Array.from([...outer.positions, ...inner.positions]), indices: Uint32Array.from(idx2)};
     add1('Fauces', '咽門', taubin(g, 6), card(
       ['The opening between the mouth and the oropharynx: bounded above by the soft palate and the uvula, below by the back of the tongue (the root of the tongue), and at the sides by the palatoglossal arches (the front pillars) and the palatopharyngeal arches (the back pillars)', '口腔通往口咽的開口：上界是軟顎與懸雍垂，下界是舌背後部（舌根），兩側是顎舌弓（前柱）與顎咽弓（後柱）'],
-      ['The palatine tonsil lies in the recess between the two arches on each side. Drawn here as a schematic solid filling the opening between the free edge of the soft palate and the tongue, about 14 mm deep', '兩側顎舌弓與顎咽弓之間的凹處是顎扁桃。這裡畫成填滿軟顎游離緣與舌背之間開口的示意立體，深約 14 mm'],
+      ['The palatine tonsil lies in the recess between the two arches on each side. Drawn here as a schematic ring 4 mm thick round the opening between the free edge of the soft palate and the tongue, about 14 mm deep, with the opening itself left empty', '兩側顎舌弓與顎咽弓之間的凹處是顎扁桃。這裡畫成圍在軟顎游離緣與舌背之間開口外圍、厚約 4 mm 的示意環，深約 14 mm，開口本身留空'],
       ['The tongue, the soft palate and the pharyngeal wall close it in swallowing; the nerves are the glossopharyngeal (taste and sensation of the back of the tongue and the tonsil) and the lesser palatine nerves, the blood comes from the tonsillar branch of the facial artery and the ascending pharyngeal and lingual arteries', '吞嚥時由舌、軟顎與咽壁把它封閉；感覺由舌咽神經（舌後部與扁桃的味覺與感覺）與小顎神經供應，血液來自顏面動脈的扁桃支、升咽動脈與舌動脈']));
   }
 
