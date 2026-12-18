@@ -200,7 +200,5 @@ export function bridgeable(r) {
   if (r.proximal) return r.gapMm <= adjacentMm(r.diameterMm);
   return (r.diameterMm > 3.6 || r.gapMm <= 1.5 * r.diameterMm + 1) && r.gapMm <= 2 + 3 * r.diameterMm;
 }
-const LIMB_DATA = JSON.parse(fs.readFileSync(file('scripts/data/limb-bridges.json'), 'utf8')), LIMB_BRIDGES = LIMB_DATA.bridges;
-/** True for the ends listed in scripts/data/limb-bridges.json. */
-export const isLimbBridge = r => LIMB_BRIDGES.some(b => b.id === r.id && Math.hypot(b.at[0] - r.capAt[0], b.at[1] - r.capAt[1], b.at[2] - r.capAt[2]) < .003);
+const LIMB_BRIDGES = JSON.parse(fs.readFileSync(file('scripts/data/limb-bridges.json'), 'utf8')).bridges;
 const PELVIC_BRANCH = /gluteal|pudendal|obturator|vesical|middle rectal|uterine|vaginal|lateral sacral|iliolumbar|prostatic/i;
