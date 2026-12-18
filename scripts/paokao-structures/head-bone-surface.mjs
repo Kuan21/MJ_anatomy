@@ -577,7 +577,7 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
       ['On the inner surface of the body of the mandible', '下頜體內面'],
       ['The ridge that runs obliquely down and forward on the inside of the body of the mandible, from below the last molar to near the midline', '在下頜體內面由最後一顆臼齒下方斜向前下延伸到接近正中線的骨嵴'],
       ['The mylohyoid muscle arises from it; it separates the sublingual fossa above from the submandibular fossa below', '下頜舌骨肌起於此；把上方的舌下腺窩與下方的下頜下腺窩分開']);
-    mark(...sided(S, 'mastoid notch', '乳突切跡'), () => [{bone: TB, geometry: bed(TB, `${S.w} posterior belly of digastric`, 2)}],
+    mark(...sided(S, 'mastoid notch', '乳突切跡'), () => [{bone: TB, geometry: bed(TB, `${S.w} digastric`, 2)}],
       ['On the underside of the temporal bone, on the inner side of the mastoid process', '顳骨下面、乳突內側'],
       ['The deep groove on the inner side of the mastoid process', '乳突內側的深溝'],
       ['The posterior belly of the digastric arises from it; the groove for the occipital artery lies just medial to it', '二腹肌後腹起於此；枕動脈溝在其內側']);
