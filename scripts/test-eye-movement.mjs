@@ -32,6 +32,12 @@ assert.deepEqual([...byId.cn3.paralysed].sort(), [M.superiorRectus, M.inferiorRe
 assert.deepEqual(byId.cn4.paralysed, [M.superiorOblique]);
 assert.deepEqual(byId.cn6.paralysed, [M.lateralRectus]);
 assert.ok(byId.cn3.pupil > 1, 'oculomotor palsy: dilated pupil');
+// each palsy highlights its own nerve, and the nerves are in the atlas
+assert.deepEqual(byId.cn3.nerves, ['oculomotor-nerve', 'FJ1321', 'FJ1293']);
+assert.deepEqual(byId.cn4.nerves, ['FJ1330']);
+assert.deepEqual(byId.cn6.nerves, ['abducens-nerve']);
+for (const m of EYE_MOVEMENTS) for (const id of m.nerves ?? []) assert.ok(EYE_PARTS[id], `${m.id}: ${id} is not in the atlas`);
+assert.ok(!EYE_PARTS[M.lateralRectus].textZh.includes('未包含'), 'lateral rectus card names the modelled abducens nerve');
 // follow weights
 assert.equal(followWeight(0, 1), 1); assert.equal(followWeight(1, 1), 0); assert.equal(followWeight(2, 1), 0);
 assert.ok(followWeight(.25, 1) > followWeight(.5, 1) && followWeight(.5, 1) > followWeight(.75, 1));

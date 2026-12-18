@@ -20,7 +20,7 @@ interface EyeManifest {bytes: number; gzip: string; globe: {center: number[]; ax
 interface Rec {info: EyePartInfo; mesh: T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>; center: T.Vector3; spread: T.Vector3; color: T.Color; opacity: number}
 
 const MANIFEST = `${import.meta.env.BASE_URL}models/eye/eye-atlas.json`;
-const SELECTED = new T.Color('#9dfc8f'), PARALYSED = new T.Color('#a7afb4'), OPENING_CONTENT = new T.Color('#f0b429');
+const SELECTED = new T.Color('#9dfc8f'), PARALYSED = new T.Color('#a7afb4'), AFFECTED_NERVE = new T.Color('#f26b1d'), OPENING_CONTENT = new T.Color('#f0b429');
 const HOME = new T.Vector3(2.7, 1.35, 3.35).normalize();
 const DIRECTIONS: Record<string, T.Vector3> = {
   front: new T.Vector3(0, .08, 1), back: new T.Vector3(0, .08, -1), left: new T.Vector3(1, .08, 0), right: new T.Vector3(-1, .08, 0), top: new T.Vector3(0, 1, .12), bottom: new T.Vector3(0, -1, .12),
@@ -173,7 +173,7 @@ export function createEyeViewer(host: HTMLDivElement, cb: Callbacks) {
       r.mesh.position.copy(r.spread).multiplyScalar(state.explode / 100);
       // An opening is shown the way a special region is: its bone and what passes through it stay, everything else fades.
       const passing = !!opening?.contents.includes(r.info.id), faded = !!opening && !chosen && !passing && r.info.layer !== 0;
-      m.color.copy(chosen ? SELECTED : passing ? OPENING_CONTENT : movement?.paralysed?.includes(r.info.id) ? PARALYSED : r.color);
+      m.color.copy(chosen ? SELECTED : passing ? OPENING_CONTENT : movement?.nerves?.includes(r.info.id) ? AFFECTED_NERVE : movement?.paralysed?.includes(r.info.id) ? PARALYSED : r.color);
       m.emissive.set(chosen ? '#193b18' : '#000000');
       paintOpacity(r, chosen, faded);
       const planes = cutting && !state.isolate ? [plane] : [];
