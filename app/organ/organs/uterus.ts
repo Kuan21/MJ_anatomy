@@ -54,7 +54,7 @@ const parts: OrganPartDef[] = [
       ['The posterior part of the fornix is the deepest and lies against the rectouterine pouch.', '穹窿的後部最深，貼著子宮直腸陷凹。'],
       ['Its front and back parts are marked as the anterior and posterior vaginal fornices; the rest of the collar is the lateral part of the fornix.', '前部與後部分別標為前、後陰道穹窿；環的其餘部分是穹窿的兩側。'], {links: ['Cervix of uterus']})},
   // ---- vagina and fornices ----
-  {key: 'Vagina', en: 'Vagina', zh: '陰道', group: 'vagina', color: '#c97f8a', side: 'midline',
+  {key: 'Vagina', en: 'Vagina', zh: '陰道', group: 'vagina', color: '#c97f8a', side: 'midline', schematic: true,
     card: card(['A muscular tube about 7–9 cm long that runs up and back from the vestibule to the cervix, behind the bladder and urethra and in front of the rectum and anal canal.', '肌性管道，長約 7 到 9 公分，由前庭向上向後通到子宮頸，位於膀胱與尿道後方、直腸與肛管前方。'],
       ['Its upper end surrounds the cervix and forms the vaginal fornix; the front and back walls lie against each other, so a cross-section looks like an H; the ureter passes close to the side of the upper end.', '上端圍繞子宮頸形成陰道穹窿；前後壁互相貼合，橫切面呈 H 形；輸尿管在上端外側附近通過。'],
       ['The birth canal, the passage of menstrual flow, and the organ that receives the penis in intercourse.', '產道，經血流出的通道，也是性交時接納陰莖的器官。'], {blood: vaginalBlood, nerve: vaginalNerve, links: ['Anterior vaginal fornix', 'Posterior vaginal fornix', 'Cervicovaginal junction', 'Cervix of uterus']})},
@@ -235,6 +235,6 @@ export const UTERUS: OrganDef = {
     {id: 'overview', en: 'Overview', zh: '全部', show: ['ligaments', 'vessels', 'tubes', 'uterus', 'ovaries', 'vagina', 'interior', 'info'], glass: true, zones: true},
   ],
   peelNote: '由外而內：韌帶與腹膜褶、子宮動脈與靜脈 → 輸卵管、子宮與卵巢外表面（卵巢各面著色） → 內部（子宮腔、子宮頸管、卵巢髓質與濾泡）。',
-  scope: ['子宮、輸卵管、卵巢、陰道、韌帶、腹膜褶與子宮血管取自參考圖譜的女性骨盆模型，位置依本站女性骨盆放置（已修改）；子宮腔與子宮頸管是依子宮兩個子宮頸口的位置畫出的示意形狀，卵巢髓質是由卵巢表面向內移動而成的示意殼，濾泡是畫在皮質內的示意球體。卵巢的上下端、前後緣與內外側面是標示在同一個卵巢表面上的位置；前、後陰道穹窿是標示在子宮頸陰道交界表面上的位置，邊界為示意。',
+  scope: ['子宮、輸卵管、卵巢、韌帶、腹膜褶與子宮血管取自參考圖譜的女性骨盆模型，位置依本站女性骨盆放置（已修改）；陰道是前後壓扁的示意管道，由子宮頸陰道交界下緣向前下彎到陰道口，長度受此模型骨盆大小限制，比實際短；子宮腔與子宮頸管是依子宮兩個子宮頸口的位置畫出的示意形狀，卵巢髓質是由卵巢表面向內移動而成的示意殼，濾泡是畫在皮質內的示意球體。卵巢的上下端、前後緣與內外側面是標示在同一個卵巢表面上的位置；前、後陰道穹窿是標示在子宮頸陰道交界表面上的位置，邊界為示意。',
     '子宮肌層、內膜、外膜、卵巢皮質、黃體、白體、卵巢血管與陷凹只有資訊卡；模型來源與授權見圖譜首頁的 Source & credits。'],
 };
