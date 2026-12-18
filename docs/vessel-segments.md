@@ -11,7 +11,7 @@
 | 區域 | 末端數 | 有下一段 | 已收成尖端 | 無下一段 | 間隙 > 管徑一半（修正前→後） | 切線誤差 > 45° | 管徑誤差 > 1.5 倍 |
 | --- | ---: | ---: | ---: | ---: | --- | ---: | ---: |
 | 上肢 | 1229 | 327 | 406 | 496 | 199 → 54 | 172 → 73 | 95 → 28 |
-| 下肢 | 1413 | 308 | 802 | 303 | 312 → 35 | 192 → 52 | 98 → 35 |
+| 下肢 | 1413 | 309 | 800 | 304 | 312 → 36 | 192 → 52 | 98 → 35 |
 
 ## 上肢：修正前（origin/main 的連接管）間隙大於管徑一半（199）
 
@@ -597,20 +597,20 @@
 | Right third common palmar digital artery (FJ2345) → Right palmar metacarpal artery (FJ2289) | 分支入幹 | 0.86 | 1.7 |
 | Left deep palmar venous arch (PKC-320) → Left radial vein (FJ2244) | 端接端 | 0.74 | 1.32 |
 
-## 下肢：修正後仍大於管徑一半（35）
+## 下肢：修正後仍大於管徑一半（36）
 
 | 血管對（上游 → 下一段） | 類型 | 間隙 (mm) | 管徑 (mm) |
 | --- | --- | ---: | ---: |
 | Right anterior tibial artery (FJ2130) → Right anterior tibial recurrent artery (FJ2131) | 分支入幹 | 32.32 | 5.51 |
 | Left fibular artery (FJ2093) → Left posterior tibial artery (FJ2087) | 分支入幹 | 26.73 | 5.74 |
 | Right lateral circumflex femoral vein (FJ2201) → Right deep femoral vein (FJ2135) | 分支入幹 | 26.39 | 4.38 |
-| Right fibular vein (FJ2200) → Right posterior tibial vein (FJ2173) | 分支入幹 | 25.32 | 5.64 |
+| Right fibular vein (FJ2200) → Right posterior tibial vein (FJ2173) | 分支入幹 | 25.84 | 5.64 |
 | Left lateral circumflex femoral vein (FJ2188) → Left deep femoral vein (FJ2099) | 分支入幹 | 25.03 | 4.33 |
 | Right lateral circumflex femoral vein (FJ2201) → Right deep femoral vein (FJ2135) | 分支入幹 | 24.77 | 4.23 |
 | Left lateral circumflex femoral vein (FJ2188) → Left deep femoral vein (FJ2099) | 分支入幹 | 24.4 | 4.12 |
+| Left posterior tibial vein (FJ2118) → Left fibular vein (FJ2187) | 分支入幹 | 24.32 | 5.89 |
 | Right ascending and transverse branches of lateral circumflex femoral artery (FJ2195) → Descending branch of right lateral circumflex femoral artery (FJ2057) | 分支入幹 | 24.14 | 3.92 |
-| Left posterior tibial vein (FJ2118) → Left fibular vein (FJ2187) | 分支入幹 | 23.86 | 5.89 |
-| Left posterior tibial vein (FJ2118) → Left fibular vein (FJ2187) | 分支入幹 | 21.49 | 3.89 |
+| Left posterior tibial vein (FJ2118) → Left fibular vein (FJ2187) | 分支入幹 | 21.99 | 3.89 |
 | Right deep femoral vein (FJ2135) → Set of perforating veins (FJ2192) | 分支入幹 | 20.7 | 4.32 |
 | Right ascending and transverse branches of lateral circumflex femoral artery (FJ2195) → Descending branch of right lateral circumflex femoral artery (FJ2057) | 分支入幹 | 20.07 | 4.12 |
 | Left lateral superior genicular artery (FJ2080) → Left popliteal artery (FJ2086) | 分支入幹 | 18.64 | 3.69 |
@@ -618,6 +618,7 @@
 | Right lateral superior genicular artery (FJ2162) → Right popliteal artery (FJ2170) | 分支入幹 | 18.17 | 3.68 |
 | Right popliteal artery (FJ2170) → Right inferior medial genicular artery (FJ2152) | 分支入幹 | 18.16 | 4.11 |
 | Right ascending and transverse branches of lateral circumflex femoral artery (FJ2195) → Descending branch of right lateral circumflex femoral artery (FJ2057) | 分支入幹 | 17.98 | 4.3 |
+| Right deep femoral artery (PK-66) → Right femoral artery (FJ2143) | 分支入幹 | 17.73 | 4.79 |
 | Left deep femoral artery (PK-93) → Left perforating branch of deep femoral artery (PK-94) | 分支入幹 | 17.65 | 4.68 |
 | Set of perforating arteries (FJ2094) → Set of perforating arteries (FJ2090) | 分支入幹 | 17.47 | 4.14 |
 | Left popliteal artery (FJ2086) → Left femoral artery (FJ2074) | 分支入幹 | 17.3 | 3.71 |
@@ -632,7 +633,7 @@
 | Left anterior tibial vein (FJ2097) → Left anterior tibial vein (FJ2183) | 分支入幹 | 7.57 | 2.79 |
 | Left genicular vein (FJ2124) → Left popliteal vein (FJ2117) | 分支入幹 | 5.78 | 3.61 |
 | Plantar venous arch of left foot (FJ2128) → Plantar metatarsal vein (FJ2191) | 分支入幹 | 5.28 | 1.18 |
-| Left posterior tibial vein (FJ2118) → Left fibular vein (FJ2187) | 分支入幹 | 5.26 | 4.21 |
+| Left posterior tibial vein (FJ2118) → Left fibular vein (FJ2187) | 分支入幹 | 5.22 | 4.21 |
 | Left dorsal metatarsal vein (FJ2186) → Set of perforating veins (FJ2100) | 分支入幹 | 5.22 | 1.26 |
 | Left popliteal vein (FJ2117) → Left genicular vein (FJ2107) | 分支入幹 | 3.17 | 5.75 |
 | Left anterior tibial vein (FJ2183) → Left anterior tibial vein (FJ2097) | 分支入幹 | 2.26 | 4.34 |
@@ -890,6 +891,7 @@
 | Right deep femoral artery (PK-66) | thigh | right | 4.5 | -0.073, 0.754, 0.016 |
 | Right deep femoral artery (PK-66) | thigh | right | 4 | -0.073, 0.732, 0.015 |
 | Right deep femoral artery (PK-66) | thigh | right | 4.2 | -0.073, 0.748, 0.015 |
+| Right deep femoral artery (PK-66) | thigh | right | 4.6 | -0.068, 0.701, 0.023 |
 | Right deep femoral artery (PK-66) | thigh | right | 3.9 | -0.072, 0.726, 0.015 |
 | Right deep femoral vein (FJ2135) | thigh | right | 3.2 | -0.067, 0.647, 0.027 |
 | Right deep femoral vein (FJ2135) | thigh | right | 3.1 | -0.072, 0.838, 0.023 |

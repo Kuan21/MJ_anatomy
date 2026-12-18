@@ -14,7 +14,7 @@ import {auditEnds, atlas, geom, surfacePieces, Grid, NOT_VESSELS, triDist} from 
 import {groinPlans, cutBeyondPlane, nearRemoved, centreLine} from './lib/groin-weld.mjs';
 import {weldSurface, endFrame as endFrameOf, bridgePath, sub, add, len, unit} from './lib/vessel-frames.mjs';
 import {loadFullAtlas, STREAMS} from './lib/full-atlas.mjs';
-import {loadVessels, analyse, bridgeable, regionTools, pointInside} from './lib/vessel-segments.mjs';
+import {loadVessels, analyse, bridgeable, regionTools, pointInside, isLimbBridge} from './lib/vessel-segments.mjs';
 import {relationFor} from './lib/vessel-relation.mjs';
 import {planTips, tipKey, NECK_ROOT_ARM_RIG, PELVIC_VESSELS} from './lib/vessel-tip-plan.mjs';
 
@@ -261,13 +261,13 @@ for (const r of planned) {
     const twin = planned.find(o => o !== r && o.id === r.neighbourId && o.neighbourId === r.id && len(sub(o.capAt, r.target.point)) < .002 && len(sub(r.capAt, o.target.point)) < .002);
     if (twin && (mutual.has(twin) || r.id > twin.id)) continue; mutual.add(r);
   }
-  const t = r.target; let to = r.kind === 'end-to-end' ? add(t.point, t.dir, -.001) : add(t.point, t.inward, Math.min(.0006 + t.radius * .5, .002));
+  const t = r.target, limb = isLimbBridge(r); let to = r.kind === 'end-to-end' ? add(t.point, t.dir, -.001) : add(t.point, t.inward, limb ? t.radius * .9 : Math.min(.0006 + t.radius * .5, .002));   // a listed limb bridge ends at the axis of the vessel it joins, so its cut end is inside that vessel
   let moved = false;
   if (PELVIC_VESSELS.test(r.name)) { const out = targetOutOfBone(r, t, to); if (out) { to = out; moved = true; } }   // the trunk end lies in the bone: join the wall of the trunk where it is clear of it
   to = clearFar(to, r.id, r.neighbourId, t.point, t.inward ?? inwardAt(strip(r.neighbourId), t.point));
   farEnds.push({id: r.id, join: r.neighbourId, at: to});
   const travel = r.kind === 'end-to-end' && !moved ? t.dir.map(v => -v) : unit(sub(to, r.capAt));
-  const r1 = r.kind === 'end-to-end' && !moved ? Math.min(t.radius, r.radius * 2.2) : r.radius * .85;
+  const r1 = r.kind === 'end-to-end' && !moved ? Math.min(t.radius, r.radius * 2.2) : limb ? Math.min(r.radius * .85, t.radius * .75) : r.radius * .85;
   const path = PELVIC_VESSELS.test(r.name) ? clearOfBone(bridgePath(r.capAt, r.dir, to, travel), r.radius) : bridgePath(r.capAt, r.dir, to, travel);   // pelvic vessels only: the bridges of the limbs keep their paths
   const near = pieces.filter(q => q.id === r.id && q.action === 'gap' && len(sub(q.tip, r.tipAt)) < .004);
   for (const q of near) pieces.splice(pieces.indexOf(q), 1);

@@ -11,7 +11,7 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Fragments | 31 |
 | Vessel, nerve and tendon walls inside bone | 412 |
 | Coincident faces (z-fighting) | 71 |
-| Straight cuts in meshes | 35 |
+| Straight cuts in meshes | 36 |
 | Triangle stretch over 2x in the limit poses | 133 |
 | Structures that leave their bone in the limit poses | 150 |
 
@@ -544,7 +544,7 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Lingula of left lung | 1106 | faces coincide with Cardiac notch of left lung: two layers share the same surface; to be offset or one of them removed |
 | Left axillary artery | 118 | 使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項 |
 
-## Straight cuts in meshes (35)
+## Straight cuts in meshes (36)
 
 | structure | size | detail |
 |---|---|---|
@@ -583,6 +583,7 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | renderer clipping plane in organ/eye-viewer.ts | 1 | section plane of the eye detail mode only (none, sagittal, coronal, horizontal; same cut feature as the brain detail mode; the main atlas is not affected): a cut view on purpose; approved by the user 2026-11-16 |
 | renderer clipping plane in organ/heart-viewer.ts | 3 | section plane of the brain or heart detail mode: a cut view on purpose, the cut face is drawn by the viewer |
 | renderer clipping plane in organ/organ-viewer.ts | 1 | section plane of the shared organ detail mode only (none, sagittal, coronal, horizontal; same cut feature as the brain, eye and ear detail modes; the main atlas is not affected): a cut view on purpose; the user decided 2026-11-16 that sections follow the shared template and approved this exception 2026-11-17 |
+| renderer clipping plane in scene.tsx | 1 | neck-base plane of the head-and-neck region view only: the nerve-layer meshes bound to the head (spinal cord, vagus, phrenic, sympathetic trunk, cervical nerves) are cut obliquely from the top of the manubrium to the C7/T1 disc so they stop at the root of the neck; other regions, the whole body and the atlas parts are not cut; fix method approved by the user 2026-12-17 |
 
 ## Triangle stretch over 2x in the limit poses (133)
 

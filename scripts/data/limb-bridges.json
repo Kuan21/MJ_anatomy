@@ -1,5 +1,5 @@
 {
- "_note": "Limb vessel ends that are joined to their next segment across more than the usual reach (2026-12-17). One entry per end: the vessel id, a point within 3 mm of the end cap, and why. Only ends whose joint is anatomical (the two vessels are continuous or communicate) and that were checked in 3D.",
+ "_note": "Limb vessel ends that are joined to their next segment across more than the usual reach (2026-12-17). One entry per end: the vessel id, a point within 3 mm of the end cap, and why. Only ends whose joint is anatomical (the two vessels are continuous or communicate) and that were checked in 3D. Bridges end sunk to the axis of the vessel they join so that no cut end shows (2026-12-18).",
  "bridges": [
   {
    "id": "FJ2173",
@@ -45,15 +45,6 @@
     -0.044
    ],
    "why": "Left fibular vein communicates with the posterior tibial vein"
-  },
-  {
-   "id": "PK-66",
-   "at": [
-    -0.0671,
-    0.7052,
-    0.0247
-   ],
-   "why": "Right deep femoral artery leaves the femoral artery"
   },
   {
    "id": "FJ2117",
