@@ -8,7 +8,12 @@ import {isGroinPair, groinPlans, GROIN_PAIRS} from './lib/groin-weld.mjs';
 import {ARTERIES, VEINS, NERVES} from './topology-spec.mjs';
 import {loadNeckVessels} from './lib/eca-reference.mjs';
 
+import {quizModule} from './quiz-modules.mjs';
+const {shiftIvcPart} = await quizModule('app/biomechanics-v2/ivc-shift.ts');
 const w = loadWorld({paokao: true}), U = makeUtil(w), problems = [], rows = [];
+// the inferior vena cava and the veins that join it where it is moved are measured as the viewer shows them (load-time shift, app/biomechanics-v2/ivc-shift.ts): the
+// lumbar azygos vein leaves the moved back wall
+for (const e of w.entries) if (shiftIvcPart(e.id, new Float32Array(0))) { const load = e.load; e.load = () => { const g = load(), q = Float32Array.from(g.positions); shiftIvcPart(e.id, q); return {...g, positions: q}; }; }
 // The external iliac vessel runs on past the top of the femoral vessel in the atlas; the stream cuts that tail and joins the two with a tapered tube (scripts/lib/groin-weld.mjs). A pair that does not touch in the
 // source is held to that join instead: the plan must find the femoral top and the part to cut, and the tube must be a short one.
 const GROIN_MAX_TUBE = .045;
