@@ -86,17 +86,19 @@ export default function ExamPage() {
       <section className="quiz-intro quiz-intro-wide">
         <div className="quiz-kicker"><Target size={15}/> MOCK EXAM</div>
         <h1 tabIndex={-1}>模擬考試</h1>
-        <p>每一站在 3D 模型上插著一根針，指住一個構造，要在時間內寫出它的名稱（中文或英文都可以），左右成對的構造要連左右一起答對。</p>
-        <ul className="exam-rules">
-          <li>題目順序完全打散，不依區域分段，也不能回上一站。</li>
-          <li>簡單的與偏僻的構造隨機混合；要分清神經、血管與肌腱。</li>
-          <li>沒有提示、沒有即時對錯，考完才一次出結果。</li>
-          <li>每站倒數從模型載入完成後才開始計時；時間到會自動交出目前寫的答案，進入下一站。</li>
-        </ul>
         <p className="quiz-scope">想先準備？到<a href="#/learn">學習</a>走關卡，或用 <a href="#/quiz">Quiz</a> 自選範圍檢測。</p>
       </section>
       <div className="quiz-setup-split">
         <div className="quiz-setup-options" aria-label="考試設定">
+        <div className="exam-intro-text">
+          <p>每一站在 3D 模型上插著一根針，指住一個構造，要在時間內寫出它的名稱（中文或英文都可以），左右成對的構造要連左右一起答對。</p>
+          <ul className="exam-rules">
+            <li>題目順序完全打散，不依區域分段，也不能回上一站。</li>
+            <li>簡單的與偏僻的構造隨機混合；要分清神經、血管與肌腱。</li>
+            <li>沒有提示、沒有即時對錯，考完才一次出結果。</li>
+            <li>每站倒數從模型載入完成後才開始計時；時間到會自動交出目前寫的答案，進入下一站。</li>
+          </ul>
+        </div>
         <fieldset><legend>內容類型 <small>預設全部</small></legend>
           <CategoryPicker value={setup.categories} onChange={categories => update({categories})} count={() => null}/>
         </fieldset>

@@ -633,3 +633,10 @@ button.quiz-review-item:hover{background:#f4f7f9}
   .exam-field .exam-number{height:30px}
   .exam-start-fields{gap:4px 14px}
 }
+
+/* Mock exam setup (2026-12-18): the explanation (one paragraph and the list) sits at the top of the left column, above 內容類型, so the left column is about as tall as the scope card */
+.exam-intro-text{font-size:13px;line-height:1.75;color:var(--quiz-muted)}
+.exam-intro-text>p{margin:0 0 8px;font-size:13px;line-height:1.75}
+.exam-intro-text>.exam-rules{margin:0;padding-left:18px;font-size:13px;line-height:1.75}
+.exam-intro-text>.exam-rules>li+li{margin-top:4px}
+@media(min-width:901px){.exam-setup-page .quiz-setup-split>.quiz-setup-options{justify-content:flex-start;gap:14px}}
