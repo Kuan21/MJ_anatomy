@@ -26,6 +26,8 @@ export interface EyeViewState {
   /** layer separation, 0–100 */
   explode: number;
   movementId: string | null;
+  /** 「看神經」of a palsy: the camera turns to the damaged nerve and the muscles in front of it fade */
+  nerveView: boolean;
   openingsOpen: boolean;
   openingId: string | null;
   /** camera request: a new id moves the camera once */

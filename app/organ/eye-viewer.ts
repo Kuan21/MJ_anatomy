@@ -99,6 +99,10 @@ export function createEyeViewer(host: HTMLDivElement, cb: Callbacks) {
   let beforeMovement: {position: T.Vector3; target: T.Vector3} | null = null;
   /** 0–1: how far the eyelids, conjunctiva and lacrimal apparatus have faded out (eased towards 1 while a movement is shown) */
   let fade = 0, fadeTarget = 0, fadeFrom = 0, fadeStart = 0;
+  /** 「看神經」: camera before the nerve view (restored when it ends, unless the user moved the camera), and the fade of the muscles in front of the nerve */
+  let beforeNerve: {position: T.Vector3; target: T.Vector3} | null = null, lastNerve: string | null = null;
+  let veil = 0, veilTarget = 0, veilFrom = 0, veilStart = 0;
+  let veilIds = new Set<string>();
   const sizeCanvas = () => {
     const w = host.clientWidth, h = Math.max(host.clientHeight, 1);
     camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h); invalidate();
@@ -147,11 +151,12 @@ export function createEyeViewer(host: HTMLDivElement, cb: Callbacks) {
     return true;
   };
   let markKey = '', lastMovement: string | null = null;
-  const covering = (r: Rec) => EYE_FADE_LAYERS.includes(r.info.layer);
+  const covering = (r: Rec) => EYE_FADE_LAYERS.includes(r.info.layer) || veilIds.has(r.info.id);
   /** Paints the opacity of a part; the covering layers follow `fade`. Switching a material between opaque and transparent is done only when it changes. */
   const paintOpacity = (r: Rec, chosen: boolean, openingFaded: boolean) => {
     const m = r.mesh.material;
-    const base = covering(r) && !chosen ? fadedOpacity(r.opacity, fade) : r.opacity;
+    const lid = EYE_FADE_LAYERS.includes(r.info.layer), veiled = veilIds.has(r.info.id);
+    const base = chosen ? r.opacity : fadedOpacity(lid ? fadedOpacity(r.opacity, fade) : r.opacity, veiled ? veil : 0);
     const opacity = chosen ? Math.max(r.opacity, .9) : openingFaded ? Math.min(base, .07) : base, transparent = opacity < 1;
     if (m.transparent !== transparent) {m.transparent = transparent; m.depthWrite = !transparent; m.needsUpdate = true;}
     m.opacity = opacity;
@@ -167,6 +172,9 @@ export function createEyeViewer(host: HTMLDivElement, cb: Callbacks) {
     const opening = state.openingsOpen ? EYE_OPENINGS.find(o => o.id === state!.openingId) : undefined;
     openingOn = !!opening;
     fadeTarget = movement ? 1 : 0;
+    const nerveNow = state.nerveView && movement?.nerveView ? movement : undefined;
+    if (nerveNow?.nerveView) veilIds = new Set(nerveNow.nerveView.veil);
+    veilTarget = nerveNow ? 1 : 0;
     for (const r of recs.values()) {
       const chosen = r.info.id === state.selectedId, m = r.mesh.material;
       r.mesh.visible = visibleIn(r);
@@ -196,6 +204,17 @@ export function createEyeViewer(host: HTMLDivElement, cb: Callbacks) {
       }
       const to = new T.Quaternion().fromArray(gazeQuaternion(movement?.rotation ?? {abduct: 0, elevate: 0, intort: 0})), pupil = movement?.pupil ?? 1;
       poseTween = {start: performance.now(), from: gaze.clone(), to, fromPupil: pupilSize, toPupil: pupil};
+    }
+    if (veilTarget !== veil) {veilFrom = veil; veilStart = performance.now();}
+    if ((nerveNow?.id ?? null) !== lastNerve) {
+      const wasNerve = lastNerve; lastNerve = nerveNow?.id ?? null;
+      if (nerveNow?.nerveView) {
+        // look at the damaged nerve from the side it is best seen from
+        beforeNerve = {position: camera.position.clone(), target: controls.target.clone()};
+        frameParts(true, new T.Vector3(...nerveNow.nerveView.direction), [...(nerveNow.nerves ?? []), ...(nerveNow.paralysed ?? [])]);
+      } else if (wasNerve && beforeNerve && movement?.id === wasNerve) {
+        tween = {start: performance.now(), fromPosition: camera.position.clone(), fromTarget: controls.target.clone(), toPosition: beforeNerve.position, toTarget: beforeNerve.target}; beforeNerve = null;
+      } else beforeNerve = null;
     }
     invalidate();
   };
@@ -297,7 +316,7 @@ export function createEyeViewer(host: HTMLDivElement, cb: Callbacks) {
 
   // ---- picking
   const raycaster = new T.Raycaster(), pointer = new T.Vector2(); let down: {x: number; y: number} | null = null;
-  const pointerDown = (e: PointerEvent) => {down = {x: e.clientX, y: e.clientY}; tween = null; beforeMovement = null;};
+  const pointerDown = (e: PointerEvent) => {down = {x: e.clientX, y: e.clientY}; tween = null; beforeMovement = null; beforeNerve = null;};
   const pointerUp = (e: PointerEvent) => {
     if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 7) {down = null; return;} down = null;
     const rect = canvas.getBoundingClientRect();
@@ -309,7 +328,7 @@ export function createEyeViewer(host: HTMLDivElement, cb: Callbacks) {
     const hit = raycaster.intersectObjects(candidates, false).find(i => !sectioned || plane.distanceToPoint(i.point) >= 0);
     cb.pick(hit ? String(hit.object.userData.partId) : null);
   };
-  const wheel = () => {tween = null; beforeMovement = null;};
+  const wheel = () => {tween = null; beforeMovement = null; beforeNerve = null;};
   canvas.addEventListener('pointerdown', pointerDown); canvas.addEventListener('pointerup', pointerUp); canvas.addEventListener('wheel', wheel, {passive: true});
 
   const animate = () => {
@@ -322,6 +341,10 @@ export function createEyeViewer(host: HTMLDivElement, cb: Callbacks) {
     if (fade !== fadeTarget) {
       const k = Math.min(1, (performance.now() - fadeStart) / 380), e = 1 - Math.pow(1 - k, 3);
       fade = k >= 1 ? fadeTarget : fadeFrom + (fadeTarget - fadeFrom) * e; paintFade(); dirty = true;
+    }
+    if (veil !== veilTarget) {
+      const k = Math.min(1, (performance.now() - veilStart) / 380), e = 1 - Math.pow(1 - k, 3);
+      veil = k >= 1 ? veilTarget : veilFrom + (veilTarget - veilFrom) * e; paintFade(); dirty = true;
     }
     if (poseTween) {
       const k = Math.min(1, (performance.now() - poseTween.start) / 650), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
