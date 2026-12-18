@@ -38,5 +38,7 @@ export const EYE_NAME_ROWS: Record<string, {en?: string[]; zh?: string[]}> = {
   'maxillary bone': {en: ['maxilla'], zh: ['上頜骨', '上顎骨']},
   'inferior orbital fissure': {en: ['infraorbital fissure'], zh: ['下眶裂']},
   'superior orbital fissure': {en: [], zh: ['上眶裂', '眶上裂']},
+  'abducens nerve': {en: ['CN VI', 'sixth cranial nerve'], zh: ['外展神經']},
+  'oculomotor nerve': {en: ['CN III', 'third cranial nerve'], zh: []},
   'supraorbital foramen': {en: ['supraorbital notch'], zh: ['眶上切跡']},
 };

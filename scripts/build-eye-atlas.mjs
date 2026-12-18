@@ -339,19 +339,33 @@ const VEINS={
   const va=d3*d6-d5*d4;if(va<=0&&d4-d3>=0&&d5-d6>=0){const w=(d4-d3)/((d4-d3)+(d5-d6));return Math.hypot(...sub3(p,b.map((x,k)=>x+(c[k]-b[k])*w)));}
   const den=1/(va+vb+vc),v=vb*den,w=vc*den;return Math.hypot(...sub3(p,a.map((x,k)=>x+ab[k]*v+ac[k]*w)));
  }
- for(const [id,{radius:[r0,r1],paths}] of Object.entries(VEINS)){
-  const pieces=paths.map(points=>tubeMesh(points,r1,r0)),clear={};
+ // the trunk of the oculomotor nerve and the abducens nerve, built the same way (see the comment above VEINS for the frame):
+ //   oculomotor nerve: from the point at the superior orbital fissure where its superior and inferior branches meet, back through the fissure
+ //     inside the common tendinous ring and on into the lateral wall of the cavernous sinus, above the trochlear nerve.
+ //   abducens nerve: from the cavernous sinus forward through the fissure inside the ring, below the oculomotor trunk, then along the ocular
+ //     (medial) surface of the lateral rectus, which it enters at the junction of the back and middle thirds.
+ // `touch` lists what a tube may lie against (the branches it joins, the muscle it runs on and enters): for those only the centre line must stay
+ // outside; everything else keeps the 0.2 mm clearance.
+ const NERVES={
+  'oculomotor-nerve':{radius:[.75,.75],touch:['FJ1321','FJ1293','FJ1295','FJ1304'],paths:[[[12.8,8.7,-33],[12.8,8.8,-34.5],[12.8,8.9,-36.1],[12.9,9.1,-37.6],[13,9.3,-39.1],[13.1,9.5,-40.7],[13.2,9.6,-42.2],[13.3,9.8,-43.7],[13.4,10,-45.2],[13.4,10.1,-46.8],[13.4,10.2,-48.3],[13.4,10.2,-49.8],[13.4,10.3,-51.4],[13.4,10.4,-52.9],[13.4,10.4,-54.5],[13.4,10.5,-56]]]},
+  'abducens-nerve':{radius:[.45,.45],touch:['FJ1304'],paths:[[[13.8,4.6,-50],[13.6,5,-48.6],[13.3,5.4,-47.2],[13.1,5.8,-45.7],[12.8,6.2,-44.3],[12.6,6.6,-42.9],[12.3,7,-41.5],[12.1,7.4,-40.1],[11.8,7.8,-38.7],[11.5,8.2,-37.2],[11.3,8.6,-35.8],[11,9,-34.4],[10.8,9.4,-33],[10.5,9.8,-31.6],[10.2,10.2,-30.2],[9.5,10.3,-28.9],[8.6,10.3,-27.7],[7.8,10.3,-26.4],[6.8,10.3,-25.4],[5.8,10.2,-24.3],[4.7,10.1,-23.2],[3.7,10,-22.1],[2.7,9.9,-21]]]},
+ };
+ const builtTubes={};
+ for(const [id,{radius:[r0,r1],paths,touch=[]}] of [...Object.entries(VEINS),...Object.entries(NERVES)]){
+  const pieces=paths.map(points=>tubeMesh(points,r1,r0)),clear={},inside={};
   // clearance along each centre line, sampled every 0.5 mm: distance to the surface of each neighbour minus the tube radius
   for(const points of paths){
    for(let i=0;i+1<points.length;i++){const [a,b]=[points[i],points[i+1]],len=Math.hypot(...sub3(b,a)),steps=Math.max(1,Math.ceil(len/.5));
     for(let s=0;s<=steps;s++){const t=s/steps,q=toWorld(...a.map((v,k)=>v+(b[k]-v)*t)),r=r1*MM;
-     for(const n of [...neighbours,'VH_M_sclera_L']){const part=n==='VH_M_sclera_L'?{positions:sclera,indices:globeParts.find(g=>g.id===n).indices}:orbit.find(p=>p.id===n);const d=(closest(q,part.positions,part.indices)-r)/MM;if(!(n in clear)||d<clear[n])clear[n]=d;}}}
+     for(const n of [...neighbours,'VH_M_sclera_L',...Object.keys(builtTubes)]){const part=builtTubes[n]??(n==='VH_M_sclera_L'?{positions:sclera,indices:globeParts.find(g=>g.id===n).indices}:orbit.find(p=>p.id===n));const d=(closest(q,part.positions,part.indices)-r)/MM;
+      if(touch.includes(n)){if(!(n in inside)||d<inside[n])inside[n]=d;continue;}if(!(n in clear)||d<clear[n])clear[n]=d;}}}
   }
   const worst=Object.entries(clear).sort((a,b)=>a[1]-b[1]).slice(0,4);
   if(worst[0][1]<.2)throw new Error(`${id}: tube meets ${worst[0][0]} (clearance ${worst[0][1].toFixed(2)} mm)`);
+  for(const [n,d] of Object.entries(inside))if(d<-r1)throw new Error(`${id}: centre line runs inside ${n} (${d.toFixed(2)} mm)`);
   const count=pieces.reduce((m,q)=>m+q.pos.length,0),positions=new Float32Array(count),indices=new Uint32Array(pieces.reduce((m,q)=>m+q.idx.length,0));
   let v=0,i=0;for(const q of pieces){for(let k=0;k<q.pos.length;k+=3)positions.set(toWorld(q.pos[k],q.pos[k+1],q.pos[k+2]),v+k);for(const x of q.idx)indices[i++]=x+v/3;v+=q.pos.length;}
-  add(id,positions,vertexNormals(positions,indices),indices);
+  add(id,positions,vertexNormals(positions,indices),indices);builtTubes[id]={positions,indices};
   fitted[id]={built:'tube through the gaps of the orbit (schematic)',nearestMm:Object.fromEntries(worst.map(([n,d])=>[n,+d.toFixed(2)]))};
  }
 }
