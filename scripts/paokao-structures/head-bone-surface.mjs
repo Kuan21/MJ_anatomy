@@ -609,7 +609,7 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
       ['The lower, horizontal part of the palatine bone', '顎骨下方的水平部分'],
       ['The flat plate that forms the back part of the hard palate, behind the palatine process of the maxilla; the two plates meet in the midline and end behind in the posterior nasal spine', '構成硬顎後部的扁平骨板，位於上頜骨顎突後方；兩側水平板在正中相接，後端形成後鼻棘'],
       ['The soft palate (palatine aponeurosis) is attached to its back edge; the greater palatine foramen lies at its outer corner', '軟顎（顎腱膜）附著於其後緣；顎大孔位於其外側角']);
-    mark(...sided(S, 'perpendicular plate of palatine bone', '顎骨垂直板'), () => [{bone: PAL, geometry: pal(([x, y, z]) => y > 1559 && y < 1582)}],
+    mark(...sided(S, 'perpendicular plate of palatine bone', '顎骨垂直板'), () => [{bone: PAL, geometry: pal(([x, y, z]) => y > 1559 && y < 1582 && z >= 16 && z <= 42)}],   // between the sphenoidal process behind and the maxillary process in front
       ['The upright part of the palatine bone, in the side wall of the nasal cavity', '顎骨直立的部分，位於鼻腔外側壁'],
       ['The thin vertical plate that rises from the outer edge of the horizontal plate and forms the back part of the side wall of the nasal cavity', '由水平板外緣向上升起的薄垂直骨板，構成鼻腔外側壁後部'],
       ['Its inner surface carries ridges for the inferior and middle nasal conchae; the greater palatine canal runs down between it and the maxilla', '其內面有附著下鼻甲與中鼻甲的骨嵴；顎大管在它與上頜骨之間下行']);
