@@ -1,0 +1,27 @@
+/* 學習記錄: the records page. Uses the Quiz page tokens (--quiz-*). */
+.records-page .records-content{width:min(960px,calc(100% - 32px));margin:0 auto;padding:24px 0 64px;display:grid;gap:16px}
+.records-page .quiz-intro{margin:0}
+.records-notice{display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;padding:10px 12px;border:1px solid var(--quiz-line);border-radius:8px;background:#fff8e8;color:#5c4513;font-size:13px;line-height:1.7}
+.records-notice svg{flex:none;margin-top:4px}
+.records-card{padding:18px 20px;border:1px solid var(--quiz-line);border-radius:12px;background:#fff}
+.records-card h2{display:flex;gap:10px;align-items:baseline;margin:0 0 10px;font-size:17px}
+.records-card h2 small{font-size:12px;font-weight:500;color:var(--quiz-muted)}
+.records-card p{margin:6px 0;font-size:14px;line-height:1.75}
+.records-summary b{font-size:18px}
+.records-persist{color:var(--quiz-muted)}
+.records-empty{padding:18px 0;color:var(--quiz-muted)}
+.records-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.records-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.records-table th,.records-table td{padding:9px 10px;border-bottom:1px solid var(--quiz-line);text-align:left;white-space:nowrap}
+.records-table td:nth-child(3){white-space:normal;min-width:120px}
+.records-table th{font-size:12px;font-weight:600;color:var(--quiz-muted)}
+.records-table .num{text-align:right;font-variant-numeric:tabular-nums}
+.records-table td small{display:block;font-size:11px;color:var(--quiz-muted)}
+.records-table tr[data-kind=exam] td:nth-child(2){color:#9a3b2f;font-weight:600}
+.records-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.records-actions .quiz-primary,.records-actions .quiz-secondary{display:inline-flex;gap:6px;align-items:center;min-height:44px}
+.records-actions span{font-size:13px;color:#9a3b2f}
+.records-message{padding:10px 12px;border-radius:8px;font-size:13.5px}
+.records-message.is-ok{background:#e9f6ee;color:#1d5a35}
+.records-message.is-bad{background:#fdeceb;color:#8b2a22}
+@media (max-width:640px){.records-card{padding:14px}.records-page .records-content{width:calc(100% - 32px)}}

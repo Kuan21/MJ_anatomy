@@ -1,7 +1,7 @@
 // The three parts of the pharynx, the nasal mucosa, the superior and middle nasal conchae and the four tonsils, which BodyParts3D does not have.
 //  - Nasal mucosa, nasopharynx, oropharynx and laryngopharynx: the Z-Anatomy visceral model (CC BY-SA 4.0), vendored in scripts/data/zanatomy-head-neck.json.gz by
 //    scripts/extract-zanatomy-headneck.mjs and registered to this atlas (the pharynx on the skull base, the cervical vertebrae, the mandible, the hyoid bone and the laryngeal
-//    cartilages; the nasal mucosa on the bones round the nasal cavity). Each is a thin closed wall (the mucosal lining). The model's oropharynx runs on forward as the lining
+//    cartilages; the nasal mucosa on the bones round the nasal cavity, cut at the piriform aperture: APERTURE). Each is a thin closed wall (the mucosal lining). The model's oropharynx runs on forward as the lining
 //    of the mouth, so only the part behind PHARYNX.ORO_FRONT (the level of the palatoglossal arches, about a third of the way forward along the tongue) is kept.
 //  - Superior and middle nasal conchae: the medial surface of the ethmoid of this atlas, marked as regions of the bone (CONCHAE: distance from the midline and height; the
 //    superior concha is the short upper plate of the back half of the labyrinth, the middle concha the long lower plate, just above the inferior nasal concha).
@@ -104,13 +104,35 @@ function almond(c, u, v, n, a, b, t, rings = 14, seg = 22) {
   return {positions: Float32Array.from(positions), indices: Uint32Array.from(indices)};
 }
 
+/** The nasal mucosa lines the nasal cavity behind the piriform aperture: the open model runs on forward into the external nose (about 2 cm in front of the bony rim at the
+ *  lower nose), so only the part behind the bony rim is kept. The rim is followed in height and in distance from the midline (the edge of the aperture curves, so a cut at one
+ *  depth per height would leave a long straight edge): APERTURE: bones whose front makes the rim, |x| (m) within which they count, height band and |x| band (m) of the samples,
+ *  and how far behind the rim (m) the lining ends. Inside the opening, where no bone lies at that |x|, the rim beside it (further from the midline) is used. */
+export const APERTURE = {bones: ['Right maxilla', 'Left maxilla', 'Right nasal bone', 'Left nasal bone'], half: .02, band: .002, xband: .003, behind: .001};
+function apertureField(U) {
+  const {band, xband} = APERTURE, nx = Math.round(APERTURE.half / xband), pts = [];
+  for (const n of APERTURE.bones) { const P = U.mesh(n).positions; for (let i = 0; i < P.length; i += 3) if (Math.abs(P[i]) < APERTURE.half) pts.push([Math.abs(P[i]), P[i + 1], P[i + 2]]); }
+  const y0 = Math.min(...pts.map(p => p[1])), ny = Math.round((Math.max(...pts.map(p => p[1])) - y0) / band) + 1;
+  const grid = Array.from({length: ny}, () => new Array(nx).fill(-Infinity));
+  for (const [ax, y, z] of pts) { const j = Math.min(nx - 1, Math.floor(ax / xband)); for (let k = Math.max(0, Math.floor((y - y0) / band - .5)); k <= Math.min(ny - 1, Math.ceil((y - y0) / band + .5)); k++) if (Math.abs(y0 + k * band - y) <= band / 2) grid[k][j] = Math.max(grid[k][j], z); }
+  // fill the opening: a cell with no bone takes the nearest sample further from the midline, else the nearest nearer one; an empty row takes the row below or above it
+  for (const row of grid) for (let j = 0; j < nx; j++) if (row[j] === -Infinity) { let v = -Infinity; for (let q = j + 1; q < nx && v === -Infinity; q++) v = row[q]; for (let q = j - 1; q >= 0 && v === -Infinity; q--) v = row[q]; row[j] = v; }
+  for (let pass = 0; pass < ny; pass++) for (let k = 0; k < ny; k++) if (grid[k][0] === -Infinity) { const n = grid[k - 1]?.[0] !== -Infinity && grid[k - 1] ? grid[k - 1] : grid[k + 1]?.[0] !== -Infinity ? grid[k + 1] : null; if (n) grid[k] = [...n]; }
+  const at = (k, j) => grid[Math.max(0, Math.min(ny - 1, k))][Math.max(0, Math.min(nx - 1, j))];
+  // bilinear between the cell centres
+  const front = (ax, y) => { const u = Math.max(0, ax / xband - .5), v = (y - y0) / band, j = Math.floor(u), k = Math.floor(v), fu = Math.min(1, u - j), fv = Math.max(0, Math.min(1, v - k));
+    return (at(k, j) * (1 - fu) + at(k, j + 1) * fu) * (1 - fv) + (at(k + 1, j) * (1 - fu) + at(k + 1, j + 1) * fu) * fv; };
+  return p => front(Math.abs(p[0]), p[1]) - APERTURE.behind - p[2];
+}
+
 export default function headneckPharynx(U) {
   const out = [], walls = {};
   for (const m of data.meshes) {
     const c = CARDS[m.name]; if (!c || c.length !== 3) continue;
     const [zh, system, card] = c, geometry = {positions: f32(m.positions, Float32Array), indices: f32(m.indices, Uint32Array)};
     walls[m.name] = meshOf(geometry.positions, geometry.indices);
-    const g = m.name === 'Oropharynx' ? fieldPatch(geometry, p => PHARYNX.ORO_FRONT - p[2], {off: PHARYNX.LIFT}) : geometry;
+    const g = m.name === 'Oropharynx' ? fieldPatch(geometry, p => PHARYNX.ORO_FRONT - p[2], {off: PHARYNX.LIFT})
+      : m.name === 'Nasal mucosa' ? fieldPatch(geometry, apertureField(U), {off: PHARYNX.LIFT, maxEdge: .05}) : geometry;
     out.push({name: m.name, zh, system, kind: 'organ', model: 'zanatomy', cap: 1e9, ...(m.name === 'Oropharynx' ? {errorAbs: .0004} : {}), geometry: [g], card, refs: [], note: MODEL});
   }
   // the superior and middle conchae: the surface of each ethmoidal labyrinth seen from the nasal cavity (rays cast sideways from beside the septum on a grid over the height and

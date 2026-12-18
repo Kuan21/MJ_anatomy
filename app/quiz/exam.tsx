@@ -2,6 +2,7 @@ import {useEffect, useMemo, useRef, useState} from 'react';
 import {AlertCircle, ArrowLeft, ArrowRight, Check, Target, X} from 'lucide-react';
 import {FOCUS_COUNT_EXAM, QUIZ_CATEGORIES, QUIZ_REGIONS, categoryOf, learnHashOf, type QuizCatalogue, type QuizRegionId, type QuizStructure} from './catalogue';
 import {ModeNav} from './mode-nav';
+import {addHistory} from '../study-records/store';
 import {CategoryPicker, RegionPicker, toggleRegionIn, toggleSectionIn} from './setup-parts';
 import {EXAM_DEFAULTS, EXAM_LIMITS, clock, loadExamSetup, saveExamSetup, remainingSeconds, withSide, type ExamSetup} from './exam-setup';
 import {composeExam, difficultyMap, examEligible, needsSide, type Difficulty, type ExamQuestion} from './exam-difficulty';
@@ -59,15 +60,17 @@ export default function ExamPage() {
   const finish = (all: Station[], spent: number) => {
     setElapsed(spent);
     if (all.some(st => st.hand && st.ink)) {setStations(all); setPhase('grading'); return;}
-    settle(all);
+    settle(all, spent);
   };
-  const settle = (all: Station[]) => {
+  const settle = (all: Station[], spent: number = elapsed) => {
     for (const st of all) {
       if (st.hand && st.ink) void saveInk(scopeOf(st.question.region, 3), st.question.structure.id, st.ink);
       const scope = scopeOf(st.question.region, 3), ok = st.result === 'correct';
       addMistakes(scope, ok ? [] : [st.question.structure.id], ok ? [st.question.structure.id] : []);
     }
     setStations(all); setPhase('result');
+    // the result goes into the history of 學習記錄 (kept in this browser only)
+    addHistory({kind: 'exam', scope: [...new Set(all.map(st => QUIZ_REGIONS[st.question.region].label))].join('、'), count: all.length, score: all.reduce((n, st) => n + stationScore(st), 0), seconds: Math.round(spent)});
   };
 
   if (phase === 'grading') return <ExamGrading stations={stations} onDone={settle}/>;
@@ -83,25 +86,22 @@ export default function ExamPage() {
       <section className="quiz-intro quiz-intro-wide">
         <div className="quiz-kicker"><Target size={15}/> MOCK EXAM</div>
         <h1 tabIndex={-1}>模擬考試</h1>
-        <p>每一站在 3D 模型上插著一根針，指住一個構造，要在時間內寫出它的名稱（中文或英文都可以），左右成對的構造要連左右一起答對。</p>
-        <ul className="exam-rules">
-          <li>題目順序完全打散，不依區域分段，也不能回上一站。</li>
-          <li>簡單的與偏僻的構造隨機混合；要分清神經、血管與肌腱。</li>
-          <li>沒有提示、沒有即時對錯，考完才一次出結果。</li>
-          <li>每站倒數從模型載入完成後才開始計時；時間到會自動交出目前寫的答案，進入下一站。</li>
-        </ul>
         <p className="quiz-scope">想先準備？到<a href="#/learn">學習</a>走關卡，或用 <a href="#/quiz">Quiz</a> 自選範圍檢測。</p>
       </section>
       <div className="quiz-setup-split">
         <div className="quiz-setup-options" aria-label="考試設定">
+        <div className="exam-intro-text">
+          <p>每一站在 3D 模型上插著一根針，指住一個構造，要在時間內寫出它的名稱（中文或英文都可以），左右成對的構造要連左右一起答對。</p>
+          <ul className="exam-rules">
+            <li>題目順序完全打散，不依區域分段，也不能回上一站。</li>
+            <li>簡單的與偏僻的構造隨機混合；要分清神經、血管與肌腱。</li>
+            <li>沒有提示、沒有即時對錯，考完才一次出結果。</li>
+            <li>每站倒數從模型載入完成後才開始計時；時間到會自動交出目前寫的答案，進入下一站。</li>
+          </ul>
+        </div>
         <fieldset><legend>內容類型 <small>預設全部</small></legend>
           <CategoryPicker value={setup.categories} onChange={categories => update({categories})} count={() => null}/>
         </fieldset>
-        <div className="quiz-options-row">
-          <fieldset><legend>題數（站數）</legend><input className="exam-number" type="number" inputMode="numeric" min={EXAM_LIMITS.count[0]} max={EXAM_LIMITS.count[1]} value={setup.count} aria-label="題數" onChange={e => update({count: Math.round(Number(e.target.value)) || 0})} onBlur={() => update({count: Math.min(EXAM_LIMITS.count[1], Math.max(EXAM_LIMITS.count[0], setup.count || EXAM_DEFAULTS.count))})}/><small className="exam-hint">預設 {EXAM_DEFAULTS.count} 題</small></fieldset>
-          <fieldset><legend>每題秒數</legend><input className="exam-number" type="number" inputMode="numeric" min={EXAM_LIMITS.seconds[0]} max={EXAM_LIMITS.seconds[1]} value={setup.seconds} aria-label="每題秒數" onChange={e => update({seconds: Math.round(Number(e.target.value)) || 0})} onBlur={() => update({seconds: Math.min(EXAM_LIMITS.seconds[1], Math.max(EXAM_LIMITS.seconds[0], setup.seconds || EXAM_DEFAULTS.seconds))})}/><small className="exam-hint">預設 {EXAM_DEFAULTS.seconds} 秒</small></fieldset>
-        </div>
-        <label className="quiz-context-toggle setup-remember"><input type="checkbox" checked={setup.remember} onChange={e => update({remember: e.target.checked})}/>記住這次的設定</label>
         </div>
       <section className="quiz-setup-card quiz-setup-scopecard" aria-label="設定模擬考試">
         <div className="quiz-setup-scope">
@@ -109,9 +109,11 @@ export default function ExamPage() {
           <RegionPicker regions={setup.regions} open={open} setOpen={setOpen} onRegion={id => update({regions: toggleRegionIn(setup.regions, id)})} onSection={(id, sec) => update({regions: toggleSectionIn(setup.regions, id, sec)})}/>
         </fieldset>
         {problem && <div className="quiz-error" role="alert">{problem}</div>}
-        <p className="quiz-pool-note" role="status">{chosen.length ? `已選 ${chosen.length} 個區域，共 ${setup.count} 題，每題 ${setup.seconds} 秒（約 ${clock(setup.count * setup.seconds)}）` : '請先選擇至少一個區域。'}</p>
         </div>
-        <div className="quiz-start-row"><button data-slot="quiz-button" className="quiz-primary" disabled={!chosen.length || !setup.categories.length || phase === 'loading'} onClick={() => void begin()}>{phase === 'loading' ? (prep.total ? `準備考試 ${prep.done} / ${prep.total}` : '正在準備題庫…') : '開始考試'} <ArrowRight size={18}/></button></div>
+        <div className="quiz-start-row"><div className="exam-start-fields"><label className="exam-field"><span>題數（站數）</span><input className="exam-number" type="number" inputMode="numeric" min={EXAM_LIMITS.count[0]} max={EXAM_LIMITS.count[1]} value={setup.count} aria-label="題數" onChange={e => update({count: Math.round(Number(e.target.value)) || 0})} onBlur={() => update({count: Math.min(EXAM_LIMITS.count[1], Math.max(EXAM_LIMITS.count[0], setup.count || EXAM_DEFAULTS.count))})}/><small className="exam-hint">預設 {EXAM_DEFAULTS.count} 題</small></label><label className="exam-field"><span>每題秒數</span><input className="exam-number" type="number" inputMode="numeric" min={EXAM_LIMITS.seconds[0]} max={EXAM_LIMITS.seconds[1]} value={setup.seconds} aria-label="每題秒數" onChange={e => update({seconds: Math.round(Number(e.target.value)) || 0})} onBlur={() => update({seconds: Math.min(EXAM_LIMITS.seconds[1], Math.max(EXAM_LIMITS.seconds[0], setup.seconds || EXAM_DEFAULTS.seconds))})}/><small className="exam-hint">預設 {EXAM_DEFAULTS.seconds} 秒</small></label><label className="quiz-context-toggle setup-remember exam-remember"><input type="checkbox" checked={setup.remember} onChange={e => update({remember: e.target.checked})}/>記住這次的設定</label></div><div className="quiz-start-text">
+          <p className="quiz-pool-note" role="status">{chosen.length ? `已選 ${chosen.length} 個區域，共 ${setup.count} 題，每題 ${setup.seconds} 秒（約 ${clock(setup.count * setup.seconds)}）` : '請先選擇至少一個區域。'}</p>
+        </div>
+          <button data-slot="quiz-button" className="quiz-primary" disabled={!chosen.length || !setup.categories.length || phase === 'loading'} onClick={() => void begin()}>{phase === 'loading' ? (prep.total ? `準備考試 ${prep.done} / ${prep.total}` : '正在準備題庫…') : '開始考試'} <ArrowRight size={18}/></button></div>
       </section>
       </div>
     </div>

@@ -164,8 +164,8 @@ export default function EyeDetail() {
         <EyeBlock id="eye-movements" en="Eye movements" zh="眼球動作" open={moveOpen} summary={movement?.zh} onToggle={() => setMoveOpen(v => !v)}>
           <div className="eye-buttons">{EYE_MOVEMENTS.filter(m => m.kind === 'muscle').map(m => <button key={m.id} aria-pressed={view.movementId === m.id} aria-label={m.zh + '的動作'} title={m.name + ' ' + m.zh} onClick={() => playMovement(m.id)}><b>{m.label}</b><small lang="zh-Hant">{m.zh}</small></button>)}</div>
           <div className="eye-buttons palsy">{EYE_MOVEMENTS.filter(m => m.kind === 'palsy').map(m => <button key={m.id} aria-pressed={view.movementId === m.id} aria-label={m.zh + '的眼位'} title={m.name + ' ' + m.zh} onClick={() => playMovement(m.id)}><b>{m.label}</b><small lang="zh-Hant">{m.zh.replace('神經麻痺', '麻痺')}</small></button>)}</div>
-          {movement && <div className="eye-note" aria-live="polite"><strong>{movement.name}<em lang="zh-Hant">{movement.zh}</em></strong>{movement.kind === 'palsy' && <p lang="en">{movement.text}</p>}<p lang="zh-Hant">{movement.textZh}</p></div>}
-          <small className="eye-foot" lang="zh-Hant">按下動作後，眼球轉到該位置；拉開「分離」會結束動作。</small>
+          {movement && <div className="eye-note" aria-live="polite"><strong>{movement.name}<em lang="zh-Hant">{movement.zh}</em></strong>{movement.kind === 'palsy' && <p lang="en">{movement.text}</p>}<p lang="zh-Hant">{movement.textZh}</p>{movement.kind === 'palsy' && <p className="eye-legend" lang="zh-Hant">橘色：受損的神經；灰色：失去作用的肌肉。</p>}</div>}
+          <small className="eye-foot" lang="zh-Hant">按下動作後，眼球轉到該位置，眼瞼、結膜與淚器淡化，鏡頭轉到正面；再按一次同一鈕或拉開「分離」會結束動作，恢復原本顯示。</small>
         </EyeBlock>
         <EyeBlock id="eye-openings" en="Orbital openings" zh="眼眶的孔、管與裂" open={openingBlock} summary={opening?.zh} onToggle={() => toggleOpenings(!openingBlock)}>
           <div className="eye-buttons openings">{EYE_OPENINGS.map(o => <button key={o.id} aria-pressed={view.openingId === o.id} aria-label={'標示' + o.zh} title={o.name + ' ' + o.zh + (o.aliasZh ? '（又稱' + o.aliasZh + '）' : '')} onClick={() => chooseOpening(o.id)}><b><i style={{background: o.color}}/>{o.label}</b><small lang="zh-Hant">{o.zh}</small></button>)}</div>
@@ -177,7 +177,7 @@ export default function EyeDetail() {
         </EyeBlock>
       </>}
       scope={{text: <>
-        <p>左眼與左側眼眶：眼瞼與結膜、淚器、六條眼外肌與提上眼瞼肌、眼眶神經、眼動脈、視神經與視覺路徑、眼球各層（纖維層、虹膜與睫狀體、水晶體、房水與玻璃體、脈絡膜、視網膜）與骨性眼眶，共 {parts.length || 71} 個構造，分 15 層。</p>
+        <p>左眼與左側眼眶：眼瞼與結膜、淚器、六條眼外肌與提上眼瞼肌、眼眶神經、眼動脈與眼靜脈、視神經與視覺路徑、眼球各層（纖維層、虹膜與睫狀體、水晶體、房水與玻璃體、脈絡膜、視網膜）與骨性眼眶，共 {parts.length || 76} 個構造，分 15 層。</p>
         <p>只有左眼，沒有右眼；眼球動作與神經麻痺眼位的角度僅供顯示，在正常活動範圍內。</p>
       </>, source: <p className="organ-source">眼球分層與眼眶構造為示意級的參考模型。模型來源與授權見圖譜首頁的 Source & credits。</p>}}/>}/>;
 }

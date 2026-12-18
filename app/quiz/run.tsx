@@ -1,7 +1,8 @@
-import {Suspense, lazy, useMemo, useState} from 'react';
+import {Suspense, lazy, useEffect, useMemo, useRef, useState} from 'react';
 import {ArrowLeft, RotateCcw} from 'lucide-react';
 import {QUIZ_REGIONS, learnHashOf} from './catalogue';
 import {loadPlan} from './setup';
+import {addHistory} from '../study-records/store';
 import {ModeNav} from './mode-nav';
 import type {BlockResult} from './page';
 import './quiz.css';
@@ -11,6 +12,14 @@ const RegionQuiz = lazy(() => import('./page'));
 export default function QuizRun() {
   const plan = useMemo(() => loadPlan(), []);
   const [index, setIndex] = useState(0), [results, setResults] = useState<BlockResult[]>([]), [done, setDone] = useState(false);
+  // the finished run goes into the history of 學習記錄 once (kept in this browser only)
+  const startedAt = useRef(Date.now()), recorded = useRef(false);
+  useEffect(() => {
+    if (!done || recorded.current || !plan) return;
+    recorded.current = true;
+    const answered = results.reduce((n, r) => n + r.answered, 0);
+    if (answered > 0) addHistory({kind: 'quiz', scope: plan.blocks.map(b => QUIZ_REGIONS[b.region].label).join('、'), count: answered, score: results.reduce((n, r) => n + r.correct, 0), seconds: Math.round((Date.now() - startedAt.current) / 1000)});
+  }, [done, plan, results]);
   if (!plan) return <main className="quiz-app quiz-hub" lang="zh-Hant"><header className="quiz-header"><a className="quiz-back" href="#/quiz"><ArrowLeft size={18}/><span>Quiz 設定</span></a><ModeNav current="quiz"/><span/></header>
     <div className="quiz-hub-content"><section className="quiz-intro quiz-hub-intro"><h1>找不到這次的設定</h1><p>請回到設定畫面重新開始。</p><a className="quiz-primary quiz-link-button" href="#/quiz">回到 Quiz 設定</a></section></div></main>;
   const onBlockDone = (result: BlockResult, finishAll: boolean) => {
