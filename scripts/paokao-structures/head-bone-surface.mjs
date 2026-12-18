@@ -505,5 +505,149 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
       ['The rectus capitis posterior major and minor and the obliquus capitis superior attach between the inferior nuchal line and the foramen magnum', '頭後大直肌、頭後小直肌與頭上斜肌附著於下項線與枕骨大孔之間']);
   }
 
+  // ================= Seventh batch (2026-12): fossae and grooves that a neighbouring model shows (the part of the bone that lies against the gland, muscle or vessel), the grooves of the
+  // dural venous sinuses on the inner surface of the skull, the parts of the palatine and zygomatic bones and the lines and pits of the mandible (positions measured on the mesh, approximate).
+  /** Surface of `bone` within d mm of the model `soft` (the bed of a gland, a muscle or a vessel on the bone), optionally cut by a predicate on the point (mm). */
+  const bed = (bone, soft, d, keep = () => true) => contact(bone, [soft], d, keep);
+  const SKULL_C = [0, 1.630, -.030];   // a point inside the cranial cavity: the inner surface of the vault faces it
+  /** Inner surface of a skull bone within r (mm) of a polyline of probe points given in millimetres (each is moved onto the inner surface by a ray from inside the skull). */
+  const innerAlong = (bone, pts, r, keep = () => true, rayOnly = false, lineBones = [bone]) => {   // lineBones: the bones whose inner surface places the line (the line can run on a neighbour)
+    const line = pts.map(([x, y, z]) => { const o = SKULL_C, d = sub(P(x, y, z), o); const q = P(x, y, z), h = lineBones.map(b => U.rayHit(b, o, mul(d, 1 / len(d)))?.point).filter(Boolean).sort((a, b) => len(sub(a, o)) - len(sub(b, o)))[0]; if (h && (rayOnly || len(sub(h, q)) < .008)) return h; if (rayOnly) return null; const c = U.onSurface(lineBones[0], q, 0); return len(sub(c, q)) < .008 ? c : null; }).filter(Boolean);
+    // (a probe is moved onto the inner surface by a ray from inside the skull, or, where that ray meets the bone elsewhere, to the closest point of the bone within 8 mm; probes that meet neither are on the next bone and are left out)
+    if (line.length < 2) throw new Error(`head-bone surface: the line does not meet the inner surface of ${bone}`);
+    const near = U.nearPolyline(line, r * MM);
+    return U.patchWhere(bone, tr => near(tr.mid) && tr.n[0] * (SKULL_C[0] - tr.mid[0]) + tr.n[1] * (SKULL_C[1] - tr.mid[1]) + tr.n[2] * (SKULL_C[2] - tr.mid[2]) > 0 && keep(tr.mid.map(m)), .0004, U.nearPolyline(line, (r + 4) * MM), .0010);
+  };
+  const inside = (bone, pts, r) => () => [{bone, geometry: innerAlong(bone, pts, r)}];
+  {
+    // superior sagittal sinus: along the midline of the inside of the vault, from the top of the frontal crest back to the internal occipital protuberance
+    const ssLine = (z0, z1, n = 12) => Array.from({length: n + 1}, (_, i) => { const a = (z0 + (z1 - z0) * i / n) * Math.PI / 180; return [0, 1630 + 100 * Math.sin(a), -30 + 100 * Math.cos(a)]; });
+    mark('Groove for superior sagittal sinus', '上矢狀竇溝', () => [
+      {bone: FR, geometry: innerAlong(FR, ssLine(18, 75), 4.5, undefined, true)}, {bone: PL, geometry: innerAlong(PL, ssLine(55, 150), 4.5, undefined, true, [PL, PR])},
+      ...[[-200, -75], [-75, -50], [-50, -25], [-25, 200]].map(([z0, z1]) => ({bone: PR, geometry: innerAlong(PR, ssLine(55, 150), 4.5, c => c[2] >= z0 && c[2] < z1, true, [PL, PR])})), {bone: OCC, geometry: innerAlong(OCC, ssLine(140, 199), 4.5, undefined, true)}],
+      ['On the inner surface of the roof of the skull, in the midline', '顱頂內面正中線上'],
+      ['The shallow midline groove on the inside of the skull roof, running from the frontal crest over the frontal and parietal bones to the internal occipital protuberance; it widens as it runs backward', '顱頂內面正中的淺溝，由額嵴經額骨與兩側頂骨，向後到枕內粗隆，愈往後愈寬'],
+      ['It lodges the superior sagittal sinus; the falx cerebri is attached to its edges', '容納上矢狀竇；大腦鐮附著於其兩緣']);
+    mark('Frontal crest', '額嵴', () => [{bone: FR, geometry: innerAlong(FR, [[0, 1613, 40], [0, 1622, 45], [0, 1632, 48], [0, 1641, 47]].map(([x, y, z]) => [x, y, z + 40]), 2.2, undefined, true)}],
+      ['On the inner surface of the frontal bone, in the midline', '額骨內面正中線上'],
+      ['The low midline ridge on the inside of the frontal bone, running up from the foramen cecum; above it divides into the two edges of the groove for the superior sagittal sinus', '額骨內面正中的低骨嵴，由盲孔向上延伸；向上分開成為上矢狀竇溝的兩緣'],
+      ['The front end of the falx cerebri is attached to it', '大腦鐮前端附著於其上']);
+  }
+  /** Height (mm) of the mylohyoid line at a front-back position z (mm): the lowest point of the mandible's contact with the mylohyoid within 3 mm of z. */
+  const lineYCache = new Map();
+  const lineY = (S, z) => {
+    if (!lineYCache.has(S.w)) { const dist = field([`${S.w} mylohyoid`]), M = U.mesh(MAND).positions, pts = []; for (let i = 0; i < M.length; i += 3) if (S.sx * M[i] > 0 && dist([M[i], M[i + 1], M[i + 2]], .002) < .0015) pts.push([M[i + 1] * 1000, M[i + 2] * 1000]); lineYCache.set(S.w, pts); }
+    const near = lineYCache.get(S.w).filter(([, pz]) => Math.abs(pz - z) < 3);
+    if (near.length) return Math.min(...near.map(([y]) => y));
+    const all = lineYCache.get(S.w); return all.reduce((b, p) => Math.abs(p[1] - z) < Math.abs(b[1] - z) ? p : b)[0];   // beyond the ends of the line: the height of its nearest end
+  };
+  for (const S of SIDES) {
+    const sx = S.sx, TB = `${S.w} temporal bone`, PB = sx > 0 ? PL : PR, MB = sx > 0 ? ML : MR, ZB = `${S.w} zygomatic bone`, PAL = sx > 0 ? PLT : PRT, side = ([x]) => sx * x > 0;
+    // dural venous sinuses on the inner surface of the back of the skull
+    mark(...sided(S, 'groove for transverse sinus', '橫竇溝'), () => [{bone: OCC, geometry: innerAlong(OCC, [[4, 1594, -100], [20, 1595, -97], [36, 1593, -88], [48, 1590, -76], [53, 1588, -68]].map(([x, y, z]) => [sx * x, y, z]), 4)}],
+      ['On the inner surface of the occipital bone, running out to the side from the internal occipital protuberance', '枕骨內面，由枕內粗隆向外側走行'],
+      ['The broad horizontal groove that runs outward on each side from the internal occipital protuberance along the inside of the occipital bone towards the base of the petrous part', '由枕內粗隆向兩側沿枕骨內面朝岩部基部水平走行的寬溝'],
+      ['It lodges the transverse sinus; the tentorium cerebelli is attached to its edges, and the groove marks the boundary between the cerebrum above and the cerebellum below', '容納橫竇；小腦幕附著於其兩緣，此溝是上方大腦與下方小腦的分界']);
+    mark(...sided(S, 'groove for sigmoid sinus', '乙狀竇溝'), () => { const line = [[52, 1590, -75], [53, 1589, -70], [53, 1584, -62], [52, 1580, -57], [47, 1576, -49], [40, 1570, -42], [32, 1565, -36], [25, 1562, -30]].map(([x, y, z]) => [sx * x, y, z]); return [{bone: TB, geometry: innerAlong(TB, line, 4)}, {bone: OCC, geometry: innerAlong(OCC, line, 4, c => side(c) && c[2] < -56)}, {bone: OCC, geometry: innerAlong(OCC, line, 4, c => side(c) && c[2] >= -56)}]; },   // the occipital bone carries the upper bend and the lower end of the groove (two pieces)
+      ['On the inner surface of the mastoid part of the temporal bone', '顳骨乳突部內面'],
+      ['The deep S-shaped groove that curves downward and forward on the inside of the mastoid part, from the end of the transverse groove to the jugular foramen', '在乳突部內面向下、向前彎曲的深 S 形溝，由橫竇溝末端到頸靜脈孔'],
+      ['It lodges the sigmoid sinus, which ends in the internal jugular vein at the jugular foramen; only a thin plate of bone separates it from the mastoid air cells', '容納乙狀竇，乙狀竇在頸靜脈孔延續為頸內靜脈；與乳突氣室之間只隔一層薄骨板']);
+    // beds of soft structures
+    mark(...sided(S, 'fossa for lacrimal gland', '淚腺窩'), () => [{bone: FR, geometry: bed(FR, `${S.w} lacrimal gland`, 7, c => side(c) && c[1] < 1625)}],
+      ['On the underside of the frontal bone, at the upper outer corner of the orbit', '額骨下面，眼眶外上角'],
+      ['The shallow hollow in the roof of the orbit just behind the zygomatic process of the frontal bone', '眼眶頂部、額骨顴突後方的淺凹'],
+      ['It lodges the orbital part of the lacrimal gland', '容納淚腺眶部']);
+    mark(...sided(S, 'fossa for lacrimal sac', '淚囊窩'), () => [{bone: `${S.w} lacrimal bone`, geometry: bed(`${S.w} lacrimal bone`, `${S.w} lacrimal sac`, 2.5)}, {bone: MB, geometry: bed(MB, `${S.w} lacrimal sac`, 2.5)}],
+      ['On the inner wall of the orbit, between the lacrimal bone and the frontal process of the maxilla', '眼眶內側壁，淚骨與上頜骨額突之間'],
+      ['The vertical groove at the front of the inner wall of the orbit, bounded by the anterior and posterior lacrimal crests; below it leads into the nasolacrimal canal', '眼眶內側壁前部的縱行凹溝，前、後以淚前嵴與淚後嵴為界；向下通入鼻淚管'],
+      ['It lodges the lacrimal sac; the lacrimal part of the orbicularis oculi arises from its back edge', '容納淚囊；眼輪匝肌淚部起於其後緣']);
+    mark(...sided(S, 'trochlear fovea', '滑車小凹'), () => [{bone: FR, geometry: bed(FR, `Trochlea of ${S.w.toLowerCase()} superior oblique`, 4.5)}],
+      ['On the underside of the frontal bone, at the upper inner corner of the orbit', '額骨下面，眼眶內上角'],
+      ['The small pit in the roof of the orbit a few millimetres behind its upper inner edge', '眼眶頂部、內上緣後方數毫米的小凹'],
+      ['The fibrocartilaginous pulley (trochlea) of the superior oblique muscle is attached here', '上斜肌的纖維軟骨滑車附著於此']);
+    mark(...sided(S, 'submandibular fossa', '下頜下腺窩'), () => [{bone: MAND, geometry: bed(MAND, `${S.w} submandibular gland`, 3.5, c => side(c) && field([`${S.w} mylohyoid`])(P(...c), .004) > .0025 && c[1] < lineY(S, c[2]))}],   // below the mylohyoid line
+      ['On the inner surface of the body of the mandible, below the mylohyoid line', '下頜體內面、下頜舌骨肌線下方'],
+      ['The shallow hollow on the inside of the body of the mandible, below the back part of the mylohyoid line', '下頜體內面、下頜舌骨肌線後段下方的淺凹'],
+      ['It holds the superficial part of the submandibular gland', '容納下頜下腺淺部']);
+    mark(...sided(S, 'sublingual fossa', '舌下腺窩'), () => [{bone: MAND, geometry: bed(MAND, `${S.w} sublingual gland`, 2.5, c => side(c) && field([`${S.w} mylohyoid`])(P(...c), .004) > .0025 && c[1] > lineY(S, c[2]))}],   // above it
+      ['On the inner surface of the body of the mandible, above the front part of the mylohyoid line', '下頜體內面、下頜舌骨肌線前段上方'],
+      ['The shallow hollow on the inside of the front of the body of the mandible, above the mylohyoid line and beside the mental spines', '下頜體前部內面、下頜舌骨肌線上方、頦棘旁的淺凹'],
+      ['It holds the sublingual gland', '容納舌下腺']);
+    mark(...sided(S, 'mylohyoid line', '下頜舌骨肌線'), () => [{bone: MAND, geometry: bed(MAND, `${S.w} mylohyoid`, 1.5, side)}],
+      ['On the inner surface of the body of the mandible', '下頜體內面'],
+      ['The ridge that runs obliquely down and forward on the inside of the body of the mandible, from below the last molar to near the midline', '在下頜體內面由最後一顆臼齒下方斜向前下延伸到接近正中線的骨嵴'],
+      ['The mylohyoid muscle arises from it; it separates the sublingual fossa above from the submandibular fossa below', '下頜舌骨肌起於此；把上方的舌下腺窩與下方的下頜下腺窩分開']);
+    mark(...sided(S, 'mastoid notch', '乳突切跡'), () => [{bone: TB, geometry: bed(TB, `${S.w} posterior belly of digastric`, 2)}],
+      ['On the underside of the temporal bone, on the inner side of the mastoid process', '顳骨下面、乳突內側'],
+      ['The deep groove on the inner side of the mastoid process', '乳突內側的深溝'],
+      ['The posterior belly of the digastric arises from it; the groove for the occipital artery lies just medial to it', '二腹肌後腹起於此；枕動脈溝在其內側']);
+    mark(...sided(S, 'groove for vertebral artery', '椎動脈溝'), () => [{bone: 'Atlas', geometry: bed('Atlas', `${S.w} vertebral artery`, 3, c => side(c) && sx * c[0] < 30 && c[2] < -28)}],
+      ['On the upper surface of the posterior arch of the atlas, behind the lateral mass', '寰椎後弓上面、側塊後方'],
+      ['The groove that crosses the upper surface of the posterior arch of the atlas just behind the lateral mass', '橫過寰椎後弓上面、緊接側塊後方的溝'],
+      ['The vertebral artery and the first cervical (suboccipital) nerve lie in it before the artery passes through the posterior atlanto-occipital membrane', '椎動脈與第一頸神經（枕下神經）位於其中，椎動脈隨後穿過後寰枕膜']);
+    mark(...sided(S, 'carotid groove', '頸動脈溝'), () => [{bone: SPH_B, geometry: bed(SPH_B, `${S.w} internal carotid artery`, 2, c => side(c) && c[1] >= 1590)}],
+      ['On the side of the body of the sphenoid bone', '蝶骨體側面'],
+      ['The broad curved groove on the side of the body of the sphenoid bone, above the root of the greater wing', '蝶骨體側面、大翼根部上方的寬弧形溝'],
+      ['The internal carotid artery runs along it inside the cavernous sinus', '頸內動脈在海綿竇內沿此溝走行']);
+    // lines and pits of the mandible and the maxilla (outer surface: points found by a ray from the side or from the front)
+    const fromSide = (bone, pts) => pts.map(([y, z]) => { const h = U.rayHit(bone, P(sx * 100, y, z), [-sx, 0, 0]); if (!h) throw new Error(`head-bone surface: no surface of ${bone} at ${y},${z}`); return h.point; });
+    mark(...sided(S, 'oblique line of mandible', '下頜斜線'), () => [{bone: MAND, geometry: along(MAND, fromSide(MAND, [[1556, 28], [1546, 29], [1538, 32], [1530, 38], [1521, 46], [1512, 54]]), .0022)}],
+      ['On the outer surface of the body of the mandible', '下頜體外面'],
+      ['The faint ridge that runs down and forward on the outer surface of the mandible, continuing the front border of the ramus to below the mental foramen', '在下頜骨外面向前下走行的淡淡骨嵴，接續下頜支前緣，延伸到頦孔下方'],
+      ['The buccinator arises from its upper part along the molars, and the depressor labii inferioris and depressor anguli oris near its front end', '頰肌起於其上段（臼齒旁）；降下唇肌與降口角肌起於其前端附近']);
+    mark(...sided(S, 'pterygoid fovea', '翼肌凹'), () => [{bone: MAND, geometry: dot(MAND, sx * 45.5, 1572, 6, 3.2, .0007)}],
+      ['On the front of the neck of the mandible, just below the head', '下頜頸前面、下頜頭下方'],
+      ['The small pit on the front and inner side of the neck of the mandible', '下頜頸前內側的小凹'],
+      ['The lateral pterygoid muscle (its lower head and part of the upper head) is inserted here', '外翼肌（下頭與部分上頭）止於此']);
+    mark(...sided(S, 'canine eminence', '犬齒隆起'), () => [{bone: MB, geometry: along(MB, [[sx * 17, 1549, 76], [sx * 16.5, 1561, 71]].map(p => surf(MB, P(...p))), .0035)}],
+      ['On the front of the maxilla, over the root of the canine tooth', '上頜骨前面、犬齒牙根上方'],
+      ['The vertical ridge on the front of the maxilla raised by the long root of the canine tooth', '上頜骨前面被犬齒長牙根頂起的縱行隆起'],
+      ['It separates the incisive fossa in front from the canine fossa behind', '把前方的門齒窩與後方的犬齒窩分開']);
+    // parts of the palatine bone and the palatine process of the maxilla (from the slices of the mesh: the horizontal plate below, the perpendicular plate above it, the pyramidal process low and lateral at the back, the orbital process at the top in front)
+    const pal = keep => where(PAL, c => side(c) || Math.abs(c[0]) < 2 ? keep(c) : false, c => true, {off: .0003});
+    mark(...sided(S, 'horizontal plate of palatine bone', '顎骨水平板'), () => [{bone: PAL, geometry: pal(([x, y, z]) => y <= 1558 && sx * x <= 15 && z >= 27)}],
+      ['The lower, horizontal part of the palatine bone', '顎骨下方的水平部分'],
+      ['The flat plate that forms the back part of the hard palate, behind the palatine process of the maxilla; the two plates meet in the midline and end behind in the posterior nasal spine', '構成硬顎後部的扁平骨板，位於上頜骨顎突後方；兩側水平板在正中相接，後端形成後鼻棘'],
+      ['The soft palate (palatine aponeurosis) is attached to its back edge; the greater palatine foramen lies at its outer corner', '軟顎（顎腱膜）附著於其後緣；顎大孔位於其外側角']);
+    mark(...sided(S, 'perpendicular plate of palatine bone', '顎骨垂直板'), () => [{bone: PAL, geometry: pal(([x, y, z]) => y > 1559 && y < 1582)}],
+      ['The upright part of the palatine bone, in the side wall of the nasal cavity', '顎骨直立的部分，位於鼻腔外側壁'],
+      ['The thin vertical plate that rises from the outer edge of the horizontal plate and forms the back part of the side wall of the nasal cavity', '由水平板外緣向上升起的薄垂直骨板，構成鼻腔外側壁後部'],
+      ['Its inner surface carries ridges for the inferior and middle nasal conchae; the greater palatine canal runs down between it and the maxilla', '其內面有附著下鼻甲與中鼻甲的骨嵴；顎大管在它與上頜骨之間下行']);
+    mark(...sided(S, 'pyramidal process of palatine bone', '顎骨錐突'), () => [{bone: PAL, geometry: pal(([x, y, z]) => y <= 1557 && sx * x >= 17)}],
+      ['At the back and outer corner of the palatine bone, where the horizontal and perpendicular plates meet', '顎骨後外側角，水平板與垂直板相接處'],
+      ['The small pyramid-shaped projection that runs backward and outward and fits into the notch between the two plates of the pterygoid process', '向後外突出、嵌入翼突內外板之間切跡的小錐形突起'],
+      ['Part of the medial pterygoid muscle arises from it; the lesser palatine foramina open on it', '部分內翼肌起於其上；顎小孔開口於其上']);
+    mark(...sided(S, 'orbital process of palatine bone', '顎骨眼眶突'), () => [{bone: PAL, geometry: pal(([x, y, z]) => y >= 1583 && z >= 17)}],
+      ['At the top of the perpendicular plate of the palatine bone, in front', '顎骨垂直板上端前方'],
+      ['The small process at the top of the palatine bone that reaches the back of the floor of the orbit', '顎骨上端的小突起，到達眼眶底部後方'],
+      ['It forms a small part of the floor of the orbit; with the sphenoidal process behind it, it borders the sphenopalatine notch (foramen)', '構成眼眶底部的一小部分；與後方的蝶突共同圍成蝶顎切跡（孔）']);
+    mark(...sided(S, 'palatine process of maxilla', '上頜骨顎突'), () => [{bone: MB, geometry: where(MB, ([x, y, z]) => y <= 1558 && sx * x <= 14 && z >= 40 && z <= 68, ([x, y, z]) => y <= 1561 && sx * x <= 17 && z >= 37 && z <= 71, {off: .0003})}],
+      ['The horizontal shelf of the maxilla', '上頜骨的水平骨板'],
+      ['The thick horizontal shelf that runs inward from the inner side of the maxilla and forms the front three quarters of the hard palate and of the floor of the nasal cavity', '由上頜骨內側向內延伸的厚水平骨板，構成硬顎與鼻腔底部的前四分之三'],
+      ['The two processes meet in the midline; the incisive canal opens between them in front, and the horizontal plate of the palatine bone joins it behind', '兩側顎突在正中相接；前方兩側之間有門齒管開口，後方與顎骨水平板相接']);
+    // processes of the zygomatic bone and the processes of the neighbouring bones that meet it
+    mark(...sided(S, 'frontal process of zygomatic bone', '顴骨額突'), () => [{bone: ZB, geometry: where(ZB, ([x, y, z]) => y >= 1594, ([x, y, z]) => y >= 1590, {off: .0003})}],
+      ['The upper part of the zygomatic bone', '顴骨上部'],
+      ['The thick process that rises from the zygomatic bone to meet the zygomatic process of the frontal bone, forming the outer edge of the orbit', '由顴骨向上升起、與額骨顴突相接的厚突起，構成眼眶外側緣'],
+      ['The temporal fascia is attached to its back edge; the zygomatico-orbital foramen lies on its orbital surface', '顳筋膜附著於其後緣；顴眶孔位於其眶面']);
+    mark(...sided(S, 'temporal process of zygomatic bone', '顴骨顳突'), () => [{bone: ZB, geometry: where(ZB, ([x, y, z]) => z <= 33, ([x, y, z]) => z <= 36, {off: .0003})}],
+      ['The back part of the zygomatic bone', '顴骨後部'],
+      ['The process that runs backward from the zygomatic bone to meet the zygomatic process of the temporal bone, forming the front half of the zygomatic arch', '由顴骨向後延伸、與顳骨顴突相接的突起，構成顴弓前半'],
+      ['The masseter arises from its lower border', '咬肌起於其下緣']);
+    mark(...sided(S, 'maxillary process of zygomatic bone', '顴骨上頜突'), () => [{bone: ZB, geometry: contact(ZB, [MB], 3, ([x, y]) => y < 1590)}],
+      ['The lower inner part of the zygomatic bone', '顴骨下內側部'],
+      ['The rough part of the zygomatic bone that joins the zygomatic process of the maxilla', '顴骨與上頜骨顴突相接的粗糙部分'],
+      ['It forms part of the lower edge of the orbit; the zygomaticus minor arises near it', '構成眼眶下緣的一部分；顴小肌起於其附近']);
+    mark(...sided(S, 'zygomatic process of frontal bone', '額骨顴突'), () => [{bone: FR, geometry: contact(FR, [ZB], 6, ([x]) => sx * x >= 33)}],
+      ['At the outer end of the supraorbital margin of the frontal bone', '額骨眶上緣外側端'],
+      ['The strong process at the outer end of the supraorbital margin that runs down to meet the frontal process of the zygomatic bone', '位於眶上緣外側端、向下與顴骨額突相接的粗壯突起'],
+      ['The temporal line starts from it; the lacrimal gland lies in the fossa just behind it inside the orbit', '顳線由此起始；淚腺位於其後方眶內的淚腺窩']);
+    mark(...sided(S, 'zygomatic process of maxilla', '上頜骨顴突'), () => [{bone: MB, geometry: contact(MB, [ZB], 6, ([x]) => sx * x >= 30)}],
+      ['On the outer side of the maxilla', '上頜骨外側'],
+      ['The rough projection on the outer side of the maxilla that joins the zygomatic bone', '上頜骨外側與顴骨相接的粗糙突起'],
+      ['It separates the front surface of the maxilla from its back (infratemporal) surface; a ridge runs down from it to the first molar', '分開上頜骨前面與後面（顳下面）；由此向下有一骨嵴延伸到第一臼齒']);
+  }
+
+
   return out;
 }
