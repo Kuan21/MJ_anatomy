@@ -44,6 +44,8 @@ import pelvisSplanchnicUmbilical from '../paokao-structures/pelvis-splanchnic-um
 import neckSchematic from '../paokao-structures/neck-schematic.mjs';
 import retropharyngealSpace from '../paokao-structures/retropharyngeal-space.mjs';
 import headSpaces from '../paokao-structures/head-spaces.mjs';
+import headSpaces2 from '../paokao-structures/head-spaces-2.mjs';
+import headMucosa from '../paokao-structures/head-mucosa.mjs';
 import headneckGlands from '../paokao-structures/headneck-glands.mjs';
 import headneckNeckParts from '../paokao-structures/headneck-neck-parts.mjs';
 import headneckBellies from '../paokao-structures/headneck-bellies.mjs';
@@ -104,6 +106,8 @@ export function buildAll() {
   lateSpecs.push(...headneckNeckGaps(U, [...specs, ...lateSpecs]));   // superior horn and oblique line of thyroid cartilage, dens of axis (marks), submandibular duct and inferior laryngeal nerve (schematic), last so earlier ids stay
   lateSpecs.push(...headSpaces(U));   // orbit, cranial fossae, temporal, infratemporal and pterygopalatine fossae (scripts/paokao-structures/head-spaces.mjs): last, so that earlier ids stay as they are
   lateSpecs.push(...lumbarSplanchnic(U, [...specs, ...lateSpecs]));   // lumbar splanchnic nerves L1–L4 (schematic), after the plexuses they join; last so earlier ids stay
+  lateSpecs.push(...headSpaces2(U));
+  lateSpecs.push(...headMucosa(U, [...specs, ...lateSpecs]));   // soft palate, fauces, palatopharyngeal arches, laryngeal inlet, aryepiglottic folds, piriform recesses, nasal septum, external nose, oral vestibule, foramen cecum (scripts/paokao-structures/head-mucosa.mjs)
   for (const s of [...specs, ...lateSpecs]) {
     const pieces = [];
     for (const t of s.tubes ?? []) pieces.push(U.tube(t.pts, t.r[0], t.r[1] ?? t.r[0], t.samples ?? 24, t.sides ?? 12));
