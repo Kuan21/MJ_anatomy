@@ -24,15 +24,15 @@ export function SelectionToolbar(p:SelectionToolbarProps){
  ];
  const tip=(i:Item)=>`${i.en}｜${i.zh}${i.key?`（${i.key}）`:''}`;
  return <div className="sel-toolbar glass" role="toolbar" aria-label="Selection tools｜選取工具列" data-count={p.count}>
-  <span className="sel-count" aria-live="polite">{sel?<>已選 <b>{p.count.toLocaleString()}</b> 件</>:'請先點選構造'}</span>
+  <span className="sel-count" aria-live="polite">{sel?<>已選 <b>{p.count.toLocaleString()}</b> 件</>:'未選取'}</span>
   <div className="sel-group" role="group" aria-label="Display｜顯示">
-   {items.map(i=><button type="button" key={i.id} className={`sel-btn${i.on?' on':''}`} aria-pressed={i.on===undefined?undefined:i.on} disabled={i.disabled} title={tip(i)} data-tool={i.id} onClick={()=>p.onTool(i.id)}>{i.icon}<span className="sel-label">{i.en}<small>{i.zh}</small></span><kbd>{i.key}</kbd></button>)}
+   {items.map(i=><button type="button" key={i.id} className={`sel-btn${i.on?' on':''}`} aria-pressed={i.on===undefined?undefined:i.on} disabled={i.disabled} title={tip(i)} data-tool={i.id} onClick={()=>p.onTool(i.id)}>{i.icon}<span className="sel-label">{i.zh}</span><kbd>{i.key}</kbd></button>)}
   </div>
   <div className="sel-group sel-history" role="group" aria-label="History｜步驟">
-   <button type="button" className="sel-btn" disabled={!p.canUndo} title="Undo｜復原（Ctrl+Z）" data-tool="undo" onClick={()=>p.onTool('undo')}><Undo2 size={15}/><span className="sel-label">復原<small>{p.undoCount}</small></span></button>
-   <button type="button" className="sel-btn" disabled={!p.canRedo} title="Redo｜重做（Ctrl+Y）" data-tool="redo" onClick={()=>p.onTool('redo')}><Redo2 size={15}/><span className="sel-label">重做<small>{p.redoCount}</small></span></button>
-   <button type="button" className="sel-btn" disabled={!p.anyChange} title={`Show all｜全部顯示（${TOOL_KEYS.showAll}）`} data-tool="showAll" onClick={()=>p.onTool('showAll')}><Eye size={15}/><span className="sel-label">全部顯示<small>{TOOL_KEYS.showAll}</small></span></button>
-   <button type="button" className="sel-btn" disabled={!sel} title={`Clear selection｜取消選取（${TOOL_KEYS.clear}）`} data-tool="clear" onClick={()=>p.onTool('clear')}><X size={15}/><span className="sel-label">取消選取<small>Esc</small></span></button>
+   <button type="button" className="sel-btn" disabled={!p.canUndo} title="Undo｜復原（Ctrl+Z）" data-tool="undo" onClick={()=>p.onTool('undo')}><Undo2 size={15}/><span className="sel-label">復原{p.undoCount>0&&<small>{p.undoCount}</small>}</span></button>
+   <button type="button" className="sel-btn" disabled={!p.canRedo} title="Redo｜重做（Ctrl+Y）" data-tool="redo" onClick={()=>p.onTool('redo')}><Redo2 size={15}/><span className="sel-label">重做{p.redoCount>0&&<small>{p.redoCount}</small>}</span></button>
+   <button type="button" className="sel-btn" disabled={!p.anyChange} title={`Show all｜全部顯示（${TOOL_KEYS.showAll}）`} data-tool="showAll" onClick={()=>p.onTool('showAll')}><Eye size={15}/><span className="sel-label">全部顯示</span><kbd>{TOOL_KEYS.showAll}</kbd></button>
+   <button type="button" className="sel-btn" disabled={!sel} title={`Clear selection｜取消選取（${TOOL_KEYS.clear}）`} data-tool="clear" onClick={()=>p.onTool('clear')}><X size={15}/><span className="sel-label">取消選取</span><kbd>Esc</kbd></button>
   </div>
  </div>;
 }
