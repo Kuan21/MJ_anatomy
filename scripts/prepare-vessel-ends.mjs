@@ -45,7 +45,7 @@ function surface(id) {
 const endFrame = (id, tip) => endFrameOf(surface(id), tip);
 
 // The groin plans (scripts/lib/groin-weld.mjs): the tail of each external iliac mesh beyond the femoral top is cut off in the stream step, so the ends that lay on it do not exist any more.
-const groinPlanList = (process.env.MJ_NO_GROIN ? [] : groinPlans(atlas.parts.filter(q => q.system === 'arterial' || q.system === 'venous').map(q => ({id: q.id, name: q.name})), id => { const g = geom(parts.get(id)); return {positions: g.pos, indices: g.idx}; })).filter(q => q.status === 'ok');
+const groinPlanList = (process.env.MJ_NO_GROIN ? [] : groinPlans(atlas.parts.filter(q => q.system === 'arterial' || q.system === 'venous').map(q => ({id: q.id, name: q.name})), id => { const g = geom(parts.get(id)); return {positions: g.pos, indices: g.idx}; })).filter(q => q.status === 'ok').filter(q => !parts.get(q.iId)?.legTube && !parts.get(q.fId)?.legTube);   // an artery rebuilt as one continuous tube (scripts/lib/leg-artery-tubes.mjs) has no cut tail and needs no weld
 const groinByIliac = new Map(groinPlanList.map(q => { const g = geom(parts.get(q.iId)), kept = cutBeyondPlane(g.pos, g.idx, null, q.plane.n, q.plane.d, 3, q.plane.clip); return [q.iId, {...q, kept}]; }));
 /** Distance from a point to the mesh that is left of an external iliac vessel after the cut. */
 const keptDistance = (plan, p) => { const P = plan.kept.positions, I = plan.kept.indices; let m = Infinity; for (let t = 0; t < I.length; t += 3) { const d = triDist(p, [P[I[t] * 3], P[I[t] * 3 + 1], P[I[t] * 3 + 2]], [P[I[t + 1] * 3], P[I[t + 1] * 3 + 1], P[I[t + 1] * 3 + 2]], [P[I[t + 2] * 3], P[I[t + 2] * 3 + 1], P[I[t + 2] * 3 + 2]]); if (d < m) m = d; } return m; };
