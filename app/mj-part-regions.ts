@@ -140,8 +140,14 @@ export function anatomicalRegion(part:Part):AnatomicalRegion{
 
 /** Shoulder-girdle structures that lie on the back of the scapula and thorax: the label names the scapular / back region rather than the arm. */
 const SCAPULAR_BACK=/dorsal scapular|rhomboid|trapezius|levator scapulae|latissimus|thoracodorsal|circumflex scapular|suprascapular|supraspinatus|infraspinatus|teres (?:major|minor)/i;
+/** Height of the diaphragm dome in the model (metres); an abdominal structure centred above it is not relabelled. */
+const DIAPHRAGM_Y=1.265;
+const UPPER_ABDOMEN=/liver|hepat|portal vein|biliary|bile duct|cystic|gallbladder|stomach|(?<!epi)gastr|spleen|splenic|pancrea|duoden|renal|kidney|suprarenal|adrenal|inferior vena cava|abdominal aorta|celiac|coeliac|inferior phrenic|mesenteric|lumbar azygos/i;
 export function anatomicalRegionLabel(part:Part):{en:string;zh:string}{
- const sub=anatomicalSubregion(part);
+ let sub=anatomicalSubregion(part);
+ // Upper-abdominal structures (liver, stomach, spleen, kidneys, coeliac branches, the inferior vena cava) have their centres above the 1.12 m height band that anatomicalSubregion reads as thorax,
+ // yet lie below the diaphragm: the label names them by what they are. Display only: membership of the region tabs and the motion chains still use anatomicalSubregion.
+ if(sub==='thorax'&&UPPER_ABDOMEN.test(correctedPartName(part))&&partCenter(part)[1]<DIAPHRAGM_Y)sub='abdomen';
  if(sub==='shoulder'&&SCAPULAR_BACK.test(correctedPartName(part)))return{en:'scapular region / back',zh:'肩胛區／背部'};
  const labels:Record<AnatomicalSubregion,[string,string]>={
   head:['head','頭部'],neck:['neck','頸部'],shoulder:['shoulder girdle','肩帶'],arm:['arm','上臂'],forearm:['forearm','前臂'],hand:['hand','手部'],
