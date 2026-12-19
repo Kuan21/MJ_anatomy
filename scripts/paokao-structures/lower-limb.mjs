@@ -2,24 +2,31 @@
 // branches of the femoral artery, the ankle and fibular arteries, a few cutaneous and muscular nerves). Textbook courses on landmarks measured on the atlas meshes.
 import {sub, add, mul, unit, len, lerp, smoothPts} from '../lib/paokao-util.mjs';
 import {posteriorBorder} from '../lib/bone-regions.mjs';
+import fs from 'node:fs';
+
+// The femoral artery is delivered as a continuous tube along its centreline (scripts/lib/leg-artery-tubes.mjs, written to work/leg-artery-paths.json by the stream step): a branch starts on that centreline, inside the tube.
+const NEW_PATHS = (() => { try { return JSON.parse(fs.readFileSync(new URL('../../work/leg-artery-paths.json', import.meta.url), 'utf8')); } catch { return {}; } })();
+const onTube = (id, side, p) => { const path = NEW_PATHS[`${id}|${side}`]; return path?.length ? path.reduce((a, q) => Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]) < Math.hypot(a[0] - p[0], a[1] - p[1], a[2] - p[2]) ? q : a, path[0]) : p; };
+// the schematic arteries of the thigh and leg end in a rounded tip (the free ends are found by the plan in prepare-paokao.mjs; an end that touches a vessel stays inside it)
+const ROUND_LEG = /deep femoral|perforating|circumflex femoral|superficial circumflex iliac|external pudendal|descending genicular|fibular/;
 
 const SIDES = [{w: 'Right', l: 'right', sx: -1, zh: '右', s: 'r'}, {w: 'Left', l: 'left', sx: 1, zh: '左', s: 'l'}];
 
 export default function lowerLimb(U) {
   const out = [], P = (x, y, z) => [x, y, z];
   const axis = (name, y, near, half = .002) => U.axisAt(name, y, near, half);
-  const art = (S, parent, n, zh, origin, course, supply, tubes, extra = {}) => out.push({name: `${S.w} ${n}`, zh: `${S.zh}${zh}`, system: 'arterial', kind: 'artery', parent, tubes, card: {origin, course, supply}, refs: [], ...extra});
+  const art = (S, parent, n, zh, origin, course, supply, tubes, extra = {}) => out.push({name: `${S.w} ${n}`, zh: `${S.zh}${zh}`, system: 'arterial', kind: 'artery', parent, tubes, card: {origin, course, supply}, refs: [], ...(ROUND_LEG.test(n) ? {roundEnds: true} : {}), ...extra});
   for (const S of SIDES) {
     const fem = `${S.w} femoral artery`, dfv = `${S.w} deep femoral vein`, femur = `${S.w} femur`;
     const f = (y, dz = 0) => axis(fem, y, P(S.sx * .05, y, .035 + dz));
     const v = y => axis(dfv, y, P(S.sx * .065, y, .026));
     // ---- Deep femoral artery: from the femoral artery 3–5 cm below the inguinal ligament, back and lateral behind the femoral vessels, beside its vein.
     const ys = [.850, .812, .775, .738, .700, .662, .625];
-    const dfaPts = [f(.855), ...ys.slice(1).map(y => add(v(y), P(S.sx * -.005, 0, -.005)))];
+    const dfaPts = [onTube('femoral-artery', S.w, f(.855)), ...ys.slice(1).map(y => add(v(y), P(S.sx * -.005, 0, -.005)))];
     art(S, fem, 'deep femoral artery', '股深動脈',
       ['Femoral artery, 3–5 cm below the inguinal ligament', '股動脈（腹股溝韌帶下方 3–5 公分）'],
       ['Passes backwards and laterally behind the femoral vessels, deep to adductor longus, and ends as the 4th perforating artery', '向後外側行經股血管後方、內收長肌深面，終止為第四穿通動脈'],
-      ['Main blood supply of the thigh muscles and the femur', '大腿肌肉與股骨的主要血液供應'], [{pts: dfaPts, r: [.0032, .0016], samples: 40}]);
+      ['Main blood supply of the thigh muscles and the femur', '大腿肌肉與股骨的主要血液供應'], [{pts: dfaPts, r: [.0019, .0013], samples: 40}]);
     // Perforating branches: back through adductor magnus to the hamstrings.
     {
       const tubes = [.790, .735, .680].map(y => {
@@ -56,7 +63,7 @@ export default function lowerLimb(U) {
     }
     // Superficial branches of the femoral artery just below the inguinal ligament.
     {
-      const o = f(.885), asis = U.extreme(`${S.w} hip bone`, P(0, 0, 1), {y: [.95, 1.05]});
+      const o = onTube('femoral-artery', S.w, f(.885)), asis = U.extreme(`${S.w} hip bone`, P(0, 0, 1), {y: [.95, 1.05]});
       // the external pudendal arteries end at the skin of the genitals just below the pubic tubercle (the most anterior point of the pubic crest 1.2–3.5 cm from the midline), neither down at the ischial tuberosity nor across the midline
       const tub = U.extreme(`${S.w} hip bone`, P(0, 0, 1), {x: S.sx > 0 ? [.012, .035] : [-.035, -.012], y: [.85, .91]});
       const skinZ = z => z + .010;
