@@ -8,6 +8,7 @@ import {createStream, simplify, weldByPosition} from './lib/stream-writer.mjs';
 import {atlasPositions, atlasIndices, atlasMeshById} from './lib/atlas-read.mjs';
 import {PELVIC_FLOOR_IDS, femaleCopyId, placeClitorisComplex, buildLiftField, liftPositions} from './lib/pelvic-floor-female.mjs';
 import {femaleSkin, femaleSkinIndices} from './lib/female-skin.mjs';
+import {vaginaTube} from './lib/vagina-tube.mjs';
 
 const root = new URL('../', import.meta.url), out = new URL('public/models/stream/', root), dir = new URL('public/models/female/', root);
 fs.mkdirSync(out, {recursive: true}); fs.mkdirSync(dir, {recursive: true});
@@ -41,13 +42,17 @@ const NAMES = [ // [regex on HRA node name, English (without side), Chinese, sys
 ];
 // The HRA file labels two round ligaments with the wrong side; laterality here always comes from where the piece lies (+x = the body's left).
 const decode = (text, Type) => {const b = Buffer.from(text, 'base64'); return new Type(b.buffer.slice(b.byteOffset, b.byteOffset + b.length));};
+// The vagina is the same flattened, open-ended schematic tube as in the uterus detail mode (scripts/lib/vagina-tube.mjs): it starts inside the cervicovaginal junction and runs down and forward to the vestibule.
+// (The HRA vagina mesh stood upright behind the vestibule and ended well above it; the tube takes the junction's size and ends at the vestibule, which is where the vulva structures below are placed.)
+const mapPieceAtlas = piece => { const raw = decode(piece.positions, Float32Array), p = new Float32Array(raw.length); for (let i = 0; i < raw.length; i += 3) p.set(toAtlas(raw[i], raw[i + 1], raw[i + 2]), i); return {positions: p, indices: decode(piece.indices, Uint32Array)}; };
+const vaginaGeometry = vaginaTube(mapPieceAtlas(source.pieces.find(q => q.name === 'VH_F_cervicovaginal_junction')));
 const stream = createStream(out, 'female'), report = [], kept = {};   // kept: the simplified arrays of the vagina and the hip bones, from which the clitoral complex is placed (as in scripts/paokao-structures/neck-breast-vulva.mjs)
 for (const piece of source.pieces) {
   const rule = NAMES.find(r => r[0].test(piece.name));
   if (!rule) throw new Error('unmapped HRA piece ' + piece.name);
   const raw = decode(piece.positions, Float32Array), positions = new Float32Array(raw.length);
   for (let i = 0; i < raw.length; i += 3) positions.set(toAtlas(raw[i], raw[i + 1], raw[i + 2]), i);
-  const welded = weldByPosition(positions, decode(piece.indices, Uint32Array));
+  const welded = piece.name === 'VH_F_vagina' ? {positions: vaginaGeometry.positions, indices: vaginaGeometry.indices} : weldByPosition(positions, decode(piece.indices, Uint32Array));
   const {positions: p, indices: ix} = await simplify(welded.positions, welded.indices, 7000, .004);
   let cx = 0; for (let i = 0; i < p.length; i += 3) cx += p[i]; cx /= p.length / 3;
   const side = rule[4] ? (cx > 0 ? 'Left' : 'Right') : '';
@@ -137,7 +142,7 @@ const tube = (pts, radius, sides = 14) => {
   return {positions: Float32Array.from(pos), indices: Uint32Array.from(idx)};
 };
 {
-  const vagina = mapped(source.pieces.find(q => q.name === 'VH_F_vagina')).positions, neck = centroid(merged(vis(/urinary_bladder_neck/)).positions);
+  const vagina = kept.vagina, neck = centroid(merged(vis(/urinary_bladder_neck/)).positions);
   const frontAt = y => { let z = -Infinity; for (let i = 0; i < vagina.length; i += 3) if (Math.abs(vagina[i + 1] - y) < .003 && Math.abs(vagina[i] - neck[0]) < .012) z = Math.max(z, vagina[i + 2]); return z; };
   let yEnd = Infinity; for (let i = 1; i < vagina.length; i += 3) yEnd = Math.min(yEnd, vagina[i]); yEnd += .004;
   const pts = []; for (let k = 0; k <= 8; k++) { const y = neck[1] + (yEnd - neck[1]) * k / 8, z = k === 0 ? neck[2] : Math.max(frontAt(y), -Infinity) + .0045; pts.push([neck[0], y, Number.isFinite(z) ? z : neck[2]]); }
@@ -147,7 +152,7 @@ const tube = (pts, radius, sides = 14) => {
 // At every height the sac sits half way between the back of the uterus, cervix and upper vagina and the front of the rectum, and its lowest point is at the posterior fornix.
 // (An earlier version took the middle of a gap measured at one height where the cervix does not reach, read the missing value as 0 and so lay about 2 cm too far forward, inside the cervix and vagina.)
 {
-  const front = merged(source.pieces.filter(q => /^VH_F_(cervix|lower_uterine_segment|body_of_uterus|vagina|cervicovaginal_junction)$/.test(q.name)).map(mapped)).positions, rectum = atlasPositions('Rectum');
+  const front = merged([...source.pieces.filter(q => /^VH_F_(cervix|lower_uterine_segment|body_of_uterus|cervicovaginal_junction)$/.test(q.name)).map(mapped), vaginaGeometry]).positions, rectum = atlasPositions('Rectum');
   const slab = (P, y, xw, pick) => { let r = pick === 'min' ? Infinity : -Infinity, any = false; for (let i = 0; i < P.length; i += 3) if (Math.abs(P[i + 1] - y) < .003 && Math.abs(P[i]) < xw) { r = pick === 'min' ? Math.min(r, P[i + 2]) : Math.max(r, P[i + 2]); any = true; } return any ? r : null; };
   const yLow = .876, yHigh = .905, rows = [];
   for (let y = yLow; y <= yHigh + 1e-9; y += .001) { const back = slab(front, y, .02, 'min'), rect = slab(rectum, y, .025, 'max'); if (back !== null && rect !== null && back > rect) rows.push({y, c: (back + rect) / 2, half: Math.max(.0012, Math.min(.004, (back - rect) / 2 - .0008))}); }
