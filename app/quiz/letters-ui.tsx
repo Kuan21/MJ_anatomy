@@ -17,8 +17,8 @@ export function useKeyboardFit(active: boolean): boolean {
   const [open, setOpen] = useState(false);
   useEffect(() => {
     const vv = typeof window === 'undefined' ? undefined : window.visualViewport;
-    const root = document.documentElement;
     if (!active || !vv) {setOpen(false); return;}
+    const root = document.documentElement;
     const fit = () => {
       const shown = window.innerHeight - vv.height > 120;
       root.style.setProperty('--letters-vh', `${Math.round(vv.height)}px`);
