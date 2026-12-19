@@ -22,7 +22,7 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
     if (!live.length) throw new Error(`head-bone surface ${name}: empty patch`);
     live.forEach((p, i) => {
       const geometry = largest(p.geometry);
-      out.push({name, zh, system: 'skeletal', kind: 'landmark', parent: p.bone, geometry: [geometry], cap: capFor(name, geometry), ...(i ? {sibling: true} : {}),
+      out.push({name, zh, system: 'skeletal', kind: 'landmark', parent: p.bone, ...(p.hosts ? {hosts: p.hosts} : {}), geometry: [geometry], cap: capFor(name, geometry), ...(i ? {sibling: true} : {}),
         card: {origin: [bonePhrase, boneZh], course: [descEn, descZh], supply: [relEn, relZh]}, refs: []});
     });
   };
@@ -522,9 +522,20 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
   {
     // superior sagittal sinus: along the midline of the inside of the vault, from the top of the frontal crest back to the internal occipital protuberance
     const ssLine = (z0, z1, n = 12) => Array.from({length: n + 1}, (_, i) => { const a = (z0 + (z1 - z0) * i / n) * Math.PI / 180; return [0, 1630 + 100 * Math.sin(a), -30 + 100 * Math.cos(a)]; });
+    // The groove is a smooth strip laid on the inner surface of the vault (the sagittal suture is interlocked, so a cut along the bone triangles would be jagged): each point of a grid
+    // (angle along the midline arc × distance from the midline) is cast from inside the skull onto the nearest vault bone, the depths are averaged over the neighbours, and the strip
+    // is lifted 0.5 mm toward the cavity. Its half-width grows from about 1 mm at the frontal crest to about 5.5 mm at the internal occipital protuberance (narrow in front, wide behind).
+    // It is cut into one piece per bone (frontal, the two parietals together, occipital), each checked against the bones it lies on.
+    const SSA0 = 18, SSA1 = 199, VAULT = [FR, PL, PR, OCC], ssDir = (a, x) => { const r = a * Math.PI / 180; const d = [x, Math.sin(r), Math.cos(r)]; return mul(d, 1 / len(d)); };
+    const ssHit = (a, x) => { let best = null; for (const b of VAULT) { const h = U.rayHit(b, SKULL_C, ssDir(a, x)); if (h) { const r = len(sub(h.point, SKULL_C)); if (!best || r < best.r) best = {r, b}; } } return best; };
+    const NA = 181, NX = 9, A = i => SSA0 + (SSA1 - SSA0) * i / (NA - 1), half = a => (1 + 4.5 * ((a - SSA0) / (SSA1 - SSA0)) ** 1.2) * MM;
+    const ssGrid = Array.from({length: NA}, (_, i) => Array.from({length: NX}, (_, j) => { const a = A(i), x = half(a) * (2 * j / (NX - 1) - 1) / .1; return {a, x, hit: ssHit(a, x)}; }));
+    const depth = ssGrid.map((row, i) => row.map((c, j) => { let s = 0, n = 0; for (let di = -3; di <= 3; di++) for (let dj = -1; dj <= 1; dj++) { const q = ssGrid[i + di]?.[j + dj]; if (q?.hit) { s += q.hit.r; n++; } } return n ? s / n : null; }));
+    const owner = i => ssGrid[i][(NX - 1) / 2].hit?.b, group = b => b === PL || b === PR ? 'P' : b;
+    const ssPiece = g => { const rows = []; for (let i = 0; i < NA; i++) { const o = owner(i), on = k => k >= 0 && k < NA && group(owner(k)) === g; if (!(on(i) || on(i - 1) || on(i + 1))) continue;
+      rows.push(ssGrid[i].map((c, j) => add(SKULL_C, mul(ssDir(c.a, c.x), depth[i][j] - .0005)))); } return rows.length > 1 ? U.sheet(rows, .0003) : {positions: new Float32Array(0), indices: new Uint32Array(0)}; };
     mark('Groove for superior sagittal sinus', '上矢狀竇溝', () => [
-      {bone: FR, geometry: innerAlong(FR, ssLine(18, 75), 4.5, undefined, true)}, {bone: PL, geometry: innerAlong(PL, ssLine(55, 150), 4.5, undefined, true, [PL, PR])},
-      ...[[-200, -75], [-75, -50], [-50, -25], [-25, 200]].map(([z0, z1]) => ({bone: PR, geometry: innerAlong(PR, ssLine(55, 150), 4.5, c => c[2] >= z0 && c[2] < z1, true, [PL, PR])})), {bone: OCC, geometry: innerAlong(OCC, ssLine(140, 199), 4.5, undefined, true)}],
+      {bone: FR, geometry: ssPiece(FR)}, {bone: PL, hosts: [PL, PR], geometry: ssPiece('P')}, {bone: OCC, geometry: ssPiece(OCC)}],
       ['On the inner surface of the roof of the skull, in the midline', '顱頂內面正中線上'],
       ['The shallow midline groove on the inside of the skull roof, running from the frontal crest over the frontal and parietal bones to the internal occipital protuberance; it widens as it runs backward', '顱頂內面正中的淺溝，由額嵴經額骨與兩側頂骨，向後到枕內粗隆，愈往後愈寬'],
       ['It lodges the superior sagittal sinus; the falx cerebri is attached to its edges', '容納上矢狀竇；大腦鐮附著於其兩緣']);
@@ -604,20 +615,21 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
       ['The vertical ridge on the front of the maxilla raised by the long root of the canine tooth', '上頜骨前面被犬齒長牙根頂起的縱行隆起'],
       ['It separates the incisive fossa in front from the canine fossa behind', '把前方的門齒窩與後方的犬齒窩分開']);
     // parts of the palatine bone and the palatine process of the maxilla (from the slices of the mesh: the horizontal plate below, the perpendicular plate above it, the pyramidal process low and lateral at the back, the orbital process at the top in front)
-    const pal = keep => where(PAL, c => side(c) || Math.abs(c[0]) < 2 ? keep(c) : false, c => true, {off: .0003});
-    mark(...sided(S, 'horizontal plate of palatine bone', '顎骨水平板'), () => [{bone: PAL, geometry: pal(([x, y, z]) => y <= 1558 && sx * x <= 15 && z >= 27)}],
+    // each part is cut out of the bone by a smooth level set (the smallest of the signed distances, in metres, to the planes that bound it), so its edges are even instead of following whole triangles
+    const pal = planes => U.fieldPatch(PAL, p => Math.min(sx * p[0] + .002, ...planes(p.map(m)).map(d => d * MM)), {off: .0003, maxEdge: .0008, margin: .003, smooth: 1});
+    mark(...sided(S, 'horizontal plate of palatine bone', '顎骨水平板'), () => [{bone: PAL, geometry: pal(([x, y, z]) => [1558 - y, 15 - sx * x, z - 27])}],
       ['The lower, horizontal part of the palatine bone', '顎骨下方的水平部分'],
       ['The flat plate that forms the back part of the hard palate, behind the palatine process of the maxilla; the two plates meet in the midline and end behind in the posterior nasal spine', '構成硬顎後部的扁平骨板，位於上頜骨顎突後方；兩側水平板在正中相接，後端形成後鼻棘'],
       ['The soft palate (palatine aponeurosis) is attached to its back edge; the greater palatine foramen lies at its outer corner', '軟顎（顎腱膜）附著於其後緣；顎大孔位於其外側角']);
-    mark(...sided(S, 'perpendicular plate of palatine bone', '顎骨垂直板'), () => [{bone: PAL, geometry: pal(([x, y, z]) => y > 1559 && y < 1582 && z >= 16 && z <= 42)}],   // between the sphenoidal process behind and the maxillary process in front
+    mark(...sided(S, 'perpendicular plate of palatine bone', '顎骨垂直板'), () => [{bone: PAL, geometry: pal(([x, y, z]) => [y - 1559, 1582 - y, z - 16, 42 - z])}],   // between the sphenoidal process behind and the maxillary process in front
       ['The upright part of the palatine bone, in the side wall of the nasal cavity', '顎骨直立的部分，位於鼻腔外側壁'],
       ['The thin vertical plate that rises from the outer edge of the horizontal plate and forms the back part of the side wall of the nasal cavity', '由水平板外緣向上升起的薄垂直骨板，構成鼻腔外側壁後部'],
       ['Its inner surface carries ridges for the inferior and middle nasal conchae; the greater palatine canal runs down between it and the maxilla', '其內面有附著下鼻甲與中鼻甲的骨嵴；顎大管在它與上頜骨之間下行']);
-    mark(...sided(S, 'pyramidal process of palatine bone', '顎骨錐突'), () => [{bone: PAL, geometry: pal(([x, y, z]) => y <= 1557 && sx * x >= 17)}],
+    mark(...sided(S, 'pyramidal process of palatine bone', '顎骨錐突'), () => [{bone: PAL, geometry: pal(([x, y, z]) => [1557 - y, sx * x - 17])}],
       ['At the back and outer corner of the palatine bone, where the horizontal and perpendicular plates meet', '顎骨後外側角，水平板與垂直板相接處'],
       ['The small pyramid-shaped projection that runs backward and outward and fits into the notch between the two plates of the pterygoid process', '向後外突出、嵌入翼突內外板之間切跡的小錐形突起'],
       ['Part of the medial pterygoid muscle arises from it; the lesser palatine foramina open on it', '部分內翼肌起於其上；顎小孔開口於其上']);
-    mark(...sided(S, 'orbital process of palatine bone', '顎骨眼眶突'), () => [{bone: PAL, geometry: pal(([x, y, z]) => y >= 1583 && z >= 17)}],
+    mark(...sided(S, 'orbital process of palatine bone', '顎骨眼眶突'), () => [{bone: PAL, geometry: pal(([x, y, z]) => [y - 1583, z - 17])}],
       ['At the top of the perpendicular plate of the palatine bone, in front', '顎骨垂直板上端前方'],
       ['The small process at the top of the palatine bone that reaches the back of the floor of the orbit', '顎骨上端的小突起，到達眼眶底部後方'],
       ['It forms a small part of the floor of the orbit; with the sphenoidal process behind it, it borders the sphenopalatine notch (foramen)', '構成眼眶底部的一小部分；與後方的蝶突共同圍成蝶顎切跡（孔）']);
