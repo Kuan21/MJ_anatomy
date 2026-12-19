@@ -39,7 +39,7 @@ const NERVES:TeachingGroupDef[]=[
 ];
 const BONES:TeachingGroupDef[]=[
  G('neurocranium','Neurocranium','腦顱','額骨、頂骨、顳骨、枕骨、蝶骨、篩骨共同圍成顱腔','#d4ac0d','skeletal',/frontal bone|parietal bone|temporal bone|occipital bone|sphenoid|ethmoid/i),
- G('viscerocranium','Facial skeleton and mandible','顏面骨與下頜骨','上頜骨、顴骨、鼻骨、淚骨、腭骨、犁骨、下頜骨','#ca6f1e','skeletal',/maxilla|zygomatic|nasal bone|lacrimal bone|palatine bone|vomer|mandible/i),
+ G('viscerocranium','Facial skeleton and mandible','顏面骨與下頜骨','上頜骨、顴骨、鼻骨、淚骨、顎骨、犁骨、下頜骨','#ca6f1e','skeletal',/maxilla|zygomatic|nasal bone|lacrimal bone|palatine bone|vomer|mandible/i),
  G('hyoid-larynx','Hyoid and laryngeal cartilage','舌骨與喉軟骨','舌骨 ↔ 甲狀軟骨 ↔ 環狀軟骨 ↔ 杓狀軟骨','#8e44ad','skeletal',/hyoid|thyroid cartilage|cricoid|arytenoid|corniculate|cuneiform|alar cartilage/i),
  G('cervical-spine','Cervical spine and upper thorax','頸椎與上胸','寰椎 → 樞椎 → 第三至第七頸椎 → 第一胸椎；鎖骨與第一肋','#2e86c1','skeletal',/atlas|axis|vertebra|intervertebral|clavicle|first rib/i),
  G('teeth','Teeth','牙齒','上、下牙弓各十六顆，由中門齒向後排列','#bdc3c7','skeletal',/tooth|gingiva/i),
