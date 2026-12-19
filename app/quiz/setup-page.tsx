@@ -64,8 +64,9 @@ export default function QuizSetupPage() {
           <fieldset><legend>題目範圍</legend><div className="quiz-segmented">{([['all', '包括延伸'], ['summary', '只考摘要']] as const).map(([id, label]) => <button type="button" data-slot="quiz-button" key={id} aria-pressed={setup.scope === id} onClick={() => update({scope: id})}>{label}</button>)}</div></fieldset>
         </div>
         {setup.level === 3 && <div className="quiz-options-row quiz-naming-options">
-          <fieldset className="setup-letters"><legend>練習方式</legend><div className="quiz-segmented">{([[false, '一般作答'], [true, '逐字練習']] as const).map(([on, label]) => <button type="button" data-slot="quiz-button" key={label} data-letters={on ? 'on' : 'off'} aria-pressed={letters.on === on} onClick={() => setLetters({on})}>{label}</button>)}</div></fieldset>
-          {letters.on ? <p className="setup-letters-note">逐字練習：看著提示逐個字母打出英文名稱，打錯會即時提示。</p> : <fieldset><legend>作答語言</legend><div className="quiz-segmented">{([['en', '英文'], ['zh', '中文'], ['any', '任一']] as const).map(([id, label]) => <button type="button" data-slot="quiz-button" key={id} aria-pressed={setup.language === id} onClick={() => update({language: id})}>{label}</button>)}</div></fieldset>}
+          <fieldset className="setup-letters"><legend>練習方式</legend><div className="quiz-segmented">{([[false, '一般作答'], [true, '逐字練習']] as const).map(([on, label]) => <button type="button" data-slot="quiz-button" key={label} data-letters={on ? 'on' : 'off'} aria-pressed={letters.on === on} onClick={() => setLetters({on})}>{label}</button>)}</div>
+            {letters.on && <p className="setup-letters-note">逐個字母打出英文名稱，打錯會即時提示。</p>}</fieldset>
+          {!letters.on && <fieldset><legend>作答語言</legend><div className="quiz-segmented">{([['en', '英文'], ['zh', '中文'], ['any', '任一']] as const).map(([id, label]) => <button type="button" data-slot="quiz-button" key={id} aria-pressed={setup.language === id} onClick={() => update({language: id})}>{label}</button>)}</div></fieldset>}
           {sided && <fieldset><legend>左右側</legend><label className="quiz-context-toggle"><input type="checkbox" checked={setup.needSide} onChange={e => update({needSide: e.target.checked})}/>需要答出左右</label></fieldset>}
         </div>}
         <fieldset><legend><b>02</b> 內容類型 <small>可選多個，任意組合</small></legend>

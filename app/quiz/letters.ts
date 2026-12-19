@@ -13,7 +13,9 @@ export function practiceName(name: string, needSide: boolean): string {
   let t = name.replace(/\s*\([^)]*\)/g, ' ');
   if (!needSide) t = t.replace(SIDE_WORDS, ' ');
   t = t.replace(/\s+/g, ' ').replace(/\s+([,.])/g, '$1').replace(/^[\s,.-]+|[\s,-]+$/g, '').trim();
-  return t || name.trim();
+  if (!t) return name.trim();
+  // "Right internal oblique" is practised as "Internal oblique", not "internal oblique"
+  return /^[A-Z]/.test(name.trim()) && /^[a-z]/.test(t) ? t[0].toUpperCase() + t.slice(1) : t;
 }
 
 /** One letter, the way it is compared: lower case, accents taken off (é = e). */

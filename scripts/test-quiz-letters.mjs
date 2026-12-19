@@ -8,7 +8,9 @@ const L = await quizModule('app/quiz/letters.ts'), eng = await quizModule('app/q
 const mem = () => {const m = new Map(); return {getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k)};};
 
 // ---- the practised name: no bracketed other spelling, no side unless it must be answered
-assert.equal(L.practiceName('Right kidney', false), 'kidney');
+assert.equal(L.practiceName('Right kidney', false), 'Kidney', 'the first letter stays a capital');
+assert.equal(L.practiceName('Right least splanchnic nerve', false), 'Least splanchnic nerve');
+assert.equal(L.practiceName('greater omentum', false), 'greater omentum', 'a name written in small letters stays so');
 assert.equal(L.practiceName('Right kidney', true), 'Right kidney');
 assert.equal(L.practiceName('Acromial part of left deltoid', false), 'Acromial part of deltoid');
 assert.equal(L.practiceName('Hip bone (coxal bone)', false), 'Hip bone');
@@ -75,7 +77,7 @@ assert.equal(S.cleanEntry({...letters, wrong: -1}).wrong, undefined, 'a broken c
 
 // ---- wiring: the Quiz offers the mode, the run page keeps it, and the records page shows it
 const page = fs.readFileSync('app/quiz/page.tsx', 'utf8'), setupPage = fs.readFileSync('app/quiz/setup-page.tsx', 'utf8'), run = fs.readFileSync('app/quiz/run.tsx', 'utf8'), records = fs.readFileSync('app/study-records/page.tsx', 'utf8');
-assert.ok(page.includes('<LettersPractice') && page.includes('recordLetters') && page.includes('setTimeout(nextQuestion, 600)'), 'the question screen types the name letter by letter and goes on by itself');
+assert.ok(page.includes('<LettersPractice') && page.includes('recordLetters') && page.includes('setTimeout(() => advance.current(), 600)'), 'the question screen types the name letter by letter and goes on by itself');
 assert.ok(setupPage.includes('逐字練習') && setupPage.includes('useLetterSettings'), 'the setup screen offers 逐字練習');
 assert.ok(run.includes("mode: 'letters'"), 'the run page records the mode');
 assert.ok(records.includes("e.mode === 'letters'"), 'the records page shows the mode');

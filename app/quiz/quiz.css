@@ -642,7 +642,7 @@ button.quiz-review-item:hover{background:#f4f7f9}
 @media(min-width:901px){.exam-setup-page .quiz-setup-split>.quiz-setup-options{justify-content:flex-start;gap:14px}}
 
 /* 逐字練習 (看結構寫名稱): the English name typed letter by letter */
-.setup-letters-note{font-size:12px;color:var(--quiz-muted);margin:0;align-self:center;max-width:300px;line-height:1.6}
+.setup-letters-note{font-size:11px;color:var(--quiz-muted);margin:6px 0 0;line-height:1.5}
 .letters{position:relative}
 .letters-bar{display:flex;align-items:stretch;gap:6px;margin:0 0 12px}
 .letters-bar>span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;border:1px solid var(--quiz-line);border-radius:10px;background:#ffffff8c;min-width:0}
@@ -664,6 +664,7 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .letter.is-revealed{color:#3b6aa3}
 .letters.is-hint-blanks .letter.is-pending:not(.is-mark),.letters.is-hint-blanks .letter.is-current:not(.is-miss){color:transparent;border-bottom-color:#9aa3ab}
 .letters.is-hint-blanks .letter.is-current:not(.is-miss){border-bottom-color:#6b4fd6}
+.letters.is-hint-blanks .letter:not(.is-mark){margin:0 2px}
 .letter.is-miss{color:#c23a2b;border-bottom-color:#c23a2b;animation:letters-shake .32s ease}
 .letter.is-pop{animation:letters-pop .22s ease-out}
 @keyframes letters-pop{0%{transform:none}40%{transform:translateY(-5px) scale(1.14)}100%{transform:none}}
@@ -697,6 +698,7 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .quiz-app.is-keyboard .quiz-stage{flex:1 1 auto;min-height:90px}
 .quiz-app.is-keyboard .quiz-question-card{flex:none;max-height:none;overflow:visible;border-left:0;border-top:1px solid var(--quiz-line);padding:8px 14px 8px}
 .quiz-app.is-keyboard .quiz-progress{margin-bottom:6px}
+.quiz-app.is-keyboard .letters .quiz-target-hidden{display:none}
 .quiz-app.is-keyboard .letters-bar{margin-bottom:4px}
 .quiz-app.is-keyboard .letters-line{padding-top:4px;min-height:0}
 .quiz-app.is-keyboard .letters-zh{margin:0 0 6px}

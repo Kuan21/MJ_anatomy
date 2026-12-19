@@ -114,6 +114,8 @@ export function LettersPractice({questionKey, target, needSide, ready, settings,
     if (next >= slots.length) finish(lettersResult({wrong, hints: h, revealed: false}), wrong, h);
     input.current?.focus({preventScroll: true});
   };
+  // the buttons do not take the focus from the input, so the on-screen keyboard stays open
+  const keepFocus = (e: {preventDefault: () => void}) => {if (document.activeElement === input.current) e.preventDefault();};
   const reveal = () => {if (!ready || over) return; setRevealed(true); finish('skipped', wrong, hints);};
 
   const stateOf = (i: number, slot: LetterSlot): SlotState => {
@@ -147,7 +149,7 @@ export function LettersPractice({questionKey, target, needSide, ready, settings,
       <label className="quiz-slider letters-volume">音量<input type="range" min={0} max={1} step={.05} value={settings.volume} disabled={!settings.sound} onChange={e => onSettings({volume: +e.target.value})} aria-label="音量"/></label>
       <div className="quiz-segmented" role="group" aria-label="提示字">{([['text', '顯示提示字'], ['blanks', '只顯示字數底線']] as const).map(([id, label]) => <button type="button" data-slot="quiz-button" key={id} aria-pressed={settings.hint === id} onClick={() => onSettings({hint: id})}>{label}</button>)}</div>
     </div>}
-    <h1 className="quiz-target quiz-target-hidden" tabIndex={-1}>紫色標示的是什麼構造？請逐個字母打出英文名稱。</h1>
+    <h1 className="quiz-target quiz-target-hidden" tabIndex={-1}>紫色標示的是什麼構造？</h1>
     <label className="letters-line" htmlFor="letters-input" aria-label={`英文名稱，共 ${total} 個字母，已打 ${done} 個`}>
       {words.map(word => <span className="letters-word" key={word.start}>{word.slots.map((slot, j) => {
         const i = word.start + j, s = stateOf(i, slot), showMiss = s === 'current' && miss;
@@ -160,8 +162,8 @@ export function LettersPractice({questionKey, target, needSide, ready, settings,
     {target.chinese && <p className="letters-zh" lang="zh-Hant">{target.chinese}</p>}
     {touch && !focused && !over && ready && <p className="letters-tap"><Type size={14}/>點上面的名稱開始輸入</p>}
     <div className="letters-actions">
-      <button type="button" data-slot="quiz-button" className="quiz-secondary" disabled={!ready || over} onClick={hint}><Lightbulb size={16}/>提示<small>下一個字母</small></button>
-      <button type="button" data-slot="quiz-button" className="quiz-secondary" disabled={!ready || over} onClick={reveal}><Eye size={16}/>顯示答案</button>
+      <button type="button" data-slot="quiz-button" className="quiz-secondary" disabled={!ready || over} onMouseDown={keepFocus} onClick={hint}><Lightbulb size={16}/>提示<small>下一個字母</small></button>
+      <button type="button" data-slot="quiz-button" className="quiz-secondary" disabled={!ready || over} onMouseDown={keepFocus} onClick={reveal}><Eye size={16}/>顯示答案</button>
       <span className="letters-hints">已用提示 <b data-letters-hints>{hints}</b> 次</span>
     </div>
     <div className="letters-progress" aria-hidden="true"><i style={{width: `${total ? (done / total) * 100 : 0}%`}}/></div>

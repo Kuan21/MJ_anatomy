@@ -154,11 +154,12 @@ export default function RegionQuiz({region: regionId = 'lower-limb', block}: {re
     if (f.result !== 'skipped' && !still) setBurst({id: Date.now(), ...(pointer.current?.() ?? {x: .5, y: .45})});
   };
   const lettersAuto = lettersOn && phase === 'playing' && !!answer?.letters && answer.result !== 'skipped';
+  const advance = useRef(nextQuestion); advance.current = nextQuestion;
   useEffect(() => {
     if (!lettersAuto) return;
-    const t = setTimeout(nextQuestion, 600);
+    const t = setTimeout(() => advance.current(), 600);
     return () => clearTimeout(t);
-  });
+  }, [lettersAuto, questionKey]);
   useEffect(() => {if (!burst) return; const t = setTimeout(() => setBurst(null), 900); return () => clearTimeout(t);}, [burst]);
   const keyboard = useKeyboardFit(lettersOn && typing && playing);
   const before = session.answers.slice(0, index);
