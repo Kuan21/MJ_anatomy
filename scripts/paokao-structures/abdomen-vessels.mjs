@@ -11,6 +11,8 @@
 //   deep circumflex iliac vein          inner side of the iliac crest → anterior superior iliac spine → behind the inguinal ligament → lower end of the external iliac vein
 import {sub, add, mul, unit, len, lerp, dot} from '../lib/paokao-util.mjs';
 import {closest} from '../lib/heart-geom.mjs';
+import {quizModule} from '../quiz-modules.mjs';
+const {shiftAt: ivcShiftAt} = await quizModule('app/biomechanics-v2/ivc-shift.ts');
 
 const SIDES = [{w: 'Right', l: 'right', sx: -1, zh: '右'}, {w: 'Left', l: 'left', sx: 1, zh: '左'}];
 
@@ -108,7 +110,8 @@ export default function abdomenVessels(U, built = []) {
     const ivc = 'Inferior vena cava', az = 'Azygos vein', azLow = U.extreme(az, [0, -1, 0]);
     // the lower end of the atlas azygos vein is pressed into the T12–L1 disc: the new vein joins it on its axis 9 mm higher, where it is clear of the disc
     const azJoin = U.cen(az, add(azLow, [0, .009, 0]), .004);
-    const o = U.onSurface(ivc, add(U.axisAt(ivc, 1.104, [-.02, 1.104, .008]), [.004, 0, -.02]), -.0008);
+    // the back wall of the vena cava is moved forward at load time at this height (app/biomechanics-v2/ivc-shift.ts): the origin moves with it, so the vein stays joined to it
+    const o0 = U.onSurface(ivc, add(U.axisAt(ivc, 1.104, [-.02, 1.104, .008]), [.004, 0, -.02]), -.0008), o = add(o0, [0, 0, ivcShiftAt(o0[1] * 1e3, o0[2] * 1e3) / 1e3]);
     // in the gap on the right front of the vertebral bodies: clear of the bones, of the right psoas, of the right crus and of the inferior vena cava
     const free = t => gap(['First lumbar vertebra', 'Twelfth thoracic vertebra'], lerp(o, azLow, t), ['Second lumbar vertebra', 'Right psoas major', 'Diaphragm', 'Inferior vena cava'], .006);
     vein('Lumbar azygos vein', '腰奇靜脈', az, [{pts: clearPath([o, free(.3), free(.62), azJoin], .0018, {keepLast: true, parts: 6}), r: [.0010, .0011], samples: 40}],

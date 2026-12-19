@@ -17,7 +17,7 @@ const SECTION_AXES = {
 /** Each cut removes the half that faces the camera looking into it: sagittal from the lateral side, coronal from the front, horizontal from above. */
 const CUT: Record<Exclude<OrganSectionAxis, 'none'>, {view: EyeView}> = {sagittal: {view: 'left'}, coronal: {view: 'front'}, horizontal: {view: 'top'}};
 const defaults: EyeViewState = {
-  hidden: [], peel: 0, isolate: null, selectedId: null, section: {axis: 'none', offset: .5, flip: true}, explode: 0, movementId: null, openingsOpen: false, openingId: null,
+  hidden: [], peel: 0, isolate: null, selectedId: null, section: {axis: 'none', offset: .5, flip: true}, explode: 0, movementId: null, nerveView: false, openingsOpen: false, openingId: null,
   command: {id: 0, view: 'home'},
 };
 
@@ -80,7 +80,7 @@ export default function EyeDetail() {
   const opening = view.openingsOpen ? EYE_OPENINGS.find(o => o.id === view.openingId) : undefined;
   const playMovement = (id: string) => {
     const next = view.movementId === id ? undefined : EYE_MOVEMENTS.find(m => m.id === id);
-    setView(v => ({...v, explode: 0, isolate: null, movementId: next?.id ?? null,
+    setView(v => ({...v, explode: 0, isolate: null, movementId: next?.id ?? null, nerveView: false,
       // a muscle movement also selects its muscle, so its card is shown
       selectedId: next?.kind === 'muscle' && next.muscles ? next.muscles[0] : next ? null : v.selectedId}));
   };
@@ -89,7 +89,8 @@ export default function EyeDetail() {
     setView(v => ({...v, openingId: next, ...(next ? {isolate: null, selectedId: null, hidden: v.hidden.filter(x => byId.get(x)?.layer !== 0)} : {})}));
   };
   const toggleOpenings = (on: boolean) => {setOpeningBlock(on); setLooking(false); setView(v => ({...v, openingsOpen: on, ...(on ? {isolate: null, hidden: v.hidden.filter(x => byId.get(x)?.layer !== 0)} : {})}));};
-  const setExplode = (explode: number) => setView(v => ({...v, explode, movementId: explode > 0 ? null : v.movementId}));
+  const setExplode = (explode: number) => setView(v => ({...v, explode, movementId: explode > 0 ? null : v.movementId, nerveView: explode > 0 ? false : v.nerveView}));
+  const toggleNerveView = () => setView(v => ({...v, nerveView: !v.nerveView}));
 
   const q = query.trim().toLowerCase();
   const found = q ? parts.filter(p => p.name.toLowerCase().includes(q) || p.zh.toLowerCase().includes(q) || chineseMatches(p.zh, query) || p.group.toLowerCase().includes(q) || p.groupZh.includes(query.trim())) : [];
@@ -164,8 +165,8 @@ export default function EyeDetail() {
         <EyeBlock id="eye-movements" en="Eye movements" zh="眼球動作" open={moveOpen} summary={movement?.zh} onToggle={() => setMoveOpen(v => !v)}>
           <div className="eye-buttons">{EYE_MOVEMENTS.filter(m => m.kind === 'muscle').map(m => <button key={m.id} aria-pressed={view.movementId === m.id} aria-label={m.zh + '的動作'} title={m.name + ' ' + m.zh} onClick={() => playMovement(m.id)}><b>{m.label}</b><small lang="zh-Hant">{m.zh}</small></button>)}</div>
           <div className="eye-buttons palsy">{EYE_MOVEMENTS.filter(m => m.kind === 'palsy').map(m => <button key={m.id} aria-pressed={view.movementId === m.id} aria-label={m.zh + '的眼位'} title={m.name + ' ' + m.zh} onClick={() => playMovement(m.id)}><b>{m.label}</b><small lang="zh-Hant">{m.zh.replace('神經麻痺', '麻痺')}</small></button>)}</div>
-          {movement && <div className="eye-note" aria-live="polite"><strong>{movement.name}<em lang="zh-Hant">{movement.zh}</em></strong>{movement.kind === 'palsy' && <p lang="en">{movement.text}</p>}<p lang="zh-Hant">{movement.textZh}</p>{movement.kind === 'palsy' && <p className="eye-legend" lang="zh-Hant">橘色：受損的神經；灰色：失去作用的肌肉。</p>}</div>}
-          <small className="eye-foot" lang="zh-Hant">按下動作後，眼球轉到該位置，眼瞼、結膜與淚器淡化，鏡頭轉到正面；再按一次同一鈕或拉開「分離」會結束動作，恢復原本顯示。</small>
+          {movement && <div className="eye-note" aria-live="polite"><strong>{movement.name}<em lang="zh-Hant">{movement.zh}</em></strong>{movement.kind === 'palsy' && <p lang="en">{movement.text}</p>}<p lang="zh-Hant">{movement.textZh}</p>{movement.kind === 'palsy' && <p className="eye-legend" lang="zh-Hant">橘色：受損的神經；灰色：失去作用的肌肉。</p>}{movement.nerveView && <button type="button" className="eye-nerve-view" aria-pressed={view.nerveView} onClick={toggleNerveView}><Crosshair size={11}/>看神經</button>}</div>}
+          <small className="eye-foot" lang="zh-Hant">按下動作後，眼球轉到該位置，眼瞼、結膜與淚器淡化，鏡頭轉到正面；神經麻痺的說明裡可按「看神經」，鏡頭轉到最能看清受損神經的角度，擋在前面的肌肉淡化。再按一次同一鈕或拉開「分離」會結束，恢復原本顯示。</small>
         </EyeBlock>
         <EyeBlock id="eye-openings" en="Orbital openings" zh="眼眶的孔、管與裂" open={openingBlock} summary={opening?.zh} onToggle={() => toggleOpenings(!openingBlock)}>
           <div className="eye-buttons openings">{EYE_OPENINGS.map(o => <button key={o.id} aria-pressed={view.openingId === o.id} aria-label={'標示' + o.zh} title={o.name + ' ' + o.zh + (o.aliasZh ? '（又稱' + o.aliasZh + '）' : '')} onClick={() => chooseOpening(o.id)}><b><i style={{background: o.color}}/>{o.label}</b><small lang="zh-Hant">{o.zh}</small></button>)}</div>
