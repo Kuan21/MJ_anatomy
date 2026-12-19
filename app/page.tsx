@@ -21,6 +21,9 @@ import {flowTargetFor} from '../lib/pathways/card-map';
 import ActiveFilters,{type FilterChip} from './active-filters';
 import {selectOnly,withCameraFocus} from './selection-state';
 import {SelectionToolbar} from './selection-toolbar';
+import {TeachingBar,TeachingLegend} from './teaching-panel';
+import {modeById,resolveGroups,teachingContext,teachingScene} from './teaching-modes';
+import type {TeachingModeId,TeachingUi} from './teaching-modes';
 import {EMPTY_HISTORY,applyTool,contextTool,fadeTool,hideTool,isolateTool,pickTool,record,redoStep,showAllTool,toolForKey,undoStep} from './selection-tools';
 import type {ToolFields,ToolHistory,ToolId} from './selection-tools';
 import {isVesselEnd,vesselBase,vesselUnit} from './mj-vessel-unit';
@@ -318,6 +321,15 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
   if(id==='isolate')return commitTool(isolateTool,{explode:0});
   if(id==='context'&&atlas)return commitTool(f=>contextTool(f,ids,atlas.parts.map(p=>p.id)));};
  const runToolRef=useRef(runTool);runToolRef.current=runTool;
+ // Teaching modes (head view): one button recolours the whole head-neck view by system; legend and 3D colours share one table. Leaving restores what was shown before.
+ const [teach,setTeach]=useState<TeachingUi|null>(null);const teachSnap=useRef<Pick<SceneState,'visible'|'focusParts'|'fadedParts'|'lungTint'|'selected'>|null>(null);
+ const headParts=useMemo(()=>{if(!atlas)return[];const ids=new Set(topRegionParts(atlas.parts,'head')??[]);return atlas.parts.filter(p=>ids.has(p.id));},[atlas]);
+ const teachGroups=useMemo(()=>teach?resolveGroups(modeById(teach.mode),headParts,anatomicalSide):[],[teach?.mode,headParts]);
+ const teachCtx=useMemo(()=>teach?teachingContext(modeById(teach.mode),teachGroups,headParts):null,[teach?.mode,teachGroups,headParts]);
+ useEffect(()=>{if(!teach||!teachCtx)return;const scene=teachingScene(teach,teachGroups,teachCtx);setState(s=>({...s,...scene,isolate:false,depthFilter:'all'}));},[teach,teachGroups,teachCtx]);
+ const leaveTeaching=()=>{const snap=teachSnap.current;teachSnap.current=null;setTeach(null);if(snap)setState(s=>({...s,...snap}));};
+ const pickTeaching=(id:TeachingModeId|null)=>{if(!id)return leaveTeaching();if(!teach){const s=stateRef.current;teachSnap.current={visible:s.visible,focusParts:s.focusParts,fadedParts:s.fadedParts,lungTint:s.lungTint,selected:s.selected};setChosen(null);setDetails(false);}setTeach(t=>({mode:id,off:[],left:t?.left??true,right:t?.right??true}));};
+ useEffect(()=>{if(teach&&topRegion!=='head'){teachSnap.current=null;setTeach(null);}},[topRegion,teach]);
  useEffect(()=>{const key=(e:KeyboardEvent)=>{const t=e.target;if(t instanceof HTMLInputElement||t instanceof HTMLTextAreaElement||t instanceof HTMLSelectElement||(t instanceof HTMLElement&&t.isContentEditable))return;const id=toolForKey(e);if(!id||id==='clear')return;if(escRef.current.panel)return;e.preventDefault();runToolRef.current(id);};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);},[]);
  const restoreHidden=()=>setState(s=>({...s,hiddenParts:[],hiddenNerves:[]}));
  const hideNerve=()=>{if(!externalNerve)return;const name=externalNerve;setState(s=>({...s,hiddenNerves:[...new Set([...(s.hiddenNerves??[]),name])],isolate:false}));setExternalNerve(null);setDetails(false);};
@@ -573,7 +585,9 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
   <aside className={`left-workspace ${panel==='layers'?'mobile-open':''}`}>
   <section className={`layers-panel glass ${panel==='layers'?'mobile-open':''}`} aria-label="Anatomical layers">
    <Button variant="ghost" className="mobile-only close-systems" onClick={()=>setPanel(null)} aria-label="Close systems"><X size={18}/></Button>
-   <div className="system-list">
+   {topRegion==='head'&&atlas&&<TeachingBar active={teach?.mode??null} onPick={pickTeaching}/>}
+   {teach&&<TeachingLegend ui={teach} groups={teachGroups} onChange={setTeach} onExit={leaveTeaching}/>}
+   {!teach&&<div className="system-list">
     {primarySystems.map(s=>{
      // Tendons are a child of Muscles: shown under it, greyed out and locked (and never drawn) while Muscles is off
      const child=s.id==='tendon',musclesOn=state.visible.includes('muscular'),on=state.visible.includes(s.id)&&(!child||musclesOn);
@@ -594,7 +608,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
        {open&&s.id==='reproductive'&&state.sex==='female'&&<div className="organ-sub" role="group" aria-label="盆腔腹膜">{SEROUS_LAYERS.filter(l=>PERITONEUM_KEYS.includes(l.key)).map(serousRow)}<label className="organ-sub-row"><span className="bn-stack"><span className="bn-en">Peritoneum opacity</span><small className="bn-zh">腹膜透明度</small></span><input type="range" className="organ-range" min={10} max={80} step={5} value={Math.round((state.peritoneumOpacity??.3)*100)} onChange={e=>{const value=Number(e.target.value)/100;setState(v=>({...v,peritoneumOpacity:value}));}} aria-label="盆腔腹膜透明度"/></label></div>}
       </Fragment>;})}</div>}
     </div>}
-   </div>
+   </div>}
    {(()=>{const picked=topRegion!=='whole'&&topRegion!=='organs'&&!microAtlas,def=regionDef(topRegion==='organs'?'whole':topRegion as RegionKey);
     return <nav className="region-tabs-panel" aria-label="身體區域">
      <div className="region-tab-grid">{REGION_BAR.map(r=><Button variant="ghost" key={r.key} aria-pressed={topRegion===r.key&&!microAtlas} onClick={()=>picked&&topRegion===r.key?backToWhole():chooseRegion(r.key)}>{r.label}</Button>)}</div>
