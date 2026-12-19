@@ -23,6 +23,10 @@ export interface HistoryEntry {
   score: number;
   /** Seconds the run took; null when unknown. */
   seconds: number | null;
+  /** A Quiz run of 逐字練習 (看結構寫名稱, the English name typed letter by letter); absent for any other run. */
+  mode?: 'letters';
+  /** 逐字練習: wrong letters typed in the whole run. */
+  wrong?: number;
 }
 export const HISTORY_KEY = 'mj-study-history';
 /** The records page shows the latest 20; a few more are kept so that clearing is never needed just to make room. */
@@ -41,7 +45,9 @@ export function cleanEntry(raw: unknown): HistoryEntry | null {
   const kind = raw.kind === 'quiz' || raw.kind === 'exam' ? raw.kind : null;
   const seconds = raw.seconds === null ? null : num(raw.seconds, 0, 7 * 86400);
   if (!id || !at || !ISO.test(at) || Number.isNaN(Date.parse(at)) || scope === null || count === null || score === null || !kind || (raw.seconds !== null && seconds === null)) return null;
-  return {id, kind, at, scope, count: Math.round(count), score: Math.round(score * 2) / 2, seconds: seconds === null ? null : Math.round(seconds)};
+  const wrong = raw.wrong === undefined ? undefined : num(raw.wrong, 0, 1000000);
+  const letters = raw.mode === 'letters' && kind === 'quiz';
+  return {id, kind, at, scope, count: Math.round(count), score: Math.round(score * 2) / 2, seconds: seconds === null ? null : Math.round(seconds), ...(letters ? {mode: 'letters' as const} : {}), ...(letters && wrong !== undefined && wrong !== null ? {wrong: Math.round(wrong)} : {})};
 }
 /** Newest first; entries that are not valid are dropped, so a damaged value never breaks the list. */
 export function cleanHistory(raw: unknown): HistoryEntry[] {
@@ -65,8 +71,8 @@ export function clearHistory(store: RecordStore | null = defaultStore()) { try {
 let counter = 0;
 const newId = (now: Date) => `${now.getTime().toString(36)}-${(counter++).toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 /** Adds a finished run (newest first, oldest dropped past HISTORY_KEPT) and returns the new list. Anything that is not a valid run is ignored. */
-export function addHistory(run: {kind: HistoryKind; scope: string; count: number; score: number; seconds: number | null}, store: RecordStore | null = defaultStore(), now: Date = new Date()): HistoryEntry[] {
-  const entry = cleanEntry({id: newId(now), kind: run.kind, at: now.toISOString(), scope: run.scope.slice(0, 120), count: run.count, score: run.score, seconds: run.seconds === null ? null : Math.max(0, run.seconds)});
+export function addHistory(run: {kind: HistoryKind; scope: string; count: number; score: number; seconds: number | null; mode?: 'letters'; wrong?: number}, store: RecordStore | null = defaultStore(), now: Date = new Date()): HistoryEntry[] {
+  const entry = cleanEntry({id: newId(now), kind: run.kind, at: now.toISOString(), scope: run.scope.slice(0, 120), count: run.count, score: run.score, seconds: run.seconds === null ? null : Math.max(0, run.seconds), mode: run.mode, wrong: run.wrong});
   const old = loadHistory(store);
   if (!entry) return old;
   const next = cleanHistory([entry, ...old]);
