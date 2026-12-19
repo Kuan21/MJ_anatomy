@@ -47,5 +47,7 @@ export default function headSpaces2(U) {
       ['The superior, middle and inferior nasal conchae divide the lateral wall into the superior, middle and inferior meatuses; the paranasal sinuses and the nasolacrimal duct open into them. Drawn here as a schematic solid that stops about 1 mm short of the walls, from the choana to the piriform aperture', '上、中、下鼻甲把外側壁分成上、中、下鼻道；鼻竇與鼻淚管開口於這些鼻道。這裡畫成離壁約 1 mm 的示意立體，由後鼻孔畫到梨狀孔'],
       ['It warms, moistens and filters the air; the roof carries the olfactory mucosa, and the front of the septum (Little area) is a common bleeding site because several arteries meet there', '負責使吸入的空氣變暖、潮濕並過濾；頂部有嗅黏膜，鼻中隔前部（利特爾區）有多條動脈會合，是常見的鼻出血處']));
   }
+  // the nasal cavity is a special space (app/mj-spaces.ts): its body only places the space and is never drawn; the bones and cartilages that bound it are shown
+  for (const o of out) if (/nasal cavity$/.test(o.name)) o.kind = 'space';
   return out;
 }

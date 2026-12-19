@@ -196,7 +196,32 @@ export const SPACES:SpaceDef[]=[
   contents:[m('Submandibular gland','下頜下腺',/^(?:left |right )submandibular gland$/),m('Facial artery','面動脈',/^(?:left |right )facial artery$/,'內容物（經腺體深面再繞過下頜骨下緣）'),
    n('Hypoglossal nerve','舌下神經','Hypoglossal nerve (XII)','內容物（在舌骨舌肌表面）'),n('Nerve to mylohyoid','下頜舌骨肌神經','Nerve to mylohyoid muscle')],
   relatedStructures:[n('Lingual nerve','舌神經','Lingual nerve','相關結構（在下頜舌骨肌深面、腺體上方）')],
-  missing:['Facial vein 面靜脈（模型沒有）','Submandibular lymph nodes 下頜下淋巴結（模型沒有）']}
+  missing:['Facial vein 面靜脈（模型沒有）','Submandibular lymph nodes 下頜下淋巴結（模型沒有）']},
+ // 12/19 (user): the soft palate, the fauces, the nasal cavity and the laryngeal inlet are not drawn as made-up solids; each is shown by the real structures that bound it, the others faded
+ {id:'soft-palate',en:'Soft palate',zh:'軟顎',group:'head',part:'soft palate',r:.03,look:[0,-.9,.5],solid:true,
+  related:['fauces'],
+  boundaries:[m('Palatine bone (hard palate)','顎骨（硬顎）',/^(?:left |right )palatine bone$/,'前界（接硬顎）'),m('Levator veli palatini','提顎帆肌',/^(?:left |right )levator veli palatini$/,'內含的肌肉'),
+   m('Tensor veli palatini','張顎帆肌',/^(?:left |right )tensor veli palatini$/,'內含的肌肉'),m('Palatoglossus','顎舌肌',/^(?:left |right )palatoglossus$/,'內含的肌肉（前柱）'),
+   m('Palatopharyngeus','顎咽肌',/^(?:left |right )palatopharyngeus$/,'內含的肌肉（後柱）'),m('Uvular muscle','懸雍垂肌',/^uvular muscle$/,'後緣中央（懸雍垂）')],
+  contents:[],
+  relatedStructures:[m('Tongue','舌',/^tongue$/,'下方'),m('Palatine tonsil','顎扁桃',/^(?:left |right )palatine tonsil$/,'兩側的凹處')]},
+ {id:'fauces',en:'Fauces',zh:'咽門',group:'head',part:'fauces',r:.03,look:[0,0,1],solid:true,
+  related:['soft-palate'],
+  boundaries:[m('Palatoglossus','顎舌肌',/^(?:left |right )palatoglossus$/,'前柱（顎舌弓）'),m('Palatopharyngeus','顎咽肌',/^(?:left |right )palatopharyngeus$/,'後柱（顎咽弓）'),
+   m('Uvular muscle','懸雍垂肌',/^uvular muscle$/,'上界（懸雍垂）'),m('Tongue','舌',/^tongue$/,'下界（舌根）')],
+  contents:[m('Palatine tonsil','顎扁桃',/^(?:left |right )palatine tonsil$/,'兩側凹處內')],
+  relatedStructures:[m('Lingual tonsil','舌扁桃',/^lingual tonsil$/,'相關結構（舌根）')]},
+ {id:'nasal-cavity',en:'Nasal cavity',zh:'鼻腔',group:'head',part:'nasal cavity',r:.04,look:[.9,.1,.4],solid:true,
+  boundaries:[m('Ethmoid','篩骨',/^ethmoid$/,'內側界（垂直板）、上界（篩板）'),m('Vomer','犁骨',/^vomer$/,'內側界（後下）'),m('Septal nasal cartilage','鼻中隔軟骨',/^septal nasal cartilage$/,'內側界（前）'),
+   m('Nasal bone','鼻骨',/^(?:left |right )nasal bone$/,'上界（前）'),m('Maxilla','上頜骨',/^(?:left |right )maxilla$/,'外側界、底'),m('Palatine bone','顎骨',/^(?:left |right )palatine bone$/,'底（後）、外側界（後）'),
+   m('Inferior nasal concha','下鼻甲',/^(?:left |right )inferior nasal concha$/,'外側壁')],
+  contents:[m('Nasal mucosa','鼻黏膜',/^nasal mucosa$/,'內襯')],
+  missing:['Superior and middle nasal conchae（由篩骨所帶，無獨立網格）']},
+ {id:'laryngeal-inlet',en:'Laryngeal inlet',zh:'喉口',group:'head',part:'laryngeal inlet',r:.02,look:[0,.7,.7],solid:true,
+  boundaries:[m('Epiglottis','會厭',/^epiglottis$/,'前界'),m('Aryepiglotticus','杓會厭肌',/^(?:left |right )aryepiglotticus$/,'兩側界（杓會厭襞）'),
+   m('Arytenoid cartilage','杓狀軟骨',/^(?:left |right )arytenoid cartilage$/,'後界'),m('Corniculate cartilage','小角軟骨',/^(?:left |right )corniculate cartilage$/,'後界（杓間切跡旁）'),
+   m('Cuneiform cartilage','楔狀軟骨',/^(?:left |right )cuneiform cartilage$/,'兩側界（襞內）')],
+  contents:[]}
 ];
 
 export type PartSide='left'|'right';

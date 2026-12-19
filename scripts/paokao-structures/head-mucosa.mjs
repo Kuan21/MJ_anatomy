@@ -67,7 +67,7 @@ export const palateY = z => lerp(PALATE.yTopFront - PALATE.half, PALATE.yTopFron
 
 export default function headMucosa(U, built = []) {
   const out = [];
-  const add1 = (name, zh, geometry, c, refs = []) => out.push({name, zh, system: 'connective', kind: 'sheath', cap: 1e9, geometry: [orient(geometry)], card: c, refs});
+  const add1 = (name, zh, geometry, c, refs = [], kind = 'sheath') => out.push({name, zh, system: 'connective', kind, cap: 1e9, geometry: [orient(geometry)], card: c, refs});
 
   // ---- soft palate: grid in (x, z), thickness along y
   {
@@ -210,5 +210,7 @@ export default function headMucosa(U, built = []) {
       ['It marks the place where the thyroid gland began as a down-growth from the floor of the pharynx; the lingual tonsil lies behind it and the circumvallate papillae along the arms of the sulcus in front. Drawn here as a schematic round mark about 9 mm across on the surface of the tongue', '它標示甲狀腺在胚胎期從咽底向下長出的起點；後方是舌扁桃，前方沿界溝兩臂排列輪廓乳頭。這裡畫成舌表面直徑約 9 mm 的圓形示意標記'],
       ['It can remain as a thyroglossal duct remnant: a cyst or a fistula in the midline of the neck between the tongue and the hyoid bone; the area is supplied by the glossopharyngeal nerve and the lingual artery', '可能殘留為甲狀舌管的遺跡：頸部正中舌與舌骨之間的囊腫或瘻管；此區由舌咽神經與舌動脈供應']));
   }
+  // the soft palate, the fauces and the laryngeal inlet are special spaces (app/mj-spaces.ts): their body only places the space and is never drawn; the real structures that bound them are shown
+  for (const o of out) if (['Soft palate', 'Fauces', 'Laryngeal inlet'].includes(o.name)) o.kind = 'space';
   return out;
 }
