@@ -1419,3 +1419,14 @@ h1 .edition{font-family:inherit;font-weight:500;font-size:10px;letter-spacing:.0
   .identity-row>.identity-meta{margin:0;padding-top:2px;min-width:0}
   .identity .info-button{flex:none;width:38px;min-width:38px;height:38px;border:1px solid var(--border);background:#ffffffd9;border-radius:9px;padding:0;margin-top:6px}
 }
+
+/* 2026-12-19 selection toolbar (unified learning mode, step 1): two short rows (tools, then history) so it fits between the two side panels */
+.sel-toolbar{position:absolute;left:50%;bottom:104px;transform:translateX(-50%);z-index:12;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 8px 4px;width:max-content;max-width:calc(100vw - 24px);border-radius:12px}
+.sel-count{font-size:11px;color:#5d6a77;white-space:nowrap;line-height:1.2}.sel-count b{font-weight:600;color:#263b48}
+.sel-group{display:flex;gap:2px;align-items:center;justify-content:center}.sel-history{border-top:1px solid #18253614;padding-top:2px;margin-top:1px}
+.sel-btn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:50px;min-height:44px;padding:5px 5px 3px;border-radius:8px;font-size:11px;white-space:nowrap;color:#33414e;border:1px solid transparent!important}
+.sel-btn:not(:disabled):hover{background:#2433440d!important}.sel-btn.on{background:#263b4814!important;border-color:#263b4833!important;color:#1d3340}
+.sel-label{display:flex;align-items:baseline;gap:3px;line-height:1.1}.sel-label small{font-size:9px;color:#7c8793}
+.sel-btn kbd{position:absolute;top:2px;right:3px;font:8px/1 inherit;color:#8a95a0}
+@media(max-width:767px){.sel-btn{min-width:44px;padding:4px 3px 2px}.sel-label{font-size:10px}.sel-toolbar{bottom:92px}}
+@media(min-width:768px) and (max-width:1250px){.studio:has(.detail-sheet) .sel-toolbar{left:calc(50% - 90px)}}
