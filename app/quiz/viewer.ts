@@ -652,6 +652,13 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
   render();
   return {
     update,
+    /** Where the middle of the target is on the canvas (0 … 1 from the top left), for the short effect when a name is finished in 逐字練習; null when it is behind the camera. */
+    targetPoint(): {x: number; y: number} | null {
+      if (!state) return null;
+      const b = state.target.bounds, p = new T.Vector3((b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2, (b[0][2] + b[1][2]) / 2).project(camera);
+      if (!Number.isFinite(p.x) || !Number.isFinite(p.y) || p.z > 1) return null;
+      return {x: Math.min(1, Math.max(0, (p.x + 1) / 2)), y: Math.min(1, Math.max(0, (1 - p.y) / 2))};
+    },
     dispose() {
       disposed = true; clearTimeout(appearanceTimer); ++request; clearPin(); queue.abort(); prefetching.abort(); controller.abort(); cancelAnimationFrame(frame);
       observer.disconnect(); controls.dispose();
