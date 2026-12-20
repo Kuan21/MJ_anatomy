@@ -1430,3 +1430,19 @@ h1 .edition{font-family:inherit;font-weight:500;font-size:10px;letter-spacing:.0
 .sel-btn kbd{position:absolute;top:2px;right:3px;font:8px/1 inherit;color:#8a95a0}
 @media(max-width:767px){.sel-btn{min-width:44px;padding:4px 3px 2px}.sel-label{font-size:10px}.sel-toolbar{bottom:92px}}
 @media(min-width:768px) and (max-width:1250px){.studio:has(.detail-sheet) .sel-toolbar{left:calc(50% - 90px)}}
+
+/* 2026-12-19 teaching modes (unified learning mode, step 2) */
+.teach-bar{padding:10px 0 8px;border-bottom:1px solid #18253612}
+.teach-title{display:flex;align-items:baseline;gap:8px;font-size:11px;color:#7c8793;margin-bottom:6px}.teach-title b{font-weight:500;font-size:13px;color:#26313c}
+.teach-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.teach-mode{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:44px;padding:4px 2px;border:1px solid #18253618!important;border-radius:7px;font-size:12px;color:#33414e}
+.teach-mode small{font-size:9px;color:#7c8793;line-height:1.1}.teach-mode.on{background:#263b4814!important;border-color:#263b4850!important;color:#1d3340}
+.teach-legend{display:flex;flex-direction:column;gap:6px;padding:8px 0;overflow-y:auto;min-height:0;flex:1}
+.teach-legend-head{display:flex;justify-content:space-between;align-items:center;font-size:13px}.teach-legend-head small{margin-left:6px;font-size:10px;color:#7c8793}.teach-exit{padding:6px;border-radius:6px}
+.teach-sides{display:flex;gap:4px}.teach-sides button{flex:1;min-height:34px;border:1px solid #18253618!important;border-radius:7px;font-size:12px;color:#7c8793}.teach-sides button small{margin-left:4px;font-size:9px}.teach-sides button.on{background:#263b4814!important;color:#1d3340;border-color:#263b4840!important}
+.teach-groups{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}.teach-groups li.off{opacity:.45}
+.teach-groups label{display:flex;align-items:center;gap:7px;min-height:36px;cursor:pointer}.teach-groups input{accent-color:#263b48;margin:0}
+.teach-chip{width:12px;height:12px;border-radius:3px;flex-shrink:0;box-shadow:inset 0 0 0 1px #00000026}
+.teach-name{display:flex;flex-direction:column;line-height:1.2;flex:1;min-width:0}.teach-name b{font-weight:500;font-size:12px;color:#26313c}.teach-name small{font-size:9.5px;color:#7c8793}
+.teach-groups em{font-style:normal;font-size:10px;color:#87929d;font-variant-numeric:tabular-nums}
+.teach-flow{margin:0 0 4px 36px;font-size:10.5px;line-height:1.45;color:#66727f}
