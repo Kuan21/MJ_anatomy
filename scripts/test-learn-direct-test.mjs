@@ -8,8 +8,9 @@ const fn = (name) => { const i = src.indexOf(`const ${name} =`); assert.ok(i >= 
 
 const start = fn('startTest');
 assert.match(start, /step: 'test'/, 'the direct test starts at step 3');
-assert.match(start, /seededShuffle\(lesson\.ids, `\$\{regionId\}:\$\{lesson\.key\}:test/, 'same queue seed as the normal step 3');
+assert.match(start, /seededShuffle\(picked, `\$\{regionId\}:\$\{lesson\.key\}:test\$\{again\}`\)/, 'same queue seed as the normal step 3 (the sides of the pairs are drawn first)');
 assert.match(start, /retest \? `:again/, 'a retest changes the seed');
+assert.match(start, /pickSides\(lesson\.items, roundSeed\(lesson\) \+ again\)/, 'a retest draws the sides of the pairs again');
 assert.match(start, /markStarted/, 'the lesson counts as started');
 assert.ok(!/known|practice/.test(start.replace(/step: 'test'/, '')), 'no learning step is queued');
 

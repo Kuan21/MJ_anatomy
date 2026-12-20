@@ -3,11 +3,11 @@ import {AlertCircle, ArrowLeft, ArrowRight, Check, CheckCircle2, Eye, Layers, Lo
 import {FOCUS_COUNT_LEARN, QUIZ_CATEGORIES, QUIZ_REGIONS, categoryOf, type QuizCatalogue, type SceneFocus, type QuizRegionId, type QuizSettings, type QuizStructure} from './catalogue';
 import {AnswerCard, Name, QuizScene} from './parts';
 import {structureCard} from './card';
-import {buildLessons, hintFor, scopeKeyOf, seededShuffle, type Lesson} from './lessons';
+import {buildLessons, hintFor, pairKeyOf, pickSides, scopeKeyOf, seededShuffle, type Lesson} from './lessons';
 import {applyReview, dayKey, dueIds, loadReview, resultKey, saveReview} from './lesson-progress';
 import {addMistakes, loadMistakes, scopeOf} from './mistakes';
 import {autoHidden, judgePick, openingHidden} from './find-round';
-import {PASS_RATE, loadProgress, loadUnlockAll, mapOf, markStarted, needReview, percentOf, passes, recordTest, saveProgress, saveUnlockAll, type LessonStep} from './learn-progress';
+import {PASS_RATE, loadProgress, migrateOnce, migrateProgress, loadUnlockAll, mapOf, markStarted, needReview, percentOf, passes, recordTest, saveProgress, saveUnlockAll, type LessonStep} from './learn-progress';
 import {neighbours} from './level2';
 import {ModeNav} from './mode-nav';
 import {useCatalogue} from './use-catalogue';
@@ -26,6 +26,8 @@ interface Run {
   title: {en: string; zh: string};
   step: LessonStep;
   queue: string[];
+  /** The structures this round asks: one side of every left–right pair, drawn when the round starts (the practice and the pass test shuffle these). */
+  picked?: string[];
   pos: number;
   /** First attempt of each structure in the current step. */
   firsts: {id: string; ok: boolean}[];
@@ -64,7 +66,12 @@ function LearnBody({catalogue, regionId, settings}: {catalogue: QuizCatalogue; r
   const structures = useMemo(() => new Map(catalogue.structures.map(s => [s.id, s])), [catalogue]);
   const keyOf = (l: {key: string}) => resultKey(scopeKey, l.key);
   const today = useMemo(() => dayKey(), []);
-  const [progress, setProgress] = useState(() => loadProgress(regionId)), [unlockAll, setUnlockAll] = useState(() => loadUnlockAll());
+  const legacyLessons = useMemo(() => buildLessons(catalogue, settings, undefined, {merge: false}), [catalogue, settings]);
+  const [progress, setProgress] = useState(() => {
+    const loaded = loadProgress(regionId), keyOfLesson = (l: {key: string}) => resultKey(scopeKey, l.key);
+    const byId = new Map(catalogue.structures.map(s => [s.id, s])), nameOf = (id: string) => { const s = byId.get(id); return s ? pairKeyOf(s) : id; };
+    return migrateOnce(regionId, loaded, () => migrateProgress(loaded, keyOfLesson, legacyLessons.map(l => ({key: l.key, itemKeys: [...new Set(l.ids.map(nameOf))]})), lessons.map(l => ({key: l.key, itemKeys: l.items.map(i => nameOf(i.id))}))));
+  }), [unlockAll, setUnlockAll] = useState(() => loadUnlockAll());
   const [review, setReview] = useState(() => loadReview(regionId)), [flagged, setFlagged] = useState(() => flaggedOf(regionId));
   const [run, setRun] = useState<Run | null>(null), runs = useRef(0);
   const [answer, setAnswer] = useState<Answer | null>(null), [hidden, setHidden] = useState<string[]>([]), [peeling, setPeeling] = useState(false), [context, setContext] = useState(true);
@@ -78,7 +85,10 @@ function LearnBody({catalogue, regionId, settings}: {catalogue: QuizCatalogue; r
   const ready = readiness.key === questionKey && readiness.ready && !error;
   const shown = seen.key === questionKey && seen.shown;
   const nextTarget = run && !run.done ? structures.get(run.queue[run.pos + 1]) : undefined;
-  const dueHere = useMemo(() => dueIds(review, today).filter(id => structures.has(id)), [review, today, structures]);
+  /** The two sides of a pair share one review: the id of every side of the item it belongs to. */
+  const siblings = useMemo(() => {const m = new Map<string, string[]>(); for (const l of lessons) for (const i of l.items) for (const id of i.ids) m.set(id, i.ids); return m;}, [lessons]);
+  const sidesOf = (id: string) => siblings.get(id) ?? [id];
+  const dueHere = useMemo(() => {const seen = new Set<string>(); return dueIds(review, today).filter(id => structures.has(id)).filter(id => {const k = (siblings.get(id) ?? [id])[0]; if (seen.has(k)) return false; seen.add(k); return true;}).map(id => pickSides([{key: id, id, ids: siblings.get(id) ?? [id]}], `${regionId}:${today}:review`)[0]);}, [review, today, structures, siblings, regionId]);
   const map = useMemo(() => mapOf(lessons, keyOf, progress, unlockAll), [lessons, progress, unlockAll]); // eslint-disable-line react-hooks/exhaustive-deps
   const passedCount = lessons.filter(l => progress[keyOf(l)]?.passed).length;
   const hint = useMemo(() => target && run?.step === 'practice' ? hintFor(target, structureCard(target).fields) : null, [target, run?.step]);
@@ -90,23 +100,29 @@ function LearnBody({catalogue, regionId, settings}: {catalogue: QuizCatalogue; r
     runs.current += 1; setReadiness({key: '', ready: false});
     prepare(structures.get(next.queue[0])); setRun({...next, id: runs.current});
   };
+  /** Which side of every pair a round asks is drawn from this seed: the same round gives the same sides, the next round (another try of the pass test) draws again. */
+  const roundSeed = (lesson: Lesson) => `${regionId}:${lesson.key}:round${progress[keyOf(lesson)]?.tries ?? 0}`;
   const startLesson = (lesson: Lesson) => {
     setProgress(p => {const next = markStarted(p, keyOf(lesson), today); saveProgress(regionId, next); return next;});
-    begin({kind: 'lesson', lesson, title: {en: lesson.en, zh: lesson.zh}, step: 'know', queue: lesson.ids, pos: 0, firsts: [], requeued: false});
+    const picked = pickSides(lesson.items, roundSeed(lesson));
+    begin({kind: 'lesson', lesson, title: {en: lesson.en, zh: lesson.zh}, step: 'know', queue: picked, picked, pos: 0, firsts: [], requeued: false});
   };
   /** Skip the two learning steps: straight to the pass test (same 80 % bar, spaced review and weak marks). A retest uses a new seed so the order differs. */
   const startTest = (lesson: Lesson, retest = false) => {
     setProgress(p => {const next = markStarted(p, keyOf(lesson), today); saveProgress(regionId, next); return next;});
-    const queue = seededShuffle(lesson.ids, `${regionId}:${lesson.key}:test${retest ? `:again${runs.current + 1}` : ''}`);
-    begin({kind: 'lesson', lesson, title: {en: lesson.en, zh: lesson.zh}, step: 'test', queue, pos: 0, firsts: [], requeued: false});
+    const again = retest ? `:again${runs.current + 1}` : '', picked = pickSides(lesson.items, roundSeed(lesson) + again);
+    const queue = seededShuffle(picked, `${regionId}:${lesson.key}:test${again}`);
+    begin({kind: 'lesson', lesson, title: {en: lesson.en, zh: lesson.zh}, step: 'test', queue, picked, pos: 0, firsts: [], requeued: false});
   };
   const startReview = () => begin({kind: 'review', title: {en: 'Review due today', zh: '今日複習'}, step: 'test', queue: seededShuffle(dueHere, `${regionId}:${today}:review`), pos: 0, firsts: [], requeued: false});
   const leave = () => {setRun(null); setAnswer(null); setFlagged(flaggedOf(regionId));};
 
   /** A first attempt of the pass test or of a review: it feeds the spaced review and the list of structures that need another look. */
   const remember = (id: string, ok: boolean) => {
-    setReview(rv => {const next = applyReview(rv, id, ok, today); saveReview(regionId, next); return next;});
-    addMistakes(mistakeScope, ok ? [] : [id], ok ? [id] : []);
+    // the left and the right of a pair are one name: the answer counts for both
+    const ids = sidesOf(id);
+    setReview(rv => {let next = rv; for (const x of ids) next = applyReview(next, x, ok, today); saveReview(regionId, next); return next;});
+    addMistakes(mistakeScope, ok ? [] : ids, ok ? ids : []);
   };
   const settle = (picked: QuizStructure | null, ok: boolean, relation?: Answer['relation']) => {
     if (!run || !target) return;
@@ -138,7 +154,7 @@ function LearnBody({catalogue, regionId, settings}: {catalogue: QuizCatalogue; r
     if (!run) return;
     if (run.step === 'know') {
       if (run.pos + 1 < run.queue.length) return go(run, {pos: run.pos + 1}, run.queue[run.pos + 1]);
-      const queue = seededShuffle(run.lesson!.ids, `${regionId}:${run.lesson!.key}:practice`);
+      const queue = seededShuffle(run.picked ?? run.lesson!.ids, `${regionId}:${run.lesson!.key}:practice`);
       return go(run, {step: 'practice', queue, pos: 0, firsts: [], requeued: false}, queue[0]);
     }
     if (!answer) return;
@@ -147,7 +163,7 @@ function LearnBody({catalogue, regionId, settings}: {catalogue: QuizCatalogue; r
       const wrong = run.firsts.filter(f => !f.ok).map(f => f.id);
       // the ones answered wrongly come back once at the end of the practice
       if (wrong.length && !run.requeued) return go(run, {queue: [...run.queue, ...wrong], pos: run.pos + 1, requeued: true}, wrong[0]);
-      const queue = seededShuffle(run.lesson!.ids, `${regionId}:${run.lesson!.key}:test`);
+      const queue = seededShuffle(run.picked ?? run.lesson!.ids, `${regionId}:${run.lesson!.key}:test`);
       return go(run, {step: 'test', queue, pos: 0, firsts: [], requeued: false}, queue[0]);
     }
     finish(run);
@@ -200,7 +216,7 @@ function LearnBody({catalogue, regionId, settings}: {catalogue: QuizCatalogue; r
       <LearnHeader regionId={regionId} right={<button data-slot="quiz-button" className="quiz-quiet" onClick={leave}>離開關卡 <ArrowLeft size={16}/></button>}/>
       <div className={`quiz-play-layout is-lesson ${know ? 'is-naming' : ''}`} data-step={run.step}>
         <section className="quiz-stage" aria-label="3D 模型">
-          <QuizScene key={sceneRetry} catalogue={catalogue} view={{key: questionKey, target, section: 'all', side: settings.side, answered: !!answer, pickedId: answer?.pickedId ?? null, hidden: hide.length ? [...hidden, ...hide] : hidden, context, peeling, command, mode: know ? 'name' : 'find', clarity: .45, only: false, highlightIds: [], progressive: true, focus, next: nextTarget ? {catalogue, target: nextTarget, focus: knowNext ? focus : undefined, warm: know ? target : undefined} : know ? {catalogue, target, focus, warm: target} : undefined, lesson: know ? {seed: `${regionId}:${target.id}`, apart: false} : undefined, zoom: know ? 'target' : undefined}}
+          <QuizScene key={sceneRetry} catalogue={catalogue} view={{key: questionKey, target, section: 'all', side: target.side === 'left' || target.side === 'right' ? target.side : settings.side, answered: !!answer, pickedId: answer?.pickedId ?? null, hidden: hide.length ? [...hidden, ...hide] : hidden, context, peeling, command, mode: know ? 'name' : 'find', clarity: .45, only: false, highlightIds: [], progressive: true, focus, next: nextTarget ? {catalogue, target: nextTarget, focus: knowNext ? focus : undefined, warm: know ? target : undefined} : know ? {catalogue, target, focus, warm: target} : undefined, lesson: know ? {seed: `${regionId}:${target.id}`, apart: false} : undefined, zoom: know ? 'target' : undefined}}
             onReady={(key, value) => setReadiness({key, ready: value})} onShown={(key, value) => setSeen({key, shown: value})} onProgress={(loaded, total) => setLoad({loaded, total})} onError={setError} onPick={choose} onMessage={setMessage}/>
           <div className="quiz-stage-caption"><span>{region.label}</span><span>{category?.label} · {target.side === 'midline' ? '中線' : target.side === 'right' ? '右側' : '左側'}</span></div>
           <div className="quiz-view-buttons" aria-label="模型視角"><button data-slot="quiz-button" onClick={() => changeView('front')}>前面</button><button data-slot="quiz-button" onClick={() => changeView('back')}>後面</button><button data-slot="quiz-button" onClick={() => changeView('side')}>側面</button>
@@ -277,7 +293,7 @@ function LearnBody({catalogue, regionId, settings}: {catalogue: QuizCatalogue; r
         return <section key={category} className="lesson-group" data-category={category} aria-label={def.label}>
           <h2><i style={{background: def.color}}/>{def.label}<small lang="en">{def.english}</small><span className="lesson-group-sum">{done} / {items.length} 關</span></h2>
           <ol className="lesson-grid learn-path">{items.map(({lesson, state}) => {
-            const p = progress[keyOf(lesson)], weak = needReview(lesson.ids, flagged), started = state === 'current' && !!p?.started;
+            const p = progress[keyOf(lesson)], weak = needReview(lesson.items.filter(i => i.ids.some(id => flagged.has(id))).map(i => i.id), new Set(lesson.items.filter(i => i.ids.some(id => flagged.has(id))).map(i => i.id))), started = state === 'current' && !!p?.started;
             return <li key={lesson.key}><button data-slot="quiz-button" className={`lesson-card lesson-item is-${state} ${started ? 'is-started' : ''}`} data-lesson={lesson.key} data-state={state} disabled={state === 'locked'} aria-label={`${lesson.zh}，${state === 'passed' ? '已過關' : state === 'locked' ? '未解鎖' : started ? '進行中' : '可開始'}`} onClick={() => startLesson(lesson)}>
               <span className="lesson-item-text"><b lang="en">{lesson.en}</b><small lang="zh-Hant">{lesson.zh}</small><em>{lesson.ids.length} 個構造{p?.best ? ` · 最佳 ${p.best}%` : ''}</em>
                 {weak.length > 0 && <span className="learn-weak" title={weak.map(id => structures.get(id)?.name).filter(Boolean).join('、')}><AlertCircle size={12}/>需重溫 {weak.length} 個</span>}</span>
