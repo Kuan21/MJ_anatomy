@@ -31,8 +31,9 @@ for (const [id, def] of Object.entries(QUIZ_REGIONS)) {
     for (const s of one) if (!askedAtLevel(s, 1)) problems.push(`${def.label}: 第一級題庫含有旗標限制的 ${s.name}`);
     if (two.length !== one.length + flaggedTwo.length) problems.push(`${def.label} / ${section.label} / ${category} / ${side}: 第一級 ${one.length} 題，第三級 ${two.length} 題，相差 ${two.length - one.length}，旗標構造 ${flaggedTwo.length} 個`);
     // level 2 (lessons): the lessons of this scope hold exactly the questions of the shared bank that the lessons take (availability.lessons), each in one lesson
-    const lessonIds = buildLessons(catalogue, settings).flatMap(l => l.ids), lessonPool = two.filter(inLessons);
-    if (new Set(lessonIds).size !== lessonIds.length || lessonIds.length !== lessonPool.length || !lessonPool.every(s => lessonIds.includes(s.id))) problems.push(`${def.label} / ${section.label} / ${category} / ${side}: 第二級關卡 ${lessonIds.length} 題，題庫 ${lessonPool.length} 題（旗標不收的構造除外），或有構造不在恰好一個關卡`);
+    // a left–right pair is ONE lesson item holding both ids (a round asks one side), so the lessons hold every question of the pool once, plus the other side of its pairs
+    const lessonIds = buildLessons(catalogue, settings).flatMap(l => l.items.flatMap(i => i.ids)), lessonPool = two.filter(inLessons);
+    if (new Set(lessonIds).size !== lessonIds.length || !lessonPool.every(s => lessonIds.includes(s.id))) problems.push(`${def.label} / ${section.label} / ${category} / ${side}: 第二級關卡 ${lessonIds.length} 題，題庫 ${lessonPool.length} 題（旗標不收的構造除外），或有構造不在恰好一個關卡`);
     if (category !== 'all') for (const s of one) if (categoryOf(s) !== category) problems.push(`${def.label}: ${s.name} is not in category ${category}`);
   }
   // Scope (摘要 / 延伸): with 只考摘要範圍 the two levels still hold the same questions, and that pool is part of the full one (the default 包括延伸 is every question as before).
