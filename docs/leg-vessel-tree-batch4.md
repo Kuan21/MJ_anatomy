@@ -12,7 +12,7 @@
 | Deep plantar artery<br>深蹠動脈 | 足背動脈 | 1.8→1.2 | 分出或延續 | L 30／R 30 |
 | Plantar arch<br>足底弓 | 足底外側動脈，終止於深蹠動脈 | 1.6→1.2 | 接到另一條血管 | L 81／R 75 |
 | Plantar metatarsal artery 1<br>第一足底蹠動脈 | 足底弓 | 1.2→0.8 | 分出或延續 | L 78／R 78 |
-| Plantar metatarsal artery 2<br>第二足底蹠動脈 | 足底弓 | 1.2→0.8 | 分出或延續 | L 75／R 78 |
+| Plantar metatarsal artery 2<br>第二足底蹠動脈 | 足底弓 | 1.2→0.8 | 分出或延續 | L 78／R 78 |
 | Plantar metatarsal artery 3<br>第三足底蹠動脈 | 足底弓 | 1.2→0.8 | 分出或延續 | L 72／R 72 |
 | Plantar metatarsal artery 4<br>第四足底蹠動脈 | 足底弓 | 1.2→0.8 | 分出或延續 | L 69／R 69 |
 | Medial proper plantar digital artery of big toe<br>大趾內側固有趾足底動脈 | 足底內側動脈 | 0.8→0.4 | 末端（收細） | L 54／R 57 |
@@ -263,3 +263,4 @@
 - Course 走向：Runs along the medial dorsal border of the little toe to the middle of the proximal phalanx｜沿小趾內側背緣到近端趾節中部
 - Main branches 主要分支：無（本批範圍內）
 - Territory 供應範圍：Skin of the dorsum of the little toe｜小趾背側皮膚
+

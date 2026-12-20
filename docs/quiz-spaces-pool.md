@@ -76,7 +76,7 @@
 
 #### 跗管（Tarsal tunnel）
 
-- 中心交會距離：0.0083 公尺
+- 中心交會距離：0.0080 公尺
 - 邊界（畫出）：Tibia (medial malleolus)
 - 底（畫出）：Talus、Calcaneus
 - 內容物（畫出）：Tibialis posterior、Flexor digitorum longus、Posterior tibial artery、Posterior tibial vein、Tibial nerve、Flexor hallucis longus
@@ -92,7 +92,7 @@
 
 #### 內收肌管（Adductor canal）
 
-- 中心交會距離：0.0109 公尺
+- 中心交會距離：0.0127 公尺
 - 邊界（畫出）：Vastus medialis
 - 頂（畫出）：Sartorius
 - 底（畫出）：Adductor longus、Adductor magnus
@@ -101,13 +101,13 @@
 
 #### 內收肌裂孔（Adductor hiatus）
 
-- 中心交會距離：0.0086 公尺
+- 中心交會距離：0.0105 公尺
 - 邊界（畫出）：Adductor magnus、Femur
 - 內容物（畫出）：Femoral artery、Femoral vein、Popliteal artery、Popliteal vein
 
 #### 膕窩（Popliteal fossa）
 
-- 中心交會距離：0.0333 公尺
+- 中心交會距離：0.0363 公尺
 - 邊界（畫出）：Biceps femoris、Semimembranosus、Semitendinosus、Gastrocnemius, lateral head、Plantaris、Gastrocnemius, medial head
 - 頂（畫出）：Small saphenous vein
 - 底（畫出）：Femur、Popliteus

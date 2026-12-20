@@ -4608,5 +4608,15 @@
     "name": "Left ascending and transverse branches of lateral circumflex femoral artery",
     "rig": "leftLeg",
     "frame": null
+  },
+  "FJ3466": {
+    "name": "Left external iliac artery",
+    "rig": "leftLeg",
+    "frame": null
+  },
+  "FJ3567": {
+    "name": "Right external iliac artery",
+    "rig": "rightLeg",
+    "frame": null
   }
 }

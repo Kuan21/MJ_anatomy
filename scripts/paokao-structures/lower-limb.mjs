@@ -40,11 +40,14 @@ export default function lowerLimb(U) {
     }
     // Medial circumflex femoral artery: from the deep femoral artery, backwards between pectineus and iliopsoas to the trochanteric fossa.
     {
+      // the way round the femoral neck passes the hip bone (the pubic ramus and the rim of the acetabulum): a waypoint nearer than 9 mm to its surface is moved out to 7 mm in front of it
+      const way = pts => pts.flatMap((p, i) => i === 0 ? [p] : Array.from({length: 12}, (_, k) => lerp(pts[i - 1], p, (k + 1) / 12))).map((p, i, a) => i === 0 || i === a.length - 1 ? p : clearOfHip(p));
+      const clearOfHip = p => { const q = U.onSurface(`${S.w} hip bone`, p, 0); return len(sub(p, q)) < .009 ? U.onSurface(`${S.w} hip bone`, p, .007) : p; };
       const o = lerp(dfaPts[0], dfaPts[1], .22), neck = U.onSurface(femur, P(S.sx * .060, .895, -.010), .006), end = U.onSurface(femur, P(S.sx * .105, .885, -.040), .006);
       art(S, `${S.w} deep femoral artery`, 'medial circumflex femoral artery', '旋股內側動脈',
         ['Deep femoral artery (sometimes the femoral artery)', '股深動脈（有時來自股動脈）'],
         ['Winds backwards round the medial side of the femoral neck between pectineus and iliopsoas, then passes above quadratus femoris to the trochanteric fossa', '繞股骨頸內側向後，經恥骨肌與髂腰肌之間，再越過方形股肌上緣到轉子窩'],
-        ['Femoral head and neck (retinacular arteries) and the adjacent muscles', '股骨頭、頸（支持帶動脈）與鄰近肌肉'], [{pts: [o, add(lerp(o, neck, .5), P(0, 0, -.006)), neck, end], r: [.0022, .0012], samples: 30}]);
+        ['Femoral head and neck (retinacular arteries) and the adjacent muscles', '股骨頭、頸（支持帶動脈）與鄰近肌肉'], [{pts: way([o, add(lerp(o, neck, .5), P(0, 0, -.006)), neck, lerp(neck, end, .5), end]), r: [.0022, .0012], samples: 30}]);
     }
     // Lateral circumflex femoral artery → ascending and transverse branches.
     {

@@ -41,7 +41,9 @@ function ordered(vessels) {
   vessels.forEach(visit); return out;
 }
 
-const bonesFor = (w, S) => ['hip bone', 'femur', 'tibia', 'fibula', 'patella', 'talus', 'calcaneus', 'cuboid bone', 'medial cuneiform bone', 'intermediate cuneiform bone', 'lateral cuneiform bone', 'first metatarsal bone'].map(n => `${S.w} ${n}`).concat([`Navicular bone of ${S.s} foot`], ['second', 'third', 'fourth', 'fifth'].map(n => `${S.w} ${n} metatarsal bone`), TOES.flatMap(t => [`Proximal phalanx of ${S.s} ${t}`, `Middle phalanx of ${S.s} ${t}`, `Distal phalanx of ${S.s} ${t}`])).concat(['Sacrum', 'Fifth lumbar vertebra', 'Fourth lumbar vertebra']).filter(n => w.has(n)).map(n => { const m = w.mesh(n); return {name: n, positions: m.positions, indices: m.indices, lo: m.lo, hi: m.hi, mesh: m}; });
+const bonesFor = (w, S) => ['hip bone', 'femur', 'tibia', 'fibula', 'patella', 'talus', 'calcaneus', 'cuboid bone', 'medial cuneiform bone', 'intermediate cuneiform bone', 'lateral cuneiform bone', 'first metatarsal bone'].map(n => `${S.w} ${n}`).concat([`Navicular bone of ${S.s} foot`], ['second', 'third', 'fourth', 'fifth'].map(n => `${S.w} ${n} metatarsal bone`), TOES.flatMap(t => [`Proximal phalanx of ${S.s} ${t}`, `Middle phalanx of ${S.s} ${t}`, `Distal phalanx of ${S.s} ${t}`])).concat(['Sacrum', 'Fifth lumbar vertebra', 'Fourth lumbar vertebra']).filter(n => w.has(n)).map(n => { const m = w.mesh(n); return {name: n, positions: m.positions, indices: m.indices, lo: m.lo, hi: m.hi, mesh: m}; }).concat(
+  // the bone-surface patches the atlas names after the muscles that attach there (tibialis anterior on the lateral tibial condyle, fibularis longus in the cuboid groove) are bone: a wall inside them is a wall inside bone (stability check "penetration")
+  ['tibialis anterior', 'fibularis longus'].flatMap(n => w.find(`${S.w} ${n}`).filter(e => e.system === 'skeletal').map(e => { const g = e.load(), m = meshOf(g.positions, g.indices); return {name: `${S.w} ${n} (bone surface)`, positions: m.positions, indices: m.indices, lo: m.lo, hi: m.hi, mesh: m}; })));
 
 function guideOf(w, U, v, S) {
   const name = v.guide.replace('{S}', S.w).replace('{s}', S.s);

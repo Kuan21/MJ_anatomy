@@ -12,14 +12,14 @@
 | elbow flexion 140 (limit) | 327 | 1 | 2.7 |
 | wrist flexion 80 (limit) | 327 | 0 | 0.3 |
 | wrist flexion -70 (limit) | 327 | 8 | 2.4 |
-| hip flexion 90 | 310 | 7 | 43.7 |
-| knee flexion 90 | 310 | 2 | 5.5 |
-| hip flexion 120 + knee 130 (limit) | 310 | 13 | 57.9 |
-| hip extension -20 (limit) | 310 | 3 | 10.4 |
-| ankle dorsiflexion 20 (limit) | 310 | 0 | 0 |
-| ankle plantar flexion -30 (limit) | 310 | 0 | 1.7 |
-| hip abduction 35 (limit) | 310 | 3 | 5.8 |
-| hip rotation 20 (limit) | 310 | 4 | 8.7 |
+| hip flexion 90 | 261 | 7 | 43.7 |
+| knee flexion 90 | 261 | 1 | 5.5 |
+| hip flexion 120 + knee 130 (limit) | 261 | 10 | 57.9 |
+| hip extension -20 (limit) | 261 | 3 | 10.4 |
+| ankle dorsiflexion 20 (limit) | 261 | 0 | 0 |
+| ankle plantar flexion -30 (limit) | 261 | 0 | 0.1 |
+| hip abduction 35 (limit) | 261 | 3 | 5.8 |
+| hip rotation 20 (limit) | 261 | 4 | 8.7 |
 
 連接管背端與所屬血管分離超過 2 mm 的組合：8 個。
 
@@ -133,14 +133,13 @@
 | Right ascending and transverse branches of lateral circumflex femoral artery (FJ2195) → Descending branch of right lateral circumflex femoral artery (FJ2057) | right | 20.07 | 21.8 | 4.12 |  |
 | Right ascending and transverse branches of lateral circumflex femoral artery (FJ2195) → Descending branch of right lateral circumflex femoral artery (FJ2057) | right | 17.98 | 19.6 | 4.3 |  |
 
-## knee flexion 90（2 個例外）
+## knee flexion 90（1 個例外）
 
 | 血管對 | 側 | 靜止間隙 (mm) | 擺姿後 (mm) | 管徑 (mm) | 備註 |
 | --- | --- | ---: | ---: | ---: | --- |
-| Left medial superior genicular artery (FJ2083) → Left anterior tibial recurrent artery (FJ2066) | left | 9.79 | 11.3 | 1.93 |  |
 | Left genicular vein (FJ2124) → Left anterior tibial vein (FJ2097) | left | 0.06 | 5.6 | 1.64 |  |
 
-## hip flexion 120 + knee 130 (limit)（13 個例外）
+## hip flexion 120 + knee 130 (limit)（10 個例外）
 
 | 血管對 | 側 | 靜止間隙 (mm) | 擺姿後 (mm) | 管徑 (mm) | 備註 |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -152,10 +151,7 @@
 | Right ascending and transverse branches of lateral circumflex femoral artery (FJ2195) → Descending branch of right lateral circumflex femoral artery (FJ2057) | right | 24.14 | 25.6 | 3.92 |  |
 | Right ascending and transverse branches of lateral circumflex femoral artery (FJ2195) → Descending branch of right lateral circumflex femoral artery (FJ2057) | right | 20.07 | 22.7 | 4.12 |  |
 | Right ascending and transverse branches of lateral circumflex femoral artery (FJ2195) → Descending branch of right lateral circumflex femoral artery (FJ2057) | right | 17.98 | 20.6 | 4.3 |  |
-| Left medial superior genicular artery (FJ2083) → Left anterior tibial recurrent artery (FJ2066) | left | 9.79 | 12 | 1.93 |  |
 | Left genicular vein (FJ2124) → Left anterior tibial vein (FJ2097) | left | 0.06 | 8.4 | 1.64 |  |
-| Left descending genicular artery (FJ2069) → Left anterior tibial recurrent artery (FJ2066) | left | 0 | 1.3 | 1.26 |  |
-| Descending branch of right lateral circumflex femoral artery (FJ2057) → Right anterior tibial recurrent artery (FJ2131) | right | 0 | 1.2 | 2.09 |  |
 | Right anterior tibial vein (FJ2132) → Right genicular vein (FJ2182) | right | 0 | 1.1 | 1.13 |  |
 
 ## hip extension -20 (limit)（3 個例外）

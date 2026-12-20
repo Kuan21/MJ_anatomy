@@ -18,7 +18,7 @@ const f32 = (b, o, n) => new Float32Array(b.buffer.slice(b.byteOffset + o, b.byt
 export const PILOT = [
   'external-iliac-artery', 'femoral-artery', 'descending-genicular-artery',
   'popliteal-artery', 'medial-superior-genicular-artery', 'lateral-superior-genicular-artery', 'medial-inferior-genicular-artery', 'lateral-inferior-genicular-artery', 'middle-genicular-artery',
-  'anterior-tibial-artery', 'dorsalis-pedis-artery', 'lateral-tarsal-artery', 'posterior-tibial-artery', 'fibular-artery',
+  'anterior-tibial-artery', 'anterior-tibial-recurrent-artery', 'dorsalis-pedis-artery', 'lateral-tarsal-artery', 'posterior-tibial-artery', 'fibular-artery',
   'medial-plantar-artery', 'lateral-plantar-artery', 'deep-plantar-artery', 'plantar-arch', 'arcuate-artery',
 ];
 

@@ -187,7 +187,8 @@ const nearestOnPath = (path, p) => { let best = null; for (let k = 1; k < path.l
 const RENAL_VESSELS = /^Right renal vein$/;   // the one connector that is closed to the vena cava after the renal hilum shift moved the vein (the left renal vein runs beside the pancreas: deeper there would touch it)
 for (const row of rows) {
   if (onRemovedTail(row.id, row.at)) continue;   // the end was on the tail of an external iliac vessel that the stream step cut off
-  const frame = row.kind === 'joined' ? null : endFrame(row.id, row.at);
+  // a rebuilt leg artery (scripts/lib/leg-artery-tubes.mjs) is one continuous tube: its ends are rounded in the tube itself, so no connector is planned at them (the motion test still measures them as ends)
+  const frame = row.kind === 'joined' || parts.get(row.id)?.legTube ? null : endFrame(row.id, row.at);
   let action = row.kind === 'joined' ? 'joined' : 'enters';
   if (frame) {
     const gap = row.toSameMm <= GAP_MM && row.closest, inTissue = row.toTissueMm <= 4;

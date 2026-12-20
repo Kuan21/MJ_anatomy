@@ -88,7 +88,7 @@ for(const part of atlas.parts){
  }
  else if(legTubes.has(part.id)){
   const t=legTubes.get(part.id);
-  positions=Buffer.from(t.positions.buffer);normals=Buffer.from(packedNormals(t.positions,t.indices).buffer);indices=Buffer.from(t.indices.buffer);part.vertexCount=t.positions.length/3;part.indexCount=t.indices.length;part.bounds=boundsOf(t.positions);part.smoothed=true;part.resweep=true;part.legTube=true;delete part.groinCut;delete part.groinPlane;smoothedParts++;legTubeParts++;resweepEnds[part.id]={ends:[],path:t.path};
+  positions=Buffer.from(t.positions.buffer);normals=Buffer.from(packedNormals(t.positions,t.indices).buffer);indices=Buffer.from(t.indices.buffer);part.vertexCount=t.positions.length/3;part.indexCount=t.indices.length;part.bounds=boundsOf(t.positions);part.smoothed=true;part.resweep=true;part.legTube=true;delete part.groinCut;delete part.groinPlane;smoothedParts++;legTubeParts++;resweepEnds[part.id]={ends:[t.path[0],t.path[t.path.length-1]],path:t.path};
  }
  else if(smoothed(part)&&RESWEEP_VESSELS.test(part.name)&&(()=>{
   const f32=new Float32Array(positions.buffer.slice(positions.byteOffset,positions.byteOffset+positions.length)),u32=new Uint32Array(indices.buffer.slice(indices.byteOffset,indices.byteOffset+indices.length));
@@ -137,7 +137,7 @@ console.log(`${repairedLarynx} laryngeal sheets repaired (scripts/lib/larynx-rep
 console.log(`${exactParts} parts keep exact Float32 positions (motion data fitted to the source mesh).`);
 { // ends that are rounded in their own mesh, and candidates that are no end at all: the adjacent-segment analysis (scripts/lib/vessel-segments.mjs) leaves them out like the tapered cones it used to skip
  const grouped={};for(const [id,at] of [...roundedTips,...tipPlan.buried.map(b=>[b.id,b.row.at])])(grouped[id]??=[]).push(at.map(v=>+v.toFixed(5)));
- fs.mkdirSync(new URL('../work/',import.meta.url),{recursive:true});fs.writeFileSync(new URL('../work/resweep-ends.json',import.meta.url),JSON.stringify(resweepEnds));fs.writeFileSync(new URL('../work/leg-artery-paths.json',import.meta.url),JSON.stringify(Object.fromEntries([...legTubes.values()].map(t=>[`${t.vesselId}|${t.side}`,t.path.map(q=>q.map(x=>Math.round(x*1e6)/1e6))]))));fs.writeFileSync(new URL('../work/vessel-tip-plan.json',import.meta.url),JSON.stringify(grouped));
+ fs.mkdirSync(new URL('../work/',import.meta.url),{recursive:true});fs.writeFileSync(new URL('../work/resweep-ends.json',import.meta.url),JSON.stringify(resweepEnds));fs.writeFileSync(new URL('../work/leg-artery-paths.json',import.meta.url),JSON.stringify(Object.fromEntries([...legTubes.values()].filter(t=>t.vesselId==='femoral-artery').map(t=>[`${t.vesselId}|${t.side}`,t.path.map(q=>q.map(x=>Math.round(x*1e6)/1e6))]))));fs.writeFileSync(new URL('../work/vessel-tip-plan.json',import.meta.url),JSON.stringify(grouped));
 }
 console.log(`Groin: ${groinCut} external iliac vessels cut at the top of the femoral vessel (${[...groinBy.values()].map(q=>q.iName+' '+q.removedTriangles+' triangles').join(', ')}).`);
 console.log(`Vessel tips shaped in their own meshes: ${shapedTapers}/${tipPlan.tapers.length} tapers, ${shapedFlares}/${tipPlan.flares.length} junction flares (applied/planned); ${tipPlan.buried.length} candidate ends are not ends (the vessel carries on past them: no cone, no taper); ${unshaped.length} taper(s) found no wall to narrow and keep the old end.`);

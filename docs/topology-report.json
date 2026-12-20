@@ -610,25 +610,25 @@
  {
   "child": "Right lateral circumflex femoral artery",
   "parent": "Right deep femoral artery",
-  "gapMm": 19.9,
+  "gapMm": 22.8,
   "status": "fixed"
  },
  {
   "child": "Left lateral circumflex femoral artery",
   "parent": "Left deep femoral artery",
-  "gapMm": 24.2,
+  "gapMm": 24.4,
   "status": "fixed"
  },
  {
   "child": "Right medial circumflex femoral artery",
   "parent": "Right deep femoral artery",
-  "gapMm": 0.8,
+  "gapMm": 0,
   "status": "ok"
  },
  {
   "child": "Left medial circumflex femoral artery",
   "parent": "Left deep femoral artery",
-  "gapMm": 0.8,
+  "gapMm": 0,
   "status": "ok"
  },
  {
