@@ -114,12 +114,6 @@ function LearnBody({catalogue, regionId, settings}: {catalogue: QuizCatalogue; r
     const queue = seededShuffle(picked, `${regionId}:${lesson.key}:test${again}`);
     begin({kind: 'lesson', lesson, title: {en: lesson.en, zh: lesson.zh}, step: 'test', queue, picked, pos: 0, firsts: [], requeued: false});
   };
-  /** Skip the two learning steps: straight to the pass test (same 80 % bar, spaced review and weak marks). A retest uses a new seed so the order differs. */
-  const startTest = (lesson: Lesson, retest = false) => {
-    setProgress(p => {const next = markStarted(p, keyOf(lesson), today); saveProgress(regionId, next); return next;});
-    const queue = seededShuffle(lesson.ids, `${regionId}:${lesson.key}:test${retest ? `:again${runs.current + 1}` : ''}`);
-    begin({kind: 'lesson', lesson, title: {en: lesson.en, zh: lesson.zh}, step: 'test', queue, pos: 0, firsts: [], requeued: false});
-  };
   const startReview = () => begin({kind: 'review', title: {en: 'Review due today', zh: '今日複習'}, step: 'test', queue: seededShuffle(dueHere, `${regionId}:${today}:review`), pos: 0, firsts: [], requeued: false});
   const leave = () => {setRun(null); setAnswer(null); setFlagged(flaggedOf(regionId));};
 
