@@ -1,11 +1,12 @@
 // Mock exam needle: runs the real viewer on exam questions and measures, independently of the planner, the rules of app/quiz/needle.ts
 //   a  the tip is on the target and nothing solid stands between the camera and the tip;  b  the shaft crosses nothing solid;  c  the tip is clear of other structures of the same kind (and in the middle of a long target);
 //   d  head and shaft have the same size on the screen, opaque;  e  the same after a change of angle.
-// usage: node --experimental-vm-modules scripts/check-needle.mjs [--per N] [--region id] [--all] [--list]   (--per: questions per region and kind, default 4; --all: every exam question)
+// usage: node --experimental-vm-modules scripts/check-needle.mjs [--per N] [--region id] [--all] [--list] [--names "A,B"] [--max-rate percent]   (--per: questions per region and kind, default 4; --all: every exam question)
 import assert from 'node:assert/strict';
 import * as T from 'three';
 import {HEIGHT, ctx, loadCatalogue, loadModule, makeViewer} from './lib/quiz-viewer-harness.mjs';
 const args = process.argv.slice(2), flag = n => args.includes(n), opt = (n, d) => args.includes(n) ? args[args.indexOf(n) + 1] : d;
+const NAMES = opt('--names', '').split(',').filter(Boolean);
 const PER = flag('--all') ? Infinity : Number(opt('--per', 4)), ONLY = opt('--region', '');
 const {NEEDLE, axisOf, needleK, separationFor, isNeighbour} = await loadModule('app/quiz/needle.ts');
 const cat = await loadModule('app/quiz/catalogue.ts'), lvl2 = await loadModule('app/quiz/level2.ts'), setupMod = await loadModule('app/quiz/setup.ts'), diff = await loadModule('app/quiz/exam-difficulty.ts');
@@ -64,7 +65,7 @@ for (const region of regions) {
   const setup = {...setupMod.defaultSetup(), regions: {[region]: ['all']}, level: 3, side: 'both', scope: 'all', language: 'any', needSide: true};
   const pool = lvl2.namingPool(catalogue, setupMod.settingsFor(setup, region)).filter(diff.examEligible);
   const byKind = new Map(); for (const s of pool) {const k = cat.categoryOf(s); (byKind.get(k) ?? byKind.set(k, []).get(k)).push(s);}
-  const picks = []; for (const [, list] of byKind) {const c = [...list]; for (let i = c.length - 1; i > 0; i--) {const j = Math.floor(seeded() * (i + 1)); [c[i], c[j]] = [c[j], c[i]];} picks.push(...c.slice(0, PER));}
+  const picks = NAMES.length ? catalogue.structures.filter(s => NAMES.includes(s.name)) : []; if (!NAMES.length) for (const [, list] of byKind) {const c = [...list]; for (let i = c.length - 1; i > 0; i--) {const j = Math.floor(seeded() * (i + 1)); [c[i], c[j]] = [c[j], c[i]];} picks.push(...c.slice(0, PER));}
   const h = await makeViewer(catalogue); h.system = new Map(catalogue.structures.map(s => [s.id, s.system]));
   let n = 0, bad = 0;
   for (const target of picks) {
