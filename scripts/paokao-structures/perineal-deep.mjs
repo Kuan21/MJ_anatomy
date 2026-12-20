@@ -40,9 +40,10 @@ function ellipsoid(c, rx, ry, rz, rings = 14, seg = 20) {
   for (let i = 0; i < rings; i++) for (let j = 0; j < seg; j++) { const a = i * seg + j, b = i * seg + (j + 1) % seg, c2 = (i + 1) * seg + j, d = (i + 1) * seg + (j + 1) % seg; indices.push(a, c2, b, b, c2, d); }
   return {positions: Float32Array.from(positions), indices: Uint32Array.from(indices)};
 }
-/** A sleeve round a vertical axis through `c` (x, z), from y0 up to y1: inner radius ri, outer radius ro swelling in the middle. */
-function sleeve(c, y0, y1, ri, ro, rings = 10, seg = 28) {
-  const positions = [], indices = [], at = (r, y, j) => [c[0] + r * Math.cos(j / seg * Math.PI * 2), y, c[1] + r * Math.sin(j / seg * Math.PI * 2)];
+/** A sleeve round an axis, from y0 up to y1 (heights of the rings on the axis): inner radius ri, outer radius ro swelling in the middle. `axis(y)` gives the point of the axis at that height and its unit direction;
+ * the rings stay square to it (the female urethra runs down and forward beside the front wall of the vagina, so its sleeve is tilted). For a vertical axis the rings are horizontal circles. */
+function sleeve(axis, y0, y1, ri, ro, rings = 10, seg = 28) {
+  const positions = [], indices = [], at = (r, y, j) => { const {c, t} = axis(y), u = unit(cross(t, [0, 0, 1])), v = cross(u, t), a = j / seg * Math.PI * 2; return [0, 1, 2].map(k => c[k] + r * (Math.cos(a) * u[k] + Math.sin(a) * v[k])); };
   const prof = Array.from({length: rings + 1}, (_, i) => { const t = i / rings; return {y: y0 + (y1 - y0) * t, ro: ri + (ro - ri) * (.55 + .45 * Math.sin(Math.PI * t)) * (i === 0 || i === rings ? .8 : 1)}; });
   for (const p of prof) for (let j = 0; j < seg; j++) positions.push(...at(p.ro, p.y, j));
   for (const p of prof) for (let j = 0; j < seg; j++) positions.push(...at(ri, p.y, j));
@@ -97,7 +98,15 @@ export default function perinealDeep(U, prior) {
     const uret = female ? U.axisAt('Female urethra', .852) : U.axisAt('Urethra', .857, null, .002);
     const vag = female ? U.axisAt('Vagina', .84, null, .002) : null;
     const hole = (c, rx, rz) => ring(24, [rx, rz]).map(([a, b]) => { const p = uv(onPlane(c[0], c[2])); return [p[0] + a, p[1] + b]; });
-    const holes = [hole(uret, female ? .0045 : .0050, female ? .0045 : .0050)]; if (female) holes.push(hole([vag[0], vag[1], vag[2] - .003], .0105, .0070));
+    let holes;
+    if (female) {
+      // The female urethra runs down and forward against the front wall of the vagina tube (both slant), so the two cross the membrane right beside each other and pass through one opening: an ellipse that
+      // contains the cross sections of the two meshes with the plane of the membrane (every vertex of either mesh within 2.5 mm of the plane) and leaves a 1.2 mm margin.
+      const pts = []; for (const P of [urethraMesh, femalePart('Vagina').positions]) for (let i = 0; i < P.length; i += 3) { const q = [P[i], P[i + 1], P[i + 2]]; if (Math.abs(dot(sub(q, O), n)) < .0025) pts.push(uv(q)); }
+      const lo = [0, 1].map(k => Math.min(...pts.map(q => q[k]))), hi = [0, 1].map(k => Math.max(...pts.map(q => q[k]))), cu = (lo[0] + hi[0]) / 2, cv = (lo[1] + hi[1]) / 2;
+      let rx = (hi[0] - lo[0]) / 2 + .0012, rz = (hi[1] - lo[1]) / 2 + .0012; const k = Math.max(1, ...pts.map(q => Math.hypot((q[0] - cu) / rx, (q[1] - cv) / rz))); rx *= k * 1.02; rz *= k * 1.02;
+      holes = [ring(24, [rx, rz]).map(([a, b]) => [cu + a, cv + b])];
+    } else holes = [hole(uret, .0050, .0050)];
     // the membrane: a trapezoid between the rami (top edge at the symphysis, base along the line of the tuberosities), inset 3 mm from the bone
     const tl = uv(TL), tr = uv(TR), sl = uv(SL), sr = uv(SR);
     let contour = [[sr[0] + .003, sr[1]], [sl[0] - .003, sl[1]], [tl[0] - .004, tl[1] - .003], [tr[0] + .004, tr[1] - .003]];
@@ -121,8 +130,21 @@ export default function perinealDeep(U, prior) {
     out.push({name: 'Perineal body', zh: '會陰體', system: 'connective', kind: 'fascia-dense', ...tag, geometry: [{positions: body.positions, indices: body.indices}], card: CARD.body, refs: []});
 
     // the external urethral sphincter: a sleeve round the urethra just above the membrane
-    const base = onPlane(uret[0], uret[2]);
-    out.push({name: 'External urethral sphincter', zh: '尿道外括約肌', system: 'muscular', kind: 'muscle', ...tag, geometry: [sleeve([uret[0], uret[2]], female ? base[1] - .005 : base[1] + .0015, female ? Math.max(base[1] + .003, Math.min(urTop - .001, base[1] + .012)) : base[1] + .012, female ? .0054 : .0044, female ? .0086 : .0078)], card: female ? CARD.sphincter : CARD.sphincterMale, refs: []});
+    // The female urethra is a tilted tube (down and forward along the front wall of the vagina; scripts/prepare-female.mjs builds it from rings of 14 vertices, in order). Its sleeve is put round the middle of the
+    // tube, where the external sphincter lies, and follows the centre line of the rings: from 30 % to 70 % of the length above the lower end (the plane of the membrane does not cross the urethra in the female
+    // pelvis, it lies above the bladder neck over the whole length of the tube).
+    let axisAtY = y => ({c: [uret[0], y, uret[2]], t: [0, 1, 0]}), base = onPlane(uret[0], uret[2]), sphLo = base[1] - (female ? .005 : -.0015), sphHi = female ? Math.max(base[1] + .003, Math.min(urTop - .001, base[1] + .012)) : base[1] + .012;
+    if (female) {
+      const SIDES_PER_RING = 14, nRing = (urethraMesh.length / 3 - 2) / SIDES_PER_RING;
+      if (!Number.isInteger(nRing) || nRing < 4) throw new Error(`perineal deep: the female urethra is not a tube of ${SIDES_PER_RING}-sided rings (${urethraMesh.length / 3} vertices)`);
+      const line = []; for (let r = 0; r < nRing; r++) { const c = [0, 0, 0]; for (let j = 0; j < SIDES_PER_RING; j++) for (let k = 0; k < 3; k++) c[k] += urethraMesh[(r * SIDES_PER_RING + j) * 3 + k] / SIDES_PER_RING; line.push(c); }
+      line.sort((a, b2) => a[1] - b2[1]);   // lowest ring first; the first ring below the bladder neck is the highest straight one, the run between them is what the sleeve follows
+      const straight = line.slice(0, -1);   // the top ring (the bladder neck) bends back to the neck; the sleeve keeps to the straight run
+      const centre = y => { let k = 0; while (k < straight.length - 2 && y > straight[k + 1][1]) k++; return lerp(straight[k], straight[k + 1], (y - straight[k][1]) / (straight[k + 1][1] - straight[k][1])); };
+      axisAtY = y => { const a = centre(y - .0015), b2 = centre(y + .0015), c = centre(y); return {c: [c[0], y, c[2]], t: unit(sub(b2, a))}; };
+      const yL = straight[0][1], yT = straight[straight.length - 1][1]; sphLo = yL + .30 * (yT - yL); sphHi = yL + .70 * (yT - yL); base = centre((sphLo + sphHi) / 2);
+    }
+    out.push({name: 'External urethral sphincter', zh: '尿道外括約肌', system: 'muscular', kind: 'muscle', ...tag, geometry: [sleeve(axisAtY, sphLo, sphHi, female ? .0054 : .0044, female ? .0086 : .0078)], card: female ? CARD.sphincter : CARD.sphincterMale, refs: []});
 
     for (const S of SIDES) {
       const sx = S.sx, T = sx > 0 ? TL : TR, Sy = sx > 0 ? SL : SR, name = (n, zh) => ({name: `${S.w} ${n}`, zh: `${S.zh}${zh}`});
