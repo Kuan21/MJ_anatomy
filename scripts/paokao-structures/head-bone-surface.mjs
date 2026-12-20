@@ -528,9 +528,9 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
     // It is cut into one piece per bone (frontal, the two parietals together, occipital), each checked against the bones it lies on.
     const SSA0 = 18, SSA1 = 199, VAULT = [FR, PL, PR, OCC], ssDir = (a, x) => { const r = a * Math.PI / 180; const d = [x, Math.sin(r), Math.cos(r)]; return mul(d, 1 / len(d)); };
     const ssHit = (a, x) => { let best = null; for (const b of VAULT) { const h = U.rayHit(b, SKULL_C, ssDir(a, x)); if (h) { const r = len(sub(h.point, SKULL_C)); if (!best || r < best.r) best = {r, b}; } } return best; };
-    const NA = 181, NX = 9, A = i => SSA0 + (SSA1 - SSA0) * i / (NA - 1), half = a => (1 + 4.5 * ((a - SSA0) / (SSA1 - SSA0)) ** 1.2) * MM;
+    const NA = 361, NX = 9, A = i => SSA0 + (SSA1 - SSA0) * i / (NA - 1), half = a => { const h = (1 + 4.5 * ((a - SSA0) / (SSA1 - SSA0)) ** 1.2) * MM, e = (SSA1 - a) * 1.7 * MM; return e < h ? h * Math.sqrt(Math.max(0, 1 - ((h - e) / h) ** 2)) : h; };   // the back end is rounded off (a half disc) at the internal occipital protuberance
     const ssGrid = Array.from({length: NA}, (_, i) => Array.from({length: NX}, (_, j) => { const a = A(i), x = half(a) * (2 * j / (NX - 1) - 1) / .1; return {a, x, hit: ssHit(a, x)}; }));
-    const depth = ssGrid.map((row, i) => row.map((c, j) => { let s = 0, n = 0; for (let di = -3; di <= 3; di++) for (let dj = -1; dj <= 1; dj++) { const q = ssGrid[i + di]?.[j + dj]; if (q?.hit) { s += q.hit.r; n++; } } return n ? s / n : null; }));
+    const depth = ssGrid.map((row, i) => row.map((c, j) => { let s = 0, n = 0; for (let di = -6; di <= 6; di++) for (let dj = -1; dj <= 1; dj++) { const q = ssGrid[i + di]?.[j + dj]; if (q?.hit) { s += q.hit.r; n++; } } return n ? s / n : null; }));
     const owner = i => ssGrid[i][(NX - 1) / 2].hit?.b, group = b => b === PL || b === PR ? 'P' : b;
     const ssPiece = g => { const rows = []; for (let i = 0; i < NA; i++) { const o = owner(i), on = k => k >= 0 && k < NA && group(owner(k)) === g; if (!(on(i) || on(i - 1) || on(i + 1))) continue;
       rows.push(ssGrid[i].map((c, j) => add(SKULL_C, mul(ssDir(c.a, c.x), depth[i][j] - .0005)))); } return rows.length > 1 ? U.sheet(rows, .0003) : {positions: new Float32Array(0), indices: new Uint32Array(0)}; };
