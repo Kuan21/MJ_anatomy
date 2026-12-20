@@ -27,7 +27,7 @@ export function leanWorld() {
   const entries = [], bufs = new Map(), buffer = (url, gz) => { if (!bufs.has(url)) { const b = read(url.replace(/^\/models\//, '')); bufs.set(url, gz ? gunzipSync(b) : b); } return bufs.get(url); };
   const atlas = JSON.parse(read('atlas.json')), over = JSON.parse(fs.readFileSync(new URL('app/anatomy-source-overrides.json', root), 'utf8'));
   atlas.parts = atlas.parts.map(p => ({...p, ...(over.parts[p.id] || {})}));
-  for (const p of atlas.parts) entries.push({name: p.name, id: p.id, concept: p.conceptId, system: p.system, load: () => { const b = buffer(atlas.chunks[p.chunk].url); return {positions: f32(b, p.positions, p.vertexCount * 3), indices: u32(b, p.indices, p.indexCount)}; }});
+  for (const p of atlas.parts) entries.push({name: p.name, id: p.id, concept: p.conceptId, system: p.system, kind: p.kind, load: () => { const b = buffer(atlas.chunks[p.chunk].url); return {positions: f32(b, p.positions, p.vertexCount * 3), indices: u32(b, p.indices, p.indexCount)}; }});
   const nerves = JSON.parse(read('nerve-stream.json').toString());
   for (const c of nerves.chunks) for (const m of c.meshes) entries.push({name: m.name.replace(/\.[lr]\.001$/, m.name.endsWith('.l.001') ? '.l' : '.r').replace(/\.001$/, ''), id: m.name, system: 'nervous', raw: m.name, load: () => { const b = buffer(c.url, true); return {positions: f32(b, m.positions, m.vertexCount * 3), indices: u32(b, m.indices, m.indexCount)}; }});
   const cache = new Map();

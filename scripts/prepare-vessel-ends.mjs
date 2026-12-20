@@ -53,7 +53,8 @@ const keptDistance = (plan, p) => { const P = plan.kept.positions, I = plan.kept
 const onRemovedTail = (id, at) => { const plan = groinByIliac.get(id); return !!plan && keptDistance(plan, at) > .0015; };
 const report = [];
 const pieces = [];   // {id, tip, action, geometry}
-const piece = (id, geometry, tip, action) => pieces.push({id, tip, action, geometry});
+// a rebuilt leg artery (scripts/lib/leg-artery-tubes.mjs) is one continuous tube with rounded ends: no connector piece is built on it
+const piece = (id, geometry, tip, action) => { if (!parts.get(id)?.legTube) pieces.push({id, tip, action, geometry}); };
 // Limb vessels get round connectors (12 sides); the rest keep the light 5-sided pieces.
 const {anatomicalRegion} = await regionTools(), limbIds = new Set(atlas.parts.filter(p => ['upper-limb', 'lower-limb'].includes(anatomicalRegion(p))).map(p => p.id));
 // Round connectors: 12 sides on limb vessels and on the vessels of the abdominal and chest wall (the ones in front of the camera there), 8 elsewhere. The light 5-sided prisms of the first version read as faceted, segmented
