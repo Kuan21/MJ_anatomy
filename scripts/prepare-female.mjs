@@ -57,7 +57,7 @@ for (const piece of source.pieces) {
   let cx = 0; for (let i = 0; i < p.length; i += 3) cx += p[i]; cx /= p.length / 3;
   const side = rule[4] ? (cx > 0 ? 'Left' : 'Right') : '';
   const name = rule[4] ? `${side} ${rule[1][0].toLowerCase()}${rule[1].slice(1)}` : rule[1];
-  stream.add({id: `HRAF-${piece.node}`, conceptId: `HRAF-${piece.node}`, name, system: rule[3], sex: 'female', chineseName: (rule[4] ? (side === 'Left' ? '左' : '右') : '') + rule[2], sourceNode: piece.name}, p, ix);
+  stream.add({id: `HRAF-${piece.node}`, conceptId: `HRAF-${piece.node}`, name, system: rule[3], sex: 'female', chineseName: (rule[4] ? (side === 'Left' ? '左' : '右') : '') + rule[2], sourceNode: piece.name, ...(piece.name === 'VH_F_vagina' ? {schematic: true} : {})}, p, ix);
   if (piece.name === 'VH_F_vagina') kept.vagina = p;
   report.push(`${name}: ${welded.indices.length / 3} → ${ix.length / 3} tris`);
 }
