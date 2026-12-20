@@ -9,11 +9,11 @@
     "app/biomechanics-v2/ivc-shift.ts", "app/biomechanics-v2/renal-hilum-depth.json", "app/biomechanics-v2/renal-hilum-shift.ts",
     "public/models/atlas.json", "public/models/body-*.bin", "public/models/facial/facial-stream.json.gz", "public/models/female/female-stream.json.gz",
     "public/models/neck-vessels.json.gz", "public/models/nerve-stream.json", "public/models/serous/serous-stream.json.gz", "public/models/supplement/supplement-stream.json.gz",
-    "public/models/stream/female-*", "public/models/stream/nerves-*", "public/models/stream/serous-*", "public/models/stream/supplement-*",
+    "public/models/stream/facial-*", "public/models/stream/female-*", "public/models/stream/nerves-*", "public/models/stream/serous-*", "public/models/stream/supplement-*",
     "package-lock.json"
   ],
   "outputRoots": ["public/models/paokao", "public/models/stream", "app", "docs", "work"],
   "cleanBefore": ["work/paokao.stamp"],
-  "allowReads": [".sites-runtime/", "node_modules/", "package.json"],
+  "allowReads": [".sites-runtime/", "node_modules/", "package.json", "work/tendon-cuts.v8"],
   "allowWrites": [".sites-runtime/"]
 }
