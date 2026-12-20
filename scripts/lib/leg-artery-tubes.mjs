@@ -121,6 +121,7 @@ const FRAGMENT_GROUPS = [
   {part: /^Distal perforating artery$/, vessels: /^$/},   // joins each dorsal metatarsal artery to its plantar metatarsal artery between the metatarsal heads (the tree has no vessel of its own: built from the two)
   {part: /^Set of common plantar digital arteries$/, vessels: /^$/},   // no vessel of its own: the distal part of each plantar metatarsal artery (the tree runs one tube from the arch to the web space)
 ];
+const FRAGMENT_REACH = .020;   // a tree vessel is built into a set mesh only when the mesh's own vessels run within this distance of it (mean) — a vessel the mesh does not show stays off the site
 const SPLIT_AT = .55;   // the plantar metatarsal artery up to here is the metatarsal artery, beyond it the common plantar digital artery
 const FRAGMENT_VESSELS = /^(dorsal-metatarsal-artery|dorsal-digital-artery|plantar-metatarsal-artery|proper-plantar-digital-artery)-/;
 function fragmentParts(w) {
@@ -169,10 +170,18 @@ export function buildLegArteryTubes({ids = PILOT, fragments = true} = {}) {
   const info = new Map(built.vessels.filter(b => ids.includes(b.id)).map(b => [`${b.id}|${b.side}`, {id: b.id, side: b.side, name: b.name, path: b.path, r0: b.r0, r1: b.r1}]));
   // the vessels of the set meshes: which mesh each belongs to
   const frags = fragments ? fragmentParts(w) : [], fragOf = new Map();
+  // a set vessel is built when the mesh's own vessels run near it (the mesh shows it), or when a built vessel of the set starts on it (its parent); the others are not on the site and are not added
+  const cands = new Map();
   for (const b of built.vessels) {
     if (!fragIds.includes(b.id)) continue;
     const g = FRAGMENT_GROUPS.findIndex(x => x.vessels.test(b.id)), cand = frags.filter(f => f.group === g && f.side === b.side); if (!cand.length) continue;
     const best = cand.map(f => ({f, d: meanNearest(b.path, f.V)})).sort((a, c) => a.d - c.d)[0];
+    if (process.env.LEG_TUBE_LOG) console.log(`set vessel ${b.side} ${b.id} -> ${best.f.id}: ${(best.d * 1000).toFixed(1)} mm`);
+    cands.set(`${b.id}|${b.side}`, {b, best, near: best.d <= FRAGMENT_REACH});
+  }
+  for (const c of [...cands.values()]) if (c.near) for (let par = byId.get(c.b.id)?.parent; par && cands.has(`${par}|${c.b.side}`); par = byId.get(par)?.parent) cands.get(`${par}|${c.b.side}`).near = true;
+  for (const {b, best, near} of cands.values()) {
+    if (!near) continue;
     const common = /^plantar-metatarsal-artery-/.test(b.id) ? frags.filter(f => f.group === 4 && f.side === b.side).map(f => ({f, d: meanNearest(b.path.slice(Math.floor(b.path.length * SPLIT_AT)), f.V)})).sort((a, c) => a.d - c.d)[0] : null;
     info.set(`${b.id}|${b.side}`, {id: b.id, side: b.side, name: b.name, path: b.path, r0: b.r0, r1: b.r1, frag: best.f.id, split: common?.f.id}); fragOf.set(`${b.id}|${b.side}`, best.f.id);
   }
