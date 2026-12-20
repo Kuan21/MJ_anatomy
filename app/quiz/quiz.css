@@ -704,3 +704,6 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .quiz-app.is-keyboard .letters-zh{margin:0 0 6px}
 .quiz-app.is-keyboard .letters-progress{margin:6px 0 0}
 .quiz-app.is-keyboard .letters-actions .quiz-secondary{min-height:38px;padding:6px 12px}
+.letters-settings .letters-abbr,.letters-settings .letters-dots{align-items:flex-start}
+.letters-settings .letters-abbr>span,.letters-settings .letters-dots>span{display:grid;gap:1px}
+.letters-settings .letters-abbr small,.letters-settings .letters-dots small{font-size:10px;color:var(--quiz-muted)}
