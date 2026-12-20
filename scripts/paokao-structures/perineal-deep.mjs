@@ -131,7 +131,7 @@ export default function perinealDeep(U, prior) {
 
     // the external urethral sphincter: a sleeve round the urethra just above the membrane
     // The female urethra is a tilted tube (down and forward along the front wall of the vagina; scripts/prepare-female.mjs builds it from rings of 14 vertices, in order). Its sleeve is put round the middle of the
-    // tube, where the external sphincter lies, and follows the centre line of the rings: from 30 % to 70 % of the length above the lower end (the plane of the membrane does not cross the urethra in the female
+    // tube, where the external sphincter lies, and follows the centre line of the rings: from 45 % to 68 % of the length above the lower end (clear of the external urethral orifice at the lower end) (the plane of the membrane does not cross the urethra in the female
     // pelvis, it lies above the bladder neck over the whole length of the tube).
     let axisAtY = y => ({c: [uret[0], y, uret[2]], t: [0, 1, 0]}), base = onPlane(uret[0], uret[2]), sphLo = base[1] - (female ? .005 : -.0015), sphHi = female ? Math.max(base[1] + .003, Math.min(urTop - .001, base[1] + .012)) : base[1] + .012;
     if (female) {
@@ -142,7 +142,7 @@ export default function perinealDeep(U, prior) {
       const straight = line.slice(0, -1);   // the top ring (the bladder neck) bends back to the neck; the sleeve keeps to the straight run
       const centre = y => { let k = 0; while (k < straight.length - 2 && y > straight[k + 1][1]) k++; return lerp(straight[k], straight[k + 1], (y - straight[k][1]) / (straight[k + 1][1] - straight[k][1])); };
       axisAtY = y => { const a = centre(y - .0015), b2 = centre(y + .0015), c = centre(y); return {c: [c[0], y, c[2]], t: unit(sub(b2, a))}; };
-      const yL = straight[0][1], yT = straight[straight.length - 1][1]; sphLo = yL + .30 * (yT - yL); sphHi = yL + .70 * (yT - yL); base = centre((sphLo + sphHi) / 2);
+      const yL = straight[0][1], yT = straight[straight.length - 1][1]; sphLo = yL + .45 * (yT - yL); sphHi = yL + .68 * (yT - yL); base = centre((sphLo + sphHi) / 2);
     }
     out.push({name: 'External urethral sphincter', zh: '尿道外括約肌', system: 'muscular', kind: 'muscle', ...tag, geometry: [sleeve(axisAtY, sphLo, sphHi, female ? .0054 : .0044, female ? .0086 : .0078)], card: female ? CARD.sphincter : CARD.sphincterMale, refs: []});
 

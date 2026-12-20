@@ -21,9 +21,9 @@ export default function membranousUrethra(U, prior) {
     for (let i = 0; i < P.length; i += 3) { x0 = Math.min(x0, P[i]); x1 = Math.max(x1, P[i]); y0 = Math.min(y0, P[i + 1]); y1 = Math.max(y1, P[i + 1]); z0 = Math.min(z0, P[i + 2]); z1 = Math.max(z1, P[i + 2]); }
     const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, host = female ? 'Female urethra' : 'Urethra';
     // the urethra runs in front of the sphincter too (the penile part): keep to the stretch within 12 mm of the sphincter axis
-    // (in the female the patch lies 2.5 mm off the urethra, above the distal half of the urethra and the external urethral orifice of scripts/paokao-structures/pelvis-organ-regions.mjs (0.7 and 1.5 mm off), which it overlaps along the sphincter)
+    // (in the female the patch lies 1.3 mm off the urethra, above the distal half of the urethra of scripts/paokao-structures/pelvis-organ-regions.mjs (0.7 mm off), which it overlaps along the sphincter; the sphincter (and with it the patch) stops above the external urethral orifice of that file (a ball 4 mm round the lower end))
     const near = p => Math.hypot(p[0] - cx, p[2] - cz) < .012;
-    const geo = U.patchWhere(host, tr => tr.mid[1] >= y0 && tr.mid[1] <= y1 && near(tr.mid), female ? .0025 : .0004, p => p[1] > y0 - .004 && p[1] < y1 + .004 && Math.hypot(p[0] - cx, p[2] - cz) < .02, .0012);
+    const geo = U.patchWhere(host, tr => tr.mid[1] >= y0 && tr.mid[1] <= y1 && near(tr.mid), female ? .0013 : .0004, p => p[1] > y0 - .004 && p[1] < y1 + .004 && Math.hypot(p[0] - cx, p[2] - cz) < .02, .0012);
     out.push({name: 'Membranous urethra', zh: '膜性尿道', system: 'urinary', kind: 'surface', parent: host, sex, geometry: [geo],
       card: {...URETHRA, ...(female ? {} : {note: MALE_NOTE})}, refs: []});
   }
