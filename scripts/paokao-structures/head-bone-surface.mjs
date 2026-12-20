@@ -544,7 +544,9 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
         return ok; };
       return {bone: b, geometry: U.patchWhere(b, tr => { const c = tr.mid.map(m); return c[1] <= rimY(c[0], c[2]) + .5 && inPlan(b, c) && decided(tr.mid); }, .00025, p => { const c = p.map(m); return c[2] < 8 && Math.abs(c[1] - rimY(c[0], c[2])) < 3; }, .0009)};
     };
-    mark('Posterior cranial fossa', '後顱窩', () => FOSSA.map(part), ['', ''], ['', ''], ['', '']);   // no card text here: the card is the checked entry of app/quiz/card-data.ts (app/mj-structure-info.ts, hasOwnMarkText)
+    // the card is the checked entry of app/quiz/card-data.ts (its location sentence, word for word, is the description here; app/mj-structure-info.ts adds its other fields): only the bones are written here
+    mark('Posterior cranial fossa', '後顱窩', () => FOSSA.map(part), ['Occipital bone, the petrous and mastoid parts of both temporal bones and the dorsum sellae of the sphenoid', '枕骨、兩側顳骨岩部與乳突部、蝶骨鞍背'],
+      ['The most posterior and deepest of the three cranial fossae, lying below the tentorium cerebelli and housing the hindbrain', '三個顱窩中最後方、最深的一個，位於小腦幕下方，容納後腦'], ['', '']);
   }
 
   return out;

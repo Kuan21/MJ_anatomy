@@ -513,6 +513,7 @@ function withCardExtras(p:StructureProfile,names:(string|undefined)[]):Structure
  if(!extra||!p.facts)return p;
  const facts=[...p.facts],added:BilingualFact[]=[];
  for(const [label,v] of Object.entries(extra)){
+  if(facts.some(f=>f.valueZh===v.zh))continue;   // the same text is already on the card under another label (a mark's description taken from this entry)
   const fact:BilingualFact={labelEn:EXTRA_LABEL_EN[label]??label,labelZh:label,valueEn:v.en??'',valueZh:v.zh};
   // the quiz text's 來源 of a nerve is the 神經根 field of a schematic nerve card: it replaces it rather than saying the origin twice
   const at=facts.findIndex(f=>f.labelZh===label||(f.labelEn===fact.labelEn&&label!=='所屬關節')||(label==='來源'&&f.labelZh==='神經根'));
@@ -546,12 +547,12 @@ export function withBrainCard(p:StructureProfile,index:Map<string,BrainCardLite>
 }
 /** A landmark or region patch on a bone or organ surface (scripts/paokao-structures/pelvis-regions.mjs …): it keeps its own card. */
 export function isSurfaceMark(part?:{id:string}):boolean{return!!part&&['landmark','region'].includes(PAOKAO[part.id]?.kind??'');}
-/** A surface mark built without card text of its own (the posterior cranial fossa coloured on the skull base) shows the checked card of its name in card-data.ts instead. */
-function hasOwnMarkText(part:{id:string}):boolean{const c=PAOKAO[part.id];return!!c&&[c.origin,c.course,c.supply].some(v=>!!v&&!!(v[0]||v[1]));}
+/** A surface mark whose card gives only its bone and description (no related structures) and whose name has a checked card in card-data.ts (the posterior cranial fossa coloured on the skull base) shows that card's other fields as well. */
+function takesQuizCard(part:{id:string}):boolean{const c=PAOKAO[part.id];return!!c&&!(c.supply&&(c.supply[0]||c.supply[1]))&&!!cardExtraFor(c.name);}
 export function structureProfile(rawName:string,system:SystemId,part?:Part):StructureProfile{
  // A surface mark (a landmark or region patch on a bone or organ) keeps its own card: the quiz card text of a structure that merely shares its name (the arcuate line of
  // the rectus sheath for the arcuate line of the ilium; the pubic symphysis joint for its mark on the pubic bones) is not merged into it.
- let p=isSurfaceMark(part)&&hasOwnMarkText(part!)?structureProfileRaw(rawName,system,part):withCardExtras(structureProfileRaw(rawName,system,part),[part?.name,rawName]);
+ let p=isSurfaceMark(part)&&!takesQuizCard(part!)?structureProfileRaw(rawName,system,part):withCardExtras(structureProfileRaw(rawName,system,part),[part?.name,rawName]);
  const variant=system==='arterial'?ORIGIN_VARIANTS.find(v=>v.test.test((part?.name??rawName).trim())):undefined;
  if(variant&&p.facts){
   const origin:BilingualFact={labelEn:'Origin',labelZh:'來源',valueEn:variant.en,valueZh:variant.zh},at=p.facts.findIndex(f=>f.labelZh==='來源'||f.labelEn==='Origin');
