@@ -100,6 +100,12 @@ function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: Quiz
     setProgress(p => {const next = markStarted(p, keyOf(lesson), today); saveProgress(regionId, next); return next;});
     begin({kind: 'lesson', lesson, title: {en: lesson.en, zh: lesson.zh}, step: 'know', queue: lesson.ids, pos: 0, firsts: [], requeued: false});
   };
+  /** Skip the two learning steps: straight to the pass test (same 80 % bar, spaced review and weak marks). A retest uses a new seed so the order differs. */
+  const startTest = (lesson: Lesson, retest = false) => {
+    setProgress(p => {const next = markStarted(p, keyOf(lesson), today); saveProgress(regionId, next); return next;});
+    const queue = seededShuffle(lesson.ids, `${regionId}:${lesson.key}:test${retest ? `:again${runs.current + 1}` : ''}`);
+    begin({kind: 'lesson', lesson, title: {en: lesson.en, zh: lesson.zh}, step: 'test', queue, pos: 0, firsts: [], requeued: false});
+  };
   const startReview = () => begin({kind: 'review', title: {en: 'Review due today', zh: '今日複習'}, step: 'test', queue: seededShuffle(dueHere, `${regionId}:${today}:review`), pos: 0, firsts: [], requeued: false});
   const leave = () => {setRun(null); setAnswer(null); setFlagged(flaggedOf(regionId));};
 
@@ -181,6 +187,7 @@ function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: Quiz
           {run.kind === 'lesson' && wrong.length > 0 && <button data-slot="quiz-button" className="quiz-primary" onClick={() => reviseWrong(d.wrongIds)}><RotateCcw size={16}/>重溫答錯的 {wrong.length} 個</button>}
           {nextLesson && <button data-slot="quiz-button" className="quiz-primary" onClick={() => startLesson(nextLesson)}>下一關 <ArrowRight size={17}/></button>}
           {run.kind === 'lesson' && <button data-slot="quiz-button" className="quiz-secondary" onClick={() => startLesson(run.lesson!)}>從頭再學這一關</button>}
+          {run.kind === 'lesson' && <button data-slot="quiz-button" className="quiz-secondary" data-action="retest" onClick={() => startTest(run.lesson!, true)}>重考過關測驗</button>}
           <button data-slot="quiz-button" className="quiz-text-button" onClick={leave}>返回關卡地圖</button>
         </div>
       </section>
@@ -282,7 +289,7 @@ function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: Quiz
               <span className="lesson-item-text"><b lang="en">{lesson.en}</b><small lang="zh-Hant">{lesson.zh}</small><em>{lesson.ids.length} 個構造{p?.best ? ` · 最佳 ${p.best}%` : ''}</em>
                 {weak.length > 0 && <span className="learn-weak" title={weak.map(id => structures.get(id)?.name).filter(Boolean).join('、')}><AlertCircle size={12}/>需重溫 {weak.length} 個</span>}</span>
               <span className="lesson-item-side learn-state">{state === 'passed' ? <><Check size={18}/><small>已過關</small></> : state === 'locked' ? <><Lock size={16}/><small>未解鎖</small></> : <><Play size={16}/><small>{started ? '進行中' : '開始'}</small></>}</span>
-            </button></li>;
+            </button>{state !== 'locked' && <button data-slot="quiz-button" className="lesson-direct" data-action="direct-test" aria-label={`${lesson.zh}：直接考過關測驗`} onClick={() => startTest(lesson)}>直接考過關測驗<small>跳過認識與練習</small></button>}</li>;
           })}</ol>
         </section>;
       })}
