@@ -34,7 +34,7 @@ const resweepEnds = (() => { try { return JSON.parse(fs.readFileSync(file('work/
 const onNewTube = (id, p) => {
   // only the two ends of the new tube: the audits read the delivered tube (scripts/lib/full-atlas.mjs), so the ends the source showed along the way (stubs of side branches the sweep dropped) are not ends any more; a bridge built for one of them
   // curls back on itself beside the vein (the knot of stacked green collars at the right inferior gluteal vein)
-  const t = resweepEnds[id]; return !t || t.ends.some(e => Math.hypot(p[0] - e[0], p[1] - e[1], p[2] - e[2]) < .012);
+  const t = resweepEnds[id]; return !t || t.ends.some(e => Math.hypot(p[0] - e[0], p[1] - e[1], p[2] - e[2]) < (t.tol ?? .012));
 };
 const rows = auditEnds().filter(r => onNewTube(r.id, r.at)), plan = process.env.MJ_NO_TIP_SHAPE ? {tapers: [], buried: []} : await planTips(rows), shapedTips = new Set([...plan.tapers.filter(t => !unshaped.has(tipKey(t.row))), ...plan.buried].map(t => t.row)), parts = new Map(atlas.parts.map(p => [p.id, p])), cache = new Map();
 /** Welded surface graph of a vessel mesh (cached). */
@@ -45,7 +45,7 @@ function surface(id) {
 const endFrame = (id, tip) => endFrameOf(surface(id), tip);
 
 // The groin plans (scripts/lib/groin-weld.mjs): the tail of each external iliac mesh beyond the femoral top is cut off in the stream step, so the ends that lay on it do not exist any more.
-const groinPlanList = (process.env.MJ_NO_GROIN ? [] : groinPlans(atlas.parts.filter(q => q.system === 'arterial' || q.system === 'venous').map(q => ({id: q.id, name: q.name})), id => { const g = geom(parts.get(id)); return {positions: g.pos, indices: g.idx}; })).filter(q => q.status === 'ok').filter(q => !parts.get(q.iId)?.legTube && !parts.get(q.fId)?.legTube);   // an artery rebuilt as one continuous tube (scripts/lib/leg-artery-tubes.mjs) has no cut tail and needs no weld
+const groinPlanList = (process.env.MJ_NO_GROIN ? [] : groinPlans(atlas.parts.filter(q => q.system === 'arterial' || q.system === 'venous').map(q => ({id: q.id, name: q.name})), id => { const g = geom(parts.get(id)); return {positions: g.pos, indices: g.idx}; })).filter(q => q.status === 'ok').filter(q => !resweepEnds[q.iId]?.leg && !resweepEnds[q.fId]?.leg);   // an artery rebuilt as one continuous tube (scripts/lib/leg-artery-tubes.mjs) has no cut tail and needs no weld
 const groinByIliac = new Map(groinPlanList.map(q => { const g = geom(parts.get(q.iId)), kept = cutBeyondPlane(g.pos, g.idx, null, q.plane.n, q.plane.d, 3, q.plane.clip); return [q.iId, {...q, kept}]; }));
 /** Distance from a point to the mesh that is left of an external iliac vessel after the cut. */
 const keptDistance = (plan, p) => { const P = plan.kept.positions, I = plan.kept.indices; let m = Infinity; for (let t = 0; t < I.length; t += 3) { const d = triDist(p, [P[I[t] * 3], P[I[t] * 3 + 1], P[I[t] * 3 + 2]], [P[I[t + 1] * 3], P[I[t + 1] * 3 + 1], P[I[t + 1] * 3 + 2]], [P[I[t + 2] * 3], P[I[t + 2] * 3 + 1], P[I[t + 2] * 3 + 2]]); if (d < m) m = d; } return m; };
@@ -54,7 +54,7 @@ const onRemovedTail = (id, at) => { const plan = groinByIliac.get(id); return !!
 const report = [];
 const pieces = [];   // {id, tip, action, geometry}
 // a rebuilt leg artery (scripts/lib/leg-artery-tubes.mjs) is one continuous tube with rounded ends: no connector piece is built on it
-const piece = (id, geometry, tip, action) => { if (!parts.get(id)?.legTube) pieces.push({id, tip, action, geometry}); };
+const piece = (id, geometry, tip, action) => { if (!resweepEnds[id]?.leg) pieces.push({id, tip, action, geometry}); };
 // Limb vessels get round connectors (12 sides); the rest keep the light 5-sided pieces.
 const {anatomicalRegion} = await regionTools(), limbIds = new Set(atlas.parts.filter(p => ['upper-limb', 'lower-limb'].includes(anatomicalRegion(p))).map(p => p.id));
 // Round connectors: 12 sides on limb vessels and on the vessels of the abdominal and chest wall (the ones in front of the camera there), 8 elsewhere. The light 5-sided prisms of the first version read as faceted, segmented
@@ -189,7 +189,7 @@ const RENAL_VESSELS = /^Right renal vein$/;   // the one connector that is close
 for (const row of rows) {
   if (onRemovedTail(row.id, row.at)) continue;   // the end was on the tail of an external iliac vessel that the stream step cut off
   // a rebuilt leg artery (scripts/lib/leg-artery-tubes.mjs) is one continuous tube: its ends are rounded in the tube itself, so no connector is planned at them (the motion test still measures them as ends)
-  const frame = row.kind === 'joined' || parts.get(row.id)?.legTube ? null : endFrame(row.id, row.at);
+  const frame = row.kind === 'joined' || resweepEnds[row.id]?.leg ? null : endFrame(row.id, row.at);
   let action = row.kind === 'joined' ? 'joined' : 'enters';
   if (frame) {
     const gap = row.toSameMm <= GAP_MM && row.closest, inTissue = row.toTissueMm <= 4;

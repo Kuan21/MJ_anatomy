@@ -20,8 +20,8 @@ export const HIP_LEVEL=.93,ARM_X=.2;
 /** The vessels of the pelvis and perineum by name (scripts/lib/vessel-tip-plan.mjs has the same list: change both together). */
 /** The superficial circumflex iliac vein leaves the great saphenous vein at the saphenous opening (which follows the thigh) and runs up to the iliac crest: it is not a pelvic vessel, so it does not get the 70 mm lift (its groin end then follows the saphenous vein). */
 export const SAPHENOUS_TRIBUTARIES=/\bsuperficial circumflex iliac vein\b/i;
-/** The external iliac artery runs on to the groin and becomes the femoral artery there: it takes the same hip blend as the femoral artery below it (no lift), so the joint ring of the two rebuilt tubes moves as one. */
-export const GROIN_TRUNK=/\bexternal iliac artery\b/i;
+/** The external iliac artery runs on to the groin and becomes the femoral artery there, and the external pudendal arteries leave the femoral artery in the femoral triangle: they take the same hip blend as the femoral artery (no lift), so the joint of the rebuilt tubes and the branch roots move as one. */
+export const GROIN_TRUNK=/\b(external iliac artery|external pudendal arter)/i;
 export const PELVIC_VESSELS=/iliac|gluteal|pudendal|obturator|sacral|vesical|rectal|uterine|vaginal|ovarian|testicular|prostat|penile|clitoral|perineal|iliolumbar|labial|scrotal|bulb|crural/i,PELVIC_VESSEL_LIFT=.07;
 export function inferredLimb(center:{x:number;y:number}):'leftLeg'|'rightLeg'|'arm'|undefined{
  if(center.y<HIP_LEVEL&&Math.abs(center.x)<ARM_X)return center.x>=0?'leftLeg':'rightLeg';
