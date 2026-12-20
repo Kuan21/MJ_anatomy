@@ -39,7 +39,7 @@ const same=(a,b,eps=1e-6)=>a&&b&&a.length===b.length&&a.every((v,i)=>Math.abs(v-
   // out-of-view hint
   if(farName){await searchPick(farName);const hint=await p.locator('.out-of-view-hint').count();ok(`${tag}: out-of-view hint for ${farName}`,hint===1);await unchanged(`${tag} far search`,before);await shot(`${tag}-3-out-of-view-hint`);await searchPick(name);}
   // Focus
-  await real(p.locator('.detail-actions button[title="Focus / 放大"]'));await p.waitForTimeout(3000);
+  await real(p.locator('.sel-toolbar button[data-tool="focus"]'));await p.waitForTimeout(3000);
   const after=await cam();ok(`${tag}: Focus moves the camera`,!same(after.c,before.c));
   await inFree(tag,ids??[]);await shot(`${tag}-4-focus`);
  };

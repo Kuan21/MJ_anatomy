@@ -41,7 +41,8 @@ const spaceItem = page.slice(page.indexOf('const pickSpaceItem='), page.indexOf(
 assert.ok(!/cameraFocus/.test(spaceItem), 'a dissection-panel item only selects');
 assert.match(fn(page, 'focusSelected'), /withCameraFocus/, 'the Focus button asks for the camera move');
 assert.ok(!/isolate:true/.test(fn(page, 'focusSelected')), 'Focus does not isolate');
-assert.equal((page.match(/onClick=\{focusSelected\}/g) ?? []).length, 2, 'both Focus buttons (part, nerve) use focusSelected');
+assert.equal((page.match(/onClick=\{focusSelected\}/g) ?? []).length, 1, 'the nerve card Focus button uses focusSelected');
+assert.match(page, /if\(id==='focus'\)return focusSelected\(\)/, 'the toolbar Aim button (key F) uses focusSelected');
 assert.match(page, /不在目前視野，按 Focus 查看/, 'out-of-view hint on the info card');
 const heartViewer = fs.readFileSync('app/organ/heart-viewer.ts', 'utf8');
 const update = heartViewer.slice(heartViewer.indexOf('const update = '), heartViewer.indexOf('const pickAt ='));

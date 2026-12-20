@@ -2,6 +2,7 @@ import {createNeckVessels,type NeckVesselData} from './biomechanics-v2/neck-vess
 import {createJointAnatomy} from './biomechanics-v2/joint-anatomy';
 import {shiftSubclavianPart,isSubclavianPart} from './biomechanics-v2/subclavian-shift';
 import {shiftHilumPart,isHilumPart} from './biomechanics-v2/renal-hilum-shift';
+import {shiftIvcPart,isIvcPart} from './biomechanics-v2/ivc-shift';
 import {useEffect,useRef} from 'react';
 import * as T from 'three';
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
@@ -679,11 +680,14 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
    if(disposed)return;
    const groups=new Map<string,T.BufferGeometry[]>(),pendingPickers=new Map<number,T.Mesh>();let partOrdinal=0;
    for(const {p,i} of chunkParts[ci]){
-    const g=new T.BufferGeometry(),decoded=positionArray(buffer,p),unshifted=isSubclavianPart(p.id)||isHilumPart(p.id)?decoded.slice():undefined;
+    const g=new T.BufferGeometry(),decoded=positionArray(buffer,p),unshifted=isSubclavianPart(p.id)||isHilumPart(p.id)||isIvcPart(p.id)?decoded.slice():undefined;
     // HN-23: the subclavian arteries and the branches that arise from them are moved back into the interscalene gap at load (never in the source data); the part's box and centre follow
     // AB-01: at the renal hilum the veins are moved forward, the arteries back and the renal pelvis slightly back at load (never in the source data); the part's box and centre follow
     // (the motion bindings get the unshifted source positions, as for HN-23)
-    if(shiftSubclavianPart(p.id,decoded)||shiftHilumPart(p.id,decoded)){bounds[i].setFromArray(decoded);bounds[i].getCenter(centers[i]);}
+    // the back wall of the inferior vena cava is moved forward off the L1–L3 vertebral bodies at load (never in the source data), so the right lumbar splanchnic nerves pass behind it;
+    // the right renal and suprarenal veins move with it at their junctions, after their own hilum shift (both apply to the right renal vein)
+    const hilumOrSubclavian=shiftSubclavianPart(p.id,decoded)||shiftHilumPart(p.id,decoded);
+    if(shiftIvcPart(p.id,decoded)||hilumOrSubclavian){bounds[i].setFromArray(decoded);bounds[i].getCenter(centers[i]);}
     g.setAttribute('position',new T.BufferAttribute(decoded,3));
     // GPU normalized signed-short normals keep the complete atlas compact in memory.
     g.setAttribute('normal',new T.BufferAttribute(normalArray(buffer,p),3,true));g.setIndex(new T.BufferAttribute(indexArray(buffer,p),1));
