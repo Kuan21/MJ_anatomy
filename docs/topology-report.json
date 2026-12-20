@@ -622,13 +622,13 @@
  {
   "child": "Right medial circumflex femoral artery",
   "parent": "Right deep femoral artery",
-  "gapMm": 0,
+  "gapMm": 0.2,
   "status": "ok"
  },
  {
   "child": "Left medial circumflex femoral artery",
   "parent": "Left deep femoral artery",
-  "gapMm": 0,
+  "gapMm": 0.2,
   "status": "ok"
  },
  {

@@ -50,7 +50,7 @@ export default function lowerLimb(U) {
       art(S, `${S.w} deep femoral artery`, 'medial circumflex femoral artery', '旋股內側動脈',
         ['Deep femoral artery (sometimes the femoral artery)', '股深動脈（有時來自股動脈）'],
         ['Winds backwards round the medial side of the femoral neck between pectineus and iliopsoas, then passes above quadratus femoris to the trochanteric fossa', '繞股骨頸內側向後，經恥骨肌與髂腰肌之間，再越過方形股肌上緣到轉子窩'],
-        ['Femoral head and neck (retinacular arteries) and the adjacent muscles', '股骨頭、頸（支持帶動脈）與鄰近肌肉'], [{pts: [o, P(S.sx * .0460, .8784, .0031), P(S.sx * .0524, .8893, -.0059), P(S.sx * .0871, .8868, -.0229), end], r: [.0022, .0012], samples: 24}], {cap: 2500});
+        ['Femoral head and neck (retinacular arteries) and the adjacent muscles', '股骨頭、頸（支持帶動脈）與鄰近肌肉'], [{pts: [o, P(S.sx * .0460, .8784, .0031), P(S.sx * .0524, .8893, -.0059), P(S.sx * .0871, .8868, -.0229), end], r: [.0022, .0012], samples: 30}], {cap: 2500});
     }
     // Lateral circumflex femoral artery → ascending and transverse branches.
     {
