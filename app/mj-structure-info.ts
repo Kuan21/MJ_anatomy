@@ -508,12 +508,12 @@ export function cardExtraFor(...names:(string|undefined)[]){
  return undefined;
 }
 /** Main-atlas cards and quiz cards share one text: a field written in card-data.ts replaces the same field of the profile, the other fields are added before the model note. Structures without card text are left as they are. */
-function withCardExtras(p:StructureProfile,names:(string|undefined)[]):StructureProfile{
+function withCardExtras(p:StructureProfile,names:(string|undefined)[],skipSame=false):StructureProfile{
  const extra=cardExtraFor(...names);
  if(!extra||!p.facts)return p;
  const facts=[...p.facts],added:BilingualFact[]=[];
  for(const [label,v] of Object.entries(extra)){
-  if(facts.some(f=>f.valueZh===v.zh))continue;   // the same text is already on the card under another label (a mark's description taken from this entry)
+  if(skipSame&&facts.some(f=>f.valueZh===v.zh))continue;   // a mark's description taken word for word from this entry is not shown a second time
   const fact:BilingualFact={labelEn:EXTRA_LABEL_EN[label]??label,labelZh:label,valueEn:v.en??'',valueZh:v.zh};
   // the quiz text's 來源 of a nerve is the 神經根 field of a schematic nerve card: it replaces it rather than saying the origin twice
   const at=facts.findIndex(f=>f.labelZh===label||(f.labelEn===fact.labelEn&&label!=='所屬關節')||(label==='來源'&&f.labelZh==='神經根'));
@@ -552,7 +552,7 @@ function takesQuizCard(part:{id:string}):boolean{const c=PAOKAO[part.id];return!
 export function structureProfile(rawName:string,system:SystemId,part?:Part):StructureProfile{
  // A surface mark (a landmark or region patch on a bone or organ) keeps its own card: the quiz card text of a structure that merely shares its name (the arcuate line of
  // the rectus sheath for the arcuate line of the ilium; the pubic symphysis joint for its mark on the pubic bones) is not merged into it.
- let p=isSurfaceMark(part)&&!takesQuizCard(part!)?structureProfileRaw(rawName,system,part):withCardExtras(structureProfileRaw(rawName,system,part),[part?.name,rawName]);
+ let p=isSurfaceMark(part)&&!takesQuizCard(part!)?structureProfileRaw(rawName,system,part):withCardExtras(structureProfileRaw(rawName,system,part),[part?.name,rawName],isSurfaceMark(part));
  const variant=system==='arterial'?ORIGIN_VARIANTS.find(v=>v.test.test((part?.name??rawName).trim())):undefined;
  if(variant&&p.facts){
   const origin:BilingualFact={labelEn:'Origin',labelZh:'來源',valueEn:variant.en,valueZh:variant.zh},at=p.facts.findIndex(f=>f.labelZh==='來源'||f.labelEn==='Origin');
