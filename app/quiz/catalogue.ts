@@ -5,7 +5,7 @@ import {headNeckSection, type HeadNeckLayer} from './headneck';
 import {ORGAN_IDS, type OrganId} from '../organ/organ-ids';
 import {organQuizRegion} from './organs';
 import type {EarLayer} from './ear';
-import type {EyeLayer} from './eye';
+import {EYE_CORE, type EyeLayer} from './eye';
 import {abdomenSection, pelvisSection, type TrunkLayer} from './trunk';
 export type QuizSystem = 'skeletal' | 'muscular' | 'tendon' | 'nervous' | 'arterial' | 'venous' | 'cardiac' | 'respiratory' | 'brain' | 'headorgan' | 'ear' | 'eye' | 'trunkorgan' | 'joint' | 'space' | 'viscera';
 export type QuizRegionId = 'lower-limb' | 'upper-limb' | 'thorax' | 'back' | 'heart' | 'lung' | 'brain' | 'ear' | 'eye' | 'head-neck' | 'head' | 'neck' | 'abdomen' | 'pelvis' | OrganId;
@@ -444,6 +444,8 @@ export interface QuizSettings {
   side: QuizSide;
   /** 'all' (the default, every question) or 'summary' (only structures in the summary scope, see app/mj-scope.ts). Levels 1 and 2 both read it through questionPool. */
   scope?: 'all' | 'summary';
+  /** 「延伸範圍」: also ask the structures of a region that are outside its default range (see extendedOnly); off by default. */
+  extended?: boolean;
   count: number;
 }
 
@@ -673,8 +675,18 @@ export function classifySections(region: QuizRegionId, name: string, bounds: Bou
   return region === 'upper-limb' ? upperSections(name, bounds) : region === 'thorax' ? thoraxSections(name, bounds, system) : lowerSections(name, bounds);
 }
 
+/** The default range of a region, where one is set: the eye model asks only EYE_CORE unless 「延伸範圍」 is on. Every other structure keeps its usual range. */
+const CORE: Partial<Record<string, ReadonlySet<string>>> = {'Eye atlas': new Set(EYE_CORE)};
+/** A structure asked only with 「延伸範圍」 on. */
+export const extendedOnly = (s: Pick<QuizStructure, 'name' | 'source'>) => {const core = s.source ? CORE[s.source] : undefined; return !!core && !core.has(s.name);};
+/** In the summary scope: the default range of a region that has one, else the scope of app/mj-scope.ts. */
+const inSummary = (s: QuizStructure) => {const core = s.source ? CORE[s.source] : undefined; return core ? core.has(s.name) : scopeOf(s.name, [s.id, ...s.meshIds]) === 'summary';};
+/** The regions that have a default range, and what 「延伸範圍」 adds there (shown beside the switch; the choosers show the switch only when one of these is chosen). */
+export const EXTENDED_NOTE: Partial<Record<QuizRegionId, string>> = {eye: '眼球、眼瞼與淚道、其他眶骨與孔裂、視覺路徑'};
+/** Does any structure of the catalogue need 「延伸範圍」? (the choosers show the switch only then) */
+export const extendedCount = (catalogue: QuizCatalogue) => catalogue.structures.filter(s => !s.contextOnly && extendedOnly(s)).length;
 export function questionPool(catalogue: QuizCatalogue, settings: QuizSettings, level: 1 | 3 = 1): QuizStructure[] {
-  return catalogue.structures.filter(s => askedAtLevel(s, level) && (settings.scope !== 'summary' || scopeOf(s.name, [s.id, ...s.meshIds]) === 'summary') && (settings.categories ? settings.categories.includes(categoryOf(s)) : settings.systems.includes(s.system)) && s.sections.length > 0
+  return catalogue.structures.filter(s => askedAtLevel(s, level) && (settings.extended || !extendedOnly(s)) && (settings.scope !== 'summary' || inSummary(s)) && (settings.categories ? settings.categories.includes(categoryOf(s)) : settings.systems.includes(s.system)) && s.sections.length > 0
     && (settings.side === 'both' || s.side === 'midline' || settings.side === s.side)
     && (settings.sections?.length ? settings.sections.includes('all') || s.sections.some(x => settings.sections!.includes(x)) : settings.section === 'all' || s.sections.includes(settings.section)));
 }

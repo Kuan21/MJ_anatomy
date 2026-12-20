@@ -704,3 +704,8 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .quiz-app.is-keyboard .letters-zh{margin:0 0 6px}
 .quiz-app.is-keyboard .letters-progress{margin:6px 0 0}
 .quiz-app.is-keyboard .letters-actions .quiz-secondary{min-height:38px;padding:6px 12px}
+/* 「包括延伸範圍」: the default range of a region (the eye) and what the switch adds */
+.setup-extended{align-items:flex-start;padding-top:4px}
+.setup-extended input{flex:none;margin-top:2px}
+.setup-extended>span{display:grid;gap:2px;font-size:12px;font-weight:600}
+.setup-extended small{font-size:11px;font-weight:400;color:var(--quiz-muted,#6b6b6b);line-height:1.5}

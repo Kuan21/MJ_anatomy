@@ -4,7 +4,7 @@ import {ORGAN_IDS} from '../organ/organ-ids';
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {AlertCircle, ArrowLeft, ArrowRight, Check, CheckCircle2, ChevronRight, Eye, Layers, Maximize2, Pencil, RotateCcw, Shuffle, Target, Trash2, X, XCircle} from 'lucide-react';
 import {fetchModelBuffer} from '../model-download';
-import {QUIZ_CATEGORIES, isRightPick, categoryOf, QUIZ_REGIONS, QUIZ_SYSTEMS, learnHashOf, questionPool, type QuizCatalogue, type QuizCategory, type QuizRegionId, type QuizSettings, type QuizStructure} from './catalogue';
+import {EXTENDED_NOTE, QUIZ_CATEGORIES, isRightPick, categoryOf, QUIZ_REGIONS, QUIZ_SYSTEMS, learnHashOf, questionPool, type QuizCatalogue, type QuizCategory, type QuizRegionId, type QuizSettings, type QuizStructure} from './catalogue';
 import {createSession, recordAnswer, recordHand, recordLetters, recordTyped, retryMistakes, sessionOf, type QuizSession} from './engine';
 import {LettersAnswered, LettersBurst, LettersPractice, LettersSwitch, useKeyboardFit, useLetterSettings, type LettersFinish} from './letters-ui';
 import {HandAnswered, HandCompare, HandwritingPad, WritingSwitch, GRADE_LABEL, useWritingMode, type PadHandle} from './handwriting-ui';
@@ -15,6 +15,7 @@ import {addMistakes, clearMistakes, loadMistakes, migrateMistakes, scopeOf} from
 import {QuizScene, Name, AnswerCard, NameFeedback} from './parts';
 import {ModeNav} from './mode-nav';
 import {settingsFor, type QuizPlan} from './setup';
+import {ExtendedToggle} from './setup-parts';
 export interface BlockResult {region: QuizRegionId; total: number; answered: number; correct: number; wrongIds: string[]; names: Record<string, {name: string; chinese?: string}>; /** 逐字練習: names answered that way, their wrong letters and hints. */ letters?: {questions: number; wrong: number; hints: number}}
 import {neighbourShade, type QuizView} from './viewer';
 import './quiz.css';
@@ -222,11 +223,12 @@ export default function RegionQuiz({region: regionId = 'lower-limb', block}: {re
           <fieldset className="quiz-scope-field"><legend>範圍 <small>Scope</small></legend><div className="quiz-segmented">{([['all', '包括延伸', 'Summary and extended'], ['summary', '只考摘要範圍', 'Summary only']] as const).map(([id, label, en]) => <button data-slot="quiz-button" key={id} data-scope={id} aria-pressed={(settings.scope ?? 'all') === id} title={en} onClick={() => setSettings(s => ({...s, scope: id}))}>{label}</button>)}</div></fieldset>
           {<fieldset><legend>每回題數</legend><div className="quiz-segmented">{(level === 3 ? LEVEL3_COUNTS : [10, 20, 9999]).map(n => <button data-slot="quiz-button" key={n} aria-pressed={settings.count === n} onClick={() => setSettings(s => ({...s, count: n}))}>{n === 9999 ? '全部' : n}</button>)}</div></fieldset>}
         </div>
+        <ExtendedToggle regions={[regionId]} checked={settings.extended === true} onChange={extended => setSettings(s => ({...s, extended}))}/>
         {level === 3 && <div className="quiz-options-row quiz-naming-options">
           <fieldset><legend>作答語言 <small>Language</small></legend><div className="quiz-segmented">{([['en', '英文'], ['zh', '中文'], ['any', '任一']] as const).map(([id, label]) => <button data-slot="quiz-button" key={id} aria-pressed={language === id} onClick={() => setLanguage(id)}>{label}</button>)}</div></fieldset>
           {sided && <fieldset><legend>左右側 <small>Side</small></legend><label className="quiz-context-toggle"><input type="checkbox" checked={needSide} onChange={e => setNeedSide(e.target.checked)}/>需要答出左右</label></fieldset>}
         </div>}
-        {catalogue && <p className={`quiz-pool-note quiz-scope-count ${pool.length ? '' : 'is-empty'}`} role="status" aria-live="polite" data-count={pool.length}>{pool.length ? <>此範圍共 <b>{pool.length}</b> 題</> : '此範圍暫無題目'}{level === 3 && allInScope !== pool.length && <> （第一級共 {allInScope} 題）</>}</p>}
+        {catalogue && <p className={`quiz-pool-note quiz-scope-count ${pool.length ? '' : 'is-empty'}`} role="status" aria-live="polite" data-count={pool.length}>{pool.length ? <>此範圍共 <b>{pool.length}</b> 題</> : `此範圍暫無題目${!settings.extended && EXTENDED_NOTE[regionId] ? '，可勾選「包括延伸範圍」' : ''}`}{level === 3 && allInScope !== pool.length && <> （第一級共 {allInScope} 題）</>}</p>}
         {catalogue && savedHere.length > 0 && <div className="quiz-saved-row"><AlertCircle size={15}/><span>錯題本（{level === 1 ? '第一級' : '第二級'}）：{savedHere.length} 題</span><button data-slot="quiz-button" className="quiz-secondary" onClick={() => begin(sessionOf(savedHere))}><RotateCcw size={14}/>只練錯題</button><button data-slot="quiz-button" className="quiz-text-button" onClick={() => {clearMistakes(scope); setSaved([]);}}><Trash2 size={14}/>清除</button></div>}
         {catalogueError && <div className="quiz-error" role="alert">{catalogueError}<button data-slot="quiz-button" onClick={() => setCatalogueRetry(n => n + 1)}>重新載入目錄</button></div>}
         <div className="quiz-start-row"><p>{!catalogue ? '正在準備題庫…' : !pool.length ? '請調整部位、題目範圍或左右側。' : `本回 ${Math.min(settings.count, pool.length)} 題 · ${pool.length} 個可練習構造`}</p><button data-slot="quiz-button" className="quiz-primary" disabled={!pool.length} onClick={() => begin(createSession(pool, settings.count))}>開始測驗 <ArrowRight size={18}/></button></div>

@@ -42,3 +42,19 @@ export const EYE_NAME_ROWS: Record<string, {en?: string[]; zh?: string[]}> = {
   'oculomotor nerve': {en: ['CN III', 'third cranial nerve'], zh: []},
   'supraorbital foramen': {en: ['supraorbital notch'], zh: ['眶上切跡']},
 };
+
+/**
+ * The eye structures asked by default (學習, Quiz and the mock exam): the contents of the orbit that the course requires (extra-ocular muscles, common tendinous ring, lacrimal gland, the nerves,
+ * artery and veins of the orbit, optic nerve, zygomatic bone and the openings of the orbit). Every other structure of the eye model (the eyeball, the eyelids, the lacrimal passages, the other
+ * orbital bones and openings, the visual pathway) is asked only when 「延伸範圍」 is switched on. Names as in app/mj-eye-atlas.ts and app/mj-eye-openings.ts (decided by the owner 2026-12-20).
+ */
+export const EYE_CORE: readonly string[] = [
+  // muscles, ring, gland
+  'Superior rectus', 'Inferior rectus', 'Medial rectus', 'Lateral rectus', 'Superior oblique', 'Inferior oblique', 'Levator palpebrae superioris', 'Common tendinous ring', 'Lacrimal gland',
+  // nerves
+  'Oculomotor nerve', 'Superior branch of oculomotor nerve', 'Inferior branch of oculomotor nerve', 'Trochlear nerve', 'Abducens nerve', 'Ophthalmic nerve', 'Frontal nerve', 'Supraorbital nerve',
+  'Supratrochlear nerve', 'Infraorbital nerve', 'Lacrimal nerve', 'Nasociliary nerve', 'Ciliary ganglion', 'Short ciliary nerve', 'Long ciliary nerve', 'Infratrochlear nerve',
+  'Anterior ethmoidal nerve', 'Posterior ethmoidal nerve',
+  // vessels, optic nerve, bone, openings
+  'Ophthalmic artery', 'Superior ophthalmic vein', 'Inferior ophthalmic vein', 'Optic nerve', 'Zygomatic bone', 'Optic canal', 'Superior orbital fissure', 'Supraorbital foramen', 'Infraorbital foramen',
+];
