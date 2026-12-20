@@ -144,7 +144,7 @@ const tube = (pts, radius, sides = 14) => {
 {
   const vagina = kept.vagina, neck = centroid(merged(vis(/urinary_bladder_neck/)).positions);
   const frontAt = y => { let z = -Infinity; for (let i = 0; i < vagina.length; i += 3) if (Math.abs(vagina[i + 1] - y) < .003 && Math.abs(vagina[i] - neck[0]) < .012) z = Math.max(z, vagina[i + 2]); return z; };
-  let yEnd = Infinity; for (let i = 1; i < vagina.length; i += 3) yEnd = Math.min(yEnd, vagina[i]); yEnd += .004;
+  let yEnd = Infinity; for (let i = 1; i < vagina.length; i += 3) yEnd = Math.min(yEnd, vagina[i]); yEnd += .0015;   // the urethra ends at the vestibule plane, just inside the lower end of the vagina
   const pts = []; for (let k = 0; k <= 8; k++) { const y = neck[1] + (yEnd - neck[1]) * k / 8, z = k === 0 ? neck[2] : Math.max(frontAt(y), -Infinity) + .0045; pts.push([neck[0], y, Number.isFinite(z) ? z : neck[2]]); }
   await addMesh({name: 'Female urethra', system: 'urinary', chineseName: '女性尿道', schematic: true}, tube(pts, .003), 1200);
 }

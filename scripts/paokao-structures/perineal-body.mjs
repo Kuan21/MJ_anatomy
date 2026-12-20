@@ -40,9 +40,10 @@ const gauss = (d, s) => Math.exp(-(d * d) / (2 * s * s)), smooth = (a, b, x) => 
  * @param rear    atlas meshes that lie behind it: rectum, external anal sphincter
  * @param frontZMax  only points of the front structures behind this z count (the male shaft of the penis, in front of the bulb, must not)
  * @param yBase   height of the base (m);  @param yApex  height of the apex (m)
+ * @param anchorFront  0..1: how far the wedge stays against the front structure as it thins (the female: mostly, so that it still rests on the back wall of the vagina where the vagina ends high above the base)
  * @param limits  {rearMax}: the rear boundary is taken from rear points at least this far behind the front boundary (m), to ignore the far wall of the anal canal
  */
-export function perinealBody({front, rear, yBase, yApex, frontZMax = Infinity, rings = 44, around = 44}) {
+export function perinealBody({front, rear, yBase, yApex, frontZMax = Infinity, rings = 44, around = 44, anchorFront = 0}) {
   const STEP = .0005, rows = Math.ceil((yApex - yBase) / STEP) + 1, PLANES = [-.010, -.0075, -.005, -.0025, 0, .0025, .005, .0075, .010];
   // the body must not sink into a neighbour anywhere across its width: its front stays behind the back-most point of the front structures over all planes, its rear in front of the front-most point of the rear ones
   const f = midlineProfile(front, yBase, rows, STEP, PLANES, frontZMax), r = midlineProfile(rear, yBase, rows, STEP, PLANES);
@@ -54,7 +55,7 @@ export function perinealBody({front, rear, yBase, yApex, frontZMax = Infinity, r
     const t = (i + .5) / rings, y = yBase + H * t;
     let zf = sample(zFront, y) - .0001, zr = sample(zRear, y) + .0001;   // it rests on both neighbours (0.1 mm clear)
     if (zf - zr < .005) { const m = (zf + zr) / 2; zf = m + .0025; zr = m - .0025; }
-    const zc = (zf + zr) / 2, taper = 1 - .62 * smooth(.30, 1, t), hd = (zf - zr) / 2 * taper;   // the wedge thins towards its apex
+    const taper = 1 - .62 * smooth(.30, 1, t), hd = (zf - zr) / 2 * taper, zc = (zf + zr) / 2 + anchorFront * ((zf - hd) - (zf + zr) / 2);   // the wedge thins towards its apex (anchorFront 0..1: how far it stays against the front structure and thins from behind)
     // width: 22 mm at the base, 9 mm at the apex
     const w0 = .0045 + .0065 * Math.pow(1 - t, 1.25), cap = Math.sqrt(Math.max(0, 1 - Math.pow(2 * t - 1, 6)));   // rounded ends
     ringBase.push(positions.length / 3);

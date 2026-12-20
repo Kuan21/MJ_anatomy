@@ -7,6 +7,7 @@
 // Everything is measured on the atlas meshes (the hip bone of the same sex, the urethra, the vagina, the external anal sphincter), not typed in.
 import {ShapeUtils, Vector2} from 'three';
 import {sub, add, mul, unit, len, lerp, dot, cross} from '../lib/paokao-util.mjs';
+import {PERINEUM_Y} from '../lib/vagina-tube.mjs';
 import {belly, catMesh, clearOf} from './perineal-muscles.mjs';
 import {perinealBody} from './perineal-body.mjs';
 
@@ -124,9 +125,10 @@ export default function perinealDeep(U, prior) {
     const front = female ? [layers(femalePart('Vagina'))] : [layers(U.mesh('Corpus spongiosum of penis')), layers(U.mesh('Prostate')), layers(U.mesh('Urethra'))];
     const rear = [...loaded('Rectum'), ...loaded('External anal sphincter')];
     let lowest = 1e9; { const F = front[0].positions, bulbZ = female ? 1e9 : -.004; for (let i = 0; i < F.length; i += 3) if (F[i + 2] < bulbZ) lowest = Math.min(lowest, F[i + 1]); }
+    if (female) lowest = PERINEUM_Y;   // the body starts at the level of the upper anal canal, below the lower end of the vagina (which stops at the vestibule plane)
     const yBase = lowest - (female ? .003 : .004), dtpZ0 = (female ? vag : uret)[2] - (female ? .016 : .012);
     const yApex = Math.max(...SIDES.map(S => onPlane(S.sx * .0012, dtpZ0)[1])) + .0045 + .0035;
-    const body = perinealBody({front, rear, yBase, yApex, frontZMax: female ? Infinity : -.004});
+    const body = perinealBody({front, rear, yBase, yApex, frontZMax: female ? Infinity : -.004, anchorFront: female ? .6 : 0});
     out.push({name: 'Perineal body', zh: '會陰體', system: 'connective', kind: 'fascia-dense', ...tag, geometry: [{positions: body.positions, indices: body.indices}], card: CARD.body, refs: []});
 
     // the external urethral sphincter: a sleeve round the urethra just above the membrane
