@@ -682,7 +682,7 @@ export const extendedOnly = (s: Pick<QuizStructure, 'name' | 'source'>) => {cons
 /** In the summary scope: the default range of a region that has one, else the scope of app/mj-scope.ts. */
 const inSummary = (s: QuizStructure) => {const core = s.source ? CORE[s.source] : undefined; return core ? core.has(s.name) : scopeOf(s.name, [s.id, ...s.meshIds]) === 'summary';};
 /** The regions that have a default range, and what 「延伸範圍」 adds there (shown beside the switch; the choosers show the switch only when one of these is chosen). */
-export const EXTENDED_NOTE: Partial<Record<QuizRegionId, string>> = {eye: '眼球、眼瞼與淚道、其他眶骨與孔裂、視覺路徑'};
+export const EXTENDED_NOTE: Partial<Record<QuizRegionId, string>> = {eye: '眼球、眼瞼與淚道、其他眶骨與孔裂、視覺路徑等'};
 /** Does any structure of the catalogue need 「延伸範圍」? (the choosers show the switch only then) */
 export const extendedCount = (catalogue: QuizCatalogue) => catalogue.structures.filter(s => !s.contextOnly && extendedOnly(s)).length;
 export function questionPool(catalogue: QuizCatalogue, settings: QuizSettings, level: 1 | 3 = 1): QuizStructure[] {
