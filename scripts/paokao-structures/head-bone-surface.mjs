@@ -29,6 +29,7 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
   /** Triangle budget of a patch after the build's simplification (the border is kept): small marks need few triangles, long thin ones (sutures, margins, lines, crests) more. */
   const capFor = (name, g) => {
     if (/suture|margin|crest|line/i.test(name)) return 1200;
+    if (/cranial fossa/i.test(name)) return 3000;   // a whole region of the skull base, with a long outline
     const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let i = 0; i < g.positions.length; i += 3) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], g.positions[i + k]); hi[k] = Math.max(hi[k], g.positions[i + k]); }
     const diag = Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) * 1000;   // millimetres
     return /alveolar/i.test(name) ? 400 : diag < 20 ? 200 : diag < 45 ? 350 : diag < 90 ? 600 : 900;
@@ -503,6 +504,47 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
     mark(...sided(S, 'inferior nuchal line', '下項線'), () => [{bone: OCC, geometry: along(OCC, NUC(sx, [[3, 1576], [12, 1575], [26, 1573], [40, 1569]]), .0022)}], ['On the outer surface of the occipital bone, below the superior nuchal line', '枕骨外面，位於上項線下方'],
       ['The curved ridge on each side of the external occipital crest, running outward below the superior nuchal line', '位於枕外嵴兩側、在上項線下方向外延伸的弧形骨嵴'],
       ['The rectus capitis posterior major and minor and the obliquus capitis superior attach between the inferior nuchal line and the foramen magnum', '頭後大直肌、頭後小直肌與頭上斜肌附著於下項線與枕骨大孔之間']);
+  }
+
+  // ================= Posterior cranial fossa (2026-12): the floor of the back of the cranial cavity coloured on the bones that form it, in place of a solid lifted off the floor.
+  // The fossa lies below the tentorium cerebelli, so its upper edge is the line the tentorium is attached to: the groove for the transverse sinus on the occipital bone behind, the superior border
+  // (ridge) of the petrous part of each temporal bone at the side, and the dorsum sellae in front. Measured on the mesh (millimetres):
+  //   - transverse groove: the line of the seventh batch, from the internal occipital protuberance (0, 1594, -100) out to where the sigmoid groove begins (±53, 1588, -68);
+  //   - petrous ridge: the edge where the floor drops steeply behind the anterior surface of the petrous part, sampled across the petrous axis every 4 mm, from (±60, 1596, -56) to the apex (±17, 1591, -9);
+  //   - dorsum sellae: the back of the sphenoid within 12 mm of the midline and behind z = 0.
+  // A triangle of the occipital bone, a temporal bone or the sphenoid is in the fossa when it is seen from a point inside the fossa (eleven points 15-20 mm above the floor, below the ridges,
+  // so the ridges hide the middle fossae), when it lies behind the petrous ridge (temporal bones) and when it is no higher than the nearest point of that upper edge. The patch is lifted only
+  // 0.25 mm, under the smaller marks inside it (clivus, foramen magnum, grooves, canals), which stay at 0.4 mm and are drawn on top of it.
+  {
+    const RIM = [[0, 1594, -100], [4, 1594, -100], [20, 1595, -97], [36, 1593, -88], [48, 1590, -76], [53, 1588, -68], [60, 1596, -56], [61, 1603, -51], [62, 1606, -45], [62, 1605, -40],
+      [59, 1604, -37], [54, 1602, -36], [51, 1602, -34], [48, 1601, -31], [44, 1601, -28], [41, 1600, -26], [39, 1599, -22], [33, 1597, -21], [30, 1596, -19], [27, 1595, -16], [24, 1594, -13], [21, 1593, -11],
+      [17, 1591, -9], [10, 1600, -4], [0, 1608, -2]];
+    const RIDGE = RIM.slice(6, 23).map(([x, , z]) => [x, z]);
+    /** Height (mm) of the upper edge nearest to a point in plan (x, z), both sides by symmetry. */
+    const rimY = (x, z) => { const ax = Math.abs(x); let best = Infinity, y = 0;
+      for (let i = 0; i < RIM.length - 1; i++) { const [x0, y0, z0] = RIM[i], [x1, y1, z1] = RIM[i + 1], dx = x1 - x0, dz = z1 - z0, t = Math.max(0, Math.min(1, ((ax - x0) * dx + (z - z0) * dz) / (dx * dx + dz * dz || 1)));
+        const d = Math.hypot(ax - x0 - dx * t, z - z0 - dz * t); if (d < best) { best = d; y = y0 + (y1 - y0) * t; } }
+      return y; };
+    /** On the back-and-inner side of the petrous ridge (the side of the posterior fossa) in plan. */
+    const behindRidge = (x, z) => { const ax = Math.abs(x); let best = Infinity, side = 0;
+      for (let i = 0; i < RIDGE.length - 1; i++) { const [x0, z0] = RIDGE[i], [x1, z1] = RIDGE[i + 1], dx = x1 - x0, dz = z1 - z0, t = Math.max(0, Math.min(1, ((ax - x0) * dx + (z - z0) * dz) / (dx * dx + dz * dz)));
+        const d = Math.hypot(ax - x0 - dx * t, z - z0 - dz * t); if (d < best) { best = d; side = dx * (z - z0) - dz * (ax - x0); } }
+      return side > 0; };
+    const TRL = 'Left temporal bone', TRR = 'Right temporal bone', FOSSA = [OCC, TRR, TRL, SPH_B];
+    const EYES = [[0, 1585, -65], [30, 1585, -50], [-30, 1585, -50], [30, 1585, -80], [-30, 1585, -80], [45, 1585, -65], [-45, 1585, -65], [0, 1585, -30], [18, 1584, -25], [-18, 1584, -25], [0, 1580, -90]].map(p => P(...p));
+    const seen = mid => EYES.some(o => { const d = sub(mid, o), L = len(d), u = mul(d, 1 / L); for (const b of FOSSA) { const h = U.rayHit(b, o, u); if (h && len(sub(h.point, o)) < L - .0006) return false; } return true; });
+    const inPlan = (b, [x, , z]) => b === SPH_B ? Math.abs(x) <= 12 && z <= 0 : b === OCC || behindRidge(x, z);
+    const part = b => {
+      // which bone triangles face the fossa (decided on the bone's own triangles), then the outline is refined where it crosses the upper edge and each refined triangle takes the decision of the nearest bone triangle
+      const tris = U.mesh(b).tris, inF = tris.map(tr => { const c = tr.mid.map(m); return c[2] < 8 && c[1] < 1612 && inPlan(b, c) && seen(tr.mid); });   // the height limit is applied to the refined triangles below, so the outline follows it smoothly
+      const cell = .004, grid = new Map(), key = p => `${Math.floor(p[0] / cell)},${Math.floor(p[1] / cell)},${Math.floor(p[2] / cell)}`;
+      tris.forEach((tr, i) => { const k = key(tr.mid); (grid.get(k) ?? grid.set(k, []).get(k)).push(i); });
+      const decided = p => { const [i0, j0, k0] = [0, 1, 2].map(k => Math.floor(p[k] / cell)); let best = Infinity, ok = false;
+        for (let i = i0 - 1; i <= i0 + 1; i++) for (let j = j0 - 1; j <= j0 + 1; j++) for (let k = k0 - 1; k <= k0 + 1; k++) for (const t of grid.get(`${i},${j},${k}`) ?? []) { const d = len(sub(tris[t].mid, p)); if (d < best) { best = d; ok = inF[t]; } }
+        return ok; };
+      return {bone: b, geometry: U.patchWhere(b, tr => { const c = tr.mid.map(m); return c[1] <= rimY(c[0], c[2]) + .5 && inPlan(b, c) && decided(tr.mid); }, .00025, p => { const c = p.map(m); return c[2] < 8 && Math.abs(c[1] - rimY(c[0], c[2])) < 3; }, .0009)};
+    };
+    mark('Posterior cranial fossa', '後顱窩', () => FOSSA.map(part), ['', ''], ['', ''], ['', '']);   // no card text here: the card is the checked entry of app/quiz/card-data.ts (app/mj-structure-info.ts, hasOwnMarkText)
   }
 
   return out;

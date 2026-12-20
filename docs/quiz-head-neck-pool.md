@@ -2,7 +2,7 @@
 
 此檔由 `node scripts/report-quiz-headneck.mjs` 產生，請勿手改（排除與分組由 `scripts/prepare-quiz.mjs` 依 `app/quiz/headneck.ts` 的規則決定；說明見 `docs/quiz-head-neck.md`）。來源是主站已有的頭頸構造（圖譜、面部與補充肌肉、神經疊圖、頸部血管、補充結構包、關節組織），沒有新增或修改任何 3D 模型。腦的構造不在這裡（有獨立的「腦」Quiz）。
 
-可出題：836 個構造（左右分開計），去掉左右後 464 個名稱。不出題：344 項（逐項列在下方，原因見各小節）。
+可出題：836 個構造（左右分開計），去掉左右後 464 個名稱。不出題：348 項（逐項列在下方，原因見各小節）。
 
 ## 各區段 × 類別（格內為「構造數 / 去掉左右後的名稱數」）
 
@@ -251,7 +251,7 @@
 - Right internal carotid artery [right]
 - Right internal jugular vein [right]
 
-### 另一個來源已經有同一條構造（神經串流的完整走向取代圖譜較短的一段），只保留一個（41）
+### 另一個來源已經有同一條構造（神經串流的完整走向取代圖譜較短的一段），只保留一個（42）
 
 - Anterior fontanelle（前囟門）
 - Clivus（斜坡）
@@ -275,6 +275,7 @@
 - Left transverse foramen（左橫突孔） [left]
 - Left trochlear nerve [left]
 - Left zygomatic arch（左顴弓） [left]
+- Posterior cranial fossa（後顱窩）
 - Posterior fontanelle（後囟門）
 - Right anterior ethmoidal foramen（右前篩孔） [right]
 - Right choana（右後鼻孔） [right]
@@ -398,7 +399,7 @@
 
 沒有。
 
-### 名稱與同部位其他構造重複（打出名稱沒有唯一答案）（15）
+### 名稱與同部位其他構造重複（打出名稱沒有唯一答案）（18）
 
 - Anterior fontanelle（前囟門）
 - Coronal suture（冠狀縫）
@@ -406,12 +407,15 @@
 - Lambdoid suture（人字縫）
 - Left coronal suture（左冠狀縫） [left]
 - Left lambdoid suture（左人字縫） [left]
+- Left posterior cranial fossa（左後顱窩） [left]
 - Left superior nuchal line（左上項線） [left]
+- Posterior cranial fossa（後顱窩）
 - Posterior fontanelle（後囟門）
 - Right anterior fontanelle（右前囟門） [right]
 - Right coronal suture（右冠狀縫） [right]
 - Right frontonasal suture（右額鼻縫） [right]
 - Right lambdoid suture（右人字縫） [right]
+- Right posterior cranial fossa（右後顱窩） [right]
 - Right posterior fontanelle（右後囟門） [right]
 - Right superior nuchal line（右上項線） [right]
 - Superior nuchal line（上項線）
