@@ -17,3 +17,6 @@ export function coversEarTarget(target: {layer?: string} | undefined, other: {la
   const a = DEPTH[target?.layer as EarLayer], b = DEPTH[other.layer as EarLayer];
   return a !== undefined && b !== undefined && b < a;
 }
+
+/** The ear structures asked by default (owner 2026-12-20): the three ossicles, the facial nerve in the temporal bone and the chorda tympani. The rest of the ear (auricle, tympanic membrane, labyrinths, cochlear nerve) stays in the model and the cards and is asked only with 「包括延伸範圍」. */
+export const EAR_CORE: readonly string[] = ['Malleus', 'Incus', 'Stapes', 'Facial nerve (intratemporal part)', 'Chorda tympani nerve'];

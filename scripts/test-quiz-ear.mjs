@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {quizModule} from './quiz-modules.mjs';
 
-const {QUIZ_REGIONS, QUIZ_REGION_IDS, QUIZ_SYSTEMS, categoryOf, questionPool, sceneStructures, regionOfHash} = await quizModule('app/quiz/catalogue.ts');
+const {QUIZ_REGIONS, QUIZ_REGION_IDS, QUIZ_SYSTEMS, EXTENDED_NOTE, categoryOf, extendedCount, questionPool, sceneStructures, regionOfHash} = await quizModule('app/quiz/catalogue.ts');
 const {namingPool, nameCounts, exclusionOf} = await quizModule('app/quiz/level2.ts');
 const {judgeName} = await quizModule('app/quiz/naming.ts');
 const {structureCard} = await quizModule('app/quiz/card.ts');
@@ -49,15 +49,25 @@ for (const s of catalogue.structures) {
   assert.equal(card.missing.length, 0);
   assert.equal(card.fields[0].zh, p.card.zh.loc); assert.equal(card.fields[1].en, p.card.en.fn);
 }
-// the pool: every section and category is playable, nothing from another region comes in
-const all = questionPool(catalogue, {section: 'all', side: 'right', systems: ['skeletal', 'nervous', 'ear'], count: 10});
+// the default range (owner 2026-12-20): the ossicles, the facial nerve in the temporal bone and the chorda tympani; the rest only with 「包括延伸範圍」
+const {EAR_CORE} = await quizModule('app/quiz/ear.ts');
+const core = {section: 'all', side: 'both', systems: ['skeletal', 'nervous', 'ear'], count: 9999};
+for (const name of EAR_CORE) assert.ok(catalogue.structures.some(s => s.name === name), `${name}: a core structure is in the catalogue`);
+assert.deepEqual(questionPool(catalogue, core).map(s => s.name).sort(), [...EAR_CORE].sort(), 'level 1 asks the core by default');
+assert.equal(namingPool(catalogue, core).length, 5, 'level 3 and the mock exam ask the core by default');
+assert.equal(questionPool(catalogue, {...core, scope: 'summary'}).length, 5, 'the summary-only scope is the core');
+assert.equal(new Set(buildLessons(catalogue, core).flatMap(l => l.ids)).size, 5, 'the lessons cover the core by default');
+assert.equal(extendedCount(catalogue), 17);
+assert.ok(EXTENDED_NOTE.ear && !/跑考|摘要|共筆|筆記/.test(EXTENDED_NOTE.ear), 'the switch is worded neutrally');
+// the pool with the extended range: every section and category is playable, nothing from another region comes in
+const all = questionPool(catalogue, {section: 'all', side: 'right', systems: ['skeletal', 'nervous', 'ear'], extended: true, count: 10});
 assert.equal(all.length, 22);
-for (const section of region.sections.slice(1)) assert.ok(questionPool(catalogue, {section: section.id, side: 'both', systems: ['skeletal', 'nervous', 'ear'], count: 10}).length, `section ${section.id}`);
-assert.equal(questionPool(catalogue, {section: 'all', side: 'left', systems: ['skeletal', 'nervous', 'ear'], count: 10}).length, 22, 'one ear: both sides of the setup page ask the same questions');
+for (const section of region.sections.slice(1)) assert.ok(questionPool(catalogue, {section: section.id, side: 'both', systems: ['skeletal', 'nervous', 'ear'], extended: true, count: 10}).length, `section ${section.id}`);
+assert.equal(questionPool(catalogue, {section: 'all', side: 'left', systems: ['skeletal', 'nervous', 'ear'], extended: true, count: 10}).length, 22, 'one ear: both sides of the setup page ask the same questions');
 // level 3 and the guided lessons ask the same structures
-assert.equal(namingPool(catalogue, {section: 'all', side: 'both', systems: ['skeletal', 'nervous', 'ear'], count: 9999}).length, 22);
+assert.equal(namingPool(catalogue, {section: 'all', side: 'both', systems: ['skeletal', 'nervous', 'ear'], extended: true, count: 9999}).length, 22);
 for (const s of catalogue.structures) assert.ok(!exclusionOf(s, nameCounts(catalogue)), `${s.name}: level 3`);
-const lessons = buildLessons(catalogue, {section: 'all', side: 'both', systems: ['skeletal', 'nervous', 'ear'], count: 9999});
+const lessons = buildLessons(catalogue, {section: 'all', side: 'both', systems: ['skeletal', 'nervous', 'ear'], extended: true, count: 9999});
 assert.equal(new Set(lessons.flatMap(l => l.ids)).size, 22, 'every structure is in exactly one lesson');
 assert.equal(lessons.flatMap(l => l.ids).length, 22);
 // a question draws the whole ear
