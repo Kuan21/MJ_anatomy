@@ -610,13 +610,13 @@
  {
   "child": "Right lateral circumflex femoral artery",
   "parent": "Right deep femoral artery",
-  "gapMm": 22.8,
+  "gapMm": 25,
   "status": "fixed"
  },
  {
   "child": "Left lateral circumflex femoral artery",
   "parent": "Left deep femoral artery",
-  "gapMm": 24.4,
+  "gapMm": 27.2,
   "status": "fixed"
  },
  {

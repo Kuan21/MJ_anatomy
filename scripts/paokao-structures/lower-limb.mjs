@@ -30,7 +30,7 @@ export default function lowerLimb(U) {
     art(S, fem, 'deep femoral artery', '股深動脈',
       ['Femoral artery, 3–5 cm below the inguinal ligament', '股動脈（腹股溝韌帶下方 3–5 公分）'],
       ['Passes backwards and laterally behind the femoral vessels, deep to adductor longus, and ends as the 4th perforating artery', '向後外側行經股血管後方、內收長肌深面，終止為第四穿通動脈'],
-      ['Main blood supply of the thigh muscles and the femur', '大腿肌肉與股骨的主要血液供應'], [{pts: dfaPts, r: [.0019, .0013], samples: 40}]);
+      ['Main blood supply of the thigh muscles and the femur', '大腿肌肉與股骨的主要血液供應'], [{pts: dfaPts, r: [.0019, .0013], samples: 25}], {cap: 2500});   // the stream step simplifies a mesh to `cap` triangles (700 by default), which pinches a bent tube into false branch ends: these keep every triangle);
     // Perforating branches: back through adductor magnus to the hamstrings.
     {
       // the fourth perforating artery is the end of the deep femoral artery itself: it starts at the last point of the rod, so the trunk ends in a branch instead of in free space
@@ -41,7 +41,7 @@ export default function lowerLimb(U) {
       art(S, `${S.w} deep femoral artery`, 'perforating branch of deep femoral artery', '股深動脈穿通支',
         ['Deep femoral artery (the upper three arise from its trunk, the fourth is its own end)', '股深動脈（上三條由主幹發出，第四條為其終末）'],
         ['Pierce adductor brevis/magnus close to the linea aspera and reach the posterior compartment', '貼近股骨粗線穿過內收短肌與內收大肌，到達大腿後區'],
-        ['Hamstrings, adductor magnus and the femoral shaft (they anastomose with each other and with the gluteal and popliteal arteries)', '膕繩肌、內收大肌與股骨幹（彼此及與臀動脈、膕動脈吻合）'], tubes);
+        ['Hamstrings, adductor magnus and the femoral shaft (they anastomose with each other and with the gluteal and popliteal arteries)', '膕繩肌、內收大肌與股骨幹（彼此及與臀動脈、膕動脈吻合）'], tubes, tubes, {cap: 2500});
     }
     // Medial circumflex femoral artery: from the deep femoral artery, backwards between pectineus and iliopsoas to the trochanteric fossa.
     {
@@ -50,7 +50,7 @@ export default function lowerLimb(U) {
       art(S, `${S.w} deep femoral artery`, 'medial circumflex femoral artery', '旋股內側動脈',
         ['Deep femoral artery (sometimes the femoral artery)', '股深動脈（有時來自股動脈）'],
         ['Winds backwards round the medial side of the femoral neck between pectineus and iliopsoas, then passes above quadratus femoris to the trochanteric fossa', '繞股骨頸內側向後，經恥骨肌與髂腰肌之間，再越過方形股肌上緣到轉子窩'],
-        ['Femoral head and neck (retinacular arteries) and the adjacent muscles', '股骨頭、頸（支持帶動脈）與鄰近肌肉'], [{pts: [o, P(S.sx * .0460, .8784, .0031), P(S.sx * .0524, .8893, -.0059), P(S.sx * .0871, .8868, -.0229), end], r: [.0022, .0012], samples: 30}]);
+        ['Femoral head and neck (retinacular arteries) and the adjacent muscles', '股骨頭、頸（支持帶動脈）與鄰近肌肉'], [{pts: [o, P(S.sx * .0460, .8784, .0031), P(S.sx * .0524, .8893, -.0059), P(S.sx * .0871, .8868, -.0229), end], r: [.0022, .0012], samples: 24}], {cap: 2500});
     }
     // Lateral circumflex femoral artery → ascending and transverse branches.
     {
