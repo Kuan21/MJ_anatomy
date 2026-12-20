@@ -709,3 +709,4 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .setup-extended input{flex:none;margin-top:2px}
 .setup-extended>span{display:grid;gap:2px;font-size:12px;font-weight:600}
 .setup-extended small{font-size:11px;font-weight:400;color:var(--quiz-muted,#6b6b6b);line-height:1.5}
+.quiz-setup-scopecard>.setup-extended{flex:none;margin:10px 0 2px;min-height:0}
