@@ -112,16 +112,40 @@ function smoothJoint(A, B, window = 9, passes = 14) {
   return [C.slice(0, j + 1), C.slice(j)];
 }
 
+/** Atlas meshes that hold a whole set of small arteries (the dorsal digital arteries of the foot, the plantar metatarsal arteries, the proper plantar digital arteries): the part keeps its id and name and is replaced by one tube per tree vessel
+ *  of the set, all in one mesh. A vessel goes to the nearest part of its group on its own side (the right foot has two meshes for the proper plantar digital arteries). Tree vessels that no mesh of the site stands for are not built. */
+const FRAGMENT_GROUPS = [
+  {part: /^Dorsal digital artery of foot$/, vessels: /^(dorsal-metatarsal-artery|dorsal-digital-artery)-/},
+  {part: /^Plantar metatarsal artery$/, vessels: /^plantar-metatarsal-artery-/},
+  {part: /^Set of plantar digital arteries proper$/, vessels: /^proper-plantar-digital-artery-/},
+  {part: /^Distal perforating artery$/, vessels: /^$/},   // joins each dorsal metatarsal artery to its plantar metatarsal artery between the metatarsal heads (the tree has no vessel of its own: built from the two)
+  {part: /^Set of common plantar digital arteries$/, vessels: /^$/},   // no vessel of its own: the distal part of each plantar metatarsal artery (the tree runs one tube from the arch to the web space)
+];
+const SPLIT_AT = .55;   // the plantar metatarsal artery up to here is the metatarsal artery, beyond it the common plantar digital artery
+const FRAGMENT_VESSELS = /^(dorsal-metatarsal-artery|dorsal-digital-artery|plantar-metatarsal-artery|proper-plantar-digital-artery)-/;
+function fragmentParts(w) {
+  const out = [];
+  for (const e of w.entries) {
+    if (e.system !== 'arterial' || !/^FJ\d+$/.test(e.id)) continue;
+    const g = FRAGMENT_GROUPS.findIndex(x => x.part.test(e.name)); if (g < 0) continue;
+    const V = e.load().positions; let cx = 0, hi = -9; for (let i = 0; i < V.length; i += 3) { cx += V[i]; hi = Math.max(hi, V[i + 1]); }
+    if (hi > .15) continue;
+    out.push({id: e.id, group: g, side: cx > 0 ? 'Left' : 'Right', V});
+  }
+  return out;
+}
+const meanNearest = (path, V) => { let s = 0; for (const p of path) { let m = 9; for (let i = 0; i < V.length; i += 3) { const d = Math.hypot(p[0] - V[i], p[1] - V[i + 1], p[2] - V[i + 2]); if (d < m) m = d; } s += m; } return s / path.length; };
+
 /** An end that stops within 3.2 mm of another artery's wall (a branch tip that meets the vessel it joins, an anastomosis) is carried on into that wall, so the two overlap and no gap is left between them.
  *  Neighbours: the other rebuilt tubes (centreline and radius) and the arterial meshes of the lower limb that are not rebuilt (nearest vertex). Returns what was extended (for the log). */
 const REACH = .0032, OVERLAP = .0008;
-function extendEnds(infos, w, rebuiltIds) {
-  const olds = w.entries.filter(e => e.system === 'arterial' && /^FJ\d+$/.test(e.id) && !rebuiltIds.has(e.id) && /^(Left|Right) /.test(e.name)).map(e => ({name: e.name, V: e.load().positions})).filter(o => { let lo = 9, hi = -9; for (let i = 1; i < o.V.length; i += 3) { lo = Math.min(lo, o.V[i]); hi = Math.max(hi, o.V[i]); } return hi < 1.02; });
+function extendEnds(infos, w, rebuiltIds, byId) {
+  const olds = w.entries.filter(e => e.system === 'arterial' && /^FJ\d+$/.test(e.id) && !rebuiltIds.has(e.id)).map(e => ({name: e.name, V: e.load().positions})).filter(o => { let lo = 9, hi = -9; for (let i = 1; i < o.V.length; i += 3) { lo = Math.min(lo, o.V[i]); hi = Math.max(hi, o.V[i]); } let cx = 0; for (let i = 0; i < o.V.length; i += 3) cx += o.V[i]; return hi < 1.02 && Math.abs(cx / (o.V.length / 3)) < .2; });
   const log = [];
   for (const q of infos) for (const which of [0, 1]) {
     const P = q.path, end = which ? P[P.length - 1] : P[0];
     let best = null;
-    for (const o of infos) if (o !== q) for (let i = 0; i < o.path.length; i++) {
+    for (const o of infos) if (o !== q && !(o.side === q.side && byId.get(o.id)?.parent === q.id)) for (let i = 0; i < o.path.length; i++) {   // not its own branches (they start on its centreline)
       const d = Math.hypot(end[0] - o.path[i][0], end[1] - o.path[i][1], end[2] - o.path[i][2]), r = o.r0 + (o.r1 - o.r0) * i / (o.path.length - 1), g = d - r;
       if (!best || g < best.g) best = {g, to: o.path[i], r, who: o.name};
     }
@@ -139,9 +163,19 @@ function extendEnds(infos, w, rebuiltIds) {
 }
 
 /** partId -> {positions, indices, path, name, vesselId, side}. Only vessels in `ids` that the atlas draws as FJ parts. */
-export function buildLegArteryTubes({ids = PILOT} = {}) {
-  const tree = loadTree(), w = leanWorld(), built = buildTree(tree, {world: w, only: ids, quiet: true}), byId = new Map(tree.vessels.map(v => [v.id, v])), out = new Map();
+export function buildLegArteryTubes({ids = PILOT, fragments = true} = {}) {
+  const tree = loadTree(), w = leanWorld(), byId = new Map(tree.vessels.map(v => [v.id, v])), out = new Map();
+  const fragIds = fragments ? tree.vessels.filter(v => FRAGMENT_VESSELS.test(v.id)).map(v => v.id) : [], built = buildTree(tree, {world: w, only: [...ids, ...fragIds], quiet: true});
   const info = new Map(built.vessels.filter(b => ids.includes(b.id)).map(b => [`${b.id}|${b.side}`, {id: b.id, side: b.side, name: b.name, path: b.path, r0: b.r0, r1: b.r1}]));
+  // the vessels of the set meshes: which mesh each belongs to
+  const frags = fragments ? fragmentParts(w) : [], fragOf = new Map();
+  for (const b of built.vessels) {
+    if (!fragIds.includes(b.id)) continue;
+    const g = FRAGMENT_GROUPS.findIndex(x => x.vessels.test(b.id)), cand = frags.filter(f => f.group === g && f.side === b.side); if (!cand.length) continue;
+    const best = cand.map(f => ({f, d: meanNearest(b.path, f.V)})).sort((a, c) => a.d - c.d)[0];
+    const common = /^plantar-metatarsal-artery-/.test(b.id) ? frags.filter(f => f.group === 4 && f.side === b.side).map(f => ({f, d: meanNearest(b.path.slice(Math.floor(b.path.length * SPLIT_AT)), f.V)})).sort((a, c) => a.d - c.d)[0] : null;
+    info.set(`${b.id}|${b.side}`, {id: b.id, side: b.side, name: b.name, path: b.path, r0: b.r0, r1: b.r1, frag: best.f.id, split: common?.f.id}); fragOf.set(`${b.id}|${b.side}`, best.f.id);
+  }
   const chained = new Set();
   const emit = (list) => {
     const meshes = sweepChain(list);
@@ -158,17 +192,45 @@ export function buildLegArteryTubes({ids = PILOT} = {}) {
     for (let k = 0; k < list.length - 1; k++) { const [A2, B2] = smoothJoint(list[k].path, list[k + 1].path); list[k].path = A2; list[k + 1].path = B2; const r = (list[k].r1 + list[k + 1].r0) / 2; list[k].r1 = r; list[k + 1].r0 = r; }
     list.forEach(q => chained.add(`${q.id}|${q.side}`)); chains.push(list);
   }
+  // 1b. the distal perforating arteries: from a point on each dorsal metatarsal artery to the point of its plantar metatarsal artery below it (2nd to 4th web spaces)
+  for (const f of frags) if (f.group === 3) {
+    const sd = f.side === 'Left' ? 'Left' : 'Right', cand = [2, 3, 4].map(n => [info.get(`dorsal-metatarsal-artery-${n}|${sd}`), info.get(`plantar-metatarsal-artery-${n}|${sd}`), n]).filter(([d, p]) => d && p);
+    for (const [d, p, n] of cand) {
+      const at = (q, t) => q.path[Math.min(q.path.length - 1, Math.floor(q.path.length * t))], a = at(d, .72), b = at(p, .72), mid = [0, 1, 2].map(k => (a[k] + b[k]) / 2);
+      if (meanNearest([mid], f.V) > .012) continue;   // belongs to the other part of this side
+      info.set(`distal-perforating-artery-${n}|${sd}`, {id: `distal-perforating-artery-${n}`, side: sd, name: `${sd} distal perforating artery`, path: [a, mid, b], r0: .0005, r1: .0005, frag: f.id});
+    }
+  }
   // 2. a branch starts on the final centreline of its parent (the smoothing of a chain moves the parent a little): the start is moved onto it, the first 15 mm follow with a cosine fade
   for (const q of info.values()) {
-    const par = byId.get(q.id).parent, pq = par && info.get(`${par}|${q.side}`); if (!pq || chains.some(c => c.indexOf(q) > 0)) continue;
+    const par = byId.get(q.id)?.parent, pq = par && info.get(`${par}|${q.side}`); if (!pq || chains.some(c => c.indexOf(q) > 0)) continue;
     const e = q.path[0], near = pq.path.reduce((a, p) => Math.hypot(p[0] - e[0], p[1] - e[1], p[2] - e[2]) < Math.hypot(a[0] - e[0], a[1] - e[1], a[2] - e[2]) ? p : a, pq.path[0]), off = [near[0] - e[0], near[1] - e[1], near[2] - e[2]];
     if (Math.hypot(...off) < 1e-4) continue;
     let run = 0; q.path = q.path.map((p, i) => { if (i) run += Math.hypot(p[0] - q.path[i - 1][0], p[1] - q.path[i - 1][1], p[2] - q.path[i - 1][2]); const wgt = Math.cos(Math.min(1, run / .015) * Math.PI / 2); return [p[0] + off[0] * wgt, p[1] + off[1] * wgt, p[2] + off[2] * wgt]; });
   }
   // 3. ends that stop just short of another artery's wall are carried on into it
-  const rebuiltIds = new Set([...info.values()].map(q => partIdOf(w, byId.get(q.id), SIDES.find(x => x.w === q.side))).filter(Boolean));
-  const extended = extendEnds([...info.values()], w, rebuiltIds); if (process.env.LEG_TUBE_LOG) console.log(extended.join('\n'));
+  const rebuiltIds = new Set([...info.values()].map(q => q.frag ?? partIdOf(w, byId.get(q.id), SIDES.find(x => x.w === q.side))).filter(Boolean));
+  const extended = extendEnds([...info.values()], w, rebuiltIds, byId); if (process.env.LEG_TUBE_LOG) console.log(extended.join('\n'));
   for (const list of chains) emit(list);
-  for (const [key, q] of info) if (!chained.has(key)) emit([q]);
+  const groups = new Map(), pieces = new Map();
+  for (const [key, q] of info) if (!chained.has(key)) { if (q.frag) (groups.get(q.frag) ?? groups.set(q.frag, []).get(q.frag)).push(q); else emit([q]); }
+  // a set mesh: one tube per vessel of the set, in one mesh
+  for (const [pid, list] of groups) {
+    for (const q of list) {
+      let ms;
+      if (q.split) {   // one tube cut in two: the metatarsal artery (this mesh) and its distal part, the common plantar digital artery (the other mesh); the joint is one shared ring
+        const k = Math.max(2, Math.floor(q.path.length * SPLIT_AT)), r = q.r0 + (q.r1 - q.r0) * SPLIT_AT;
+        ms = sweepChain([{path: q.path.slice(0, k + 1), r0: q.r0, r1: r}, {path: q.path.slice(k), r0: r, r1: q.r1}]);
+        (pieces.get(q.split) ?? pieces.set(q.split, []).get(q.split)).push({m: ms[1], q});
+        (pieces.get(pid) ?? pieces.set(pid, []).get(pid)).push({m: ms[0], q});
+      } else (pieces.get(pid) ?? pieces.set(pid, []).get(pid)).push({m: sweepChain([q])[0], q});
+    }
+  }
+  for (const [pid, list] of pieces) {
+    const pos = [], idx = [], paths = [];
+    for (const {m} of list) { const base = pos.length / 3; for (const x of m.positions) pos.push(x); for (const x of m.indices) idx.push(x + base); paths.push(m.path); }
+    const q = list[0].q;
+    out.set(pid, {positions: Float32Array.from(pos), indices: Uint32Array.from(idx), path: paths[0], paths, name: q.name, vesselId: q.id, side: q.side, r0: q.r0, r1: q.r1, terminal: true, set: true});
+  }
   return out;
 }
