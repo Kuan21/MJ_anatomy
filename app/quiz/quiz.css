@@ -640,3 +640,67 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .exam-intro-text>.exam-rules{margin:0;padding-left:18px;font-size:13px;line-height:1.75}
 .exam-intro-text>.exam-rules>li+li{margin-top:4px}
 @media(min-width:901px){.exam-setup-page .quiz-setup-split>.quiz-setup-options{justify-content:flex-start;gap:14px}}
+
+/* 逐字練習 (看結構寫名稱): the English name typed letter by letter */
+.setup-letters-note{font-size:11px;color:var(--quiz-muted);margin:6px 0 0;line-height:1.5}
+.letters{position:relative}
+.letters-bar{display:flex;align-items:stretch;gap:6px;margin:0 0 12px}
+.letters-bar>span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 4px;border:1px solid var(--quiz-line);border-radius:10px;background:#ffffff8c;min-width:0}
+.letters-bar small{font-size:10px;color:var(--quiz-muted);line-height:1.3}
+.letters-bar b{font-size:16px;font-variant-numeric:tabular-nums;line-height:1.3}
+.letters-bar b.is-bad{color:#b4372a}
+.letters-gear{flex:none;width:44px;border:1px solid var(--quiz-line);border-radius:10px;background:#ffffff8c;display:grid;place-items:center;cursor:pointer;color:var(--quiz-ink)}
+.letters-gear[aria-expanded="true"]{background:#fff;border-color:#6b4fd6;color:#4d34ad}
+.letters-settings{display:grid;gap:8px;padding:10px 12px;margin:-4px 0 12px;border:1px solid var(--quiz-line);border-radius:12px;background:#fff}
+.letters-settings .quiz-context-toggle{margin:0}
+.letters-volume{display:flex;align-items:center;gap:10px}
+.letters-volume input{flex:1}
+.letters-line{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;padding:14px 6px 6px;cursor:text;font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(19px,1.9vw,25px);font-weight:600;line-height:1.25;min-height:60px;user-select:none;-webkit-user-select:none}
+.letters-word{display:inline-flex;gap:1px;white-space:nowrap}
+.letter{display:inline-block;min-width:.62em;text-align:center;color:#aab2ba;border-bottom:2px solid transparent;padding-bottom:1px}
+.letter.is-current{border-bottom-color:#6b4fd6;color:#8f98a1}
+.letter.is-done{color:var(--quiz-ink)}
+.letter.is-hinted{color:#a3650c}
+.letter.is-revealed{color:#3b6aa3}
+.letters.is-hint-blanks .letter.is-pending:not(.is-mark),.letters.is-hint-blanks .letter.is-current:not(.is-miss){color:transparent;border-bottom-color:#9aa3ab}
+.letters.is-hint-blanks .letter.is-current:not(.is-miss){border-bottom-color:#6b4fd6}
+.letters.is-hint-blanks .letter:not(.is-mark){margin:0 2px}
+.letter.is-miss{color:#c23a2b;border-bottom-color:#c23a2b;animation:letters-shake .32s ease}
+.letter.is-pop{animation:letters-pop .22s ease-out}
+@keyframes letters-pop{0%{transform:none}40%{transform:translateY(-5px) scale(1.14)}100%{transform:none}}
+@keyframes letters-shake{0%,100%{transform:none}20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.letters-input{position:absolute;left:50%;top:40px;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0;margin:0;pointer-events:none;caret-color:transparent}
+.letters-zh{text-align:center;font-size:13px;color:var(--quiz-muted);margin:2px 0 10px}
+.letters-tap{display:flex;gap:6px;justify-content:center;align-items:center;font-size:12px;color:#5a3fc4;margin:-4px 0 10px}
+.letters-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.letters-actions .quiz-secondary{display:inline-flex;gap:6px;align-items:center}
+.letters-actions small{font-size:10px;opacity:.7}
+.letters-hints{margin-left:auto;font-size:11px;color:var(--quiz-muted)}
+.letters-progress{height:4px;border-radius:4px;background:#18253614;overflow:hidden;margin:14px 0 4px}
+.letters-progress>i{display:block;height:100%;background:#6b4fd6;transition:width .15s}
+.letters.is-over:not(.is-revealed) .letters-progress>i{background:#2f8a57}
+.letters-progress-text{font-size:10px;color:var(--quiz-muted);text-align:right;margin:0}
+.letters-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.letters-tools{margin-top:12px}
+.letters-switch{margin-top:4px}
+.letters-answer{font-weight:600;font-size:16px;margin:4px 0 0}
+.letters-answer-note{font-size:11px;color:var(--quiz-muted);margin:6px 0 0}
+.letters-burst{position:absolute;width:0;height:0;pointer-events:none;z-index:5}
+.letters-burst>i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#8b6cf0;opacity:0;animation:letters-burst .75s ease-out forwards}
+.letters-burst>i[data-hue="1"]{background:#f2b84b}
+.letters-burst>i[data-hue="2"]{background:#4fc08d}
+@keyframes letters-burst{0%{opacity:1;transform:rotate(var(--a)) translateX(6px) scale(1)}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d)) scale(.4)}}
+@media(max-width:700px){.letters-line{font-size:20px;padding-top:8px;min-height:46px}.letters-bar{margin-bottom:8px}.letters-bar>span{padding:3px}.letters-bar b{font-size:14px}.letters-progress{margin-top:8px}}
+/* the on-screen keyboard is open: the page fits the visible part, model on top, the name in the middle, the keyboard below */
+.quiz-app.is-keyboard{position:fixed;left:0;right:0;top:var(--letters-top,0px);height:var(--letters-vh,100dvh);display:flex;flex-direction:column;overflow:hidden}
+.quiz-app.is-keyboard>.quiz-header,.quiz-app.is-keyboard .quiz-stage-hint,.quiz-app.is-keyboard .quiz-view-buttons,.quiz-app.is-keyboard .quiz-progress-label,.quiz-app.is-keyboard .quiz-question-heading,.quiz-app.is-keyboard .letters-tools,.quiz-app.is-keyboard .letters-switch,.quiz-app.is-keyboard .quiz-question-actions,.quiz-app.is-keyboard .letters-progress-text,.quiz-app.is-keyboard .letters-hints{display:none}
+.quiz-app.is-keyboard .quiz-play-layout{display:flex;flex-direction:column;flex:1;min-height:0}
+.quiz-app.is-keyboard .quiz-stage{flex:1 1 auto;min-height:90px}
+.quiz-app.is-keyboard .quiz-question-card{flex:none;max-height:none;overflow:visible;border-left:0;border-top:1px solid var(--quiz-line);padding:8px 14px 8px}
+.quiz-app.is-keyboard .quiz-progress{margin-bottom:6px}
+.quiz-app.is-keyboard .letters .quiz-target-hidden{display:none}
+.quiz-app.is-keyboard .letters-bar{margin-bottom:4px}
+.quiz-app.is-keyboard .letters-line{padding-top:4px;min-height:0}
+.quiz-app.is-keyboard .letters-zh{margin:0 0 6px}
+.quiz-app.is-keyboard .letters-progress{margin:6px 0 0}
+.quiz-app.is-keyboard .letters-actions .quiz-secondary{min-height:38px;padding:6px 12px}
