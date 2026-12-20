@@ -42,42 +42,42 @@
    "worstOpeningMm": 2.4
   },
   "hip flexion 90": {
-   "pairs": 276,
+   "pairs": 275,
    "exceptions": 7,
    "worstOpeningMm": 43.7
   },
   "knee flexion 90": {
-   "pairs": 276,
+   "pairs": 275,
    "exceptions": 1,
    "worstOpeningMm": 5.5
   },
   "hip flexion 120 + knee 130 (limit)": {
-   "pairs": 276,
+   "pairs": 275,
    "exceptions": 10,
    "worstOpeningMm": 57.9
   },
   "hip extension -20 (limit)": {
-   "pairs": 276,
+   "pairs": 275,
    "exceptions": 3,
    "worstOpeningMm": 10.4
   },
   "ankle dorsiflexion 20 (limit)": {
-   "pairs": 276,
+   "pairs": 275,
    "exceptions": 0,
    "worstOpeningMm": 0
   },
   "ankle plantar flexion -30 (limit)": {
-   "pairs": 276,
+   "pairs": 275,
    "exceptions": 0,
    "worstOpeningMm": 0.1
   },
   "hip abduction 35 (limit)": {
-   "pairs": 276,
+   "pairs": 275,
    "exceptions": 3,
    "worstOpeningMm": 5.8
   },
   "hip rotation 20 (limit)": {
-   "pairs": 276,
+   "pairs": 275,
    "exceptions": 4,
    "worstOpeningMm": 8.7
   }
