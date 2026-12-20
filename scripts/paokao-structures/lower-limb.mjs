@@ -32,8 +32,8 @@ export default function lowerLimb(U) {
     // Perforating branches: back through adductor magnus to the hamstrings.
     {
       // the fourth perforating artery is the end of the deep femoral artery itself: it starts at the last point of the rod, so the trunk ends in a branch instead of in free space
-      const tubes = [[.790, 0], [.735, 0], [.680, 0], [.612, 1]].map(([y, last]) => {
-        const o = last ? dfaPts[dfaPts.length - 1] : onRod(add(v(y), P(S.sx * -.005, 0, -.005))), t = U.onSurface(femur, P(S.sx * .085, y, -.045), .010);
+      const tubes = [[.790, 0], [.735, 0], [.680, 0], [.628, 1]].map(([y, last]) => {
+        const o = last ? dfaPts[dfaPts.length - 1] : onRod(add(v(y), P(S.sx * -.005, 0, -.005))), t = U.onSurface(femur, P(S.sx * .085, y, -.045), last ? .014 : .010);   // the fourth ends a little farther off the coarse shaft surface (the measured wall stays clear of the bone)
         return {pts: [o, lerp(o, t, .55), t], r: [last ? .0013 : .0011, .0006], samples: 16};
       });
       art(S, `${S.w} deep femoral artery`, 'perforating branch of deep femoral artery', '股深動脈穿通支',
