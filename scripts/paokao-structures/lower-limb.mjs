@@ -31,12 +31,13 @@ export default function lowerLimb(U) {
       ['Main blood supply of the thigh muscles and the femur', '大腿肌肉與股骨的主要血液供應'], [{pts: dfaPts, r: [.0019, .0013], samples: 40}]);
     // Perforating branches: back through adductor magnus to the hamstrings.
     {
-      const tubes = [.790, .735, .680].map(y => {
-        const o = onRod(add(v(y), P(S.sx * -.005, 0, -.005))), t = U.onSurface(femur, P(S.sx * .085, y, -.045), .010);
-        return {pts: [o, lerp(o, t, .55), t], r: [.0011, .0006], samples: 16};
+      // the fourth perforating artery is the end of the deep femoral artery itself: it starts at the last point of the rod, so the trunk ends in a branch instead of in free space
+      const tubes = [[.790, 0], [.735, 0], [.680, 0], [.612, 1]].map(([y, last]) => {
+        const o = last ? dfaPts[dfaPts.length - 1] : onRod(add(v(y), P(S.sx * -.005, 0, -.005))), t = U.onSurface(femur, P(S.sx * .085, y, -.045), .010);
+        return {pts: [o, lerp(o, t, .55), t], r: [last ? .0013 : .0011, .0006], samples: 16};
       });
       art(S, `${S.w} deep femoral artery`, 'perforating branch of deep femoral artery', '股深動脈穿通支',
-        ['Deep femoral artery (three perforating branches, one for each of the upper three adductor attachments)', '股深動脈（三條穿通支）'],
+        ['Deep femoral artery (the upper three arise from its trunk, the fourth is its own end)', '股深動脈（上三條由主幹發出，第四條為其終末）'],
         ['Pierce adductor brevis/magnus close to the linea aspera and reach the posterior compartment', '貼近股骨粗線穿過內收短肌與內收大肌，到達大腿後區'],
         ['Hamstrings, adductor magnus and the femoral shaft (they anastomose with each other and with the gluteal and popliteal arteries)', '膕繩肌、內收大肌與股骨幹（彼此及與臀動脈、膕動脈吻合）'], tubes);
     }
