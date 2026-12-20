@@ -22,7 +22,9 @@ export default function lowerLimb(U) {
     const v = y => axis(dfv, y, P(S.sx * .065, y, .026));
     // ---- Deep femoral artery: from the femoral artery 3–5 cm below the inguinal ligament, back and lateral behind the femoral vessels, beside its vein.
     const ys = [.850, .812, .775, .738, .700, .662, .625];
-    const dfaPts = [onTube('femoral-artery', S.w, f(.855)), ...ys.slice(1).map(y => add(v(y), P(S.sx * -.005, 0, -.005)))];
+    const dfaRaw = [onTube('femoral-artery', S.w, f(.855)), ...ys.slice(1).map(y => add(v(y), P(S.sx * -.005, 0, -.005)))];
+    // the vein's course steps 10 mm backwards between the 4th and 5th waypoint: the rod follows it in a smooth curve (no kink for the surface to pinch at)
+    let dfaPts = dfaRaw; for (let k = 0; k < 3; k++) { const q = dfaPts.map(p => p.slice()); for (let i = 1; i < q.length - 1; i++) for (let a = 0; a < 3; a++) q[i][a] = dfaPts[i][a] * .5 + (dfaPts[i - 1][a] + dfaPts[i + 1][a]) * .25; dfaPts = q; }
     // a branch of the deep femoral artery starts on the rod's centreline (inside its wall), so the end touches the rod and stays there when the free ends are rounded
     const onRod = p => { let best = dfaPts[0], bd = Infinity; for (let i = 0; i < dfaPts.length - 1; i++) for (let k = 0; k <= 24; k++) { const q = lerp(dfaPts[i], dfaPts[i + 1], k / 24), d = len(sub(q, p)); if (d < bd) { bd = d; best = q; } } return best; };
     art(S, fem, 'deep femoral artery', '股深動脈',
