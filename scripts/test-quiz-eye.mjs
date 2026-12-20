@@ -73,14 +73,17 @@ for (const [section, names] of Object.entries({
 
 // the default range (owner 2026-12-20): only the 36 core structures are asked unless 「包括延伸範圍」 is on; the others stay in the model and in the extended range
 const core = {side: 'both', systems: SYSTEMS, count: 9999, section: 'all'};
-assert.equal(EYE_CORE.length, 36); assert.equal(new Set(EYE_CORE).size, 36);
+assert.equal(EYE_CORE.length, 40); assert.equal(new Set(EYE_CORE).size, 40);
 for (const name of EYE_CORE) assert.ok(byName.get(name), `${name}: a core structure is in the catalogue`);
 assert.deepEqual(questionPool(catalogue, core).map(s => s.name).sort(), [...EYE_CORE].sort(), 'level 1 asks the core by default');
-assert.equal(questionPool(catalogue, {...core, scope: 'summary'}).length, 36, 'the summary-only scope is the core');
-assert.equal(questionPool(catalogue, {...core, extended: true, scope: 'summary'}).length, 36);
-assert.equal(namingPool(catalogue, core).length, 36, 'level 3 and the mock exam ask the core by default');
-assert.equal(new Set(buildLessons(catalogue, core).flatMap(l => l.ids)).size, 36, 'the lessons cover the core by default');
-assert.equal(extendedCount(catalogue), catalogue.structures.length - 36);
+assert.equal(questionPool(catalogue, {...core, scope: 'summary'}).length, 40, 'the summary-only scope is the core');
+assert.equal(questionPool(catalogue, {...core, extended: true, scope: 'summary'}).length, 40);
+assert.equal(namingPool(catalogue, core).length, 40, 'level 3 and the mock exam ask the core by default');
+assert.equal(new Set(buildLessons(catalogue, core).flatMap(l => l.ids)).size, 40, 'the lessons cover the core by default');
+assert.equal(extendedCount(catalogue), catalogue.structures.length - 40);
+// other wordings of the default structures are accepted
+for (const [name, zh] of [['Lacrimal nerve', '淚腺神經'], ['Long ciliary nerve', '睫狀長神經'], ['Short ciliary nerve', '睫狀短神經'], ['Anterior ethmoidal nerve', '篩前神經'], ['Posterior ethmoidal nerve', '篩後神經']]) assert.equal(judgeName(zh, byName.get(name), {language: 'zh', needSide: false}).result, 'correct', `${name}: ${zh}`);
+for (const part of ['Superior', 'Inferior']) assert.equal(judgeName(`${part} division of oculomotor nerve`, byName.get(`${part} branch of oculomotor nerve`), {language: 'en', needSide: false}).result, 'correct');
 assert.ok(EXTENDED_NOTE.eye && !/跑考|摘要|共筆|筆記/.test(EXTENDED_NOTE.eye), 'the switch is worded neutrally');
 assert.equal(extendedOnly(byName.get('Cornea')), true); assert.equal(extendedOnly(byName.get('Optic canal')), false); assert.equal(extendedOnly({name: 'Cornea', source: 'BodyParts3D'}), false, 'other regions have no default range');
 
