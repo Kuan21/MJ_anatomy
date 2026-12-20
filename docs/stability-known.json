@@ -2081,7 +2081,7 @@
   },
   "penetration|PK:Left medial circumflex femoral artery|FJ3288": {
    "name": "Left medial circumflex femoral artery",
-   "measure": 4,
+   "measure": 3.9,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|PK:Left posterior intercostal veins|FJ3231": {
@@ -2241,7 +2241,7 @@
   },
   "penetration|PK:Right medial circumflex femoral artery|FJ3152": {
    "name": "Right medial circumflex femoral artery",
-   "measure": 4.1,
+   "measure": 4,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|PK:Right medial circumflex femoral artery|FJ3365": {
