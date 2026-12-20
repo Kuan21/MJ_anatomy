@@ -8,7 +8,7 @@
 // zero where the muscle is far from the complex (the part behind the anorectal junction and the lateral attachments do not move). No plane cuts the mesh.
 import fs from 'node:fs';
 import zlib from 'node:zlib';
-import {fitClitoris, CLITORIS_SCALE} from './clitoris-place.mjs';
+import {fitClitoris, CLITORIS_PLACEMENT} from './clitoris-place.mjs';
 
 /** The levator ani parts of the atlas: left and right iliococcygeus, pubococcygeus and puborectalis. Coccygeus lies behind the complex and is not copied. */
 export const PELVIC_FLOOR_IDS = ['FJ2544', 'FJ2545', 'FJ2546', 'FJ2549', 'FJ2550', 'FJ2551'];
@@ -30,7 +30,7 @@ const b64 = (t, Type) => { const b = Buffer.from(t, 'base64'); return new Type(b
 export function placeClitorisComplex(hip, vagina) {
   const src = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('../data/clitoris-mri2.json.gz', import.meta.url)))), parts = {};
   for (const [k, v] of Object.entries(src.parts)) parts[k] = {positions: b64(v.positions, Float32Array), indices: b64(v.indices, Uint32Array)};
-  const fit = fitClitoris(Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, v.positions])), hip, vagina, {fixedScale: CLITORIS_SCALE}), out = {};
+  const fit = fitClitoris(Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, v.positions])), hip, vagina, {fixedParams: CLITORIS_PLACEMENT}), out = {};
   for (const k of COMPLEX_KEYS) { const ps = new Float32Array(parts[k].positions.length); for (let i = 0; i < ps.length; i += 3) ps.set(fit.place([parts[k].positions[i], parts[k].positions[i + 1], parts[k].positions[i + 2]]), i); out[k] = {positions: ps, indices: parts[k].indices}; }
   return out;
 }

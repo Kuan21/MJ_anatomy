@@ -41,7 +41,7 @@ const V = verts(female('Vagina')), yBot = Math.min(...V.map(p => p[1])), yTop = 
 }
 // 4. the clitoral complex keeps its real size when the vagina changes shape (the fit uses a fixed scale), 
 {
-  assert.ok(Math.abs(CLITORIS_SCALE - .8962) < .001, 'the fixed scale of the clitoral complex');
+  assert.ok(Math.abs(CLITORIS_SCALE - .8962) < .001, 'the fixed placement of the clitoral complex');
   const glans = verts(female('Glans of clitoris', /^PK/)); assert.ok(mm(ext(glans, 1)) > 11.4 && mm(ext(glans, 1)) < 12.0, 'the glans keeps its size (' + mm(ext(glans, 1)).toFixed(2) + ' mm tall, 11.7 expected)');
   // (whether the bulbs and crura sink into the tube is measured for every pair of structures by scripts/check-stability.mjs)
 }

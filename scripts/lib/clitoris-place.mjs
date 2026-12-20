@@ -22,12 +22,14 @@ function nelderMead(f, x0, step, iters) {
   S.sort((a, b) => a.f - b.f); return S[0];
 }
 
-/** The size of the placed clitoral complex (the MRI reconstruction is real size, so only this one factor sets how large it is). It is the value the fit found against the reference vagina of the atlas; it is fixed here so that the
- * complex keeps its size when the shape of the vagina changes (the main atlas uses the schematic vagina tube of scripts/lib/vagina-tube.mjs, a free fit shrank the complex by 7 % to make room beside it). */
-export const CLITORIS_SCALE = 0.8962431096;
+/** Where the clitoral complex lies: the parameters [scale, tx, ty, tz, rx, ry, rz] that the fit below found against the reference vagina mesh of the atlas (the upright mesh of the Human Reference Atlas). They are fixed here so that
+ * the complex keeps its place and its real size when the shape of the vagina changes: the main atlas now uses the schematic vagina tube of scripts/lib/vagina-tube.mjs, and a free fit shrank the complex by 7 % to make
+ * room beside the wider tube. (fitClitoris(parts, hip, vagina) without options runs the fit.) */
+export const CLITORIS_PLACEMENT = [0.8962431096, 0.0018395205, 0.8527305455, 0.0036884474, 0.0346173227, -0.0635789651, -0.0623637406];
+export const CLITORIS_SCALE = CLITORIS_PLACEMENT[0];
 
 /** parts: {glans, body, crusL, crusR, bulbL, bulbR: Float32Array of xyz in mm}; hip, vagina: Float64Array/Float32Array of xyz (m). Returns {place(p) → atlas point, report}. */
-export function fitClitoris(parts, hip, vagina, {glansTarget = [0, .846, .026], fixedScale = null} = {}) {
+export function fitClitoris(parts, hip, vagina, {glansTarget = [0, .846, .026], fixedScale = null, fixedParams = null} = {}) {
   const hipGrid = makeGrid(hip, .004), vagGrid = makeGrid(vagina, .004), crura = [...sample(parts.crusL, 6), ...sample(parts.crusR, 6)], glansC = centroidOf(parts.glans), bulbC = [centroidOf(parts.bulbL), centroidOf(parts.bulbR)];
   const make = prm => {
     const [s0, tx, ty, tz, ra, rb, rc] = prm, s = fixedScale ?? s0, M = mm(euler(ra, rb, rc), M0);
@@ -41,7 +43,8 @@ export function fitClitoris(parts, hip, vagina, {glansTarget = [0, .846, .026], 
     return c + (fixedScale == null ? ((prm[0] - .88) / .1) ** 2 * 5 + Math.max(0, (prm[0] - 1.15) / .05) ** 2 * 50 + Math.max(0, (.8 - prm[0]) / .05) ** 2 * 50 : 0) + (prm[4] ** 2 + prm[5] ** 2 + prm[6] ** 2) / .35 ** 2 * .5;
   };
   let best = null;
-  for (const s0 of [.9, 1.05]) for (const tz of [-.005, .01]) { const r = nelderMead(cost, [s0, 0, .842, tz, 0, 0, 0], [.08, .004, .004, .006, .2, .2, .2], 500); if (!best || r.f < best.f) best = r; }
+  if (fixedParams) best = {x: fixedParams, f: cost(fixedParams)};
+  else for (const s0 of [.9, 1.05]) for (const tz of [-.005, .01]) { const r = nelderMead(cost, [s0, 0, .842, tz, 0, 0, 0], [.08, .004, .004, .006, .2, .2, .2], 500); if (!best || r.f < best.f) best = r; }
   const f = make(best.x), d = crura.map(p => { const q = f(p), nn = hipGrid.nearest(q[0], q[1], q[2], .05); return nn ? nn.dist * 1e3 : 50; }).sort((a, b) => a - b);
-  return {place: f, scale: fixedScale ?? best.x[0], report: {cost: best.f, scale: fixedScale ?? best.x[0], crusToBoneMedianMm: d[d.length >> 1], crusToBoneP90Mm: d[Math.floor(d.length * .9)], glans: f(glansC).map(v => v * 1e3)}};
+  return {place: f, params: best.x, scale: fixedScale ?? best.x[0], report: {cost: best.f, scale: fixedScale ?? best.x[0], crusToBoneMedianMm: d[d.length >> 1], crusToBoneP90Mm: d[Math.floor(d.length * .9)], glans: f(glansC).map(v => v * 1e3)}};
 }

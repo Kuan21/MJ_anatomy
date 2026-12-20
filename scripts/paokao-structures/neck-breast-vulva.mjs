@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import {sub, add, mul, unit, len, lerp} from '../lib/paokao-util.mjs';
-import {fitClitoris, CLITORIS_SCALE} from '../lib/clitoris-place.mjs';
+import {fitClitoris, CLITORIS_PLACEMENT} from '../lib/clitoris-place.mjs';
 
 const SIDES = [{w: 'Right', l: 'right', sx: -1, zh: '右', s: 'r'}, {w: 'Left', l: 'left', sx: 1, zh: '左', s: 'l'}];
 const CERVICAL = ['Atlas', 'Axis', 'Third cervical vertebra', 'Fourth cervical vertebra', 'Fifth cervical vertebra', 'Sixth cervical vertebra', 'Seventh cervical vertebra', 'First thoracic vertebra'];
@@ -115,7 +115,7 @@ export default function neckBreastVulva(U) {
     if (!hipAll.length || !vag.length) throw new Error('vulva: the female hip bones or vagina were not found');
     const src = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('../data/clitoris-mri2.json.gz', import.meta.url)))), parts = {};
     for (const [k, v] of Object.entries(src.parts)) parts[k] = {positions: b64(v.positions, Float32Array), indices: b64(v.indices, Uint32Array)};
-    const fit = fitClitoris(Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, v.positions])), cat(hipAll), cat(vag), {fixedScale: CLITORIS_SCALE});
+    const fit = fitClitoris(Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, v.positions])), cat(hipAll), cat(vag), {fixedParams: CLITORIS_PLACEMENT});
     const placed = k => { const ps = new Float32Array(parts[k].positions.length); for (let i = 0; i < ps.length; i += 3) ps.set(fit.place([parts[k].positions[i], parts[k].positions[i + 1], parts[k].positions[i + 2]]), i); return {positions: ps, indices: parts[k].indices}; };
     const sideOfPart = k => { const g = placed(k); let cx = 0; for (let i = 0; i < g.positions.length; i += 3) cx += g.positions[i] / (g.positions.length / 3); return cx > 0 ? SIDES[1] : SIDES[0]; };   // by where the part ended up (+x = the body's left)
     const SRC = ['Clitoris-MRI-2 by Bioscope (Romain Dewaele), CC BY-NC-SA, https://www.thingiverse.com/thing:5027449', 'Abdulcadir et al. 2020, J Sex Med 17(9):1590–1602, doi 10.1016/j.jsxm.2020.05.025'];
