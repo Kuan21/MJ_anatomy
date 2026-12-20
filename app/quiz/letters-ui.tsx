@@ -1,6 +1,6 @@
 import {useCallback, useEffect, useMemo, useRef, useState, type CSSProperties} from 'react';
 import {Eye, Lightbulb, Settings2, Type} from 'lucide-react';
-import {clockText, doneCount, dotsSkipped, lettersName, lettersResult, nextSlot, press, readLetterSettings, slotsOf, typeableCount, writeLetterSettings, type LetterSettings, type LetterSlot} from './letters';
+import {clockText, doneCount, lettersResult, nextSlot, practiceName, press, readLetterSettings, slotsOf, typeableCount, writeLetterSettings, type LetterSettings, type LetterSlot} from './letters';
 import {playCue, vibrate, type Cue} from './letters-sound';
 import type {QuizStructure} from './catalogue';
 
@@ -48,22 +48,18 @@ export function LettersPractice({questionKey, target, needSide, ready, settings,
   /** The input has the focus (the on-screen keyboard may be open). */
   onTyping?: (typing: boolean) => void;
 }) {
-  const touch = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
-  const name = useMemo(() => lettersName(target.name, needSide, settings.abbr), [target.name, needSide, settings.abbr]);
-  const dots = settings.abbr && !dotsSkipped(settings, touch);
-  const slots = useMemo(() => slotsOf(name, dots), [name, dots]);
-  // a new question, or a change of 考試縮寫 or 「.」自動跳過 during a question, starts the name over
-  const runKey = `${questionKey}|${name}|${dots}`;
+  const name = useMemo(() => practiceName(target.name, needSide), [target.name, needSide]);
+  const slots = useMemo(() => slotsOf(name), [name]);
   const total = typeableCount(slots);
   const [pos, setPos] = useState(() => nextSlot(slots, 0)), [wrong, setWrong] = useState(0), [hints, setHints] = useState(0), [hinted, setHinted] = useState<number[]>([]);
   const [revealed, setRevealed] = useState(false), [miss, setMiss] = useState<{char: string; tick: number} | null>(null), [pop, setPop] = useState(-1), [panel, setPanel] = useState(false), [focused, setFocused] = useState(false);
-  const [now, setNow] = useState(() => Date.now()), [shownKey, setShownKey] = useState(runKey);
-  if (shownKey !== runKey) {
-    // start over (during render, so the old name is never drawn with the new letters)
-    setShownKey(runKey); setPos(nextSlot(slots, 0)); setWrong(0); setHints(0); setHinted([]); setRevealed(false); setMiss(null); setPop(-1);
+  const [now, setNow] = useState(() => Date.now()), [shownKey, setShownKey] = useState(questionKey);
+  if (shownKey !== questionKey) {
+    // a new question: start over (during render, so the old name is never drawn with the new letters)
+    setShownKey(questionKey); setPos(nextSlot(slots, 0)); setWrong(0); setHints(0); setHinted([]); setRevealed(false); setMiss(null); setPop(-1);
   }
   const input = useRef<HTMLInputElement>(null), finishedKey = useRef(''), state = useRef({pos, wrong, hints});
-  state.current = shownKey === runKey ? {pos, wrong, hints} : {pos: nextSlot(slots, 0), wrong: 0, hints: 0};
+  state.current = shownKey === questionKey ? {pos, wrong, hints} : {pos: nextSlot(slots, 0), wrong: 0, hints: 0};
   const isFinished = () => finishedKey.current === questionKey;
   const over = isFinished() || pos >= slots.length || revealed;
   const live = useRef<HTMLParagraphElement>(null);
@@ -139,6 +135,7 @@ export function LettersPractice({questionKey, target, needSide, ready, settings,
     return out.filter(w => w.slots.length);
   }, [slots]);
   const done = over && !revealed ? total : doneCount(slots, pos);
+  const touch = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
 
   return <div className={`letters is-hint-${settings.hint}${over ? ' is-over' : ''}${revealed ? ' is-revealed' : ''}`} data-letters-state={revealed ? 'revealed' : over ? 'done' : 'typing'}>
     <div className="letters-bar" aria-label="本回統計">
@@ -150,8 +147,6 @@ export function LettersPractice({questionKey, target, needSide, ready, settings,
     {panel && <div className="letters-settings" id="letters-settings">
       <label className="quiz-context-toggle"><input type="checkbox" checked={settings.sound} onChange={e => onSettings({sound: e.target.checked})}/>音效</label>
       <label className="quiz-slider letters-volume">音量<input type="range" min={0} max={1} step={.05} value={settings.volume} disabled={!settings.sound} onChange={e => onSettings({volume: +e.target.value})} aria-label="音量"/></label>
-      <label className="quiz-context-toggle letters-abbr"><input type="checkbox" checked={settings.abbr} onChange={e => onSettings({abbr: e.target.checked})}/><span>考試縮寫<small>用縮寫寫答案，例如 a.、n.、Sup.</small></span></label>
-      <label className="quiz-context-toggle letters-dots"><input type="checkbox" checked={dotsSkipped(settings, touch)} disabled={!settings.abbr} onChange={e => onSettings({dotSkip: e.target.checked})}/><span>「.」自動跳過<small>{touch ? '觸控裝置預設跳過' : '電腦預設要自己打「.」'}</small></span></label>
       <div className="quiz-segmented" role="group" aria-label="提示字">{([['text', '顯示提示字'], ['blanks', '只顯示字數底線']] as const).map(([id, label]) => <button type="button" data-slot="quiz-button" key={id} aria-pressed={settings.hint === id} onClick={() => onSettings({hint: id})}>{label}</button>)}</div>
     </div>}
     <h1 className="quiz-target quiz-target-hidden" tabIndex={-1}>紫色標示的是什麼構造？</h1>
@@ -190,11 +185,11 @@ export function LettersBurst({x, y}: {x: number; y: number}) {
 }
 
 /** A name that was done in 逐字練習, when it is looked at again from the results. */
-export function LettersAnswered({target, needSide, abbr, answer}: {target: QuizStructure; needSide: boolean; abbr: boolean; answer: {result?: string; typed?: string; letters?: {wrong: number; hints: number}}}) {
-  const label = answer.result === 'correct' ? '答對' : answer.result === 'close' ? '用了提示' : '已顯示答案';
+export function LettersAnswered({target, needSide, answer}: {target: QuizStructure; needSide: boolean; answer: {result?: string; letters?: {wrong: number; hints: number}}}) {
+  const label = answer.result === 'correct' ? '全對' : answer.result === 'close' ? '打完，有錯字或用了提示' : '已顯示答案';
   return <div className={`quiz-feedback is-${answer.result === 'correct' ? 'correct' : answer.result === 'close' ? 'close' : 'wrong'}`} role="status">
     <div className="quiz-feedback-title"><strong>逐字練習：{label}</strong></div>
-    <p className="letters-answer" lang="en">{answer.typed ?? lettersName(target.name, needSide, abbr)}</p>
+    <p className="letters-answer" lang="en">{practiceName(target.name, needSide)}</p>
     {target.chinese && <p className="letters-zh" lang="zh-Hant">{target.chinese}</p>}
     <p className="letters-answer-note">錯字 {answer.letters?.wrong ?? 0} 個 · 提示 {answer.letters?.hints ?? 0} 次</p>
   </div>;
