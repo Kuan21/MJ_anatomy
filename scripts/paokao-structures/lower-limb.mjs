@@ -23,6 +23,8 @@ export default function lowerLimb(U) {
     // ---- Deep femoral artery: from the femoral artery 3–5 cm below the inguinal ligament, back and lateral behind the femoral vessels, beside its vein.
     const ys = [.850, .812, .775, .738, .700, .662, .625];
     const dfaPts = [onTube('femoral-artery', S.w, f(.855)), ...ys.slice(1).map(y => add(v(y), P(S.sx * -.005, 0, -.005)))];
+    // a branch of the deep femoral artery starts on the rod's centreline (inside its wall), so the end touches the rod and stays there when the free ends are rounded
+    const onRod = p => { let best = dfaPts[0], bd = Infinity; for (let i = 0; i < dfaPts.length - 1; i++) for (let k = 0; k <= 24; k++) { const q = lerp(dfaPts[i], dfaPts[i + 1], k / 24), d = len(sub(q, p)); if (d < bd) { bd = d; best = q; } } return best; };
     art(S, fem, 'deep femoral artery', '股深動脈',
       ['Femoral artery, 3–5 cm below the inguinal ligament', '股動脈（腹股溝韌帶下方 3–5 公分）'],
       ['Passes backwards and laterally behind the femoral vessels, deep to adductor longus, and ends as the 4th perforating artery', '向後外側行經股血管後方、內收長肌深面，終止為第四穿通動脈'],
@@ -30,7 +32,7 @@ export default function lowerLimb(U) {
     // Perforating branches: back through adductor magnus to the hamstrings.
     {
       const tubes = [.790, .735, .680].map(y => {
-        const o = add(v(y), P(S.sx * -.005, 0, -.005)), t = U.onSurface(femur, P(S.sx * .085, y, -.045), .010);
+        const o = onRod(add(v(y), P(S.sx * -.005, 0, -.005))), t = U.onSurface(femur, P(S.sx * .085, y, -.045), .010);
         return {pts: [o, lerp(o, t, .55), t], r: [.0011, .0006], samples: 16};
       });
       art(S, `${S.w} deep femoral artery`, 'perforating branch of deep femoral artery', '股深動脈穿通支',
@@ -41,11 +43,11 @@ export default function lowerLimb(U) {
     // Medial circumflex femoral artery: from the deep femoral artery, backwards between pectineus and iliopsoas to the trochanteric fossa.
     {
       // the course winds round the medial and posterior side of the femoral neck, out of the pubic ramus and the femur (the two waypoints between the neck and the trochanteric fossa were measured on the bone meshes: the wall stays at most 4.5 mm into the coarse bone surface, the straight way went 7.8 mm into the neck)
-      const o = lerp(dfaPts[0], dfaPts[1], .22), neck = U.onSurface(femur, P(S.sx * .060, .895, -.010), .006), end = U.onSurface(femur, P(S.sx * .105, .885, -.040), .006);
+      const o = onRod(lerp(dfaPts[0], dfaPts[1], .22)), neck = U.onSurface(femur, P(S.sx * .060, .895, -.010), .006), end = U.onSurface(femur, P(S.sx * .105, .885, -.040), .006);
       art(S, `${S.w} deep femoral artery`, 'medial circumflex femoral artery', '旋股內側動脈',
         ['Deep femoral artery (sometimes the femoral artery)', '股深動脈（有時來自股動脈）'],
         ['Winds backwards round the medial side of the femoral neck between pectineus and iliopsoas, then passes above quadratus femoris to the trochanteric fossa', '繞股骨頸內側向後，經恥骨肌與髂腰肌之間，再越過方形股肌上緣到轉子窩'],
-        ['Femoral head and neck (retinacular arteries) and the adjacent muscles', '股骨頭、頸（支持帶動脈）與鄰近肌肉'], [{pts: [o, add(lerp(o, neck, .5), P(0, 0, -.006)), P(S.sx * .0531, .8904, -.0064), P(S.sx * .0871, .8868, -.0229), end], r: [.0022, .0012], samples: 30}]);
+        ['Femoral head and neck (retinacular arteries) and the adjacent muscles', '股骨頭、頸（支持帶動脈）與鄰近肌肉'], [{pts: [o, P(S.sx * .0460, .8784, .0031), P(S.sx * .0524, .8893, -.0059), P(S.sx * .0871, .8868, -.0229), end], r: [.0022, .0012], samples: 30}]);
     }
     // Lateral circumflex femoral artery → ascending and transverse branches.
     {

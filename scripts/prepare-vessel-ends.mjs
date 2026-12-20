@@ -264,13 +264,14 @@ for (const r of planned) {
     if (twin && (mutual.has(twin) || r.id > twin.id)) continue; mutual.add(r);
   }
   const t = r.target; let to = r.kind === 'end-to-end' ? add(t.point, t.dir, -.001) : add(t.point, t.inward, Math.min(.0006 + t.radius * .5, .002));
+  const legTarget = !!resweepEnds[r.neighbourId]?.leg;   // a rebuilt leg artery is a clean round tube: the bridge goes on past the end of the wall point only as far as the audit needs to count it as a connector (2.7 mm from the vessel's tip), not the usual 1 mm, so its end ring stays inside the wall instead of at the far wall
   let moved = false;
   if (PELVIC_VESSELS.test(r.name)) { const out = targetOutOfBone(r, t, to); if (out) { to = out; moved = true; } }   // the trunk end lies in the bone: join the wall of the trunk where it is clear of it
   to = clearFar(to, r.id, r.neighbourId, t.point, t.inward ?? inwardAt(strip(r.neighbourId), t.point));
   farEnds.push({id: r.id, join: r.neighbourId, at: to});
   const travel = r.kind === 'end-to-end' && !moved ? t.dir.map(v => -v) : unit(sub(to, r.capAt));
   const r1 = r.kind === 'end-to-end' && !moved ? Math.min(t.radius, r.radius * 2.2) : r.radius * .85;
-  const path = PELVIC_VESSELS.test(r.name) ? clearOfBone(bridgePath(r.capAt, r.dir, to, travel), r.radius) : bridgePath(r.capAt, r.dir, to, travel);   // pelvic vessels only: the bridges of the limbs keep their paths
+  const path = PELVIC_VESSELS.test(r.name) ? clearOfBone(bridgePath(r.capAt, r.dir, to, travel), r.radius) : bridgePath(r.capAt, r.dir, to, travel, legTarget ? {over: Math.max(.0003, Math.min(.0027 - len(sub(to, r.tipAt)), .001))} : undefined);   // pelvic vessels only: the bridges of the limbs keep their paths
   const near = pieces.filter(q => q.id === r.id && q.action === 'gap' && len(sub(q.tip, r.tipAt)) < .004);
   for (const q of near) pieces.splice(pieces.indexOf(q), 1);
   const far = pieces.filter(q => q.id === r.id && q.action === 'fade' && len(sub(q.tip, r.tipAt)) < .004);

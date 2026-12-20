@@ -25,7 +25,7 @@
 | Lateral proper plantar digital artery of fourth toe<br>第四趾外側固有趾足底動脈 | 第四足底蹠動脈 | 0.8→0.4 | 末端（收細） | L 45／R 45 |
 | Medial proper plantar digital artery of little toe<br>小趾內側固有趾足底動脈 | 第四足底蹠動脈 | 0.8→0.4 | 末端（收細） | L 30／R 30 |
 | Lateral proper plantar digital artery of little toe<br>小趾外側固有趾足底動脈 | 足底外側動脈 | 0.8→0.4 | 末端（收細） | L 42／R 42 |
-| Arcuate artery<br>弓狀動脈 | 足背動脈 | 1.6→1 | 分出或延續 | L 66／R 60 |
+| Arcuate artery<br>弓狀動脈 | 足背動脈 | 1.6→1.4 | 分出或延續 | L 66／R 60 |
 | Dorsal metatarsal artery 1<br>第一蹠背動脈 | 足背動脈 | 0.9→0.6 | 分出或延續 | L 84／R 81 |
 | Dorsal metatarsal artery 2<br>第二蹠背動脈 | 弓狀動脈 | 0.9→0.6 | 分出或延續 | L 75／R 75 |
 | Dorsal metatarsal artery 3<br>第三蹠背動脈 | 弓狀動脈 | 0.9→0.6 | 分出或延續 | L 75／R 72 |

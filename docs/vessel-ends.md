@@ -4,9 +4,9 @@
 
 | 處理 | 數量 | 說明 |
 | --- | ---: | --- |
-| 原本已相連 | 2957 | 末端接到同類型的上游或分支血管，不處理 |
-| 補接（connector） | 461 | 12 mm 內有同類型血管，加一條細而彎的連接管，接回母血管 |
-| 樣條橋接（bridge） | 202 | 上肢與下肢：下一段血管距離大於本段管徑一半者，加一條口徑漸變的樣條連接管（半徑由本段漸變到下一段），取代簡單連接管 |
+| 原本已相連 | 2962 | 末端接到同類型的上游或分支血管，不處理 |
+| 補接（connector） | 462 | 12 mm 內有同類型血管，加一條細而彎的連接管，接回母血管 |
+| 樣條橋接（bridge） | 196 | 上肢與下肢：下一段血管距離大於本段管徑一半者，加一條口徑漸變的樣條連接管（半徑由本段漸變到下一段），取代簡單連接管 |
 | 漸細（fade） | 2598 | 半徑 1.8 mm 以下的小血管，真實解剖上止於肌肉、器官或筋膜；末端收成尖端，資料卡註明「末端逐漸變細，進入周圍組織」 |
 | 進入器官／其他（enters） | 2913 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
 
@@ -122,7 +122,7 @@
 | Left ascending and transverse branches of lateral circumflex femoral artery (FJ2091) | gap × 1 | 2.2 | 6.8 | 5.3 |
 | Left fibular artery (FJ2093) | enters × 1 | 0 | 28.4 | 0.1 |
 | Set of perforating arteries (FJ2094) | enters × 20 | 2.5 | 2.6 | 0 |
-| Set of perforating arteries (FJ2094) | gap × 1 | 2.5 | 5.2 | 5.3 |
+| Set of perforating arteries (FJ2094) | gap × 2 | 2.5 | 5.2 | 5.3 |
 | Set of plantar digital arteries proper (FJ2095) | enters × 1 | 0 | 4 | 0.5 |
 | Plantar metatarsal artery (FJ2096) | enters × 2 | 0 | 4 | 1.1 |
 | Left anterior tibial vein (FJ2097) | enters × 3 | 0 | 5.9 | 1.7 |

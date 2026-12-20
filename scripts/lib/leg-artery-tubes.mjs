@@ -74,12 +74,13 @@ function ringsOf(P, radiusAt, {sides = 12, cap = 4} = {}) {
   const tipA = [P[0][0] - f0.tan[0] * r0, P[0][1] - f0.tan[1] * r0, P[0][2] - f0.tan[2] * r0], tipB = [P[n - 1][0] + fn.tan[0] * rn, P[n - 1][1] + fn.tan[1] * rn, P[n - 1][2] + fn.tan[2] * rn];
   return {pos, rings, main, tipA, tipB, sides};
 }
-/** The surface of the rings a..b (indices into `rings`) as its own mesh. A closed end is a point (`tip`) or a flat disc at `centre`. */
+/** The surface of the rings a..b (indices into `rings`) as its own mesh. A free end is closed with a point (`tip`); a joint end (centre null) stays open, the neighbour mesh continues from the same ring. */
 function meshOfRings(R, a, b, startCentre, endCentre) {
   const {sides} = R, base = R.rings[a], pos = R.pos.slice(base * 3, (R.rings[b] + sides) * 3), idx = [];
   for (let i = a; i < b; i++) for (let j = 0; j < sides; j++) { const p = R.rings[i] - base, q = R.rings[i + 1] - base, v = [p + j, p + (j + 1) % sides, q + j, q + (j + 1) % sides]; idx.push(v[0], v[2], v[1], v[1], v[2], v[3]); }
   const close = (ringAt, centre, flip) => { const c = pos.length / 3; pos.push(...centre); const p = R.rings[ringAt] - base; for (let j = 0; j < sides; j++) { const x = p + j, y = p + (j + 1) % sides; idx.push(...(flip ? [c, x, y] : [c, y, x])); } };
-  close(a, startCentre, false); close(b, endCentre, true);
+  if (startCentre) close(a, startCentre, false);
+  if (endCentre) close(b, endCentre, true);
   return {positions: Float32Array.from(pos), indices: Uint32Array.from(idx)};
 }
 
@@ -91,7 +92,7 @@ export function sweepChain(parts, {sides = 12, per = 2} = {}) {
   const R = ringsOf(P, i => rad[i], {sides}), out = [];
   for (let k = 0; k < parts.length; k++) {
     const a = k ? R.main[cut[k]] : 0, b = k < parts.length - 1 ? R.main[cut[k + 1]] : R.rings.length - 1;
-    out.push({...meshOfRings(R, a, b, k ? P[cut[k]] : R.tipA, k < parts.length - 1 ? P[cut[k + 1]] : R.tipB), path: P.slice(cut[k], cut[k + 1] + 1)});
+    out.push({...meshOfRings(R, a, b, k ? null : R.tipA, k < parts.length - 1 ? null : R.tipB), path: P.slice(cut[k], cut[k + 1] + 1)});
   }
   return out;
 }
@@ -111,6 +112,32 @@ function smoothJoint(A, B, window = 9, passes = 14) {
   return [C.slice(0, j + 1), C.slice(j)];
 }
 
+/** An end that stops within 3.2 mm of another artery's wall (a branch tip that meets the vessel it joins, an anastomosis) is carried on into that wall, so the two overlap and no gap is left between them.
+ *  Neighbours: the other rebuilt tubes (centreline and radius) and the arterial meshes of the lower limb that are not rebuilt (nearest vertex). Returns what was extended (for the log). */
+const REACH = .0032, OVERLAP = .0008;
+function extendEnds(infos, w, rebuiltIds) {
+  const olds = w.entries.filter(e => e.system === 'arterial' && /^FJ\d+$/.test(e.id) && !rebuiltIds.has(e.id) && /^(Left|Right) /.test(e.name)).map(e => ({name: e.name, V: e.load().positions})).filter(o => { let lo = 9, hi = -9; for (let i = 1; i < o.V.length; i += 3) { lo = Math.min(lo, o.V[i]); hi = Math.max(hi, o.V[i]); } return hi < 1.02; });
+  const log = [];
+  for (const q of infos) for (const which of [0, 1]) {
+    const P = q.path, end = which ? P[P.length - 1] : P[0];
+    let best = null;
+    for (const o of infos) if (o !== q) for (let i = 0; i < o.path.length; i++) {
+      const d = Math.hypot(end[0] - o.path[i][0], end[1] - o.path[i][1], end[2] - o.path[i][2]), r = o.r0 + (o.r1 - o.r0) * i / (o.path.length - 1), g = d - r;
+      if (!best || g < best.g) best = {g, to: o.path[i], r, who: o.name};
+    }
+    for (const {name, V} of olds) for (let i = 0; i < V.length; i += 3) {
+      const d = Math.hypot(end[0] - V[i], end[1] - V[i + 1], end[2] - V[i + 2]);
+      if (!best || d < best.g) best = {g: d, to: [V[i], V[i + 1], V[i + 2]], r: 0, who: name};
+    }
+    if (!best || best.g <= 0 || best.g > REACH) continue;
+    const dist = Math.hypot(best.to[0] - end[0], best.to[1] - end[1], best.to[2] - end[2]), u = [0, 1, 2].map(a => (best.to[a] - end[a]) / dist), reach = dist - best.r + OVERLAP;
+    const mid = [0, 1, 2].map(a => end[a] + u[a] * reach * .5), tip = [0, 1, 2].map(a => end[a] + u[a] * reach);
+    if (which) P.push(mid, tip); else P.unshift(tip, mid);
+    log.push(`${q.name} ${which ? 'end' : 'start'} -> ${best.who}: gap ${(best.g * 1000).toFixed(2)} mm`);
+  }
+  return log;
+}
+
 /** partId -> {positions, indices, path, name, vesselId, side}. Only vessels in `ids` that the atlas draws as FJ parts. */
 export function buildLegArteryTubes({ids = PILOT} = {}) {
   const tree = loadTree(), w = leanWorld(), built = buildTree(tree, {world: w, only: ids, quiet: true}), byId = new Map(tree.vessels.map(v => [v.id, v])), out = new Map();
@@ -124,11 +151,24 @@ export function buildLegArteryTubes({ids = PILOT} = {}) {
       out.set(pid, {...meshes[k], name: q.name, vesselId: q.id, side: q.side, r0: q.r0, r1: q.r1, terminal: !!v.terminal});
     });
   };
+  // 1. the chains: smooth across each joint (written back, so every later step sees the final paths)
+  const chains = [];
   for (const S of SIDES) for (const chain of CHAINS) {
-    const list = chain.map(id => info.get(`${id}|${S.w}`)).filter(Boolean).map(q => ({...q})); if (list.length !== chain.length) continue;
+    const list = chain.map(id => info.get(`${id}|${S.w}`)).filter(Boolean); if (list.length !== chain.length) continue;
     for (let k = 0; k < list.length - 1; k++) { const [A2, B2] = smoothJoint(list[k].path, list[k + 1].path); list[k].path = A2; list[k + 1].path = B2; const r = (list[k].r1 + list[k + 1].r0) / 2; list[k].r1 = r; list[k + 1].r0 = r; }
-    list.forEach(q => chained.add(`${q.id}|${q.side}`)); emit(list);
+    list.forEach(q => chained.add(`${q.id}|${q.side}`)); chains.push(list);
   }
+  // 2. a branch starts on the final centreline of its parent (the smoothing of a chain moves the parent a little): the start is moved onto it, the first 15 mm follow with a cosine fade
+  for (const q of info.values()) {
+    const par = byId.get(q.id).parent, pq = par && info.get(`${par}|${q.side}`); if (!pq || chains.some(c => c.indexOf(q) > 0)) continue;
+    const e = q.path[0], near = pq.path.reduce((a, p) => Math.hypot(p[0] - e[0], p[1] - e[1], p[2] - e[2]) < Math.hypot(a[0] - e[0], a[1] - e[1], a[2] - e[2]) ? p : a, pq.path[0]), off = [near[0] - e[0], near[1] - e[1], near[2] - e[2]];
+    if (Math.hypot(...off) < 1e-4) continue;
+    let run = 0; q.path = q.path.map((p, i) => { if (i) run += Math.hypot(p[0] - q.path[i - 1][0], p[1] - q.path[i - 1][1], p[2] - q.path[i - 1][2]); const wgt = Math.cos(Math.min(1, run / .015) * Math.PI / 2); return [p[0] + off[0] * wgt, p[1] + off[1] * wgt, p[2] + off[2] * wgt]; });
+  }
+  // 3. ends that stop just short of another artery's wall are carried on into it
+  const rebuiltIds = new Set([...info.values()].map(q => partIdOf(w, byId.get(q.id), SIDES.find(x => x.w === q.side))).filter(Boolean));
+  const extended = extendEnds([...info.values()], w, rebuiltIds); if (process.env.LEG_TUBE_LOG) console.log(extended.join('\n'));
+  for (const list of chains) emit(list);
   for (const [key, q] of info) if (!chained.has(key)) emit([q]);
   return out;
 }

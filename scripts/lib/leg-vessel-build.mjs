@@ -188,7 +188,7 @@ export function buildTree(tree = loadTree(), {world, quiet = true, only = null, 
       const n = line.length, r0 = v.calibreMm[0] / 2000, r1 = v.calibreMm[1] / 2000, radii = line.map((_, i) => r0 + (r1 - r0) * (n > 1 ? i / (n - 1) : 0));
       const lo = [0, 1, 2].map(a => Math.min(...line.map(p => p[a])) - .03), hi = [0, 1, 2].map(a => Math.max(...line.map(p => p[a])) + .03);
       const soft = nerveMeshes.filter(n => { const m = nerveOf(n); return m.lo[0] < hi[0] && m.hi[0] > lo[0] && m.lo[1] < hi[1] && m.hi[1] > lo[1] && m.lo[2] < hi[2] && m.hi[2] > lo[2]; }).map(nerveOf);
-      // bone-surface patches the atlas names after the muscles that attach there (tibialis anterior origin on the lateral tibial condyle, fibularis longus in the cuboid groove) are bone: the vessels that pass them keep 1.3 mm more clearance
+      // the atlas files the tibialis anterior and fibularis longus meshes as bone (the viewer corrects that, the stability check counts them as bone): the vessels that pass them keep 1.3 mm more clearance
       const patches = (PATCH_BONES[v.id] ?? []).flatMap(n => w.find(`${S.w} ${n}`).filter(e => e.system === 'skeletal').map(e => { const g = e.load(), m = meshOf(g.positions, g.indices); return {name: `${S.w} ${n} (bone surface)`, positions: m.positions, indices: m.indices, lo: m.lo, hi: m.hi, mesh: m, extra: .0013}; }));
       const cleared = clearBones(line, radii, bones.concat(patches), {pin: joined ? [0, line.length - 1] : [0], soft});
       const path = cleared.line;
