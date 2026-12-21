@@ -6,9 +6,9 @@
 
 | 類別 | 不重複詞數 | 意思 |
 |---|---|---|
-| 一、已有 | 1516 | 模型有，而且可以用搜尋／圖層揀到 |
+| 一、已有 | 1519 | 模型有，而且可以用搜尋／圖層揀到 |
 | 二、模型有但 UI 搵唔到 | 0 | 模型有幾何，但搜尋唔到（見下面清單；已修好者會喺「修復」一節列明） |
-| 三、模型冇 | 896 | 交俾第 2 部分補模型 |
+| 三、模型冇 | 893 | 交俾第 2 部分補模型 |
 | 骨性標誌 | 191 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
 | 雜訊（已略去） | 650 | 唔係解剖結構 |
 
@@ -162,7 +162,7 @@
 
 ## 生殖系統＋喉　`20250411_解剖_生殖系統_曾__喉部_陳___W8`
 
-已有 44　·　UI 搵唔到 0　·　模型冇 57　·　骨標誌 3　·　雜訊 17
+已有 45　·　UI 搵唔到 0　·　模型冇 56　·　骨標誌 3　·　雜訊 17
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -184,7 +184,6 @@
 - Modified sweat gland（皮膚系統的特化汗腺）
 - Tubuloalveolar exocrine gland（泡狀的複合式外分泌腺）
 - vocal cord
-- aryepiglottic ligament
 - lateral cricothyroid ligament
 - piriform recess
 - infraglottic cavity
@@ -1018,7 +1017,7 @@
 
 ## 頸部 III　`解剖_1124-2_頸III_`
 
-已有 76　·　UI 搵唔到 0　·　模型冇 33　·　骨標誌 3　·　雜訊 27
+已有 78　·　UI 搵唔到 0　·　模型冇 31　·　骨標誌 3　·　雜訊 27
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -1028,8 +1027,6 @@
 
 - Branches of internal thoracic a（內胸動脈分支）
 - Levator veli palatine m
-- Palatoglossal arch（顎舌弓）
-- Palatopharyngeal arch（顎咽弓）
 - Glossalpharyngeal n
 - Submandibular triangle
 - palatine aponeurosis
