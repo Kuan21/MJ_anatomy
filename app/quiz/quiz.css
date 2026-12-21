@@ -704,3 +704,19 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .quiz-app.is-keyboard .letters-zh{margin:0 0 6px}
 .quiz-app.is-keyboard .letters-progress{margin:6px 0 0}
 .quiz-app.is-keyboard .letters-actions .quiz-secondary{min-height:38px;padding:6px 12px}
+/* 「包括延伸範圍」: the default range of a region (the eye) and what the switch adds */
+.setup-extended{align-items:flex-start;padding-top:4px}
+.setup-extended input{flex:none;margin-top:2px}
+.setup-extended>span{display:grid;gap:2px;font-size:12px;font-weight:600}
+.setup-extended small{font-size:11px;font-weight:400;color:var(--quiz-muted,#6b6b6b);line-height:1.5}
+.quiz-setup-scopecard>.setup-extended{flex:none;margin:10px 0 2px;min-height:0}
+.letters-settings .letters-abbr,.letters-settings .letters-dots{align-items:flex-start}
+.letters-settings .letters-abbr>span,.letters-settings .letters-dots>span{display:grid;gap:1px}
+.letters-settings .letters-abbr small,.letters-settings .letters-dots small{font-size:10px;color:var(--quiz-muted)}
+
+/* 2026-12-20 direct pass test: a second, quieter button under each unlocked lesson card */
+.learn-path>li{display:flex;flex-direction:column;gap:6px}
+.learn-path>li>.lesson-item{flex:1}
+.quiz-app .lesson-direct{display:flex;align-items:baseline;justify-content:center;gap:8px;min-height:36px;padding:4px 12px;border:1px dashed #263b4850;border-radius:9px;background:transparent;font-size:12.5px;color:#263b48}
+.quiz-app .lesson-direct small{font-size:10.5px;color:var(--quiz-muted)}
+.quiz-app .lesson-direct:hover{background:#263b4810}
