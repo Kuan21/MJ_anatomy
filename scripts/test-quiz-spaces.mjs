@@ -70,12 +70,12 @@ for (const [region, def] of Object.entries(QUIZ_REGIONS)) {
     const settings = {section: section.id, side, systems: [], categories: ['space'], count: 9999};
     const one = questionPool(catalogue, settings), two = namingPool(catalogue, settings);
     if (one.length !== two.length) problems.push(`${region} / ${section.label} / ${side}: level 1 and level 3 hold different space questions`);
-    const lessonIds = buildLessons(catalogue, settings).flatMap(l => l.ids);
-    if (lessonIds.length !== two.length || new Set(lessonIds).size !== lessonIds.length || !two.every(x => lessonIds.includes(x.id))) problems.push(`${region} / ${section.label} / ${side}: the space lessons hold ${lessonIds.length} of ${two.length} questions`);
+    const lessonIds = buildLessons(catalogue, settings).flatMap(l => l.items.flatMap(i => i.ids)); // a left–right pair is one lesson item with both ids
+    if ((side === 'both' && lessonIds.length !== two.length) || new Set(lessonIds).size !== lessonIds.length || !two.every(x => lessonIds.includes(x.id))) problems.push(`${region} / ${section.label} / ${side}: the space lessons hold ${lessonIds.length} of ${two.length} questions`);
     for (const lesson of buildLessons(catalogue, settings)) if (lesson.category !== 'space') problems.push(`${region}: a ${lesson.category} lesson was listed for the space category`);
   }
   // (a space outside the default range is in the lessons that switch 「延伸範圍」 on)
-  const whole = buildLessons(catalogue, {section: 'all', side: 'both', systems: [], categories: ['space'], extended: true, count: 9999}).flatMap(l => l.ids);
+  const whole = buildLessons(catalogue, {section: 'all', side: 'both', systems: [], categories: ['space'], extended: true, count: 9999}).flatMap(l => l.items.flatMap(i => i.ids));
   for (const s of spaces) if (whole.filter(id => id === s.id).length !== 1) problems.push(`${region}: ${s.name} is in ${whole.filter(id => id === s.id).length} lessons`);
 }
 assert.deepEqual(problems, [], 'space quiz problems:\n' + problems.join('\n'));
