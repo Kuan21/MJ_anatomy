@@ -25,6 +25,7 @@ const spaceRanges = JSON.parse(fs.readFileSync(new URL('app/space-ranges.json', 
 const {jointRegion, jointExclusion, jointKey, jointKindOf, JOINT_EXCLUSION_REASONS} = await quizModule('app/quiz/joints.ts');
 const {normalize} = await quizModule('app/quiz/naming.ts');
 const {brainSectionOf, brainLayerOf, brainSystemOf, BRAIN_EXCLUSION_REASONS, renameSideOk, brainNameClashes, BRAIN_NAME_CLASHES} = await quizModule('app/quiz/brain.ts');
+const {inDefaultRange} = await quizModule('app/quiz/headneck-part.ts');
 const {headNeckSystem, HN_EXTRA_MUSCLE, HN_EXCLUSION_REASONS, HEADNECK_NERVES, HEADNECK_NERVE_OTHER, HN_ZH, headNeckLayerOf, headNeckNameClashes} = await quizModule('app/quiz/headneck.ts');
 const {trunkNameClashes, TRUNK_EXCLUSION_REASONS, ABDOMEN_NERVES, PELVIS_NERVES, TRUNK_WHOLES, TRUNK_SURFACE_PARTS} = await quizModule('app/quiz/trunk.ts');
 const {SCHEMATIC} = await quizModule('app/organ/brain-schematic.ts');
@@ -608,6 +609,8 @@ for (const region of Object.keys(QUIZ_REGIONS)) {
   }
 
   if (region === 'head-neck') {
+    // the default range (app/quiz/headneck-default.json): every other structure, the special regions included, is asked only with 「延伸範圍」
+    for (const x of structures.values()) if (!x.contextOnly && !inDefaultRange(x.name)) x.extension = true;
     fs.mkdirSync(new URL('.sites-runtime/', root), {recursive: true});
     fs.writeFileSync(new URL('.sites-runtime/quiz-head-neck-report.json', root), JSON.stringify({
       reasons: HN_EXCLUSION_REASONS,

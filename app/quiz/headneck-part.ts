@@ -1,5 +1,6 @@
 import type {QuizCatalogue, QuizStructure} from './catalogue';
 import PART from './headneck-part.json';
+import DEFAULT_RANGE from './headneck-default.json';
 
 /**
  * Head or neck? The Quiz, the learning levels and the mock exam list 頭 and 頸 as two separate ranges over the one head-and-neck question bank. A structure belongs to the head part, the neck part or both
@@ -12,9 +13,17 @@ const NECK_ORAL = /pharyn|laryn|crico|arytenoid|thyroid|thyro|epiglott|hyoid|tra
 const NECK_NERVE = /cervical|phrenic|ansa|sympathetic|stellate|great auricular|lesser occipital|transverse cervical|supraclavicular|dorsal scapular|suprascapular|brachial/;
 const NECK_VESSEL = /thyroid|cervical|jugular|subclavian|vertebral|suprascapular|carotid sinus/;
 
+/** Structures asked by default (學習, Quiz, the mock exam); every other structure of the head-and-neck bank is asked only with 「延伸範圍」 (QuizStructure.extension, set by scripts/prepare-quiz.mjs). Names as in the bank, lower case, without left/right. */
+const DEFAULT_SET = new Set<string>(DEFAULT_RANGE);
+export const inDefaultRange = (name: string): boolean => DEFAULT_SET.has(norm(name));
+/** Structures whose range is the neck although the section rules put them with the skull or the mouth (triangles and surface landmarks of the neck, the manubrium). */
+const NECK_LANDMARKS = new Set(['carotid triangle', 'posterior triangle of the neck', 'submandibular triangle', 'thyroid notch', 'thyroid prominence', 'manubrium']);
+
 /** 'h' head, 'n' neck, 'b' both. */
 export function partOf(name: string, section: string): 'h' | 'n' | 'b' {
-  const n = norm(name), listed = (PART as Record<string, 'h' | 'n' | 'b'>)[n];
+  const n = norm(name);
+  if (NECK_LANDMARKS.has(n)) return 'n';
+  const listed = (PART as Record<string, 'h' | 'n' | 'b'>)[n];
   if (listed) return listed;
   switch (section) {
     case 'cervical': case 'neck': return 'n';

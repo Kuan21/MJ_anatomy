@@ -120,6 +120,9 @@ export const HEADNECK_NERVE_OTHER = /sympathetic|spinal ganglion|root of spinal 
 export function headNeckSection(n: string, system: QuizSystem): HeadNeckSection {
   // the fasciae of the neck (pretracheal, prevertebral, the carotid sheath) belong to the neck, not to the mouth
   if (/pretracheal|prevertebral|investing layer|carotid sheath|cervical fascia/.test(n)) return 'neck';
+  // the fossae and the orbit are spaces of the skull; the hard palate and the incisive foramen belong with the mouth and nose
+  if (/^(?:orbit|(?:anterior|middle|posterior) cranial fossa|infratemporal fossa|pterygopalatine fossa)$/.test(n)) return 'skull';
+  if (/^(?:hard palate|incisive foramen)$/.test(n)) return 'oral';
   if (system === 'nervous') return 'nerves';
   if (system === 'arterial' || system === 'venous') return 'vessels';
   if (system === 'space') return /suboccipital/.test(n) ? 'neck' : 'skull';

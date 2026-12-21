@@ -40,7 +40,7 @@ for (const s of catalogue.structures) {
   assert.ok(!/[A-Za-z]/.test(s.chinese), `${s.name}: the Chinese name has no Latin letters (${s.chinese})`);
   assert.ok(/^[A-Za-z]/.test(s.name) && !/[㐀-鿿]/.test(s.name), `${s.name}: the English name is English only`);
   assert.equal(exclusionOf(s, counts), null, `${s.name}: passes the level-3 identity rule`);
-  assert.equal(s.sections.length, 1, `${s.name}: in exactly one section`);
+  assert.equal(s.sections.length, /nasal concha$/i.test(s.name) ? 2 : 1, `${s.name}: in exactly one section (the conchae also in 口與鼻)`);
   assert.ok(sectionIds.includes(s.sections[0]), `${s.name}: section ${s.sections[0]} exists`);
   bySection[s.sections[0]] = (bySection[s.sections[0]] ?? 0) + 1;
   assert.equal(s.sections[0], headNeckSection(s.name.toLowerCase().replace(/\b(left|right)\b/g, '').replace(/\s+/g, ' ').trim(), s.system), `${s.name}: the section follows the rule`);
