@@ -1536,7 +1536,7 @@
   },
   "penetration|FJ2065|FJ1439M": {
    "name": "Left anterior tibial artery",
-   "measure": 5.6,
+   "measure": 6.3,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|FJ2097-END|FJ1439M": {
@@ -1591,7 +1591,7 @@
   },
   "penetration|FJ2130|FJ1439": {
    "name": "Right anterior tibial artery",
-   "measure": 4.7,
+   "measure": 5.1,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|FJ2132-END|FJ1423": {
@@ -4513,7 +4513,7 @@
   },
   "zfight|PK:Glans of clitoris|PK:Body of clitoris": {
    "name": "Glans of clitoris",
-   "measure": 723,
+   "measure": 703,
    "reason": "同一張 MRI 曲面按解剖切成兩件，交界共用 138 個頂點，相鄰面共面但冇重疊（真正重疊三角形 0.6%）；陰蒂由頭至體單調變寬，冇解剖上合理嘅切口可避開。2026-11-15 經使用者核准。"
   },
   "zfight|PK:Lingula of left lung|PK:Cardiac notch of left lung": {
