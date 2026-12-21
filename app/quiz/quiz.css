@@ -710,6 +710,9 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .setup-extended>span{display:grid;gap:2px;font-size:12px;font-weight:600}
 .setup-extended small{font-size:11px;font-weight:400;color:var(--quiz-muted,#6b6b6b);line-height:1.5}
 .quiz-setup-scopecard>.setup-extended{flex:none;margin:10px 0 2px;min-height:0}
+.letters-settings .letters-abbr,.letters-settings .letters-dots{align-items:flex-start}
+.letters-settings .letters-abbr>span,.letters-settings .letters-dots>span{display:grid;gap:1px}
+.letters-settings .letters-abbr small,.letters-settings .letters-dots small{font-size:10px;color:var(--quiz-muted)}
 
 /* 2026-12-20 direct pass test: a second, quieter button under each unlocked lesson card */
 .learn-path>li{display:flex;flex-direction:column;gap:6px}

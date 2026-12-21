@@ -691,6 +691,16 @@ export function questionPool(catalogue: QuizCatalogue, settings: QuizSettings, l
     && (settings.sections?.length ? settings.sections.includes('all') || s.sections.some(x => settings.sections!.includes(x)) : settings.section === 'all' || s.sections.includes(settings.section)));
 }
 
+/** Reference organs (abdomen and pelvis): a vessel or nerve question also draws the organs the vessel supplies or the nerve runs beside, faint like the bones, never asked and never pickable.
+ * Only organs that exist as models in the region's pool can appear (the sex of the question decides which pelvic organs). */
+const REFERENCE_ORGANS: Partial<Record<NonNullable<QuizCatalogue['region']>, RegExp>> = {
+  abdomen: /^(?:stomach|duodenum|jejunum|ileum|appendix|ascending colon|transverse colon|descending colon|sigmoid colon|gallbladder|pancreas|spleen|(?:left |right )?(?:kidney|adrenal gland|ureter))$/i,
+  pelvis: /^(?:urinary bladder|rectum|anal canal|vagina|prostate|(?:left |right )?(?:ureter|ovary|seminal vesicle|deferent duct)|(?:body|fundus|cervix) of uterus|(?:left |right )?(?:infundibulum|ampulla|isthmus|fimbriae) of uterine tube)$/i,
+};
+export const REFERENCE_TARGET_SYSTEMS: readonly string[] = ['arterial', 'venous', 'nervous'];
+export const isReferenceOrgan = (region: QuizCatalogue['region'], target: Pick<QuizStructure, 'system'>, s: Pick<QuizStructure, 'system' | 'name'>): boolean =>
+  !!region && !!REFERENCE_ORGANS[region] && REFERENCE_TARGET_SYSTEMS.includes(target.system) && s.system === 'trunkorgan' && REFERENCE_ORGANS[region]!.test(s.name);
+
 /** Same-system regional anatomy stays available as distractors and for peeling. */
 /** Atlas names of the muscle parts a tendon was cut from (app/mj-tendon-owners.json, derived from the tendon cut specs): a tendon question is always drawn with its muscle. */
 export const ownerMuscleNames = (tendonName: string): string[] => TENDON_OWNERS[tendonName] ?? [];
@@ -708,9 +718,10 @@ export function sceneStructures(catalogue: QuizCatalogue, target: QuizStructure,
   return catalogue.structures.filter(s => s.id === target.id || (s.system === 'muscular' && owners.includes(s.name)) || ((side === 'both' || s.side === 'midline' || s.side === side)
     && (catalogue.region === 'heart' || catalogue.region === 'lung' || catalogue.region === 'ear' || catalogue.region === 'eye' || ((ORGAN_IDS as string[]).includes(catalogue.region ?? '') && (target.system === 'viscera' ? s.system === 'viscera' : s.system === 'viscera' || s.system === target.system)) || (catalogue.region === 'brain' ? s.system === 'brain' || s.system === target.system : s.system === target.system || s.system === 'skeletal'))
     && (section === 'all' || s.sections.includes(section)
-      || (s.bounds[0][1] < range[1] && s.bounds[1][1] > range[0]))))
+      || (s.bounds[0][1] < range[1] && s.bounds[1][1] > range[0]))
+    || (isReferenceOrgan(catalogue.region, target, s) && (side === 'both' || s.side === 'midline' || s.side === side))))
     // a structure that level 1 does not ask (availability) is drawn only when it is the question itself
-    .filter(s => s.id === target.id || askedAtLevel(s, 1) || s.viewOnly || (s.contextOnly && s.sex === targetSex))
+    .filter(s => s.id === target.id || askedAtLevel(s, 1) || s.viewOnly || isReferenceOrgan(catalogue.region, target, s) || (s.contextOnly && s.sex === targetSex))
     // the pelvis quiz draws the pelvis of the target's sex only: no structure of the other sex is in the scene
     .filter(s => !s.sex || s.sex === targetSex);
 }

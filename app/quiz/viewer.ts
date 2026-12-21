@@ -13,7 +13,7 @@ import {coversHeadNeckTarget} from './headneck';
 import {coversTrunkTarget} from './trunk';
 import {SPACES} from '../mj-spaces';
 import {SPACE_OPENING_MARGIN, openingView} from './spaces';
-import {QUIZ_REGIONS, QUIZ_SYSTEMS, focusStructures, targetMeshOwners, ownerMuscleNames, regionSections, sceneStructures, withMarkHosts, type QuizCatalogue, type SceneFocus, type QuizSection, type QuizSide, type QuizStructure} from './catalogue';
+import {QUIZ_REGIONS, QUIZ_SYSTEMS, REFERENCE_TARGET_SYSTEMS, focusStructures, isReferenceOrgan, targetMeshOwners, ownerMuscleNames, regionSections, sceneStructures, withMarkHosts, type QuizCatalogue, type SceneFocus, type QuizSection, type QuizSide, type QuizStructure} from './catalogue';
 
 export type QuizView = 'front' | 'back' | 'side' | 'medial' | 'top' | 'bottom' | 'fit' | 'answer' | 'space' | 'random' | 'direction' | 'know';
 export interface QuizViewState {
@@ -171,7 +171,7 @@ const coversTarget = (region: QuizCatalogue['region'], target: QuizStructure, st
 /** The structures a question draws: the whole scene of the region, or (mode 'name' with `focus`) the reduced one. */
 export function questionScene(catalogue: QuizCatalogue, target: QuizStructure, section: QuizSection, side: QuizSide, focus?: SceneFocus): QuizStructure[] {
   const sec = section === 'all' ? target.sections[0] : section, full = sceneStructures(catalogue, target, sec, side);
-  return withMarkHosts(focus ? focusStructures(full, target, focus, s => coversTarget(catalogue.region, target, s) || (target.system === 'tendon' && s.system === 'muscular' && ownerMuscleNames(target.name).includes(s.name))) : full, catalogue, target);
+  return withMarkHosts(focus ? focusStructures(full, target, focus, s => coversTarget(catalogue.region, target, s) || isReferenceOrgan(catalogue.region, target, s) || (target.system === 'tendon' && s.system === 'muscular' && ownerMuscleNames(target.name).includes(s.name))) : full, catalogue, target);
 }
 /** The package indices of one question in loading order (what the viewer loads for it). */
 export function questionPackages(catalogue: QuizCatalogue, target: QuizStructure, section: QuizSection, side: QuizSide, focus?: SceneFocus): number[] {
@@ -313,6 +313,24 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
     }
     raycaster.far = Infinity;
   };
+  /** Abdomen and pelvis vessel / nerve questions draw the nearby organs as faint reference (never picked). The ones that stand between the camera and the target, found from the opening view, are fainter still. */
+  const refOrgan = (structure: QuizStructure) => !!state && isReferenceOrgan(catalogue.region, state.target, structure);
+  const refCover = new Set<string>();
+  const REF_ORGAN = .3, REF_ORGAN_FRONT = .11;
+  const computeRefCover = () => {
+    refCover.clear();
+    if (!state || !REFERENCE_TARGET_SYSTEMS.includes(state.target.system)) return;
+    const organs = [...meshes.values()].filter(m => refOrgan(byId.get(m.userData.structureId)!));
+    if (!organs.length) return;
+    scene.updateMatrixWorld(true); camera.updateMatrixWorld(true);
+    const eye = camera.position.clone();
+    for (const p of samplePoints(48)) {
+      const to = p.clone().sub(eye), len = to.length();
+      raycaster.set(eye, to.normalize()); raycaster.far = len - .0005;
+      for (const hit of raycaster.intersectObjects(organs, false)) refCover.add(hit.object.userData.structureId);
+    }
+    raycaster.far = Infinity;
+  };
   /** The exam needle: a thin shaft whose tip touches the surface and a round head; removed and made again for every question. */
   let pin: T.Group | undefined;
   const clearPin = () => {if (pin) {scene.remove(pin); pin.traverse(o => {const m = o as T.Mesh; m.geometry?.dispose(); (m.material as T.Material | undefined)?.dispose();}); pin = undefined; dirty = true;}};
@@ -367,7 +385,8 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
       material.emissive.set(lit ? fill : '#000000');
       material.emissiveIntensity = naming && isTarget ? .16 : isNeighbour ? .06 : isAnswer || isWrong ? .08 : 0;
       const glass = (isCover(structure) || autoGlass.has(structure.id)) && !isNeighbour;
-      material.opacity = glass ? BRAIN_GLASS : naming ? (isNeighbour ? (hidesTarget(mesh) ? .5 : 1) : isTarget ? 1 : isContext ? .06 + .34 * clarity : .12 + .6 * clarity)
+      const refOpacity = refOrgan(structure) && !isTarget ? (refCover.has(structure.id) ? REF_ORGAN_FRONT : REF_ORGAN) : undefined;
+      material.opacity = glass ? BRAIN_GLASS : refOpacity !== undefined && !isNeighbour && !isAnswer && !isWrong ? refOpacity : naming ? (isNeighbour ? (hidesTarget(mesh) ? .5 : 1) : isTarget ? 1 : isContext ? .06 + .34 * clarity : .12 + .6 * clarity)
         : isAnswer && space ? 1 : isAnswer || isWrong ? .85 : isContext ? .2 : state.answered ? .16 : 1;
       // The highlight of a space member is strongest near the space (see setSpaceFade); the question itself (nothing answered yet in level 1) shows the members like any other structure.
       const fades = space && isTarget && (naming || state.answered);
@@ -490,6 +509,7 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
     camera.position.copy(controls.target).addScaledVector(direction, framingDistance(box, direction, camera.fov, camera.aspect, .86, .86, region.frame.minDistance));
     controls.update(); dirty = true;
     if (zoomed) computeAutoGlass();
+    if (view !== 'answer') {computeRefCover(); applyAppearance();}
     if (view === 'random' || view === 'direction') callbacks.direction?.(state.key, [direction.x, direction.y, direction.z]);
   };
 
