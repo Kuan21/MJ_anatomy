@@ -533,7 +533,8 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
     const TRL = 'Left temporal bone', TRR = 'Right temporal bone', FOSSA = [OCC, TRR, TRL, SPH_B];
     const EYES = [[0, 1585, -65], [30, 1585, -50], [-30, 1585, -50], [30, 1585, -80], [-30, 1585, -80], [45, 1585, -65], [-45, 1585, -65], [0, 1585, -30], [18, 1584, -25], [-18, 1584, -25], [0, 1580, -90]].map(p => P(...p));
     const seen = mid => EYES.some(o => { const d = sub(mid, o), L = len(d), u = mul(d, 1 / L); for (const b of FOSSA) { const h = U.rayHit(b, o, u); if (h && len(sub(h.point, o)) < L - .0006) return false; } return true; });
-    const inPlan = (b, [x, , z]) => b === SPH_B ? Math.abs(x) <= 12 && z <= 0 : b === OCC || behindRidge(x, z);
+    // on the occipital bone the fossa stops 54.5 mm from the midline: beyond it is only a thin strip at the end of the transverse groove, next to the mastoid part of the temporal bone (coloured itself)
+    const inPlan = (b, [x, , z]) => b === SPH_B ? Math.abs(x) <= 12 && z <= 0 : b === OCC ? Math.abs(x) <= 54.5 : behindRidge(x, z);
     const part = b => {
       // which bone triangles face the fossa (decided on the bone's own triangles), then the outline is refined where it crosses the upper edge and each refined triangle takes the decision of the nearest bone triangle
       const tris = U.mesh(b).tris, inF = tris.map(tr => { const c = tr.mid.map(m); return c[2] < 8 && c[1] < 1612 && inPlan(b, c) && seen(tr.mid); });   // the height limit is applied to the refined triangles below, so the outline follows it smoothly
