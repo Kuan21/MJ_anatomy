@@ -42,42 +42,42 @@
    "worstOpeningMm": 2.4
   },
   "hip flexion 90": {
-   "pairs": 262,
-   "exceptions": 7,
+   "pairs": 248,
+   "exceptions": 5,
    "worstOpeningMm": 43.7
   },
   "knee flexion 90": {
-   "pairs": 262,
+   "pairs": 248,
    "exceptions": 1,
    "worstOpeningMm": 5.5
   },
   "hip flexion 120 + knee 130 (limit)": {
-   "pairs": 262,
-   "exceptions": 10,
+   "pairs": 248,
+   "exceptions": 7,
    "worstOpeningMm": 57.9
   },
   "hip extension -20 (limit)": {
-   "pairs": 262,
+   "pairs": 248,
    "exceptions": 3,
    "worstOpeningMm": 10.4
   },
   "ankle dorsiflexion 20 (limit)": {
-   "pairs": 262,
+   "pairs": 248,
    "exceptions": 0,
    "worstOpeningMm": 0
   },
   "ankle plantar flexion -30 (limit)": {
-   "pairs": 262,
+   "pairs": 248,
    "exceptions": 0,
    "worstOpeningMm": 0.2
   },
   "hip abduction 35 (limit)": {
-   "pairs": 262,
+   "pairs": 248,
    "exceptions": 3,
    "worstOpeningMm": 5.8
   },
   "hip rotation 20 (limit)": {
-   "pairs": 262,
+   "pairs": 248,
    "exceptions": 4,
    "worstOpeningMm": 8.7
   }
@@ -179,7 +179,6 @@
   "hip flexion 90|left|FJ2099|FJ2122|end-to-end": 43.7,
   "hip flexion 90|left|FJ2099|FJ3484|end-to-end": 26.4,
   "hip flexion 90|left|FJ2188|FJ2099|junction": 26.4,
-  "hip flexion 90|right|FJ2195|FJ2057|junction": 21.8,
   "hip flexion 90|right|FJ2201|FJ2135|junction": 25.9,
   "knee flexion 90|left|FJ2124|FJ2097|end-to-end": 5.6,
   "hip flexion 120 + knee 130 (limit)|left|FJ2099|FJ3484|junction": 44.6,
@@ -188,7 +187,6 @@
   "hip flexion 120 + knee 130 (limit)|left|FJ2124|FJ2097|end-to-end": 8.4,
   "hip flexion 120 + knee 130 (limit)|left|FJ2188|FJ2099|junction": 26.9,
   "hip flexion 120 + knee 130 (limit)|right|FJ2132|FJ2182|end-to-end": 1.1,
-  "hip flexion 120 + knee 130 (limit)|right|FJ2195|FJ2057|junction": 25.6,
   "hip flexion 120 + knee 130 (limit)|right|FJ2201|FJ2135|junction": 26.3,
   "hip extension -20 (limit)|left|FJ2099|FJ3484|junction": 6.3,
   "hip extension -20 (limit)|left|FJ2099|FJ2122|end-to-end": 7.8,

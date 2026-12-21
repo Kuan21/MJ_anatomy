@@ -1534,24 +1534,9 @@
    "measure": 3,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
-  "penetration|FJ2057|FJ3365": {
-   "name": "Descending branch of right lateral circumflex femoral artery",
-   "measure": 2.8,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2063|FJ3259": {
-   "name": "Descending branch of left lateral circumflex femoral artery",
-   "measure": 3,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
   "penetration|FJ2065|FJ1439M": {
    "name": "Left anterior tibial artery",
    "measure": 5.6,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2091|FJ3259": {
-   "name": "Left ascending and transverse branches of lateral circumflex femoral artery",
-   "measure": 2.5,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|FJ2097-END|FJ1439M": {
@@ -1597,11 +1582,6 @@
   "penetration|FJ2118|FJ1440M": {
    "name": "Left posterior tibial vein",
    "measure": 6.9,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2127|FJ3365": {
-   "name": "Set of perforating arteries",
-   "measure": 7.6,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|FJ2129-END|FJ1410": {
@@ -1702,11 +1682,6 @@
   "penetration|FJ2194|FJ3360": {
    "name": "Right fibular vein",
    "measure": 5.4,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2195|FJ3365": {
-   "name": "Right ascending and transverse branches of lateral circumflex femoral artery",
-   "measure": 2.5,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|FJ2200-END|FJ1440": {
