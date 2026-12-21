@@ -9,7 +9,7 @@ import DEFAULT_RANGE from './headneck-default.json';
  */
 export type HeadNeckPart = 'head' | 'neck';
 const norm = (s: string) => s.toLowerCase().replace(/\b(left|right)\b/g, '').replace(/\s+/g, ' ').trim();
-const NECK_ORAL = /pharyn|laryn|crico|arytenoid|thyroid|thyro|epiglott|hyoid|trachea|vocal|pretracheal/;
+const NECK_ORAL = /tonsil|pharyn|laryn|crico|arytenoid|thyroid|thyro|epiglott|hyoid|trachea|vocal|pretracheal/;
 const NECK_NERVE = /cervical|phrenic|ansa|sympathetic|stellate|great auricular|lesser occipital|transverse cervical|supraclavicular|dorsal scapular|suprascapular|brachial/;
 const NECK_VESSEL = /thyroid|cervical|jugular|subclavian|vertebral|suprascapular|carotid sinus/;
 

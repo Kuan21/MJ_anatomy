@@ -403,7 +403,7 @@ for (const region of Object.keys(QUIZ_REGIONS)) {
     const pkChunks = pk.chunks.map(c => fs.readFileSync(new URL('public' + c.url, root))), askedNames = new Set([...structures.values()].map(x => x.name.toLowerCase()));
     for (const part of pk.parts) {
       // lung surface marks belong to the lung quiz; a special space (suboccipital triangle) is asked as the space built from its boundaries below, not as the package's schematic box
-      if (part.kind === 'connector' || part.kind === 'tendon' || part.kind === 'surface' || anatomicalRegion(part) !== 'head-neck') continue;
+      if (part.kind === 'connector' || part.kind === 'tendon' || part.kind === 'surface' || (anatomicalRegion(part) !== 'head-neck' && !HN_EXTRA_MUSCLE.test(part.name))) continue;
       if (SPACES.some(d => d.en.toLowerCase() === cleanName(part.name))) continue;
       const key = cleanName(part.name), cx = (part.bounds[0][0] + part.bounds[1][0]) / 2, sided = /\b(left|right)\b/i.test(part.name);
       const side = /^left\b/i.test(part.name) ? 'left' : /^right\b/i.test(part.name) ? 'right' : Math.abs(cx) < .004 ? 'midline' : cx > 0 ? 'left' : 'right';
@@ -542,7 +542,7 @@ for (const region of Object.keys(QUIZ_REGIONS)) {
       geometry.computeBoundingBox();
       const bounds = [geometry.boundingBox.min.toArray(), geometry.boundingBox.max.toArray()];
       // the vagus nerve runs down to the oesophagus and crosses to the other side of the midline below the neck (the thorax quiz asks it too)
-      if (region !== 'thorax' && !(region === 'head-neck' && /^vagus nerve/i.test(match[1])) && ((side === 'right' && bounds[1][0] > .035) || (side === 'left' && bounds[0][0] < -.035))) throw Error(`Nerve laterality mismatch: ${mesh.name}`);
+      if (region !== 'thorax' && !(region === 'head-neck' && /^vagus nerve|^sympathetic trunk$|trunk of brachial plexus$/i.test(match[1])) && ((side === 'right' && bounds[1][0] > .035) || (side === 'left' && bounds[0][0] < -.035))) throw Error(`Nerve laterality mismatch: ${mesh.name}`);
       const normals = new Int16Array(mesh.vertexCount * 3);
       geometry.getAttribute('normal').array.forEach((x, i) => {normals[i] = Math.round(x * 32767);});
       add({id: `nerve:${mesh.name}:${ordinal}`, name, chinese: applyZhFixes((side === 'left' ? '左' : '右') + (namingOverride(name) ?? definition.zh)),

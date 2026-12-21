@@ -21,12 +21,12 @@ const keep = ['optic canal', 'superior orbital fissure', 'foramen rotundum', 'fo
   'posterior ethmoidal foramen', 'external acoustic meatus', 'piriform aperture', 'supraorbital foramen', 'infraorbital foramen', 'mental foramen', 'mandibular foramen', 'cribriform plate',
   'frontal sinus', 'maxillary sinus', 'semilunar hiatus', 'nasal mucosa', 'superior nasal concha', 'hard palate', 'genioglossus', 'palatoglossus', 'superior pharyngeal constrictor', 'sublingual gland',
   'orbit', 'anterior cranial fossa', 'infratemporal fossa', 'pterygopalatine fossa', 'carotid triangle', 'thyroid notch', 'manubrium', 'styloid process of temporal bone', 'dens', 'mandible',
-  'masseter', 'hyoid bone', 'thyroid cartilage', 'cricoid cartilage', 'arcuate eminence'];
+  'masseter', 'hyoid bone', 'body of hyoid bone', 'greater horn of hyoid bone', 'axis', 'septal nasal cartilage', 'external jugular vein', 'anterior jugular vein', 'facial vein', 'common facial vein', 'angular vein', 'superficial temporal vein', 'maxillary vein', 'retromandibular vein', 'anterior branch of retromandibular vein', 'posterior auricular vein', 'palatine tonsil', 'tubal tonsil', 'pharyngeal tonsil', 'lingual tonsil', 'sympathetic trunk', 'superior cervical ganglion', 'middle cervical ganglion', 'inferior cervical ganglion', 'anterior spinal artery', 'superior trunk of brachial plexus', 'middle trunk of brachial plexus', 'inferior trunk of brachial plexus', 'thyroid cartilage', 'cricoid cartilage', 'arcuate eminence'];
 const present = keep.filter(n => byName.has(n) || [...byName.keys()].some(k => k.includes(n)));
 assert.ok(present.length > 40, `default names present: ${present.length}`);
 for (const n of present) for (const [k, s] of byName) if (k === n || (!byName.has(n) && k.includes(n))) assert.ok(!extendedOnly(s), `${s.name} is in the default range`);
 // names that move to 「延伸範圍」
-for (const n of ['frontal bone', 'lip', 'tongue', 'upper canine tooth', 'lateral nasal cartilage', 'axis', 'atlas', 'third cervical vertebra', 'levator scapulae', 'semispinalis capitis', 'c1 spinal nerve', 'greater occipital nerve', 'aryepiglotticus', 'median thyrohyoid ligament', 'body of hyoid bone', 'mastoid process'])
+for (const n of ['frontal bone', 'lip', 'tongue', 'upper canine tooth', 'lateral nasal cartilage', 'atlas', 'third cervical vertebra', 'levator scapulae', 'semispinalis capitis', 'c1 spinal nerve', 'greater occipital nerve', 'aryepiglotticus', 'median thyrohyoid ligament', 'mastoid process', 'superior labial vein', 'lingual vein', 'supraorbital vein', 'supratrochlear vein', 'deep facial vein', 'frontal bone'])
   { const s = byName.get(n); assert.ok(s, `${n} is in the bank`); assert.ok(extendedOnly(s), `${n} is asked only with 「延伸範圍」`); }
 
 // the pool: default, with 「延伸範圍」, in the summary scope
