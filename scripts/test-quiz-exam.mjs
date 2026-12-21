@@ -19,6 +19,8 @@ setupMod.saveExamSetup({...d, regions: {thorax: ['all'], back: ['superficial']},
 assert.deepEqual(setupMod.loadExamSetup(store).regions, {thorax: ['all'], back: ['superficial']}); assert.equal(setupMod.loadExamSetup(store).count, 80);
 store.setItem('mj-exam-setup', JSON.stringify({regions: {nowhere: ['all']}, count: 99999, seconds: 1, categories: ['x']}));
 const cleaned = setupMod.loadExamSetup(store); assert.deepEqual(cleaned.regions, {}); assert.equal(cleaned.count, 200); assert.equal(cleaned.seconds, 10);
+assert.equal(d.extended, false, 'the mock exam asks the default range unless 「包括延伸範圍」 is on');
+setupMod.saveExamSetup({...d, regions: {eye: ['all']}, extended: true}, store); assert.equal(setupMod.loadExamSetup(store).extended, true);
 store.setItem('mj-exam-setup', '{bad'); assert.deepEqual(setupMod.loadExamSetup(store), d); assert.deepEqual(setupMod.loadExamSetup(null), d);
 assert.equal(setupMod.clock(30), '0:30'); assert.equal(setupMod.clock(125), '2:05'); assert.equal(setupMod.clock(-3), '0:00');
 

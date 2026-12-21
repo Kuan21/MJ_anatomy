@@ -11,7 +11,7 @@ node scripts/prepare-facial.mjs
 node scripts/prepare-supplement.mjs
 node scripts/prepare-female.mjs
 node scripts/prepare-serous.mjs
-node scripts/prepare-paokao.mjs
+node scripts/step-cache.mjs paokao -- node scripts/prepare-paokao.mjs
 node scripts/prepare-tendon-owners.mjs
 node scripts/prepare-vessel-ends.mjs
 node scripts/prepare-skin-weights.mjs

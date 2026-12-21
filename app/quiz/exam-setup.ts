@@ -3,11 +3,11 @@ import {QUIZ_CATEGORIES, QUIZ_REGIONS, regionIds, type QuizCategory, type QuizRe
 import {defaultStore, type Store} from './lesson-progress';
 
 /** Mock exam setup: regions and sections (mixed freely), kinds of structure, number of stations and seconds per station. Remembered like the Quiz setup. */
-export interface ExamSetup {regions: Record<string, string[]>; categories: QuizCategory[]; count: number; seconds: number; remember: boolean}
+export interface ExamSetup {regions: Record<string, string[]>; categories: QuizCategory[]; count: number; seconds: number; /** 「延伸範圍」 (see EXTENDED_NOTE) */ extended?: boolean; remember: boolean}
 export const EXAM_DEFAULTS = {count: 50, seconds: 30};
 export const EXAM_LIMITS = {count: [5, 200], seconds: [10, 180]} as const;
 const ALL = QUIZ_CATEGORIES.map(c => c.id);
-export const defaultExamSetup = (): ExamSetup => ({regions: {}, categories: ALL, ...EXAM_DEFAULTS, remember: true});
+export const defaultExamSetup = (): ExamSetup => ({regions: {}, categories: ALL, ...EXAM_DEFAULTS, extended: false, remember: true});
 const clamp = (v: unknown, [lo, hi]: readonly [number, number], fallback: number) => Number.isFinite(v) ? Math.min(hi, Math.max(lo, Math.round(v as number))) : fallback;
 const KEY = 'mj-exam-setup';
 export function loadExamSetup(store: Store | null = defaultStore()): ExamSetup {
@@ -20,7 +20,7 @@ export function loadExamSetup(store: Store | null = defaultStore()): ExamSetup {
       regions[id] = keep.length ? keep : ['all'];
     }
     const categories = Array.isArray(v.categories) ? v.categories.filter((c): c is QuizCategory => ALL.includes(c as QuizCategory)) : base.categories;
-    return {regions, categories: categories.length ? categories : base.categories, count: clamp(v.count, EXAM_LIMITS.count, base.count), seconds: clamp(v.seconds, EXAM_LIMITS.seconds, base.seconds), remember: v.remember !== false};
+    return {regions, categories: categories.length ? categories : base.categories, count: clamp(v.count, EXAM_LIMITS.count, base.count), seconds: clamp(v.seconds, EXAM_LIMITS.seconds, base.seconds), extended: v.extended === true, remember: v.remember !== false};
   } catch { return base; }
 }
 export function saveExamSetup(setup: ExamSetup, store: Store | null = defaultStore()) {

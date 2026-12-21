@@ -142,12 +142,26 @@ export function anatomicalRegion(part:Part):AnatomicalRegion{
 const SCAPULAR_BACK=/dorsal scapular|rhomboid|trapezius|levator scapulae|latissimus|thoracodorsal|circumflex scapular|suprascapular|supraspinatus|infraspinatus|teres (?:major|minor)/i;
 /** Height of the diaphragm dome in the model (metres); an abdominal structure centred above it is not relabelled. */
 const DIAPHRAGM_Y=1.265;
+const BOTH_CHEST_ABDOMEN=/^(?:descending aorta|(?:left |right )?(?:greater|lesser|least) splanchnic nerve|(?:anterior|posterior) vagal trunk)$/i;
+const ABDOMEN_BY_NAME=/aortic hiatus|(?:left |right )?subcostal (?:artery|vein)/i;
+const VERTEBRAL_COLUMN=/^(?:first lumbar vertebra|intervertebral dis[ck]|ligamentum flavum)$|internal vertebral venous plexus/i;
 const UPPER_ABDOMEN=/liver|hepat|portal vein|biliary|bile duct|cystic|gallbladder|stomach|(?<!epi)gastr|spleen|splenic|pancrea|duoden|renal|kidney|suprarenal|adrenal|inferior vena cava|abdominal aorta|celiac|coeliac|inferior phrenic|mesenteric|lumbar azygos/i;
 export function anatomicalRegionLabel(part:Part):{en:string;zh:string}{
  let sub=anatomicalSubregion(part);
  // Upper-abdominal structures (liver, stomach, spleen, kidneys, coeliac branches, the inferior vena cava) have their centres above the 1.12 m height band that anatomicalSubregion reads as thorax,
  // yet lie below the diaphragm: the label names them by what they are. Display only: membership of the region tabs and the motion chains still use anatomicalSubregion.
  if(sub==='thorax'&&UPPER_ABDOMEN.test(correctedPartName(part))&&partCenter(part)[1]<DIAPHRAGM_Y)sub='abdomen';
+ // Structures that the height band reads as thorax but whose own course is elsewhere (ruled by name; the structure keeps the sub-region above for membership and motion):
+ //  - the descending aorta, the splanchnic nerves and the vagal trunks run through both the chest and the abdomen: both regions are named;
+ //  - the aortic hiatus and the subcostal vessels lie below the diaphragm / in the abdominal wall: abdomen;
+ //  - the first lumbar vertebra, the intervertebral discs, the yellow ligaments and the internal vertebral venous plexus belong to the vertebral column: back.
+ if(sub==='thorax'){
+  const n=correctedPartName(part);
+  if(BOTH_CHEST_ABDOMEN.test(n))return{en:'thorax, abdomen',zh:'胸部、腹部'};
+  if(ABDOMEN_BY_NAME.test(n))return{en:'abdomen',zh:'腹部'};
+  if(VERTEBRAL_COLUMN.test(n))return{en:'back / vertebral column',zh:'背部／脊柱'};
+ }
+ if(sub!=='thorax'&&/internal vertebral venous plexus/i.test(correctedPartName(part)))return{en:'back / vertebral column',zh:'背部／脊柱'};
  if(sub==='shoulder'&&SCAPULAR_BACK.test(correctedPartName(part)))return{en:'scapular region / back',zh:'肩胛區／背部'};
  const labels:Record<AnatomicalSubregion,[string,string]>={
   head:['head','頭部'],neck:['neck','頸部'],shoulder:['shoulder girdle','肩帶'],arm:['arm','上臂'],forearm:['forearm','前臂'],hand:['hand','手部'],
