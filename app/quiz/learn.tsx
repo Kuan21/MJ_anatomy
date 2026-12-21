@@ -10,6 +10,7 @@ import {autoHidden, judgePick, openingHidden} from './find-round';
 import {PASS_RATE, loadProgress, migrateOnce, migrateProgress, loadUnlockAll, mapOf, markStarted, needReview, percentOf, passes, recordTest, saveProgress, saveUnlockAll, type LessonStep} from './learn-progress';
 import {neighbours} from './level2';
 import {ModeNav} from './mode-nav';
+import {ExtendedToggle} from './setup-parts';
 import {useCatalogue} from './use-catalogue';
 import type {QuizView} from './viewer';
 import './quiz.css';
@@ -40,13 +41,18 @@ interface Answer {pickedId: string | null; ok: boolean; relation?: 'typed-part' 
 const flaggedOf = (regionId: QuizRegionId) => new Set([...loadMistakes(scopeOf(regionId, 1)), ...loadMistakes(scopeOf(regionId, 2)), ...loadMistakes(scopeOf(regionId, 3))]);
 
 /** 學習: the level map of one region and the three-step lesson (認識 → 練習 → 過關測驗, 80% unlocks the next lesson). */
+const EXTENDED_KEY = 'mj-learn-extended';
+const loadExtended = () => {try {return localStorage.getItem(EXTENDED_KEY) === '1';} catch {return false;}};
+const saveExtended = (on: boolean) => {try {if (on) localStorage.setItem(EXTENDED_KEY, '1'); else localStorage.removeItem(EXTENDED_KEY);} catch {/* private window */}};
 export default function LearnRegion({region: regionId}: {region: QuizRegionId}) {
   const region = QUIZ_REGIONS[regionId];
   const {catalogue, error: catalogueError, reload} = useCatalogue(regionId);
-  const settings = useMemo<QuizSettings>(() => ({section: 'all', side: region.defaultSide ?? 'right', systems: [], categories: QUIZ_CATEGORIES.map(c => c.id), scope: 'all', count: 9999}), [region]);
+  // 「包括延伸範圍」 (regions with a default range only): a separate set of lessons with its own progress key, remembered on this device
+  const [extended, setExtended] = useState(loadExtended);
+  const settings = useMemo<QuizSettings>(() => ({section: 'all', side: region.defaultSide ?? 'right', systems: [], categories: QUIZ_CATEGORIES.map(c => c.id), scope: 'all', extended, count: 9999}), [region, extended]);
   useEffect(() => {document.title = `${region.label}學習 · MJ Anatomy`;}, [region]);
   return <main className="quiz-app learn-app" lang="zh-Hant" data-region={regionId}>
-    {catalogue ? <LearnBody catalogue={catalogue} regionId={regionId} settings={settings}/> : <>
+    {catalogue ? <LearnBody catalogue={catalogue} regionId={regionId} settings={settings} onExtended={on => {saveExtended(on); setExtended(on);}}/> : <>
       <LearnHeader regionId={regionId}/>
       <div className="lesson-hub" role="status">{catalogueError ? <div className="quiz-error" role="alert">{catalogueError}<button data-slot="quiz-button" onClick={reload}>重新載入題庫</button></div> : <p className="quiz-pool-note">正在準備關卡…</p>}</div>
     </>}
@@ -60,7 +66,7 @@ function LearnHeader({regionId, right}: {regionId: QuizRegionId; right?: React.R
   </header>;
 }
 
-function LearnBody({catalogue, regionId, settings}: {catalogue: QuizCatalogue; regionId: QuizRegionId; settings: QuizSettings}) {
+function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: QuizCatalogue; regionId: QuizRegionId; settings: QuizSettings; onExtended: (on: boolean) => void}) {
   const region = QUIZ_REGIONS[regionId], scopeKey = scopeKeyOf(settings), mistakeScope = scopeOf(regionId, 2);
   const lessons = useMemo(() => buildLessons(catalogue, settings), [catalogue, settings]);
   const structures = useMemo(() => new Map(catalogue.structures.map(s => [s.id, s])), [catalogue]);
@@ -286,6 +292,7 @@ function LearnBody({catalogue, regionId, settings}: {catalogue: QuizCatalogue; r
           <span><b lang="zh-Hant">今日複習</b><small lang="en">Review due today</small><em>{dueHere.length ? `${dueHere.length} 個構造到了複習日` : '今天沒有需要複習的構造；過關測驗答對的構造會在 1、3、7、14、30 天後回來'}</em></span>
           <button data-slot="quiz-button" className="quiz-primary" disabled={!dueHere.length} onClick={startReview}>開始複習 <ArrowRight size={16}/></button>
         </div>
+        <ExtendedToggle regions={[regionId]} checked={settings.extended === true} onChange={onExtended}/>
       </div>
       {!lessons.length && <p className="quiz-pool-note is-empty" role="status">這個區域暫時沒有關卡。</p>}
       {map.map(({category, items}) => {

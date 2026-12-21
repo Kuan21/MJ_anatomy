@@ -32,11 +32,27 @@ jobs:
             work/supplement/*.stl
             public/models/brain.glb
           key: pinned-downloads-${{ hashFiles('scripts/heart-parts.json', 'scripts/prepare-heart.mjs', 'scripts/prepare-facial.mjs', 'scripts/prepare-supplement.mjs', 'scripts/supplement-parts.json', 'scripts/prepare-brain.mjs') }}
+      # Slow generated files (scripts/step-cache.mjs: prepare-paokao) are kept between runs. An entry is used only when every declared input is unchanged and every cached file matches its recorded hash;
+      # anything else rebuilds as before, and every check below still runs on the restored files. A pull request reads the caches of main and of its own branch, main saves its own.
+      - name: Restore step cache
+        id: step-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .step-cache
+          key: step-cache-v1-none-${{ github.sha }}
+          restore-keys: |
+            step-cache-v1-
       - run: npm run check
       - run: npm run check:motion
       - run: npm run check:vessels
       - run: npm run check:vessels:accept
       - run: npm run build -- --base /MJ_anatomy/
+      - name: Save step cache
+        if: success() && hashFiles('.step-cache/INDEX') != '' && steps.step-cache.outputs.cache-matched-key != format('step-cache-v1-{0}', hashFiles('.step-cache/INDEX'))
+        uses: actions/cache/save@v4
+        with:
+          path: .step-cache
+          key: step-cache-v1-${{ hashFiles('.step-cache/INDEX') }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

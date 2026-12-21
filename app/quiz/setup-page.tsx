@@ -1,9 +1,9 @@
 import {useEffect, useMemo, useState} from 'react';
 import {AlertCircle, ArrowLeft, ArrowRight, Check, Target} from 'lucide-react';
-import {QUIZ_CATEGORIES, QUIZ_REGIONS, categoryOf, orderedRegions, questionPool, type QuizCategory, type QuizRegionId, type QuizSide} from './catalogue';
+import {EXTENDED_NOTE, QUIZ_CATEGORIES, QUIZ_REGIONS, categoryOf, orderedRegions, questionPool, type QuizCategory, type QuizRegionId, type QuizSide} from './catalogue';
 import {COUNT_CHOICES, MAX_COUNT, loadSetup, planOf, poolFor, saveSetup, savePlan, settingsFor, type QuizSetup} from './setup';
 import {ModeNav} from './mode-nav';
-import {CategoryPicker, RegionPicker, toggleRegionIn, toggleSectionIn} from './setup-parts';
+import {CategoryPicker, ExtendedToggle, RegionPicker, toggleRegionIn, toggleSectionIn} from './setup-parts';
 import {namingPool} from './level2';
 import {useCatalogues} from './use-catalogue';
 import {useLetterSettings} from './letters-ui';
@@ -87,8 +87,9 @@ export default function QuizSetupPage() {
         </fieldset>
         {failed.length > 0 && <div className="quiz-error" role="alert">{failed.map(id => QUIZ_REGIONS[id].label).join('、')}的題庫未能載入。<button data-slot="quiz-button" onClick={reload}>重新載入</button></div>}
           </div>
+        <ExtendedToggle regions={chosen} checked={setup.extended === true} onChange={extended => update({extended})}/>
         <div className="quiz-start-row"><div className="quiz-start-text">
-          <p className={`quiz-pool-note quiz-scope-count ${total || !chosen.length ? '' : 'is-empty'}`} role="status" aria-live="polite" data-count={total}>{!chosen.length ? '請先選擇至少一個區域。' : waiting ? '正在準備題庫…' : total ? <>此範圍共 <b>{total}</b> 題，本回抽 <b>{asked}</b> 題</> : '此範圍暫無題目，請調整區段、內容類型或左右側。'}</p>
+          <p className={`quiz-pool-note quiz-scope-count ${total || !chosen.length ? '' : 'is-empty'}`} role="status" aria-live="polite" data-count={total}>{!chosen.length ? '請先選擇至少一個區域。' : waiting ? '正在準備題庫…' : total ? <>此範圍共 <b>{total}</b> 題，本回抽 <b>{asked}</b> 題</> : `此範圍暫無題目，請調整區段、內容類型或左右側${!setup.extended && chosen.some(id => EXTENDED_NOTE[id]) ? '，或勾選「包括延伸範圍」' : ''}。`}</p>
           {!setup.categories.length && <p className="quiz-start-warn"><AlertCircle size={13}/> 請至少選一種內容類型。</p>}</div>
           <button data-slot="quiz-button" className="quiz-primary" disabled={!total || waiting || !setup.categories.length} onClick={start}>開始測驗 <ArrowRight size={18}/></button></div>
       </section>

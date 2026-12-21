@@ -60,7 +60,7 @@ export function chunkSizes(n: number, target: number): number[] {
   return Array.from({length: k}, (_, i) => base + (i < extra ? 1 : 0));
 }
 /** The scope a set of lessons belongs to: lessons are cut over every category of the chosen section, side and scope, so the category filter never renumbers them. */
-export const scopeKeyOf = (settings: Pick<QuizSettings, 'section' | 'side' | 'scope'>) => `${settings.side}|${settings.section}|${settings.scope ?? 'all'}`;
+export const scopeKeyOf = (settings: Pick<QuizSettings, 'section' | 'side' | 'scope' | 'extended'>) => `${settings.side}|${settings.section}|${settings.scope ?? 'all'}${settings.extended ? '|ext' : ''}`;
 
 /** The region section a structure belongs to: of its own sections, the narrowest one whose height range contains the structure's centre. */
 function sectionOf(defs: QuizSectionDef[], s: QuizStructure): QuizSectionDef | null {
