@@ -123,6 +123,7 @@
 | 必備結構檢查規則改為「沒有 3D 模型就計缺項」（資訊卡、概念不算已有），並更新已知缺項清單 | 總管 | （未開分支） | 2026-11-16 | 排期，暫停至 12/5 |
 | 舊眼程式 `micro-atlas.tsx` 刪除（耳與眼詳細模式都已用共用模板） | 總管 | （未開分支） | 2026-11-17 | 考試後 |
 | 補上 `scripts/registry.mjs`（sync／check，工作階段以目錄檔案為準）並重新生成 `docs/WORK_REGISTRY.md` | 腹部內臟 | claude/abdominal-viscera-anatomy-gf8wud-registry-script／#742 | 2026-12-21 | 等 CI 自動合併 |
+| 考後規則整理（CLAUDE.md、ROADMAP.md 新增「考後規則（2026-12-22）」一節，過期條款標「已過期」、原文保留；純文件、不開 auto-merge，等使用者過目）；總管派工 | 生殖＋內臟 | claude/post-exam-rules | 2026-12-21 | 進行中 |
 | 骨盆器官詳細模式其餘：精索已有模型；尿道球腺、陰囊維持只有資訊卡（尿道球腺已有主圖譜模型） | 生殖＋內臟 | （分支待填） | 2026-11-21 | 已列出未完成項，不再做 |
 | 眼運動神經：動眼神經主幹（含上、下支）、滑車神經、外旋神經（CN VI）；麻痺按鈕高亮對應神經；外直肌卡；上眶裂清單。改的檔案：`scripts/build-eye-atlas.mjs`、`public/models/eye/*`、`app/mj-eye-atlas.ts`、`app/mj-eye-movement.ts`（麻痺的 `nerves` 欄位與文字）、`app/organ/eye-viewer.ts`（受損神經上色一行）、`app/organ/eye.tsx`（麻痺說明一行圖例）、`app/mj-eye-openings.ts`、`app/quiz/eye.ts`（別名）、`scripts/test-eye-movement.mjs` | 頭頸模型（新工作階段） | feat/eye-motor-nerves | 2026-12-18 | 進行中 |
 | ecaBranches 只算一次（neck-small-branches 重算頸外動脈分支約 228 秒；總管 2026-12-16：考試後再做，輸出須逐位元組相同） | 頭頸模型（新工作階段） | （未開分支） | — | 考試後 |
