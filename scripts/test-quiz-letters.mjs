@@ -39,30 +39,59 @@ assert.equal(L.doneCount(s2, 3), 3);
 
 // ---- scoring of a finished name
 assert.equal(L.lettersResult({wrong: 0, hints: 0, revealed: false}), 'correct');
-assert.equal(L.lettersResult({wrong: 2, hints: 0, revealed: false}), 'close');
+assert.equal(L.lettersResult({wrong: 2, hints: 0, revealed: false}), 'correct', 'typed to the end without 提示 is right, however many wrong letters');
+assert.equal(L.lettersResult({wrong: 9, hints: 0, revealed: false}), 'correct');
+assert.equal(L.lettersResult({wrong: 3, hints: 2, revealed: false}), 'close');
 assert.equal(L.lettersResult({wrong: 0, hints: 1, revealed: false}), 'close');
 assert.equal(L.lettersResult({wrong: 0, hints: 0, revealed: true}), 'skipped');
 assert.equal(L.clockText(0), '00:00'); assert.equal(L.clockText(75.9), '01:15'); assert.equal(L.clockText(3725), '1:02:05'); assert.equal(L.clockText(-3), '00:00');
 
-// ---- settings: off by default, sound on and quiet, hint text shown; unreadable values fall back
+// ---- 考試縮寫: whole words only (plurals stay), any case; after the side word is dropped
+assert.equal(L.examName('Ophthalmic artery'), 'Ophthalmic a.');
+assert.equal(L.examName('Superior branch of oculomotor nerve'), 'Sup. br. of oculomotor n.');
+assert.equal(L.examName('Anterior Posterior Medial Lateral Left Right Superior Inferior'), 'Ant. Post. Med. Lat. L. R. Sup. Inf.');
+assert.equal(L.examName('Vein MUSCLE ligament Branch'), 'v. m. lig. br.', 'upper and lower case are the same');
+assert.equal(L.examName('Lumbar splanchnic nerves'), 'Lumbar splanchnic nerves', 'a plural is not shortened');
+assert.equal(L.examName('Arteries of the lateralis'), 'Arteries of the lateralis', 'part of a longer word is not shortened');
+assert.equal(L.examName('Arterial circle and nervous system'), 'Arterial circle and nervous system');
+assert.equal(L.lettersName('Right lateral rectus', false, true), 'Lat. rectus', 'the side is dropped first');
+assert.equal(L.lettersName('Right lateral rectus', true, true), 'R. Lat. rectus');
+assert.equal(L.lettersName('Right lateral rectus', true, false), 'Right lateral rectus', 'off: the full name as before');
+assert.equal(L.lettersName('Inferior ophthalmic vein (V)', false, true), 'Inf. ophthalmic v.');
+// the full stop: typed (a computer) or skipped by itself (a touch screen, by default)
+const typeIn = (slots, keys) => {let p = L.nextSlot(slots, 0), w = 0; for (const ch of keys) {const step = L.press(slots, p, ch); if (step.result === 'wrong') w++; p = step.pos;} return {pos: p, wrong: w, done: p >= slots.length};};
+const typedDots = L.slotsOf('Sup. rectus', true), skippedDots = L.slotsOf('Sup. rectus', false);
+assert.equal(L.typeableCount(typedDots), 'Sup.rectus'.length); assert.equal(L.typeableCount(skippedDots), 'Suprectus'.length);
+assert.deepEqual(typeIn(typedDots, 'Sup. rectus'), {pos: typedDots.length, wrong: 0, done: true});
+assert.deepEqual(typeIn(typedDots, 'Sup.rectus'), {pos: typedDots.length, wrong: 0, done: true}, 'the space after the dot is free');
+assert.deepEqual(typeIn(typedDots, 'Sup r'), {pos: 3, wrong: 1, done: false}, 'a dot left out: the next letter is wrong and the cursor stays at the dot');
+assert.equal(typeIn(typedDots, 'Sup r.ectus').done, false, 'the dot left out must still be typed');
+assert.deepEqual(typeIn(skippedDots, 'Sup rectus'), {pos: skippedDots.length, wrong: 0, done: true}, 'skipped: no dot needed');
+assert.deepEqual(typeIn(skippedDots, 'Sup. rectus'), {pos: skippedDots.length, wrong: 0, done: true}, 'skipped: a dot written anyway is not wrong');
+assert.deepEqual(typeIn(typedDots, 'S.u.p.. r.e.c.t.u.s.'), {pos: typedDots.length, wrong: 0, done: true}, 'dots too many (handwriting) are never wrong');
+assert.deepEqual(typeIn(skippedDots, 'SUP. RECTUS'), {pos: skippedDots.length, wrong: 0, done: true}, 'a whole word written by hand at once is judged letter by letter');
+assert.equal(L.dotsSkipped({}, true), true); assert.equal(L.dotsSkipped({}, false), false, 'by default skipped on a touch screen only');
+assert.equal(L.dotsSkipped({dotSkip: false}, true), false); assert.equal(L.dotsSkipped({dotSkip: true}, false), true);
+
+// ---- settings: off by default, sound on and quiet, hint text shown, 考試縮寫 on; unreadable values fall back
 const st = mem();
-assert.deepEqual(L.readLetterSettings(st), {on: false, sound: true, volume: .3, hint: 'text'});
-L.writeLetterSettings({on: true, sound: false, volume: .8, hint: 'blanks'}, st);
-assert.deepEqual(L.readLetterSettings(st), {on: true, sound: false, volume: .8, hint: 'blanks'});
-st.setItem('mj-quiz-letters', JSON.stringify({on: 'yes', volume: 9, hint: 'x'}));
-assert.deepEqual(L.readLetterSettings(st), {on: false, sound: true, volume: 1, hint: 'text'});
+assert.deepEqual(L.readLetterSettings(st), {on: false, sound: true, volume: .3, hint: 'text', abbr: true});
+L.writeLetterSettings({on: true, sound: false, volume: .8, hint: 'blanks', abbr: false, dotSkip: true}, st);
+assert.deepEqual(L.readLetterSettings(st), {on: true, sound: false, volume: .8, hint: 'blanks', abbr: false, dotSkip: true});
+st.setItem('mj-quiz-letters', JSON.stringify({on: 'yes', volume: 9, hint: 'x', abbr: 'no', dotSkip: 'x'}));
+assert.deepEqual(L.readLetterSettings(st), {on: false, sound: true, volume: 1, hint: 'text', abbr: true});
 st.setItem('mj-quiz-letters', '{broken'); assert.equal(L.readLetterSettings(st).on, false);
 assert.equal(L.readLetterSettings(null).on, false); L.writeLetterSettings(L.DEFAULT_LETTER_SETTINGS, null);   // no storage: no error
 
 // ---- the record of an answer (once only) and its result
 let session = {queue: ['a', 'b', 'c'], answers: []};
 session = eng.recordLetters(session, 0, 'Liver', {wrong: 0, hints: 0}, 'correct');
-session = eng.recordLetters(session, 0, 'Liver', {wrong: 5, hints: 0}, 'close');
+session = eng.recordLetters(session, 0, 'Liver', {wrong: 5, hints: 0}, 'correct');
 assert.equal(session.answers.length, 1, 'cannot be recorded twice');
 session = eng.recordLetters(session, 1, 'Spleen', {wrong: 2, hints: 1}, 'close');
 session = eng.recordLetters(session, 2, 'Pancreas', {wrong: 0, hints: 0}, 'skipped');
 assert.deepEqual(session.answers.map(a => [a.correct, a.result, a.letters.wrong, a.letters.hints, a.typed]), [[true, 'correct', 0, 0, 'Liver'], [false, 'close', 2, 1, 'Spleen'], [false, 'skipped', 0, 0, undefined]]);
-assert.deepEqual(eng.retryMistakes(session).queue, ['b', 'c'], 'a name with wrong letters or 顯示答案 goes back to the mistakes');
+assert.deepEqual(eng.retryMistakes(session).queue, ['b', 'c'], 'a name with 提示 or 顯示答案 goes back to the mistakes');
 
 // ---- 學習記錄: mode and wrong letters are kept with the run (and only for a Quiz run)
 const ls = mem();

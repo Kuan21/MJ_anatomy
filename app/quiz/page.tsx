@@ -251,7 +251,7 @@ export default function RegionQuiz({region: regionId = 'lower-limb', block}: {re
         <progress className="quiz-progress" value={session.answers.length} max={session.queue.length} aria-label="已作答題數"/>
         <div className="quiz-question-heading"><span className="quiz-kicker">{naming ? (answer ? 'ANSWER · 答案' : 'NAME IT · 請寫出名稱') : answer ? 'ANSWER · 答案' : 'FIND IT · 請找出'}</span><span className="quiz-system-label" style={{borderColor: category?.color}}>{category?.label}</span></div>
         {naming ? <>
-          {answer?.letters && phase === 'review' ? <LettersAnswered target={target} needSide={needSide} answer={answer}/> : lettersOn && phase === 'playing' && (!answer || answer.letters) ? <>
+          {answer?.letters && phase === 'review' ? <LettersAnswered target={target} needSide={needSide} abbr={letters.abbr} answer={answer}/> : lettersOn && phase === 'playing' && (!answer || answer.letters) ? <>
             <LettersPractice questionKey={questionKey} target={target} needSide={needSide} ready={ready} settings={letters} onSettings={setLetters} streak={lettersStreak} wrongBefore={lettersWrong} startedAt={startedAt} onFinish={finishLetters} onTyping={setTyping}/>
             {!answer && <div className="quiz-answer-tools quiz-naming-tools letters-tools">
               <div className="quiz-tool-row"><button type="button" data-slot="quiz-button" className="quiz-tool-button" disabled={!ready} onClick={() => changeView('random')}><Shuffle size={16}/><span>隨機角度<small>換一個看得到目標的視角</small></span></button><button type="button" data-slot="quiz-button" className="quiz-tool-button" disabled={!ready} onClick={() => changeView('answer')}><Maximize2 size={16}/><span>放大至目標</span></button></div>
