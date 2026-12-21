@@ -13,6 +13,7 @@ import {coversHeadNeckTarget} from './headneck';
 import {coversTrunkTarget} from './trunk';
 import {SPACES} from '../mj-spaces';
 import {SPACE_OPENING_MARGIN, openingView} from './spaces';
+import {isNeighbour, needleHolds, needleScale, planNeedle, shaftLength, type NeedleInput, type NeedlePlan} from './needle';
 import {QUIZ_REGIONS, QUIZ_SYSTEMS, REFERENCE_TARGET_SYSTEMS, focusStructures, isReferenceOrgan, targetMeshOwners, ownerMuscleNames, regionSections, sceneStructures, withMarkHosts, type QuizCatalogue, type SceneFocus, type QuizSection, type QuizSide, type QuizStructure} from './catalogue';
 
 export type QuizView = 'front' | 'back' | 'side' | 'medial' | 'top' | 'bottom' | 'fit' | 'answer' | 'space' | 'random' | 'direction' | 'know';
@@ -62,6 +63,8 @@ interface Callbacks {
   keyboard: (message: string) => void;
   /** The direction the camera now looks from (from the model towards the camera), after a random opening view or a 換角度: the mock exam keeps it with the station. */
   direction?: (key: string, direction: [number, number, number]) => void;
+  /** The mock exam needle of the station: placed by the rules (ok) or not (reasons: near-same-kind, not-middle, shaft-crosses, deep-target). */
+  needle?: (key: string, ok: boolean, reasons: string[]) => void;
 }
 type AnatomyMesh = T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>;
 /** Correct / wrong feedback colours: deep, opaque and outlined so they read on the light stage and on red muscle alike. */
@@ -333,32 +336,60 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
   };
   /** The exam needle: a thin shaft whose tip touches the surface and a round head; removed and made again for every question. */
   let pin: T.Group | undefined;
-  const clearPin = () => {if (pin) {scene.remove(pin); pin.traverse(o => {const m = o as T.Mesh; m.geometry?.dispose(); (m.material as T.Material | undefined)?.dispose();}); pin = undefined; dirty = true;}};
-  /** Of the points of the target that the camera can see, the one nearest to their middle gets the needle; it leans away from the view direction so that it is seen from the side. */
-  const placePin = () => {
-    clearPin();
-    scene.updateMatrixWorld(true);
-    const points = samplePoints(96); if (!points.length) return;
-    const eye = camera.position.clone(), occluders = [...meshes.values()].filter(m => m.visible && !targetIds.has(m.userData.structureId) && (m.material as T.MeshStandardMaterial).opacity >= .8);
-    const seen = points.filter(p => {
-      const to = p.clone().sub(eye), len = to.length();
-      raycaster.set(eye, to.normalize()); raycaster.far = len - .0008;
-      const blocked = occluders.length && raycaster.intersectObjects(occluders, false).length;
-      raycaster.far = Infinity; return !blocked;
-    });
-    const use = seen.length ? seen : points, middle = use.reduce((a, p) => a.add(p), new T.Vector3()).divideScalar(use.length);
-    const tip = use.reduce((a, p) => p.distanceTo(middle) < a.distanceTo(middle) ? p : a, use[0]);
-    const view = eye.clone().sub(tip).normalize(), up = new T.Vector3(0, 1, 0), side = new T.Vector3().crossVectors(up, view).normalize();
-    const dir = view.clone().multiplyScalar(.55).addScaledVector(up, .65).addScaledVector(side, .5).normalize();
-    const size = Math.min(Math.max(eye.distanceTo(controls.target) * .16, .012), .12), radius = size * .035, group = new T.Group();
+  /** The needle of the mock exam (rules in app/quiz/needle.ts): planned from the camera, its tip on a visible, clear part of the target; what stood in front is faded; its size is fixed on the screen. */
+  const needleFade = new Set<string>();
+  let needlePlan: NeedlePlan | undefined, needleParts: {shaft: T.Mesh; head: T.Mesh} | undefined;
+  const needleInput = (): NeedleInput | undefined => {
+    if (!state) return;
+    scene.updateMatrixWorld(true); camera.updateMatrixWorld(true);
+    const target: T.Mesh[] = [], occluders: T.Mesh[] = [], kind: T.Mesh[] = [], targetBox = new T.Box3();
+    for (const m of meshes.values()) {
+      if (!m.visible) continue;
+      if (targetIds.has(m.userData.structureId)) {target.push(m); targetBox.expandByObject(m); continue;}
+      if ((m.material as T.MeshStandardMaterial).opacity >= .8 && !needleFade.has(m.userData.structureId)) occluders.push(m);
+      if (byId.get(m.userData.structureId)?.system === state.target.system) kind.push(m);
+    }
+    const sameKind = kind.filter(m => isNeighbour(targetBox, state!.target.host, {id: m.userData.structureId, box: new T.Box3().setFromObject(m)}));
+    return {camera, heightPx: Math.max(1, host.getBoundingClientRect().height), target, occluders, sameKind, raycaster};
+  };
+  const clearPin = () => {
+    if (pin) {scene.remove(pin); pin.traverse(o => {const m = o as T.Mesh; m.geometry?.dispose(); (m.material as T.Material | undefined)?.dispose();}); pin = undefined; dirty = true;}
+    needlePlan = undefined; needleParts = undefined;
+    if (needleFade.size) {needleFade.clear(); if (state) applyAppearance();}
+  };
+  /** Head and shaft keep their size and their place on the screen: scaled with the distance and turned with the camera. */
+  const updatePin = () => {
+    if (!pin || !needlePlan || !needleParts) return;
+    const eye = camera.position, dist = eye.distanceTo(needlePlan.tip), s = needleScale(camera, dist, Math.max(1, host.getBoundingClientRect().height));
+    const right = new T.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), up = new T.Vector3().setFromMatrixColumn(camera.matrixWorld, 1), back = new T.Vector3().setFromMatrixColumn(camera.matrixWorld, 2);
+    const d = needlePlan.dirCamera, dir = right.multiplyScalar(d.x).addScaledVector(up, d.y).addScaledVector(back, d.z).normalize();
+    const {shaft, head} = needleParts;
+    const long = shaftLength(s.shaft, d);
+    shaft.scale.set(s.radius, long, s.radius); shaft.position.copy(needlePlan.tip).addScaledVector(dir, long / 2); shaft.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), dir);
+    head.scale.setScalar(s.head); head.position.copy(needlePlan.tip).addScaledVector(dir, long);
+  };
+  const buildPin = () => {
     const material = new T.MeshBasicMaterial({color: '#d6304a'});
-    const shaft = new T.Mesh(new T.CylinderGeometry(radius, radius * .35, size, 10), material);
-    shaft.position.copy(tip).addScaledVector(dir, size / 2); shaft.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), dir);
-    // the narrow end (radius * .35, the cylinder's -y end) lies at the tip and the wide end towards the head, so +y points along dir, away from the surface
-    const head = new T.Mesh(new T.SphereGeometry(radius * 3.2, 16, 12), material);
-    head.position.copy(tip).addScaledVector(dir, size);
-    group.add(shaft, head); group.renderOrder = 20; group.userData.tip = tip.toArray();
-    scene.add(pin = group); dirty = true;
+    // unit shapes: the shaft is 1 long with its narrow end (-y) at the tip; updatePin scales them to the screen size
+    const shaft = new T.Mesh(new T.CylinderGeometry(1, .35, 1, 10), material), head = new T.Mesh(new T.SphereGeometry(1, 16, 12), material), group = new T.Group();
+    group.add(shaft, head); group.renderOrder = 20; scene.add(pin = group); needleParts = {shaft, head};
+  };
+  const placePin = (): NeedlePlan | undefined => {
+    if (pin) {scene.remove(pin); pin.traverse(o => {const m = o as T.Mesh; m.geometry?.dispose(); (m.material as T.Material | undefined)?.dispose();}); pin = undefined; needleParts = undefined;}
+    needleFade.clear(); applyAppearance();
+    const input = needleInput(); if (!input) return;
+    const plan = planNeedle(input);
+    if (!plan.tip.lengthSq() && !input.target.length) return;
+    needlePlan = plan; for (const id of plan.fade) needleFade.add(id);
+    applyAppearance(); buildPin(); updatePin(); dirty = true;
+    return plan;
+  };
+  /** The needle of a station that is just shown: when it cannot be placed by the rules, the camera tries other angles (the exam asks from a random angle anyway). */
+  const placePinFor = (view: QuizView | undefined) => {
+    let plan = placePin(); const key = state?.key;
+    for (let attempt = 0; plan && !plan.ok && attempt < 6 && view !== 'direction' && state?.key === key; attempt++) {frameModel('random', true); plan = placePin();}
+    if (plan) callbacks.needle?.(state!.key, plan.ok, plan.reasons);
+    return plan;
   };
 
   const applyAppearance = () => {
@@ -384,7 +415,7 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
       // The emissive term keeps the light and shade of the surface: the violet is a tint, not a flat fill.
       material.emissive.set(lit ? fill : '#000000');
       material.emissiveIntensity = naming && isTarget ? .16 : isNeighbour ? .06 : isAnswer || isWrong ? .08 : 0;
-      const glass = (isCover(structure) || autoGlass.has(structure.id)) && !isNeighbour;
+      const glass = (isCover(structure) || autoGlass.has(structure.id) || needleFade.has(structure.id)) && !isNeighbour;
       const refOpacity = refOrgan(structure) && !isTarget ? (refCover.has(structure.id) ? REF_ORGAN_FRONT : REF_ORGAN) : undefined;
       material.opacity = glass ? BRAIN_GLASS : refOpacity !== undefined && !isNeighbour && !isAnswer && !isWrong ? refOpacity : naming ? (isNeighbour ? (hidesTarget(mesh) ? .5 : 1) : isTarget ? 1 : isContext ? .06 + .34 * clarity : .12 + .6 * clarity)
         : isAnswer && space ? 1 : isAnswer || isWrong ? .85 : isContext ? .2 : state.answered ? .16 : 1;
@@ -473,7 +504,7 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
     return box.clone();
   };
 
-  const frameModel = (view: QuizView) => {
+  const frameModel = (view: QuizView, silent = false) => {
     if (!state) return;
     const region = QUIZ_REGIONS[catalogue.region ?? 'lower-limb'];
     const section = state.section === 'all' ? state.target.sections[0] : state.section;
@@ -564,7 +595,7 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
         mark('shown');
         callbacks.shown?.(next.key, true);
         // Level 2 opens each question from a random direction, chosen once the structures are in the scene so the target can be tested for visibility.
-        if (state.mode === 'name' && state.command.id === commandAtQuestion) {applyAppearance(); if (state.command.view !== 'direction') frameModel(state.zoom === 'target' ? 'know' : 'random'); applyAppearance(); if (state.pin) placePin();}
+        if (state.mode === 'name' && state.command.id === commandAtQuestion) {applyAppearance(); if (state.command.view !== 'direction') frameModel(state.zoom === 'target' ? 'know' : 'random'); applyAppearance(); if (state.pin) placePinFor(state.command.view);}
       };
       const complete = () => {mark('complete'); applyAppearance(); ready = true; callbacks.ready(next.key, true); dirty = true; startPrefetch(next);};
       callbacks.shown?.(next.key, false);
@@ -598,6 +629,8 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
     if (command !== next.command.id) {
       command = next.command.id;
       frameModel(next.command.view);
+      // a new angle (換角度 or a view button): the needle must satisfy the rules from there as well
+      if (state?.pin && ready && next.command.view !== 'answer') {applyAppearance(); placePinFor(next.command.view);}
     }
     applyAppearance();
   };
@@ -654,7 +687,11 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
   const markDirty = () => {dirty = true;};
   controls.addEventListener('change', markDirty);
   // A neighbour turns half transparent only while it stands in front of the target, so the check follows the camera once a drag ends.
-  controls.addEventListener('end', () => {if (state?.highlightIds?.length) {applyAppearance(); markDirty();}});
+  controls.addEventListener('end', () => {
+    if (state?.highlightIds?.length) {applyAppearance(); markDirty();}
+    // the needle is planned again only when the new angle has spoiled it (tip behind something, shaft through something)
+    if (state?.pin && pin && needlePlan) {const input = needleInput(); if (input && !needleHolds(needlePlan, {...input, occluders: input.occluders})) {placePin(); markDirty();}}
+  });
   const resize = () => {
     const rect = host.getBoundingClientRect();
     renderer.setSize(Math.max(1, rect.width), Math.max(1, rect.height));
@@ -667,7 +704,7 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
     if (disposed) return;
     frame = requestAnimationFrame(render);
     controls.update();
-    if (dirty) {renderer.render(scene, camera); dirty = false;}
+    if (dirty) {updatePin(); renderer.render(scene, camera); dirty = false;}
   };
   render();
   return {

@@ -21,6 +21,8 @@ const parts = n => atlas.parts.filter(p => p.name === n && /^PK/.test(p.id));
 const pos = p => geometry(p).positions;
 const one = (name, sex) => { const f = parts(name).filter(p => p.sex === sex); ok(f.length === 1, `${sex} ${name}: ${f.length} parts (expected 1)`); return f[0]; };
 const dmin = (A, B, stop) => { let best = 9; for (let i = 0; i < A.length; i += 3) for (let j = 0; j < B.length; j += 3) { const d = Math.hypot(A[i] - B[j], A[i + 1] - B[j + 1], A[i + 2] - B[j + 2]); if (d < best) { best = d; if (best < stop) return best; } } return best; };
+const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const unitv = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); };
 const ext = (P, k) => { let lo = 9, hi = -9; for (let i = k; i < P.length; i += 3) { lo = Math.min(lo, P[i]); hi = Math.max(hi, P[i]); } return [lo, hi]; };
 const named = (n, sex) => atlas.parts.filter(p => p.name === n && (sex === 'female' ? p.sex === 'female' : !p.sex));
 
@@ -49,13 +51,23 @@ for (const sex of ['female', 'male']) {
   // the sphincter round the urethra
   const sph = one('External urethral sphincter', sex), ur = named(sex === 'female' ? 'Female urethra' : 'Urethra', sex)[0];
   if (sph && ur) {
-    const P = pos(sph), U = pos(ur), cx = (ext(P, 0)[0] + ext(P, 0)[1]) / 2, cz = (ext(P, 2)[0] + ext(P, 2)[1]) / 2, [y0, y1] = ext(P, 1);
-    let ux = 0, uz = 0, n = 0; for (let i = 0; i < U.length; i += 3) if (U[i + 1] > y0 && U[i + 1] < y1 && Math.abs(U[i + 2] - cz) < .03) { ux += U[i]; uz += U[i + 2]; n++; }   // the part of the urethra that passes the sleeve (the penile part runs far in front)
-    ok(n > 0, `${sex}: no urethra vertex inside the height of the sphincter`);
-    if (n) { ux /= n; uz /= n; ok(Math.hypot(ux - cx, uz - cz) < .004, `${sex}: the sphincter is ${(Math.hypot(ux - cx, uz - cz) * 1000).toFixed(1)} mm off the urethra axis (4 mm at most)`);
-      // no urethra vertex lies between the inner and outer radius of the sleeve: the sleeve does not cut into the urethra
-      let cut = 0; for (let i = 0; i < U.length; i += 3) if (U[i + 1] > y0 + .001 && U[i + 1] < y1 - .001 && Math.abs(U[i + 2] - cz) < .03) { const r = Math.hypot(U[i] - cx, U[i + 2] - cz); if (r > (sex === 'female' ? .0053 : .0045) && r < .0068) cut++; }
-      ok(cut <= 2, `${sex}: ${cut} urethra vertices lie inside the wall of the sphincter`); }
+    const P = pos(sph), U = pos(ur), cz = (ext(P, 2)[0] + ext(P, 2)[1]) / 2, [y0, y1] = ext(P, 1), cen = [0, 0, 0]; for (let i = 0; i < P.length; i += 3) for (let k = 0; k < 3; k++) cen[k] += P[i + k] / (P.length / 3);
+    // The sleeve is built along the centre line of the urethra, which in the female runs down and forward (the penile part of the male urethra runs far in front and is left out): the direction of the urethra is a
+    // least-squares line through its vertices over the height of the sleeve; the sleeve is measured along that direction (its two ends) and square to it.
+    const near = []; for (let i = 0; i < U.length; i += 3) if (U[i + 1] > y0 - .006 && U[i + 1] < y1 + .006 && Math.abs(U[i + 2] - cz) < .03) near.push([U[i], U[i + 1], U[i + 2]]);
+    ok(near.length > 0, `${sex}: no urethra vertex inside the height of the sphincter`);
+    if (near.length) {
+      const m = [0, 1, 2].map(k => near.reduce((a, q) => a + q[k], 0) / near.length), vy = near.reduce((a, q) => a + (q[1] - m[1]) ** 2, 0) / near.length || 1;
+      const t = unitv([near.reduce((a, q) => a + (q[0] - m[0]) * (q[1] - m[1]), 0) / near.length / vy, 1, near.reduce((a, q) => a + (q[2] - m[2]) * (q[1] - m[1]), 0) / near.length / vy]);
+      const along = v => (v[0] - cen[0]) * t[0] + (v[1] - cen[1]) * t[1] + (v[2] - cen[2]) * t[2];
+      let sLo = 9, sHi = -9; for (let i = 0; i < P.length; i += 3) { const s = along([P[i], P[i + 1], P[i + 2]]); sLo = Math.min(sLo, s); sHi = Math.max(sHi, s); }
+      // 1. centred: the centre of the urethra vertices between the two ends of the sleeve lies within 4 mm of the axis through the centre of the sleeve
+      const win = near.filter(q => along(q) > sLo && along(q) < sHi), w = [0, 1, 2].map(k => win.reduce((a, q) => a + q[k], 0) / (win.length || 1)), d = [w[0] - cen[0], w[1] - cen[1], w[2] - cen[2]], dd = d[0] * t[0] + d[1] * t[1] + d[2] * t[2];
+      const off = Math.hypot(d[0] - dd * t[0], d[1] - dd * t[1], d[2] - dd * t[2]); ok(win.length > 0 && off < .004, `${sex}: the sphincter is ${(off * 1000).toFixed(1)} mm off the urethra axis (4 mm at most)`);
+      // 2. no urethra vertex lies in the wall of the sleeve: every urethra vertex between the two ends is at least 0.5 mm from every vertex of the sleeve (the sleeve is sampled every 1.2 mm or finer)
+      let cut = 0; for (const q of win) { let dm = 9; for (let j = 0; j < P.length; j += 3) { const e = Math.hypot(q[0] - P[j], q[1] - P[j + 1], q[2] - P[j + 2]); if (e < dm) dm = e; } if (dm < .0005) cut++; }
+      ok(cut <= 2, `${sex}: ${cut} urethra vertices lie inside the wall of the sphincter`);
+    }
   }
   // deep transverse muscles
   for (const side of ['Left', 'Right']) { const sx = side === 'Left' ? 1 : -1, p = one(`${side} deep transverse perineal muscle`, sex); if (!p) continue; const P = pos(p); let cross = 0; for (let i = 0; i < P.length; i += 3) if (P[i] * sx < -.001) cross++;
