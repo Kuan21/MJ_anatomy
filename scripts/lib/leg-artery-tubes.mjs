@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {meshOf} from './heart-geom.mjs';
 import {loadTree, buildTree, SIDES} from './leg-vessel-build.mjs';
+import {centrelineOf} from './leg-centreline.mjs';
 import {deepFemoralPath, deepFemoralPerforators, DEEP_FEMORAL_RADIUS} from './leg-deep-femoral.mjs';
 
 const root = new URL('../../', import.meta.url), models = new URL('public/models/', root);
@@ -89,7 +90,7 @@ function meshOfRings(R, a, b, startCentre, endCentre) {
  *  parts: [{path, r0, r1}] in order. A single vessel is a chain of one. Returns [{positions, indices, path}] in the same order. */
 export function sweepChain(parts, {sides = 12, per = 2} = {}) {
   const sm = parts.map(q => smoothPath(q.path, per)), P = [], cut = [0], rad = [];
-  sm.forEach((path, k) => { const start = k ? 1 : 0, q = parts[k]; let len = 0; const cum = [0]; for (let i = 1; i < path.length; i++) { len += Math.hypot(...sub(path[i], path[i - 1])); cum.push(len); } for (let i = start; i < path.length; i++) { P.push(path[i]); rad.push(q.r0 + (q.r1 - q.r0) * (cum[i] / (len || 1))); } cut.push(P.length - 1); });
+  sm.forEach((path, k) => { const start = k ? 1 : 0, q = parts[k]; let len = 0; const cum = [0]; for (let i = 1; i < path.length; i++) { len += Math.hypot(...sub(path[i], path[i - 1])); cum.push(len); } for (let i = start; i < path.length; i++) { P.push(path[i]); rad.push(q.rad ? q.rad[Math.floor(i / per)] + ((q.rad[Math.min(q.rad.length - 1, Math.floor(i / per) + 1)] - q.rad[Math.floor(i / per)]) * ((i % per) / per)) : q.r0 + (q.r1 - q.r0) * (cum[i] / (len || 1))); } cut.push(P.length - 1); });
   const R = ringsOf(P, i => rad[i], {sides}), out = [];
   for (let k = 0; k < parts.length; k++) {
     const a = k ? R.main[cut[k]] : 0, b = k < parts.length - 1 ? R.main[cut[k + 1]] : R.rings.length - 1;
@@ -145,6 +146,24 @@ const nearestTo = (p, V) => { let m = 9; for (let i = 0; i < V.length; i += 3) {
 const clipToMesh = (path, V, reach = .028) => { let n = path.length; while (n > 3 && nearestTo(path[n - 1], V) > reach) n--; return path.slice(0, n); };
 const meanNearest = (path, V) => { let s = 0; for (const p of path) { let m = 9; for (let i = 0; i < V.length; i += 3) { const d = Math.hypot(p[0] - V[i], p[1] - V[i + 1], p[2] - V[i + 2]); if (d < m) m = d; } s += m; } return s / path.length; };
 
+/** The radius of the atlas mesh a vessel is guided by, along its path (the tube keeps the width the atlas draws): the mesh's own centreline rings carry a radius each (mean distance of the ring's vertices from its centre); a median and a moving
+ *  average take out the bumps and the empty rings, and each path point takes the radius of the nearest ring. Null for a vessel with no guide mesh (its calibre is the tree's). */
+/** The trunks that keep the width of the atlas mesh (decision 2026-12-21); the branches keep the tree's calibre. */
+const ATLAS_WIDTH = new Set(['external-iliac-artery', 'femoral-artery', 'popliteal-artery', 'anterior-tibial-artery', 'posterior-tibial-artery', 'dorsalis-pedis-artery']);
+function atlasRadii(w, tv, S, path) {
+  if (!tv?.guide || !ATLAS_WIDTH.has(tv.id)) return null;
+  const name = tv.guide.replace('{S}', S.w).replace('{s}', S.s), list = w.find(name).filter(e => /^FJ\d+$/.test(e.id)); if (!list.length) return null;
+  const e = list.reduce((a, b) => b.load().positions.length > a.load().positions.length ? b : a), g = e.load();
+  let rings; try { rings = centrelineOf({positions: g.positions, indices: g.indices}); } catch { return null; }
+  if (rings.length < 3) return null;
+  let r = rings.map(q => q.r); const good = r.map(x => x > .0004);
+  r = r.map((x, i) => { if (good[i]) return x; let a = i - 1, b = i + 1; while (a >= 0 && !good[a]) a--; while (b < r.length && !good[b]) b++; return a >= 0 && b < r.length ? (r[a] + r[b]) / 2 : a >= 0 ? r[a] : r[b]; });
+  const med = r.map((_, i) => { const w5 = r.slice(Math.max(0, i - 2), i + 3).sort((x, y) => x - y); return w5[Math.floor(w5.length / 2)]; });
+  const avg = med.map((_, i) => { const w5 = med.slice(Math.max(0, i - 2), i + 3); return w5.reduce((x, y) => x + y, 0) / w5.length; });
+  const cap = [...avg].sort((x, y) => x - y)[Math.floor(avg.length / 2)] * 1.08;   // the rings swell where a branch leaves: the tube keeps the vessel's own width, not the swelling
+  return path.map(p => { let bi = 0, bd = Infinity; rings.forEach((q, i) => { const d = Math.hypot(q.c[0] - p[0], q.c[1] - p[1], q.c[2] - p[2]); if (d < bd) { bd = d; bi = i; } }); return Math.max(.0006, Math.min(cap, avg[bi])); });
+}
+
 /** Centreline and radii of a thin, nearly straight mesh (one branch of a vessel): vertices sorted along the long axis, one slab centroid per bin. Returns {path, r: [r0, r1]} from the end nearest `from`. */
 function skeletonOf(V, from, bins = 8) {
   const n = V.length / 3, c = [0, 0, 0]; for (let i = 0; i < V.length; i += 3) for (let a = 0; a < 3; a++) c[a] += V[i + a] / n;
@@ -162,18 +181,34 @@ function skeletonOf(V, from, bins = 8) {
   return {path, r: [Math.min(.0012, Math.max(.0004, rad[0] * .9)), Math.min(.0009, Math.max(.0003, rad[rad.length - 1] * .8))], mean: r};
 }
 
+/** A vessel of a set mesh runs on along the atlas mesh it replaces, to where that mesh ends (the tree stops the dorsal metatarsal arteries at the web spaces, the mesh carries them on to the toes): from the last point, small steps along the
+ *  direction of travel, each pulled to the middle of the mesh vertices around it, until the mesh is no longer there. Returns the path and how far it grew. */
+function growAlongMesh(path, V, {step = .002, reach = .0055, maxLen = .06} = {}) {
+  const out = path.slice(), n = out.length; let tan = unit(sub(out[n - 1], out[Math.max(0, n - 4)])), grown = 0;
+  while (grown < maxLen) {
+    const last = out[out.length - 1], cand = [0, 1, 2].map(a => last[a] + tan[a] * step), near = [];
+    for (let i = 0; i < V.length; i += 3) if (Math.hypot(V[i] - cand[0], V[i + 1] - cand[1], V[i + 2] - cand[2]) < reach) near.push(i);
+    if (near.length < 3) break;
+    const c = [0, 0, 0]; for (const i of near) for (let a = 0; a < 3; a++) c[a] += V[i + a] / near.length;
+    const next = [0, 1, 2].map(a => cand[a] * .5 + c[a] * .5), d = sub(next, last);
+    if (dot(d, tan) < step * .3) break;
+    out.push(next); grown += Math.hypot(...d); tan = unit([0, 1, 2].map(a => tan[a] * .5 + unit(d)[a] * .5));
+  }
+  return {path: out, grown};
+}
+
 /** An end that stops within 3.2 mm of another artery's wall (a branch tip that meets the vessel it joins, an anastomosis) is carried on into that wall, so the two overlap and no gap is left between them.
  *  Neighbours: the other rebuilt tubes (centreline and radius) and the arterial meshes of the lower limb that are not rebuilt (nearest vertex). Returns what was extended (for the log). */
 const REACH = .0032, OVERLAP = .0008;
 function extendEnds(infos, w, rebuiltIds, byId) {
   const olds = w.entries.filter(e => e.system === 'arterial' && /^FJ\d+$/.test(e.id) && !rebuiltIds.has(e.id)).map(e => ({name: e.name, V: e.load().positions})).filter(o => { let lo = 9, hi = -9; for (let i = 1; i < o.V.length; i += 3) { lo = Math.min(lo, o.V[i]); hi = Math.max(hi, o.V[i]); } let cx = 0; for (let i = 0; i < o.V.length; i += 3) cx += o.V[i]; return hi < 1.02 && Math.abs(cx / (o.V.length / 3)) < .2; });
-  const log = [];
+  const log = [], isBelow = (id, top) => { for (let par = byId.get(id)?.parent; par; par = byId.get(par)?.parent) if (par === top) return true; return false; };   // a vessel hanging below another, however far down
   for (const q of infos) for (const which of [0, 1]) {
     if (q.noExtend) continue;
     const P = q.path, end = which ? P[P.length - 1] : P[0];
     let best = null;
-    for (const o of infos) if (o !== q && !(o.side === q.side && byId.get(o.id)?.parent === q.id)) for (let i = 0; i < o.path.length; i++) {   // not its own branches (they start on its centreline)
-      const d = Math.hypot(end[0] - o.path[i][0], end[1] - o.path[i][1], end[2] - o.path[i][2]), r = o.r0 + (o.r1 - o.r0) * i / (o.path.length - 1), g = d - r;
+    for (const o of infos) if (o !== q && !(o.side === q.side && isBelow(o.id, q.id))) for (let i = 0; i < o.path.length; i++) {   // not its own branches (they start on its centreline)
+      const d = Math.hypot(end[0] - o.path[i][0], end[1] - o.path[i][1], end[2] - o.path[i][2]), r = o.rad ? o.rad[Math.min(o.rad.length - 1, i)] : o.r0 + (o.r1 - o.r0) * i / (o.path.length - 1), g = d - r;
       if (!best || g < best.g) best = {g, to: o.path[i], r, who: o.name};
     }
     for (const {name, V} of olds) for (let i = 0; i < V.length; i += 3) {
@@ -183,7 +218,7 @@ function extendEnds(infos, w, rebuiltIds, byId) {
     if (!best || best.g <= 0 || best.g > REACH) continue;
     const dist = Math.hypot(best.to[0] - end[0], best.to[1] - end[1], best.to[2] - end[2]), u = [0, 1, 2].map(a => (best.to[a] - end[a]) / dist), reach = dist - best.r + OVERLAP;
     const mid = [0, 1, 2].map(a => end[a] + u[a] * reach * .5), tip = [0, 1, 2].map(a => end[a] + u[a] * reach);
-    if (which) P.push(mid, tip); else P.unshift(tip, mid);
+    if (which) { P.push(mid, tip); q.rad?.push(q.rad[q.rad.length - 1], q.rad[q.rad.length - 1]); } else { P.unshift(tip, mid); q.rad?.unshift(q.rad[0], q.rad[0]); }
     log.push(`${q.name} ${which ? 'end' : 'start'} -> ${best.who}: gap ${(best.g * 1000).toFixed(2)} mm`);
   }
   return log;
@@ -193,7 +228,8 @@ function extendEnds(infos, w, rebuiltIds, byId) {
 export function buildLegArteryTubes({ids = PILOT, fragments = true} = {}) {
   const tree = loadTree(), w = leanWorld(), byId = new Map(tree.vessels.map(v => [v.id, v])), out = new Map();
   const allFrag = fragments ? tree.vessels.filter(v => FRAGMENT_VESSELS.test(v.id)).map(v => v.id) : [], thighIds = allFrag.filter(id => FRAGMENT_GROUPS.some(g => g.thigh && g.vessels.test(id))), fragIds = allFrag.filter(id => !thighIds.includes(id)), built = buildTree(tree, {world: w, only: [...ids, ...fragIds], quiet: true});
-  const info = new Map(built.vessels.filter(b => ids.includes(b.id)).map(b => [`${b.id}|${b.side}`, {id: b.id, side: b.side, name: b.name, path: b.path, r0: b.r0, r1: b.r1}]));
+  const sideOf = side => SIDES.find(x => x.w === side), radiiOf = (b, extra = {}) => { const rad = atlasRadii(w, byId.get(b.id), sideOf(b.side), b.path); return rad ? {rad, r0: rad[0], r1: rad[rad.length - 1], ...extra} : extra; };
+  const info = new Map(built.vessels.filter(b => ids.includes(b.id)).map(b => [`${b.id}|${b.side}`, {id: b.id, side: b.side, name: b.name, path: b.path, r0: b.r0, r1: b.r1, ...radiiOf(b)}]));
   // the vessels of the set meshes: which mesh each belongs to
   const frags = fragments ? fragmentParts(w) : [], fragOf = new Map();
   // a set vessel is built when the mesh's own vessels run near it (the mesh shows it), or when a built vessel of the set starts on it (its parent); the others are not on the site and are not added
@@ -214,7 +250,9 @@ export function buildLegArteryTubes({ids = PILOT, fragments = true} = {}) {
     if (!near || info.has(`${b.id}|${b.side}`)) continue;
     const common = /^plantar-metatarsal-artery-/.test(b.id) ? frags.filter(f => f.group === 4 && f.side === b.side).map(f => ({f, d: meanNearest(b.path.slice(Math.floor(b.path.length * SPLIT_AT)), f.V)})).sort((a, c) => a.d - c.d)[0] : null;
     const thigh = FRAGMENT_GROUPS[best.f.group].thigh;
-    info.set(`${b.id}|${b.side}`, {id: b.id, side: b.side, name: b.name, path: thigh ? clipToMesh(b.path, best.f.V) : b.path, r0: b.r0, r1: b.r1, frag: best.f.id, split: common?.f.id}); fragOf.set(`${b.id}|${b.side}`, best.f.id);
+    const grow = best.f.group === 0 && /^dorsal-metatarsal-artery-/.test(b.id) ? growAlongMesh(b.path, best.f.V) : null;
+    if (grow && process.env.LEG_TUBE_LOG) console.log(`${b.side} ${b.id} grown ${(grow.grown * 1e3).toFixed(1)} mm`);
+    info.set(`${b.id}|${b.side}`, {id: b.id, side: b.side, name: b.name, path: thigh ? clipToMesh(b.path, best.f.V) : grow ? grow.path : b.path, r0: grow ? Math.max(b.r0, .0008) : b.r0, r1: grow && grow.grown > .003 ? .0004 : b.r1, frag: best.f.id, split: common?.f.id}); fragOf.set(`${b.id}|${b.side}`, best.f.id);
   }
   };
   settle();
@@ -224,6 +262,7 @@ export function buildLegArteryTubes({ids = PILOT, fragments = true} = {}) {
     list.forEach((q, k) => {
       const v = byId.get(q.id), S = SIDES.find(x => x.w === q.side), pid = partIdOf(w, v, S);
       if (!pid || !/^FJ\d+$/.test(pid)) throw new Error(`${q.id} ${q.side}: no atlas part (${pid})`);
+      if (process.env.LEG_TUBE_RAD && q.rad && q.side === 'Left') console.log('RAD', q.id, q.rad.map(x => (x * 1e3).toFixed(1)).join(' '));
       out.set(pid, {...meshes[k], name: q.name, vesselId: q.id, side: q.side, r0: q.r0, r1: q.r1, terminal: !!v.terminal});
     });
   };
@@ -231,7 +270,7 @@ export function buildLegArteryTubes({ids = PILOT, fragments = true} = {}) {
   const chains = [];
   for (const S of SIDES) for (const chain of CHAINS) {
     const list = chain.map(id => info.get(`${id}|${S.w}`)).filter(Boolean); if (list.length !== chain.length) continue;
-    for (let k = 0; k < list.length - 1; k++) { const [A2, B2] = smoothJoint(list[k].path, list[k + 1].path); list[k].path = A2; list[k + 1].path = B2; const r = (list[k].r1 + list[k + 1].r0) / 2; list[k].r1 = r; list[k + 1].r0 = r; }
+    for (let k = 0; k < list.length - 1; k++) { const [A2, B2] = smoothJoint(list[k].path, list[k + 1].path); list[k].path = A2; list[k + 1].path = B2; const r = (list[k].r1 + list[k + 1].r0) / 2; list[k].r1 = r; list[k + 1].r0 = r; if (list[k].rad) list[k].rad[list[k].rad.length - 1] = r; if (list[k + 1].rad) list[k + 1].rad[0] = r; }
     list.forEach(q => chained.add(`${q.id}|${q.side}`)); chains.push(list);
   }
   // 1a. the deep femoral artery is drawn by the schematic step (from the same centreline, scripts/lib/leg-deep-femoral.mjs): it joins the lean world as a tube, and what hangs on it (the lateral circumflex artery and its branches) is built on it
@@ -257,7 +296,7 @@ export function buildLegArteryTubes({ids = PILOT, fragments = true} = {}) {
     for (const b of deep.vessels) {
       const key = `${b.id}|${b.side}`;
       if (b.id === 'deep-femoral-artery') info.set(key, {id: b.id, side: b.side, name: b.name, path: b.path, r0: b.r0, r1: b.r1, noMesh: true});
-      else if (DEEP_IDS.includes(b.id)) info.set(key, {id: b.id, side: b.side, name: b.name, path: b.path, r0: b.r0, r1: b.r1});
+      else if (DEEP_IDS.includes(b.id)) info.set(key, {id: b.id, side: b.side, name: b.name, path: b.path, r0: b.r0, r1: b.r1, ...radiiOf(b)});
     }
     addCands(deep.vessels, thighIds); settle();
   }
