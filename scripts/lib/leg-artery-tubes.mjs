@@ -145,6 +145,20 @@ const nearestTo = (p, V) => { let m = 9; for (let i = 0; i < V.length; i += 3) {
 const clipToMesh = (path, V, reach = .028) => { let n = path.length; while (n > 3 && nearestTo(path[n - 1], V) > reach) n--; return path.slice(0, n); };
 const meanNearest = (path, V) => { let s = 0; for (const p of path) { let m = 9; for (let i = 0; i < V.length; i += 3) { const d = Math.hypot(p[0] - V[i], p[1] - V[i + 1], p[2] - V[i + 2]); if (d < m) m = d; } s += m; } return s / path.length; };
 
+/** Centreline and radii of a thin, nearly straight mesh (one branch of a vessel): vertices sorted along the long axis, one slab centroid per bin. Returns {path, r: [r0, r1]} from the end nearest `from`. */
+function skeletonOf(V, from, bins = 8) {
+  const n = V.length / 3, c = [0, 0, 0]; for (let i = 0; i < V.length; i += 3) for (let a = 0; a < 3; a++) c[a] += V[i + a] / n;
+  let axis = [0, 0, 1]; for (let it = 0; it < 40; it++) { const nx = [0, 0, 0]; for (let i = 0; i < V.length; i += 3) { const d = [V[i] - c[0], V[i + 1] - c[1], V[i + 2] - c[2]], k = d[0] * axis[0] + d[1] * axis[1] + d[2] * axis[2]; for (let a = 0; a < 3; a++) nx[a] += d[a] * k; } const l = Math.hypot(...nx) || 1; axis = nx.map(x => x / l); }
+  const proj = i => (V[i] - c[0]) * axis[0] + (V[i + 1] - c[1]) * axis[1] + (V[i + 2] - c[2]) * axis[2];
+  let lo = 9, hi = -9; for (let i = 0; i < V.length; i += 3) { const t = proj(i); lo = Math.min(lo, t); hi = Math.max(hi, t); }
+  const sums = Array.from({length: bins}, () => ({n: 0, c: [0, 0, 0], v: []}));
+  for (let i = 0; i < V.length; i += 3) { const k = Math.min(bins - 1, Math.floor((proj(i) - lo) / (hi - lo + 1e-9) * bins)); sums[k].n++; for (let a = 0; a < 3; a++) sums[k].c[a] += V[i + a]; sums[k].v.push(i); }
+  let path = [], rad = []; for (const b of sums) if (b.n) { const q = b.c.map(x => x / b.n); path.push(q); rad.push(b.v.reduce((s, i) => s + Math.hypot(V[i] - q[0], V[i + 1] - q[1], V[i + 2] - q[2]), 0) / b.n); }
+  if (Math.hypot(...[0, 1, 2].map(a => path[0][a] - from[a])) > Math.hypot(...[0, 1, 2].map(a => path[path.length - 1][a] - from[a]))) { path.reverse(); rad.reverse(); }
+  const r = rad.reduce((s, x) => s + x, 0) / rad.length;
+  return {path, r: [Math.min(.0012, Math.max(.0004, rad[0] * .9)), Math.min(.0009, Math.max(.0003, rad[rad.length - 1] * .8))], mean: r};
+}
+
 /** An end that stops within 3.2 mm of another artery's wall (a branch tip that meets the vessel it joins, an anastomosis) is carried on into that wall, so the two overlap and no gap is left between them.
  *  Neighbours: the other rebuilt tubes (centreline and radius) and the arterial meshes of the lower limb that are not rebuilt (nearest vertex). Returns what was extended (for the log). */
 const REACH = .0032, OVERLAP = .0008;
@@ -252,6 +266,14 @@ export function buildLegArteryTubes({ids = PILOT, fragments = true} = {}) {
       if (meanNearest([mid], f.V) > .012) continue;   // belongs to the other part of this side
       info.set(`distal-perforating-artery-${n}|${sd}`, {id: `distal-perforating-artery-${n}`, side: sd, name: `${sd} distal perforating artery`, path: [a, mid, b], r0: .0005, r1: .0005, frag: f.id});
     }
+  }
+  // 1c. a branch of the foot the vessel tree has no vessel for (superficial medial plantar artery, a short branch of the medial plantar artery): one tube along the course of the atlas mesh it replaces
+  for (const e of w.entries) {
+    if (e.system !== 'arterial' || !/^FJ\d+$/.test(e.id) || !/superficial medial plantar artery$/.test(e.name)) continue;
+    const V = e.load().positions; let cx = 0, hi = -9; for (let i = 0; i < V.length; i += 3) { cx += V[i]; hi = Math.max(hi, V[i + 1]); } if (hi > .15) continue;
+    const side = cx > 0 ? 'Left' : 'Right', par = info.get(`medial-plantar-artery|${side}`); if (!par) continue;
+    const sk = skeletonOf(V, par.path[par.path.length - 1]);
+    info.set(`superficial-medial-plantar-artery|${side}`, {id: 'superficial-medial-plantar-artery', side, name: e.name, path: sk.path, r0: sk.r[0], r1: sk.r[1], frag: e.id, fixed: true});
   }
   // 2. a branch starts on the final centreline of its parent (the smoothing of a chain moves the parent a little): the start is moved onto it, the first 15 mm follow with a cosine fade
   for (const q of info.values()) {
