@@ -50,7 +50,7 @@ export function recordHand(session: QuizSession, index: number, hand: 'correct' 
   return {...session, answers: [...session.answers, {targetId: session.queue[index], pickedId: null, correct: hand === 'correct', result, hand, inkKey}]};
 }
 
-/** A name typed letter by letter (逐字練習): right with no wrong letter and no hint, close when typed to the end with wrong letters or hints, skipped after 顯示答案. */
+/** A name typed letter by letter (逐字練習): right when typed to the end without 提示 (wrong letters are counted, not scored), close with 提示, skipped after 顯示答案. */
 export function recordLetters(session: QuizSession, index: number, typed: string, run: {wrong: number; hints: number}, result: 'correct' | 'close' | 'skipped'): QuizSession {
   if (index !== session.answers.length || !session.queue[index]) return session;
   return {...session, answers: [...session.answers, {targetId: session.queue[index], pickedId: null, correct: result === 'correct', typed: result === 'skipped' ? undefined : typed, result, letters: {wrong: run.wrong, hints: run.hints}}]};
