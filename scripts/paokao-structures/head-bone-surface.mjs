@@ -514,8 +514,8 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
   //   - dorsum sellae: its top in the midline (0, 1608, -2).
   // The colour is a smooth sheet laid on the floor, as for the groove of the superior sagittal sinus (a cut along the bone triangles was ragged at the petrous ridges, where the bone is folded):
   // from a point above the foramen magnum (0, 1605, -42), for each direction round the vertical (720 of them) a fan of rays runs from the edge of the foramen magnum out to the upper edge above;
-  // each ray is cast onto the occipital bone, the two temporal bones and the sphenoid, the depths are averaged over the neighbours (a ray that falls into a canal or a foramen, deeper than
-  // its neighbours, takes their average, so the small openings are bridged), never below the bone around it, and the sheet is lifted 0.4 mm toward the cavity. Its outer edge is the upper edge itself
+  // each ray is cast onto the occipital bone, the two temporal bones and the sphenoid, the pits where a ray runs into a canal or a foramen are filled at the level of their rim (below),
+  // the sheet is never below the bone around it, and it is lifted 0.4 mm toward the cavity. Its outer edge is the upper edge itself
   // and its inner edge the rim of the foramen magnum, both smoothed round the circle, so the outline is even; the larger openings are cut out of it (below). One piece, on the four bones together.
   if (!only || only.test('Posterior cranial fossa')) {
     const RIM = [[0, 1594, -100], [4, 1594, -100], [20, 1595, -97], [36, 1593, -88], [48, 1590, -76], [53, 1588, -68], [60, 1596, -56], [61, 1603, -51], [62, 1606, -45], [62, 1605, -40],
@@ -539,29 +539,32 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
     const tIn = circ(circ(firstHit, 6, w => Math.max(...w)), 12, w => w.reduce((s, v) => s + v, 0) / w.length).map(t => Math.min(.9, t + .012));
     const T1 = .995, dirAt = (i, j) => slerp(DOWN, outer[i], tIn[i] + (T1 - tIn[i]) * j / (NT - 1));
     const raw = Array.from({length: NA}, (_, i) => Array.from({length: NT}, (_, j) => hit(dirAt(i, j))));
-    const avg = raw.map((row, i) => row.map((r, j) => { const near = []; for (let di = -4; di <= 4; di++) for (let dj = -2; dj <= 2; dj++) { const q = raw[(i + di + NA) % NA][j + dj]; if (q != null) near.push(q); }
-      if (!near.length) return null; near.sort((a, b) => a - b); const med = near[near.length >> 1], keep = near.filter(q => q < med + .004); return keep.reduce((s, q) => s + q, 0) / keep.length; }));
-    // a ray with no bone anywhere near it (it runs into the jugular foramen or the hypoglossal canal) takes the depth interpolated along its fan, or from the nearest fans
-    const depth = avg.map((row, i) => row.map((a, j) => { let r = null; for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) { const q = raw[(i + di + NA) % NA][j + dj]; if (q != null && (r == null || q < r)) r = q; }
-      return r != null && a != null ? Math.min(r, a) : a ?? r; }));   // never deeper than the shallowest ray around it, so a bump of the bone between two rays stays under the sheet
-    for (const row of depth) for (let j = 0; j < NT; j++) if (row[j] == null) { let lo = j - 1, hi = j + 1; while (lo >= 0 && row[lo] == null) lo--; while (hi < NT && row[hi] == null) hi++;
-      if (lo >= 0 && hi < NT && row[lo] != null && row[hi] != null) row[j] = row[lo] + (row[hi] - row[lo]) * (j - lo) / (hi - lo); }
-    for (let pass = 0; pass < NA && depth.some(row => row.some(d => d == null)); pass++) depth.forEach((row, i) => row.forEach((d, j) => { if (d != null) return; const a = depth[(i + NA - 1) % NA][j], b = depth[(i + 1) % NA][j]; if (a != null || b != null) row[j] = a != null && b != null ? (a + b) / 2 : a ?? b; }));
-    const rows = Array.from({length: NA + 1}, (_, i0) => { const i = i0 % NA; return Array.from({length: NT}, (_, j) => add(O, mul(dirAt(i, j), depth[i][j] - .0004))); });
+    // A ray that runs into a canal or a foramen ends deeper than the rays round it, or misses the bone: the depths are cleared of such pits by repeated passes, each replacing a depth more than
+    // 1.2 mm below the mean of its eight neighbours (or a missing one) by that mean, until nothing changes. A steep wall changes evenly from ray to ray and stays as it is; an opening is filled
+    // from its rim inward at the level of the rim, so the sheet never hangs down into it (the opening is cut out of the sheet below). Last, the sheet is kept no deeper than the shallowest
+    // ray round each point, so a bump of the bone between two rays stays under it.
+    let depth = raw.map(row => row.slice());
+    for (let pass = 0; pass < 200; pass++) { let changed = 0;
+      depth = depth.map((row, i) => row.map((d, j) => { let s = 0, n = 0; for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) { if (!di && !dj) continue; const q = depth[(i + di + NA) % NA][j + dj]; if (q != null) { s += q; n++; } }
+        if (!n) return d; const mean = s / n; if (d == null || d > mean + .0012) { changed++; return mean; } return d; }));
+      if (!changed) break; }
+    depth = depth.map((row, i) => row.map((d, j) => { let lo = d; for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) { const q = raw[(i + di + NA) % NA][j + dj]; if (q != null && q < lo) lo = q; } return lo; }));
+    // the grid closes on itself round the circle (the last fan is followed by the first), so there is no seam
+    const rows = Array.from({length: NA}, (_, i) => Array.from({length: NT}, (_, j) => add(O, mul(dirAt(i, j), depth[i][j] - .0004))));
     // over the larger openings (jugular foramen, internal acoustic meatus) the bridged sheet is more than 2 mm off the bone: it is cut away there along the 2 mm level, so each opening shows as a hole
     // with an even rim; the level is interpolated inside each triangle of the grid
     const offBone = q => Math.min(...FOSSA.map(b => len(sub(U.onSurface(b, q, 0), q)))), gap = rows.map(row => row.map(offBone));
-    const sheetCut = (rows, keep, level, t) => {   // keep: the level at the grid points; level(p): the same at any point, for the cut along an edge (found by halving)
-      const R = rows.length, C = rows[0].length, nrm = (i, j) => { const a = rows[Math.min(R - 1, i + 1)][j], b = rows[Math.max(0, i - 1)][j], c = rows[i][Math.min(C - 1, j + 1)], d = rows[i][Math.max(0, j - 1)];
+    const sheetCut = (rows, keep, level, t) => {   // rows closed round the circle; keep: the level at the grid points; level(p): the same at any point, for the cut along an edge (found by halving)
+      const R = rows.length, C = rows[0].length, nrm = (i, j) => { const a = rows[(i + 1) % R][j], b = rows[(i + R - 1) % R][j], c = rows[i][Math.min(C - 1, j + 1)], d = rows[i][Math.max(0, j - 1)];
         const u = sub(a, b), v = sub(c, d), n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; return mul(n, 1 / (len(n) || 1)); };
       const positions = [], indices = [], vert = new Map(), id = (key, p, n) => { if (vert.has(key)) return vert.get(key); const k = positions.length / 6;
         positions.push(...add(p, mul(n, t / 2)), ...sub(p, mul(n, t / 2))); vert.set(key, k); return k; };
-      const V = (i, j) => ({key: `${i},${j}`, p: rows[i][j], n: nrm(i, j), f: keep[i][j]});
+      const V = (i0, j) => { const i = i0 % R; return {key: `${i},${j}`, p: rows[i][j], n: nrm(i, j), f: keep[i][j]}; };
       const cutPt = (a, b) => { let lo = 0, hi = 1; for (let k = 0; k < 14; k++) { const m = (lo + hi) / 2; if (level(add(mul(a.p, 1 - m), mul(b.p, m))) >= 0 === a.f >= 0) lo = m; else hi = m; }
         const s = a.f >= 0 ? lo : hi, n = add(mul(a.n, 1 - s), mul(b.n, s)); return {key: a.key < b.key ? `${a.key}|${b.key}` : `${b.key}|${a.key}`, p: add(mul(a.p, 1 - s), mul(b.p, s)), n: mul(n, 1 / (len(n) || 1)), f: 0}; };
       const tri = ps => { const poly = []; for (let k = 0; k < 3; k++) { const a = ps[k], b = ps[(k + 1) % 3]; if (a.f >= 0) poly.push(a); if ((a.f >= 0) !== (b.f >= 0)) poly.push(cutPt(a, b)); }
         for (let k = 1; k + 1 < poly.length; k++) { const [x, y, z] = [poly[0], poly[k], poly[k + 1]].map(q => id(q.key, q.p, q.n)); indices.push(2 * x, 2 * y, 2 * z, 2 * x + 1, 2 * z + 1, 2 * y + 1); } };
-      for (let i = 0; i < R - 1; i++) for (let j = 0; j < C - 1; j++) { const a = V(i, j), b = V(i + 1, j), c = V(i, j + 1), d = V(i + 1, j + 1); tri([a, b, c]); tri([c, b, d]); }
+      for (let i = 0; i < R; i++) for (let j = 0; j < C - 1; j++) { const a = V(i, j), b = V(i + 1, j), c = V(i, j + 1), d = V(i + 1, j + 1); tri([a, b, c]); tri([c, b, d]); }
       return {positions: Float32Array.from(positions), indices: Uint32Array.from(indices)};
     };
     // the card is the checked entry of app/quiz/card-data.ts (its location sentence, word for word, is the description here; app/mj-structure-info.ts adds its other fields): only the bones are written here
