@@ -85,3 +85,6 @@ next-env.d.ts
 
 # Claude agent worktrees (avoid accidental commits)
 .claude/worktrees/
+
+# step cache (scripts/step-cache.mjs): kept by CI with actions/cache, never committed
+/.step-cache/
