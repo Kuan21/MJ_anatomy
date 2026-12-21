@@ -23,4 +23,22 @@ assert.match(viewer, /controls\.addEventListener\('start', \(\) => \{flight = un
 assert.match(viewer, /stepFlight\(\);\s*controls\.update\(\)/, 'the flight advances in the render loop');
 // the mock exam and the learn steps other than 認識 are not touched
 assert.ok(!/fly:/.test(exam) && !/fly:/.test(learn), 'only the Quiz flies');
+// picking steps (練習, 過關測驗): an area around the answer, never the answer itself
+const A = await quizModule('app/quiz/area-frame.ts');
+const box = (x, y, z, w = .01) => [[x, y, z], [x + w, y + w, z + w]];
+const mk = (id, x, y, z, over = {}) => ({id, name: id, system: 'vascular', side: 'right', bounds: box(x, y, z), ...over});
+const target = mk('t', 0, 0, 0), all = [target, ...Array.from({length: 10}, (_, i) => mk(`n${i}`, .02 * (i + 1), 0, 0)), mk('far', 5, 5, 5), mk('other', .01, 0, 0, {system: 'nerve'}), mk('left', .005, 0, 0, {side: 'left'})];
+const members = A.areaMembers(all, target);
+assert.equal(members.length, 6, 'at most six members');
+assert.deepEqual(members.map(m => m.id), ['n0', 'n1', 'n2', 'n3', 'n4', 'n5'], 'nearest first');
+assert.ok(members.every(m => m.system === 'vascular' && m.side === 'right' && m.id !== 'far'), 'same kind, same side, close by');
+assert.equal(A.areaMembers([target, mk('a', .02, 0, 0), mk('b', 3, 3, 3)], target).length, 1, 'a structure far away is not part of the area');
+const [lo, hi] = A.areaBounds(target, members);
+assert.ok(lo[0] < 0 && hi[0] > .12, 'the area holds every member');
+assert.ok(A.answerOffCentre(.4, 0) && !A.answerOffCentre(0, 0) && !A.answerOffCentre(.05, .05) && !A.answerOffCentre(.9, .3), 'off the middle, still well inside the picture');
+const learnSrc = read('app/quiz/learn.tsx');
+assert.match(learnSrc, /zoom: know \? 'target' : autoZoom \? 'area' : undefined/, 'practice and pass test open on an area');
+assert.match(viewer, /const area = state\.zoom === 'area' && !state\.target\.space/, 'a space question keeps its own opening');
+assert.match(viewer, /if \(area\) offCentre\(box\)/, 'the answer is moved off the middle');
+assert.ok(!/computeAutoGlass[^\n]*area/.test(viewer) && !/area[^\n]*applyTargetColour/.test(viewer), 'the area view marks nothing');
 console.log('Quiz auto zoom passed: setting, wiring and flight.');

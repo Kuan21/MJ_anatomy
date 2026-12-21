@@ -10,8 +10,8 @@ assert.match(viewer, /if \(zoomed\) computeAutoGlass\(\)/, 'what hides the targe
 assert.match(viewer, /\(isCover\(structure\) \|\| autoGlass\.has\(structure\.id\) \|\| needleFade\.has\(structure\.id\)\) && !isNeighbour/, 'the hiding structures (and what stands in front of the needle) are glass');
 assert.match(viewer, /frameModel\(state\.zoom === 'target' \? 'know' : 'random'\)/, 'the opening view of a question');
 assert.match(viewer, /autoGlass\.clear\(\); clearPin\(\)/, 'the glass is cleared with the question');
-// zoom on the answer: the 認識 step, and 看結構寫名稱 (only while 「鏡頭自動對準題目」 is on, see test-quiz-auto-zoom); practice and pass test (pick on the model), Quiz level 1 and the exam never
-assert.match(learn, /zoom: know \? 'target' : undefined/, 'the 認識 step zooms on the target');
+// zoom on the answer: the 認識 step, and 看結構寫名稱 (only while 「鏡頭自動對準題目」 is on, see test-quiz-auto-zoom); practice and pass test open on an AREA around the answer (see test-quiz-auto-zoom), Quiz level 1 and the exam never
+assert.match(learn, /zoom: know \? 'target' : autoZoom \? 'area' : undefined/, 'the 認識 step zooms on the target, practice and pass test on an area around it');
 assert.match(page, /zoom: naming && autoZoom \? 'target' : undefined/, 'naming zooms only with the setting on');
 assert.equal((page.match(/zoom:/g) ?? []).length, 1, 'the Quiz has one place that zooms');
 assert.ok(!/zoom:/.test(exam), 'the mock exam never opens on the answer');
