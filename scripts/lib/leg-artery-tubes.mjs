@@ -155,6 +155,9 @@ function skeletonOf(V, from, bins = 8) {
   for (let i = 0; i < V.length; i += 3) { const k = Math.min(bins - 1, Math.floor((proj(i) - lo) / (hi - lo + 1e-9) * bins)); sums[k].n++; for (let a = 0; a < 3; a++) sums[k].c[a] += V[i + a]; sums[k].v.push(i); }
   let path = [], rad = []; for (const b of sums) if (b.n) { const q = b.c.map(x => x / b.n); path.push(q); rad.push(b.v.reduce((s, i) => s + Math.hypot(V[i] - q[0], V[i + 1] - q[1], V[i + 2] - q[2]), 0) / b.n); }
   if (Math.hypot(...[0, 1, 2].map(a => path[0][a] - from[a])) > Math.hypot(...[0, 1, 2].map(a => path[path.length - 1][a] - from[a]))) { path.reverse(); rad.reverse(); }
+  // the bin averages stop half a bin short of the mesh ends: each end is carried on to the mesh's own end
+  const ext = (a, b) => { const d = [0, 1, 2].map(k => a[k] - b[k]), l = Math.hypot(...d) || 1, half = (hi - lo) / bins / 2; return [0, 1, 2].map(k => a[k] + d[k] / l * half); };
+  path = [ext(path[0], path[1]), ...path, ext(path[path.length - 1], path[path.length - 2])]; rad = [rad[0], ...rad, rad[rad.length - 1]];
   const r = rad.reduce((s, x) => s + x, 0) / rad.length;
   return {path, r: [Math.min(.0012, Math.max(.0004, rad[0] * .9)), Math.min(.0009, Math.max(.0003, rad[rad.length - 1] * .8))], mean: r};
 }
