@@ -328,31 +328,6 @@ const groinReport = [];
   console.log('Groin weld: ' + groinReport.map(r => `${r.pair}: ${r.status}${r.status === 'built' ? ` (${r.lengthMm} mm, r ${r.rimRadiusMm}>${r.femoralRadiusMm} mm; ${r.branches.map(b => b.name + ' ' + b.status).join(', ') || 'no branches to join'})` : ''}`).join('; '));
   fs.mkdirSync(file('work/'), {recursive: true}); fs.writeFileSync(file('work/groin-weld.json'), JSON.stringify(groinReport));
 }
-// The superficial epigastric artery (atlas mesh FJ3529 / FJ3614) leaves the femoral artery just below the inguinal ligament, but its lower end stops about 1 cm short of it. The femoral artery is now one continuous tube (no weld),
-// so the root is built here as before: a tube from the branch's own end, inside its mesh, to the centre line of the femoral tube, tapering from the branch's width (same rules as the roots of the groin weld above).
-{
-  let femPaths = {}; try { femPaths = JSON.parse(fs.readFileSync(file('work/leg-artery-paths.json'), 'utf8')); } catch {}
-  const rootReport = [];
-  for (const [id, part] of parts) {
-    if (part.system !== 'arterial' || !/^(Left|Right) superficial epigastric artery$/.test(part.name) || resweepEnds[id]?.leg) continue;
-    const side = part.name.split(' ')[0], fpath = femPaths[`femoral-artery|${side}`], fem = [...parts.values()].find(q => q.name === `${side} femoral artery`); if (!fpath?.length || !fem) continue;
-    // the lower end: the lowest vertices of the mesh, the end of its trunk
-    const g = geom(part), lowest = []; let yMin = Infinity; for (let i = 1; i < g.pos.length; i += 3) yMin = Math.min(yMin, g.pos[i]);
-    const c = [0, 0, 0]; let m = 0; for (let i = 0; i < g.pos.length; i += 3) if (g.pos[i + 1] < yMin + .003) { for (let k = 0; k < 3; k++) c[k] += g.pos[i + k]; m++; }
-    const at = c.map(v => v / m), frame = endFrame(id, at), rs = frame?.radius ?? .0015;
-    const order = fpath.map(q => ({c: q, d: len(sub(q, at))})).sort((a, b) => a.d - b.d);
-    let target = null; for (const q of order.slice(0, 40)) { if (q.d >= .0032 && !foreignAt(q.c, id, fem.id, 'foreign')) { target = q.c; break; } }
-    if (!target) { rootReport.push(`${part.name} (${id}): not built, no clear point on the femoral centre line`); continue; }
-    if (len(sub(target, at)) < .0035) continue;
-    const toward = unit(sub(target, at)), dir0 = frame?.dir && dot3(frame.dir, toward) > 0 ? frame.dir : toward, back = Math.min(.004, Math.max(.0015, rs * .9));
-    const side2 = []; for (let i = 0; i < g.pos.length; i += 3) { const d = sub([g.pos[i], g.pos[i + 1], g.pos[i + 2]], at), a = d[0] * dir0[0] + d[1] * dir0[1] + d[2] * dir0[2]; if (a < -back + .0012 && a > -back - .0012) side2.push(len([d[0] - a * dir0[0], d[1] - a * dir0[1], d[2] - a * dir0[2]])); }
-    side2.sort((a, b) => a - b); const bodyR = side2.length >= 4 ? side2[Math.floor(side2.length / 2)] : null, r0 = bodyR ? Math.min(rs, bodyR * .9) : Math.min(rs, .0015);
-    const bpath = bridgePath(at, dir0, target, toward, {n: 8, back, over: .0005}), rlen = bpath.slice(1).reduce((a, q, k) => a + len(sub(q, bpath[k])), 0);
-    piece(id, tube(bpath, r0, r0 * .8, Math.max(16, Math.ceil(rlen * 1e3 / 1.2)), 12), at, 'bridge'); farEnds.push({id, join: fem.id, at: target});
-    rootReport.push(`${part.name} (${id}): root ${(rlen * 1e3).toFixed(1)} mm, r ${(r0 * 1e3).toFixed(1)} mm`);
-  }
-  if (rootReport.length) console.log('Superficial epigastric roots: ' + rootReport.join('; '));
-}
 // Pelvic vein chains (2026-12-05, user: the internal iliac vein and its tributaries read as blocks, broken, flat cuts, kinked): the internal iliac vein is drawn as three (left) or six (right) pieces of one name. Where the end of one piece
 // meets the end of another (facing each other, centres within 6.5 mm), a short tube of their own widths, tangent to both, joins them, so there is no flat cut and no kink at the joint. Ends that only rest against the side of a piece (a tributary) are not touched.
 const CHAIN_VEINS = /^(?:Left|Right) internal iliac vein$/, chainReport = [];
