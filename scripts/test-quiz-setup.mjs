@@ -29,6 +29,10 @@ const store = mem();
 let setup = {...defaultSetup(), regions: {'upper-limb': ['shoulder', 'arm'], thorax: ['all']}, categories: ['bone', 'nerve'], count: 'all', level: 3, side: 'both'};
 saveSetup(setup, store);
 assert.deepEqual(loadSetup(store), {...setup, language: 'any', needSide: false, scope: 'all', remember: true});
+// 「包括延伸範圍」 is off by default, remembered, and reaches the settings of every block
+assert.equal(defaultSetup().extended, false); assert.equal(settingsFor(defaultSetup(), 'eye').extended, false);
+saveSetup({...setup, extended: true}, store); assert.equal(loadSetup(store).extended, true); assert.equal(settingsFor(loadSetup(store), 'eye').extended, true);
+store.setItem('mj-quiz-setup', JSON.stringify({extended: 'yes'})); assert.equal(loadSetup(store).extended, false);
 saveSetup({...setup, remember: false}, store);
 assert.equal(store.getItem('mj-quiz-setup'), null, 'remember off forgets');
 store.setItem('mj-quiz-setup', '{bad'); assert.deepEqual(loadSetup(store), defaultSetup());
