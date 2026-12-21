@@ -197,13 +197,13 @@ for (const regionId of Object.keys(QUIZ_REGIONS)) {
   for (const side of ['Left', 'Right']) for (const name of expected[regionId]?.names ?? []) assert.ok(catalogue.structures.some(s => s.name.toLowerCase() === `${side} ${name}`.toLowerCase() || s.name.toLowerCase().includes(`${side.toLowerCase()} ${name.toLowerCase()}`) || s.name.toLowerCase().endsWith(name.toLowerCase())), `${regionId}: missing ${side} ${name}`);
   for (const name of expected[regionId]?.plain ?? []) assert.ok(catalogue.structures.some(s => s.name.toLowerCase() === name.toLowerCase() && s.side === 'midline'), `${regionId}: missing midline ${name}`);
 
-  // Every section is playable; every system/side that has questions gives a valid session whose target is in its scene.
+  // Every section is playable (with 「包括延伸範圍」, so a region with a default range is checked whole); every system/side that has questions gives a valid session whose target is in its scene.
   let seed = 811;
   const random = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
   for (const section of def.sections) {
-    assert.ok(questionPool(catalogue, {section: section.id, side: 'both', systems: regionSystems.map(s => s.id), count: 10}).length, `${regionId}/${section.id} has questions`);
+    assert.ok(questionPool(catalogue, {extended: true, section: section.id, side: 'both', systems: regionSystems.map(s => s.id), count: 10}).length, `${regionId}/${section.id} has questions`);
     for (const side of ['right', 'left', 'both']) for (const systems of [regionSystems.map(s => s.id), ...regionSystems.map(s => [s.id])]) {
-      const pool = questionPool(catalogue, {section: section.id, side, systems, count: 10});
+      const pool = questionPool(catalogue, {extended: true, section: section.id, side, systems, count: 10});
       if (!pool.length) continue;
       const session = createSession(pool, 10, random);
       assert.equal(session.queue.length, Math.min(10, pool.length));
@@ -216,7 +216,7 @@ for (const regionId of Object.keys(QUIZ_REGIONS)) {
       }
       // 錯題本 after the side setting changed: a target of the other side is still drawn, and nothing else of that side comes with it.
       if (side !== 'both') {
-        const otherSide = side === 'right' ? 'left' : 'right', other = questionPool(catalogue, {section: section.id, side: otherSide, systems, count: 10}).find(s => s.side === otherSide);
+        const otherSide = side === 'right' ? 'left' : 'right', other = questionPool(catalogue, {extended: true, section: section.id, side: otherSide, systems, count: 10}).find(s => s.side === otherSide);
         if (other) {
           const visible = sceneStructures(catalogue, other, section.id === 'all' ? other.sections[0] : section.id, side);
           assert.ok(visible.some(s => s.id === other.id), `${regionId}: a mistake from the ${otherSide} side is drawn in a ${side}-side scene`);
@@ -226,9 +226,9 @@ for (const regionId of Object.keys(QUIZ_REGIONS)) {
     }
   }
   // Each system has at least one question in the whole-region quiz.
-  for (const system of regionSystems) assert.ok(questionPool(catalogue, {section: 'all', side: 'both', systems: [system.id], count: 10}).length, `${regionId} has ${system.id} questions`);
+  for (const system of regionSystems) assert.ok(questionPool(catalogue, {extended: true, section: 'all', side: 'both', systems: [system.id], count: 10}).length, `${regionId} has ${system.id} questions`);
   // Unpaired answers stay available whichever side is practised.
-  if (regionId === 'thorax') for (const side of ['right', 'left']) assert.ok(questionPool(catalogue, {section: 'all', side, systems: ['arterial'], count: 10}).some(s => s.side === 'midline'));
+  if (regionId === 'thorax') for (const side of ['right', 'left']) assert.ok(questionPool(catalogue, {extended: true, section: 'all', side, systems: ['arterial'], count: 10}).some(s => s.side === 'midline'));
   const sample = createSession(catalogue.structures, 3, random), correct = recordAnswer(sample, 0, sample.queue[0]);
   assert.equal(correct.answers[0].correct, true); assert.equal(recordAnswer(correct, 0, 'wrong'), correct);
   assert.deepEqual(retryMistakes(recordAnswer(correct, 1, sample.queue[0])), {queue: [sample.queue[1]], answers: []});
