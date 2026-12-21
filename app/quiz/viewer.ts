@@ -41,6 +41,8 @@ export interface QuizViewState {
   lesson?: {seed: string; apart: boolean};
   /** 學習「認識」: the camera opens zoomed on the target itself (from a direction where most of it is seen) and whatever stands in front of it is drawn as faint glass. Every other step and mode opens on the region or section, never on the answer. */
   zoom?: 'target';
+  /** With `zoom`: the opening view starts on the whole region and flies to the target in about 0.6 s (看結構寫名稱; 學習「認識」 opens on the target at once). */
+  fly?: boolean;
   /** Mock exam: the target is not painted; a thin needle is stuck into a point of its surface that can be seen from the opening view (mode 'name'). */
   pin?: boolean;
   /** Show the model as soon as the target and the bones around it are in (`shown`), and bring in the rest in the background: `ready` (the question can be answered) then follows
@@ -504,6 +506,18 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
     return box.clone();
   };
 
+  /** The camera move of 看結構寫名稱 (view state `fly`): from the whole region to the target, FLIGHT_MS long; a drag, a view button or the next question ends it at once. */
+  const FLIGHT_MS = 600;
+  let flight: {from: {position: T.Vector3; target: T.Vector3}; to: {position: T.Vector3; target: T.Vector3}; began: number} | undefined;
+  const reducedMotion = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const stepFlight = () => {
+    if (!flight) return;
+    const k = Math.min(1, (performance.now() - flight.began) / FLIGHT_MS), e = k * k * (3 - 2 * k);
+    camera.position.lerpVectors(flight.from.position, flight.to.position, e);
+    controls.target.lerpVectors(flight.from.target, flight.to.target, e);
+    if (k >= 1) flight = undefined;
+    dirty = true;
+  };
   const frameModel = (view: QuizView, silent = false) => {
     if (!state) return;
     const region = QUIZ_REGIONS[catalogue.region ?? 'lower-limb'];
@@ -511,11 +525,12 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
     const range = (regionSections(catalogue.region).find(s => s.id === section) ?? regionSections(catalogue.region)[0]).range;
     const wide = region.frame.x, minX = state.side === 'left' ? -.01 : -wide, maxX = state.side === 'right' ? .01 : wide;
     const zoomed = state.zoom === 'target' && (view === 'random' || view === 'know');
-    const box = view === 'answer' || view === 'space' || zoomed
-      ? new T.Box3(new T.Vector3().fromArray(state.target.bounds[0]), new T.Vector3().fromArray(state.target.bounds[1])).expandByScalar(view === 'space' ? SPACE_OPENING_MARGIN : .015)
-      : region.frame.box ? new T.Box3(new T.Vector3().fromArray(region.frame.box[0]), new T.Vector3().fromArray(region.frame.box[1]))
+    const wholeBox = () => region.frame.box ? new T.Box3(new T.Vector3().fromArray(region.frame.box[0]), new T.Vector3().fromArray(region.frame.box[1]))
       : region.frame.organ ? organBox()
       : new T.Box3(new T.Vector3(minX, range[0], region.frame.z[0]), new T.Vector3(maxX, range[1], section === 'foot' && region.frame.footZ ? region.frame.footZ : region.frame.z[1]));
+    const box = view === 'answer' || view === 'space' || zoomed
+      ? new T.Box3(new T.Vector3().fromArray(state.target.bounds[0]), new T.Vector3().fromArray(state.target.bounds[1])).expandByScalar(view === 'space' ? SPACE_OPENING_MARGIN : .015)
+      : wholeBox();
     // A structure spanning two sections must still be entirely in the frame.
     if (view !== 'answer' && view !== 'space') box.union(new T.Box3(new T.Vector3().fromArray(state.target.bounds[0]), new T.Vector3().fromArray(state.target.bounds[1])));
     let direction = camera.position.clone().sub(controls.target).normalize();
@@ -541,6 +556,12 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
     controls.update(); dirty = true;
     if (zoomed) computeAutoGlass();
     if (view !== 'answer') {computeRefCover(); applyAppearance();}
+    // 看結構寫名稱 (state.fly): each question opens on the whole region and flies to the target in a short, smooth move; the glass and the faint organs above were found from the final view
+    if (zoomed && state.fly && view === 'know' && !silent && !reducedMotion()) {
+      const overview = wholeBox().union(box), centre = overview.getCenter(new T.Vector3());
+      flight = {from: {position: centre.clone().addScaledVector(direction, framingDistance(overview, direction, camera.fov, camera.aspect, .86, .86, region.frame.minDistance)), target: centre}, to: {position: camera.position.clone(), target: controls.target.clone()}, began: performance.now()};
+      camera.position.copy(flight.from.position); controls.target.copy(flight.from.target); controls.update();
+    } else flight = undefined;
     if (view === 'random' || view === 'direction') callbacks.direction?.(state.key, [direction.x, direction.y, direction.z]);
   };
 
@@ -687,6 +708,7 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
   const markDirty = () => {dirty = true;};
   controls.addEventListener('change', markDirty);
   // A neighbour turns half transparent only while it stands in front of the target, so the check follows the camera once a drag ends.
+  controls.addEventListener('start', () => {flight = undefined;});
   controls.addEventListener('end', () => {
     if (state?.highlightIds?.length) {applyAppearance(); markDirty();}
     // the needle is planned again only when the new angle has spoiled it (tip behind something, shaft through something)
@@ -703,6 +725,7 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
   const render = () => {
     if (disposed) return;
     frame = requestAnimationFrame(render);
+    stepFlight();
     controls.update();
     if (dirty) {updatePin(); renderer.render(scene, camera); dirty = false;}
   };
