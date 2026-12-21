@@ -2,6 +2,7 @@
 // branches of the femoral artery, the ankle and fibular arteries, a few cutaneous and muscular nerves). Textbook courses on landmarks measured on the atlas meshes.
 import {sub, add, mul, unit, len, lerp, smoothPts} from '../lib/paokao-util.mjs';
 import {posteriorBorder} from '../lib/bone-regions.mjs';
+import {deepFemoralPath, deepFemoralPerforators, DEEP_FEMORAL_RADIUS} from '../lib/leg-deep-femoral.mjs';
 import fs from 'node:fs';
 
 // The femoral artery is delivered as a continuous tube along its centreline (scripts/lib/leg-artery-tubes.mjs, written to work/leg-artery-paths.json by the stream step): a branch starts on that centreline, inside the tube.
@@ -21,23 +22,18 @@ export default function lowerLimb(U) {
     const f = (y, dz = 0) => axis(fem, y, P(S.sx * .05, y, .035 + dz));
     const v = y => axis(dfv, y, P(S.sx * .065, y, .026));
     // ---- Deep femoral artery: from the femoral artery 3–5 cm below the inguinal ligament, back and lateral behind the femoral vessels, beside its vein.
-    const ys = [.850, .812, .775, .738, .700, .662, .625];
-    const dfaRaw = [onTube('femoral-artery', S.w, f(.855)), ...ys.slice(1).map(y => add(v(y), P(S.sx * -.005, 0, -.005)))];
-    // the vein's course steps 10 mm backwards between the 4th and 5th waypoint: the rod follows it in a smooth curve (no kink for the surface to pinch at)
-    let dfaPts = dfaRaw; for (let k = 0; k < 3; k++) { const q = dfaPts.map(p => p.slice()); for (let i = 1; i < q.length - 1; i++) for (let a = 0; a < 3; a++) q[i][a] = dfaPts[i][a] * .5 + (dfaPts[i - 1][a] + dfaPts[i + 1][a]) * .25; dfaPts = q; }
+    // the centreline is shared with the stream step, which hangs the circumflex branches on it (scripts/lib/leg-deep-femoral.mjs)
+    const dfaPts = deepFemoralPath({sx: S.sx, femoralVerts: U.V(fem), femoralPath: NEW_PATHS[`femoral-artery|${S.w}`], veinVerts: U.V(dfv)});
     // a branch of the deep femoral artery starts on the rod's centreline (inside its wall), so the end touches the rod and stays there when the free ends are rounded
     const onRod = p => { let best = dfaPts[0], bd = Infinity; for (let i = 0; i < dfaPts.length - 1; i++) for (let k = 0; k <= 24; k++) { const q = lerp(dfaPts[i], dfaPts[i + 1], k / 24), d = len(sub(q, p)); if (d < bd) { bd = d; best = q; } } return best; };
     art(S, fem, 'deep femoral artery', '股深動脈',
       ['Femoral artery, 3–5 cm below the inguinal ligament', '股動脈（腹股溝韌帶下方 3–5 公分）'],
       ['Passes backwards and laterally behind the femoral vessels, deep to adductor longus, and ends as the 4th perforating artery', '向後外側行經股血管後方、內收長肌深面，終止為第四穿通動脈'],
-      ['Main blood supply of the thigh muscles and the femur', '大腿肌肉與股骨的主要血液供應'], [{pts: dfaPts, r: [.0019, .0013], samples: 25}], {cap: 2500});   // the stream step simplifies a mesh to `cap` triangles (700 by default), which pinches a bent tube into false branch ends: these keep every triangle);
+      ['Main blood supply of the thigh muscles and the femur', '大腿肌肉與股骨的主要血液供應'], [{pts: dfaPts, r: DEEP_FEMORAL_RADIUS, samples: 25}], {cap: 2500});   // the stream step simplifies a mesh to `cap` triangles (700 by default), which pinches a bent tube into false branch ends: these keep every triangle);
     // Perforating branches: back through adductor magnus to the hamstrings.
     {
       // the fourth perforating artery is the end of the deep femoral artery itself: it starts at the last point of the rod, so the trunk ends in a branch instead of in free space
-      const tubes = [[.790, 0], [.735, 0], [.680, 0], [.628, 1]].map(([y, last]) => {
-        const o = last ? dfaPts[dfaPts.length - 1] : onRod(add(v(y), P(S.sx * -.005, 0, -.005))), t = U.onSurface(femur, P(S.sx * .085, y, -.045), last ? .014 : .010);   // the fourth ends a little farther off the coarse shaft surface (the measured wall stays clear of the bone)
-        return {pts: [o, lerp(o, t, .55), t], r: [last ? .0013 : .0011, .0006], samples: 16};
-      });
+      const tubes = deepFemoralPerforators({sx: S.sx, dfaPts, veinVerts: U.V(dfv), femur: U.mesh(femur)}).map(t => ({...t, samples: 16}));   // the same courses the stream step builds the atlas's set of perforating arteries along (scripts/lib/leg-deep-femoral.mjs)
       art(S, `${S.w} deep femoral artery`, 'perforating branch of deep femoral artery', '股深動脈穿通支',
         ['Deep femoral artery (the upper three arise from its trunk, the fourth is its own end)', '股深動脈（上三條由主幹發出，第四條為其終末）'],
         ['Pierce adductor brevis/magnus close to the linea aspera and reach the posterior compartment', '貼近股骨粗線穿過內收短肌與內收大肌，到達大腿後區'],
