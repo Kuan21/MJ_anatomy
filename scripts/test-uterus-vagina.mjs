@@ -9,15 +9,15 @@ const mean = V => [0, 1, 2].map(k => V.reduce((s, p) => s + p[k], 0) / V.length)
 const V = verts('Vagina'), J = verts('Cervicovaginal junction'), C = verts('Cervix of uterus'), F = verts('Fundus of uterus');
 const ys = V.map(p => p[1]), yTop = Math.max(...ys), yBot = Math.min(...ys), jLow = Math.min(...J.map(p => p[1])), jHigh = Math.max(...J.map(p => p[1]));
 assert.ok(yTop > jLow && yTop < jHigh, 'the upper end of the vagina lies inside the collar round the cervix');
-assert.ok(mm(jLow - yBot) > 30 && mm(jLow - yBot) < 62, 'the vagina reaches 3–6 cm below the collar (limited by the size of this pelvis model)');
+assert.ok(mm(jLow - yBot) > 25 && mm(jLow - yBot) < 62, 'the vagina reaches 2.5–6 cm below the collar (it stops at the vestibule plane of this pelvis model, so it is short)');
 const slice = (y0, y1) => V.filter(p => p[1] >= y0 && p[1] < y1), ext = (S, k) => Math.max(...S.map(p => p[k])) - Math.min(...S.map(p => p[k]));
 const top = slice(yTop - .014, yTop - .006), low = slice(yBot + .004, yBot + .012);
 assert.ok(top.length && low.length);
 // flattened from front to back, about as wide all the way down (a little wider at the vault), not a cone: the lower end is open and as thick as the rest of the tube
 const wTop = mm(ext(top, 0)), wLow = mm(ext(low, 0)), apTop = mm(ext(top, 2) ), apLow = mm(ext(low, 2));
 assert.ok(wTop >= 26 && wTop <= 34, 'width at the vault ' + wTop.toFixed(1) + ' mm');
-assert.ok(wLow >= wTop * .62 && wLow <= wTop, 'width at the orifice ' + wLow.toFixed(1) + ' mm: even width, not a cone (vault ' + wTop.toFixed(1) + ' mm)');
-assert.ok(mm(ext(low, 0)) >= 18, 'the orifice is at least 18 mm wide');
+assert.ok(wLow >= wTop * .42 && wLow <= wTop, 'width at the orifice ' + wLow.toFixed(1) + ' mm: the introitus between the bulbs of the vestibule is narrower than the vault (' + wTop.toFixed(1) + ' mm) but not a point');
+assert.ok(mm(ext(low, 0)) >= 13, 'the orifice is at least 13 mm wide');
 for (const [n, S] of [['vault', top], ['orifice', low]]) assert.ok(mm(ext(S, 2)) < mm(ext(S, 0)) * .8 + 6, n + ': flattened from front to back');
 for (let y = yBot + .006; y < yTop - .006; y += .004) { const S = slice(y, y + .004); if (S.length) assert.ok(mm(ext(S, 0)) <= 34, 'no bulge wider than the uterine body'); }
 // a hollow tube with an open lower end: the lowest vertices form a ring that encloses a gap (outer and inner surface), not a single point

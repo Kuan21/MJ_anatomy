@@ -166,7 +166,7 @@ assert.ok(!questionPool(catalogue, base).some(s => s.availability), 'the decussa
 assert.equal(namingPool(catalogue, base).length, catalogue.structures.length, 'level 3 asks every structure, the flagged ones included');
 assert.ok(namingPool(catalogue, base).some(s => s.id === dec.id), 'the decussation is in the level 3 bank');
 // the guided lessons: every other structure is in exactly one lesson; the flagged ones are legitimately in no lesson
-const lessonIds = buildLessons(catalogue, base).flatMap(l => l.ids);
+const lessonIds = buildLessons(catalogue, base).flatMap(l => l.items.flatMap(i => i.ids)); // a left–right pair is one lesson item holding both ids
 assert.ok(!lessonIds.includes(dec.id), 'the decussation is in no lesson');
 assert.equal(new Set(lessonIds).size, lessonIds.length);
 assert.equal(lessonIds.length, catalogue.structures.length - flagged.length, 'every non-flagged structure is in exactly one lesson; the flagged ones are in none');
@@ -182,8 +182,8 @@ for (const c of ['bone', 'muscle', 'tendon', 'ligament', 'joint', 'space']) asse
 for (const side of ['left', 'right']) for (const s of questionPool(catalogue, {...base, side})) assert.ok(s.side === side || s.side === 'midline');
 // lessons (level 2) come from the same bank with no code change
 for (const side of ['left', 'right', 'both']) {
-  const lessons = buildLessons(catalogue, {...base, side}), ids = lessons.flatMap(l => l.ids);
-  assert.equal(new Set(ids).size, ids.length); assert.equal(ids.length, questionPool(catalogue, {...base, side}).length);
+  const lessons = buildLessons(catalogue, {...base, side}), ids = lessons.flatMap(l => l.items.flatMap(i => i.ids)), pool = questionPool(catalogue, {...base, side});
+  assert.equal(new Set(ids).size, ids.length); assert.ok(pool.every(s => ids.includes(s.id)), 'every question is in a lesson'); if (side === 'both') assert.equal(ids.length, pool.length);
   assert.ok(lessons.length > 5 && lessons.every(l => l.zh && l.en));
 }
 // every question can be drawn: the target, its side and the midline structures of the region are in the scene

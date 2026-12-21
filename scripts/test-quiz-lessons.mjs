@@ -41,13 +41,16 @@ for (const [id, def] of Object.entries(QUIZ_REGIONS)) {
     assert.deepEqual(buildLessons(reversed, settings), lessons, `${id}/${section.id}/${side}: depends on catalogue order`);
     // every question-able structure that the lessons take (availability.lessons is not false) is in exactly one lesson, and nothing else is
     const seen = new Map();
-    for (const l of lessons) for (const sid of l.ids) { assert.ok(!seen.has(sid), `${id}/${section.id}/${side}: ${sid} is in two lessons`); seen.set(sid, l.key); }
-    assert.deepEqual([...seen.keys()].sort(), pool.map(s => s.id).sort(), `${id}/${section.id}/${side}: lessons do not cover the pool`);
+    // a left–right pair is one item holding both ids (the lessons draw one side per round), so the items cover the pool of the chosen side and the other side of its pairs
+    for (const l of lessons) for (const item of l.items) for (const sid of item.ids) { assert.ok(!seen.has(sid), `${id}/${section.id}/${side}: ${sid} is in two lessons`); seen.set(sid, l.key); }
+    for (const s of pool) assert.ok(seen.has(s.id), `${id}/${section.id}/${side}: ${s.name} is in no lesson`);
     const byId = new Map(catalogue.structures.map(s => [s.id, s]));
     for (const category of all) {
-      const inCategory = lessons.filter(l => l.category === category), members = pool.filter(s => categoryOf(s) === category);
+      // the lessons count items: a left–right pair is one item, and both sides of the region are in the cut (the side of the setting only chooses the representative)
+      const bothPool = namingPool(catalogue, {...settings, side: 'both', categories: all}).filter(inLessons), members = lessonsModule.itemsOf(bothPool.filter(s => categoryOf(s) === category), side).map(g => g.rep);
+      const inCategory = lessons.filter(l => l.category === category);
       // one lesson is one category
-      for (const l of inCategory) for (const sid of l.ids) assert.equal(categoryOf(byId.get(sid)), category, `${id}: lesson ${l.key} mixes categories`);
+      for (const l of inCategory) for (const sid of l.items.flatMap(i => i.ids)) assert.equal(categoryOf(byId.get(sid)), category, `${id}: lesson ${l.key} mixes categories`);
       assert.equal(inCategory.reduce((n, l) => n + l.ids.length, 0), members.length);
       // sizes: 4-12, except a category with fewer than 4 structures (one small lesson)
       for (const l of inCategory) assert.ok(members.length < MIN_SIZE ? l.ids.length === members.length : l.ids.length >= MIN_SIZE && l.ids.length <= MAX_SIZE, `${id}/${section.id}/${side}/${category}: lesson size ${l.ids.length} of ${members.length}`);
