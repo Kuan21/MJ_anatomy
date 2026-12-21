@@ -677,12 +677,14 @@ export function classifySections(region: QuizRegionId, name: string, bounds: Bou
 
 /** The default range of a region, where one is set: the eye model asks only EYE_CORE unless 「延伸範圍」 is on. Every other structure keeps its usual range. */
 const CORE: Partial<Record<string, ReadonlySet<string>>> = {'Eye atlas': new Set(EYE_CORE), 'Ear atlas': new Set(EAR_CORE)};
+/** Structures not in the exam summary that are asked only with 「延伸範圍」 on, wherever they are (the posterior cranial fossa: user 2026-12-22). */
+const EXTENDED_NAMES: ReadonlySet<string> = new Set(['Posterior cranial fossa']);
 /** A structure asked only with 「延伸範圍」 on. */
-export const extendedOnly = (s: Pick<QuizStructure, 'name' | 'source'>) => {const core = s.source ? CORE[s.source] : undefined; return !!core && !core.has(s.name);};
+export const extendedOnly = (s: Pick<QuizStructure, 'name' | 'source'>) => {if (EXTENDED_NAMES.has(s.name)) return true; const core = s.source ? CORE[s.source] : undefined; return !!core && !core.has(s.name);};
 /** In the summary scope: the default range of a region that has one, else the scope of app/mj-scope.ts. */
 const inSummary = (s: QuizStructure) => {const core = s.source ? CORE[s.source] : undefined; return core ? core.has(s.name) : scopeOf(s.name, [s.id, ...s.meshIds]) === 'summary';};
 /** The regions that have a default range, and what 「延伸範圍」 adds there (shown beside the switch; the choosers show the switch only when one of these is chosen). */
-export const EXTENDED_NOTE: Partial<Record<QuizRegionId, string>> = {eye: '眼球、眼瞼與淚道、其他眶骨、視覺路徑等', ear: '耳廓、鼓膜、骨迷路與膜迷路、耳蝸神經'};
+export const EXTENDED_NOTE: Partial<Record<QuizRegionId, string>> = {eye: '眼球、眼瞼與淚道、其他眶骨、視覺路徑等', ear: '耳廓、鼓膜、骨迷路與膜迷路、耳蝸神經', 'head-neck': '後顱窩', head: '後顱窩'};
 /** Does any structure of the catalogue need 「延伸範圍」? (the choosers show the switch only then) */
 export const extendedCount = (catalogue: QuizCatalogue) => catalogue.structures.filter(s => !s.contextOnly && extendedOnly(s)).length;
 export function questionPool(catalogue: QuizCatalogue, settings: QuizSettings, level: 1 | 3 = 1): QuizStructure[] {
