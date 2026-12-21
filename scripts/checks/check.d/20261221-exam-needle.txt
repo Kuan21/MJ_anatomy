@@ -1,0 +1,2 @@
+node scripts/test-exam-default-range.mjs
+node --experimental-vm-modules scripts/check-needle.mjs --per 1 --max-rate 15

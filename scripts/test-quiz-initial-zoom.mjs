@@ -7,7 +7,7 @@ assert.match(viewer, /zoom\?: 'target'/, 'view state has zoom');
 assert.match(viewer, /view === 'know'\) direction = chooseDirection\(box, seededRandom\(state\.lesson\?\.seed \?\? state\.target\.id\), undefined, true\)/, 'the opening direction is the best-seen one, the same every time');
 assert.match(viewer, /const zoomed = state\.zoom === 'target' && \(view === 'random' \|\| view === 'know'\)/, 'zoom frames the target itself');
 assert.match(viewer, /if \(zoomed\) computeAutoGlass\(\)/, 'what hides the target is found after framing');
-assert.match(viewer, /\(isCover\(structure\) \|\| autoGlass\.has\(structure\.id\)\) && !isNeighbour/, 'the hiding structures are glass');
+assert.match(viewer, /\(isCover\(structure\) \|\| autoGlass\.has\(structure\.id\) \|\| needleFade\.has\(structure\.id\)\) && !isNeighbour/, 'the hiding structures (and what stands in front of the needle) are glass');
 assert.match(viewer, /frameModel\(state\.zoom === 'target' \? 'know' : 'random'\)/, 'the opening view of a question');
 assert.match(viewer, /autoGlass\.clear\(\); clearPin\(\)/, 'the glass is cleared with the question');
 // only the 認識 step zooms on the answer: practice, pass test, Quiz and exam never pass zoom
