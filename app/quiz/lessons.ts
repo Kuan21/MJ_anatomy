@@ -1,8 +1,9 @@
 import overrides from '../data/quiz-lessons/overrides.json';
-import {QUIZ_CATEGORIES, QUIZ_REGIONS, categoryOf, inLessons, type QuizCatalogue, type QuizCategory, type QuizRegionId, type QuizSectionDef, type QuizSettings, type QuizStructure} from './catalogue';
+import {QUIZ_CATEGORIES, QUIZ_REGIONS, categoryOf, inLessons, type QuizSide, type QuizCatalogue, type QuizCategory, type QuizRegionId, type QuizSectionDef, type QuizSettings, type QuizStructure} from './catalogue';
 import {namingPool} from './level2';
 export {seededShuffle} from './seeded';
 import {cleanKey, type AnswerLanguage} from './naming';
+import {seededRandom} from './seeded';
 
 /** Level 2 (學習關卡): the question bank of the region is cut into small lessons. The cut is generated from the catalogue, so a new region or category needs data only.
  * One lesson is one category, ordered from the top of the body downwards (proximal to distal in the limbs), about `target` structures each; the human-readable
@@ -19,9 +20,29 @@ export interface Lesson {
   key: string;
   category: QuizCategory;
   number: number;
+  /** One representative structure per item (the structure on the lesson's side when there is one): the lesson's content, its size and its progress are counted in items. */
   ids: string[];
+  /** The items of the lesson: a left–right pair is ONE item (both ids), everything else is an item of its own. A round asks one side of a pair, drawn again every round (see pickSides). */
+  items: LessonItem[];
   en: string;
   zh: string;
+}
+/** A left–right pair is one item of a lesson: `key` is the name without left and right (and the sex of the pelvic copies), `ids` holds the sides that exist. */
+export interface LessonItem {key: string; id: string; ids: string[]}
+/** The key two structures share when they are the left and the right one of a pair; a structure that is not sided (or whose side is part of its name) is its own key. */
+export const pairKeyOf = (s: Pick<QuizStructure, 'id' | 'name' | 'side' | 'sex'>) => s.side === 'left' || s.side === 'right' ? `${cleanKey(s.name)}|${s.sex ?? ''}` : s.id;
+/** Group a pool into items. The representative is the member on `side` when there is one. */
+export function itemsOf(pool: QuizStructure[], side: QuizSide | 'both' = 'right'): {item: LessonItem; rep: QuizStructure}[] {
+  const groups = new Map<string, QuizStructure[]>();
+  for (const s of pool) {const k = `${categoryOf(s)}|${pairKeyOf(s)}`; groups.set(k, [...(groups.get(k) ?? []), s]);}
+  return [...groups.values()].map(members => {
+    const rep = members.find(m => m.side === side) ?? [...members].sort((a, b) => (a.side === 'right' ? -1 : b.side === 'right' ? 1 : 0))[0];
+    return {rep, item: {key: pairKeyOf(rep), id: rep.id, ids: [rep.id, ...members.filter(m => m !== rep).map(m => m.id)]}};
+  });
+}
+/** The structures a round asks: one side of every pair, drawn by the seed (the same seed gives the same sides; a new round or a retest uses another seed). */
+export function pickSides(items: LessonItem[], seed: string): string[] {
+  return items.map(item => item.ids.length < 2 ? item.id : item.ids[Math.floor(seededRandom(`${seed}|${item.key}`)() * item.ids.length)]);
 }
 export const DEFAULT_TARGET = 8;
 /** A category with fewer structures than MIN_SIZE stays one small lesson; every other lesson holds between MIN_SIZE and MAX_SIZE structures. */
@@ -57,15 +78,18 @@ function rangeLabel(catalogue: QuizCatalogue, members: QuizStructure[]): {en: st
 }
 
 /** Every structure that can be asked (the same bank as levels 1 and 3) is in exactly one lesson. `settings.categories` only chooses which lessons are listed. */
-export function buildLessons(catalogue: QuizCatalogue, settings: QuizSettings, rules: LessonOverrides = overrides as LessonOverrides): Lesson[] {
+export function buildLessons(catalogue: QuizCatalogue, settings: QuizSettings, rules: LessonOverrides = overrides as LessonOverrides, options: {merge?: boolean} = {}): Lesson[] {
+  const merge = options.merge !== false;
   const region = catalogue.region ?? 'lower-limb', target = rules.target ?? DEFAULT_TARGET;
   const all = QUIZ_CATEGORIES.map(c => c.id);
   // the structures whose availability leaves the lessons out (e.g. the decussation of the superior cerebellar peduncles, level 3 only) are in no lesson
-  const pool = namingPool(catalogue, {...settings, categories: all}).filter(inLessons);
+  // both sides are in the pool; a left–right pair becomes one item (`merge`), so a lesson counts pairs and never asks the two sides one after the other
+  const pool = namingPool(catalogue, {...settings, side: merge ? 'both' : settings.side, categories: all}).filter(inLessons);
   const shown = settings.categories ?? all;
   const lessons: Lesson[] = [];
   for (const category of QUIZ_CATEGORIES) {
-    const members = pool.filter(s => categoryOf(s) === category.id).sort(byPosition);
+    const grouped = itemsOf(pool.filter(s => categoryOf(s) === category.id), settings.side), repOf = new Map(grouped.map(g => [g.rep.id, g]));
+    const members = (merge ? grouped.map(g => g.rep) : pool.filter(s => categoryOf(s) === category.id)).sort(byPosition);
     const pinned = (rules.pin?.[`${region}/${category.id}`] ?? []).map(cleanKey);
     if (pinned.length) members.sort((a, b) => {
       const ia = pinned.indexOf(cleanKey(a.name)), ib = pinned.indexOf(cleanKey(b.name));
@@ -75,7 +99,7 @@ export function buildLessons(catalogue: QuizCatalogue, settings: QuizSettings, r
     chunkSizes(members.length, target).forEach((size, i) => {
       const part = members.slice(from, from + size); from += size;
       const number = i + 1, key = `${category.id}-${number}`, named = rules.names?.[`${region}/${key}`], section = rangeLabel(catalogue, part);
-      lessons.push({key, category: category.id, number, ids: part.map(s => s.id),
+      lessons.push({key, category: category.id, number, ids: part.map(s => s.id), items: part.map(s => merge ? repOf.get(s.id)!.item : {key: s.id, id: s.id, ids: [s.id]}),
         en: named?.en ?? `${category.english} ${number}${section ? ` · ${section.en}` : ''}`, zh: named?.zh ?? `${category.label} ${number}${section ? `・${section.zh}` : ''}`});
     });
   }
