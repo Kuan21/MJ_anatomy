@@ -30,7 +30,7 @@ const EXAM_FOCUS = {count: FOCUS_COUNT_EXAM};
 /** 模擬考試: the hardest mode. Needle on a structure, name it (and the side) before the clock runs out; stations are shuffled over every chosen region, there is no hint, no feedback and no way back; the result comes at the end. */
 export default function ExamPage() {
   const [phase, setPhase] = useState<Phase>('setup'), [setup, setSetup] = useState<ExamSetup>(() => loadExamSetup()), [open, setOpen] = useState<string[]>([]);
-  const [catalogues, setCatalogues] = useState<Partial<Record<QuizRegionId, QuizCatalogue>>>({}), [questions, setQuestions] = useState<ExamQuestion[]>([]), [stations, setStations] = useState<Station[]>([]);
+  const [catalogues, setCatalogues] = useState<Partial<Record<QuizRegionId, QuizCatalogue>>>({}), [questions, setQuestions] = useState<ExamQuestion[]>([]), [reserve, setReserve] = useState<ExamQuestion[]>([]), [stations, setStations] = useState<Station[]>([]);
   const [prep, setPrep] = useState({done: 0, total: 0}), [problem, setProblem] = useState(''), [seconds, setSeconds] = useState(EXAM_DEFAULTS.seconds), [elapsed, setElapsed] = useState(0);
   useEffect(() => {document.title = '模擬考試 · MJ Anatomy';}, []);
   useEffect(() => {saveExamSetup(setup);}, [setup]);
@@ -44,11 +44,13 @@ export default function ExamPage() {
       await Promise.all(chosen.map(async id => {loaded[id] = await fetchCatalogue(id);}));
       const pool: ExamQuestion[] = [];
       for (const id of chosen) {
-        const cat = loaded[id]!, levels = difficultyMap(cat, id), mine = {...setup, level: 3 as const, side: 'both' as const, scope: 'all' as const, language: 'any' as const, needSide: true};
+        const cat = loaded[id]!, levels = difficultyMap(cat, id), mine = {...setup, level: 3 as const, side: 'both' as const, scope: 'all' as const, /* the exam asks the default range only: 「延伸範圍」 (settings.extended, see questionPool) is never on here */ extended: false, language: 'any' as const, needSide: true};
         for (const s of namingPool(cat, settingsFor(mine as never, id)).filter(examEligible)) pool.push({region: id, structure: s, difficulty: levels.get(s.id) ?? 'medium'});
       }
       if (!pool.length) {setProblem('選定的範圍沒有可出的題目，請調整區域或內容類型。'); setPhase('setup'); return;}
       const drawn = composeExam(pool, setup.count);
+      // spare stations for the ones whose needle cannot be placed by the rules (app/quiz/needle.ts): same region and difficulty first
+      const used = new Set(drawn.map(q => `${q.region}:${q.structure.id}`)); setReserve(pool.filter(q => !used.has(`${q.region}:${q.structure.id}`)));
       // Everything the stations need is loaded into memory before the first station, so no station waits for a model and the clock never runs while loading (the data stays in memory for the whole exam).
       setPrep({done: 0, total: 0});
       const report = await preloadQuestions(drawn.map(q => ({catalogue: loaded[q.region]!, target: q.structure, section: 'all' as const, side: 'both' as const, focus: EXAM_FOCUS})), {limitBytes: PRELOAD_LIMIT, onProgress: (done, total) => setPrep({done, total})});
@@ -74,7 +76,7 @@ export default function ExamPage() {
   };
 
   if (phase === 'grading') return <ExamGrading stations={stations} onDone={settle}/>;
-  if (phase === 'running') return <ExamRun catalogues={catalogues} questions={questions} seconds={seconds} onFinish={finish} onQuit={() => setPhase('setup')}/>;
+  if (phase === 'running') return <ExamRun catalogues={catalogues} questions={questions} reserve={reserve} seconds={seconds} onFinish={finish} onQuit={() => setPhase('setup')}/>;
   if (phase === 'result') return <ExamResult catalogues={catalogues} stations={stations} planned={questions.length} elapsed={elapsed} seconds={seconds} onAgain={() => void begin()} onSetup={() => setPhase('setup')}/>;
   return <main className="quiz-app quiz-setup-page exam-setup-page" lang="zh-Hant">
     <header className="quiz-header">
@@ -121,11 +123,12 @@ export default function ExamPage() {
   </main>;
 }
 
-function ExamRun({catalogues, questions, seconds, onFinish, onQuit}: {catalogues: Partial<Record<QuizRegionId, QuizCatalogue>>; questions: ExamQuestion[]; seconds: number; onFinish: (s: Station[], spent: number) => void; onQuit: () => void}) {
+function ExamRun({catalogues, questions: planned, reserve, seconds, onFinish, onQuit}: {catalogues: Partial<Record<QuizRegionId, QuizCatalogue>>; questions: ExamQuestion[]; reserve: ExamQuestion[]; seconds: number; onFinish: (s: Station[], spent: number) => void; onQuit: () => void}) {
   const [index, setIndex] = useState(0), [typed, setTyped] = useState(''), [side, setSide] = useState<'left' | 'right' | null>(null), [left, setLeft] = useState(seconds);
   const [readiness, setReadiness] = useState({key: '', ready: false}), [load, setLoad] = useState({loaded: 0, total: 0}), [error, setError] = useState(''), [sceneRetry, setSceneRetry] = useState(0);
   const [command, setCommand] = useState<{id: number; view: QuizView}>({id: 0, view: 'front'}), [message, setMessage] = useState(''), [slow, setSlow] = useState(false);
   const angle = useRef<{key: string; direction: [number, number, number]} | null>(null), done = useRef<Station[]>([]), startedAt = useRef(0), runStart = useRef(performance.now()), submitted = useRef(false), input = useRef<HTMLInputElement>(null);
+  const [questions, setQuestions] = useState(planned), spare = useRef([...reserve]), swaps = useRef(0);
   const question = questions[index], target = question.structure, catalogue = catalogues[question.region]!;
   const questionKey = `${index}:${target.id}`, ready = readiness.key === questionKey && readiness.ready && !error;
   const paired = needsSide(target), category = QUIZ_CATEGORIES.find(c => c.id === categoryOf(target));
@@ -133,6 +136,14 @@ function ExamRun({catalogues, questions, seconds, onFinish, onQuit}: {catalogues
   const latest = useRef({typed, side}); latest.current = {typed, side};
   const [writing, setWriting] = useWritingMode(), pad = useRef<PadHandle>(null), handwriting = writing === 'handwriting';
 
+  /** The needle of this station could not be placed by the rules (tip clear of other structures, not at a fork): another station of the same region and difficulty takes its place. */
+  const swapStation = (key: string) => {
+    if (key !== questionKey || swaps.current >= 40) return;
+    const at = spare.current.findIndex(q => q.region === question.region && q.difficulty === question.difficulty) >= 0 ? spare.current.findIndex(q => q.region === question.region && q.difficulty === question.difficulty) : spare.current.findIndex(q => q.region === question.region);
+    if (at < 0) return;
+    const [next] = spare.current.splice(at, 1); swaps.current += 1;
+    setQuestions(list => list.map((q, i) => i === index ? next : q));
+  };
   const submit = async () => {
     if (submitted.current) return;
     submitted.current = true;
@@ -173,7 +184,7 @@ function ExamRun({catalogues, questions, seconds, onFinish, onQuit}: {catalogues
     <div className={`quiz-play-layout is-naming is-exam${handwriting ? ' is-hand' : ''}`}>
       <section className="quiz-stage" aria-label="3D 模型，針指住的構造是題目">
         <QuizScene key={`${question.region}:${sceneRetry}`} catalogue={catalogue} view={{key: questionKey, target, section: 'all', side: 'both', answered: false, pickedId: null, hidden: [], context: true, peeling: false, command, mode: 'name', clarity: .7, only: false, highlightIds: [], pin: true, focus: EXAM_FOCUS, next: questions[index + 1] && catalogues[questions[index + 1].region] ? {catalogue: catalogues[questions[index + 1].region]!, target: questions[index + 1].structure, focus: EXAM_FOCUS} : undefined}}
-          onReady={(key, value) => setReadiness({key, ready: value})} onDirection={(key, direction) => {angle.current = {key, direction};}} onProgress={(loaded, total) => setLoad({loaded, total})} onError={setError} onPick={() => {}} onMessage={setMessage}/>
+          onReady={(key, value) => setReadiness({key, ready: value})} onDirection={(key, direction) => {angle.current = {key, direction};}} onNeedle={(key, ok) => {if (!ok) swapStation(key);}} onProgress={(loaded, total) => setLoad({loaded, total})} onError={setError} onPick={() => {}} onMessage={setMessage}/>
         <div className="quiz-stage-caption"><span>紅色的針指住的構造是哪一個？</span></div>
         <div className="quiz-view-buttons" aria-label="模型視角"><button data-slot="quiz-button" onClick={() => setCommand(c => ({id: c.id + 1, view: 'random'}))}>換角度</button></div>
         {!ready && !error && slow && <div className="quiz-loading" role="status"><span className="quiz-spinner"/><strong>載入這一站的模型</strong><small>倒數尚未開始 · {load.loaded} / {load.total || '…'}</small></div>}

@@ -70,6 +70,32 @@ export function mapOf(lessons: Lesson[], keyOf: (l: Pick<Lesson, 'key'>) => stri
 /** The structures of a lesson that the learner got wrong in the Quiz, the pass test or the mock exam and has not answered correctly since. */
 export const needReview = (ids: string[], flagged: Set<string>) => ids.filter(id => flagged.has(id));
 
+/** The learning map counts a left–right pair as ONE item. Progress that was saved when the two sides were two items is carried over by name: a lesson of the new cut is passed when at least
+ * PASS_RATE of its items (names without left and right) were in lessons that were passed before; the best score and the number of tries are the highest of the old lessons it takes items from,
+ * and it is "started" when any of them was. Progress of other scopes is not touched. Pure: `legacy` and `current` are the lessons of the old and the new cut of the same scope. */
+export function migrateProgress(progress: ProgressMap, keyOf: (l: {key: string}) => string, legacy: {key: string; itemKeys: string[]}[], current: {key: string; itemKeys: string[]}[]): ProgressMap {
+  const out: ProgressMap = {...progress}, old = legacy.map(l => ({l, p: progress[keyOf(l)]}));
+  for (const cur of current) {
+    const keys = new Set(cur.itemKeys), touching = old.filter(o => o.p && o.l.itemKeys.some(k => keys.has(k)));
+    if (!touching.length) {delete out[keyOf(cur)]; continue;}
+    const passedKeys = new Set(touching.filter(o => o.p!.passed).flatMap(o => o.l.itemKeys)), covered = cur.itemKeys.filter(k => passedKeys.has(k)).length;
+    const started = touching.map(o => o.p!.started).filter((s): s is string => !!s).sort()[0], at = touching.map(o => o.p!.at).filter(Boolean).sort().at(-1) ?? '';
+    out[keyOf(cur)] = {passed: cur.itemKeys.length > 0 && covered / cur.itemKeys.length >= PASS_RATE, best: Math.max(...touching.map(o => o.p!.best || 0)), tries: Math.max(...touching.map(o => o.p!.tries || 0)), at, ...(started ? {started} : {})};
+  }
+  return out;
+}
+const PAIR_MARK = (region: string) => `mj-learn-pairs:${region}`;
+/** Runs the migration once per region (a mark is saved), and saves the result. */
+export function migrateOnce(region: string, progress: ProgressMap, run: () => ProgressMap, store: Store | null = defaultStore()): ProgressMap {
+  try {
+    if (!store || store.getItem(PAIR_MARK(region))) return progress;
+    const next = Object.keys(progress).length ? run() : progress;
+    if (next !== progress) saveProgress(region, next, store);
+    store.setItem(PAIR_MARK(region), '1');
+    return next;
+  } catch {return progress;}
+}
+
 export function loadUnlockAll(store: Store | null = defaultStore()): boolean {
   return !!read<{unlockAll?: boolean}>(SETTINGS, {}, store).unlockAll;
 }

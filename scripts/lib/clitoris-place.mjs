@@ -22,11 +22,17 @@ function nelderMead(f, x0, step, iters) {
   S.sort((a, b) => a.f - b.f); return S[0];
 }
 
+/** Where the clitoral complex lies: the parameters [scale, tx, ty, tz, rx, ry, rz] that the fit below found against the reference vagina mesh of the atlas (the upright mesh of the Human Reference Atlas). They are fixed here so that
+ * the complex keeps its place and its real size when the shape of the vagina changes: the main atlas now uses the schematic vagina tube of scripts/lib/vagina-tube.mjs, and a free fit shrank the complex by 7 % to make
+ * room beside the wider tube. (fitClitoris(parts, hip, vagina) without options runs the fit.) */
+export const CLITORIS_PLACEMENT = [0.8962431096, 0.0018395205, 0.8527305455, 0.0036884474, 0.0346173227, -0.0635789651, -0.0623637406];
+export const CLITORIS_SCALE = CLITORIS_PLACEMENT[0];
+
 /** parts: {glans, body, crusL, crusR, bulbL, bulbR: Float32Array of xyz in mm}; hip, vagina: Float64Array/Float32Array of xyz (m). Returns {place(p) → atlas point, report}. */
-export function fitClitoris(parts, hip, vagina, {glansTarget = [0, .846, .026]} = {}) {
+export function fitClitoris(parts, hip, vagina, {glansTarget = [0, .846, .026], fixedScale = null, fixedParams = null} = {}) {
   const hipGrid = makeGrid(hip, .004), vagGrid = makeGrid(vagina, .004), crura = [...sample(parts.crusL, 6), ...sample(parts.crusR, 6)], glansC = centroidOf(parts.glans), bulbC = [centroidOf(parts.bulbL), centroidOf(parts.bulbR)];
   const make = prm => {
-    const [s, tx, ty, tz, ra, rb, rc] = prm, M = mm(euler(ra, rb, rc), M0);
+    const [s0, tx, ty, tz, ra, rb, rc] = prm, s = fixedScale ?? s0, M = mm(euler(ra, rb, rc), M0);
     return p => [(M[0][0] * p[0] + M[0][1] * p[1] + M[0][2] * p[2]) * s * 1e-3 + tx, (M[1][0] * p[0] + M[1][1] * p[1] + M[1][2] * p[2]) * s * 1e-3 + ty, (M[2][0] * p[0] + M[2][1] * p[1] + M[2][2] * p[2]) * s * 1e-3 + tz];
   };
   const cost = prm => {
@@ -34,10 +40,11 @@ export function fitClitoris(parts, hip, vagina, {glansTarget = [0, .846, .026]} 
     for (const p of crura) { const q = f(p), nn = hipGrid.nearest(q[0], q[1], q[2], .03), d = nn ? nn.dist : .03; c += ((d - .0025) / .0025) ** 2 * .4; }   // crura against the rami (2.5 mm: touching)
     const g = f(glansC); c += (((g[0] - glansTarget[0]) ** 2 + (g[1] - glansTarget[1]) ** 2 + (g[2] - glansTarget[2]) ** 2) / (.004 ** 2)) * 3 + (g[0] / .0015) ** 2 * 4;   // glans under the symphysis, on the midline
     for (const b of bulbC) { const q = f(b), nn = vagGrid.nearest(q[0], q[1], q[2], .05), d = nn ? nn.dist : .05; c += ((d - .012) / .006) ** 2 * 8 + ((q[1] - .846) / .005) ** 2 * 6; }   // bulbs beside the vagina, near the level of the vestibule
-    return c + ((prm[0] - .88) / .1) ** 2 * 5 + Math.max(0, (prm[0] - 1.15) / .05) ** 2 * 50 + Math.max(0, (.8 - prm[0]) / .05) ** 2 * 50 + (prm[4] ** 2 + prm[5] ** 2 + prm[6] ** 2) / .35 ** 2 * .5;
+    return c + (fixedScale == null ? ((prm[0] - .88) / .1) ** 2 * 5 + Math.max(0, (prm[0] - 1.15) / .05) ** 2 * 50 + Math.max(0, (.8 - prm[0]) / .05) ** 2 * 50 : 0) + (prm[4] ** 2 + prm[5] ** 2 + prm[6] ** 2) / .35 ** 2 * .5;
   };
   let best = null;
-  for (const s0 of [.9, 1.05]) for (const tz of [-.005, .01]) { const r = nelderMead(cost, [s0, 0, .842, tz, 0, 0, 0], [.08, .004, .004, .006, .2, .2, .2], 500); if (!best || r.f < best.f) best = r; }
+  if (fixedParams) best = {x: fixedParams, f: cost(fixedParams)};
+  else for (const s0 of [.9, 1.05]) for (const tz of [-.005, .01]) { const r = nelderMead(cost, [s0, 0, .842, tz, 0, 0, 0], [.08, .004, .004, .006, .2, .2, .2], 500); if (!best || r.f < best.f) best = r; }
   const f = make(best.x), d = crura.map(p => { const q = f(p), nn = hipGrid.nearest(q[0], q[1], q[2], .05); return nn ? nn.dist * 1e3 : 50; }).sort((a, b) => a - b);
-  return {place: f, scale: best.x[0], report: {cost: best.f, scale: best.x[0], crusToBoneMedianMm: d[d.length >> 1], crusToBoneP90Mm: d[Math.floor(d.length * .9)], glans: f(glansC).map(v => v * 1e3)}};
+  return {place: f, params: best.x, scale: fixedScale ?? best.x[0], report: {cost: best.f, scale: fixedScale ?? best.x[0], crusToBoneMedianMm: d[d.length >> 1], crusToBoneP90Mm: d[Math.floor(d.length * .9)], glans: f(glansC).map(v => v * 1e3)}};
 }
