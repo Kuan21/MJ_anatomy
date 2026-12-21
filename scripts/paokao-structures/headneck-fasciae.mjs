@@ -35,12 +35,14 @@ const NOTE = '示意模型：依周圍結構位置自行建立的薄層，厚度
 export const PREVERTEBRAL = {
   cover: ['Left longus capitis', 'Right longus capitis', 'Superior oblique part of left longus colli', 'Superior oblique part of right longus colli', 'Vertical intermediate part of left longus colli',
     'Vertical intermediate part of right longus colli', 'Inferior oblique part of left longus colli', 'Inferior oblique part of right longus colli', 'Left scalenus anterior', 'Right scalenus anterior',
-    'Left scalenus medius', 'Right scalenus medius', 'Left phrenic nerve', 'Right phrenic nerve', 'Atlas', 'Axis', 'Third cervical vertebra', 'Fourth cervical vertebra', 'Fifth cervical vertebra', 'Sixth cervical vertebra', 'Seventh cervical vertebra', 'First thoracic vertebra'],
+    'Left scalenus medius', 'Right scalenus medius', 'Atlas', 'Axis', 'Third cervical vertebra', 'Fourth cervical vertebra', 'Fifth cervical vertebra', 'Sixth cervical vertebra', 'Seventh cervical vertebra', 'First thoracic vertebra'],
   avoid: ['Left common carotid artery', 'Right common carotid artery', 'Left internal carotid artery', 'Right internal carotid artery', 'Left internal jugular vein', 'Right internal jugular vein', 'Esophagus', 'Trachea',
     'Left inferior pharyngeal constrictor', 'Right inferior pharyngeal constrictor', 'Left middle pharyngeal constrictor', 'Right middle pharyngeal constrictor', 'Left superior pharyngeal constrictor', 'Right superior pharyngeal constrictor',
     'Pharyngeal raphe', 'Left inferior thyroid artery', 'Right inferior thyroid artery', 'Thyroid gland', 'Cricoid cartilage', 'Thyroid cartilage', 'Hyoid bone',
     'Vagus nerve (X).l', 'Vagus nerve (X).r', 'Left recurrent laryngeal nerve', 'Right recurrent laryngeal nerve'],
-  x: [-.046, .046], y: [1.433, 1.568], dx: .0025, dy: .0025, gap: .0006, thick: .0005,
+  // from just below the skull base (upper end of longus capitis) to the first thoracic vertebra; narrow over longus capitis above, widening over the scalenes below; both ends close in a curve
+  // (between C2 and C5 it stays medial to sternocleidomastoid, which in this model dips onto the scalenes)
+  y: [1.425, 1.570], width: [[1.570, .024], [1.545, .029], [1.52, .030], [1.475, .031], [1.445, .046], [1.425, .046]], round: .016, dy: .0025, cols: 36, gap: .0006, thick: .0005, smooth: 12,
 };
 export const PRETRACHEAL = {
   enclose: ['Thyroid gland', 'Isthmus of thyroid gland', 'Pyramidal lobe of thyroid gland', 'Trachea', 'Cricoid cartilage', 'Thyroid cartilage', 'Esophagus',
@@ -55,57 +57,61 @@ export const PRETRACHEAL = {
 
 const inside = (m, p) => { const votes = [0, .0002, -.0002].map(dy => { let c = 0, from = [p[0], p[1] + dy, p[2]]; for (let k = 0; k < 12; k++) { const h = rayX(m, from); if (!h) break; c++; from = [h.point[0] + 1e-6, from[1], from[2]]; } return c % 2; }); return votes.reduce((a, b) => a + b, 0) >= 2; };
 
-/** A sheet on the front of `cover`: {positions, indices}, front face first (n vertices), then the back face. */
-export function fasciaSheet(U, {cover, avoid, x: [x0, x1], y: [y0, y1], dx, dy, gap, thick}) {
+/** A sheet draped over the front of `cover`: {positions, indices}, front face first (n vertices), then the back face.
+ *  The outline is smooth, not the steps of a grid: each row (height y) runs between -half(y) and +half(y), where half(y) follows `width` (pairs [y, half-width], linear between them) and
+ *  narrows along a quarter ellipse over the last `round` metres at each end, so the top and the bottom close in a curve instead of a straight cut. Every row has the same `cols` columns.
+ *  The depth is the frontmost hit on `cover` from the front (a row without any hit takes the nearest row's), raised by `gap` + `thick`, then smoothed `smooth` times over the grid,
+ *  never below that floor: the sheet bridges the grooves between the covered structures instead of following each step. Vertices that would enter an `avoid` mesh are pulled back towards the
+ *  covered surface and thinned as before (0.3 / 0.2 mm), or laid on the covered surface at the thinnest setting and counted. */
+export function fasciaDrape(U, {cover, avoid, y: [y0, y1], width, round, dy, cols, gap, thick, smooth}) {
   const names = cover.filter(n => U.has(n)), shun = avoid.filter(n => U.has(n)).map(nm => ({nm, m: U.mesh(nm)}));
-  const nx = Math.round((x1 - x0) / dx), ny = Math.round((y1 - y0) / dy), id = (i, j) => j * (nx + 1) + i;
+  const ny = Math.round((y1 - y0) / dy), id = (k, j) => j * (cols + 1) + k;
+  const wide = y => { const W = width; if (y >= W[0][0]) return W[0][1]; for (let i = 1; i < W.length; i++) if (y >= W[i][0]) { const t = (y - W[i][0]) / (W[i - 1][0] - W[i][0]); return W[i][1] + t * (W[i - 1][1] - W[i][1]); } return W[W.length - 1][1]; };
+  const half = y => { const d = Math.min(y1 - y, y - y0), w = wide(y); return d >= round ? w : Math.max(.0008, w * Math.sqrt(Math.max(0, 1 - (1 - d / round) ** 2))); };
+  const xy = (k, j) => { const y = y1 - j * (y1 - y0) / ny, h = half(y); return [-h + 2 * h * k / cols, y]; };
   const hit = [];
-  for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) { const x = x0 + i * dx, y = y1 - j * dy; let best = null;
+  for (let j = 0; j <= ny; j++) for (let k = 0; k <= cols; k++) { const [x, y] = xy(k, j); let best = null;
     for (const n of names) { const h = U.rayHit(n, [x, y, .09], [0, 0, -1]); if (h && (best === null || h.point[2] > best)) best = h.point[2]; }
     hit.push(best); }
-  // close notches in the outline (two cells deep): grow the covered area by two rings (a new point takes the mean depth of its covered neighbours), shrink it back by two rings, and keep
-  // what was added inside the original outline, so that the edge of the sheet does not follow every step of the covered meshes
-  const ring = (val, grow) => val.map((v, k) => { const i = k % (nx + 1), j = Math.floor(k / (nx + 1)), nb = [];
-    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { if (!a && !b) continue; const ii = i + a, jj = j + b; nb.push(ii < 0 || ii > nx || jj < 0 || jj > ny ? null : val[id(ii, jj)]); }
-    if (grow) { if (v !== null) return v; const q = nb.filter(x => x !== null); return q.length ? q.reduce((x, y) => x + y, 0) / q.length : null; }
-    return v !== null && nb.every(x => x !== null) ? v : null; });
-  let closed = ring(ring(hit, true), true); closed = ring(ring(closed, false), false);
-  for (let k = 0; k < hit.length; k++) if (hit[k] === null && closed[k] !== null) hit[k] = closed[k];
-  const ok = hit.map(h => h !== null), floor = hit.map(h => h === null ? null : h + gap + thick);   // the back face stays `gap` in front of the covered surface
-  // smooth (box filter over valid neighbours, four passes), never below the floor: the sheet bridges grooves between the covered structures instead of dipping into them
+  const missing = hit.filter(h => h === null).length;
+  // a point without a hit takes the nearest hit along its row, or failing that the nearest row's
+  for (let j = 0; j <= ny; j++) for (let k = 0; k <= cols; k++) if (hit[id(k, j)] === null) {
+    for (let r = 1; r <= cols; r++) { const v = [k - r, k + r].filter(q => q >= 0 && q <= cols).map(q => hit[id(q, j)]).filter(h => h !== null && h !== undefined); if (v.length) { hit[id(k, j)] = Math.max(...v); break; } } }
+  for (let r = 1; r <= ny && hit.some(h => h === null); r++) for (let j = 0; j <= ny; j++) for (let k = 0; k <= cols; k++) if (hit[id(k, j)] === null) {
+    const v = [j - r, j + r].filter(q => q >= 0 && q <= ny).map(q => hit[id(k, q)]).filter(h => h !== null); if (v.length) hit[id(k, j)] = Math.max(...v); }
+  const floor = hit.map(h => h + gap + thick);   // the back face stays `gap` in front of the covered surface
+  // a smooth surface that is never below the floor: the highest floor within 2 cells, then the mean of that within 2 cells (each value in the window is at least the floor of the centre),
+  // twice, then `smooth` light passes (3 x 3 mean, never below the floor)
+  const win = (val, r, f) => val.map((v, i) => { const k = i % (cols + 1), j = Math.floor(i / (cols + 1)), q = [];
+    for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) { const kk = k + a, jj = j + b; if (kk >= 0 && kk <= cols && jj >= 0 && jj <= ny) q.push(val[id(kk, jj)]); } return f(q); });
+  const top = q => Math.max(...q), mean = q => q.reduce((a, b) => a + b, 0) / q.length;
   let z = floor.slice();
-  for (let pass = 0; pass < 4; pass++) z = z.map((v, k) => { if (!ok[k]) return v; const i = k % (nx + 1), j = Math.floor(k / (nx + 1)); let s = 0, c = 0;
-    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const ii = i + a, jj = j + b; if (ii < 0 || ii > nx || jj < 0 || jj > ny || !ok[id(ii, jj)]) continue; s += z[id(ii, jj)]; c++; }
-    return Math.max(s / c, floor[k]); });
-  // neighbours the sheet must not enter: pull the vertex back towards the covered surface, then make it thinner and closer (down to 0.2 mm gap, 0.2 mm thick) while that clears them
-  const dropped = [], contact = [], th = hit.map(() => thick), front = k => { const i = k % (nx + 1), j = Math.floor(k / (nx + 1)); return [x0 + i * dx, y1 - j * dy, z[k]]; };
+  for (let pass = 0; pass < 2; pass++) z = win(win(z, 2, top), 2, mean);
+  for (let pass = 0; pass < smooth; pass++) z = win(z, 1, mean).map((v, i) => Math.max(v, floor[i]));
+  const zs = z.slice(), dropped = [], contact = [], th = hit.map(() => thick), front = i => [...xy(i % (cols + 1), Math.floor(i / (cols + 1))), z[i]];
   const blocked = p => shun.some(({nm, m}) => { if (far(m, p)) return false; const d = U.dist(nm, p); return d < .00015 || (d < .02 && inside(m, p)); });
-  const clear = (k, zz, t) => { const p = [...front(k).slice(0, 2), zz]; return !blocked(p) && !blocked([p[0], p[1], zz - t]); };
-  for (let k = 0; k < z.length; k++) { if (!ok[k] || clear(k, z[k], th[k])) continue; let found = false;
-    for (const [g, t] of [[gap, thick], [.0003, .0003], [.0002, .0002]]) { for (let zz = z[k]; zz >= hit[k] + g + t - 1e-9 && !found; zz -= .0002) if (clear(k, zz, t)) { z[k] = zz; th[k] = t; found = true; } if (found) break; }
+  const clear = (i, zz, t) => { const p = [...front(i).slice(0, 2), zz]; return !blocked(p) && !blocked([p[0], p[1], zz - t]); };
+  for (let i = 0; i < z.length; i++) { if (clear(i, z[i], th[i])) continue; let found = false;
+    for (const [g, t] of [[gap, thick], [.0003, .0003], [.0002, .0002]]) { for (let zz = z[i]; zz >= hit[i] + g + t - 1e-9 && !found; zz -= .0002) if (clear(i, zz, t)) { z[i] = zz; th[i] = t; found = true; } if (found) break; }
     if (found) continue;
+    const p = [...front(i).slice(0, 2), hit[i] + .0002];
     // where a neighbour already touches or enters the covered surface (the meshes overlap before anything is added), or the space between them is too narrow for the sheet, the sheet lies on the
     // covered surface at the thinnest setting (0.2 mm gap, 0.2 mm thick) instead of leaving a hole; both are counted by the measuring script
-    const p = [...front(k).slice(0, 2), hit[k] + .0002];
-    if (blocked(p)) { z[k] = hit[k] + .0004; th[k] = .0002; contact.push(k); } else { z[k] = hit[k] + .0004; th[k] = .0002; dropped.push([...p, shun.filter(({nm}) => U.dist(nm, p) < .003).map(({nm}) => nm).join('+')]); } }
-  // keep cells whose four corners are valid, dropping islands smaller than 6 cells; along the edge, a cell with three valid corners keeps the triangle of those three, so the outline runs
-  // diagonally instead of in steps
-  const cells = [], part = [];
-  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const c = [id(i, j), id(i + 1, j), id(i + 1, j + 1), id(i, j + 1)], v = c.filter(k => ok[k]).length;
-    if (v === 4) cells.push({i, j, c}); else if (v === 3) part.push({i, j, c: c.filter(k => ok[k])}); }
-  const key = (i, j) => `${i},${j}`, at = new Map(cells.map(c => [key(c.i, c.j), c])), group = new Map();
-  for (const c of cells) { if (group.has(c)) continue; const comp = [c], q = [c]; group.set(c, comp);
-    while (q.length) { const d = q.pop(); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const e = at.get(key(d.i + a, d.j + b)); if (e && !group.has(e)) { group.set(e, comp); comp.push(e); q.push(e); } } } }
-  const big = c => c && group.get(c).length >= 6;
-  const pos = [], idx = new Map(), faces = [];
-  const vert = k => { if (!idx.has(k)) { idx.set(k, pos.length); pos.push(front(k)); } return idx.get(k); };
-  for (const c of cells) if (big(c)) faces.push([vert(c.c[0]), vert(c.c[1]), vert(c.c[2])], [vert(c.c[0]), vert(c.c[2]), vert(c.c[3])]);
-  for (const c of part) if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => big(at.get(key(c.i + a, c.j + b))))) faces.push(c.c.map(vert));
-  const n = pos.length, positions = [...pos, ...[...idx.keys()].map((k, i) => [pos[i][0], pos[i][1], pos[i][2] - th[k]])].flat(), indices = [];
+    if (blocked(p)) { z[i] = hit[i] + .0004; th[i] = .0002; contact.push(i); } else { z[i] = hit[i] + .0004; th[i] = .0002; dropped.push([...p, shun.filter(({nm}) => U.dist(nm, p) < .003).map(({nm}) => nm).join('+')]); } }
+  // where a neighbour pushed the sheet back, the step is eased into a slope: around those points (5 cells) the sheet may only move further back, towards the covered surface, never forward
+  // (so it cannot enter what it was pulled away from), and never closer to the covered surface than its own thickness plus 0.2 mm
+  const near = new Set(); z.forEach((v, i) => { if (th[i] === thick && Math.abs(v - zs[i]) < 1e-7) return; const k = i % (cols + 1), j = Math.floor(i / (cols + 1));
+    for (let a = -5; a <= 5; a++) for (let b = -5; b <= 5; b++) { const kk = k + a, jj = j + b; if (kk >= 0 && kk <= cols && jj >= 0 && jj <= ny) near.add(id(kk, jj)); } });
+  for (let pass = 0; pass < 20; pass++) z = z.map((v, i) => { if (!near.has(i)) return v; const k = i % (cols + 1), j = Math.floor(i / (cols + 1)); let s = 0, c = 0;
+    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const kk = k + a, jj = j + b; if (kk < 0 || kk > cols || jj < 0 || jj > ny) continue; s += z[id(kk, jj)]; c++; }
+    return Math.max(hit[i] + th[i] + .0002, Math.min(v, s / c)); });
+  const pos = z.map((_, i) => front(i)), faces = [];
+  for (let j = 0; j < ny; j++) for (let k = 0; k < cols; k++) { const c = [id(k, j), id(k + 1, j), id(k + 1, j + 1), id(k, j + 1)]; faces.push([c[0], c[1], c[2]], [c[0], c[2], c[3]]); }
+  const n = pos.length, positions = [...pos, ...pos.map((p, i) => [p[0], p[1], p[2] - th[i]])].flat(), indices = [];
   for (const [a, b, c] of faces) indices.push(a, c, b, n + a, n + b, n + c);   // front face looks forward (+z), back face backward
-  const seen = new Map(); for (const [a, b, c] of faces) for (const [p, q] of [[a, b], [b, c], [c, a]]) { const k = p < q ? `${p},${q}` : `${q},${p}`; seen.set(k, (seen.get(k) ?? []).concat([[p, q]])); }
+  const seen = new Map(); for (const [a, b, c] of faces) for (const [p, q] of [[a, b], [b, c], [c, a]]) { const key = p < q ? `${p},${q}` : `${q},${p}`; seen.set(key, (seen.get(key) ?? []).concat([[p, q]])); }
   for (const list of seen.values()) if (list.length === 1) { const [p, q] = list[0]; indices.push(p, q, n + p, q, n + q, n + p); }
-  return {positions: Float32Array.from(positions), indices: Uint32Array.from(indices), contact: contact.filter(k => idx.has(k)).length, missing: hit.filter(h => h === null).length, dropped};
+  return {positions: Float32Array.from(positions), indices: Uint32Array.from(indices), contact: contact.length, missing, dropped};
 }
 
 /** A closed sleeve around the `enclose` meshes, built from horizontal slices: in each slice the outline is the convex hull (x, z) of the enclosed meshes' vertices within `band` of the slice,
@@ -165,7 +171,7 @@ export function fasciaSleeve(U, {enclose, avoid, y: [y0, y1], dy, band, sides, g
 
 export default function headneckFasciae(U) {
   return [{
-    name: 'Prevertebral fascia', zh: '椎前筋膜', system: 'connective', kind: 'fascia', cap: 20000, geometry: [fasciaSheet(U, PREVERTEBRAL)], note: NOTE, refs: [],
+    name: 'Prevertebral fascia', zh: '椎前筋膜', system: 'connective', kind: 'fascia', cap: 20000, geometry: [fasciaDrape(U, PREVERTEBRAL)], note: NOTE, refs: [],
     card: {
       origin: ['Attached above to the base of the skull; it passes down in front of the prevertebral muscles and the bodies of the cervical vertebrae and continues into the thorax in front of the upper thoracic vertebrae', '上端附著於顱底，向下經椎前肌群與頸椎椎體前方，延續入胸腔的上部胸椎前方'],
       course: ['The deepest layer of the deep cervical fascia, drawn here as a thin schematic sheet over longus capitis, longus colli and the vertebral bodies, spreading laterally over the anterior and middle scalenes; the cervical sympathetic trunk lies on its front surface and the carotid sheath lies in front of it laterally', '頸深筋膜最深的一層；這裡以示意薄層畫在頭長肌、頸長肌與椎體前面，向外側蓋住前斜角肌與中斜角肌；頸交感神經幹貼在其前面，外側前方為頸動脈鞘'],
