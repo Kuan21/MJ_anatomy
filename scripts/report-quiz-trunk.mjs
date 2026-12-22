@@ -19,7 +19,7 @@ for (const id of ['abdomen', 'pelvis']) {
   if (!fs.existsSync(reportFile) || !QUIZ_REGIONS[id]) continue;
   const report = JSON.parse(fs.readFileSync(reportFile, 'utf8')), catalogue = JSON.parse(fs.readFileSync(`public/models/${QUIZ_REGIONS[id].file}`, 'utf8'));
   // the female copies drawn in a female scene are context, not questions
-  catalogue.structures = catalogue.structures.filter(s => !s.contextOnly);
+  catalogue.structures = catalogue.structures.filter(s => !s.contextOnly && !s.imported); // copied in from the organ detail catalogues (app/quiz/trunk-core.ts): not decided by the rules of the report
   report.asked = report.asked.filter(x => !x.contextOnly);
   assert.equal(catalogue.structures.length, report.asked.length, `${id}: catalogue and report disagree on the number of asked structures`);
   asked += catalogue.structures.length; excluded += report.excluded.length;

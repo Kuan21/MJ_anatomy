@@ -13,6 +13,7 @@ import {ModeNav} from './mode-nav';
 import {ExtendedToggle} from './setup-parts';
 import {useCatalogue} from './use-catalogue';
 import type {QuizView} from './viewer';
+import {useAutoZoom} from './auto-zoom';
 import './quiz.css';
 
 const STEPS: {id: LessonStep; zh: string; en: string; kicker: string}[] = [
@@ -67,6 +68,7 @@ function LearnHeader({regionId, right}: {regionId: QuizRegionId; right?: React.R
 }
 
 function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: QuizCatalogue; regionId: QuizRegionId; settings: QuizSettings; onExtended: (on: boolean) => void}) {
+  const [autoZoom, setAutoZoom] = useAutoZoom();
   const region = QUIZ_REGIONS[regionId], scopeKey = scopeKeyOf(settings), mistakeScope = scopeOf(regionId, 2);
   const lessons = useMemo(() => buildLessons(catalogue, settings), [catalogue, settings]);
   const structures = useMemo(() => new Map(catalogue.structures.map(s => [s.id, s])), [catalogue]);
@@ -222,7 +224,7 @@ function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: Quiz
       <LearnHeader regionId={regionId} right={<button data-slot="quiz-button" className="quiz-quiet" onClick={leave}>離開關卡 <ArrowLeft size={16}/></button>}/>
       <div className={`quiz-play-layout is-lesson ${know ? 'is-naming' : ''}`} data-step={run.step}>
         <section className="quiz-stage" aria-label="3D 模型">
-          <QuizScene key={sceneRetry} catalogue={catalogue} view={{key: questionKey, target, section: 'all', side: target.side === 'left' || target.side === 'right' ? target.side : settings.side, answered: !!answer, pickedId: answer?.pickedId ?? null, hidden: hide.length ? [...hidden, ...hide] : hidden, context, peeling, command, mode: know ? 'name' : 'find', clarity: .45, only: false, highlightIds: [], progressive: true, focus, next: nextTarget ? {catalogue, target: nextTarget, focus: knowNext ? focus : undefined, warm: know ? target : undefined} : know ? {catalogue, target, focus, warm: target} : undefined, lesson: know ? {seed: `${regionId}:${target.id}`, apart: false} : undefined, zoom: know ? 'target' : undefined}}
+          <QuizScene key={sceneRetry} catalogue={catalogue} view={{key: questionKey, target, section: 'all', side: target.side === 'left' || target.side === 'right' ? target.side : settings.side, answered: !!answer, pickedId: answer?.pickedId ?? null, hidden: hide.length ? [...hidden, ...hide] : hidden, context, peeling, command, mode: know ? 'name' : 'find', clarity: .45, only: false, highlightIds: [], progressive: true, focus, next: nextTarget ? {catalogue, target: nextTarget, focus: knowNext ? focus : undefined, warm: know ? target : undefined} : know ? {catalogue, target, focus, warm: target} : undefined, lesson: know ? {seed: `${regionId}:${target.id}`, apart: false} : undefined, zoom: know ? 'target' : autoZoom ? 'area' : undefined}}
             onReady={(key, value) => setReadiness({key, ready: value})} onShown={(key, value) => setSeen({key, shown: value})} onProgress={(loaded, total) => setLoad({loaded, total})} onError={setError} onPick={choose} onMessage={setMessage}/>
           <div className="quiz-stage-caption"><span>{region.label}</span><span>{category?.label} · {target.side === 'midline' ? '中線' : target.side === 'right' ? '右側' : '左側'}</span></div>
           <div className="quiz-view-buttons" aria-label="模型視角"><button data-slot="quiz-button" onClick={() => changeView('front')}>前面</button><button data-slot="quiz-button" onClick={() => changeView('back')}>後面</button><button data-slot="quiz-button" onClick={() => changeView('side')}>側面</button>
@@ -256,6 +258,7 @@ function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: Quiz
               <button data-slot="quiz-button" className="quiz-tool-button" aria-pressed={peeling} disabled={!ready} onClick={() => {setPeeling(v => !v); setMessage('');}}><Layers size={17}/><span>{peeling ? '完成移開，返回作答' : '移開遮擋'}<small>{peeling ? '按下此鍵後，再點選模型作答' : '深層構造可先移開表面組織'}</small></span></button>
               {hidden.length > 0 && <button data-slot="quiz-button" className="quiz-text-button" onClick={() => {setHidden([]); setMessage('');}}><RotateCcw size={14}/>還原已移開的 {hidden.length} 個構造</button>}
               {target.system !== 'skeletal' && !target.space && <label className="quiz-context-toggle"><input type="checkbox" checked={context} onChange={e => setContext(e.target.checked)}/>顯示淡色參照物</label>}
+              <label className="quiz-context-toggle"><input type="checkbox" checked={autoZoom} onChange={e => setAutoZoom(e.target.checked)}/>鏡頭自動對準題目</label>
               <p className="quiz-message" role="status" aria-live="polite">{message}</p>
             </div> : <div className={`quiz-feedback ${answer.ok ? 'is-correct' : answer.relation ? 'is-close' : 'is-wrong'}`} role="status" aria-live="polite" aria-atomic="true">
               <div className="quiz-feedback-title">{answer.ok ? <CheckCircle2 size={21}/> : answer.relation ? <AlertCircle size={21}/> : answer.pickedId ? <XCircle size={21}/> : <Eye size={21}/>}<strong>{answer.ok ? '答對了！就是這個。' : answer.relation ? (answer.relation === 'typed-part' ? '接近了：你點選的是題目的其中一部分。' : '接近了：你點選的是題目所屬的整體。') : answer.pickedId ? '答錯了，請對照綠色的正確位置。' : '已顯示正確位置。'}</strong></div>

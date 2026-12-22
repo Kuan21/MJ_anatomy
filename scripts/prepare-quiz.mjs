@@ -25,6 +25,7 @@ const spaceRanges = JSON.parse(fs.readFileSync(new URL('app/space-ranges.json', 
 const {jointRegion, jointExclusion, jointKey, jointKindOf, JOINT_EXCLUSION_REASONS} = await quizModule('app/quiz/joints.ts');
 const {normalize} = await quizModule('app/quiz/naming.ts');
 const {brainSectionOf, brainLayerOf, brainSystemOf, BRAIN_EXCLUSION_REASONS, renameSideOk, brainNameClashes, BRAIN_NAME_CLASHES} = await quizModule('app/quiz/brain.ts');
+const {inDefaultRange} = await quizModule('app/quiz/headneck-part.ts');
 const {headNeckSystem, HN_EXTRA_MUSCLE, HN_EXCLUSION_REASONS, HEADNECK_NERVES, HEADNECK_NERVE_OTHER, HN_ZH, headNeckLayerOf, headNeckNameClashes} = await quizModule('app/quiz/headneck.ts');
 const {trunkNameClashes, TRUNK_EXCLUSION_REASONS, ABDOMEN_NERVES, PELVIS_NERVES, TRUNK_WHOLES, TRUNK_SURFACE_PARTS} = await quizModule('app/quiz/trunk.ts');
 const {SCHEMATIC} = await quizModule('app/organ/brain-schematic.ts');
@@ -402,7 +403,7 @@ for (const region of Object.keys(QUIZ_REGIONS)) {
     const pkChunks = pk.chunks.map(c => fs.readFileSync(new URL('public' + c.url, root))), askedNames = new Set([...structures.values()].map(x => x.name.toLowerCase()));
     for (const part of pk.parts) {
       // lung surface marks belong to the lung quiz; a special space (suboccipital triangle) is asked as the space built from its boundaries below, not as the package's schematic box
-      if (part.kind === 'connector' || part.kind === 'tendon' || part.kind === 'surface' || anatomicalRegion(part) !== 'head-neck') continue;
+      if (part.kind === 'connector' || part.kind === 'tendon' || part.kind === 'surface' || (anatomicalRegion(part) !== 'head-neck' && !HN_EXTRA_MUSCLE.test(part.name))) continue;
       if (SPACES.some(d => d.en.toLowerCase() === cleanName(part.name))) continue;
       const key = cleanName(part.name), cx = (part.bounds[0][0] + part.bounds[1][0]) / 2, sided = /\b(left|right)\b/i.test(part.name);
       const side = /^left\b/i.test(part.name) ? 'left' : /^right\b/i.test(part.name) ? 'right' : Math.abs(cx) < .004 ? 'midline' : cx > 0 ? 'left' : 'right';
@@ -541,7 +542,7 @@ for (const region of Object.keys(QUIZ_REGIONS)) {
       geometry.computeBoundingBox();
       const bounds = [geometry.boundingBox.min.toArray(), geometry.boundingBox.max.toArray()];
       // the vagus nerve runs down to the oesophagus and crosses to the other side of the midline below the neck (the thorax quiz asks it too)
-      if (region !== 'thorax' && !(region === 'head-neck' && /^vagus nerve/i.test(match[1])) && ((side === 'right' && bounds[1][0] > .035) || (side === 'left' && bounds[0][0] < -.035))) throw Error(`Nerve laterality mismatch: ${mesh.name}`);
+      if (region !== 'thorax' && !(region === 'head-neck' && /^vagus nerve|^sympathetic trunk$|trunk of brachial plexus$/i.test(match[1])) && ((side === 'right' && bounds[1][0] > .035) || (side === 'left' && bounds[0][0] < -.035))) throw Error(`Nerve laterality mismatch: ${mesh.name}`);
       const normals = new Int16Array(mesh.vertexCount * 3);
       geometry.getAttribute('normal').array.forEach((x, i) => {normals[i] = Math.round(x * 32767);});
       add({id: `nerve:${mesh.name}:${ordinal}`, name, chinese: applyZhFixes((side === 'left' ? '左' : '右') + (namingOverride(name) ?? definition.zh)),
@@ -608,6 +609,8 @@ for (const region of Object.keys(QUIZ_REGIONS)) {
   }
 
   if (region === 'head-neck') {
+    // the default range (app/quiz/headneck-default.json): every other structure, the special regions included, is asked only with 「延伸範圍」
+    for (const x of structures.values()) if (!x.contextOnly && !inDefaultRange(x.name)) x.extension = true;
     fs.mkdirSync(new URL('.sites-runtime/', root), {recursive: true});
     fs.writeFileSync(new URL('.sites-runtime/quiz-head-neck-report.json', root), JSON.stringify({
       reasons: HN_EXCLUSION_REASONS,
@@ -689,4 +692,6 @@ for (const region of Object.keys(QUIZ_REGIONS)) {
 }
 for (const g of ['shoulder', 'arm', 'hand', 'lower', 'pelvis', 'head', 'trunk']) for (const def of SPACES.filter(d => d.group === g && !SPACE_REGION[g])) for (const side of ['left', 'right']) spaceReport.push({id: def.id, en: def.en, zh: def.zh, side, region: null, group: g, reason: 'not-limb', members: [], notDrawn: []});
 fs.writeFileSync(new URL('.sites-runtime/quiz-spaces-report.json', root), JSON.stringify(spaceReport, null, 1));
+// the organ detail structures that the abdomen and the pelvis ask by default are copied into their catalogues (app/quiz/trunk-core.ts)
+if (!onlyRegion || onlyRegion === 'abdomen' || onlyRegion === 'pelvis') { const {importTrunkStructures} = await import('./lib/trunk-quiz-imports.mjs'); summary.push(...(await importTrunkStructures(models, output)).filter(l => /copied in|whole/.test(l))); }
 console.log('Quiz catalogues — ' + summary.join('; ') + '.');

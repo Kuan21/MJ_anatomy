@@ -23,11 +23,13 @@ export const HN_EXCLUSION_REASONS: Record<HeadNeckExclusion, string> = {
 };
 
 /** Muscles of the neck that the atlas files under the trunk or the shoulder (the head-and-neck region of the atlas does not hold them) but that every neck description names. */
-export const HN_EXTRA_MUSCLE = /^(?:left |right )?(?:platysma|levator scapulae|semispinalis cervicis|spinalis cervicis)$/i;
+export const HN_EXTRA_MUSCLE = /^(?:left |right )?(?:platysma|levator scapulae|semispinalis cervicis|spinalis cervicis|middle cervical ganglion|inferior cervical ganglion)$/i;
 
 /** The quiz system of an atlas structure of the head and neck, or why it is not asked. `name` is lower case without left/right; `system` is the atlas system. */
 /** Arteries of the brain (they belong to the brain quiz): the cerebral, cerebellar and brain-stem arteries and the circle of Willis. */
 export const HN_BRAIN_ARTERY = /cerebr|cerebell|basilar|communicating|callos|pontine|choroid|thalamo|splenial|frontobasal|(?:lateral|medial) occipital artery|(?:anterior|polar) temporal artery|temporal branch|central sulcus|central branch|labyrinth|striate|hypophys|calcarine|parieto|orbitofrontal|callosomarginal|prefrontal|insular|perforat|anterior inferior|posterior inferior/;
+/** The veins of the face and neck that the quiz asks (the other veins of the atlas belong to other regions). */
+export const HN_VEIN = /^(?:superficial temporal|maxillary|retromandibular|(?:anterior|posterior) branch of retromandibular|facial|common facial|deep facial|angular|posterior auricular|external jugular|anterior jugular|superior labial|inferior labial|lingual|supra-?orbital|supratrochlear) vein$/;
 export function headNeckSystem(name: string, system: string): {system: QuizSystem} | {exclusion: HeadNeckExclusion} {
   const n = name.toLowerCase().replace(/\b(left|right)\b/g, '').replace(/\s+/g, ' ').trim();
   switch (system) {
@@ -42,6 +44,8 @@ export function headNeckSystem(name: string, system: string): {system: QuizSyste
     case 'respiratory':
       return /inferior nasal concha/.test(n) ? {system: 'skeletal'} : {system: 'headorgan'};
     case 'digestive': return {system: 'headorgan'};
+    // the tonsils are organs of the mouth and throat; the other lymphatic structures belong to other quizzes
+    case 'lymphatic': return /tonsil$/.test(n) ? {system: 'headorgan'} : {exclusion: 'other-region'};
     // the pituitary and pineal glands belong to the brain quiz; the thyroid and parathyroid glands are organs of the neck
     case 'endocrine': return /pituitar|hypophys|pineal/.test(n) ? {exclusion: 'in-brain-region'} : {system: 'headorgan'};
     case 'integumentary':
@@ -60,17 +64,20 @@ export function headNeckSystem(name: string, system: string): {system: QuizSyste
       return /\bnerve\b|ganglion|plexus/.test(n) ? {system: 'nervous'} : {exclusion: 'in-brain-region'};
     case 'arterial':
       if (/^(?:common|internal) carotid artery$/.test(n)) return {exclusion: 'replaced-by-neck-vessel'};
-      if (/spinal artery/.test(n)) return {exclusion: 'other-region'};
+      if (/spinal artery/.test(n) && n !== 'anterior spinal artery') return {exclusion: 'other-region'};
       // every artery that is not an artery of the brain is asked (the branches of the external carotid artery and the other arteries of the head and neck as soon as the site draws them)
       return HN_BRAIN_ARTERY.test(n) ? {exclusion: 'in-brain-region'} : {system: 'arterial'};
     case 'venous':
-      return /^internal jugular vein$/.test(n) ? {exclusion: 'replaced-by-neck-vessel'} : {exclusion: 'other-region'};
+      if (/^internal jugular vein$/.test(n)) return {exclusion: 'replaced-by-neck-vessel'};
+      // the veins of the face and neck (the sinuses of the dura mater belong to the brain quiz)
+      return HN_VEIN.test(n) ? {system: 'venous'} : {exclusion: 'other-region'};
     default: return {exclusion: 'other-region'};
   }
 }
 
 /** Chinese names the main site's dictionary gets wrong or leaves general for head-and-neck structures (side word not included; the key is the English name without left/right). */
 export const HN_ZH: Record<string, string> = {
+  'palatine tonsil': '顎扁桃腺',   // the same word as the pharyngeal, tubal and lingual tonsils
   'superior branch of oculomotor nerve': '動眼神經上支',
   'inferior branch of oculomotor nerve': '動眼神經下支',
   'short ciliary nerve': '短睫神經',
@@ -112,14 +119,22 @@ export const HEADNECK_NERVES: Record<string, {zh: string; schematic?: boolean}> 
   'third occipital nerve': {zh: '第三枕神經', schematic: true},
   'lesser occipital nerve': {zh: '枕小神經', schematic: true},
   'great auricular nerve': {zh: '耳大神經', schematic: true},
+  // the trunk of the sympathetic chain and the trunks of the brachial plexus (also in the upper-limb quiz)
+  'sympathetic trunk': {zh: '交感神經幹'},
+  'superior trunk of brachial plexus': {zh: '臂神經叢上幹'},
+  'middle trunk of brachial plexus': {zh: '臂神經叢中幹'},
+  'inferior trunk of brachial plexus': {zh: '臂神經叢下幹'},
 };
 /** Nerve overlay meshes of the head and neck that are not asked: sympathetic structures run along the whole body, the roots and trunks of the brachial plexus belong to the upper-limb quiz. */
-export const HEADNECK_NERVE_OTHER = /sympathetic|spinal ganglion|root of spinal nerve|brachial plexus/i;
+export const HEADNECK_NERVE_OTHER = /sympathetic nerves|ganglia of sympathetic|spinal ganglion|root of spinal nerve|roots of brachial plexus|(?:anterior|posterior) division of .*trunk of brachial plexus|cord of brachial plexus/i;
 
 /** Where a structure lies in the head-and-neck quiz. `n` is the English name without left/right, lower case. */
 export function headNeckSection(n: string, system: QuizSystem): HeadNeckSection {
   // the fasciae of the neck (pretracheal, prevertebral, the carotid sheath) belong to the neck, not to the mouth
   if (/pretracheal|prevertebral|investing layer|carotid sheath|cervical fascia/.test(n)) return 'neck';
+  // the fossae and the orbit are spaces of the skull; the hard palate and the incisive foramen belong with the mouth and nose
+  if (/^(?:orbit|(?:anterior|middle|posterior) cranial fossa|infratemporal fossa|pterygopalatine fossa)$/.test(n)) return 'skull';
+  if (/^(?:hard palate|incisive foramen)$/.test(n)) return 'oral';
   if (system === 'nervous') return 'nerves';
   if (system === 'arterial' || system === 'venous') return 'vessels';
   if (system === 'space') return /suboccipital/.test(n) ? 'neck' : 'skull';

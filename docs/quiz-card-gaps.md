@@ -734,7 +734,7 @@
 
 ## 頭頸（Head and neck）
 
-### 骨骼：124 / 151 項資料完整
+### 骨骼：150 / 177 項資料完整
 
 - 舌骨（Hyoid bone）：缺 附著肌肉
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
@@ -773,7 +773,7 @@
 - 莖突咽肌（stylopharyngeus）：缺 血液供應
 - 上咽縮肌（superior pharyngeal constrictor）：缺 血液供應
 
-### 神經：39 / 83 項資料完整
+### 神經：42 / 89 項資料完整
 
 - 前篩神經（anterior ethmoidal nerve）：缺 主要分支
 - 睫狀神經節（ciliary ganglion）：缺 主要分支
@@ -814,23 +814,27 @@
 - 舌下神經（第十二對腦神經）（hypoglossal nerve (XII)）：缺 主要分支
 - 外旋神經（第六對腦神經）（abducens nerve (VI)）：缺 主要分支
 - 滑車神經（第四對腦神經）（trochlear nerve (IV)）：缺 主要分支
+- 臂神經叢上幹（superior trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
+- 臂神經叢中幹（middle trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
+- 臂神經叢下幹（inferior trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
 - 枕下神經（suboccipital nerve）：缺 主要分支
 - 枕大神經（greater occipital nerve）：缺 主要分支
 - 第三枕神經（third occipital nerve）：缺 主要分支
 - 枕小神經（lesser occipital nerve）：缺 主要分支
 - 耳大神經（great auricular nerve）：缺 主要分支
 
-### 動脈：31 / 34 項資料完整
+### 動脈：31 / 35 項資料完整
 
+- 前脊髓動脈（Anterior spinal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂後動脈（posterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頸淺動脈（superficial cervical artery）：缺 主要分支
 
-### 靜脈：1 / 1 項資料完整
+### 靜脈：18 / 18 項資料完整
 
 （全部完整）
 
-### 頭頸器官構造：66 / 91 項資料完整
+### 頭頸器官構造：75 / 100 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明
@@ -870,7 +874,7 @@
 
 ## 頭（Head）
 
-### 骨骼：124 / 151 項資料完整
+### 骨骼：150 / 177 項資料完整
 
 - 舌骨（Hyoid bone）：缺 附著肌肉
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
@@ -909,7 +913,7 @@
 - 莖突咽肌（stylopharyngeus）：缺 血液供應
 - 上咽縮肌（superior pharyngeal constrictor）：缺 血液供應
 
-### 神經：39 / 83 項資料完整
+### 神經：42 / 89 項資料完整
 
 - 前篩神經（anterior ethmoidal nerve）：缺 主要分支
 - 睫狀神經節（ciliary ganglion）：缺 主要分支
@@ -950,23 +954,27 @@
 - 舌下神經（第十二對腦神經）（hypoglossal nerve (XII)）：缺 主要分支
 - 外旋神經（第六對腦神經）（abducens nerve (VI)）：缺 主要分支
 - 滑車神經（第四對腦神經）（trochlear nerve (IV)）：缺 主要分支
+- 臂神經叢上幹（superior trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
+- 臂神經叢中幹（middle trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
+- 臂神經叢下幹（inferior trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
 - 枕下神經（suboccipital nerve）：缺 主要分支
 - 枕大神經（greater occipital nerve）：缺 主要分支
 - 第三枕神經（third occipital nerve）：缺 主要分支
 - 枕小神經（lesser occipital nerve）：缺 主要分支
 - 耳大神經（great auricular nerve）：缺 主要分支
 
-### 動脈：31 / 34 項資料完整
+### 動脈：31 / 35 項資料完整
 
+- 前脊髓動脈（Anterior spinal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂後動脈（posterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頸淺動脈（superficial cervical artery）：缺 主要分支
 
-### 靜脈：1 / 1 項資料完整
+### 靜脈：18 / 18 項資料完整
 
 （全部完整）
 
-### 頭頸器官構造：66 / 91 項資料完整
+### 頭頸器官構造：75 / 100 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明
@@ -1006,7 +1014,7 @@
 
 ## 頸（Neck）
 
-### 骨骼：124 / 151 項資料完整
+### 骨骼：150 / 177 項資料完整
 
 - 舌骨（Hyoid bone）：缺 附著肌肉
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
@@ -1045,7 +1053,7 @@
 - 莖突咽肌（stylopharyngeus）：缺 血液供應
 - 上咽縮肌（superior pharyngeal constrictor）：缺 血液供應
 
-### 神經：39 / 83 項資料完整
+### 神經：42 / 89 項資料完整
 
 - 前篩神經（anterior ethmoidal nerve）：缺 主要分支
 - 睫狀神經節（ciliary ganglion）：缺 主要分支
@@ -1086,23 +1094,27 @@
 - 舌下神經（第十二對腦神經）（hypoglossal nerve (XII)）：缺 主要分支
 - 外旋神經（第六對腦神經）（abducens nerve (VI)）：缺 主要分支
 - 滑車神經（第四對腦神經）（trochlear nerve (IV)）：缺 主要分支
+- 臂神經叢上幹（superior trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
+- 臂神經叢中幹（middle trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
+- 臂神經叢下幹（inferior trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
 - 枕下神經（suboccipital nerve）：缺 主要分支
 - 枕大神經（greater occipital nerve）：缺 主要分支
 - 第三枕神經（third occipital nerve）：缺 主要分支
 - 枕小神經（lesser occipital nerve）：缺 主要分支
 - 耳大神經（great auricular nerve）：缺 主要分支
 
-### 動脈：31 / 34 項資料完整
+### 動脈：31 / 35 項資料完整
 
+- 前脊髓動脈（Anterior spinal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂後動脈（posterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頸淺動脈（superficial cervical artery）：缺 主要分支
 
-### 靜脈：1 / 1 項資料完整
+### 靜脈：18 / 18 項資料完整
 
 （全部完整）
 
-### 頭頸器官構造：66 / 91 項資料完整
+### 頭頸器官構造：75 / 100 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明
@@ -1166,7 +1178,7 @@
 
 （全部完整）
 
-### 神經：14 / 21 項資料完整
+### 神經：17 / 24 項資料完整
 
 - 大內臟神經（greater splanchnic nerve）：缺 來源、走向、主要分支、支配範圍
 - 小內臟神經（lesser splanchnic nerve）：缺 來源、走向、主要分支、支配範圍
@@ -1176,7 +1188,7 @@
 - 薦交感神經幹（sacral sympathetic trunk）：缺 來源、走向、主要分支、支配範圍
 - 髂腹股溝神經（ilio-inguinal nerve）：缺 來源、走向、主要分支、支配範圍
 
-### 動脈：23 / 52 項資料完整
+### 動脈：30 / 59 項資料完整
 
 - 腹腔動脈幹（Celiac artery）：缺 來源、走向、主要分支、供應範圍
 - 肋下動脈（subcostal artery）：缺 主要分支
@@ -1208,7 +1220,7 @@
 - 淺旋髂動脈（superficial circumflex iliac artery）：缺 來源、走向、主要分支、供應範圍
 - 左胃動脈食道支（Esophageal branch of left gastric artery）：缺 主要分支
 
-### 靜脈：9 / 36 項資料完整
+### 靜脈：11 / 38 項資料完整
 
 - 左門靜脈（Left portal vein）：缺 來源、走向、主要分支、引流範圍
 - 右門靜脈（Right portal vein）：缺 來源、走向、主要分支、引流範圍
@@ -1238,7 +1250,7 @@
 - 卵巢靜脈（ovarian vein）：缺 主要分支
 - 淺旋髂靜脈（superficial circumflex iliac vein）：缺 主要分支
 
-### 腹盆器官構造：16 / 30 項資料完整
+### 腹盆器官構造：63 / 78 項資料完整
 
 - 胰臟（Pancreas）：缺 說明
 - 胰管（Pancreatic duct）：缺 說明
@@ -1254,6 +1266,7 @@
 - 小腸繫膜（Mesentery of small intestine）：缺 說明
 - 腹直肌鞘（Rectus sheath）：缺 說明
 - 主動脈裂孔（Aortic hiatus）：缺 說明
+- 肝（Liver）：缺 資料卡
 
 ## 骨盆與會陰（Pelvis and perineum）
 
@@ -1276,15 +1289,17 @@
 - 尿道外括約肌（External urethral sphincter）：缺 起點、止點、作用、神經支配、血液供應
 - 會陰深橫肌（deep transverse perineal muscle）：缺 起點、止點、作用、神經支配、血液供應
 
-### 神經：8 / 13 項資料完整
+### 神經：10 / 17 項資料完整
 
 - 薦神經叢（sacral plexus）：缺 來源、走向、主要分支、支配範圍
 - 閉孔神經後支（posterior branch of obturator nerve）：缺 來源、走向、主要分支、支配範圍
 - 閉孔神經前支（anterior branch of obturator nerve）：缺 來源、走向、主要分支、支配範圍
 - 梨狀肌神經（nerve to piriformis muscle）：缺 來源、走向、主要分支、支配範圍
 - 陰部神經（pudendal nerve）：缺 來源、走向、主要分支、支配範圍
+- 薦交感神經幹（sacral sympathetic trunk）：缺 來源、走向、主要分支、支配範圍
+- 坐骨神經（sciatic nerve）：缺 來源、走向、主要分支、支配範圍
 
-### 動脈：8 / 12 項資料完整
+### 動脈：10 / 14 項資料完整
 
 - 陰莖背動脈（dorsal artery of penis）：缺 來源、走向、主要分支、供應範圍
 - 上直腸動脈（Superior rectal artery）：缺 主要分支
@@ -1304,7 +1319,7 @@
 - 卵巢靜脈（ovarian vein）：缺 主要分支
 - 子宮靜脈（uterine vein）：缺 來源、走向、主要分支、引流範圍
 
-### 腹盆器官構造：62 / 74 項資料完整
+### 腹盆器官構造：67 / 81 項資料完整
 
 - 提肛肌腱弓（Tendinous arch of levator ani）：缺 說明
 - 直腸（Rectum）：缺 說明
@@ -1318,6 +1333,8 @@
 - 陰莖腳（crus of penis）：缺 說明
 - 尿道球腺（bulbourethral gland）：缺 說明
 - 旁尿道腺開口（opening of paraurethral duct）：缺 說明
+- 子宮（Uterus）：缺 資料卡
+- 輸卵管（uterine tube）：缺 資料卡
 
 ### 關節構造：9 / 11 項資料完整
 

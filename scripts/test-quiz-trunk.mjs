@@ -19,7 +19,8 @@ for (const id of regions) {
   assert.ok(QUIZ_REGION_IDS.includes(id)); assert.equal(regionOfHash(region.hash), id); assert.equal(region.file, `quiz-${id}.json`);
   const catalogue = JSON.parse(fs.readFileSync(`public/models/${region.file}`, 'utf8')), report = JSON.parse(fs.readFileSync(`.sites-runtime/quiz-${id}-report.json`, 'utf8'));
   assert.equal(catalogue.region, id);
-  assert.equal(catalogue.structures.length, report.asked.length, `${id}: catalogue and report agree`);
+  const copiedIn = catalogue.structures.filter(s => s.imported).length; // copied in from the organ detail catalogues (app/quiz/trunk-core.ts), not in the report
+  assert.equal(catalogue.structures.length - copiedIn, report.asked.length, `${id}: catalogue and report agree`);
   // the female copies of structures the male atlas holds are context of a female scene (never asked): the checks of the pool leave them out, the scene checks keep them
   const full = {...catalogue}, contextOnly = catalogue.structures.filter(s => s.contextOnly);
   catalogue.structures = catalogue.structures.filter(s => !s.contextOnly);
