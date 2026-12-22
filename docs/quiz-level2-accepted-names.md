@@ -1,7 +1,7 @@
 # Quiz 第三級額外接受的答案
 
 此檔由 `node scripts/report-quiz-accepted-names.mjs` 產生，請勿手改。除了構造自己的英文名、中文名、括號內別名與同義詞表（`app/quiz/synonyms.ts`，列在 REVIEW_LOG）之外，第三級與學習關卡還接受下列寫法；群名只算「接近」並列入錯題。左右兩側同一規則，只列一側。
-合計 295 個構造有額外接受的寫法。
+合計 355 個構造有額外接受的寫法。
 
 
 ## 下肢（lower）：40 個構造
@@ -316,7 +316,7 @@
 | Left carotid triangle | 左頸動脈三角 | 左carotid triangle |  |
 | Left submandibular triangle | 左下頜下三角 | 左submandibular triangle |  |
 
-## 腹部（abdomen）：26 個構造
+## 腹部（abdomen）：77 個構造
 
 | 題目 | 中文 | 也接受 | 只算接近 |
 | --- | --- | --- | --- |
@@ -346,8 +346,59 @@
 | Right least splanchnic nerve | 右最小內臟神經 |  | thoracic splanchnic nerve |
 | Right lumbar part of sympathetic trunk | 右交感神經幹腰段 | sympathetic trunk（整條肌肉） |  |
 | Esophageal branch of left gastric artery | 左胃動脈食道支 | Left esophageal branch of gastric artery |  |
+| Superficial inguinal ring | 淺腹股溝環 | Superficial inguinal ring |  |
+| Cremaster | 提睪肌 | Cremaster |  |
+| Tunica vaginalis | 睪丸鞘膜 | Tunica vaginalis |  |
+| Tunica albuginea of testis | 睪丸白膜 | Tunica albuginea of testis |  |
+| Deep inguinal ring | 深腹股溝環 | Deep inguinal ring |  |
+| Spermatic cord | 精索 | Spermatic cord |  |
+| Ductus deferens | 輸精管 | Ductus deferens |  |
+| Pampiniform venous plexus | 蔓狀靜脈叢 | Pampiniform venous plexus |  |
+| Cremasteric artery | 提睪肌動脈 | Cremasteric artery |  |
+| Cremasteric vein | 提睪肌靜脈 | Cremasteric vein |  |
+| Transversalis fascia | 腹橫筋膜 | Transversalis fascia |  |
+| Right semilunar line | 右半月線 | 右semilunar line |  |
+| Right tendinous intersections | 右腱劃 | 右tendinous intersections |  |
+| Right psoas minor | 右腰小肌 | 右psoas minor |  |
+| Greater omentum | 大網膜 | Greater omentum |  |
+| Median umbilical ligament | 正中臍韌帶 | Median umbilical ligament |  |
+| Medial umbilical ligament | 內側臍韌帶 | Medial umbilical ligament |  |
+| Median umbilical fold | 正中臍襞 | Median umbilical fold |  |
+| Medial umbilical fold | 內側臍襞 | Medial umbilical fold |  |
+| Lateral umbilical fold | 外側臍襞 | Lateral umbilical fold |  |
+| Right lobe of liver | 肝右葉 | 右lobe of liver |  |
+| Quadrate lobe of liver | 肝方形葉 | Quadrate lobe of liver |  |
+| Bare area of liver | 肝裸區 | Bare area of liver |  |
+| Coronary ligament of liver | 肝冠狀韌帶 | Coronary ligament of liver |  |
+| Right triangular ligament | 右三角韌帶 | 右triangular ligament |  |
+| Falciform ligament | 鐮狀韌帶 | Falciform ligament |  |
+| Round ligament of liver | 肝圓韌帶 | Round ligament of liver |  |
+| Ligamentum venosum | 靜脈韌帶 | Ligamentum venosum |  |
+| Bile duct (common bile duct) | 膽管 | Bile duct (common bile duct) |  |
+| Cystic artery | 膽囊動脈 | Cystic artery |  |
+| Calot's triangle (cystohepatic triangle) | 膽囊三角（卡洛三角） | Calot's triangle (cystohepatic triangle) |  |
+| Major duodenal papilla | 大十二指腸乳突 | Major duodenal papilla |  |
+| Minor duodenal papilla | 小十二指腸乳突 | Minor duodenal papilla |  |
+| Hepatopancreatic ampulla (ampulla of Vater) | 肝胰壺腹 | Hepatopancreatic ampulla (ampulla of Vater) |  |
+| Supraduodenal artery | 上十二指腸動脈 | Supraduodenal artery |  |
+| Short gastric arteries | 短胃動脈 | Short gastric arteries |  |
+| Posterior gastric artery | 後胃動脈 | Posterior gastric artery |  |
+| Haustra of colon | 結腸袋 | Haustra of colon |  |
+| Omental (epiploic) appendices | 腸脂垂 | Omental (epiploic) appendices |  |
+| Jejunal arteries | 空腸動脈 | Jejunal arteries |  |
+| Inferior mesenteric ganglion | 下腸繫膜神經節 | Inferior mesenteric ganglion |  |
+| Central tendon of diaphragm | 橫膈中央肌腱 | Central tendon of diaphragm |  |
+| Right crus of diaphragm | 橫膈右腳 | 右crus of diaphragm |  |
+| Medial arcuate ligament | 內側弓狀韌帶 | Medial arcuate ligament |  |
+| Lateral arcuate ligament | 外側弓狀韌帶 | Lateral arcuate ligament |  |
+| Left renal columns | 左腎柱 | 左renal columns |  |
+| Left renal pyramids | 左腎錐體 | 左renal pyramids |  |
+| Left renal papillae | 左腎乳頭 | 左renal papillae |  |
+| Left minor calyces | 左腎小盞 | 左minor calyces |  |
+| Left major calyces | 左腎大盞 | 左major calyces |  |
+| Liver | 肝 | Liver |  |
 
-## 骨盆與會陰（pelvis）：7 個構造
+## 骨盆與會陰（pelvis）：16 個構造
 
 | 題目 | 中文 | 也接受 | 只算接近 |
 | --- | --- | --- | --- |
@@ -358,4 +409,13 @@
 | Deep part of external anal sphincter | 肛門外括約肌深部 |  | external anal sphincter（整條肌肉，必須寫頭） |
 | Right infundibulum of uterine tube | 右輸卵管漏斗 | 右輸卵管漏斗部 |  |
 | Left levator ani | 左提肛肌 | 左肌肉（levator ani） |  |
+| Anal canal | 肛管 | Anal canal |  |
+| Middle rectal artery | 中直腸動脈 | Middle rectal artery |  |
+| Inferior rectal artery | 下直腸動脈 | Inferior rectal artery |  |
+| Ejaculatory ducts | 射精管 | Ejaculatory ducts |  |
+| Isthmus of uterus | 子宮峽 | Isthmus of uterus |  |
+| Anterior vaginal fornix | 前陰道穹窿 | Anterior vaginal fornix |  |
+| Posterior vaginal fornix | 後陰道穹窿 | Posterior vaginal fornix |  |
+| Uterus | 子宮 | Uterus |  |
+| Left uterine tube | 左輸卵管 | 左uterine tube |  |
 

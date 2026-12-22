@@ -272,6 +272,14 @@ for (const region of Object.keys(QUIZ_REGIONS)) {
         positions: bin.subarray(mesh.positions, mesh.positions + mesh.vertexCount * 12), normals: bin.subarray(mesh.normals, mesh.normals + mesh.vertexCount * 6), indices: bin.subarray(mesh.indices, mesh.indices + mesh.indexCount * 4)});
       earReport.asked.push({name: p.en, chinese: p.zh, group: p.group, system: systemOf(p)});
     }
+    // the cochlea has no mesh of its own in the ear model: one question drawn as its two bony canals, and a tap on either is right (QuizStructure.parts, as the levator ani of the pelvis; owner 2026-12-21)
+    const canals = ['scala-vestibuli', 'scala-tympani'].map(key => [...structures.values()].find(x => x.meshIds.includes(`ear:${key}`)));
+    if (canals.some(c => !c)) throw Error('ear quiz: a canal of the cochlea is not asked');
+    const cochleaId = groupId('ear', 'Cochlea');
+    structures.set(cochleaId, {id: cochleaId, name: 'Cochlea', chinese: '耳蝸', system: 'ear', side: 'midline', sections: ['bony'], meshIds: [], parts: canals.map(c => c.id),
+      bounds: [0, 1].map(k => [0, 1, 2].map(i => (k ? Math.max : Math.min)(...canals.map(c => c.bounds[k][i])))), source: 'Ear atlas', layer: canals[0].layer, exactNames: true,
+      cardFields: [{label: '組成', zh: canals.map(c => c.chinese).join('、'), en: canals.map(c => c.name).join('; ')}]});
+    earReport.asked.push({name: 'Cochlea', chinese: '耳蝸', group: 'bony', system: 'ear', parts: canals.map(c => c.name)});
     fs.mkdirSync(new URL('.sites-runtime/', root), {recursive: true});
     fs.writeFileSync(new URL('.sites-runtime/quiz-ear-report.json', root), JSON.stringify({reasons: {'no-mesh': '沒有網格：只有資訊卡（選取時只標示相鄰的真實構造）', schematic: '示意管道：位置與大小為估算，測驗只用真實網格', 'bone-surface-mark': '標在骨面上的色塊，不是獨立的構造'}, ...earReport}, null, 1));
   }
@@ -681,4 +689,6 @@ for (const region of Object.keys(QUIZ_REGIONS)) {
 }
 for (const g of ['shoulder', 'arm', 'hand', 'lower', 'pelvis', 'head', 'trunk']) for (const def of SPACES.filter(d => d.group === g && !SPACE_REGION[g])) for (const side of ['left', 'right']) spaceReport.push({id: def.id, en: def.en, zh: def.zh, side, region: null, group: g, reason: 'not-limb', members: [], notDrawn: []});
 fs.writeFileSync(new URL('.sites-runtime/quiz-spaces-report.json', root), JSON.stringify(spaceReport, null, 1));
+// the organ detail structures that the abdomen and the pelvis ask by default are copied into their catalogues (app/quiz/trunk-core.ts)
+if (!onlyRegion || onlyRegion === 'abdomen' || onlyRegion === 'pelvis') { const {importTrunkStructures} = await import('./lib/trunk-quiz-imports.mjs'); summary.push(...(await importTrunkStructures(models, output)).filter(l => /copied in|whole/.test(l))); }
 console.log('Quiz catalogues — ' + summary.join('; ') + '.');

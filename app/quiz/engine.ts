@@ -1,7 +1,7 @@
 import type {QuizStructure} from './catalogue';
 
 /** Level 1 records the structure that was picked; levels 2 and 3 record the typed name and how it was judged (a close answer is not scored as correct but is shown with its correct spelling). */
-export type QuizAnswer = {targetId: string; pickedId: string | null; correct: boolean; typed?: string; result?: 'correct' | 'close' | 'wrong' | 'skipped'; relation?: 'typed-part' | 'typed-whole'; relatedName?: string; /** A handwritten answer: how the student graded it (全對 / 部分對 / 錯 / 不知道); a partly right one scores 0.5 and goes to the mistakes. */ hand?: 'correct' | 'partial' | 'wrong' | 'unknown'; /** Key of the handwriting picture in this browser's IndexedDB. */ inkKey?: string};
+export type QuizAnswer = {targetId: string; pickedId: string | null; correct: boolean; typed?: string; result?: 'correct' | 'close' | 'wrong' | 'skipped'; relation?: 'typed-part' | 'typed-whole'; relatedName?: string; /** A handwritten answer: how the student graded it (全對 / 部分對 / 錯 / 不知道); a partly right one scores 0.5 and goes to the mistakes. */ hand?: 'correct' | 'partial' | 'wrong' | 'unknown'; /** Key of the handwriting picture in this browser's IndexedDB. */ inkKey?: string; /** 逐字練習: the wrong letters typed and the hints used for this name. */ letters?: {wrong: number; hints: number}};
 export interface QuizSession {queue: string[]; answers: QuizAnswer[]}
 
 function shuffled<T>(values: readonly T[], random: () => number) {
@@ -48,6 +48,12 @@ export function recordHand(session: QuizSession, index: number, hand: 'correct' 
   if (index !== session.answers.length || !session.queue[index]) return session;
   const result = hand === 'correct' ? 'correct' : hand === 'partial' ? 'close' : hand === 'unknown' ? 'skipped' : 'wrong';
   return {...session, answers: [...session.answers, {targetId: session.queue[index], pickedId: null, correct: hand === 'correct', result, hand, inkKey}]};
+}
+
+/** A name typed letter by letter (逐字練習): right when typed to the end without 提示 (wrong letters are counted, not scored), close with 提示, skipped after 顯示答案. */
+export function recordLetters(session: QuizSession, index: number, typed: string, run: {wrong: number; hints: number}, result: 'correct' | 'close' | 'skipped'): QuizSession {
+  if (index !== session.answers.length || !session.queue[index]) return session;
+  return {...session, answers: [...session.answers, {targetId: session.queue[index], pickedId: null, correct: result === 'correct', typed: result === 'skipped' ? undefined : typed, result, letters: {wrong: run.wrong, hints: run.hints}}]};
 }
 
 /** A session made of chosen structures (the saved mistakes), in random order. */

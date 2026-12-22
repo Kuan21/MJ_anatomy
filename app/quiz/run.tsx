@@ -18,7 +18,10 @@ export default function QuizRun() {
     if (!done || recorded.current || !plan) return;
     recorded.current = true;
     const answered = results.reduce((n, r) => n + r.answered, 0);
-    if (answered > 0) addHistory({kind: 'quiz', scope: plan.blocks.map(b => QUIZ_REGIONS[b.region].label).join('、'), count: answered, score: results.reduce((n, r) => n + r.correct, 0), seconds: Math.round((Date.now() - startedAt.current) / 1000)});
+    // a run answered only in 逐字練習 is kept as such, with its wrong letters
+    const letters = results.reduce((n, r) => n + (r.letters?.questions ?? 0), 0), wrong = results.reduce((n, r) => n + (r.letters?.wrong ?? 0), 0);
+    if (answered > 0) addHistory({kind: 'quiz', scope: plan.blocks.map(b => QUIZ_REGIONS[b.region].label).join('、'), count: answered, score: results.reduce((n, r) => n + r.correct, 0), seconds: Math.round((Date.now() - startedAt.current) / 1000),
+      ...(letters === answered ? {mode: 'letters' as const, wrong} : {})});
   }, [done, plan, results]);
   if (!plan) return <main className="quiz-app quiz-hub" lang="zh-Hant"><header className="quiz-header"><a className="quiz-back" href="#/quiz"><ArrowLeft size={18}/><span>Quiz 設定</span></a><ModeNav current="quiz"/><span/></header>
     <div className="quiz-hub-content"><section className="quiz-intro quiz-hub-intro"><h1>找不到這次的設定</h1><p>請回到設定畫面重新開始。</p><a className="quiz-primary quiz-link-button" href="#/quiz">回到 Quiz 設定</a></section></div></main>;

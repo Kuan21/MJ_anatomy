@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1518,
+  "have": 1519,
   "findability": 0,
-  "missing": 894,
+  "missing": 893,
   "landmark": 191,
   "noise": 650
  },
@@ -4665,14 +4665,6 @@
      "system": "skeletal"
     },
     {
-     "term": "soft palate",
-     "zh": "軟顎",
-     "kind": "exact",
-     "model": "Soft palate",
-     "source": "paokao",
-     "system": "connective"
-    },
-    {
      "term": "sternocleidomastoid",
      "zh": "胸鎖乳突肌",
      "kind": "exact",
@@ -4920,6 +4912,10 @@
      "zh": "控制喉"
     },
     {
+     "term": "soft palate",
+     "zh": "軟顎"
+    },
+    {
      "term": "coccygeal",
      "zh": "尾椎"
     },
@@ -5138,6 +5134,14 @@
      "kind": "exact",
      "model": "Hyo-epiglottic ligament",
      "source": "atlas",
+     "system": "connective"
+    },
+    {
+     "term": "aryepiglottic ligament",
+     "zh": null,
+     "kind": "contained",
+     "model": "Right aryepiglottic fold",
+     "source": "paokao",
      "system": "connective"
     },
     {
@@ -5381,10 +5385,6 @@
     },
     {
      "term": "vocal cord",
-     "zh": null
-    },
-    {
-     "term": "aryepiglottic ligament",
      "zh": null
     },
     {
@@ -12901,14 +12901,6 @@
      "system": "skeletal"
     },
     {
-     "term": "Nasal cavity",
-     "zh": "鼻腔",
-     "kind": "exact",
-     "model": "Right nasal cavity",
-     "source": "paokao",
-     "system": "connective"
-    },
-    {
      "term": "Greater palatine foramen",
      "zh": "腭大孔",
      "kind": "exact",
@@ -13610,6 +13602,10 @@
     {
      "term": "emissary v",
      "zh": "導靜脈"
+    },
+    {
+     "term": "Nasal cavity",
+     "zh": "鼻腔"
     },
     {
      "term": "roof of oral cavity",
@@ -17773,6 +17769,22 @@
      "system": "muscular"
     },
     {
+     "term": "Palatoglossal arch",
+     "zh": "顎舌弓",
+     "kind": "exact",
+     "model": "Right palatoglossal arch",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
+     "term": "Palatopharyngeal arch",
+     "zh": "顎咽弓",
+     "kind": "exact",
+     "model": "Right palatopharyngeal arch",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "Palatopharyngeus m",
      "zh": null,
      "kind": "exact",
@@ -18285,14 +18297,6 @@
      "system": "lymphatic"
     },
     {
-     "term": "soft palate",
-     "zh": "軟顎",
-     "kind": "exact",
-     "model": "Soft palate",
-     "source": "paokao",
-     "system": "connective"
-    },
-    {
      "term": "uvula",
      "zh": "懸雍垂",
      "kind": "contained",
@@ -18334,14 +18338,6 @@
     {
      "term": "Levator veli palatine m",
      "zh": null
-    },
-    {
-     "term": "Palatoglossal arch",
-     "zh": "顎舌弓"
-    },
-    {
-     "term": "Palatopharyngeal arch",
-     "zh": "顎咽弓"
     },
     {
      "term": "Glossalpharyngeal n",
@@ -18442,6 +18438,10 @@
     {
      "term": "cn ix, glossopharyngeal n",
      "zh": "舌咽神經"
+    },
+    {
+     "term": "soft palate",
+     "zh": "軟顎"
     },
     {
      "term": "vagus nerve, cnx",

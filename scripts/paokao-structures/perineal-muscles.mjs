@@ -6,6 +6,7 @@
 // structure it covers. The paths are measured on the meshes (the crura and bulbs, the hip bone, the vagina or the root of the penis), not typed in: the female structures follow the clitoral
 // complex wherever scripts/lib/clitoris-place.mjs puts it. The male ones follow the corpus cavernosum and the corpus spongiosum of the atlas.
 import {sub, add, mul, unit, len, lerp, cross, dot} from '../lib/paokao-util.mjs';
+import {PERINEUM_Y} from '../lib/vagina-tube.mjs';
 
 const SIDES = [{w: 'Right', l: 'right', sx: -1, zh: '右'}, {w: 'Left', l: 'left', sx: 1, zh: '左'}];
 const P = (x, y, z) => [x, y, z];
@@ -137,7 +138,7 @@ export default function perinealMuscles(U, prior) {
         const [z0, z1] = extent(bulb, 2); bulbSl = slices(bulb, 2, z1, z0, 6);   // front first (the bulb lies behind the shaft)
       }
       // perineal body for this side: just in front of the anus, at the height of the lower end of the vagina / the bulb of the penis, 4 mm to this side of the midline
-      const pbY = female ? (extentY(vag)[0] + .006) : (bulbSl.reduce((m, s) => Math.min(m, s.c[1]), 1) + .002), pbZ = female ? Math.max(anusFront + .012, -.052) : bulbBack - .006;
+      const pbY = female ? (PERINEUM_Y + .006) : (bulbSl.reduce((m, s) => Math.min(m, s.c[1]), 1) + .002), pbZ = female ? Math.max(anusFront + .012, -.052) : bulbBack - .006;
       const PB = P(sx * .004, pbY, pbZ);
       // ---- ischiocavernosus: from the tuberosity along the ramus onto the lower and medial face of the crus, ending a little before the body of the clitoris / the union of the crura
       const run = crusSl.slice(1, crusSl.length - 1);

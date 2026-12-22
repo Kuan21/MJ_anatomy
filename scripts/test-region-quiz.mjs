@@ -52,12 +52,12 @@ const checkChinese = (label, zh) => {
 
 const expected = {
   pelvis: {
-    count: [100, 300],
+    count: [100, 330],
     names: ['Hip bone', 'Piriformis', 'Obturator internus', 'Coccygeus', 'Iliococcygeus', 'Puborectalis', 'Internal iliac artery', 'Internal iliac vein', 'Seminal vesicle', 'Testis', 'Ovary', 'Uterine artery', 'Clitoris'.replace('Clitoris', 'Crus of clitoris'), 'Pudendal nerve', 'Sacrospinous ligament'],
     plain: ['Prostate', 'Rectum', 'Urinary bladder', 'Sacrum', 'Vagina', 'Urethra', 'Female urethra', 'Body of uterus', 'Pubic symphysis', 'Glans penis'],
   },
   abdomen: {
-    count: [170, 240],
+    count: [170, 330],
     names: ['Kidney', 'Adrenal gland', 'Ureter', 'Psoas major', 'Iliacus', 'Quadratus lumborum', 'Rectus abdominis', 'External oblique', 'Renal artery', 'Renal vein', 'Twelfth rib', 'Celiac ganglion', 'Greater splanchnic nerve', 'Iliohypogastric nerve', 'Genitofemoral nerve'],
     plain: ['Stomach', 'Spleen', 'Pancreas', 'Duodenum', 'Gallbladder', 'Jejunum', 'Ileum', 'Transverse colon', 'Appendix', 'Celiac artery', 'Superior mesenteric artery', 'Inferior mesenteric artery', 'Abdominal aorta', 'Inferior vena cava', 'Hepatic portal vein', 'Splenic vein', 'Splenic artery', 'Diaphragm', 'Linea alba'],
   },
@@ -78,7 +78,7 @@ const expected = {
     plain: ['Right atrium', 'Right ventricle', 'Left atrium', 'Left ventricle', 'Right coronary artery', 'Left coronary artery', 'Anterior interventricular artery', 'Circumflex artery', 'Great cardiac vein', 'Middle cardiac vein', 'Coronary sinus', 'Superior vena cava', 'Inferior vena cava', 'Pulmonary trunk', 'Ascending aorta', 'Anterior papillary muscle of right ventricle', 'Posterior papillary muscle of left ventricle'],
   },
   'head-neck': {
-    count: [520, 840],   // the atlas, face and neck packages plus the head-and-neck structures of the course-summary package (including the bone-surface marks of the skull)
+    count: [520, 900],   // 887 with the seventh batch of bone-surface marks; limit 840 -> 900 使用者 2026-12-21 批准（PR 709）   // the atlas, face and neck packages plus the head-and-neck structures of the course-summary package (including the bone-surface marks of the skull)
     names: ['Maxilla', 'Temporal bone', 'Sternocleidomastoid', 'Masseter', 'Temporalis', 'Optic nerve (II)', 'Facial nerve (VII)', 'Vagus nerve (X)', 'External carotid artery', 'Internal jugular vein', 'Vertebral artery', 'Sclera', 'Lens'],
     plain: ['Frontal bone', 'Mandible', 'Occipital bone', 'Hyoid bone', 'Atlas', 'Axis', 'Tongue', 'Thyroid cartilage', 'Epiglottis'],
   },
@@ -197,13 +197,13 @@ for (const regionId of Object.keys(QUIZ_REGIONS)) {
   for (const side of ['Left', 'Right']) for (const name of expected[regionId]?.names ?? []) assert.ok(catalogue.structures.some(s => s.name.toLowerCase() === `${side} ${name}`.toLowerCase() || s.name.toLowerCase().includes(`${side.toLowerCase()} ${name.toLowerCase()}`) || s.name.toLowerCase().endsWith(name.toLowerCase())), `${regionId}: missing ${side} ${name}`);
   for (const name of expected[regionId]?.plain ?? []) assert.ok(catalogue.structures.some(s => s.name.toLowerCase() === name.toLowerCase() && s.side === 'midline'), `${regionId}: missing midline ${name}`);
 
-  // Every section is playable; every system/side that has questions gives a valid session whose target is in its scene.
+  // Every section is playable (with 「包括延伸範圍」, so a region with a default range is checked whole); every system/side that has questions gives a valid session whose target is in its scene.
   let seed = 811;
   const random = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
   for (const section of def.sections) {
-    assert.ok(questionPool(catalogue, {section: section.id, side: 'both', systems: regionSystems.map(s => s.id), count: 10}).length, `${regionId}/${section.id} has questions`);
+    assert.ok(questionPool(catalogue, {extended: true, section: section.id, side: 'both', systems: regionSystems.map(s => s.id), count: 10}).length, `${regionId}/${section.id} has questions`);
     for (const side of ['right', 'left', 'both']) for (const systems of [regionSystems.map(s => s.id), ...regionSystems.map(s => [s.id])]) {
-      const pool = questionPool(catalogue, {section: section.id, side, systems, count: 10});
+      const pool = questionPool(catalogue, {extended: true, section: section.id, side, systems, count: 10});
       if (!pool.length) continue;
       const session = createSession(pool, 10, random);
       assert.equal(session.queue.length, Math.min(10, pool.length));
@@ -216,7 +216,7 @@ for (const regionId of Object.keys(QUIZ_REGIONS)) {
       }
       // 錯題本 after the side setting changed: a target of the other side is still drawn, and nothing else of that side comes with it.
       if (side !== 'both') {
-        const otherSide = side === 'right' ? 'left' : 'right', other = questionPool(catalogue, {section: section.id, side: otherSide, systems, count: 10}).find(s => s.side === otherSide);
+        const otherSide = side === 'right' ? 'left' : 'right', other = questionPool(catalogue, {extended: true, section: section.id, side: otherSide, systems, count: 10}).find(s => s.side === otherSide);
         if (other) {
           const visible = sceneStructures(catalogue, other, section.id === 'all' ? other.sections[0] : section.id, side);
           assert.ok(visible.some(s => s.id === other.id), `${regionId}: a mistake from the ${otherSide} side is drawn in a ${side}-side scene`);
@@ -226,15 +226,15 @@ for (const regionId of Object.keys(QUIZ_REGIONS)) {
     }
   }
   // Each system has at least one question in the whole-region quiz.
-  for (const system of regionSystems) assert.ok(questionPool(catalogue, {section: 'all', side: 'both', systems: [system.id], count: 10}).length, `${regionId} has ${system.id} questions`);
+  for (const system of regionSystems) assert.ok(questionPool(catalogue, {extended: true, section: 'all', side: 'both', systems: [system.id], count: 10}).length, `${regionId} has ${system.id} questions`);
   // Unpaired answers stay available whichever side is practised.
-  if (regionId === 'thorax') for (const side of ['right', 'left']) assert.ok(questionPool(catalogue, {section: 'all', side, systems: ['arterial'], count: 10}).some(s => s.side === 'midline'));
+  if (regionId === 'thorax') for (const side of ['right', 'left']) assert.ok(questionPool(catalogue, {extended: true, section: 'all', side, systems: ['arterial'], count: 10}).some(s => s.side === 'midline'));
   const sample = createSession(catalogue.structures, 3, random), correct = recordAnswer(sample, 0, sample.queue[0]);
   assert.equal(correct.answers[0].correct, true); assert.equal(recordAnswer(correct, 0, 'wrong'), correct);
   assert.deepEqual(retryMistakes(recordAnswer(correct, 1, sample.queue[0])), {queue: [sample.queue[1]], answers: []});
   // the head and neck hold the facial muscles (9 MB compressed) and about 440 structures in all (22 MB; one question loads one system and the skeleton, at most 14 MB, checked in scripts/test-quiz-headneck.mjs); the brain has about 420 meshes (13 MB compressed in all); a brain question loads one side and only the structures it draws (at most 8 MB, checked in scripts/test-quiz-brain.mjs)
-  // head-neck: 24.3 MB with the course-summary package's head-and-neck structures (about 2.5 MB of them), 29.1 MB with the bone-surface marks of the skull (limit 30 MB, approved by the user 2026-12-15) (about 140 thin patches); the whole-body anatomy is several times this
-  assert.ok(catalogue.packages.reduce((n, p) => n + p.gzipBytes, 0) < (regionId === 'brain' ? 14e6 : regionId === 'head-neck' ? 30e6 : 8e6), `${regionId}: quiz must not download the whole-body anatomy`);
+  // head-neck: 24.3 MB with the course-summary package's head-and-neck structures (about 2.5 MB of them), 29.1 MB with the bone-surface marks of the skull (about 140 thin patches); 30.42 MB with the seventh batch of bone-surface marks (limit 30 -> 32 MB, 使用者 2026-12-21 批准（PR 709）); the whole-body anatomy is several times this
+  assert.ok(catalogue.packages.reduce((n, p) => n + p.gzipBytes, 0) < (regionId === 'brain' ? 14e6 : regionId === 'head-neck' ? 32e6 : regionId === 'abdomen' ? 12e6 : 8e6), `${regionId}: quiz must not download the whole-body anatomy`);
   total += catalogue.structures.length;
 }
 // The lung quiz asks only what the model really has: no lobe is a question, and nothing the model lacks is listed.

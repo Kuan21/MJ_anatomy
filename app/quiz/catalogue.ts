@@ -4,8 +4,9 @@ import type {BrainLayer} from './brain';
 import {headNeckSection, type HeadNeckLayer} from './headneck';
 import {ORGAN_IDS, type OrganId} from '../organ/organ-ids';
 import {organQuizRegion} from './organs';
-import type {EarLayer} from './ear';
-import type {EyeLayer} from './eye';
+import {EAR_CORE, type EarLayer} from './ear';
+import {EYE_CORE, type EyeLayer} from './eye';
+import {ABDOMEN_CORE, PELVIS_CORE, TRUNK_IMPORTS, TRUNK_IMPORT_WHOLES, TRUNK_IMPORT_PARTS_EXTENDED, coreKey} from './trunk-core';
 import {abdomenSection, pelvisSection, type TrunkLayer} from './trunk';
 export type QuizSystem = 'skeletal' | 'muscular' | 'tendon' | 'nervous' | 'arterial' | 'venous' | 'cardiac' | 'respiratory' | 'brain' | 'headorgan' | 'ear' | 'eye' | 'trunkorgan' | 'joint' | 'space' | 'viscera';
 export type QuizRegionId = 'lower-limb' | 'upper-limb' | 'thorax' | 'back' | 'heart' | 'lung' | 'brain' | 'ear' | 'eye' | 'head-neck' | 'head' | 'neck' | 'abdomen' | 'pelvis' | OrganId;
@@ -374,6 +375,8 @@ export interface QuizStructure {
   /** Structures (ids of this catalogue) that are parts of this one and are drawn with it as the target: a tap on any of them is right. A whole the model draws only as separate meshes (levator ani) has no mesh of its own; a structure with a marked
    * region of its own (the bulb of the penis on the corpus spongiosum) keeps its mesh. */
   parts?: string[];
+  /** Abdomen and pelvis quizzes: copied in from an organ detail catalogue (scripts/lib/trunk-quiz-imports.mjs, app/quiz/trunk-core.ts), not from the region's own pool. */
+  imported?: true;
   /** Pelvis quiz: the sex whose pelvis the structure belongs to (absent = both). A question is drawn on the pelvis of the target's sex (male when the target belongs to both); structures of the other sex are not drawn. */
   sex?: 'male' | 'female';
   /** Pelvis quiz: the female copy of a structure the male atlas holds under the same name (hip bone, sacrum, bladder…): drawn in a female scene, never asked. */
@@ -444,6 +447,8 @@ export interface QuizSettings {
   side: QuizSide;
   /** 'all' (the default, every question) or 'summary' (only structures in the summary scope, see app/mj-scope.ts). Levels 1 and 2 both read it through questionPool. */
   scope?: 'all' | 'summary';
+  /** 「延伸範圍」: also ask the structures of a region that are outside its default range (see extendedOnly); off by default. */
+  extended?: boolean;
   count: number;
 }
 
@@ -673,11 +678,39 @@ export function classifySections(region: QuizRegionId, name: string, bounds: Bou
   return region === 'upper-limb' ? upperSections(name, bounds) : region === 'thorax' ? thoraxSections(name, bounds, system) : lowerSections(name, bounds);
 }
 
+/** The default range of a region, where one is set: the eye and ear models ask only EYE_CORE / EAR_CORE (by source) and the abdomen and pelvis-and-perineum catalogues ask only the names of app/quiz/trunk-core.ts
+ * (by region), unless 「延伸範圍」 is on. Every other structure keeps its usual range. */
+const CORE: Partial<Record<string, ReadonlySet<string>>> = {'Eye atlas': new Set(EYE_CORE), 'Ear atlas': new Set(EAR_CORE)};
+const trunkCore = (to: 'abdomen' | 'pelvis', own: readonly string[]) => new Set([...own, ...TRUNK_IMPORTS.filter(i => i.to === to).flatMap(i => i.names).filter(n => !TRUNK_IMPORT_PARTS_EXTENDED.includes(n)), ...TRUNK_IMPORT_WHOLES.filter(w => w.to === to).map(w => coreKey(w.name))]);
+const TRUNK_CORE: Partial<Record<string, ReadonlySet<string>>> = {abdomen: trunkCore('abdomen', ABDOMEN_CORE), pelvis: trunkCore('pelvis', PELVIS_CORE)};
+/** The default range that applies to a structure (of the catalogue of `region`), and whether the structure is in it. */
+const coreOf = (s: Pick<QuizStructure, 'name' | 'source'>, region?: string): {core: ReadonlySet<string>; key: string} | undefined => {
+  const trunk = region ? TRUNK_CORE[region] : undefined; if (trunk) return {core: trunk, key: coreKey(s.name)};
+  const core = s.source ? CORE[s.source] : undefined; return core ? {core, key: s.name} : undefined;
+};
+/** A structure asked only with 「延伸範圍」 on. */
+export const extendedOnly = (s: Pick<QuizStructure, 'name' | 'source'> & {contextOnly?: boolean}, region?: string) => {const c = coreOf(s, region); return !!c && !s.contextOnly && !c.core.has(c.key);};
+/** In the summary scope: the default range of a region that has one, else the scope of app/mj-scope.ts. */
+const inSummary = (s: QuizStructure, region?: string) => {const c = coreOf(s, region); return c ? c.core.has(c.key) : scopeOf(s.name, [s.id, ...s.meshIds]) === 'summary';};
+/** The regions that have a default range, and what 「延伸範圍」 adds there (shown beside the switch; the choosers show the switch only when one of these is chosen). */
+export const EXTENDED_NOTE: Partial<Record<QuizRegionId, string>> = {eye: '眼球、眼瞼與淚道、其他眶骨、視覺路徑等', ear: '耳廓、鼓膜、骨迷路與膜迷路、耳蝸神經', abdomen: '腰椎與肋骨、髖骨與薦骨、腸道各支小血管與靜脈、內臟神經等', pelvis: '骨盆骨性標誌、各段尿道與前列腺分區、子宮與輸卵管各部、骨盆小靜脈與神經叢、韌帶細項等'};
+/** Does any structure of the catalogue need 「延伸範圍」? (the choosers show the switch only then) */
+export const extendedCount = (catalogue: QuizCatalogue) => catalogue.structures.filter(s => !s.contextOnly && extendedOnly(s, catalogue.region)).length;
 export function questionPool(catalogue: QuizCatalogue, settings: QuizSettings, level: 1 | 3 = 1): QuizStructure[] {
-  return catalogue.structures.filter(s => askedAtLevel(s, level) && (settings.scope !== 'summary' || scopeOf(s.name, [s.id, ...s.meshIds]) === 'summary') && (settings.categories ? settings.categories.includes(categoryOf(s)) : settings.systems.includes(s.system)) && s.sections.length > 0
+  return catalogue.structures.filter(s => askedAtLevel(s, level) && (settings.extended || !extendedOnly(s, catalogue.region)) && (settings.scope !== 'summary' || inSummary(s, catalogue.region)) && (settings.categories ? settings.categories.includes(categoryOf(s)) : settings.systems.includes(s.system)) && s.sections.length > 0
     && (settings.side === 'both' || s.side === 'midline' || settings.side === s.side)
     && (settings.sections?.length ? settings.sections.includes('all') || s.sections.some(x => settings.sections!.includes(x)) : settings.section === 'all' || s.sections.includes(settings.section)));
 }
+
+/** Reference organs (abdomen and pelvis): a vessel or nerve question also draws the organs the vessel supplies or the nerve runs beside, faint like the bones, never asked and never pickable.
+ * Only organs that exist as models in the region's pool can appear (the sex of the question decides which pelvic organs). */
+const REFERENCE_ORGANS: Partial<Record<NonNullable<QuizCatalogue['region']>, RegExp>> = {
+  abdomen: /^(?:stomach|duodenum|jejunum|ileum|appendix|ascending colon|transverse colon|descending colon|sigmoid colon|gallbladder|pancreas|spleen|(?:left |right )?(?:kidney|adrenal gland|ureter))$/i,
+  pelvis: /^(?:urinary bladder|rectum|anal canal|vagina|prostate|(?:left |right )?(?:ureter|ovary|seminal vesicle|deferent duct)|(?:body|fundus|cervix) of uterus|(?:left |right )?(?:infundibulum|ampulla|isthmus|fimbriae) of uterine tube)$/i,
+};
+export const REFERENCE_TARGET_SYSTEMS: readonly string[] = ['arterial', 'venous', 'nervous'];
+export const isReferenceOrgan = (region: QuizCatalogue['region'], target: Pick<QuizStructure, 'system'>, s: Pick<QuizStructure, 'system' | 'name'>): boolean =>
+  !!region && !!REFERENCE_ORGANS[region] && REFERENCE_TARGET_SYSTEMS.includes(target.system) && s.system === 'trunkorgan' && REFERENCE_ORGANS[region]!.test(s.name);
 
 /** Same-system regional anatomy stays available as distractors and for peeling. */
 /** Atlas names of the muscle parts a tendon was cut from (app/mj-tendon-owners.json, derived from the tendon cut specs): a tendon question is always drawn with its muscle. */
@@ -696,9 +729,10 @@ export function sceneStructures(catalogue: QuizCatalogue, target: QuizStructure,
   return catalogue.structures.filter(s => s.id === target.id || (s.system === 'muscular' && owners.includes(s.name)) || ((side === 'both' || s.side === 'midline' || s.side === side)
     && (catalogue.region === 'heart' || catalogue.region === 'lung' || catalogue.region === 'ear' || catalogue.region === 'eye' || ((ORGAN_IDS as string[]).includes(catalogue.region ?? '') && (target.system === 'viscera' ? s.system === 'viscera' : s.system === 'viscera' || s.system === target.system)) || (catalogue.region === 'brain' ? s.system === 'brain' || s.system === target.system : s.system === target.system || s.system === 'skeletal'))
     && (section === 'all' || s.sections.includes(section)
-      || (s.bounds[0][1] < range[1] && s.bounds[1][1] > range[0]))))
+      || (s.bounds[0][1] < range[1] && s.bounds[1][1] > range[0]))
+    || (isReferenceOrgan(catalogue.region, target, s) && (side === 'both' || s.side === 'midline' || s.side === side))))
     // a structure that level 1 does not ask (availability) is drawn only when it is the question itself
-    .filter(s => s.id === target.id || askedAtLevel(s, 1) || s.viewOnly || (s.contextOnly && s.sex === targetSex))
+    .filter(s => s.id === target.id || askedAtLevel(s, 1) || s.viewOnly || isReferenceOrgan(catalogue.region, target, s) || (s.contextOnly && s.sex === targetSex))
     // the pelvis quiz draws the pelvis of the target's sex only: no structure of the other sex is in the scene
     .filter(s => !s.sex || s.sex === targetSex);
 }

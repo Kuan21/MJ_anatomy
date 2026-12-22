@@ -1,6 +1,6 @@
 import {Check, ChevronDown, ChevronRight} from 'lucide-react';
 import type {ReactNode} from 'react';
-import {QUIZ_CATEGORIES, QUIZ_REGIONS, regionGroups, type QuizCategory, type QuizRegionDef, type QuizRegionId} from './catalogue';
+import {EXTENDED_NOTE, QUIZ_CATEGORIES, QUIZ_REGIONS, regionGroups, type QuizCategory, type QuizRegionDef, type QuizRegionId} from './catalogue';
 
 /** The region/section picker and the kind-of-structure picker, shared by the Quiz setup and the mock exam setup. The lists come from the question data. */
 /** The grouped, two-column layout of every region chooser (Quiz setup, mock exam, learn): 區域 then 器官, one tile per region, drawn by `tile`. The groups come from the question data. */
@@ -40,4 +40,11 @@ export function CategoryPicker({value, onChange, count}: {value: QuizCategory[];
     const on = value.includes(c.id), n = count(c.id);
     return <button type="button" data-slot="quiz-button" key={c.id} data-category={c.id} aria-pressed={on} disabled={n === 0} onClick={() => onChange(on ? value.filter(x => x !== c.id) : [...value, c.id])}><i style={{background: c.color}}/><span>{c.label}<small>{c.english}</small></span>{n !== null && <span className="quiz-count">{n}</span>}<span className="quiz-checkbox">{on && <Check size={12}/>}</span></button>;
   })}</div>;
+}
+
+/** 「包括延伸範圍」: shown only when a chosen region has a default range (EXTENDED_NOTE); off by default, so those regions ask only their default structures. */
+export function ExtendedToggle({regions, checked, onChange}: {regions: readonly string[]; checked: boolean; onChange: (on: boolean) => void}) {
+  const notes = regions.filter((id): id is QuizRegionId => !!EXTENDED_NOTE[id as QuizRegionId]);
+  if (!notes.length) return null;
+  return <label className="quiz-context-toggle setup-extended"><input type="checkbox" checked={checked} onChange={e => onChange(e.target.checked)}/><span>包括延伸範圍<small>{notes.map(id => `${QUIZ_REGIONS[id].label}：${EXTENDED_NOTE[id]}`).join('；')}{checked ? '，已加入題庫' : '，預設不出題'}</small></span></label>;
 }

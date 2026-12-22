@@ -7,14 +7,16 @@ import {ContentPending} from './learn-info';
 import {acceptedNames, judgeName, preferredName, sideConflict, type AnswerLanguage} from './naming';
 import type {QuizCatalogue, QuizStructure} from './catalogue';
 
-export function QuizScene({catalogue, view, onReady, onShown, onDirection, onProgress, onError, onPick, onMessage}: {
+export function QuizScene({catalogue, view, onReady, onShown, onDirection, onNeedle, onProgress, onError, onPick, onMessage, pointer}: {
   catalogue: QuizCatalogue; view: QuizViewState;
-  onReady: (key: string, ready: boolean) => void; onShown?: (key: string, shown: boolean) => void; onDirection?: (key: string, direction: [number, number, number]) => void; onProgress: (loaded: number, total: number) => void;
+  /** Filled with a function that tells where the target is on the canvas (逐字練習 draws its finishing effect there). */
+  pointer?: {current: (() => {x: number; y: number} | null) | null};
+  onReady: (key: string, ready: boolean) => void; onShown?: (key: string, shown: boolean) => void; onDirection?: (key: string, direction: [number, number, number]) => void; onNeedle?: (key: string, ok: boolean, reasons: string[]) => void; onProgress: (loaded: number, total: number) => void;
   onError: (message: string) => void; onPick: (id: string) => void; onMessage: (message: string) => void;
 }) {
   const host = useRef<HTMLDivElement>(null), viewer = useRef<ReturnType<typeof createQuizViewer> | null>(null);
-  const callbacks = useRef({onReady, onShown, onDirection, onProgress, onError, onPick, onMessage});
-  callbacks.current = {onReady, onShown, onDirection, onProgress, onError, onPick, onMessage};
+  const callbacks = useRef({onReady, onShown, onDirection, onNeedle, onProgress, onError, onPick, onMessage});
+  callbacks.current = {onReady, onShown, onDirection, onNeedle, onProgress, onError, onPick, onMessage};
   const latest = useRef(view); latest.current = view;
   useEffect(() => {
     try {
@@ -22,6 +24,7 @@ export function QuizScene({catalogue, view, onReady, onShown, onDirection, onPro
         ready: (key, ready) => callbacks.current.onReady(key, ready),
         shown: (key, shown) => callbacks.current.onShown?.(key, shown),
         direction: (key, direction) => callbacks.current.onDirection?.(key, direction),
+        needle: (key, ok, reasons) => callbacks.current.onNeedle?.(key, ok, reasons),
         progress: (loaded, total) => callbacks.current.onProgress(loaded, total),
         error: message => callbacks.current.onError(message),
         pick: id => callbacks.current.onPick(id),
@@ -35,6 +38,11 @@ export function QuizScene({catalogue, view, onReady, onShown, onDirection, onPro
     return () => {viewer.current?.dispose(); viewer.current = null;};
   }, [catalogue]);
   useEffect(() => {viewer.current?.update(view);}, [view]);
+  useEffect(() => {
+    if (!pointer) return;
+    pointer.current = () => viewer.current?.targetPoint() ?? null;
+    return () => {pointer.current = null;};
+  }, [pointer]);
   return <div className="quiz-canvas" ref={host}/>;
 }
 

@@ -17,12 +17,14 @@ export interface QuizSetup {
   language: 'en' | 'zh' | 'any';
   needSide: boolean;
   scope: 'all' | 'summary';
+  /** 「延伸範圍」: also the structures outside a region's default range (the eye model: see EYE_CORE). */
+  extended?: boolean;
   remember: boolean;
 }
 export const COUNT_CHOICES = [5, 10, 20] as const;
 export const MAX_COUNT = 500;
 const ALL_CATEGORIES = QUIZ_CATEGORIES.map(c => c.id);
-export const defaultSetup = (): QuizSetup => ({regions: {}, categories: ALL_CATEGORIES, side: 'right', level: 1, count: 10, language: 'any', needSide: false, scope: 'all', remember: true});
+export const defaultSetup = (): QuizSetup => ({regions: {}, categories: ALL_CATEGORIES, side: 'right', level: 1, count: 10, language: 'any', needSide: false, scope: 'all', extended: false, remember: true});
 
 const KEY = 'mj-quiz-setup';
 /** Reads the remembered setup; anything unreadable, or naming a region or category that no longer exists, is dropped (never an exception). */
@@ -43,7 +45,7 @@ export function loadSetup(store: Store | null = defaultStore()): QuizSetup {
       regions, categories: categories.length ? categories : base.categories,
       side: v.side === 'left' || v.side === 'both' ? v.side : 'right', level: v.level === 3 ? 3 : 1,
       count: v.count === 'all' ? 'all' : Number.isInteger(v.count) && (v.count as number) > 0 ? Math.min(v.count as number, MAX_COUNT) : base.count,
-      language: v.language === 'en' || v.language === 'zh' ? v.language : 'any', needSide: !!v.needSide, scope: v.scope === 'summary' ? 'summary' : 'all', remember: v.remember !== false,
+      language: v.language === 'en' || v.language === 'zh' ? v.language : 'any', needSide: !!v.needSide, scope: v.scope === 'summary' ? 'summary' : 'all', extended: v.extended === true, remember: v.remember !== false,
     };
   } catch { return base; }
 }
@@ -55,7 +57,7 @@ export function saveSetup(setup: QuizSetup, store: Store | null = defaultStore()
 /** The settings one region of the setup turns into. A single section keeps the scene on that section; several sections (or none specific) show the whole region. */
 export function settingsFor(setup: QuizSetup, regionId: string): QuizSettings {
   const sections = setup.regions[regionId] ?? ['all'], whole = sections.includes('all');
-  return {section: !whole && sections.length === 1 ? sections[0] : 'all', sections: whole ? undefined : sections, systems: [], categories: setup.categories, side: setup.side, scope: setup.scope, count: 9999};
+  return {section: !whole && sections.length === 1 ? sections[0] : 'all', sections: whole ? undefined : sections, systems: [], categories: setup.categories, side: setup.side, scope: setup.scope, extended: setup.extended === true, count: 9999};
 }
 export const poolFor = (catalogue: QuizCatalogue, setup: QuizSetup, regionId: string) => setup.level === 3 ? namingPool(catalogue, settingsFor(setup, regionId)) : questionPool(catalogue, settingsFor(setup, regionId));
 

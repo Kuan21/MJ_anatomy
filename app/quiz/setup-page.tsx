@@ -1,16 +1,18 @@
 import {useEffect, useMemo, useState} from 'react';
 import {AlertCircle, ArrowLeft, ArrowRight, Check, Target} from 'lucide-react';
-import {QUIZ_CATEGORIES, QUIZ_REGIONS, categoryOf, orderedRegions, questionPool, type QuizCategory, type QuizRegionId, type QuizSide} from './catalogue';
+import {EXTENDED_NOTE, QUIZ_CATEGORIES, QUIZ_REGIONS, categoryOf, orderedRegions, questionPool, type QuizCategory, type QuizRegionId, type QuizSide} from './catalogue';
 import {COUNT_CHOICES, MAX_COUNT, loadSetup, planOf, poolFor, saveSetup, savePlan, settingsFor, type QuizSetup} from './setup';
 import {ModeNav} from './mode-nav';
-import {CategoryPicker, RegionPicker, toggleRegionIn, toggleSectionIn} from './setup-parts';
+import {CategoryPicker, ExtendedToggle, RegionPicker, toggleRegionIn, toggleSectionIn} from './setup-parts';
 import {namingPool} from './level2';
 import {useCatalogues} from './use-catalogue';
+import {useLetterSettings} from './letters-ui';
 import './quiz.css';
 
 /** Quiz: the setup screen. Regions come from the question data; sections of several regions can be mixed, the kinds of structure are a multi-choice, the count is free, and the setup is remembered. */
 export default function QuizSetupPage() {
   const [setup, setSetup] = useState<QuizSetup>(() => loadSetup()), [open, setOpen] = useState<string[]>([]), [custom, setCustom] = useState('');
+  const [letters, setLetters] = useLetterSettings();
   useEffect(() => {document.title = 'Quiz · MJ Anatomy';}, []);
   useEffect(() => {saveSetup(setup);}, [setup]);
   const regions = orderedRegions(), chosen = regions.map(r => r.id).filter(id => setup.regions[id]);
@@ -62,7 +64,9 @@ export default function QuizSetupPage() {
           <fieldset><legend>題目範圍</legend><div className="quiz-segmented">{([['all', '包括延伸'], ['summary', '只考摘要']] as const).map(([id, label]) => <button type="button" data-slot="quiz-button" key={id} aria-pressed={setup.scope === id} onClick={() => update({scope: id})}>{label}</button>)}</div></fieldset>
         </div>
         {setup.level === 3 && <div className="quiz-options-row quiz-naming-options">
-          <fieldset><legend>作答語言</legend><div className="quiz-segmented">{([['en', '英文'], ['zh', '中文'], ['any', '任一']] as const).map(([id, label]) => <button type="button" data-slot="quiz-button" key={id} aria-pressed={setup.language === id} onClick={() => update({language: id})}>{label}</button>)}</div></fieldset>
+          <fieldset className="setup-letters"><legend>練習方式</legend><div className="quiz-segmented">{([[false, '一般作答'], [true, '逐字練習']] as const).map(([on, label]) => <button type="button" data-slot="quiz-button" key={label} data-letters={on ? 'on' : 'off'} aria-pressed={letters.on === on} onClick={() => setLetters({on})}>{label}</button>)}</div>
+            {letters.on && <p className="setup-letters-note">逐個字母打出英文名稱，打錯會即時提示。</p>}</fieldset>
+          {!letters.on && <fieldset><legend>作答語言</legend><div className="quiz-segmented">{([['en', '英文'], ['zh', '中文'], ['any', '任一']] as const).map(([id, label]) => <button type="button" data-slot="quiz-button" key={id} aria-pressed={setup.language === id} onClick={() => update({language: id})}>{label}</button>)}</div></fieldset>}
           {sided && <fieldset><legend>左右側</legend><label className="quiz-context-toggle"><input type="checkbox" checked={setup.needSide} onChange={e => update({needSide: e.target.checked})}/>需要答出左右</label></fieldset>}
         </div>}
         <fieldset><legend><b>02</b> 內容類型 <small>可選多個，任意組合</small></legend>
@@ -83,8 +87,9 @@ export default function QuizSetupPage() {
         </fieldset>
         {failed.length > 0 && <div className="quiz-error" role="alert">{failed.map(id => QUIZ_REGIONS[id].label).join('、')}的題庫未能載入。<button data-slot="quiz-button" onClick={reload}>重新載入</button></div>}
           </div>
+        <ExtendedToggle regions={chosen} checked={setup.extended === true} onChange={extended => update({extended})}/>
         <div className="quiz-start-row"><div className="quiz-start-text">
-          <p className={`quiz-pool-note quiz-scope-count ${total || !chosen.length ? '' : 'is-empty'}`} role="status" aria-live="polite" data-count={total}>{!chosen.length ? '請先選擇至少一個區域。' : waiting ? '正在準備題庫…' : total ? <>此範圍共 <b>{total}</b> 題，本回抽 <b>{asked}</b> 題</> : '此範圍暫無題目，請調整區段、內容類型或左右側。'}</p>
+          <p className={`quiz-pool-note quiz-scope-count ${total || !chosen.length ? '' : 'is-empty'}`} role="status" aria-live="polite" data-count={total}>{!chosen.length ? '請先選擇至少一個區域。' : waiting ? '正在準備題庫…' : total ? <>此範圍共 <b>{total}</b> 題，本回抽 <b>{asked}</b> 題</> : `此範圍暫無題目，請調整區段、內容類型或左右側${!setup.extended && chosen.some(id => EXTENDED_NOTE[id]) ? '，或勾選「包括延伸範圍」' : ''}。`}</p>
           {!setup.categories.length && <p className="quiz-start-warn"><AlertCircle size={13}/> 請至少選一種內容類型。</p>}</div>
           <button data-slot="quiz-button" className="quiz-primary" disabled={!total || waiting || !setup.categories.length} onClick={start}>開始測驗 <ArrowRight size={18}/></button></div>
       </section>

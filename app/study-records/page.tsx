@@ -80,7 +80,7 @@ export default function StudyRecords() {
         {shown.length ? <div className="records-table-wrap"><table className="records-table">
           <thead><tr><th scope="col">日期時間</th><th scope="col">種類</th><th scope="col">範圍</th><th scope="col" className="num">題數</th><th scope="col" className="num">分數</th><th scope="col" className="num">用時</th></tr></thead>
           <tbody>{shown.map(e => <tr key={e.id} data-kind={e.kind}>
-            <td>{formatWhen(e.at)}</td><td>{KIND_LABEL[e.kind]}</td><td>{e.scope || '—'}</td><td className="num">{e.count}</td><td className="num">{scoreText(e)}<small>{percentText(e)}</small></td><td className="num">{formatSpent(e.seconds)}</td>
+            <td>{formatWhen(e.at)}</td><td>{KIND_LABEL[e.kind]}{e.mode === 'letters' && <small className="records-mode">逐字練習{e.wrong !== undefined ? `・錯字 ${e.wrong}` : ''}</small>}</td><td>{e.scope || '—'}</td><td className="num">{e.count}</td><td className="num">{scoreText(e)}<small>{percentText(e)}</small></td><td className="num">{formatSpent(e.seconds)}</td>
           </tr>)}</tbody>
         </table></div> : <p className="records-empty" role="status" key={cleared}>還沒有記錄。做完一回 Quiz 或模擬考試後，成績會出現在這裡。</p>}
         {shown.length > 0 && <div className="records-actions">

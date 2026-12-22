@@ -1,4 +1,4 @@
-// Four special spaces of the head (user 2026-12-19): the soft palate, the fauces, the nasal cavity (right and left) and the laryngeal inlet. They are NOT drawn as made-up solids: the viewer shows the real
+// Special spaces of the head (user 2026-12-19): the soft palate, the fauces, the nasal cavity (right and left) and the laryngeal inlet. They are NOT drawn as made-up solids: the viewer shows the real
 // structures that bound them (the SpaceDef entries in app/mj-spaces.ts), the others faded, like the other special regions. What is stored here is only what a space needs to exist as a structure:
 // its name, its data card (boundaries, location, contents), and a small marker body at the measured middle of the space (kind 'space' is never drawn). Positions were measured on the meshes of the model
 // (metres; x is the patient's left, y up, z forward); the marker is a 6 mm ball.
@@ -110,6 +110,72 @@ const SPACES = {
    "supply": [
     "It is closed in swallowing by the epiglottis folding back and the aryepiglottic folds drawing together, which keeps food out of the airway; the mucous membrane is supplied by the internal laryngeal nerve (vagus) and the superior laryngeal artery",
     "吞嚥時會厭向後摺下、杓會厭襞互相靠攏而關閉，使食物不入氣道；黏膜由內喉神經（迷走神經）與上喉動脈供應"
+   ]
+  }
+ },
+ "Oral vestibule": {
+  "zh": "口腔前庭",
+  "at": [
+   0,
+   1.535,
+   0.082
+  ],
+  "card": {
+   "origin": [
+    "The slit-like space of the mouth between the teeth and gums inside and the lips and cheeks outside; it continues into the oral cavity proper behind the last molar",
+    "口腔中位於內側牙齒與牙齦、外側唇與頰之間的裂隙狀空間；在最後一顆臼齒後方與固有口腔相通"
+   ],
+   "course": [
+    "The mucous membrane turns from the lips and cheeks onto the gums in the vestibular fornices; the duct of the parotid gland opens opposite the second upper molar",
+    "黏膜由唇與頰轉折到牙齦處形成前庭穹窿；腮腺管開口在上顎第二大臼齒對面"
+   ],
+   "supply": [
+    "The sensation of the lips and cheeks is carried by the infraorbital, mental and buccal nerves (trigeminal); the blood comes from the labial branches of the facial artery and the buccal and alveolar arteries",
+    "唇與頰的感覺由眶下神經、頦神經與頰神經（三叉神經）傳遞；血液來自顏面動脈的唇支及頰動脈、齒槽動脈"
+   ]
+  }
+ },
+ "Right piriform recess": {
+  "zh": "右梨狀隱窩",
+  "at": [
+   -0.0105,
+   1.492,
+   -0.0035
+  ],
+  "card": {
+   "origin": [
+    "The small pocket of the laryngopharynx on each side of the laryngeal inlet: its medial wall is the aryepiglottic fold, its lateral wall the thyroid cartilage and the thyrohyoid membrane",
+    "喉咽在喉口兩側的小凹袋：內側壁是杓會厭襞，外側壁是甲狀軟骨與甲狀舌骨膜"
+   ],
+   "course": [
+    "It runs down from the level of the hyoid bone to the lower border of the cricoid cartilage, where the pharynx becomes the oesophagus; the internal laryngeal nerve lies just under its mucous membrane",
+    "由舌骨高度往下到環狀軟骨下緣，在此咽移行成食道；內喉神經緊貼在它的黏膜下"
+   ],
+   "supply": [
+    "Food and fluid pass down through it to the oesophagus in swallowing; a swallowed fish bone can lodge here and injure the internal laryngeal nerve",
+    "吞嚥時食物與液體由此向下進入食道；誤吞的魚刺可能卡在這裡並傷到內喉神經"
+   ]
+  }
+ },
+ "Left piriform recess": {
+  "zh": "左梨狀隱窩",
+  "at": [
+   0.0105,
+   1.492,
+   -0.0035
+  ],
+  "card": {
+   "origin": [
+    "The small pocket of the laryngopharynx on each side of the laryngeal inlet: its medial wall is the aryepiglottic fold, its lateral wall the thyroid cartilage and the thyrohyoid membrane",
+    "喉咽在喉口兩側的小凹袋：內側壁是杓會厭襞，外側壁是甲狀軟骨與甲狀舌骨膜"
+   ],
+   "course": [
+    "It runs down from the level of the hyoid bone to the lower border of the cricoid cartilage, where the pharynx becomes the oesophagus; the internal laryngeal nerve lies just under its mucous membrane",
+    "由舌骨高度往下到環狀軟骨下緣，在此咽移行成食道；內喉神經緊貼在它的黏膜下"
+   ],
+   "supply": [
+    "Food and fluid pass down through it to the oesophagus in swallowing; a swallowed fish bone can lodge here and injure the internal laryngeal nerve",
+    "吞嚥時食物與液體由此向下進入食道；誤吞的魚刺可能卡在這裡並傷到內喉神經"
    ]
   }
  }
