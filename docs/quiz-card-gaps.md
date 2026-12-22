@@ -267,8 +267,11 @@
 - 伸拇長肌腱（tendon of extensor pollicis longus）：缺 起點、走向與通道、止點、功能
 - 伸食指肌腱（tendon of extensor indicis）：缺 起點、走向與通道、止點、功能
 
-### 神經：3 / 44 項資料完整
+### 神經：0 / 44 項資料完整
 
+- 臂神經叢上幹（superior trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
+- 臂神經叢中幹（middle trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
+- 臂神經叢下幹（inferior trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
 - 臂神經叢神經根（roots of brachial plexus）：缺 來源、走向、主要分支、支配範圍
 - 背肩胛神經（dorsal scapular nerve）：缺 來源、走向、支配範圍
 - 長胸神經（long thoracic nerve）：缺 來源、走向、主要分支、支配範圍
@@ -757,7 +760,7 @@
 
 （全部完整）
 
-### 神經：66 / 89 項資料完整
+### 神經：63 / 89 項資料完整
 
 - 動眼神經下支（Inferior branch of left oculomotor nerve）：缺 主要分支
 - 動眼神經上支（Superior branch of left oculomotor nerve）：缺 主要分支
@@ -779,12 +782,16 @@
 - 舌下神經（第十二對腦神經）（hypoglossal nerve (XII)）：缺 主要分支
 - 外旋神經（第六對腦神經）（abducens nerve (VI)）：缺 主要分支
 - 滑車神經（第四對腦神經）（trochlear nerve (IV)）：缺 主要分支
+- 臂神經叢上幹（superior trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
+- 臂神經叢中幹（middle trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
+- 臂神經叢下幹（inferior trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
 - 枕下神經（suboccipital nerve）：缺 主要分支
 - 枕大神經（greater occipital nerve）：缺 主要分支
 - 第三枕神經（third occipital nerve）：缺 主要分支
 
-### 動脈：32 / 35 項資料完整
+### 動脈：31 / 35 項資料完整
 
+- 前脊髓動脈（Anterior spinal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂後動脈（posterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頸淺動脈（superficial cervical artery）：缺 主要分支
@@ -824,11 +831,9 @@
 
 - 環咽韌帶（cricopharyngeal ligament）：缺 所屬關節、附著與連結、功能
 
-### 特殊空間與孔：1 / 4 項資料完整
+### 特殊空間與孔：4 / 4 項資料完整
 
-- 頸後三角（posterior triangle of the neck）：缺 位置
-- 頸動脈三角（carotid triangle）：缺 位置
-- 下頜下三角（submandibular triangle）：缺 位置
+（全部完整）
 
 ## 頭（Head）
 
@@ -861,7 +866,7 @@
 
 （全部完整）
 
-### 神經：66 / 89 項資料完整
+### 神經：63 / 89 項資料完整
 
 - 動眼神經下支（Inferior branch of left oculomotor nerve）：缺 主要分支
 - 動眼神經上支（Superior branch of left oculomotor nerve）：缺 主要分支
@@ -883,12 +888,16 @@
 - 舌下神經（第十二對腦神經）（hypoglossal nerve (XII)）：缺 主要分支
 - 外旋神經（第六對腦神經）（abducens nerve (VI)）：缺 主要分支
 - 滑車神經（第四對腦神經）（trochlear nerve (IV)）：缺 主要分支
+- 臂神經叢上幹（superior trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
+- 臂神經叢中幹（middle trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
+- 臂神經叢下幹（inferior trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
 - 枕下神經（suboccipital nerve）：缺 主要分支
 - 枕大神經（greater occipital nerve）：缺 主要分支
 - 第三枕神經（third occipital nerve）：缺 主要分支
 
-### 動脈：32 / 35 項資料完整
+### 動脈：31 / 35 項資料完整
 
+- 前脊髓動脈（Anterior spinal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂後動脈（posterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頸淺動脈（superficial cervical artery）：缺 主要分支
@@ -928,11 +937,9 @@
 
 - 環咽韌帶（cricopharyngeal ligament）：缺 所屬關節、附著與連結、功能
 
-### 特殊空間與孔：1 / 4 項資料完整
+### 特殊空間與孔：4 / 4 項資料完整
 
-- 頸後三角（posterior triangle of the neck）：缺 位置
-- 頸動脈三角（carotid triangle）：缺 位置
-- 下頜下三角（submandibular triangle）：缺 位置
+（全部完整）
 
 ## 頸（Neck）
 
@@ -965,7 +972,7 @@
 
 （全部完整）
 
-### 神經：66 / 89 項資料完整
+### 神經：63 / 89 項資料完整
 
 - 動眼神經下支（Inferior branch of left oculomotor nerve）：缺 主要分支
 - 動眼神經上支（Superior branch of left oculomotor nerve）：缺 主要分支
@@ -987,12 +994,16 @@
 - 舌下神經（第十二對腦神經）（hypoglossal nerve (XII)）：缺 主要分支
 - 外旋神經（第六對腦神經）（abducens nerve (VI)）：缺 主要分支
 - 滑車神經（第四對腦神經）（trochlear nerve (IV)）：缺 主要分支
+- 臂神經叢上幹（superior trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
+- 臂神經叢中幹（middle trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
+- 臂神經叢下幹（inferior trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
 - 枕下神經（suboccipital nerve）：缺 主要分支
 - 枕大神經（greater occipital nerve）：缺 主要分支
 - 第三枕神經（third occipital nerve）：缺 主要分支
 
-### 動脈：32 / 35 項資料完整
+### 動脈：31 / 35 項資料完整
 
+- 前脊髓動脈（Anterior spinal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂後動脈（posterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頸淺動脈（superficial cervical artery）：缺 主要分支
@@ -1032,11 +1043,9 @@
 
 - 環咽韌帶（cricopharyngeal ligament）：缺 所屬關節、附著與連結、功能
 
-### 特殊空間與孔：1 / 4 項資料完整
+### 特殊空間與孔：4 / 4 項資料完整
 
-- 頸後三角（posterior triangle of the neck）：缺 位置
-- 頸動脈三角（carotid triangle）：缺 位置
-- 下頜下三角（submandibular triangle）：缺 位置
+（全部完整）
 
 ## 腹部（Abdomen）
 
