@@ -73,6 +73,14 @@ export function siteName(structure: Named): {en?: string; zh?: string} {
 
 /** The unified head-and-neck names (app/mj-head-neck-names.json) accept every wording of a name in either language; they sit beside the synonym table and are not listed in REVIEW_LOG. */
 const HEAD_NECK_ROWS = headNeckSynonyms();
+/** The two orders of a Chinese name that has its position word first or before the last noun: 上甲狀腺動脈 = 甲狀腺上動脈, 內頸動脈 = 頸內動脈, 上腸繫膜動脈 = 腸繫膜上動脈 (both are in use). The side (左／右) in front stays in front. */
+const ZH_POSITION = '上下內外前後淺深', ZH_NOUN = '動脈|靜脈|神經節|神經叢|神經|韌帶|肌';
+export function zhOrderVariants(name: string): string[] {
+  const m = new RegExp(`^([左右]?)([${ZH_POSITION}])([^（）()\\s]+?)(${ZH_NOUN})$`).exec(name), n = new RegExp(`^([左右]?)([^（）()\\s]+?)([${ZH_POSITION}])(${ZH_NOUN})$`).exec(name);
+  if (m) return [`${m[1]}${m[3]}${m[2]}${m[4]}`];
+  if (n) return [`${n[1]}${n[3]}${n[2]}${n[4]}`];
+  return [];
+}
 /** Every name that is right for a structure: its own English and Chinese names, names in brackets, the rows of the synonym table, and for a part of a muscle the whole muscle. */
 export function acceptedNames(structure: Named): Accepted {
   const paired = isPaired(structure);
@@ -87,7 +95,8 @@ export function acceptedNames(structure: Named): Accepted {
   const wholeEn = whole && !whole.headsRequired ? [whole.en] : [], wholeZh = whole && !whole.headsRequired && whole.zh ? [whole.zh] : [];
   const site = siteName(structure), aliases = checklistAliases(structure).exact;
   const en = [...withBrackets(structure.name), ...(row?.en ?? []), ...wholeEn, ...(site.en ? [site.en] : [])];
-  const zh = [...(structure.chinese ? withBrackets(structure.chinese) : []), ...(row?.zh ?? []), ...wholeZh, ...(site.zh ? [site.zh] : [])];
+  const zhNames = [...(structure.chinese ? withBrackets(structure.chinese) : []), ...(row?.zh ?? []), ...wholeZh, ...(site.zh ? [site.zh] : [])];
+  const zh = [...zhNames, ...zhNames.flatMap(zhOrderVariants)];
   // Paired structures carry their side in the name ("…of right pectoralis major"); a synonym row applies to both sides, so the side words are put back where the name has them.
   const side = paired ? structure.name.match(SIDE_WORD)?.[1]?.toLowerCase() : undefined;
   const zhSide = paired ? (structure.chinese?.startsWith('左') ? '左' : structure.chinese?.startsWith('右') ? '右' : '') : '';
@@ -98,7 +107,13 @@ export function acceptedNames(structure: Named): Accepted {
 /** Simplified characters that occur in anatomical names, mapped to the traditional form the quiz uses. */
 const SIMPLIFIED: Record<string, string> = Object.fromEntries('侧側 内內 剑劍 动動 区區 丛叢 圆圓 压壓 夹夾 对對 层層 属屬 带帶 干幹 张張 后後 耻恥 枢樞 桡橈 横橫 气氣 浅淺 沟溝 浆漿 无無 状狀 窦竇 节節 结結 经經 维維 网網 缘緣 缝縫 总總 纤纖 脉脈 胫脛 脑腦 肠腸 腘膕 脏臟 与與 叶葉 荐薦 触觸 贵貴 迹跡 跖蹠 轴軸 回迴 远遠 钝鈍 钩鉤 锐銳 锯鋸 锥錐 锁鎖 长長 门門 闭閉 间間 阔闊 隐隱 静靜 韧韌 头頭 颈頸 体體 髌髕 髋髖 鱼魚 窝窩 颅顱 胆膽 肾腎 关關 机機 转轉 线線 术術 发發 齿齒 腭顎 颊頰 颞顳 额額 项項 颚顎 荚莢 过過 边邊 连連 导導 听聽 视視 块塊 两兩 双雙 单單 环環 杆桿 梁樑 槛檻 组組 织織 骶薦 頷頜'.split(' ').map(pair => [pair[0], pair[1]]));
 /** Abbreviations of the course handouts: "radial n." = radial nerve, "brachial a." = brachial artery, "cephalic v." = cephalic vein, "lig." = ligament, "br." = branch. */
-const ABBREVIATIONS: Array<[RegExp, string]> = [[/\bnn\.(?=\s|$)/g, ' nerves '], [/\bn\.(?=\s|$)|\bn$/g, ' nerve '], [/\baa\.(?=\s|$)/g, ' arteries '], [/\ba\.(?=\s|$)|\ba$/g, ' artery '], [/\bvv\.(?=\s|$)/g, ' veins '], [/\bv\.(?=\s|$)|\bv$/g, ' vein '], [/\bmm\.(?=\s|$)/g, ' muscles '], [/\bm\.(?=\s|$)|\bm$/g, ' muscle '], [/\bligg?\.(?=\s|$)/g, ' ligament '], [/\bbr\.(?=\s|$)/g, ' branch ']];
+const ABBREVIATIONS: Array<[RegExp, string]> = [[/\bnn\.(?=\s|$)/g, ' nerves '], [/\bn\.(?=\s|$)|\bn$/g, ' nerve '], [/\baa\.(?=\s|$)/g, ' arteries '], [/\ba\.(?=\s|$)|\ba$/g, ' artery '], [/\bvv\.(?=\s|$)/g, ' veins '], [/\bv\.(?=\s|$)|\bv$/g, ' vein '], [/\bmm\.(?=\s|$)/g, ' muscles '], [/\bm\.(?=\s|$)|\bm$/g, ' muscle '], [/\bligg?\.(?=\s|$)/g, ' ligament '], [/\bbr\.(?=\s|$)/g, ' branch '],
+  // the short forms of 考試縮寫 (app/quiz/letters.ts, decided with #733): Sup. Inf. Ant. Post. Med. Lat. and the side letters L. R. (a lone letter, with or without the full stop)
+  [/\bsup\.(?=\s|$)/g, ' superior '], [/\binf\.(?=\s|$)/g, ' inferior '], [/\bant\.(?=\s|$)/g, ' anterior '], [/\bpost\.(?=\s|$)/g, ' posterior '], [/\bmed\.(?=\s|$)/g, ' medial '], [/\blat\.(?=\s|$)/g, ' lateral '],
+  [/(?<![a-z0-9])r\.?(?=\s|$)/g, ' right '], [/(?<![a-z0-9])l\.?(?=\s|$)/g, ' left ']];
+/** "CN VII", "CN 7", "cranial nerve VII": the number of a cranial nerve, in Roman numerals as the model writes it in brackets ("Facial nerve (VII)"). */
+const ROMAN = ['', 'i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii'];
+const cranialNumber = (t: string) => t.replace(/\b(?:cn|cranial nerve)\s*(\d{1,2}|[ivx]{1,4})\b/g, (_, n: string) => /^\d+$/.test(n) ? ` ${ROMAN[Number(n)] ?? n} ` : ` ${n} `);
 
 const ORDINALS: Record<string, string> = {first: '1st', second: '2nd', third: '3rd', fourth: '4th', fifth: '5th', sixth: '6th', seventh: '7th', eighth: '8th', ninth: '9th', tenth: '10th', eleventh: '11th', twelfth: '12th'};
 const VERTEBRA: Record<string, string> = {c: 'cervical', t: 'thoracic', l: 'lumbar', s: 'sacral'};
@@ -109,6 +124,7 @@ const nth = (n: string) => n + (n === '1' ? 'st' : n === '2' ? 'nd' : n === '3' 
  */
 export function normalize(text: string, keepSide: boolean): string {
   let t = text.normalize('NFKC').toLowerCase().replace(/臺/g, '台').replace(/[㐀-鿿]/g, c => SIMPLIFIED[c] ?? c);
+  t = cranialNumber(t);
   for (const [pattern, word] of ABBREVIATIONS) t = t.replace(pattern, word);
   // "first rib" = "1st rib", "T10 vertebra" = "tenth thoracic vertebra", "set of perforating arteries" = "perforating arteries": the two spellings the site and the model use for the same thing
   t = t.replace(/\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth)\b/g, m => ORDINALS[m]);
