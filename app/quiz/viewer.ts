@@ -176,7 +176,9 @@ const coversTarget = (region: QuizCatalogue['region'], target: QuizStructure, st
   && (region === 'brain' ? coversBrainTarget(target as {layer?: BrainLayer}, structure as {layer?: BrainLayer}) : region === 'ear' ? coversEarTarget(target, structure) : region === 'eye' ? coversEyeTarget(target, structure) : (ORGAN_IDS as string[]).includes(region ?? '') ? coversOrganTarget(target, structure) : region === 'head-neck' ? coversHeadNeckTarget(target, structure) : region === 'abdomen' && coversTrunkTarget(target, structure));
 /** The structures a question draws: the whole scene of the region, or (mode 'name' with `focus`) the reduced one. */
 export function questionScene(catalogue: QuizCatalogue, target: QuizStructure, section: QuizSection, side: QuizSide, focus?: SceneFocus): QuizStructure[] {
-  const sec = section === 'all' ? target.sections[0] : section, full = sceneStructures(catalogue, target, sec, side);
+  const sec = section === 'all' ? target.sections[0] : section, fromScene = sceneStructures(catalogue, target, sec, side);
+  // the anatomy tour keeps what it has shown, also when it is of another system than the structure in turn (the nerves and vessels of the wall are drawn with its muscles)
+  const kept = focus?.keep ? new Set(focus.keep) : undefined, inScene = new Set(fromScene.map(s => s.id)), full = kept ? [...fromScene, ...catalogue.structures.filter(s => kept.has(s.id) && !inScene.has(s.id))] : fromScene;
   return withMarkHosts(focus ? focusStructures(full, target, focus, s => coversTarget(catalogue.region, target, s) || isReferenceOrgan(catalogue.region, target, s) || (target.system === 'tendon' && s.system === 'muscular' && ownerMuscleNames(target.name).includes(s.name))) : full, catalogue, target);
 }
 /** The package indices of one question in loading order (what the viewer loads for it). */

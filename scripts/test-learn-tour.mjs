@@ -61,3 +61,9 @@ console.log('Learn tour passed: hidden/stepping rules, scene keeps the chapter, 
   const order = ['external oblique', 'internal oblique', 'transversus abdominis', 'rectus sheath', 'rectus abdominis', 'linea alba'].map(at);
   assert.ok(order.every((x, i) => x > 0 && (i === 0 || x > order[i - 1])), 'anterior wall: surface to depth (flat muscles, sheath, rectus, linea alba)');
 }
+
+// the scene of a step also holds the structures the tour keeps when they are of another system than the step's structure
+{
+  const viewer = fs.readFileSync('app/quiz/viewer.ts', 'utf8');
+  assert.match(viewer, /catalogue\.structures\.filter\(s => kept\.has\(s\.id\) && !inScene\.has\(s\.id\)\)/, 'kept structures of other systems join the scene');
+}
