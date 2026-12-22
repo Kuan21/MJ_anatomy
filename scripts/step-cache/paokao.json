@@ -7,7 +7,7 @@
     "app/anatomy-source-overrides.json", "app/mj-part-regions.ts",
     "app/biomechanics-v2/body-bindings.json", "app/biomechanics-v2/tissue-bindings.json", "app/biomechanics-v2/carotid-bifurcation.ts",
     "app/biomechanics-v2/ivc-shift.ts", "app/biomechanics-v2/renal-hilum-depth.json", "app/biomechanics-v2/renal-hilum-shift.ts",
-    "public/models/atlas.json", "public/models/body-*.bin", "public/models/facial/facial-stream.json.gz", "public/models/female/female-stream.json.gz",
+    "public/models/atlas.json", "public/models/body-*.bin", "public/models/eye/eye-atlas.json", "public/models/facial/facial-stream.json.gz", "public/models/female/female-stream.json.gz",
     "public/models/neck-vessels.json.gz", "public/models/nerve-stream.json", "public/models/serous/serous-stream.json.gz", "public/models/supplement/supplement-stream.json.gz",
     "public/models/stream/facial-*", "public/models/stream/female-*", "public/models/stream/nerves-*", "public/models/stream/serous-*", "public/models/stream/supplement-*",
     "package-lock.json"

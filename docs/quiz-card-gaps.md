@@ -720,7 +720,7 @@
 
 （全部完整）
 
-### 動脈：3 / 3 項資料完整
+### 動脈：11 / 11 項資料完整
 
 （全部完整）
 
@@ -820,7 +820,7 @@
 - 枕小神經（lesser occipital nerve）：缺 主要分支
 - 耳大神經（great auricular nerve）：缺 主要分支
 
-### 動脈：31 / 34 項資料完整
+### 動脈：39 / 42 項資料完整
 
 - 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂後動脈（posterior parietal artery）：缺 來源、走向、主要分支、供應範圍
@@ -956,7 +956,7 @@
 - 枕小神經（lesser occipital nerve）：缺 主要分支
 - 耳大神經（great auricular nerve）：缺 主要分支
 
-### 動脈：31 / 34 項資料完整
+### 動脈：39 / 42 項資料完整
 
 - 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂後動脈（posterior parietal artery）：缺 來源、走向、主要分支、供應範圍
@@ -1092,7 +1092,7 @@
 - 枕小神經（lesser occipital nerve）：缺 主要分支
 - 耳大神經（great auricular nerve）：缺 主要分支
 
-### 動脈：31 / 34 項資料完整
+### 動脈：39 / 42 項資料完整
 
 - 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂後動脈（posterior parietal artery）：缺 來源、走向、主要分支、供應範圍

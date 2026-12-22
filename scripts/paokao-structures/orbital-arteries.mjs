@@ -6,7 +6,10 @@
 // The infraorbital artery is a branch of the third part of the maxillary artery, not of the ophthalmic artery: here it starts on the last ring of the
 // maxillary artery as eca-branches.mjs draws it (in the pterygopalatine fossa), goes up through the inferior orbital fissure to where the eye atlas course
 // begins, and then follows that course with the infraorbital nerve through the groove and canal to the infraorbital foramen. Only the short part from the
-// maxillary artery to the fissure is pushed clear of the bones; the part in the canal lies in the maxilla, as the canal does.
+// maxillary artery to the fissure is pushed clear of the bones with the rest.
+// Every path is pushed off the bone surfaces it runs close to (relax of eca-branches.mjs). The parts that lie deeper in a bone stay where they are: the skull meshes
+// have no open canals or foramina (ethmoidal foramina, infraorbital canal), and the end of the ophthalmic artery in this atlas, where the supratrochlear and
+// supraorbital arteries start, lies behind the anterior wall of the frontal sinus. Those stretches are listed in docs/stability-known.json, like the nerves they run with.
 import fs from 'node:fs';
 import {BRANCHES, SIDES, SOLIDS, buildBranches, spline, relax, roundTube, SIDES_OF_TUBE} from './eca-branches.mjs';
 
@@ -51,6 +54,7 @@ export const ORBITAL_ARTERIES = [
 
 const eye = JSON.parse(fs.readFileSync(new URL('public/models/eye/eye-atlas.json', root)));
 const mirror = (p, sx) => [p[0] * sx, p[1], p[2]];
+const BONES = S => ['Frontal bone', 'Sphenoid bone', 'Ethmoid', `${S.w} maxilla`, `${S.w} zygomatic bone`, `${S.w} lacrimal bone`, `${S.w} palatine bone`, `${S.w} nasal bone`];
 
 export default function orbitalArteries(U) {
   const out = [];
@@ -66,9 +70,11 @@ export default function orbitalArteries(U) {
           // from the last ring of the maxillary artery (pterygopalatine fossa) up to the inferior orbital fissure, pushed clear of the bones, then the course in the orbit
           maxillary ??= buildBranches(U, S, BRANCHES.filter(d => d.key === 'maxillary artery'))['maxillary artery'];
           const end = maxillary.path[maxillary.path.length - 1], start = path[0], mid = [0, 1, 2].map(k => (end[k] + start[k]) / 2 + (k === 1 ? .002 : 0));
-          const link = relax(U, spline([end, mid, start]), r, r, SOLIDS(S), {fixed: 1});
-          path = [...link.slice(0, -1), ...path];
+          path = [...spline([end, mid, start]).slice(0, -1), ...path];
         }
+        // pushed off the bone surfaces near the path, both ends included (relax keeps the first point and the last one where they are, so the path is padded by one point at each end)
+        path = relax(U, [path[0], ...path, path[path.length - 1]], r, r, def.id === 'infraorbital-artery' ? [...new Set([...BONES(S), ...SOLIDS(S)])] : BONES(S), {fixed: 1}).slice(1, -1);
+        for (let it = 0; it < 8; it++) path = path.map((p, i) => i === 0 || i === path.length - 1 ? p : p.map((v, k) => .5 * v + .25 * (path[i - 1][k] + path[i + 1][k])));   // a little smoothing: the pushing can leave small kinks
         tubes.push(roundTube(path, r, r, SIDES_OF_TUBE));
       }
       out.push({name: `${S.w} ${def.en}`, zh: `${S.zh}${def.zh}`, system: 'arterial', kind: 'artery',
