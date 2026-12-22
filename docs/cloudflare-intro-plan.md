@@ -34,7 +34,7 @@ dist-cf/
 
 ## 3. workflow 的處理
 
-- **只在 main 推送時上載：** 上載步驟加 `if: github.ref == 'refs/heads/main' && github.event_name == 'push'`；PR、預覽分支、`workflow_dispatch` 都不上載（PR 仍會產生並檢查 `dist-cf`，上載才略過）。
+- **只在 main 上載：** 上載步驟加 `if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')`；PR 與預覽分支不上載（PR 仍會產生並檢查 `dist-cf`，上載才略過）；`workflow_dispatch` 必須選 main 才會上載，用於第 5 節 B 的第一次測試與之後手動重送。
 - **沒有 secrets 時略過、不失敗：** fork PR 與沒有設定 secrets 的情況，步驟內先判斷變數是否為空，空就印「略過」並結束成功。secrets 只以 `env:` 傳入步驟，不 echo、不 `set -x`、不寫進任何檔案。
 - **Cloudflare 失敗不拖垮 GitHub Pages：** 上載步驟 `continue-on-error: true`，`deploy` job（GitHub Pages）照舊只看 build 結果。
 - **log 只輸出通過／失敗與數量：** 不輸出任何課程或筆記內容；wrangler 的輸出只留最後的成功／失敗行與部署網址，不顯示檔案名單。
@@ -47,16 +47,19 @@ dist-cf/
 
 ## 5. 使用者要做的事（agent 不碰 Cloudflare 設定與 token）
 
-**A. 建立 GitHub Secrets**（repo → Settings → Secrets and variables → Actions）：
-- `CLOUDFLARE_ACCOUNT_ID`：Cloudflare 帳號 ID。
-- `CLOUDFLARE_API_TOKEN`：Cloudflare → My Profile → API Tokens → Create Token → Custom token。**最小權限：** Account → Cloudflare Pages → Edit，僅此一項；Account Resources 只選這個帳號；不要給 Zone 或其他權限。建議設到期日。
+**現況（使用者 2026-12-22 已完成）：**
+- A. GitHub Actions secrets 已建立：`CLOUDFLARE_API_TOKEN`（只有 Cloudflare Pages: Edit 權限，一年到期；舊 token 已作廢）與 `CLOUDFLARE_ACCOUNT_ID`。agent 不讀取、不印出這兩個值，也不貼在任何地方。
+- Cloudflare 的自動 build 已關閉（Branch control：automatic deployments 關、preview 為 None）。目前專案仍是**接 GitHub 的專案**，只是不再自己 build。
 
-**B. 讓 Cloudflare 不再自己 build：** 目前 `mj-anatomy` 是接 GitHub 的專案；wrangler 直接上載需要的是 **Direct Upload 專案**，兩種專案類型之間不能切換（這點我沒有辦法在這裡驗證，請以 Cloudflare 文件與介面為準）。建議做法：
-1. 在 Workers & Pages 先把現有專案的 Git 連線的自動部署關掉（Settings → Builds → 停用自動部署），或直接刪除接 GitHub 的舊專案（同名的 `mj-anatomy.pages.dev` 才能讓出來）；
-2. 建立同名的 **Direct Upload** 專案 `mj-anatomy`（Create application → Pages → Upload assets，先隨便傳一個空頁面即可）；
-3. 之後 main 推送時由 workflow 上載；專案名稱必須與 workflow 的 `--project-name=mj-anatomy` 一致。
+**還要使用者做的：**
 
-**C. Access（Zero Trust → Access → Applications → Self-hosted）：** 網域 `mj-anatomy.pages.dev`，保護路徑 `/app/*`（含 `/app/models/*`），首頁 `/` 保持公開；驗證選 One-time PIN（Email 驗證碼），Policy 用 Include → Emails 列出可登入名單。預覽網址（`*.mj-anatomy.pages.dev`）也要涵蓋，否則預覽網址可繞過登入。Direct Upload 專案重建後，Access 應用要確認仍指向新專案。
+**B. 專案類型（有不確定性，不能假設成功）：** 我無法在這裡驗證 `wrangler pages deploy` 能不能直接上載到「接 GitHub 的專案」。已知的是 Cloudflare 的 Git 專案與 Direct Upload 專案是兩種類型、不能互相切換；不確定的是 wrangler 對現有 Git 專案是否放行。所以先做最小風險的第一次測試，再決定要不要換專案：
+1. **第一次測試：** workflow 合併到 main 後，先用 `workflow_dispatch` 在 main 手動觸發一次（Actions → Deploy MJ Anatomy Preview → Run workflow，分支選 main）；看 log 的「Cloudflare 上載」步驟：只會印通過／失敗、檔案數與最大檔案大小，不印 secret。這一步失敗不會影響 GitHub Pages。
+2. **若上載成功：** 在 `mj-anatomy.pages.dev` 確認 `/` 是介紹頁、`/app/` 是 3D 主頁面，不需要換專案。
+3. **若被拒絕**（錯誤訊息表示該專案不是 Direct Upload）：才進入換專案方案——停用或刪除接 GitHub 的舊專案（同名才能讓出 `mj-anatomy.pages.dev`），建立同名的 Direct Upload 專案 `mj-anatomy`（Workers & Pages → Create → Pages → Upload assets），再手動觸發一次；Access 應用要確認仍指向新專案。
+4. 專案名稱要與 workflow 的 `--project-name=mj-anatomy` 一致。
+
+**C. Access（Zero Trust → Access → Applications → Self-hosted）：** 網域 `mj-anatomy.pages.dev`，保護路徑 `/app/*`（含 `/app/models/*`），首頁 `/` 保持公開；驗證選 One-time PIN（Email 驗證碼），Policy 用 Include → Emails 列出可登入名單。預覽網址（`*.mj-anatomy.pages.dev`）也要涵蓋，否則預覽網址可繞過登入。
 
 ## 6. 介紹頁
 
@@ -80,5 +83,5 @@ python3 -m http.server 8080 -d dist-cf
 ## 8. 審核與風險
 
 - 這是改部署流程的 PR，使用者要看過才合併，**不開 auto-merge**（使用者 2026-12-22 批准本項為部署流程例外）；介紹頁文案與畫面一併交使用者看。
-- 風險：①Direct Upload 與 Git 專案不能互換（第 5 節 B），做錯會需要重建專案與 Access；②新增步驟讓 build job 多約 5 分鐘；③token 外洩風險靠最小權限與 secrets 不進 log 控制；④上載失敗不影響 GitHub Pages。
-- 先決條件：使用者完成第 5 節 A、B 之後，第一次 main 推送才會真的上載；在那之前 workflow 會印「略過」。
+- 風險：①Direct Upload 與 Git 專案不能互換（第 5 節 B），做錯會需要重建專案與 Access；②新增步驟讓 build job 多約 5 分鐘；③token 外洩風險靠最小權限（只有 Pages: Edit、一年到期）與 secrets 只用 env 傳入、不進 log 控制；④上載失敗不影響 GitHub Pages。
+- 先決條件：secrets 已建（第 5 節 A 已完成），所以本 PR 合併後的第一次 main 推送就會嘗試上載；若對 Git 專案被拒，只是該步驟失敗（不影響 GitHub Pages），再依第 5 節 B 處理。Access（C）要在公開 `/app/` 之前完成，否則 `/app/` 會在沒有登入保護的情況下上線——建議使用者先設好 Access 再讓第一次上載成功，或接受短暫公開（內容與 GitHub Pages 相同）。
