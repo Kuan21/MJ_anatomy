@@ -65,7 +65,7 @@
 {"name": "Left iliolumbar vein", "kind": "vein", "upstream": [], "downstream": ["Left internal iliac vein"], "variation": {"en": "Often drains into the common iliac vein", "zh": "也常注入髂總靜脈"}, "connected": true},
 {"name": "Left inferior epigastric artery", "kind": "artery", "upstream": ["Left external iliac artery"], "downstream": [], "anastomosis": ["Left superior epigastric artery"], "connected": true},
 {"name": "Left inferior epigastric vein", "kind": "vein", "upstream": [], "downstream": ["Left external iliac vein"], "anastomosis": ["Left superior epigastric vein"], "connected": true},
-{"name": "Left inferior phrenic artery", "kind": "artery", "upstream": ["Abdominal aorta"], "downstream": [], "variation": {"en": "Arises from the abdominal aorta or the celiac trunk (both common), occasionally from the renal artery", "zh": "由腹主動脈或腹腔幹發出（兩者都常見），偶由腎動脈發出"}, "connected": true},
+{"name": "Left inferior phrenic artery", "kind": "artery", "upstream": ["Abdominal aorta"], "downstream": ["Esophageal branch of left inferior phrenic artery"], "variation": {"en": "Arises from the abdominal aorta or the celiac trunk (both common), occasionally from the renal artery", "zh": "由腹主動脈或腹腔幹發出（兩者都常見），偶由腎動脈發出"}, "connected": true},
 {"name": "Left inferior suprarenal artery", "kind": "artery", "upstream": ["Left renal artery"], "downstream": [], "connected": true},
 {"name": "Left inferior vesical artery", "kind": "artery", "upstream": ["Left internal iliac artery"], "downstream": [], "connected": true},
 {"name": "Left internal iliac artery", "kind": "artery", "upstream": ["Left common iliac artery"], "downstream": ["Left iliolumbar artery", "Left inferior vesical artery", "Left patent part of umbilical artery", "Left uterine artery"], "connected": true},
@@ -193,5 +193,6 @@
 {"name": "Trunk of superior mesenteric artery", "kind": "artery", "upstream": ["Abdominal aorta"], "downstream": ["Ileal artery", "Ileocolic artery", "Inferior pancreaticoduodenal artery", "Middle colic artery", "Right colic artery"], "copies": ["Superior mesenteric artery"], "connected": true},
 {"name": "Ureteric segment of left renal artery", "kind": "artery", "upstream": ["Trunk of left renal artery"], "downstream": [], "connected": false, "gap": [{"side": "upstream", "with": "Trunk of left renal artery", "reason": "相距 2.5 mm；模型實際碰到 Posterior division of left renal artery"}]},
 {"name": "Ureteric segment of right renal artery", "kind": "artery", "upstream": ["Trunk of right renal artery"], "downstream": [], "connected": true},
-{"name": "Uterine venous plexus", "kind": "vein", "upstream": [], "downstream": ["Left uterine vein", "Right uterine vein"], "connected": true}
+{"name": "Uterine venous plexus", "kind": "vein", "upstream": [], "downstream": ["Left uterine vein", "Right uterine vein"], "connected": true},
+{"name": "Esophageal branch of left inferior phrenic artery", "kind": "artery", "upstream": ["Left inferior phrenic artery"], "downstream": [], "connected": true}
 ]}
