@@ -1,4 +1,4 @@
-// The Cloudflare build (a second `vite build --base /app/ --outDir dist-cf/app`) gets its front page: the static intro page (cloudflare/index.html) at /, the favicon it uses and a redirect from /app to /app/.
+// The Cloudflare build (a second `vite build --base /app/ --outDir ../dist-cf/app`) gets its front page: the static intro page (cloudflare/index.html) at /, the favicon it uses and a redirect from /app to /app/.
 // Usage: node scripts/cloudflare-layout.mjs [folder] (default dist-cf). It never touches `dist` (the GitHub Pages build). Prints counts only.
 import fs from 'node:fs';
 import path from 'node:path';

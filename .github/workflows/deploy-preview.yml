@@ -62,7 +62,7 @@ jobs:
       - name: Build the Cloudflare version
         continue-on-error: ${{ github.ref == 'refs/heads/main' }}
         run: |
-          npx vite build --base /app/ --outDir dist-cf/app --emptyOutDir
+          npx vite build --base /app/ --outDir ../dist-cf/app --emptyOutDir
           node scripts/cloudflare-layout.mjs dist-cf
           node scripts/check-no-notes.mjs dist-cf
           node scripts/check-deploy-content.mjs dist-cf

@@ -61,7 +61,8 @@ assert.match(wf, /- uses: actions\/upload-pages-artifact@v4\n\s+with:\n\s+path: 
 assert.match(wf, /uses: actions\/deploy-pages@v4/, 'the Pages deploy job stays');
 const at = s => wf.indexOf(s);
 assert.ok(at('upload-pages-artifact') < at('Build the Cloudflare version') && at('Build the Cloudflare version') < at('Upload to Cloudflare Pages'), 'Cloudflare steps come after the Pages artifact');
-assert.match(wf, /npx vite build --base \/app\/ --outDir dist-cf\/app --emptyOutDir/, 'the Cloudflare build');
+// vite resolves --outDir against its root (web/), so the folder is written as ../dist-cf/app; the layout step then finds dist-cf/app at the repository root
+assert.match(wf, /npx vite build --base \/app\/ --outDir \.\.\/dist-cf\/app --emptyOutDir/, 'the Cloudflare build writes to dist-cf/app at the repository root');
 for (const line of ['node scripts/cloudflare-layout.mjs dist-cf', 'node scripts/check-no-notes.mjs dist-cf', 'node scripts/check-deploy-content.mjs dist-cf', 'node scripts/cloudflare-limits.mjs dist-cf']) assert.ok(wf.includes(line), line);
 const upload = wf.slice(at('- name: Upload to Cloudflare Pages'), at('  deploy:'));
 assert.match(upload, /if: github\.ref == 'refs\/heads\/main' && \(github\.event_name == 'push' \|\| github\.event_name == 'workflow_dispatch'\)/, 'only main, never a pull request');
