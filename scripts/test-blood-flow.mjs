@@ -57,6 +57,8 @@ for (const [net, plan] of [[art.network, whole], [art.network, one], [vein.netwo
 // 4. vessels that only cross in the middle are not a joint; wrong data are refused
 const crossing = build([V('Trunk', 'artery', ['Heart'], ['Over']), V('Over', 'artery', ['Trunk'], [])], {Heart: heart, Trunk: trunk, Over: tube('o', [[-.03, .05, .0055], [.03, .05, .0055]], .002)});
 assert.equal(crossing.report.joined, 0, 'walls that touch away from an end are not joined');
+const inside = build([V('Trunk', 'artery', ['Heart'], ['In']), V('In', 'artery', ['Trunk'], [])], {Heart: heart, Trunk: tube('T', [[0, .1, 0], [0, 0, 0]], .009), In: tube('i', [[.001, .05, 0], [.05, .05, 0]], .002)});
+assert.equal(inside.report.joined, 1, 'a branch that starts inside the trunk is joined to it');
 assert.ok(dataProblems({vessels: [V('A', 'artery', [], ['B']), V('B', 'artery', [], [])]}).length); assert.ok(dataProblems({vessels: [V('A', 'artery', [], ['B']), V('B', 'vein', ['A'], [])]}).length);
 
 // 5. the meshes scripts/lib/leg-centreline.mjs gives up on: the short, wide hepatic portal vein and the posterior division of the left renal artery, cut into pieces

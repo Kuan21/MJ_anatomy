@@ -7,10 +7,10 @@ import {closestOnTri} from './heart-geom.mjs';
 export const TOUCH = .001;
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
-const CELL = .004;
+const CELL = .0025;
 function triGrid(sk) { if (!sk.grid) { sk.grid = pointGrid(sk.tris.map(t => [0, 1, 2].map(i => (sk.pts[t[0]][i] + sk.pts[t[1]][i] + sk.pts[t[2]][i]) / 3)), CELL); sk.lo = [0, 1, 2].map(i => Math.min(...boxOf(sk.pts, i))); sk.hi = [0, 1, 2].map(i => Math.max(...boxOf(sk.pts, i))); } return sk.grid; }
 function boxOf(pts, i) { let lo = Infinity, hi = -Infinity; for (const p of pts) { if (p[i] < lo) lo = p[i]; if (p[i] > hi) hi = p[i]; } return [lo, hi]; }
-/** Where two skeletonised meshes come close: the smallest wall-to-wall distance found (metres; Infinity beyond about 3 mm) and the points within TOUCH of the other wall. */
+/** Where two skeletonised meshes come close: the smallest wall-to-wall distance found (metres; Infinity beyond about 2 mm) and the points within TOUCH of the other wall. */
 export function contact(a, b) {
   let gap = Infinity; const at = [];
   for (const [x, y] of [[a, b], [b, a]]) {
@@ -54,10 +54,16 @@ export function buildNetwork(data, meshesOf) {
   const meet = (a, b) => {
     const c = contact(a, b); if (!c.at.length) return {gap: c.gap};
     let best = null;
-    for (const [x, y] of [[a, b], [b, a]]) for (const l of leavesOf(x)) { let d = Infinity, p = null; for (const q of c.at) { const k = dist(q, nodes[l].p); if (k < d) { d = k; p = q; } } const over = d - nodes[l].r; if (!best || over < best.over) best = {over, l, p, y, r: nodes[l].r}; }
+    for (const [x, y] of [[a, b], [b, a]]) for (const l of leavesOf(x)) {
+      let d = Infinity, p = null; for (const q of c.at) { const k = dist(q, nodes[l].p); if (k < d) { d = k; p = q; } }
+      let over = d - nodes[l].r;
+      // an end that lies inside the other vessel (many branches start inside the wall of the aorta) is a joint as well, however far in it starts
+      const m = nearest(nodes, nodes[l].p, idsOf(y)); if (m.d < nodes[m.i].r && nodes[m.i].r > nodes[l].r) { over = Math.min(over, m.d - nodes[m.i].r); p = nodes[l].p; }
+      if (!best || over < best.over) best = {over, l, p, y, r: nodes[l].r};
+    }
     // the walls touch, but not at an end: the vessels only cross each other there
     if (!best || best.over > Math.max(.004, best.r)) return {gap: c.gap, crossing: true};
-    const near = c.at.filter(q => dist(q, best.p) < best.r * 2 + .001), mid = [0, 1, 2].map(i => near.reduce((s, q) => s + q[i], 0) / near.length);
+    const close = c.at.filter(q => dist(q, best.p) < best.r * 2 + .001), near = close.length ? close : [best.p], mid = [0, 1, 2].map(i => near.reduce((s, q) => s + q[i], 0) / near.length);
     return {gap: c.gap, from: best.l, to: nearest(nodes, mid, idsOf(best.y)).i, over: best.over};
   };
   // the pieces of one vessel join where they touch
