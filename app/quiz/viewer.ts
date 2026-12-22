@@ -43,7 +43,7 @@ export interface QuizViewState {
   /** 學習「認識」: the camera opens zoomed on the target itself (from a direction where most of it is seen) and whatever stands in front of it is drawn as faint glass. Every other step and mode opens on the region or section, never on the answer. */
   zoom?: 'target' | 'area';
   /** With `zoom`: the opening view starts on the whole region and flies to the target in about 0.6 s (看結構寫名稱; 學習「認識」 opens on the target at once). */
-  fly?: boolean;
+  fly?: boolean | 'previous';
   /** Mock exam: the target is not painted; a thin needle is stuck into a point of its surface that can be seen from the opening view (mode 'name'). */
   pin?: boolean;
   /** Show the model as soon as the target and the bones around it are in (`shown`), and bring in the rest in the background: `ready` (the question can be answered) then follows
@@ -541,6 +541,7 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
   };
   const frameModel = (view: QuizView, silent = false) => {
     if (!state) return;
+    const before = {position: camera.position.clone(), target: controls.target.clone()};
     const region = QUIZ_REGIONS[catalogue.region ?? 'lower-limb'];
     const section = state.section === 'all' ? state.target.sections[0] : state.section;
     const range = (regionSections(catalogue.region).find(s => s.id === section) ?? regionSections(catalogue.region)[0]).range;
@@ -584,7 +585,8 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
     // 看結構寫名稱 (state.fly): each question opens on the whole region and flies to the target in a short, smooth move; the glass and the faint organs above were found from the final view
     if (zoomed && state.fly && view === 'know' && !silent && !reducedMotion()) {
       const overview = wholeBox().union(box), centre = overview.getCenter(new T.Vector3());
-      flight = {from: {position: centre.clone().addScaledVector(direction, framingDistance(overview, direction, camera.fov, camera.aspect, .86, .86, region.frame.minDistance)), target: centre}, to: {position: camera.position.clone(), target: controls.target.clone()}, began: performance.now()};
+      // `fly: 'previous'` (the anatomy tour): from where the camera was, so the move goes from one structure to the next; otherwise from the whole region
+      flight = {from: state.fly === 'previous' ? before : {position: centre.clone().addScaledVector(direction, framingDistance(overview, direction, camera.fov, camera.aspect, .86, .86, region.frame.minDistance)), target: centre}, to: {position: camera.position.clone(), target: controls.target.clone()}, began: performance.now()};
       camera.position.copy(flight.from.position); controls.target.copy(flight.from.target); controls.update();
     } else flight = undefined;
     if (view === 'random' || view === 'direction') callbacks.direction?.(state.key, [direction.x, direction.y, direction.z]);

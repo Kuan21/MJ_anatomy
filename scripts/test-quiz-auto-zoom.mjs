@@ -22,7 +22,9 @@ assert.ok(viewer.indexOf('computeAutoGlass();') < viewer.indexOf('flight = {from
 assert.match(viewer, /controls\.addEventListener\('start', \(\) => \{flight = undefined;\}\)/, 'a drag ends the flight');
 assert.match(viewer, /stepFlight\(\);\s*controls\.update\(\)/, 'the flight advances in the render loop');
 // the mock exam and the learn steps other than 認識 are not touched
-assert.ok(!/fly:/.test(exam) && !/fly:/.test(learn), 'only the Quiz flies');
+assert.ok(!/fly:/.test(exam), 'the mock exam does not fly');
+assert.equal((learn.match(/fly:/g) ?? []).length, 1, 'the lessons fly only in the anatomy tour');
+assert.match(learn, /fly: touring \? 'previous' : undefined/, 'and then from the previous structure');
 // picking steps (練習, 過關測驗): an area around the answer, never the answer itself
 const A = await quizModule('app/quiz/area-frame.ts');
 const box = (x, y, z, w = .01) => [[x, y, z], [x + w, y + w, z + w]];
