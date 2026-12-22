@@ -92,7 +92,7 @@
 
 #### 內收肌管（Adductor canal）
 
-- 中心交會距離：0.0128 公尺
+- 中心交會距離：0.0122 公尺
 - 邊界（畫出）：Vastus medialis
 - 頂（畫出）：Sartorius
 - 底（畫出）：Adductor longus、Adductor magnus
@@ -101,13 +101,13 @@
 
 #### 內收肌裂孔（Adductor hiatus）
 
-- 中心交會距離：0.0102 公尺
+- 中心交會距離：0.0097 公尺
 - 邊界（畫出）：Adductor magnus、Femur
 - 內容物（畫出）：Femoral artery、Femoral vein、Popliteal artery、Popliteal vein
 
 #### 膕窩（Popliteal fossa）
 
-- 中心交會距離：0.0357 公尺
+- 中心交會距離：0.0353 公尺
 - 邊界（畫出）：Biceps femoris、Semimembranosus、Semitendinosus、Gastrocnemius, lateral head、Plantaris、Gastrocnemius, medial head
 - 頂（畫出）：Small saphenous vein
 - 底（畫出）：Femur、Popliteus
