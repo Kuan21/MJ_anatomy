@@ -454,7 +454,7 @@
 
 ## 骨盆與會陰（Pelvis and perineum）
 
-可出題：239 個構造（左右分開計），去掉左右後 156 個名稱。不出題：26 項（逐項列在下方）。
+可出題：241 個構造（左右分開計），去掉左右後 157 個名稱。不出題：26 項（逐項列在下方）。
 
 ### 各區段 × 類別（格內為「構造數 / 去掉左右後的名稱數」）
 
@@ -463,11 +463,11 @@
 | 骨盆骨與韌帶 | 21 / 13 | — | — | — | — | — | 18 / 11 | 4 / 2 | — | 43 / 26 |
 | 盆壁與盆底肌 | — | 27 / 16 | — | — | — | 1 / 1 | — | — | 2 / 2 | 30 / 19 |
 | 盆腔血管 | — | — | — | 22 / 12 | 22 / 15 | — | — | — | — | 44 / 27 |
-| 盆腔神經 | — | — | 25 / 13 | — | — | — | — | — | — | 25 / 13 |
+| 盆腔神經 | — | — | 27 / 14 | — | — | — | — | — | — | 27 / 14 |
 | 男性生殖 | — | — | — | — | — | — | — | 2 / 2 | 18 / 13 | 20 / 15 |
 | 女性生殖 | — | — | — | — | — | 15 / 8 | — | 4 / 3 | 25 / 17 | 44 / 28 |
 | 泌尿、直腸與腹膜 | — | — | — | — | — | 2 / 2 | — | 3 / 2 | 28 / 24 | 33 / 28 |
-| 全部 | 21 / 13 | 27 / 16 | 25 / 13 | 22 / 12 | 22 / 15 | 18 / 11 | 18 / 11 | 13 / 9 | 73 / 56 | 239 / 156 |
+| 全部 | 21 / 13 | 27 / 16 | 27 / 14 | 22 / 12 | 22 / 15 | 18 / 11 | 18 / 11 | 13 / 9 | 73 / 56 | 241 / 157 |
 
 ### 各區段的構造
 
@@ -477,7 +477,7 @@
 
 **盆腔血管（27）**：Deep artery of clitoris（陰蒂深動脈）；Deep dorsal vein of penis（陰莖深背靜脈）；Dorsal artery of penis（陰莖背動脈）；External iliac artery（外髂動脈）；External iliac vein（外髂靜脈）；Iliolumbar artery（髂腰動脈）；Inferior vesical artery（下膀胱動脈）；Internal iliac artery（內髂動脈）；Internal iliac vein（內髂靜脈）；Internal pudendal artery（內陰動脈）；Internal pudendal vein（內陰靜脈）；Lateral sacral vein（外側薦靜脈）；Median sacral artery（正中薦動脈）；Median sacral vein（正中薦靜脈）；Obturator vein（閉孔靜脈）；Ovarian artery（卵巢動脈）；Ovarian vein（卵巢靜脈）；Ovarian venous plexus（卵巢靜脈叢）；Superficial dorsal vein of penis（陰莖淺背靜脈）；Superior rectal artery（上直腸動脈）；Superior rectal vein（上直腸靜脈）；Superior vesical artery（上膀胱動脈）；Uterine artery（子宮動脈）；Uterine vein（子宮靜脈）；Uterine venous plexus（子宮靜脈叢）；Vaginal venous plexus（陰道靜脈叢）；Vesical venous plexus（膀胱靜脈叢）
 
-**盆腔神經（13）**：Accessory obturator nerve（副閉孔神經）；Anterior branch of obturator nerve（閉孔神經前支）；Dorsal nerve of clitoris（陰蒂背神經）；Hypogastric nerve（下腹神經）；Inferior hypogastric plexus（下腹下神經叢）；Lumbosacral trunk（腰薦神經幹）；Nerve to obturator internus（閉孔內肌神經）；Nerve to piriformis muscle（梨狀肌神經）；Obturator nerve（閉孔神經）；Posterior branch of obturator nerve（閉孔神經後支）；Pudendal nerve（陰部神經）；Sacral plexus（薦神經叢）；Superior hypogastric plexus（上腹下神經叢）
+**盆腔神經（14）**：Accessory obturator nerve（副閉孔神經）；Anterior branch of obturator nerve（閉孔神經前支）；Dorsal nerve of clitoris（陰蒂背神經）；Dorsal nerve of penis（陰莖背神經）；Hypogastric nerve（下腹神經）；Inferior hypogastric plexus（下腹下神經叢）；Lumbosacral trunk（腰薦神經幹）；Nerve to obturator internus（閉孔內肌神經）；Nerve to piriformis muscle（梨狀肌神經）；Obturator nerve（閉孔神經）；Posterior branch of obturator nerve（閉孔神經後支）；Pudendal nerve（陰部神經）；Sacral plexus（薦神經叢）；Superior hypogastric plexus（上腹下神經叢）
 
 **男性生殖（15）**：Bulb of penis（陰莖球）；Central zone of prostate（前列腺中央區）；Corpus cavernosum of penis（陰莖海綿體）；Corpus spongiosum of penis（尿道海綿體）；Crus of penis（陰莖腳）；Deferent duct（輸精管）；Epididymis（副睪）；Glans penis（龜頭）；Paravesical fossa（膀胱旁窩）；Peripheral zone of prostate（前列腺外圍區）；Prostate（前列腺）；Seminal vesicle（精囊）；Supravesical fossa（膀胱上窩）；Testis（睪丸）；Transition zone of prostate（前列腺過渡區）
 
@@ -487,13 +487,13 @@
 
 ### 資料卡
 
-資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：163 / 239；部分欄位有資料：8；完全沒有資料：68。
+資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：163 / 241；部分欄位有資料：8；完全沒有資料：70。
 
 | 系統 | 構造數 | 欄位齊全 | 部分有資料 | 完全沒有資料 |
 | --- | --- | --- | --- | --- |
 | 骨骼 | 25 | 11 | 3 | 11 |
 | 肌肉 | 27 | 18 | 0 | 9 |
-| 神經 | 25 | 15 | 0 | 10 |
+| 神經 | 27 | 15 | 0 | 12 |
 | 動脈 | 22 | 15 | 1 | 6 |
 | 靜脈 | 22 | 6 | 4 | 12 |
 | 腹盆器官構造 | 100 | 82 | 0 | 18 |
@@ -505,7 +505,7 @@
 
 ### 名稱的其他接受寫法
 
-18 個構造另有可接受的寫法（來自必考清單的用詞，顯示名稱仍是主站的名稱）。
+20 個構造另有可接受的寫法（來自必考清單的用詞，顯示名稱仍是主站的名稱）。
 
 ### 不出題的構造（逐項）
 
@@ -556,7 +556,7 @@
 
 ### 必考清單的覆蓋
 
-必考清單要求 3D 的 169 項：本區出題 79 項；沒有出題 90 項（主站沒有該構造的模型，或屬器官詳細模式／其他區域的 Quiz；缺項記入 ROADMAP，考試後才做）。
+必考清單要求 3D 的 169 項：本區出題 80 項；沒有出題 89 項（主站沒有該構造的模型，或屬器官詳細模式／其他區域的 Quiz；缺項記入 ROADMAP，考試後才做）。
 
 沒有出題的項目：
 
@@ -639,7 +639,6 @@
 - Inferior rectal nerve（下直腸神經）
 - Perineal nerve（會陰神經）
 - Posterior scrotal (labial) nerves（後陰囊（陰唇）神經）
-- Dorsal nerve of penis (clitoris)（陰莖（陰蒂）背神經）
 - Coccygeal plexus（尾神經叢）
 - Anococcygeal nerve（肛尾神經）
 - Sacral sympathetic trunk（薦交感神經幹）
