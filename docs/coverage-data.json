@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1516,
+  "have": 1519,
   "findability": 0,
-  "missing": 896,
+  "missing": 893,
   "landmark": 191,
   "noise": 650
  },
@@ -5137,6 +5137,14 @@
      "system": "connective"
     },
     {
+     "term": "aryepiglottic ligament",
+     "zh": null,
+     "kind": "contained",
+     "model": "Right aryepiglottic fold",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "thyrohyoid membrane",
      "zh": null,
      "kind": "exact",
@@ -5377,10 +5385,6 @@
     },
     {
      "term": "vocal cord",
-     "zh": null
-    },
-    {
-     "term": "aryepiglottic ligament",
      "zh": null
     },
     {
@@ -17765,6 +17769,22 @@
      "system": "muscular"
     },
     {
+     "term": "Palatoglossal arch",
+     "zh": "顎舌弓",
+     "kind": "exact",
+     "model": "Right palatoglossal arch",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
+     "term": "Palatopharyngeal arch",
+     "zh": "顎咽弓",
+     "kind": "exact",
+     "model": "Right palatopharyngeal arch",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "Palatopharyngeus m",
      "zh": null,
      "kind": "exact",
@@ -18318,14 +18338,6 @@
     {
      "term": "Levator veli palatine m",
      "zh": null
-    },
-    {
-     "term": "Palatoglossal arch",
-     "zh": "顎舌弓"
-    },
-    {
-     "term": "Palatopharyngeal arch",
-     "zh": "顎咽弓"
     },
     {
      "term": "Glossalpharyngeal n",
