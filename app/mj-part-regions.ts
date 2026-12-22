@@ -14,7 +14,7 @@ const THIGH=/\bthigh\b|iliotibial|femur|femoral|adductor|gracilis|sartorius|rect
 const HIP=/tensor fasciae latae|hip bone|hip joint|glute|sciatic|obturator|piriformis|gemellus|quadratus femoris|pectineus|iliacus|psoas major/i;
 
 const HEAD=/brain|cerebr|cerebell|medulla|pons|midbrain|skull|cranial|mandible|maxilla|zygomatic|frontal bone|parietal|temporal bone|occipital|sphenoid|ethmoid|\beye\b|ocular|orbit|optic|lacrimal|nasal bone|palatine bone|vomer/i;
-const NECK=/cervical vertebra|\batlas\b|\baxis\b|hyoid|laryn|pharyn|thyroid cartilage|cricoid|epiglott|sternocleidomastoid|scalen|longus capitis|longus colli|splenius capitis|semispinalis capitis|jugular|carotid/i;
+const NECK=/cervical vertebra|\batlas\b|\baxis\b|hyoid|laryn|pharyn|thyroid cartilage|cricoid|epiglott|sternocleidomastoid|scalen|longus capitis|longus colli|splenius capitis|semispinalis capitis|jugular|carotid|prevertebral fascia/i;
 const THORAX=/rib|sternum|intercostal|diaphragm|thorac|heart|lung|bronch|mediast|pleura/i;
 const ABDOMEN=/abdomin|liver|stomach|spleen|pancreas|duodenum|jejun|ileum|colon|kidney|ureter|aorta|vena cava|psoas|quadratus lumborum/i;
 const PELVIS=/pelvi|sacrum|coccy|bladder|rectum|prostate|uterus|ovary|perine|pubo|levator ani/i;
