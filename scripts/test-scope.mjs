@@ -41,6 +41,7 @@ for (const f of ['quiz-lower.json', 'quiz-upper.json', 'quiz-thorax.json', 'quiz
 }
 assert.ok(summary > 100 && summary < total, 'summary pool is a real subset');
 const page = text('app/quiz/page.tsx'), card = text('app/page.tsx');
-assert.match(page, /scope: 'all'/); assert.match(page, /只考摘要範圍/); assert.match(page, /包括延伸/);
+assert.match(page, /scope: 'all'/); assert.match(page, /ExtendedToggle/, '「包括延伸範圍」 is the one control of the range');
+assert.ok(!/只考摘要範圍/.test(page), 'the old 只考摘要範圍 button is gone (RG-16): it filtered by the first exam list and left 5 of 203 head questions');
 assert.match(card, /className="scope-row"/); assert.match(text('app/search-panel.tsx'), /scope-tag/);
 console.log(`Scope OK: ${audit.rows.filter(r => r.status === 'have' || r.status === 'new').length} summary terms, ${Object.keys(aliases).length} aliases, quiz ${summary} of ${total} questions in the summary scope.`);

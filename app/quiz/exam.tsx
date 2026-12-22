@@ -3,7 +3,7 @@ import {AlertCircle, ArrowLeft, ArrowRight, Check, Target, X} from 'lucide-react
 import {FOCUS_COUNT_EXAM, QUIZ_CATEGORIES, QUIZ_REGIONS, categoryOf, learnHashOf, type QuizCatalogue, type QuizRegionId, type QuizStructure} from './catalogue';
 import {ModeNav} from './mode-nav';
 import {addHistory} from '../study-records/store';
-import {CategoryPicker, ExtendedToggle, RegionPicker, toggleRegionIn, toggleSectionIn} from './setup-parts';
+import {CategoryPicker, RegionPicker, toggleRegionIn, toggleSectionIn} from './setup-parts';
 import {EXAM_DEFAULTS, EXAM_LIMITS, clock, loadExamSetup, saveExamSetup, remainingSeconds, withSide, type ExamSetup} from './exam-setup';
 import {composeExam, difficultyMap, examEligible, needsSide, type Difficulty, type ExamQuestion} from './exam-difficulty';
 import {settingsFor} from './setup';
@@ -112,7 +112,7 @@ export default function ExamPage() {
         </fieldset>
         {problem && <div className="quiz-error" role="alert">{problem}</div>}
         </div>
-        <ExtendedToggle regions={chosen} checked={setup.extended === true} onChange={extended => update({extended})}/>
+        <p className="setup-extended-note">模擬考試只出預設範圍的構造（Quiz 設定頁的「包括延伸範圍」不影響考試）。</p>
         <div className="quiz-start-row"><div className="exam-start-fields"><label className="exam-field"><span>題數（站數）</span><input className="exam-number" type="number" inputMode="numeric" min={EXAM_LIMITS.count[0]} max={EXAM_LIMITS.count[1]} value={setup.count} aria-label="題數" onChange={e => update({count: Math.round(Number(e.target.value)) || 0})} onBlur={() => update({count: Math.min(EXAM_LIMITS.count[1], Math.max(EXAM_LIMITS.count[0], setup.count || EXAM_DEFAULTS.count))})}/><small className="exam-hint">預設 {EXAM_DEFAULTS.count} 題</small></label><label className="exam-field"><span>每題秒數</span><input className="exam-number" type="number" inputMode="numeric" min={EXAM_LIMITS.seconds[0]} max={EXAM_LIMITS.seconds[1]} value={setup.seconds} aria-label="每題秒數" onChange={e => update({seconds: Math.round(Number(e.target.value)) || 0})} onBlur={() => update({seconds: Math.min(EXAM_LIMITS.seconds[1], Math.max(EXAM_LIMITS.seconds[0], setup.seconds || EXAM_DEFAULTS.seconds))})}/><small className="exam-hint">預設 {EXAM_DEFAULTS.seconds} 秒</small></label><label className="quiz-context-toggle setup-remember exam-remember"><input type="checkbox" checked={setup.remember} onChange={e => update({remember: e.target.checked})}/>記住這次的設定</label></div><div className="quiz-start-text">
           <p className="quiz-pool-note" role="status">{chosen.length ? `已選 ${chosen.length} 個區域，共 ${setup.count} 題，每題 ${setup.seconds} 秒（約 ${clock(setup.count * setup.seconds)}）` : '請先選擇至少一個區域。'}</p>
         </div>
