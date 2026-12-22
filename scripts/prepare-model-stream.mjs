@@ -35,7 +35,7 @@ const SMOOTH_MAX_TRIANGLES=3000,smoothed=part=>(part.system==='arterial'||part.s
 // The gluteal veins of the pelvis are crumpled in the source (the superior ones are stacks of misaligned bars, the inferior ones carry a few huge flat triangles): smoothing only rounds the mess, so they are swept again along their own centre line.
 // lower-limb arteries rebuilt as continuous tubes along their centreline (scripts/lib/leg-artery-tubes.mjs): the part keeps its id and name, only its surface is replaced
 const legTubes=buildLegArteryTubes();let legTubeParts=0;
-const RESWEEP_VESSELS=/^(?:Left|Right) (?:(?:superior|inferior) gluteal|internal pudendal) vein$/;let resweptParts=0;const resweepEnds={},resweepTapers={};
+const RESWEEP_VESSELS=/^(?:Left|Right) (?:(?:superior|inferior) gluteal|internal pudendal) vein$|^(?:Left|Right) superficial epigastric artery$/;let resweptParts=0;const resweepEnds={},resweepTapers={};
 const unshaped=[],roundedTips=[];let repairedLarynx=0,smoothedParts=0,triangles=0,shapedTapers=0,shapedFlares=0;const skippedParts=[];
 const dir=new URL('../public/models/',import.meta.url),out=new URL('stream/',dir);
 fs.mkdirSync(out,{recursive:true});

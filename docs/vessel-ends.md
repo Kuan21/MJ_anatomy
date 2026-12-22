@@ -1,14 +1,14 @@
 # 血管末端審核
 
-共檢查 8863 個血管末端（動脈與靜脈；每個血管網格的各分支尖端）。
+共檢查 8823 個血管末端（動脈與靜脈；每個血管網格的各分支尖端）。
 
 | 處理 | 數量 | 說明 |
 | --- | ---: | --- |
 | 原本已相連 | 2916 | 末端接到同類型的上游或分支血管，不處理 |
-| 補接（connector） | 455 | 12 mm 內有同類型血管，加一條細而彎的連接管，接回母血管 |
+| 補接（connector） | 454 | 12 mm 內有同類型血管，加一條細而彎的連接管，接回母血管 |
 | 樣條橋接（bridge） | 174 | 上肢與下肢：下一段血管距離大於本段管徑一半者，加一條口徑漸變的樣條連接管（半徑由本段漸變到下一段），取代簡單連接管 |
-| 漸細（fade） | 2543 | 半徑 1.8 mm 以下的小血管，真實解剖上止於肌肉、器官或筋膜；末端收成尖端，資料卡註明「末端逐漸變細，進入周圍組織」 |
-| 進入器官／其他（enters） | 2775 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
+| 漸細（fade） | 2529 | 半徑 1.8 mm 以下的小血管，真實解剖上止於肌肉、器官或筋膜；末端收成尖端，資料卡註明「末端逐漸變細，進入周圍組織」 |
+| 進入器官／其他（enters） | 2750 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
 
 ## 補接與未處理清單
 
@@ -595,8 +595,7 @@
 | Left inferior phrenic artery (FJ3519) | enters × 1 | 0 | 9.6 | 0.7 |
 | Left external iliac vein (FJ3522) | enters × 2 | 0 | 2.7 | 0.9 |
 | Left lateral sacral vein (FJ3526) | enters × 3 | 1.9 | 4 | 0.2 |
-| Left superficial epigastric artery (FJ3529) | enters × 10 | 2.9 | 3.2 | 0.2 |
-| Left superficial epigastric artery (FJ3529) | gap × 1 | 2.7 | 11.5 | 6.4 |
+| Left superficial epigastric artery (FJ3529) | enters × 1 | 2.6 | 3.2 | 0.2 |
 | Left superior gluteal vein (FJ3531) | enters × 2 | 2.3 | 5.4 | 2.1 |
 | Left testicular artery (FJ3532) | gap × 7 | 1.6 | 3.5 | 4.2 |
 | Left testicular artery (FJ3532) | enters × 6 | 0 | 7.2 | 0.2 |
@@ -644,7 +643,7 @@
 | Right internal pudendal vein (FJ3610) | enters × 1 | 1.9 | 15 | 9 |
 | Right lateral sacral vein (FJ3611) | gap × 1 | 1.6 | 3.9 | 6.6 |
 | Right obturator vein (FJ3612) | enters × 2 | 2 | 3.1 | 3.4 |
-| Right superficial epigastric artery (FJ3614) | enters × 18 | 2.7 | 2.7 | 0 |
+| Right superficial epigastric artery (FJ3614) | enters × 2 | 2.7 | 2.7 | 0.2 |
 | Right superior gluteal vein (FJ3616) | enters × 2 | 0 | 999 | 4.4 |
 | Right testicular artery (FJ3617) | gap × 3 | 1.5 | 3.3 | 4.3 |
 | Right testicular artery (FJ3617) | enters × 1 | 0 | 22.1 | 7.5 |

@@ -97,9 +97,9 @@
 
 ## 腹腔 → 腹壁
 
-60 個網格，28 個名稱。
+59 個網格，28 個名稱。
 
-- **動脈**（5）：inferior epigastric artery ×4；subcostal artery ×2；superficial circumflex iliac artery ×2；superficial epigastric artery ×3；superior epigastric artery ×4
+- **動脈**（5）：inferior epigastric artery ×4；subcostal artery ×2；superficial circumflex iliac artery ×2；superficial epigastric artery ×2；superior epigastric artery ×4
 - **結締組織**（3）：inguinal ligament ×2；Linea alba；rectus sheath
 - **體表**（1）：Skin ×2
 - **肌肉**（7）：Diaphragm；external oblique ×2；internal oblique ×2；latissimus dorsi ×2；pyramidalis ×2；rectus abdominis ×2；transversus abdominis ×2

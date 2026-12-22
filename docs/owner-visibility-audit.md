@@ -65,9 +65,9 @@
 
 ## 腹腔 → 腹壁
 
-開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon；區域內血管與神經 27 個網格。
+開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon；區域內血管與神經 26 個網格。
 
-- 全部器官關閉：仍顯示 27 個網格（經過、沿著的構造）：inferior epigastric artery ×4；inferior epigastric vein ×4；subcostal artery ×2；subcostal vein ×2；superficial circumflex iliac artery ×2；superficial circumflex iliac vein ×2；superficial epigastric artery ×3；superficial epigastric vein ×2；superior epigastric artery ×4；superior epigastric vein ×2
+- 全部器官關閉：仍顯示 26 個網格（經過、沿著的構造）：inferior epigastric artery ×4；inferior epigastric vein ×4；subcostal artery ×2；subcostal vein ×2；superficial circumflex iliac artery ×2；superficial circumflex iliac vein ×2；superficial epigastric artery ×2；superficial epigastric vein ×2；superior epigastric artery ×4；superior epigastric vein ×2
 - 肌肉關閉：肌腱、腱鞘與掌腱膜（跟著肌肉的）0 個網格；其餘結締組織中肌腱樣、筋膜樣、韌帶樣構造 3 個網格：inguinal ligament ×2；rectus sheath
 
 ## 腹腔 → 後腹壁（腎、大血管）
