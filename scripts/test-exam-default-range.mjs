@@ -13,9 +13,9 @@ for (const [region, file] of Object.entries(FILES)) {
   const pool = lvl2.namingPool(catalogue, {...settings, extended: false}).filter(diff.examEligible);
   assert.ok(pool.length > 0, `${region}: the exam has questions`);
   // one setting: with the extended range off the pool is the same as the default pool
-  assert.deepEqual(pool.map(s => s.id), lvl2.namingPool(catalogue, settings).filter(diff.examEligible).filter(s => !(cat.extendedOnly?.(s))).map(s => s.id), `${region}: the exam pool is the default pool`);
+  assert.deepEqual(pool.map(s => s.id), lvl2.namingPool(catalogue, settings).filter(diff.examEligible).filter(s => !(cat.extendedOnly?.(s, region))).map(s => s.id), `${region}: the exam pool is the default pool`);
   // once the default / extended range exists in the question data (extendedOnly), nothing of the extended range is asked
-  if (typeof cat.extendedOnly === 'function') for (const s of pool) assert.ok(!cat.extendedOnly(s), `${region}: ${s.name} is extended, not asked in the exam`);
+  if (typeof cat.extendedOnly === 'function') for (const s of pool) assert.ok(!cat.extendedOnly(s, region), `${region}: ${s.name} is extended, not asked in the exam`);
   if (region === 'pelvis') assert.ok(pool.some(s => s.name === 'Prostate'), 'the prostate (whole organ) is in the exam pool');
 }
 console.log('exam default range: default pool only, prostate kept');
