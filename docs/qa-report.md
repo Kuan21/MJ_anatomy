@@ -636,6 +636,28 @@
 - #433（未合併）：HN-31、HN-32 已修正，HN-33 的 7 個名稱已改成必考清單寫法；已合併 main，無衝突。HN-34（眶上裂／上眶裂兩種寫法）由 #446 處理。
 - #446（未合併）：與 main 有衝突；胃詳細模式約 12 個舊名（腹腔幹、胃左動脈、肝總動脈、門靜脈、脾、胰等）未改；使用者 2026-11-21 已決定髂脊、坐骨粗隆、恥骨粗隆、第十一肋骨、第十二肋骨、陰蒂體（陰蒂海綿體）照必考清單，舊寫法留作別名，已轉交總管派回原作者。
 
+## #761 解剖導覽覆查（2026-12-22，總管派工）
+
+- 對象：PR #761（草稿）head `0105fea`，CI run 51160105395 的正式 build（`vite build --base /MJ_anatomy/`），本機 `vite preview`，軟體繪圖；桌面 1500×950、iPad 820×1180。路徑：學習 → 腹部 → 按章節 → 前腹壁・1/2（10 個構造）。只讀不改。
+- GIF（約 10 秒）：[自動播放第 1–4 步](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/tour-autoplay.gif)、[第 4–10 步與最後一步](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/tour-layers-end.gif)。連續截圖：[桌面總覽](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/desktop-tour.png)（依序：第 1、2、3 步、暫停、第 4、6、8 步、最後一步、認識、練習、過關測驗、地圖）、[iPad 總覽](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/ipad-tour.png)、[第 2、6、8、10 步原尺寸](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/layers.png)。
+
+| 項目 | 結果 |
+|---|---|
+| ① 進章自動播放、紫色高亮、左下名稱與「n / 10」 | 符合。標籤換頁間隔 3.0–3.9 秒（2.8 秒加上畫出結構的時間），桌面與 iPad 相同。鏡頭每步飛到下一個結構。次序與鏡頭角度見 TG-02、TG-03 |
+| ② 整章載入、未輪到的隱藏、看過的留著 | **部分不符**（TG-01） |
+| ③ 暫停／播放、上一步、下一步、略過 | 暫停 5 秒標籤不動，按鈕變「播放」；上一步回到 2 / 10、下一步到 3 / 10；最後一步按鈕變「開始認識」；「略過導覽」直接進認識。[暫停](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/desktop-paused.png)、[最後一步](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/desktop-last.png)、[略過](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/desktop-skip.png) |
+| ④ 導覽後接認識 → 練習 → 過關測驗 | 符合（桌面整輪走完）；步驟列顯示「解剖導覽、認識、練習、過關測驗」四步。[認識](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/desktop-know.png)、[練習](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/desktop-practice.png)、[過關測驗](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/desktop-test.png) |
+| ⑤ 地圖「每章開頭先看解剖導覽」 | 預設勾選；取消後進章直接是認識，沒有導覽。[關閉後](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/desktop-tour-off.png) |
+| ⑥ 器官參考顯示（#726） | 腸、胃等器官以淡色參考出現在畫面上，看不出異常 |
+| ⑦ 按類型的關卡 | 不受影響：沒有導覽，步驟列仍是三步。[按類型](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/desktop-type.png) |
+| 頁面錯誤 | 桌面、iPad 都沒有 |
+
+| 編號 | 區域 | 結構名稱 | 問題 | 嚴重度 | 截圖 | 建議負責 |
+|---|---|---|---|---|---|---|
+| TG-01 | 學習：按章節解剖導覽（桌面、iPad） | 前腹壁・1/2 | 「看過的留著」只在前幾步做到：第 3、4 步仍看得到之前的腹直肌；第 6 步（白線）起，之前的腹直肌、腹內外斜肌、腹橫肌都不在畫面，只剩肋骨、腸與目前的結構，看不出逐層疊起來。 | C | [第 6、8、10 步](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/layers.png)、[iPad](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/ipad-tour.png) | 總管（#761 作者） |
+| TG-02 | 學習：按章節解剖導覽 | 前腹壁・1/2 的次序 | 說明寫「由淺到深」，實際次序是：右腹直肌 → 左腹外斜肌 → 右腹內斜肌 → 右腹橫肌 → 左錐狀肌 → 白線 → 腹直肌鞘 → 右半月線 → 右腱劃 → 右上腹壁動脈。腹直肌排在包住它的腹直肌鞘之前，也排在三層側腹肌之前，與「由淺到深」不一致。請使用者核對次序。 | A | [桌面總覽](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/desktop-tour.png) | 總管（章節表） |
+| TG-03 | 學習：按章節解剖導覽 | 左腹外斜肌、白線、右半月線 | 部分步驟的鏡頭角度不利辨認：第 2 步從下後方斜看腹外斜肌；第 6、8 步從側面看白線與半月線（前腹壁的中線與縱線，正面看較清楚）。 | D | [第 2 步](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/desktop-auto-2.png)、[原尺寸](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/layers.png) | 總管 |
+
 ## 考後全站回歸核對（2026-12-22，使用者要求）
 
 狀態：**完成**。第一部分（主畫面各區域男女模式、器官詳細模式、資訊卡與搜尋、筆記字樣抽查、效能、大小陰唇 3D 確認）測 main `6bf9381`；第二部分（Quiz、學習關卡、模擬考試、#738 題目自動放大）在 #738、#739、#746 合併後測 main `163e754`（CI run 51128335623 的正式 build），結果見下方「第二部分」。
