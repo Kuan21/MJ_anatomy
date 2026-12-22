@@ -1,0 +1,21 @@
+.flow-panel{padding:8px 0;border-bottom:1px solid #18253612;display:flex;flex-direction:column;gap:8px;flex-shrink:0}
+.flow-panel.on{overflow-y:auto;max-height:62%}
+.flow-switch{display:flex;align-items:center;justify-content:space-between;min-height:44px;cursor:pointer}
+.flow-switch b{font-weight:500;font-size:13px;color:#26313c}.flow-switch small{margin-left:8px;font-size:11px;color:#66727f}
+.flow-switch input{appearance:none;width:34px;height:20px;border-radius:10px;background:#18253630;position:relative;margin:0;cursor:pointer;flex-shrink:0}
+.flow-switch input::after{content:'';position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.flow-switch input:checked{background:#263b48}.flow-switch input:checked::after{transform:translateX(14px)}
+.flow-panel :is(button,select,input):focus-visible{outline:2px solid #263b48;outline-offset:2px}
+.flow-controls,.flow-kinds{display:flex;gap:4px}
+.flow-panel button{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #18253618;border-radius:7px;background:none;font-size:12px;color:#26313c}
+.flow-kinds button{flex-direction:column;gap:1px}.flow-kinds small{font-size:9.5px;color:#66727f}
+.flow-panel button.on{background:#263b4814;border-color:#263b4850;color:#1d3340}
+.flow-speed,.flow-pick{display:flex;align-items:center;gap:8px;min-height:40px;font-size:12px;color:#26313c}
+.flow-speed>span,.flow-pick>span{flex-shrink:0}.flow-speed input{flex:1;min-width:0;accent-color:#263b48}.flow-speed output{width:38px;text-align:right;font-variant-numeric:tabular-nums}
+.flow-pick select{flex:1;min-width:0;height:40px;border:1px solid #18253625;border-radius:7px;background:#ffffff90;font-size:12px;color:#26313c;padding:0 6px}
+.flow-panel .flow-from{flex:none;justify-content:flex-start;padding:4px 10px;text-align:left}
+.flow-note{margin:0;font-size:11px;line-height:1.5;color:#55616d}
+.flow-legend,.flow-gaps ul{list-style:none;margin:0;padding:0;font-size:11px;line-height:1.7;color:#3d4954}
+.flow-legend i{display:inline-block;width:18px;height:5px;border-radius:3px;margin-right:7px;vertical-align:middle;box-shadow:0 0 0 1px #0000002e}
+.flow-gaps summary{font-size:11px;min-height:32px;display:flex;align-items:center;cursor:pointer;color:#55616d}
+@media(prefers-reduced-motion:reduce){.flow-switch input::after{transition:none}}

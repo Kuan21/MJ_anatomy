@@ -88,3 +88,6 @@ next-env.d.ts
 
 # step cache (scripts/step-cache.mjs): kept by CI with actions/cache, never committed
 /.step-cache/
+
+# Blood-flow centrelines, built from the meshes and scripts/data/blood-flow before dev/build
+/public/models/blood-flow/

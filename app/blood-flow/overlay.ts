@@ -1,0 +1,133 @@
+// Draws the flow: one mesh of flat ribbons along the centrelines, one draw call. All movement is in the shader; playing changes one number per frame, so the vessels themselves are
+// never touched and the page redraws only while the flow plays (scene.tsx draws on demand).
+import * as T from 'three';
+import {chainsOf, planFlow, type FlowPlan} from './plan';
+import type {FlowNetwork, KindFilter} from './types';
+
+/** What the page asks the scene to play; undefined = off (nothing is loaded, built or drawn). */
+export interface BloodFlowState {
+  network: FlowNetwork;
+  start?: string;
+  kind: KindFilter;
+  playing: boolean;
+  /** 1 = normal */
+  speed: number;
+  /** the flow starts again from the source when this number changes */
+  restart: number;
+}
+
+/** metres per second on the screen at speed 1 (much slower than blood, so that the way can be followed) and the distance between two pulses */
+export const FLOW_SPEED = .045, PULSE_GAP = .016;
+
+const VERTEX = `
+attribute vec3 along; attribute float side; attribute float radius; attribute float arrival; attribute float phase; attribute vec3 tint;
+uniform float halfPixel;
+varying float vSide; varying float vArrival; varying float vPhase; varying vec3 vTint;
+void main() {
+  vSide = side; vArrival = arrival; vPhase = phase; vTint = tint;
+  vec4 mv = modelViewMatrix * vec4(position, 1.0);
+  vec3 t = (modelViewMatrix * vec4(along, 0.0)).xyz, eye = normalize(-mv.xyz);
+  vec3 across = cross(t, eye); float l = length(across);
+  across = l > 1e-5 ? across / l : vec3(1.0, 0.0, 0.0);
+  // as wide as the vessel, never thinner than about three pixels
+  float w = max(radius * 0.8, halfPixel * -mv.z * 1.5);
+  mv.xyz += across * side * w;
+  // drawn in front of its own wall, but still behind whatever really covers the vessel: only the depth is moved
+  vec4 near = projectionMatrix * vec4(mv.xyz + eye * (radius * 1.35 + 0.0008), 1.0);
+  gl_Position = projectionMatrix * mv;
+  gl_Position.z = near.z / near.w * gl_Position.w;
+}`;
+const FRAGMENT = `
+uniform float run; uniform float gap;
+varying float vSide; varying float vArrival; varying float vPhase; varying vec3 vTint;
+void main() {
+  if (vArrival > run) discard;
+  // a comet: bright round head in front, tail behind it
+  float x = fract((vPhase - run) / gap), edge = abs(vSide);
+  float head = smoothstep(1.0, 0.93, x + edge * edge * 0.10), tail = pow(x, 2.2);
+  float body = head * tail * (1.0 - smoothstep(0.35 + 0.6 * x, 1.0, edge));
+  float front = smoothstep(gap * 0.6, 0.0, run - vArrival) * (1.0 - edge);
+  float a = clamp(max(body, front) + 0.10 * (1.0 - edge), 0.0, 1.0);
+  if (a < 0.02) discard;
+  gl_FragColor = vec4(mix(vTint, vec3(1.0), smoothstep(0.55, 1.0, max(body, front)) * 0.8), a);
+  #include <colorspace_fragment>
+}`;
+export const FLOW_COLOURS = {artery: '#ff8a5c', vein: '#6fc3ff', portal: '#c9a2ff'} as const;
+
+export interface FlowOverlay {
+  /** Follows the request; `shown` tells which meshes are on screen, `still` is true while the body is in its resting pose. Returns true when the picture has to be drawn again. */
+  update(state: BloodFlowState | undefined, dt: number, shown: (id: string) => boolean, still: boolean, changed: boolean): boolean;
+  /** For the screenshot scripts: the flow after `metres` of way. */
+  seek(metres: number): void;
+  stats(): {on: boolean; run: number; length: number; triangles: number; vessels: string[]};
+  resize(height: number, fov: number): void;
+  dispose(): void;
+}
+
+/** Ribbon geometry of a plan. Exported for the tests. */
+export function ribbons(net: FlowNetwork, plan: FlowPlan) {
+  const chains = chainsOf(net, plan), count = chains.reduce((s, c) => s + c.points.length, 0), N = net.nodes;
+  const position = new Float32Array(count * 6), along = new Float32Array(count * 6), side = new Float32Array(count * 2), radius = new Float32Array(count * 2), arrival = new Float32Array(count * 2), phase = new Float32Array(count * 2), tint = new Float32Array(count * 6), ranges: {vessel: number; from: number; to: number}[] = [], index: number[] = [];
+  const colours = {artery: new T.Color(FLOW_COLOURS.artery), vein: new T.Color(FLOW_COLOURS.vein), portal: new T.Color(FLOW_COLOURS.portal)};
+  let v = 0;
+  for (const {vessel, points} of chains) {
+    const from = index.length, info = net.vessels[vessel], c = colours[info.portal ? 'portal' : info.kind];
+    points.forEach((p, i) => {
+      const a = points[Math.max(0, i - 1)], b = points[Math.min(points.length - 1, i + 1)], t = [0, 1, 2].map(k => N[b * 4 + k] - N[a * 4 + k]), l = Math.hypot(...t) || 1;
+      // a joint runs from the axis of the trunk to the branch: it keeps the width of the narrower of the two
+      const r = Math.min(N[p * 4 + 3], N[(i ? a : b) * 4 + 3] * 1.3) / 1e4;
+      for (const s of [-1, 1]) {
+        for (let k = 0; k < 3; k++) { position[v * 3 + k] = N[p * 4 + k] / 1e4; along[v * 3 + k] = t[k] / l; }
+        side[v] = s; radius[v] = r; arrival[v] = plan.arrival[p]; phase[v] = plan.phase[p]; tint.set([c.r, c.g, c.b], v * 3); v++;
+      }
+      if (i) index.push(v - 4, v - 3, v - 2, v - 2, v - 3, v - 1);
+    });
+    ranges.push({vessel, from, to: index.length});
+  }
+  return {position, along, side, radius, arrival, phase, tint, index: Uint32Array.from(index), ranges};
+}
+
+export function createFlowOverlay(scene: T.Object3D): FlowOverlay {
+  let mesh: T.Mesh<T.BufferGeometry, T.ShaderMaterial> | null = null, plan: FlowPlan | null = null, all: ReturnType<typeof ribbons> | null = null, net: FlowNetwork | null = null;
+  let key = '', shownKey = '', restart = NaN, run = 0, wasVisible = false;
+  const uniforms = {run: {value: 0}, gap: {value: PULSE_GAP}, halfPixel: {value: .001}};
+  const drop = () => { if (mesh) { scene.remove(mesh); mesh.geometry.dispose(); mesh.material.dispose(); } mesh = null; plan = null; all = null; net = null; key = shownKey = ''; };
+  const build = (s: BloodFlowState) => {
+    drop(); net = s.network; plan = planFlow(net, {start: s.start, kind: s.kind}); all = ribbons(net, plan);
+    const g = new T.BufferGeometry();
+    for (const [name, array, size] of [['position', all.position, 3], ['along', all.along, 3], ['side', all.side, 1], ['radius', all.radius, 1], ['arrival', all.arrival, 1], ['phase', all.phase, 1], ['tint', all.tint, 3]] as const) g.setAttribute(name, new T.BufferAttribute(array, size));
+    mesh = new T.Mesh(g, new T.ShaderMaterial({uniforms, vertexShader: VERTEX, fragmentShader: FRAGMENT, transparent: true, depthWrite: false, side: T.DoubleSide, toneMapped: false}));
+    mesh.name = 'Blood flow'; mesh.frustumCulled = false; mesh.renderOrder = 20; mesh.raycast = () => {}; scene.add(mesh);
+  };
+  /** only vessels that are on screen carry flow (hidden with Hide, a system switch, a region …) */
+  const filter = (shown: (id: string) => boolean) => {
+    if (!mesh || !all || !net) return false;
+    const on = net.vessels.map(v => v.parts.some(shown)), k = on.map(x => x ? 1 : 0).join('');
+    if (k === shownKey) return false; shownKey = k;
+    const keep = all.ranges.filter(r => on[r.vessel]), index = new Uint32Array(keep.reduce((s, r) => s + r.to - r.from, 0)); let o = 0;
+    for (const r of keep) { index.set(all.index.subarray(r.from, r.to), o); o += r.to - r.from; }
+    mesh.geometry.setIndex(new T.BufferAttribute(index, 1)); return true;
+  };
+  return {
+    update(s, dt, shown, still, changed) {
+      if (!s) { if (!mesh) return false; drop(); restart = NaN; wasVisible = false; return true; }
+      let draw = false; const want = s.network.region + '|' + (s.start ?? '') + '|' + s.kind;
+      if (want !== key || s.network !== net) { build(s); key = want; run = 0; draw = true; changed = true; }
+      if (s.restart !== restart) { restart = s.restart; run = 0; draw = true; }
+      if (changed && filter(shown)) draw = true;
+      // the centrelines belong to the resting pose: while a joint is moved or the parts are spread out, no flow is drawn beside the vessels
+      if (mesh!.visible !== still) mesh!.visible = still;
+      if (still !== wasVisible) { wasVisible = still; draw = true; }
+      if (s.playing && still && mesh!.geometry.index!.count) {
+        run += dt * s.speed * FLOW_SPEED; draw = true;
+        // once everything flows, whole pulse gaps are taken off so the number stays small and the picture does not jump
+        const full = plan!.length + PULSE_GAP; if (run > full + PULSE_GAP * 64) run -= PULSE_GAP * 64;
+      }
+      uniforms.run.value = run; return draw;
+    },
+    seek(m) { run = m; uniforms.run.value = m; },
+    stats: () => ({on: !!mesh?.visible, run, length: plan?.length ?? 0, triangles: (mesh?.geometry.index?.count ?? 0) / 3, vessels: plan && net ? plan.vessels.map(i => net!.vessels[i].name) : []}),
+    resize(height, fov) { uniforms.halfPixel.value = Math.tan(fov * Math.PI / 360) / Math.max(1, height); },
+    dispose: drop,
+  };
+}

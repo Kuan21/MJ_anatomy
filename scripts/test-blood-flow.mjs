@@ -1,0 +1,71 @@
+// Blood-flow animation: centrelines, joints, directions and the play plan, on small made-up vessels (no anatomy is judged here) and on the two meshes the older centreline could not follow.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {loadFullAtlas} from './lib/full-atlas.mjs';
+import {skeletonOf} from './lib/flow-skeleton.mjs';
+import {buildNetwork, dataProblems} from './lib/flow-network.mjs';
+import {quizModule} from './quiz-modules.mjs';
+const {planFlow, chainsOf, THROUGH_DELAY} = await quizModule('app/blood-flow/plan.ts');
+
+/** Closed tube of radius r along a polyline (metres). */
+function tube(id, line, r, sides = 12) {
+  const pts = [line[0]]; for (let i = 1; i < line.length; i++) { const a = line[i - 1], b = line[i], n = Math.max(1, Math.round(Math.hypot(...b.map((v, k) => v - a[k])) / .002)); for (let j = 1; j <= n; j++) pts.push(a.map((v, k) => v + (b[k] - v) * j / n)); }
+  const P = [], I = []; let u = null;
+  pts.forEach((p, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], t = b.map((v, k) => v - a[k]), l = Math.hypot(...t); for (let k = 0; k < 3; k++) t[k] /= l;
+    if (!u) u = Math.abs(t[1]) < .9 ? [0, 1, 0] : [1, 0, 0]; const d = u[0] * t[0] + u[1] * t[1] + u[2] * t[2]; u = u.map((v, k) => v - d * t[k]); const m = Math.hypot(...u); u = u.map(v => v / m); const w = [t[1] * u[2] - t[2] * u[1], t[2] * u[0] - t[0] * u[2], t[0] * u[1] - t[1] * u[0]];
+    for (let s = 0; s < sides; s++) { const c = Math.cos(s / sides * 2 * Math.PI) * r, q = Math.sin(s / sides * 2 * Math.PI) * r; P.push(...p.map((v, k) => v + u[k] * c + w[k] * q)); if (i) { const o = (i - 1) * sides + s, n = (i - 1) * sides + (s + 1) % sides; I.push(o, n, o + sides, n, n + sides, o + sides); } } });
+  for (const [ring, at] of [[0, pts[0]], [(pts.length - 1) * sides, pts.at(-1)]]) { const c = P.length / 3; P.push(...at); for (let s = 0; s < sides; s++) I.push(c, ring + s, ring + (s + 1) % sides); }
+  return {id, positions: Float32Array.from(P), indices: Uint32Array.from(I)};
+}
+const V = (name, kind, upstream, downstream, extra = {}) => ({name, kind, upstream, downstream, connected: true, ...extra});
+const build = (vessels, meshes) => { const data = {version: 1, region: 'test', label: {en: 'Test', zh: '測試'}, ready: false, vessels}; assert.deepEqual(dataProblems(data), []); return buildNetwork(data, n => meshes[n] ? [meshes[n]].flat() : []); };
+const at = (net, name, plan) => net.owner.map((v, i) => [v, i]).filter(([v]) => net.vessels[v].name === name).map(([, i]) => ({x: net.nodes[i * 4] / 1e4, y: net.nodes[i * 4 + 1] / 1e4, t: plan.arrival[i], q: plan.phase[i]})).filter(p => Number.isFinite(p.t));
+
+// 1. arteries: trunk (top to bottom), two branches, an arcade fed from both, and a branch that starts 6 mm away from the trunk
+const heart = tube('H', [[0, .13, 0], [0, .105, 0]], .006), trunk = tube('T', [[0, .1, 0], [0, 0, 0]], .004), up = tube('U', [[.004, .08, 0], [.05, .08, 0]], .002), low = tube('L', [[.004, .02, 0], [.05, .02, 0]], .002),
+  arc = tube('A', [[.05, .078, 0], [.05, .022, 0]], .0015), far = tube('F', [[-.01, .05, 0], [-.05, .05, 0]], .002), beyond = tube('B', [[-.05, .052, 0], [-.05, .09, 0]], .0015);
+const art = build([
+  V('Trunk', 'artery', ['Heart'], ['Upper', 'Lower', 'Far']), V('Upper', 'artery', ['Trunk'], ['Arcade']), V('Lower', 'artery', ['Trunk'], ['Arcade']), V('Arcade', 'artery', ['Upper', 'Lower'], []),
+  V('Far', 'artery', ['Trunk'], ['Beyond']), V('Beyond', 'artery', ['Far'], [])], {Heart: heart, Trunk: trunk, Upper: up, Lower: low, Arcade: arc, Far: far, Beyond: beyond});
+assert.equal(art.report.gaps.length, 1); assert.equal(art.report.gaps[0].to, 'Far'); assert.ok(Math.abs(art.report.gaps[0].mm - 6) < 1, 'the open joint is measured');
+const whole = planFlow(art.network), t = at(art.network, 'Trunk', whole);
+assert.ok(t.every(p => t.every(q => p.y <= q.y || p.t <= q.t)), 'the trunk flows away from the heart');
+assert.ok(at(art.network, 'Upper', whole)[0] && at(art.network, 'Lower', whole)[0]);
+assert.equal(at(art.network, 'Far', whole).length + at(art.network, 'Beyond', whole).length, 0, 'nothing crosses an open joint, and nothing beyond it flows');
+const a = at(art.network, 'Arcade', whole).sort((p, q) => p.y - q.y), peak = a.findIndex(p => p.t === Math.max(...a.map(q => q.t)));
+assert.ok(peak > 0 && peak < a.length - 1, 'the arcade fills from both ends and the two flows meet in between');
+const one = planFlow(art.network, {start: 'Upper'}), lead = at(art.network, 'Trunk', one);
+assert.ok(lead.length && Math.min(...lead.map(p => p.y)) > .07, 'a picked branch is led in from its trunk, only as far as the branch'); assert.equal(at(art.network, 'Lower', one).length, 0);
+assert.ok(at(art.network, 'Far', planFlow(art.network, {start: 'Far'})).length && at(art.network, 'Beyond', planFlow(art.network, {start: 'Far'})).length, 'picked by itself, a vessel beyond an open joint flows from its own end');
+assert.equal(planFlow(art.network, {kind: 'vein'}).vessels.length, 0); assert.equal(planFlow(art.network, {start: 'nobody'}).vessels.length, 0);
+
+// 2. veins: two tributaries into a cava; the portal vein spreads in an organ that passes the blood on to a vein with no joint to it
+const vein = build([
+  V('Cava', 'vein', ['Left', 'Right', 'Hepatic'], ['Heart']), V('Left', 'vein', [], ['Cava']), V('Right', 'vein', [], ['Cava']), V('Hepatic', 'vein', [], ['Cava']),
+  V('Gut', 'vein', [], ['Portal']), V('Portal', 'vein', ['Gut'], [], {distributes: true, through: {organ: {en: 'Liver', zh: '肝'}, to: ['Hepatic']}})],
+{Heart: heart, Cava: trunk, Left: tube('l', [[-.05, .02, 0], [-.004, .02, 0]], .002), Right: tube('r', [[.05, .03, 0], [.004, .03, 0]], .002), Hepatic: tube('h', [[.04, .09, 0], [.004, .09, 0]], .002), Gut: tube('g', [[.09, .02, 0], [.09, .05, 0]], .002), Portal: tube('p', [[.09, .05, 0], [.07, .09, 0]], .003)});
+assert.equal(vein.report.gaps.length, 0); const vp = planFlow(vein.network), c = at(vein.network, 'Cava', vp);
+assert.ok(c.every(p => c.every(q => p.y >= q.y || p.t <= q.t + 1e-6)), 'the cava flows towards the heart');
+const L = at(vein.network, 'Left', vp); assert.ok(L.every(p => L.every(q => p.x >= q.x || p.t < q.t)), 'a tributary flows into the cava');
+assert.ok(Math.min(...at(vein.network, 'Hepatic', vp).map(p => p.t)) >= Math.max(...at(vein.network, 'Portal', vp).map(p => p.t)) + THROUGH_DELAY - 1e-6, 'the vein behind the organ starts after the portal blood has got there');
+assert.ok(planFlow(vein.network, {start: 'Gut'}).vessels.map(i => vein.network.vessels[i].name).join() === 'Cava,Hepatic,Gut,Portal', 'from the gut through the portal vein and the organ to the cava');
+// 3. pulses run through every fork and confluence without a jump, always forwards, and the chains draw every flowing edge once
+for (const [net, plan] of [[art.network, whole], [art.network, one], [vein.network, vp]]) {
+  let n = 0; for (let e = 0; e < plan.on.length; e++) if (plan.on[e]) { n++; const [i, j] = [net.edges[e * 2], net.edges[e * 2 + 1]], w = Math.hypot(...[0, 1, 2].map(k => net.nodes[i * 4 + k] - net.nodes[j * 4 + k])) / 1e4, d = plan.phase[j] - plan.phase[i]; assert.ok(d <= w + 1e-5, 'no pulse overtakes the flow'); assert.ok(plan.arrival[j] <= plan.arrival[i] + w + 1e-5); }
+  const chains = chainsOf(net, plan); assert.equal(chains.reduce((s, x) => s + x.points.length - 1, 0), n);
+}
+// 4. vessels that only cross in the middle are not a joint; wrong data are refused
+const crossing = build([V('Trunk', 'artery', ['Heart'], ['Over']), V('Over', 'artery', ['Trunk'], [])], {Heart: heart, Trunk: trunk, Over: tube('o', [[-.03, .05, .0055], [.03, .05, .0055]], .002)});
+assert.equal(crossing.report.joined, 0, 'walls that touch away from an end are not joined');
+assert.ok(dataProblems({vessels: [V('A', 'artery', [], ['B']), V('B', 'artery', [], [])]}).length); assert.ok(dataProblems({vessels: [V('A', 'artery', [], ['B']), V('B', 'vein', ['A'], [])]}).length);
+
+// 5. the meshes scripts/lib/leg-centreline.mjs gives up on: the short, wide hepatic portal vein and the posterior division of the left renal artery, cut into pieces
+const {atlas, geometry} = loadFullAtlas({streams: []});
+for (const [id, name, min] of [['FJ3082', 'Pre-hepatic portal vein', .045], ['FJ3473', 'Posterior division of left renal artery', .04]]) {
+  const p = atlas.parts.find(x => x.id === id); assert.equal(p?.name, name); const s = skeletonOf(geometry(p)), length = s.adj.flat().reduce((x, y) => x + y[1], 0) / 2;
+  assert.ok(length > min && s.cover > .97 && s.adj.filter(x => x.length === 1).length === 2, `${name}: one line from end to end`);
+}
+// 6. every region file on disk is sound, and the switch stays off the page until a region is ready
+const dir = new URL('./data/blood-flow/', import.meta.url), files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json')) : [];
+for (const f of files) assert.deepEqual(dataProblems(JSON.parse(fs.readFileSync(new URL(f, dir), 'utf8'))), [], f);
+console.log(`Blood flow OK: joints, directions, meeting flows and plans; ${files.length} region files.`);
