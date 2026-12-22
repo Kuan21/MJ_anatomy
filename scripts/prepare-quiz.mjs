@@ -692,4 +692,6 @@ for (const region of Object.keys(QUIZ_REGIONS)) {
 }
 for (const g of ['shoulder', 'arm', 'hand', 'lower', 'pelvis', 'head', 'trunk']) for (const def of SPACES.filter(d => d.group === g && !SPACE_REGION[g])) for (const side of ['left', 'right']) spaceReport.push({id: def.id, en: def.en, zh: def.zh, side, region: null, group: g, reason: 'not-limb', members: [], notDrawn: []});
 fs.writeFileSync(new URL('.sites-runtime/quiz-spaces-report.json', root), JSON.stringify(spaceReport, null, 1));
+// the organ detail structures that the abdomen and the pelvis ask by default are copied into their catalogues (app/quiz/trunk-core.ts)
+if (!onlyRegion || onlyRegion === 'abdomen' || onlyRegion === 'pelvis') { const {importTrunkStructures} = await import('./lib/trunk-quiz-imports.mjs'); summary.push(...(await importTrunkStructures(models, output)).filter(l => /copied in|whole/.test(l))); }
 console.log('Quiz catalogues — ' + summary.join('; ') + '.');
