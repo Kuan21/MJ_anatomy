@@ -653,10 +653,10 @@
 | 腹部 | 0 | 0 | 0 | 0 |
 | 骨盆與會陰 | 1 | 1 | 0 | 1 |
 | 器官詳細模式 | 0 | 0 | 0 | 1 |
-| 全站：iPad 版面 | 0 | 0 | 0 | 1 |
+| 全站：iPad 版面 | 0 | 0 | 0 | 2 |
 | 全站：搜尋與資訊卡 | 0 | 0 | 4 | 2 |
 | 學習、Quiz、模擬考試 | 0 | 0 | 5 | 1 |
-| **合計** | **1** | **2** | **9** | **6** |
+| **合計** | **1** | **2** | **9** | **7** |
 
 胸腔、背部、上肢、下肢、臀區、全身在四個角度的總覽沒有看到新的破損、穿模或左右錯置（下肢的腰大肌見 RG-03）。
 
@@ -682,6 +682,7 @@
 | RG-16 | Quiz 設定頁、模擬考試設定頁 | 題目範圍 | Quiz 設定頁同時有「範圍：包括延伸／只考摘要範圍」與「包括延伸範圍」勾選兩個控制，意思重疊：頭、頸選「只考摘要範圍」只剩 5、11 題（預設範圍是 203、117 題）；腹部選「只考摘要範圍」與預設同為 223 題，再勾延伸仍是 223 題。模擬考試頁也有「包括延伸範圍」勾選，但考試固定只考預設範圍，勾了沒有作用。另外舊網址 `#/quiz/head-neck` 仍可開啟，沒有延伸勾選。 | C | — | 總管 |
 | RG-17 | Quiz 看結構寫名稱、模擬考試 | 作答評分 | 用網站本身的評分程式逐一測：①錯一兩個字母判為「接近」，模擬考試只有「答對」才給分，所以錯字得 0 分（superor thyroid、facail、mesentric、vena cave；中文「腸系膜」「神精」）；②縮寫 n.、a.、IVC 可以，「sup.」「inf.」「R」、SMA、CN VII 不給分；③「右甲狀腺上動脈」不給分（網站與必考清單用「上甲狀腺動脈」，兩種詞序都常見）。 | C | — | 總管 |
 | RG-18 | 模擬考試（頭） | Left hard palate 左硬顎 | 硬顎是中線結構，題目卻帶「左」並要求選左右。 | D | — | 頭頸模型（名稱）；總管 |
+| RG-19 | 全站：iPad 直向 820×1180（#756 之後） | 骨盆與會陰（整區與骨盆器官）、臀區 | #756 改在面板右側空白區取景後，這兩區放得太大：骨盆兩側超出畫面、左側伸到面板下方，輸尿管上端被切；臀區臀大肌右緣被切。胸腔右緣肋骨略被切。其他區域明顯改善（RG-04 已由 #756 處理）。 | D | [骨盆與臀區](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d03adcc7969f4a82f9d403ddf43b3253bf1cd67a/pr-745/fr756/pv.png)、[前後對照](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d03adcc7969f4a82f9d403ddf43b3253bf1cd67a/pr-745/fr756/cmp-ipadP-pelvis.png) | 總管（介面） |
 
 <details><summary>RG-06 完整清單：主畫面搜尋英文、中文都找不到的必考結構（284 項）</summary>
 
@@ -706,6 +707,18 @@
 | ⑤ 模擬考試 | 頭、頸、腹部、骨盆與會陰各 20 站（桌面）及腹部 20 站（iPad）都能完整跑完並出成績；考試只出預設範圍（程式固定，延伸勾選無作用，RG-16）；成對結構兩側同卷（RG-13）。[作答畫面桌面與 iPad](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/5f8820c276da1ce9d002a64527533296aa151851/pr-745/quiz/exam-s0.png) |
 | 評分（簡寫、錯字） | 見 RG-17 |
 | 記錄頁 | 模擬考試成績寫進「最近 20 次」，重新整理後仍在。[記錄頁](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/5f8820c276da1ce9d002a64527533296aa151851/pr-745/quiz/desktop-records.png) |
+
+### #756（iPad 直向取景）覆查
+
+總管轉達：#756 合併後抽查 iPad 直向的胸腔、腹腔、四肢與器官詳細模式，並確認桌面、手機、iPad 橫向沒有退步。做法：#756 之前（main `163e754`）與之後（main `97949ca`，CI run 51145820496）的正式 build，各用四種尺寸拍各區域與 11 個器官詳細模式的初始畫面（正面一張），上下對照（上排之前、下排之後）。
+
+| 尺寸 | 結果 |
+|---|---|
+| iPad 直向 820×1180 | 全身、頭頸、胸腔（縱隔與心臟、肺與胸膜）、腹腔、上肢、下肢：模型移到面板右側並放大，明顯改善。骨盆與會陰、臀區放得太大，兩側被切（RG-19）。[全身至腹腔](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d03adcc7969f4a82f9d403ddf43b3253bf1cd67a/pr-745/fr756/cmp-ipadP-whole.png)、[骨盆、四肢、臀區](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d03adcc7969f4a82f9d403ddf43b3253bf1cd67a/pr-745/fr756/cmp-ipadP-pelvis.png)、[腹腔與胸腔原尺寸](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d03adcc7969f4a82f9d403ddf43b3253bf1cd67a/pr-745/fr756/ab.png) |
+| iPad 直向：器官詳細模式 | 腦、眼、耳、心、胃、腎、肝膽、腸、子宮、膀胱、橫膈前後相同，沒有退步（RG-05 的初始取景問題仍在）。[一](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d03adcc7969f4a82f9d403ddf43b3253bf1cd67a/pr-745/fr756/cmp-ipadP-organ-brain.png)、[二](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d03adcc7969f4a82f9d403ddf43b3253bf1cd67a/pr-745/fr756/cmp-ipadP-organ-liver-gallbladder.png) |
+| iPad 橫向 1180×820 | 模型移到空白區中央，頭頸由偏左改為置中（預期改動）；其他區域沒有退步。[對照](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d03adcc7969f4a82f9d403ddf43b3253bf1cd67a/pr-745/fr756/cmp-ipadL-whole.png) |
+| 手機 390×844 | 前後相同，沒有退步。[對照](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d03adcc7969f4a82f9d403ddf43b3253bf1cd67a/pr-745/fr756/cmp-phone-whole.png) |
+| 桌面 1500×950 | 前後相同，沒有退步。[對照](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d03adcc7969f4a82f9d403ddf43b3253bf1cd67a/pr-745/fr756/cmp-desktop-whole.png) |
 
 ### 大陰唇、小陰唇（3D 確認）
 
