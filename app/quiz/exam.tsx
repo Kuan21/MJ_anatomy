@@ -5,7 +5,7 @@ import {ModeNav} from './mode-nav';
 import {addHistory} from '../study-records/store';
 import {CategoryPicker, ExtendedToggle, RegionPicker, toggleRegionIn, toggleSectionIn} from './setup-parts';
 import {EXAM_DEFAULTS, EXAM_LIMITS, clock, loadExamSetup, saveExamSetup, remainingSeconds, withSide, type ExamSetup} from './exam-setup';
-import {composeExam, difficultyMap, examEligible, needsSide, type Difficulty, type ExamQuestion} from './exam-difficulty';
+import {composeExam, difficultyMap, examEligible, needsSide, onePerPair, type Difficulty, type ExamQuestion} from './exam-difficulty';
 import {settingsFor} from './setup';
 import {namingPool} from './level2';
 import {judgeName, relationOf} from './naming';
@@ -48,9 +48,10 @@ export default function ExamPage() {
         for (const s of namingPool(cat, settingsFor(mine as never, id)).filter(examEligible)) pool.push({region: id, structure: s, difficulty: levels.get(s.id) ?? 'medium'});
       }
       if (!pool.length) {setProblem('選定的範圍沒有可出的題目，請調整區域或內容類型。'); setPhase('setup'); return;}
-      const drawn = composeExam(pool, setup.count);
+      // one side of every left–right pair (RG-13): the exam never asks both sides of a pair, and a spare station is never the other side of one that is in the exam
+      const single = onePerPair(pool), drawn = composeExam(single, setup.count);
       // spare stations for the ones whose needle cannot be placed by the rules (app/quiz/needle.ts): same region and difficulty first
-      const used = new Set(drawn.map(q => `${q.region}:${q.structure.id}`)); setReserve(pool.filter(q => !used.has(`${q.region}:${q.structure.id}`)));
+      const used = new Set(drawn.map(q => `${q.region}:${q.structure.id}`)); setReserve(single.filter(q => !used.has(`${q.region}:${q.structure.id}`)));
       // Everything the stations need is loaded into memory before the first station, so no station waits for a model and the clock never runs while loading (the data stays in memory for the whole exam).
       setPrep({done: 0, total: 0});
       const report = await preloadQuestions(drawn.map(q => ({catalogue: loaded[q.region]!, target: q.structure, section: 'all' as const, side: 'both' as const, focus: EXAM_FOCUS})), {limitBytes: PRELOAD_LIMIT, onProgress: (done, total) => setPrep({done, total})});
