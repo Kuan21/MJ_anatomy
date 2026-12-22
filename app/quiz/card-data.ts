@@ -31,9 +31,6 @@ export const CARD_EXTRAS: Record<string, CardExtra> = {
     主要分支: e('溝連合動脈（穿入前正中裂，左右分別供應脊髓），並接受來自根動脈的補充', 'Sulcal (sulcocommissural) arteries entering the anterior median fissure, reinforced by radicular arteries'),
     供應範圍: e('脊髓前方約三分之二，包括前角、前索與側索的前部', 'About the anterior two thirds of the spinal cord, including the anterior horns, anterior columns and the front of the lateral columns'),
   },
-  'conus elasticus': {
-    說明: e('喉內的彈性纖維膜，上緣游離而增厚形成聲韌帶，前方附於甲狀軟骨，後方附於杓狀軟骨聲帶突，下端附於環狀軟骨上緣；前方增厚的正中部分即環甲正中韌帶', 'Elastic membrane inside the larynx whose free upper edge forms the vocal ligament, attached in front to the thyroid cartilage, behind to the vocal process of the arytenoid and below to the upper border of the cricoid; its thickened front part is the median cricothyroid ligament'),
-  },
   'suboccipital nerve': {
     來源: e('第一頸神經（C1）後支', 'Dorsal ramus of C1'),
     走向: e('在枕骨與寰椎後弓之間、椎動脈上方穿出，進入枕下三角（示意模型）', 'Emerges between the occipital bone and the posterior arch of the atlas, above the vertebral artery, into the suboccipital triangle (schematic model)'),
@@ -53,13 +50,11 @@ export const CARD_EXTRAS: Record<string, CardExtra> = {
     來源: e('第二、三頸神經（C2–C3）前支，頸神經叢', 'Ventral rami of C2–C3 (cervical plexus)'),
     走向: e('自胸鎖乳突肌後緣的 Erb 點穿出，沿後緣上行至耳後頭皮（示意模型）', 'Emerges at Erb point on the posterior border of sternocleidomastoid and ascends to the scalp behind the ear (schematic model)'),
     支配範圍: e('耳後頭皮與耳廓內側上部的感覺', 'Sensation of the scalp behind the ear and the upper medial auricle'),
-    主要分支: e('耳支（耳廓背面上部）與枕支（耳後與枕外側頭皮）', 'Auricular branch (upper back of the auricle) and occipital branches (scalp behind the ear and lateral occiput)'),
   },
   'great auricular nerve': {
     來源: e('第二、三頸神經（C2–C3）前支，頸神經叢', 'Ventral rami of C2–C3 (cervical plexus)'),
     走向: e('自 Erb 點穿出，斜向上越過胸鎖乳突肌淺面，往下頜角與腮腺方向行（示意模型）', 'Emerges at Erb point and crosses sternocleidomastoid obliquely upward toward the angle of the mandible and the parotid gland (schematic model)'),
     支配範圍: e('腮腺區皮膚、下頜角與耳廓的感覺', 'Sensation of the skin over the parotid, the angle of the mandible and the auricle'),
-    主要分支: e('前支（腮腺與臉頰的皮膚）與後支（乳突區與耳廓後面）', 'Anterior branch (skin over the parotid and cheek) and posterior branch (mastoid region and back of the auricle)'),
   },
   'suboccipital venous plexus': {
     來源: e('枕下三角內環繞椎動脈的靜脈網（示意模型）', 'Venous network around the vertebral artery in the suboccipital triangle (schematic model)'),
@@ -160,7 +155,6 @@ export const CARD_EXTRAS: Record<string, CardExtra> = {
   'axis': {
     主要標誌: e('齒突、大而分叉的棘突、上關節面、橫突孔', 'Dens (odontoid process), large bifid spinous process, superior articular facets, transverse foramina'),
     相關關節: e('寰軸關節（正中與外側）、與第三頸椎之間的椎間盤與關節突關節', 'Median and lateral atlanto-axial joints; intervertebral disc and facet joints with C3'),
-    附著肌肉: e('椎體前面有頸長肌；棘突有頭下斜肌、頭後大直肌、頸半棘肌與多裂肌；橫突有提肩胛肌、頸夾肌與橫突間肌', 'Longus colli on the front of the body; obliquus capitis inferior, rectus capitis posterior major, semispinalis cervicis and multifidus on the spine; levator scapulae, splenius cervicis and intertransversarii on the transverse process'),
   },
 };
 
@@ -172,19 +166,16 @@ Object.assign(CARD_EXTRAS, {
     來源: e('下頜神經（V3）後股的分支，在顳下窩內發出', 'A branch of the posterior division of the mandibular nerve (V3), given off in the infratemporal fossa'),
     走向: e('在外翼肌深面下行，位置在下齒槽神經的前方；沿內翼肌與下頜支之間向前下，途中自後方接上鼓索神經；再貼近下頜第三大臼齒內側的骨面進入口腔底，在舌骨舌肌表面前行，從頜下腺管的下方由外側繞到內側，分支入舌前部', 'Descends deep to lateral pterygoid, in front of the inferior alveolar nerve; runs between medial pterygoid and the mandibular ramus, is joined from behind by the chorda tympani, passes close to the bone medial to the third lower molar into the floor of the mouth, runs forward on hyoglossus and crosses from lateral to medial beneath the submandibular duct before breaking up in the front of the tongue'),
     支配範圍: e('舌前三分之二（界溝以前）的一般感覺（觸、壓、冷熱、痛）、口腔底與舌側牙齦的黏膜感覺；加入的鼓索神經另帶來舌前三分之二的味覺，以及到下頜下神經節的副交感節前纖維，再由節後纖維支配頜下腺與舌下腺；本身沒有運動纖維', 'General sensation (touch, pressure, temperature, pain) of the front two-thirds of the tongue, and of the mucosa of the floor of the mouth and the lingual gingiva; the joined chorda tympani adds taste from the front two-thirds and preganglionic parasympathetic fibres to the submandibular ganglion, whose postganglionic fibres supply the submandibular and sublingual glands; it has no motor fibres of its own'),
-    主要分支: e('舌支（分布舌前三分之二）、口底黏膜與舌側牙齦的分支、至舌下神經的交通支，並與鼓索會合', 'Lingual branches to the front two thirds of the tongue, branches to the floor of the mouth and lingual gingiva, a communication to the hypoglossal nerve, and the joining of the chorda tympani'),
   },
   'meningeal branch of maxillary nerve': {
     來源: e('上頜神經（V2）在進入圓孔之前、仍在中顱窩時發出的細小感覺支', 'A small sensory branch of the maxillary nerve (V2), given off in the middle cranial fossa before the nerve enters the foramen rotundum'),
     走向: e('是上頜神經中唯一在圓孔之前就分出的分支，向後外方進入中顱窩的硬腦膜，與中腦膜動脈同行', 'The only branch of the maxillary nerve that leaves it before the foramen rotundum; it turns into the dura mater of the middle cranial fossa and accompanies the middle meningeal artery'),
     支配範圍: e('中顱窩的硬腦膜（以前部為主）的一般感覺；純感覺', 'General sensation of the dura mater of the middle cranial fossa, mainly its front part; purely sensory'),
-    主要分支: e('沒有明顯的大分支；細支分布於中顱窩前部的硬腦膜', 'No major branches; fine twigs spread in the dura of the front of the middle cranial fossa'),
   },
   'lacrimal nerve': {
     來源: e('眼神經（V1）三條分支中最外側、最細的一條，在上眶裂附近分出', 'The most lateral and smallest of the three branches of the ophthalmic nerve (V1), arising near the superior orbital fissure'),
     走向: e('經上眶裂、在總腱環之外進入眼眶，沿外直肌上緣向前外行到淚腺；途中接受顴神經（V2）的交通支', 'Enters the orbit via the superior orbital fissure, lying outside the common tendinous ring, and runs forward along the upper border of lateral rectus to the lacrimal gland; on the way it receives a communicating branch from the zygomatic nerve (V2)'),
     支配範圍: e('淚腺、鄰近結膜與上眼瞼外側皮膚的一般感覺；顴神經交通支帶來翼顎神經節的副交感節後纖維，經它到達淚腺，促進淚液分泌', 'General sensation of the lacrimal gland, the adjacent conjunctiva and the skin of the lateral upper eyelid; the communicating branch from the zygomatic nerve carries postganglionic parasympathetic fibres from the pterygopalatine ganglion that stimulate tear secretion'),
-    主要分支: e('淚腺支與上眼瞼外側的皮支；並接收來自顴神經的副交感纖維轉送至淚腺', 'Branches to the lacrimal gland and the skin of the lateral upper eyelid; it also carries parasympathetic fibres from the zygomatic nerve to the gland'),
   },
   'abducens nerve (vi)': {
     來源: e('第六對腦神經，由腦橋的外旋神經核發出，在腦橋與延腦之間的橋延溝出腦', 'Cranial nerve VI, arising from the abducens nucleus of the pons and leaving the brainstem at the pontomedullary groove'),
@@ -210,19 +201,16 @@ Object.assign(CARD_EXTRAS, {
     來源: e('鼻睫神經（V1）的終末分支之一，在眼眶內側壁發出', 'One of the terminal branches of the nasociliary nerve (V1), given off at the medial wall of the orbit'),
     走向: e('與前篩動脈同行，經前篩孔離開眼眶進入前顱窩，沿篩板上面前行，再經篩板前方的小縫下降入鼻腔；分出內側與外側鼻支，終末支（外鼻神經）在鼻骨與鼻軟骨交界處穿出到鼻背皮膚', 'Accompanies the anterior ethmoidal artery out of the orbit through the anterior ethmoidal foramen into the anterior cranial fossa, runs forward on the cribriform plate and descends into the nasal cavity through a slit at its front; it gives medial and lateral nasal branches, and its terminal external nasal branch emerges between the nasal bone and the nasal cartilage to the skin of the nasal dorsum'),
     支配範圍: e('前、中篩竇，前顱窩的硬腦膜，鼻腔前上部的黏膜（鼻中隔與外側壁），以及鼻尖與鼻翼的皮膚；純感覺', 'The anterior and middle ethmoidal cells, the dura of the anterior cranial fossa, the mucosa of the anterosuperior nasal cavity (septum and lateral wall) and the skin of the tip and alae of the nose; purely sensory'),
-    主要分支: e('內側鼻支與外側鼻支（分布鼻腔前上部黏膜）、鼻外支（出鼻骨下緣後延續為鼻外神經，分布鼻背與鼻尖皮膚）、前顱窩硬腦膜的細支', 'Medial and lateral internal nasal branches to the front of the nasal cavity, the external nasal branch (leaves below the nasal bone as the external nasal nerve to the dorsum and tip of the nose) and fine twigs to the dura of the anterior cranial fossa'),
   },
   'nasociliary nerve': {
     來源: e('眼神經（V1）的三條分支之一，是其中分支最多的一條', 'One of the three branches of the ophthalmic nerve (V1), and the one with the most branches'),
     走向: e('經上眶裂、在總腱環之內入眼眶，從外側向內跨過視神經上方，沿眼眶內側壁前行；依序分出到睫狀神經節的感覺根、長睫神經、後篩神經與前篩神經，終末延續為滑車下神經；短睫神經則由睫狀神經節發出，內含它的感覺纖維', 'Enters the orbit through the superior orbital fissure inside the common tendinous ring, crosses above the optic nerve from lateral to medial and runs along the medial orbital wall; it gives the sensory root of the ciliary ganglion and the long ciliary, posterior ethmoidal and anterior ethmoidal nerves and ends as the infratrochlear nerve; the short ciliary nerves arise from the ciliary ganglion and contain its sensory fibres'),
     支配範圍: e('眼球（角膜、虹膜、睫狀體）、篩竇與蝶竇黏膜、鼻腔前上部黏膜、鼻背與鼻尖皮膚、內眼角附近眼瞼與淚囊的一般感覺；純感覺', 'General sensation of the eyeball (cornea, iris, ciliary body), the mucosa of the ethmoidal and sphenoidal sinuses and the anterosuperior nasal cavity, the skin of the nasal dorsum and tip, and the eyelids and lacrimal sac near the medial angle; purely sensory'),
-    主要分支: e('睫狀神經節的感覺根、長睫神經、後篩神經、前篩神經與滑車下神經', 'Sensory root of the ciliary ganglion, long ciliary nerves, posterior ethmoidal, anterior ethmoidal and infratrochlear nerves'),
   },
   'posterior ethmoidal nerve': {
     來源: e('鼻睫神經（V1）在眼眶內側壁發出的細小分支', 'A slender branch of the nasociliary nerve (V1) arising at the medial wall of the orbit'),
     走向: e('與後篩動脈同行，經後篩孔離開眼眶，進入後篩竇與蝶竇', 'Accompanies the posterior ethmoidal artery through the posterior ethmoidal foramen out of the orbit to the posterior ethmoidal and sphenoidal sinuses'),
     支配範圍: e('後篩竇與蝶竇黏膜的一般感覺；純感覺', 'General sensation of the mucosa of the posterior ethmoidal cells and the sphenoidal sinus; purely sensory'),
-    主要分支: e('細小，沒有明顯的大分支；終末支分布蝶竇與後篩竇黏膜（部分人缺如）', 'Small, without major branches; its terminal twigs supply the mucosa of the sphenoidal and posterior ethmoidal sinuses (absent in some people)'),
   },
   'optic nerve (ii)': {
     來源: e('第二對腦神經，由視網膜神經節細胞的軸突在視盤匯集，穿過鞏膜後極離開眼球而成；胚胎來源是腦的延伸', 'Cranial nerve II, formed by the axons of the retinal ganglion cells gathering at the optic disc and leaving the eyeball through the posterior sclera; developmentally an outgrowth of the brain'),
@@ -233,19 +221,16 @@ Object.assign(CARD_EXTRAS, {
     來源: e('眼神經（V1）三條分支中位於中間的一條', 'The middle one of the three branches of the ophthalmic nerve (V1)'),
     走向: e('經上眶裂、在總腱環之外入眼眶，沿提上眼瞼肌上表面與眶頂骨膜之間向前，約在眼眶中部分成眶上神經與滑車上神經', 'Enters the orbit via the superior orbital fissure, lying outside the common tendinous ring, runs forward between the roof periosteum and levator palpebrae superioris and divides about the middle of the orbit into the supra-orbital and supratrochlear nerves'),
     支配範圍: e('經兩條終末支傳導前額、上眼瞼與前頭皮的一般感覺；純感覺', 'Through its two terminal branches, general sensation of the forehead, upper eyelid and anterior scalp; purely sensory'),
-    主要分支: e('眶上神經與滑車上神經', 'Supra-orbital nerve and supratrochlear nerve'),
   },
   'supra-orbital nerve': {
     來源: e('額神經（V1）較大、位置較外側的終末支', 'The larger, lateral terminal branch of the frontal nerve (V1)'),
     走向: e('在提上眼瞼肌上方向前，經眶上切跡或眶上孔出眼眶（位置在眶上緣內側三分之一附近），分成淺支與深支，上行到前額與頭皮', 'Runs forward above levator palpebrae superioris and leaves the orbit through the supra-orbital notch or foramen near the medial third of the supra-orbital margin, then divides into superficial and deep branches that ascend to the forehead and scalp'),
     支配範圍: e('上眼瞼的皮膚與結膜、前額皮膚與前頭皮直到頭頂的一般感覺；純感覺', 'General sensation of the skin and conjunctiva of the upper eyelid, the forehead and the scalp as far back as the vertex; purely sensory'),
-    主要分支: e('內側支與外側支（也可分為淺支與深支），分別分布前額中部與頭頂前部', 'Medial and lateral branches (or superficial and deep branches) to the forehead and the front of the scalp'),
   },
   'supratrochlear nerve': {
     來源: e('額神經（V1）較小、位置較內側的終末支', 'The smaller, medial terminal branch of the frontal nerve (V1)'),
     走向: e('沿眶頂內側向前，經滑車上方，與滑車上動脈同行，越過眶上緣內側（比眶上神經更靠近正中）上行到前額', 'Runs forward along the medial part of the orbital roof above the trochlea, accompanies the supratrochlear artery over the medial supra-orbital margin (nearer the midline than the supra-orbital nerve) and ascends to the forehead'),
     支配範圍: e('前額近正中處的皮膚、上眼瞼內側的皮膚與結膜的一般感覺；純感覺', 'General sensation of the skin of the forehead near the midline and of the skin and conjunctiva of the medial upper eyelid; purely sensory'),
-    主要分支: e('向上分成數條細的皮支，分布前額內側與上眼瞼內側', 'Divides into several fine cutaneous twigs for the medial forehead and the medial part of the upper eyelid'),
   },
   'superior branch of oculomotor nerve': {
     來源: e('動眼神經（III）在上眶裂內、總腱環之內分出的較細上支', 'The smaller upper division of the oculomotor nerve (III), given off at the superior orbital fissure within the common tendinous ring'),
@@ -261,25 +246,21 @@ Object.assign(CARD_EXTRAS, {
     來源: e('鼻睫神經（V1）在眼眶內發出的細支，通常有兩條', 'A slender branch of the nasociliary nerve (V1) given off in the orbit, usually two in number'),
     走向: e('在鼻睫神經跨過視神經處發出，與短睫神經並行向前，穿過視神經附近的鞏膜後部入眼球，在鞏膜與脈絡膜之間向前到睫狀體與虹膜', 'Arises where the nasociliary nerve crosses the optic nerve, runs forward beside the short ciliary nerves, pierces the sclera near the optic nerve and passes forward between the sclera and the choroid to the ciliary body and iris'),
     支配範圍: e('虹膜、睫狀體與角膜的一般感覺；並帶有頸上神經節來的交感節後纖維，支配瞳孔開大肌', 'General sensation of the iris, ciliary body and cornea; it also carries sympathetic postganglionic fibres from the superior cervical ganglion to dilator pupillae'),
-    主要分支: e('沒有明顯的分支；穿過鞏膜後與短睫狀神經同行，沿脈絡膜上腔前行至虹膜與角膜', 'No major branches; it pierces the sclera and runs forward in the suprachoroidal space with the short ciliary nerves to the iris and cornea'),
   },
   'short ciliary nerve': {
     來源: e('睫狀神經節前緣發出的六至十條細神經', 'Six to ten fine nerves leaving the front of the ciliary ganglion'),
     走向: e('分成上、下兩群環繞視神經，與短後睫動脈伴行，穿過視神經周圍的鞏膜入眼球，在鞏膜與脈絡膜之間向前', 'Pass in an upper and a lower group around the optic nerve with the short posterior ciliary arteries, pierce the sclera around the optic nerve and run forward between the sclera and the choroid'),
     支配範圍: e('副交感節後纖維支配睫狀肌（調焦）與瞳孔括約肌（縮瞳）；也帶來鼻睫神經的感覺纖維（角膜、虹膜、睫狀體）與經過神經節的交感纖維（眼球內血管）', 'Postganglionic parasympathetic fibres to the ciliary muscle (accommodation) and sphincter pupillae (constriction); they also carry sensory fibres from the nasociliary nerve (cornea, iris, ciliary body) and sympathetic fibres passing through the ganglion (intraocular vessels)'),
-    主要分支: e('沒有明顯的分支；由睫狀神經節發出約 6–10 條，環繞視神經入眼球', 'No major branches; about 6–10 nerves leave the ciliary ganglion and enter the eyeball around the optic nerve'),
   },
   'ciliary ganglion': {
     來源: e('眼眶內的副交感神經節；節前纖維來自中腦的動眼神經副核，隨動眼神經下支（到下斜肌的分支）而來', 'A parasympathetic ganglion of the orbit; its preganglionic fibres come from the accessory nucleus of the oculomotor nerve in the midbrain, by way of the inferior branch of the oculomotor nerve (the branch to inferior oblique)'),
     走向: e('只有針頭般大小，位在眼眶後部、視神經與外直肌之間；有三條根：副交感根（動眼神經，在此換神經元）、感覺根（鼻睫神經）、交感根（來自頸內動脈周圍神經叢），後兩者只是穿過，不換神經元；節後纖維組成短睫神經', 'Pin-head sized, in the posterior orbit between the optic nerve and lateral rectus; it has three roots: a parasympathetic root (oculomotor nerve, where the neurons synapse), a sensory root (nasociliary nerve) and a sympathetic root (from the plexus around the internal carotid artery), the last two passing through without synapsing; its postganglionic fibres form the short ciliary nerves'),
     支配範圍: e('經短睫神經分布到睫狀肌（調焦）與瞳孔括約肌（縮瞳）', 'Through the short ciliary nerves, the ciliary muscle (accommodation) and sphincter pupillae (constriction)'),
-    主要分支: e('短睫狀神經（約 6–10 條），帶副交感纖維到睫狀肌與瞳孔括約肌，帶感覺與交感纖維到眼球', 'Short ciliary nerves (about 6–10), carrying parasympathetic fibres to the ciliary muscle and sphincter pupillae and sensory and sympathetic fibres to the eyeball'),
   },
   'infratrochlear nerve': {
     來源: e('鼻睫神經（V1）的終末支，在前篩神經發出之後延續而成', 'The terminal branch of the nasociliary nerve (V1), continuing after the anterior ethmoidal nerve has been given off'),
     走向: e('沿眼眶內側壁、內直肌上緣向前，在上斜肌滑車的下方離開眼眶，到達內眼角', 'Runs forward along the medial orbital wall above the upper border of medial rectus, leaves the orbit below the trochlea of superior oblique and reaches the medial angle of the eye'),
     支配範圍: e('內眼角附近的眼瞼與結膜、淚囊、淚阜，以及鼻根與鼻背上部皮膚的一般感覺；純感覺', 'General sensation of the eyelids and conjunctiva near the medial angle, the lacrimal sac and caruncle, and the skin of the root and upper dorsum of the nose; purely sensory'),
-    主要分支: e('眼瞼支與鼻外側皮支，並有支配淚囊與淚阜的小分支', 'Palpebral branches and branches to the side of the nose, with small branches to the lacrimal sac and caruncle'),
   },
   'vestibulocochlear nerve (viii)': {
     來源: e('第八對腦神經，由來自前庭神經節的前庭神經與來自螺旋神經節的耳蝸神經合成', 'Cranial nerve VIII, formed by the vestibular nerve from the vestibular ganglion and the cochlear nerve from the spiral ganglion'),
@@ -491,42 +472,36 @@ Object.assign(CARD_EXTRAS, {
     止點: e('在後方止於咽縫上部；最上緣以咽顱底筋膜附著於枕骨底部的咽結節', 'Upper part of the pharyngeal raphe at the back; its top edge reaches the pharyngeal tubercle of the occipital bone through the pharyngobasilar fascia'),
     作用: e('收縮咽壁，吞嚥時自上而下依序推動食團，並協助封閉鼻咽', 'Narrows the pharyngeal wall and drives the food bolus downward in sequence during swallowing, helping to seal off the nasopharynx'),
     ...PHARYNX_NERVE,
-    血液供應: e('咽升動脈的咽支為主，並有升顎動脈、扁桃腺支與背舌動脈的分支', 'Mainly pharyngeal branches of the ascending pharyngeal artery, with branches of the ascending palatine artery, the tonsillar branch and the dorsal lingual arteries'),
   },
   'middle pharyngeal constrictor': {
     起點: e('舌骨大角與小角，以及莖突舌骨韌帶下部', 'Greater and lesser horns of the hyoid bone and the lower part of the stylohyoid ligament'),
     止點: e('咽縫；肌纖維呈扇形散開，上部覆蓋上咽縮肌下緣，下部被下咽縮肌上緣覆蓋', 'Pharyngeal raphe; the fibres fan out, the upper ones overlapping the lower edge of the superior constrictor and the lower ones lying under the upper edge of the inferior constrictor'),
     作用: e('收縮咽壁中部，把食團往下推向食道', 'Narrows the middle part of the pharyngeal wall and pushes the bolus on toward the oesophagus'),
     ...PHARYNX_NERVE,
-    血液供應: e('咽升動脈的咽支為主，並有舌動脈與顏面動脈的小分支', 'Mainly pharyngeal branches of the ascending pharyngeal artery, with small branches of the lingual and facial arteries'),
   },
   'inferior pharyngeal constrictor': {
     起點: e('甲狀軟骨斜線及其後方的區域（甲咽部），以及環狀軟骨外側面（環咽部）', 'Oblique line of the thyroid cartilage and the area behind it (thyropharyngeus), and the side of the cricoid cartilage (cricopharyngeus)'),
     止點: e('咽縫；最下方的環咽部纖維呈環形，向下續接食道', 'Pharyngeal raphe; the lowest, cricopharyngeal fibres run circularly and continue into the oesophagus'),
     作用: e('收縮下部咽壁推送食團；環咽部平時收縮，使食道上口保持關閉，防止食物逆流', 'Narrows the lower pharyngeal wall to push the bolus on; the cricopharyngeal part stays contracted at rest, keeping the upper oesophageal opening shut and preventing reflux'),
     神經支配: e('迷走神經的咽支，經咽神經叢；下部另有喉外神經與喉返神經的分支', 'Pharyngeal branches of the vagus nerve through the pharyngeal plexus; the lower part also receives branches of the external laryngeal and recurrent laryngeal nerves'),
-    血液供應: e('甲狀腺上動脈的咽支與甲狀腺下動脈的咽支為主，並有咽升動脈小分支', 'Pharyngeal branches of the superior and inferior thyroid arteries, with small branches of the ascending pharyngeal artery'),
   },
   'palatopharyngeus': {
     起點: e('硬顎後緣與軟顎的顎腱膜，分為前後兩束，中間夾著提顎帆肌', 'Posterior border of the hard palate and the palatine aponeurosis of the soft palate, in two bundles with levator veli palatini between them'),
     止點: e('咽側壁；與莖突咽肌會合後，附著於甲狀軟骨後緣並融入咽壁', 'Side wall of the pharynx; joined by stylopharyngeus, it attaches to the posterior border of the thyroid cartilage and blends into the pharyngeal wall'),
     作用: e('吞嚥時縮短並抬高咽部與喉，並把顎咽弓拉近、縮窄口咽入口；肌肉本身形成顎咽弓，構成扁桃體窩的後界', 'Shortens and raises the pharynx and larynx in swallowing and draws the palatopharyngeal arches together, narrowing the oropharyngeal isthmus; the muscle forms the palatopharyngeal arch, the back wall of the tonsillar fossa'),
     ...PHARYNX_NERVE,
-    血液供應: e('咽升動脈、升顎動脈與降顎動脈的分支', 'Branches of the ascending pharyngeal, ascending palatine and descending palatine arteries'),
   },
   'salpingopharyngeus': {
     起點: e('咽鼓管軟骨部的下緣，靠近咽口處', 'Lower edge of the cartilaginous part of the pharyngotympanic tube, near its pharyngeal opening'),
     止點: e('向下與顎咽肌纖維會合，融入咽側壁', 'Runs down to merge with the fibres of palatopharyngeus in the side wall of the pharynx'),
     作用: e('吞嚥時抬高咽側壁與喉；肌肉被包在咽鼓管咽皺襞內', 'Raises the side wall of the pharynx and the larynx in swallowing; the muscle lies inside the salpingopharyngeal fold'),
     ...PHARYNX_NERVE,
-    血液供應: e('咽升動脈與升顎動脈的分支', 'Branches of the ascending pharyngeal and ascending palatine arteries'),
   },
   'stylopharyngeus': {
     起點: e('顳骨莖突基部的內側面', 'Medial side of the base of the styloid process of the temporal bone'),
     止點: e('在上、中咽縮肌之間入咽壁，附著於甲狀軟骨的後緣與上緣，纖維並混入咽壁與顎咽肌', 'Enters the pharyngeal wall between the superior and middle constrictors and attaches to the posterior and upper borders of the thyroid cartilage, its fibres also blending with the pharyngeal wall and palatopharyngeus'),
     作用: e('吞嚥時抬高咽部與喉，同時擴大咽腔，便於食團通過', 'Raises the pharynx and larynx in swallowing and widens the pharyngeal cavity so the bolus can pass'),
     神經支配: e('舌咽神經，是咽肌中唯一不由迷走神經支配的肌肉；神經與此肌伴行，一同在上、中咽縮肌之間進入咽壁', 'Glossopharyngeal nerve, the only pharyngeal muscle not supplied by the vagus nerve; the nerve accompanies the muscle and enters the pharyngeal wall with it between the superior and middle constrictors'),
-    血液供應: e('咽升動脈的咽支為主', 'Mainly pharyngeal branches of the ascending pharyngeal artery'),
   },
   'thyro-arytenoid': {
     起點: e('甲狀軟骨交角內面的下半部與環甲正中韌帶', 'Lower half of the inner surface of the angle of the thyroid cartilage and the median cricothyroid ligament'),
@@ -669,13 +644,11 @@ Object.assign(CARD_EXTRAS, {
     位置: e('顏面下部，是頭部唯一可動的骨；由水平的馬蹄形下頜體與兩側向上的下頜支組成', 'Lower part of the face and the only movable bone of the head; a horizontal horseshoe-shaped body with an upright ramus on each side'),
     主要標誌: e('下頜體與牙槽部、頦隆凸、頦孔、斜線、下頜舌骨肌線；下頜角；下頜支上的下頜孔與小舌、髁突、冠突、下頜切跡', 'Body with the alveolar part, mental protuberance, mental foramen, oblique line and mylohyoid line; angle of the mandible; on the ramus the mandibular foramen with its lingula, condylar process, coronoid process and mandibular notch'),
     相關關節: e('顳顎關節（髁突與顳骨的下頜窩）', 'Temporomandibular joint (condylar process with the mandibular fossa of the temporal bone)'),
-    附著肌肉: e('咬肌與翼內肌附於下頜支與下頜角；顳肌附於冠突；翼外肌附於髁突頸；下頜舌骨肌附於下頜舌骨肌線；頦舌肌與頦舌骨肌附於頦棘；二腹肌前腹附於二腹肌窩；另有頰肌、降下唇肌、降口角肌與頦肌', 'Masseter and medial pterygoid on the ramus and angle; temporalis on the coronoid process; lateral pterygoid on the neck of the condyle; mylohyoid on the mylohyoid line; genioglossus and geniohyoid on the mental spines; anterior belly of digastric in the digastric fossa; also buccinator, depressor labii inferioris, depressor anguli oris and mentalis'),
   },
   'hyoid bone': {
     位置: e('頸前部，位於下頜骨與甲狀軟骨之間，約在第三頸椎的高度；呈馬蹄形', 'Front of the neck between the mandible and the thyroid cartilage, at about the level of C3; horseshoe-shaped'),
     主要標誌: e('體、一對大角、一對小角', 'Body, a pair of greater horns and a pair of lesser horns'),
     相關關節: e('不與其他骨形成典型關節，由肌肉與韌帶懸吊（莖突舌骨韌帶、甲狀舌骨膜等）；體與大角之間有小關節', 'Forms no typical joint with another bone and is suspended by muscles and ligaments (stylohyoid ligament, thyrohyoid membrane and others); small joints lie between the body and the greater horns'),
-    附著肌肉: e('舌骨上肌群（二腹肌以中間腱的筋膜環繫於舌骨、莖突舌骨肌、下頜舌骨肌、頦舌骨肌）、舌骨下肌群（胸骨舌骨肌、肩胛舌骨肌、甲狀舌骨肌）、舌骨舌肌與中咽縮肌', 'Suprahyoid muscles (the digastric intermediate-tendon sling, stylohyoid, mylohyoid, geniohyoid), infrahyoid muscles (sternohyoid, omohyoid, thyrohyoid), hyoglossus and the middle pharyngeal constrictor'),
   },
   'frontal bone': {
     位置: e('構成前額、眼眶上壁與前顱底的前部', 'Forms the forehead, the roof of the orbit and the front of the anterior cranial base'),
@@ -686,7 +659,6 @@ Object.assign(CARD_EXTRAS, {
     位置: e('面頰隆起處，構成眼眶的外側壁與下緣的一部分', 'The prominence of the cheek, forming part of the lateral wall and the lower margin of the orbit'),
     主要標誌: e('額突、顳突、上頜突、眶面；顴面孔與顴顳孔', 'Frontal process, temporal process, maxillary process, orbital surface; zygomaticofacial and zygomaticotemporal foramina'),
     相關關節: e('額骨（顴額縫）、上頜骨（顴上頜縫）、蝶骨大翼，並與顳骨顴突相接成顴弓', 'Frontal bone (frontozygomatic suture), maxilla (zygomaticomaxillary suture) and the greater wing of the sphenoid; joins the zygomatic process of the temporal bone to form the zygomatic arch'),
-    附著肌肉: e('顴大肌與顴小肌起於顴面；咬肌起於顴弓下緣與內側面；顳筋膜附於顴弓上緣', 'Zygomaticus major and minor arise from its lateral surface; masseter arises from the lower border and inner surface of the zygomatic arch; temporal fascia attaches to the upper border of the arch'),
   },
   'maxilla': {
     位置: e('顏面中部，左右兩塊在中線相接；構成上顎、眼眶下壁、鼻腔外側壁與硬顎前部', 'Middle of the face, the two bones meeting in the midline; forms the upper jaw, the floor of the orbit, the lateral wall of the nasal cavity and the front of the hard palate'),
@@ -717,7 +689,6 @@ Object.assign(CARD_EXTRAS, {
     位置: e('鼻腔外側壁的下部，是獨立的顏面骨，下方覆蓋下鼻道', 'Lower part of the lateral wall of the nasal cavity; an independent facial bone that roofs the inferior nasal meatus'),
     主要標誌: e('向下捲曲的薄骨板；淚突、篩突、上頜突', 'A thin scroll of bone curling downward; lacrimal, ethmoidal and maxillary processes'),
     相關關節: e('上頜骨、淚骨、顎骨垂直板與篩骨鉤突', 'Maxilla, lacrimal bone, perpendicular plate of the palatine bone and the uncinate process of the ethmoid'),
-    附著肌肉: e('沒有明顯的肌肉附著；是獨立的薄骨片，表面覆蓋鼻黏膜，以上緣接上頜骨、顎骨與篩骨', 'No notable muscle attachment; a separate thin bone covered by nasal mucosa, joined along its upper border to the maxilla, palatine bone and ethmoid'),
   },
   'ethmoid': {
     位置: e('位於兩眼眶之間、鼻腔的上部，額骨之下、蝶骨之前；由篩板、垂直板與兩側篩骨迷路組成', 'Between the two orbits in the upper nasal cavity, below the frontal bone and in front of the sphenoid; made of the cribriform plate, the perpendicular plate and two lateral labyrinths'),
@@ -893,25 +864,21 @@ Object.assign(CARD_EXTRAS, {
     來源: e('三叉神經第一支（V1），由三叉神經節前內側發出', 'First division of the trigeminal nerve (V1), arising from the anteromedial part of the trigeminal ganglion'),
     走向: e('向前走在海綿竇外側壁，於上眶裂附近分成淚神經、額神經與鼻睫神經，經上眶裂入眼眶；額神經在眶內向前，延續為眶上神經，穿眶上孔到前額', 'Runs forward in the lateral wall of the cavernous sinus, divides near the superior orbital fissure into the lacrimal, frontal and nasociliary nerves, and enters the orbit through the fissure; the frontal nerve runs forward in the orbit and continues as the supra-orbital nerve through the supra-orbital foramen to the forehead'),
     支配範圍: e('純感覺：前額與頭頂前部皮膚、上眼瞼、鼻背與鼻尖、角膜與眼球、淚腺、鼻腔上部黏膜', 'Purely sensory: skin of the forehead and anterior scalp, upper eyelid, dorsum and tip of the nose, cornea and eyeball, lacrimal gland and the upper nasal mucosa'),
-    主要分支: e('淚神經、額神經與鼻睫神經，並有返回小腦幕的小腦幕支', 'Lacrimal, frontal and nasociliary nerves, plus a recurrent meningeal branch to the tentorium cerebelli'),
   },
   'maxillary nerve': {
     來源: e('三叉神經第二支（V2），由三叉神經節中部發出', 'Second division of the trigeminal nerve (V2), arising from the middle of the trigeminal ganglion'),
     走向: e('經海綿竇外側壁，在圓孔前先分出腦膜支，再由圓孔出顱入翼顎窩；在翼顎窩分出顴神經與後上齒槽神經，並與翼顎神經節相連；之後穿下眶裂進入眼眶，延續為眶下神經，途中發出中上（部分人有）與前上齒槽神經，最後由眶下孔到達臉部', 'Passes through the lateral wall of the cavernous sinus, gives a meningeal branch before the foramen rotundum, then leaves the skull by it into the pterygopalatine fossa; there it gives the zygomatic and posterior superior alveolar nerves and is connected to the pterygopalatine ganglion; it then enters the orbit through the inferior orbital fissure as the infra-orbital nerve, which gives middle (present in some people) and anterior superior alveolar branches on its way and reaches the face at the infra-orbital foramen'),
     支配範圍: e('純感覺：下眼瞼、鼻側與上唇間的臉部皮膚、顴部與顳部前方皮膚、上排牙齒與牙齦、上頜竇、鼻腔與硬顎黏膜', 'Purely sensory: facial skin between the lower eyelid and upper lip, skin of the cheek bone and anterior temple, upper teeth and gingiva, maxillary sinus, nasal cavity and palatal mucosa'),
-    主要分支: e('腦膜支、顴神經、翼顎神經、後上齒槽神經，並延續為眶下神經（再分出中、前上齒槽神經）', 'Meningeal branch, zygomatic nerve, pterygopalatine nerves and posterior superior alveolar nerve; it continues as the infraorbital nerve (which gives the middle and anterior superior alveolar nerves)'),
   },
   'mental nerve': {
     來源: e('下齒槽神經的終末分支之一', 'A terminal branch of the inferior alveolar nerve'),
     走向: e('下齒槽神經在下頜管內前行，於小臼齒附近分成頦神經與切牙神經；頦神經由頦孔穿出，向上分布於下唇與頦部', 'The inferior alveolar nerve divides in the mandibular canal near the premolars into the mental and incisive nerves; the mental nerve emerges through the mental foramen and spreads to the lower lip and chin'),
     支配範圍: e('純感覺：下唇與頦部的皮膚、下唇黏膜與前牙區唇側牙齦', 'Purely sensory: skin of the lower lip and chin, mucosa of the lower lip and the labial gingiva of the anterior teeth'),
-    主要分支: e('頦支（頦部皮膚）、下唇支與牙齦支', 'Mental, labial and gingival branches'),
   },
   'buccal nerve': {
     來源: e('下頜神經前股的感覺分支（三叉神經 V3）', 'Sensory branch of the anterior division of the mandibular nerve (trigeminal V3)'),
     走向: e('自顳下窩由外翼肌兩個頭之間穿出，沿頰肌表面向前下行，分支穿過頰肌到達口腔', 'Emerges in the infratemporal fossa between the two heads of lateral pterygoid, runs forward and downward over buccinator, and sends branches through it into the mouth'),
     支配範圍: e('頰部皮膚與頰內側黏膜、下排後牙頰側牙齦的一般感覺；不支配頰肌，頰肌屬顏面神經運動支配', 'General sensation of the skin of the cheek, the lining of the cheek and the buccal gingiva of the lower posterior teeth; it does not supply buccinator, which receives facial nerve motor fibres'),
-    主要分支: e('頰皮支與頰黏膜支，並有細支到下頜臼齒頰側牙齦', 'Cutaneous and mucosal branches of the cheek, with small twigs to the buccal gingiva of the lower molars'),
   },
   'glossopharyngeal nerve (ix)': {
     來源: e('第九對腦神經，自延髓橄欖後方上部出腦', 'Cranial nerve IX, leaving the medulla behind the upper part of the olive'),
@@ -942,13 +909,11 @@ Object.assign(CARD_EXTRAS, {
     來源: e('下頜神經後股最粗的分支', 'The largest branch of the posterior division of the mandibular nerve'),
     走向: e('在內翼肌與下頜支之間下行，經下頜孔入下頜管，沿下牙根下方前行，於頦孔附近分成頦神經與切牙神經；入孔前先分出下頜舌骨肌神經', 'Descends between medial pterygoid and the mandibular ramus, enters the mandibular canal via the mandibular foramen, runs below the tooth roots and divides near the mental foramen into the mental and incisive nerves; the nerve to mylohyoid leaves it before it enters the foramen'),
     支配範圍: e('下排牙齒與牙周組織的感覺；經頦神經支配下唇與頦部；經下頜舌骨肌神經運動支配下頜舌骨肌與二腹肌前腹', 'Sensation of the lower teeth and periodontium; the mental nerve supplies the lower lip and chin; the nerve to mylohyoid is motor to mylohyoid and the anterior belly of digastric'),
-    主要分支: e('下頜舌骨肌神經（入下頜孔前分出）、下排牙齒與牙齦的齒支、頦神經與門齒支（在頦孔附近分出）', 'Nerve to mylohyoid (given off before the mandibular foramen), dental and gingival branches to the lower teeth, the mental nerve and the incisive branch (near the mental foramen)'),
   },
   'nerve to mylohyoid muscle': {
     來源: e('下齒槽神經在進入下頜孔之前分出的運動支', 'A motor branch of the inferior alveolar nerve given off just before it enters the mandibular foramen'),
     走向: e('沿下頜支內面的下頜舌骨肌溝向下前行，再走在下頜舌骨肌的下面', 'Runs down and forward in the mylohyoid groove on the inner surface of the mandible, then along the lower surface of mylohyoid'),
     支配範圍: e('運動支配下頜舌骨肌與二腹肌前腹', 'Motor to mylohyoid and the anterior belly of digastric'),
-    主要分支: e('支配下頜舌骨肌與二腹肌前腹的肌支', 'Muscular branches to the mylohyoid and the anterior belly of the digastric'),
   },
 });
 
