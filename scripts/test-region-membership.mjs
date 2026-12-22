@@ -22,7 +22,8 @@ const BAND = {'pelvis/organs': [.72, 1.08], 'pelvis/wall': [.72, 1.10], 'pelvis/
 const MARGIN = .04, LIMB = new Set(['arm', 'forearm', 'hand', 'thigh', 'leg', 'foot']);
 const stray = (tag, key, sub, list) => { const out = []; for (const p of list) { if (!p || p.system === 'integumentary') continue; const band = BAND[tag], y = cy(p), sr = R.anatomicalSubregion(p);
   if (y < band[0] - MARGIN || y > band[1] + MARGIN || (LIMB.has(sr) && !(key === 'gluteal' && sr === 'thigh'))) out.push(`${p.name} (${p.id}, y ${(y * 100).toFixed(0)} cm, ${sr})`); } return out; };
-const membersOf = (key, sub) => { const m = B.regionMembers(index, parts, key, sub, 'both'); return [...new Set([...m.focus, ...m.other, ...m.faded])].map(id => byId.get(id)); };
+// the faded context trunks (femoral vessels in the perineum, testes in the pelvic organs …) are not members of the tab: they are drawn only so that the structures of the tab do not end in a flat cut
+const membersOf = (key, sub) => { const m = B.regionMembers(index, parts, key, sub, 'both'), context = new Set(m.context); return [...new Set([...m.focus, ...m.other, ...m.faded])].filter(id => !context.has(id)).map(id => byId.get(id)); };
 for (const [key, subs] of [['pelvis', ['organs', 'wall', 'perineum']], ['abdomen', ['organs', 'wall', 'retro']], ['chest', ['mediastinum', 'wall', 'lung']], ['gluteal', [undefined]], ['back', [undefined]]]) for (const sub of subs) {
   const tag = sub ? `${key}/${sub}` : key, bad = stray(tag, key, sub, membersOf(key, sub));
   ok(bad.length === 0, `${tag}: ${bad.length} structure(s) do not belong to this tab: ${bad.slice(0, 6).join('; ')}`);

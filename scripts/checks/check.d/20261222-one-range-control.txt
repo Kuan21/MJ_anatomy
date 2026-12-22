@@ -1,0 +1,1 @@
+node scripts/test-setup-one-range-control.mjs
