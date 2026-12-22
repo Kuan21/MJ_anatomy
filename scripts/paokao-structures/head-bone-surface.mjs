@@ -551,9 +551,10 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
     depth = depth.map((row, i) => row.map((d, j) => { let lo = d; for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) { const q = raw[(i + di + NA) % NA][j + dj]; if (q != null && q < lo) lo = q; } return lo; }));
     // Round the foramen magnum, beside the clivus, a ray can also run down the wall of the opening below the floor (the hypoglossal canal, the condyles), which the passes above keep as a
     // steep wall: the sheet would hang down it in narrow strips. There each depth is held to at most 1.5 mm below the opening of the depths (the smallest depth round each point, then the
-    // largest of those, over a window wider than such a strip), so the sheet stays at the level of the rim. Only low on the floor and near the foramen magnum (faded out over 3 mm and 4 mm):
+    // largest of those, over a window wider than such a strip), so the sheet stays at the level of the rim. Only below 1602 mm and within 36 mm of the foramen magnum (faded out over 3 mm and 4 mm), which takes in the steep wall
+    // between the foramen magnum and each jugular foramen (above the jugular tubercle), where the sheet otherwise breaks into teeth:
     // the grooves higher up and the jugular foramina farther out are left as they are.
-    { const PIT = .0015, WI = 10, WJ = 4, LOW = 1.580, NEAR = .024, c01 = v => Math.max(0, Math.min(1, v));
+    { const PIT = .0015, WI = 10, WJ = 4, LOW = 1.602, NEAR = .036, c01 = v => Math.max(0, Math.min(1, v));
       const win = (g, f) => { const a = g.map((row, i) => row.map((_, j) => { let v = g[i][j]; for (let di = -WI; di <= WI; di++) v = f(v, g[(i + di + NA) % NA][j]); return v; }));
         return a.map(row => row.map((_, j) => { let v = row[j]; for (let dj = -WJ; dj <= WJ; dj++) if (row[j + dj] != null) v = f(v, row[j + dj]); return v; })); };
       const opened = win(win(depth, Math.min), Math.max);
