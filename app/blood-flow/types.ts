@@ -1,5 +1,5 @@
 // Blood-flow animation: data formats. Three files, kept apart on purpose:
-//   scripts/data/blood-flow/<region>.json   FlowRegionData  what joins what (names only; checked by a person), one file per region
+//   scripts/blood-flow/data/<region>.json   FlowRegionData  what joins what (names only; checked by a person), one file per region
 //   public/models/blood-flow/<region>.json  FlowNetwork     built from it and the meshes by scripts/build-blood-flow.mjs (centrelines, directions, gaps)
 //   app/blood-flow/plan.ts                  FlowPlan        what plays for the vessel or region picked, worked out in the browser
 export type VesselKind = 'artery' | 'vein';

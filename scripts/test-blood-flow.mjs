@@ -2,8 +2,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {loadFullAtlas} from './lib/full-atlas.mjs';
-import {skeletonOf} from './lib/flow-skeleton.mjs';
-import {buildNetwork, dataProblems, variationNotes} from './lib/flow-network.mjs';
+import {skeletonOf} from './blood-flow/skeleton.mjs';
+import {buildNetwork, dataProblems, variationNotes} from './blood-flow/network.mjs';
 import {quizModule} from './quiz-modules.mjs';
 const {planFlow, chainsOf, THROUGH_DELAY} = await quizModule('app/blood-flow/plan.ts');
 
@@ -83,7 +83,7 @@ flow.update({...play, restart: 1}, 0, every, true, true); assert.equal(flow.stat
 assert.equal(flow.update(undefined, .02, every, true, false), true); assert.equal(scene.children.length, 0, 'switched off: taken out of the scene');
 
 // 7. every region file on disk is sound, and the switch stays off the page until a region is ready
-const dir = new URL('./data/blood-flow/', import.meta.url), files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json')) : [];
+const dir = new URL('./blood-flow/data/', import.meta.url), files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json')) : [];
 for (const f of files) assert.deepEqual(dataProblems(JSON.parse(fs.readFileSync(new URL(f, dir), 'utf8'))), [], f);
 // 8. the notes on varying origins reach the information card of the vessel (app/mj-vessel-variation.json is written by build-blood-flow.mjs)
 const regions = files.map(f => JSON.parse(fs.readFileSync(new URL(f, dir), 'utf8'))).filter(d => d.ready), notes = variationNotes(regions);

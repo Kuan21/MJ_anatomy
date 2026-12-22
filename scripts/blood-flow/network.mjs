@@ -1,7 +1,7 @@
 // Builds the flow network of a region: the skeletons of its vessels, joined where the meshes really touch, every edge pointed the way the blood runs.
 // A joint named in the data is measured on the meshes; one that is wider than TOUCH stays open and is listed in `gaps`. Nothing here moves or closes a mesh.
-import {skeletonOf, shortest, pointGrid} from './flow-skeleton.mjs';
-import {closestOnTri} from './heart-geom.mjs';
+import {skeletonOf, shortest, pointGrid} from './skeleton.mjs';
+import {closestOnTri} from '../lib/heart-geom.mjs';
 
 /** Two meshes are joined when their surfaces come this close (metres), the limit the vessel checks use as well. */
 export const TOUCH = .001;

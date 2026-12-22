@@ -1,16 +1,16 @@
 // Centrelines and flow directions for the blood-flow animation.
 //   node scripts/build-blood-flow.mjs [--report] [--data=<dir> --out=<dir>]
-// Reads scripts/data/blood-flow/<region>.json (what joins what; names only), writes public/models/blood-flow/<region>.json and index.json. A region goes into the index only when its
+// Reads scripts/blood-flow/data/<region>.json (what joins what; names only), writes public/models/blood-flow/<region>.json and index.json. A region goes into the index only when its
 // data say `ready: true` (their notes on varying origins go to app/mj-vessel-variation.json for the information cards); with no such region the index is empty and the site shows no blood-flow button. --report lists the open joints for the vessel repairs.
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {loadFullAtlas} from './lib/full-atlas.mjs';
-import {buildNetwork, dataProblems, variationNotes} from './lib/flow-network.mjs';
+import {buildNetwork, dataProblems, variationNotes} from './blood-flow/network.mjs';
 import {quizModule} from './quiz-modules.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url)), arg = (n, d) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3) ?? d;
-const dataDir = path.resolve(root, arg('data', 'scripts/data/blood-flow')), outDir = path.resolve(root, arg('out', 'public/models/blood-flow')), report = process.argv.includes('--report');
+const dataDir = path.resolve(root, arg('data', 'scripts/blood-flow/data')), outDir = path.resolve(root, arg('out', 'public/models/blood-flow')), report = process.argv.includes('--report');
 const files = fs.existsSync(dataDir) ? fs.readdirSync(dataDir).filter(f => f.endsWith('.json')).sort() : [];
 fs.mkdirSync(outDir, {recursive: true});
 for (const f of fs.readdirSync(outDir)) if (f.endsWith('.json')) fs.unlinkSync(path.join(outDir, f));
@@ -32,7 +32,7 @@ if (files.length) {
     if (report) console.log(JSON.stringify(r, null, 1));
   }
 }
-if (dataDir === path.join(root, 'scripts/data/blood-flow')) fs.writeFileSync(path.join(root, 'app/mj-vessel-variation.json'), JSON.stringify(variationNotes(files.map(f => JSON.parse(fs.readFileSync(path.join(dataDir, f), 'utf8'))).filter(d => d.ready)), null, 1) + '\n');
+if (dataDir === path.join(root, 'scripts/blood-flow/data')) fs.writeFileSync(path.join(root, 'app/mj-vessel-variation.json'), JSON.stringify(variationNotes(files.map(f => JSON.parse(fs.readFileSync(path.join(dataDir, f), 'utf8'))).filter(d => d.ready)), null, 1) + '\n');
 fs.writeFileSync(path.join(outDir, 'index.json'), JSON.stringify(index));
 console.log(`Blood flow: ${index.regions.length} regions on the site.`);
 if (bad) process.exit(1);

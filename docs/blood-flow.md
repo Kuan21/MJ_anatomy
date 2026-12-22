@@ -5,9 +5,9 @@
 ## 檔案
 | 檔案 | 用途 |
 | --- | --- |
-| `scripts/data/blood-flow/<區域>.json` | 人工核對過的上下游連接資料（只有名稱、動脈／靜脈、吻合、起點變異、接口是否相連）；格式見 `app/blood-flow/types.ts` 的 `FlowRegionData` |
-| `scripts/lib/flow-skeleton.mjs` | 由網格抽取會分支的中心線 |
-| `scripts/lib/flow-network.mjs` | 量測每個接口、接上中心線、定流動方向、列出斷開處 |
+| `scripts/blood-flow/data/<區域>.json` | 人工核對過的上下游連接資料（只有名稱、動脈／靜脈、吻合、起點變異、接口是否相連）；格式見 `app/blood-flow/types.ts` 的 `FlowRegionData` |
+| `scripts/blood-flow/skeleton.mjs` | 由網格抽取會分支的中心線 |
+| `scripts/blood-flow/network.mjs` | 量測每個接口、接上中心線、定流動方向、列出斷開處 |
 | `scripts/build-blood-flow.mjs` | 產生 `public/models/blood-flow/`（生成檔，不提交）；`--report` 列出斷開處與需要人看的項目 |
 | `app/blood-flow/plan.ts` | 由所選血管或區域算出哪些段流動、血液何時抵達 |
 | `app/blood-flow/overlay.ts` | 沿中心線畫流動（一個網格、一次繪製，移動全部在著色器內） |
