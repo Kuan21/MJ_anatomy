@@ -539,8 +539,12 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
     }
     camera.position.copy(eye).add(best.shift); controls.target.copy(look).add(best.shift); controls.update();
   };
+  /** The framing a resize of the picture repeats while a question is zoomed (zoom 'target' or 'area'): the layout of a tablet changes between questions (the answer card, the writing pad), and a resize used to frame the whole region again,
+   * so only the first question stayed on its target (RG-15). `undefined` (no zoom, or the learner pressed 模型置中) keeps the whole-region framing. */
+  let framedAs: QuizView | undefined;
   const frameModel = (view: QuizView, silent = false) => {
     if (!state) return;
+    if (state.zoom) framedAs = view === 'fit' ? undefined : view === 'random' ? (state.zoom === 'area' ? 'area' : 'know') : view === 'direction' ? framedAs : view;
     const region = QUIZ_REGIONS[catalogue.region ?? 'lower-limb'];
     const section = state.section === 'all' ? state.target.sections[0] : state.section;
     const range = (regionSections(catalogue.region).find(s => s.id === section) ?? regionSections(catalogue.region)[0]).range;
@@ -625,7 +629,7 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
     allowed = new Set(questionScene(catalogue, next.target, next.section, next.side, next.mode === 'name' ? next.focus : undefined).map(s => s.id));
     targetIds = new Set(targetMeshOwners(next.target));
     if (changedQuestion) {
-      autoGlass.clear(); clearPin(); prefetching.abort(); ready = false; keyboardId = undefined; commandAtQuestion = next.command.id;
+      autoGlass.clear(); clearPin(); framedAs = undefined; prefetching.abort(); ready = false; keyboardId = undefined; commandAtQuestion = next.command.id;
       callbacks.ready(next.key, false);
       callbacks.error('');
       const ticket = ++request; mark('update');
@@ -745,7 +749,7 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
     renderer.setSize(Math.max(1, rect.width), Math.max(1, rect.height));
     camera.aspect = Math.max(1, rect.width) / Math.max(1, rect.height);
     camera.updateProjectionMatrix();
-    frameModel('fit'); dirty = true;
+    frameModel(state?.zoom && framedAs ? framedAs : 'fit', true); dirty = true;
   };
   const observer = new ResizeObserver(resize); observer.observe(host); resize();
   const render = () => {

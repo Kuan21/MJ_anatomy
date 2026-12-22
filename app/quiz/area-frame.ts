@@ -13,19 +13,28 @@ const gap = (a: QuizStructure, b: QuizStructure) => {
 };
 const diagonal = (s: QuizStructure) => Math.hypot(...s.bounds[1].map((v, i) => v - s.bounds[0][i]));
 
-/** The nearest structures of the same body system on the same side (or midline), without a second copy of the answer's own name; a neighbour much farther away than the answer is long is left out, so the area stays a close-up. */
+/** How large the area may be: the diagonal of the box that holds the answer and its members is at most `max(minimum, factor × the answer's own diagonal)` metres, and never more than `ceiling`.
+ * Without it the nearest six structures of a long vessel or nerve (the abdomen: aorta, iliac and renal vessels) spread over the whole region and the picture was the whole abdomen (RG-14). */
+export const AREA_LIMIT = {factor: 2.6, minimum: .12, ceiling: .3};
+const unionDiagonal = (lo: number[], hi: number[], s: QuizStructure) => Math.hypot(...[0, 1, 2].map(i => Math.max(hi[i], s.bounds[1][i]) - Math.min(lo[i], s.bounds[0][i])));
+
+/** The nearest structures of the same body system on the same side (or midline), without a second copy of the answer's own name. A neighbour is left out when it is much farther away than the answer is long, or when
+ * taking it would make the area larger than AREA_LIMIT (the next nearest one is tried instead), so the picture is a close-up of the answer and the few structures beside it. */
 export function areaMembers(structures: QuizStructure[], target: QuizStructure, max = AREA_MEMBERS.max): QuizStructure[] {
   const reach = Math.max(.08, diagonal(target) * 8), c = centreOf(target), names = new Set([target.name]);
+  const cap = Math.min(AREA_LIMIT.ceiling, Math.max(AREA_LIMIT.minimum, diagonal(target) * AREA_LIMIT.factor)), limit = Math.max(cap, diagonal(target));
   const near = structures
     .filter(s => s.id !== target.id && s.system === target.system && (target.side === 'midline' || s.side === 'midline' || s.side === target.side))
     .map(s => ({s, d: gap(target, s), m: Math.hypot(...centreOf(s).map((v, i) => v - c[i]))}))
     .filter(x => x.d <= reach)
     .sort((a, b) => a.d - b.d || a.m - b.m);
-  const out: QuizStructure[] = [];
+  const out: QuizStructure[] = [], lo = [...target.bounds[0]], hi = [...target.bounds[1]];
   for (const {s} of near) {
     if (out.length >= max) break;
     if (names.has(s.name)) continue;
+    if (unionDiagonal(lo, hi, s) > limit) continue;
     names.add(s.name); out.push(s);
+    for (let i = 0; i < 3; i++) {lo[i] = Math.min(lo[i], s.bounds[0][i]); hi[i] = Math.max(hi[i], s.bounds[1][i]);}
   }
   return out;
 }
