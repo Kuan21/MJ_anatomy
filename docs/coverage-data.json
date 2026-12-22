@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1519,
+  "have": 1522,
   "findability": 0,
-  "missing": 893,
+  "missing": 890,
   "landmark": 191,
   "noise": 650
  },
@@ -4665,6 +4665,14 @@
      "system": "skeletal"
     },
     {
+     "term": "soft palate",
+     "zh": "軟顎",
+     "kind": "exact",
+     "model": "Soft palate",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "sternocleidomastoid",
      "zh": "胸鎖乳突肌",
      "kind": "exact",
@@ -4910,10 +4918,6 @@
     {
      "term": "larynx",
      "zh": "控制喉"
-    },
-    {
-     "term": "soft palate",
-     "zh": "軟顎"
     },
     {
      "term": "coccygeal",
@@ -5193,6 +5197,14 @@
      "system": "connective"
     },
     {
+     "term": "piriform recess",
+     "zh": null,
+     "kind": "exact",
+     "model": "Right piriform recess",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "testis",
      "zh": "睪丸",
      "kind": "exact",
@@ -5389,10 +5401,6 @@
     },
     {
      "term": "lateral cricothyroid ligament",
-     "zh": null
-    },
-    {
-     "term": "piriform recess",
      "zh": null
     },
     {
@@ -12901,6 +12909,14 @@
      "system": "skeletal"
     },
     {
+     "term": "Nasal cavity",
+     "zh": "鼻腔",
+     "kind": "exact",
+     "model": "Right nasal cavity",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "Greater palatine foramen",
      "zh": "腭大孔",
      "kind": "exact",
@@ -13602,10 +13618,6 @@
     {
      "term": "emissary v",
      "zh": "導靜脈"
-    },
-    {
-     "term": "Nasal cavity",
-     "zh": "鼻腔"
     },
     {
      "term": "roof of oral cavity",
@@ -18297,6 +18309,14 @@
      "system": "lymphatic"
     },
     {
+     "term": "soft palate",
+     "zh": "軟顎",
+     "kind": "exact",
+     "model": "Soft palate",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "uvula",
      "zh": "懸雍垂",
      "kind": "contained",
@@ -18438,10 +18458,6 @@
     {
      "term": "cn ix, glossopharyngeal n",
      "zh": "舌咽神經"
-    },
-    {
-     "term": "soft palate",
-     "zh": "軟顎"
     },
     {
      "term": "vagus nerve, cnx",

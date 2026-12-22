@@ -229,12 +229,12 @@ export const SPACES:SpaceDef[]=[
    m('Inferior pharyngeal constrictor','咽下縮肌',/^(?:left |right )inferior pharyngeal constrictor$/,'後外側界')],
   roof:[m('Hyoid bone','舌骨',/^hyoid bone$/,'上界（舌骨高度）')],
   floor:[m('Cricoid cartilage','環狀軟骨',/^cricoid cartilage$/,'下界（環狀軟骨下緣，移行食道）')],
-  contents:[n('Internal branch of superior laryngeal nerve','上喉神經內支','Internal branch of superior laryngeal nerve','內容物（緊貼黏膜下）')]},
+  contents:[m('Internal branch of superior laryngeal nerve','上喉神經內支',/^(?:left |right )internal branch of superior laryngeal nerve$/,'內容物（緊貼黏膜下）')]},
  {id:'laryngeal-inlet',en:'Laryngeal inlet',zh:'喉口',group:'head',part:'laryngeal inlet',r:.02,look:[0,.7,-.7],solid:true,through:true,
   boundaries:[m('Epiglottis','會厭',/^epiglottis$/,'前界'),m('Aryepiglotticus','杓會厭肌',/^(?:left |right )aryepiglotticus$/,'兩側界（杓會厭襞）'),
    m('Arytenoid cartilage','杓狀軟骨',/^(?:left |right )arytenoid cartilage$/,'後界'),m('Corniculate cartilage','小角軟骨',/^(?:left |right )corniculate cartilage$/,'後界（杓間切跡旁）'),
    m('Cuneiform cartilage','楔狀軟骨',/^(?:left |right )cuneiform cartilage$/,'兩側界（襞內）')],
-  contents:[]}
+  contents:[m('Internal branch of superior laryngeal nerve','上喉神經內支',/^(?:left |right )internal branch of superior laryngeal nerve$/,'內容物（供應喉口黏膜感覺）')]}
 ];
 
 export type PartSide='left'|'right';
