@@ -1,7 +1,7 @@
 # Quiz 第三級額外接受的答案
 
 此檔由 `node scripts/report-quiz-accepted-names.mjs` 產生，請勿手改。除了構造自己的英文名、中文名、括號內別名與同義詞表（`app/quiz/synonyms.ts`，列在 REVIEW_LOG）之外，第三級與學習關卡還接受下列寫法；群名只算「接近」並列入錯題。左右兩側同一規則，只列一側。
-合計 355 個構造有額外接受的寫法。
+合計 349 個構造有額外接受的寫法。
 
 
 ## 下肢（lower）：40 個構造
@@ -316,7 +316,7 @@
 | Left carotid triangle | 左頸動脈三角 | 左carotid triangle |  |
 | Left submandibular triangle | 左下頜下三角 | 左submandibular triangle |  |
 
-## 腹部（abdomen）：77 個構造
+## 腹部（abdomen）：73 個構造
 
 | 題目 | 中文 | 也接受 | 只算接近 |
 | --- | --- | --- | --- |
@@ -361,8 +361,6 @@
 | Right tendinous intersections | 右腱劃 | 右tendinous intersections |  |
 | Right psoas minor | 右腰小肌 | 右psoas minor |  |
 | Greater omentum | 大網膜 | Greater omentum |  |
-| Median umbilical ligament | 正中臍韌帶 | Median umbilical ligament |  |
-| Medial umbilical ligament | 內側臍韌帶 | Medial umbilical ligament |  |
 | Median umbilical fold | 正中臍襞 | Median umbilical fold |  |
 | Medial umbilical fold | 內側臍襞 | Medial umbilical fold |  |
 | Lateral umbilical fold | 外側臍襞 | Lateral umbilical fold |  |
@@ -380,9 +378,7 @@
 | Major duodenal papilla | 大十二指腸乳突 | Major duodenal papilla |  |
 | Minor duodenal papilla | 小十二指腸乳突 | Minor duodenal papilla |  |
 | Hepatopancreatic ampulla (ampulla of Vater) | 肝胰壺腹 | Hepatopancreatic ampulla (ampulla of Vater) |  |
-| Supraduodenal artery | 上十二指腸動脈 | Supraduodenal artery |  |
 | Short gastric arteries | 短胃動脈 | Short gastric arteries |  |
-| Posterior gastric artery | 後胃動脈 | Posterior gastric artery |  |
 | Haustra of colon | 結腸袋 | Haustra of colon |  |
 | Omental (epiploic) appendices | 腸脂垂 | Omental (epiploic) appendices |  |
 | Jejunal arteries | 空腸動脈 | Jejunal arteries |  |
@@ -398,7 +394,7 @@
 | Left major calyces | 左腎大盞 | 左major calyces |  |
 | Liver | 肝 | Liver |  |
 
-## 骨盆與會陰（pelvis）：16 個構造
+## 骨盆與會陰（pelvis）：14 個構造
 
 | 題目 | 中文 | 也接受 | 只算接近 |
 | --- | --- | --- | --- |
@@ -410,8 +406,6 @@
 | Right infundibulum of uterine tube | 右輸卵管漏斗 | 右輸卵管漏斗部 |  |
 | Left levator ani | 左提肛肌 | 左肌肉（levator ani） |  |
 | Anal canal | 肛管 | Anal canal |  |
-| Middle rectal artery | 中直腸動脈 | Middle rectal artery |  |
-| Inferior rectal artery | 下直腸動脈 | Inferior rectal artery |  |
 | Ejaculatory ducts | 射精管 | Ejaculatory ducts |  |
 | Isthmus of uterus | 子宮峽 | Isthmus of uterus |  |
 | Anterior vaginal fornix | 前陰道穹窿 | Anterior vaginal fornix |  |
