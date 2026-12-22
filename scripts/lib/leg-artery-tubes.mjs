@@ -150,6 +150,8 @@ const meanNearest = (path, V) => { let s = 0; for (const p of path) { let m = 9;
  *  average take out the bumps and the empty rings, and each path point takes the radius of the nearest ring. Null for a vessel with no guide mesh (its calibre is the tree's). */
 /** The trunks that keep the width of the atlas mesh (decision 2026-12-21); the branches keep the tree's calibre. */
 const ATLAS_WIDTH = new Set(['external-iliac-artery', 'femoral-artery', 'popliteal-artery', 'anterior-tibial-artery', 'posterior-tibial-artery', 'dorsalis-pedis-artery']);
+/** The thigh trunks of the atlas are narrow next to the usual calibre of the living vessels (about 6 to 8 mm across for the femoral artery, 5 to 7 mm for the popliteal artery); they are widened by this factor. */
+const WIDTH_GAIN = {'external-iliac-artery': 1.2, 'femoral-artery': 1.3, 'popliteal-artery': 1.15};
 function atlasRadii(w, tv, S, path) {
   if (!tv?.guide || !ATLAS_WIDTH.has(tv.id)) return null;
   const name = tv.guide.replace('{S}', S.w).replace('{s}', S.s), list = w.find(name).filter(e => /^FJ\d+$/.test(e.id)); if (!list.length) return null;
@@ -161,7 +163,7 @@ function atlasRadii(w, tv, S, path) {
   const med = r.map((_, i) => { const w5 = r.slice(Math.max(0, i - 2), i + 3).sort((x, y) => x - y); return w5[Math.floor(w5.length / 2)]; });
   const avg = med.map((_, i) => { const w5 = med.slice(Math.max(0, i - 2), i + 3); return w5.reduce((x, y) => x + y, 0) / w5.length; });
   const cap = [...avg].sort((x, y) => x - y)[Math.floor(avg.length / 2)] * 1.08;   // the rings swell where a branch leaves: the tube keeps the vessel's own width, not the swelling
-  return path.map(p => { let bi = 0, bd = Infinity; rings.forEach((q, i) => { const d = Math.hypot(q.c[0] - p[0], q.c[1] - p[1], q.c[2] - p[2]); if (d < bd) { bd = d; bi = i; } }); return Math.max(.0006, Math.min(cap, avg[bi])); });
+  return path.map(p => { let bi = 0, bd = Infinity; rings.forEach((q, i) => { const d = Math.hypot(q.c[0] - p[0], q.c[1] - p[1], q.c[2] - p[2]); if (d < bd) { bd = d; bi = i; } }); return Math.max(.0006, Math.min(cap, avg[bi]) * (WIDTH_GAIN[tv.id] ?? 1)); });
 }
 
 /** Centreline and radii of a thin, nearly straight mesh (one branch of a vessel): vertices sorted along the long axis, one slab centroid per bin. Returns {path, r: [r0, r1]} from the end nearest `from`. */
@@ -262,7 +264,7 @@ export function buildLegArteryTubes({ids = PILOT, fragments = true} = {}) {
     list.forEach((q, k) => {
       const v = byId.get(q.id), S = SIDES.find(x => x.w === q.side), pid = partIdOf(w, v, S);
       if (!pid || !/^FJ\d+$/.test(pid)) throw new Error(`${q.id} ${q.side}: no atlas part (${pid})`);
-      if (process.env.LEG_TUBE_RAD && q.rad && q.side === 'Left') console.log('RAD', q.id, q.rad.map(x => (x * 1e3).toFixed(1)).join(' '));
+      if (process.env.LEG_TUBE_RAD && q.rad) console.log('RAD', q.side, q.id, q.rad.map(x => (x * 1e3).toFixed(1)).join(' '));
       out.set(pid, {...meshes[k], name: q.name, vesselId: q.id, side: q.side, r0: q.r0, r1: q.r1, terminal: !!v.terminal});
     });
   };

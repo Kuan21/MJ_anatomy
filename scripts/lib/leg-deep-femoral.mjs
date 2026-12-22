@@ -34,6 +34,8 @@ export function deepFemoralPerforators({sx, dfaPts, veinVerts, femur}) {
   const onSurface = (p, off) => { const c = closest(femur, p); return add(c.point, c.normal.map(x => x * off)); };
   return [[.790, 0], [.735, 0], [.680, 0], [.628, 1]].map(([y, last]) => {
     const o = last ? dfaPts[dfaPts.length - 1] : onRod(v(y)), t = onSurface([sx * .085, y, -.045], last ? .014 : .010);   // the fourth ends a little farther off the coarse shaft surface (the measured wall stays clear of the bone)
-    return {pts: [o, lerp(o, t, .55), t], r: [last ? .0013 : .0011, .0006]};
+    // each perforating artery runs on 8 mm beyond the bone-side point, in its own direction, into the hamstrings, and keeps its width (a vessel that ends in a short thin taper read as a spike)
+    const d = sub(t, o), dl = len(d) || 1, e = add(t, d.map(x => x / dl * .008));
+    return {pts: [o, lerp(o, t, .6), t, e], r: [last ? .0013 : .0011, last ? .0010 : .0009]};
   });
 }

@@ -328,6 +328,25 @@ const groinReport = [];
   console.log('Groin weld: ' + groinReport.map(r => `${r.pair}: ${r.status}${r.status === 'built' ? ` (${r.lengthMm} mm, r ${r.rimRadiusMm}>${r.femoralRadiusMm} mm; ${r.branches.map(b => b.name + ' ' + b.status).join(', ') || 'no branches to join'})` : ''}`).join('; '));
   fs.mkdirSync(file('work/'), {recursive: true}); fs.writeFileSync(file('work/groin-weld.json'), JSON.stringify(groinReport));
 }
+// The lower end of the superficial epigastric artery (atlas mesh FJ3529 / FJ3614) is the thick, shaped end of its trunk, lying free in front of the femoral artery (the femoral artery is one continuous tube now, there is no groin weld to join it to). The stream step
+// leaves a small notch in that end, and the end read as a cup. A rounded cap is put over it: a tube of the trunk's own width that starts inside the mesh and ends in a hemisphere, a piece of the same vessel (same id and name as the other end pieces).
+{
+  const capReport = [];
+  for (const [id, part] of parts) {
+    if (part.system !== 'arterial' || !/^(Left|Right) superficial epigastric artery$/.test(part.name) || resweepEnds[id]?.leg) continue;
+    const g = geom(part); let yMin = Infinity; for (let i = 1; i < g.pos.length; i += 3) yMin = Math.min(yMin, g.pos[i]);
+    const mean = sel => { const c = [0, 0, 0]; let m = 0; for (let i = 0; i < g.pos.length; i += 3) if (sel(g.pos[i + 1])) { for (let k = 0; k < 3; k++) c[k] += g.pos[i + k]; m++; } return m ? c.map(v => v / m) : null; };
+    // the axis near the end: from the centre of the body 4 to 8 mm behind the end to the centre of the end itself
+    const at = mean(y => y < yMin + .0015), body = mean(y => y > yMin + .004 && y < yMin + .008); if (!at || !body) continue;
+    const dir = unit(sub(at, body)), radii = (lo, hi) => { const r = []; for (let i = 0; i < g.pos.length; i += 3) { const d = sub([g.pos[i], g.pos[i + 1], g.pos[i + 2]], at), a = d[0] * dir[0] + d[1] * dir[1] + d[2] * dir[2]; if (a > lo && a < hi) { const rr = len([d[0] - a * dir[0], d[1] - a * dir[1], d[2] - a * dir[2]]); if (rr < .012) r.push(rr); } } return r.sort((x, y) => x - y); };
+    const med = r => r.length ? r[Math.floor(r.length / 2)] : 0, bodyR = med(radii(-.0075, -.0035)), endR = med(radii(-.0015, .0005));
+    if (!bodyR) continue;
+    // a flat-cut end (the ring at the end is as wide as the body) is closed by a dome of the body's width; a rounded end only has a small notch at its pole, covered by a small dome
+    const flat = endR > .6 * bodyR, R = flat ? bodyR * 1.02 : Math.max(endR, .0012) * 1.25, back = flat ? .0015 : .004, dome = R * .95, L = back + dome, tb = back / L;
+    capReport.push(`${part.name} (${id}): ${flat ? 'flat end' : 'rounded end'}, body r ${(bodyR * 1e3).toFixed(1)} mm, end r ${(endR * 1e3).toFixed(1)} mm, cap r ${(R * 1e3).toFixed(1)} mm`);
+  }
+  if (capReport.length) console.log('Superficial epigastric end caps: ' + capReport.join('; '));
+}
 // Pelvic vein chains (2026-12-05, user: the internal iliac vein and its tributaries read as blocks, broken, flat cuts, kinked): the internal iliac vein is drawn as three (left) or six (right) pieces of one name. Where the end of one piece
 // meets the end of another (facing each other, centres within 6.5 mm), a short tube of their own widths, tangent to both, joins them, so there is no flat cut and no kink at the joint. Ends that only rest against the side of a piece (a tributary) are not touched.
 const CHAIN_VEINS = /^(?:Left|Right) internal iliac vein$/, chainReport = [];
