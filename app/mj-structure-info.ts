@@ -32,6 +32,7 @@ import {isVesselEnd,vesselBase} from './mj-vessel-unit';
 import vesselEnds from './mj-vessel-ends.json';
 import paokaoCards from './mj-paokao.json';
 import {femaleCards} from './mj-female-cards';
+import vesselVariation from './mj-vessel-variation.json';
 import vesselBranches from './mj-vessel-branches.json';
 type ProfileBody=Omit<StructureProfile,'english'>;
 const GENERAL_SOURCE='Standard gross-anatomy references';
@@ -556,6 +557,9 @@ export function structureProfile(rawName:string,system:SystemId,part?:Part):Stru
   const origin:BilingualFact={labelEn:'Origin',labelZh:'來源',valueEn:variant.en,valueZh:variant.zh},at=p.facts.findIndex(f=>f.labelZh==='來源'||f.labelEn==='Origin');
   p={...p,facts:at>=0?p.facts.map((f,i)=>i===at?origin:f):[origin,...p.facts]};
  }
+ // A vessel whose origin or outlet varies between people: the model shows one pattern, the card names the others (the texts live with the blood-flow data, scripts/data/blood-flow).
+ const varies=!variant&&(system==='arterial'||system==='venous')?(vesselVariation as Record<string,{en:string;zh:string}>)[part?.name??rawName]:undefined;
+ if(varies&&p.facts){const at=p.facts.findIndex(f=>f.labelZh==='來源'||f.labelZh==='回流至')+1,fact:BilingualFact={labelEn:'Variation',labelZh:'變異',valueEn:varies.en,valueZh:varies.zh};p={...p,facts:[...p.facts.slice(0,at),fact,...p.facts.slice(at)]};}
  return p.facts?{...p,facts:nonEmptyFacts(p.facts)}:p;
 }
 function structureProfileRaw(rawName:string,system:SystemId,part?:Part):StructureProfile{

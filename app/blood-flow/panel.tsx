@@ -71,7 +71,7 @@ export function BloodFlowPanel({flow,parts,selected,moving}:{flow:BloodFlow;part
    {start?.v.variation&&<p className="flow-note">起點有變異：{start.v.variation.zh}</p>}
    {moving&&<p className="flow-note" role="status">關節活動或分解顯示時暫停顯示血流，回到原位後恢復。</p>}
    <ul className="flow-legend"><li><i style={{background:'#ff8a5c'}}/>動脈：離開心臟</li><li><i style={{background:'#6fc3ff'}}/>靜脈：流回心臟</li>{network?.vessels.some(v=>v.portal)&&<li><i style={{background:'#c9a2ff'}}/>門靜脈：流入肝</li>}</ul>
-   {!!network?.gaps.length&&<details className="flow-gaps"><summary>模型尚未相連，不顯示流動（{network.gaps.length} 處）</summary><ul>{network.gaps.map((g,i)=><li key={i}>{zhOf(g.from)} → {zhOf(g.to)}</li>)}</ul></details>}
+   {!!network?.gaps.length&&<details className="flow-gaps"><summary>模型尚未相連，不顯示流動（{network.gaps.length} 處）</summary><ul>{network.gaps.map((g,i)=><li key={i}>{g.from===g.to?`${zhOf(g.from)}（本身分成數段）`:`${zhOf(g.from)} → ${zhOf(g.to)}`}</li>)}</ul></details>}
    <p className="flow-note">示意動畫：只表示方向與先後，不代表實際流速。</p>
   </>}
  </section>;

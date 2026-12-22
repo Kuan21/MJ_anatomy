@@ -1305,13 +1305,16 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
   };
   // Blood-flow animation (app/blood-flow): the code is fetched when it is first switched on; while it is off or paused it costs nothing and asks for no frame.
   let flow:import('./blood-flow/overlay').FlowOverlay|null=null,flowAsked=false,flowSeen:SceneState|null=null;
-  const partShown=(id:string)=>{const i=partIndexById.get(id);return i!==undefined&&data[i*4+3]>.5;};
+  const partShown=(id:string)=>{const i=partIndexById.get(id);return i!==undefined&&data[i*4+3]>.5&&!!pickers[i];};   // on screen: switched on and its package has arrived
+  let flowCheck=0;
   const updateFlow=(dt:number)=>{
    const want=latest.current.bloodFlow;
    if(!flow){if(want&&!flowAsked){flowAsked=true;import('./blood-flow/overlay').then(m=>{if(!disposed)flow=m.createFlowOverlay(scene);}).catch(()=>{flowAsked=false;});}return;}
    const s=latest.current,still=amount<.001&&!s.bodyMotion&&!(s.partTransforms&&Object.keys(s.partTransforms).length);
    if(want)flow.resize(el.clientHeight,camera.fov);
-   if(flow.update(want,dt,partShown,still,flowSeen!==lastState))dirty=true;
+   // vessels keep arriving while the page loads: looked at again twice a second
+   const now=performance.now(),again=now-flowCheck>500;if(again)flowCheck=now;
+   if(flow.update(want,dt,partShown,still,again||flowSeen!==lastState))dirty=true;
    flowSeen=lastState;
   };
   const clock=new T.Clock();let lastExtent=-1;

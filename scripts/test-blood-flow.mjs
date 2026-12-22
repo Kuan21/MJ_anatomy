@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {loadFullAtlas} from './lib/full-atlas.mjs';
 import {skeletonOf} from './lib/flow-skeleton.mjs';
-import {buildNetwork, dataProblems} from './lib/flow-network.mjs';
+import {buildNetwork, dataProblems, variationNotes} from './lib/flow-network.mjs';
 import {quizModule} from './quiz-modules.mjs';
 const {planFlow, chainsOf, THROUGH_DELAY} = await quizModule('app/blood-flow/plan.ts');
 
@@ -85,4 +85,9 @@ assert.equal(flow.update(undefined, .02, every, true, false), true); assert.equa
 // 7. every region file on disk is sound, and the switch stays off the page until a region is ready
 const dir = new URL('./data/blood-flow/', import.meta.url), files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json')) : [];
 for (const f of files) assert.deepEqual(dataProblems(JSON.parse(fs.readFileSync(new URL(f, dir), 'utf8'))), [], f);
+// 8. the notes on varying origins reach the information card of the vessel (app/mj-vessel-variation.json is written by build-blood-flow.mjs)
+const regions = files.map(f => JSON.parse(fs.readFileSync(new URL(f, dir), 'utf8'))).filter(d => d.ready), notes = variationNotes(regions);
+assert.deepEqual(JSON.parse(fs.readFileSync(new URL('../app/mj-vessel-variation.json', import.meta.url), 'utf8')), notes, 'run node scripts/build-blood-flow.mjs');
+const {structureProfile} = await quizModule('app/mj-structure-info.ts');
+for (const [name, v] of Object.entries(notes)) { const card = structureProfile(name, regions.flatMap(r => r.vessels).find(x => x.name === name || x.copies?.includes(name)).kind === 'vein' ? 'venous' : 'arterial'); assert.ok(card.facts.some(f => f.labelZh === '變異' && f.valueZh === v.zh), `${name}: no variation on its card`); }
 console.log(`Blood flow OK: joints, directions, meeting flows and plans; ${files.length} region files.`);

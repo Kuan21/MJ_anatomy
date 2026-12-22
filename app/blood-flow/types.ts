@@ -18,6 +18,8 @@ export interface FlowVessel {
   anastomosis?: string[];
   /** Note for a vessel whose origin varies between people; the animation follows the origin of the model. */
   variation?: Text2;
+  /** Other structure names of the site drawn with the same mesh: one flow for all of them. */
+  copies?: string[];
   /** false: the joint is known to be open in the model. The builder measures every joint as well; it never closes one. */
   connected: boolean;
   gap?: {side: 'upstream' | 'downstream'; with: string; reason: string}[];

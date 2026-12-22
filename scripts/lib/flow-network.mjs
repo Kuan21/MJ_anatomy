@@ -102,7 +102,7 @@ export function buildNetwork(data, meshesOf) {
   const border = V.map(() => false);
   V.forEach((v, vi) => {
     if (roots[vi].length || !parts[vi].length) return;
-    const next = spreads(v) ? v.upstream : v.downstream, outside = next.filter(n => !index.has(n)); border[vi] = !gapOf[vi];
+    const next = spreads(v) ? v.upstream : v.downstream, outside = next.filter(n => !index.has(n)); /* a way out of the region that the list calls open is no way out */ border[vi] = !gapOf[vi] && !(outside.length && outside.every(n => (v.gap ?? []).some(g => g.with === n)));
     const ends = parts[vi].flatMap(leavesOf), all = ends.length ? ends : parts[vi].flatMap(idsOf); let best = null;
     for (const n of outside.length ? outside : next) for (const s of load(n)) for (const e of all) { let d = Infinity; for (let k = 0; k < s.pts.length; k += 3) d = Math.min(d, dist(s.pts[k], nodes[e].p)); if (!best || d < best.d) best = {d, e}; }
     if (best) roots[vi].push(best.e); else { report.missing.push(`${v.name}: no neighbour to tell its ends apart`); border[vi] = false; }
@@ -112,12 +112,14 @@ export function buildNetwork(data, meshesOf) {
   V.forEach((v, vi) => {
     if (!roots[vi].length) return;
     const {d} = shortest(adj, roots[vi].map(r => [r, 0])), lost = parts[vi].flatMap(idsOf).filter(i => d[i] === Infinity).length;
+    // a vessel that is itself in pieces: the ones the flow cannot get to are listed as an open place too (crumbs under 5 mm are left out)
+    for (const g of groups[vi]) { const ids = g.flatMap(idsOf); if (ids.every(i => d[i] === Infinity) && ids.reduce((s, i) => s + adj[i].reduce((t, [, w]) => t + w, 0) / 2, 0) > .005) { if (!report.gaps.some(x => x.from === v.name && x.to === v.name)) report.gaps.push({from: v.name, to: v.name, mm: null}); } }
     if (lost) report.unreached.push({name: v.name, points: lost, of: parts[vi].reduce((s, p) => s + p.nodes.length, 0)});
     for (const s of parts[vi]) for (const i of idsOf(s)) for (const [j] of adj[i]) if (d[i] < d[j] || (d[i] === d[j] && i < j && d[i] < Infinity)) edges.push(...(spreads(v) ? [i, j] : [j, i]));
   });
   for (const c of cross) edges.push(...c);
   const network = {version: 1, region: data.region, label: data.label,
-    vessels: V.map((v, i) => ({name: v.name, kind: v.kind, parts: parts[i].flatMap(p => [p.id, ...(p.also ?? [])]), ...(border[i] ? {border: true} : {}), ...(v.kind === 'vein' && v.distributes ? {portal: true} : {}), ...(v.variation ? {variation: v.variation} : {}), ...(v.through ? {through: {organ: v.through.organ, to: v.through.to.map(n => index.get(n)).filter(n => n !== undefined)}} : {})})),
+    vessels: V.map((v, i) => ({name: v.name, kind: v.kind, parts: [...parts[i].flatMap(p => [p.id, ...(p.also ?? [])]), ...(v.copies ?? []).flatMap(n => meshesOf(n).map(m => m.id))], ...(border[i] ? {border: true} : {}), ...(v.kind === 'vein' && v.distributes ? {portal: true} : {}), ...(v.variation ? {variation: v.variation} : {}), ...(v.through ? {through: {organ: v.through.organ, to: v.through.to.map(n => index.get(n)).filter(n => n !== undefined)}} : {})})),
     nodes: nodes.flatMap(x => [...x.p, x.r].map(n => Math.round(n * 1e4))), owner, edges, gaps: report.gaps};
   return {network, report};
 }
@@ -133,8 +135,16 @@ export function dataProblems(data) {
     for (const n of v.upstream) if (by.has(n) && !by.get(n).downstream.includes(v.name)) out.push(`${n} > ${v.name}: ${n} does not list it`);
     for (const n of [...v.upstream, ...v.downstream]) if (by.has(n) && by.get(n).kind !== v.kind) out.push(`${v.name} / ${n}: an artery and a vein are joined`);
     for (const n of v.anastomosis ?? []) if (by.has(n) && !(by.get(n).anastomosis ?? []).includes(v.name)) out.push(`${v.name} = ${n}: ${n} does not list it`);
+    for (const n of v.copies ?? []) if (by.has(n)) out.push(`${v.name}: its copy ${n} is listed as well`);
     for (const n of v.through?.to ?? []) if (!by.has(n)) out.push(`${v.name} through: ${n} is not in the region`);
     if (!v.connected && !v.gap?.length) out.push(`${v.name}: open joint without a place`);
   }
   return out;
+}
+
+/** Notes on varying origins for the information cards: {structure name: {en, zh}} (app/mj-vessel-variation.json). */
+export function variationNotes(regions) {
+  const out = {};
+  for (const data of regions) for (const v of data.vessels) if (v.variation) for (const n of [v.name, ...(v.copies ?? [])]) out[n] = v.variation;
+  return Object.fromEntries(Object.entries(out).sort(([a], [b]) => (a < b ? -1 : 1)));
 }
