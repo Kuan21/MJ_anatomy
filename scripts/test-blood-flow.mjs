@@ -67,7 +67,20 @@ for (const [id, name, min] of [['FJ3082', 'Pre-hepatic portal vein', .045], ['FJ
   const p = atlas.parts.find(x => x.id === id); assert.equal(p?.name, name); const s = skeletonOf(geometry(p)), length = s.adj.flat().reduce((x, y) => x + y[1], 0) / 2;
   assert.ok(length > min && s.cover > .97 && s.adj.filter(x => x.length === 1).length === 2, `${name}: one line from end to end`);
 }
-// 6. every region file on disk is sound, and the switch stays off the page until a region is ready
+// 6. the overlay: nothing in the scene and no redraw while off, no redraw while paused, one mesh while on, hidden vessels carry no flow, still while a joint is moved
+const T = await import('three'), {createFlowOverlay, FLOW_SPEED} = await quizModule('app/blood-flow/overlay.ts');
+const scene = new T.Scene(), flow = createFlowOverlay(scene), every = () => true, play = {network: art.network, kind: 'both', playing: true, speed: 1, restart: 0};
+assert.equal(flow.update(undefined, .02, every, true, true), false); assert.equal(scene.children.length, 0, 'off: nothing is built');
+assert.equal(flow.update(play, .02, every, true, true), true); assert.equal(scene.children.length, 1); const full = flow.stats().triangles; assert.ok(full > 0);
+assert.equal(flow.update(play, .02, every, true, false), true, 'playing: every frame is drawn'); const was = flow.stats().run;
+const paused = {...play, playing: false}; assert.equal(flow.update(paused, .02, every, true, false), false, 'paused: no frame is asked for'); assert.equal(flow.stats().run, was);
+flow.update({...play, speed: 3}, .02, every, true, false); assert.ok(Math.abs(flow.stats().run - was - .02 * 3 * FLOW_SPEED) < 1e-9, 'the speed counts');
+flow.update(paused, .02, id => id !== 'U', true, true); assert.ok(flow.stats().triangles < full, 'a hidden vessel carries no flow');
+assert.equal(flow.update(play, .02, every, false, false), true); assert.equal(flow.stats().on, false); assert.equal(flow.update(play, .02, every, false, false), false, 'a moved joint: hidden and at rest');
+flow.update({...play, restart: 1}, 0, every, true, true); assert.equal(flow.stats().run, 0, 'started again from the source');
+assert.equal(flow.update(undefined, .02, every, true, false), true); assert.equal(scene.children.length, 0, 'switched off: taken out of the scene');
+
+// 7. every region file on disk is sound, and the switch stays off the page until a region is ready
 const dir = new URL('./data/blood-flow/', import.meta.url), files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json')) : [];
 for (const f of files) assert.deepEqual(dataProblems(JSON.parse(fs.readFileSync(new URL(f, dir), 'utf8'))), [], f);
 console.log(`Blood flow OK: joints, directions, meeting flows and plans; ${files.length} region files.`);
