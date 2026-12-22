@@ -1,0 +1,1 @@
+node scripts/test-trunk-default-range.mjs
