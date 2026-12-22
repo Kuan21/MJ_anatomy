@@ -35,14 +35,20 @@ const NOTE = '示意模型：依周圍結構位置自行建立的薄層，厚度
 export const PREVERTEBRAL = {
   cover: ['Left longus capitis', 'Right longus capitis', 'Superior oblique part of left longus colli', 'Superior oblique part of right longus colli', 'Vertical intermediate part of left longus colli',
     'Vertical intermediate part of right longus colli', 'Inferior oblique part of left longus colli', 'Inferior oblique part of right longus colli', 'Left scalenus anterior', 'Right scalenus anterior',
-    'Left scalenus medius', 'Right scalenus medius', 'Atlas', 'Axis', 'Third cervical vertebra', 'Fourth cervical vertebra', 'Fifth cervical vertebra', 'Sixth cervical vertebra', 'Seventh cervical vertebra', 'First thoracic vertebra'],
+    'Left scalenus medius', 'Right scalenus medius', 'Atlas', 'Axis', 'Third cervical vertebra', 'Fourth cervical vertebra', 'Fifth cervical vertebra', 'Sixth cervical vertebra', 'Seventh cervical vertebra', 'First thoracic vertebra', 'Second thoracic vertebra', 'Third thoracic vertebra'],
   avoid: ['Left common carotid artery', 'Right common carotid artery', 'Left internal carotid artery', 'Right internal carotid artery', 'Left internal jugular vein', 'Right internal jugular vein', 'Esophagus', 'Trachea',
     'Left inferior pharyngeal constrictor', 'Right inferior pharyngeal constrictor', 'Left middle pharyngeal constrictor', 'Right middle pharyngeal constrictor', 'Left superior pharyngeal constrictor', 'Right superior pharyngeal constrictor',
     'Pharyngeal raphe', 'Left inferior thyroid artery', 'Right inferior thyroid artery', 'Thyroid gland', 'Cricoid cartilage', 'Thyroid cartilage', 'Hyoid bone',
     'Vagus nerve (X).l', 'Vagus nerve (X).r', 'Left recurrent laryngeal nerve', 'Right recurrent laryngeal nerve'],
   // from just below the skull base (upper end of longus capitis) to the first thoracic vertebra; narrow over longus capitis above, widening over the scalenes below; both ends close in a curve
   // (between C2 and C5 it stays medial to sternocleidomastoid, which in this model dips onto the scalenes)
-  y: [1.425, 1.570], width: [[1.570, .024], [1.545, .029], [1.52, .030], [1.475, .031], [1.445, .046], [1.425, .046]], round: .016, dy: .0025, cols: 36, gap: .0006, thick: .0005, smooth: 12,
+  // outline from the structures (structureOutline): the sides follow the outer edge of longus capitis, longus colli and the anterior and middle scalenes (widest over the scalenes), the top the
+  // underside of the occipital bone above the front of longus capitis, and below the first rib it narrows along the front of the upper thoracic vertebral bodies to about T3
+  outline: {edges: ['Left longus capitis', 'Right longus capitis', 'Superior oblique part of left longus colli', 'Superior oblique part of right longus colli', 'Vertical intermediate part of left longus colli',
+    'Vertical intermediate part of right longus colli', 'Inferior oblique part of left longus colli', 'Inferior oblique part of right longus colli', 'Left scalenus anterior', 'Right scalenus anterior',
+    'Left scalenus medius', 'Right scalenus medius'], cap: 'Occipital bone', capFront: ['Left longus capitis', 'Right longus capitis'], capGap: .0012, capSigma: .003, margin: .0015, sigma: .009,
+    dy: .002, bottom: 1.384, tipFrom: 1.405, tipWidth: .0035, curve: .004},
+  y: [1.384, 1.575], dy: .002, cols: 36, gap: .0006, thick: .0005, smooth: 12, ease: 8, easePasses: 60,
 };
 export const PRETRACHEAL = {
   enclose: ['Thyroid gland', 'Isthmus of thyroid gland', 'Pyramidal lobe of thyroid gland', 'Trachea', 'Cricoid cartilage', 'Thyroid cartilage', 'Esophagus',
@@ -63,12 +69,14 @@ const inside = (m, p) => { const votes = [0, .0002, -.0002].map(dy => { let c = 
  *  The depth is the frontmost hit on `cover` from the front (a row without any hit takes the nearest row's), raised by `gap` + `thick`, then smoothed `smooth` times over the grid,
  *  never below that floor: the sheet bridges the grooves between the covered structures instead of following each step. Vertices that would enter an `avoid` mesh are pulled back towards the
  *  covered surface and thinned as before (0.3 / 0.2 mm), or laid on the covered surface at the thinnest setting and counted. */
-export function fasciaDrape(U, {cover, avoid, y: [y0, y1], width, round, dy, cols, gap, thick, smooth}) {
+export function fasciaDrape(U, {cover, avoid, y: [y0, y1], width, round, dy, cols, gap, thick, smooth, outline, ease = 5, easePasses = 20}) {
   const names = cover.filter(n => U.has(n)), shun = avoid.filter(n => U.has(n)).map(nm => ({nm, m: U.mesh(nm)}));
-  const ny = Math.round((y1 - y0) / dy), id = (k, j) => j * (cols + 1) + k;
+  // with `outline` the rows ([y, left x, right x], top first) come from the structures themselves (structureOutline below) instead of the width table
+  const rows = outline ? structureOutline(U, outline) : null;
+  const ny = rows ? rows.length - 1 : Math.round((y1 - y0) / dy), id = (k, j) => j * (cols + 1) + k;
   const wide = y => { const W = width; if (y >= W[0][0]) return W[0][1]; for (let i = 1; i < W.length; i++) if (y >= W[i][0]) { const t = (y - W[i][0]) / (W[i - 1][0] - W[i][0]); return W[i][1] + t * (W[i - 1][1] - W[i][1]); } return W[W.length - 1][1]; };
   const half = y => { const d = Math.min(y1 - y, y - y0), w = wide(y); return d >= round ? w : Math.max(.0008, w * Math.sqrt(Math.max(0, 1 - (1 - d / round) ** 2))); };
-  const xy = (k, j) => { const y = y1 - j * (y1 - y0) / ny, h = half(y); return [-h + 2 * h * k / cols, y]; };
+  const xy = (k, j) => { if (rows) { const [y, a, b] = rows[j]; return [a + (b - a) * k / cols, y]; } const y = y1 - j * (y1 - y0) / ny, h = half(y); return [-h + 2 * h * k / cols, y]; };
   const hit = [];
   for (let j = 0; j <= ny; j++) for (let k = 0; k <= cols; k++) { const [x, y] = xy(k, j); let best = null;
     for (const n of names) { const h = U.rayHit(n, [x, y, .09], [0, 0, -1]); if (h && (best === null || h.point[2] > best)) best = h.point[2]; }
@@ -98,11 +106,11 @@ export function fasciaDrape(U, {cover, avoid, y: [y0, y1], width, round, dy, col
     // where a neighbour already touches or enters the covered surface (the meshes overlap before anything is added), or the space between them is too narrow for the sheet, the sheet lies on the
     // covered surface at the thinnest setting (0.2 mm gap, 0.2 mm thick) instead of leaving a hole; both are counted by the measuring script
     if (blocked(p)) { z[i] = hit[i] + .0004; th[i] = .0002; contact.push(i); } else { z[i] = hit[i] + .0004; th[i] = .0002; dropped.push([...p, shun.filter(({nm}) => U.dist(nm, p) < .003).map(({nm}) => nm).join('+')]); } }
-  // where a neighbour pushed the sheet back, the step is eased into a slope: around those points (5 cells) the sheet may only move further back, towards the covered surface, never forward
+  // where a neighbour pushed the sheet back, the step is eased into a slope: around those points (`ease` cells, `easePasses` passes) the sheet may only move further back, towards the covered surface, never forward
   // (so it cannot enter what it was pulled away from), and never closer to the covered surface than its own thickness plus 0.2 mm
   const near = new Set(); z.forEach((v, i) => { if (th[i] === thick && Math.abs(v - zs[i]) < 1e-7) return; const k = i % (cols + 1), j = Math.floor(i / (cols + 1));
-    for (let a = -5; a <= 5; a++) for (let b = -5; b <= 5; b++) { const kk = k + a, jj = j + b; if (kk >= 0 && kk <= cols && jj >= 0 && jj <= ny) near.add(id(kk, jj)); } });
-  for (let pass = 0; pass < 20; pass++) z = z.map((v, i) => { if (!near.has(i)) return v; const k = i % (cols + 1), j = Math.floor(i / (cols + 1)); let s = 0, c = 0;
+    for (let a = -ease; a <= ease; a++) for (let b = -ease; b <= ease; b++) { const kk = k + a, jj = j + b; if (kk >= 0 && kk <= cols && jj >= 0 && jj <= ny) near.add(id(kk, jj)); } });
+  for (let pass = 0; pass < easePasses; pass++) z = z.map((v, i) => { if (!near.has(i)) return v; const k = i % (cols + 1), j = Math.floor(i / (cols + 1)); let s = 0, c = 0;
     for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const kk = k + a, jj = j + b; if (kk < 0 || kk > cols || jj < 0 || jj > ny) continue; s += z[id(kk, jj)]; c++; }
     return Math.max(hit[i] + th[i] + .0002, Math.min(v, s / c)); });
   const pos = z.map((_, i) => front(i)), faces = [];
@@ -112,6 +120,52 @@ export function fasciaDrape(U, {cover, avoid, y: [y0, y1], width, round, dy, col
   const seen = new Map(); for (const [a, b, c] of faces) for (const [p, q] of [[a, b], [b, c], [c, a]]) { const key = p < q ? `${p},${q}` : `${q},${p}`; seen.set(key, (seen.get(key) ?? []).concat([[p, q]])); }
   for (const list of seen.values()) if (list.length === 1) { const [p, q] = list[0]; indices.push(p, q, n + p, q, n + q, n + p); }
   return {positions: Float32Array.from(positions), indices: Uint32Array.from(indices), contact: contact.length, missing, dropped};
+}
+
+/** The outline of a sheet taken from the structures it lies on, not from a drawn shape. Returns rows [y, left x, right x] from the top down, `dy` apart.
+ *  - sides: at each height the outermost x of the `edges` meshes (vertices within 2 mm of that height), pushed out by `margin`, then smoothed along the height (Gaussian, `sigma`), so the
+ *    edge keeps the rise and fall of the muscles beneath it without steps or corners;
+ *  - top: in each 1 mm column the upper end of the `capFront` meshes (where they attach to the skull base), and never above the underside of the `cap` bone less `capGap` (a ray straight up
+ *    from their front); smoothed across (Gaussian `capSigma`), so the upper edge follows the attachment along the bone instead of a drawn curve;
+ *  - bottom: below `tipFrom` the width eases down to `tipWidth` (half width) by the last row at `bottom`, so the lower end narrows along the vertebral bodies instead of ending square. */
+export function structureOutline(U, {edges, cap, capFront, capGap, capSigma, margin, sigma, dy, bottom, tipFrom, tipWidth, curve}) {
+  const P = edges.filter(n => U.has(n)).flatMap(n => { const p = U.mesh(n).positions, o = []; for (let i = 0; i < p.length; i += 3) o.push([p[i], p[i + 1], p[i + 2]]); return o; });
+  const yTopEdge = Math.max(...P.map(p => p[1])), step = .001, H = [];
+  for (let y = yTopEdge; y >= bottom - 1e-9; y -= step) { const s = P.filter(p => Math.abs(p[1] - y) < .002); H.push(s.length ? [y, Math.min(...s.map(p => p[0])), Math.max(...s.map(p => p[0]))] : [y, null, null]); }
+  for (let i = 0; i < H.length; i++) if (H[i][1] === null) { const q = H.slice(0, i).reverse().find(h => h[1] !== null) ?? H.slice(i).find(h => h[1] !== null); H[i][1] = q[1]; H[i][2] = q[2]; }
+  const gauss = (vals, s, d) => vals.map((_, i) => { let a = 0, w = 0; for (let j = 0; j < vals.length; j++) { const r = (j - i) * d / s; if (Math.abs(r) > 3) continue; const g = Math.exp(-r * r / 2); a += g * vals[j]; w += g; } return a / w; });
+  const L = gauss(H.map(h => h[1]), sigma, step).map(v => v - margin), R = gauss(H.map(h => h[2]), sigma, step).map(v => v + margin);
+  const front = capFront.filter(n => U.has(n)).flatMap(n => { const p = U.mesh(n).positions, o = []; for (let i = 0; i < p.length; i += 3) o.push([p[i], p[i + 1], p[i + 2]]); return o; });
+  const x0 = Math.min(...L), x1 = Math.max(...R), cols = []; for (let x = x0; x <= x1 + 1e-9; x += step) cols.push(x);
+  const under = cols.map(x => { const near = front.filter(p => Math.abs(p[0] - x) < .003 && p[1] > yTopEdge - .03), z = near.length ? Math.max(...near.map(p => p[2])) : null;
+    if (z === null) return null; const h = U.rayHit(cap, [x, yTopEdge - .04, z], [0, 1, 0]), m = Math.max(...near.map(p => p[1]));
+    // the muscle's own upper end in this column is where it (and the fascia over it) attaches to the bone; the fascia never runs above the bone itself
+    return Math.min(m, h ? h.point[1] - capGap : Infinity); });
+  for (let i = 0; i < under.length; i++) if (under[i] === null) under[i] = Infinity;   // no bone above: the sides alone decide
+  const finite = under.map(v => Number.isFinite(v)), top = gauss(under.map((v, i) => finite[i] ? v : yTopEdge + 1), capSigma, step);
+  const topAt = x => { const i = Math.max(0, Math.min(cols.length - 1, Math.round((x - x0) / step))); return top[i]; };
+  const rows = [];
+  for (let i = 0; i < H.length; i += Math.round(dy / step)) { const y = H[i][0];
+    let a = L[i], b = R[i];
+    // the part of the row below the skull base: the run of 1 mm columns around the middle of the row where the bone is above this height
+    const mid = (a + b) / 2; let lo = mid, hi = mid; if (topAt(mid) < y) continue;
+    while (lo - step >= a && topAt(lo - step) >= y) lo -= step; while (hi + step <= b && topAt(hi + step) >= y) hi += step;
+    if (lo - step >= a) a = lo; if (hi + step <= b) b = hi;   // stopped by the bone before the side: the bone decides
+    if (y < tipFrom) { const t = (tipFrom - y) / (tipFrom - bottom), c = (a + b) / 2, h = (b - a) / 2, e = .5 - .5 * Math.cos(Math.PI * Math.min(1, t)), w = h + (tipWidth - h) * e; a = c - w; b = c + w; }
+    if (b - a > .001) rows.push([y, a, b]); }
+  if (!curve) return rows;
+  // the outline as one closed curve (down the left side, up the right), resampled every 0.5 mm along its length and smoothed along it (Gaussian, `curve`), so no corner is left anywhere,
+  // then cut again into rows: each row runs between the outermost crossings of the curve at its height
+  const ring = [...rows.map(r => [r[1], r[0]]), ...rows.slice().reverse().map(r => [r[2], r[0]])], pts = [];
+  for (let i = 0; i < ring.length; i++) { const p = ring[i], q = ring[(i + 1) % ring.length], n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / .0005));
+    for (let s = 0; s < n; s++) pts.push([p[0] + (q[0] - p[0]) * s / n, p[1] + (q[1] - p[1]) * s / n]); }
+  const N = pts.length, r = Math.ceil(3 * curve / .0005), sm = pts.map((_, i) => { let x = 0, y = 0, w = 0;
+    for (let d = -r; d <= r; d++) { const g = Math.exp(-((d * .0005 / curve) ** 2) / 2), p = pts[((i + d) % N + N) % N]; x += g * p[0]; y += g * p[1]; w += g; } return [x / w, y / w]; });
+  const yMax = Math.max(...sm.map(p => p[1])), yMin = Math.min(...sm.map(p => p[1])), out = [];
+  for (let y = yMax - .0005; y > yMin + .0005; y -= dy) { const xs = [];
+    for (let i = 0; i < N; i++) { const p = sm[i], q = sm[(i + 1) % N]; if ((p[1] - y) * (q[1] - y) < 0) xs.push(p[0] + (y - p[1]) / (q[1] - p[1]) * (q[0] - p[0])); }
+    if (xs.length >= 2 && Math.max(...xs) - Math.min(...xs) > .001) out.push([y, Math.min(...xs), Math.max(...xs)]); }
+  return out;
 }
 
 /** A closed sleeve around the `enclose` meshes, built from horizontal slices: in each slice the outline is the convex hull (x, z) of the enclosed meshes' vertices within `band` of the slice,
