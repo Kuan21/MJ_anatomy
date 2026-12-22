@@ -3,11 +3,12 @@ import {AlertCircle, ArrowLeft, ArrowRight, Check, CheckCircle2, Eye, Layers, Lo
 import {FOCUS_COUNT_LEARN, QUIZ_CATEGORIES, QUIZ_REGIONS, categoryOf, type QuizCatalogue, type SceneFocus, type QuizRegionId, type QuizSettings, type QuizStructure} from './catalogue';
 import {AnswerCard, Name, QuizScene} from './parts';
 import {structureCard} from './card';
+import {buildChapterLessons, hasChapters} from './chapters';
 import {buildLessons, hintFor, pairKeyOf, pickSides, scopeKeyOf, seededShuffle, type Lesson} from './lessons';
 import {applyReview, dayKey, dueIds, loadReview, resultKey, saveReview} from './lesson-progress';
 import {addMistakes, loadMistakes, scopeOf} from './mistakes';
 import {autoHidden, judgePick, openingHidden} from './find-round';
-import {PASS_RATE, loadProgress, migrateOnce, migrateProgress, loadUnlockAll, mapOf, markStarted, needReview, percentOf, passes, recordTest, saveProgress, saveUnlockAll, type LessonStep} from './learn-progress';
+import {PASS_RATE, loadMapMode, saveMapMode, loadProgress, migrateOnce, migrateProgress, loadUnlockAll, mapOf, markStarted, needReview, percentOf, passes, recordTest, saveProgress, saveUnlockAll, type LessonStep} from './learn-progress';
 import {neighbours} from './level2';
 import {ModeNav} from './mode-nav';
 import {ExtendedToggle} from './setup-parts';
@@ -70,15 +71,22 @@ function LearnHeader({regionId, right}: {regionId: QuizRegionId; right?: React.R
 function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: QuizCatalogue; regionId: QuizRegionId; settings: QuizSettings; onExtended: (on: boolean) => void}) {
   const [autoZoom, setAutoZoom] = useAutoZoom();
   const region = QUIZ_REGIONS[regionId], scopeKey = scopeKeyOf(settings), mistakeScope = scopeOf(regionId, 2);
-  const lessons = useMemo(() => buildLessons(catalogue, settings), [catalogue, settings]);
+  // 按類型 (the lessons cut by the kind of structure) or 按章節 (the lessons cut by dissection chapter, regions with a chapter table only); the two keep their own progress
+  const chaptered = hasChapters(regionId), [mapMode, setMapModeState] = useState<'type' | 'chapter'>(() => chaptered ? loadMapMode(regionId) : 'type');
+  const setMapMode = (mode: 'type' | 'chapter') => {setMapModeState(mode); saveMapMode(regionId, mode);};
+  const typeLessons = useMemo(() => buildLessons(catalogue, settings), [catalogue, settings]);
+  const chapterLessons = useMemo(() => chaptered ? buildChapterLessons(catalogue, settings) : [], [catalogue, settings, chaptered]);
+  const lessons = mapMode === 'chapter' && chapterLessons.length ? chapterLessons : typeLessons;
   const structures = useMemo(() => new Map(catalogue.structures.map(s => [s.id, s])), [catalogue]);
-  const keyOf = (l: {key: string}) => resultKey(scopeKey, l.key);
+  // the chapter lessons cut the default range only, so their progress does not depend on the extended range
+  const chapterScopeKey = scopeKeyOf({...settings, extended: false});
+  const keyOf = (l: {key: string}) => resultKey(l.key.startsWith('ch-') ? chapterScopeKey : scopeKey, l.key);
   const today = useMemo(() => dayKey(), []);
   const legacyLessons = useMemo(() => buildLessons(catalogue, settings, undefined, {merge: false}), [catalogue, settings]);
   const [progress, setProgress] = useState(() => {
     const loaded = loadProgress(regionId), keyOfLesson = (l: {key: string}) => resultKey(scopeKey, l.key);
     const byId = new Map(catalogue.structures.map(s => [s.id, s])), nameOf = (id: string) => { const s = byId.get(id); return s ? pairKeyOf(s) : id; };
-    return migrateOnce(regionId, loaded, () => migrateProgress(loaded, keyOfLesson, legacyLessons.map(l => ({key: l.key, itemKeys: [...new Set(l.ids.map(nameOf))]})), lessons.map(l => ({key: l.key, itemKeys: l.items.map(i => nameOf(i.id))}))));
+    return migrateOnce(regionId, loaded, () => migrateProgress(loaded, keyOfLesson, legacyLessons.map(l => ({key: l.key, itemKeys: [...new Set(l.ids.map(nameOf))]})), typeLessons.map(l => ({key: l.key, itemKeys: l.items.map(i => nameOf(i.id))}))));
   }), [unlockAll, setUnlockAll] = useState(() => loadUnlockAll());
   const [review, setReview] = useState(() => loadReview(regionId)), [flagged, setFlagged] = useState(() => flaggedOf(regionId));
   const [run, setRun] = useState<Run | null>(null), runs = useRef(0);
@@ -94,7 +102,7 @@ function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: Quiz
   const shown = seen.key === questionKey && seen.shown;
   const nextTarget = run && !run.done ? structures.get(run.queue[run.pos + 1]) : undefined;
   /** The two sides of a pair share one review: the id of every side of the item it belongs to. */
-  const siblings = useMemo(() => {const m = new Map<string, string[]>(); for (const l of lessons) for (const i of l.items) for (const id of i.ids) m.set(id, i.ids); return m;}, [lessons]);
+  const siblings = useMemo(() => {const m = new Map<string, string[]>(); for (const l of [...typeLessons, ...chapterLessons]) for (const i of l.items) for (const id of i.ids) m.set(id, i.ids); return m;}, [typeLessons, chapterLessons]);
   const sidesOf = (id: string) => siblings.get(id) ?? [id];
   const dueHere = useMemo(() => {const seen = new Set<string>(); return dueIds(review, today).filter(id => structures.has(id)).filter(id => {const k = (siblings.get(id) ?? [id])[0]; if (seen.has(k)) return false; seen.add(k); return true;}).map(id => pickSides([{key: id, id, ids: siblings.get(id) ?? [id]}], `${regionId}:${today}:review`)[0]);}, [review, today, structures, siblings, regionId]);
   const map = useMemo(() => mapOf(lessons, keyOf, progress, unlockAll), [lessons, progress, unlockAll]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -191,7 +199,7 @@ function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: Quiz
   // ---- result ----
   if (run?.done) {
     const d = run.done, wrong = d.wrongIds.map(id => structures.get(id)).filter((s): s is QuizStructure => !!s);
-    const nextLesson = run.kind === 'lesson' && d.passed ? lessons.slice(lessonIndex + 1).find(l => l.category === run.lesson!.category) : undefined;
+    const nextLesson = run.kind === 'lesson' && d.passed ? (run.lesson!.chapter ? lessons[lessonIndex + 1] : lessons.slice(lessonIndex + 1).find(l => l.category === run.lesson!.category)) : undefined;
     return <>
       <LearnHeader regionId={regionId}/>
       <section className="quiz-summary lesson-result" aria-label="測驗成績" data-passed={d.passed}>
@@ -288,6 +296,8 @@ function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: Quiz
         <span className="quiz-kicker"><Target size={15}/> LEVEL MAP</span>
         <h1 ref={title} tabIndex={-1}>{region.label}學習<small lang="en">Learn · {region.english}</small></h1>
         <p>每關三步：<b>認識</b>（逐個看位置與重點）→ <b>練習</b>（在模型上找，有提示）→ <b>過關測驗</b>（沒有提示，答對 80% 以上解鎖下一關）。</p>
+        {chaptered && <div className="learn-map-mode quiz-segmented" role="group" aria-label="關卡排法"><button data-slot="quiz-button" data-map-mode="type" aria-pressed={mapMode === 'type'} onClick={() => setMapMode('type')}>按類型</button><button data-slot="quiz-button" data-map-mode="chapter" aria-pressed={mapMode === 'chapter'} onClick={() => setMapMode('chapter')}>按章節</button></div>}
+        {mapMode === 'chapter' && lessons === chapterLessons && <p className="lesson-hub-note">按解剖實習的次序分章，只含預設範圍；進度與「按類型」分開記。</p>}
         <p className="lesson-hub-total"><b>{lessons.length} 關 · 已過關 {passedCount}</b></p>
       </div>
       <div className="lesson-hub-extra">
@@ -299,8 +309,9 @@ function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: Quiz
       </div>
       {!lessons.length && <p className="quiz-pool-note is-empty" role="status">這個區域暫時沒有關卡。</p>}
       {map.map(({category, items}) => {
-        const def = QUIZ_CATEGORIES.find(c => c.id === category)!, done = items.filter(i => i.state === 'passed').length;
-        return <section key={category} className="lesson-group" data-category={category} aria-label={def.label}>
+        const chapter = items[0].lesson.chapter, found = QUIZ_CATEGORIES.find(c => c.id === category);
+        const def = chapter ? {label: chapter.zh, english: chapter.en, color: '#6b7a8c'} : found!, done = items.filter(i => i.state === 'passed').length;
+        return <section key={category} className="lesson-group" data-category={category} data-chapter={chapter ? chapter.id : undefined} aria-label={def.label}>
           <h2><i style={{background: def.color}}/>{def.label}<small lang="en">{def.english}</small><span className="lesson-group-sum">{done} / {items.length} 關</span></h2>
           <ol className="lesson-grid learn-path">{items.map(({lesson, state}) => {
             const p = progress[keyOf(lesson)], weak = needReview(lesson.items.filter(i => i.ids.some(id => flagged.has(id))).map(i => i.id), new Set(lesson.items.filter(i => i.ids.some(id => flagged.has(id))).map(i => i.id))), started = state === 'current' && !!p?.started;

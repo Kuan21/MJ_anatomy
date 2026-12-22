@@ -47,6 +47,9 @@ export const SYNONYMS: Record<string, Synonym> = {
   'pulmonary trunk': {en: ['main pulmonary artery'], zh: ['肺動脈幹', '肺動脈主幹']},
   'superior vena cava': {en: ['svc'], zh: ['上腔靜脈']},
   'inferior vena cava': {en: ['ivc'], zh: ['下腔靜脈']},
+  // the usual acronyms of the arteries, veins and muscle that the course handouts and the exam write short (RG-17); an acronym is only ever an answer for the structure it names
+  'superior mesenteric artery': {en: ['sma']}, 'superior mesenteric vein': {en: ['smv']}, 'inferior mesenteric artery': {en: ['ima']}, 'inferior mesenteric vein': {en: ['imv']},
+  'common carotid artery': {en: ['cca']}, 'external carotid artery': {en: ['eca']}, 'internal carotid artery': {en: ['ica']}, 'sternocleidomastoid': {en: ['scm']},
   'crista terminalis': {en: ['terminal crest'], zh: ['界嵴']},
   'pectinate muscles': {en: ['musculi pectinati', 'pectinate muscle'], zh: ['梳狀肌']},
   'interatrial septum': {en: ['atrial septum'], zh: ['心房中隔', '房中隔']},
