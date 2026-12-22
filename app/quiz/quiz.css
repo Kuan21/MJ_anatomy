@@ -721,5 +721,6 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .quiz-app .lesson-direct small{font-size:10.5px;color:var(--quiz-muted)}
 .quiz-app .lesson-direct:hover{background:#263b4810}
 
+.setup-extended-note{font-size:12px;color:var(--quiz-muted);margin:6px 0 0}
 /* 學習地圖：按類型／按章節 切換 */
 .learn-map-mode{max-width:320px;margin:12px 0 4px}
