@@ -50,3 +50,14 @@ assert.match(learn, /每章開頭先看解剖導覽/, 'the switch on the map');
 // practice and the pass test never carry the tour, and the lesson by kind never has one
 assert.equal((learn.match(/tour: \{playing: true\}/g) ?? []).length, 1, 'the tour is only started from the start of a lesson');
 console.log('Learn tour passed: hidden/stepping rules, scene keeps the chapter, flight from the previous pose, page wiring.');
+
+// what the tour has shown stays clearly visible (never fainter than TOUR_SEEN_OPACITY), and the tour looks from the front when it can
+{
+  const viewer = fs.readFileSync('app/quiz/viewer.ts', 'utf8');
+  assert.match(viewer, /state\.fly === 'previous' && !isTarget && state\.focus\?\.keep\?\.includes\(structure\.id\)\) material\.opacity = Math\.max\(material\.opacity, TOUR_SEEN_OPACITY\)/, 'seen structures keep a floor of opacity');
+  assert.match(viewer, /fraction\(dir\) \+ \(state\?\.fly === 'previous' \? \.3 \* Math\.max\(0, dir\.z\) : 0\)/, 'the tour prefers the front');
+  const chapters = fs.readFileSync('app/quiz/chapters.ts', 'utf8'), wall = chapters.slice(chapters.indexOf("id: 'anterior-wall'"), chapters.indexOf("id: 'inguinal'"));
+  const at = n => wall.indexOf(`'${n}'`);
+  const order = ['external oblique', 'internal oblique', 'transversus abdominis', 'rectus sheath', 'rectus abdominis', 'linea alba'].map(at);
+  assert.ok(order.every((x, i) => x > 0 && (i === 0 || x > order[i - 1])), 'anterior wall: surface to depth (flat muscles, sheath, rectus, linea alba)');
+}

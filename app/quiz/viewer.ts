@@ -303,7 +303,7 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
   /** Brain quiz: a structure that lies in front of a deep target is drawn as faint glass and cannot be picked, so the target is in view (rules: app/quiz/brain.ts). */
   // Head-and-neck quiz: the outer coats of the eyeball are glass while a part inside the same eye is the question (app/quiz/headneck.ts).
   const isCover = (structure: QuizStructure) => !!state && coversTarget(catalogue.region, state.target, structure);
-  const BRAIN_GLASS = .09;
+  const BRAIN_GLASS = .09, TOUR_SEEN_OPACITY = .38;
   /** 學習「認識」 (zoom 'target'): the structures that stand between the camera and the target, found from the opening view; drawn as faint glass like the covers of the other regions. */
   const autoGlass = new Set<string>();
   const computeAutoGlass = () => {
@@ -422,6 +422,8 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
       const refOpacity = refOrgan(structure) && !isTarget ? (refCover.has(structure.id) ? REF_ORGAN_FRONT : REF_ORGAN) : undefined;
       material.opacity = glass ? BRAIN_GLASS : refOpacity !== undefined && !isNeighbour && !isAnswer && !isWrong ? refOpacity : naming ? (isNeighbour ? (hidesTarget(mesh) ? .5 : 1) : isTarget ? 1 : isContext ? .06 + .34 * clarity : .12 + .6 * clarity)
         : isAnswer && space ? 1 : isAnswer || isWrong ? .85 : isContext ? .2 : state.answered ? .16 : 1;
+      // anatomy tour: what the tour has already shown stays clearly visible, even when it covers the structure in turn (so the layers pile up, not vanish)
+      if (state.fly === 'previous' && !isTarget && state.focus?.keep?.includes(structure.id)) material.opacity = Math.max(material.opacity, TOUR_SEEN_OPACITY);
       // The highlight of a space member is strongest near the space (see setSpaceFade); the question itself (nothing answered yet in level 1) shows the members like any other structure.
       const fades = space && isTarget && (naming || state.answered);
       if (fades) {
@@ -483,7 +485,8 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
     };
     let best = directions[0], bestScore = -1;
     for (const dir of directions) {
-      const score = fraction(dir);
+      // the anatomy tour looks from the front when the structure is as well seen from there (the trunk is learnt from its front: the midline, the lines of the abdominal wall)
+      const score = fraction(dir) + (state?.fly === 'previous' ? .3 * Math.max(0, dir.z) : 0);
       if (score >= .5 && !bestSeen) return dir;
       if (score > bestScore) {best = dir; bestScore = score;}
     }
