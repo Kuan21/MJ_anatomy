@@ -503,7 +503,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
    const roofIds=[...new Set(rows.filter(r=>r.role==='roof').flatMap(r=>r.ids))],shown=[...new Set(rows.filter(r=>r.role!=='roof'||spaceRoofOn).flatMap(r=>r.ids))];
    const anchor=parts.get(rows.flatMap(r=>r.ids)[0]??''),bodyRegion=anchor?anatomicalRegion(anchor):undefined;
    const scope=bodyRegion?atlas.parts.filter(p=>anatomicalRegion(p)===bodyRegion&&(spaceSides.includes(anatomicalSide(p) as Side)||anatomicalSide(p)==='midline')&&REGIONAL_VISIBLE.includes(p.system)).map(p=>p.id):[];
-   const bones=scope.filter(id=>parts.get(id)?.system==='skeletal'),lifted=spaceRoofOn?[]:roofIds;
+   const bones=def.openView?[]:scope.filter(id=>parts.get(id)?.system==='skeletal'),lifted=spaceRoofOn?[]:roofIds;
    const around=spaceSurround?scope.filter(id=>!lifted.includes(id)):[];
    const focus=[...new Set([...shown,...bones,...around])],faded=spaceSurround?around.filter(id=>!shown.includes(id)&&!bones.includes(id)):[];
    const range=rangesOf(def,spaceSides),nerves=[...new Set(rows.filter(r=>r.role!=='roof'||spaceRoofOn).flatMap(r=>r.nerves))];
