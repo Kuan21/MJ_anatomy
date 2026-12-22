@@ -34,7 +34,24 @@ function arteryPath(w, name) {
   return out.reverse();
 }
 
-export default function penileDorsalNerve(U, w) {
+/** The meshes of structures built earlier in the same run (the crus and the bulb of the penis) are not in the world yet: they are put in it for the clearance tests and taken out again at the end. */
+function withPrior(w, U, prior, names, run) {
+  const added = [];
+  for (const name of names) {
+    if (w.has(name)) continue;
+    const s = prior.find(q => q.name === name && (!q.sex || q.sex === 'male')); if (!s) throw new Error(`dorsal nerve of penis: no ${name} among the structures built before it`);
+    const pieces = [...(s.geometry ?? []), ...(s.tubes ?? []).map(t => U.tube(t.pts, t.r[0], t.r[1] ?? t.r[0], t.samples ?? 24, t.sides ?? 12))];
+    const positions = [], indices = []; for (const g of pieces) { const base = positions.length / 3; for (const v of g.positions) positions.push(v); for (const i of g.indices) indices.push(i + base); }
+    w.addExtra(name, 'reproductive', {positions: Float32Array.from(positions), indices: Uint32Array.from(indices)}); added.push(name);
+  }
+  try { return run(); } finally { for (const name of added) { const k = w.entries.findIndex(e => e.id === 'extra:' + name); if (k >= 0) w.entries.splice(k, 1); } }
+}
+
+export default function penileDorsalNerve(U, w, prior) {
+  return withPrior(w, U, prior, ['Left crus of penis', 'Right crus of penis', 'Bulb of penis'], () => build(U, w));
+}
+
+function build(U, w) {
   const out = [];
   for (const S of SIDES) {
     const trim = trimFor(`Pudendal nerve.${S.s}.001`);
