@@ -26,7 +26,10 @@ export interface Lesson {
   items: LessonItem[];
   en: string;
   zh: string;
+  /** Only in the chapter map (按章節, app/quiz/chapters.ts): the chapter this lesson belongs to and which part of it this is (a chapter of more than MAX_SIZE structures is cut into parts). */
+  chapter?: LessonChapter;
 }
+export interface LessonChapter {id: string; index: number; en: string; zh: string; part: number; parts: number}
 /** A left–right pair is one item of a lesson: `key` is the name without left and right (and the sex of the pelvic copies), `ids` holds the sides that exist. */
 export interface LessonItem {key: string; id: string; ids: string[]}
 /** The key two structures share when they are the left and the right one of a pair; a structure that is not sided (or whose side is part of its name) is its own key. */
