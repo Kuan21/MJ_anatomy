@@ -280,6 +280,9 @@
   "Left inferior vesical artery": [
    "Left internal iliac artery"
   ],
+  "Left internal carotid artery": [
+   "Left common carotid artery"
+  ],
   "Left internal iliac artery": [
    "Left common iliac artery"
   ],
@@ -374,6 +377,9 @@
   ],
   "Left nerve to obturator internus": [
    "Sciatic nerve.l"
+  ],
+  "Left ophthalmic artery": [
+   "Left internal carotid artery"
   ],
   "Left ovarian artery": [
    "Abdominal aorta"
@@ -809,6 +815,9 @@
   "Right inferior vesical artery": [
    "Right internal iliac artery"
   ],
+  "Right internal carotid artery": [
+   "Right common carotid artery"
+  ],
   "Right internal iliac artery": [
    "Right common iliac artery"
   ],
@@ -906,6 +915,9 @@
   ],
   "Right nerve to obturator internus": [
    "Sciatic nerve.r"
+  ],
+  "Right ophthalmic artery": [
+   "Right internal carotid artery"
   ],
   "Right ovarian artery": [
    "Abdominal aorta"
