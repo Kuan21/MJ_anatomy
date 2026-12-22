@@ -549,11 +549,26 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
         if (!n) return d; const mean = s / n; if (d == null || d > mean + .0012) { changed++; return mean; } return d; }));
       if (!changed) break; }
     depth = depth.map((row, i) => row.map((d, j) => { let lo = d; for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) { const q = raw[(i + di + NA) % NA][j + dj]; if (q != null && q < lo) lo = q; } return lo; }));
+    // Round the foramen magnum, beside the clivus, a ray can also run down the wall of the opening below the floor (the hypoglossal canal, the condyles), which the passes above keep as a
+    // steep wall: the sheet would hang down it in narrow strips. There each depth is held to at most 1.5 mm below the opening of the depths (the smallest depth round each point, then the
+    // largest of those, over a window wider than such a strip), so the sheet stays at the level of the rim. Only low on the floor and near the foramen magnum (faded out over 3 mm and 4 mm):
+    // the grooves higher up and the jugular foramina farther out are left as they are.
+    { const PIT = .0015, WI = 10, WJ = 4, LOW = 1.580, NEAR = .024, c01 = v => Math.max(0, Math.min(1, v));
+      const win = (g, f) => { const a = g.map((row, i) => row.map((_, j) => { let v = g[i][j]; for (let di = -WI; di <= WI; di++) v = f(v, g[(i + di + NA) % NA][j]); return v; }));
+        return a.map(row => row.map((_, j) => { let v = row[j]; for (let dj = -WJ; dj <= WJ; dj++) if (row[j + dj] != null) v = f(v, row[j + dj]); return v; })); };
+      const opened = win(win(depth, Math.min), Math.max);
+      depth = depth.map((row, i) => row.map((d, j) => { const q = add(O, mul(dirAt(i, j), d)), w = c01((LOW + .003 - q[1]) / .003) * c01((NEAR + .004 - Math.hypot(q[0] - O[0], q[2] - O[2])) / .004);
+        return d - w * Math.max(0, d - opened[i][j] - PIT); })); }
     // the grid closes on itself round the circle (the last fan is followed by the first), so there is no seam
     const rows = Array.from({length: NA}, (_, i) => Array.from({length: NT}, (_, j) => add(O, mul(dirAt(i, j), depth[i][j] - .0004))));
     // over the larger openings (jugular foramen, internal acoustic meatus) the bridged sheet is more than 2 mm off the bone: it is cut away there along the 2 mm level, so each opening shows as a hole
     // with an even rim; the level is interpolated inside each triangle of the grid
     const offBone = q => Math.min(...FOSSA.map(b => len(sub(U.onSurface(b, q, 0), q)))), gap = rows.map(row => row.map(offBone));
+    // At each jugular foramen the sheet also runs down into the opening along its steep front wall (the back of the petrous bone) in narrow strips: within 7 mm of the middle of the
+    // opening (faded out by 10 mm) the sheet is cut along the level of the rim of the opening (1574 mm), so the opening keeps an even rim and nothing hangs down into it
+    const JUG = [[-35, -27], [35, -27]].map(([x, z]) => [x * MM, z * MM]), JY = 1574 * MM, JR1 = 7 * MM, JR2 = 10 * MM;
+    const jug = q => { const w = Math.max(...JUG.map(([x, z]) => Math.max(0, Math.min(1, (JR2 - Math.hypot(q[0] - x, q[2] - z)) / (JR2 - JR1))))); return q[1] - JY + (1 - w) * .05; };
+    const keep = rows.map((row, i) => row.map((q, j) => Math.min(.002 - gap[i][j], jug(q)))), level = q => Math.min(.002 - offBone(q), jug(q));
     const sheetCut = (rows, keep, level, t) => {   // rows closed round the circle; keep: the level at the grid points; level(p): the same at any point, for the cut along an edge (found by halving)
       const R = rows.length, C = rows[0].length, nrm = (i, j) => { const a = rows[(i + 1) % R][j], b = rows[(i + R - 1) % R][j], c = rows[i][Math.min(C - 1, j + 1)], d = rows[i][Math.max(0, j - 1)];
         const u = sub(a, b), v = sub(c, d), n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; return mul(n, 1 / (len(n) || 1)); };
@@ -568,7 +583,7 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
       return {positions: Float32Array.from(positions), indices: Uint32Array.from(indices)};
     };
     // the card is the checked entry of app/quiz/card-data.ts (its location sentence, word for word, is the description here; app/mj-structure-info.ts adds its other fields): only the bones are written here
-    mark('Posterior cranial fossa', '後顱窩', () => [{bone: OCC, hosts: FOSSA, geometry: sheetCut(rows, gap.map(row => row.map(g => .002 - g)), q => .002 - offBone(q), .0002)}],
+    mark('Posterior cranial fossa', '後顱窩', () => [{bone: OCC, hosts: FOSSA, geometry: sheetCut(rows, keep, level, .0002)}],
       ['Occipital bone, the petrous and mastoid parts of both temporal bones and the dorsum sellae of the sphenoid', '枕骨、兩側顳骨岩部與乳突部、蝶骨鞍背'],
       ['The most posterior and deepest of the three cranial fossae, lying below the tentorium cerebelli and housing the hindbrain', '三個顱窩中最後方、最深的一個，位於小腦幕下方，容納後腦'], ['', '']);
   }
