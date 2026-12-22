@@ -94,9 +94,9 @@ for(const part of atlas.parts){
   const f32=new Float32Array(positions.buffer.slice(positions.byteOffset,positions.byteOffset+positions.length)),u32=new Uint32Array(indices.buffer.slice(indices.byteOffset,indices.byteOffset+indices.length));
   // the free tips the plan found at the ends of this vessel (a small end thins out into the tissue) are made in the new tube: the plan was made on the source mesh, whose ends lie a millimetre or two from the ends of the tube
   const anchor=resweepAnchors.get(part.id)??null;
-  const pre=resweepTube(f32,u32,{capScale:/inferior/i.test(part.name)?10:1.5,radiusPercentile:/inferior/i.test(part.name)?.75:.15,anchor});if(!pre)return false;
+  const pre=resweepTube(f32,u32,{sides:/epigastric/.test(part.name)?12:10,capScale:/inferior/i.test(part.name)?10:1.5,radiusPercentile:/inferior/i.test(part.name)?.75:.15,anchor});if(!pre)return false;
   const ends=[pre.path[0],pre.path.at(-1)],taper={};for(const t of tapersBy.get(part.id)??[]){const d=ends.map(e=>Math.hypot(t.center[0]-e[0],t.center[1]-e[1],t.center[2]-e[2])),k=d[0]<d[1]?0:1;if(d[k]<.006)taper[k===0?'start':'end']=Math.max(taper[k===0?'start':'end']??0,Math.min(.008,Math.max(.003,t.length)));}
-  const r=Object.keys(taper).length?resweepTube(f32,u32,{capScale:/inferior/i.test(part.name)?10:1.5,radiusPercentile:/inferior/i.test(part.name)?.75:.15,taper,anchor}):pre;resweepTapers[part.id]=taper;
+  const r=Object.keys(taper).length?resweepTube(f32,u32,{sides:/epigastric/.test(part.name)?12:10,capScale:/inferior/i.test(part.name)?10:1.5,radiusPercentile:/inferior/i.test(part.name)?.75:.15,taper,anchor}):pre;resweepTapers[part.id]=taper;
   pushOutOfBone(r.positions);positions=Buffer.from(r.positions.buffer);normals=Buffer.from(packedNormals(r.positions,r.indices).buffer);indices=Buffer.from(r.indices.buffer);part.vertexCount=r.positions.length/3;part.indexCount=r.indices.length;part.bounds=boundsOf(r.positions);part.smoothed=true;part.resweep=true;smoothedParts++;resweptParts++;resweepEnds[part.id]={ends:[r.path[0],r.path.at(-1)],path:r.path};return true;
  })()){/* swept again */}
  else if(smoothed(part)){
