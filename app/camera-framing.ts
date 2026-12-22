@@ -20,3 +20,16 @@ export function focusFrame(box:Box3,dir:Vector3,fov:number,aspect:number,w:numbe
  const offset:[number,number]=[w/2-(free.left+free.right)/2,h/2-(free.top+free.bottom)/2];
  return {distance:framingDistance(box,dir,fov,aspect,availableWidth/w,availableHeight/h)*scale,offset};
 }
+
+/** The free part of the canvas for framing a region or a structure, from the edges the page already measured and the tool bars on the right (`rails`: each one's left edge and bottom edge in canvas pixels).
+ * A bar normally ends the free part on its left side. A bar that only lies along the top of the picture (a tablet held upright: the tool bar is a short band at the top, yet it began at 60 % of the width)
+ * would leave a narrow strip, so the free part then stays as wide as it was and starts below the bar instead. The bar keeps limiting the width while the rest is at least half of the canvas, so wide screens frame as before. */
+export function freeAreaBesideRails(free:{left:number;right:number;top:number;bottom:number},w:number,h:number,rails:{left:number;bottom:number}[]){
+ const out={...free};
+ for(const r of rails){
+  const limited=Math.min(out.right,r.left),topBand=r.bottom<h*.35;
+  if(w>=768&&topBand&&limited-out.left<w*.5)out.top=Math.max(out.top,r.bottom+12);
+  else out.right=limited;
+ }
+ return out;
+}
