@@ -11,10 +11,10 @@ const END = [0.026, 0.850, -0.062], PELVIS = [0.014, 0.852, -0.030];
 const VIEWS = {
   女: [
     ['front', PELVIS, [0, 0.12, 1], 0.24, 'Left posterior labial nerve'], ['below', PELVIS, [0, -1, 0.18], 0.24, 'Left posterior labial nerve'],
-    ['side', PELVIS, [1, 0.05, 0], 0.26, 'Left dorsal nerve of clitoris'], ['close', END, [0.55, -0.2, 0.8], 0.11, 'Left pudendal nerve']],
+    ['side', PELVIS, [1, 0.05, 0], 0.26, 'Left dorsal nerve of clitoris'], ['close', END, [0.55, -0.2, 0.8], 0.10, 'Left posterior labial nerve']],
   男: [
-    ['front', PELVIS, [0, 0.12, 1], 0.26, 'Left pudendal nerve'], ['below', PELVIS, [0, -1, 0.18], 0.26, 'Left pudendal nerve'],
-    ['side', [0.012, 0.85, 0.02], [1, 0.05, 0], 0.34, 'Left dorsal nerve of penis'], ['close', END, [0.55, -0.2, 0.8], 0.11, 'Left pudendal nerve'],
+    ['front', PELVIS, [0, 0.12, 1], 0.26, 'Left dorsal nerve of penis'], ['below', PELVIS, [0, -1, 0.18], 0.26, 'Left dorsal nerve of penis'],
+    ['side', [0.012, 0.85, 0.02], [1, 0.05, 0], 0.34, 'Left dorsal nerve of penis'], ['close', END, [0.55, -0.2, 0.8], 0.10, 'Left dorsal nerve of penis'],
     ['dorsum', [0.008, 0.858, 0.05], [0.35, 0.9, 0.25], 0.17, 'Left dorsal nerve of penis']],
 };
 (async () => {
@@ -28,16 +28,19 @@ const VIEWS = {
     const organs = p.locator('.organ-expand'); if ((await organs.getAttribute('aria-expanded')) !== 'true') await organs.click(); await sleep(800);
     const arrow = p.locator('button.row-arrow[aria-label*="eproductive"]').first(); if ((await arrow.getAttribute('aria-expanded')) !== 'true') await arrow.click(); await sleep(800);
     await p.locator('.organ-sub[aria-label="生殖系統性別"] button', {hasText: new RegExp('^' + sex + '$')}).click(); await sleep(3000);
-    for (const name of [/Reproductive/, /Arteries/, /Nervous/]) { const bt = p.locator('.system-row', {hasText: name}).first().locator('button.system-name'); try { await bt.click({timeout: 15000}); } catch { await bt.evaluate(e => e.click()); } await sleep(2500); }
+    // the page opens with every system off: switch on the bones, the arteries, the nerves and the reproductive organs of the chosen sex
+    for (const name of [/Skeleton/, /Reproductive/, /Arteries/, /Nervous/]) { const bt = p.locator('.system-row', {hasText: name}).first().locator('button.system-name'); try { await bt.click({timeout: 15000}); } catch { await bt.evaluate(e => e.click()); } await sleep(2500); }
     console.log(sex, 'systems', await p.locator('.system-row.enabled').allTextContents().then(a => a.map(t => t.replace(/\s+/g, ' ').slice(0, 24)).join(' | ')));
     const pick = async name => { await p.getByRole('button', {name: '搜尋構造'}).click(); await sleep(800); await p.locator('.search-panel input[role=combobox]').first().fill(name); await sleep(1200); await p.locator('[data-slot=combobox-item]').first().click(); await sleep(3000); };
     for (const [sizeName, w, h] of SIZES) {
       await p.setViewportSize({width: w, height: h}); await sleep(4000);
       for (const [name, target, dir, dist, sel] of VIEWS[sex]) {
         try {
-          await pick(sel);
+          await pick(tag === 'before' ? sel.replace('dorsal nerve of penis', 'dorsal artery of penis') : sel);
+          // the toolbar of the selection: "連周圍顯示" shows the structure with its neighbours only (the other vessels and nerves of the body are hidden), "全部顯示" brings everything back for the next view
+          await p.locator('button', {hasText: '連周圍顯示'}).first().click({timeout: 20000}); await sleep(3000);
           await p.evaluate(([t, d, r]) => window.__mjView.look(t, d, r), [target, dir, dist]); await sleep(3500);
-          await p.screenshot({path: `${out}/${tag}-${sex === '女' ? 'f' : 'm'}-${sizeName}-${name}.png`, timeout: 240000}); console.log('shot', sex, sizeName, name);
+          await p.screenshot({path: `${out}/${tag}-${sex === '女' ? 'f' : 'm'}-${sizeName}-${name}.png`, timeout: 240000}); console.log('shot', sex, sizeName, name); await p.locator('button', {hasText: '全部顯示'}).first().click(); await sleep(2500);
         } catch (e) { console.log('VIEW FAIL', sex, sizeName, name, e.message.slice(0, 200)); }
       }
     }
