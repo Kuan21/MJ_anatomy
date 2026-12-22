@@ -61,6 +61,16 @@ const apart = build([V('Trunk', 'artery', ['Heart'], ['Over']), V('Over', 'arter
 assert.equal(apart.report.joined, 0); assert.equal(apart.report.gaps.length, 1, 'walls that do not touch are never joined, whatever the list says');
 const inside = build([V('Trunk', 'artery', ['Heart'], ['In']), V('In', 'artery', ['Trunk'], [])], {Heart: heart, Trunk: tube('T', [[0, .1, 0], [0, 0, 0]], .009), In: tube('i', [[.001, .05, 0], [.05, .05, 0]], .002)});
 assert.equal(inside.report.joined, 1, 'a branch that starts inside the trunk is joined to it');
+// one mesh of two separate tubes: each joins the trunk on its own; a tube nothing reaches is listed as a break inside the vessel
+const merge = (id, ...m) => { const positions = [], indices = []; for (const x of m) { const at = positions.length / 3; positions.push(...x.positions); indices.push(...[...x.indices].map(i => i + at)); } return {id, positions: Float32Array.from(positions), indices: Uint32Array.from(indices)}; };
+const long = tube('T', [[0, .1, 0], [0, 0, 0]], .009), two = x => ({Heart: heart, Trunk: long, Pair: merge('p', tube('', [[.001, .07, 0], [.05, .07, 0]], .002), tube('', [[x, .03, 0], [x + .04, .03, 0]], .002))}), pairOf = [V('Trunk', 'artery', ['Heart'], ['Pair']), V('Pair', 'artery', ['Trunk'], [])];
+const pair = build(pairOf, two(.001)); assert.equal(pair.report.unreached.length, 0, 'both tubes of the mesh are fed'); assert.equal(pair.report.gaps.length, 0);
+assert.deepEqual(build(pairOf, two(.03)).report.gaps.map(g => [g.from, g.to]), [['Pair', 'Pair']], 'the loose tube is listed, not joined');
+// the short piece that closes the end of a vessel (`<id>-END`) does not decide where the vessel joins while the vessel itself touches
+const gather = build([V('Feeder', 'vein', [], ['Conduit']), V('Conduit', 'vein', ['Feeder'], ['Outlet']), V('Outlet', 'vein', ['Conduit'], ['Heart'])], {Heart: heart, Feeder: tube('f', [[.04, 0, 0], [0, 0, 0]], .003), Conduit: tube('c', [[0, 0, 0], [0, .06, 0]], .004),
+  Outlet: [tube('o', [[0, .06, 0], [.04, .06, 0]], .003), tube('o-END', [[.001, .02, 0], [.02, .02, 0]], .002)]}), net4 = gather.network;
+const climb = []; for (let e = 0; e < net4.edges.length; e += 2) { const [a, b] = [net4.edges[e], net4.edges[e + 1]]; if (net4.vessels[net4.owner[a]].name === 'Conduit' && net4.owner[a] === net4.owner[b]) climb.push(net4.nodes[b * 4 + 1] - net4.nodes[a * 4 + 1]); }
+assert.ok(climb.length > 5 && climb.every(d => d > -10), 'the conduit runs one way, to the real outlet');
 assert.ok(dataProblems({vessels: [V('A', 'artery', [], ['B']), V('B', 'artery', [], [])]}).length); assert.ok(dataProblems({vessels: [V('A', 'artery', [], ['B']), V('B', 'vein', ['A'], [])]}).length);
 
 // 5. the meshes scripts/lib/leg-centreline.mjs gives up on: the short, wide hepatic portal vein and the posterior division of the left renal artery, cut into pieces

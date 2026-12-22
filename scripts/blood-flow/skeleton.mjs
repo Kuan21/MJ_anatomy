@@ -61,13 +61,13 @@ export function skeletonOf(mesh, {bin = BIN, bridge = BRIDGE, minPiece = .004} =
   let {l: piece, k: count} = label(); const cut = count;
   if (count > 1) { const g = pointGrid(pts, bridge); for (let i = 0; i < n; i++) for (const j of g.near(pts[i])) if (j > i && piece[i] !== piece[j] && dist(pts[i], pts[j]) <= bridge) link(i, j); ({l: piece, k: count} = label()); }
   const members = Array.from({length: count}, () => []); for (let i = 0; i < n; i++) members[piece[i]].push(i);
-  const nodes = [], out = [], loose = [];
+  const nodes = [], out = [], loose = [], shells = [];
   const area = new Float64Array(n); for (const [a, b, c] of tris) { const u = [0, 1, 2].map(i => pts[b][i] - pts[a][i]), v = [0, 1, 2].map(i => pts[c][i] - pts[a][i]), s = Math.hypot(u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]) / 6; area[a] += s; area[b] += s; area[c] += s; }
   const size = m => { const lo = [9, 9, 9], hi = [-9, -9, -9]; for (const v of m) for (let a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], pts[v][a]); hi[a] = Math.max(hi[a], pts[v][a]); } return dist(lo, hi); };
   members.sort((a, b) => size(b) - size(a));
   members.forEach((m, rank) => {
     if (rank && size(m) < minPiece) return;   // crumbs of a few triangles
-    const first = nodes.length; pieceSkeleton(m, nodes, out);
+    const first = nodes.length; pieceSkeleton(m, nodes, out); shells.push({from: first, to: nodes.length, label: piece[m[0]]});
     if (rank) { let best = Infinity; for (let i = first; i < nodes.length; i++) for (let j = 0; j < first; j++) best = Math.min(best, Math.max(0, dist(nodes[i].p, nodes[j].p) - nodes[i].r - nodes[j].r)); loose.push(+(best * 1000).toFixed(1)); }
   });
   function pieceSkeleton(m, nodesOut, adjOut) {
@@ -99,5 +99,14 @@ export function skeletonOf(mesh, {bin = BIN, bridge = BRIDGE, minPiece = .004} =
   // share of the surface within reach of the centreline
   const cell = Math.max(.004, ...nodes.map(x => x.r * 2.2)), g = pointGrid(nodes.map(x => x.p), cell); let on = 0, all = 0;
   for (let i = 0; i < n; i++) { all += area[i]; if (g.near(pts[i]).some(j => dist(nodes[j].p, pts[i]) <= Math.max(.003, nodes[j].r * 2.2))) on += area[i]; }
-  return {nodes, adj: out, pieces: count, cut, loose, cover: all ? on / all : 0, pts, tris};
+  return {nodes, adj: out, pieces: count, cut, loose, cover: all ? on / all : 0, pts, tris, shells, piece};
+}
+/** The separate pieces of a skeletonised mesh, each with its own nodes, edges and surface: one mesh often holds several (the lumbar arteries, the short pieces that close vessel ends). */
+export function shellsOf(sk) {
+  if (sk.shells.length < 2) return [sk];
+  return sk.shells.map(({from, to, label}) => {
+    const map = new Map(), pts = [], at = v => { let i = map.get(v); if (i === undefined) { i = pts.length; map.set(v, i); pts.push(sk.pts[v]); } return i; };
+    const tris = []; for (const t of sk.tris) if (sk.piece[t[0]] === label) tris.push(t.map(at));
+    return {nodes: sk.nodes.slice(from, to), adj: sk.adj.slice(from, to).map(l => l.map(([j, w]) => [j - from, w])), cover: sk.cover, pts, tris};
+  });
 }
