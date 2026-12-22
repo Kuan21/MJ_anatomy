@@ -152,7 +152,7 @@ for (const section of region.sections) for (const side of ['right', 'left', 'bot
   const settings = {section: section.id, side, systems: [], categories: all, count: 9999};
   const one = questionPool(catalogue, settings), three = namingPool(catalogue, settings);
   assert.equal(one.length, three.length, `${section.id}/${side}: levels 1 and 3 hold the same questions`);
-  assert.equal(buildLessons(catalogue, settings).flatMap(l => l.ids).length, three.length, `${section.id}/${side}: the lessons hold the same bank`);
+  {const ids = buildLessons(catalogue, settings).flatMap(l => l.items.flatMap(i => i.ids)); assert.equal(new Set(ids).size, ids.length); assert.ok(three.every(s => ids.includes(s.id)), `${section.id}/${side}: the lessons hold the same bank`); if (side === 'both') assert.equal(ids.length, three.length);}
   for (const s of one) assert.ok(askedAtLevel(s, 1));
   if (section.id !== 'all') assert.ok(one.length > 0 || side !== 'both', `${section.id}: has questions`);
 }
