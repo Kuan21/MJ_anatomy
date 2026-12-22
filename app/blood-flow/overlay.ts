@@ -17,12 +17,12 @@ export interface BloodFlowState {
 }
 
 /** metres per second on the screen at speed 1 (much slower than blood, so that the way can be followed) and the distance between two pulses */
-export const FLOW_SPEED = .045, PULSE_GAP = .016;
+export const FLOW_SPEED = .045, PULSE_GAP = .022;
 
 const VERTEX = `
 attribute vec3 along; attribute float side; attribute float radius; attribute float arrival; attribute float phase; attribute vec3 tint;
 uniform float halfPixel;
-varying float vSide; varying float vArrival; varying float vPhase; varying vec3 vTint;
+varying float vSide; varying float vWidth; varying float vArrival; varying float vPhase; varying vec3 vTint;
 void main() {
   vSide = side; vArrival = arrival; vPhase = phase; vTint = tint;
   vec4 mv = modelViewMatrix * vec4(position, 1.0);
@@ -31,6 +31,7 @@ void main() {
   across = l > 1e-5 ? across / l : vec3(1.0, 0.0, 0.0);
   // as wide as the vessel, never thinner than about three pixels
   float w = max(radius * 0.8, halfPixel * -mv.z * 1.5);
+  vWidth = w;
   mv.xyz += across * side * w;
   // drawn in front of its own wall, but still behind whatever really covers the vessel: only the depth is moved
   vec4 near = projectionMatrix * vec4(mv.xyz + eye * (radius * 1.35 + 0.0008), 1.0);
@@ -39,13 +40,13 @@ void main() {
 }`;
 const FRAGMENT = `
 uniform float run; uniform float gap;
-varying float vSide; varying float vArrival; varying float vPhase; varying vec3 vTint;
+varying float vSide; varying float vWidth; varying float vArrival; varying float vPhase; varying vec3 vTint;
 void main() {
   if (vArrival > run) discard;
-  // a comet: bright round head in front, tail behind it
-  float x = fract((vPhase - run) / gap), edge = abs(vSide);
-  float head = smoothstep(1.0, 0.93, x + edge * edge * 0.10), tail = pow(x, 2.2);
-  float body = head * tail * (1.0 - smoothstep(0.35 + 0.6 * x, 1.0, edge));
+  // the head is an arrow: its flanks trail behind its tip, about 50 degrees whatever the width of the vessel (never longer than half a gap)
+  float edge = abs(vSide), x = fract((vPhase - run + edge * min(vWidth * 1.2, gap * 0.5)) / gap);
+  // vPhase - run grows along the flow, so x = 1 is the tip of one pulse and x = 0 the end of its tail
+  float body = smoothstep(1.0, 0.97, x) * pow(x, 2.6) * (1.0 - smoothstep(0.8, 1.0, edge));
   float front = smoothstep(gap * 0.6, 0.0, run - vArrival) * (1.0 - edge);
   float a = clamp(max(body, front) + 0.10 * (1.0 - edge), 0.0, 1.0);
   if (a < 0.02) discard;

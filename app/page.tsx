@@ -324,7 +324,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
   if(id==='context'&&atlas)return commitTool(f=>contextTool(f,ids,atlas.parts.map(p=>p.id)));};
  const runToolRef=useRef(runTool);runToolRef.current=runTool;
  // Blood-flow animation: off by default; the switch appears once a region has checked data (public/models/blood-flow/index.json).
- const flow=useBloodFlow(!!atlas,state,setState);
+ const flow=useBloodFlow(atlas?.parts,state,setState);
  // Teaching modes (head view): one button recolours the whole head-neck view by system; legend and 3D colours share one table. Leaving restores what was shown before.
  const [teach,setTeach]=useState<TeachingUi|null>(null);const teachSnap=useRef<Pick<SceneState,'visible'|'focusParts'|'fadedParts'|'lungTint'|'selected'>|null>(null);
  const headParts=useMemo(()=>{if(!atlas)return[];const ids=new Set(topRegionParts(atlas.parts,'head')??[]);return atlas.parts.filter(p=>ids.has(p.id));},[atlas]);

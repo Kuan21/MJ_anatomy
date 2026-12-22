@@ -17,11 +17,11 @@ const VISIBLE:Record<KindFilter,SystemId[]>={both:['skeletal','arterial','venous
 export interface BloodFlow {ui:BloodFlowUi|null;regions:FlowIndex['regions'];network:FlowNetwork|null;failed:boolean;/** goes into the scene state */scene:BloodFlowState|undefined;turn:(on:boolean)=>void;/** off without putting the earlier view back (the page sets its own) */stop:()=>void;change:(next:Partial<BloodFlowUi>)=>void}
 
 /** Reads the region list once the body is there, a region's network when it is first played, and keeps what the page showed before so that switching off puts it back. */
-export function useBloodFlow(ready:boolean,state:SceneState,setState:(f:(s:SceneState)=>SceneState)=>void):BloodFlow{
+export function useBloodFlow(parts:Part[]|undefined,state:SceneState,setState:(f:(s:SceneState)=>SceneState)=>void):BloodFlow{
  const [regions,setRegions]=useState<FlowIndex['regions']>([]);
  const [ui,setUi]=useState<BloodFlowUi|null>(null);
  const [loaded,setLoaded]=useState<{region:string;network:FlowNetwork|null}|null>(null);
- const before=useRef<Pick<SceneState,'visible'>|null>(null),latest=useRef(state);latest.current=state;
+ const before=useRef<Pick<SceneState,'visible'|'focusParts'|'flowVessels'>|null>(null),shown=useRef<string[]|undefined>(undefined),ready=!!parts,latest=useRef(state);latest.current=state;
  useEffect(()=>{if(!ready)return;const stop=new AbortController();fetch(cleanBase('models/blood-flow/index.json'),{signal:stop.signal}).then(r=>r.ok?r.json() as Promise<FlowIndex>:null).then(i=>{if(i?.regions?.length)setRegions(i.regions);}).catch(()=>{});return()=>stop.abort();},[ready]);
  const region=ui?.region;
  useEffect(()=>{
@@ -30,9 +30,14 @@ export function useBloodFlow(ready:boolean,state:SceneState,setState:(f:(s:Scene
   return()=>stop.abort();
  },[region,regions]);
  const network=loaded&&loaded.region===region?loaded.network:null;
+ // only the vessels of this region and the bones of the view: a vessel outside the region would look as if its blood stood still
+ useEffect(()=>{
+  if(!network||!parts||!before.current)return;const from=before.current.focusParts,near=from?new Set(from):null,vessels=network.vessels.flatMap(v=>v.parts),ids=[...parts.filter(p=>p.system==='skeletal'&&(!near||near.has(p.id))).map(p=>p.id),...vessels];
+  shown.current=ids;setState(s=>({...s,focusParts:ids,flowVessels:vessels}));
+ },[network,parts]);
  const turn=(on:boolean)=>{
-  if(on&&!ui&&regions.length){before.current={visible:latest.current.visible};setState(s=>({...s,visible:VISIBLE.both,explode:0,isolate:false}));setUi({region:regions[0].id,kind:'both',playing:true,speed:1,restart:0});}
-  if(!on&&ui){const snap=before.current;before.current=null;setUi(null);setLoaded(null);if(snap)setState(s=>({...s,...snap}));}
+  if(on&&!ui&&regions.length){before.current={visible:latest.current.visible,focusParts:latest.current.focusParts,flowVessels:undefined};setState(s=>({...s,visible:VISIBLE.both,explode:0,isolate:false}));setUi({region:regions[0].id,kind:'both',playing:true,speed:1,restart:0});}
+  if(!on&&ui){const snap=before.current;before.current=null;setUi(null);setLoaded(null);if(snap)setState(s=>/* another region was picked meanwhile: that view stays */s.focusParts===shown.current?{...s,...snap}:{...s,flowVessels:undefined});}
  };
  const stop=()=>{before.current=null;setUi(null);setLoaded(null);};
  const change=(next:Partial<BloodFlowUi>)=>{if(!ui)return;if(next.kind&&next.kind!==ui.kind)setState(s=>({...s,visible:VISIBLE[next.kind!]}));setUi({...ui,...next});};

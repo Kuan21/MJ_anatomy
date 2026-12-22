@@ -34,7 +34,7 @@ const nearest = (nodes, p, ids) => { let best = -1, d = Infinity; for (const i o
  */
 export function buildNetwork(data, meshesOf) {
   const nodes = [], adj = [], owner = [], partOf = [], V = data.vessels, index = new Map(V.map((v, i) => [v.name, i]));
-  const report = {vessels: V.length, joined: 0, gaps: [], disagree: [], missing: [], unreached: [], copies: [], thin: []};
+  const report = {vessels: V.length, joined: 0, gaps: [], disagree: [], missing: [], unreached: [], copies: [], thin: [], flank: []};
   const skeletons = new Map(), load = name => { if (!skeletons.has(name)) skeletons.set(name, meshesOf(name).map(m => ({id: m.id, ...skeletonOf(m)})).filter(s => s.nodes.length)); return skeletons.get(name); };
   const add = (a, b) => { const w = dist(nodes[a].p, nodes[b].p); adj[a].push([b, w]); adj[b].push([a, w]); };
   const parts = V.map((v, vi) => {
@@ -62,22 +62,37 @@ export function buildNetwork(data, meshesOf) {
       if (!best || over < best.over) best = {over, l, p, y, r: nodes[l].r};
     }
     // the walls touch, but not at an end: the vessels only cross each other there
-    if (!best || best.over > Math.max(.004, best.r)) return {gap: c.gap, crossing: true};
+    if (!best || best.over > Math.max(.004, best.r)) {
+      const m = c.at.reduce((q, p) => q.map((x, i) => x + p[i] / c.at.length), [0, 0, 0]);
+      return {gap: c.gap, crossing: true, side: [nearest(nodes, m, idsOf(a)).i, nearest(nodes, m, idsOf(b)).i]};
+    }
     const close = c.at.filter(q => dist(q, best.p) < best.r * 2 + .001), near = close.length ? close : [best.p], mid = [0, 1, 2].map(i => near.reduce((s, q) => s + q[i], 0) / near.length);
     return {gap: c.gap, from: best.l, to: nearest(nodes, mid, idsOf(best.y)).i, over: best.over};
   };
   // the pieces of one vessel join where they touch
   for (const list of parts) for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) { const m = meet(list[i], list[j]); if (m.from !== undefined) add(m.from, m.to); }
+  /** pieces that hang together, per vessel */
+  const groups = parts.map(list => { const left = new Set(list), out = []; for (const s of list) { if (!left.has(s)) continue; left.delete(s); const g = [s]; for (const x of g) for (const i of idsOf(x)) for (const [j] of adj[i]) if (left.has(partOf[j])) { left.delete(partOf[j]); g.push(partOf[j]); } out.push(g); } return out; });
   const cross = [], roots = V.map(() => []), spreads = v => v.kind === 'artery' || !!v.distributes;   // cross: joints between vessels, [node of the upstream vessel, node of the downstream one]
   const seen = new Set(), gapOf = V.map(() => false);
   V.forEach((v, vi) => {
     for (const [u, d] of [...v.upstream.map(n => [n, v.name]), ...v.downstream.map(n => [v.name, n])]) {
       if (!index.has(u) || !index.has(d) || seen.has(u + '>' + d)) continue; seen.add(u + '>' + d);
-      const U = index.get(u), D = index.get(d); let best = null, gap = Infinity;
-      for (const a of parts[U]) for (const b of parts[D]) { const m = meet(a, b); gap = Math.min(gap, m.gap); if (m.from !== undefined && (!best || m.over < best.over)) best = m; }
-      const said = V[U].connected && V[D].connected && ![...(V[U].gap ?? []), ...(V[D].gap ?? [])].some(g => g.with === u || g.with === d);
-      if (best && said) { const uNode = owner[best.from] === U ? best.from : best.to, dNode = uNode === best.from ? best.to : best.from; cross.push([uNode, dNode]); report.joined++; if (spreads(V[D])) roots[D].push(dNode); if (!spreads(V[U])) roots[U].push(uNode); continue; }
-      if (best) report.disagree.push(`${u} > ${d}: listed as open, the meshes touch`); else if (said) report.disagree.push(`${u} > ${d}: listed as joined, the meshes are apart`);
+      const U = index.get(u), D = index.get(d), said = /* only the joints the list names are open: a vessel cut off from its trunk still feeds its own branches */ ![...(V[U].gap ?? []), ...(V[D].gap ?? [])].some(g => g.with === u || g.with === d);
+      // a structure of several separate pieces (the lumbar arteries …) joins the trunk with each of them: one joint for every group of pieces of the branch or tributary
+      const many = spreads(V[D]) ? D : U, one = many === D ? U : D; let gap = Infinity, touch = false;
+      const join = (uNode, dNode) => { cross.push([uNode, dNode]); touch = true; if (spreads(V[D])) roots[D].push(dNode); if (!spreads(V[U])) roots[U].push(uNode); };
+      for (const group of groups[many]) {
+        let best = null, flank = null;
+        for (const a of group) for (const b of parts[one]) { const m = meet(a, b); gap = Math.min(gap, m.gap); if (m.from !== undefined && (!best || m.over < best.over)) best = m; if (m.side && !flank) flank = m.side; }
+        if (!best && !flank) continue;
+        if (!said) { touch = true; continue; }
+        const [x, y] = best ? [best.from, best.to] : flank; join(...(owner[x] === U ? [x, y] : [y, x]));
+        if (!best) report.flank.push(`${u} > ${d}`);
+      }
+      if (touch && said) { report.joined++; continue; }
+      if (!parts[U].length || !parts[D].length) { report.gaps.push({from: u, to: d, mm: null}); if (spreads(V[D])) gapOf[D] = d; if (!spreads(V[U])) gapOf[U] = u; continue; }
+      if (touch) report.disagree.push(`${u} > ${d}: listed as open, the meshes touch`); else if (said) report.disagree.push(`${u} > ${d}: listed as joined, the meshes are apart`);
       if (gap === Infinity) for (const a of parts[U]) for (const b of parts[D]) gap = Math.min(gap, roughGap(a, b));
       report.gaps.push({from: u, to: d, mm: Number.isFinite(gap) ? Math.round(gap * 10000) / 10 : null});
       if (spreads(V[D])) gapOf[D] = d; if (!spreads(V[U])) gapOf[U] = u;

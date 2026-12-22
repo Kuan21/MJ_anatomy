@@ -54,9 +54,11 @@ for (const [net, plan] of [[art.network, whole], [art.network, one], [vein.netwo
   let n = 0; for (let e = 0; e < plan.on.length; e++) if (plan.on[e]) { n++; const [i, j] = [net.edges[e * 2], net.edges[e * 2 + 1]], w = Math.hypot(...[0, 1, 2].map(k => net.nodes[i * 4 + k] - net.nodes[j * 4 + k])) / 1e4, d = plan.phase[j] - plan.phase[i]; assert.ok(d <= w + 1e-5, 'no pulse overtakes the flow'); assert.ok(plan.arrival[j] <= plan.arrival[i] + w + 1e-5); }
   const chains = chainsOf(net, plan); assert.equal(chains.reduce((s, x) => s + x.points.length - 1, 0), n);
 }
-// 4. vessels that only cross in the middle are not a joint; wrong data are refused
+// 4. walls that touch away from an end are joined only because the list names the pair, and are reported for a person to look at; wrong data are refused
 const crossing = build([V('Trunk', 'artery', ['Heart'], ['Over']), V('Over', 'artery', ['Trunk'], [])], {Heart: heart, Trunk: trunk, Over: tube('o', [[-.03, .05, .0055], [.03, .05, .0055]], .002)});
-assert.equal(crossing.report.joined, 0, 'walls that touch away from an end are not joined');
+assert.deepEqual(crossing.report.flank, ['Trunk > Over'], 'a joint at the side is reported');
+const apart = build([V('Trunk', 'artery', ['Heart'], ['Over']), V('Over', 'artery', ['Trunk'], [])], {Heart: heart, Trunk: trunk, Over: tube('o', [[-.03, .05, .02], [.03, .05, .02]], .002)});
+assert.equal(apart.report.joined, 0); assert.equal(apart.report.gaps.length, 1, 'walls that do not touch are never joined, whatever the list says');
 const inside = build([V('Trunk', 'artery', ['Heart'], ['In']), V('In', 'artery', ['Trunk'], [])], {Heart: heart, Trunk: tube('T', [[0, .1, 0], [0, 0, 0]], .009), In: tube('i', [[.001, .05, 0], [.05, .05, 0]], .002)});
 assert.equal(inside.report.joined, 1, 'a branch that starts inside the trunk is joined to it');
 assert.ok(dataProblems({vessels: [V('A', 'artery', [], ['B']), V('B', 'artery', [], [])]}).length); assert.ok(dataProblems({vessels: [V('A', 'artery', [], ['B']), V('B', 'vein', ['A'], [])]}).length);
