@@ -7,6 +7,30 @@ const e = (zh: string, en: string) => ({zh, en});
  * docs/quiz-card-gaps.md instead of being guessed.
  */
 export const CARD_EXTRAS: Record<string, CardExtra> = {
+  'superior trunk of brachial plexus': {
+    來源: e('第五、六頸神經（C5、C6）前支合成', 'Union of the ventral rami of C5 and C6'),
+    走向: e('由前斜角肌與中斜角肌之間穿出，在頸後三角下部向外下方行，約在鎖骨上方分成前股與後股', 'Emerges between scalenus anterior and medius, runs laterally and downward in the lower posterior triangle and divides into anterior and posterior divisions above the clavicle'),
+    主要分支: e('肩胛上神經與鎖骨下肌神經', 'Suprascapular nerve and nerve to subclavius'),
+    支配範圍: e('肩與上臂外側的肌肉及皮膚（經由後續的外側束與後束及肩胛上神經）', 'Muscles and skin of the shoulder and lateral arm, through the suprascapular nerve and the later lateral and posterior cords'),
+  },
+  'middle trunk of brachial plexus': {
+    來源: e('第七頸神經（C7）前支延續而成', 'Continuation of the ventral ramus of C7'),
+    走向: e('由前斜角肌與中斜角肌之間穿出，位於上幹與下幹之間，約在鎖骨上方分成前股與後股', 'Emerges between scalenus anterior and medius, lies between the superior and inferior trunks and divides into anterior and posterior divisions above the clavicle'),
+    主要分支: e('沒有獨立的分支，直接分成前股與後股', 'No separate branches; it divides directly into anterior and posterior divisions'),
+    支配範圍: e('經由後束與外側束，支配上肢的伸肌群與部分前臂屈肌及相關皮膚', 'Through the posterior and lateral cords, the extensors of the upper limb, some forearm flexors and their skin'),
+  },
+  'inferior trunk of brachial plexus': {
+    來源: e('第八頸神經與第一胸神經（C8、T1）前支合成', 'Union of the ventral rami of C8 and T1'),
+    走向: e('由前斜角肌與中斜角肌之間穿出，位於鎖骨下動脈後上方並貼近第一肋，向外下方行並分成前股與後股', 'Emerges between scalenus anterior and medius, lies behind and above the subclavian artery on the first rib and divides into anterior and posterior divisions'),
+    主要分支: e('沒有獨立的分支，直接分成前股與後股', 'No separate branches; it divides directly into anterior and posterior divisions'),
+    支配範圍: e('經由內側束與後束，支配前臂屈肌的一部分、手的內在肌與前臂內側皮膚', 'Through the medial and posterior cords, part of the forearm flexors, the intrinsic muscles of the hand and the skin of the medial forearm'),
+  },
+  'anterior spinal artery': {
+    來源: e('由左右椎動脈顱內段各發出一小支，在延髓腹側合成一條', 'Formed on the front of the medulla by the union of one small branch from each intracranial vertebral artery'),
+    走向: e('沿脊髓前正中裂下行，一直延伸到脊髓末端', 'Descends along the anterior median fissure of the spinal cord to its lower end'),
+    主要分支: e('溝連合動脈（穿入前正中裂，左右分別供應脊髓），並接受來自根動脈的補充', 'Sulcal (sulcocommissural) arteries entering the anterior median fissure, reinforced by radicular arteries'),
+    供應範圍: e('脊髓前方約三分之二，包括前角、前索與側索的前部', 'About the anterior two thirds of the spinal cord, including the anterior horns, anterior columns and the front of the lateral columns'),
+  },
   'conus elasticus': {
     說明: e('喉內的彈性纖維膜，上緣游離而增厚形成聲韌帶，前方附於甲狀軟骨，後方附於杓狀軟骨聲帶突，下端附於環狀軟骨上緣；前方增厚的正中部分即環甲正中韌帶', 'Elastic membrane inside the larynx whose free upper edge forms the vocal ligament, attached in front to the thyroid cartilage, behind to the vocal process of the arytenoid and below to the upper border of the cricoid; its thickened front part is the median cricothyroid ligament'),
   },
@@ -29,7 +53,7 @@ export const CARD_EXTRAS: Record<string, CardExtra> = {
     來源: e('第二、三頸神經（C2–C3）前支，頸神經叢', 'Ventral rami of C2–C3 (cervical plexus)'),
     走向: e('自胸鎖乳突肌後緣的 Erb 點穿出，沿後緣上行至耳後頭皮（示意模型）', 'Emerges at Erb point on the posterior border of sternocleidomastoid and ascends to the scalp behind the ear (schematic model)'),
     支配範圍: e('耳後頭皮與耳廓內側上部的感覺', 'Sensation of the scalp behind the ear and the upper medial auricle'),
-    主要分支: e('終末皮支，沒有具名分支；分布於耳廓背面上部與耳後、枕外側頭皮', 'Terminal cutaneous nerve with no named branches; it supplies the upper back of the auricle and the scalp behind the ear and over the lateral occiput'),
+    主要分支: e('耳支（耳廓背面上部）與枕支（耳後與枕外側頭皮）', 'Auricular branch (upper back of the auricle) and occipital branches (scalp behind the ear and lateral occiput)'),
   },
   'great auricular nerve': {
     來源: e('第二、三頸神經（C2–C3）前支，頸神經叢', 'Ventral rami of C2–C3 (cervical plexus)'),
@@ -154,13 +178,13 @@ Object.assign(CARD_EXTRAS, {
     來源: e('上頜神經（V2）在進入圓孔之前、仍在中顱窩時發出的細小感覺支', 'A small sensory branch of the maxillary nerve (V2), given off in the middle cranial fossa before the nerve enters the foramen rotundum'),
     走向: e('是上頜神經中唯一在圓孔之前就分出的分支，向後外方進入中顱窩的硬腦膜，與中腦膜動脈同行', 'The only branch of the maxillary nerve that leaves it before the foramen rotundum; it turns into the dura mater of the middle cranial fossa and accompanies the middle meningeal artery'),
     支配範圍: e('中顱窩的硬腦膜（以前部為主）的一般感覺；純感覺', 'General sensation of the dura mater of the middle cranial fossa, mainly its front part; purely sensory'),
-    主要分支: e('終末支，沒有具名分支；細支分布於中顱窩前部的硬腦膜', 'Terminal nerve with no named branches; fine twigs spread in the dura of the front of the middle cranial fossa'),
+    主要分支: e('沒有明顯的大分支；細支分布於中顱窩前部的硬腦膜', 'No major branches; fine twigs spread in the dura of the front of the middle cranial fossa'),
   },
   'lacrimal nerve': {
     來源: e('眼神經（V1）三條分支中最外側、最細的一條，在上眶裂附近分出', 'The most lateral and smallest of the three branches of the ophthalmic nerve (V1), arising near the superior orbital fissure'),
     走向: e('經上眶裂、在總腱環之外進入眼眶，沿外直肌上緣向前外行到淚腺；途中接受顴神經（V2）的交通支', 'Enters the orbit via the superior orbital fissure, lying outside the common tendinous ring, and runs forward along the upper border of lateral rectus to the lacrimal gland; on the way it receives a communicating branch from the zygomatic nerve (V2)'),
     支配範圍: e('淚腺、鄰近結膜與上眼瞼外側皮膚的一般感覺；顴神經交通支帶來翼顎神經節的副交感節後纖維，經它到達淚腺，促進淚液分泌', 'General sensation of the lacrimal gland, the adjacent conjunctiva and the skin of the lateral upper eyelid; the communicating branch from the zygomatic nerve carries postganglionic parasympathetic fibres from the pterygopalatine ganglion that stimulate tear secretion'),
-    主要分支: e('終末支，沒有具名分支；分布於淚腺與上眼瞼外側皮膚，並轉送來自顴神經的副交感纖維到淚腺', 'Terminal nerve with no named branches; it supplies the lacrimal gland and the skin of the lateral upper eyelid and carries parasympathetic fibres from the zygomatic nerve to the gland'),
+    主要分支: e('淚腺支與上眼瞼外側的皮支；並接收來自顴神經的副交感纖維轉送至淚腺', 'Branches to the lacrimal gland and the skin of the lateral upper eyelid; it also carries parasympathetic fibres from the zygomatic nerve to the gland'),
   },
   'abducens nerve (vi)': {
     來源: e('第六對腦神經，由腦橋的外旋神經核發出，在腦橋與延腦之間的橋延溝出腦', 'Cranial nerve VI, arising from the abducens nucleus of the pons and leaving the brainstem at the pontomedullary groove'),
@@ -198,7 +222,7 @@ Object.assign(CARD_EXTRAS, {
     來源: e('鼻睫神經（V1）在眼眶內側壁發出的細小分支', 'A slender branch of the nasociliary nerve (V1) arising at the medial wall of the orbit'),
     走向: e('與後篩動脈同行，經後篩孔離開眼眶，進入後篩竇與蝶竇', 'Accompanies the posterior ethmoidal artery through the posterior ethmoidal foramen out of the orbit to the posterior ethmoidal and sphenoidal sinuses'),
     支配範圍: e('後篩竇與蝶竇黏膜的一般感覺；純感覺', 'General sensation of the mucosa of the posterior ethmoidal cells and the sphenoidal sinus; purely sensory'),
-    主要分支: e('沒有具名分支；終末支分布於蝶竇與後篩竇黏膜（部分人缺如）', 'No named branches; its terminal twigs supply the mucosa of the sphenoidal and posterior ethmoidal sinuses (absent in some people)'),
+    主要分支: e('細小，沒有明顯的大分支；終末支分布蝶竇與後篩竇黏膜（部分人缺如）', 'Small, without major branches; its terminal twigs supply the mucosa of the sphenoidal and posterior ethmoidal sinuses (absent in some people)'),
   },
   'optic nerve (ii)': {
     來源: e('第二對腦神經，由視網膜神經節細胞的軸突在視盤匯集，穿過鞏膜後極離開眼球而成；胚胎來源是腦的延伸', 'Cranial nerve II, formed by the axons of the retinal ganglion cells gathering at the optic disc and leaving the eyeball through the posterior sclera; developmentally an outgrowth of the brain'),
@@ -221,7 +245,7 @@ Object.assign(CARD_EXTRAS, {
     來源: e('額神經（V1）較小、位置較內側的終末支', 'The smaller, medial terminal branch of the frontal nerve (V1)'),
     走向: e('沿眶頂內側向前，經滑車上方，與滑車上動脈同行，越過眶上緣內側（比眶上神經更靠近正中）上行到前額', 'Runs forward along the medial part of the orbital roof above the trochlea, accompanies the supratrochlear artery over the medial supra-orbital margin (nearer the midline than the supra-orbital nerve) and ascends to the forehead'),
     支配範圍: e('前額近正中處的皮膚、上眼瞼內側的皮膚與結膜的一般感覺；純感覺', 'General sensation of the skin of the forehead near the midline and of the skin and conjunctiva of the medial upper eyelid; purely sensory'),
-    主要分支: e('終末支，沒有具名分支；向上分成數條細的皮支，分布於前額內側與上眼瞼內側', 'Terminal nerve with no named branches; it divides into fine cutaneous twigs for the medial forehead and the medial upper eyelid'),
+    主要分支: e('向上分成數條細的皮支，分布前額內側與上眼瞼內側', 'Divides into several fine cutaneous twigs for the medial forehead and the medial part of the upper eyelid'),
   },
   'superior branch of oculomotor nerve': {
     來源: e('動眼神經（III）在上眶裂內、總腱環之內分出的較細上支', 'The smaller upper division of the oculomotor nerve (III), given off at the superior orbital fissure within the common tendinous ring'),
@@ -237,13 +261,13 @@ Object.assign(CARD_EXTRAS, {
     來源: e('鼻睫神經（V1）在眼眶內發出的細支，通常有兩條', 'A slender branch of the nasociliary nerve (V1) given off in the orbit, usually two in number'),
     走向: e('在鼻睫神經跨過視神經處發出，與短睫神經並行向前，穿過視神經附近的鞏膜後部入眼球，在鞏膜與脈絡膜之間向前到睫狀體與虹膜', 'Arises where the nasociliary nerve crosses the optic nerve, runs forward beside the short ciliary nerves, pierces the sclera near the optic nerve and passes forward between the sclera and the choroid to the ciliary body and iris'),
     支配範圍: e('虹膜、睫狀體與角膜的一般感覺；並帶有頸上神經節來的交感節後纖維，支配瞳孔開大肌', 'General sensation of the iris, ciliary body and cornea; it also carries sympathetic postganglionic fibres from the superior cervical ganglion to dilator pupillae'),
-    主要分支: e('終末支，沒有具名分支；穿過鞏膜後沿脈絡膜上腔前行，分布於虹膜、睫狀體與角膜', 'Terminal nerve with no named branches; it pierces the sclera, runs forward in the suprachoroidal space and ends in the iris, ciliary body and cornea'),
+    主要分支: e('沒有明顯的分支；穿過鞏膜後與短睫狀神經同行，沿脈絡膜上腔前行至虹膜與角膜', 'No major branches; it pierces the sclera and runs forward in the suprachoroidal space with the short ciliary nerves to the iris and cornea'),
   },
   'short ciliary nerve': {
     來源: e('睫狀神經節前緣發出的六至十條細神經', 'Six to ten fine nerves leaving the front of the ciliary ganglion'),
     走向: e('分成上、下兩群環繞視神經，與短後睫動脈伴行，穿過視神經周圍的鞏膜入眼球，在鞏膜與脈絡膜之間向前', 'Pass in an upper and a lower group around the optic nerve with the short posterior ciliary arteries, pierce the sclera around the optic nerve and run forward between the sclera and the choroid'),
     支配範圍: e('副交感節後纖維支配睫狀肌（調焦）與瞳孔括約肌（縮瞳）；也帶來鼻睫神經的感覺纖維（角膜、虹膜、睫狀體）與經過神經節的交感纖維（眼球內血管）', 'Postganglionic parasympathetic fibres to the ciliary muscle (accommodation) and sphincter pupillae (constriction); they also carry sensory fibres from the nasociliary nerve (cornea, iris, ciliary body) and sympathetic fibres passing through the ganglion (intraocular vessels)'),
-    主要分支: e('終末支，沒有具名分支；由睫狀神經節發出約 6–10 條，環繞視神經進入眼球，分布於睫狀肌、瞳孔括約肌與脈絡膜', 'Terminal nerves with no named branches; about 6–10 leave the ciliary ganglion, enter the eyeball around the optic nerve and end in the ciliary muscle, sphincter pupillae and choroid'),
+    主要分支: e('沒有明顯的分支；由睫狀神經節發出約 6–10 條，環繞視神經入眼球', 'No major branches; about 6–10 nerves leave the ciliary ganglion and enter the eyeball around the optic nerve'),
   },
   'ciliary ganglion': {
     來源: e('眼眶內的副交感神經節；節前纖維來自中腦的動眼神經副核，隨動眼神經下支（到下斜肌的分支）而來', 'A parasympathetic ganglion of the orbit; its preganglionic fibres come from the accessory nucleus of the oculomotor nerve in the midbrain, by way of the inferior branch of the oculomotor nerve (the branch to inferior oblique)'),
@@ -255,7 +279,7 @@ Object.assign(CARD_EXTRAS, {
     來源: e('鼻睫神經（V1）的終末支，在前篩神經發出之後延續而成', 'The terminal branch of the nasociliary nerve (V1), continuing after the anterior ethmoidal nerve has been given off'),
     走向: e('沿眼眶內側壁、內直肌上緣向前，在上斜肌滑車的下方離開眼眶，到達內眼角', 'Runs forward along the medial orbital wall above the upper border of medial rectus, leaves the orbit below the trochlea of superior oblique and reaches the medial angle of the eye'),
     支配範圍: e('內眼角附近的眼瞼與結膜、淚囊、淚阜，以及鼻根與鼻背上部皮膚的一般感覺；純感覺', 'General sensation of the eyelids and conjunctiva near the medial angle, the lacrimal sac and caruncle, and the skin of the root and upper dorsum of the nose; purely sensory'),
-    主要分支: e('終末支；沒有具名分支，分成眼瞼支與鼻側皮支，分布於內眼角、淚囊、淚阜與鼻根', 'Terminal nerve with no named branches; it divides into palpebral and nasal twigs for the medial canthus, lacrimal sac, caruncle and root of the nose'),
+    主要分支: e('眼瞼支與鼻外側皮支，並有支配淚囊與淚阜的小分支', 'Palpebral branches and branches to the side of the nose, with small branches to the lacrimal sac and caruncle'),
   },
   'vestibulocochlear nerve (viii)': {
     來源: e('第八對腦神經，由來自前庭神經節的前庭神經與來自螺旋神經節的耳蝸神經合成', 'Cranial nerve VIII, formed by the vestibular nerve from the vestibular ganglion and the cochlear nerve from the spiral ganglion'),
@@ -887,7 +911,7 @@ Object.assign(CARD_EXTRAS, {
     來源: e('下頜神經前股的感覺分支（三叉神經 V3）', 'Sensory branch of the anterior division of the mandibular nerve (trigeminal V3)'),
     走向: e('自顳下窩由外翼肌兩個頭之間穿出，沿頰肌表面向前下行，分支穿過頰肌到達口腔', 'Emerges in the infratemporal fossa between the two heads of lateral pterygoid, runs forward and downward over buccinator, and sends branches through it into the mouth'),
     支配範圍: e('頰部皮膚與頰內側黏膜、下排後牙頰側牙齦的一般感覺；不支配頰肌，頰肌屬顏面神經運動支配', 'General sensation of the skin of the cheek, the lining of the cheek and the buccal gingiva of the lower posterior teeth; it does not supply buccinator, which receives facial nerve motor fibres'),
-    主要分支: e('終末支，沒有具名分支；分布於頰部皮膚與頰黏膜，並有細支到下頜臼齒頰側牙齦', 'Terminal nerve with no named branches; it supplies the skin and mucosa of the cheek and the buccal gingiva of the lower molars'),
+    主要分支: e('頰皮支與頰黏膜支，並有細支到下頜臼齒頰側牙齦', 'Cutaneous and mucosal branches of the cheek, with small twigs to the buccal gingiva of the lower molars'),
   },
   'glossopharyngeal nerve (ix)': {
     來源: e('第九對腦神經，自延髓橄欖後方上部出腦', 'Cranial nerve IX, leaving the medulla behind the upper part of the olive'),
@@ -924,7 +948,7 @@ Object.assign(CARD_EXTRAS, {
     來源: e('下齒槽神經在進入下頜孔之前分出的運動支', 'A motor branch of the inferior alveolar nerve given off just before it enters the mandibular foramen'),
     走向: e('沿下頜支內面的下頜舌骨肌溝向下前行，再走在下頜舌骨肌的下面', 'Runs down and forward in the mylohyoid groove on the inner surface of the mandible, then along the lower surface of mylohyoid'),
     支配範圍: e('運動支配下頜舌骨肌與二腹肌前腹', 'Motor to mylohyoid and the anterior belly of digastric'),
-    主要分支: e('終末支：肌支到下頜舌骨肌與二腹肌前腹，沒有其他具名分支', 'Terminal muscular branches to the mylohyoid and the anterior belly of the digastric, with no other named branches'),
+    主要分支: e('支配下頜舌骨肌與二腹肌前腹的肌支', 'Muscular branches to the mylohyoid and the anterior belly of the digastric'),
   },
 });
 

@@ -267,11 +267,8 @@
 - 伸拇長肌腱（tendon of extensor pollicis longus）：缺 起點、走向與通道、止點、功能
 - 伸食指肌腱（tendon of extensor indicis）：缺 起點、走向與通道、止點、功能
 
-### 神經：0 / 44 項資料完整
+### 神經：3 / 44 項資料完整
 
-- 臂神經叢上幹（superior trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
-- 臂神經叢中幹（middle trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
-- 臂神經叢下幹（inferior trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
 - 臂神經叢神經根（roots of brachial plexus）：缺 來源、走向、主要分支、支配範圍
 - 背肩胛神經（dorsal scapular nerve）：缺 來源、走向、支配範圍
 - 長胸神經（long thoracic nerve）：缺 來源、走向、主要分支、支配範圍
@@ -501,7 +498,7 @@
 
 ## 背部（Back）
 
-### 骨骼：1 / 27 項資料完整
+### 骨骼：2 / 27 項資料完整
 
 - 第十胸椎（Tenth thoracic vertebra）：缺 附著肌肉
 - 第十一胸椎（Eleventh thoracic vertebra）：缺 附著肌肉
@@ -525,7 +522,6 @@
 - 第八胸椎（Eighth thoracic vertebra）：缺 附著肌肉
 - 第九胸椎（Ninth thoracic vertebra）：缺 附著肌肉
 - 寰椎（Atlas）：缺 附著肌肉
-- 樞椎（Axis）：缺 附著肌肉
 - 肩胛骨（scapula）：缺 附著肌肉
 - 枕骨（Occipital bone）：缺 附著肌肉
 - 薦骨（Sacrum）：缺 附著肌肉
@@ -534,15 +530,13 @@
 
 （全部完整）
 
-### 神經：1 / 8 項資料完整
+### 神經：3 / 8 項資料完整
 
 - 背肩胛神經（dorsal scapular nerve）：缺 來源、走向、支配範圍
 - 胸背神經（thoracodorsal nerve）：缺 來源、走向、支配範圍
 - 枕下神經（suboccipital nerve）：缺 主要分支
 - 枕大神經（greater occipital nerve）：缺 主要分支
 - 第三枕神經（third occipital nerve）：缺 主要分支
-- 枕小神經（lesser occipital nerve）：缺 主要分支
-- 耳大神經（great auricular nerve）：缺 主要分支
 
 ### 動脈：5 / 8 項資料完整
 
@@ -734,15 +728,13 @@
 
 ## 頭頸（Head and neck）
 
-### 骨骼：150 / 177 項資料完整
+### 骨骼：155 / 177 項資料完整
 
-- 舌骨（Hyoid bone）：缺 附著肌肉
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
 - 第四頸椎（Fourth cervical vertebra）：缺 附著肌肉
 - 第五頸椎（Fifth cervical vertebra）：缺 附著肌肉
 - 第六頸椎（Sixth cervical vertebra）：缺 附著肌肉
 - 寰椎（Atlas）：缺 附著肌肉
-- 樞椎（Axis）：缺 附著肌肉
 - 篩骨（Ethmoid）：缺 附著肌肉
 - 額骨（Frontal bone）：缺 附著肌肉
 - 第二頸椎椎間盤（Intervertebral disk of axis）：缺 主要標誌、相關關節、附著肌肉
@@ -751,59 +743,32 @@
 - 第五頸椎椎間盤（Intervertebral disk of fifth cervical vertebra）：缺 主要標誌、相關關節、附著肌肉
 - 第六頸椎椎間盤（Intervertebral disk of sixth cervical vertebra）：缺 主要標誌、相關關節、附著肌肉
 - 第七頸椎椎間盤（Intervertebral disk of seventh cervical vertebra）：缺 主要標誌、相關關節、附著肌肉
-- 下鼻甲（inferior nasal concha）：缺 附著肌肉
 - 淚骨（lacrimal bone）：缺 附著肌肉
 - 上頜骨（maxilla）：缺 附著肌肉
 - 鼻骨（nasal bone）：缺 附著肌肉
 - 顎骨（palatine bone）：缺 附著肌肉
 - 頂骨（parietal bone）：缺 附著肌肉
 - 顳骨（temporal bone）：缺 附著肌肉
-- 顴骨（zygomatic bone）：缺 附著肌肉
-- 下頜骨（Mandible）：缺 附著肌肉
 - 枕骨（Occipital bone）：缺 附著肌肉
 - 蝶骨（Sphenoid bone）：缺 附著肌肉
 - 犁骨（Vomer）：缺 附著肌肉
 
-### 肌肉：88 / 94 項資料完整
+### 肌肉：94 / 94 項資料完整
 
-- 下咽縮肌（inferior pharyngeal constrictor）：缺 血液供應
-- 中咽縮肌（middle pharyngeal constrictor）：缺 血液供應
-- 顎咽肌（palatopharyngeus）：缺 血液供應
-- 耳咽管咽肌（salpingopharyngeus）：缺 血液供應
-- 莖突咽肌（stylopharyngeus）：缺 血液供應
-- 上咽縮肌（superior pharyngeal constrictor）：缺 血液供應
+（全部完整）
 
-### 神經：42 / 89 項資料完整
+### 神經：66 / 89 項資料完整
 
-- 前篩神經（anterior ethmoidal nerve）：缺 主要分支
-- 睫狀神經節（ciliary ganglion）：缺 主要分支
-- 額神經（frontal nerve）：缺 主要分支
 - 動眼神經下支（Inferior branch of left oculomotor nerve）：缺 主要分支
-- 滑車下神經（infratrochlear nerve）：缺 主要分支
-- 淚神經（lacrimal nerve）：缺 主要分支
-- 鼻睫神經（nasociliary nerve）：缺 主要分支
-- 後篩神經（posterior ethmoidal nerve）：缺 主要分支
-- 長睫神經（long ciliary nerve）：缺 主要分支
-- 短睫神經（short ciliary nerve）：缺 主要分支
 - 動眼神經上支（Superior branch of left oculomotor nerve）：缺 主要分支
-- 眶上神經（supra-orbital nerve）：缺 主要分支
-- 滑車上神經（supratrochlear nerve）：缺 主要分支
 - 大腦半球脈絡叢（Choroid plexus of cerebral hemisphere）：缺 來源、走向、主要分支、支配範圍
 - 嗅神經（第一對腦神經）（olfactory nerve (I)）：缺 主要分支
 - 視神經（第二對腦神經）（optic nerve (II)）：缺 主要分支
 - 動眼神經（第三對腦神經）（oculomotor nerve (III)）：缺 主要分支
 - 三叉神經感覺根（sensory root of trigeminal nerve）：缺 來源、走向、主要分支、支配範圍
 - 三叉神經（第五對腦神經）（trigeminal nerve (V)）：缺 主要分支
-- 下齒槽神經（inferior alveolar nerve）：缺 主要分支
-- 頦神經（mental nerve）：缺 主要分支
-- 下頜舌骨肌神經（nerve to mylohyoid muscle）：缺 主要分支
-- 頰神經（buccal nerve）：缺 主要分支
 - 下頜神經後股（posterior division of mandibular nerve）：缺 主要分支
 - 下頜神經前股（anterior division of mandibular nerve）：缺 主要分支
-- 舌神經（lingual nerve）：缺 主要分支
-- 上頜神經（maxillary nerve）：缺 主要分支
-- 眼神經（ophthalmic nerve）：缺 主要分支
-- 上頜神經腦膜支（meningeal branch of maxillary nerve）：缺 主要分支
 - 三叉神經運動根（motor root of trigeminal nerve）：缺 來源、走向、主要分支、支配範圍
 - 顏面神經（第七對腦神經）（facial nerve (VII)）：缺 主要分支
 - 前庭神經（vestibular nerve）：缺 主要分支
@@ -814,18 +779,12 @@
 - 舌下神經（第十二對腦神經）（hypoglossal nerve (XII)）：缺 主要分支
 - 外旋神經（第六對腦神經）（abducens nerve (VI)）：缺 主要分支
 - 滑車神經（第四對腦神經）（trochlear nerve (IV)）：缺 主要分支
-- 臂神經叢上幹（superior trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
-- 臂神經叢中幹（middle trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
-- 臂神經叢下幹（inferior trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
 - 枕下神經（suboccipital nerve）：缺 主要分支
 - 枕大神經（greater occipital nerve）：缺 主要分支
 - 第三枕神經（third occipital nerve）：缺 主要分支
-- 枕小神經（lesser occipital nerve）：缺 主要分支
-- 耳大神經（great auricular nerve）：缺 主要分支
 
-### 動脈：31 / 35 項資料完整
+### 動脈：32 / 35 項資料完整
 
-- 前脊髓動脈（Anterior spinal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂後動脈（posterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頸淺動脈（superficial cervical artery）：缺 主要分支
@@ -834,7 +793,7 @@
 
 （全部完整）
 
-### 頭頸器官構造：75 / 100 項資料完整
+### 頭頸器官構造：76 / 100 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明
@@ -858,7 +817,6 @@
 - 淚湖（lacrimal lake）：缺 說明
 - 鼻外側軟骨（lateral nasal cartilage）：缺 說明
 - 舌骨會厭韌帶（Hyo-epiglottic ligament）：缺 說明
-- 彈性圓錐（conus elasticus）：缺 說明
 - 甲狀舌骨正中韌帶（Median thyrohyoid ligament）：缺 說明
 - 甲狀會厭韌帶（Thyro-epiglottic ligament）：缺 說明
 
@@ -874,15 +832,13 @@
 
 ## 頭（Head）
 
-### 骨骼：150 / 177 項資料完整
+### 骨骼：155 / 177 項資料完整
 
-- 舌骨（Hyoid bone）：缺 附著肌肉
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
 - 第四頸椎（Fourth cervical vertebra）：缺 附著肌肉
 - 第五頸椎（Fifth cervical vertebra）：缺 附著肌肉
 - 第六頸椎（Sixth cervical vertebra）：缺 附著肌肉
 - 寰椎（Atlas）：缺 附著肌肉
-- 樞椎（Axis）：缺 附著肌肉
 - 篩骨（Ethmoid）：缺 附著肌肉
 - 額骨（Frontal bone）：缺 附著肌肉
 - 第二頸椎椎間盤（Intervertebral disk of axis）：缺 主要標誌、相關關節、附著肌肉
@@ -891,59 +847,32 @@
 - 第五頸椎椎間盤（Intervertebral disk of fifth cervical vertebra）：缺 主要標誌、相關關節、附著肌肉
 - 第六頸椎椎間盤（Intervertebral disk of sixth cervical vertebra）：缺 主要標誌、相關關節、附著肌肉
 - 第七頸椎椎間盤（Intervertebral disk of seventh cervical vertebra）：缺 主要標誌、相關關節、附著肌肉
-- 下鼻甲（inferior nasal concha）：缺 附著肌肉
 - 淚骨（lacrimal bone）：缺 附著肌肉
 - 上頜骨（maxilla）：缺 附著肌肉
 - 鼻骨（nasal bone）：缺 附著肌肉
 - 顎骨（palatine bone）：缺 附著肌肉
 - 頂骨（parietal bone）：缺 附著肌肉
 - 顳骨（temporal bone）：缺 附著肌肉
-- 顴骨（zygomatic bone）：缺 附著肌肉
-- 下頜骨（Mandible）：缺 附著肌肉
 - 枕骨（Occipital bone）：缺 附著肌肉
 - 蝶骨（Sphenoid bone）：缺 附著肌肉
 - 犁骨（Vomer）：缺 附著肌肉
 
-### 肌肉：88 / 94 項資料完整
+### 肌肉：94 / 94 項資料完整
 
-- 下咽縮肌（inferior pharyngeal constrictor）：缺 血液供應
-- 中咽縮肌（middle pharyngeal constrictor）：缺 血液供應
-- 顎咽肌（palatopharyngeus）：缺 血液供應
-- 耳咽管咽肌（salpingopharyngeus）：缺 血液供應
-- 莖突咽肌（stylopharyngeus）：缺 血液供應
-- 上咽縮肌（superior pharyngeal constrictor）：缺 血液供應
+（全部完整）
 
-### 神經：42 / 89 項資料完整
+### 神經：66 / 89 項資料完整
 
-- 前篩神經（anterior ethmoidal nerve）：缺 主要分支
-- 睫狀神經節（ciliary ganglion）：缺 主要分支
-- 額神經（frontal nerve）：缺 主要分支
 - 動眼神經下支（Inferior branch of left oculomotor nerve）：缺 主要分支
-- 滑車下神經（infratrochlear nerve）：缺 主要分支
-- 淚神經（lacrimal nerve）：缺 主要分支
-- 鼻睫神經（nasociliary nerve）：缺 主要分支
-- 後篩神經（posterior ethmoidal nerve）：缺 主要分支
-- 長睫神經（long ciliary nerve）：缺 主要分支
-- 短睫神經（short ciliary nerve）：缺 主要分支
 - 動眼神經上支（Superior branch of left oculomotor nerve）：缺 主要分支
-- 眶上神經（supra-orbital nerve）：缺 主要分支
-- 滑車上神經（supratrochlear nerve）：缺 主要分支
 - 大腦半球脈絡叢（Choroid plexus of cerebral hemisphere）：缺 來源、走向、主要分支、支配範圍
 - 嗅神經（第一對腦神經）（olfactory nerve (I)）：缺 主要分支
 - 視神經（第二對腦神經）（optic nerve (II)）：缺 主要分支
 - 動眼神經（第三對腦神經）（oculomotor nerve (III)）：缺 主要分支
 - 三叉神經感覺根（sensory root of trigeminal nerve）：缺 來源、走向、主要分支、支配範圍
 - 三叉神經（第五對腦神經）（trigeminal nerve (V)）：缺 主要分支
-- 下齒槽神經（inferior alveolar nerve）：缺 主要分支
-- 頦神經（mental nerve）：缺 主要分支
-- 下頜舌骨肌神經（nerve to mylohyoid muscle）：缺 主要分支
-- 頰神經（buccal nerve）：缺 主要分支
 - 下頜神經後股（posterior division of mandibular nerve）：缺 主要分支
 - 下頜神經前股（anterior division of mandibular nerve）：缺 主要分支
-- 舌神經（lingual nerve）：缺 主要分支
-- 上頜神經（maxillary nerve）：缺 主要分支
-- 眼神經（ophthalmic nerve）：缺 主要分支
-- 上頜神經腦膜支（meningeal branch of maxillary nerve）：缺 主要分支
 - 三叉神經運動根（motor root of trigeminal nerve）：缺 來源、走向、主要分支、支配範圍
 - 顏面神經（第七對腦神經）（facial nerve (VII)）：缺 主要分支
 - 前庭神經（vestibular nerve）：缺 主要分支
@@ -954,18 +883,12 @@
 - 舌下神經（第十二對腦神經）（hypoglossal nerve (XII)）：缺 主要分支
 - 外旋神經（第六對腦神經）（abducens nerve (VI)）：缺 主要分支
 - 滑車神經（第四對腦神經）（trochlear nerve (IV)）：缺 主要分支
-- 臂神經叢上幹（superior trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
-- 臂神經叢中幹（middle trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
-- 臂神經叢下幹（inferior trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
 - 枕下神經（suboccipital nerve）：缺 主要分支
 - 枕大神經（greater occipital nerve）：缺 主要分支
 - 第三枕神經（third occipital nerve）：缺 主要分支
-- 枕小神經（lesser occipital nerve）：缺 主要分支
-- 耳大神經（great auricular nerve）：缺 主要分支
 
-### 動脈：31 / 35 項資料完整
+### 動脈：32 / 35 項資料完整
 
-- 前脊髓動脈（Anterior spinal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂後動脈（posterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頸淺動脈（superficial cervical artery）：缺 主要分支
@@ -974,7 +897,7 @@
 
 （全部完整）
 
-### 頭頸器官構造：75 / 100 項資料完整
+### 頭頸器官構造：76 / 100 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明
@@ -998,7 +921,6 @@
 - 淚湖（lacrimal lake）：缺 說明
 - 鼻外側軟骨（lateral nasal cartilage）：缺 說明
 - 舌骨會厭韌帶（Hyo-epiglottic ligament）：缺 說明
-- 彈性圓錐（conus elasticus）：缺 說明
 - 甲狀舌骨正中韌帶（Median thyrohyoid ligament）：缺 說明
 - 甲狀會厭韌帶（Thyro-epiglottic ligament）：缺 說明
 
@@ -1014,15 +936,13 @@
 
 ## 頸（Neck）
 
-### 骨骼：150 / 177 項資料完整
+### 骨骼：155 / 177 項資料完整
 
-- 舌骨（Hyoid bone）：缺 附著肌肉
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
 - 第四頸椎（Fourth cervical vertebra）：缺 附著肌肉
 - 第五頸椎（Fifth cervical vertebra）：缺 附著肌肉
 - 第六頸椎（Sixth cervical vertebra）：缺 附著肌肉
 - 寰椎（Atlas）：缺 附著肌肉
-- 樞椎（Axis）：缺 附著肌肉
 - 篩骨（Ethmoid）：缺 附著肌肉
 - 額骨（Frontal bone）：缺 附著肌肉
 - 第二頸椎椎間盤（Intervertebral disk of axis）：缺 主要標誌、相關關節、附著肌肉
@@ -1031,59 +951,32 @@
 - 第五頸椎椎間盤（Intervertebral disk of fifth cervical vertebra）：缺 主要標誌、相關關節、附著肌肉
 - 第六頸椎椎間盤（Intervertebral disk of sixth cervical vertebra）：缺 主要標誌、相關關節、附著肌肉
 - 第七頸椎椎間盤（Intervertebral disk of seventh cervical vertebra）：缺 主要標誌、相關關節、附著肌肉
-- 下鼻甲（inferior nasal concha）：缺 附著肌肉
 - 淚骨（lacrimal bone）：缺 附著肌肉
 - 上頜骨（maxilla）：缺 附著肌肉
 - 鼻骨（nasal bone）：缺 附著肌肉
 - 顎骨（palatine bone）：缺 附著肌肉
 - 頂骨（parietal bone）：缺 附著肌肉
 - 顳骨（temporal bone）：缺 附著肌肉
-- 顴骨（zygomatic bone）：缺 附著肌肉
-- 下頜骨（Mandible）：缺 附著肌肉
 - 枕骨（Occipital bone）：缺 附著肌肉
 - 蝶骨（Sphenoid bone）：缺 附著肌肉
 - 犁骨（Vomer）：缺 附著肌肉
 
-### 肌肉：88 / 94 項資料完整
+### 肌肉：94 / 94 項資料完整
 
-- 下咽縮肌（inferior pharyngeal constrictor）：缺 血液供應
-- 中咽縮肌（middle pharyngeal constrictor）：缺 血液供應
-- 顎咽肌（palatopharyngeus）：缺 血液供應
-- 耳咽管咽肌（salpingopharyngeus）：缺 血液供應
-- 莖突咽肌（stylopharyngeus）：缺 血液供應
-- 上咽縮肌（superior pharyngeal constrictor）：缺 血液供應
+（全部完整）
 
-### 神經：42 / 89 項資料完整
+### 神經：66 / 89 項資料完整
 
-- 前篩神經（anterior ethmoidal nerve）：缺 主要分支
-- 睫狀神經節（ciliary ganglion）：缺 主要分支
-- 額神經（frontal nerve）：缺 主要分支
 - 動眼神經下支（Inferior branch of left oculomotor nerve）：缺 主要分支
-- 滑車下神經（infratrochlear nerve）：缺 主要分支
-- 淚神經（lacrimal nerve）：缺 主要分支
-- 鼻睫神經（nasociliary nerve）：缺 主要分支
-- 後篩神經（posterior ethmoidal nerve）：缺 主要分支
-- 長睫神經（long ciliary nerve）：缺 主要分支
-- 短睫神經（short ciliary nerve）：缺 主要分支
 - 動眼神經上支（Superior branch of left oculomotor nerve）：缺 主要分支
-- 眶上神經（supra-orbital nerve）：缺 主要分支
-- 滑車上神經（supratrochlear nerve）：缺 主要分支
 - 大腦半球脈絡叢（Choroid plexus of cerebral hemisphere）：缺 來源、走向、主要分支、支配範圍
 - 嗅神經（第一對腦神經）（olfactory nerve (I)）：缺 主要分支
 - 視神經（第二對腦神經）（optic nerve (II)）：缺 主要分支
 - 動眼神經（第三對腦神經）（oculomotor nerve (III)）：缺 主要分支
 - 三叉神經感覺根（sensory root of trigeminal nerve）：缺 來源、走向、主要分支、支配範圍
 - 三叉神經（第五對腦神經）（trigeminal nerve (V)）：缺 主要分支
-- 下齒槽神經（inferior alveolar nerve）：缺 主要分支
-- 頦神經（mental nerve）：缺 主要分支
-- 下頜舌骨肌神經（nerve to mylohyoid muscle）：缺 主要分支
-- 頰神經（buccal nerve）：缺 主要分支
 - 下頜神經後股（posterior division of mandibular nerve）：缺 主要分支
 - 下頜神經前股（anterior division of mandibular nerve）：缺 主要分支
-- 舌神經（lingual nerve）：缺 主要分支
-- 上頜神經（maxillary nerve）：缺 主要分支
-- 眼神經（ophthalmic nerve）：缺 主要分支
-- 上頜神經腦膜支（meningeal branch of maxillary nerve）：缺 主要分支
 - 三叉神經運動根（motor root of trigeminal nerve）：缺 來源、走向、主要分支、支配範圍
 - 顏面神經（第七對腦神經）（facial nerve (VII)）：缺 主要分支
 - 前庭神經（vestibular nerve）：缺 主要分支
@@ -1094,18 +987,12 @@
 - 舌下神經（第十二對腦神經）（hypoglossal nerve (XII)）：缺 主要分支
 - 外旋神經（第六對腦神經）（abducens nerve (VI)）：缺 主要分支
 - 滑車神經（第四對腦神經）（trochlear nerve (IV)）：缺 主要分支
-- 臂神經叢上幹（superior trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
-- 臂神經叢中幹（middle trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
-- 臂神經叢下幹（inferior trunk of brachial plexus）：缺 來源、走向、主要分支、支配範圍
 - 枕下神經（suboccipital nerve）：缺 主要分支
 - 枕大神經（greater occipital nerve）：缺 主要分支
 - 第三枕神經（third occipital nerve）：缺 主要分支
-- 枕小神經（lesser occipital nerve）：缺 主要分支
-- 耳大神經（great auricular nerve）：缺 主要分支
 
-### 動脈：31 / 35 項資料完整
+### 動脈：32 / 35 項資料完整
 
-- 前脊髓動脈（Anterior spinal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂後動脈（posterior parietal artery）：缺 來源、走向、主要分支、供應範圍
 - 頸淺動脈（superficial cervical artery）：缺 主要分支
@@ -1114,7 +1001,7 @@
 
 （全部完整）
 
-### 頭頸器官構造：75 / 100 項資料完整
+### 頭頸器官構造：76 / 100 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明
@@ -1138,7 +1025,6 @@
 - 淚湖（lacrimal lake）：缺 說明
 - 鼻外側軟骨（lateral nasal cartilage）：缺 說明
 - 舌骨會厭韌帶（Hyo-epiglottic ligament）：缺 說明
-- 彈性圓錐（conus elasticus）：缺 說明
 - 甲狀舌骨正中韌帶（Median thyrohyoid ligament）：缺 說明
 - 甲狀會厭韌帶（Thyro-epiglottic ligament）：缺 說明
 

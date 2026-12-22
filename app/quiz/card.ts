@@ -79,7 +79,7 @@ function spaceCard(structure: Pick<QuizStructure, 'name' | 'chinese' | 'system' 
   const list = (items: SpaceItem[]) => ({zh: items.map(i => `${i.zh}${roleText(i)}${notDrawn.has(i.en) ? '（本題未畫出）' : ''}`).join('、'), en: items.map(i => i.en).join(', ')});
   const fields: CardField[] = [], missing: string[] = [];
   const where = paokaoCardByName(structure.name)?.course;
-  const written = CARD_EXTRAS[structure.name.toLowerCase().replace(/^(?:left|right) /, '')]?.位置;   // a hand-checked location (card-data.ts) fills the field when the main card has none
+  const written = CARD_EXTRAS[structure.name.toLowerCase()]?.位置;   // a hand-checked location (card-data.ts) fills the field when the main card has none
   if (where) fields.push({label: '位置', zh: where[1], en: where[0]}); else if (written) fields.push({label: '位置', zh: written.zh, en: written.en}); else missing.push('位置');
   const walls = def ? [...def.boundaries, ...(def.roof ?? []), ...(def.floor ?? [])] : [];
   if (walls.length) fields.push({label: '邊界', ...list(walls)}); else missing.push('邊界');
