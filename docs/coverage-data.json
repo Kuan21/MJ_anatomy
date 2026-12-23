@@ -4268,7 +4268,7 @@
      "term": "Sulcus",
      "zh": null,
      "kind": "contained",
-     "model": "artery of central sulcus",
+     "model": "Artery of right central sulcus",
      "source": "atlas",
      "system": "arterial"
     },
@@ -17028,7 +17028,7 @@
      "term": "Central artery",
      "zh": null,
      "kind": "contained",
-     "model": "artery of central sulcus",
+     "model": "Artery of right central sulcus",
      "source": "atlas",
      "system": "arterial"
     },
