@@ -1361,7 +1361,7 @@ Object.assign(CARD_EXTRAS, {
   },
   'superior phrenic vein': {
     來源: e('橫膈上面與胸膜的小靜脈', 'Small veins of the upper surface of the diaphragm and the pleura'),
-    走向: e('沿橫膈上面向前，與膈上動脈伴行，注入肌膈靜脈、心包膈靜脈與縱隔的靜脈', 'Runs forward on the upper surface of the diaphragm beside the superior phrenic artery and drains into the musculophrenic and pericardiacophrenic veins and the veins of the mediastinum'),
+    走向: e('沿橫膈上面向前，與上膈動脈伴行，注入肌膈靜脈、心包膈靜脈與縱隔的靜脈', 'Runs forward on the upper surface of the diaphragm beside the superior phrenic artery and drains into the musculophrenic and pericardiacophrenic veins and the veins of the mediastinum'),
     主要分支: e('終末支，沒有具名分支', 'Terminal vessels; no named tributaries'),
     引流範圍: e('橫膈上面、鄰近的壁胸膜與縱隔結構', 'Upper surface of the diaphragm and the nearby parietal pleura'),
   },
