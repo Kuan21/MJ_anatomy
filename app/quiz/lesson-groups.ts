@@ -9,14 +9,14 @@ const g = (id: string, zh: string, en: string, test: RegExp): LessonGroupDef => 
 const REST = /./;
 
 /** 頭、頸共用一份分組（頭與頸各一張地圖，每張只出自己範圍內的結構）。次序：由淺到深、由外到內。 */
-export const HEAD_NECK_GROUPS: CategoryGroups = {
+export const headNeckGroups = (part: 'head' | 'neck'): CategoryGroups => ({
   muscle: [
-    g('face', '顏面表情肌', 'Muscles of facial expression', /^(frontalis|occipitalis|procerus|corrugator|buccinator|levator labii|levator anguli oris|zygomaticus|risorius|depressor (anguli|labii|septi)|mentalis|platysma|nasalis|temporoparietalis|auricular|transverse part of nasalis|alar part of nasalis)|orbicularis/),
+    g('face', '顏面表情肌', 'Muscles of facial expression', part === 'head' ? /^(frontalis|occipitalis|procerus|corrugator|buccinator|levator labii|levator anguli oris|zygomaticus|risorius|depressor (anguli|labii|septi)|mentalis|nasalis|temporoparietalis|auricular|transverse part of nasalis|alar part of nasalis|platysma)|orbicularis/ : /^(frontalis|occipitalis|procerus|corrugator|buccinator|levator labii|levator anguli oris|zygomaticus|risorius|depressor (anguli|labii|septi)|mentalis|nasalis|temporoparietalis|auricular)|orbicularis/),
     g('mastication', '咀嚼肌', 'Muscles of mastication', /^(temporalis|(superficial|deep) part of masseter|masseter|medial pterygoid|(upper|lower) head of lateral pterygoid|lateral pterygoid)/),
     g('eye', '眼外肌', 'Extraocular muscles', /^((superior|inferior|medial|lateral) rectus|(superior|inferior) oblique|levator palpebrae superioris)$/),
     g('tongue', '舌肌與軟顎肌', 'Muscles of the tongue and soft palate', /^(genioglossus|hyoglossus|styloglossus|palatoglossus|uvular muscle|levator veli palatini|tensor veli palatini|intrinsic|lingual)/),
     g('pharynx', '咽肌與喉肌', 'Muscles of the pharynx and larynx', /(pharyngeal constrictor|stylopharyngeus|salpingopharyngeus|palatopharyngeus|arytenoid|cricothyroid|thyro-arytenoid|vocalis|aryepiglottic)/),
-    g('anterior-neck', '頸前肌', 'Anterior neck muscles', /^(digastric|(anterior|posterior) belly of digastric|mylohyoid|geniohyoid|stylohyoid|omohyoid|(superior|inferior) belly of omohyoid|sternohyoid|sternothyroid|thyrohyoid|sternocleidomastoid|(clavicular|sternal) head of sternocleidomastoid)$/),
+    g('anterior-neck', '頸前肌', 'Anterior neck muscles', /^(platysma|digastric|(anterior|posterior) belly of digastric|mylohyoid|geniohyoid|stylohyoid|omohyoid|(superior|inferior) belly of omohyoid|sternohyoid|sternothyroid|thyrohyoid|sternocleidomastoid|(clavicular|sternal) head of sternocleidomastoid)$/),
     g('deep-neck', '頸外側與頸深層肌', 'Lateral and deep neck muscles', REST),
   ],
   nerve: [
@@ -46,8 +46,8 @@ export const HEAD_NECK_GROUPS: CategoryGroups = {
     g('larynx', '喉、氣管與咽後間隙', 'Larynx, trachea and retropharyngeal space', REST),
   ],
   tendon: [g('tendons', '肌腱', 'Tendons', REST)],
-};
+});
 
 /** The regions whose map by kind is cut into groups; the others keep the cut by position (every region will get its own table, the head and neck first). */
-export const LESSON_GROUPS: Partial<Record<QuizRegionId, CategoryGroups>> = {head: HEAD_NECK_GROUPS, neck: HEAD_NECK_GROUPS};
+export const LESSON_GROUPS: Partial<Record<QuizRegionId, CategoryGroups>> = {head: headNeckGroups('head'), neck: headNeckGroups('neck')};
 export const hasLessonGroups = (region: QuizRegionId | string | undefined) => !!LESSON_GROUPS[region as QuizRegionId];
