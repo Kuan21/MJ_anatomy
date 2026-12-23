@@ -859,7 +859,7 @@ Object.assign(CARD_EXTRAS, {
   },
   'lateral nasal cartilage': {
     位置: e('外鼻中上部兩側的三角形透明軟骨片，位在鼻骨下緣與大翼軟骨之間，構成鼻背下方的側壁', 'A triangular plate of hyaline cartilage on each side of the middle part of the external nose, between the lower border of the nasal bone and the alar cartilage, forming the side wall below the bridge'),
-    附著: e('上緣被鼻骨與上頷骨額突的下緣覆蓋；內側與鼻中隔軟骨相連（兩者在上部常融合成一片）；下緣以纖維組織與大翼軟骨相接', 'The upper edge lies under the nasal bone and the frontal process of the maxilla; it joins the septal cartilage medially (the two are often continuous above) and the alar cartilage below by fibrous tissue'),
+    附著: e('上緣被鼻骨與上頜骨額突的下緣覆蓋；內側與鼻中隔軟骨相連（兩者在上部常融合成一片）；下緣以纖維組織與大翼軟骨相接', 'The upper edge lies under the nasal bone and the frontal process of the maxilla; it joins the septal cartilage medially (the two are often continuous above) and the alar cartilage below by fibrous tissue'),
     作用: e('維持外鼻中段的形狀與鼻腔通道的寬度，吸氣時避免鼻側壁塌陷', 'Keeps the shape of the middle of the external nose and the width of the nasal passage so the side wall does not collapse on inspiration'),
   },
   'intervertebral disk': {
