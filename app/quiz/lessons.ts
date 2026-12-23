@@ -87,7 +87,7 @@ function rangeLabel(catalogue: QuizCatalogue, members: QuizStructure[]): {en: st
  * the next one (named 「A＋B」; the last one joins the one before); a group of more than MAX_SIZE structures is cut into nearly equal parts (「名稱・1/2」). Every structure is in exactly one lesson; the order is the table's. */
 export function groupedLessons(category: QuizCategory, defs: readonly LessonGroupDef[] | undefined, reps: QuizStructure[], repOf: Map<string, {item: LessonItem; rep: QuizStructure}>): Lesson[] {
   if (!defs?.length || !reps.length) return [];
-  const slots = defs.map(def => ({ids: [def.id], zh: [def.zh], en: [def.en], members: [] as QuizStructure[], other: !!def.rest}));
+  const slots = defs.map(def => ({ids: [def.id], zh: [def.zh], en: [def.en], members: [] as QuizStructure[], other: !!def.rest || !!def.alone}));
   for (const s of reps) {
     slots[groupIndexOf(defs, cleanKey(s.name))].members.push(s);
   }

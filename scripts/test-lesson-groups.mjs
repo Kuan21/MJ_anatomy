@@ -92,13 +92,17 @@ assert.deepEqual(fresh, {}, 'no progress, nothing to do');
     // the extended range (LG-08): everything lands in a group that its name fits, also when 「包括延伸範圍」 is on
     ['head', 'organ', 'tarsal plate of upper eyelid', 'orbit'], ['head', 'organ', 'corona ciliaris', 'orbit'], ['head', 'organ', 'cornea', 'orbit'], ['head', 'organ', 'lens', 'orbit'], ['head', 'organ', 'optic part of retina', 'orbit'], ['head', 'organ', 'lacrimal sac', 'orbit'], ['head', 'organ', 'nasolacrimal duct', 'orbit'],
     ['head', 'organ', 'first upper molar tooth', 'oral'], ['head', 'organ', 'gingiva of lower jaw', 'oral'], ['head', 'organ', 'tongue', 'oral'], ['head', 'organ', 'lip', 'oral'], ['head', 'organ', 'accessory parotid gland', 'salivary'],
-    ['head', 'organ', 'major alar cartilage', 'nose'], ['head', 'organ', 'lateral nasal cartilage', 'nose'], ['head', 'organ', 'nasopharynx', 'nose'], ['neck', 'organ', 'oropharynx', 'pharyngeal-space'], ['neck', 'organ', 'laryngopharynx', 'pharyngeal-space'], ['neck', 'organ', 'pharyngeal raphe', 'pharyngeal-space'],
+    ['head', 'organ', 'major alar cartilage', 'nose'], ['head', 'organ', 'lateral nasal cartilage', 'nose'], ['head', 'organ', 'nasopharynx', 'pharyngeal-space'], ['neck', 'organ', 'oropharynx', 'pharyngeal-space'], ['neck', 'organ', 'laryngopharynx', 'pharyngeal-space'], ['neck', 'organ', 'pharyngeal raphe', 'pharyngeal-space'],
     ['neck', 'organ', 'hyo-epiglottic ligament', 'larynx'], ['neck', 'organ', 'median thyrohyoid ligament', 'larynx'], ['neck', 'organ', 'cricopharyngeal ligament', 'larynx'], ['neck', 'organ', 'nuchal origin of trapezius', 'nuchal-structures'],
     ['head', 'bone', 'palatine bone', 'skull'], ['head', 'bone', 'crista galli', 'skull'], ['head', 'bone', 'frontal bone', 'skull'], ['head', 'bone', 'infratemporal crest', 'skull'], ['head', 'bone', 'mandibular fossa', 'skull'], ['head', 'bone', 'ramus of mandible', 'mandible'], ['neck', 'bone', 'posterior arch of atlas', 'hyoid-spine'], ['neck', 'bone', 'groove for vertebral artery', 'hyoid-spine'], ['neck', 'bone', 'carotid tubercle', 'hyoid-spine'], ['neck', 'bone', 'jugular notch', 'hyoid-spine'],
     ['neck', 'nerve', 'c1 spinal nerve', 'spinal-nerves'], ['neck', 'nerve', 'dorsal ramus of c3 spinal nerve', 'spinal-nerves'], ['neck', 'nerve', 'greater occipital nerve', 'spinal-nerves'], ['neck', 'nerve', 'suboccipital nerve', 'spinal-nerves'], ['head', 'nerve', 'cochlear nerve', 'cranial'], ['head', 'nerve', 'vestibular nerve', 'cranial'], ['head', 'nerve', 'sensory root of trigeminal nerve', 'trigeminal'], ['head', 'nerve', 'anterior division of mandibular nerve', 'trigeminal'],
     ['neck', 'muscle', 'cervical rotator', 'nuchal-muscles'], ['neck', 'muscle', 'semispinalis capitis', 'nuchal-muscles'], ['neck', 'muscle', 'obliquus capitis inferior', 'nuchal-muscles'], ['neck', 'muscle', 'levator scapulae', 'nuchal-muscles'], ['head', 'muscle', 'temporoparietalis', 'face'], ['head', 'muscle', 'nasalis', 'face'], ['neck', 'muscle', 'aryepiglotticus', 'pharynx'],
     ['neck', 'artery', 'superficial cervical artery', 'neck-arteries'], ['head', 'artery', 'parietal branch of superficial temporal artery', 'face-arteries'], ['head', 'artery', 'frontal branch of superficial temporal artery', 'face-arteries'],
     ['head', 'ligament', 'check ligament of lateral rectus', 'eye-ligaments'], ['head', 'joint', 'sphenomandibular ligament', 'joints'], ['neck', 'space', 'suboccipital triangle', 'suboccipital'],
+    // review of the extended range (the whole range switched on): what the names say is what the group holds
+    ['head', 'organ', 'palatopharyngeal arch', 'oral'], ['head', 'organ', 'palatoglossal arch', 'oral'], ['head', 'organ', 'foramen cecum of tongue', 'oral'], ['head', 'organ', 'external nose', 'nose'], ['head', 'bone', 'mental protuberance', 'mandible'], ['head', 'bone', 'mental tubercle', 'mandible'],
+    ['neck', 'joint', 'cricopharyngeal ligament', 'throat-ligaments'], ['neck', 'joint', 'median thyrohyoid ligament', 'throat-ligaments'], ['head', 'joint', 'lateral temporomandibular ligament', 'joints'], ['head', 'joint', 'articular disc of temporomandibular joint', 'joints'],
+    ['head', 'organ', 'choroid plexus of cerebral hemisphere', 'ventricles'], ['neck', 'nerve', 'superior trunk of brachial plexus', 'brachial'], ['neck', 'nerve', 'sympathetic trunk', 'neck-nerves'],
   ];
   for (const [region, category, name, group] of cases) assert.equal(at(region, category, name), group, `${region} ${category}: ${name} → ${group}`);
   // an unknown structure goes to the group named "other…", never into a group its name does not fit
@@ -112,7 +116,7 @@ assert.deepEqual(fresh, {}, 'no progress, nothing to do');
 // the group of 「其他…」 is never joined to another group, so no lesson holds structures that its name does not fit
 {
   const mk = (id, name, system, y) => ({id, name, chinese: name, system, side: 'midline', sections: ['skull'], meshIds: [id], bounds: [[0, y, 0], [.01, y + .01, .01]], source: 'BodyParts3D'});
-  const bank = {version: 1, region: 'head-neck', packages: [], structures: [mk('a', 'Choroid plexus of cerebral hemisphere', 'nervous', 1), mk('b', 'C1 spinal nerve', 'nervous', .9), mk('c', 'Greater occipital nerve', 'nervous', .8)]};
+  const bank = {version: 1, region: 'head-neck', packages: [], structures: [mk('a', 'Some new nerve', 'nervous', 1), mk('b', 'C1 spinal nerve', 'nervous', .9), mk('c', 'Greater occipital nerve', 'nervous', .8)]};
   const cut = L.buildLessons(bank, settings, undefined, {region: 'neck'}).filter(l => l.category === 'nerve');
   assert.deepEqual(cut.map(l => l.zh), ['脊神經與頸神經叢', '其他神經'], 'a small group of 「其他…」 stays on its own');
   assert.equal(cut.find(l => l.zh === '其他神經').other, true);
@@ -155,4 +159,12 @@ for (const region of ['head', 'neck']) for (const [category, defs] of Object.ent
   for (const d of defs.filter(x => !x.rest)) assert.ok(!d.test.test('zzz unknown structure'), `${region} ${category}: group ${d.id} must not match everything`);
   const r = defs.find(x => x.rest); assert.ok(r.zh.startsWith('其他') || defs.length === 1, `${region} ${category}: the rest group is named 其他…`);
   assert.equal(defs.indexOf(r) >= 0, true);
+}
+
+// the choroid plexus is an organ structure (not a nerve); the neck's brachial plexus has its own group, not 「其他神經」
+{
+  const C = await quizModule('app/quiz/catalogue.ts');
+  assert.equal(C.categoryOf({name: 'Choroid plexus of cerebral hemisphere', system: 'nervous'}), 'organ');
+  assert.equal(C.categoryOf({name: 'Optic nerve (II)', system: 'nervous'}), 'nerve');
+  assert.ok(G.LESSON_GROUPS.neck.nerve.some(d => d.zh === '臂神經叢') && !G.LESSON_GROUPS.neck.nerve.some(d => !d.rest && d.zh === '其他神經'));
 }

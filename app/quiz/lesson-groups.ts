@@ -4,9 +4,10 @@ import type {QuizCategory, QuizRegionId} from './catalogue';
  * 這份「區域 → 類型 → 小組」資料是分關的唯一依據：結構依簡名（小寫、去掉左右）比對各組的 `test`，第一個符合的小組決定；沒有任何小組符合的結構進標了 `rest` 的那一組
  * （名稱寫成「其他…」，沒有結構時不顯示），所以每個結構恰好屬於一組，而且不會把不相干的結構收進名稱不符的關卡。
  * 太小的小組（少於 MIN_SIZE）與相鄰小組合併，名稱寫「A＋B」；太大的小組切成「名稱・1/2、2/2」（見 lessons.ts 的 groupedLessons）。 */
-export interface LessonGroupDef {id: string; zh: string; en: string; test: RegExp; /** the group that takes what no other group claims */ rest?: true}
+export interface LessonGroupDef {id: string; zh: string; en: string; test: RegExp; /** the group that takes what no other group claims */ rest?: true; /** a group of few structures that fit no neighbour: it keeps its own lesson (never joined to another group), however small */ alone?: true}
 export type CategoryGroups = Partial<Record<QuizCategory, readonly LessonGroupDef[]>>;
 const g = (id: string, zh: string, en: string, test: RegExp): LessonGroupDef => ({id, zh, en, test});
+const alone = (id: string, zh: string, en: string, test: RegExp): LessonGroupDef => ({id, zh, en, test, alone: true});
 const rest = (id: string, zh: string, en: string, test: RegExp = /(?!)/): LessonGroupDef => ({id, zh, en, test, rest: true});
 
 /** 頭、頸共用一份分組（頭與頸各一張地圖，每張只出自己範圍內的結構）。次序：由淺到深、由外到內。 */
@@ -30,6 +31,7 @@ export const headNeckGroups = (part: 'head' | 'neck'): CategoryGroups => ({
     g('trigeminal', '三叉神經的分支', 'Branches of the trigeminal nerve', /(maxillary nerve|mandibular nerve|(sensory|motor) root of trigeminal|alveolar|mental nerve|buccal nerve|lingual nerve|mylohyoid|auriculotemporal|zygomatic|palatine nerve|nasopalatine|pterygopalatine nerve|pharyngeal nerve|meningeal|deep temporal|masseteric|nerve to (the )?(lateral|medial) pterygoid)/),
     g('facial-ganglia', '顏面神經的分支與副交感神經節', 'Branches of the facial nerve and parasympathetic ganglia', /(geniculate|petrosal|pterygoid canal|pterygopalatine ganglion|otic ganglion|submandibular ganglion|chorda tympani)/),
     g('spinal-nerves', '脊神經與頸神經叢', 'Spinal nerves and the cervical plexus', /(spinal nerve|dorsal ramus|suboccipital|greater occipital|third occipital|phrenic|ansa|transverse cervical|supraclavicular)/),
+    g('brachial', '臂神經叢', 'Brachial plexus', /(brachial plexus|(superior|middle|inferior) trunk)/),
     g('neck-nerves', '頸部的神經', 'Nerves of the neck', /(laryngeal|occipital|great auricular|cervical|sympathetic|accessory)/),
     rest('other-nerves', '其他神經', 'Other nerves'),
   ],
@@ -45,7 +47,7 @@ export const headNeckGroups = (part: 'head' | 'neck'): CategoryGroups => ({
   ],
   bone: [
     g('skull', '顱骨', 'Skull', /(concha|zygomatic|fissure|meatus|acoustic|orbital|palate|choana|aperture|clivus|sella|fossa|cribriform|styloid|temporal|sphenoid|ethmoid|occipital|frontal|parietal|maxilla|nasal bone|lacrimal bone|vomer|mastoid|pterygoid|hypophysial|jugular foramen|skull|cranial|nasion|bregma|lambda|suture|pterion|inion|glabella|nuchal line|palatine bone|crista galli|vertex|articular tubercle)/),
-    g('mandible', '下頜骨', 'Mandible', /(mandible|mandibular|coronoid|condylar)/),
+    g('mandible', '下頜骨', 'Mandible', /(mandible|mandibular|coronoid|condylar|mental (protuberance|tubercle))/),
     g('hyoid-spine', '舌骨與頸部的骨', 'Hyoid bone and the bones of the neck', /(hyoid|axis|dens|atlas|vertebra|manubrium|cervical|carotid tubercle|jugular notch|groove for (the )?vertebral artery|vertebral artery groove)/),
     g('thyroid-marks', '甲狀軟骨的標誌', 'Landmarks of the thyroid cartilage', /(thyroid|cricoid|arytenoid|cartilage)/),
     rest('other-bones', '其他骨', 'Other bones'),
@@ -56,6 +58,7 @@ export const headNeckGroups = (part: 'head' | 'neck'): CategoryGroups => ({
     rest('other-ligaments', '其他韌帶與筋膜', 'Other ligaments and fasciae'),
   ],
   joint: [
+    alone('throat-ligaments', '喉與咽的韌帶', 'Ligaments of the larynx and pharynx', /(cricopharyngeal|cricothyroid|cricotracheal|thyrohyoid|hyoepiglottic) ligament/),
     g('joints', '關節', 'Joints', /(joint|capsule|disc|ligament)/),
     rest('other-joints', '其他關節', 'Other joints'),
   ],
@@ -67,15 +70,16 @@ export const headNeckGroups = (part: 'head' | 'neck'): CategoryGroups => ({
   ],
   organ: [
     g('salivary', '唾液腺', 'Salivary glands', /(parotid|sublingual|submandibular)/),
-    g('oral', '口腔', 'Oral cavity', /(tooth|teeth|gingiva|tongue|\blip\b|frenulum|uvula)/),
-    g('nose', '鼻與鼻竇', 'Nose and paranasal sinuses', /(nasal|alar cartilage|septal|sinus|concha|meatus|hiatus|choana|nasopharynx)/),
+    g('oral', '口腔', 'Oral cavity', /(tooth|teeth|gingiva|tongue|\blip\b|frenulum|uvula|foramen cecum|palatoglossal arch|palatopharyngeal arch|isthmus of (the )?fauces)/),
+    g('nose', '鼻與鼻竇', 'Nose and paranasal sinuses', /(nasal|external nose|\bnose\b|alar cartilage|septal|sinus|concha|meatus|hiatus|choana)/),
     g('tonsils', '扁桃體', 'Tonsils', /tonsil/),
-    g('cranial-fossae', '顱窩', 'Cranial fossae', /cranial fossa/),
-    g('fossae', '顳下窩與翼腭窩', 'Infratemporal and pterygopalatine fossae', /(infratemporal fossa|pterygopalatine fossa)/),
-    g('orbit', '眼眶與眼球', 'Orbit and eyeball', /(lacrimal|tendinous ring|orbit|eyeball|chamber|cornea|sclera|choroid|iris|\blens\b|retina|vitreous|ciliary|ciliaris|tarsal|trochlea)/),
     g('larynx', '喉與氣管', 'Larynx and trachea', /(cartilage|trachea|epiglott|vocal fold|vestibular fold|conus elasticus|larynx|laryngeal|cricothyroid|thyrohyoid|cricopharyngeal|ligament)/),
     g('pharyngeal-space', '咽與咽後間隙', 'Pharynx and retropharyngeal space', /(retropharyngeal|pharyn|raphe)/),
-    g('nuchal-structures', '頸後的結構', 'Structures of the back of the neck', /(nuchal|trapezius)/),
+    alone('nuchal-structures', '頸後的結構', 'Structures of the back of the neck', /(nuchal|trapezius)/),
+    g('cranial-fossae', '顱窩', 'Cranial fossae', /cranial fossa/),
+    g('fossae', '顳下窩與翼腭窩', 'Infratemporal and pterygopalatine fossae', /(infratemporal fossa|pterygopalatine fossa)/),
+    alone('ventricles', '腦室與脈絡叢', 'Ventricles and choroid plexus', /(choroid plexus|ventricle)/),
+    g('orbit', '眼眶與眼球', 'Orbit and eyeball', /(lacrimal|tendinous ring|orbit|eyeball|chamber|cornea|sclera|choroid|iris|\blens\b|retina|vitreous|ciliary|ciliaris|tarsal|trochlea)/),
     rest('other-organs', '其他器官結構', 'Other organ structures'),
   ],
   tendon: [
