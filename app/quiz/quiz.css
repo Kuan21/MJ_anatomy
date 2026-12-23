@@ -724,3 +724,10 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .setup-extended-note{font-size:12px;color:var(--quiz-muted);margin:6px 0 0}
 /* 學習地圖：按類型／按章節 切換 */
 .learn-map-mode{max-width:320px;margin:12px 0 4px}
+
+/* 學習「按章節」解剖導覽 */
+.tour-label{position:absolute;left:12px;bottom:46px;z-index:3;display:flex;flex-direction:column;gap:2px;max-width:min(70%,420px);padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.92);box-shadow:0 1px 6px rgba(32,36,43,.15);pointer-events:none}
+.tour-label small{color:var(--quiz-muted);font-size:11px}
+.tour-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%}
+.tour-controls .quiz-text-button{margin-left:auto}
+.learn-tour-toggle{margin:6px 0 0}
