@@ -1655,12 +1655,12 @@
     "frame": 8
   },
   "FJ1656": {
-    "name": "anterior inferior cerebellar artery",
+    "name": "Right anterior inferior cerebellar artery",
     "rig": "head",
     "frame": 8
   },
   "FJ1656M": {
-    "name": "Anterior inferior cerebellar artery",
+    "name": "Left anterior inferior cerebellar artery",
     "rig": "head",
     "frame": 8
   },
@@ -1735,22 +1735,22 @@
     "frame": 8
   },
   "FJ1664": {
-    "name": "artery of central sulcus",
+    "name": "Artery of right central sulcus",
     "rig": "head",
     "frame": 8
   },
   "FJ1664M": {
-    "name": "Artery of central sulcus",
+    "name": "Artery of left central sulcus",
     "rig": "head",
     "frame": 8
   },
   "FJ1665": {
-    "name": "artery of central sulcus",
+    "name": "Artery of right central sulcus",
     "rig": "head",
     "frame": 8
   },
   "FJ1665M": {
-    "name": "Artery of central sulcus",
+    "name": "Artery of left central sulcus",
     "rig": "head",
     "frame": 8
   },
@@ -2280,12 +2280,12 @@
     "frame": 8
   },
   "FJ1719": {
-    "name": "set of posterior temporal branches of lateral occipital artery",
+    "name": "Set of posterior temporal branches of right lateral occipital artery",
     "rig": "head",
     "frame": 8
   },
   "FJ1719M": {
-    "name": "Set of posterior temporal branches of lateral occipital artery",
+    "name": "Set of posterior temporal branches of left lateral occipital artery",
     "rig": "head",
     "frame": 8
   },
@@ -3085,12 +3085,12 @@
     "frame": null
   },
   "FJ2113": {
-    "name": "Tributary of plantar venous arch",
+    "name": "Tributary of left plantar venous arch",
     "rig": "leftLeg",
     "frame": null
   },
   "FJ2115": {
-    "name": "Tributary of plantar venous arch",
+    "name": "Tributary of left plantar venous arch",
     "rig": "leftLeg",
     "frame": null
   },
@@ -3105,7 +3105,7 @@
     "frame": null
   },
   "FJ2120": {
-    "name": "Set of plantar digital veins",
+    "name": "Set of left plantar digital veins",
     "rig": "leftLeg",
     "frame": null
   },
@@ -3180,7 +3180,7 @@
     "frame": null
   },
   "FJ2160": {
-    "name": "Tributary of plantar venous arch",
+    "name": "Tributary of right plantar venous arch",
     "rig": "rightLeg",
     "frame": null
   },
@@ -3190,7 +3190,7 @@
     "frame": null
   },
   "FJ2165": {
-    "name": "Tributary of plantar venous arch",
+    "name": "Tributary of right plantar venous arch",
     "rig": "rightLeg",
     "frame": null
   },
@@ -3220,7 +3220,7 @@
     "frame": null
   },
   "FJ2175": {
-    "name": "Set of plantar digital veins",
+    "name": "Set of right plantar digital veins",
     "rig": "rightLeg",
     "frame": null
   },
@@ -3245,7 +3245,7 @@
     "frame": null
   },
   "FJ2185": {
-    "name": "Set of dorsal digital veins",
+    "name": "Set of left dorsal digital veins",
     "rig": "leftLeg",
     "frame": null
   },
@@ -3270,7 +3270,7 @@
     "frame": null
   },
   "FJ2191": {
-    "name": "Plantar metatarsal vein",
+    "name": "Left plantar metatarsal vein",
     "rig": "leftLeg",
     "frame": null
   },
@@ -3295,7 +3295,7 @@
     "frame": null
   },
   "FJ2198": {
-    "name": "Set of dorsal digital veins",
+    "name": "Set of right dorsal digital veins",
     "rig": "rightLeg",
     "frame": null
   },
@@ -3330,7 +3330,7 @@
     "frame": null
   },
   "FJ2207": {
-    "name": "Plantar metatarsal vein",
+    "name": "Right plantar metatarsal vein",
     "rig": "rightLeg",
     "frame": null
   },
@@ -4465,7 +4465,7 @@
     "frame": null
   },
   "FJ2100": {
-    "name": "Set of perforating veins",
+    "name": "Set of left perforating veins",
     "rig": "leftLeg",
     "frame": null
   },
@@ -4480,7 +4480,7 @@
     "frame": null
   },
   "FJ2119": {
-    "name": "Set of perforating veins",
+    "name": "Set of left perforating veins",
     "rig": "leftLeg",
     "frame": null
   },
@@ -4510,7 +4510,7 @@
     "frame": null
   },
   "FJ2138": {
-    "name": "Set of perforating veins",
+    "name": "Set of right perforating veins",
     "rig": "rightLeg",
     "frame": null
   },
@@ -4555,7 +4555,7 @@
     "frame": null
   },
   "FJ2174": {
-    "name": "Set of perforating veins",
+    "name": "Set of right perforating veins",
     "rig": "rightLeg",
     "frame": null
   },
@@ -4570,7 +4570,7 @@
     "frame": null
   },
   "FJ2192": {
-    "name": "Set of perforating veins",
+    "name": "Set of right perforating veins",
     "rig": "rightLeg",
     "frame": null
   },

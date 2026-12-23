@@ -91,11 +91,6 @@
    "measure": 9,
    "reason": "the parts of this structure do not form one line: the pieces have a gap between them in the source mesh; to be joined in the vessel rebuilds"
   },
-  "parts|Common palmar digital vein": {
-   "name": "Common palmar digital vein",
-   "measure": 477,
-   "reason": "the parts of this structure do not form one line: the pieces have a gap between them in the source mesh; to be joined in the vessel rebuilds"
-  },
   "parts|Diagonal branch of anterior descending branch of left coronary artery": {
    "name": "Diagonal branch of anterior descending branch of left coronary artery",
    "measure": 6.4,
@@ -201,11 +196,6 @@
    "measure": 199.8,
    "reason": "the parts of this structure do not form one line: the pieces have a gap between them in the source mesh; to be joined in the vessel rebuilds"
   },
-  "parts|Plantar metatarsal vein": {
-   "name": "Plantar metatarsal vein",
-   "measure": 199.8,
-   "reason": "the parts of this structure do not form one line: the pieces have a gap between them in the source mesh; to be joined in the vessel rebuilds"
-  },
   "parts|Posterior inferior segmental tributary of right hepatic vein": {
    "name": "Posterior inferior segmental tributary of right hepatic vein",
    "measure": 47.4,
@@ -274,11 +264,6 @@
   "parts|Short ciliary nerve": {
    "name": "Short ciliary nerve",
    "measure": 50.2,
-   "reason": "the parts of this structure do not form one line: the pieces have a gap between them in the source mesh; to be joined in the vessel rebuilds"
-  },
-  "parts|Tributary of plantar venous arch": {
-   "name": "Tributary of plantar venous arch",
-   "measure": 135,
    "reason": "the parts of this structure do not form one line: the pieces have a gap between them in the source mesh; to be joined in the vessel rebuilds"
   }
  }
