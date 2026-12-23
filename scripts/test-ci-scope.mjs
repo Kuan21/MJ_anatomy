@@ -41,6 +41,46 @@ assert.match(wf, /node "\$RUNNER_TEMP\/ci-scope\.mjs"/, 'and that copy is the on
 assert.ok(!/node scripts\/ci-scope\.mjs/.test(wf), 'the workflow never runs the classifier the pull request brings');
 assert.match(wf, /git -c core\.quotepath=off diff --name-status -z HEAD\^1 HEAD/, 'names and statuses, NUL separated, never quoted');
 assert.match(wf, /\[ "\$fast" = "true" \] \|\| fast=false/, 'anything but a clear true is the full lane');
-for (const heavy of ['npm run check\n', 'npm run check:motion', 'npm run check:vessels\n', 'npm run build -- --base /MJ_anatomy/'])
-  assert.ok(wf.split('\n').some((l, i, a) => l.includes(heavy.trim()) && ((a[i - 1] ?? '').includes("steps.scope.outputs.fast != 'true'") || (a[i + 1] ?? '').includes("steps.scope.outputs.fast != 'true'"))), `${heavy.trim()} is skipped in the fast lane`);
+// every heavy step carries its own skip condition: the steps of the build job are cut at each step start ("      - ..."), and a heavy step is found by a whole line that equals its command (never a substring, never across steps)
+const HEAVY = [
+  {label: 'restore the step cache', is: l => l === 'name: Restore step cache'},
+  {label: 'npm run check', is: l => l === 'run: npm run check'},
+  {label: 'npm run check:motion', is: l => l === 'run: npm run check:motion'},
+  {label: 'npm run check:vessels', is: l => l === 'run: npm run check:vessels'},
+  {label: 'npm run check:vessels:accept', is: l => l === 'run: npm run check:vessels:accept'},
+  {label: 'npm run build', is: l => l === 'run: npm run build -- --base /MJ_anatomy/'},
+  {label: 'save the step cache', is: l => l === 'name: Save step cache'},
+  {label: 'configure pages', is: l => l === 'uses: actions/configure-pages@v5'},
+  {label: 'upload the pages artifact', is: l => l === 'uses: actions/upload-pages-artifact@v4'},
+  {label: 'build the Cloudflare version', is: l => l === 'name: Build the Cloudflare version'},
+  {label: 'upload to Cloudflare', is: l => l === 'name: Upload to Cloudflare Pages'},
+];
+const SKIP = /^if: .*steps\.scope\.outputs\.fast != 'true'/;
+/** The steps of the build job as blocks of lines (each line without its indent and without the leading "- "). */
+function stepsOf(text) {
+  const lines = text.split('\n'), from = lines.findIndex(l => l === '  build:'), to = lines.findIndex((l, k) => k > from && /^  \S/.test(l));
+  const blocks = [];
+  for (const raw of lines.slice(from, to < 0 ? undefined : to)) {
+    if (/^      - /.test(raw)) blocks.push([raw.replace(/^      - /, '').trim()]);
+    else if (blocks.length && /^        \S/.test(raw)) blocks.at(-1).push(raw.trim());   // a key of the step itself (not of a nested map)
+  }
+  return blocks;
+}
+/** The heavy steps that are missing, or that have no skip condition in their own block. */
+const unskipped = text => HEAVY.filter(h => { const hits = stepsOf(text).filter(b => b.some(h.is)); return hits.length !== 1 || !hits[0].some(l => SKIP.test(l)); }).map(h => h.label);
+assert.deepEqual(unskipped(wf), [], 'every heavy step is skipped in the fast lane');
+// the other way round: take the skip condition away from one heavy step at a time, and the test must fail every time
+for (const h of HEAVY) {
+  const lines = wf.split('\n'), blocks = []; let inBuild = false, cur = null;
+  lines.forEach((raw, k) => {
+    if (raw === '  build:') inBuild = true; else if (/^  \S/.test(raw) && inBuild) inBuild = false;
+    if (inBuild && /^      - /.test(raw)) {cur = {start: k, from: k}; blocks.push(cur);} 
+    if (inBuild && cur) cur.to = k;
+  });
+  const target = blocks.find(b => lines.slice(b.start, b.to + 1).some(l => h.is(l.replace(/^      - /, '').trim())));
+  assert.ok(target, `${h.label}: found in the workflow`);
+  const mutated = lines.map((l, k) => k >= target.start && k <= target.to && /if: .*steps\.scope\.outputs\.fast != 'true'/.test(l) ? l.replace(/steps\.scope\.outputs\.fast != 'true'/, 'true') : l).join('\n');
+  assert.notEqual(mutated, wf, `${h.label}: has a skip condition to take away`);
+  assert.deepEqual(unskipped(mutated), [h.label], `${h.label}: without its skip condition the test fails, and only for this step`);
+}
 console.log('CI scope passed: fast lane only for hand-written documents, the workflow skips the heavy steps there.');
