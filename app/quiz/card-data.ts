@@ -21,7 +21,7 @@ export const CARD_EXTRAS: Record<string, CardExtra> = {
   },
   'inferior trunk of brachial plexus': {
     來源: e('第八頸神經與第一胸神經（C8、T1）前支合成', 'Union of the ventral rami of C8 and T1'),
-    走向: e('由前斜角肌與中斜角肌之間穿出，位於鎖骨下動脈後上方並貼近第一肋，向外下方行並分成前股與後股', 'Emerges between scalenus anterior and medius, lies behind and above the subclavian artery on the first rib and divides into anterior and posterior divisions'),
+    走向: e('由前斜角肌與中斜角肌之間穿出，位於鎖骨下動脈後方並貼近第一肋，向外下方行並分成前股與後股', 'Emerges between scalenus anterior and medius, lies posterior to the subclavian artery on the first rib and divides into anterior and posterior divisions'),
     主要分支: e('沒有獨立的分支，直接分成前股與後股', 'No separate branches; it divides directly into anterior and posterior divisions'),
     支配範圍: e('經由內側束與後束，支配前臂屈肌的一部分、手的內在肌與前臂內側皮膚', 'Through the medial and posterior cords, part of the forearm flexors, the intrinsic muscles of the hand and the skin of the medial forearm'),
   },
