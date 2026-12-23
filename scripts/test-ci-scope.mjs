@@ -56,3 +56,5 @@ for (const cmd of ['npm run check -- --shard=${{ matrix.shard }}/3', 'npm run ch
 assert.match(wf, /deploy:[\s\S]*needs: build/, 'the deploy still waits for `build`');
 assert.match(wf, /concurrency:\n  group: pages-\$\{\{ github\.ref \}\}\n  cancel-in-progress: true/, 'the concurrency is unchanged');
 console.log('CI scope passed: fast lane only for hand-written documents, the parallel jobs and the gate are wired.');
+// a rebuild of the slow generated files (step cache miss) is saved by the check shards, so the other jobs and the build job of the same run do not rebuild it
+assert.match(job('check'), /Save step cache[\s\S]*actions\/cache\/save@v4[\s\S]*step-cache-v1-/, 'the check shards save the step cache');
