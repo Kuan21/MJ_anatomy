@@ -1,0 +1,58 @@
+# 血管接口修補清單
+
+負責：血管平順工作階段。純文件；來源是血流走向動畫的腹部斷開清單（2026-12-23 起）與腹部內臟早先的斷口清單，合併去重後維護在這裡。距離是兩表面最近距離。依使用者指示，斷開清單由血管平順在四肢血管之後補接。
+
+處理方式的初步分法：縫隙小於 10 mm 先補接；大於等於 10 mm（肝動脈葉支、子宮動脈、迴結腸支、髂內靜脈屬支等）需要重建中心線。實際做法在動手時再依畫面確認，改模型的 PR 屬第二類【需人工審核】。
+
+## 一、兩條血管之間
+
+| 結構對（上游→下游） | 縫隙 mm | 所屬區域 | 處理方式 | 狀態 |
+| --- | --- | --- | --- | --- |
+| Splenic vein→Pre-hepatic portal vein | 4.4 | 腹部（脾、門脈） | 補接（縫隙 < 10 mm） | 未開始 |
+| Splenic artery→Caudal pancreatic artery | 2.4 | 腹部（胰） | 補接（縫隙 < 10 mm） | 未開始 |
+| Trunk of gastroduodenal artery→Posterior superior pancreaticoduodenal artery | 5.4 | 腹部（胰、十二指腸） | 補接（縫隙 < 10 mm） | 未開始 |
+| Posterior division of left renal artery→Posterior segmental branch of left renal artery | 1.9 | 腹部（腎） | 補接（縫隙 < 10 mm） | 未開始 |
+| Trunk of right hepatic artery→Caudate lobe branch of right hepatic artery | 5.7 | 腹部（肝） | 補接（縫隙 < 10 mm） | 未開始 |
+| Tributary of middle hepatic vein→Middle hepatic vein | 7 | 腹部（肝） | 補接（縫隙 < 10 mm） | 未開始 |
+| Lumbar vein→Inferior vena cava | 7.9 | 腹部（後腹壁） | 補接（縫隙 < 10 mm） | 未開始 |
+| Left ascending lumbar vein→Left common iliac vein | 8.4 | 腹部／骨盆 | 補接（縫隙 < 10 mm） | 未開始 |
+| Left lobe branch of left hepatic artery→Medial inferior segmental hepatic artery | 10.4 | 腹部（肝） | 重建中心線（縫隙 ≥ 10 mm） | 未開始 |
+| Right lobe branch of right hepatic artery→Posterior inferior segmental hepatic artery | 12.7 | 腹部（肝） | 重建中心線（縫隙 ≥ 10 mm） | 未開始 |
+| Right renal artery→Right inferior suprarenal artery | 19.5 | 腹部（腎、腎上腺） | 重建中心線（縫隙 ≥ 10 mm） | 未開始 |
+| Left uterine vein→Left internal iliac vein | 21.7 | 骨盆 | 重建中心線（縫隙 ≥ 10 mm） | 未開始 |
+| Trunk of left hepatic artery→Left lobe branch of left hepatic artery | 24.8 | 腹部（肝） | 重建中心線（縫隙 ≥ 10 mm） | 未開始 |
+| Right uterine vein→Right internal iliac vein | 25.3 | 骨盆 | 重建中心線（縫隙 ≥ 10 mm） | 未開始 |
+| Ileocolic artery→Appendicular artery | 26.7 | 腹部（腸） | 重建中心線（縫隙 ≥ 10 mm） | 未開始 |
+| Right ascending lumbar vein→Right common iliac vein | 28.2 | 腹部／骨盆 | 重建中心線（縫隙 ≥ 10 mm） | 未開始 |
+| Left lobe branch of left hepatic artery→Lateral superior segmental hepatic artery | 28.9 | 腹部（肝） | 重建中心線（縫隙 ≥ 10 mm） | 未開始 |
+| Left lobe branch of left hepatic artery→Lateral inferior segmental hepatic artery | 30.3 | 腹部（肝） | 重建中心線（縫隙 ≥ 10 mm） | 未開始 |
+| Trunk of right hepatic artery→Right lobe branch of right hepatic artery | 30.2 | 腹部（肝） | 重建中心線（縫隙 ≥ 10 mm） | 未開始 |
+| Ileocolic artery→Anterior cecal artery | 39.9 | 腹部（腸） | 重建中心線（縫隙 ≥ 10 mm） | 未開始 |
+| Left internal iliac artery→Left uterine artery | 40.7 | 骨盆 | 重建中心線（縫隙 ≥ 10 mm） | 未開始 |
+| Right internal iliac artery→Right uterine artery | 42 | 骨盆 | 重建中心線（縫隙 ≥ 10 mm） | 未開始 |
+| Ileocolic artery→Posterior cecal artery | 46.4 | 腹部（腸） | 重建中心線（縫隙 ≥ 10 mm） | 未開始 |
+
+## 二、同一血管本身分段（各列最小縫隙）
+
+| 結構 | 縫隙 mm | 所屬區域 | 處理方式 | 狀態 |
+| --- | --- | --- | --- | --- |
+| Right portal vein | 1.3 | 腹部（肝） | 補接（縫隙 < 10 mm） | 未開始 |
+| Anterior inferior segmental hepatic artery | 3.4 | 腹部（肝） | 補接（縫隙 < 10 mm） | 未開始 |
+| Posterior segmental branch of left renal artery | 6 | 腹部（腎） | 補接（縫隙 < 10 mm） | 未開始 |
+| Posterior superior segmental hepatic artery | 6.9 | 腹部（肝） | 補接（縫隙 < 10 mm） | 未開始 |
+| Left portal vein | 8.1 | 腹部（肝） | 補接（縫隙 < 10 mm） | 未開始 |
+| Right lobe branch of right hepatic artery | 9.2 | 腹部（肝） | 補接（縫隙 < 10 mm） | 未開始 |
+| Anterior superior segmental tributary of right hepatic vein | 12.2 | 腹部（肝） | 重建中心線（縫隙 ≥ 10 mm） | 未開始 |
+| Lumbar vein | 18.6 | 腹部（後腹壁） | 重建中心線（縫隙 ≥ 10 mm） | 未開始 |
+| Ascending lumbar vein | 19 | 腹部（後腹壁） | 重建中心線（縫隙 ≥ 10 mm） | 未開始 |
+| Marginal colic artery | 22.6 | 腹部（腸） | 重建中心線（縫隙 ≥ 10 mm） | 未開始 |
+| Lateral superior segmental hepatic artery | 32 | 腹部（肝） | 重建中心線（縫隙 ≥ 10 mm） | 未開始 |
+
+## 三、待併入（尚未收到內容，收到後合併去重）
+
+- 腹部內臟早先的斷口清單：子宮動脈 41–42 mm、腎動脈 13–16 mm、頭臂 1.1 mm 等（子宮動脈已與上表的髂內動脈→子宮動脈重複，併入時只留一筆）。
+- 頭頸、腦、胸腔、骨盆、四肢的斷口：血流走向動畫之後續傳。
+
+## 狀態說明
+
+未開始｜進行中（PR 編號）｜已補接（PR 編號）。每次補接 PR 合併後更新對應列。
