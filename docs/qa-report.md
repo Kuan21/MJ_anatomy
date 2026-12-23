@@ -750,6 +750,33 @@
 - 其他（不算錯，可選）：舌神經的「主要分支」可補「到下頜下神經節的分支」；淺顳靜脈、下頜後靜脈等 #755 改寫的引流範圍與現有走向一致。
 - 兩個 PR 都是草稿、CI `build` 綠（#755 `723237f`、#767 `990ee1f`）。依抽查規則，改好 IC-01 至 IC-03 即可交總管，不必重新整份核對。
 
+## 全站「直接度」核對（2026-12-24，總管派工）
+
+- 對象：#781 head `b3b21f7` 的正式 build（CI run 51398658744，含 #761、#781；main 最新的 `335913a` 尚未 build 完）。桌面 1500×950 為主，iPad 820×1180、手機 390×844 抽查。範圍：首頁、學習（按類型、按章節）、Quiz 設定、模擬考試設定、搜尋、資訊卡。課名以程式讀出全部 30 個學習區的關卡名稱比對。
+- 嚴重度都是 D（不影響使用，但讓人困惑或多按幾下）；ZD-05 是內容錯誤，列 C。
+
+| 編號 | 類別 | 位置 | 現象 | 截圖 | 建議 |
+|---|---|---|---|---|---|
+| ZD-01 | 同一東西不同名 | 首頁系統面板的區域按鈕 vs 學習、Quiz、模擬考試的區域 | 首頁是「頭頸、腹腔、臀區」，學習／Quiz／模擬考試是「頭、頸、腹部」，而且沒有臀區。同一個區域在兩處名稱不同，從圖譜轉到學習時對不上。 | [iPad 首頁](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/directness-qa/ipad-home.png) | 統一用「腹部」（或兩處都用「腹腔」），並在學習頁註明臀區屬於下肢或背部 |
+| ZD-02 | 課名重複 | 學習 → 各區 → 按類型 | 關卡副標只由結構所屬分區自動組成，同一類型內很多關同名：頭「神經 1–7」都叫「腦神經與頸神經」、「骨 1–3」都叫「顱骨與下頜」；上肢「腕・手」出現在 10 關；下肢「踝・足」10 關；腹部「動脈 1–6」都叫「腹部血管」；腹部分區 1、2 都叫「九個分區」。只靠號碼分辨。 | [頭](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/directness-qa/learn-head-lessons.png)、[上肢](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/directness-qa/learn-upper-limb-lessons.png) | 同名時改用章節模式的「名稱・1/3」寫法，或在副標列出第一個與最後一個結構名稱 |
+| ZD-03 | 課名與內容不符 | 學習 → 頸、頭 → 按類型 | 頸的「骨 1」與「特殊空間與孔 1」副標是「顱骨與下頜」；頭的「韌帶與筋膜 1・面部與咀嚼肌」、「關節 1・顱骨與下頜」、「器官結構 1・顱骨與下頜」。「A～B」的次序也前後顛倒（頭「肌肉 1・面部與咀嚼肌～眼與眼眶」、「肌肉 2・眼與眼眶～面部與咀嚼肌」）。器官頁出現「神經 1・神經」「動脈 1・動脈」這類重複字。 | [頸](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/directness-qa/learn-neck-lessons.png) | 副標用該關實際內容的類別名稱；「A～B」固定由淺到深或由上到下排序；器官頁只有一類時省去重複字 |
+| ZD-04 | 章節與器官同名 | 學習 → 腹部 → 按章節，及學習首頁「器官」 | 腹部的章節有「腎」「橫膈」，器官區也有「腎 Kidney」「橫膈 Diaphragm」兩個獨立頁，題目不同。學生不易分辨該去哪一個。 | [腹部按章節](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/directness-qa/abdomen-chapter.png) | 章節名稱加上範圍，例如「腎（腹部位置與血管）」，或在器官頁註明「器官細部」 |
+| ZD-05 | 資訊卡英中不符（C） | 首頁 → 搜尋「ulnar nerve」→ 點第一筆結果 | 資訊卡英文標題「Left ulnar nerve」，中文卻是「左尺神經背側指支」；內容（神經根、走向、支配範圍）是尺神經本身。資料檔裡「Left ulnar nerve」的中文是「左尺神經」，所以是資訊卡取中文名時取錯，可能不只這一條。 | [資訊卡](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/directness-qa/card-ulnar.png) | 查資訊卡標題中文的來源（`app/page.tsx` 的選取與 `structureProfile`），全站同類一次修好 |
+| ZD-06 | 按鈕名稱與動作 | 首頁 | 重設類按鈕有四個：左上角標題「MJ Anatomy」本身是「回到初始設定」、系統面板「重設」、「還原隱藏」、體位工具的「Reset view and layers」；第一次打開就顯示「已隱藏 14 件」，按下方「已隱藏 14 件 ×」與面板的「還原隱藏」做同一件事但名稱不同。資訊卡底部有「Clear 清除」，右上角又有「×（Close）」；提示寫「按 Focus 查看」，按鈕卻是「Focus 放大」。 | [iPad 首頁](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/directness-qa/ipad-home.png)、[資訊卡](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/directness-qa/card-ulnar.png) | 合併成「重設視角」「顯示全部」兩個並寫清楚範圍；預設隱藏的 14 件改稱「預設隱藏」；提示與按鈕用同一個詞 |
+| ZD-07 | 超過三步 | 首頁 → 模擬考試 | 首頁沒有模擬考試入口：學習或 Quiz → 模擬考試 → 選區域 → 開始考試，共 4 下；只考某區某類型（例如上肢動脈）：Quiz → 全部取消 → 動脈 → 上肢 → 開始測驗，共 5 下。 | [手機模擬考試](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/directness-qa/phone-exam.png) | 首頁加「模擬考試」入口；Quiz 內容類型加「只選這一類」（長按或旁邊小按鈕） |
+| ZD-08 | 手機入口不清楚 | 手機首頁右上角 | 4 個圖示（學習、Quiz、詳細模式、名稱標籤）只有圖示沒有字，桌面版的學習與 Quiz 有字。 | [手機首頁](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/directness-qa/phone-home.png) | 手機至少保留「學習」「Quiz」兩個字 |
+| ZD-09 | 搜尋要等 | 首頁 → 搜尋 | 模型載入後約 2 分鐘內，搜尋框只顯示「正在建立搜尋索引…」（本機軟體繪圖，實機可能較快，但沒有進度或預估時間）。 | [搜尋](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/directness-qa/search-indexing.png) | 先用已載入的名稱清單即時搜尋，索引建好後再補完整結果；或顯示進度 |
+| ZD-10 | 名稱不一致（小） | 首頁系統面板、學習、Quiz | 「Organs」沒有中文（其他系統都有）；「Reproductive 生殖 0」顯示 0 件；首頁叫「結締」，Quiz 叫「韌帶與筋膜」；學習首頁的返回叫「返回圖譜」，進入區域後左上角變「區域選擇」。 | [iPad 首頁](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/directness-qa/ipad-home.png) | 補「器官」；0 件時說明要先選性別；同一類用同一名稱 |
+
+- 沒有問題的部分：學習的「按章節」課名都清楚（「前腹壁・1/2」這種寫法）；查一個結構的資訊卡只要「搜尋 → 輸入 → 點結果」；開血流動畫、換視角、隱藏結構都在三步內；iPad 與手機的學習、Quiz、模擬考試頁面與桌面內容相同，沒有缺按鈕。
+- 建議負責：ZD-01 至 ZD-04、ZD-07、ZD-10 屬學習／Quiz（總管）；ZD-05 由總管派工；ZD-06、ZD-08、ZD-09 屬效能與版面。
+
+## 四肢血管驗收基準（2026-12-24，總管派工）
+
+- 對象：main `58785e8` 的正式 build，桌面 1500×950，只開動脈與靜脈（其他系統關閉），區域按鈕「上肢」「下肢」，體位正面、側面、背面各一張。這是三個四肢血管 PR（上肢動脈、上肢靜脈、下肢靜脈）合併前的對照組；之後驗收用同一設定比對六項標準。
+- 上肢：[正面](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/limb-vessel-baseline/base-upper-front.png)、[側面](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/limb-vessel-baseline/base-upper-side.png)、[背面](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/limb-vessel-baseline/base-upper-back.png)。下肢：[正面](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/limb-vessel-baseline/base-lower-front.png)、[側面](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/limb-vessel-baseline/base-lower-side.png)、[背面](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/limb-vessel-baseline/base-lower-back.png)。
+- 拍攝時沒有頁面錯誤。目前所見：上下肢的血管都是連續的，有很多細小分支；這張基準只作比對，不判定合格與否。
+
 ## 考後全站回歸核對（2026-12-22，使用者要求）
 
 狀態：**完成**。第一部分（主畫面各區域男女模式、器官詳細模式、資訊卡與搜尋、筆記字樣抽查、效能、大小陰唇 3D 確認）測 main `6bf9381`；第二部分（Quiz、學習關卡、模擬考試、#738 題目自動放大）在 #738、#739、#746 合併後測 main `163e754`（CI run 51128335623 的正式 build），結果見下方「第二部分」。
