@@ -71,7 +71,7 @@ const parts: OrganPartDef[] = [
   ...paired((s, z, side) => part(`${s} fascia lata`, `${s} fascia lata`, `${z}闊筋膜`, 'deep', LATA, {
     loc: b('The deep fascia of the thigh: a strong sleeve enclosing the muscles of the thigh and hip, shown here from its upper attachments down to the middle of the thigh.', '大腿的深筋膜：包住大腿與髖部肌肉的堅韌套筒，這裡只顯示由上方附著處到大腿中段。'),
     course: b('Above, it is attached in front to the inguinal ligament, medially to the body of the pubis, the ischiopubic ramus and the ischial tuberosity, behind (as the gluteal fascia over the gluteus maximus) to the sacrotuberous ligament, sacrum and coccyx, and laterally to the iliac crest. Below, it reaches the bones round the knee.', '上方附著：前方於腹股溝韌帶；內側於恥骨體、坐骨恥骨支與坐骨粗隆；後方（以覆蓋臀大肌的臀筋膜）於薦粗隆韌帶、薦骨與尾骨；外側於髂脊。下方延伸到膝周圍的骨骼。'),
-    rel: b('On the lateral side it is thickened into the iliotibial tract, which receives the tensor fasciae latae and part of the gluteus maximus. Just below and lateral to the pubic tubercle it has an opening, the saphenous opening, through which the great saphenous vein joins the femoral vein. Scarpa\'s fascia fuses with it a finger\'s breadth below the inguinal ligament.', '外側增厚成髂脛束，接受闊筋膜張肌與部分臀大肌的止點。在恥骨粗隆的下外側有一開口，即隱靜脈裂孔，大隱靜脈由此注入股靜脈。斯卡帕氏筋膜在腹股溝韌帶下方一指寬處與它癒合。'),
+    rel: b('On the lateral side it is thickened into the iliotibial tract, which receives the tensor fasciae latae and part of the gluteus maximus. Just below and lateral to the pubic tubercle it has an opening, the saphenous opening, through which the great saphenous vein joins the femoral vein. Scarpa\'s fascia fuses with it a finger\'s breadth below the inguinal ligament.', '外側增厚成髂脛束，接受闊筋膜張肌與部分臀大肌的止點。在恥骨結節的下外側有一開口，即隱靜脈裂孔，大隱靜脈由此注入股靜脈。斯卡帕氏筋膜在腹股溝韌帶下方一指寬處與它癒合。'),
     fn: b('Holds the thigh muscles together, so that their contraction helps return venous blood; the iliotibial tract steadies the hip and knee when standing.', '把大腿肌肉束緊，使肌肉收縮時有助於靜脈血回流；髂脛束在站立時穩定髖與膝。'),
     links: ["Scarpa's fascia"],
   }, {schematic: true, side, opacity: .9})),
@@ -79,13 +79,13 @@ const parts: OrganPartDef[] = [
   // ---- muscles of the front wall, with the tendinous intersections and the semilunar lines
   ...paired((s, z, side) => part(`${s} external oblique`, `${s} external oblique`, `${z}腹外斜肌`, 'muscles', MUSCLE, {
     loc: b('The outermost of the three flat muscles of the abdominal wall; its fibres run downwards and forwards. Its aponeurosis covers the front of the rectus abdominis.', '腹壁三層扁肌中最外層，肌纖維向前下方走；其腱膜覆蓋在腹直肌前面。'),
-    course: b('Origin: outer surfaces of the lower eight ribs. Insertion: front half of the iliac crest, and through its aponeurosis the linea alba, pubic crest and pubic tubercle; its lower edge is the inguinal ligament.', '起點：下八對肋骨的外面。止點：髂脊前半，並經腱膜止於白線、恥骨嵴與恥骨粗隆；腱膜下緣即腹股溝韌帶。'),
+    course: b('Origin: outer surfaces of the lower eight ribs. Insertion: front half of the iliac crest, and through its aponeurosis the linea alba, pubic crest and pubic tubercle; its lower edge is the inguinal ligament.', '起點：下八對肋骨的外面。止點：髂脊前半，並經腱膜止於白線、恥骨嵴與恥骨結節；腱膜下緣即腹股溝韌帶。'),
     nerve: b('Lower intercostal nerves (T7–T11) and the subcostal nerve (T12).', '下位肋間神經（T7–T11）與肋下神經（T12）。'),
     fn: b('Compresses the abdomen; bends the trunk forwards and turns it to the opposite side.', '壓縮腹腔；使軀幹前屈並轉向對側。'),
   }, {side, opacity: .95})),
   ...paired((s, z, side) => part(`${s} semilunar line`, `${s} semilunar line`, `${z}半月線`, 'muscles', MARK, {
     loc: b('The curved line along the lateral border of the rectus abdominis, where the aponeurosis of the internal oblique splits to enclose the muscle (drawn on the surface of the external oblique, whose aponeurosis lies in front of it).', '沿腹直肌外側緣的一條弧線，是腹內斜肌腱膜分成兩層包住腹直肌之處（畫在腹外斜肌表面上，因為腹外斜肌腱膜就在它前方）。'),
-    course: b('From the costal margin at the tip of the ninth costal cartilage down to the pubic tubercle, convex laterally.', '由第九肋軟骨尖端的肋緣處向下到恥骨粗隆，向外側凸出。'),
+    course: b('From the costal margin at the tip of the ninth costal cartilage down to the pubic tubercle, convex laterally.', '由第九肋軟骨尖端的肋緣處向下到恥骨結節，向外側凸出。'),
     note: b('In lean, muscular people it shows as a shallow curved groove. The right line crosses the costal margin over the fundus of the gallbladder. A Spigelian hernia passes through the aponeurosis along this line, usually near the arcuate line.', '在瘦而肌肉發達的人可見一條淺的弧形溝。右側半月線與肋緣交會處約是膽囊底的體表位置。半月線疝（斯皮格氏疝）沿此線穿過腱膜，通常在弓狀線附近。'),
     links: [`${s} rectus abdominis`, `${s} external oblique`],
   }, {side, mark: {host: `${s} external oblique`, channel: 'line', values: [1]}})),
@@ -163,8 +163,8 @@ const parts: OrganPartDef[] = [
   }, {side, opacity: .85, quiz: false})),
   part('Skeleton', 'Skeleton', '骨骼', 'bone', BONE, {
     loc: b('The lower ribs, xiphoid process, lumbar vertebrae, sacrum, hip bones and femurs, shown for orientation.', '下位肋骨、劍突、腰椎、薦骨、髖骨與股骨，作為定位。'),
-    rel: b('The bony frame of the abdominal wall: the costal margin and xiphoid process above, the iliac crests, anterior superior iliac spines, pubic tubercles and pubic symphysis below, and the lumbar vertebrae behind.', '腹壁的骨性框架：上為肋緣與劍突；下為髂脊、髂前上棘、恥骨粗隆與恥骨聯合；後為腰椎。'),
-    note: b('The inguinal ligament runs from the anterior superior iliac spine to the pubic tubercle; the membranous layer of the superficial fascia is attached to the fascia lata just below it.', '腹股溝韌帶由髂前上棘延伸到恥骨粗隆；淺筋膜的膜性層在其稍下方附著於闊筋膜。'),
+    rel: b('The bony frame of the abdominal wall: the costal margin and xiphoid process above, the iliac crests, anterior superior iliac spines, pubic tubercles and pubic symphysis below, and the lumbar vertebrae behind.', '腹壁的骨性框架：上為肋緣與劍突；下為髂脊、髂前上棘、恥骨結節與恥骨聯合；後為腰椎。'),
+    note: b('The inguinal ligament runs from the anterior superior iliac spine to the pubic tubercle; the membranous layer of the superficial fascia is attached to the fascia lata just below it.', '腹股溝韌帶由髂前上棘延伸到恥骨結節；淺筋膜的膜性層在其稍下方附著於闊筋膜。'),
   }, {quiz: false}),
 ];
 
