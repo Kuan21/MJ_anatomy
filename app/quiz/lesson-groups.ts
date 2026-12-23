@@ -66,7 +66,7 @@ export const headNeckGroups = (part: 'head' | 'neck'): CategoryGroups => ({
     g('nose', '鼻與鼻竇', 'Nose and paranasal sinuses', /(nasal|sinus|concha|meatus|hiatus|choana)/),
     g('tonsils', '扁桃體', 'Tonsils', /tonsil/),
     g('cranial-fossae', '顱窩', 'Cranial fossae', /cranial fossa/),
-    g('fossae', '顳下窩與翼腭窩', 'Infratemporal and pterygopalatine fossae', /(infratemporal fossa|pterygopalatine fossa)/),
+    g('fossae', '顳下窩與翼顎窩', 'Infratemporal and pterygopalatine fossae', /(infratemporal fossa|pterygopalatine fossa)/),
     g('orbit', '眼眶的結構', 'Structures of the orbit', /(lacrimal|tendinous ring|orbit)/),
     g('larynx', '喉與氣管', 'Larynx and trachea', /(cartilage|trachea|epiglottis|vocal fold|vestibular fold|conus elasticus|larynx|laryngeal)/),
     g('pharyngeal-space', '咽後間隙', 'Retropharyngeal space', /(retropharyngeal|pharyn)/),
