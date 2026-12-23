@@ -258,7 +258,8 @@ let infraorbitalExit,infraorbitalCourse,tubeMesh,toWorld;// the tube builder and
  orbit.push({id:INFRAORBITAL,positions,normals:vertexNormals(positions,indices),indices});
  fitted[INFRAORBITAL]={built:'tube along the orbital floor and through the maxilla',marginToForamenMm:10,lineOfSupraorbitalNotchMm:+lineX.toFixed(1)};
 }
-for(const part of [...orbit,...globeParts])add(part.id,part.positions,part.normals,part.indices);
+// the ophthalmic artery is written after the tubes: its terminal part (`ophthalmic-artery-end` below) is joined to it
+for(const part of [...orbit,...globeParts])if(part.id!=='FJ1695M')add(part.id,part.positions,part.normals,part.indices);
 
 // ---- openings of the orbit, marked on the bone surface (no extra geometry): for each opening, the vertices of the bones around it.
 //   optic canal               where the optic nerve is enclosed by the sphenoid;
@@ -362,11 +363,15 @@ const VEINS={
  //                            with the supraorbital nerve under the roof to the supraorbital notch;
  //   posterior / anterior ethmoidal artery  from the medial part of the course; medially, between the superior oblique and the medial rectus, to the
  //                            ethmoidal foramen of the same name with the nerve of the same name;
- //   supratrochlear artery    terminal branch; leaves the orbit at its upper medial corner with the supratrochlear nerve and turns up onto the forehead.
- //                            In this atlas the end of the ophthalmic artery lies inside the bone above the medial roof, so the branch starts in the
- //                            orbit just under the roof below it (within the 6 mm joint tolerance of scripts/check-centerlines.mjs, its first point a
- //                            little into the roof), runs forward under the roof, turns over the medial part of the supraorbital margin above the
- //                            trochlea and climbs on the front of the frontal bone; it does not cross the frontal sinus (使用者 2026-12-23).
+ //   terminal part            the front part of the ophthalmic artery lies against the medial roof in this atlas, on its far side; its terminal part is
+ //                            a tube (使用者 2026-12-24) from where the atlas artery still lies in the orbit, forward under the roof along the medial wall,
+ //                            between the superior oblique and the medial rectus, to the upper medial corner, where it divides into its two terminal
+ //                            branches. It is joined to the ophthalmic artery (one part).
+ //   supratrochlear artery    terminal branch; leaves the orbit at its upper medial corner over the medial part of the supraorbital margin, above the
+ //                            trochlea, with the supratrochlear nerve and climbs on the front of the frontal bone; it does not cross the frontal sinus
+ //                            (使用者 2026-12-23).
+ //   dorsal nasal artery      terminal branch; leaves the orbit below the trochlea and above the medial palpebral ligament with the infratrochlear
+ //                            nerve and runs down on the side of the root of the nose (the nasal bone is not part of this model).
  //   infraorbital artery      not a branch of the ophthalmic artery: it comes from the third part of the maxillary artery in the pterygopalatine fossa;
  //                            here it begins at the inferior orbital fissure and runs with the infraorbital nerve, on its lateral side, through the
  //                            groove and canal to the infraorbital foramen (the part from the maxillary artery is in the main view).
@@ -379,7 +384,9 @@ const VEINS={
   'supraorbital-artery':{radius:[.45,.45],touch:[OA,'FJ3394','FJ1325','FJ1290','FJ3200'],paths:[[[17.3,17.6,-29],[16.1,18.5,-27.3],[15,19.3,-25.6],[13.9,19.8,-24],[12.8,20.2,-22.4],[11.7,20.4,-20.8],[10.6,20.5,-19.2],[9.6,20.7,-17.6],[8.8,21,-15.9],[8,21.4,-14.2],[7.2,21.9,-12.4],[6.5,22.6,-10.5],[5.8,23.2,-8.6],[5.2,23.9,-6.8],[4.6,24.6,-4.9],[4.2,25,-2.9],[3.9,25.5,-0.9],[3.7,25.8,1],[3.7,25.9,2.9],[3.6,26,4.7],[3.6,26,6.7],[3.7,25.8,8.8],[3.7,25.6,10.9],[3.8,25.5,13],[4,25.9,15.1],[4.2,26.5,17.1],[4.3,27.7,18.5],[4.4,29,19.7],[4.4,30.5,20.6],[4.4,32.3,21],[4.3,34.2,21.5],[4.3,36,21.9]]]},
   'posterior-ethmoidal-artery':{radius:[.35,.35],touch:[OA,'FJ1315','FJ3199','FJ3200'],paths:[[[17.2,16.9,-18.6],[18.3,14.9,-18.4],[19.2,13.2,-18.1],[20.2,11.8,-17.8],[22,11,-17.4]]]},
   'anterior-ethmoidal-artery':{radius:[.4,.4],touch:[OA,'FJ1283','FJ3199','FJ3200'],paths:[[[17.6,19,-12],[18.4,17.1,-11.7],[19.1,15.4,-11.4],[19.6,13.6,-11.1],[20.5,11.9,-10.8],[22.2,10.8,-10.4]]]},
-  'supratrochlear-artery':{radius:[.45,.45],touch:[OA,'FJ1326','FJ3200'],paths:[[[14.5,20.7,1.4],[13.5,19.5,0],[14.2,18.1,6],[14.5,17.8,10],[14.5,17.7,13],[14.4,17.8,16],[14.5,18.6,18.4],[14.7,19.8,19.6],[15,21.5,21.4],[15.5,23.5,22.6],[16,26,23.6],[16.5,29,24.6],[17,32,25.3],[17.3,35,25.6]]]},
+  'ophthalmic-artery-end':{joinTo:OA,radius:[.6,.6],touch:[OA,'FJ3394','FJ3200','posterior-ethmoidal-artery','anterior-ethmoidal-artery'],paths:[[[17,16.3,-22.4],[17.2,16.2,-20.2],[17.5,16.1,-18.1],[17.7,16,-16],[17.8,16,-14],[18,16,-12],[17.9,16.1,-10],[17.9,16.1,-8],[17.8,16.2,-6],[17.5,16.2,-4],[17.3,16.2,-2],[17.4,16.1,0],[17.1,16.2,1.8],[17,16.2,3.7],[17,16.1,5.7],[16.9,16.4,7.6]]]},
+  'supratrochlear-artery':{radius:[.45,.45],touch:['ophthalmic-artery-end','FJ1326','FJ3200'],paths:[[[16.9,16.4,7.6],[15.9,17.4,9],[14.9,17.8,10.4],[14.5,18.2,12.1],[14.4,18.4,14],[14.4,18.5,16.1],[14.5,19,18.1],[14.7,20,19.7],[15,21.5,21.2],[15.5,23.4,22.4],[15.8,25.2,23.3],[16.2,27,23.9],[16.5,29,24.6],[16.8,31,25.1],[17.1,33,25.4],[17.3,35,25.6]]]},
+  'dorsal-nasal-artery':{radius:[.4,.4],touch:['ophthalmic-artery-end','supratrochlear-artery','FJ1310','FJ1296','FJ3200','FJ3269'],paths:[[[16.9,16.4,7.6],[17.6,15.4,9.6],[18.3,14.7,11.6],[18.8,14.3,13.4],[19.2,13.6,14.6],[20.8,11.2,15.4],[21.8,9.6,16.4],[22.3,8.2,18.1],[22.6,6.4,19.9],[22.9,4.3,21.4],[23.3,2.2,22.3],[23.7,0.1,22.9],[23.9,-1.6,23.3],[24,-2.5,23.4]]]},
   'infraorbital-artery':{radius:[.5,.5],touch:[INFRAORBITAL,'FJ3269','FJ3394','FJ3287','FJ3273'],paths:[infraorbitalCourse.map(([x,y,z])=>[x+1.1,y-.3,z])]},
  };
  const builtTubes={};
@@ -419,9 +426,13 @@ const VEINS={
   if(!process.env.EYE_DEV)for(const [n,d] of Object.entries(inside))if(d<-r1)throw new Error(`${id}: centre line runs inside ${n} (${d.toFixed(2)} mm)`);
   const count=pieces.reduce((m,q)=>m+q.pos.length,0),positions=new Float32Array(count),indices=new Uint32Array(pieces.reduce((m,q)=>m+q.idx.length,0));
   let v=0,i=0;for(const q of pieces){for(let k=0;k<q.pos.length;k+=3)positions.set(toWorld(q.pos[k],q.pos[k+1],q.pos[k+2]),v+k);for(const x of q.idx)indices[i++]=x+v/3;v+=q.pos.length;}
-  add(id,positions,vertexNormals(positions,indices),indices);builtTubes[id]={positions,indices};
+  if(!ARTERIES[id]?.joinTo)add(id,positions,vertexNormals(positions,indices),indices);builtTubes[id]={positions,indices};
   fitted[id]={built:'tube through the gaps of the orbit (schematic)',nearestMm:Object.fromEntries(worst.map(([n,d])=>[n,+d.toFixed(2)])),...(id in ARTERIES?{course:paths.map(q=>q.map(p=>toWorld(...p).map(round)))}:{})};
  }
+// the ophthalmic artery with its terminal part (a schematic tube from where the atlas artery still lies in the orbit, forward under the roof to the upper
+// medial corner, where it divides into the supratrochlear and dorsal nasal arteries; 使用者 2026-12-24): one part, so it is selected as one structure
+{const oa=orbit.find(p=>p.id==='FJ1695M'),end=builtTubes['ophthalmic-artery-end'],n=oa.positions.length/3,positions=new Float32Array([...oa.positions,...end.positions]),indices=new Uint32Array([...oa.indices,...Array.from(end.indices,x=>x+n)]);
+ add('FJ1695M',positions,new Float32Array([...oa.normals,...vertexNormals(end.positions,end.indices)]),indices);}
 }
 
 const bin=Buffer.concat(segments),gz=gzipSync(bin,{level:9});

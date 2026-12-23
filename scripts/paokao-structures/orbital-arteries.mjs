@@ -1,10 +1,13 @@
-// Arteries of the orbit (使用者 2026-12-22): seven branches of the ophthalmic artery (central artery of retina, lacrimal, posterior ciliary, supraorbital,
-// posterior and anterior ethmoidal, supratrochlear) and the infraorbital artery, schematic round tubes, left and right.
+// Arteries of the orbit (使用者 2026-12-22): eight branches of the ophthalmic artery (central artery of retina, lacrimal, posterior ciliary, supraorbital,
+// posterior and anterior ethmoidal, and its terminal branches supratrochlear and dorsal nasal), its terminal part, and the infraorbital artery, schematic round tubes, left and right.
 // The courses are the ones built for the eye detail atlas (scripts/build-eye-atlas.mjs, written to public/models/eye/eye-atlas.json as `fitted[id].course`,
 // left orbit, metres): there they are placed between the muscles, nerves, veins and bones of the orbit, which are the same BodyParts3D meshes as here,
-// and each starts inside the ophthalmic artery, except the supratrochlear artery: the end of the ophthalmic artery lies inside the bone above the medial
-// roof of the orbit in this atlas, so that branch starts in the orbit just below it (within the joint tolerance of scripts/check-centerlines.mjs), leaves
-// the orbit over the medial part of the supraorbital margin and climbs on the front of the frontal bone (使用者 2026-12-23: it does not cross the frontal sinus). The right side is the mirror image (the atlas orbit is symmetric).
+// and each starts inside the ophthalmic artery. The front part of the ophthalmic artery lies against the medial roof of the orbit in this atlas, on its far
+// side, so its terminal part is added as a schematic tube (使用者 2026-12-24): it leaves the atlas artery where that still lies in the orbit, runs forward under
+// the roof along the medial wall to the upper medial corner and divides there into its two terminal branches: the supratrochlear artery, which leaves the
+// orbit over the medial part of the supraorbital margin above the trochlea and climbs on the front of the frontal bone (使用者 2026-12-23: it does not cross
+// the frontal sinus), and the dorsal nasal artery, which leaves below the trochlea and runs down on the side of the root of the nose. The terminal part is
+// a part of the ophthalmic artery (same name and concept, selected and hidden with it). The right side is the mirror image (the atlas orbit is symmetric).
 // The infraorbital artery is a branch of the third part of the maxillary artery, not of the ophthalmic artery: here it starts on the last ring of the
 // maxillary artery as eca-branches.mjs draws it (in the pterygopalatine fossa), goes up through the inferior orbital fissure to where the eye atlas course
 // begins, and then follows that course with the infraorbital nerve through the groove and canal to the infraorbital foramen. Only the short part from the
@@ -52,13 +55,26 @@ export const ORBITAL_ARTERIES = [
     card: {origin: ['Third part of the maxillary artery, in the pterygopalatine fossa (not a branch of the ophthalmic artery)', '上頜動脈第三段，在翼顎窩內發出（不是眼動脈的分支）'],
       course: ['Through the inferior orbital fissure into the orbit, forward with the infraorbital nerve in the infraorbital groove and canal of the orbital floor, and out onto the face at the infraorbital foramen', '經下眶裂進入眼眶，與眶下神經一起沿眶底的眶下溝與眶下管向前，由眶下孔穿出到面部'],
       supply: ['Inferior rectus and inferior oblique, lacrimal sac, upper front teeth (anterior superior alveolar branches), lower eyelid, side of the nose and upper lip', '下直肌與下斜肌、淚囊、上排前牙（前上齒槽支）、下眼瞼、鼻側與上唇']}},
+  {id: 'dorsal-nasal-artery', en: 'dorsal nasal artery', zh: '鼻背動脈', r: .4,
+    card: {origin: ['Ophthalmic artery: one of its two terminal branches (the other is the supratrochlear artery)', '眼動脈：兩條終支之一（另一條為滑車上動脈）'],
+      course: ['Leaves the orbit at its upper medial corner, below the trochlea and above the medial palpebral ligament, with the infratrochlear nerve, and runs down on the side of the root of the nose', '在眼眶內上角、滑車下方與內眥韌帶上方，與滑車下神經一起離開眼眶，沿鼻根側面向下走'],
+      supply: ['Skin of the root and dorsum of the nose and the lacrimal sac; joins the angular artery (end of the facial artery)', '鼻根與鼻背的皮膚及淚囊；與內眥動脈（顏面動脈末段）吻合']}},
 ];
 
 const eye = JSON.parse(fs.readFileSync(new URL('public/models/eye/eye-atlas.json', root)));
 const mirror = (p, sx) => [p[0] * sx, p[1], p[2]];
+// The right orbit of the atlas is not quite the mirror image of the left at its upper medial corner: the roof and the medial wall come about 1 mm further in.
+// There the terminal part of the ophthalmic artery is moved this far laterally and down (metres; full along the terminal part after its first 4 mm, and fading
+// over the first 8 mm of the two terminal branches), so that it stays in the orbit, below the bone.
+const RIGHT_END_SHIFT = [-.001, -.001, 0];
+const TERMINAL = new Set(['supratrochlear-artery', 'dorsal-nasal-artery']);
+const shifted = (path, S, from, to) => {
+  if (S.sx > 0) return path;
+  let arc = 0; return path.map((p, i) => { if (i) arc += Math.hypot(...p.map((v, k) => v - path[i - 1][k])); const f = Math.max(0, Math.min(1, (arc - from) / (to - from))); return p.map((v, k) => v + RIGHT_END_SHIFT[k] * f); });
+};
 const BONES = S => ['Frontal bone', 'Sphenoid bone', 'Ethmoid', `${S.w} maxilla`, `${S.w} zygomatic bone`, `${S.w} lacrimal bone`, `${S.w} palatine bone`, `${S.w} nasal bone`];
 
-export default function orbitalArteries(U) {
+export default function orbitalArteries(U, w) {
   const out = [];
   for (const S of SIDES) {
     let maxillary = null;
@@ -68,6 +84,7 @@ export default function orbitalArteries(U) {
       const r = def.r / 1000, tubes = [];
       for (const piece of course) {
         let path = spline(piece.map(p => mirror(p, S.sx)));
+        if (TERMINAL.has(def.id)) path = shifted(path, S, .008, 0);
         if (def.id === 'infraorbital-artery') {
           // from the last ring of the maxillary artery (pterygopalatine fossa) up to the inferior orbital fissure, pushed clear of the bones, then the course in the orbit
           maxillary ??= buildBranches(U, S, BRANCHES.filter(d => d.key === 'maxillary artery'))['maxillary artery'];
@@ -83,6 +100,19 @@ export default function orbitalArteries(U) {
         parent: def.id === 'infraorbital-artery' ? `External carotid artery.${S.s}` : `${S.w} ophthalmic artery`,
         geometry: tubes, cap: 1e9, card: def.card, refs: [], note: NOTE});
     }
+  }
+  // the terminal part of the ophthalmic artery (eye atlas `ophthalmic-artery-end`): a part of the atlas artery, built and pushed off the bones like the branches;
+  // appended after every branch so the ids of the branches stay as they are
+  for (const S of SIDES) {
+    const name = `${S.w} ophthalmic artery`, host = w.find(name).find(e => e.concept), course = eye.fitted['ophthalmic-artery-end']?.course, r = .6 / 1000;
+    if (!host || !course) throw new Error(`orbital-arteries: no ${host ? 'course for the end of the ophthalmic artery (run npm run build:eye)' : name}`);
+    const tubes = course.map(piece => {
+      let path = shifted(spline(piece.map(p => mirror(p, S.sx))), S, 0, .004);
+      path = relax(U, [path[0], ...path, path[path.length - 1]], r, r, BONES(S), {fixed: 1}).slice(1, -1);
+      for (let it = 0; it < 8; it++) path = path.map((p, i) => i === 0 || i === path.length - 1 ? p : p.map((v, k) => .5 * v + .25 * (path[i - 1][k] + path[i + 1][k])));
+      return roundTube(path, r, r, SIDES_OF_TUBE);
+    });
+    out.push({name, connector: true, concept: host.concept, system: host.system, kind: 'connector', geometry: tubes, cap: 1e9, parent: name});
   }
   return out;
 }
