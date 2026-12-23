@@ -44,6 +44,25 @@ for (const v of JSON.parse(gunzipSync(read('neck-vessels.json.gz'))).vessels) en
   // the pericardial layers are drawn by the serous-membrane package of the main atlas (whether or not it is built yet), so they never come from here
   for (const p of [...heart.parts, ...(heart.bodyparts3d ?? []), ...(heart.mj ?? [])]) if (!/pericardium$/i.test(norm(p.name)) && !known.has(norm(p.name)) && !known.has(norm(p.name) + 's') && !known.has(norm(p.name).replace(/s$/, ''))) entries.push({n: p.name, s: systemOf(p), k: 'heart', z: p.zh});
 }
+// organ detail modes (stomach, liver, kidney … , the eye and the ear): structures that only these modes draw are found by search too and send the user to the mode (k 'organ', o = the mode). A name the main atlas or an earlier entry
+// already has is not added a second time.
+{
+  const norm = s => s.toLowerCase().replace(/\s*\([^)]*\)/g, '').replace(/\b(left|right)\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+  const known = new Set(JSON.parse(gunzipSync(read('atlas-stream.json.gz'))).concepts.map(c => norm(c.name)));
+  for (const f of ['facial/facial-stream.json.gz', 'supplement/supplement-stream.json.gz', 'female/female-stream.json.gz', 'serous/serous-stream.json.gz', 'paokao/paokao-stream.json.gz']) {
+    try { for (const p of JSON.parse(gunzipSync(read(f))).parts ?? []) known.add(norm(p.name)); } catch { /* package not built yet */ }
+  }
+  for (const e of entries) known.add(norm(e.n));
+  const add = (en, zh, o, group) => { const k = norm(en); if (!k || known.has(k)) return; known.add(k); entries.push({n: en, z: zh, s: 'connective', k: 'organ', o}); };
+  const {ORGAN_IDS} = await quizModule('app/organ/organ-ids.ts');
+  for (const id of ORGAN_IDS) {
+    const def = Object.values(await quizModule(`app/organ/organs/${id}.ts`)).find(d => d?.id === id);
+    for (const d of def?.parts ?? []) if (d.en) add(d.en, d.zh, id);
+  }
+  const {EYE_PARTS} = await quizModule('app/mj-eye-atlas.ts'), {EAR_PARTS} = await quizModule('app/mj-ear-atlas.ts');
+  for (const p of Object.values(EYE_PARTS)) add(p.name, p.zh, 'eye');
+  for (const p of EAR_PARTS) if (!p.mark) add(p.en, p.zh, 'ear');
+}
 const unique = [...new Map(entries.map(e => [e.k + ':' + (e.raw ?? e.n), e])).values()];
 fs.writeFileSync(new URL('search-extras.json.gz', models), gzipSync(Buffer.from(JSON.stringify(unique)), {level: 9}));
-console.log(`Search index extras: ${unique.length} structures outside the atlas concepts (nerves ${unique.filter(e => e.k === 'nerve').length}, joints ${unique.filter(e => e.k === 'joint').length}, brain ${unique.filter(e => e.k === 'brain').length}, neck vessels ${unique.filter(e => e.k === 'vessel').length}, heart ${unique.filter(e => e.k === 'heart').length}).`);
+console.log(`Search index extras: ${unique.length} structures outside the atlas concepts (nerves ${unique.filter(e => e.k === 'nerve').length}, joints ${unique.filter(e => e.k === 'joint').length}, brain ${unique.filter(e => e.k === 'brain').length}, neck vessels ${unique.filter(e => e.k === 'vessel').length}, heart ${unique.filter(e => e.k === 'heart').length}, organ detail modes ${unique.filter(e => e.k === 'organ').length}).`);
