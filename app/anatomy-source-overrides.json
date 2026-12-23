@@ -189,6 +189,14 @@
     "FJ2347": {
       "name": "Set of right dorsal metacarpal arteries",
       "conceptId": "MJ-DORSAL-METACARPAL-ARTERIES-R"
+    },
+    "FJ3493": {
+      "name": "Right ascending lumbar vein",
+      "conceptId": "FMA4843"
+    },
+    "FJ3589": {
+      "name": "Left ascending lumbar vein",
+      "conceptId": "FMA4950"
     }
   },
   "concepts": {

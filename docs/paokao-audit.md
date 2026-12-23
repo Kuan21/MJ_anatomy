@@ -483,7 +483,7 @@
 | 289 | Supreme intercostal a | Supreme intercostal artery | 新增示意模型 | Right supreme intercostal artery | paokao |
 | 290 | Azygos v | Azygos vein | 已有 | Azygos vein | atlas |
 | 291 | Azygos arch | Arch of azygos vein | 已有（部分） | Azygos vein | atlas |
-| 292 | Ascending lumbar v | Ascending lumbar vein | 已有 | Left ascending lumbar vein | atlas |
+| 292 | Ascending lumbar v | Ascending lumbar vein | 已有 | Right ascending lumbar vein | atlas |
 | 293 | Left superior intercostal v | Left superior intercostal vein | 已有 | Left superior intercostal vein | atlas |
 | 294 | Phrenic n | Phrenic nerve | 新增示意模型 | Right phrenic nerve | paokao |
 | 295 | Accessory hemiazygos v | Accessory hemiazygos vein | 已有 | Accessory hemiazygos vein | atlas |

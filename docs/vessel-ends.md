@@ -5,10 +5,10 @@
 | 處理 | 數量 | 說明 |
 | --- | ---: | --- |
 | 原本已相連 | 2916 | 末端接到同類型的上游或分支血管，不處理 |
-| 補接（connector） | 454 | 12 mm 內有同類型血管，加一條細而彎的連接管，接回母血管 |
+| 補接（connector） | 457 | 12 mm 內有同類型血管，加一條細而彎的連接管，接回母血管 |
 | 樣條橋接（bridge） | 174 | 上肢與下肢：下一段血管距離大於本段管徑一半者，加一條口徑漸變的樣條連接管（半徑由本段漸變到下一段），取代簡單連接管 |
-| 漸細（fade） | 2529 | 半徑 1.8 mm 以下的小血管，真實解剖上止於肌肉、器官或筋膜；末端收成尖端，資料卡註明「末端逐漸變細，進入周圍組織」 |
-| 進入器官／其他（enters） | 2750 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
+| 漸細（fade） | 2527 | 半徑 1.8 mm 以下的小血管，真實解剖上止於肌肉、器官或筋膜；末端收成尖端，資料卡註明「末端逐漸變細，進入周圍組織」 |
+| 進入器官／其他（enters） | 2749 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
 
 ## 補接與未處理清單
 
@@ -573,8 +573,8 @@
 | Left internal jugular vein (FJ3485) | enters × 6 | 2.5 | 10 | 0.2 |
 | Left subclavian vein (FJ3486) | enters × 9 | 2.5 | 2.8 | 0.9 |
 | Left subclavian vein (FJ3486) | gap × 2 | 2.7 | 4.4 | 8.1 |
-| Left ascending lumbar vein (FJ3493) | enters × 14 | 2.5 | 2.8 | 0.2 |
-| Left ascending lumbar vein (FJ3493) | gap × 1 | 2 | 3.9 | 6.8 |
+| Right ascending lumbar vein (FJ3493) | enters × 13 | 2.5 | 2.8 | 0.2 |
+| Right ascending lumbar vein (FJ3493) | gap × 2 | 2 | 3.9 | 6.8 |
 | Left dorsal artery of penis (FJ3496) | enters × 5 | 0 | 6.5 | 0.5 |
 | Left gastric artery (FJ3499) | gap × 2 | 2.2 | 2.8 | Infinity |
 | Left gastric artery (FJ3499) | enters × 1 | 0 | 21.2 | 1.1 |
@@ -625,6 +625,7 @@
 | Right internal jugular vein (FJ3585) | enters × 6 | 2.7 | 8.1 | 0.4 |
 | Right subclavian vein (FJ3587) | enters × 7 | 2.9 | 4 | 0.6 |
 | Right subclavian vein (FJ3587) | gap × 1 | 2.3 | 5.2 | 8.2 |
+| Left ascending lumbar vein (FJ3589) | gap × 2 | 1.5 | 2.7 | 4.4 |
 | Right colic artery (FJ3590) | enters × 7 | 2.1 | 3.9 | 0 |
 | Right colic vein (FJ3591) | enters × 4 | 2.2 | 4.3 | 0.7 |
 | Right dorsal artery of penis (FJ3592) | enters × 3 | 0 | 9.3 | 0.3 |
