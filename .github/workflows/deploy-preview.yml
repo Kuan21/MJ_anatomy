@@ -115,6 +115,8 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup-build
         id: setup
+      # The same prepare stage as the check jobs (through the step cache): the generated files and the slow paokao step are restored first, so `prebuild` finds them up to date instead of making them again.
+      - run: npm run check -- --prepare
       - run: npm run build -- --base /MJ_anatomy/
       - name: Save step cache
         if: success() && hashFiles('.step-cache/INDEX') != '' && steps.setup.outputs.step-cache-matched-key != format('step-cache-v1-{0}', hashFiles('.step-cache/INDEX'))
