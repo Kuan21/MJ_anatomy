@@ -61,7 +61,6 @@ export default function QuizSetupPage() {
         </fieldset>
         <div className="quiz-options-row">
           {sided && <fieldset><legend>左右側</legend><div className="quiz-segmented">{sideLabel.map(([id, label]) => <button type="button" data-slot="quiz-button" key={id} aria-pressed={setup.side === id} onClick={() => update({side: id})}>{label}</button>)}</div></fieldset>}
-          <fieldset><legend>題目範圍</legend><div className="quiz-segmented">{([['all', '包括延伸'], ['summary', '只考摘要']] as const).map(([id, label]) => <button type="button" data-slot="quiz-button" key={id} aria-pressed={setup.scope === id} onClick={() => update({scope: id})}>{label}</button>)}</div></fieldset>
         </div>
         {setup.level === 3 && <div className="quiz-options-row quiz-naming-options">
           <fieldset className="setup-letters"><legend>練習方式</legend><div className="quiz-segmented">{([[false, '一般作答'], [true, '逐字練習']] as const).map(([on, label]) => <button type="button" data-slot="quiz-button" key={label} data-letters={on ? 'on' : 'off'} aria-pressed={letters.on === on} onClick={() => setLetters({on})}>{label}</button>)}</div>
