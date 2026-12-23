@@ -410,7 +410,7 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
       const isContext = space ? naming && !isTarget : structure.system !== state.target.system;
       // the muscle a tendon was cut from is always drawn with it (faint, like the other context), so the tendon is never a loose fragment
       const isOwner = state.target.system === 'tendon' && structure.system === 'muscular' && ownerMuscleNames(state.target.name).includes(structure.name);
-      mesh.visible = allowed.has(structure.id) && (naming ? (!state.only || isTarget || isNeighbour || isOwner) : (state.answered || !hidden.has(structure.id) || isOwner)) && (!isContext || state.context || isTarget || isNeighbour || isOwner);
+      mesh.visible = allowed.has(structure.id) && (naming ? (!state.only || isTarget || isNeighbour || isOwner) && !(state.fly === 'previous' && !isTarget && hidden.has(structure.id)) : (state.answered || !hidden.has(structure.id) || isOwner)) && (!isContext || state.context || isTarget || isNeighbour || isOwner);
       const base = QUIZ_SYSTEMS.find(s => s.id === structure.system)!.color;
       const material = mesh.material;
       const lit = isAnswer || isWrong || (naming && ((isTarget && !pinned) || isNeighbour));

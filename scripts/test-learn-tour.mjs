@@ -80,3 +80,9 @@ console.log('Learn tour passed: hidden/stepping rules, scene keeps the chapter, 
   assert.deepEqual(T.laterParts(undefined, lessons, id => [id]), [], 'no chapter, nothing');
   assert.match(fs.readFileSync('app/quiz/learn.tsx', 'utf8'), /laterParts\(run\.lesson, chapterLessons, sidesOf\)/, 'the page hides them during the tour');
 }
+
+// TG-04: in 認識 (naming) the list of hidden structures was never read, so what the tour had not reached yet was drawn all the same once it was in the scene; the tour reads it now
+{
+  const viewer = fs.readFileSync('app/quiz/viewer.ts', 'utf8');
+  assert.match(viewer, /&& !\(state\.fly === 'previous' && !isTarget && hidden\.has\(structure\.id\)\) :/, 'the tour hides the structures it has not reached');
+}
