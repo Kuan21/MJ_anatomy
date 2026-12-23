@@ -1534,84 +1534,9 @@
    "measure": 3,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
-  "penetration|FJ2055|FJ3387": {
-   "name": "Right dorsalis pedis artery",
-   "measure": 2.7,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2057|FJ3365": {
-   "name": "Descending branch of right lateral circumflex femoral artery",
-   "measure": 2.8,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2063|FJ3259": {
-   "name": "Descending branch of left lateral circumflex femoral artery",
-   "measure": 3,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2065-END|FJ3282": {
-   "name": "Left anterior tibial artery",
-   "measure": 5.5,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
   "penetration|FJ2065|FJ1439M": {
    "name": "Left anterior tibial artery",
-   "measure": 6.5,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2065|FJ3282": {
-   "name": "Left anterior tibial artery",
-   "measure": 5.5,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2066|FJ1439M": {
-   "name": "Left anterior tibial recurrent artery",
-   "measure": 3.1,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2069-END|FJ3259": {
-   "name": "Left descending genicular artery",
-   "measure": 2.1,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2073|FJ3282": {
-   "name": "Left dorsalis pedis artery",
-   "measure": 2.1,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2077-END|FJ3282": {
-   "name": "Left inferior medial genicular artery",
-   "measure": 4.3,
-   "reason": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項"
-  },
-  "penetration|FJ2077|FJ3282": {
-   "name": "Left inferior medial genicular artery",
-   "measure": 2.4,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2086-END|FJ3259": {
-   "name": "Left popliteal artery",
-   "measure": 3.1,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2086-END|FJ3282": {
-   "name": "Left popliteal artery",
-   "measure": 7,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2086|FJ3259": {
-   "name": "Left popliteal artery",
-   "measure": 2.6,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2086|FJ3282": {
-   "name": "Left popliteal artery",
-   "measure": 6.5,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2091|FJ3259": {
-   "name": "Left ascending and transverse branches of lateral circumflex femoral artery",
-   "measure": 2.5,
+   "measure": 6.3,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|FJ2097-END|FJ1439M": {
@@ -1659,34 +1584,14 @@
    "measure": 6.9,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
-  "penetration|FJ2127|FJ3365": {
-   "name": "Set of perforating arteries",
-   "measure": 7.6,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
   "penetration|FJ2129-END|FJ1410": {
    "name": "Plantar venous arch of right foot",
    "measure": 5.5,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
-  "penetration|FJ2130-END|FJ3387": {
-   "name": "Right anterior tibial artery",
-   "measure": 4.5,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
   "penetration|FJ2130|FJ1439": {
    "name": "Right anterior tibial artery",
-   "measure": 6,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2130|FJ3387": {
-   "name": "Right anterior tibial artery",
-   "measure": 5.2,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2131|FJ1439": {
-   "name": "Right anterior tibial recurrent artery",
-   "measure": 3.9,
+   "measure": 5.1,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|FJ2132-END|FJ1423": {
@@ -1702,31 +1607,6 @@
   "penetration|FJ2132|FJ1439": {
    "name": "Right anterior tibial vein",
    "measure": 7.4,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2152|FJ3387": {
-   "name": "Right inferior medial genicular artery",
-   "measure": 2.6,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2170-END|FJ3365": {
-   "name": "Right popliteal artery",
-   "measure": 2.7,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2170-END|FJ3387": {
-   "name": "Right popliteal artery",
-   "measure": 7.3,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2170|FJ3365": {
-   "name": "Right popliteal artery",
-   "measure": 3,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2170|FJ3387": {
-   "name": "Right popliteal artery",
-   "measure": 6.6,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|FJ2171-END|FJ3365": {
@@ -1802,11 +1682,6 @@
   "penetration|FJ2194|FJ3360": {
    "name": "Right fibular vein",
    "measure": 5.4,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2195|FJ3365": {
-   "name": "Right ascending and transverse branches of lateral circumflex femoral artery",
-   "measure": 2.5,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|FJ2200-END|FJ1440": {
@@ -2176,12 +2051,12 @@
   },
   "penetration|PK:Left medial circumflex femoral artery|FJ3259": {
    "name": "Left medial circumflex femoral artery",
-   "measure": 7.8,
+   "measure": 4.5,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|PK:Left medial circumflex femoral artery|FJ3288": {
    "name": "Left medial circumflex femoral artery",
-   "measure": 6,
+   "measure": 3.9,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|PK:Left posterior intercostal veins|FJ3231": {
@@ -2341,12 +2216,12 @@
   },
   "penetration|PK:Right medial circumflex femoral artery|FJ3152": {
    "name": "Right medial circumflex femoral artery",
-   "measure": 6,
+   "measure": 4,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|PK:Right medial circumflex femoral artery|FJ3365": {
    "name": "Right medial circumflex femoral artery",
-   "measure": 7.8,
+   "measure": 4.4,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|PK:Right posterior circumflex humeral vein|FJ3368": {
@@ -3886,34 +3761,6 @@
    "fraction": 0.009569377990430622,
    "severity": 2.2
   },
-  "stretch|FJ2066-END|hip flexion 120 knee flexion 130": {
-   "name": "Left anterior tibial recurrent artery",
-   "measure": 10,
-   "reason": "triangles stretch beyond 2x at hip flexion 120 knee flexion 130: skin weights jump across the joint; to be smoothed in the motion fixes (stabilisation section 2 A)",
-   "fraction": 0.0031806615776081423,
-   "severity": 2.1
-  },
-  "stretch|FJ2066|hip flexion 120 knee flexion 130": {
-   "name": "Left anterior tibial recurrent artery",
-   "measure": 18,
-   "reason": "triangles stretch beyond 2x at hip flexion 120 knee flexion 130: skin weights jump across the joint; to be smoothed in the motion fixes (stabilisation section 2 A)",
-   "fraction": 0.01355421686746988,
-   "severity": 2.1
-  },
-  "stretch|FJ2131-END|hip flexion 120 knee flexion 130": {
-   "name": "Right anterior tibial recurrent artery",
-   "measure": 12,
-   "reason": "triangles stretch beyond 2x at hip flexion 120 knee flexion 130: skin weights jump across the joint; to be smoothed in the motion fixes (stabilisation section 2 A)",
-   "fraction": 0.004629629629629629,
-   "severity": 2
-  },
-  "stretch|FJ2131|hip flexion 120 knee flexion 130": {
-   "name": "Right anterior tibial recurrent artery",
-   "measure": 16,
-   "reason": "triangles stretch beyond 2x at hip flexion 120 knee flexion 130: skin weights jump across the joint; to be smoothed in the motion fixes (stabilisation section 2 A)",
-   "fraction": 0.012012012012012012,
-   "severity": 2.1
-  },
   "stretch|FJ2212|shoulder flexion 150": {
    "name": "Left anterior circumflex humeral artery",
    "measure": 30,
@@ -4589,16 +4436,6 @@
    "measure": 193,
    "reason": "faces coincide with Left superior epigastric vein: two layers share the same surface; to be offset or one of them removed"
   },
-  "zfight|FJ2164-END|FJ2179-END": {
-   "name": "Right medial plantar artery",
-   "measure": 253,
-   "reason": "原本重疊，零件縮小後超過門檻；下肢，考試後修（2026-11-16 經使用者暫時核准）"
-  },
-  "zfight|FJ2170-END|FJ2167-END": {
-   "name": "Right popliteal artery",
-   "measure": 123,
-   "reason": "原本重疊，零件縮小後超過門檻；下肢，考試後修（2026-11-16 經使用者暫時核准）"
-  },
   "zfight|FJ2178|FJ3615": {
    "name": "Right superficial epigastric vein",
    "measure": 199,
@@ -4703,13 +4540,6 @@
    "name": "Left axillary artery",
    "measure": 118,
    "reason": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項"
-  },
-  "detached|FJ2069-END|hip flexion 120 knee flexion 130": {
-   "name": "Left descending genicular artery",
-   "measure": 42,
-   "reason": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項",
-   "fraction": 0.336,
-   "severity": 17
   },
   "stretch|PK:Left superior root of ansa cervicalis|head extension 35": {
    "name": "Left superior root of ansa cervicalis",
