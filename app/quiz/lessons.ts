@@ -29,6 +29,8 @@ export interface Lesson {
   zh: string;
   /** Only in the chapter map (按章節, app/quiz/chapters.ts): the chapter this lesson belongs to and which part of it this is (a chapter of more than MAX_SIZE structures is cut into parts). */
   chapter?: LessonChapter;
+  /** Only in the map by group (app/quiz/lesson-groups.ts): this lesson is a group of what no other group claims (named 「其他…」); it is never joined to another lesson, so no lesson of another name holds it. */
+  other?: true;
 }
 export interface LessonChapter {id: string; index: number; en: string; zh: string; part: number; parts: number}
 /** A left–right pair is one item of a lesson: `key` is the name without left and right (and the sex of the pelvic copies), `ids` holds the sides that exist. */
@@ -85,7 +87,7 @@ function rangeLabel(catalogue: QuizCatalogue, members: QuizStructure[]): {en: st
  * the next one (named 「A＋B」; the last one joins the one before); a group of more than MAX_SIZE structures is cut into nearly equal parts (「名稱・1/2」). Every structure is in exactly one lesson; the order is the table's. */
 export function groupedLessons(category: QuizCategory, defs: readonly LessonGroupDef[] | undefined, reps: QuizStructure[], repOf: Map<string, {item: LessonItem; rep: QuizStructure}>): Lesson[] {
   if (!defs?.length || !reps.length) return [];
-  const slots = defs.map(def => ({ids: [def.id], zh: [def.zh], en: [def.en], members: [] as QuizStructure[]}));
+  const slots = defs.map(def => ({ids: [def.id], zh: [def.zh], en: [def.en], members: [] as QuizStructure[], other: !!def.rest}));
   for (const s of reps) {
     slots[groupIndexOf(defs, cleanKey(s.name))].members.push(s);
   }
@@ -93,12 +95,14 @@ export function groupedLessons(category: QuizCategory, defs: readonly LessonGrou
   // small groups join the next one, the last small one joins the one before
   for (let i = 0; i < rows.length;) {
     const row = rows[i];
-    if (row.members.length >= MIN_SIZE || rows.length === 1) {i++; continue;}
-    const into = i + 1 < rows.length ? rows[i + 1] : rows[i - 1], first = i + 1 < rows.length;
+    if (row.members.length >= MIN_SIZE || rows.length === 1 || row.other) {i++; continue;}
+    // a small group joins its neighbour, but never the group of 「其他…」 (that one keeps its own name and its own lesson)
+    const next = rows[i + 1], before = rows[i - 1], first = !!next && !next.other;
+    const into = first ? next : before && !before.other ? before : undefined;
+    if (!into) {i++; continue;}
     if (first) {into.ids.unshift(...row.ids); into.zh.unshift(...row.zh); into.en.unshift(...row.en); into.members.unshift(...row.members);}
     else {into.ids.push(...row.ids); into.zh.push(...row.zh); into.en.push(...row.en); into.members.push(...row.members);}
     rows = rows.filter(r => r !== row);
-    if (!first) break;
   }
   const lessons: Lesson[] = []; let number = 0;
   for (const row of rows) {
@@ -108,7 +112,7 @@ export function groupedLessons(category: QuizCategory, defs: readonly LessonGrou
     sizes.forEach((size, i) => {
       const part = members.slice(from, from + size); from += size; number++;
       const tag = sizes.length > 1 ? `${i + 1}/${sizes.length}` : '';
-      lessons.push({key: `${category}-${id}${tag ? `-${i + 1}` : ''}`, category, number, ids: part.map(s => s.id), items: part.map(s => repOf.get(s.id)!.item), en: tag ? `${en} ${tag}` : en, zh: tag ? `${zh}・${tag}` : zh});
+      lessons.push({key: `${category}-${id}${tag ? `-${i + 1}` : ''}`, category, number, ids: part.map(s => s.id), items: part.map(s => repOf.get(s.id)!.item), en: tag ? `${en} ${tag}` : en, zh: tag ? `${zh}・${tag}` : zh, ...(row.other ? {other: true as const} : {})});
     });
   }
   return lessons;
@@ -119,7 +123,7 @@ export function joinSmallLessons(lessons: Lesson[]): Lesson[] {
   const out: Lesson[] = [];
   for (const l of lessons) {
     const last = out[out.length - 1];
-    if (last && last.items.length < MIN_SIZE && l.items.length < MIN_SIZE && last.items.length + l.items.length <= MAX_SIZE)
+    if (last && !last.other && !l.other && last.items.length < MIN_SIZE && l.items.length < MIN_SIZE && last.items.length + l.items.length <= MAX_SIZE)
       out[out.length - 1] = {...last, key: `${last.key}+${l.key}`, ids: [...last.ids, ...l.ids], items: [...last.items, ...l.items], zh: `${last.zh}＋${l.zh}`, en: `${last.en} + ${l.en}`};
     else out.push(l);
   }

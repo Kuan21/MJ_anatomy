@@ -89,6 +89,16 @@ assert.deepEqual(fresh, {}, 'no progress, nothing to do');
     ['neck', 'space', 'carotid triangle', 'neck-triangles'], ['neck', 'space', 'posterior triangle of the neck', 'neck-triangles'], ['head', 'space', 'foramen ovale', 'foramina'],
     ['neck', 'artery', 'superior laryngeal artery', 'neck-arteries'], ['neck', 'artery', 'cricothyroid artery', 'neck-arteries'], ['neck', 'artery', 'superior thyroid artery', 'neck-arteries'], ['head', 'artery', 'internal carotid artery', 'internal'], ['head', 'artery', 'ophthalmic artery', 'internal'],
     ['head', 'muscle', 'orbital part of orbicularis oculi', 'face'], ['neck', 'muscle', 'sternocleidomastoid', 'anterior-neck'], ['neck', 'muscle', 'platysma', 'anterior-neck'], ['head', 'muscle', 'platysma', 'face'],
+    // the extended range (LG-08): everything lands in a group that its name fits, also when 「包括延伸範圍」 is on
+    ['head', 'organ', 'tarsal plate of upper eyelid', 'orbit'], ['head', 'organ', 'corona ciliaris', 'orbit'], ['head', 'organ', 'cornea', 'orbit'], ['head', 'organ', 'lens', 'orbit'], ['head', 'organ', 'optic part of retina', 'orbit'], ['head', 'organ', 'lacrimal sac', 'orbit'], ['head', 'organ', 'nasolacrimal duct', 'orbit'],
+    ['head', 'organ', 'first upper molar tooth', 'oral'], ['head', 'organ', 'gingiva of lower jaw', 'oral'], ['head', 'organ', 'tongue', 'oral'], ['head', 'organ', 'lip', 'oral'], ['head', 'organ', 'accessory parotid gland', 'salivary'],
+    ['head', 'organ', 'major alar cartilage', 'nose'], ['head', 'organ', 'lateral nasal cartilage', 'nose'], ['head', 'organ', 'nasopharynx', 'nose'], ['neck', 'organ', 'oropharynx', 'pharyngeal-space'], ['neck', 'organ', 'laryngopharynx', 'pharyngeal-space'], ['neck', 'organ', 'pharyngeal raphe', 'pharyngeal-space'],
+    ['neck', 'organ', 'hyo-epiglottic ligament', 'larynx'], ['neck', 'organ', 'median thyrohyoid ligament', 'larynx'], ['neck', 'organ', 'cricopharyngeal ligament', 'larynx'], ['neck', 'organ', 'nuchal origin of trapezius', 'nuchal-structures'],
+    ['head', 'bone', 'palatine bone', 'skull'], ['head', 'bone', 'crista galli', 'skull'], ['head', 'bone', 'frontal bone', 'skull'], ['head', 'bone', 'infratemporal crest', 'skull'], ['head', 'bone', 'mandibular fossa', 'skull'], ['head', 'bone', 'ramus of mandible', 'mandible'], ['neck', 'bone', 'posterior arch of atlas', 'hyoid-spine'], ['neck', 'bone', 'groove for vertebral artery', 'hyoid-spine'], ['neck', 'bone', 'carotid tubercle', 'hyoid-spine'], ['neck', 'bone', 'jugular notch', 'hyoid-spine'],
+    ['neck', 'nerve', 'c1 spinal nerve', 'spinal-nerves'], ['neck', 'nerve', 'dorsal ramus of c3 spinal nerve', 'spinal-nerves'], ['neck', 'nerve', 'greater occipital nerve', 'spinal-nerves'], ['neck', 'nerve', 'suboccipital nerve', 'spinal-nerves'], ['head', 'nerve', 'cochlear nerve', 'cranial'], ['head', 'nerve', 'vestibular nerve', 'cranial'], ['head', 'nerve', 'sensory root of trigeminal nerve', 'trigeminal'], ['head', 'nerve', 'anterior division of mandibular nerve', 'trigeminal'],
+    ['neck', 'muscle', 'cervical rotator', 'nuchal-muscles'], ['neck', 'muscle', 'semispinalis capitis', 'nuchal-muscles'], ['neck', 'muscle', 'obliquus capitis inferior', 'nuchal-muscles'], ['neck', 'muscle', 'levator scapulae', 'nuchal-muscles'], ['head', 'muscle', 'temporoparietalis', 'face'], ['head', 'muscle', 'nasalis', 'face'], ['neck', 'muscle', 'aryepiglotticus', 'pharynx'],
+    ['neck', 'artery', 'superficial cervical artery', 'neck-arteries'], ['head', 'artery', 'parietal branch of superficial temporal artery', 'face-arteries'], ['head', 'artery', 'frontal branch of superficial temporal artery', 'face-arteries'],
+    ['head', 'ligament', 'check ligament of lateral rectus', 'eye-ligaments'], ['head', 'joint', 'sphenomandibular ligament', 'joints'], ['neck', 'space', 'suboccipital triangle', 'suboccipital'],
   ];
   for (const [region, category, name, group] of cases) assert.equal(at(region, category, name), group, `${region} ${category}: ${name} → ${group}`);
   // an unknown structure goes to the group named "other…", never into a group its name does not fit
@@ -98,6 +108,14 @@ assert.deepEqual(fresh, {}, 'no progress, nothing to do');
     assert.equal(new Set(defs.map(d => d.id)).size, defs.length, `${region} ${category}: group ids are unique`);
     assert.equal(new Set(defs.map(d => d.zh)).size, defs.length, `${region} ${category}: group names are unique`);
   }
+}
+// the group of 「其他…」 is never joined to another group, so no lesson holds structures that its name does not fit
+{
+  const mk = (id, name, system, y) => ({id, name, chinese: name, system, side: 'midline', sections: ['skull'], meshIds: [id], bounds: [[0, y, 0], [.01, y + .01, .01]], source: 'BodyParts3D'});
+  const bank = {version: 1, region: 'head-neck', packages: [], structures: [mk('a', 'Choroid plexus of cerebral hemisphere', 'nervous', 1), mk('b', 'C1 spinal nerve', 'nervous', .9), mk('c', 'Greater occipital nerve', 'nervous', .8)]};
+  const cut = L.buildLessons(bank, settings, undefined, {region: 'neck'}).filter(l => l.category === 'nerve');
+  assert.deepEqual(cut.map(l => l.zh), ['脊神經與頸神經叢', '其他神經'], 'a small group of 「其他…」 stays on its own');
+  assert.equal(cut.find(l => l.zh === '其他神經').other, true);
 }
 // small lessons of different kinds next to each other are joined (one ligament, three joints, one vein), as long as the result holds at most MAX_SIZE
 {
