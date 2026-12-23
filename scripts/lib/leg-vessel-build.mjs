@@ -14,6 +14,7 @@ import {tube} from './nerve-schematics.mjs';
 const root = new URL('../../', import.meta.url);
 export const SIDES = [{w: 'Left', s: 'left', sx: 1}, {w: 'Right', s: 'right', sx: -1}];
 const STEP = .003;
+const PATCH_BONES = {'anterior-tibial-recurrent-artery': ['tibialis anterior'], 'plantar-arch': ['fibularis longus']};
 const TOES = ['big toe', 'second toe', 'third toe', 'fourth toe', 'little toe'];
 const ang = (a, b) => Math.acos(Math.max(-1, Math.min(1, (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) / ((len(a) * len(b)) || 1)))) * 180 / Math.PI;
 /** Guide meshes end in a cap whose centre can sit off the axis: drop end points that turn back (a hook), then smooth lightly with both ends fixed. */
@@ -187,7 +188,9 @@ export function buildTree(tree = loadTree(), {world, quiet = true, only = null, 
       const n = line.length, r0 = v.calibreMm[0] / 2000, r1 = v.calibreMm[1] / 2000, radii = line.map((_, i) => r0 + (r1 - r0) * (n > 1 ? i / (n - 1) : 0));
       const lo = [0, 1, 2].map(a => Math.min(...line.map(p => p[a])) - .03), hi = [0, 1, 2].map(a => Math.max(...line.map(p => p[a])) + .03);
       const soft = nerveMeshes.filter(n => { const m = nerveOf(n); return m.lo[0] < hi[0] && m.hi[0] > lo[0] && m.lo[1] < hi[1] && m.hi[1] > lo[1] && m.lo[2] < hi[2] && m.hi[2] > lo[2]; }).map(nerveOf);
-      const cleared = clearBones(line, radii, bones, {pin: joined ? [0, line.length - 1] : [0], soft});
+      // the atlas files the tibialis anterior and fibularis longus meshes as bone (the viewer corrects that, the stability check counts them as bone): the vessels that pass them keep 1.3 mm more clearance
+      const patches = (PATCH_BONES[v.id] ?? []).flatMap(n => w.find(`${S.w} ${n}`).filter(e => e.system === 'skeletal').map(e => { const g = e.load(), m = meshOf(g.positions, g.indices); return {name: `${S.w} ${n} (bone surface)`, positions: m.positions, indices: m.indices, lo: m.lo, hi: m.hi, mesh: m, extra: .0013}; }));
+      const cleared = clearBones(line, radii, bones.concat(patches), {pin: joined ? [0, line.length - 1] : [0], soft});
       const path = cleared.line;
       built.set(v.id, {path, radii});
       const pts = path.filter((_, i) => i % 2 === 0 || i === path.length - 1);
