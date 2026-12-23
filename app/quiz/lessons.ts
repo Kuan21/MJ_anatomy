@@ -87,7 +87,9 @@ export function groupedLessons(category: QuizCategory, defs: readonly LessonGrou
   if (!defs?.length || !reps.length) return [];
   const slots = defs.map(def => ({ids: [def.id], zh: [def.zh], en: [def.en], members: [] as QuizStructure[]}));
   for (const s of reps) {
-    const name = cleanKey(s.name), at = defs.findIndex(d => d.test.test(name));
+    const name = cleanKey(s.name);
+    let at = defs.findIndex(d => !d.rest && d.test.test(name));
+    if (at < 0) at = defs.findIndex(d => d.rest);
     slots[at < 0 ? slots.length - 1 : at].members.push(s);
   }
   let rows = slots.filter(r => r.members.length);
@@ -113,6 +115,18 @@ export function groupedLessons(category: QuizCategory, defs: readonly LessonGrou
     });
   }
   return lessons;
+}
+
+/** Across the kinds: lessons of fewer than MIN_SIZE structures next to each other (a kind with one ligament, the three joints, the single vein) are joined into one lesson, named 「A＋B」, as long as it holds at most MAX_SIZE. */
+export function joinSmallLessons(lessons: Lesson[]): Lesson[] {
+  const out: Lesson[] = [];
+  for (const l of lessons) {
+    const last = out[out.length - 1];
+    if (last && last.items.length < MIN_SIZE && l.items.length < MIN_SIZE && last.items.length + l.items.length <= MAX_SIZE)
+      out[out.length - 1] = {...last, key: `${last.key}+${l.key}`, ids: [...last.ids, ...l.ids], items: [...last.items, ...l.items], zh: `${last.zh}＋${l.zh}`, en: `${last.en} + ${l.en}`};
+    else out.push(l);
+  }
+  return out.map((l, i) => ({...l, number: i + 1}));
 }
 
 /** Every structure that can be asked (the same bank as levels 1 and 3) is in exactly one lesson. `settings.categories` only chooses which lessons are listed. */
@@ -142,7 +156,7 @@ export function buildLessons(catalogue: QuizCatalogue, settings: QuizSettings, r
         en: named?.en ?? `${category.english} ${number}${section ? ` · ${section.en}` : ''}`, zh: named?.zh ?? `${category.label} ${number}${section ? `・${section.zh}` : ''}`});
     });
   }
-  return lessons.filter(l => shown.includes(l.category));
+  return (groups && merge ? joinSmallLessons(lessons.filter(l => shown.includes(l.category))) : lessons.filter(l => shown.includes(l.category)));
 }
 
 /** Card fields that can serve as a location line, best first. A structure without any of them gets no location line (nothing is invented). */
