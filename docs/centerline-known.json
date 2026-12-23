@@ -56,11 +56,6 @@
    "measure": 7.8,
    "reason": "the centreline of the branch does not reach the wall of its parent (measured on the meshes as they are): the branch is joined by a connector piece or has a gap in the source mesh; to be closed in the vessel rebuilds"
   },
-  "link|Right deep femoral artery": {
-   "name": "Right deep femoral artery",
-   "measure": 7.1,
-   "reason": "the centreline of the branch does not reach the wall of its parent (measured on the meshes as they are): the branch is joined by a connector piece or has a gap in the source mesh; to be closed in the vessel rebuilds"
-  },
   "link|Right femoral artery": {
    "name": "Right femoral artery",
    "measure": 6.6,
