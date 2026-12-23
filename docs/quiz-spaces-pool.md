@@ -123,8 +123,16 @@
 
 - 頸前三角（Anterior triangle of the neck），undefined；交會距離 0.0545 公尺
 
-### 題庫裡畫得出來的邊界、頂與底構造不到兩個，或所列邊界、頂與底項目有一半以上題庫沒有（3 個空間）
+### 題庫裡畫得出來的邊界、頂與底構造不到兩個，或所列邊界、頂與底項目有一半以上題庫沒有（5 個空間）
 
 - 坐骨小孔（Lesser sciatic foramen），下肢；畫得出：Hip bone (ischium)、Obturator internus；題庫沒有：Spine of ischium、Ischial tuberosity、Pudendal nerve、Internal pudendal artery、Internal pudendal vein、Nerve to obturator internus
 - 坐骨肛門窩（Ischioanal fossa），下肢；畫得出：Obturator internus、Hip bone (ischium)、Gluteus maximus；題庫沒有：External anal sphincter、Ischial tuberosity、Superficial transverse perineal muscle、Perineal membrane、Levator ani (puborectalis, pubococcygeus, iliococcygeus)、Pudendal nerve、Internal pudendal artery、Internal pudendal vein
 - 喉室（Laryngeal ventricle），undefined；畫得出：無；題庫沒有：Vestibular fold、Vocal fold
+- 口腔前庭（Oral vestibule），undefined；畫得出：Orbicularis oris、Buccinator、Buccal nerve；題庫沒有：Lip、Gingiva of upper jaw、Gingiva of lower jaw
+- 喉口（Laryngeal inlet），undefined；畫得出：Aryepiglotticus、Internal branch of superior laryngeal nerve；題庫沒有：Epiglottis、Arytenoid cartilage、Corniculate cartilage、Cuneiform cartilage
+
+### 題庫裡沒有任何一項通過的內容物可以畫出（3 個空間）
+
+- 軟顎（Soft palate），undefined；畫得出：Palatine bone (hard palate)、Levator veli palatini、Tensor veli palatini、Palatoglossus、Palatopharyngeus、Uvular muscle；題庫沒有：Tongue、Palatine tonsil
+- 咽門（Fauces），undefined；畫得出：Palatoglossus、Palatopharyngeus、Uvular muscle；題庫沒有：Tongue、Palatine tonsil
+- 鼻腔（Nasal cavity），undefined；畫得出：Ethmoid、Vomer、Nasal bone、Maxilla、Palatine bone、Inferior nasal concha、Sphenoid bone、Lacrimal bone；題庫沒有：Septal nasal cartilage、Nasal mucosa
