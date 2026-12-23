@@ -823,9 +823,9 @@ Object.assign(CARD_EXTRAS, {
   },
   'iliotibial tract': {
     位置: e('沿大腿外側走行的一條粗厚縱行筋膜帶，是闊筋膜在外側增厚的部分', 'A thick longitudinal band of fascia down the outer thigh, formed by thickening of the fascia lata'),
-    附著: e('上方起於髂嵴外唇，並接受闊筋膜張肌與臀大肌大部分纖維的止點；下方止於脛骨外髁前外側的蓋迪結節（Gerdy 結節）', 'Begins from the outer lip of the iliac crest and receives the insertions of tensor fasciae latae and most of gluteus maximus; ends on the anterolateral tubercle of the lateral tibial condyle (Gerdy tubercle)'),
+    附著: e('上方起於髂脊外唇，並接受闊筋膜張肌與臀大肌大部分纖維的止點；下方止於脛骨外髁前外側的蓋迪結節（Gerdy 結節）', 'Begins from the outer lip of the iliac crest and receives the insertions of tensor fasciae latae and most of gluteus maximus; ends on the anterolateral tubercle of the lateral tibial condyle (Gerdy tubercle)'),
     作用: e('在站立與行走時把骨盆與膝外側穩定在一起，防止骨盆向對側下垂；膝伸直時位在膝關節軸前方，屈曲超過約三十度後移到軸後方，協助伸與屈的穩定', 'Steadies the pelvis on the outer knee in standing and walking and stops the pelvis dropping to the opposite side; it lies in front of the knee axis when the knee is straight and moves behind it beyond about thirty degrees of flexion'),
-    神經支配: e('其上的肌肉由臀上神經（闊筋膜張肌）與臀下神經（臀大肌）支配', 'Its muscles are supplied by the superior gluteal nerve (tensor fasciae latae) and the inferior gluteal nerve (gluteus maximus)'),
+    神經支配: e('其上的肌肉由上臀神經（闊筋膜張肌）與下臀神經（臀大肌）支配', 'Its muscles are supplied by the superior gluteal nerve (tensor fasciae latae) and the inferior gluteal nerve (gluteus maximus)'),
   },
   'long plantar ligament': {
     位置: e('足底最長的韌帶，位在足底淺層，從後方的跟骨一直延伸到足前部', 'The longest ligament of the foot, lying superficially in the sole and running from the heel bone to the front of the foot'),
