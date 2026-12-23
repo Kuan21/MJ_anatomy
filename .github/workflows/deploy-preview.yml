@@ -33,7 +33,7 @@ jobs:
           # A base without the file (the pull request that introduces it) takes the full lane.
           fast=false
           if git rev-parse --verify -q HEAD^2 > /dev/null && git show HEAD^1:scripts/ci-scope.mjs > "$RUNNER_TEMP/ci-scope.mjs" 2> /dev/null; then
-            git -c core.quotepath=off diff --name-status -z HEAD^1 HEAD | node "$RUNNER_TEMP/ci-scope.mjs" > "$RUNNER_TEMP/scope.txt" && fast=$(sed -n 's/^fast=//p' "$RUNNER_TEMP/scope.txt" | tail -n 1)
+            git -c core.quotepath=off diff --raw -z HEAD^1 HEAD | node "$RUNNER_TEMP/ci-scope.mjs" > "$RUNNER_TEMP/scope.txt" && fast=$(sed -n 's/^fast=//p' "$RUNNER_TEMP/scope.txt" | tail -n 1)
           fi
           [ "$fast" = "true" ] || fast=false
           echo "fast=$fast" >> "$GITHUB_OUTPUT"
@@ -87,6 +87,8 @@ jobs:
     needs: [scope, check, motion, vessels, site]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
     steps:
       - name: Gate (no parallel job may have failed)
         run: |
@@ -99,6 +101,10 @@ jobs:
           fi
           echo "gate passed (docs fast lane: ${fast:-false})"
       - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        if: needs.scope.outputs.fast == 'true'
+        with:
+          node-version: 24
       - name: Document checks (docs fast lane)
         if: needs.scope.outputs.fast == 'true'
         run: |
