@@ -362,7 +362,11 @@ const VEINS={
  //                            with the supraorbital nerve under the roof to the supraorbital notch;
  //   posterior / anterior ethmoidal artery  from the medial part of the course; medially, between the superior oblique and the medial rectus, to the
  //                            ethmoidal foramen of the same name with the nerve of the same name;
- //   supratrochlear artery    terminal branch; leaves the orbit at its upper medial corner with the supratrochlear nerve and turns up onto the forehead;
+ //   supratrochlear artery    terminal branch; leaves the orbit at its upper medial corner with the supratrochlear nerve and turns up onto the forehead.
+ //                            In this atlas the end of the ophthalmic artery lies inside the bone above the medial roof, so the branch starts in the
+ //                            orbit just under the roof below it (within the 6 mm joint tolerance of scripts/check-centerlines.mjs, its first point a
+ //                            little into the roof), runs forward under the roof, turns over the medial part of the supraorbital margin above the
+ //                            trochlea and climbs on the front of the frontal bone; it does not cross the frontal sinus (使用者 2026-12-23).
  //   infraorbital artery      not a branch of the ophthalmic artery: it comes from the third part of the maxillary artery in the pterygopalatine fossa;
  //                            here it begins at the inferior orbital fissure and runs with the infraorbital nerve, on its lateral side, through the
  //                            groove and canal to the infraorbital foramen (the part from the maxillary artery is in the main view).
@@ -375,7 +379,7 @@ const VEINS={
   'supraorbital-artery':{radius:[.45,.45],touch:[OA,'FJ3394','FJ1325','FJ1290','FJ3200'],paths:[[[17.3,17.6,-29],[16.1,18.5,-27.3],[15,19.3,-25.6],[13.9,19.8,-24],[12.8,20.2,-22.4],[11.7,20.4,-20.8],[10.6,20.5,-19.2],[9.6,20.7,-17.6],[8.8,21,-15.9],[8,21.4,-14.2],[7.2,21.9,-12.4],[6.5,22.6,-10.5],[5.8,23.2,-8.6],[5.2,23.9,-6.8],[4.6,24.6,-4.9],[4.2,25,-2.9],[3.9,25.5,-0.9],[3.7,25.8,1],[3.7,25.9,2.9],[3.6,26,4.7],[3.6,26,6.7],[3.7,25.8,8.8],[3.7,25.6,10.9],[3.8,25.5,13],[4,25.9,15.1],[4.2,26.5,17.1],[4.3,27.7,18.5],[4.4,29,19.7],[4.4,30.5,20.6],[4.4,32.3,21],[4.3,34.2,21.5],[4.3,36,21.9]]]},
   'posterior-ethmoidal-artery':{radius:[.35,.35],touch:[OA,'FJ1315','FJ3199','FJ3200'],paths:[[[17.2,16.9,-18.6],[18.3,14.9,-18.4],[19.2,13.2,-18.1],[20.2,11.8,-17.8],[22,11,-17.4]]]},
   'anterior-ethmoidal-artery':{radius:[.4,.4],touch:[OA,'FJ1283','FJ3199','FJ3200'],paths:[[[17.6,19,-12],[18.4,17.1,-11.7],[19.1,15.4,-11.4],[19.6,13.6,-11.1],[20.5,11.9,-10.8],[22.2,10.8,-10.4]]]},
-  'supratrochlear-artery':{radius:[.45,.45],touch:[OA,'FJ1326','FJ3200'],paths:[[[17.3,25,10],[17.4,25.3,12],[17.5,25.5,14],[17.9,25.8,15.8],[18.2,26.2,17.5],[18.6,26.9,19],[19,28.2,20.3],[19.4,29.5,21.5],[19.7,31.3,22.2],[19.9,33.1,22.8],[20.2,35,23.4]]]},
+  'supratrochlear-artery':{radius:[.45,.45],touch:[OA,'FJ1326','FJ3200'],paths:[[[14.5,20.7,1.4],[13.5,19.5,0],[14.2,18.1,6],[14.5,17.8,10],[14.5,17.7,13],[14.4,17.8,16],[14.5,18.6,18.4],[14.7,19.8,19.6],[15,21.5,21.4],[15.5,23.5,22.6],[16,26,23.6],[16.5,29,24.6],[17,32,25.3],[17.3,35,25.6]]]},
   'infraorbital-artery':{radius:[.5,.5],touch:[INFRAORBITAL,'FJ3269','FJ3394','FJ3287','FJ3273'],paths:[infraorbitalCourse.map(([x,y,z])=>[x+1.1,y-.3,z])]},
  };
  const builtTubes={};

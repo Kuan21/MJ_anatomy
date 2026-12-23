@@ -2,14 +2,16 @@
 // posterior and anterior ethmoidal, supratrochlear) and the infraorbital artery, schematic round tubes, left and right.
 // The courses are the ones built for the eye detail atlas (scripts/build-eye-atlas.mjs, written to public/models/eye/eye-atlas.json as `fitted[id].course`,
 // left orbit, metres): there they are placed between the muscles, nerves, veins and bones of the orbit, which are the same BodyParts3D meshes as here,
-// and each starts inside the ophthalmic artery. The right side is the mirror image (the atlas orbit is symmetric).
+// and each starts inside the ophthalmic artery, except the supratrochlear artery: the end of the ophthalmic artery lies inside the bone above the medial
+// roof of the orbit in this atlas, so that branch starts in the orbit just below it (within the joint tolerance of scripts/check-centerlines.mjs), leaves
+// the orbit over the medial part of the supraorbital margin and climbs on the front of the frontal bone (使用者 2026-12-23: it does not cross the frontal sinus). The right side is the mirror image (the atlas orbit is symmetric).
 // The infraorbital artery is a branch of the third part of the maxillary artery, not of the ophthalmic artery: here it starts on the last ring of the
 // maxillary artery as eca-branches.mjs draws it (in the pterygopalatine fossa), goes up through the inferior orbital fissure to where the eye atlas course
 // begins, and then follows that course with the infraorbital nerve through the groove and canal to the infraorbital foramen. Only the short part from the
 // maxillary artery to the fissure is pushed clear of the bones with the rest.
 // Every path is pushed off the bone surfaces it runs close to (relax of eca-branches.mjs). The parts that lie deeper in a bone stay where they are: the skull meshes
-// have no open canals or foramina (ethmoidal foramina, infraorbital canal), and the end of the ophthalmic artery in this atlas, where the supratrochlear and
-// supraorbital arteries start, lies behind the anterior wall of the frontal sinus. Those stretches are listed in docs/stability-known.json, like the nerves they run with.
+// have no open canals or foramina (ethmoidal foramina, infraorbital canal), and the first branches start at the optic canal. Those stretches are listed in
+// docs/stability-known.json, like the nerves they run with (使用者 2026-12-23 批准).
 import fs from 'node:fs';
 import {BRANCHES, SIDES, SOLIDS, buildBranches, spline, relax, roundTube, SIDES_OF_TUBE} from './eca-branches.mjs';
 

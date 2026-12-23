@@ -78,7 +78,7 @@ const expected = {
     plain: ['Right atrium', 'Right ventricle', 'Left atrium', 'Left ventricle', 'Right coronary artery', 'Left coronary artery', 'Anterior interventricular artery', 'Circumflex artery', 'Great cardiac vein', 'Middle cardiac vein', 'Coronary sinus', 'Superior vena cava', 'Inferior vena cava', 'Pulmonary trunk', 'Ascending aorta', 'Anterior papillary muscle of right ventricle', 'Posterior papillary muscle of left ventricle'],
   },
   'head-neck': {
-    count: [520, 980],   // 963 with the 16 orbital arteries (PR 752): limit 960 -> 980 隨 PR 752 交使用者審核，批准前不合併；948 after the extension scope (PR 739): limit 900 -> 960 使用者 2026-12-22 批准；887 with the seventh batch of bone-surface marks; limit 840 -> 900 使用者 2026-12-21 批准（PR 709）   // the atlas, face and neck packages plus the head-and-neck structures of the course-summary package (including the bone-surface marks of the skull)
+    count: [520, 980],   // 963 with the 16 orbital arteries (PR 752): limit 960 -> 980 使用者 2026-12-23 批准（PR 752）；948 after the extension scope (PR 739): limit 900 -> 960 使用者 2026-12-22 批准；887 with the seventh batch of bone-surface marks; limit 840 -> 900 使用者 2026-12-21 批准（PR 709）   // the atlas, face and neck packages plus the head-and-neck structures of the course-summary package (including the bone-surface marks of the skull)
     names: ['Maxilla', 'Temporal bone', 'Sternocleidomastoid', 'Masseter', 'Temporalis', 'Optic nerve (II)', 'Facial nerve (VII)', 'Vagus nerve (X)', 'External carotid artery', 'Internal jugular vein', 'Vertebral artery', 'Sclera', 'Lens'],
     plain: ['Frontal bone', 'Mandible', 'Occipital bone', 'Hyoid bone', 'Atlas', 'Axis', 'Tongue', 'Thyroid cartilage', 'Epiglottis'],
   },
@@ -233,7 +233,7 @@ for (const regionId of Object.keys(QUIZ_REGIONS)) {
   assert.equal(correct.answers[0].correct, true); assert.equal(recordAnswer(correct, 0, 'wrong'), correct);
   assert.deepEqual(retryMistakes(recordAnswer(correct, 1, sample.queue[0])), {queue: [sample.queue[1]], answers: []});
   // the head and neck hold the facial muscles (9 MB compressed) and about 440 structures in all (22 MB; one question loads one system and the skeleton, at most 14 MB, checked in scripts/test-quiz-headneck.mjs); the brain has about 420 meshes (13 MB compressed in all); a brain question loads one side and only the structures it draws (at most 8 MB, checked in scripts/test-quiz-brain.mjs)
-  // head-neck: 24.3 MB with the course-summary package's head-and-neck structures (about 2.5 MB of them), 29.1 MB with the bone-surface marks of the skull (about 140 thin patches); 30.42 MB with the seventh batch of bone-surface marks (limit 30 -> 32 MB, 使用者 2026-12-21 批准（PR 709）); 32.01 MB with the 16 orbital arteries (limit 32 -> 33 MB, 隨 PR 752 交使用者審核，批准前不合併); the whole-body anatomy is several times this
+  // head-neck: 24.3 MB with the course-summary package's head-and-neck structures (about 2.5 MB of them), 29.1 MB with the bone-surface marks of the skull (about 140 thin patches); 30.42 MB with the seventh batch of bone-surface marks (limit 30 -> 32 MB, 使用者 2026-12-21 批准（PR 709）); 32.01 MB with the 16 orbital arteries (limit 32 -> 33 MB, 使用者 2026-12-23 批准（PR 752）); the whole-body anatomy is several times this
   assert.ok(catalogue.packages.reduce((n, p) => n + p.gzipBytes, 0) < (regionId === 'brain' ? 14e6 : regionId === 'head-neck' ? 33e6 : regionId === 'abdomen' ? 12e6 : 8e6), `${regionId}: quiz must not download the whole-body anatomy`);
   total += catalogue.structures.length;
 }
