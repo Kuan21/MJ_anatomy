@@ -45,13 +45,16 @@ for (const name of ['check', 'motion', 'vessels']) {
   assert.match(job(name), /needs: scope/, `${name} waits for the scope`);
   assert.match(job(name), /if: needs\.scope\.outputs\.fast != 'true'/, `${name} is skipped in the fast lane`);
 }
-const build = job('build');
-assert.match(build, /needs: \[scope, check, motion, vessels\]/, '`build` waits for every job');
+const build = job('build'), site = job('site');
+assert.match(build, /needs: \[scope, check, motion, vessels, site\]/, '`build` waits for every job, the site included');
 assert.match(build, /if: \$\{\{ !cancelled\(\) \}\}/, '`build` still runs when a job failed, so that it can fail itself (a skipped required check would count as passed)');
-for (const r of ['needs.scope.result', 'needs.check.result', 'needs.motion.result', 'needs.vessels.result']) assert.ok(build.includes(r), `the gate reads ${r}`);
+for (const r of ['needs.scope.result', 'needs.check.result', 'needs.motion.result', 'needs.vessels.result', 'needs.site.result']) assert.ok(build.includes(r), `the gate reads ${r}`);
 assert.match(build, /!= "success"[\s\S]*exit 1/, 'the gate fails on anything but success');
-for (const heavy of ['npm run build -- --base /MJ_anatomy/', 'actions/upload-pages-artifact', 'Build the Cloudflare version', 'Upload to Cloudflare Pages'])
-  assert.ok(build.split('\n').some((l, i, a) => l.includes(heavy) && /needs\.scope\.outputs\.fast != 'true'/.test(a.slice(Math.max(0, i - 1), i + 2).join('\n'))), `${heavy} is skipped in the fast lane`);
+// the site is built after the checks, only when they all passed and it is not the fast lane; its steps keep their own lines (a step is never held back by a condition of its own)
+assert.match(site, /needs: \[scope, check, motion, vessels\]/, 'the site waits for every check job');
+assert.match(site, /if: needs\.scope\.outputs\.fast != 'true'/, 'and is skipped in the fast lane');
+for (const step of ['- run: npm run build -- --base /MJ_anatomy/', 'actions/upload-pages-artifact@v4', 'Build the Cloudflare version', 'Upload to Cloudflare Pages']) assert.ok(site.includes(step), `${step} is a step of the site job`);
+assert.ok(!build.includes('upload-pages-artifact') && !build.includes('wrangler') && !build.includes('npm run build'), '`build` builds nothing itself');
 for (const cmd of ['npm run check -- --shard=${{ matrix.shard }}/3', 'npm run check -- --prepare', 'npm run check:motion', 'npm run check:vessels:accept']) assert.ok(wf.includes(cmd), cmd);
 assert.match(wf, /deploy:[\s\S]*needs: build/, 'the deploy still waits for `build`');
 assert.match(wf, /concurrency:\n  group: pages-\$\{\{ github\.ref \}\}\n  cancel-in-progress: true/, 'the concurrency is unchanged');

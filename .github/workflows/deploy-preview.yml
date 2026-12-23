@@ -81,10 +81,10 @@ jobs:
       - run: npm run check -- --prepare
       - run: npm run check:vessels
       - run: npm run check:vessels:accept
-  # 3. `build` (the required check, the job name auto-merge waits for): it only goes on when every job above passed (a failed or cancelled job fails it; a skipped job counts only in the docs fast lane),
-  #    then builds the site, the Cloudflare version and the Pages artifact exactly as before.
+  # 3. `build` (the required check, the job name auto-merge waits for): it passes only when every job above passed (a failed or cancelled job fails it; a skipped job counts only in the docs fast lane).
+  #    In the fast lane it also runs the document checks. The site itself is built by the `site` job below, after the checks, exactly as before.
   build:
-    needs: [scope, check, motion, vessels]
+    needs: [scope, check, motion, vessels, site]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     steps:
@@ -93,8 +93,8 @@ jobs:
           fast="${{ needs.scope.outputs.fast }}"
           if [ "${{ needs.scope.result }}" != "success" ]; then echo "The scope job did not pass: ${{ needs.scope.result }}"; exit 1; fi
           if [ "$fast" != "true" ]; then
-            for r in "check=${{ needs.check.result }}" "motion=${{ needs.motion.result }}" "vessels=${{ needs.vessels.result }}"; do
-              if [ "${r#*=}" != "success" ]; then echo "A check job did not pass: ${r}"; exit 1; fi
+            for r in "check=${{ needs.check.result }}" "motion=${{ needs.motion.result }}" "vessels=${{ needs.vessels.result }}" "site=${{ needs.site.result }}"; do
+              if [ "${r#*=}" != "success" ]; then echo "A job did not pass: ${r}"; exit 1; fi
             done
           fi
           echo "gate passed (docs fast lane: ${fast:-false})"
@@ -106,27 +106,29 @@ jobs:
           node scripts/registry.mjs check
           node scripts/check-zh.mjs
           node scripts/check-no-notes.mjs
-      - if: needs.scope.outputs.fast != 'true'
-        uses: ./.github/actions/setup-build
+  # 4. The site: built only when every check job passed, with the same steps as before (GitHub Pages with --base /MJ_anatomy/, the Pages artifact, then the Cloudflare version and its upload on main).
+  site:
+    needs: [scope, check, motion, vessels]
+    if: needs.scope.outputs.fast != 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup-build
         id: setup
-      - if: needs.scope.outputs.fast != 'true'
-        run: npm run build -- --base /MJ_anatomy/
+      - run: npm run build -- --base /MJ_anatomy/
       - name: Save step cache
-        if: needs.scope.outputs.fast != 'true' && success() && hashFiles('.step-cache/INDEX') != '' && steps.setup.outputs.step-cache-matched-key != format('step-cache-v1-{0}', hashFiles('.step-cache/INDEX'))
+        if: success() && hashFiles('.step-cache/INDEX') != '' && steps.setup.outputs.step-cache-matched-key != format('step-cache-v1-{0}', hashFiles('.step-cache/INDEX'))
         uses: actions/cache/save@v4
         with:
           path: .step-cache
           key: step-cache-v1-${{ hashFiles('.step-cache/INDEX') }}
-      - if: needs.scope.outputs.fast != 'true'
-        uses: actions/configure-pages@v5
-      - if: needs.scope.outputs.fast != 'true'
-        uses: actions/upload-pages-artifact@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
       # The Cloudflare Pages version (intro page at /, the app at /app/) is made from the same, already checked, generated files and uploaded with wrangler (Cloudflare does not build it:
       # a build there runs out of time). Nothing above changes: the GitHub Pages artifact is `dist`, built with --base /MJ_anatomy/. On main a problem here never stops the GitHub Pages deploy.
       - name: Build the Cloudflare version
-        if: needs.scope.outputs.fast != 'true'
         continue-on-error: ${{ github.ref == 'refs/heads/main' }}
         run: |
           npx vite build --base /app/ --outDir ../dist-cf/app --emptyOutDir
@@ -137,7 +139,7 @@ jobs:
       # Only on main (a push, or a manual run on main); never on a pull request. Without the two secrets (a fork, a repository without them) the step ends quietly. A failure here is reported but does not fail the job.
       # The secrets only reach this step as environment variables; nothing prints them and the step does not trace commands. Only the result and the error lines are printed, never file names.
       - name: Upload to Cloudflare Pages
-        if: needs.scope.outputs.fast != 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && hashFiles('dist-cf/index.html') != ''
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && hashFiles('dist-cf/index.html') != ''
         continue-on-error: true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
