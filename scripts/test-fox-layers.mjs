@@ -13,4 +13,7 @@ assert.ok(Number(walker) < Math.min(...buttonZ), `the walker (z ${walker}) is un
 const loadFail = /@media\(max-width:767px\)\{\.load-fail\{bottom:calc\((\d+)px/.exec(globals)?.[1];
 assert.ok(loadFail, 'the notice of a failed load has its own place on a phone');
 assert.ok(Number(loadFail) >= 124, `above the buttons (top at 100 px) and the filter chip (up to 116 px): ${loadFail}`);
+const tablet = /@media\(min-width:768px\) and \(max-width:1100px\)\{\.load-fail\{left:(\d+)px/.exec(globals)?.[1];
+assert.ok(tablet && Number(tablet) >= 296, `on a tablet the notice sits right of the left panel (it ends at 278 px): ${tablet}`);
+assert.match(globals, /@media\(min-width:768px\)\{\.workspace-credit\{position:relative;z-index:8\}\}/, 'the credit link of the tablet and the desktop is above the walker');
 console.log('Fox layers passed: the walker is under the controls, the load notice is above the phone buttons.');
