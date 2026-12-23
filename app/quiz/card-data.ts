@@ -799,6 +799,135 @@ Object.assign(CARD_EXTRAS, {
 });
 // ===== B06 end =====
 
+// ===== N01 begin: ligaments, membranes, cartilages and intervertebral disks that only had the generic card (card batch N01). Standard anatomy only; a field we are not sure of stays out. =====
+Object.assign(CARD_EXTRAS, {
+  'check ligament of lateral rectus': {
+    位置: e('外直肌肌鞘向外側延伸出的一片筋膜帶，位在眼眶外側壁與眼球外側之間', 'A band of fascia extending from the sheath of lateral rectus to the lateral wall of the orbit, beside the outer side of the eyeball'),
+    附著: e('一端連外直肌的肌鞘，另一端附著於眶外側壁（顴骨的眶面）', 'One end joins the sheath of lateral rectus and the other attaches to the lateral wall of the orbit (the orbital surface of the zygomatic bone)'),
+    作用: e('限制眼球過度外轉，並把外直肌的拉力分散給眼眶筋膜，使眼球轉動時位置穩定', 'Limits over-rotation of the eye outwards and spreads the pull of lateral rectus into the orbital fascia so the globe stays steady as it turns'),
+  },
+  'check ligament of medial rectus': {
+    位置: e('內直肌肌鞘向內側延伸出的一片筋膜帶，位在眼眶內側壁與眼球內側之間', 'A band of fascia extending from the sheath of medial rectus to the medial wall of the orbit, beside the inner side of the eyeball'),
+    附著: e('一端連內直肌的肌鞘，另一端附著於眶內側壁（淚骨）', 'One end joins the sheath of medial rectus and the other attaches to the medial wall of the orbit (the lacrimal bone)'),
+    作用: e('限制眼球過度內轉，並把內直肌的拉力分散給眼眶筋膜，使眼球轉動時位置穩定', 'Limits over-rotation of the eye inwards and spreads the pull of medial rectus into the orbital fascia so the globe stays steady as it turns'),
+  },
+  'interosseous membrane of forearm': {
+    位置: e('張在橈骨與尺骨骨幹之間的堅韌纖維膜，把前臂分成前方（屈肌）與後方（伸肌）兩個區室', 'A tough fibrous sheet stretched between the shafts of the radius and ulna, dividing the forearm into anterior (flexor) and posterior (extensor) compartments'),
+    附著: e('附著於橈骨與尺骨相對的骨間緣；大部分纖維由橈骨斜向下內方走向尺骨', 'Attached to the facing interosseous borders of the radius and ulna; most fibres run obliquely downwards and medially from the radius to the ulna'),
+    作用: e('把落在橈骨上的力量（例如手撐地時由腕傳來的衝擊）轉給尺骨，並提供前臂深層肌肉的附著面；上方的缺口與下方的小孔供骨間後動脈與骨間前動脈的分支通過', 'Passes force received by the radius (for example a fall on the hand) to the ulna and gives attachment to deep forearm muscles; a gap above and a small opening below let the posterior and anterior interosseous vessels pass through'),
+  },
+  'interosseous membrane of leg': {
+    位置: e('張在脛骨與腓骨骨幹之間的纖維膜，把小腿前、後兩個區室分開', 'A fibrous sheet between the shafts of the tibia and fibula, separating the anterior and posterior compartments of the leg'),
+    附著: e('附著於脛骨與腓骨相對的骨間緣；纖維主要由脛骨斜向下外方走向腓骨', 'Attached to the facing interosseous borders of the tibia and fibula; its fibres mainly run obliquely downwards and laterally from the tibia to the fibula'),
+    作用: e('連結兩骨並分擔力量，同時提供脛前肌、伸趾長肌與脛後肌等的附著面；上部的開口讓脛前動脈與靜脈由後側進入前側區室', 'Binds the two bones together, shares load between them and gives origin to tibialis anterior, extensor digitorum longus and tibialis posterior; an opening in its upper part lets the anterior tibial vessels pass from the back to the front compartment'),
+  },
+  'iliotibial tract': {
+    位置: e('沿大腿外側走行的一條粗厚縱行筋膜帶，是闊筋膜在外側增厚的部分', 'A thick longitudinal band of fascia down the outer thigh, formed by thickening of the fascia lata'),
+    附著: e('上方起於髂嵴外唇，並接受闊筋膜張肌與臀大肌大部分纖維的止點；下方止於脛骨外髁前外側的蓋迪結節（Gerdy 結節）', 'Begins from the outer lip of the iliac crest and receives the insertions of tensor fasciae latae and most of gluteus maximus; ends on the anterolateral tubercle of the lateral tibial condyle (Gerdy tubercle)'),
+    作用: e('在站立與行走時把骨盆與膝外側穩定在一起，防止骨盆向對側下垂；膝伸直時位在膝關節軸前方，屈曲超過約三十度後移到軸後方，協助伸與屈的穩定', 'Steadies the pelvis on the outer knee in standing and walking and stops the pelvis dropping to the opposite side; it lies in front of the knee axis when the knee is straight and moves behind it beyond about thirty degrees of flexion'),
+    神經支配: e('其上的肌肉由臀上神經（闊筋膜張肌）與臀下神經（臀大肌）支配', 'Its muscles are supplied by the superior gluteal nerve (tensor fasciae latae) and the inferior gluteal nerve (gluteus maximus)'),
+  },
+  'long plantar ligament': {
+    位置: e('足底最長的韌帶，位在足底淺層，從後方的跟骨一直延伸到足前部', 'The longest ligament of the foot, lying superficially in the sole and running from the heel bone to the front of the foot'),
+    附著: e('起於跟骨下面（前結節後方的粗隆區），向前分成深淺兩層：深層止於骰骨粗隆，淺層繼續向前，止於第二至第四（有時含第五）蹠骨底', 'Arises from the underside of the calcaneus behind the anterior tubercle and runs forwards in two layers: the deep fibres end on the tuberosity of the cuboid, the superficial fibres continue to the bases of the second to fourth (sometimes fifth) metatarsals'),
+    作用: e('支撐足縱弓外側部分，並把骰骨下方的溝變成管道，讓腓骨長肌腱由外踝後方轉向足底', 'Supports the lateral part of the longitudinal arch and converts the groove under the cuboid into a tunnel for the tendon of fibularis longus on its way across the sole'),
+  },
+  'tendinous arch of levator ani': {
+    位置: e('覆蓋閉孔內肌內面的筋膜（閉孔筋膜）增厚形成的弓形腱帶，在骨盆側壁上由前向後橫過', 'A thickened arch of the obturator fascia on the inner surface of obturator internus, running front to back along the pelvic side wall'),
+    附著: e('前端附著於恥骨體靠近恥骨聯合處，後端附著於坐骨棘', 'Attached in front to the body of the pubis near the symphysis and behind to the ischial spine'),
+    作用: e('提肛肌（恥骨尾骨肌與髂骨尾骨肌）的部分纖維由此起始，使它成為骨盆底肌肉在側壁上的起點線；它的上方是骨盆腔，下方是坐骨肛門窩', 'Provides the origin of part of levator ani (pubococcygeus and iliococcygeus), forming the line of origin on the side wall; the pelvic cavity lies above it and the ischioanal fossa below'),
+  },
+  'hyo-epiglottic ligament': {
+    位置: e('位於舌根與會厭之間的中線處，是會厭前方的黏膜下纖維帶', 'A fibrous band in the midline between the base of the tongue and the epiglottis, beneath the mucosa in front of the epiglottis'),
+    附著: e('上方附著於舌骨體上緣，下方連到會厭前面', 'Attached above to the upper border of the body of the hyoid and below to the front of the epiglottis'),
+    作用: e('把會厭固定在舌骨上，並隨舌骨升降；兩側的黏膜皺襞圍出會厭谷', 'Anchors the epiglottis to the hyoid so that it moves with it; folds of mucosa on either side enclose the epiglottic valleculae'),
+  },
+  'thyro-epiglottic ligament': {
+    位置: e('位於喉內中線，連接會厭與甲狀軟骨的短而強韌的彈性纖維帶', 'A short, strong elastic band in the midline of the larynx joining the epiglottis to the thyroid cartilage'),
+    附著: e('上端連會厭柄（會厭下端的細莖），下端附著於甲狀軟骨兩板交會處的內面，位在甲狀切跡的下方、聲帶附著點的上方', 'Joins the stalk of the epiglottis above to the inner angle of the thyroid cartilage below the thyroid notch and above the attachment of the vocal folds'),
+    作用: e('固定會厭的位置，吞嚥時讓會厭向後下傾，蓋住喉口', 'Holds the epiglottis in position so that it tips backwards and downwards over the laryngeal inlet in swallowing'),
+  },
+  'median thyrohyoid ligament': {
+    位置: e('甲狀舌骨膜正中增厚的帶狀部分，位在舌骨與甲狀軟骨上緣之間的頸前中線', 'The thickened central part of the thyrohyoid membrane, in the front midline of the neck between the hyoid and the upper border of the thyroid cartilage'),
+    附著: e('上端附著於舌骨體與大角的上緣，下端附著於甲狀切跡兩旁的甲狀軟骨上緣', 'Attached above to the hyoid body and the upper border of the greater horn and below to the upper border of the thyroid cartilage beside the thyroid notch'),
+    作用: e('把喉懸吊在舌骨下方，吞嚥時讓喉隨舌骨一同上提；前方隔著一個黏液囊與舌骨相鄰', 'Suspends the larynx from the hyoid so that the larynx rises with it in swallowing; a bursa lies between the ligament and the hyoid in front'),
+  },
+  'conus elasticus': {
+    位置: e('喉內的彈性纖維膜，從環狀軟骨弓向上呈圓錐形收窄，位於聲帶下方的聲門下區', 'The elastic membrane of the larynx that rises from the cricoid arch in a cone, lying below the vocal folds in the subglottic region'),
+    附著: e('下緣附著於環狀軟骨弓的上緣；上緣游離，前方附著於甲狀軟骨兩板交會處的內面，後方附著於杓狀軟骨的聲帶突', 'Its lower border is attached to the upper border of the cricoid arch; the free upper border runs from the inner angle of the thyroid cartilage in front to the vocal process of the arytenoid cartilage behind'),
+    作用: e('游離的上緣增厚成聲帶韌帶，構成聲帶的支架；前方正中增厚的部分就是環甲正中韌帶，彈性圓錐也限制喉內黏膜下腫脹向下擴散', 'Its free upper edge thickens as the vocal ligament, the framework of the vocal fold; the thickened front midline part is the median cricothyroid ligament'),
+  },
+  'lateral nasal cartilage': {
+    位置: e('外鼻中上部兩側的三角形透明軟骨片，位在鼻骨下緣與大翼軟骨之間，構成鼻背下方的側壁', 'A triangular plate of hyaline cartilage on each side of the middle part of the external nose, between the lower border of the nasal bone and the alar cartilage, forming the side wall below the bridge'),
+    附著: e('上緣被鼻骨與上頷骨額突的下緣覆蓋；內側與鼻中隔軟骨相連（兩者在上部常融合成一片）；下緣以纖維組織與大翼軟骨相接', 'The upper edge lies under the nasal bone and the frontal process of the maxilla; it joins the septal cartilage medially (the two are often continuous above) and the alar cartilage below by fibrous tissue'),
+    作用: e('維持外鼻中段的形狀與鼻腔通道的寬度，吸氣時避免鼻側壁塌陷', 'Keeps the shape of the middle of the external nose and the width of the nasal passage so the side wall does not collapse on inspiration'),
+  },
+  'intervertebral disk': {
+    位置: e('位於相鄰兩個椎體之間，從第二頸椎與第三頸椎之間往下到第五腰椎與薦椎之間，寰椎與枕骨、寰椎與樞椎之間沒有椎間盤', 'Lies between adjacent vertebral bodies from the space between C2 and C3 down to that between L5 and the sacrum; there is no disk between the skull and the atlas or between the atlas and axis'),
+    組成: e('外圍是堅韌的纖維環（同心圓排列的膠原纖維層，相鄰層纖維方向交叉），中央是富含水分的髓核；上下面貼著椎體的透明軟骨終板', 'A tough outer annulus fibrosus of concentric collagen layers whose fibres cross in neighbouring layers surrounds a watery central nucleus pulposus; hyaline cartilage end plates cover the upper and lower faces against the vertebral bodies'),
+    作用: e('吸收脊柱受到的壓力並讓相鄰椎體間能彎曲、旋轉；白天受壓脫水，夜間復水，所以人早上略高於晚上；後外側纖維環較薄，是髓核突出壓迫脊神經根的常見位置', 'Absorbs compression and lets neighbouring vertebrae bend and rotate; it loses water under daytime load and regains it overnight, so people are slightly taller in the morning; the annulus is thinnest at the back and side, the usual site for a nucleus to bulge and press on a nerve root'),
+    神經支配: e('外層纖維環由竇椎神經（脊神經的返回支）與灰交通支的分支支配，髓核與深層沒有神經', 'The outer annulus is supplied by the sinuvertebral nerve (a recurrent branch of the spinal nerve) and branches of the grey rami; the nucleus and deep annulus have no nerve supply'),
+  },
+});
+{
+  // intervertebral disks of single vertebrae: the generic disk card plus which part of the spine the disk belongs to
+  const REGION: Array<[string, string, string, string]> = [
+    ['axis', '樞椎（第二頸椎）', 'the axis (C2)', '頸椎'],
+    ['third cervical vertebra', '第三頸椎', 'the third cervical vertebra', '頸椎'],
+    ['fourth cervical vertebra', '第四頸椎', 'the fourth cervical vertebra', '頸椎'],
+    ['fifth cervical vertebra', '第五頸椎', 'the fifth cervical vertebra', '頸椎'],
+    ['sixth cervical vertebra', '第六頸椎', 'the sixth cervical vertebra', '頸椎'],
+    ['seventh cervical vertebra', '第七頸椎', 'the seventh cervical vertebra', '頸椎'],
+    ['first thoracic vertebra', '第一胸椎', 'the first thoracic vertebra', '胸椎'],
+    ['second thoracic vertebra', '第二胸椎', 'the second thoracic vertebra', '胸椎'],
+    ['third thoracic vertebra', '第三胸椎', 'the third thoracic vertebra', '胸椎'],
+    ['fourth thoracic vertebra', '第四胸椎', 'the fourth thoracic vertebra', '胸椎'],
+    ['fifth thoracic vertebra', '第五胸椎', 'the fifth thoracic vertebra', '胸椎'],
+    ['sixth thoracic vertebra', '第六胸椎', 'the sixth thoracic vertebra', '胸椎'],
+    ['seventh thoracic vertebra', '第七胸椎', 'the seventh thoracic vertebra', '胸椎'],
+    ['eighth thoracic vertebra', '第八胸椎', 'the eighth thoracic vertebra', '胸椎'],
+    ['ninth thoracic vertebra', '第九胸椎', 'the ninth thoracic vertebra', '胸椎'],
+    ['tenth thoracic vertebra', '第十胸椎', 'the tenth thoracic vertebra', '胸椎'],
+    ['eleventh thoracic vertebra', '第十一胸椎', 'the eleventh thoracic vertebra', '胸椎'],
+    ['first lumbar vertebra', '第一腰椎', 'the first lumbar vertebra', '腰椎'],
+    ['second lumbar vertebra', '第二腰椎', 'the second lumbar vertebra', '腰椎'],
+    ['third lumbar vertebra', '第三腰椎', 'the third lumbar vertebra', '腰椎'],
+    ['fourth lumbar vertebra', '第四腰椎', 'the fourth lumbar vertebra', '腰椎'],
+    ['fifth lumbar vertebra', '第五腰椎', 'the fifth lumbar vertebra', '腰椎'],
+  ];
+  const base = CARD_EXTRAS['intervertebral disk'];
+  for (const [key, zh, en, regionZh] of REGION) {
+    CARD_EXTRAS[`intervertebral disk of ${key}`] = {
+      位置: e(`與${zh}相鄰的椎間盤，屬於${regionZh}段的椎間盤，位在${zh}椎體與相鄰椎體之間`, `The intervertebral disk next to ${en}, one of the ${regionZh === '頸椎' ? 'cervical' : regionZh === '胸椎' ? 'thoracic' : 'lumbar'} disks, lying between its body and the neighbouring vertebral body`),
+      ...(regionZh === '頸椎' ? {作用: e('頸椎的椎間盤相對較薄，但活動度大，讓頸部能屈伸、側彎與旋轉；頸椎椎體上緣兩側的鉤突與椎間盤側緣形成鉤椎關節', 'Cervical disks are thin but allow free flexion, extension, side bending and rotation of the neck; the uncinate processes on the sides of the upper surface of each cervical body form uncovertebral joints with the disk edges')} :
+         regionZh === '胸椎' ? {作用: e('胸椎的椎間盤最薄，且與肋骨相連的胸廓限制了活動，因此胸椎的屈伸與旋轉幅度較小', 'Thoracic disks are the thinnest and the ribs and thoracic cage limit movement, so flexion, extension and rotation are modest')} :
+         {作用: e('腰椎的椎間盤最厚，承受最大的體重負荷，使下背部能做較大的屈伸與側彎；是椎間盤突出最常見的部位', 'Lumbar disks are the thickest and carry the largest body-weight load, allowing considerable flexion, extension and side bending in the lower back; this is the commonest site of disk herniation')}),
+      組成: base.組成,
+    };
+  }
+}
+{
+  // costal cartilages 1-7: the true ribs, joined to the sternum
+  const COSTAL: Array<[string, string, string, string, string]> = [
+    ['first', '第一', 'the first', '與胸骨柄形成軟骨結合（不可動關節），位在鎖骨內側端下方；鎖骨下肌與肋鎖韌帶附著於此', 'joins the manubrium by a synchondrosis (an immovable joint) beneath the medial end of the clavicle; subclavius and the costoclavicular ligament attach to it'],
+    ['second', '第二', 'the second', '與胸骨柄和胸骨體交界處（胸骨角）兩側的肋凹形成滑膜關節，胸骨角是臨床上數肋骨的起點', 'forms a synovial joint at the notches on either side of the sternal angle (the manubriosternal junction), the clinical starting point for counting ribs'],
+    ['third', '第三', 'the third', '與胸骨體上部的肋凹形成滑膜關節', 'forms a synovial joint at a notch on the upper body of the sternum'],
+    ['fourth', '第四', 'the fourth', '與胸骨體的肋凹形成滑膜關節，約平第四肋間，男性乳頭常落在這一高度', 'forms a synovial joint at a notch on the body of the sternum; the male nipple usually lies at about this level'],
+    ['fifth', '第五', 'the fifth', '與胸骨體下部的肋凹形成滑膜關節', 'forms a synovial joint at a notch on the lower body of the sternum'],
+    ['sixth', '第六', 'the sixth', '與胸骨體下部的肋凹形成滑膜關節，並與第七肋軟骨以小的關節面相接', 'forms a synovial joint at a notch on the lower body of the sternum and meets the seventh cartilage by a small articular surface'],
+    ['seventh', '第七', 'the seventh', '是真肋中最下面也最長的軟骨，與胸骨體最下部及劍突附近形成滑膜關節，下緣參與構成肋弓', 'the lowest and longest cartilage of the true ribs; it forms a synovial joint with the lowest part of the sternal body near the xiphoid process and its lower border helps form the costal margin'],
+  ];
+  for (const [key, zh, en, jointZh, jointEn] of COSTAL) {
+    CARD_EXTRAS[`${key} costal cartilage`] = {
+      位置: e(`${zh}肋骨前端延續的一段透明軟骨，位在肋骨與胸骨之間，${zh}肋是真肋，軟骨直接連到胸骨`, `The bar of hyaline cartilage continuing the front end of ${en} rib between the rib and the sternum; it belongs to a true rib and reaches the sternum directly`),
+      附著: e(`外端與肋骨前端相接（肋軟骨關節，不可動）；內端${jointZh}`, `The outer end joins the end of the rib (an immovable costochondral junction); the inner end ${jointEn}`),
+      作用: e('使胸廓前部有彈性，吸氣時肋骨上提、軟骨輕微扭轉，讓胸廓前後徑與橫徑增大；老年後常鈣化而變硬', 'Gives the front of the chest wall its spring; as the ribs rise in inspiration the cartilages twist slightly, increasing the front-to-back and transverse diameters of the chest, and they often calcify and stiffen with age'),
+    };
+  }
+}
+// ===== N01 end =====
+
+
 // Head-and-neck cranial and trigeminal-branch nerves (card batch B01). Standard anatomy only; fields we are not sure of stay out.
 Object.assign(CARD_EXTRAS, {
   'facial nerve (vii)': {
