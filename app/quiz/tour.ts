@@ -4,8 +4,12 @@
 export const TOUR_STEP_MS = 2800;
 /** Only the first part of a chapter opens with the tour (the later parts of a long chapter go straight to 認識). */
 export const hasTour = (lesson: {chapter?: {part: number}} | undefined) => lesson?.chapter?.part === 1;
-/** The structures the tour has not reached yet are not drawn (layer by layer): the ones after `pos` in the queue, with the other side of each pair. */
-export const tourHidden = (queue: readonly string[], pos: number, sidesOf: (id: string) => readonly string[]): string[] => [...new Set(queue.slice(pos + 1).flatMap(id => sidesOf(id)))].filter(id => !queue.slice(0, pos + 1).includes(id));
+/** The structures the tour does not draw (layer by layer): the ones after `pos` in the queue, and the other side of every pair in the queue, before and after `pos`: the tour shows only the side it
+ * visits (使用者 2026-12-24), so the other side is never drawn faintly; what was seen stays. A side the queue itself visits is drawn once it is reached. */
+export const tourHidden = (queue: readonly string[], pos: number, sidesOf: (id: string) => readonly string[]): string[] => {
+  const seen = queue.slice(0, pos + 1);
+  return [...new Set(queue.flatMap(id => sidesOf(id)))].filter(id => !seen.includes(id));
+};
 /** The structures of the later parts of the chapter (a long chapter is cut into parts; the tour of part 1 shows part 1 only, so the rest stays out of the picture, with the other side of each pair). */
 export function laterParts(lesson: {chapter?: {id: string; part: number}} | undefined, lessons: readonly {chapter?: {id: string; part: number}; items: readonly {ids: readonly string[]}[]}[], sidesOf: (id: string) => readonly string[]): string[] {
   const chapter = lesson?.chapter;

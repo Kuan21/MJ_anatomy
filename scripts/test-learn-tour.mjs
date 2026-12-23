@@ -8,11 +8,12 @@ const read = f => fs.readFileSync(f, 'utf8');
 
 // only the first part of a chapter opens with the tour
 assert.equal(R.hasTour({chapter: {part: 1}}), true); assert.equal(R.hasTour({chapter: {part: 2}}), false); assert.equal(R.hasTour({}), false, 'a lesson by kind has no tour'); assert.equal(R.hasTour(undefined), false);
-// layer by layer: what is after the current structure is hidden, the other side of a pair with it; what was seen stays
+// layer by layer: what is after the current structure is hidden; the tour shows only the side it visits, so the other side of every pair stays hidden; what was seen stays
 const sidesOf = id => id === 'a' ? ['a', 'a2'] : id === 'c' ? ['c', 'c2'] : [id];
-assert.deepEqual(R.tourHidden(['a', 'b', 'c', 'd'], 0, sidesOf), ['b', 'c', 'c2', 'd'], 'the first structure: everything after it is hidden');
-assert.deepEqual(R.tourHidden(['a', 'b', 'c', 'd'], 2, sidesOf), ['d'], 'what was seen stays');
-assert.deepEqual(R.tourHidden(['a', 'b', 'c', 'd'], 3, sidesOf), [], 'the last one: nothing is hidden');
+assert.deepEqual(R.tourHidden(['a', 'b', 'c', 'd'], 0, sidesOf), ['a2', 'b', 'c', 'c2', 'd'], 'the first structure: everything after it is hidden, and the other side of the current one');
+assert.deepEqual(R.tourHidden(['a', 'b', 'c', 'd'], 2, sidesOf), ['a2', 'c2', 'd'], 'what was seen stays, without its other side');
+assert.deepEqual(R.tourHidden(['a', 'b', 'c', 'd'], 3, sidesOf), ['a2', 'c2'], 'the last one: only the other sides stay hidden');
+assert.deepEqual(R.tourHidden(['a', 'a2'], 1, sidesOf), [], 'a side the tour itself visits is drawn once reached');
 assert.ok(!R.tourHidden(['a', 'b'], 0, id => id === 'a' ? ['a', 'b'] : [id]).includes('a'), 'the current structure is never hidden');
 // the steps
 assert.deepEqual(R.tourMove(0, 4, 1), {pos: 1, done: false}); assert.deepEqual(R.tourMove(3, 4, 1), {pos: 3, done: true}, 'past the last one the tour is done');
