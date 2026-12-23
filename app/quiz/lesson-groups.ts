@@ -37,14 +37,25 @@ export const headNeckGroups = (part: 'head' | 'neck'): CategoryGroups => ({
     g('internal', '頸內動脈、眼動脈與椎動脈', 'Internal carotid, ophthalmic and vertebral arteries', /(internal carotid|ophthalmic|vertebral|anterior spinal|basilar)/),
     rest('other-arteries', '其他動脈', 'Other arteries'),
   ],
-  vein: [rest('veins', '靜脈', 'Veins')],
+  vein: [
+    g('veins', '靜脈', 'Veins', /(vein|sinus|plexus)/),
+    rest('other-veins', '其他靜脈', 'Other veins'),
+  ],
   bone: [
-    rest('skull', '顱骨', 'Skull'),
+    g('skull', '顱骨', 'Skull', /(concha|zygomatic|fissure|meatus|acoustic|orbital|palate|choana|aperture|clivus|sella|fossa|cribriform|styloid|temporal|sphenoid|ethmoid|occipital|frontal|parietal|maxilla|nasal bone|lacrimal bone|vomer|mastoid|pterygoid|hypophysial|jugular|skull|cranial|nasion|bregma|lambda|suture|pterion|inion|glabella|nuchal)/),
     g('mandible', '下頜骨', 'Mandible', /(mandible|mandibular|coronoid|condylar)/),
     g('hyoid-spine', '舌骨與頸部的骨', 'Hyoid bone and the bones of the neck', /(hyoid|axis|dens|atlas|vertebra|manubrium|cervical)/),
+    g('thyroid-marks', '甲狀軟骨的標誌', 'Landmarks of the thyroid cartilage', /(thyroid|cricoid|arytenoid|cartilage)/),
+    rest('other-bones', '其他骨', 'Other bones'),
   ],
-  ligament: [rest('ligaments', '韌帶與筋膜', 'Ligaments and fasciae')],
-  joint: [rest('joints', '關節', 'Joints')],
+  ligament: [
+    g('ligaments', '韌帶與筋膜', 'Ligaments and fasciae', /(ligament|membrane|aponeurosis|fascia|retinaculum|raphe|septum)/),
+    rest('other-ligaments', '其他韌帶與筋膜', 'Other ligaments and fasciae'),
+  ],
+  joint: [
+    g('joints', '關節', 'Joints', /(joint|capsule|disc|ligament)/),
+    rest('other-joints', '其他關節', 'Other joints'),
+  ],
   space: [
     g('foramina', '孔與管', 'Foramina and canals', /(foramen|canal|fissure|aperture)/),
     g('neck-triangles', '頸部三角', 'Triangles of the neck', /triangle/),
@@ -61,7 +72,10 @@ export const headNeckGroups = (part: 'head' | 'neck'): CategoryGroups => ({
     g('pharyngeal-space', '咽後間隙', 'Retropharyngeal space', /(retropharyngeal|pharyn)/),
     rest('other-organs', '其他器官結構', 'Other organ structures'),
   ],
-  tendon: [rest('tendons', '肌腱', 'Tendons')],
+  tendon: [
+    g('tendons', '肌腱', 'Tendons', /tendon/),
+    rest('other-tendons', '其他肌腱', 'Other tendons'),
+  ],
 });
 
 /** The regions whose map by kind is cut into groups; the others keep the cut by position (every region will get its own table, the head and neck first). */

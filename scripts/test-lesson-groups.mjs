@@ -83,7 +83,7 @@ assert.deepEqual(fresh, {}, 'no progress, nothing to do');
     ['head', 'nerve', 'deep temporal nerve', 'trigeminal'], ['head', 'nerve', 'masseteric nerve', 'trigeminal'], ['head', 'nerve', 'nerve to lateral pterygoid', 'trigeminal'], ['head', 'nerve', 'nerve to medial pterygoid', 'trigeminal'],
     ['head', 'nerve', 'greater petrosal nerve', 'facial-ganglia'], ['head', 'nerve', 'lesser petrosal nerve', 'facial-ganglia'], ['head', 'nerve', 'deep petrosal nerve', 'facial-ganglia'], ['head', 'nerve', 'nerve of pterygoid canal', 'facial-ganglia'], ['head', 'nerve', 'geniculate ganglion', 'facial-ganglia'],
     ['head', 'nerve', 'ciliary ganglion', 'orbit-nerves'], ['head', 'nerve', 'facial nerve (vii)', 'cranial'], ['neck', 'nerve', 'recurrent laryngeal nerve', 'neck-nerves'], ['neck', 'nerve', 'superior cervical ganglion', 'neck-nerves'],
-    ['head', 'bone', 'choana', 'skull'], ['head', 'bone', 'hard palate', 'skull'], ['head', 'bone', 'dens', 'hyoid-spine'], ['head', 'bone', 'dens of axis', 'hyoid-spine'], ['head', 'bone', 'mandible', 'mandible'], ['neck', 'bone', 'hyoid bone', 'hyoid-spine'],
+    ['neck', 'bone', 'thyroid notch', 'thyroid-marks'], ['neck', 'bone', 'superior horn of thyroid cartilage', 'thyroid-marks'], ['neck', 'bone', 'oblique line of thyroid cartilage', 'thyroid-marks'], ['neck', 'bone', 'thyroid prominence', 'thyroid-marks'], ['head', 'bone', 'zygomatic bone', 'skull'], ['head', 'bone', 'inferior nasal concha', 'skull'], ['head', 'bone', 'superior orbital fissure', 'skull'], ['head', 'bone', 'external acoustic meatus', 'skull'], ['head', 'bone', 'choana', 'skull'], ['head', 'bone', 'hard palate', 'skull'], ['head', 'bone', 'dens', 'hyoid-spine'], ['head', 'bone', 'dens of axis', 'hyoid-spine'], ['head', 'bone', 'mandible', 'mandible'], ['neck', 'bone', 'hyoid bone', 'hyoid-spine'],
     ['head', 'organ', 'anterior cranial fossa', 'cranial-fossae'], ['head', 'organ', 'middle cranial fossa', 'cranial-fossae'], ['head', 'organ', 'palatine tonsil', 'tonsils'], ['head', 'organ', 'pharyngeal tonsil', 'tonsils'], ['head', 'organ', 'infratemporal fossa', 'fossae'], ['head', 'organ', 'pterygopalatine fossa', 'fossae'],
     ['head', 'organ', 'semilunar hiatus', 'nose'], ['head', 'organ', 'common tendinous ring', 'orbit'], ['head', 'organ', 'lacrimal gland', 'orbit'], ['neck', 'organ', 'thyroid cartilage', 'larynx'], ['neck', 'organ', 'trachea', 'larynx'], ['neck', 'organ', 'retropharyngeal space', 'pharyngeal-space'],
     ['neck', 'space', 'carotid triangle', 'neck-triangles'], ['neck', 'space', 'posterior triangle of the neck', 'neck-triangles'], ['head', 'space', 'foramen ovale', 'foramina'],
@@ -92,7 +92,7 @@ assert.deepEqual(fresh, {}, 'no progress, nothing to do');
   ];
   for (const [region, category, name, group] of cases) assert.equal(at(region, category, name), group, `${region} ${category}: ${name} → ${group}`);
   // an unknown structure goes to the group named "other…", never into a group its name does not fit
-  assert.equal(at('head', 'nerve', 'some new nerve'), 'other-nerves'); assert.equal(at('head', 'organ', 'some new organ'), 'other-organs'); assert.equal(at('head', 'bone', 'some new bone'), 'skull');
+  assert.equal(at('head', 'nerve', 'some new nerve'), 'other-nerves'); assert.equal(at('head', 'organ', 'some new organ'), 'other-organs'); assert.equal(at('head', 'bone', 'some new bone'), 'other-bones');
   for (const region of ['head', 'neck']) for (const [category, defs] of Object.entries(G.LESSON_GROUPS[region])) {
     assert.equal(defs.filter(d => d.rest).length, 1, `${region} ${category}: exactly one rest group`);
     assert.equal(new Set(defs.map(d => d.id)).size, defs.length, `${region} ${category}: group ids are unique`);
@@ -130,4 +130,11 @@ if (fs.existsSync(bankFile)) {
     assert.deepEqual([...asked].filter(k => !got.has(k)), [], `${part}: no structure of the old cut is missing in the new one`);
     console.log(part, cut.length, 'lessons:', cut.map(l => `${l.zh}(${l.items.length})`).join(' | '));
   }
+}
+
+// no group takes "the rest" by matching everything: only the group marked `rest` collects what no other group claims, and it is named "其他…"
+for (const region of ['head', 'neck']) for (const [category, defs] of Object.entries(G.LESSON_GROUPS[region])) {
+  for (const d of defs.filter(x => !x.rest)) assert.ok(!d.test.test('zzz unknown structure'), `${region} ${category}: group ${d.id} must not match everything`);
+  const r = defs.find(x => x.rest); assert.ok(r.zh.startsWith('其他') || defs.length === 1, `${region} ${category}: the rest group is named 其他…`);
+  assert.equal(defs.indexOf(r) >= 0, true);
 }
