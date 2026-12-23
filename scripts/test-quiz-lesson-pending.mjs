@@ -21,12 +21,12 @@ let blankCount = 0, withText = 0, askedBlank = 0;
 for (const def of Object.values(QUIZ_REGIONS)) {
   const catalogue = JSON.parse(fs.readFileSync(`public/models/${def.file}`, 'utf8'));
   const l1 = new Set(questionPool(catalogue, settings, 1).map(s => s.id)), l3 = new Set(namingPool(catalogue, settings).map(s => s.id));
-  let asked1 = 0, asked3 = 0, blanks = 0;
+  let asked1 = 0, asked3 = 0, blanks = 0;   // blanks: the structures without card text that the default range asks (the extension only with 「延伸範圍」)
   for (const s of catalogue.structures) {
     if (s.viewOnly) continue;   // only drawn with a surface mark, never asked: not part of the question banks this test counts
     const blank = structureCard(s).fields.length === 0, html = renderToStaticMarkup(createElement(LearnInfo, {structure: s}));
     if (!blank) {withText++; assert.ok(!html.includes('資料整理中') && !html.includes('尚無資料'), `${s.name}: has card text but shows the pending line`); continue;}
-    blankCount++; blanks++;
+    blankCount++; if (!s.extension) blanks++;
     assert.ok(html.includes('資料整理中') && html.includes('Content being prepared'), `${s.name}: no card text, the learn step must say 資料整理中`);
     assert.ok(!html.includes('尚無資料'), `${s.name}: the learn step still shows empty fields`);
     if (l1.has(s.id)) asked1++;
@@ -42,7 +42,7 @@ assert.ok(withText > 0, 'the real data has structures with card text');
 {
   const def = QUIZ_REGIONS['head-neck'], real = JSON.parse(fs.readFileSync(`public/models/${def.file}`, 'utf8'));
   const template = real.structures.find(s => (s.availability?.levels ?? [1, 3]).includes(1) && (s.availability?.levels ?? [1, 3]).includes(3) && s.availability?.exam !== false) ?? real.structures[0];
-  const fake = {...template, id: 'test-only-no-card', name: 'Test only structure without card text', chinese: '測試用無資料構造', aliases: undefined, synonyms: undefined};
+  const fake = {...template, extension: undefined, id: 'test-only-no-card', name: 'Test only structure without card text', chinese: '測試用無資料構造', aliases: undefined, synonyms: undefined};
   assert.equal(structureCard(fake).fields.length, 0, 'the test-only structure has no card text');
   const html = renderToStaticMarkup(createElement(LearnInfo, {structure: fake}));
   assert.ok(html.includes('資料整理中') && html.includes('Content being prepared') && !html.includes('尚無資料'), 'the learn step says 資料整理中 for a structure without card text');

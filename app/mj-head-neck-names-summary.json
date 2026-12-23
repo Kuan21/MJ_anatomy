@@ -1,0 +1,818 @@
+{
+ "version": 1,
+ "rows": [
+  {
+   "id": "HS-01",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Articular disc of temporomandibular joint",
+     "zh": "顳顎關節盤",
+     "enAliases": [
+      "Articular disc"
+     ],
+     "zhAliases": [
+      "關節盤",
+      "顳下頜關節的關節盤"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-02",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Articular capsule of temporomandibular joint",
+     "zh": "顳顎關節囊",
+     "enAliases": [
+      "Temporomandibular joint"
+     ],
+     "zhAliases": [
+      "顳下頜關節"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-03",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Aponeurosis of epicranius",
+     "zh": "帽狀腱膜",
+     "enAliases": [
+      "Epicranial aponeurosis"
+     ],
+     "zhAliases": []
+    }
+   ]
+  },
+  {
+   "id": "HS-04",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Olfactory nerve (I)",
+     "zh": "嗅神經（第一對腦神經）",
+     "enAliases": [
+      "Olfactory nerve"
+     ],
+     "zhAliases": [
+      "嗅神經"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-05",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Optic nerve (II)",
+     "zh": "視神經（第二對腦神經）",
+     "enAliases": [
+      "Optic nerve"
+     ],
+     "zhAliases": [
+      "視神經"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-06",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Oculomotor nerve (III)",
+     "zh": "動眼神經（第三對腦神經）",
+     "enAliases": [
+      "Oculomotor nerve"
+     ],
+     "zhAliases": [
+      "動眼神經"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-07",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Trochlear nerve (IV)",
+     "zh": "滑車神經（第四對腦神經）",
+     "enAliases": [
+      "Trochlear nerve"
+     ],
+     "zhAliases": [
+      "滑車神經"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-08",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Trigeminal nerve (V)",
+     "zh": "三叉神經（第五對腦神經）",
+     "enAliases": [
+      "Trigeminal nerve"
+     ],
+     "zhAliases": [
+      "三叉神經"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-09",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Abducens nerve (VI)",
+     "zh": "外旋神經（第六對腦神經）",
+     "enAliases": [
+      "Abducens nerve"
+     ],
+     "zhAliases": [
+      "外旋神經"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-10",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Facial nerve (VII)",
+     "zh": "顏面神經（第七對腦神經）",
+     "enAliases": [
+      "Facial nerve"
+     ],
+     "zhAliases": [
+      "顏面神經"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-11",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Vestibulocochlear nerve (VIII)",
+     "zh": "前庭耳蝸神經（第八對腦神經）",
+     "enAliases": [
+      "Vestibulocochlear nerve"
+     ],
+     "zhAliases": [
+      "前庭耳蝸神經"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-12",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Glossopharyngeal nerve (IX)",
+     "zh": "舌咽神經（第九對腦神經）",
+     "enAliases": [
+      "Glossopharyngeal nerve"
+     ],
+     "zhAliases": [
+      "舌咽神經"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-13",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Vagus nerve (X)",
+     "zh": "迷走神經（第十對腦神經）",
+     "enAliases": [
+      "Vagus nerve"
+     ],
+     "zhAliases": [
+      "迷走神經"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-14",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Accessory nerve (XI)",
+     "zh": "副神經（第十一對腦神經）",
+     "enAliases": [
+      "Accessory nerve"
+     ],
+     "zhAliases": [
+      "副神經"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-15",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Hypoglossal nerve (XII)",
+     "zh": "舌下神經（第十二對腦神經）",
+     "enAliases": [
+      "Hypoglossal nerve"
+     ],
+     "zhAliases": [
+      "舌下神經"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-16",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Nerve to medial pterygoid",
+     "zh": "內翼肌神經",
+     "enAliases": [
+      "Medial pterygoid nerve"
+     ],
+     "zhAliases": [
+      "翼內肌神經"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-17",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Nerve to lateral pterygoid",
+     "zh": "外翼肌神經",
+     "enAliases": [
+      "Lateral pterygoid nerve"
+     ],
+     "zhAliases": [
+      "翼外肌神經"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-18",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Nerve to mylohyoid muscle",
+     "zh": "下頜舌骨肌神經",
+     "enAliases": [
+      "Mylohyoid nerve"
+     ],
+     "zhAliases": []
+    }
+   ]
+  },
+  {
+   "id": "HS-19",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Spinal root of accessory nerve",
+     "zh": "副神經脊髓根",
+     "enAliases": [
+      "Accessory nerve (spinal root)"
+     ],
+     "zhAliases": [
+      "副神經（脊髓根）"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-20",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Supra-orbital nerve",
+     "zh": "眶上神經",
+     "enAliases": [
+      "Supraorbital nerve"
+     ],
+     "zhAliases": []
+    }
+   ]
+  },
+  {
+   "id": "HS-21",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Internal branch of superior laryngeal nerve",
+     "zh": "上喉神經內支",
+     "enAliases": [
+      "Internal laryngeal nerve",
+      "Internal branch of superior laryngeal nerve"
+     ],
+     "zhAliases": [
+      "喉上神經內支"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-22",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "External branch of superior laryngeal nerve",
+     "zh": "上喉神經外支",
+     "enAliases": [
+      "External laryngeal nerve",
+      "External branch of superior laryngeal nerve"
+     ],
+     "zhAliases": [
+      "喉上神經外支"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-23",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Superior cervical ganglion",
+     "zh": "上頸交感神經節",
+     "enAliases": [
+      "Superior cervical sympathetic ganglion"
+     ],
+     "zhAliases": [
+      "頸上交感神經節"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-24",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Middle cervical ganglion",
+     "zh": "中頸交感神經節",
+     "enAliases": [
+      "Middle cervical sympathetic ganglion"
+     ],
+     "zhAliases": [
+      "頸中交感神經節"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-25",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Inferior cervical ganglion",
+     "zh": "下頸交感神經節",
+     "enAliases": [
+      "Inferior cervical sympathetic ganglion",
+      "Stellate ganglion"
+     ],
+     "zhAliases": [
+      "頸下交感神經節",
+      "星狀神經節"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-26",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Thyro-arytenoid",
+     "zh": "甲杓肌",
+     "enAliases": [
+      "Thyroarytenoid muscle"
+     ],
+     "zhAliases": []
+    }
+   ]
+  },
+  {
+   "id": "HS-27",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Vocalis",
+     "zh": "聲帶肌",
+     "enAliases": [
+      "Vocalis muscle"
+     ],
+     "zhAliases": []
+    }
+   ]
+  },
+  {
+   "id": "HS-28",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Posterior crico-arytenoid",
+     "zh": "環杓後肌",
+     "enAliases": [
+      "Posterior cricoarytenoid muscle"
+     ],
+     "zhAliases": []
+    }
+   ]
+  },
+  {
+   "id": "HS-29",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Lateral crico-arytenoid",
+     "zh": "環杓側肌",
+     "enAliases": [
+      "Lateral cricoarytenoid muscle"
+     ],
+     "zhAliases": []
+    }
+   ]
+  },
+  {
+   "id": "HS-30",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Transverse arytenoid",
+     "zh": "杓橫肌",
+     "enAliases": [
+      "Transverse arytenoid muscle"
+     ],
+     "zhAliases": []
+    }
+   ]
+  },
+  {
+   "id": "HS-31",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Oblique arytenoid",
+     "zh": "斜杓肌",
+     "enAliases": [
+      "Oblique arytenoid muscle"
+     ],
+     "zhAliases": [
+      "杓斜肌"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-32",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Epiglottis",
+     "zh": "會厭軟骨",
+     "enAliases": [
+      "Epiglottic cartilage"
+     ],
+     "zhAliases": []
+    }
+   ]
+  },
+  {
+   "id": "HS-33",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Scalenus anterior",
+     "zh": "前斜角肌",
+     "enAliases": [
+      "Anterior scalene"
+     ],
+     "zhAliases": []
+    }
+   ]
+  },
+  {
+   "id": "HS-34",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Scalenus medius",
+     "zh": "中斜角肌",
+     "enAliases": [
+      "Middle scalene"
+     ],
+     "zhAliases": []
+    }
+   ]
+  },
+  {
+   "id": "HS-35",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Scalenus posterior",
+     "zh": "後斜角肌",
+     "enAliases": [
+      "Posterior scalene"
+     ],
+     "zhAliases": []
+    }
+   ]
+  },
+  {
+   "id": "HS-36",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Tonsillar branch of facial artery",
+     "zh": "面動脈扁桃支",
+     "enAliases": [
+      "Tonsillar artery"
+     ],
+     "zhAliases": [
+      "扁桃體動脈"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-37",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Angular vein",
+     "zh": "角靜脈",
+     "enAliases": [],
+     "zhAliases": [
+      "內眥靜脈"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-38",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Common facial vein",
+     "zh": "總面靜脈",
+     "enAliases": [
+      "Common facial vein"
+     ],
+     "zhAliases": [
+      "總顏面靜脈"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-39",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Superficial temporal vein",
+     "zh": "淺顳靜脈",
+     "enAliases": [],
+     "zhAliases": [
+      "顳淺靜脈"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-40",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Palatine tonsil",
+     "zh": "顎扁桃",
+     "enAliases": [],
+     "zhAliases": [
+      "顎扁桃體"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-41",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Tubal tonsil",
+     "zh": "咽鼓管扁桃腺",
+     "enAliases": [],
+     "zhAliases": [
+      "咽鼓管扁桃體"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-42",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Pharyngeal tonsil",
+     "zh": "咽扁桃腺",
+     "enAliases": [],
+     "zhAliases": [
+      "咽扁桃體"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-43",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Lingual tonsil",
+     "zh": "舌扁桃腺",
+     "enAliases": [],
+     "zhAliases": [
+      "舌扁桃體"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-44",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Hypophysial fossa",
+     "zh": "垂體窩",
+     "enAliases": [
+      "Sella turcica"
+     ],
+     "zhAliases": [
+      "蝶鞍"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-45",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Dens",
+     "zh": "齒突",
+     "enAliases": [
+      "Dens of axis"
+     ],
+     "zhAliases": [
+      "樞椎齒突"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-46",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Septal nasal cartilage",
+     "zh": "鼻中隔軟骨",
+     "enAliases": [
+      "Nasal septum"
+     ],
+     "zhAliases": [
+      "鼻中隔"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-47",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Anterior spinal artery",
+     "zh": "前脊髓動脈",
+     "enAliases": [],
+     "zhAliases": [
+      "脊髓前動脈"
+     ]
+    }
+   ]
+  }
+ ]
+}

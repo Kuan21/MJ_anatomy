@@ -16,7 +16,7 @@ import {createAssetQueue} from './asset-queue';
 import {structureProfile} from './mj-structure-info';
 import {prepareSurfaceNormals,updateSurfaceNormals} from './surface-normals';
 import {PointerTap} from './pointer-tap';
-import {focusFrame} from './camera-framing';
+import {focusFrame,freeAreaBesideRails,regionFrameBox} from './camera-framing';
 import {hoverNameShown} from './hover-labels';
 import {indexArray,normalArray,positionArray} from './stream-geometry';
 import {CAMERA_TWEEN_MS,tweenProgress} from './camera-tween';
@@ -1489,16 +1489,20 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
     if(s.cameraFocusRange){const rg=s.cameraFocusRange;box.union(new T.Box3(new T.Vector3(rg.c[0]-rg.r,rg.c[1]-rg.r,rg.c[2]-rg.r),new T.Vector3(rg.c[0]+rg.r,rg.c[1]+rg.r,rg.c[2]+rg.r)));}
     if(s.cameraFocusNerve)for(const o of nerveMeshes){if(((o.userData.mjExactName as string|undefined)||o.name)===s.cameraFocusNerve){o.updateWorldMatrix(true,false);box.union(new T.Box3().setFromObject(o));}}
     if(s.cameraFocusNerve)for(const r of [...supplementaryJoints.rows,...cervicalVessels.rows]){if(r.mesh.name===s.cameraFocusNerve){r.mesh.updateWorldMatrix(true,false);box.union(new T.Box3().setFromObject(r.mesh));}}
+    // on a portrait screen a region (many parts) is framed with what is drawn around it, so the bones beside the organs and the ribs of the chest are not cut at the edge (regionFrameBox)
+    if(!box.isEmpty()&&camera.aspect<1&&el.clientWidth>=768&&wanted.size>12&&!s.cameraFocusRange&&!s.cameraFocusNerve){const drawn:T.Box3[]=[];atlas.parts.forEach((p,i)=>{if(wanted.has(p.id)||data[i*4+3]<.5)return;const mesh=pickers[i];if(mesh)drawn.push((mesh.geometry.boundingBox??bounds[i]).clone().applyMatrix4(mesh.matrixWorld));});box.copy(regionFrameBox(box,drawn));}
     if(!box.isEmpty()){
      lastFocusBox=box.clone();
      const center=box.getCenter(new T.Vector3()),dir=s.cameraFocusRange?new T.Vector3(...s.cameraFocusRange.dir).normalize():s.cameraFocusDir?new T.Vector3(...s.cameraFocusDir).normalize():camera.position.clone().sub(controls.target).normalize();
      const rect=el.getBoundingClientRect(),w=el.clientWidth,h=el.clientHeight;
      const panel=document.querySelector('.left-workspace')?.getBoundingClientRect(),nav=document.querySelector('.body-region-nav')?.getBoundingClientRect(),rail=[document.querySelector('.right-tool-rail'),document.querySelector('.lung-focus')].map(q=>q?.getBoundingClientRect()).find(r=>!!r&&r.width>0);
      const left=panel&&panel.width>0?Math.min(w*.48,panel.right-rect.left+18):20;
-     let right=rail&&rail.width>0?rail.left-rect.left-16:w-20;
+     let right=w-20;
      // The info card of a desktop layout stands over the right of the picture: the structure is framed in the part it leaves free (the old code framed it behind the card).
      const card=document.querySelector('.detail-sheet')?.getBoundingClientRect();if(card&&card.width>0&&w>=768&&card.left-rect.left>w*.4)right=Math.min(right,card.left-rect.left-16);
-     const top=nav?nav.bottom-rect.top+20:160;let bottom=h-64;
+     let top=nav?nav.bottom-rect.top+20:160;let bottom=h-64;
+     // the right-hand tool bar limits the free part from the right, or, when it is only a band along the top of a narrow (upright tablet) picture, from above (freeAreaBesideRails)
+     {const area=freeAreaBesideRails({left,right,top,bottom},w,h,rail&&rail.width>0?[{left:rail.left-rect.left-16,bottom:rail.bottom-rect.top}]:[]);right=area.right;top=area.top;}
      // On a phone the information sheet rises from the bottom and would cover the structure just picked: the free area ends where the sheet begins (P2-11).
      if(w<768&&s.inspectorOpen){const sheet=document.querySelector('.detail-sheet')?.getBoundingClientRect();bottom=Math.min(bottom,(sheet&&sheet.height>0?sheet.top-rect.top:h*.52-139)-16);}
      const focusScale=T.MathUtils.clamp(s.cameraFocusScale??1,.62,1.15);
