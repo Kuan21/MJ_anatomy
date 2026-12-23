@@ -739,7 +739,7 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .review-hub-page .review-group-head h3{font-size:15px;margin:0;flex:1 1 auto}
 .review-hub-page h2 small,.review-hub-page h3 small{display:block;font-size:11px;font-weight:400;color:var(--quiz-muted,#6b7280)}
 .review-hub-page .review-count{font-size:13px;color:var(--quiz-muted,#6b7280)}
-.quiz-app .review-hub-page a.review-start{text-decoration:none;color:#fff;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.quiz-app.review-hub-page a.review-start{justify-content:center;text-align:center;text-decoration:none;color:#fff;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;text-decoration:none;white-space:nowrap}
 .review-hub-page .review-group{border-top:1px solid var(--quiz-line);padding-top:12px}
 .review-hub-page .review-names{display:flex;flex-wrap:wrap;gap:6px 8px;list-style:none;margin:10px 0 0;padding:0}
 .review-hub-page .review-names li{font-size:13px;padding:4px 10px;border:1px solid var(--quiz-line);border-radius:999px;display:flex;gap:6px;align-items:baseline}
