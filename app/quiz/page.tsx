@@ -224,7 +224,7 @@ export default function RegionQuiz({region: regionId = 'lower-limb', block}: {re
           {sided && <fieldset><legend><b>03</b> 左右側</legend><div className="quiz-segmented">{([['right', '右側'], ['left', '左側'], ['both', '雙側']] as const).map(([id, label]) => <button data-slot="quiz-button" key={id} aria-pressed={settings.side === id} onClick={() => setSettings(s => ({...s, side: id}))}>{label}</button>)}</div></fieldset>}
           {<fieldset><legend>每回題數</legend><div className="quiz-segmented">{(level === 3 ? LEVEL3_COUNTS : [10, 20, 9999]).map(n => <button data-slot="quiz-button" key={n} aria-pressed={settings.count === n} onClick={() => setSettings(s => ({...s, count: n}))}>{n === 9999 ? '全部' : n}</button>)}</div></fieldset>}
         </div>
-        <ExtendedToggle regions={[regionId]} checked={settings.extended === true} onChange={extended => setSettings(s => ({...s, extended}))}/>
+        <ExtendedToggle regions={[regionId]} checked={settings.extended === true} onChange={extended => setSettings(s => ({...s, extended}))} groups={settings.extendedGroups} onGroups={extendedGroups => setSettings(s => ({...s, extendedGroups}))}/>
         {level === 3 && <div className="quiz-options-row quiz-naming-options">
           <fieldset><legend>作答語言 <small>Language</small></legend><div className="quiz-segmented">{([['en', '英文'], ['zh', '中文'], ['any', '任一']] as const).map(([id, label]) => <button data-slot="quiz-button" key={id} aria-pressed={language === id} onClick={() => setLanguage(id)}>{label}</button>)}</div></fieldset>
           <fieldset><legend>鏡頭 <small>Camera</small></legend><label className="quiz-context-toggle"><input type="checkbox" checked={autoZoom} onChange={e => setAutoZoom(e.target.checked)}/>鏡頭自動對準題目</label></fieldset>
