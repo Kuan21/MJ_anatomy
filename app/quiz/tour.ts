@@ -6,6 +6,12 @@ export const TOUR_STEP_MS = 2800;
 export const hasTour = (lesson: {chapter?: {part: number}} | undefined) => lesson?.chapter?.part === 1;
 /** The structures the tour has not reached yet are not drawn (layer by layer): the ones after `pos` in the queue, with the other side of each pair. */
 export const tourHidden = (queue: readonly string[], pos: number, sidesOf: (id: string) => readonly string[]): string[] => [...new Set(queue.slice(pos + 1).flatMap(id => sidesOf(id)))].filter(id => !queue.slice(0, pos + 1).includes(id));
+/** The structures of the later parts of the chapter (a long chapter is cut into parts; the tour of part 1 shows part 1 only, so the rest stays out of the picture, with the other side of each pair). */
+export function laterParts(lesson: {chapter?: {id: string; part: number}} | undefined, lessons: readonly {chapter?: {id: string; part: number}; items: readonly {ids: readonly string[]}[]}[], sidesOf: (id: string) => readonly string[]): string[] {
+  const chapter = lesson?.chapter;
+  if (!chapter) return [];
+  return [...new Set(lessons.filter(l => l.chapter?.id === chapter.id && l.chapter.part > chapter.part).flatMap(l => l.items.flatMap(i => i.ids)).flatMap(id => sidesOf(id)))];
+}
 /** One step of the tour: forwards or backwards; past the last structure the tour is done, before the first one it stays on the first. */
 export function tourMove(pos: number, length: number, direction: 1 | -1): {pos: number; done: boolean} {
   const next = pos + direction;

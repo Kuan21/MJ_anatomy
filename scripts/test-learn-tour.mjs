@@ -67,3 +67,16 @@ console.log('Learn tour passed: hidden/stepping rules, scene keeps the chapter, 
   const viewer = fs.readFileSync('app/quiz/viewer.ts', 'utf8');
   assert.match(viewer, /catalogue\.structures\.filter\(s => kept\.has\(s\.id\) && !inScene\.has\(s\.id\)\)/, 'kept structures of other systems join the scene');
 }
+
+// TG-04: during the tour of part 1 the later parts of the chapter are out of the picture too (they are not in the queue, so they used to be drawn as faint context)
+{
+  const T = await quizModule('app/quiz/tour.ts');
+  const lessons = [
+    {chapter: {id: 'a', part: 1}, items: [{ids: ['x1']}, {ids: ['x2']}]},
+    {chapter: {id: 'a', part: 2}, items: [{ids: ['y1', 'y1r']}]},
+    {chapter: {id: 'b', part: 2}, items: [{ids: ['z1']}]},
+  ];
+  assert.deepEqual(T.laterParts(lessons[0], lessons, id => id === 'y1' ? ['y1', 'y1r'] : [id]).sort(), ['y1', 'y1r'], 'only the later parts of the same chapter');
+  assert.deepEqual(T.laterParts(undefined, lessons, id => [id]), [], 'no chapter, nothing');
+  assert.match(fs.readFileSync('app/quiz/learn.tsx', 'utf8'), /laterParts\(run\.lesson, chapterLessons, sidesOf\)/, 'the page hides them during the tour');
+}
