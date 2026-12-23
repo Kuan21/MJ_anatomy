@@ -746,3 +746,10 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .review-hub-page .review-names small{font-size:11px;color:var(--quiz-muted,#6b7280)}
 .review-hub-page .review-empty p{margin:0;font-size:14px}
 @media (max-width:640px){.review-hub-page .review-start{flex:1 1 100%}}
+/* 頭、頸「包括延伸範圍」的分組：一個欄位下五個勾選，預設全關 */
+.setup-extended-groups{margin:10px 0 2px;padding:0;border:0;min-width:0;display:grid;gap:2px}
+.setup-extended-groups>legend{padding:0;font-size:12px;font-weight:700}
+.setup-extended-groups>legend small{margin-left:6px;font-size:11px;font-weight:400;color:var(--quiz-muted,#6b6b6b)}
+.quiz-setup-scopecard>.setup-extended-groups{flex:none}
+.setup-extended-groups{margin-top:16px}
+.setup-extended-groups .setup-extended{padding-top:0;margin:0}

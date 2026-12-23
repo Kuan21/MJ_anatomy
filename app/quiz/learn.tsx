@@ -16,6 +16,7 @@ import {ExtendedToggle} from './setup-parts';
 import {useCatalogue} from './use-catalogue';
 import type {QuizView} from './viewer';
 import {useAutoZoom} from './auto-zoom';
+import {cleanGroups, isGroupedRegion, type ExtGroupId} from './extended-groups';
 import {TOUR_STEP_MS, hasTour, loadTourOn, saveTourOn, tourHidden, tourOtherSides, tourMove, laterParts} from './tour';
 import './quiz.css';
 
@@ -50,15 +51,21 @@ const flaggedOf = (regionId: QuizRegionId) => new Set([...loadMistakes(scopeOf(r
 const EXTENDED_KEY = 'mj-learn-extended';
 const loadExtended = () => {try {return localStorage.getItem(EXTENDED_KEY) === '1';} catch {return false;}};
 const saveExtended = (on: boolean) => {try {if (on) localStorage.setItem(EXTENDED_KEY, '1'); else localStorage.removeItem(EXTENDED_KEY);} catch {/* private window */}};
+/** 頭、頸「延伸範圍」的分組（app/quiz/extended-groups.ts）：打開的組別，每個區域各記一份，預設全關。 */
+const groupsKey = (region: string) => `mj-learn-extended-groups:${region}`;
+const loadGroups = (region: string): ExtGroupId[] => {try {return cleanGroups(JSON.parse(localStorage.getItem(groupsKey(region)) ?? '[]'));} catch {return [];}};
+const saveGroups = (region: string, groups: ExtGroupId[]) => {try {if (groups.length) localStorage.setItem(groupsKey(region), JSON.stringify(groups)); else localStorage.removeItem(groupsKey(region));} catch {/* private window */}};
 export default function LearnRegion({region: regionId}: {region: QuizRegionId}) {
   const region = QUIZ_REGIONS[regionId];
   const {catalogue, error: catalogueError, reload} = useCatalogue(regionId);
   // 「包括延伸範圍」 (regions with a default range only): a separate set of lessons with its own progress key, remembered on this device
   const [extended, setExtended] = useState(loadExtended);
-  const settings = useMemo<QuizSettings>(() => ({section: 'all', side: region.defaultSide ?? 'right', systems: [], categories: QUIZ_CATEGORIES.map(c => c.id), scope: 'all', extended, count: 9999}), [region, extended]);
+  const [groups, setGroups] = useState<ExtGroupId[]>(() => loadGroups(regionId));
+  useEffect(() => {setGroups(loadGroups(regionId));}, [regionId]);
+  const settings = useMemo<QuizSettings>(() => ({section: 'all', side: region.defaultSide ?? 'right', systems: [], categories: QUIZ_CATEGORIES.map(c => c.id), scope: 'all', extended: extended && !isGroupedRegion(regionId), extendedGroups: groups.length ? groups : undefined, count: 9999}), [region, extended, groups, regionId]);
   useEffect(() => {document.title = `${region.label}學習 · MJ Anatomy`;}, [region]);
   return <main className="quiz-app learn-app" lang="zh-Hant" data-region={regionId}>
-    {catalogue ? <LearnBody catalogue={catalogue} regionId={regionId} settings={settings} onExtended={on => {saveExtended(on); setExtended(on);}}/> : <>
+    {catalogue ? <LearnBody catalogue={catalogue} regionId={regionId} settings={settings} onExtended={on => {saveExtended(on); setExtended(on);}} onGroups={next => {saveGroups(regionId, next); setGroups(next);}}/> : <>
       <LearnHeader regionId={regionId}/>
       <div className="lesson-hub" role="status">{catalogueError ? <div className="quiz-error" role="alert">{catalogueError}<button data-slot="quiz-button" onClick={reload}>重新載入題庫</button></div> : <p className="quiz-pool-note">正在準備關卡…</p>}</div>
     </>}
@@ -72,7 +79,7 @@ function LearnHeader({regionId, right}: {regionId: QuizRegionId; right?: React.R
   </header>;
 }
 
-function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: QuizCatalogue; regionId: QuizRegionId; settings: QuizSettings; onExtended: (on: boolean) => void}) {
+function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catalogue: QuizCatalogue; regionId: QuizRegionId; settings: QuizSettings; onExtended: (on: boolean) => void; onGroups: (next: ExtGroupId[]) => void}) {
   const [autoZoom, setAutoZoom] = useAutoZoom();
   const region = QUIZ_REGIONS[regionId], scopeKey = scopeKeyOf(settings), mistakeScope = scopeOf(regionId, 2);
   // 按類型 (the lessons cut by the kind of structure) or 按章節 (the lessons cut by dissection chapter, regions with a chapter table only); the two keep their own progress
@@ -85,7 +92,7 @@ function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: Quiz
   const lessons = mapMode === 'chapter' && chapterLessons.length ? chapterLessons : typeLessons;
   const structures = useMemo(() => new Map(catalogue.structures.map(s => [s.id, s])), [catalogue]);
   // the chapter lessons cut the default range only, so their progress does not depend on the extended range
-  const chapterScopeKey = scopeKeyOf({...settings, extended: false});
+  const chapterScopeKey = scopeKeyOf({...settings, extended: false, extendedGroups: undefined});
   const keyOf = (l: {key: string}) => resultKey(l.key.startsWith('ch-') ? chapterScopeKey : scopeKey, l.key);
   const today = useMemo(() => dayKey(), []);
   const legacyLessons = useMemo(() => buildLessons(catalogue, settings, undefined, {merge: false}), [catalogue, settings]);
@@ -354,7 +361,7 @@ function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: Quiz
           <span><b lang="zh-Hant">今日複習</b><small lang="en">Review due today</small><em>{dueHere.length ? `${dueHere.length} 個構造到了複習日` : '今天沒有需要複習的構造；過關測驗答對的構造會在 1、3、7、14、30 天後回來'}</em></span>
           <button data-slot="quiz-button" className="quiz-primary" disabled={!dueHere.length} onClick={startReview}>開始複習 <ArrowRight size={16}/></button>
         </div>
-        <ExtendedToggle regions={[regionId]} checked={settings.extended === true} onChange={onExtended}/>
+        <ExtendedToggle regions={[regionId]} checked={settings.extended === true} onChange={onExtended} groups={settings.extendedGroups} onGroups={onGroups}/>
       </div>
       {!lessons.length && <p className="quiz-pool-note is-empty" role="status">這個區域暫時沒有關卡。</p>}
       {map.map(({category, items}) => {
