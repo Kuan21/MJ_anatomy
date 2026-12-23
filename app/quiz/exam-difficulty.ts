@@ -1,6 +1,7 @@
 import rules from '../data/quiz-exam/difficulty.json';
 import {categoryOf, inMockExam, type QuizCatalogue, type QuizRegionId, type QuizStructure} from './catalogue';
 import {cleanKey} from './naming';
+import {pairKeyOf} from './lessons';
 
 /** Mock exam: how hard a structure is, and how an exam is drawn from the pool. The rules are plain numbers in app/data/quiz-exam/difficulty.json (ratios, size steps, thresholds)
  * and a per-structure override table there (`<region>/<name without left or right>` -> easy, medium or hard), so they can be adjusted without touching code. */
@@ -71,6 +72,13 @@ export function composeExam(pool: ExamQuestion[], count: number, random: () => n
   if (shortEasy > 0) shortEasy = take('medium', shortEasy);
   if (shortEasy > 0) take('hard', shortEasy);
   return shuffle(picked, random);
+}
+/** A left–right pair is asked at most once in one exam: of the two sides one is kept, drawn by chance (the same rule as the lessons, see pairKeyOf); every other structure is its own entry.
+ * The pool is cut down before the exam is drawn and before the spare stations are taken from it, so neither the draw nor a swap of a station can bring the other side of a pair in. */
+export function onePerPair(pool: ExamQuestion[], random: () => number = Math.random): ExamQuestion[] {
+  const groups = new Map<string, ExamQuestion[]>();
+  for (const q of pool) {const key = `${q.region}|${pairKeyOf(q.structure)}`; groups.set(key, [...(groups.get(key) ?? []), q]);}
+  return [...groups.values()].map(members => members.length < 2 ? members[0] : members[Math.floor(random() * members.length)]);
 }
 export const tierCounts = (questions: ExamQuestion[]) => questions.reduce((o, q) => ({...o, [q.difficulty]: o[q.difficulty] + 1}), {easy: 0, medium: 0, hard: 0} as Record<Difficulty, number>);
 /** Paired structures must be answered with their side; midline ones are not. */

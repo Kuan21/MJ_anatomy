@@ -636,6 +636,40 @@
 - #433（未合併）：HN-31、HN-32 已修正，HN-33 的 7 個名稱已改成必考清單寫法；已合併 main，無衝突。HN-34（眶上裂／上眶裂兩種寫法）由 #446 處理。
 - #446（未合併）：與 main 有衝突；胃詳細模式約 12 個舊名（腹腔幹、胃左動脈、肝總動脈、門靜脈、脾、胰等）未改；使用者 2026-11-21 已決定髂脊、坐骨粗隆、恥骨粗隆、第十一肋骨、第十二肋骨、陰蒂體（陰蒂海綿體）照必考清單，舊寫法留作別名，已轉交總管派回原作者。
 
+## #761 解剖導覽覆查（2026-12-22，總管派工）
+
+- 對象：PR #761（草稿）head `0105fea`，CI run 51160105395 的正式 build（`vite build --base /MJ_anatomy/`），本機 `vite preview`，軟體繪圖；桌面 1500×950、iPad 820×1180。路徑：學習 → 腹部 → 按章節 → 前腹壁・1/2（10 個構造）。只讀不改。
+- GIF（約 10 秒）：[自動播放第 1–4 步](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/tour-autoplay.gif)、[第 4–10 步與最後一步](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/tour-layers-end.gif)。連續截圖：[桌面總覽](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/desktop-tour.png)（依序：第 1、2、3 步、暫停、第 4、6、8 步、最後一步、認識、練習、過關測驗、地圖）、[iPad 總覽](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/ipad-tour.png)、[第 2、6、8、10 步原尺寸](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/layers.png)。
+
+| 項目 | 結果 |
+|---|---|
+| ① 進章自動播放、紫色高亮、左下名稱與「n / 10」 | 符合。標籤換頁間隔 3.0–3.9 秒（2.8 秒加上畫出結構的時間），桌面與 iPad 相同。鏡頭每步飛到下一個結構。次序與鏡頭角度見 TG-02、TG-03 |
+| ② 整章載入、未輪到的隱藏、看過的留著 | **部分不符**（TG-01） |
+| ③ 暫停／播放、上一步、下一步、略過 | 暫停 5 秒標籤不動，按鈕變「播放」；上一步回到 2 / 10、下一步到 3 / 10；最後一步按鈕變「開始認識」；「略過導覽」直接進認識。[暫停](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/desktop-paused.png)、[最後一步](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/desktop-last.png)、[略過](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/desktop-skip.png) |
+| ④ 導覽後接認識 → 練習 → 過關測驗 | 符合（桌面整輪走完）；步驟列顯示「解剖導覽、認識、練習、過關測驗」四步。[認識](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/desktop-know.png)、[練習](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/desktop-practice.png)、[過關測驗](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/desktop-test.png) |
+| ⑤ 地圖「每章開頭先看解剖導覽」 | 預設勾選；取消後進章直接是認識，沒有導覽。[關閉後](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/desktop-tour-off.png) |
+| ⑥ 器官參考顯示（#726） | 腸、胃等器官以淡色參考出現在畫面上，看不出異常 |
+| ⑦ 按類型的關卡 | 不受影響：沒有導覽，步驟列仍是三步。[按類型](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/desktop-type.png) |
+| 頁面錯誤 | 桌面、iPad 都沒有 |
+
+| 編號 | 區域 | 結構名稱 | 問題 | 嚴重度 | 截圖 | 建議負責 |
+|---|---|---|---|---|---|---|
+| TG-01 | 學習：按章節解剖導覽（桌面、iPad） | 前腹壁・1/2 | 「看過的留著」只在前幾步做到：第 3、4 步仍看得到之前的腹直肌；第 6 步（白線）起，之前的腹直肌、腹內外斜肌、腹橫肌都不在畫面，只剩肋骨、腸與目前的結構，看不出逐層疊起來。 | C | [第 6、8、10 步](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/layers.png)、[iPad](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/ipad-tour.png) | 總管（#761 作者） |
+| TG-02 | 學習：按章節解剖導覽 | 前腹壁・1/2 的次序 | 說明寫「由淺到深」，實際次序是：右腹直肌 → 左腹外斜肌 → 右腹內斜肌 → 右腹橫肌 → 左錐狀肌 → 白線 → 腹直肌鞘 → 右半月線 → 右腱劃 → 右上腹壁動脈。腹直肌排在包住它的腹直肌鞘之前，也排在三層側腹肌之前，與「由淺到深」不一致。請使用者核對次序。 | A | [桌面總覽](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/desktop-tour.png) | 總管（章節表） |
+| TG-03 | 學習：按章節解剖導覽 | 左腹外斜肌、白線、右半月線 | 部分步驟的鏡頭角度不利辨認：第 2 步從下後方斜看腹外斜肌；第 6、8 步從側面看白線與半月線（前腹壁的中線與縱線，正面看較清楚）。 | D | [第 2 步](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/desktop-auto-2.png)、[原尺寸](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d627d467536d407eeb594d54e6ac78de76f5f1b1/pr-761-qa/layers.png) | 總管 |
+
+### 修正後覆查（#761 head `740eed5`，CI run 51172363792）
+
+- 同一路徑、同一尺寸重測。GIF（約 9 秒）：[第 1–10 步](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3250ad28ea4096f6b8145c6401777b01f21c1cd0/pr-761-qa2/tour2.gif)；連續截圖：[桌面第 1–10 步](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3250ad28ea4096f6b8145c6401777b01f21c1cd0/pr-761-qa2/desktop-steps.png)、[iPad 第 1–10 步](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3250ad28ea4096f6b8145c6401777b01f21c1cd0/pr-761-qa2/ipad-steps.png)。
+- 控制鍵、最後一步「開始認識」、導覽後進認識、略過、開關、按類型：仍正常；無頁面錯誤。換頁間隔 3.1–3.5 秒。
+- 新次序：右淺腹壁動脈 → 左淺腹壁靜脈 → 右淺旋髂動脈 → 左淺旋髂靜脈 → 左腹外斜肌 → 右腹內斜肌 → 左髂腹下神經 → 左髂腹股溝神經 → 右腹橫肌 → 腹直肌鞘（前腹壁・1/2 共 10 個；其餘在 1/2 之後）。
+
+| 編號 | 結果 |
+|---|---|
+| TG-01 | **部分改善。** 第 6 步（腹內斜肌）看得到之前的腹外斜肌，第 9 步（腹橫肌）看得到之前的腹內外斜肌。第 7、8 步（兩條神經）與第 10 步（腹直肌鞘）畫面裡看不到之前的肌肉，只剩腸、骨與目前的結構，所以「逐層疊起」只在肌肉步驟看得出來。保留為 C，請總管決定神經與鞘的步驟是否也要留著之前的肌肉。 |
+| TG-02 | **已改。** 依公開資料（皮下血管在淺筋膜、三層側腹肌由外到內、髂腹下與髂腹股溝神經走在腹內斜肌與腹橫肌之間），新次序由淺到深看來合理，請使用者核對。 |
+| TG-03 | **已改。** 第 2 步改為正面；白線、半月線在 1/2 之後，這次未測到；第 6、9 步仍從左前斜看，但結構清楚。 |
+
 ## 考後全站回歸核對（2026-12-22，使用者要求）
 
 狀態：**完成**。第一部分（主畫面各區域男女模式、器官詳細模式、資訊卡與搜尋、筆記字樣抽查、效能、大小陰唇 3D 確認）測 main `6bf9381`；第二部分（Quiz、學習關卡、模擬考試、#738 題目自動放大）在 #738、#739、#746 合併後測 main `163e754`（CI run 51128335623 的正式 build），結果見下方「第二部分」。
@@ -653,10 +687,10 @@
 | 腹部 | 0 | 0 | 0 | 0 |
 | 骨盆與會陰 | 1 | 1 | 0 | 1 |
 | 器官詳細模式 | 0 | 0 | 0 | 1 |
-| 全站：iPad 版面 | 0 | 0 | 0 | 1 |
+| 全站：iPad 版面 | 0 | 0 | 0 | 2 |
 | 全站：搜尋與資訊卡 | 0 | 0 | 4 | 2 |
 | 學習、Quiz、模擬考試 | 0 | 0 | 5 | 1 |
-| **合計** | **1** | **2** | **9** | **6** |
+| **合計** | **1** | **2** | **9** | **7** |
 
 胸腔、背部、上肢、下肢、臀區、全身在四個角度的總覽沒有看到新的破損、穿模或左右錯置（下肢的腰大肌見 RG-03）。
 
@@ -682,6 +716,7 @@
 | RG-16 | Quiz 設定頁、模擬考試設定頁 | 題目範圍 | Quiz 設定頁同時有「範圍：包括延伸／只考摘要範圍」與「包括延伸範圍」勾選兩個控制，意思重疊：頭、頸選「只考摘要範圍」只剩 5、11 題（預設範圍是 203、117 題）；腹部選「只考摘要範圍」與預設同為 223 題，再勾延伸仍是 223 題。模擬考試頁也有「包括延伸範圍」勾選，但考試固定只考預設範圍，勾了沒有作用。另外舊網址 `#/quiz/head-neck` 仍可開啟，沒有延伸勾選。 | C | — | 總管 |
 | RG-17 | Quiz 看結構寫名稱、模擬考試 | 作答評分 | 用網站本身的評分程式逐一測：①錯一兩個字母判為「接近」，模擬考試只有「答對」才給分，所以錯字得 0 分（superor thyroid、facail、mesentric、vena cave；中文「腸系膜」「神精」）；②縮寫 n.、a.、IVC 可以，「sup.」「inf.」「R」、SMA、CN VII 不給分；③「右甲狀腺上動脈」不給分（網站與必考清單用「上甲狀腺動脈」，兩種詞序都常見）。 | C | — | 總管 |
 | RG-18 | 模擬考試（頭） | Left hard palate 左硬顎 | 硬顎是中線結構，題目卻帶「左」並要求選左右。 | D | — | 頭頸模型（名稱）；總管 |
+| RG-19 | 全站：iPad 直向 820×1180（#756 之後） | 骨盆與會陰（整區與骨盆器官）、臀區 | #756 改在面板右側空白區取景後，這兩區放得太大：骨盆兩側超出畫面、左側伸到面板下方，輸尿管上端被切；臀區臀大肌右緣被切。胸腔右緣肋骨略被切。其他區域明顯改善（RG-04 已由 #756 處理）。 | D | [骨盆與臀區](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d03adcc7969f4a82f9d403ddf43b3253bf1cd67a/pr-745/fr756/pv.png)、[前後對照](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d03adcc7969f4a82f9d403ddf43b3253bf1cd67a/pr-745/fr756/cmp-ipadP-pelvis.png) | 總管（介面） |
 
 <details><summary>RG-06 完整清單：主畫面搜尋英文、中文都找不到的必考結構（284 項）</summary>
 
@@ -706,6 +741,18 @@
 | ⑤ 模擬考試 | 頭、頸、腹部、骨盆與會陰各 20 站（桌面）及腹部 20 站（iPad）都能完整跑完並出成績；考試只出預設範圍（程式固定，延伸勾選無作用，RG-16）；成對結構兩側同卷（RG-13）。[作答畫面桌面與 iPad](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/5f8820c276da1ce9d002a64527533296aa151851/pr-745/quiz/exam-s0.png) |
 | 評分（簡寫、錯字） | 見 RG-17 |
 | 記錄頁 | 模擬考試成績寫進「最近 20 次」，重新整理後仍在。[記錄頁](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/5f8820c276da1ce9d002a64527533296aa151851/pr-745/quiz/desktop-records.png) |
+
+### #756（iPad 直向取景）覆查
+
+總管轉達：#756 合併後抽查 iPad 直向的胸腔、腹腔、四肢與器官詳細模式，並確認桌面、手機、iPad 橫向沒有退步。做法：#756 之前（main `163e754`）與之後（main `97949ca`，CI run 51145820496）的正式 build，各用四種尺寸拍各區域與 11 個器官詳細模式的初始畫面（正面一張），上下對照（上排之前、下排之後）。
+
+| 尺寸 | 結果 |
+|---|---|
+| iPad 直向 820×1180 | 全身、頭頸、胸腔（縱隔與心臟、肺與胸膜）、腹腔、上肢、下肢：模型移到面板右側並放大，明顯改善。骨盆與會陰、臀區放得太大，兩側被切（RG-19）。[全身至腹腔](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d03adcc7969f4a82f9d403ddf43b3253bf1cd67a/pr-745/fr756/cmp-ipadP-whole.png)、[骨盆、四肢、臀區](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d03adcc7969f4a82f9d403ddf43b3253bf1cd67a/pr-745/fr756/cmp-ipadP-pelvis.png)、[腹腔與胸腔原尺寸](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d03adcc7969f4a82f9d403ddf43b3253bf1cd67a/pr-745/fr756/ab.png) |
+| iPad 直向：器官詳細模式 | 腦、眼、耳、心、胃、腎、肝膽、腸、子宮、膀胱、橫膈前後相同，沒有退步（RG-05 的初始取景問題仍在）。[一](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d03adcc7969f4a82f9d403ddf43b3253bf1cd67a/pr-745/fr756/cmp-ipadP-organ-brain.png)、[二](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d03adcc7969f4a82f9d403ddf43b3253bf1cd67a/pr-745/fr756/cmp-ipadP-organ-liver-gallbladder.png) |
+| iPad 橫向 1180×820 | 模型移到空白區中央，頭頸由偏左改為置中（預期改動）；其他區域沒有退步。[對照](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d03adcc7969f4a82f9d403ddf43b3253bf1cd67a/pr-745/fr756/cmp-ipadL-whole.png) |
+| 手機 390×844 | 前後相同，沒有退步。[對照](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d03adcc7969f4a82f9d403ddf43b3253bf1cd67a/pr-745/fr756/cmp-phone-whole.png) |
+| 桌面 1500×950 | 前後相同，沒有退步。[對照](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/d03adcc7969f4a82f9d403ddf43b3253bf1cd67a/pr-745/fr756/cmp-desktop-whole.png) |
 
 ### 大陰唇、小陰唇（3D 確認）
 

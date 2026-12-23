@@ -30,7 +30,7 @@ for (const [key, sub] of [['chest', 'mediastinum'], ['chest', 'lung'], ['abdomen
   assert.ok(s.focus.length > 20, `${key}/${sub} has structures`);
   assert.ok(!has(s, /^Skin$/), `${key}/${sub} hides the skin`);
   assert.ok(!has(s, /pectoralis|rectus abdominis|external oblique|serratus anterior|latissimus|trapezius/i), `${key}/${sub} hides the superficial wall muscles`);
-  assert.ok(s.faded.length > 0 && s.faded.every(id => ['skeletal', 'connective'].includes(index.byId.get(id).system)), `${key}/${sub} draws bones see-through`);
+  assert.ok(s.faded.length > 0 && s.faded.every(id => ['skeletal', 'connective'].includes(index.byId.get(id).system) || s.context.includes(id)), `${key}/${sub} draws bones see-through (and the context trunks)`);
 }
 assert.ok(has(names('chest', 'mediastinum'), /Wall of ventricle|Ascending aorta|Trachea/), 'mediastinum has heart, aorta, trachea');
 assert.ok(has(names('chest', 'mediastinum'), /first rib/i, names('chest', 'mediastinum').faded), 'ribs are see-through in the mediastinum view');
@@ -65,13 +65,21 @@ assert.ok(has(names('chest', 'lung', 'left'), /Upper lobe of left lung/i) && !ha
 assert.ok(has(names('chest', 'mediastinum', 'left'), /Ascending aorta/), 'midline structures stay when one side is chosen');
 
 // context trunks (2026-11-29): the common iliac vessels are drawn faded in the pelvic wall and the internal iliac vessels in the perineum, so the vessels that leave them do not seem to end in a flat cut; they are not members of the region
-for (const [sub, re, member] of [['wall', /^(?:Left|Right) common iliac (?:artery|vein)$/, /internal iliac artery/i], ['perineum', /^(?:Left|Right) internal iliac (?:artery|vein)$/, /internal pudendal artery/i]]) {
+for (const [sub, re, member] of [['wall', /^(?:Left|Right) common iliac (?:artery|vein)$/, /internal iliac artery/i], ['perineum', /^(?:Left|Right) (?:internal iliac|femoral) (?:artery|vein)$/, /internal pudendal artery/i]]) {
   const s = names('pelvis', sub), ctx = s.focus.filter(id => re.test(index.byId.get(id).name));
   assert.ok(ctx.length >= 4 && ctx.every(id => s.faded.includes(id)), `pelvis/${sub}: the trunks are drawn faded (${ctx.length})`);
   assert.ok(ctx.every(id => !index.tags.get(id)?.has(`pelvis/${sub}`)), `pelvis/${sub}: the trunks are context, not members`);
   assert.deepEqual([...ctx].sort(), [...s.context].sort(), `pelvis/${sub}: context lists exactly the trunks`);
   assert.ok(!ctx.some(id => s.camera.includes(id)), `pelvis/${sub}: the trunks do not frame the camera`);
   assert.ok(has(s, member), `pelvis/${sub}: the vessels that leave the trunks are members`);
+}
+
+// the external pudendal arteries leave the femoral artery (drawn faded in the perineum) and the deferent duct runs on to the testis and epididymis (drawn faded in the pelvic organs)
+{
+  const perineum = names('pelvis', 'perineum'), organs = names('pelvis', 'organs');
+  assert.ok(perineum.context.some(id => /femoral artery/i.test(index.byId.get(id).name)) && perineum.context.some(id => /femoral vein/i.test(index.byId.get(id).name)), 'perineum: the femoral vessels are context');
+  const gonad = organs.context.filter(id => /testis|epididymis/i.test(index.byId.get(id).name));
+  assert.ok(gonad.length === 4 && gonad.every(id => organs.faded.includes(id) && !organs.camera.includes(id)), 'pelvic organs: the testes and epididymides are faded context, not framed');
 }
 
 // every region has structures and the nerve rules exist
