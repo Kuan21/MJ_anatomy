@@ -713,6 +713,29 @@
 | 已看過的本側保留 | 符合：第 7、8、10 步仍看得到之前看過的左腹外斜肌、右腹內斜肌。 |
 | 其他 | 控制鍵、開始認識、略過、開關、按類型正常；無頁面錯誤。腹直肌鞘（中線）第 10 步兩側照常顯示。 |
 
+## 血流走向動畫：iPad 與手機實測（2026-12-24，總管派工）
+
+- 對象：main `58785e8`（#749 合併）的正式 build（CI run 51379075232），本機 `vite preview`，軟體繪圖。裝置：iPad 直向 820×1180、iPad 橫向 1180×820、手機 390×844（觸控）。只讀不改。
+- 目前只有腹部有資料，所以面板沒有「區域」選單；「由哪裡開始」有 188 條（動脈 106、靜脈 82）。
+- GIF（約 10 秒）：[iPad 直向](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3188b38aa606ef93bdc066529e66362a0374b752/flow-mobile-qa/flow-ipad.gif)、[手機](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3188b38aa606ef93bdc066529e66362a0374b752/flow-mobile-qa/flow-phone.gif)。連續截圖：[iPad 直向](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3188b38aa606ef93bdc066529e66362a0374b752/flow-mobile-qa/ipad-sheet.png)（面板、開啟、暫停、只看動脈、只看靜脈、由腹主動脈開始、由門靜脈分支開始、面板底部）、[iPad 橫向](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3188b38aa606ef93bdc066529e66362a0374b752/flow-mobile-qa/ipadL-sheet.png)、[手機](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3188b38aa606ef93bdc066529e66362a0374b752/flow-mobile-qa/phone-sheet.png)。
+
+| 項目 | 結果 |
+|---|---|
+| ① 版面是否擋住模型 | iPad 直向、橫向：面板在左側（占畫面 26%／17%），不擋模型。手機：系統面板占畫面 38%，開著時蓋住模型中央（FL-01）。 |
+| ② 觸控尺寸（實測） | 暫停／播放、重新開始、全部／只看動脈／只看靜脈：高 44 px，符合。開關本體 34×20 px，但整列（含文字）44 px 高都可點，可以接受。速度滑桿高 16 px、「由哪裡開始」選單高 40 px，低於 44 px（FL-03）。 |
+| ③ 控制項 | 三種裝置都可用：暫停後按鈕變「播放」，再按回「暫停」；速度用方向鍵可到 3×，點滑桿左端得 0.25×、點 40% 處得 1×；三個顯示鈕切換正常（`aria-pressed` 隨之改變）；「由哪裡開始」選腹主動脈、門靜脈分支都會重新由該處流動。 |
+| ④ 卡頓 | 軟體繪圖下每秒約 2.5–3.8 幀，不能代表實機。相對比較：開啟動畫播放時 3.0 幀、關閉時 2.5 幀、暫停時 5.4 幀，開啟動畫沒有變慢。三種裝置都沒有頁面錯誤、沒有重新載入或當掉。 |
+| ⑤ 中英標籤 | 面板內沒有文字被截或重疊；「全部／All」等按鈕中英兩行都在按鈕內。「由哪裡開始」選單因名稱長（最長 70 字元）只顯示前段，屬選單正常行為。iPad 橫向最後一行說明被截（FL-04）。 |
+| ⑥ 區域與動脈／靜脈／全部 | 腹部：全部、只看動脈、只看靜脈都會顯示對應血管並流動；其他區域沒有資料，面板不出現區域選單。 |
+
+| 編號 | 裝置 | 步驟 | 現象 | 位置 | 嚴重度 | 截圖 | 建議負責 |
+|---|---|---|---|---|---|---|---|
+| FL-01 | 手機 390×844 | 按「Systems｜系統」→ 開「血流走向」 | 系統面板（300×422 px）蓋住畫面中央，看不到流動；要按右上角 × 關閉面板才看得到（關閉後動畫照常播放）。建議開啟後自動收起面板，或改為底部半高。 | 系統面板 | D | [開啟時](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3188b38aa606ef93bdc066529e66362a0374b752/flow-mobile-qa/phone-2-on.png)、[關閉面板後](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3188b38aa606ef93bdc066529e66362a0374b752/flow-mobile-qa/phone-8-closed.png) | 血流走向動畫 |
+| FL-02 | iPad 直向、橫向、手機 | 開「血流走向」 | 鏡頭仍是全身，腹部血管只占畫面一小塊，要自己放大才看得清流動。建議開啟時鏡頭移到該區域（腹部）。 | 3D 畫面 | D | [iPad 直向](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3188b38aa606ef93bdc066529e66362a0374b752/flow-mobile-qa/ipad-detail.png) | 血流走向動畫 |
+| FL-03 | 三種裝置 | 拖速度滑桿、點「由哪裡開始」 | 速度滑桿可觸控高度 16 px、選單 40 px，低於 44 px，手指不易對準。 | 血流面板 | D | [iPad 直向](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3188b38aa606ef93bdc066529e66362a0374b752/flow-mobile-qa/ipad-detail.png) | 血流走向動畫 |
+| FL-04 | iPad 橫向 1180×820 | 開「血流走向」 | 血流區塊在系統面板內另有一層捲動（內容 406 px、可視 372 px），最後一行「示意動畫：只表示方向與先後……」只露出上半。 | 血流面板底部 | D | [截圖](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3188b38aa606ef93bdc066529e66362a0374b752/flow-mobile-qa/ipadL-clipped.png) | 血流走向動畫 |
+| FL-05 | 手機 | 任何畫面 | 右下角的狐狸圖示蓋住「Tools｜工具」與「Systems｜系統」按鈕的文字（全站，不只血流動畫）。 | 底部按鈕列 | D | [截圖](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3188b38aa606ef93bdc066529e66362a0374b752/flow-mobile-qa/phone-2-on.png) | 效能與版面 |
+
 ## 考後全站回歸核對（2026-12-22，使用者要求）
 
 狀態：**完成**。第一部分（主畫面各區域男女模式、器官詳細模式、資訊卡與搜尋、筆記字樣抽查、效能、大小陰唇 3D 確認）測 main `6bf9381`；第二部分（Quiz、學習關卡、模擬考試、#738 題目自動放大）在 #738、#739、#746 合併後測 main `163e754`（CI run 51128335623 的正式 build），結果見下方「第二部分」。
