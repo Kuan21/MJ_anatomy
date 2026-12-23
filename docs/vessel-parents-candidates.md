@@ -13,7 +13,6 @@ The rule is only a guess from the shapes, and many of the guesses are wrong (a v
 | Anterior communicating artery | Left anterior cerebral artery |
 | Anterior division of left renal artery | Superior segmental branch of left renal artery |
 | Anterior division of right renal artery | Trunk of right renal artery |
-| Anterior inferior cerebellar artery | Basilar artery |
 | Anterior inferior segmental branch of right portal vein | Right portal vein |
 | Anterior inferior segmental hepatic artery | Anterior superior segmental hepatic artery |
 | Anterior interventricular vein | Great cardiac vein |
@@ -25,7 +24,8 @@ The rule is only a guess from the shapes, and many of the guesses are wrong (a v
 | Apical part of right apical segmental artery | Right upper lobar artery |
 | Apical part of right apical segmental vein | Trunk of right apical segmental vein |
 | Appendicular artery | Superior mesenteric artery |
-| Artery of central sulcus | Sphenoid part of left middle cerebral artery |
+| Artery of left central sulcus | Sphenoid part of left middle cerebral artery |
+| Artery of right central sulcus | Insular part of right middle cerebral artery |
 | Artery of right precentral sulcus | Insular part of right middle cerebral artery |
 | Ascending branch of inferior branch of ileocolic artery | Ileocolic artery |
 | Ascending lumbar vein | Left ascending lumbar vein |
@@ -36,7 +36,6 @@ The rule is only a guess from the shapes, and many of the guesses are wrong (a v
 | Caudate lobe branch of left portal vein | Left portal vein |
 | Caudate lobe branch of right portal vein | Anterior superior segmental branch of right portal vein |
 | Circumflex branch of left coronary artery | Trunk of anterior interventricular branch of left coronary artery |
-| Common palmar digital vein | Proper palmar digital vein of left little finger |
 | Conus branch of anterior interventricular branch of left coronary artery | Trunk of anterior interventricular branch of left coronary artery |
 | Diagonal branch of anterior descending branch of left coronary artery | Trunk of anterior interventricular branch of left coronary artery |
 | Distal perforating artery | Plantar metatarsal artery |
@@ -64,11 +63,13 @@ The rule is only a guess from the shapes, and many of the guesses are wrong (a v
 | Lateral superior segmental tributary of left hepatic vein | Hepatovenous segment III |
 | Left anterior choroidal artery | Left internal carotid artery |
 | Left anterior circumflex humeral vein | Left axillary vein |
+| Left anterior inferior cerebellar artery | Basilar artery |
 | Left anterior segmental artery | Left pulmonary artery |
 | Left apical segmental artery | Left pulmonary artery |
 | Left apical segmental vein | Left superior pulmonary vein |
 | Left ascending palatine artery | Left facial artery |
 | Left colic vein | Inferior mesenteric vein |
+| Left common palmar digital vein | Proper palmar digital vein of left little finger |
 | Left costocervical trunk | Left subclavian artery |
 | Left cricothyroid artery | Left superior thyroid artery |
 | Left dorsal carpal branch of ulnar artery | Left ulnar artery |
@@ -143,6 +144,7 @@ The rule is only a guess from the shapes, and many of the guesses are wrong (a v
 | Posteromedial central branch of right posterior cerebral artery | Postcommunicating part of right posterior cerebral artery |
 | Right anterior choroidal artery | Right internal carotid artery |
 | Right anterior circumflex humeral vein | Right axillary vein |
+| Right anterior inferior cerebellar artery | Basilar artery |
 | Right anterior jugular vein | Right external jugular vein |
 | Right ascending palatine artery | Right facial artery |
 | Right circumflex scapular vein | Right thoracodorsal vein |
@@ -187,9 +189,9 @@ The rule is only a guess from the shapes, and many of the guesses are wrong (a v
 | Right thalamoperforating artery | Postcommunicating part of right posterior cerebral artery |
 | Right tonsillar branch of facial artery | Right facial artery |
 | Septal branch of anterior interventricular artery | Trunk of anterior interventricular branch of left coronary artery |
-| Set of dorsal digital veins | Left dorsal metatarsal vein |
+| Set of left dorsal digital veins | Left dorsal metatarsal vein |
 | Set of oesophageal branches of thoracic aorta | Descending aorta |
-| Set of perforating veins | Right deep femoral vein |
+| Set of right perforating veins | Right deep femoral vein |
 | Sigmoid artery | Superior rectal artery |
 | Splenic artery | Celiac artery |
 | Superior branch of medial segmental artery | Right pulmonary artery |
@@ -204,5 +206,3 @@ The rule is only a guess from the shapes, and many of the guesses are wrong (a v
 | Trunk of superior mesenteric artery | Descending aorta |
 | Ureteric segment of left renal artery | Trunk of left renal artery |
 | Ureteric segment of right renal artery | Trunk of right renal artery |
-| anterior inferior cerebellar artery | Basilar artery |
-| artery of central sulcus | Insular part of right middle cerebral artery |
