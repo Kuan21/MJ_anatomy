@@ -31,7 +31,9 @@ assert.equal(art.report.gaps.length, 1); assert.equal(art.report.gaps[0].to, 'Fa
 const whole = planFlow(art.network), t = at(art.network, 'Trunk', whole);
 assert.ok(t.every(p => t.every(q => p.y <= q.y || p.t <= q.t)), 'the trunk flows away from the heart');
 assert.ok(at(art.network, 'Upper', whole)[0] && at(art.network, 'Lower', whole)[0]);
-assert.equal(at(art.network, 'Far', whole).length + at(art.network, 'Beyond', whole).length, 0, 'nothing crosses an open joint, and nothing beyond it flows');
+const stem = at(art.network, 'Far', whole), next = at(art.network, 'Beyond', whole);
+assert.ok(stem.length && next.length && stem.every(p => stem.every(q => p.x <= q.x || p.t <= q.t + 1e-6)), 'beyond an open joint a vessel flows in its own lumen, away from its trunk'); assert.ok(Math.min(...stem.map(p => p.t)) > Math.min(...t.map(p => p.t)), 'after the blood has got to the trunk beside it');
+{ const net = art.network, open = net.edges.length / 2 - net.open, far = net.vessels.findIndex(v => v.name === 'Far'); assert.equal(net.open, 1); assert.ok(whole.on[open]); assert.ok(!chainsOf(net, whole).some(x => x.points.some((p, i) => i && net.owner[p] !== net.owner[x.points[i - 1]] && [net.owner[p], net.owner[x.points[i - 1]]].includes(far) && net.vessels[net.owner[x.points[i - 1]]].name === 'Trunk')), 'the gap itself is never drawn'); }
 const a = at(art.network, 'Arcade', whole).sort((p, q) => p.y - q.y), peak = a.findIndex(p => p.t === Math.max(...a.map(q => q.t)));
 assert.ok(peak > 0 && peak < a.length - 1, 'the arcade fills from both ends and the two flows meet in between');
 const one = planFlow(art.network, {start: 'Upper'}), lead = at(art.network, 'Trunk', one);
@@ -51,7 +53,7 @@ assert.ok(Math.min(...at(vein.network, 'Hepatic', vp).map(p => p.t)) >= Math.max
 assert.ok(planFlow(vein.network, {start: 'Gut'}).vessels.map(i => vein.network.vessels[i].name).join() === 'Cava,Hepatic,Gut,Portal', 'from the gut through the portal vein and the organ to the cava');
 // 3. pulses run through every fork and confluence without a jump, always forwards, and the chains draw every flowing edge once
 for (const [net, plan] of [[art.network, whole], [art.network, one], [vein.network, vp]]) {
-  let n = 0; for (let e = 0; e < plan.on.length; e++) if (plan.on[e]) { n++; const [i, j] = [net.edges[e * 2], net.edges[e * 2 + 1]], w = Math.hypot(...[0, 1, 2].map(k => net.nodes[i * 4 + k] - net.nodes[j * 4 + k])) / 1e4, d = plan.phase[j] - plan.phase[i]; assert.ok(d <= w + 1e-5, 'no pulse overtakes the flow'); assert.ok(plan.arrival[j] <= plan.arrival[i] + w + 1e-5); }
+  let n = 0; for (let e = 0; e < plan.on.length; e++) if (plan.on[e]) { if (e < plan.on.length - net.open) n++; const [i, j] = [net.edges[e * 2], net.edges[e * 2 + 1]], w = Math.hypot(...[0, 1, 2].map(k => net.nodes[i * 4 + k] - net.nodes[j * 4 + k])) / 1e4, d = plan.phase[j] - plan.phase[i]; assert.ok(d <= w + 1e-5, 'no pulse overtakes the flow'); assert.ok(plan.arrival[j] <= plan.arrival[i] + w + 1e-5); }
   const chains = chainsOf(net, plan); assert.equal(chains.reduce((s, x) => s + x.points.length - 1, 0), n);
 }
 // 4. walls that touch away from an end are joined only because the list names the pair, and are reported for a person to look at; wrong data are refused
@@ -66,6 +68,9 @@ const merge = (id, ...m) => { const positions = [], indices = []; for (const x o
 const long = tube('T', [[0, .1, 0], [0, 0, 0]], .009), two = x => ({Heart: heart, Trunk: long, Pair: merge('p', tube('', [[.001, .07, 0], [.05, .07, 0]], .002), tube('', [[x, .03, 0], [x + .04, .03, 0]], .002))}), pairOf = [V('Trunk', 'artery', ['Heart'], ['Pair']), V('Pair', 'artery', ['Trunk'], [])];
 const pair = build(pairOf, two(.001)); assert.equal(pair.report.unreached.length, 0, 'both tubes of the mesh are fed'); assert.equal(pair.report.gaps.length, 0);
 assert.deepEqual(build(pairOf, two(.03)).report.gaps.map(g => [g.from, g.to]), [['Pair', 'Pair']], 'the loose tube is listed, not joined');
+// a branch whose mesh takes a stretch of the trunk along leaves the trunk where the trunk begins, not at the far end that touches it as well
+const shared = build([V('Trunk', 'artery', ['Heart'], ['Side']), V('Side', 'artery', ['Trunk'], [])], {Heart: heart, Trunk: long, Side: tube('s', [[.002, .085, 0], [.03, .06, 0], [.002, .03, 0]], .002)}), sp = at(shared.network, 'Side', planFlow(shared.network));
+assert.ok(sp.reduce((a, b) => (a.t < b.t ? a : b)).y > .075, 'the branch starts at its upper end'); assert.equal(shared.report.gaps.length, 0);
 // the short piece that closes the end of a vessel (`<id>-END`) does not decide where the vessel joins while the vessel itself touches
 const gather = build([V('Feeder', 'vein', [], ['Conduit']), V('Conduit', 'vein', ['Feeder'], ['Outlet']), V('Outlet', 'vein', ['Conduit'], ['Heart'])], {Heart: heart, Feeder: tube('f', [[.04, 0, 0], [0, 0, 0]], .003), Conduit: tube('c', [[0, 0, 0], [0, .06, 0]], .004),
   Outlet: [tube('o', [[0, .06, 0], [.04, .06, 0]], .003), tube('o-END', [[.001, .02, 0], [.02, .02, 0]], .002)]}), net4 = gather.network;

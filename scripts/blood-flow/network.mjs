@@ -34,7 +34,7 @@ const nearest = (nodes, p, ids) => { let best = -1, d = Infinity; for (const i o
  */
 export function buildNetwork(data, meshesOf) {
   const nodes = [], adj = [], owner = [], partOf = [], V = data.vessels, index = new Map(V.map((v, i) => [v.name, i]));
-  const report = {vessels: V.length, joined: 0, gaps: [], disagree: [], turns: [], missing: [], unreached: [], copies: [], thin: [], flank: []};
+  const report = {vessels: V.length, joined: 0, gaps: [], disagree: [], turns: [], moved: [], unsure: [], missing: [], unreached: [], copies: [], thin: [], flank: []};
   const skeletons = new Map(), load = name => { if (!skeletons.has(name)) skeletons.set(name, meshesOf(name).flatMap(m => shellsOf(skeletonOf(m)).map(s => ({id: m.id, ...s}))).filter(s => s.nodes.length)); return skeletons.get(name); };
   const add = (a, b) => { const w = dist(nodes[a].p, nodes[b].p); adj[a].push([b, w]); adj[b].push([a, w]); };
   const parts = V.map((v, vi) => {
@@ -74,7 +74,7 @@ export function buildNetwork(data, meshesOf) {
   /** pieces that hang together, per vessel */
   const groups = parts.map(list => { const left = new Set(list), out = []; for (const s of list) { if (!left.has(s)) continue; left.delete(s); const g = [s]; for (const x of g) for (const i of idsOf(x)) for (const [j] of adj[i]) if (left.has(partOf[j])) { left.delete(partOf[j]); g.push(partOf[j]); } out.push(g); } return out; });
   const cross = [], roots = V.map(() => []), spreads = v => v.kind === 'artery' || !!v.distributes;   // cross: joints between vessels, [node of the upstream vessel, node of the downstream one]
-  const seen = new Set(), gapOf = V.map(() => false);
+  const seen = new Set();
   V.forEach((v, vi) => {
     for (const [u, d] of [...v.upstream.map(n => [n, v.name]), ...v.downstream.map(n => [v.name, n])]) {
       if (!index.has(u) || !index.has(d) || seen.has(u + '>' + d)) continue; seen.add(u + '>' + d);
@@ -95,22 +95,64 @@ export function buildNetwork(data, meshesOf) {
         if (!best) report.flank.push(`${u} > ${d}`);
       }
       if (touch && said) { report.joined++; continue; }
-      if (!parts[U].length || !parts[D].length) { report.gaps.push({from: u, to: d, mm: null}); if (spreads(V[D])) gapOf[D] = d; if (!spreads(V[U])) gapOf[U] = u; continue; }
+      if (!parts[U].length || !parts[D].length) { report.gaps.push({from: u, to: d, mm: null}); continue; }
       if (touch) report.disagree.push(`${u} > ${d}: listed as open, the meshes touch`); else if (said) report.disagree.push(`${u} > ${d}: listed as joined, the meshes are apart`);
       if (gap === Infinity) for (const a of parts[U]) for (const b of parts[D]) gap = Math.min(gap, roughGap(a, b));
       report.gaps.push({from: u, to: d, mm: Number.isFinite(gap) ? Math.round(gap * 10000) / 10 : null});
-      if (spreads(V[D])) gapOf[D] = d; if (!spreads(V[U])) gapOf[U] = u;
+     
     }
   });
-  // the end of a vessel where its flow starts (spreading) or stops (gathering): its joint, or the end that looks at the neighbour outside the region or beyond an open joint
-  const border = V.map(() => false);
+  // A vessel, or a loose piece of one, without a closed joint runs in its own lumen: its flow starts (spreading) or stops (gathering) at the end that lies nearest to where it belongs: the
+  // neighbour named in the data, or a piece of the same vessel that has its place already. Between the two goes a link that only keeps the time (`open`); the gap itself is never drawn.
+  /** the vessels one and two steps upstream, in the region */
+  const ancestors = vi => { const up = V[vi].upstream.filter(n => index.has(n)).map(n => index.get(n)); return [...new Set([...up, ...up.flatMap(u => V[u].upstream.filter(n => index.has(n)).map(n => index.get(n)))])]; };
+  const border = V.map(() => false), links = [], CRUMB = .005;
+  const lengthOf = g => g.flatMap(idsOf).reduce((s, i) => s + adj[i].reduce((t, [, w]) => t + w, 0) / 2, 0), rooted = (vi, g) => g.some(s => roots[vi].some(r => partOf[r] === s));
   V.forEach((v, vi) => {
-    if (roots[vi].length || !parts[vi].length) return;
-    const next = spreads(v) ? v.upstream : v.downstream, outside = next.filter(n => !index.has(n)); /* a way out of the region that the list calls open is no way out */ border[vi] = !gapOf[vi] && !(outside.length && outside.every(n => (v.gap ?? []).some(g => g.with === n)));
-    const ends = parts[vi].flatMap(leavesOf), all = ends.length ? ends : parts[vi].flatMap(idsOf); let best = null;
-    for (const n of outside.length ? outside : next) for (const s of load(n)) for (const e of all) { let d = Infinity; for (let k = 0; k < s.pts.length; k += 3) d = Math.min(d, dist(s.pts[k], nodes[e].p)); if (!best || d < best.d) best = {d, e}; }
-    if (best) roots[vi].push(best.e); else { report.missing.push(`${v.name}: no neighbour to tell its ends apart`); border[vi] = false; }
+    const next = spreads(v) ? v.upstream : v.downstream, inside = next.filter(n => index.has(n) && parts[index.get(n)].length), outside = next.filter(n => !index.has(n));
+    const loose = groups[vi].filter(g => !rooted(vi, g)), home = groups[vi].filter(g => rooted(vi, g)).flat().flatMap(idsOf), near = inside.flatMap(n => parts[index.get(n)].flatMap(idsOf));
+    // a loose piece that lies right beside the vessel one step higher belongs there
+    if (spreads(v) && inside.length) { const high = ancestors(vi).filter(n => !inside.includes(V[n].name)).flatMap(n => parts[n].flatMap(idsOf)), ends = loose.flatMap(g => g.flatMap(leavesOf)); near.push(...high.filter(t => ends.some(e => dist(nodes[t].p, nodes[e].p) - nodes[t].r < .006))); }
+    // the neighbour of a vessel that leaves the region is only looked at; without a mesh of it, its partner of the other side is, mirrored
+    const beyond = inside.length ? [] : outside.flatMap(n => { const own = load(n); if (own.length) return own.flatMap(s => s.pts); const other = n.replace(/\b(Left|Right|left|right)\b/, w => ({Left: 'Right', Right: 'Left', left: 'right', right: 'left'})[w]); return other === n ? [] : load(other).flatMap(s => s.pts.map(([x, y, z]) => [-x, y, z])); }).filter((_, k) => k % 3 === 0);
+    while (loose.length) {
+      let best = null;
+      for (const g of loose) {
+        const ends = g.flatMap(leavesOf);
+        for (const e of ends.length ? ends : g.flatMap(idsOf)) {
+          for (const list of [near, home]) for (const t of list) { const d = dist(nodes[t].p, nodes[e].p) - nodes[t].r; if (!best || d < best.d) best = {d, e, g, t}; }
+          for (const p of beyond) { const d = dist(p, nodes[e].p); if (!best || d < best.d) best = {d, e, g}; }
+        }
+      }
+      if (!best) { report.missing.push(`${v.name}: no neighbour to tell its ends apart`); break; }
+      loose.splice(loose.indexOf(best.g), 1); const more = home.length > 0; if (more && lengthOf(best.g) < CRUMB) continue;
+      if (more) { const ends = best.g.flatMap(leavesOf), pick = list => ends.reduce((m, e) => { for (const t of list) { const d = dist(nodes[t].p, nodes[e].p); if (!m || d < m.d) m = {d, e}; } return m; }, null), a = pick(near), b = pick(home), q = i => nodes[i].p.map(x => Math.round(x * 1000)).join(',');
+        // the neighbour decides which end it is (a lumbar vein beside another one still empties at its inner end); the two answers are listed when they differ
+        if (a) { best.e = a.e; let d = Infinity; for (const t of [...near, ...home]) { const x = dist(nodes[t].p, nodes[a.e].p) - nodes[t].r; if (x < d) { d = x; best.t = t; best.d = x; } } }
+        if (a && b && a.e !== b.e) report.unsure.push(`${v.name} ${Math.round(lengthOf(best.g) * 1000)} mm long: by the neighbour ${q(a.e)} (${Math.round(a.d * 1000)}), by its own piece ${q(b.e)} (${Math.round(b.d * 1000)}), used ${q(best.e)}`); }
+      roots[vi].push(best.e); home.push(...best.g.flatMap(idsOf));
+      if (best.t === undefined) border[vi] = true; else { links.push(spreads(v) ? [best.t, best.e] : [best.e, best.t]); }
+      if (more) { const others = groups[vi].filter(g => g !== best.g).flat(), mm = Math.round(Math.min(...best.g.flatMap(a => others.map(b => Math.min(contact(a, b).gap, roughGap(a, b))))) * 10000) / 10, was = report.gaps.find(x => x.from === v.name && x.to === v.name); if (was) was.mm = Math.min(was.mm, mm); else report.gaps.push({from: v.name, to: v.name, mm}); }
+    }
   });
+  // A mesh that takes a stretch of its trunk along (segmental branches in the liver) touches the trunk with several ends: the joint is the end nearest to where the trunk itself begins (for a vein:
+  // empties), otherwise the shared stretch would run against the trunk. Trunks first, so that their own direction is settled. An arcade fed by two vessels keeps its joints.
+  const depth = new Map(), depthOf = vi => { if (!depth.has(vi)) { depth.set(vi, 0); const up = (spreads(V[vi]) ? V[vi].upstream : V[vi].downstream).filter(n => index.has(n)); depth.set(vi, up.length ? 1 + Math.max(...up.map(n => depthOf(index.get(n)))) : 0); } return depth.get(vi); };
+  for (const vi of V.map((_, i) => i).sort((a, b) => depthOf(a) - depthOf(b))) {
+    const v = V[vi], next = (spreads(v) ? v.upstream : v.downstream).filter(n => index.has(n)); if (next.length !== 1) continue;
+    const trunk = index.get(next[0]), on = parts[trunk].flatMap(idsOf); if (!roots[trunk].length) continue;
+    const {d} = shortest(adj, roots[trunk].map(r => [r, 0]));
+    // the vessel above the trunk counts as well: a segmental artery that starts at the hilum itself is not fed from its far end
+    const higher = spreads(v) ? ancestors(vi).filter(n => n !== trunk) : [], above = higher.flatMap(n => parts[n].flatMap(idsOf));
+    for (const c of cross) {
+      const [mine, its] = spreads(v) ? [1, 0] : [0, 1]; if (owner[c[mine]] !== vi || owner[c[its]] !== trunk) continue;
+      let best = null; const group = groups[vi].find(g => g.includes(partOf[c[mine]]));
+      for (const e of group.flatMap(leavesOf)) { const m = nearest(nodes, nodes[e].p, on); if (m.d <= nodes[m.i].r + TOUCH && (!best || d[m.i] < best.d)) best = {d: d[m.i], e, to: m.i}; if (above.length) { const h = nearest(nodes, nodes[e].p, above); if (h.d <= nodes[h.i].r + TOUCH && (!best || best.d >= 0)) best = {d: -1, e, to: h.i}; } }
+      if (!best || best.e === c[mine] || (best.d >= 0 && d[c[its]] - best.d < .01) || dist(nodes[best.e].p, nodes[c[mine]].p) < .01) continue;
+      report.moved.push(`${v.name}: ${Math.round(dist(nodes[best.e].p, nodes[c[mine]].p) * 1000)} mm`);
+      roots[vi] = roots[vi].map(r => r === c[mine] ? best.e : r); c[mine] = best.e; c[its] = best.to;
+    }
+  }
   // flow that starts (or ends) at places far apart in one vessel: right for an arcade, worth a look anywhere else
   V.forEach((v, vi) => { const far = Math.max(0, ...roots[vi].flatMap(a => roots[vi].map(b => dist(nodes[a].p, nodes[b].p)))); if (far > .01 && groups[vi].some(g => g.flatMap(idsOf).filter(i => roots[vi].includes(i)).length > 1)) report.turns.push(`${v.name} ${Math.round(far * 1000)} mm`); });
   // directions: away from the root where the blood spreads out, towards it where it gathers. With two roots (an arcade) the two flows meet half way.
@@ -118,16 +160,14 @@ export function buildNetwork(data, meshesOf) {
   V.forEach((v, vi) => {
     if (!roots[vi].length) return;
     const {d} = shortest(adj, roots[vi].map(r => [r, 0])), lost = parts[vi].flatMap(idsOf).filter(i => d[i] === Infinity).length;
-    // a vessel that is itself in pieces: the ones the flow cannot get to are listed as an open place too (crumbs under 5 mm are left out)
-    const cut = groups[vi].filter(g => { const ids = g.flatMap(idsOf); return ids.every(i => d[i] === Infinity) && ids.reduce((s, i) => s + adj[i].reduce((t, [, w]) => t + w, 0) / 2, 0) > .005; }), whole = groups[vi].filter(g => g.flatMap(idsOf).some(i => d[i] < Infinity)).flat();
-    if (cut.length && whole.length) report.gaps.push({from: v.name, to: v.name, mm: Math.round(Math.min(...cut.flatMap(g => g.flatMap(a => whole.map(b => Math.min(contact(a, b).gap, roughGap(a, b)))))) * 10000) / 10});
     if (lost) report.unreached.push({name: v.name, points: lost, of: parts[vi].reduce((s, p) => s + p.nodes.length, 0)});
     for (const s of parts[vi]) for (const i of idsOf(s)) for (const [j] of adj[i]) if (d[i] < d[j] || (d[i] === d[j] && i < j && d[i] < Infinity)) edges.push(...(spreads(v) ? [i, j] : [j, i]));
   });
   for (const c of cross) edges.push(...c);
+  for (const l of links) edges.push(...l);
   const network = {version: 1, region: data.region, label: data.label,
     vessels: V.map((v, i) => ({name: v.name, kind: v.kind, parts: [...new Set([...parts[i].flatMap(p => [p.id, ...(p.also ?? [])]), ...(v.copies ?? []).flatMap(n => meshesOf(n).map(m => m.id))])], ...(border[i] ? {border: true} : {}), ...(v.kind === 'vein' && v.distributes ? {portal: true} : {}), ...(v.variation ? {variation: v.variation} : {}), ...(v.through ? {through: {organ: v.through.organ, to: v.through.to.map(n => index.get(n)).filter(n => n !== undefined)}} : {})})),
-    nodes: nodes.flatMap(x => [...x.p, x.r].map(n => Math.round(n * 1e4))), owner, edges, gaps: report.gaps};
+    nodes: nodes.flatMap(x => [...x.p, x.r].map(n => Math.round(n * 1e4))), owner, edges, open: links.length, gaps: report.gaps};
   return {network, report};
 }
 

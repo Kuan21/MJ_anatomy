@@ -53,7 +53,7 @@ export function planFlow(net: FlowNetwork, {start, kind = 'both'}: PlanRequest =
   const entries = (v: number) => nodesOf[v].filter(i => !into[i].some(e => own[net.edges[e * 2]] === v));
   const sources: number[] = [], on = new Uint8Array(count), s = start === undefined ? -1 : V.findIndex(v => v.name === start);
   if (start === undefined) {
-    // whole region: arteries from the edge of the region (or, for the portal system, from the ends of its tributaries); veins from every free end, as long as the way on is closed up to the edge
+    // whole region: arteries from the edge of the region (or, for the portal system, from the ends of its tributaries); veins from every free end; across an open joint the time runs on, the gap is not drawn
     V.forEach((v, i) => { if (allowed[i] && (v.border || gathers(i))) for (const p of entries(i)) if (!into[p].some(e => edgeOk[e])) sources.push(p); });
   } else if (s >= 0 && allowed[s]) {
     // one vessel: from the vessel(s) just upstream of it, only along the way that leads to it
@@ -68,7 +68,7 @@ export function planFlow(net: FlowNetwork, {start, kind = 'both'}: PlanRequest =
   }
   if (start === undefined) {
     const reach = distances(net, edgeOk, sources.map(p => [p, 0] as const), true);
-    // a gathering vessel flows only if its blood gets to the edge of the region: one whose outlet is open in the model stays still
+    // a gathering vessel flows only if its blood gets to the edge of the region: one that leads nowhere stays still
     const ends: [number, number][] = []; V.forEach((v, i) => { if (!gathers(i) || v.border) for (const p of nodesOf[i]) if (!gathers(i) || !out[p].length) ends.push([p, 0]); });
     const home = distances(net, edgeOk, ends, false);
     for (let e = 0; e < count; e++) { const a = net.edges[e * 2], b = net.edges[e * 2 + 1]; if (edgeOk[e] && reach[a] < Infinity && home[b] < Infinity) on[e] = 1; }
@@ -93,10 +93,10 @@ export function planFlow(net: FlowNetwork, {start, kind = 'both'}: PlanRequest =
   return {on, arrival, phase, length: last, vessels: [...live].sort((a, b) => a - b)};
 }
 
-/** Lines of points to draw: the longest runs of flowing edges between forks, ends and changes of vessel. */
+/** Lines of points to draw (never the open joints): the longest runs of flowing edges between forks, ends and changes of vessel. */
 export function chainsOf(net: FlowNetwork, plan: FlowPlan): {vessel: number; points: number[]}[] {
-  const {out, into} = linksOf(net), used = new Uint8Array(plan.on.length), chains: {vessel: number; points: number[]}[] = [];
-  const outOn = (i: number) => out[i].filter(e => plan.on[e]), inOn = (i: number) => into[i].filter(e => plan.on[e]);
+  const {out, into} = linksOf(net), drawn = plan.on.length - net.open, used = new Uint8Array(plan.on.length), chains: {vessel: number; points: number[]}[] = [];
+  const outOn = (i: number) => out[i].filter(e => plan.on[e] && e < drawn), inOn = (i: number) => into[i].filter(e => plan.on[e] && e < drawn);
   /** the vessel a joint belongs to is the one that is not passed through: a branch leaving, a tributary coming in */
   const vesselOf = (e: number) => { const a = net.owner[net.edges[e * 2]], b = net.owner[net.edges[e * 2 + 1]]; return a === b ? a : net.vessels[a].kind === 'vein' && !net.vessels[a].portal ? a : b; };
   const walk = (e: number) => {
@@ -104,7 +104,7 @@ export function chainsOf(net: FlowNetwork, plan: FlowPlan): {vessel: number; poi
     for (let x: number | undefined = e; x !== undefined && !used[x];) { used[x] = 1; const b: number = net.edges[x * 2 + 1]; points.push(b); const next: number[] = outOn(b); x = next.length === 1 && inOn(b).length === 1 && vesselOf(next[0]) === vessel ? next[0] : undefined; }
     chains.push({vessel, points});
   };
-  for (let e = 0; e < plan.on.length; e++) if (plan.on[e] && !used[e]) { const a = net.edges[e * 2], before = inOn(a); if (before.length !== 1 || outOn(a).length !== 1 || vesselOf(before[0]) !== vesselOf(e)) walk(e); }
-  for (let e = 0; e < plan.on.length; e++) if (plan.on[e] && !used[e]) walk(e);
+  for (let e = 0; e < drawn; e++) if (plan.on[e] && !used[e]) { const a = net.edges[e * 2], before = inOn(a); if (before.length !== 1 || outOn(a).length !== 1 || vesselOf(before[0]) !== vesselOf(e)) walk(e); }
+  for (let e = 0; e < drawn; e++) if (plan.on[e] && !used[e]) walk(e);
   return chains;
 }

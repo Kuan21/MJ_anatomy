@@ -2,6 +2,7 @@ import {useEffect,useMemo,useRef,useState} from 'react';
 import {Pause,Play,RotateCcw} from 'lucide-react';
 import type {Part,SceneState,SystemId} from '../anatomy';
 import {structureProfile} from '../mj-structure-info';
+import {matchesSex} from '../mj-sex';
 import type {FlowIndex,FlowNetwork,KindFilter} from './types';
 import type {BloodFlowState} from './overlay';
 
@@ -48,7 +49,7 @@ export function useBloodFlow(parts:Part[]|undefined,state:SceneState,setState:(f
 const KINDS:{id:KindFilter;zh:string;en:string}[]=[{id:'both',zh:'全部',en:'All'},{id:'artery',zh:'只看動脈',en:'Arteries'},{id:'vein',zh:'只看靜脈',en:'Veins'}];
 
 /** Switch and controls in the left panel. Nothing is drawn while no region has checked data. */
-export function BloodFlowPanel({flow,parts,selected,moving}:{flow:BloodFlow;parts:Part[];selected:string[];/** a joint is moved or the parts are spread out */moving:boolean}){
+export function BloodFlowPanel({flow,parts,selected,sex,moving}:{flow:BloodFlow;parts:Part[];selected:string[];sex:SceneState['sex'];/** a joint is moved or the parts are spread out */moving:boolean}){
  const {ui,regions,network,turn,change}=flow;
  const byId=useMemo(()=>new Map(parts.map(p=>[p.id,p])),[parts]);
  const rows=useMemo(()=>network?network.vessels.map((v,i)=>{const p=v.parts.map(id=>byId.get(id)).find(Boolean);return {i,v,zh:p?zhOfPart(p):v.name};}).filter(r=>r.v.parts.length):[],[network,byId]);
@@ -68,10 +69,11 @@ export function BloodFlowPanel({flow,parts,selected,moving}:{flow:BloodFlow;part
    {regions.length>1&&<label className="flow-pick"><span>區域</span><select value={ui.region} onChange={e=>change({region:e.target.value,start:undefined})}>{regions.map(r=><option key={r.id} value={r.id}>{r.label.zh}　{r.label.en}</option>)}</select></label>}
    <label className="flow-pick"><span>由哪裡開始</span><select value={ui.start??''} onChange={e=>change({start:e.target.value||undefined,restart:ui.restart+1,playing:true})}><option value="">整個區域</option>{(['artery','vein'] as const).filter(k=>ui.kind==='both'||ui.kind===k).map(k=><optgroup key={k} label={k==='artery'?'動脈':'靜脈'}>{rows.filter(r=>r.v.kind===k).map(r=><option key={r.i} value={r.v.name}>{r.zh}　{r.v.name}</option>)}</optgroup>)}</select></label>
    {picked&&picked.v.name!==ui.start&&<button type="button" className="flow-from" onClick={()=>change({start:picked.v.name,restart:ui.restart+1,playing:true})}>由所選血管開始：{picked.zh}</button>}
+   {start&&!start.v.parts.some(id=>{const p=byId.get(id);return !!p&&matchesSex(p,sex);})&&<p className="flow-note" role="status">這條血管只屬於男性或女性：請先在 Organs → 生殖系統選「男」或「女」，才會顯示。</p>}
    {start?.v.variation&&<p className="flow-note">起點有變異：{start.v.variation.zh}</p>}
    {moving&&<p className="flow-note" role="status">關節活動或分解顯示時暫停顯示血流，回到原位後恢復。</p>}
    <ul className="flow-legend"><li><i style={{background:'#ff8a5c'}}/>動脈：離開心臟</li><li><i style={{background:'#6fc3ff'}}/>靜脈：流回心臟</li>{network?.vessels.some(v=>v.portal)&&<li><i style={{background:'#c9a2ff'}}/>門靜脈：流入肝</li>}</ul>
-   {!!network?.gaps.length&&<details className="flow-gaps"><summary>模型尚未相連，不顯示流動（{network.gaps.length} 處）</summary><ul>{network.gaps.map((g,i)=><li key={i}>{g.from===g.to?`${zhOf(g.from)}（本身分成數段）`:`${zhOf(g.from)} → ${zhOf(g.to)}`}</li>)}</ul></details>}
+   {!!network?.gaps.length&&<details className="flow-gaps"><summary>模型尚未相連（{network.gaps.length} 處）：只在各自管段內流動，縫隙不畫</summary><ul>{network.gaps.map((g,i)=><li key={i}>{g.from===g.to?`${zhOf(g.from)}（本身分成數段）`:`${zhOf(g.from)} → ${zhOf(g.to)}`}</li>)}</ul></details>}
    <p className="flow-note">示意動畫：只表示方向與先後，不代表實際流速。</p>
   </>}
  </section>;

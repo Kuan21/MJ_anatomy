@@ -54,6 +54,8 @@ export interface FlowNetwork {
   /** pairs of points, from → to, the way the blood runs */
   edges: number[];
   /** joints that are open in the model: no flow across them */
+  /** The last `open` edges run across an open joint: they keep the time from one side to the other and are never drawn. */
+  open: number;
   gaps: NetworkGap[];
 }
 export interface FlowIndex {version: 1; regions: {id: string; label: Text2; url: string}[]}

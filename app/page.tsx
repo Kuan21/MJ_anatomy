@@ -591,7 +591,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
   <aside className={`left-workspace ${panel==='layers'?'mobile-open':''}`}>
   <section className={`layers-panel glass ${panel==='layers'?'mobile-open':''}`} aria-label="Anatomical layers">
    <Button variant="ghost" className="mobile-only close-systems" onClick={()=>setPanel(null)} aria-label="Close systems"><X size={18}/></Button>
-   {atlas&&!teach&&<BloodFlowPanel flow={flow} parts={atlas.parts} selected={state.selected} moving={state.explode>0||!!state.bodyMotion||!!Object.keys(state.partTransforms??{}).length}/>}
+   {atlas&&!teach&&<BloodFlowPanel flow={flow} parts={atlas.parts} selected={state.selected} sex={state.sex} moving={state.explode>0||!!state.bodyMotion||!!Object.keys(state.partTransforms??{}).length}/>}
    {topRegion==='head'&&atlas&&<TeachingBar active={teach?.mode??null} onPick={pickTeaching}/>}
    {teach&&<TeachingLegend ui={teach} groups={teachGroups} onChange={setTeach} onExit={leaveTeaching}/>}
    {!teach&&<div className="system-list">

@@ -33,8 +33,8 @@ void main() {
   float w = max(radius * 0.8, halfPixel * -mv.z * 1.5);
   vWidth = w;
   mv.xyz += across * side * w;
-  // drawn in front of its own wall, but still behind whatever really covers the vessel: only the depth is moved
-  vec4 near = projectionMatrix * vec4(mv.xyz + eye * (radius * 1.35 + 0.0008), 1.0);
+  // drawn just in front of its own wall, still behind whatever really covers the vessel (the left renal vein on the aorta): only the depth is moved
+  vec4 near = projectionMatrix * vec4(mv.xyz + eye * (radius * 1.12 + 0.0006), 1.0);
   gl_Position = projectionMatrix * mv;
   gl_Position.z = near.z / near.w * gl_Position.w;
 }`;
