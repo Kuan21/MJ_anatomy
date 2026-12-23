@@ -1275,7 +1275,7 @@
 - 髖骨（hip bone）：缺 主要標誌、相關關節、附著肌肉
 - 薦骨（Sacrum）：缺 附著肌肉
 - 髂脊（iliac crest）：缺 主要標誌、相關關節、附著肌肉
-- 恥骨粗隆（pubic tubercle）：缺 主要標誌、相關關節、附著肌肉
+- 恥骨結節（pubic tubercle）：缺 主要標誌、相關關節、附著肌肉
 - 坐骨粗隆（ischial tuberosity）：缺 主要標誌、相關關節、附著肌肉
 - 坐骨棘（spine of ischium）：缺 主要標誌、相關關節、附著肌肉
 - 閉孔管（obturator canal）：缺 主要標誌、相關關節、附著肌肉
