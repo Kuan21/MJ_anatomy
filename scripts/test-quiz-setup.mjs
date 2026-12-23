@@ -34,8 +34,8 @@ assert.equal(defaultSetup().extended, false); assert.equal(settingsFor(defaultSe
 saveSetup({...setup, extended: true}, store); assert.equal(loadSetup(store).extended, true); assert.equal(settingsFor(loadSetup(store), 'eye').extended, true);
 store.setItem('mj-quiz-setup', JSON.stringify({extended: 'yes'})); assert.equal(loadSetup(store).extended, false);
 // the posterior cranial fossa (not in the exam summary) is asked only with 「延伸範圍」 on, and the head ranges offer the switch (user 2026-12-22)
-assert.equal(cat.extendedOnly({name: 'Posterior cranial fossa'}), true); assert.equal(cat.extendedOnly({name: 'Clivus'}), false);
-assert.ok(cat.EXTENDED_NOTE.head && cat.EXTENDED_NOTE['head-neck'], 'the head ranges show the 「包括延伸範圍」 switch');
+{const {inDefaultRange} = await quizModule('app/quiz/headneck-part.ts'); assert.equal(inDefaultRange('Posterior cranial fossa'), false, 'the posterior cranial fossa is outside the head-and-neck default range, so prepare-quiz marks it extension');}
+assert.equal(cat.extendedOnly({name: 'Posterior cranial fossa', extension: true}), true);
 saveSetup({...setup, remember: false}, store);
 assert.equal(store.getItem('mj-quiz-setup'), null, 'remember off forgets');
 store.setItem('mj-quiz-setup', '{bad'); assert.deepEqual(loadSetup(store), defaultSetup());

@@ -381,6 +381,8 @@ export interface QuizStructure {
   sex?: 'male' | 'female';
   /** Pelvis quiz: the female copy of a structure the male atlas holds under the same name (hip bone, sacrum, bladder…): drawn in a female scene, never asked. */
   contextOnly?: true;
+  /** Head-and-neck bank: asked only with 「延伸範圍」 (a structure outside the default range, see app/quiz/headneck-default.json). */
+  extension?: true;
   /** A view region (頭 / 頸): a structure of the other part, drawn as context and never asked. */
   viewOnly?: true;
   /** A surface mark (groove, notch, tubercle, foramen, a coloured area of a bone or an organ): the id of the structure of this catalogue it lies on. The mark is drawn and picked only with it. */
@@ -670,7 +672,7 @@ export function lungSections(name: string): Exclude<QuizSection, 'all'>[] {
 
 export function classifySections(region: QuizRegionId, name: string, bounds: Bounds, system?: QuizSystem, sex?: 'male' | 'female'): SectionList {
   if (region === 'lung') return lungSections(name);
-  if (region === 'head-neck') return [headNeckSection(cleanName(name), system ?? 'skeletal')];
+  if (region === 'head-neck') {const n = cleanName(name), section = headNeckSection(n, system ?? 'skeletal'); return /nasal concha$/.test(n) ? [section, 'oral'] : [section];}   // the conchae are in the skull section and in the mouth and nose
   if (region === 'abdomen') return [abdomenSection(name, system ?? 'skeletal')];
   if (region === 'pelvis') return [pelvisSection(name, system ?? 'skeletal', sex)];
   if ((system === 'joint' || system === 'space') && (region === 'lower-limb' || region === 'upper-limb')) return jointSections(region, bounds);
@@ -688,14 +690,12 @@ const coreOf = (s: Pick<QuizStructure, 'name' | 'source'>, region?: string): {co
   const trunk = region ? TRUNK_CORE[region] : undefined; if (trunk) return {core: trunk, key: coreKey(s.name)};
   const core = s.source ? CORE[s.source] : undefined; return core ? {core, key: s.name} : undefined;
 };
-/** Structures not in the exam summary that are asked only with 「延伸範圍」 on, wherever they are (the posterior cranial fossa: user 2026-12-22). */
-const EXTENDED_NAMES: ReadonlySet<string> = new Set(['Posterior cranial fossa']);
 /** A structure asked only with 「延伸範圍」 on. */
-export const extendedOnly = (s: Pick<QuizStructure, 'name' | 'source'> & {contextOnly?: boolean}, region?: string) => {if (EXTENDED_NAMES.has(s.name)) return true; const c = coreOf(s, region); return !!c && !s.contextOnly && !c.core.has(c.key);};
+export const extendedOnly = (s: Pick<QuizStructure, 'name' | 'source'> & {contextOnly?: boolean; extension?: true}, region?: string) => {if (s.extension) return true; const c = coreOf(s, region); return !!c && !s.contextOnly && !c.core.has(c.key);};
 /** In the summary scope: the default range of a region that has one, else the scope of app/mj-scope.ts. */
-const inSummary = (s: QuizStructure, region?: string) => {const c = coreOf(s, region); return c ? c.core.has(c.key) : scopeOf(s.name, [s.id, ...s.meshIds]) === 'summary';};
+const inSummary = (s: QuizStructure, region?: string) => {if (s.extension) return false; const c = coreOf(s, region); return c ? c.core.has(c.key) : scopeOf(s.name, [s.id, ...s.meshIds]) === 'summary';};
 /** The regions that have a default range, and what 「延伸範圍」 adds there (shown beside the switch; the choosers show the switch only when one of these is chosen). */
-export const EXTENDED_NOTE: Partial<Record<QuizRegionId, string>> = {eye: '眼球、眼瞼與淚道、其他眶骨、視覺路徑等', ear: '耳廓、鼓膜、骨迷路與膜迷路、耳蝸神經', abdomen: '腰椎與肋骨、髖骨與薦骨、腸道各支小血管與靜脈、內臟神經等', pelvis: '骨盆骨性標誌、各段尿道與前列腺分區、子宮與輸卵管各部、骨盆小靜脈與神經叢、韌帶細項等', 'head-neck': '後顱窩', head: '後顱窩'};
+export const EXTENDED_NOTE: Partial<Record<QuizRegionId, string>> = {eye: '眼球、眼瞼與淚道、其他眶骨、視覺路徑等', ear: '耳廓、鼓膜、骨迷路與膜迷路、耳蝸神經', abdomen: '腰椎與肋骨、髖骨與薦骨、腸道各支小血管與靜脈、內臟神經等', head: '顱骨的組成骨與骨面標誌、牙齒與舌、鼻軟骨、頸脊神經等', neck: '頸椎個別椎骨、頸深層背肌、喉的韌帶、舌骨各部等', pelvis: '骨盆骨性標誌、各段尿道與前列腺分區、子宮與輸卵管各部、骨盆小靜脈與神經叢、韌帶細項等'};
 /** Does any structure of the catalogue need 「延伸範圍」? (the choosers show the switch only then) */
 export const extendedCount = (catalogue: QuizCatalogue) => catalogue.structures.filter(s => !s.contextOnly && extendedOnly(s, catalogue.region)).length;
 export function questionPool(catalogue: QuizCatalogue, settings: QuizSettings, level: 1 | 3 = 1): QuizStructure[] {

@@ -11,6 +11,7 @@ import {HandAnswered, HandCompare, HandwritingPad, WritingSwitch, GRADE_LABEL, u
 import {boardHint, boardLines, latestInk, saveInk, scoreOf, type HandGrade} from './handwriting';
 import {acceptedNames, judgeName, preferredName, relationOf, type AnswerLanguage} from './naming';
 import {namingPool, neighbours} from './level2';
+import {useAutoZoom} from './auto-zoom';
 import {addMistakes, clearMistakes, loadMistakes, migrateMistakes, scopeOf} from './mistakes';
 import {QuizScene, Name, AnswerCard, NameFeedback} from './parts';
 import {ModeNav} from './mode-nav';
@@ -46,6 +47,7 @@ export default function RegionQuiz({region: regionId = 'lower-limb', block}: {re
   // handwriting: the board exists only while a handwritten question is open; `handView` holds the picture while the answer is being checked
   const [writing, setWriting] = useWritingMode(), pad = useRef<PadHandle>(null), [hasInk, setHasInk] = useState(false), [handView, setHandView] = useState<{mine: Blob | null; last: Blob | null} | null>(null);
   const scope = scopeOf(regionId, level);
+  const [autoZoom, setAutoZoom] = useAutoZoom();
   // 逐字練習: the English name of the violet structure typed letter by letter (a choice of 看結構寫名稱, remembered with its sound and hint settings)
   const [letters, setLetters] = useLetterSettings(), [startedAt, setStartedAt] = useState(() => Date.now()), [typing, setTyping] = useState(false), [burst, setBurst] = useState<{id: number; x: number; y: number} | null>(null);
   const pointer = useRef<(() => {x: number; y: number} | null) | null>(null);
@@ -220,12 +222,12 @@ export default function RegionQuiz({region: regionId = 'lower-limb', block}: {re
         </fieldset>
         <div className="quiz-options-row">
           {sided && <fieldset><legend><b>03</b> 左右側</legend><div className="quiz-segmented">{([['right', '右側'], ['left', '左側'], ['both', '雙側']] as const).map(([id, label]) => <button data-slot="quiz-button" key={id} aria-pressed={settings.side === id} onClick={() => setSettings(s => ({...s, side: id}))}>{label}</button>)}</div></fieldset>}
-          <fieldset className="quiz-scope-field"><legend>範圍 <small>Scope</small></legend><div className="quiz-segmented">{([['all', '包括延伸', 'Summary and extended'], ['summary', '只考摘要範圍', 'Summary only']] as const).map(([id, label, en]) => <button data-slot="quiz-button" key={id} data-scope={id} aria-pressed={(settings.scope ?? 'all') === id} title={en} onClick={() => setSettings(s => ({...s, scope: id}))}>{label}</button>)}</div></fieldset>
           {<fieldset><legend>每回題數</legend><div className="quiz-segmented">{(level === 3 ? LEVEL3_COUNTS : [10, 20, 9999]).map(n => <button data-slot="quiz-button" key={n} aria-pressed={settings.count === n} onClick={() => setSettings(s => ({...s, count: n}))}>{n === 9999 ? '全部' : n}</button>)}</div></fieldset>}
         </div>
         <ExtendedToggle regions={[regionId]} checked={settings.extended === true} onChange={extended => setSettings(s => ({...s, extended}))}/>
         {level === 3 && <div className="quiz-options-row quiz-naming-options">
           <fieldset><legend>作答語言 <small>Language</small></legend><div className="quiz-segmented">{([['en', '英文'], ['zh', '中文'], ['any', '任一']] as const).map(([id, label]) => <button data-slot="quiz-button" key={id} aria-pressed={language === id} onClick={() => setLanguage(id)}>{label}</button>)}</div></fieldset>
+          <fieldset><legend>鏡頭 <small>Camera</small></legend><label className="quiz-context-toggle"><input type="checkbox" checked={autoZoom} onChange={e => setAutoZoom(e.target.checked)}/>鏡頭自動對準題目</label></fieldset>
           {sided && <fieldset><legend>左右側 <small>Side</small></legend><label className="quiz-context-toggle"><input type="checkbox" checked={needSide} onChange={e => setNeedSide(e.target.checked)}/>需要答出左右</label></fieldset>}
         </div>}
         {catalogue && <p className={`quiz-pool-note quiz-scope-count ${pool.length ? '' : 'is-empty'}`} role="status" aria-live="polite" data-count={pool.length}>{pool.length ? <>此範圍共 <b>{pool.length}</b> 題</> : `此範圍暫無題目${!settings.extended && EXTENDED_NOTE[regionId] ? '，可勾選「包括延伸範圍」' : ''}`}{level === 3 && allInScope !== pool.length && <> （第一級共 {allInScope} 題）</>}</p>}
@@ -237,7 +239,7 @@ export default function RegionQuiz({region: regionId = 'lower-limb', block}: {re
 
     {playing && catalogue && target && <div className={`quiz-play-layout ${naming ? 'is-naming' : ''}${naming && !lettersOn && writing === 'handwriting' && !answer ? ' is-hand' : ''}${lettersOn ? ' is-letters' : ''}`}>
       <section className="quiz-stage" aria-label="點選模型作答">
-        <QuizScene key={sceneRetry} pointer={pointer} catalogue={catalogue} view={{key: questionKey, target, section: settings.section, side: settings.side, answered: !!answer, pickedId: answer?.pickedId ?? null, hidden: autoHidden.length ? [...hidden, ...autoHidden] : hidden, context, peeling, command, mode: naming ? 'name' : 'find', clarity, only, highlightIds, progressive: true, next: nextTarget && catalogue ? {catalogue, target: nextTarget} : undefined}}
+        <QuizScene key={sceneRetry} pointer={pointer} catalogue={catalogue} view={{key: questionKey, target, section: settings.section, side: settings.side, answered: !!answer, pickedId: answer?.pickedId ?? null, hidden: autoHidden.length ? [...hidden, ...autoHidden] : hidden, context, peeling, command, mode: naming ? 'name' : 'find', clarity, only, highlightIds, progressive: true, zoom: naming && autoZoom ? 'target' : undefined, fly: naming && autoZoom, next: nextTarget && catalogue ? {catalogue, target: nextTarget} : undefined}}
           onReady={(key, value) => setReadiness({key, ready: value})} onShown={(key, value) => setSeen({key, shown: value})} onProgress={(loaded, total) => setLoad({loaded, total})} onError={setError} onPick={choose} onMessage={setMessage}/>
         <div className="quiz-stage-caption"><span>{section.id === 'all' ? (naming ? region.label : region.sections.find(s => s.id === target.sections[0])?.label) : section.label}</span><span>{category?.label}{sided && target.side !== 'midline' ? ` · ${settings.side === 'both' ? '雙側' : settings.side === 'right' ? '右側' : '左側'}` : ''}</span></div>
         <div className="quiz-view-buttons" aria-label="模型視角"><button data-slot="quiz-button" onClick={() => changeView('front')}>前面</button><button data-slot="quiz-button" onClick={() => changeView('back')}>後面</button><button data-slot="quiz-button" onClick={() => changeView('side')}>側面</button>{(regionId === 'lung' || regionId === 'brain') && <button data-slot="quiz-button" onClick={() => changeView('medial')}>內側面</button>}{regionId === 'brain' && <><button data-slot="quiz-button" onClick={() => changeView('top')}>上面</button><button data-slot="quiz-button" onClick={() => changeView('bottom')}>下面</button></>}<button data-slot="quiz-button" onClick={() => changeView('fit')} aria-label="模型置中"><RotateCcw size={16}/></button>{naming && <><button data-slot="quiz-button" onClick={() => changeView('random')} aria-label="隨機角度"><Shuffle size={15}/>隨機</button><button data-slot="quiz-button" onClick={() => changeView('answer')} aria-label="放大至目標"><Maximize2 size={15}/>放大</button></>}</div>
