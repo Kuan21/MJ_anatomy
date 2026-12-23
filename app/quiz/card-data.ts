@@ -1268,6 +1268,103 @@ Object.assign(CARD_EXTRAS, {
 
 // ===== AB-A1 begin: abdominal aorta and its unpaired branches (card batch AB-A1). Standard anatomy only; a field we are not sure of stays out. =====
 Object.assign(CARD_EXTRAS, {
+  // Batch 4 of the generic-card write-up: abdominal arteries and veins drawn as atlas segments. A segment with no named branch of its own says so instead of inventing one.
+  'descending aorta': {
+    來源: e('主動脈弓末端，約在第四胸椎（T4）下緣高度續成', 'Continuation of the aortic arch at about the lower border of T4'),
+    走向: e('沿脊柱左前方下行，穿過橫膈的主動脈裂孔（約 T12）進入腹腔，續成腹主動脈；本結構包含胸段與腹段', 'Descends in front of and to the left of the vertebral column, passes through the aortic hiatus of the diaphragm at about T12 and continues as the abdominal aorta; the structure includes both thoracic and abdominal parts'),
+    主要分支: e('胸段：肋間後動脈、支氣管動脈、食道動脈、縱隔支、肋下動脈、上膈動脈；腹段：腹腔動脈幹、上腸繫膜動脈、腎動脈、下腸繫膜動脈等', 'Thoracic part: posterior intercostal, bronchial, esophageal, mediastinal, subcostal and superior phrenic arteries; abdominal part: the celiac trunk, superior mesenteric, renal and inferior mesenteric arteries and others'),
+    供應範圍: e('胸壁、食道、支氣管、橫膈，以及腹腔內臟與後腹壁；經總髂動脈延伸到骨盆與下肢', 'The chest wall, esophagus, bronchi and diaphragm, the abdominal viscera and posterior abdominal wall, and through the common iliac arteries the pelvis and lower limbs'),
+  },
+  'celiac artery': {
+    來源: e('腹主動脈前壁，約在第十二胸椎（T12）高度、主動脈裂孔下方', 'Front of the abdominal aorta at about T12, just below the aortic hiatus'),
+    走向: e('非常短，幾乎水平向前，位於胰體上緣之上，隨即分成三支', 'Very short, running almost horizontally forward above the upper border of the pancreas before dividing into three branches'),
+    主要分支: e('左胃動脈、脾動脈、總肝動脈', 'Left gastric, splenic and common hepatic arteries'),
+    供應範圍: e('前腸衍生的器官：食道腹段、胃、十二指腸近端、肝、膽囊、胰的大部分與脾', 'Foregut derivatives: the abdominal esophagus, stomach, proximal duodenum, liver, gallbladder, most of the pancreas and the spleen'),
+  },
+  'trunk of superior mesenteric artery': {
+    來源: e('腹主動脈前壁，約在第一腰椎（L1）高度、腹腔動脈幹起點下方', 'Front of the abdominal aorta at about L1, just below the origin of the celiac trunk'),
+    走向: e('向下向前越過胰頸後方、十二指腸第三部前方，進入小腸繫膜根，沿根部向右下走', 'Descends behind the neck of the pancreas and in front of the third part of the duodenum into the root of the mesentery, then runs down and to the right along it'),
+    主要分支: e('胰十二指腸下動脈、空腸動脈、迴腸動脈、迴結腸動脈、右結腸動脈、中結腸動脈', 'Inferior pancreaticoduodenal, jejunal, ileal, ileocolic, right colic and middle colic arteries'),
+    供應範圍: e('中腸衍生的腸段：十二指腸遠端、空腸、迴腸、盲腸、闌尾、升結腸與橫結腸近三分之二', 'Midgut derivatives: distal duodenum, jejunum, ileum, caecum, appendix, ascending colon and the proximal two thirds of the transverse colon'),
+  },
+  'ileal artery': {
+    來源: e('上腸繫膜動脈左側壁發出的多條分支', 'Several branches from the left side of the superior mesenteric artery'),
+    走向: e('在小腸繫膜內向迴腸走，彼此連成一層層動脈弓，再由弓發出直動脈到腸壁', 'Run in the mesentery to the ileum, join in successive arcades and give straight vessels to the bowel wall'),
+    主要分支: e('動脈弓與直動脈（末端為終動脈）', 'Arterial arcades and the straight arteries (vasa recta), which are end arteries'),
+    供應範圍: e('迴腸', 'The ileum'),
+  },
+  'ileal branch of inferior branch of ileocolic artery': {
+    來源: e('迴結腸動脈下支', 'Inferior branch of the ileocolic artery'),
+    走向: e('向左上沿迴腸末端的腸繫膜緣走，並與上腸繫膜動脈的迴腸動脈吻合', 'Runs up and to the left along the mesenteric border of the terminal ileum and anastomoses with the ileal arteries of the superior mesenteric artery'),
+    主要分支: e('終末支，沒有具名分支', 'Terminal branch; no named branches'),
+    供應範圍: e('迴腸末端', 'Terminal ileum'),
+  },
+  'marginal colic artery': {
+    來源: e('由各結腸動脈（迴結腸、右、中、左結腸動脈與乙狀結腸動脈）的上下行支在近腸壁處互相吻合而成', 'Formed by the anastomosis of the ascending and descending branches of the colic arteries near the wall of the colon'),
+    走向: e('沿結腸內側緣、靠近腸壁連續走行，由迴盲部一路到乙狀結腸', 'Runs continuously close to the colon wall along its mesenteric border from the ileocaecal junction to the sigmoid colon'),
+    主要分支: e('直動脈（到結腸壁），圖譜沒有另列其他具名分支', 'Straight arteries (vasa recta) to the colonic wall; no other named branches are listed'),
+    供應範圍: e('連通上、下腸繫膜動脈的供血，並供應結腸壁；是兩者之間重要的側支循環', 'Links the supply of the superior and inferior mesenteric arteries and nourishes the colonic wall'),
+  },
+  'marginal artery of colon': {
+    來源: e('由各結腸動脈的上下行支在近腸壁處互相吻合而成', 'Formed by the anastomosis of the ascending and descending branches of the colic arteries near the colon wall'),
+    走向: e('沿結腸內側緣、靠近腸壁連續走行', 'Runs continuously close to the wall of the colon along its mesenteric border'),
+    主要分支: e('直動脈（到結腸壁），圖譜沒有另列其他具名分支', 'Straight arteries (vasa recta) to the colonic wall; no other named branches are listed'),
+    供應範圍: e('結腸壁，並連通上、下腸繫膜動脈的供血', 'The wall of the colon, and a link between the superior and inferior mesenteric territories'),
+  },
+  'trunk of renal artery': {
+    來源: e('腹主動脈側壁，約在第一至第二腰椎（L1–L2）高度、上腸繫膜動脈起點下方', 'Side of the abdominal aorta at about L1–L2, just below the origin of the superior mesenteric artery'),
+    走向: e('橫向外行，經橫膈腳與腰大肌前方走向腎門，在腎門附近分成前支與後支', 'Runs transversely outward in front of the diaphragmatic crus and psoas major to the renal hilum, where it divides into anterior and posterior divisions'),
+    主要分支: e('前支與後支（腎門處的分叉）；幹本身另發下腎上腺動脈與輸尿管支', 'The anterior and posterior divisions at the hilum; the trunk itself gives off the inferior suprarenal artery and ureteric branches'),
+    供應範圍: e('腎臟、腎盂與輸尿管上段，並供應腎上腺下部', 'The kidney, renal pelvis and upper ureter, and the lower part of the suprarenal gland'),
+  },
+  'anterior division of renal artery': {
+    來源: e('腎動脈在腎門附近的分叉，位置較靠前', 'The anterior of the two divisions of the renal artery near the hilum'),
+    走向: e('越過腎盂前方進入腎竇，向腎的前部分布', 'Passes in front of the renal pelvis into the renal sinus and spreads to the front of the kidney'),
+    主要分支: e('尖段、上前段、中前段、下前段動脈', 'Apical, upper anterior, middle anterior and lower anterior segmental arteries'),
+    供應範圍: e('腎的前部與上、下兩極，共四個腎段', 'The front of the kidney and its two poles, four renal segments'),
+  },
+  'posterior division of renal artery': {
+    來源: e('腎動脈在腎門附近的分叉，位置較靠後', 'The posterior of the two divisions of the renal artery near the hilum'),
+    走向: e('越過腎盂後方進入腎竇，走向腎的後部', 'Passes behind the renal pelvis into the renal sinus to the back of the kidney'),
+    主要分支: e('後段動脈', 'Posterior segmental artery'),
+    供應範圍: e('腎的後部中段（後段）', 'The middle part of the back of the kidney (the posterior segment)'),
+  },
+  'inferior segmental branch of renal artery': {
+    來源: e('腎動脈前支', 'Anterior division of the renal artery'),
+    走向: e('進入腎竇，走向腎下極', 'Passes into the renal sinus to the lower pole of the kidney'),
+    主要分支: e('終末支，沒有具名分支；屬終動脈，彼此之間沒有吻合', 'Terminal branch with no named branches; it is an end artery with no anastomoses'),
+    供應範圍: e('腎的下段（下極）', 'The inferior segment (lower pole) of the kidney'),
+  },
+  'great pancreatic artery': {
+    來源: e('脾動脈，在胰體後方沿胰上緣走時發出', 'Splenic artery, as it runs along the upper border of the body of the pancreas'),
+    走向: e('向下進入胰體與胰尾後方，沿胰管附近向左右分支', 'Descends behind the body and tail of the pancreas and divides to the right and left near the pancreatic duct'),
+    主要分支: e('與背胰動脈、胰下動脈相吻合，圖譜沒有另列具名分支', 'Anastomoses with the dorsal and inferior pancreatic arteries; no named branches are listed'),
+    供應範圍: e('胰體與胰尾', 'Body and tail of the pancreas'),
+  },
+  'trunk of gastroduodenal artery': {
+    來源: e('總肝動脈，在十二指腸第一部上緣後方分出', 'Common hepatic artery, behind the upper border of the first part of the duodenum'),
+    走向: e('在十二指腸第一部後方下行，到胰頸前方分成兩條終支', 'Descends behind the first part of the duodenum and divides in front of the neck of the pancreas into its two terminal branches'),
+    主要分支: e('右胃網膜動脈、胰十二指腸上前動脈；另有十二指腸上動脈與幽門上支', 'Right gastro-omental and superior anterior pancreaticoduodenal arteries; also supraduodenal and pyloric branches'),
+    供應範圍: e('胃幽門部、十二指腸第一與第二部、胰頭，及大彎側胃壁', 'The pyloric part of the stomach, the first and second parts of the duodenum, the head of the pancreas and the greater curvature of the stomach'),
+  },
+  'colic vein': {
+    來源: e('結腸壁與結腸系膜的小靜脈', 'Small veins of the colonic wall and mesocolon'),
+    走向: e('伴隨同名動脈走在結腸系膜內，右側與中間的注入上腸繫膜靜脈，左側的注入下腸繫膜靜脈', 'Runs in the mesocolon beside the colic arteries; the right and middle veins drain into the superior mesenteric vein, the left into the inferior mesenteric vein'),
+    主要分支: e('各結腸段的屬支，圖譜沒有另列具名分支', 'Tributaries from the colonic segments; no named tributaries are listed separately'),
+    引流範圍: e('升結腸、橫結腸與降結腸', 'Ascending, transverse and descending colon'),
+  },
+  'pancreaticoduodenal vein': {
+    來源: e('胰頭與十二指腸壁的小靜脈', 'Small veins of the head of the pancreas and the wall of the duodenum'),
+    走向: e('與胰十二指腸動脈弓伴行，分前、後上下四條，上方者注入門靜脈或其屬支，下方者注入上腸繫膜靜脈或其屬支', 'Accompanies the pancreaticoduodenal arterial arcades as anterior and posterior, superior and inferior veins; the upper ones drain to the portal vein or its tributaries and the lower to the superior mesenteric vein or its tributaries'),
+    主要分支: e('前、後上下各支，圖譜沒有另列分支', 'Anterior and posterior, upper and lower veins; no separate tributaries are listed'),
+    引流範圍: e('胰頭與十二指腸', 'Head of the pancreas and the duodenum'),
+  },
+  'superior phrenic vein': {
+    來源: e('橫膈上面與胸膜的小靜脈', 'Small veins of the upper surface of the diaphragm and the pleura'),
+    走向: e('沿橫膈上面向前，與上膈動脈伴行，注入肌膈靜脈、心包膈靜脈與縱隔的靜脈', 'Runs forward on the upper surface of the diaphragm beside the superior phrenic artery and drains into the musculophrenic and pericardiacophrenic veins and the veins of the mediastinum'),
+    主要分支: e('終末支，沒有具名分支', 'Terminal vessels; no named tributaries'),
+    引流範圍: e('橫膈上面、鄰近的壁胸膜與縱隔結構', 'Upper surface of the diaphragm and the nearby parietal pleura'),
+  },
   'abdominal aorta': {
     來源: e('主動脈在第十二胸椎（T12）下緣高度經橫膈的主動脈裂孔進入腹腔後續成腹主動脈', 'The continuation of the thoracic aorta after it passes through the aortic hiatus of the diaphragm at the lower border of T12'),
     走向: e('沿腰椎體前方稍偏左下行，右側為下腔靜脈，前方依次有胰、十二指腸第三部與腸繫膜根；約在第四腰椎（L4）高度分為左、右總髂動脈，分叉處另發出細小的正中薦動脈', 'Descends in front of the lumbar vertebral bodies slightly to the left of the midline, with the inferior vena cava on its right and the pancreas, third part of the duodenum and root of the mesentery in front; at about L4 it divides into the left and right common iliac arteries and gives off a slender median sacral artery at the fork'),

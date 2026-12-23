@@ -476,13 +476,12 @@
 - 迷走神經（vagus nerve (X)）：缺 主要分支
 - 交感神經（sympathetic nerves）：缺 來源、走向、主要分支、支配範圍
 
-### 動脈：12 / 18 項資料完整
+### 動脈：13 / 18 項資料完整
 
 - 食道動脈（Esophageal artery）：缺 來源、走向、主要分支、供應範圍
 - 最上肋間動脈（superior intercostal artery）：缺 來源、走向、主要分支、供應範圍
 - 後肋間動脈（posterior intercostal arteries）：缺 來源、走向、主要分支、供應範圍
 - 肋下動脈（subcostal artery）：缺 主要分支
-- 降主動脈（Descending aorta）：缺 來源、走向、主要分支、供應範圍
 - 鎖骨下動脈（subclavian artery）：缺 來源、走向、主要分支、供應範圍
 
 ### 靜脈：9 / 14 項資料完整
@@ -1188,11 +1187,9 @@
 - 薦交感神經幹（sacral sympathetic trunk）：缺 來源、走向、主要分支、支配範圍
 - 髂腹股溝神經（ilio-inguinal nerve）：缺 來源、走向、主要分支、支配範圍
 
-### 動脈：30 / 59 項資料完整
+### 動脈：34 / 59 項資料完整
 
-- 腹腔動脈幹（Celiac artery）：缺 來源、走向、主要分支、供應範圍
 - 肋下動脈（subcostal artery）：缺 主要分支
-- 結腸邊緣動脈（Marginal artery of colon）：缺 來源、走向、主要分支、供應範圍
 - 左肝動脈（Left hepatic artery）：缺 主要分支
 - 左結腸動脈升支（Ascending branch of left colic artery）：缺 來源、走向、主要分支、供應範圍
 - 前下胰十二指腸動脈（Anterior inferior pancreaticoduodenal artery）：缺 主要分支
@@ -1202,8 +1199,6 @@
 - 胰尾動脈（Caudal pancreatic artery）：缺 來源、走向、主要分支、供應範圍
 - 左結腸動脈降支（Descending branch of left colic artery）：缺 來源、走向、主要分支、供應範圍
 - 背胰動脈（Dorsal pancreatic artery）：缺 主要分支
-- 大胰動脈（Great pancreatic artery）：缺 來源、走向、主要分支、供應範圍
-- 迴腸動脈（Ileal artery）：缺 來源、走向、主要分支、供應範圍
 - 胰下動脈（Inferior pancreatic artery）：缺 來源、走向、主要分支、供應範圍
 - 左結腸動脈（Left colic artery）：缺 主要分支
 - 左胃網膜動脈（Left gastro-epiploic artery）：缺 來源、走向、主要分支、供應範圍
@@ -1220,7 +1215,7 @@
 - 淺旋髂動脈（superficial circumflex iliac artery）：缺 來源、走向、主要分支、供應範圍
 - 左胃動脈食道支（Esophageal branch of left gastric artery）：缺 主要分支
 
-### 靜脈：11 / 38 項資料完整
+### 靜脈：14 / 38 項資料完整
 
 - 左門靜脈（Left portal vein）：缺 來源、走向、主要分支、引流範圍
 - 右門靜脈（Right portal vein）：缺 來源、走向、主要分支、引流範圍
@@ -1229,7 +1224,6 @@
 - 中肝靜脈（Middle hepatic vein）：缺 來源、走向、主要分支、引流範圍
 - 左肝靜脈（Left hepatic vein）：缺 主要分支
 - 右肝靜脈（Right hepatic vein）：缺 主要分支
-- 左結腸靜脈（Left colic vein）：缺 來源、走向、主要分支、引流範圍
 - 迴結腸靜脈（Ileocolic vein）：缺 來源、走向、主要分支、引流範圍
 - 迴腸靜脈（Ileal vein）：缺 來源、走向、主要分支、引流範圍
 - 下膈靜脈（Inferior phrenic vein）：缺 主要分支
@@ -1241,8 +1235,6 @@
 - 上腹壁靜脈（superior epigastric vein）：缺 主要分支
 - 正中薦靜脈（Median sacral vein）：缺 主要分支
 - 中結腸靜脈（Middle colic vein）：缺 來源、走向、主要分支、引流範圍
-- 胰十二指腸靜脈（Pancreaticoduodenal vein）：缺 來源、走向、主要分支、引流範圍
-- 右結腸靜脈（Right colic vein）：缺 來源、走向、主要分支、引流範圍
 - 右胃靜脈（Right gastric vein）：缺 主要分支
 - 右胃網膜靜脈（Right gastroepiploic vein）：缺 來源、走向、主要分支、引流範圍
 - 腰靜脈（Lumbar vein）：缺 來源、走向、主要分支、引流範圍
