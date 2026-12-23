@@ -22,6 +22,8 @@ import ActiveFilters,{type FilterChip} from './active-filters';
 import {selectOnly,withCameraFocus} from './selection-state';
 import {SelectionToolbar} from './selection-toolbar';
 import {TeachingBar,TeachingLegend} from './teaching-panel';
+import {BloodFlowPanel,useBloodFlow} from './blood-flow/panel';
+import './blood-flow/blood-flow.css';
 import {modeById,resolveGroups,teachingContext,teachingScene} from './teaching-modes';
 import type {TeachingModeId,TeachingUi} from './teaching-modes';
 import {EMPTY_HISTORY,applyTool,contextTool,fadeTool,hideTool,isolateTool,pickTool,record,redoStep,showAllTool,toolForKey,undoStep} from './selection-tools';
@@ -323,6 +325,8 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
   if(id==='isolate')return commitTool(isolateTool,{explode:0});
   if(id==='context'&&atlas)return commitTool(f=>contextTool(f,ids,atlas.parts.map(p=>p.id)));};
  const runToolRef=useRef(runTool);runToolRef.current=runTool;
+ // Blood-flow animation: off by default; the switch appears once a region has checked data (public/models/blood-flow/index.json).
+ const flow=useBloodFlow(atlas?.parts,state,setState);
  // Teaching modes (head view): one button recolours the whole head-neck view by system; legend and 3D colours share one table. Leaving restores what was shown before.
  const [teach,setTeach]=useState<TeachingUi|null>(null);const teachSnap=useRef<Pick<SceneState,'visible'|'focusParts'|'fadedParts'|'lungTint'|'selected'>|null>(null);
  const headParts=useMemo(()=>{if(!atlas)return[];const ids=new Set(topRegionParts(atlas.parts,'head')??[]);return atlas.parts.filter(p=>ids.has(p.id));},[atlas]);
@@ -338,7 +342,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
  const restorePart=(id:string)=>setState(s=>({...s,hiddenParts:(s.hiddenParts??[]).filter(x=>x!==id)}));
 
  const toggle=(id:SystemId)=>{setDetails(false);setState(s=>({...s,selected:[],isolate:false,visible:s.visible.includes(id)?s.visible.filter(x=>x!==id):[...s.visible,id]}));};
- const reset=()=>{stopMotionAnimation();setMicroAtlas(null);setLungView(null);setLungMedial(false);setLungImpress(false);setRegionPrev(null);setRegionSub(undefined);setFadeOther(false);setSpaceId(null);setSpaceItem(null);setLayerPicked(null);setError('');setNotice('');setAbout(false);setMobileMotionOpen(false);setState(s=>({...initial,visible:DEFAULT_VISIBLE,reset:s.reset+1}));setTopRegion('whole');setStudySide('both');setRightTool(null);setChosen(null);setExternalNerve(null);setDetails(false);setPanel(null);setRegion('whole-body');setDissectionStage(0);setMotionPose(NEUTRAL_POSE);motionPoseRef.current=NEUTRAL_POSE;motionTargetRef.current=NEUTRAL_POSE;setMotionEdit(false);setMotionEnabled(false);};
+ const reset=()=>{stopMotionAnimation();flow.stop();setMicroAtlas(null);setLungView(null);setLungMedial(false);setLungImpress(false);setRegionPrev(null);setRegionSub(undefined);setFadeOther(false);setSpaceId(null);setSpaceItem(null);setLayerPicked(null);setError('');setNotice('');setAbout(false);setMobileMotionOpen(false);setState(s=>({...initial,visible:DEFAULT_VISIBLE,reset:s.reset+1}));setTopRegion('whole');setStudySide('both');setRightTool(null);setChosen(null);setExternalNerve(null);setDetails(false);setPanel(null);setRegion('whole-body');setDissectionStage(0);setMotionPose(NEUTRAL_POSE);motionPoseRef.current=NEUTRAL_POSE;motionTargetRef.current=NEUTRAL_POSE;setMotionEdit(false);setMotionEnabled(false);};
  const openPanel=(next:'layers'|'search')=>{setDetails(false);setPanel(p=>p===next?null:next);};
  const currentRegion=regionById(region);
  const canCut=!!atlas&&region!=='whole-body'&&!!currentRegion&&dissectionStage<currentRegion.stages.length-1;
@@ -579,7 +583,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
   ...(state.isolate?[{id:'isolate',label:'單獨顯示所選結構',onClear:()=>setState(s=>({...s,isolate:false}))}]:[]),
  ];
  return <main className="studio">
-  {microAtlas?<MicroAtlasScene atlasId={microAtlas} onExit={()=>setMicroAtlas(null)}/>:atlas&&<AnatomyScene atlas={atlas} state={{...sceneState,inspectorOpen:details&&(selectedParts.length>0||!!externalNerve)}} onSelect={choosePart} onClear={clearSelection} onLabelPick={pickLabel} onSelectNerve={chooseNerve} onSelectionView={setSelView} hoverNames={hoverLabels} onProgress={setProgress} onLoadStatus={setLoadStatus} retryNonce={retryNonce} onError={setError} onJointDrag={nudgeJoint} region={region} focusSide={state.focusParts?studySide:'both'} motionActive={motionEdit&&!!state.focusParts} jointMotionEnabled={motionEnabled} selectedExternalNerve={externalNerve} bodyArea={topRegion} selectionPath/>}
+  {microAtlas?<MicroAtlasScene atlasId={microAtlas} onExit={()=>setMicroAtlas(null)}/>:atlas&&<AnatomyScene atlas={atlas} state={{...sceneState,bloodFlow:teach||microAtlas?undefined:flow.scene,inspectorOpen:details&&(selectedParts.length>0||!!externalNerve)}} onSelect={choosePart} onClear={clearSelection} onLabelPick={pickLabel} onSelectNerve={chooseNerve} onSelectionView={setSelView} hoverNames={hoverLabels} onProgress={setProgress} onLoadStatus={setLoadStatus} retryNonce={retryNonce} onError={setError} onJointDrag={nudgeJoint} region={region} focusSide={state.focusParts?studySide:'both'} motionActive={motionEdit&&!!state.focusParts} jointMotionEnabled={motionEnabled} selectedExternalNerve={externalNerve} bodyArea={topRegion} selectionPath/>}
   <div className="vignette"/>
   <header className="identity"><div className="eyebrow"><span className="status-dot"/> INTERACTIVE ANATOMY ATLAS</div><h1><button type="button" className="title-reset" title="Reset to default｜回到初始設定" aria-label="Reset to default｜回到初始設定" onClick={reset}>MJ Anatomy</button><Badge variant="outline" className="edition">3D</Badge></h1><div className="identity-row"><div className="identity-meta">{atlas?atlas.parts.length.toLocaleString():'…'} structures <span>·</span> 可點選構造</div><Button variant="ghost" className="icon-button info-button" aria-label="關於本圖譜與來源" onClick={()=>{setDetails(false);setPanel(null);setAbout(true);}}><Info size={18}/></Button></div></header>
    <nav className="top-actions" aria-label="工具列"><a className="top-link quiz-link learn-link" href="#/learn" aria-label="開啟學習：關卡地圖" title="學習"><BookOpen size={18}/><span>學習</span></a><a className="top-link quiz-link" href={quizHref} aria-label="開啟 Quiz，先選擇部位" title="Quiz"><GraduationCap size={18}/><span>Quiz</span></a><Button variant="ghost" className="top-link quiz-link detail-link" aria-haspopup="dialog" aria-expanded={hubOpen} onClick={()=>{setPanel(null);setHubOpen(true);}} aria-label="開啟詳細模式入口" title="詳細模式"><LayoutGrid size={18}/><span>詳細模式</span></Button><Button variant="ghost" className="hover-toggle" aria-pressed={hoverLabels} onClick={toggleHoverLabels} aria-label="主動跟隨 Hover labels" title="主動跟隨 Hover labels：滑鼠移到構造上時顯示名稱"><Tag size={18}/><span>主動跟隨 Hover labels</span></Button><Button variant="ghost" className={panel==='search'?'active':''} onClick={()=>openPanel('search')} aria-label="搜尋構造"><Search size={18}/><span>Find a structure｜搜尋</span><kbd>/</kbd></Button></nav>
@@ -587,6 +591,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
   <aside className={`left-workspace ${panel==='layers'?'mobile-open':''}`}>
   <section className={`layers-panel glass ${panel==='layers'?'mobile-open':''}`} aria-label="Anatomical layers">
    <Button variant="ghost" className="mobile-only close-systems" onClick={()=>setPanel(null)} aria-label="Close systems"><X size={18}/></Button>
+   {atlas&&!teach&&<BloodFlowPanel flow={flow} parts={atlas.parts} selected={state.selected} sex={state.sex} moving={state.explode>0||!!state.bodyMotion||!!Object.keys(state.partTransforms??{}).length}/>}
    {topRegion==='head'&&atlas&&<TeachingBar active={teach?.mode??null} onPick={pickTeaching}/>}
    {teach&&<TeachingLegend ui={teach} groups={teachGroups} onChange={setTeach} onExit={leaveTeaching}/>}
    {!teach&&<div className="system-list">
