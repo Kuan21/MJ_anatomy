@@ -67,3 +67,9 @@ export const headNeckGroups = (part: 'head' | 'neck'): CategoryGroups => ({
 /** The regions whose map by kind is cut into groups; the others keep the cut by position (every region will get its own table, the head and neck first). */
 export const LESSON_GROUPS: Partial<Record<QuizRegionId, CategoryGroups>> = {head: headNeckGroups('head'), neck: headNeckGroups('neck')};
 export const hasLessonGroups = (region: QuizRegionId | string | undefined) => !!LESSON_GROUPS[region as QuizRegionId];
+/** The group of a structure (by its plain name) in a list of groups: the first group whose test matches, else the `rest` group, else the last one. Returns the index. */
+export function groupIndexOf(defs: readonly LessonGroupDef[], plainName: string): number {
+  let at = defs.findIndex(d => !d.rest && d.test.test(plainName));
+  if (at < 0) at = defs.findIndex(d => d.rest);
+  return at < 0 ? defs.length - 1 : at;
+}

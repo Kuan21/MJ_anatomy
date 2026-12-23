@@ -76,6 +76,39 @@ assert.ok(JSON.parse(store.getItem('mj-learn:head'))[keyOf(oldMuscle[0])], 'the 
 const fresh = P.migrateGroupsOnce('abdomen', 'scope', {}, () => {throw new Error('nothing to migrate');}, [], store);
 assert.deepEqual(fresh, {}, 'no progress, nothing to do');
 
+// names that must land where they belong (core review of the first cut: nothing unrelated in a group that its name does not fit)
+{
+  const at = (region, category, name) => { const defs = G.LESSON_GROUPS[region][category]; return defs[G.groupIndexOf(defs, name)].id; };
+  const cases = [
+    ['head', 'nerve', 'deep temporal nerve', 'trigeminal'], ['head', 'nerve', 'masseteric nerve', 'trigeminal'], ['head', 'nerve', 'nerve to lateral pterygoid', 'trigeminal'], ['head', 'nerve', 'nerve to medial pterygoid', 'trigeminal'],
+    ['head', 'nerve', 'greater petrosal nerve', 'facial-ganglia'], ['head', 'nerve', 'lesser petrosal nerve', 'facial-ganglia'], ['head', 'nerve', 'deep petrosal nerve', 'facial-ganglia'], ['head', 'nerve', 'nerve of pterygoid canal', 'facial-ganglia'], ['head', 'nerve', 'geniculate ganglion', 'facial-ganglia'],
+    ['head', 'nerve', 'ciliary ganglion', 'orbit-nerves'], ['head', 'nerve', 'facial nerve (vii)', 'cranial'], ['neck', 'nerve', 'recurrent laryngeal nerve', 'neck-nerves'], ['neck', 'nerve', 'superior cervical ganglion', 'neck-nerves'],
+    ['head', 'bone', 'choana', 'skull'], ['head', 'bone', 'hard palate', 'skull'], ['head', 'bone', 'dens', 'hyoid-spine'], ['head', 'bone', 'dens of axis', 'hyoid-spine'], ['head', 'bone', 'mandible', 'mandible'], ['neck', 'bone', 'hyoid bone', 'hyoid-spine'],
+    ['head', 'organ', 'anterior cranial fossa', 'cranial-fossae'], ['head', 'organ', 'middle cranial fossa', 'cranial-fossae'], ['head', 'organ', 'palatine tonsil', 'tonsils'], ['head', 'organ', 'pharyngeal tonsil', 'tonsils'], ['head', 'organ', 'infratemporal fossa', 'fossae'], ['head', 'organ', 'pterygopalatine fossa', 'fossae'],
+    ['head', 'organ', 'semilunar hiatus', 'nose'], ['head', 'organ', 'common tendinous ring', 'orbit'], ['head', 'organ', 'lacrimal gland', 'orbit'], ['neck', 'organ', 'thyroid cartilage', 'larynx'], ['neck', 'organ', 'trachea', 'larynx'], ['neck', 'organ', 'retropharyngeal space', 'pharyngeal-space'],
+    ['neck', 'space', 'carotid triangle', 'neck-triangles'], ['neck', 'space', 'posterior triangle of the neck', 'neck-triangles'], ['head', 'space', 'foramen ovale', 'foramina'],
+    ['neck', 'artery', 'superior laryngeal artery', 'neck-arteries'], ['neck', 'artery', 'cricothyroid artery', 'neck-arteries'], ['neck', 'artery', 'superior thyroid artery', 'neck-arteries'], ['head', 'artery', 'internal carotid artery', 'internal'], ['head', 'artery', 'ophthalmic artery', 'internal'],
+    ['head', 'muscle', 'orbital part of orbicularis oculi', 'face'], ['neck', 'muscle', 'sternocleidomastoid', 'anterior-neck'], ['neck', 'muscle', 'platysma', 'anterior-neck'], ['head', 'muscle', 'platysma', 'face'],
+  ];
+  for (const [region, category, name, group] of cases) assert.equal(at(region, category, name), group, `${region} ${category}: ${name} → ${group}`);
+  // an unknown structure goes to the group named "other…", never into a group its name does not fit
+  assert.equal(at('head', 'nerve', 'some new nerve'), 'other-nerves'); assert.equal(at('head', 'organ', 'some new organ'), 'other-organs'); assert.equal(at('head', 'bone', 'some new bone'), 'skull');
+  for (const region of ['head', 'neck']) for (const [category, defs] of Object.entries(G.LESSON_GROUPS[region])) {
+    assert.equal(defs.filter(d => d.rest).length, 1, `${region} ${category}: exactly one rest group`);
+    assert.equal(new Set(defs.map(d => d.id)).size, defs.length, `${region} ${category}: group ids are unique`);
+    assert.equal(new Set(defs.map(d => d.zh)).size, defs.length, `${region} ${category}: group names are unique`);
+  }
+}
+// small lessons of different kinds next to each other are joined (one ligament, three joints, one vein), as long as the result holds at most MAX_SIZE
+{
+  const one = (key, category, n, zh) => ({key, category, number: 1, ids: Array.from({length: n}, (_, i) => `${key}${i}`), items: Array.from({length: n}, (_, i) => ({key: `${key}${i}`, id: `${key}${i}`, ids: [`${key}${i}`]})), zh, en: zh});
+  const out = L.joinSmallLessons([one('vein-veins', 'vein', 1, '靜脈'), one('ligament-ligaments', 'ligament', 1, '韌帶與筋膜'), one('joint-joints', 'joint', 3, '關節'), one('space-foramina', 'space', 9, '孔與管'), one('organ-x', 'organ', 2, '唾液腺'), one('organ-y', 'organ', 9, '喉與氣管')]);
+  assert.deepEqual(out.map(l => l.zh), ['靜脈＋韌帶與筋膜＋關節', '孔與管', '唾液腺', '喉與氣管'], 'small neighbours joined, a big one is never joined to a small one');
+  assert.deepEqual(out.map(l => l.items.length), [5, 9, 2, 9]);
+  assert.deepEqual(out.map(l => l.number), [1, 2, 3, 4]);
+  assert.ok(out.every(l => l.items.length <= L.MAX_SIZE));
+}
+
 // wiring
 const learn = fs.readFileSync(new URL('../app/quiz/learn.tsx', import.meta.url), 'utf8');
 assert.match(learn, /buildLessons\(catalogue, settings, undefined, \{region: regionId\}\)/, 'learning cuts by group');

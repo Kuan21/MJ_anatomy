@@ -4,7 +4,7 @@ import {namingPool} from './level2';
 export {seededShuffle} from './seeded';
 import {cleanKey, type AnswerLanguage} from './naming';
 import {seededRandom} from './seeded';
-import {LESSON_GROUPS, type LessonGroupDef} from './lesson-groups';
+import {LESSON_GROUPS, groupIndexOf, type LessonGroupDef} from './lesson-groups';
 
 /** Level 2 (學習關卡): the question bank of the region is cut into small lessons. The cut is generated from the catalogue, so a new region or category needs data only.
  * One lesson is one category, ordered from the top of the body downwards (proximal to distal in the limbs), about `target` structures each; the human-readable
@@ -87,10 +87,7 @@ export function groupedLessons(category: QuizCategory, defs: readonly LessonGrou
   if (!defs?.length || !reps.length) return [];
   const slots = defs.map(def => ({ids: [def.id], zh: [def.zh], en: [def.en], members: [] as QuizStructure[]}));
   for (const s of reps) {
-    const name = cleanKey(s.name);
-    let at = defs.findIndex(d => !d.rest && d.test.test(name));
-    if (at < 0) at = defs.findIndex(d => d.rest);
-    slots[at < 0 ? slots.length - 1 : at].members.push(s);
+    slots[groupIndexOf(defs, cleanKey(s.name))].members.push(s);
   }
   let rows = slots.filter(r => r.members.length);
   // small groups join the next one, the last small one joins the one before
