@@ -1,4 +1,5 @@
 import {scopeOf} from '../mj-scope';
+import {groupOn, isGroupedRegion} from './extended-groups';
 import {TENDON_OWNERS} from '../mj-tendon-owners';
 import type {BrainLayer} from './brain';
 import {headNeckSection, type HeadNeckLayer} from './headneck';
@@ -451,6 +452,8 @@ export interface QuizSettings {
   scope?: 'all' | 'summary';
   /** 「延伸範圍」: also ask the structures of a region that are outside its default range (see extendedOnly); off by default. */
   extended?: boolean;
+  /** 頭、頸的「延伸範圍」分組（app/quiz/extended-groups.ts）：打開的組別，其延伸結構也出題；沒有（預設）＝只出預設範圍。 */
+  extendedGroups?: string[];
   count: number;
 }
 
@@ -699,7 +702,7 @@ export const EXTENDED_NOTE: Partial<Record<QuizRegionId, string>> = {eye: '眼�
 /** Does any structure of the catalogue need 「延伸範圍」? (the choosers show the switch only then) */
 export const extendedCount = (catalogue: QuizCatalogue) => catalogue.structures.filter(s => !s.contextOnly && extendedOnly(s, catalogue.region)).length;
 export function questionPool(catalogue: QuizCatalogue, settings: QuizSettings, level: 1 | 3 = 1): QuizStructure[] {
-  return catalogue.structures.filter(s => askedAtLevel(s, level) && (settings.extended || !extendedOnly(s, catalogue.region)) && (settings.scope !== 'summary' || inSummary(s, catalogue.region)) && (settings.categories ? settings.categories.includes(categoryOf(s)) : settings.systems.includes(s.system)) && s.sections.length > 0
+  return catalogue.structures.filter(s => askedAtLevel(s, level) && (settings.extended || !extendedOnly(s, catalogue.region) || (isGroupedRegion(catalogue.region) && groupOn(s, settings.extendedGroups))) && (settings.scope !== 'summary' || inSummary(s, catalogue.region)) && (settings.categories ? settings.categories.includes(categoryOf(s)) : settings.systems.includes(s.system)) && s.sections.length > 0
     && (settings.side === 'both' || s.side === 'midline' || settings.side === s.side)
     && (settings.sections?.length ? settings.sections.includes('all') || s.sections.some(x => settings.sections!.includes(x)) : settings.section === 'all' || s.sections.includes(settings.section)));
 }

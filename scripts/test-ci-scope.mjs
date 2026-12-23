@@ -32,55 +32,46 @@ assert.equal(run(z('A', 'docs/review-log/pr-1.md', 'M', 'docs/registry/效能與
 assert.equal(run(z('A', 'docs/review-log/pr-1.md', 'M', 'app/a.ts')), 'fast=false');
 assert.equal(run(z('M', 'docs/review-log/pr-1.md')), 'fast=false');
 assert.equal(run(''), 'fast=false');
-// wiring: the workflow classifies pull requests only, and every heavy step is skipped in the fast lane
+// wiring: the workflow has a scope job, the parallel jobs only run when it is not the fast lane, and `build` (the required check) gates on all of them
 const wf = fs.readFileSync('.github/workflows/deploy-preview.yml', 'utf8');
-assert.match(wf, /name: Classify the change/, 'a classify step');
-assert.match(wf, /github\.event_name == 'pull_request'/, 'only pull requests can be fast');
-assert.match(wf, /git show HEAD\^1:scripts\/ci-scope\.mjs > "\$RUNNER_TEMP\/ci-scope\.mjs"/, 'the classifier is the copy of the BASE, not of the pull request');
-assert.match(wf, /node "\$RUNNER_TEMP\/ci-scope\.mjs"/, 'and that copy is the one that runs');
+const job = name => {const m = new RegExp(`\\n  ${name}:\\n([\\s\\S]*?)(?=\\n  [a-z]+:\\n|$)`).exec(wf); assert.ok(m, `job ${name}`); return m[1];};
+assert.match(job('scope'), /github\.event_name == 'pull_request'/, 'only pull requests can be fast');
+assert.match(job('scope'), /git show HEAD\^1:scripts\/ci-scope\.mjs > "\$RUNNER_TEMP\/ci-scope\.mjs"/, 'the classifier is the copy of the BASE, not of the pull request');
+assert.match(job('scope'), /node "\$RUNNER_TEMP\/ci-scope\.mjs"/, 'and that copy is the one that runs');
 assert.ok(!/node scripts\/ci-scope\.mjs/.test(wf), 'the workflow never runs the classifier the pull request brings');
-assert.match(wf, /git -c core\.quotepath=off diff --name-status -z HEAD\^1 HEAD/, 'names and statuses, NUL separated, never quoted');
-assert.match(wf, /\[ "\$fast" = "true" \] \|\| fast=false/, 'anything but a clear true is the full lane');
-// every heavy step carries its own skip condition: the steps of the build job are cut at each step start ("      - ..."), and a heavy step is found by a whole line that equals its command (never a substring, never across steps)
-const HEAVY = [
-  {label: 'restore the step cache', is: l => l === 'name: Restore step cache'},
-  {label: 'npm run check', is: l => l === 'run: npm run check'},
-  {label: 'npm run check:motion', is: l => l === 'run: npm run check:motion'},
-  {label: 'npm run check:vessels', is: l => l === 'run: npm run check:vessels'},
-  {label: 'npm run check:vessels:accept', is: l => l === 'run: npm run check:vessels:accept'},
-  {label: 'npm run build', is: l => l === 'run: npm run build -- --base /MJ_anatomy/'},
-  {label: 'save the step cache', is: l => l === 'name: Save step cache'},
-  {label: 'configure pages', is: l => l === 'uses: actions/configure-pages@v5'},
-  {label: 'upload the pages artifact', is: l => l === 'uses: actions/upload-pages-artifact@v4'},
-  {label: 'build the Cloudflare version', is: l => l === 'name: Build the Cloudflare version'},
-  {label: 'upload to Cloudflare', is: l => l === 'name: Upload to Cloudflare Pages'},
-];
-const SKIP = /^if: .*steps\.scope\.outputs\.fast != 'true'/;
-/** The steps of the build job as blocks of lines (each line without its indent and without the leading "- "). */
-function stepsOf(text) {
-  const lines = text.split('\n'), from = lines.findIndex(l => l === '  build:'), to = lines.findIndex((l, k) => k > from && /^  \S/.test(l));
-  const blocks = [];
-  for (const raw of lines.slice(from, to < 0 ? undefined : to)) {
-    if (/^      - /.test(raw)) blocks.push([raw.replace(/^      - /, '').trim()]);
-    else if (blocks.length && /^        \S/.test(raw)) blocks.at(-1).push(raw.trim());   // a key of the step itself (not of a nested map)
+assert.match(job('scope'), /git -c core\.quotepath=off diff --name-status -z HEAD\^1 HEAD/, 'names and statuses, NUL separated, never quoted');
+assert.match(job('scope'), /\[ "\$fast" = "true" \] \|\| fast=false/, 'anything but a clear true is the full lane');
+for (const name of ['check', 'motion', 'vessels']) {
+  assert.match(job(name), /needs: scope/, `${name} waits for the scope`);
+  assert.match(job(name), /if: needs\.scope\.outputs\.fast != 'true'/, `${name} is skipped in the fast lane`);
+}
+const build = job('build'), site = job('site');
+assert.match(build, /needs: \[scope, check, motion, vessels, site\]/, '`build` waits for every job, the site included');
+assert.match(build, /if: \$\{\{ !cancelled\(\) \}\}/, '`build` still runs when a job failed, so that it can fail itself (a skipped required check would count as passed)');
+for (const r of ['needs.scope.result', 'needs.check.result', 'needs.motion.result', 'needs.vessels.result', 'needs.site.result']) assert.ok(build.includes(r), `the gate reads ${r}`);
+assert.match(build, /!= "success"[\s\S]*exit 1/, 'the gate fails on anything but success');
+// the site is built after the checks, only when they all passed and it is not the fast lane; its steps keep their own lines (a step is never held back by a condition of its own)
+assert.match(site, /needs: \[scope, check, motion, vessels\]/, 'the site waits for every check job');
+assert.match(site, /if: needs\.scope\.outputs\.fast != 'true'/, 'and is skipped in the fast lane');
+for (const step of ['- run: npm run build -- --base /MJ_anatomy/', 'actions/upload-pages-artifact@v4', 'Build the Cloudflare version', 'Upload to Cloudflare Pages']) assert.ok(site.includes(step), `${step} is a step of the site job`);
+assert.ok(!build.includes('upload-pages-artifact') && !build.includes('wrangler') && !build.includes('npm run build'), '`build` builds nothing itself');
+for (const cmd of ['npm run check -- --shard=${{ matrix.shard }}/3', 'npm run check -- --prepare', 'npm run check:motion', 'npm run check:vessels:accept']) assert.ok(wf.includes(cmd), cmd);
+assert.match(wf, /deploy:[\s\S]*needs: build/, 'the deploy still waits for `build`');
+assert.match(wf, /concurrency:\n  group: pages-\$\{\{ github\.ref \}\}\n  cancel-in-progress: true/, 'the concurrency is unchanged');
+console.log('CI scope passed: fast lane only for hand-written documents, the parallel jobs and the gate are wired.');
+// a rebuild of the slow generated files (step cache miss) is saved by the check shards, so the other jobs and the build job of the same run do not rebuild it
+assert.match(job('check'), /Save step cache[\s\S]*actions\/cache\/save@v4[\s\S]*step-cache-v1-/, 'the check shards save the step cache');
+// the other way round: take the skip condition away from one job at a time, and the check on that job must fail (and only on that job)
+{
+  const jobOf = (text, name) => new RegExp(`\\n  ${name}:\\n([\\s\\S]*?)(?=\\n  [a-z]+:\\n|$)`).exec(text)?.[1] ?? '';
+  const skipped = (text, name) => /needs: (\[)?scope/.test(jobOf(text, name)) && /^    if: needs\.scope\.outputs\.fast != 'true'$/m.test(jobOf(text, name));
+  const names = ['check', 'motion', 'vessels', 'site'];
+  for (const n of names) assert.ok(skipped(wf, n), `${n}: has its skip condition`);
+  for (const n of names) {
+    const body = jobOf(wf, n), without = body.replace(/^    if: needs\.scope\.outputs\.fast != 'true'\n/m, '');
+    assert.notEqual(without, body, `${n}: has a skip condition to take away`);
+    const mutated = wf.replace(body, without);
+    assert.ok(!skipped(mutated, n), `${n}: without its skip condition the check fails`);
+    for (const other of names.filter(x => x !== n)) assert.ok(skipped(mutated, other), `${other}: unaffected`);
   }
-  return blocks;
 }
-/** The heavy steps that are missing, or that have no skip condition in their own block. */
-const unskipped = text => HEAVY.filter(h => { const hits = stepsOf(text).filter(b => b.some(h.is)); return hits.length !== 1 || !hits[0].some(l => SKIP.test(l)); }).map(h => h.label);
-assert.deepEqual(unskipped(wf), [], 'every heavy step is skipped in the fast lane');
-// the other way round: take the skip condition away from one heavy step at a time, and the test must fail every time
-for (const h of HEAVY) {
-  const lines = wf.split('\n'), blocks = []; let inBuild = false, cur = null;
-  lines.forEach((raw, k) => {
-    if (raw === '  build:') inBuild = true; else if (/^  \S/.test(raw) && inBuild) inBuild = false;
-    if (inBuild && /^      - /.test(raw)) {cur = {start: k, from: k}; blocks.push(cur);} 
-    if (inBuild && cur) cur.to = k;
-  });
-  const target = blocks.find(b => lines.slice(b.start, b.to + 1).some(l => h.is(l.replace(/^      - /, '').trim())));
-  assert.ok(target, `${h.label}: found in the workflow`);
-  const mutated = lines.map((l, k) => k >= target.start && k <= target.to && /if: .*steps\.scope\.outputs\.fast != 'true'/.test(l) ? l.replace(/steps\.scope\.outputs\.fast != 'true'/, 'true') : l).join('\n');
-  assert.notEqual(mutated, wf, `${h.label}: has a skip condition to take away`);
-  assert.deepEqual(unskipped(mutated), [h.label], `${h.label}: without its skip condition the test fails, and only for this step`);
-}
-console.log('CI scope passed: fast lane only for hand-written documents, the workflow skips the heavy steps there.');
