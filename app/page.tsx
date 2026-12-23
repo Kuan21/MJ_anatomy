@@ -506,12 +506,17 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
    const def=spaceItems.def,sysOf=(x:{ids:string[];nerves:string[]}):SystemId=>x.ids[0]?parts.get(x.ids[0])!.system:x.nerves[0]&&/vein|venous/i.test(x.nerves[0])?'venous':'nervous';
    const colorOf=(sys:SystemId)=>SYSTEMS.find(y=>y.id===sys)?.color??'#888';
    const rows=SPACE_ROLES.flatMap(r=>spaceItems.roles[r.key].map(x=>({role:r.key,...x,system:sysOf(x)})));
-   const roofIds=[...new Set(rows.filter(r=>r.role==='roof').flatMap(r=>r.ids))],shown=[...new Set(rows.filter(r=>r.role!=='roof'||spaceRoofOn).flatMap(r=>r.ids))];
+   const roofIds=[...new Set(rows.filter(r=>r.role==='roof').flatMap(r=>r.ids))],shown0=[...new Set(rows.filter(r=>r.role!=='roof'||spaceRoofOn).flatMap(r=>r.ids))];
    const anchor=parts.get(rows.flatMap(r=>r.ids)[0]??''),bodyRegion=anchor?anatomicalRegion(anchor):undefined;
    const scope=bodyRegion?atlas.parts.filter(p=>anatomicalRegion(p)===bodyRegion&&(spaceSides.includes(anatomicalSide(p) as Side)||anatomicalSide(p)==='midline')&&REGIONAL_VISIBLE.includes(p.system)).map(p=>p.id):[];
-   const bones=scope.filter(id=>parts.get(id)?.system==='skeletal'),lifted=spaceRoofOn?[]:roofIds;
-   const around=spaceSurround?scope.filter(id=>!lifted.includes(id)):[];
-   const focus=[...new Set([...shown,...bones,...around])],faded=spaceSurround?around.filter(id=>!shown.includes(id)&&!bones.includes(id)):[];
+   // mid-sagittal style opening (nasal cavity): the near side's skin, face muscles, nasal bone and maxilla are hidden; the septum is faded, or, when the septum itself is the question, kept and the lateral wall faded
+   const open=def.openSide,nearSide=spaceSides[0],septumPicked=!!open&&!!spaceItem&&open.septum.includes(spaceItem);
+   const nearHide=open?scope.filter(id=>{const p=parts.get(id);if(!p)return false;const nm=p.name.toLowerCase(),onNear=anatomicalSide(p)===nearSide;return onNear&&(open.hideSystems.includes(p.system)||(!septumPicked&&open.hide.test(nm)));}):[];
+   const openFade=open?[...new Set(shown0.filter(id=>{const nm=(parts.get(id)?.name??'').toLowerCase();return nm==='nasal mucosa'||(septumPicked?open.wall.test(nm):open.septumRe.test(nm));}))]:[];
+   const hidden=new Set(nearHide.filter(id=>!(septumPicked&&openFade.includes(id)))),shown=shown0.filter(id=>!hidden.has(id));
+   const bones=def.openView?[]:scope.filter(id=>parts.get(id)?.system==='skeletal'&&!hidden.has(id)),lifted=spaceRoofOn?[]:roofIds;
+   const around=spaceSurround?scope.filter(id=>!lifted.includes(id)&&!hidden.has(id)&&!(open&&['nervous','arterial','venous'].includes(parts.get(id)?.system??''))):[];
+   const focus=[...new Set([...shown,...bones,...around])],faded=[...new Set([...(spaceSurround?around.filter(id=>!shown.includes(id)&&!bones.includes(id)):[]),...openFade])];
    const range=rangesOf(def,spaceSides),nerves=[...new Set(rows.filter(r=>r.role!=='roof'||spaceRoofOn).flatMap(r=>r.nerves))];
    const labels=rows.filter(r=>r.ids.length||r.nerves.length).map(r=>({key:`${r.role}:${r.item.en}`,text:`${r.item.en} ${r.item.zh} — ${spaceRoleText(r.item,r.role)}`,ids:r.ids,nerves:r.nerves,content:false,color:colorOf(r.system)}));
    const roofs=lifted.length&&range[0]?[{ids:lifted,color:colorOf(rows.find(r=>r.role==='roof'&&r.ids.length)?.system??'muscular'),c:range[0].c,r:def.r,dir:lookOf(def,spaceSides[0])}]:undefined;
@@ -536,7 +541,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
   if(!atlas)return;
   const sides=sidesFor(def),hits=sides.map(sd=>resolveSpace(atlas.parts,def,sd)),full=[...new Set(hits.flatMap(h=>h.highlight))],range=rangesOf(def,sides),contentIds=[...new Set(hits.flatMap(h=>h.contents.flatMap(c=>c.ids)))];
   if(!full.length||!range.length)return;
-  setSpaceId(def.id);setSpaceItem(null);setSpaceRoofOn(false);setSpaceSurround(false);setLayerPicked(null);setChosen(null);setDetails(false);setExternalNerve(null);
+  setSpaceId(def.id);setSpaceItem(null);setSpaceRoofOn(false);setSpaceSurround(!!def.surround);setLayerPicked(null);setChosen(null);setDetails(false);setExternalNerve(null);
   // the systems of the boundaries and contents are switched on too: the folds bounding the laryngeal ventricle are organs, which start hidden
   setState(s=>({...s,selected:def.solid?[]:contentIds,hiddenParts:(s.hiddenParts??[]).filter(x=>!full.includes(x)),visible:[...new Set([...s.visible,...REGIONAL_VISIBLE,...full.map(id=>parts.get(id)?.system).filter((x):x is SystemId=>!!x)])],muscleLayer:'all',cameraFocusParts:undefined,cameraFocusNerve:undefined,cameraFocusRange:{c:range[0].c,r:range[0].r,dir:lookOf(def,sides[0])},cameraFocusNonce:(s.cameraFocusNonce??0)+1,cameraFocusScale:def.solid?.62:.85,isolate:false,rotate:false}));
  };

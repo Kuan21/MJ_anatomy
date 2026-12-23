@@ -23,7 +23,7 @@ export type SpaceRole='boundary'|'roof'|'floor'|'content'|'related';
 export const SPACE_ROLES:{key:SpaceRole;en:string;zh:string;/** said after the name when the item has no role text of its own */plain:string}[]=[
  {key:'boundary',en:'Boundaries',zh:'邊界',plain:'邊界'},{key:'roof',en:'Roof',zh:'頂',plain:'頂'},{key:'floor',en:'Floor',zh:'底',plain:'底'},
  {key:'content',en:'Contents',zh:'內容物',plain:'內容物'},{key:'related',en:'Related structures',zh:'相關結構',plain:'相關結構'}];
-export interface SpaceDef{id:string;en:string;zh:string;group:SpaceGroup;/** lower-case name of the schematic space part, without side; it is never drawn */part:string;r:number;look:[number,number,number];boundaries:SpaceItem[];contents:SpaceItem[];missing?:string[];related?:string[];/** redesigned display: every structure drawn solid, the unrelated ones hidden (optionally faded), roof lifted off by default */solid?:boolean;/** a foramen open at both ends: no roof and no floor */through?:boolean;roof?:SpaceItem[];floor?:SpaceItem[];relatedStructures?:SpaceItem[]}
+export interface SpaceDef{id:string;en:string;zh:string;group:SpaceGroup;/** lower-case name of the schematic space part, without side; it is never drawn */part:string;r:number;look:[number,number,number];boundaries:SpaceItem[];contents:SpaceItem[];missing?:string[];related?:string[];/** redesigned display: every structure drawn solid, the unrelated ones hidden (optionally faded), roof lifted off by default */solid?:boolean;/** a foramen open at both ends: no roof and no floor */through?:boolean;/** deep region of the head: the bones that do not form its walls are hidden (a skull in front of it would block the view) */openView?:boolean;/** mid-sagittal style opening (the nasal cavity): the camera looks at the side chosen from outside; skin, face muscles and the listed bones of that side are hidden, the septum is faded; when an item of `septum` is picked the septum stays and the lateral wall is faded instead */openSide?:{hide:RegExp;hideSystems:string[];septum:string[];septumRe:RegExp;wall:RegExp};/** the structures around are drawn faded as a reference as soon as the region is picked */surround?:boolean;roof?:SpaceItem[];floor?:SpaceItem[];relatedStructures?:SpaceItem[]}
 
 const m=(en:string,zh:string,re:RegExp,role?:string):SpaceItem=>({en,zh,re,role});
 const n=(en:string,zh:string,nerve:string,role?:string):SpaceItem=>({en,zh,nerve,role});
@@ -196,7 +196,46 @@ export const SPACES:SpaceDef[]=[
   contents:[m('Submandibular gland','下頜下腺',/^(?:left |right )submandibular gland$/),m('Facial artery','面動脈',/^(?:left |right )facial artery$/,'內容物（經腺體深面再繞過下頜骨下緣）'),
    n('Hypoglossal nerve','舌下神經','Hypoglossal nerve (XII)','內容物（在舌骨舌肌表面）'),n('Nerve to mylohyoid','下頜舌骨肌神經','Nerve to mylohyoid muscle')],
   relatedStructures:[n('Lingual nerve','舌神經','Lingual nerve','相關結構（在下頜舌骨肌深面、腺體上方）')],
-  missing:['Facial vein 面靜脈（模型沒有）','Submandibular lymph nodes 下頜下淋巴結（模型沒有）']}
+  missing:['Facial vein 面靜脈（模型沒有）','Submandibular lymph nodes 下頜下淋巴結（模型沒有）']},
+ // 12/19 (user): the soft palate, the fauces, the nasal cavity and the laryngeal inlet are not drawn as made-up solids; each is shown by the real structures that bound it, the others faded
+ {id:'soft-palate',en:'Soft palate',zh:'軟顎',group:'head',part:'soft palate',r:.03,look:[0,.25,-.9],solid:true,openView:true,
+  related:['fauces'],
+  boundaries:[m('Palatine bone (hard palate)','顎骨（硬顎）',/^(?:left |right )palatine bone$/,'前界（接硬顎）'),m('Levator veli palatini','提顎帆肌',/^(?:left |right )levator veli palatini$/,'內含的肌肉'),
+   m('Tensor veli palatini','張顎帆肌',/^(?:left |right )tensor veli palatini$/,'內含的肌肉'),m('Palatoglossus','顎舌肌',/^(?:left |right )palatoglossus$/,'內含的肌肉（前柱）'),
+   m('Palatopharyngeus','顎咽肌',/^(?:left |right )palatopharyngeus$/,'內含的肌肉（後柱）'),m('Uvular muscle','懸雍垂肌',/^uvular muscle$/,'後緣中央（懸雍垂）')],
+  contents:[m('Palatine tonsil','顎扁桃',/^(?:left |right )palatine tonsil$/,'兩側凹處')],
+  floor:[m('Tongue','舌',/^tongue$/,'下方（口腔底）')]},
+ {id:'fauces',en:'Fauces',zh:'咽門',group:'head',part:'fauces',r:.03,look:[0,.05,1],solid:true,openView:true,
+  related:['soft-palate'],
+  boundaries:[m('Palatoglossus','顎舌肌',/^(?:left |right )palatoglossus$/,'前柱（顎舌弓）'),m('Palatopharyngeus','顎咽肌',/^(?:left |right )palatopharyngeus$/,'後柱（顎咽弓）'),
+   m('Uvular muscle','懸雍垂肌',/^uvular muscle$/,'上界（懸雍垂）')],
+  floor:[m('Tongue','舌',/^tongue$/,'下界（舌根）')],
+  contents:[m('Palatine tonsil','顎扁桃',/^(?:left |right )palatine tonsil$/,'兩側凹處內')],
+  relatedStructures:[m('Lingual tonsil','舌扁桃',/^lingual tonsil$/,'相關結構（舌根）')]},
+ {id:'nasal-cavity',en:'Nasal cavity',zh:'鼻腔',group:'head',part:'nasal cavity',r:.04,look:[.7,.1,.7],solid:true,through:true,surround:true,
+  openSide:{hide:/^(?:left |right )?(?:nasal bone|maxilla)$/,hideSystems:['integumentary','muscular'],septum:['Ethmoid','Vomer','Septal nasal cartilage'],septumRe:/^(?:ethmoid|vomer|septal nasal cartilage)$/,wall:/^(?:left |right )?(?:nasal bone|maxilla|palatine bone|lacrimal bone|inferior nasal concha)$/},
+  boundaries:[m('Ethmoid','篩骨',/^ethmoid$/,'內側界（垂直板）、上界（篩板）'),m('Vomer','犁骨',/^vomer$/,'內側界（後下）'),m('Septal nasal cartilage','鼻中隔軟骨',/^septal nasal cartilage$/,'內側界（前）'),
+   m('Nasal bone','鼻骨',/^(?:left |right )nasal bone$/,'上界（前）'),m('Maxilla','上頜骨',/^(?:left |right )maxilla$/,'外側界、底'),m('Palatine bone','顎骨',/^(?:left |right )palatine bone$/,'底（後）、外側界（後）'),
+   m('Inferior nasal concha','下鼻甲',/^(?:left |right )inferior nasal concha$/,'外側壁'),
+   m('Sphenoid bone','蝶骨',/^sphenoid bone$/,'頂後部（蝶骨體）'),m('Lacrimal bone','淚骨',/^(?:left |right )lacrimal bone$/,'外側壁（前部）')],
+  contents:[m('Nasal mucosa','鼻黏膜',/^nasal mucosa$/,'內襯')],
+  missing:['Superior and middle nasal conchae（由篩骨所帶，無獨立網格）']},
+ {id:'oral-vestibule',en:'Oral vestibule',zh:'口腔前庭',group:'head',part:'oral vestibule',r:.04,look:[0,.1,1],solid:true,
+  boundaries:[m('Lip','唇',/^lip$/,'前界（唇內面）'),m('Orbicularis oris','口輪匝肌',/^orbicularis oris$/,'前界（唇內的肌肉）'),m('Buccinator','頰肌',/^(?:left |right )buccinator$/,'外側界（頰）')],
+  roof:[m('Gingiva of upper jaw','上頜牙齦',/^gingiva of upper jaw$/,'上方、內側（上牙齦）')],
+  floor:[m('Gingiva of lower jaw','下頜牙齦',/^gingiva of lower jaw$/,'下方、內側（下牙齦）')],
+  contents:[n('Buccal nerve','頰神經','Buccal nerve','內容物（分布於頰黏膜）')]},
+ {id:'piriform-recess',en:'Piriform recess',zh:'梨狀隱窩',group:'head',part:'piriform recess',r:.02,look:[0,.7,-.7],solid:true,openView:true,
+  boundaries:[m('Thyroid cartilage','甲狀軟骨',/^thyroid cartilage$/,'外側界'),m('Thyrohyoid membrane','甲狀舌骨膜',/^(?:left |right )thyrohyoid membrane$/,'外側界（上部）'),m('Aryepiglotticus','杓會厭肌',/^(?:left |right )aryepiglotticus$/,'內側界（杓會厭襞）'),
+   m('Inferior pharyngeal constrictor','咽下縮肌',/^(?:left |right )inferior pharyngeal constrictor$/,'後外側界')],
+  roof:[m('Hyoid bone','舌骨',/^hyoid bone$/,'上界（舌骨高度）')],
+  floor:[m('Cricoid cartilage','環狀軟骨',/^cricoid cartilage$/,'下界（環狀軟骨下緣，移行食道）')],
+  contents:[m('Internal branch of superior laryngeal nerve','上喉神經內支',/^(?:left |right )internal branch of superior laryngeal nerve$/,'內容物（緊貼黏膜下）')]},
+ {id:'laryngeal-inlet',en:'Laryngeal inlet',zh:'喉口',group:'head',part:'laryngeal inlet',r:.02,look:[0,.7,-.7],solid:true,through:true,openView:true,
+  boundaries:[m('Epiglottis','會厭',/^epiglottis$/,'前界'),m('Aryepiglotticus','杓會厭肌',/^(?:left |right )aryepiglotticus$/,'兩側界（杓會厭襞）'),
+   m('Arytenoid cartilage','杓狀軟骨',/^(?:left |right )arytenoid cartilage$/,'後界'),m('Corniculate cartilage','小角軟骨',/^(?:left |right )corniculate cartilage$/,'後界（杓間切跡旁）'),
+   m('Cuneiform cartilage','楔狀軟骨',/^(?:left |right )cuneiform cartilage$/,'兩側界（襞內）')],
+  contents:[m('Internal branch of superior laryngeal nerve','上喉神經內支',/^(?:left |right )internal branch of superior laryngeal nerve$/,'內容物（供應喉口黏膜感覺）')]}
 ];
 
 export type PartSide='left'|'right';
