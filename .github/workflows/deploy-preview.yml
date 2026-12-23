@@ -17,14 +17,37 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      # Docs fast lane (scripts/ci-scope.mjs): a pull request whose every changed file is a hand-written document (registry, review log, roadmap updates, QA report, history) only runs the document checks below
+      # and skips the build. Anything else in the change, and every push to main, takes the full lane. The job is still called `build`, so the required check and auto-merge work the same.
+      - name: Classify the change (docs fast lane)
+        if: github.event_name == 'pull_request'
+        id: scope
+        run: |
+          if git rev-parse --verify -q HEAD^2 > /dev/null; then
+            git diff --name-only HEAD^1 HEAD | node scripts/ci-scope.mjs >> "$GITHUB_OUTPUT"
+          else
+            echo "fast=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "docs fast lane: $(grep '^fast=' "$GITHUB_OUTPUT" | tail -n 1)"
+      - name: Document checks (docs fast lane)
+        if: steps.scope.outputs.fast == 'true'
+        run: |
+          node scripts/pr-docs.mjs check
+          node scripts/registry.mjs check
+          node scripts/check-zh.mjs
+          node scripts/check-no-notes.mjs
+      - if: steps.scope.outputs.fast != 'true'
+        run: npm ci
       # Pinned upstream files (checked by sha256 in the prepare scripts) are cached so a build does not depend on raw.githubusercontent.com every time.
       # The cache is private to this repository; the files are not redistributed.
-      - uses: actions/cache@v4
+      - if: steps.scope.outputs.fast != 'true'
+        uses: actions/cache@v4
         with:
           path: |
             work/heart-source.glb
@@ -36,30 +59,39 @@ jobs:
       # anything else rebuilds as before, and every check below still runs on the restored files. A pull request reads the caches of main and of its own branch, main saves its own.
       - name: Restore step cache
         id: step-cache
+        if: steps.scope.outputs.fast != 'true'
         uses: actions/cache/restore@v4
         with:
           path: .step-cache
           key: step-cache-v1-none-${{ github.sha }}
           restore-keys: |
             step-cache-v1-
-      - run: npm run check
-      - run: npm run check:motion
-      - run: npm run check:vessels
-      - run: npm run check:vessels:accept
-      - run: npm run build -- --base /MJ_anatomy/
+      - if: steps.scope.outputs.fast != 'true'
+        run: npm run check
+      - if: steps.scope.outputs.fast != 'true'
+        run: npm run check:motion
+      - if: steps.scope.outputs.fast != 'true'
+        run: npm run check:vessels
+      - if: steps.scope.outputs.fast != 'true'
+        run: npm run check:vessels:accept
+      - if: steps.scope.outputs.fast != 'true'
+        run: npm run build -- --base /MJ_anatomy/
       - name: Save step cache
-        if: success() && hashFiles('.step-cache/INDEX') != '' && steps.step-cache.outputs.cache-matched-key != format('step-cache-v1-{0}', hashFiles('.step-cache/INDEX'))
+        if: steps.scope.outputs.fast != 'true' && success() && hashFiles('.step-cache/INDEX') != '' && steps.step-cache.outputs.cache-matched-key != format('step-cache-v1-{0}', hashFiles('.step-cache/INDEX'))
         uses: actions/cache/save@v4
         with:
           path: .step-cache
           key: step-cache-v1-${{ hashFiles('.step-cache/INDEX') }}
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
+      - if: steps.scope.outputs.fast != 'true'
+        uses: actions/configure-pages@v5
+      - if: steps.scope.outputs.fast != 'true'
+        uses: actions/upload-pages-artifact@v4
         with:
           path: dist
       # The Cloudflare Pages version (intro page at /, the app at /app/) is made from the same, already checked, generated files and uploaded with wrangler (Cloudflare does not build it:
       # a build there runs out of time). Nothing above changes: the GitHub Pages artifact is `dist`, built with --base /MJ_anatomy/. On main a problem here never stops the GitHub Pages deploy.
       - name: Build the Cloudflare version
+        if: steps.scope.outputs.fast != 'true'
         continue-on-error: ${{ github.ref == 'refs/heads/main' }}
         run: |
           npx vite build --base /app/ --outDir ../dist-cf/app --emptyOutDir
@@ -70,7 +102,7 @@ jobs:
       # Only on main (a push, or a manual run on main); never on a pull request. Without the two secrets (a fork, a repository without them) the step ends quietly. A failure here is reported but does not fail the job.
       # The secrets only reach this step as environment variables; nothing prints them and the step does not trace commands. Only the result and the error lines are printed, never file names.
       - name: Upload to Cloudflare Pages
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && hashFiles('dist-cf/index.html') != ''
+        if: steps.scope.outputs.fast != 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && hashFiles('dist-cf/index.html') != ''
         continue-on-error: true
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
