@@ -15,7 +15,7 @@ import {ExtendedToggle} from './setup-parts';
 import {useCatalogue} from './use-catalogue';
 import type {QuizView} from './viewer';
 import {useAutoZoom} from './auto-zoom';
-import {TOUR_STEP_MS, hasTour, loadTourOn, saveTourOn, tourHidden, tourMove, laterParts} from './tour';
+import {TOUR_STEP_MS, hasTour, loadTourOn, saveTourOn, tourHidden, tourOtherSides, tourMove, laterParts} from './tour';
 import './quiz.css';
 
 const STEPS: {id: LessonStep; zh: string; en: string; kicker: string}[] = [
@@ -249,7 +249,7 @@ function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: Quiz
     // the chapter's first part has a fourth, first step: the anatomy tour
     const steps = run.kind === 'lesson' && (touring || (hasTour(run.lesson) && tourOn)) ? [{id: 'tour' as const, zh: '解剖導覽'}, ...STEPS] : STEPS;
     const stepNo = touring ? 0 : steps.findIndex(s => s.id === run.step);
-    const hide = [...autoHidden(regionId, catalogue, target), ...(touring ? [...tourHidden(run.queue, run.pos, sidesOf), ...laterParts(run.lesson, chapterLessons, sidesOf)] : [])];
+    const hide = [...autoHidden(regionId, catalogue, target), ...(touring ? [...tourHidden(run.queue, run.pos, sidesOf), ...tourOtherSides(run.queue, run.pos, sidesOf), ...laterParts(run.lesson, chapterLessons, sidesOf)] : [])];
     // 認識: nothing is picked, so the scene is the target, the bones and the structures nearest to the target; the practice step (where every candidate must be there) is brought into memory meanwhile
     const focus: SceneFocus | undefined = know ? {count: FOCUS_COUNT_LEARN, ...(touring ? {keep: run.lesson!.items.flatMap(i => i.ids)} : {})} : undefined, knowNext = know && run.pos + 1 < run.queue.length;
     const last = run.pos + 1 >= run.queue.length, goesOn = !(last && (run.step === 'test' || run.requeued || !run.firsts.some(f => !f.ok)));
