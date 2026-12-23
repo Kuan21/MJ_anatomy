@@ -13,6 +13,9 @@ export const ORGAN_SELECT = {fill: '#5DB89A', emissive: '#1f6b52'};
 /** Thin line of an edge term (greater or lesser curvature, notch, lower border): one light lavender for every organ, whether or not it is selected (user 2026-11-22). */
 export const ORGAN_EDGE_LINE = {fill: '#b39ddb', emissive: '#2a2140'};
 const CUT_COLOR = '#d9928a';
+/** Share of the canvas (width and height) the organ may fill in the opening view. */
+const ORGAN_FILL = .7;
+
 /** Each cut removes the half that faces the camera that looks into it: sagittal from the body's right, coronal from the front, horizontal from above. */
 export const ORGAN_CUT: Record<'sagittal' | 'coronal' | 'horizontal', {flip: boolean; view: OrganView}> = {sagittal: {flip: false, view: 'right'}, coronal: {flip: true, view: 'front'}, horizontal: {flip: true, view: 'top'}};
 const AXIS = {sagittal: new T.Vector3(1, 0, 0), coronal: new T.Vector3(0, 0, 1), horizontal: new T.Vector3(0, 1, 0)};
@@ -143,7 +146,9 @@ export function createOrganViewer(host: HTMLDivElement, def: OrganDef, callbacks
     if (area.isEmpty()) area.copy(core);
     const centre = area.getCenter(new T.Vector3()), target = new T.Box3(area.min.clone().addScalar(-.004), area.max.clone().addScalar(.004));
     controls.target.copy(centre);
-    camera.position.copy(centre).addScaledVector(dir, framingDistance(target, dir, camera.fov, camera.aspect, .86, .86));
+    // the whole organ fills about two thirds of the canvas, so the neighbouring structures shown with it stay in view; a focused structure is framed closer
+    const fill = focus?.length || state?.isolate?.length ? .86 : ORGAN_FILL;
+    camera.position.copy(centre).addScaledVector(dir, framingDistance(target, dir, camera.fov, camera.aspect, fill, fill));
     controls.update(); dirty = true;
   };
 

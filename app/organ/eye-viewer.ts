@@ -22,6 +22,8 @@ interface Rec {info: EyePartInfo; mesh: T.Mesh<T.BufferGeometry, T.MeshStandardM
 const MANIFEST = `${import.meta.env.BASE_URL}models/eye/eye-atlas.json`;
 const SELECTED = new T.Color('#9dfc8f'), PARALYSED = new T.Color('#a7afb4'), AFFECTED_NERVE = new T.Color('#f26b1d'), OPENING_CONTENT = new T.Color('#f0b429');
 const HOME = new T.Vector3(2.7, 1.35, 3.35).normalize();
+/** Side of the cube (in globe lengths) around the eye inside which structures count for the opening view: the orbit and its contents, not the long nerve tracts leaving it. */
+const ORBIT_REACH = 3.2;
 const DIRECTIONS: Record<string, T.Vector3> = {
   front: new T.Vector3(0, .08, 1), back: new T.Vector3(0, .08, -1), left: new T.Vector3(1, .08, 0), right: new T.Vector3(-1, .08, 0), top: new T.Vector3(0, 1, .12), bottom: new T.Vector3(0, -1, .12),
 };
@@ -113,7 +115,7 @@ export function createEyeViewer(host: HTMLDivElement, cb: Callbacks) {
   const frameParts = (smooth: boolean, direction?: T.Vector3, only?: string[]) => {
     const box = new T.Box3(), part = new T.Box3();
     root.updateMatrixWorld(true);
-    const near = new T.Box3().setFromCenterAndSize(globeCenter.clone().applyMatrix4(root.matrixWorld), new T.Vector3().setScalar(globeLength * 11 * root.scale.x));
+    const near = new T.Box3().setFromCenterAndSize(globeCenter.clone().applyMatrix4(root.matrixWorld), new T.Vector3().setScalar(globeLength * ORBIT_REACH * root.scale.x));
     for (const r of recs.values()) {
       if (only ? !only.includes(r.info.id) : !r.mesh.visible) continue;
       r.mesh.updateMatrixWorld(true);

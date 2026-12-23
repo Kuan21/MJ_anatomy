@@ -173,7 +173,7 @@ export default function pelvisRegions(U) {
       const radial = rmax => p => rmax - len(sub(p, k.O));
       // pubis
       emit(sex, {name: nm('body of pubis'), zh: zz('恥骨體'), parent, geometry: patch([hb], all(pubicBody, radial(.06)), LIFT.part),
-        card: hipCard(S, ['The medial, flattened part of the pubis that meets its fellow at the pubic symphysis; the pubic crest and tubercle lie on its upper border', '恥骨內側扁平的部分，於恥骨聯合與對側相接；上緣有恥骨脊與恥骨粗隆'], ['Origin of adductor longus, gracilis and adductor brevis; forms the anterior wall of the lesser pelvis', '內收長肌、股薄肌、內收短肌的起點；構成小骨盆前壁'], 'pubis', '恥骨')});
+        card: hipCard(S, ['The medial, flattened part of the pubis that meets its fellow at the pubic symphysis; the pubic crest and tubercle lie on its upper border', '恥骨內側扁平的部分，於恥骨聯合與對側相接；上緣有恥骨脊與恥骨結節'], ['Origin of adductor longus, gracilis and adductor brevis; forms the anterior wall of the lesser pelvis', '內收長肌、股薄肌、內收短肌的起點；構成小骨盆前壁'], 'pubis', '恥骨')});
       emit(sex, {name: nm('superior pubic ramus'), zh: zz('上恥骨枝'), parent, geometry: patch([hb], all(sector(8, aAc - 12), outsideBody, notAcetabulum, radial(.045)), LIFT.part),
         card: hipCard(S, ['The upper branch of the pubis, running from the body of the pubis laterally to the acetabulum above the obturator foramen; its sharp upper edge is the pecten pubis', '恥骨的上支，由恥骨體向外到髖臼，位於閉孔上方；上緣銳利即恥骨梳'], ['Origin of pectineus; the obturator groove on its underside carries the obturator vessels and nerve', '恥骨肌起點；下面的閉孔溝有閉孔血管與神經通過'], 'pubis', '恥骨')});
       const infPubic = all(sector(aMid, -8), outsideBody, radial(.05)), ischRamus = all(sector(aIT + 10, aMid), radial(.05));
@@ -213,10 +213,10 @@ export default function pelvisRegions(U) {
       emit(sex, {name: nm('arcuate line'), zh: zz('弓狀線'), parent, geometry: patch([hb], near(k.arcuate, W), LIFT.line, THIN),
         card: hipCard(S, ['The rounded ridge on the inner surface of the ilium from the sacro-iliac joint to the iliopubic eminence, between the iliac fossa above and the lesser pelvis below', '髂骨內面由薦髂關節到髂恥隆凸的圓鈍骨嵴，分隔上方的髂窩與下方的小骨盆'], ['Part of the pelvic brim (linea terminalis)', '骨盆邊緣（界線）的一部分'], 'ilium', '髂骨')});
       emit(sex, {name: nm('pectineal line'), zh: zz('恥骨線'), parent, geometry: patch([hb], near(k.pecten, W), LIFT.line, THIN),
-        card: hipCard(S, ['The sharp upper edge of the superior pubic ramus from the iliopubic eminence to the pubic tubercle; also called the pecten pubis (恥骨梳線)', '上恥骨枝由髂恥隆凸到恥骨粗隆的銳利上緣；又稱恥骨梳線（pecten pubis）'], ['Part of the pelvic brim; attachment of the pectineal (Cooper) ligament, the lacunar ligament and pectineus', '骨盆邊緣的一部分；恥骨梳韌帶（Cooper 韌帶）、腔隙韌帶與恥骨肌附著'], 'pubis', '恥骨')});
+        card: hipCard(S, ['The sharp upper edge of the superior pubic ramus from the iliopubic eminence to the pubic tubercle; also called the pecten pubis (恥骨梳線)', '上恥骨枝由髂恥隆凸到恥骨結節的銳利上緣；又稱恥骨梳線（pecten pubis）'], ['Part of the pelvic brim; attachment of the pectineal (Cooper) ligament, the lacunar ligament and pectineus', '骨盆邊緣的一部分；恥骨梳韌帶（Cooper 韌帶）、腔隙韌帶與恥骨肌附著'], 'pubis', '恥骨')});
       const crest = [k.PT, ...[.25, .5, .75].map(t => { const q = add(k.PT, mul(sub(k.ST, k.PT), t)); return U.extreme(hb, [0, 1, .2], {x: [Math.min(q[0], q[0]) - .002, q[0] + .002].sort((a, b) => a - b)}); }), k.ST];
       emit(sex, {name: nm('pubic crest'), zh: zz('恥骨脊'), parent, geometry: patch([hb], near(crest, W), LIFT.line, THIN),
-        card: hipCard(S, ['The thickened upper border of the body of the pubis, from the pubic tubercle to the symphysis', '恥骨體增厚的上緣，由恥骨粗隆到恥骨聯合'], ['Origin of rectus abdominis and pyramidalis; the conjoint tendon inserts nearby', '腹直肌與錐狀肌的起點；聯合腱附著於附近'], 'pubis', '恥骨')});
+        card: hipCard(S, ['The thickened upper border of the body of the pubis, from the pubic tubercle to the symphysis', '恥骨體增厚的上緣，由恥骨結節到恥骨聯合'], ['Origin of rectus abdominis and pyramidalis; the conjoint tendon inserts nearby', '腹直肌與錐狀肌的起點；聯合腱附著於附近'], 'pubis', '恥骨')});
       emit(sex, {name: nm('iliopubic eminence'), zh: zz('髂恥隆凸'), parent, geometry: patch([hb], ball(k.IE, .006), LIFT.point),
         card: hipCard(S, ['A low swelling on the pelvic brim above the acetabulum, where the ilium and the pubis meet', '骨盆邊緣上、髖臼上方的低平隆起，為髂骨與恥骨癒合處'], ['Marks the junction of the arcuate line and the pecten pubis; psoas major and the femoral vessels pass in front of it', '弓狀線與恥骨梳的交界；腰大肌與股血管經其前方'])});
       emit(sex, {name: nm('anterior superior iliac spine'), zh: zz('前上髂棘'), parent, geometry: patch([hb], ball(k.ASIS, .007), LIFT.point),
@@ -417,7 +417,7 @@ export default function pelvisRegions(U) {
         const seg = k.rim.filter(p => { const a = k.ang(p); return a > 15 && a < 110; }).sort((p, q) => k.ang(p) - k.ang(q));
         const crest = smoothLine([k.PT, ...onFace(hb, seg.map(p => add(p, [0, .004, 0])), [0, -.2, 1])], 1, 2).map(p => U.onSurface(hb, p, 0));
         emitX(sex, {name: nm('obturator crest'), zh: zz('閉孔嵴'), parent, geometry: patch([hb], all(near(crest, .001), facing(dirF([0, -.2, 1]), -.2)), LIFT.line, THIN),
-          card: hc(['A ridge from the pubic tubercle back to the acetabular notch, the lower border of the front of the superior pubic ramus just above the obturator foramen', '由恥骨粗隆向後到髖臼切跡的骨嵴，為上恥骨枝前面的下緣、位於閉孔上方'], ['Attachment of the pubofemoral ligament', '恥股韌帶附著'])});
+          card: hc(['A ridge from the pubic tubercle back to the acetabular notch, the lower border of the front of the superior pubic ramus just above the obturator foramen', '由恥骨結節向後到髖臼切跡的骨嵴，為上恥骨枝前面的下緣、位於閉孔上方'], ['Attachment of the pubofemoral ligament', '恥股韌帶附著'])});
       }
       // sacrum: auricular surfaces and tuberosities, base and apex, crests on the back, ridges on the front, the canal
       const sideOf = p => p[0] > 0 ? 'Left' : 'Right', hipOf = p => K[sideOf(p)].hb;

@@ -73,6 +73,122 @@
     "FJ1736": {
       "name": "Brachium of left superior colliculus",
       "conceptId": "FMA73462"
+    },
+    "FJ1656": {
+      "name": "Right anterior inferior cerebellar artery",
+      "conceptId": "MJ-AICA-R"
+    },
+    "FJ1656M": {
+      "name": "Left anterior inferior cerebellar artery",
+      "conceptId": "MJ-AICA-L"
+    },
+    "FJ1664": {
+      "name": "Artery of right central sulcus",
+      "conceptId": "MJ-CENTRAL-SULCUS-ARTERY-R"
+    },
+    "FJ1665": {
+      "name": "Artery of right central sulcus",
+      "conceptId": "MJ-CENTRAL-SULCUS-ARTERY-R"
+    },
+    "FJ1664M": {
+      "name": "Artery of left central sulcus",
+      "conceptId": "MJ-CENTRAL-SULCUS-ARTERY-L"
+    },
+    "FJ1665M": {
+      "name": "Artery of left central sulcus",
+      "conceptId": "MJ-CENTRAL-SULCUS-ARTERY-L"
+    },
+    "FJ1719": {
+      "name": "Set of posterior temporal branches of right lateral occipital artery",
+      "conceptId": "MJ-LOA-POST-TEMPORAL-R"
+    },
+    "FJ1719M": {
+      "name": "Set of posterior temporal branches of left lateral occipital artery",
+      "conceptId": "MJ-LOA-POST-TEMPORAL-L"
+    },
+    "FJ2100": {
+      "name": "Set of left perforating veins",
+      "conceptId": "MJ-PERFORATING-VEINS-L"
+    },
+    "FJ2119": {
+      "name": "Set of left perforating veins",
+      "conceptId": "MJ-PERFORATING-VEINS-L"
+    },
+    "FJ2138": {
+      "name": "Set of right perforating veins",
+      "conceptId": "MJ-PERFORATING-VEINS-R"
+    },
+    "FJ2174": {
+      "name": "Set of right perforating veins",
+      "conceptId": "MJ-PERFORATING-VEINS-R"
+    },
+    "FJ2192": {
+      "name": "Set of right perforating veins",
+      "conceptId": "MJ-PERFORATING-VEINS-R"
+    },
+    "FJ2113": {
+      "name": "Tributary of left plantar venous arch",
+      "conceptId": "MJ-PLANTAR-ARCH-TRIBUTARY-L"
+    },
+    "FJ2115": {
+      "name": "Tributary of left plantar venous arch",
+      "conceptId": "MJ-PLANTAR-ARCH-TRIBUTARY-L"
+    },
+    "FJ2160": {
+      "name": "Tributary of right plantar venous arch",
+      "conceptId": "MJ-PLANTAR-ARCH-TRIBUTARY-R"
+    },
+    "FJ2165": {
+      "name": "Tributary of right plantar venous arch",
+      "conceptId": "MJ-PLANTAR-ARCH-TRIBUTARY-R"
+    },
+    "FJ2120": {
+      "name": "Set of left plantar digital veins",
+      "conceptId": "MJ-PLANTAR-DIGITAL-VEINS-L"
+    },
+    "FJ2175": {
+      "name": "Set of right plantar digital veins",
+      "conceptId": "MJ-PLANTAR-DIGITAL-VEINS-R"
+    },
+    "FJ2185": {
+      "name": "Set of left dorsal digital veins",
+      "conceptId": "MJ-DORSAL-DIGITAL-VEINS-FOOT-L"
+    },
+    "FJ2198": {
+      "name": "Set of right dorsal digital veins",
+      "conceptId": "MJ-DORSAL-DIGITAL-VEINS-FOOT-R"
+    },
+    "FJ2191": {
+      "name": "Left plantar metatarsal vein",
+      "conceptId": "MJ-PLANTAR-METATARSAL-VEIN-L"
+    },
+    "FJ2207": {
+      "name": "Right plantar metatarsal vein",
+      "conceptId": "MJ-PLANTAR-METATARSAL-VEIN-R"
+    },
+    "FJ2318": {
+      "name": "Set of left dorsal digital arteries",
+      "conceptId": "MJ-DORSAL-DIGITAL-ARTERIES-HAND-L"
+    },
+    "FJ2346": {
+      "name": "Set of right dorsal digital arteries",
+      "conceptId": "MJ-DORSAL-DIGITAL-ARTERIES-HAND-R"
+    },
+    "FJ2322": {
+      "name": "Left common palmar digital vein",
+      "conceptId": "MJ-COMMON-PALMAR-DIGITAL-VEIN-L"
+    },
+    "FJ2352": {
+      "name": "Right common palmar digital vein",
+      "conceptId": "MJ-COMMON-PALMAR-DIGITAL-VEIN-R"
+    },
+    "FJ2348": {
+      "name": "Set of left dorsal metacarpal arteries",
+      "conceptId": "MJ-DORSAL-METACARPAL-ARTERIES-L"
+    },
+    "FJ2347": {
+      "name": "Set of right dorsal metacarpal arteries",
+      "conceptId": "MJ-DORSAL-METACARPAL-ARTERIES-R"
     }
   },
   "concepts": {
@@ -80,6 +196,28 @@
     "MJ-FIBULAR-ARTERY-L": "Left fibular artery",
     "MJ-FIBULAR-ARTERY-R": "Right fibular artery",
     "MJ-LCFA-BRANCHES-L": "Left ascending and transverse branches of lateral circumflex femoral artery",
-    "MJ-LCFA-BRANCHES-R": "Right ascending and transverse branches of lateral circumflex femoral artery"
+    "MJ-LCFA-BRANCHES-R": "Right ascending and transverse branches of lateral circumflex femoral artery",
+    "MJ-AICA-R": "Right anterior inferior cerebellar artery",
+    "MJ-AICA-L": "Left anterior inferior cerebellar artery",
+    "MJ-CENTRAL-SULCUS-ARTERY-R": "Artery of right central sulcus",
+    "MJ-CENTRAL-SULCUS-ARTERY-L": "Artery of left central sulcus",
+    "MJ-LOA-POST-TEMPORAL-R": "Set of posterior temporal branches of right lateral occipital artery",
+    "MJ-LOA-POST-TEMPORAL-L": "Set of posterior temporal branches of left lateral occipital artery",
+    "MJ-PERFORATING-VEINS-L": "Set of left perforating veins",
+    "MJ-PERFORATING-VEINS-R": "Set of right perforating veins",
+    "MJ-PLANTAR-ARCH-TRIBUTARY-L": "Tributary of left plantar venous arch",
+    "MJ-PLANTAR-ARCH-TRIBUTARY-R": "Tributary of right plantar venous arch",
+    "MJ-PLANTAR-DIGITAL-VEINS-L": "Set of left plantar digital veins",
+    "MJ-PLANTAR-DIGITAL-VEINS-R": "Set of right plantar digital veins",
+    "MJ-DORSAL-DIGITAL-VEINS-FOOT-L": "Set of left dorsal digital veins",
+    "MJ-DORSAL-DIGITAL-VEINS-FOOT-R": "Set of right dorsal digital veins",
+    "MJ-PLANTAR-METATARSAL-VEIN-L": "Left plantar metatarsal vein",
+    "MJ-PLANTAR-METATARSAL-VEIN-R": "Right plantar metatarsal vein",
+    "MJ-DORSAL-DIGITAL-ARTERIES-HAND-L": "Set of left dorsal digital arteries",
+    "MJ-DORSAL-DIGITAL-ARTERIES-HAND-R": "Set of right dorsal digital arteries",
+    "MJ-COMMON-PALMAR-DIGITAL-VEIN-L": "Left common palmar digital vein",
+    "MJ-COMMON-PALMAR-DIGITAL-VEIN-R": "Right common palmar digital vein",
+    "MJ-DORSAL-METACARPAL-ARTERIES-L": "Set of left dorsal metacarpal arteries",
+    "MJ-DORSAL-METACARPAL-ARTERIES-R": "Set of right dorsal metacarpal arteries"
   }
 }

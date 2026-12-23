@@ -106,7 +106,7 @@ function roundedTips() {
 // A vessel the stream step swept again is one tube with two ends (work/resweep-ends.json); the other cap-like rings the tip finder meets along it (stacked collars of the source mesh, stubs of dropped side branches) are no ends, and no
 // segment starts or stops there. An end counts when it lies within 12 mm of one of the two ends of the new tube (the same rule as the vessel-ends step).
 const resweepEnds = (() => { try { return JSON.parse(fs.readFileSync(file('work/resweep-ends.json'), 'utf8')); } catch { return {}; } })();
-const isEnd = (id, p) => { const t = resweepEnds[id]; return !t || t.ends.some(e => Math.hypot(p[0] - e[0], p[1] - e[1], p[2] - e[2]) < .012); };
+const isEnd = (id, p) => { const t = resweepEnds[id]; return !t || t.ends.some(e => Math.hypot(p[0] - e[0], p[1] - e[1], p[2] - e[2]) < (t.tol ?? .012)); };
 
 /** The two ends of a swept vessel's new tube, as {at, dir (outward along the tube's own axis)}; the one whose end is nearest this ring when no other ring of the vessel is nearer to it, else null. */
 function sweptEndOf(swept, ring, tips) {

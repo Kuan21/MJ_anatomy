@@ -2,42 +2,51 @@
 // branches of the femoral artery, the ankle and fibular arteries, a few cutaneous and muscular nerves). Textbook courses on landmarks measured on the atlas meshes.
 import {sub, add, mul, unit, len, lerp, smoothPts} from '../lib/paokao-util.mjs';
 import {posteriorBorder} from '../lib/bone-regions.mjs';
+import {deepFemoralPath, deepFemoralPerforators, DEEP_FEMORAL_RADIUS} from '../lib/leg-deep-femoral.mjs';
+import fs from 'node:fs';
+
+// The femoral artery is delivered as a continuous tube along its centreline (scripts/lib/leg-artery-tubes.mjs, written to work/leg-artery-paths.json by the stream step): a branch starts on that centreline, inside the tube.
+const NEW_PATHS = (() => { try { return JSON.parse(fs.readFileSync(new URL('../../work/leg-artery-paths.json', import.meta.url), 'utf8')); } catch { return {}; } })();
+const onTube = (id, side, p) => { const path = NEW_PATHS[`${id}|${side}`]; return path?.length ? path.reduce((a, q) => Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]) < Math.hypot(a[0] - p[0], a[1] - p[1], a[2] - p[2]) ? q : a, path[0]) : p; };
+// the schematic arteries of the thigh and leg end in a rounded tip (the free ends are found by the plan in prepare-paokao.mjs; an end that touches a vessel stays inside it)
+const ROUND_LEG = /deep femoral|perforating|circumflex femoral|superficial circumflex iliac|external pudendal|descending genicular|fibular/;
 
 const SIDES = [{w: 'Right', l: 'right', sx: -1, zh: '右', s: 'r'}, {w: 'Left', l: 'left', sx: 1, zh: '左', s: 'l'}];
 
 export default function lowerLimb(U) {
   const out = [], P = (x, y, z) => [x, y, z];
   const axis = (name, y, near, half = .002) => U.axisAt(name, y, near, half);
-  const art = (S, parent, n, zh, origin, course, supply, tubes, extra = {}) => out.push({name: `${S.w} ${n}`, zh: `${S.zh}${zh}`, system: 'arterial', kind: 'artery', parent, tubes, card: {origin, course, supply}, refs: [], ...extra});
+  const art = (S, parent, n, zh, origin, course, supply, tubes, extra = {}) => out.push({name: `${S.w} ${n}`, zh: `${S.zh}${zh}`, system: 'arterial', kind: 'artery', parent, tubes, card: {origin, course, supply}, refs: [], ...(ROUND_LEG.test(n) ? {roundEnds: true} : {}), ...extra});
   for (const S of SIDES) {
     const fem = `${S.w} femoral artery`, dfv = `${S.w} deep femoral vein`, femur = `${S.w} femur`;
     const f = (y, dz = 0) => axis(fem, y, P(S.sx * .05, y, .035 + dz));
     const v = y => axis(dfv, y, P(S.sx * .065, y, .026));
     // ---- Deep femoral artery: from the femoral artery 3–5 cm below the inguinal ligament, back and lateral behind the femoral vessels, beside its vein.
-    const ys = [.850, .812, .775, .738, .700, .662, .625];
-    const dfaPts = [f(.855), ...ys.slice(1).map(y => add(v(y), P(S.sx * -.005, 0, -.005)))];
+    // the centreline is shared with the stream step, which hangs the circumflex branches on it (scripts/lib/leg-deep-femoral.mjs)
+    const dfaPts = deepFemoralPath({sx: S.sx, femoralVerts: U.V(fem), femoralPath: NEW_PATHS[`femoral-artery|${S.w}`], veinVerts: U.V(dfv)});
+    // a branch of the deep femoral artery starts on the rod's centreline (inside its wall), so the end touches the rod and stays there when the free ends are rounded
+    const onRod = p => { let best = dfaPts[0], bd = Infinity; for (let i = 0; i < dfaPts.length - 1; i++) for (let k = 0; k <= 24; k++) { const q = lerp(dfaPts[i], dfaPts[i + 1], k / 24), d = len(sub(q, p)); if (d < bd) { bd = d; best = q; } } return best; };
     art(S, fem, 'deep femoral artery', '股深動脈',
       ['Femoral artery, 3–5 cm below the inguinal ligament', '股動脈（腹股溝韌帶下方 3–5 公分）'],
       ['Passes backwards and laterally behind the femoral vessels, deep to adductor longus, and ends as the 4th perforating artery', '向後外側行經股血管後方、內收長肌深面，終止為第四穿通動脈'],
-      ['Main blood supply of the thigh muscles and the femur', '大腿肌肉與股骨的主要血液供應'], [{pts: dfaPts, r: [.0032, .0016], samples: 40}]);
+      ['Main blood supply of the thigh muscles and the femur', '大腿肌肉與股骨的主要血液供應'], [{pts: dfaPts, r: DEEP_FEMORAL_RADIUS, samples: 25}], {cap: 2500});   // the stream step simplifies a mesh to `cap` triangles (700 by default), which pinches a bent tube into false branch ends: these keep every triangle);
     // Perforating branches: back through adductor magnus to the hamstrings.
     {
-      const tubes = [.790, .735, .680].map(y => {
-        const o = add(v(y), P(S.sx * -.005, 0, -.005)), t = U.onSurface(femur, P(S.sx * .085, y, -.045), .010);
-        return {pts: [o, lerp(o, t, .55), t], r: [.0011, .0006], samples: 16};
-      });
+      // the fourth perforating artery is the end of the deep femoral artery itself: it starts at the last point of the rod, so the trunk ends in a branch instead of in free space
+      const tubes = deepFemoralPerforators({sx: S.sx, dfaPts, veinVerts: U.V(dfv), femur: U.mesh(femur)}).map(t => ({...t, samples: 16}));   // the same courses the stream step builds the atlas's set of perforating arteries along (scripts/lib/leg-deep-femoral.mjs)
       art(S, `${S.w} deep femoral artery`, 'perforating branch of deep femoral artery', '股深動脈穿通支',
-        ['Deep femoral artery (three perforating branches, one for each of the upper three adductor attachments)', '股深動脈（三條穿通支）'],
+        ['Deep femoral artery (the upper three arise from its trunk, the fourth is its own end)', '股深動脈（上三條由主幹發出，第四條為其終末）'],
         ['Pierce adductor brevis/magnus close to the linea aspera and reach the posterior compartment', '貼近股骨粗線穿過內收短肌與內收大肌，到達大腿後區'],
-        ['Hamstrings, adductor magnus and the femoral shaft (they anastomose with each other and with the gluteal and popliteal arteries)', '膕繩肌、內收大肌與股骨幹（彼此及與臀動脈、膕動脈吻合）'], tubes);
+        ['Hamstrings, adductor magnus and the femoral shaft (they anastomose with each other and with the gluteal and popliteal arteries)', '膕繩肌、內收大肌與股骨幹（彼此及與臀動脈、膕動脈吻合）'], tubes, tubes, {cap: 2500});
     }
     // Medial circumflex femoral artery: from the deep femoral artery, backwards between pectineus and iliopsoas to the trochanteric fossa.
     {
-      const o = lerp(dfaPts[0], dfaPts[1], .22), neck = U.onSurface(femur, P(S.sx * .060, .895, -.010), .006), end = U.onSurface(femur, P(S.sx * .105, .885, -.040), .006);
+      // the course winds round the medial and posterior side of the femoral neck, out of the pubic ramus and the femur (the two waypoints between the neck and the trochanteric fossa were measured on the bone meshes: the wall stays at most 4.5 mm into the coarse bone surface, the straight way went 7.8 mm into the neck)
+      const o = onRod(lerp(dfaPts[0], dfaPts[1], .22)), neck = U.onSurface(femur, P(S.sx * .060, .895, -.010), .006), end = U.onSurface(femur, P(S.sx * .105, .885, -.040), .006);
       art(S, `${S.w} deep femoral artery`, 'medial circumflex femoral artery', '旋股內側動脈',
         ['Deep femoral artery (sometimes the femoral artery)', '股深動脈（有時來自股動脈）'],
         ['Winds backwards round the medial side of the femoral neck between pectineus and iliopsoas, then passes above quadratus femoris to the trochanteric fossa', '繞股骨頸內側向後，經恥骨肌與髂腰肌之間，再越過方形股肌上緣到轉子窩'],
-        ['Femoral head and neck (retinacular arteries) and the adjacent muscles', '股骨頭、頸（支持帶動脈）與鄰近肌肉'], [{pts: [o, add(lerp(o, neck, .5), P(0, 0, -.006)), neck, end], r: [.0022, .0012], samples: 30}]);
+        ['Femoral head and neck (retinacular arteries) and the adjacent muscles', '股骨頭、頸（支持帶動脈）與鄰近肌肉'], [{pts: [o, P(S.sx * .0460, .8784, .0031), P(S.sx * .0524, .8893, -.0059), P(S.sx * .0871, .8868, -.0229), end], r: [.0018, .0011], samples: 30}], {cap: 2500});
     }
     // Lateral circumflex femoral artery → ascending and transverse branches.
     {
@@ -56,7 +65,7 @@ export default function lowerLimb(U) {
     }
     // Superficial branches of the femoral artery just below the inguinal ligament.
     {
-      const o = f(.885), asis = U.extreme(`${S.w} hip bone`, P(0, 0, 1), {y: [.95, 1.05]});
+      const o = onTube('femoral-artery', S.w, f(.885)), asis = U.extreme(`${S.w} hip bone`, P(0, 0, 1), {y: [.95, 1.05]});
       // the external pudendal arteries end at the skin of the genitals just below the pubic tubercle (the most anterior point of the pubic crest 1.2–3.5 cm from the midline), neither down at the ischial tuberosity nor across the midline
       const tub = U.extreme(`${S.w} hip bone`, P(0, 0, 1), {x: S.sx > 0 ? [.012, .035] : [-.035, -.012], y: [.85, .91]});
       const skinZ = z => z + .010;

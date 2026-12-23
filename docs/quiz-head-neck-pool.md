@@ -45,18 +45,16 @@
 
 - Anterior commissure
 - Anterior communicating artery
-- anterior inferior cerebellar artery
-- Anterior inferior cerebellar artery
 - Anterior part of left superior temporal gyrus [left]
 - Anterior part of right superior temporal gyrus [right]
 - Anterior temporal branch of left lateral occipital artery [left]
 - Anterior temporal branch of right lateral occipital artery [right]
 - Anterolateral central branch of left middle cerebral artery [left]
 - Anterolateral central branch of right middle cerebral artery [right]
-- artery of central sulcus
-- Artery of central sulcus
+- Artery of left central sulcus [left]
 - Artery of left postcentral sulcus [left]
 - Artery of left precentral sulcus [left]
+- Artery of right central sulcus [right]
 - Artery of right postcentral sulcus [right]
 - Artery of right precentral sulcus [right]
 - Basilar artery
@@ -93,6 +91,7 @@
 - Left angular gyrus [left]
 - Left anterior cerebral artery [left]
 - Left anterior choroidal artery [left]
+- Left anterior inferior cerebellar artery [left]
 - Left anterior temporal artery [left]
 - Left callosomarginal artery [left]
 - Left caudate nucleus [left]
@@ -178,6 +177,7 @@
 - Right angular gyrus [right]
 - Right anterior cerebral artery [right]
 - Right anterior choroidal artery [right]
+- Right anterior inferior cerebellar artery [right]
 - Right anterior temporal artery [right]
 - Right callosomarginal artery [right]
 - Right caudate nucleus [right]
@@ -225,8 +225,8 @@
 - Right thalamoperforating artery [right]
 - Right thalamus [right]
 - Septum of telencephalon
-- set of posterior temporal branches of lateral occipital artery
-- Set of posterior temporal branches of lateral occipital artery
+- Set of posterior temporal branches of left lateral occipital artery [left]
+- Set of posterior temporal branches of right lateral occipital artery [right]
 - Sphenoid part of left middle cerebral artery [left]
 - Sphenoid part of right middle cerebral artery [right]
 - Stria terminalis

@@ -96,9 +96,9 @@ export function clearBones(line, radii, bones, {margin = .0012, rounds = 30, pin
       for (let k = 0; k < bones.length; k++) {
         const b = bones[k], m = meshes[k];
         if (p[0] < b.lo[0] - .02 || p[0] > b.hi[0] + .02 || p[1] < b.lo[1] - .02 || p[1] > b.hi[1] + .02 || p[2] < b.lo[2] - .02 || p[2] > b.hi[2] + .02) continue;
-        const h = closest(m, p); if (!h || h.d > radii[i] + margin + .03 && h.d > .03) continue;
+        const h = closest(m, p); if (!h || h.d > radii[i] + margin + (b.extra ?? 0) + .03 && h.d > .03) continue;
         // side of the nearest face (surface normals point out of the bone): behind it, or too close in front of it, means the wall touches the bone; move to the clear distance in front of that face
-        const sgn = (p[0] - h.point[0]) * h.normal[0] + (p[1] - h.point[1]) * h.normal[1] + (p[2] - h.point[2]) * h.normal[2], need = radii[i] + margin;
+        const sgn = (p[0] - h.point[0]) * h.normal[0] + (p[1] - h.point[1]) * h.normal[1] + (p[2] - h.point[2]) * h.normal[2], need = radii[i] + margin + (b.extra ?? 0);
         if (sgn < 0 || h.d < need) { const t = [h.point[0] + h.normal[0] * need, h.point[1] + h.normal[1] * need, h.point[2] + h.normal[2] * need]; if (len(sub(t, p)) > 1e-4) { for (let a = 0; a < 3; a++) p[a] = t[a]; moved++; } }
       }
     });

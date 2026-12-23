@@ -135,7 +135,7 @@ const parts: OrganPartDef[] = [
   note('Midinguinal point', 'Midinguinal point', '腹股溝中點', {
     loc: b('The point halfway between the anterior superior iliac spine and the pubic symphysis.', '髂前上棘與恥骨聯合之間的中點。'),
     rel: b('The femoral artery passes under the inguinal ligament here, where its pulse is felt; the midclavicular line ends here.', '股動脈在此經過腹股溝韌帶下方，可摸到脈搏；鎖骨中線的下端在此。'),
-    note: b('Not the same as the midpoint of the inguinal ligament (halfway between the anterior superior iliac spine and the pubic tubercle), above which lies the deep inguinal ring.', '與腹股溝韌帶中點（髂前上棘與恥骨粗隆之間的中點）不同；深腹股溝環位在後者上方。'),
+    note: b('Not the same as the midpoint of the inguinal ligament (halfway between the anterior superior iliac spine and the pubic tubercle), above which lies the deep inguinal ring.', '與腹股溝韌帶中點（髂前上棘與恥骨結節之間的中點）不同；深腹股溝環位在後者上方。'),
   }),
 
   // ---- context

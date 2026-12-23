@@ -429,7 +429,7 @@
    "bilateral": true,
    "parent": "anterior-tibial-artery",
    "at": "anterior tibial artery, just below popliteus",
-   "guide": null,
+   "guide": "{S} anterior tibial recurrent artery",
    "calibreMm": [
     1.6,
     0.8

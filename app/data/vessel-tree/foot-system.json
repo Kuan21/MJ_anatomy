@@ -588,7 +588,7 @@
    "guide": "{S} arcuate artery",
    "calibreMm": [
     1.6,
-    1.0
+    1.4
    ],
    "terminal": false,
    "origin": {

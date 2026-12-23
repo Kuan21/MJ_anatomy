@@ -56,7 +56,7 @@
   {"id":"AB07-52","kind":"synonym","status":"applied","entries":[{"en":"Superior orbital fissure","zh":"上眶裂","enAliases":[],"zhAliases":["眶上裂"]}],"display":"renamed"},
   {"id":"PP05-iliac-crest","kind":"synonym","status":"applied","entries":[{"en":"Iliac crest","zh":"髂脊","enAliases":[],"zhAliases":["髂嵴"]}],"display":"renamed"},
   {"id":"PP05-ischial-tuberosity","kind":"synonym","status":"applied","entries":[{"en":"Ischial tuberosity","zh":"坐骨粗隆","enAliases":[],"zhAliases":["坐骨結節"]}],"display":"renamed"},
-  {"id":"PP05-pubic-tubercle","kind":"synonym","status":"applied","entries":[{"en":"Pubic tubercle","zh":"恥骨粗隆","enAliases":[],"zhAliases":["恥骨結節"]}],"display":"renamed"},
+  {"id":"PP05-pubic-tubercle","kind":"synonym","status":"applied","entries":[{"en":"Pubic tubercle","zh":"恥骨結節","enAliases":[],"zhAliases":["恥骨粗隆"]}],"display":"renamed"},
   {"id":"HN11-pa","kind":"synonym","status":"applied","entries":[{"en":"Posterior auricular artery","zh":"後耳動脈","enAliases":[],"zhAliases":["耳後動脈"]}],"display":"renamed"},
   {"id":"HN11-mm","kind":"synonym","status":"applied","entries":[{"en":"Middle meningeal artery","zh":"中腦膜動脈","enAliases":[],"zhAliases":["腦膜中動脈"]}],"display":"renamed"},
   {"id":"N2-1","kind":"synonym","status":"applied","entries":[{"en":"Lateral femoral cutaneous nerve","zh":"外股皮神經","enAliases":[],"zhAliases":["股外側皮神經"]}],"display":"renamed"},
