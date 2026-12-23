@@ -459,7 +459,7 @@ Object.assign(CARD_EXTRAS['right inferior pulmonary vein'], pv('右', '下葉', 
   ];
   for (const [key, zhName, segZh, posZh, posEn] of SEGMENTS) {
     CARD_EXTRAS[key] = {
-      位置: e(`${zhName}（${segZh}）的支氣管樹：${posZh}`, posEn),
+      位置: e(`${zhName}${segZh.replace(/^[^（]*/, '')}的支氣管樹：${posZh}`, posEn),
       組成: e('由該肺段的段支氣管及其逐級分出的細支氣管組成；段支氣管是三級（段）支氣管，管壁有軟骨片與平滑肌，管徑愈小軟骨愈少，到細支氣管就沒有軟骨', 'The segmental bronchus of this bronchopulmonary segment and the bronchioles that branch from it; a segmental bronchus is a tertiary bronchus whose wall has cartilage plates and smooth muscle, the cartilage thinning as the airways narrow until the bronchioles have none'),
       毗鄰: e('段支氣管與同一肺段的肺動脈分支伴行，兩者位在肺段中央，肺靜脈分支走在相鄰肺段之間的結締組織隔，所以每個肺段可以獨立切除', 'The segmental bronchus runs with the segmental branch of the pulmonary artery in the centre of the segment, while tributaries of the pulmonary veins run in the connective-tissue septa between neighbouring segments, so each segment can be resected on its own'),
       血液供應: e('支氣管壁由支氣管動脈（來自胸主動脈或肋間後動脈）供應，氣體交換部分由同一肺段的肺動脈分支供應', 'The airway wall is supplied by bronchial arteries (from the thoracic aorta or posterior intercostal arteries) while the gas-exchanging parts are supplied by the segmental branch of the pulmonary artery'),
