@@ -20,3 +20,29 @@ export function focusFrame(box:Box3,dir:Vector3,fov:number,aspect:number,w:numbe
  const offset:[number,number]=[w/2-(free.left+free.right)/2,h/2-(free.top+free.bottom)/2];
  return {distance:framingDistance(box,dir,fov,aspect,availableWidth/w,availableHeight/h)*scale,offset};
 }
+
+/** The free part of the canvas for framing a region or a structure, from the edges the page already measured and the tool bars on the right (`rails`: each one's left edge and bottom edge in canvas pixels).
+ * A bar normally ends the free part on its left side. A bar that only lies along the top of the picture (a tablet held upright: the tool bar is a short band at the top, yet it began at 60 % of the width)
+ * would leave a narrow strip, so the free part then stays as wide as it was and starts below the bar instead. The bar keeps limiting the width while the rest is at least half of the canvas, so wide screens frame as before. */
+export function freeAreaBesideRails(free:{left:number;right:number;top:number;bottom:number},w:number,h:number,rails:{left:number;bottom:number}[]){
+ const out={...free};
+ for(const r of rails){
+  const limited=Math.min(out.right,r.left),topBand=r.bottom<h*.35;
+  if(w>=768&&topBand&&limited-out.left<w*.5)out.top=Math.max(out.top,r.bottom+12);
+  else out.right=limited;
+ }
+ return out;
+}
+
+/** The box of a region view (a region button of the atlas, many parts): the parts the view is about, plus the parts that are drawn around them, so nothing of what is on the screen is cut at the edge.
+ * The hip bones belong to the picture of the pelvic organs, the ribs to the picture of the chest, though neither is among the parts of the region. A drawn part counts when its middle lies in the box of the region
+ * grown by `grow` of its size on every side, and when it is not much taller than the region (the long bones of the legs and the arms run on far beyond a region; they are cut by the edge on purpose). */
+export function regionFrameBox(focus:Box3,drawn:Box3[],grow=.3,tall=1.8){
+ const size=focus.getSize(new Vector3()),around=focus.clone().expandByVector(size.clone().multiplyScalar(grow)),out=focus.clone(),mid=new Vector3(),extent=new Vector3();
+ for(const b of drawn){
+  if(b.isEmpty()||!around.containsPoint(b.getCenter(mid)))continue;
+  if(b.getSize(extent).y>size.y*tall)continue;
+  out.union(b);
+ }
+ return out;
+}

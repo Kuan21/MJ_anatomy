@@ -45,7 +45,7 @@ export function loadSetup(store: Store | null = defaultStore()): QuizSetup {
       regions, categories: categories.length ? categories : base.categories,
       side: v.side === 'left' || v.side === 'both' ? v.side : 'right', level: v.level === 3 ? 3 : 1,
       count: v.count === 'all' ? 'all' : Number.isInteger(v.count) && (v.count as number) > 0 ? Math.min(v.count as number, MAX_COUNT) : base.count,
-      language: v.language === 'en' || v.language === 'zh' ? v.language : 'any', needSide: !!v.needSide, scope: v.scope === 'summary' ? 'summary' : 'all', extended: v.extended === true, remember: v.remember !== false,
+      language: v.language === 'en' || v.language === 'zh' ? v.language : 'any', needSide: !!v.needSide, /* the old 「只考摘要」 button is gone (it filtered by the first exam's list; 「包括延伸範圍」 is the one control of the range): a saved choice of it is dropped */ scope: 'all', extended: v.extended === true, remember: v.remember !== false,
     };
   } catch { return base; }
 }

@@ -401,17 +401,19 @@ for (const region of Object.keys(QUIZ_REGIONS)) {
     // structures (app/quiz/headneck.ts). Vessel-end connectors are pieces of another vessel, not structures; a name the atlas already asks is not asked twice.
     const pk = JSON.parse(gunzipSync(fs.readFileSync(new URL('paokao/paokao-stream.json.gz', models))));
     const pkChunks = pk.chunks.map(c => fs.readFileSync(new URL('public' + c.url, root))), askedNames = new Set([...structures.values()].map(x => x.name.toLowerCase()));
+    // marks of an unpaired structure whose patches lie on both sides of the midline (the hard palate, made of the two maxillae and the two palatine bones): one midline structure, not one per side
+    const UNPAIRED_MARKS = /^hard palate$/i;
     for (const part of pk.parts) {
       // lung surface marks belong to the lung quiz; a special space (suboccipital triangle) is asked as the space built from its boundaries below, not as the package's schematic box
       if (part.kind === 'connector' || part.kind === 'tendon' || part.kind === 'surface' || (anatomicalRegion(part) !== 'head-neck' && !HN_EXTRA_MUSCLE.test(part.name))) continue;
       if (SPACES.some(d => d.en.toLowerCase() === cleanName(part.name))) continue;
       const key = cleanName(part.name), cx = (part.bounds[0][0] + part.bounds[1][0]) / 2, sided = /\b(left|right)\b/i.test(part.name);
-      const side = /^left\b/i.test(part.name) ? 'left' : /^right\b/i.test(part.name) ? 'right' : Math.abs(cx) < .004 ? 'midline' : cx > 0 ? 'left' : 'right';
+      const side = /^left\b/i.test(part.name) ? 'left' : /^right\b/i.test(part.name) ? 'right' : UNPAIRED_MARKS.test(part.name) || Math.abs(cx) < .004 ? 'midline' : cx > 0 ? 'left' : 'right';
       const name = sided ? part.name : side === 'midline' ? part.name[0].toUpperCase() + part.name.slice(1) : `${side === 'left' ? 'Left' : 'Right'} ${lc(part.name)}`;
       const zh = paokaoZh(part.name), zhSided = zh && !sided && side !== 'midline' && !/^[左右]/.test(zh) ? (side === 'left' ? '左' : '右') + zh : zh, chinese = zhSided && !/[a-z]/i.test(zhSided) ? zhSided : undefined;
       const decision = headNeckSystem(part.name, part.system), excluded = reason => hnExcluded.push({name, chinese, atlasSystem: part.system, side, reason});
       if ('exclusion' in decision) {excluded(decision.exclusion); continue;}
-      if (askedNames.has(name.toLowerCase())) {excluded('duplicate-source'); continue;}
+      if (askedNames.has(name.toLowerCase()) && !UNPAIRED_MARKS.test(part.name)) {excluded('duplicate-source'); continue;}   // the pieces of one unpaired mark are meshes of the one structure
       if (!chinese) {excluded('no-chinese-name'); continue;}
       const raw = pkChunks[part.chunk];
       // the answer card shows the fields of the structure's own main-site card (the package card of that part), not the generic fields of its quiz system
