@@ -8,6 +8,8 @@ import {gzipSync} from 'node:zlib';
 import {smoothTube,packedNormals} from './lib/mesh-smooth.mjs';
 import {resweepTube} from './lib/vessel-resweep.mjs';
 import {buildLegArteryTubes} from './lib/leg-artery-tubes.mjs';
+import {buildSuperiorEpigastricVeins} from './lib/epigastric-vein-tubes.mjs';
+import {addEpigastricRoot} from './lib/epigastric-root.mjs';
 import {TriGrid} from './lib/stability-geom.mjs';
 import {LARYNX_REPAIR,repairSheet,repairPasses} from './lib/larynx-repair.mjs';
 import {quizModule} from './quiz-modules.mjs';
@@ -35,7 +37,9 @@ const SMOOTH_MAX_TRIANGLES=3000,smoothed=part=>(part.system==='arterial'||part.s
 // The gluteal veins of the pelvis are crumpled in the source (the superior ones are stacks of misaligned bars, the inferior ones carry a few huge flat triangles): smoothing only rounds the mess, so they are swept again along their own centre line.
 // lower-limb arteries rebuilt as continuous tubes along their centreline (scripts/lib/leg-artery-tubes.mjs): the part keeps its id and name, only its surface is replaced
 const legTubes=buildLegArteryTubes();let legTubeParts=0;
-const RESWEEP_VESSELS=/^(?:Left|Right) (?:(?:superior|inferior) gluteal|internal pudendal) vein$|^(?:Left|Right) superficial epigastric artery$/;let resweptParts=0;const resweepEnds={},resweepTapers={};
+// the superior epigastric veins: the atlas holds copies of the superficial epigastric veins under this name; they become tubes along the superior epigastric arteries (scripts/lib/epigastric-vein-tubes.mjs)
+const epiVeinTubes=buildSuperiorEpigastricVeins();   // kept apart from legTubes: work/leg-artery-paths.json (an input of the paokao step) lists only the leg tubes
+const RESWEEP_VESSELS=/^(?:Left|Right) (?:(?:superior|inferior) gluteal|internal pudendal) vein$|^(?:Left|Right) superficial epigastric (?:artery|vein)$/;let resweptParts=0;const resweepEnds={},resweepTapers={};
 const unshaped=[],roundedTips=[];let repairedLarynx=0,smoothedParts=0,triangles=0,shapedTapers=0,shapedFlares=0;const skippedParts=[];
 const dir=new URL('../public/models/',import.meta.url),out=new URL('stream/',dir);
 fs.mkdirSync(out,{recursive:true});
@@ -86,8 +90,8 @@ for(const part of atlas.parts){
   const r=repairSheet(f32,u32,{passes:repairPasses(part.id)});
   positions=Buffer.from(r.positions.buffer);normals=Buffer.from(r.normals.buffer);indices=Buffer.from(r.indices.buffer);part.vertexCount=r.positions.length/3;part.indexCount=r.indices.length;part.repaired=true;repairedLarynx++;
  }
- else if(legTubes.has(part.id)){
-  const t=legTubes.get(part.id);
+ else if(legTubes.has(part.id)||epiVeinTubes.has(part.id)){
+  const t=legTubes.get(part.id)??epiVeinTubes.get(part.id);
   positions=Buffer.from(t.positions.buffer);normals=Buffer.from(packedNormals(t.positions,t.indices).buffer);indices=Buffer.from(t.indices.buffer);part.vertexCount=t.positions.length/3;part.indexCount=t.indices.length;part.bounds=boundsOf(t.positions);part.smoothed=true;part.resweep=true;part.legTube=true;delete part.groinCut;delete part.groinPlane;smoothedParts++;legTubeParts++;resweepEnds[part.id]={ends:(t.paths??[t.path]).flatMap(q=>[q[0],q[q.length-1]]),path:t.path,leg:true,tol:.0045};
  }
  else if(smoothed(part)&&RESWEEP_VESSELS.test(part.name)&&(()=>{
@@ -97,6 +101,7 @@ for(const part of atlas.parts){
   const pre=resweepTube(f32,u32,{sides:/epigastric/.test(part.name)?12:10,capScale:/inferior/i.test(part.name)?10:1.5,radiusPercentile:/inferior/i.test(part.name)?.75:.15,anchor});if(!pre)return false;
   const ends=[pre.path[0],pre.path.at(-1)],taper={};for(const t of tapersBy.get(part.id)??[]){const d=ends.map(e=>Math.hypot(t.center[0]-e[0],t.center[1]-e[1],t.center[2]-e[2])),k=d[0]<d[1]?0:1;if(d[k]<.006)taper[k===0?'start':'end']=Math.max(taper[k===0?'start':'end']??0,Math.min(.008,Math.max(.003,t.length)));}
   const r=Object.keys(taper).length?resweepTube(f32,u32,{sides:/epigastric/.test(part.name)?12:10,capScale:/inferior/i.test(part.name)?10:1.5,radiusPercentile:/inferior/i.test(part.name)?.75:.15,taper,anchor}):pre;resweepTapers[part.id]=taper;
+  if(/superficial epigastric artery$/.test(part.name)){const fem=[...legTubes.values()].find(x=>x.name===part.name.replace(/superficial epigastric artery$/,'femoral artery'));const rooted=fem&&addEpigastricRoot(r,fem.path);if(rooted){r.positions=rooted.positions;r.indices=rooted.indices;r.path=rooted.path}}
   pushOutOfBone(r.positions);positions=Buffer.from(r.positions.buffer);normals=Buffer.from(packedNormals(r.positions,r.indices).buffer);indices=Buffer.from(r.indices.buffer);part.vertexCount=r.positions.length/3;part.indexCount=r.indices.length;part.bounds=boundsOf(r.positions);part.smoothed=true;part.resweep=true;smoothedParts++;resweptParts++;resweepEnds[part.id]={ends:[r.path[0],r.path.at(-1)],path:r.path};return true;
  })()){/* swept again */}
  else if(smoothed(part)){

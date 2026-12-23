@@ -106,6 +106,24 @@ function partIdOf(w, v, S) {
   return list.reduce((a, b) => b.load().positions.length > a.load().positions.length ? b : a).id;
 }
 
+/** The two vessels of a chain are widened by different factors (WIDTH_GAIN), so their radii step at the joint; the radius is blended to the joint value over this length on each side (smoothstep), so the artery changes calibre gradually and shows no ring there. */
+const JOINT_BLEND = .035;
+function blendJointRadii(a, b, rj) {
+  const towards = (q, fromEnd) => {
+    if (!q.rad || q.rad.length !== q.path.length) return;
+    const n = q.rad.length, at = i => (fromEnd ? n - 1 - i : i);
+    let d = 0;
+    for (let k = 1; k < n; k++) {
+      const i = at(k), j = at(k - 1);
+      d += Math.hypot(q.path[i][0] - q.path[j][0], q.path[i][1] - q.path[j][1], q.path[i][2] - q.path[j][2]);
+      if (d >= JOINT_BLEND) break;
+      const t = d / JOINT_BLEND, s = t * t * (3 - 2 * t);
+      q.rad[i] = rj * (1 - s) + q.rad[i] * s;
+    }
+  };
+  towards(a, true); towards(b, false);
+}
+
 /** Vessels that carry on as one artery (the child starts where the parent ends): they are built as one tube and cut at the joints. The centreline is smoothed across each joint, so the artery does not kink where two source meshes overlapped. */
 const CHAINS = [['external-iliac-artery', 'femoral-artery', 'popliteal-artery'], ['anterior-tibial-artery', 'dorsalis-pedis-artery']];
 function smoothJoint(A, B, window = 9, passes = 14) {
@@ -272,7 +290,7 @@ export function buildLegArteryTubes({ids = PILOT, fragments = true} = {}) {
   const chains = [];
   for (const S of SIDES) for (const chain of CHAINS) {
     const list = chain.map(id => info.get(`${id}|${S.w}`)).filter(Boolean); if (list.length !== chain.length) continue;
-    for (let k = 0; k < list.length - 1; k++) { const [A2, B2] = smoothJoint(list[k].path, list[k + 1].path); list[k].path = A2; list[k + 1].path = B2; const r = (list[k].r1 + list[k + 1].r0) / 2; list[k].r1 = r; list[k + 1].r0 = r; if (list[k].rad) list[k].rad[list[k].rad.length - 1] = r; if (list[k + 1].rad) list[k + 1].rad[0] = r; }
+    for (let k = 0; k < list.length - 1; k++) { const [A2, B2] = smoothJoint(list[k].path, list[k + 1].path); list[k].path = A2; list[k + 1].path = B2; const r = (list[k].r1 + list[k + 1].r0) / 2; list[k].r1 = r; list[k + 1].r0 = r; if (list[k].rad) list[k].rad[list[k].rad.length - 1] = r; if (list[k + 1].rad) list[k + 1].rad[0] = r; blendJointRadii(list[k], list[k + 1], r); }
     list.forEach(q => chained.add(`${q.id}|${q.side}`)); chains.push(list);
   }
   // 1a. the deep femoral artery is drawn by the schematic step (from the same centreline, scripts/lib/leg-deep-femoral.mjs): it joins the lean world as a tube, and what hangs on it (the lateral circumflex artery and its branches) is built on it
