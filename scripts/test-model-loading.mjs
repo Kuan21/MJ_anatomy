@@ -70,16 +70,18 @@ for(let i=0;i<atlas.parts.length;i++){
  if(after.legTube){
   // an artery of the leg rebuilt as one continuous round tube along its centreline (scripts/lib/leg-artery-tubes.mjs): same id and name, a closed tube of its own (not the source mesh), valid indices, every vertex within 40 mm of the source box
   // (the tube follows the vessel tree's course, which is the source course corrected out of bones and onto its parent), outward normals, and at least 100 vertices (a smooth tube, not a stub)
-  assert.equal(before.system,'arterial',`${before.name}: rebuilt leg artery`);assert.ok(after.vertexCount>=100&&after.resweep,`${before.name}: rebuilt leg artery is a smooth tube`);
+  const supVein=/^(?:Left|Right) superior epigastric vein$/.test(before.name);   // scripts/lib/epigastric-vein-tubes.mjs: the atlas mesh of this vein is a copy of the superficial epigastric vein (wrong place); the rebuilt tube runs beside the superior epigastric artery, so it is held to that artery's box
+  assert.equal(before.system,supVein?'venous':'arterial',`${before.name}: rebuilt leg artery`);const ref=supVein?atlas.parts.find(q=>q.name===before.name.replace('vein','artery')):before;assert.ok(ref,`${before.name}: reference artery`);assert.ok(after.vertexCount>=100&&after.resweep,`${before.name}: rebuilt leg artery is a smooth tube`);
   const pos=positionsOf(delivered[after.chunk],after),idx=indicesOf(delivered[after.chunk],after);
-  for(let k=0;k<3;k++){let lo=Infinity,hi=-Infinity;for(let v=k;v<pos.length;v+=3){lo=Math.min(lo,pos[v]);hi=Math.max(hi,pos[v]);}assert.ok(lo>before.bounds[0][k]-.04&&hi<before.bounds[1][k]+.04,`${before.name}: rebuilt leg artery outside the source box`);}
+  for(let k=0;k<3;k++){let lo=Infinity,hi=-Infinity;for(let v=k;v<pos.length;v+=3){lo=Math.min(lo,pos[v]);hi=Math.max(hi,pos[v]);}assert.ok(lo>ref.bounds[0][k]-.04&&hi<ref.bounds[1][k]+.04,`${before.name}: rebuilt leg artery outside the source box`);}
   assert.ok(idx.every(v=>v<after.vertexCount),`${before.name}: index out of range`);continue;
  }
  if(after.resweep){
   // a gluteal vein of the pelvis swept again along its own centre line (scripts/lib/vessel-resweep.mjs): a clean tube that spans the source mesh along its longest axis, inside the source box (4 mm, the radius of the tube), valid indices, outward normals
   assert.ok(/^(?:Left|Right) (?:(?:superior|inferior) gluteal|internal pudendal) vein$|^(?:Left|Right) superficial epigastric artery$/.test(before.name)&&after.vertexCount>40,`${before.name}: resweep`);
   const pos=positionsOf(delivered[after.chunk],after),idx=indicesOf(delivered[after.chunk],after),sb=sourceBuffers[before.chunk],src=new Float32Array(sb.buffer.slice(sb.byteOffset+before.positions,sb.byteOffset+before.positions+before.vertexCount*12));
-  for(let k=0;k<3;k++){let lo=Infinity,hi=-Infinity;for(let v=k;v<pos.length;v+=3){lo=Math.min(lo,pos[v]);hi=Math.max(hi,pos[v]);}assert.ok(lo>before.bounds[0][k]-.004&&hi<before.bounds[1][k]+.004,`${before.name}: swept vessel outside the source box`);}
+  for(let k=0;k<3;k++){let lo=Infinity,hi=-Infinity;for(let v=k;v<pos.length;v+=3){lo=Math.min(lo,pos[v]);hi=Math.max(hi,pos[v]);}const slack=/superficial epigastric artery$/.test(before.name)?.016:.004;   // the superficial epigastric arteries now start at the femoral artery (scripts/lib/epigastric-root.mjs): the root reaches up to 16 mm beyond the free end of the source mesh
+  assert.ok(lo>before.bounds[0][k]-slack&&hi<before.bounds[1][k]+slack,`${before.name}: swept vessel outside the source box`);}
   assert.ok(idx.every(v=>v<after.vertexCount),`${before.name}: index out of range`);
   // the swept vessel spans the source along its longest axis (the crumpled stretches of the source are mostly junk, so a share of source vertices near the new tube is not asked for: the superior gluteal veins have a loop of stacked bars)
   const ext=(a,k)=>{let lo=Infinity,hi=-Infinity;for(let v=k;v<a.length;v+=3){lo=Math.min(lo,a[v]);hi=Math.max(hi,a[v]);}return hi-lo;};
