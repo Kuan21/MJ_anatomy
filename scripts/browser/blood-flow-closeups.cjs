@@ -13,9 +13,10 @@ function part(net,names){const lost=names.filter(n=>!net.vessels.some(v=>v.name=
  if(process.env.SKIP)await p.route(new RegExp(process.env.SKIP),r=>r.abort());
  await p.goto(`http://127.0.0.1:${port}${base}?mjview=1`);await p.waitForFunction(()=>window.__mjView);await p.waitForFunction(()=>document.querySelector('.foxl-rail.foxl-done'),null,{timeout:+(process.env.LOAD_MAX||420000)});await p.waitForTimeout(3000);/* every package is in: a picture of a half loaded body lacks vessels */
  for(const v of views){
-  now=v;const dir=path.join(out,v.id);fs.mkdirSync(dir,{recursive:true});const sw=p.locator('.flow-switch input');if(await sw.isChecked()){await sw.click();await p.waitForFunction(()=>!window.__mjView.flow()?.on);}
+  now=v;const dir=path.join(out,v.id);fs.mkdirSync(dir,{recursive:true});const on=p.locator('.flow-bar button[aria-pressed=true]');if(await on.count()){await on.click();await p.waitForFunction(()=>!window.__mjView.flow()?.on);}
   if(v.sex){const press=q=>p.evaluate(q=>{const e=document.querySelector(q);if(!e)throw new Error('not found: '+q);if(e.getAttribute('aria-expanded')!=='true')e.click();},q);await press('.organ-expand');await p.waitForTimeout(500);await press('[aria-label$="Reproductive"].row-arrow');await p.waitForTimeout(500);await p.evaluate(k=>[...document.querySelectorAll('[aria-label="生殖系統性別"] button')][k].click(),v.sex==='male'?1:2);await p.waitForTimeout(2000);}
-  await sw.click();await p.waitForFunction(()=>window.__mjView.flow()?.on);await p.locator('.flow-play').click();await p.waitForTimeout(4000);
+  if(!await p.locator('.flow-bar').count()){await p.locator('.region-tabs-panel button',{hasText:process.env.REGION||'腹腔'}).first().click();await p.waitForTimeout(2500);}
+  await p.locator('.flow-bar button').first().click();await p.waitForFunction(()=>window.__mjView.flow()?.on);await p.locator('.flow-play').click();await p.waitForTimeout(4000);
   const l=Math.hypot(...v.dir),d=v.dir.map(x=>x/l);await p.evaluate(([a,d,l])=>window.__mjView.look(a,d,l),[v.at,d,v.distance]);await p.waitForTimeout(1500);
   const s=await p.evaluate(()=>window.__mjView.flow());console.log(v.id,s.vessels.length,'vessels',s.length.toFixed(3),'m',s.vessels.join(', '));
   // only the picture: the panels are laid over the canvas

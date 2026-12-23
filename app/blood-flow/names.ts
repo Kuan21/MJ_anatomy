@@ -1,5 +1,5 @@
 // Names beside the vessels that carry flow: English above Chinese, on plain HTML boxes over the picture (never part of the 3D scene, never in the way of a tap).
-// The widest and longest vessels come first; a name that would cover one already placed is left out. On a phone only the chosen vessel is named.
+// The widest vessels come first (then the longest); a name that would cover one already placed is left out. On a phone only the chosen vessel is named.
 import * as T from 'three';
 import type {FlowPlan} from './plan';
 import type {FlowNetwork} from './types';
@@ -13,7 +13,7 @@ export function nameSpots(net: FlowNetwork, chains: {vessel: number; points: num
   for (const {vessel, points} of chains) {
     let length = 0; const run = points.map((p, i) => { if (i) length += Math.hypot(...[0, 1, 2].map(k => N[p * 4 + k] - N[points[i - 1] * 4 + k])); return length; });
     if (length <= (best.get(vessel)?.length ?? 0)) continue;
-    const at = points[run.findIndex(x => x >= length / 2)]; best.set(vessel, {length, at, weight: length * N[at * 4 + 3]});
+    const at = points[run.findIndex(x => x >= length / 2)]; best.set(vessel, {length, at, weight: Math.sqrt(length) * N[at * 4 + 3] ** 2});
   }
   return [...best].map(([vessel, b]) => ({vessel, at: [0, 1, 2].map(k => N[b.at * 4 + k] / 1e4) as [number, number, number], weight: b.weight})).sort((a, b) => b.weight - a.weight);
 }
