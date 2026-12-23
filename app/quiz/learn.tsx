@@ -1,12 +1,13 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {AlertCircle, ArrowLeft, ArrowRight, Check, CheckCircle2, Eye, Layers, Lock, Maximize2, Pause, Play, RotateCcw, Target, XCircle} from 'lucide-react';
-import {FOCUS_COUNT_LEARN, QUIZ_CATEGORIES, QUIZ_REGIONS, categoryOf, type QuizCatalogue, type SceneFocus, type QuizRegionId, type QuizSettings, type QuizStructure} from './catalogue';
+import {FOCUS_COUNT_LEARN, QUIZ_CATEGORIES, QUIZ_REGIONS, categoryOf, learnHashOf, type QuizCatalogue, type SceneFocus, type QuizRegionId, type QuizSettings, type QuizStructure} from './catalogue';
 import {AnswerCard, Name, QuizScene} from './parts';
 import {structureCard} from './card';
 import {buildChapterLessons, hasChapters} from './chapters';
 import {buildLessons, hintFor, pairKeyOf, pickSides, scopeKeyOf, seededShuffle, type Lesson} from './lessons';
 import {applyReview, dayKey, dueIds, loadReview, resultKey, saveReview} from './lesson-progress';
 import {addMistakes, loadMistakes, scopeOf} from './mistakes';
+import {groupReview, reviewGroupOf, reviewRound, solveEverywhere} from './review-hub';
 import {autoHidden, judgePick, openingHidden} from './find-round';
 import {PASS_RATE, loadMapMode, saveMapMode, loadProgress, migrateOnce, migrateProgress, loadUnlockAll, mapOf, markStarted, needReview, percentOf, passes, recordTest, saveProgress, saveUnlockAll, type LessonStep} from './learn-progress';
 import {neighbours} from './level2';
@@ -137,6 +138,17 @@ function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: Quiz
   };
   const startReview = () => begin({kind: 'review', title: {en: 'Review due today', zh: '今日複習'}, step: 'test', queue: seededShuffle(dueHere, `${regionId}:${today}:review`), pos: 0, firsts: [], requeued: false});
   const leave = () => {setRun(null); setAnswer(null); setFlagged(flaggedOf(regionId));};
+  /** 我要溫 → 「只溫這組」 (#/learn/<region>?review=<group>): a review round of the structures of that group that are still on the review list of this region. The address is cleaned at once, so a reload does not start it again. */
+  const reviewStarted = useRef(false);
+  useEffect(() => {
+    const group = reviewGroupOf(location.hash); if (group === null || reviewStarted.current) return;
+    reviewStarted.current = true; history.replaceState(null, '', location.pathname + location.search + learnHashOf(regionId));
+    const ids = [...flaggedOf(regionId)], round = reviewRound(catalogue.structures, region.sections, ids, group), seen = new Set<string>();
+    const queue = round.map(x => x.id).filter(id => structures.has(id)).filter(id => {const k = (siblings.get(id) ?? [id])[0]; if (seen.has(k)) return false; seen.add(k); return true;})
+      .map(id => pickSides([{key: id, id, ids: siblings.get(id) ?? [id]}], `${regionId}:${today}:myreview`)[0]);
+    const label = group === 'all' ? null : groupReview(catalogue.structures, region.sections, ids).find(g => g.id === group);
+    if (queue.length) begin({kind: 'review', title: {en: `Review${label ? ': ' + label.english : ''}`, zh: `重溫${label ? '：' + label.label : ''}`}, step: 'test', queue: seededShuffle(queue, `${regionId}:${today}:myreview`), pos: 0, firsts: [], requeued: false});
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   /** A first attempt of the pass test or of a review: it feeds the spaced review and the list of structures that need another look. */
   const remember = (id: string, ok: boolean) => {
@@ -144,6 +156,8 @@ function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: Quiz
     const ids = sidesOf(id);
     setReview(rv => {let next = rv; for (const x of ids) next = applyReview(next, x, ok, today); saveReview(regionId, next); return next;});
     addMistakes(mistakeScope, ok ? [] : ids, ok ? ids : []);
+    // a structure answered right in a review round (我要溫) leaves the review list of every level, not only of the lessons
+    if (ok && run?.kind === 'review') solveEverywhere(regionId, ids);
   };
   const settle = (picked: QuizStructure | null, ok: boolean, relation?: Answer['relation']) => {
     if (!run || !target) return;

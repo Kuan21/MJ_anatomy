@@ -11,6 +11,7 @@ const QuizRun = lazy(() => import('../app/quiz/run'));
 const LearnHub = lazy(() => import('../app/quiz/learn-hub'));
 const LearnRegion = lazy(() => import('../app/quiz/learn'));
 const ExamPage = lazy(() => import('../app/quiz/exam'));
+const ReviewHub = lazy(() => import('../app/quiz/review-page'));
 const StudyRecords = lazy(() => import('../app/study-records/page'));
 const HeartDetail = lazy(() => import('../app/organ/heart'));
 const BrainDetail = lazy(() => import('../app/organ/brain'));
@@ -59,11 +60,11 @@ function App() {
   const quiz = regionOfHash(hash), hub = isQuizHub(hash), learn = learnRegionOfHash(page), learnHub = isLearnHub(page), exam = isExam(page), organId = /^#\/organ\/([a-z-]+)$/.exec(page)?.[1], viscera = organId && isOrganId(organId) ? organId : null;
   // The tab title follows the screen; going back to the atlas (also with the browser's back and forward buttons) must restore the main title.
   useEffect(() => {
-    document.title = page === '#/records' ? '學習記錄 · MJ Anatomy' : page === '#/organ/heart' ? '心臟詳細模式 · MJ Anatomy' : page === '#/organ/brain' ? '腦部詳細模式 · MJ Anatomy' : page === '#/organ/eye' ? '眼部詳細模式 · MJ Anatomy' : page === '#/organ/ear' ? '耳部詳細模式 · MJ Anatomy' : page === '#/animation/cranial-nerves' ? '十二對腦神經動畫 · MJ Anatomy' : page === '#/animation/swallow' ? '吞嚥動畫 · MJ Anatomy' : viscera ? `${ORGAN_TITLES[viscera]}詳細模式 · MJ Anatomy` : hub ? 'Quiz · MJ Anatomy' : learnHub ? '學習 · MJ Anatomy' : learn ? `${QUIZ_REGIONS[learn].label}學習 · MJ Anatomy` : exam ? '模擬考試 · MJ Anatomy' : quiz ? `${QUIZ_REGIONS[quiz].label} Quiz · MJ Anatomy` : 'MJ Anatomy｜3D 解剖圖譜';
+    document.title = page === '#/records' ? '學習記錄 · MJ Anatomy' : page === '#/review' ? '我要溫 · MJ Anatomy' : page === '#/organ/heart' ? '心臟詳細模式 · MJ Anatomy' : page === '#/organ/brain' ? '腦部詳細模式 · MJ Anatomy' : page === '#/organ/eye' ? '眼部詳細模式 · MJ Anatomy' : page === '#/organ/ear' ? '耳部詳細模式 · MJ Anatomy' : page === '#/animation/cranial-nerves' ? '十二對腦神經動畫 · MJ Anatomy' : page === '#/animation/swallow' ? '吞嚥動畫 · MJ Anatomy' : viscera ? `${ORGAN_TITLES[viscera]}詳細模式 · MJ Anatomy` : hub ? 'Quiz · MJ Anatomy' : learnHub ? '學習 · MJ Anatomy' : learn ? `${QUIZ_REGIONS[learn].label}學習 · MJ Anatomy` : exam ? '模擬考試 · MJ Anatomy' : quiz ? `${QUIZ_REGIONS[quiz].label} Quiz · MJ Anatomy` : 'MJ Anatomy｜3D 解剖圖譜';
   }, [hash, hub, quiz, learn, learnHub, exam, viscera]);
   if (stale) return <Trouble title="網站已更新，請重新載入後再開啟這個畫面。"/>;
   return <ErrorBoundary><Suspense fallback={<div role="status" style={{padding: 32}}>正在載入 MJ Anatomy…</div>}>
-    {page === '#/records' ? <StudyRecords/> : page === '#/organ/heart' ? <HeartDetail/> : page === '#/organ/brain' ? <BrainDetail/> : page === '#/organ/eye' ? <EyeDetail/> : page === '#/organ/ear' ? <EarDetail/> : page === '#/animation/cranial-nerves' ? <BrainDetail initialCranial/> : page === '#/animation/swallow' ? <SwallowAnimation onClose={() => {location.hash = '';}}/> : viscera ? <OrganDetail key={viscera} id={viscera}/> : hub ? <QuizSetup/> : page === '#/quiz/run' ? <QuizRun/> : learnHub ? <LearnHub/> : learn ? <LearnRegion key={learn} region={learn}/> : exam ? <ExamPage/> : quiz ? <RegionQuiz key={quiz} region={quiz}/> : devLab() ? <SkeletonLab/> : <Home initialRegion={hash === '#/atlas/lower' ? 'lower' : hash === '#/atlas/upper' ? 'upper' : 'whole'}/>}
+    {page === '#/records' ? <StudyRecords/> : page === '#/review' ? <ReviewHub/> : page === '#/organ/heart' ? <HeartDetail/> : page === '#/organ/brain' ? <BrainDetail/> : page === '#/organ/eye' ? <EyeDetail/> : page === '#/organ/ear' ? <EarDetail/> : page === '#/animation/cranial-nerves' ? <BrainDetail initialCranial/> : page === '#/animation/swallow' ? <SwallowAnimation onClose={() => {location.hash = '';}}/> : viscera ? <OrganDetail key={viscera} id={viscera}/> : hub ? <QuizSetup/> : page === '#/quiz/run' ? <QuizRun/> : learnHub ? <LearnHub/> : learn ? <LearnRegion key={learn} region={learn}/> : exam ? <ExamPage/> : quiz ? <RegionQuiz key={quiz} region={quiz}/> : devLab() ? <SkeletonLab/> : <Home initialRegion={hash === '#/atlas/lower' ? 'lower' : hash === '#/atlas/upper' ? 'upper' : 'whole'}/>}
   </Suspense></ErrorBoundary>;
 }
 createRoot(document.getElementById('root')!).render(<App/>);
