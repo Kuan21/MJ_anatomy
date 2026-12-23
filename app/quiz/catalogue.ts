@@ -741,7 +741,8 @@ export function sceneStructures(catalogue: QuizCatalogue, target: QuizStructure,
 
 /** A reduced scene for the questions where nothing is picked (學習「認識」步驟、模擬考試): the target, every bone (when the target is not a bone) and the `count` structures nearest to the target.
  * The far faint structures are neither loaded nor drawn, which is most of the triangles of a question. */
-export interface SceneFocus {count: number}
+/** `keep`: ids that stay in the scene whatever their distance (the structures of a chapter during the anatomy tour of 學習「按章節」, so each one can be shown in turn). */
+export interface SceneFocus {count: number; keep?: readonly string[]}
 /** 學習「認識」: 8 nearest. 模擬考試: 25 nearest (a real exam has plenty around the structure, so a station must not be easier than that). */
 export const FOCUS_COUNT_LEARN = 8, FOCUS_COUNT_EXAM = 25;
 /** Gap between the bounding boxes of two structures (0 when they overlap), the centre distance breaks a tie. */
@@ -751,7 +752,8 @@ const centreGap = (a: QuizStructure, b: QuizStructure) => Math.hypot(...[0, 1, 2
 export function focusStructures(scene: QuizStructure[], target: QuizStructure, focus: SceneFocus, always: (s: QuizStructure) => boolean = () => false): QuizStructure[] {
   // a space is drawn as its boundary and its neighbourhood already (sceneStructures); leave it whole
   if (target.space) return scene;
-  const fixed = (s: QuizStructure) => s.id === target.id || always(s) || (s.system === 'skeletal' && target.system !== 'skeletal');
+  const keep = focus.keep ? new Set(focus.keep) : undefined;
+  const fixed = (s: QuizStructure) => s.id === target.id || always(s) || !!keep?.has(s.id) || (s.system === 'skeletal' && target.system !== 'skeletal');
   const near = new Set(scene.filter(s => !fixed(s)).sort((a, b) => boxGap(a, target) - boxGap(b, target) || centreGap(a, target) - centreGap(b, target) || (a.id < b.id ? -1 : 1))
     .slice(0, focus.count).map(s => s.id));
   return scene.filter(s => fixed(s) || near.has(s.id));
