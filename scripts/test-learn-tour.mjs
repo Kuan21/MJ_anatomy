@@ -86,3 +86,13 @@ console.log('Learn tour passed: hidden/stepping rules, scene keeps the chapter, 
   const viewer = fs.readFileSync('app/quiz/viewer.ts', 'utf8');
   assert.match(viewer, /&& !\(state\.fly === 'previous' && !isTarget && hidden\.has\(structure\.id\)\) :/, 'the tour hides the structures it has not reached');
 }
+
+// 使用者 2026-12-24: the tour shows the side it picked only; the other side of what has been shown is hidden too (the whole tour, not only one step)
+{
+  const T = await quizModule('app/quiz/tour.ts');
+  const sides = id => ({r1: ['r1', 'l1'], l1: ['r1', 'l1'], r2: ['r2', 'l2'], l2: ['r2', 'l2']})[id] ?? [id];
+  assert.deepEqual(T.tourOtherSides(['r1', 'm', 'r2'], 0, sides), ['l1'], 'step 1: the other side of the first structure');
+  assert.deepEqual(T.tourOtherSides(['r1', 'm', 'r2'], 2, sides).sort(), ['l1', 'l2'], 'later: the other side of every structure shown so far');
+  assert.deepEqual(T.tourOtherSides(['m'], 0, sides), [], 'a midline structure has none');
+  assert.match(fs.readFileSync('app/quiz/learn.tsx', 'utf8'), /tourOtherSides\(run\.queue, run\.pos, sidesOf\)/, 'the page hides them during the tour');
+}
