@@ -52,12 +52,12 @@ const checkChinese = (label, zh) => {
 
 const expected = {
   pelvis: {
-    count: [100, 300],
+    count: [100, 330],
     names: ['Hip bone', 'Piriformis', 'Obturator internus', 'Coccygeus', 'Iliococcygeus', 'Puborectalis', 'Internal iliac artery', 'Internal iliac vein', 'Seminal vesicle', 'Testis', 'Ovary', 'Uterine artery', 'Clitoris'.replace('Clitoris', 'Crus of clitoris'), 'Pudendal nerve', 'Sacrospinous ligament'],
     plain: ['Prostate', 'Rectum', 'Urinary bladder', 'Sacrum', 'Vagina', 'Urethra', 'Female urethra', 'Body of uterus', 'Pubic symphysis', 'Glans penis'],
   },
   abdomen: {
-    count: [170, 240],
+    count: [170, 330],
     names: ['Kidney', 'Adrenal gland', 'Ureter', 'Psoas major', 'Iliacus', 'Quadratus lumborum', 'Rectus abdominis', 'External oblique', 'Renal artery', 'Renal vein', 'Twelfth rib', 'Celiac ganglion', 'Greater splanchnic nerve', 'Iliohypogastric nerve', 'Genitofemoral nerve'],
     plain: ['Stomach', 'Spleen', 'Pancreas', 'Duodenum', 'Gallbladder', 'Jejunum', 'Ileum', 'Transverse colon', 'Appendix', 'Celiac artery', 'Superior mesenteric artery', 'Inferior mesenteric artery', 'Abdominal aorta', 'Inferior vena cava', 'Hepatic portal vein', 'Splenic vein', 'Splenic artery', 'Diaphragm', 'Linea alba'],
   },
@@ -78,7 +78,7 @@ const expected = {
     plain: ['Right atrium', 'Right ventricle', 'Left atrium', 'Left ventricle', 'Right coronary artery', 'Left coronary artery', 'Anterior interventricular artery', 'Circumflex artery', 'Great cardiac vein', 'Middle cardiac vein', 'Coronary sinus', 'Superior vena cava', 'Inferior vena cava', 'Pulmonary trunk', 'Ascending aorta', 'Anterior papillary muscle of right ventricle', 'Posterior papillary muscle of left ventricle'],
   },
   'head-neck': {
-    count: [520, 900],   // 887 with the seventh batch of bone-surface marks; limit 840 -> 900 使用者 2026-12-21 批准（PR 709）   // the atlas, face and neck packages plus the head-and-neck structures of the course-summary package (including the bone-surface marks of the skull)
+    count: [520, 960],   // 948 after the extension scope (PR 739): limit 900 -> 960 使用者 2026-12-22 批准；887 with the seventh batch of bone-surface marks; limit 840 -> 900 使用者 2026-12-21 批准（PR 709）   // the atlas, face and neck packages plus the head-and-neck structures of the course-summary package (including the bone-surface marks of the skull)
     names: ['Maxilla', 'Temporal bone', 'Sternocleidomastoid', 'Masseter', 'Temporalis', 'Optic nerve (II)', 'Facial nerve (VII)', 'Vagus nerve (X)', 'External carotid artery', 'Internal jugular vein', 'Vertebral artery', 'Sclera', 'Lens'],
     plain: ['Frontal bone', 'Mandible', 'Occipital bone', 'Hyoid bone', 'Atlas', 'Axis', 'Tongue', 'Thyroid cartilage', 'Epiglottis'],
   },
@@ -234,7 +234,7 @@ for (const regionId of Object.keys(QUIZ_REGIONS)) {
   assert.deepEqual(retryMistakes(recordAnswer(correct, 1, sample.queue[0])), {queue: [sample.queue[1]], answers: []});
   // the head and neck hold the facial muscles (9 MB compressed) and about 440 structures in all (22 MB; one question loads one system and the skeleton, at most 14 MB, checked in scripts/test-quiz-headneck.mjs); the brain has about 420 meshes (13 MB compressed in all); a brain question loads one side and only the structures it draws (at most 8 MB, checked in scripts/test-quiz-brain.mjs)
   // head-neck: 24.3 MB with the course-summary package's head-and-neck structures (about 2.5 MB of them), 29.1 MB with the bone-surface marks of the skull (about 140 thin patches); 30.42 MB with the seventh batch of bone-surface marks (limit 30 -> 32 MB, 使用者 2026-12-21 批准（PR 709）); the whole-body anatomy is several times this
-  assert.ok(catalogue.packages.reduce((n, p) => n + p.gzipBytes, 0) < (regionId === 'brain' ? 14e6 : regionId === 'head-neck' ? 32e6 : 8e6), `${regionId}: quiz must not download the whole-body anatomy`);
+  assert.ok(catalogue.packages.reduce((n, p) => n + p.gzipBytes, 0) < (regionId === 'brain' ? 14e6 : regionId === 'head-neck' ? 32e6 : regionId === 'abdomen' ? 12e6 : 8e6), `${regionId}: quiz must not download the whole-body anatomy`);
   total += catalogue.structures.length;
 }
 // The lung quiz asks only what the model really has: no lobe is a question, and nothing the model lacks is listed.
