@@ -834,7 +834,7 @@
 
 （全部完整）
 
-### 頭頸器官構造：75 / 100 項資料完整
+### 頭頸器官構造：77 / 100 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明
@@ -853,9 +853,7 @@
 - 上排側門齒（upper lateral incisor tooth）：缺 說明
 - 上排犬齒（upper canine tooth）：缺 說明
 - 外直肌制止韌帶（Check ligament of left lateral rectus）：缺 說明
-- 睫狀冠（corona ciliaris）：缺 說明
 - 內直肌制止韌帶（Check ligament of left medial rectus）：缺 說明
-- 淚湖（lacrimal lake）：缺 說明
 - 鼻外側軟骨（lateral nasal cartilage）：缺 說明
 - 舌骨會厭韌帶（Hyo-epiglottic ligament）：缺 說明
 - 彈性圓錐（conus elasticus）：缺 說明
@@ -974,7 +972,7 @@
 
 （全部完整）
 
-### 頭頸器官構造：75 / 100 項資料完整
+### 頭頸器官構造：77 / 100 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明
@@ -993,9 +991,7 @@
 - 上排側門齒（upper lateral incisor tooth）：缺 說明
 - 上排犬齒（upper canine tooth）：缺 說明
 - 外直肌制止韌帶（Check ligament of left lateral rectus）：缺 說明
-- 睫狀冠（corona ciliaris）：缺 說明
 - 內直肌制止韌帶（Check ligament of left medial rectus）：缺 說明
-- 淚湖（lacrimal lake）：缺 說明
 - 鼻外側軟骨（lateral nasal cartilage）：缺 說明
 - 舌骨會厭韌帶（Hyo-epiglottic ligament）：缺 說明
 - 彈性圓錐（conus elasticus）：缺 說明
@@ -1114,7 +1110,7 @@
 
 （全部完整）
 
-### 頭頸器官構造：75 / 100 項資料完整
+### 頭頸器官構造：77 / 100 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明
@@ -1133,9 +1129,7 @@
 - 上排側門齒（upper lateral incisor tooth）：缺 說明
 - 上排犬齒（upper canine tooth）：缺 說明
 - 外直肌制止韌帶（Check ligament of left lateral rectus）：缺 說明
-- 睫狀冠（corona ciliaris）：缺 說明
 - 內直肌制止韌帶（Check ligament of left medial rectus）：缺 說明
-- 淚湖（lacrimal lake）：缺 說明
 - 鼻外側軟骨（lateral nasal cartilage）：缺 說明
 - 舌骨會厭韌帶（Hyo-epiglottic ligament）：缺 說明
 - 彈性圓錐（conus elasticus）：缺 說明
@@ -1250,20 +1244,10 @@
 - 卵巢靜脈（ovarian vein）：缺 主要分支
 - 淺旋髂靜脈（superficial circumflex iliac vein）：缺 主要分支
 
-### 腹盆器官構造：63 / 78 項資料完整
+### 腹盆器官構造：73 / 78 項資料完整
 
-- 胰臟（Pancreas）：缺 說明
-- 胰管（Pancreatic duct）：缺 說明
-- 脾臟（Spleen）：缺 說明
-- 升結腸（Ascending colon）：缺 說明
-- 降結腸（Descending colon）：缺 說明
-- 游離結腸帶（Taenia libera）：缺 說明
-- 橫結腸（Transverse colon）：缺 說明
 - 迴腸（Ileum）：缺 說明
 - 空腸（Jejunum）：缺 說明
-- 腎上腺（adrenal gland）：缺 說明
-- 腎臟（kidney）：缺 說明
-- 小腸繫膜（Mesentery of small intestine）：缺 說明
 - 腹直肌鞘（Rectus sheath）：缺 說明
 - 主動脈裂孔（Aortic hiatus）：缺 說明
 - 肝（Liver）：缺 資料卡
@@ -1319,11 +1303,9 @@
 - 卵巢靜脈（ovarian vein）：缺 主要分支
 - 子宮靜脈（uterine vein）：缺 來源、走向、主要分支、引流範圍
 
-### 腹盆器官構造：67 / 81 項資料完整
+### 腹盆器官構造：69 / 81 項資料完整
 
 - 提肛肌腱弓（Tendinous arch of levator ani）：缺 說明
-- 直腸（Rectum）：缺 說明
-- 尿道（Urethra）：缺 說明
 - 陰蒂頭（Glans of clitoris）：缺 說明
 - 陰蒂體（Body of clitoris）：缺 說明
 - 陰蒂腳（crus of clitoris）：缺 說明
