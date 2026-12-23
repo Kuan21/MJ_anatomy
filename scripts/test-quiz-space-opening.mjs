@@ -13,5 +13,6 @@ const def = SPACES.find(d => d.id === 'suboccipital');
 assert.ok(def && SPACE_REGION[def.group] === 'head-neck');
 assert.ok(def.look[2] < 0, 'the suboccipital triangle lies on the back of the neck: its view direction must come from behind (negative front component)');
 // every head-and-neck space must look at a side that is not the opposite of the structure: the look vector has a clear front/back component
-for (const d of SPACES.filter(d => SPACE_REGION[d.group] === 'head-neck')) assert.ok(Math.abs(d.look[2]) > .5, `${d.id}: unclear view direction`);
+// (the nasal cavity is opened like a mid-sagittal section, owner 2026-12-24: it is seen from the side on purpose, so it has no front/back component)
+for (const d of SPACES.filter(d => SPACE_REGION[d.group] === 'head-neck')) assert.ok(d.openSide ? Math.abs(d.look[0]) > .9 : Math.abs(d.look[2]) > .5, `${d.id}: unclear view direction`);
 console.log('quiz space opening view: ok');

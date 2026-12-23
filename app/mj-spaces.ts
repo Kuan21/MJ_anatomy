@@ -212,7 +212,7 @@ export const SPACES:SpaceDef[]=[
   floor:[m('Tongue','舌',/^tongue$/,'下界（舌根）')],
   contents:[m('Palatine tonsil','顎扁桃',/^(?:left |right )palatine tonsil$/,'兩側凹處內')],
   relatedStructures:[m('Lingual tonsil','舌扁桃',/^lingual tonsil$/,'相關結構（舌根）')]},
- {id:'nasal-cavity',en:'Nasal cavity',zh:'鼻腔',group:'head',part:'nasal cavity',r:.04,look:[.7,.1,.7],solid:true,through:true,surround:true,
+ {id:'nasal-cavity',en:'Nasal cavity',zh:'鼻腔',group:'head',part:'nasal cavity',r:.04,look:[1,.04,.06],solid:true,through:true,surround:true,
   openSide:{hide:/^(?:left |right )?(?:nasal bone|maxilla)$/,hideSystems:['integumentary','muscular'],septum:['Ethmoid','Vomer','Septal nasal cartilage'],septumRe:/^(?:ethmoid|vomer|septal nasal cartilage)$/,wall:/^(?:left |right )?(?:nasal bone|maxilla|palatine bone|lacrimal bone|inferior nasal concha)$/},
   boundaries:[m('Ethmoid','篩骨',/^ethmoid$/,'內側界（垂直板）、上界（篩板）'),m('Vomer','犁骨',/^vomer$/,'內側界（後下）'),m('Septal nasal cartilage','鼻中隔軟骨',/^septal nasal cartilage$/,'內側界（前）'),
    m('Nasal bone','鼻骨',/^(?:left |right )nasal bone$/,'上界（前）'),m('Maxilla','上頜骨',/^(?:left |right )maxilla$/,'外側界、底'),m('Palatine bone','顎骨',/^(?:left |right )palatine bone$/,'底（後）、外側界（後）'),
