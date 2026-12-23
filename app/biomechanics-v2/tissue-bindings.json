@@ -1430,32 +1430,32 @@
     "profile": "path"
   },
   "FJ2347": {
-    "name": "Set of dorsal metacarpal arteries",
+    "name": "Set of right dorsal metacarpal arteries",
     "side": "right",
     "profile": "path"
   },
   "FJ2348": {
-    "name": "Set of dorsal metacarpal arteries",
+    "name": "Set of left dorsal metacarpal arteries",
     "side": "left",
     "profile": "path"
   },
   "FJ2318": {
-    "name": "Set of dorsal digital arteries",
+    "name": "Set of left dorsal digital arteries",
     "side": "left",
     "profile": "path"
   },
   "FJ2346": {
-    "name": "Set of dorsal digital arteries",
+    "name": "Set of right dorsal digital arteries",
     "side": "right",
     "profile": "path"
   },
   "FJ2322": {
-    "name": "Common palmar digital vein",
+    "name": "Left common palmar digital vein",
     "side": "left",
     "profile": "path"
   },
   "FJ2352": {
-    "name": "Common palmar digital vein",
+    "name": "Right common palmar digital vein",
     "side": "right",
     "profile": "path"
   },
