@@ -1,5 +1,5 @@
 // Close-up GIF frames of the blood-flow animation: the real page, playing only the vessels of one view (the region file is served without the others), with their names written on the frames.
-// usage: BASE=/MJ_anatomy/ node blood-flow-closeups.cjs <port> <outDir> <views.json> [view id …]     env: FRAMES (120; 0 = one picture), LOAD_WAIT, LOAD_MAX, SKIP
+// usage: BASE=/MJ_anatomy/ node blood-flow-closeups.cjs <port> <outDir> <views.json> [view id …]     env: FRAMES (120; 0 = one picture), LOAD_MAX (ms to wait for the whole body), SKIP
 //   views.json: [{id, vessels: [names], at: [x,y,z], dir: [x,y,z], distance, labels: {name: "中文 English" or {text, at}}, start?: metres, end?: metres, sex?: 'male' or 'female' (its vessels are hidden in the neutral view)}]
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
 const [port,out,file,...only]=process.argv.slice(2),views=JSON.parse(fs.readFileSync(file)).filter(v=>!only.length||only.includes(v.id)),FRAMES=+(process.env.FRAMES??120),SIZE={width:960,height:680},base=process.env.BASE||'/';
@@ -11,7 +11,7 @@ function part(net,names){const lost=names.filter(n=>!net.vessels.some(v=>v.name=
  const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await(await b.newContext({viewport:SIZE,deviceScaleFactor:1})).newPage();p.setDefaultTimeout(240000);p.on('pageerror',e=>console.log('PAGEERR',e.message));
  let now=null;await p.route(/models\/blood-flow\/(?!index)/,async r=>{const whole=await(await r.fetch()).json();await r.fulfill({json:part(whole,now.vessels)});});
  if(process.env.SKIP)await p.route(new RegExp(process.env.SKIP),r=>r.abort());
- await p.goto(`http://127.0.0.1:${port}${base}?mjview=1`);await p.waitForFunction(()=>window.__mjView);await p.waitForFunction(()=>!document.querySelector('.loading-panel,.load-progress,[role=progressbar]'),null,{timeout:+(process.env.LOAD_MAX||60000)}).catch(()=>console.log('progress still shown'));await p.waitForTimeout(+(process.env.LOAD_WAIT||25000));
+ await p.goto(`http://127.0.0.1:${port}${base}?mjview=1`);await p.waitForFunction(()=>window.__mjView);await p.waitForFunction(()=>document.querySelector('.foxl-rail.foxl-done'),null,{timeout:+(process.env.LOAD_MAX||420000)});await p.waitForTimeout(3000);/* every package is in: a picture of a half loaded body lacks vessels */
  for(const v of views){
   now=v;const dir=path.join(out,v.id);fs.mkdirSync(dir,{recursive:true});const sw=p.locator('.flow-switch input');if(await sw.isChecked()){await sw.click();await p.waitForFunction(()=>!window.__mjView.flow()?.on);}
   if(v.sex){const press=q=>p.evaluate(q=>{const e=document.querySelector(q);if(!e)throw new Error('not found: '+q);if(e.getAttribute('aria-expanded')!=='true')e.click();},q);await press('.organ-expand');await p.waitForTimeout(500);await press('[aria-label$="Reproductive"].row-arrow');await p.waitForTimeout(500);await p.evaluate(k=>[...document.querySelectorAll('[aria-label="生殖系統性別"] button')][k].click(),v.sex==='male'?1:2);await p.waitForTimeout(2000);}

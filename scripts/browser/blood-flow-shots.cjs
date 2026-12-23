@@ -12,7 +12,7 @@ let failed=0;const ok=(name,pass,info='')=>{if(!pass)failed++;console.log((pass?
  if(dataDir)await p.route(/models\/blood-flow\//,r=>{const f=path.join(dataDir,path.basename(new URL(r.request().url()).pathname));return fs.existsSync(f)?r.fulfill({path:f,contentType:'application/json'}):r.fulfill({status:404});});
  if(process.env.SKIP)await p.route(new RegExp(process.env.SKIP),r=>r.abort());   // leave out packages that are not needed (a quick look only)
  const t0=Date.now();await p.goto(`http://127.0.0.1:${port}/?mjview=1`);await p.waitForFunction(()=>window.__mjView);
- await p.waitForFunction(()=>!document.querySelector('.loading-panel,.load-progress,[role=progressbar]'),null,{timeout:+(process.env.LOAD_MAX||60000)}).catch(()=>console.log('progress still shown'));await p.waitForTimeout(+(process.env.LOAD_WAIT||25000));console.log('loaded s',(Date.now()-t0)/1000);
+ await p.waitForFunction(()=>document.querySelector('.foxl-rail.foxl-done'),null,{timeout:+(process.env.LOAD_MAX||420000)});await p.waitForTimeout(3000);/* every package is in: a picture of a half loaded body lacks vessels */console.log('loaded s',(Date.now()-t0)/1000);
  const look=()=>p.evaluate(([a,d,l])=>window.__mjView.look(a,d,l),[num(at),num(dir),+dist]),stats=()=>p.evaluate(()=>window.__mjView.flow()),shot=async n=>{await p.waitForTimeout(1500);await p.screenshot({path:`${out}/${n}.png`});};
  await look();await shot(`${mode}-before`);
  const sw=p.locator('.flow-switch input');
