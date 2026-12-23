@@ -681,6 +681,16 @@
 | TG-03 | **已改。** 第 2、8 步為正面，第 6 步為左前斜，結構都清楚。 |
 | TG-04（新，C） | 從第 1 步起，畫面就有一整片淡色的腹壁肌肉（看得到腹直肌與腱劃），但腹直肌不在前腹壁・1/2，腹外斜肌也要到第 5 步才輪到。「未輪到的隱藏」因此看不出來，逐層疊起的效果被這層底圖蓋過。原因可能是這次修正把同系統的其他結構也併入畫面，請總管查明。截圖：[桌面第 1–4、7 步](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/50bf22bf2a4602783dd07c416bc1d73c8544d1a3/pr-761-qa3/desktop-steps.png)。建議負責：總管（#761）。 |
 
+### 第四次覆查（#761 head `4ca378a`，CI run 51319797539，2026-12-23）
+
+- 同一路徑、同一尺寸重測。GIF（約 10 秒）：[第 1–10 步](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/9758f0b8086261ada6bd9eaa4185ea69376f9357/pr-761-qa4/tour4.gif)；連續截圖：[桌面第 1–10 步](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/9758f0b8086261ada6bd9eaa4185ea69376f9357/pr-761-qa4/desktop-steps.png)、[iPad 第 1–10 步](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/9758f0b8086261ada6bd9eaa4185ea69376f9357/pr-761-qa4/ipad-steps.png)。
+- 控制鍵、暫停、最後一步「開始認識」、導覽後進認識、略過、開關、按類型：仍正常；無頁面錯誤。
+- TG-01、TG-03 維持已改：第 7、8、10 步看得到之前的三層側腹肌；第 2、8 步正面、第 6 步左前斜。
+
+| 編號 | 結果 |
+|---|---|
+| TG-04 | **未改善。** 桌面第 1 步（剛載入時）只有血管、骨與腸，但第 2–4 步（淺層血管）畫面已有整片淡色腹壁肌肉，看得到腹直肌與腱劃、兩側斜肌；iPad 從第 1 步就有。腹直肌不在前腹壁・1/2，腹外斜肌第 5 步才輪到，所以「未輪到的隱藏」仍看不出來，與第三次覆查相同。截圖：[桌面第 2–4 步](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/9758f0b8086261ada6bd9eaa4185ea69376f9357/pr-761-qa4/desktop-steps.png)、[iPad 第 1–4 步](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/9758f0b8086261ada6bd9eaa4185ea69376f9357/pr-761-qa4/ipad-steps.png)。建議負責：總管（#761）。 |
+
 ## 考後全站回歸核對（2026-12-22，使用者要求）
 
 狀態：**完成**。第一部分（主畫面各區域男女模式、器官詳細模式、資訊卡與搜尋、筆記字樣抽查、效能、大小陰唇 3D 確認）測 main `6bf9381`；第二部分（Quiz、學習關卡、模擬考試、#738 題目自動放大）在 #738、#739、#746 合併後測 main `163e754`（CI run 51128335623 的正式 build），結果見下方「第二部分」。
