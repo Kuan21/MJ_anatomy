@@ -35,7 +35,7 @@ const parts: OrganPartDef[] = [
   // ---- external oblique and the superficial ring
   part('External oblique', 'External oblique', '腹外斜肌', 'eo', MUSCLE, {
     loc: b('The outermost of the three flat muscles of the side of the abdomen; its fibres run downwards and medially. Its fleshy part lies laterally and its aponeurosis medially and below.', '腹側壁三層扁肌中最外層，肌纖維向內下方走。肌腹在外側，腱膜在內側與下方。'),
-    course: b('Origin: outer surfaces of the lower eight ribs. Insertion: front half of the iliac crest, and through its aponeurosis the linea alba, pubic crest and pubic tubercle.', '起點：下八對肋骨的外面。止點：髂脊前半，並經腱膜止於白線、恥骨嵴與恥骨粗隆。'),
+    course: b('Origin: outer surfaces of the lower eight ribs. Insertion: front half of the iliac crest, and through its aponeurosis the linea alba, pubic crest and pubic tubercle.', '起點：下八對肋骨的外面。止點：髂脊前半，並經腱膜止於白線、恥骨嵴與恥骨結節。'),
     nerve: b('Lower intercostal nerves (T7–T11) and the subcostal nerve (T12).', '下位肋間神經（T7–T11）與肋下神經（T12）。'),
     fn: b('Compresses the abdomen; bends the trunk forwards and turns it to the opposite side.', '壓縮腹腔；使軀幹前屈並轉向對側。'),
   }, {opacity: .85}),
@@ -45,7 +45,7 @@ const parts: OrganPartDef[] = [
     note: b('In front of the rectus abdominis it joins the front layer of the rectus sheath.', '在腹直肌前方參與構成腹直肌鞘前層。'),
   }, {mark: zone('External oblique', 2)}),
   part('Superficial inguinal ring', 'Superficial inguinal ring', '淺腹股溝環', 'eo', RING, {
-    loc: b('The outer opening of the inguinal canal: a triangular slit in the external oblique aponeurosis just above and lateral to the pubic tubercle. Drawn here as the rim of the opening.', '腹股溝管的外口：腹外斜肌腱膜上的三角形裂口，位於恥骨粗隆的上外側。這裡畫出開口的邊緣。'),
+    loc: b('The outer opening of the inguinal canal: a triangular slit in the external oblique aponeurosis just above and lateral to the pubic tubercle. Drawn here as the rim of the opening.', '腹股溝管的外口：腹外斜肌腱膜上的三角形裂口，位於恥骨結節的上外側。這裡畫出開口的邊緣。'),
     rel: b('Margins: the medial crus, the lateral crus, intercrural fibres across the apex (above and lateral), and the pubic crest as its base.', '邊界：內腳、外腳，尖端（上外側）有腳間纖維，底部是恥骨嵴。'),
     contents: b('The spermatic cord (in the female the round ligament of the uterus) and the ilio-inguinal nerve.', '精索（女性為子宮圓韌帶）與髂腹股溝神經。'),
     note: b('The tip of a finger pushed up through the scrotal skin can reach it; a cough impulse here is felt in an inguinal hernia.', '可用手指由陰囊皮膚向上推入觸及；腹股溝疝時咳嗽可在此感到衝擊。'),
@@ -57,7 +57,7 @@ const parts: OrganPartDef[] = [
   }, {schematic: true}),
   part('Lateral crus of superficial inguinal ring', 'Lateral crus of superficial inguinal ring', '淺腹股溝環外腳', 'eo', CRUS, {
     loc: b('The lower, lateral margin of the superficial ring: the stronger band of the aponeurosis, continuous with the inguinal ligament.', '淺腹股溝環的下外側邊緣，是較強的一條腱膜纖維束，與腹股溝韌帶相連。'),
-    course: b('From the apex of the ring down to the pubic tubercle.', '由環的尖端向下附著於恥骨粗隆。'),
+    course: b('From the apex of the ring down to the pubic tubercle.', '由環的尖端向下附著於恥骨結節。'),
     rel: b('The spermatic cord rests on it as it leaves the ring.', '精索穿出環時躺在它上面。'),
   }, {schematic: true}),
 
@@ -74,7 +74,7 @@ const parts: OrganPartDef[] = [
   }, {schematic: true, opacity: .75}),
   part('Cremaster', 'Cremaster', '提睪肌', 'coverings', CREM, {
     loc: b('Loops of thin skeletal muscle in the cremasteric fascia round the spermatic cord and testis (drawn as separate loops).', '提睪肌筋膜內環繞精索與睪丸的細薄骨骼肌肌袢（這裡畫成一圈圈的肌袢）。'),
-    course: b('From the lower border of the internal oblique (and the middle of the inguinal ligament) down round the cord; the loops return to the pubic tubercle and pubic crest.', '由腹內斜肌下緣（及腹股溝韌帶中段）沿精索向下，肌袢折返附著於恥骨粗隆與恥骨嵴。'),
+    course: b('From the lower border of the internal oblique (and the middle of the inguinal ligament) down round the cord; the loops return to the pubic tubercle and pubic crest.', '由腹內斜肌下緣（及腹股溝韌帶中段）沿精索向下，肌袢折返附著於恥骨結節與恥骨嵴。'),
     nerve: b('The genital branch of the genitofemoral nerve (L1–L2).', '生殖股神經的生殖支（L1–L2）。'),
     blood: b('The cremasteric artery, a branch of the inferior epigastric artery.', '提睪肌動脈，下腹壁動脈的分支。'),
     fn: b('Draws the testis up towards the superficial ring (in cold, and in the cremasteric reflex when the skin of the upper medial thigh is stroked); helps keep the testis at the right temperature.', '把睪丸往淺腹股溝環方向提起（遇冷時，以及輕劃大腿上內側皮膚引起的提睪反射）；協助維持睪丸溫度。'),
@@ -217,7 +217,7 @@ const parts: OrganPartDef[] = [
 
   // ---- ligaments and femoral ring
   part('Inguinal ligament', 'Inguinal ligament', '腹股溝韌帶', 'ligaments', LIG, {
-    loc: b('The thick lower border of the external oblique aponeurosis, folded back on itself, stretching from the anterior superior iliac spine to the pubic tubercle.', '腹外斜肌腱膜增厚、向後捲起的下緣，由髂前上棘延伸到恥骨粗隆。'),
+    loc: b('The thick lower border of the external oblique aponeurosis, folded back on itself, stretching from the anterior superior iliac spine to the pubic tubercle.', '腹外斜肌腱膜增厚、向後捲起的下緣，由髂前上棘延伸到恥骨結節。'),
     rel: b('Its upper grooved surface is the floor of the inguinal canal. Muscles, the femoral nerve and the femoral vessels pass beneath it into the thigh.', '上面呈溝狀，是腹股溝管的底。肌肉、股神經與股血管在它下方進入大腿。'),
     course: b('Its medial end turns back to the pectineal line as the lacunar ligament, which continues along the line as the pectineal ligament.', '內側端向後附著於恥骨線，形成腔隙韌帶，再沿恥骨線延續為恥骨梳韌帶。'),
   }),
@@ -239,7 +239,7 @@ const parts: OrganPartDef[] = [
   part('Femoral ring', 'Femoral ring', '股環', 'ligaments', '#207f90', {
     loc: b('The upper opening of the femoral canal, just below the inguinal ligament and medial to the femoral vein. Drawn as the rim of the opening.', '股管的上口，位在腹股溝韌帶正下方、股靜脈內側。這裡畫出開口的邊緣。'),
     rel: b('Front: inguinal ligament. Back: pectineal ligament. Medial: lacunar ligament. Lateral: femoral vein. It is closed by a plug of extraperitoneal tissue (femoral septum).', '前界：腹股溝韌帶。後界：恥骨梳韌帶。內側界：腔隙韌帶。外側界：股靜脈。由腹膜外組織（股環隔）封閉。'),
-    note: b('A femoral hernia enters here, below and lateral to the pubic tubercle; it is more common in women.', '股疝由此進入，位置在恥骨粗隆的外下方；女性較常見。'),
+    note: b('A femoral hernia enters here, below and lateral to the pubic tubercle; it is more common in women.', '股疝由此進入，位置在恥骨結節的外下方；女性較常見。'),
   }, {schematic: true}),
   part('Femoral canal', 'Femoral canal', '股管', 'ligaments', SPACE, {
     loc: b('The short medial compartment of the femoral sheath, about 1–2 cm long, from the femoral ring down to the saphenous opening. A special space: drawn as a translucent body.', '股鞘內側的短小腔室，長約 1 至 2 公分，由股環向下到隱靜脈裂孔。屬於特殊空間：這裡畫成半透明立體。'),
@@ -287,7 +287,7 @@ const parts: OrganPartDef[] = [
   // ---- bone
   part('Hip bone', 'Hip bone', '髖骨', 'bone', BONE, {
     loc: b('Only the pubic part and the front of the ilium are shown, for the attachments of the ligaments.', '只顯示恥骨部分與髂骨前部，用來表示各韌帶的附著處。'),
-    rel: b('Landmarks used here: anterior superior iliac spine and pubic tubercle (ends of the inguinal ligament), pubic crest (medial crus, conjoint tendon), pectineal line (lacunar and pectineal ligaments), iliopubic eminence (iliopectineal ligament).', '這裡用到的標誌：髂前上棘與恥骨粗隆（腹股溝韌帶兩端）、恥骨嵴（內腳、聯合肌腱）、恥骨線（腔隙韌帶與恥骨梳韌帶）、髂恥隆起（髂恥韌帶）。'),
+    rel: b('Landmarks used here: anterior superior iliac spine and pubic tubercle (ends of the inguinal ligament), pubic crest (medial crus, conjoint tendon), pectineal line (lacunar and pectineal ligaments), iliopubic eminence (iliopectineal ligament).', '這裡用到的標誌：髂前上棘與恥骨結節（腹股溝韌帶兩端）、恥骨嵴（內腳、聯合肌腱）、恥骨線（腔隙韌帶與恥骨梳韌帶）、髂恥隆起（髂恥韌帶）。'),
     note: b('Shown faded for orientation; it is not asked in the quiz here.', '淡化顯示作為定位，這裡不出題。'),
   }, {opacity: .4, quiz: false}),
 
