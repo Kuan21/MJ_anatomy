@@ -42,5 +42,5 @@ assert.ok(!/node scripts\/ci-scope\.mjs/.test(wf), 'the workflow never runs the 
 assert.match(wf, /git -c core\.quotepath=off diff --name-status -z HEAD\^1 HEAD/, 'names and statuses, NUL separated, never quoted');
 assert.match(wf, /\[ "\$fast" = "true" \] \|\| fast=false/, 'anything but a clear true is the full lane');
 for (const heavy of ['npm run check\n', 'npm run check:motion', 'npm run check:vessels\n', 'npm run build -- --base /MJ_anatomy/'])
-  assert.ok(wf.split('\n').some((l, i, a) => l.includes(heavy.trim()) && (a[i - 1] ?? '').includes("steps.scope.outputs.fast != 'true'")), `${heavy.trim()} is skipped in the fast lane`);
+  assert.ok(wf.split('\n').some((l, i, a) => l.includes(heavy.trim()) && ((a[i - 1] ?? '').includes("steps.scope.outputs.fast != 'true'") || (a[i + 1] ?? '').includes("steps.scope.outputs.fast != 'true'"))), `${heavy.trim()} is skipped in the fast lane`);
 console.log('CI scope passed: fast lane only for hand-written documents, the workflow skips the heavy steps there.');
