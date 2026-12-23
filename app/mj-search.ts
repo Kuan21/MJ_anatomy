@@ -62,7 +62,7 @@ export const conceptMatches=(concept:Pick<Concept,'id'|'name'>,profile:{english:
 
 // ---------------------------------------------------------------------------------------------------------------------------
 // Search index: names (English, Chinese with its alternative spellings), FMA ids, built once and queried per keystroke.
-export interface SearchSource {concept: Concept; english: string; chinese?: string; kind?: string; /** the brain model's own category for a brain structure (only 'cerebellum' is carried) */ group?: string}
+export interface SearchSource {concept: Concept; english: string; chinese?: string; kind?: string; /** the detail mode an organ-mode structure opens */ organ?: string; /** the brain model's own category for a brain structure (only 'cerebellum' is carried) */ group?: string}
 export interface SearchEntry extends SearchSource {
   /** Lower-case English names and ids, joined for one substring scan. */
   hay: string;
@@ -81,9 +81,32 @@ export function buildSearchIndex(sources: SearchSource[]): SearchEntry[] {
   });
 }
 /** Matches for a query, best first (prefix before substring, shorter names before longer), at most `limit`. */
+/** Short forms people type, mapped to the names they stand for (matched as the whole query; the expansion is searched instead of the letters, which would match in the middle of other words). */
+export const ACRONYMS: Record<string, string[]> = {
+  ica: ['internal carotid artery'], eca: ['external carotid artery'], cca: ['common carotid artery'], scm: ['sternocleidomastoid'], ivc: ['inferior vena cava'], svc: ['superior vena cava'],
+  sma: ['superior mesenteric artery'], ima: ['inferior mesenteric artery'], smv: ['superior mesenteric vein'], imv: ['inferior mesenteric vein'], cbd: ['common bile duct', 'bile duct'],
+  mca: ['middle cerebral artery'], aca: ['anterior cerebral artery'], pca: ['posterior cerebral artery'], pica: ['posterior inferior cerebellar artery'], aica: ['anterior inferior cerebellar artery'],
+  asis: ['anterior superior iliac spine'], psis: ['posterior superior iliac spine'], aiis: ['anterior inferior iliac spine'], acl: ['anterior cruciate ligament'], pcl: ['posterior cruciate ligament'],
+  mcl: ['medial collateral ligament'], lcl: ['lateral collateral ligament'], tfl: ['tensor fasciae latae'], lad: ['anterior interventricular'], cn: ['cranial nerve'],
+};
+/** "Sup. thyroid a." → "superior thyroid artery": the dotted short forms of position and type words. */
+const ABBREVIATIONS: Record<string, string> = {sup: 'superior', inf: 'inferior', ant: 'anterior', post: 'posterior', lat: 'lateral', med: 'medial', int: 'internal', ext: 'external',
+  a: 'artery', aa: 'arteries', n: 'nerve', nn: 'nerves', v: 'vein', vv: 'veins', m: 'muscle', mm: 'muscles', lig: 'ligament', br: 'branch'};
+export const expandAbbreviations = (q: string) => q.replace(/\b([a-z]{1,4})\.(?=\s|$)/gi, (m, w: string) => ABBREVIATIONS[w.toLowerCase()] ?? m).replace(/\s+/g, ' ').trim();
+/** One result for one structure: the same English and Chinese name found in two models (a cranial nerve is both a nerve of the main model and a structure of the brain detail model) is listed once,
+ * the one of the main model first. */
+const dedupe = (hits: SearchEntry[]): SearchEntry[] => {
+  const seen = new Set<string>(), out: SearchEntry[] = [];
+  for (const e of hits) {const key = `${e.english.toLowerCase()}|${e.chinese ?? ''}`; if (seen.has(key)) continue; seen.add(key); out.push(e);}
+  return out;
+};
 export function querySearchIndex(index: SearchEntry[], query: string, limit = 50): SearchEntry[] {
   const q = query.trim();
   if (!q) return [];
+  const short = ACRONYMS[q.toLowerCase()];
+  if (short) for (const name of short) {const hits = searchIndex(index, name, limit); if (hits.length) return hits;}
+  const long = expandAbbreviations(q);
+  if (long !== q) {const hits = searchIndex(index, long, limit); if (hits.length) return hits;}
   // "cranial nerve", 腦神經, "CN III", 第三對腦神經: the cranial nerves in order, left before right
   const cranial = cranialQuery(q);
   if (cranial) {
@@ -101,10 +124,12 @@ export function querySearchIndex(index: SearchEntry[], query: string, limit = 50
   return [];
 }
 function searchIndex(index: SearchEntry[], q: string, limit: number): SearchEntry[] {
-  const lower = q.toLowerCase(), flat = squashSide(q), simple = simplify(q), hits: {entry: SearchEntry; rank: number}[] = [];
+  const plain = (name: string) => name.toLowerCase().replace(/\b(left|right)\b/g, ' ').replace(/\s+/g, ' ').trim(), lower = q.toLowerCase(), flat = squashSide(q), simple = simplify(q), hits: {entry: SearchEntry; rank: number}[] = [];
   for (const entry of index) {
     const at = entry.hay.indexOf(lower);
     let rank = at >= 0 ? (at === 0 || entry.hay[at - 1] === '\n' ? 1 : 2) : -1;
+    // the name itself (left and right aside) is listed before the longer names that contain it: "thalamus" before "hypothalamus"
+    if (rank > 0 && (plain(entry.english) === lower || (entry.chinese && entry.chinese.replace(/^[左右]/, '') === q.replace(/^[左右]/, '')))) rank = 0.5;
     if (rank < 0 && flat.length >= 4 && entry.hay.includes(flat)) rank = 2;
     if (rank < 0) {
       for (let i = 0; i < entry.zh.length; i++) {
@@ -114,6 +139,8 @@ function searchIndex(index: SearchEntry[], q: string, limit: number): SearchEntr
     }
     if (rank > 0) hits.push({entry, rank});
   }
-  hits.sort((a, b) => a.rank - b.rank || a.entry.english.length - b.entry.english.length);
-  return hits.slice(0, limit).map(h => h.entry);
+  // the brain and organ detail models come after the main model for the same rank, so the duplicate of a structure the main model has is the one dropped
+  const late = (e: SearchEntry) => e.kind === 'brain' || e.kind === 'organ' || e.kind === 'heart' ? 1 : 0;
+  hits.sort((a, b) => a.rank - b.rank || late(a.entry) - late(b.entry) || a.entry.english.length - b.entry.english.length);
+  return dedupe(hits.map(h => h.entry)).slice(0, limit);
 }
