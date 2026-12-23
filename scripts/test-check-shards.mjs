@@ -30,6 +30,8 @@ assert.equal(isShared('node scripts/prepare-quiz.mjs'), true);
 assert.equal(isShared('node scripts/step-cache.mjs paokao -- node scripts/prepare-paokao.mjs'), true);
 assert.equal(isShared('node scripts/prepare-naming.mjs --check'), false);
 assert.equal(isShared('node scripts/test-scene-loading.mjs'), false);
+assert.equal(isShared('node scripts/test-step-cache.mjs'), false, 'a test OF the step cache is a check, not the generator');
+assert.equal(isShared('node scripts/test-prepare-quiz.mjs'), false);
 // the generated files other jobs need: the first shared step is the first generator of the list
 assert.match(steps[0], /prepare-/);
 // the weights file is plain data: command -> seconds

@@ -29,12 +29,15 @@ jobs:
         if: github.event_name == 'pull_request'
         id: scope
         run: |
-          if git rev-parse --verify -q HEAD^2 > /dev/null; then
-            git diff --name-only HEAD^1 HEAD | node scripts/ci-scope.mjs >> "$GITHUB_OUTPUT"
-          else
-            echo "fast=false" >> "$GITHUB_OUTPUT"
+          # The classifier is the copy of the BASE of the pull request (HEAD^1 of the merge commit), never the one the pull request brings: a change of scripts/ci-scope.mjs cannot choose its own lane.
+          # A base without the file (the pull request that introduces it) takes the full lane.
+          fast=false
+          if git rev-parse --verify -q HEAD^2 > /dev/null && git show HEAD^1:scripts/ci-scope.mjs > "$RUNNER_TEMP/ci-scope.mjs" 2> /dev/null; then
+            git -c core.quotepath=off diff --name-status -z HEAD^1 HEAD | node "$RUNNER_TEMP/ci-scope.mjs" > "$RUNNER_TEMP/scope.txt" && fast=$(sed -n 's/^fast=//p' "$RUNNER_TEMP/scope.txt" | tail -n 1)
           fi
-          echo "docs fast lane: $(grep '^fast=' "$GITHUB_OUTPUT" | tail -n 1)"
+          [ "$fast" = "true" ] || fast=false
+          echo "fast=$fast" >> "$GITHUB_OUTPUT"
+          echo "docs fast lane: $fast"
   # 2. The checks run in parallel jobs. `npm run check` is cut into balanced shards (scripts/run-checks.mjs --shard, weights in scripts/checks/check-weights.json): every shard first makes the generated files
   #    (the shared steps), then runs its part of the checks. The timing tests (check:motion) run alone on their own machine, so nothing competes with them for the CPU and no limit is loosened.
   check:
