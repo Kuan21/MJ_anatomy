@@ -1,7 +1,7 @@
 # Quiz 第三級額外接受的答案
 
 此檔由 `node scripts/report-quiz-accepted-names.mjs` 產生，請勿手改。除了構造自己的英文名、中文名、括號內別名與同義詞表（`app/quiz/synonyms.ts`，列在 REVIEW_LOG）之外，第三級與學習關卡還接受下列寫法；群名只算「接近」並列入錯題。左右兩側同一規則，只列一側。
-合計 355 個構造有額外接受的寫法。
+合計 354 個構造有額外接受的寫法。
 
 
 ## 下肢（lower）：40 個構造
@@ -247,7 +247,7 @@
 | Inferior branch of oculomotor nerve | 動眼神經下支 | inferior division of oculomotor nerve |  |
 | Superior orbital fissure | 上眶裂 | 眶上裂 |  |
 
-## 頭頸（head-neck）：64 個構造
+## 頭頸（head-neck）：63 個構造
 
 | 題目 | 中文 | 也接受 | 只算接近 |
 | --- | --- | --- | --- |
@@ -306,7 +306,6 @@
 | Left cribriform plate | 左篩板 | 左骨骼構造（cribriform plate） |  |
 | Right mastoid part of temporal bone | 右顳骨乳突部 | temporal bone（整條肌肉） |  |
 | Right petrous part of temporal bone | 右顳骨岩部 | temporal bone（整條肌肉） |  |
-| Left hard palate | 左硬顎 | 左骨骼構造（hard palate） |  |
 | Right squamous part of temporal bone | 右顳骨鱗部 | temporal bone（整條肌肉） |  |
 | Right meningeal branch of maxillary nerve | 右上頜神經腦膜支 | middle meningeal nerve |  |
 | Left great auricular nerve | 左耳大神經 | greater auricular nerve |  |

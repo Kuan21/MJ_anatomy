@@ -64,7 +64,8 @@ export function stateOf(lessons: Pick<Lesson, 'key'>[], index: number, keyOf: (l
 /** Lessons of every category in order, with the state of each; the structure of the map. */
 export function mapOf(lessons: Lesson[], keyOf: (l: Pick<Lesson, 'key'>) => string, progress: ProgressMap, unlockAll = false) {
   const groups = new Map<string, Lesson[]>();
-  for (const l of lessons) groups.set(l.category, [...(groups.get(l.category) ?? []), l]);
+  // the map by chapter groups by chapter (the lessons of one chapter form a chain); the map by kind groups by category
+  for (const l of lessons) {const group = l.chapter?.id ?? l.category; groups.set(group, [...(groups.get(group) ?? []), l]);}
   return [...groups.entries()].map(([category, items]) => ({category, items: items.map((lesson, i) => ({lesson, state: stateOf(items, i, keyOf, progress, unlockAll)}))}));
 }
 /** The structures of a lesson that the learner got wrong in the Quiz, the pass test or the mock exam and has not answered correctly since. */
@@ -102,3 +103,13 @@ export function loadUnlockAll(store: Store | null = defaultStore()): boolean {
 export function saveUnlockAll(on: boolean, store: Store | null = defaultStore()) {
   try {store?.setItem(SETTINGS, JSON.stringify({unlockAll: on}));} catch {/* not remembered */}
 }
+
+/** Which map a region shows: by kind of structure (the default) or by dissection chapter; remembered on this device. */
+const MAP_MODE = (region: string) => `mj-learn-map-mode:${region}`;
+export function loadMapMode(region: string, store: Pick<Storage, 'getItem'> | null = defaultStoreOf()): 'type' | 'chapter' {
+  try {return store?.getItem(MAP_MODE(region)) === 'chapter' ? 'chapter' : 'type';} catch {return 'type';}
+}
+export function saveMapMode(region: string, mode: 'type' | 'chapter', store: Pick<Storage, 'setItem' | 'removeItem'> | null = defaultStoreOf()) {
+  try {if (mode === 'chapter') store?.setItem(MAP_MODE(region), 'chapter'); else store?.removeItem(MAP_MODE(region));} catch {/* not remembered */}
+}
+function defaultStoreOf(): Storage | null {try {return typeof localStorage === 'undefined' ? null : localStorage;} catch {return null;}}

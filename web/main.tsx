@@ -52,6 +52,8 @@ function App() {
   }, []);
   // The old micro-atlas links for the eye and ear return to the atlas; both now open as detail modes (#/organ/eye, #/organ/ear).
   useEffect(() => { if (/^#\/micro\/(?:eye|ear)\b/.test(hash)) { history.replaceState(null, '', location.pathname + location.search); setHash(''); } }, [hash]);
+  // The old combined head-and-neck quiz and lessons are now two regions (頭, 頸) with a default range and 「包括延伸範圍」: the old addresses open the head.
+  useEffect(() => { const m = /^#\/(quiz|learn)\/head-neck(\?.*)?$/.exec(hash); if (m) { const next = `#/${m[1]}/head`; history.replaceState(null, '', location.pathname + location.search + next); setHash(next); } }, [hash]);
   // a page may carry a query, e.g. #/organ/brain?select=<structure> from the atlas search
   const page = hash.split('?')[0];
   const quiz = regionOfHash(hash), hub = isQuizHub(hash), learn = learnRegionOfHash(page), learnHub = isLearnHub(page), exam = isExam(page), organId = /^#\/organ\/([a-z-]+)$/.exec(page)?.[1], viscera = organId && isOrganId(organId) ? organId : null;
