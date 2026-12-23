@@ -64,8 +64,8 @@
 | HN-27 | iPad 直向（820×1180） | 主圖譜區域列與系統面板 | 區域列（←、頭頸、雙側、左側、右側）蓋住系統面板第一行「Skeleton 骨骼」，直向時無法看到或點到骨骼開關；3D 模型被擠在兩個面板之間，顯示很小。橫向（1180×820）沒有溢出或遮擋。 | 1 倍解析度截圖（[直向](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/02f374f2e37b1273426f9eb04d6933bdb11caeed/qa-report/head-neck/hn27-ipad-portrait-overlap.jpg)） | — | 影響使用（iPad 優先） | 總管 |
 | HN-06 | 腦／Quiz | 腦 Quiz 英文大小寫 | 416 題中 383 題在 Left／Right 後保留大寫，例如「Left Lateral sulcus」「Right Pons」，與主圖譜寫法（Left lateral…）不一致。 | `quiz-brain.json` | — | 外觀小問題 | 總管（Quiz） |
 | HN-07 | 頭頸／名稱 | 字形「頷／頜」「腭／顎」 | `docs/quiz-head-neck-name-decisions.md` 已決定統一用「頜」「顎」，但網站仍兩種並存：Quiz 中文名「右下頷神經前股、後股」「右上頷神經腦膜支」，#337 資訊卡「下頷神經」「上頷竇」「硬腭」，主圖譜資訊卡「腭咽肌」。 | 已部署資料與資訊卡文字 | FIPAT TA2（名詞對照） | 外觀小問題 | 總管（套用名稱決定） |
-| HN-08 | 頭頸／眼、喉 | 5 個結構的範圍框（bounds） | Right sclera、Suspensory ligament of right lens、Left conus elasticus、Right aryepiglotticus、Straight part of right cricothyroid 的 atlas.json 範圍框跨到對側（例如 Right sclera 範圍 x −44～+31 mm，實際網格 −44～−17 mm）。可能影響 Focus 取景與「不在目前視野」提示。 | atlas.json bounds 對比實際頂點 | — | 外觀小問題 | 頭頸模型 |
-| HN-09 | 頭頸 | 名稱分左右側的極小碎片 | Right sternocleidomastoid、Right thyrohyoid、Right rectus capitis anterior、Right medial pterygoid、Right cornea、Right choroid 的網格內有數個面積 < 0.2 mm² 的三角形落在對側；肉眼看不到，只記錄。 | 逐個網格連通分量分析 | — | 外觀小問題 | 頭頸模型 |
+| HN-08 | 頭頸／眼、喉 | 5 個結構的範圍框（bounds） | 右鞏膜 Right sclera、右晶狀體懸韌帶 Suspensory ligament of right lens、左彈性圓錐 Left conus elasticus、右杓會厭肌 Right aryepiglotticus、右環甲肌直部 Straight part of right cricothyroid 的 atlas.json 範圍框跨到對側（例如右鞏膜範圍 x −44～+31 mm，實際網格 −44～−17 mm）。可能影響 Focus 取景與「不在目前視野」提示。 | atlas.json bounds 對比實際頂點 | — | 外觀小問題 | 頭頸模型 |
+| HN-09 | 頭頸 | 名稱分左右側的極小碎片 | 右胸鎖乳突肌 Right sternocleidomastoid、右甲狀舌骨肌 Right thyrohyoid、右頭前直肌 Right rectus capitis anterior、右翼內肌 Right medial pterygoid、右角膜 Right cornea、右脈絡膜 Right choroid 的網格內有數個面積 < 0.2 mm² 的三角形落在對側；肉眼看不到，只記錄。 | 逐個網格連通分量分析 | — | 外觀小問題 | 頭頸模型 |
 
 ### 11 左右核對（完成）
 
@@ -113,7 +113,7 @@
 方法：用網站的檢視工具逐一開啟頭頸 690 個結構（中心 y ≥ 1.40 m）的資訊卡，讀取顯示的英文名與中文名，與必考清單比對；另查名稱後綴、拉丁文、重複與大小寫。
 
 - 690 張資訊卡的英文 Left／Right 與中文 左／右 全部一致。
-- 沒有 `.l／.r／.001` 後綴殘留、沒有拉丁文；頭頸範圍內沒有兩個不同結構同名。全身另有 8 組同名不同結構（Right／Left transversus thoracis、Right／Left ureter、Urinary bladder、Sacrum、Right／Left hip bone），留待骨盆與腹部核對時處理。
+- 沒有 `.l／.r／.001` 後綴殘留、沒有拉丁文；頭頸範圍內沒有兩個不同結構同名。全身另有 8 組同名不同結構（右／左胸橫肌 Right／Left transversus thoracis、右／左輸尿管 Right／Left ureter、膀胱 Urinary bladder、薦骨 Sacrum、右／左髖骨 Right／Left hip bone），留待骨盆與腹部核對時處理。
 - 顯示名稱小寫開頭只剩 1 個：nuchal origin of trapezius（外觀小問題，頭頸模型或總管）。
 - 顯示中文名用「頷／腭」的：左／右翼下頷縫、左／右腭咽肌（併入 HN-07）。
 - 690 張中 252 張對得到必考清單，204 張中文相同，**29 張不同**。其中 4 張是網站寫得更完整，可以接受；其餘 25 張（24 個構造）用詞不同，見下表。
@@ -596,37 +596,37 @@
 
 | 區域 | 血管 → 下一段 | 間隙（mm） |
 |---|---|---|
-| 下肢 | Left popliteal vein → Left genicular vein | 28.0 |
-| 下肢 | Right posterior tibial vein → Right fibular vein | 22.9 |
-| 下肢 | Right fibular vein → Right posterior tibial vein | 20.1 |
-| 下肢 | Right fibular vein → Right posterior tibial vein | 18.3 |
-| 下肢 | Right deep femoral artery → Right femoral artery | 17.7 |
-| 下肢 | Left deep femoral artery → Left perforating branch of deep femoral artery | 17.6 |
-| 下肢 | Set of perforating arteries → Set of perforating arteries | 17.5 |
-| 下肢 | Left popliteal artery → Left femoral artery | 17.3 |
-| 下肢 | Set of perforating arteries → Set of perforating arteries | 14.9 |
-| 下肢 | Left medial superior genicular artery → Left anterior tibial recurrent artery | 9.8 |
-| 下肢 | Left anterior tibial vein → Left anterior tibial vein | 7.6 |
-| 下肢 | Plantar venous arch of left foot → Plantar metatarsal vein | 5.3 |
-| 上肢 | Left median cubital vein → Left basilic vein | 26.5 |
-| 上肢 | Right median cubital vein → Right cephalic vein | 26.4 |
-| 上肢 | Right median cubital vein → Right basilic vein | 24.9 |
-| 上肢 | Left median cubital vein → Left basilic vein | 21.3 |
-| 上肢 | Pectoral branch of left thoraco-acromial artery → Trunk of left thoraco-acromial artery | 19.3 |
-| 上肢 | Acromial branch of right thoraco-acromial artery → Trunk of right thoraco-acromial artery | 17.9 |
-| 上肢 | Right superficial palmar arterial arch → Right first common palmar digital artery | 17.7 |
-| 上肢 | Pectoral branch of right thoraco-acromial artery → Trunk of right thoraco-acromial artery | 16.4 |
-| 上肢 | Left median cubital vein → Left basilic vein | 15.8 |
-| 上肢 | Right anterior circumflex humeral vein → Right axillary vein | 15.0 |
-| 上肢 | Right superficial palmar arterial arch → Right ulnar artery | 13.8 |
-| 上肢 | Dorsal venous network of left hand → Left cephalic vein | 12.2 |
-| 上肢 | Middle collateral branch of left deep brachial artery → Left deep brachial artery | 8.0 |
-| 上肢 | Middle collateral branch of left deep brachial artery → Left deep brachial artery | 7.5 |
-| 上肢 | Right posterior interosseous artery → Right common interosseous artery | 5.4 |
-| 上肢 | Left recurrent interosseous artery → Left common interosseous artery | 5.1 |
-| 上肢 | Medial proper palmar digital artery of right index finger → Lateral proper palmar digital artery of right middle finger | 4.5 |
-| 上肢 | Left palmar metacarpal vein → Left radial vein | 1.4 |
-| 上肢 | Left deep palmar venous arch → Left radial vein | 0.7 |
+| 下肢 | 左膕靜脈 Left popliteal vein → 左膝靜脈 Left genicular vein | 28.0 |
+| 下肢 | 右脛後靜脈 Right posterior tibial vein → 右腓靜脈 Right fibular vein | 22.9 |
+| 下肢 | 右腓靜脈 Right fibular vein → 右脛後靜脈 Right posterior tibial vein | 20.1 |
+| 下肢 | 右腓靜脈 Right fibular vein → 右脛後靜脈 Right posterior tibial vein | 18.3 |
+| 下肢 | 右股深動脈 Right deep femoral artery → 右股動脈 Right femoral artery | 17.7 |
+| 下肢 | 左股深動脈 Left deep femoral artery → 左股深動脈穿通支 Left perforating branch of deep femoral artery | 17.6 |
+| 下肢 | 穿通動脈群 Set of perforating arteries → 穿通動脈群 Set of perforating arteries | 17.5 |
+| 下肢 | 左膕動脈 Left popliteal artery → 左股動脈 Left femoral artery | 17.3 |
+| 下肢 | 穿通動脈群 Set of perforating arteries → 穿通動脈群 Set of perforating arteries | 14.9 |
+| 下肢 | 左膝上內側動脈 Left medial superior genicular artery → 左脛前返動脈 Left anterior tibial recurrent artery | 9.8 |
+| 下肢 | 左脛前靜脈 Left anterior tibial vein → 左脛前靜脈 Left anterior tibial vein | 7.6 |
+| 下肢 | 左足底靜脈弓 Plantar venous arch of left foot → 蹠側蹠骨靜脈 Plantar metatarsal vein | 5.3 |
+| 上肢 | 左正中肘靜脈 Left median cubital vein → 左貴要靜脈 Left basilic vein | 26.5 |
+| 上肢 | 右正中肘靜脈 Right median cubital vein → 右頭靜脈 Right cephalic vein | 26.4 |
+| 上肢 | 右正中肘靜脈 Right median cubital vein → 右貴要靜脈 Right basilic vein | 24.9 |
+| 上肢 | 左正中肘靜脈 Left median cubital vein → 左貴要靜脈 Left basilic vein | 21.3 |
+| 上肢 | 左胸肩峰動脈胸肌支 Pectoral branch of left thoraco-acromial artery → 左胸肩峰動脈幹 Trunk of left thoraco-acromial artery | 19.3 |
+| 上肢 | 右胸肩峰動脈肩峰支 Acromial branch of right thoraco-acromial artery → 右胸肩峰動脈幹 Trunk of right thoraco-acromial artery | 17.9 |
+| 上肢 | 右淺掌動脈弓 Right superficial palmar arterial arch → 右第一掌側總指動脈 Right first common palmar digital artery | 17.7 |
+| 上肢 | 右胸肩峰動脈胸肌支 Pectoral branch of right thoraco-acromial artery → 右胸肩峰動脈幹 Trunk of right thoraco-acromial artery | 16.4 |
+| 上肢 | 左正中肘靜脈 Left median cubital vein → 左貴要靜脈 Left basilic vein | 15.8 |
+| 上肢 | 右旋肱前靜脈 Right anterior circumflex humeral vein → 右腋靜脈 Right axillary vein | 15.0 |
+| 上肢 | 右淺掌動脈弓 Right superficial palmar arterial arch → 右尺動脈 Right ulnar artery | 13.8 |
+| 上肢 | 左手背靜脈網 Dorsal venous network of left hand → 左頭靜脈 Left cephalic vein | 12.2 |
+| 上肢 | 左肱深動脈中副支 Middle collateral branch of left deep brachial artery → 左肱深動脈 Left deep brachial artery | 8.0 |
+| 上肢 | 左肱深動脈中副支 Middle collateral branch of left deep brachial artery → 左肱深動脈 Left deep brachial artery | 7.5 |
+| 上肢 | 右骨間後動脈 Right posterior interosseous artery → 右總骨間動脈 Right common interosseous artery | 5.4 |
+| 上肢 | 左骨間返動脈 Left recurrent interosseous artery → 左總骨間動脈 Left common interosseous artery | 5.1 |
+| 上肢 | 右食指內側掌側固有指動脈 Medial proper palmar digital artery of right index finger → 右中指外側掌側固有指動脈 Lateral proper palmar digital artery of right middle finger | 4.5 |
+| 上肢 | 左掌側掌骨靜脈 Left palmar metacarpal vein → 左橈靜脈 Left radial vein | 1.4 |
+| 上肢 | 左深掌靜脈弓 Left deep palmar venous arch → 左橈靜脈 Left radial vein | 0.7 |
 
 其中較顯眼的是主幹斷開：左膕動脈與左股動脈之間 17.3 mm、右股深動脈與右股動脈之間 17.7 mm、左膕靜脈與膝靜脈 28.0 mm、兩側正中肘靜脈與貴要／頭靜脈 21–27 mm。四肢已考完，使用者 2026-11-18 批准考試後第一優先修。
 
