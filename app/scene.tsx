@@ -38,7 +38,7 @@ import {bindBodyPart,bodyPartRule} from './biomechanics-v2/body-part';
 import {makeSurfaceConstraints,constrainSurface} from './biomechanics-v2/surface-constraints';
 import {createSpaceOutline} from './space-outline';
 import {createRoofOutlines} from './space-roof-outline';
-import {pathHighlightNames,plainName} from './vessel-path';
+import {pathHighlightNames,plainName,VESSEL_PARENTS} from './vessel-path';
 import {GPU_SKIN_NORMAL,GPU_SKIN_PARS,GPU_SKIN_POSITION,PALETTE_WIDTH,clearGpuAttributes,gpuBinding,gpuSkinNormal,skinMode,writeGpuAttributes,writePalette,slotSkin,type GpuBinding} from './biomechanics-v2/gpu-skinning';
 import {makeShoulderMuscles,solveShoulderMuscles,SHEET_PROFILES} from './biomechanics-v2/shoulder-muscles';
 import shoulderLandmarks from './biomechanics-v2/shoulder-landmarks.json';
@@ -1381,7 +1381,10 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
    const moving=Math.abs(amount-s.explode)>.0001;
    if(moving){amount=T.MathUtils.damp(amount,s.explode,8,dt);dirty=true;}
    if(changed||moving||tissueChanged||lastExtent<0){
-    supplementaryJoints.update(s,amount,!!s.previewMotion,selectedNerve.current);cervicalVessels.update(s,amount,selectedNerve.current);
+    supplementaryJoints.update(s,amount,!!s.previewMotion,selectedNerve.current);
+    // A neck tube is on the path by its own name (the external carotid artery, the common carotid artery), or, when the parent table does not know that name (the internal carotid artery, the internal jugular vein), by the name of the atlas structure it stands in for.
+    const neckPath=new Set(cervicalVessels.rows.filter(r=>pathNow.nerves.has(r.mesh.name)||(VESSEL_PARENTS[r.mesh.name]===undefined&&pathNow.nerves.has(r.parent.name))).map(r=>r.mesh.name));
+    cervicalVessels.update(s,amount,selectedNerve.current,neckPath);
     const visible=new Set(s.visible),selection=new Set(s.selected),hidden=new Set(s.hiddenParts??[]),focus=s.focusParts?new Set(s.focusParts):null;const rangeIds=new Set(s.spaceRange?.length?s.spaceRangeIds??[]:[]),contentCodes=new Map<string,number>();for(const id of s.spaceContentIds??[]){const sys=atlas.parts.find(q=>q.id===id)?.system;contentCodes.set(id,sys==='arterial'?220:sys==='venous'?190:sys==='nervous'?160:sys==='respiratory'?140:sys==='lymphatic'?130:255);}
     const refMuscles=referenceMuscles(owners,selection);
     const fadedSet=s.fadedParts?.length||autoFade?.size||refMuscles.size?new Set([...(s.fadedParts??[]),...(autoFade??[]),...refMuscles]):null;

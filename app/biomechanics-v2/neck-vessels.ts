@@ -6,6 +6,7 @@ import {makeBodyRig,buildBodyMotion,bindBodyTissue} from './body-motion';
 import {deformTissue,type SkinBinding} from './soft-tissue';
 export interface NeckVesselData {/** set once the carotid bifurcations are rebuilt, so a second add() of the same data does not move them again */joined?:boolean;vessels:{name:string;parentId:string;system:SystemId;positions:number[];indices:number[]}[]}
 const NO_PALETTE=new Float64Array(0);
+const NO_NAMES:ReadonlySet<string>=new Set();
 const samePalette=(a:Float64Array,b:Float64Array)=>{if(a.length!==b.length)return false;for(let i=0;i<a.length;i++)if(a[i]!==b[i])return false;return true;};
 export function createNeckVessels(atlas:Atlas,scene:T.Scene){
  const head=makeBodyRig(atlas,'head'),spine=makeBodyRig(atlas,'spine');
@@ -30,16 +31,17 @@ export function createNeckVessels(atlas:Atlas,scene:T.Scene){
   }
   stitch();
  }
- const SELECT_COLOR=0x5DB89A;
- /** `selectedName`: the vessel found by search (its mesh name): highlighted and the only row left under Isolate. */
- function update(s:SceneState,explode:number,selectedName:string|null=null){
+ const SELECT_COLOR=0x5DB89A,PATH_COLOR=0x9473D1;   // the viewer's selection and path colours (app/scene.tsx)
+ /** `selectedName`: the vessel found by search (its mesh name): highlighted and the only row left under Isolate.
+  *  `pathNames`: mesh names on the upstream path of the selection (app/vessel-path.ts): drawn in the path colour, as the atlas vessels and nerves are. */
+ function update(s:SceneState,explode:number,selectedName:string|null=null,pathNames:ReadonlySet<string>=NO_NAMES){
   const moving=s.bodyMotion?.region==='head'?buildBodyMotion(head,s.bodyMotion.pose):s.bodyMotion?.region==='spine'?buildBodyMotion(spine,s.bodyMotion.pose):null;
   const focus=s.focusParts?new Set(s.focusParts):null,hidden=new Set(s.hiddenParts??[]),selected=new Set(s.selected);
   for(const r of rows){
    const picked=!!selectedName&&r.mesh.name===selectedName,hiddenByName=(s.hiddenNerves??[]).includes(r.mesh.name);
    r.mesh.visible=!hiddenByName&&explode<.01&&s.visible.includes(r.system)&&(picked||(!hidden.has(r.parent.id)&&s.visible.includes(r.system)&&(!focus||focus.has(r.parent.id))&&(!s.isolate||selected.has(r.parent.id))));
-   {const m=r.mesh.material,base=r.system==='venous'?0x4485aa:0xbc4447,color=picked?SELECT_COLOR:base,emissive=picked?SELECT_COLOR:0;
-    if(m.color.getHex()!==color||m.emissive.getHex()!==emissive){m.color.setHex(color);m.emissive.setHex(emissive);m.emissiveIntensity=picked?.35:0;}}
+   {const m=r.mesh.material,base=r.system==='venous'?0x4485aa:0xbc4447,onPath=!picked&&pathNames.has(r.mesh.name),color=picked?SELECT_COLOR:onPath?PATH_COLOR:base,emissive=picked?SELECT_COLOR:onPath?PATH_COLOR:0,intensity=picked?.35:onPath?.3:0;
+    if(m.color.getHex()!==color||m.emissive.getHex()!==emissive||m.emissiveIntensity!==intensity){m.color.setHex(color);m.emissive.setHex(emissive);m.emissiveIntensity=intensity;}}
    // Deformation is a pure function of (region, palette); update() runs for every viewer state change. A row still at its
    // source shape already has the source normals computed in add().
    const region=moving?s.bodyMotion!.region:'',palette=moving?moving.palette:NO_PALETTE,previous=r.posed;
