@@ -2211,7 +2211,7 @@ Object.assign(CARD_EXTRAS, {
 Object.assign(CARD_EXTRAS, {
  'cremaster': {
  起點: e('由腹內斜肌最下部的肌束分出，並有少數纖維來自腹股溝韌帶中部；肌束成袢狀隨精索下行', 'Slips split off the lowest fibres of internal oblique, with a few fibres from the middle of the inguinal ligament; the fibres descend as loops along the spermatic cord'),
- 止點: e('肌袢包繞精索與睪丸，內側端附著於恥骨粗隆與恥骨脊附近', 'The loops enclose the spermatic cord and testis; the medial ends attach near the pubic tubercle and pubic crest'),
+ 止點: e('肌袢包繞精索與睪丸，內側端附著於恥骨結節與恥骨脊附近', 'The loops enclose the spermatic cord and testis; the medial ends attach near the pubic tubercle and pubic crest'),
  作用: e('收縮時把睪丸向上提向腹股溝管，藉此調節睪丸的溫度，也是提睪肌反射的效應肌；女性只有少數薄弱的肌束伴隨子宮圓韌帶', 'Draws the testis up toward the inguinal canal, helping regulate its temperature, and is the effector of the cremasteric reflex; in women only a few thin fibres accompany the round ligament of the uterus'),
  神經支配: e('生殖股神經的生殖支（L1–L2）', 'Genital branch of the genitofemoral nerve (L1–L2)'),
  血液供應: e('提睪肌動脈（下腹壁動脈的分支）', 'Cremasteric artery, a branch of the inferior epigastric artery'),
@@ -2236,7 +2236,7 @@ Object.assign(CARD_EXTRAS, {
  作用: e('把兩側側腹肌的拉力傳到中線並固定左右腹直肌鞘，維持腹前壁的完整；中線幾乎沒有血管與神經穿過，是腹部正中切口的常用路徑', 'Transmits the pull of the lateral abdominal muscles of both sides to the midline and anchors the two rectus sheaths, keeping the front wall intact; few vessels and nerves cross the midline, so it is the usual route for a midline incision'),
  },
  'semilunar line (linea semilunaris)': {
- 附著: e('沿腹直肌外側緣、略向外凸的淺弧形溝，自第 9 肋軟骨尖端向下延伸到恥骨粗隆；是腹直肌鞘的外側緣，腹外斜肌、腹內斜肌與腹橫肌三層側腹肌的腱膜在此會合，並參與構成腹直肌鞘', 'A shallow curved groove, convex outward, along the lateral border of rectus abdominis, running from the tip of the ninth costal cartilage down to the pubic tubercle; it marks the lateral edge of the rectus sheath, where the aponeuroses of the three flat abdominal muscles (external oblique, internal oblique and transversus abdominis) meet and contribute to the sheath'),
+ 附著: e('沿腹直肌外側緣、略向外凸的淺弧形溝，自第 9 肋軟骨尖端向下延伸到恥骨結節；是腹直肌鞘的外側緣，腹外斜肌、腹內斜肌與腹橫肌三層側腹肌的腱膜在此會合，並參與構成腹直肌鞘', 'A shallow curved groove, convex outward, along the lateral border of rectus abdominis, running from the tip of the ninth costal cartilage down to the pubic tubercle; it marks the lateral edge of the rectus sheath, where the aponeuroses of the three flat abdominal muscles (external oblique, internal oblique and transversus abdominis) meet and contribute to the sheath'),
  毗鄰: e('內側是腹直肌及其肌鞘，外側是腹橫肌的肌性部分，淺面為腹外斜肌與腹內斜肌的腱膜或肌腹', 'Medial to it lie rectus abdominis and its sheath, lateral to it the muscular part of transversus abdominis, with the aponeurosis or muscle of the two oblique muscles in front'),
  作用: e('標示腹直肌鞘的外側界，三層側腹肌的腱膜在此會合；此線與腹直肌外緣之間的腱膜部分較薄弱，是半月線疝的發生處', 'Marks the lateral limit of the rectus sheath, where the aponeuroses of the three flat muscles meet; the aponeurotic wall between this line and the lateral edge of rectus abdominis is relatively weak and is the site of semilunar-line hernias (Spigelian hernias)'),
  },
@@ -2251,7 +2251,7 @@ Object.assign(CARD_EXTRAS, {
  作用: e('標示腹直肌鞘構造改變的界線，是描述腹壁層次與切口、疝位置的重要標誌', 'Marks where the structure of the rectus sheath changes, an important landmark for describing the layers of the wall, incisions and hernias'),
  },
  'external oblique aponeurosis': {
- 附著: e('腹外斜肌的肌腹在腹直肌外緣附近移行為寬闊的腱膜；向內參與腹直肌鞘前層並止於白線，下緣增厚並向內後方捲曲成腹股溝韌帶，連於前上髂棘與恥骨粗隆之間', 'The fleshy part of external oblique turns into a broad aponeurosis near the lateral border of rectus abdominis; medially it forms part of the anterior rectus sheath and ends at the linea alba, and its lower border thickens and curls inward to form the inguinal ligament between the anterior superior iliac spine and the pubic tubercle'),
+ 附著: e('腹外斜肌的肌腹在腹直肌外緣附近移行為寬闊的腱膜；向內參與腹直肌鞘前層並止於白線，下緣增厚並向內後方捲曲成腹股溝韌帶，連於前上髂棘與恥骨結節之間', 'The fleshy part of external oblique turns into a broad aponeurosis near the lateral border of rectus abdominis; medially it forms part of the anterior rectus sheath and ends at the linea alba, and its lower border thickens and curls inward to form the inguinal ligament between the anterior superior iliac spine and the pubic tubercle'),
  毗鄰: e('淺面是淺筋膜與皮膚，深面是腹內斜肌；髂腹股溝神經走在其深面；近恥骨處腱膜纖維分開形成淺腹股溝環', 'In front are the superficial fascia and skin, behind is internal oblique; the ilioinguinal nerve runs deep to it; near the pubis its fibres part to form the superficial inguinal ring'),
  作用: e('構成腹直肌鞘前層與腹股溝管前壁，並把腹外斜肌的收縮力傳到白線與骨盆', 'Forms the anterior layer of the rectus sheath and the anterior wall of the inguinal canal, and transmits the pull of external oblique to the linea alba and the pelvis'),
  },
@@ -2266,9 +2266,9 @@ Object.assign(CARD_EXTRAS, {
  作用: e('構成腹直肌鞘後層的主要成分（弓狀線以上），把腹橫肌的束腹作用傳到白線', 'The main component of the posterior rectus sheath above the arcuate line, carrying the girdle-like action of transversus abdominis to the linea alba'),
  },
  'inguinal ligament': {
- 附著: e('腹外斜肌腱膜下緣增厚並向內後方捲曲而成的纖維帶，外側附於前上髂棘，內側附於恥骨粗隆，整體呈向下凸的弧形', 'A fibrous band formed by the thickened lower border of the external oblique aponeurosis curling inward and backward; fixed laterally to the anterior superior iliac spine and medially to the pubic tubercle, curved with its convexity downward'),
+ 附著: e('腹外斜肌腱膜下緣增厚並向內後方捲曲而成的纖維帶，外側附於前上髂棘，內側附於恥骨結節，整體呈向下凸的弧形', 'A fibrous band formed by the thickened lower border of the external oblique aponeurosis curling inward and backward; fixed laterally to the anterior superior iliac spine and medially to the pubic tubercle, curved with its convexity downward'),
  毗鄰: e('上方是腹股溝管；腹內斜肌與腹橫肌的下緣部分起自其外側部；深面有髂腰肌、股神經與股血管下行入大腿；下方連接闊筋膜；內側端向後折返形成腔隙韌帶', 'Above it lies the inguinal canal, with parts of internal oblique and transversus abdominis arising from its lateral part; underneath it the iliopsoas, the femoral nerve and the femoral vessels pass into the thigh; the fascia lata is attached below, and its medial end turns backward as the lacunar ligament'),
- 作用: e('分隔腹部與大腿，構成腹股溝管的底，並為腹壁肌肉與大腿筋膜的附著線；前上髂棘與恥骨聯合連線的中點（腹股溝中點）是定位股動脈的標誌；腹股溝疝在恥骨粗隆的上內側、股疝在其下外側', 'Separates the abdomen from the thigh, forms the floor of the inguinal canal and is an attachment line for abdominal muscles and the fascia of the thigh; the midpoint between the anterior superior iliac spine and the pubic symphysis locates the femoral artery; an inguinal hernia lies superomedial to the pubic tubercle and a femoral hernia inferolateral to it'),
+ 作用: e('分隔腹部與大腿，構成腹股溝管的底，並為腹壁肌肉與大腿筋膜的附著線；前上髂棘與恥骨聯合連線的中點（腹股溝中點）是定位股動脈的標誌；腹股溝疝在恥骨結節的上內側、股疝在其下外側', 'Separates the abdomen from the thigh, forms the floor of the inguinal canal and is an attachment line for abdominal muscles and the fascia of the thigh; the midpoint between the anterior superior iliac spine and the pubic symphysis locates the femoral artery; an inguinal hernia lies superomedial to the pubic tubercle and a femoral hernia inferolateral to it'),
  },
  'lacunar ligament': {
  附著: e('腹股溝韌帶內側端向後、向下折返形成的三角形扇狀纖維，附於恥骨線（恥骨梳）；外側緣游離，呈凹形', 'Triangular fan of fibres formed where the medial end of the inguinal ligament turns backward and downward to attach to the pectineal line of the pubis; its lateral edge is free and concave'),
@@ -2301,7 +2301,7 @@ Object.assign(CARD_EXTRAS, {
  作用: e('與外側腳共同圍成淺腹股溝環，讓精索或子宮圓韌帶由此離開腹股溝管', 'With the lateral crus it bounds the superficial inguinal ring, through which the spermatic cord or round ligament leaves the inguinal canal'),
  },
  'lateral crus of superficial inguinal ring': {
- 附著: e('淺腹股溝環的外下緣，由腹外斜肌腱膜增厚形成，附著於恥骨粗隆，與腹股溝韌帶的內側端相連', 'The lower lateral margin of the superficial inguinal ring, a thickening of the external oblique aponeurosis attached to the pubic tubercle and continuous with the medial end of the inguinal ligament'),
+ 附著: e('淺腹股溝環的外下緣，由腹外斜肌腱膜增厚形成，附著於恥骨結節，與腹股溝韌帶的內側端相連', 'The lower lateral margin of the superficial inguinal ring, a thickening of the external oblique aponeurosis attached to the pubic tubercle and continuous with the medial end of the inguinal ligament'),
  毗鄰: e('位於精索（女性為子宮圓韌帶）的外下方，精索由其上方跨過；內側與內側腳之間有腳間纖維相連', 'Lies inferolateral to the spermatic cord (round ligament of the uterus in women), which rests on it; intercrural fibres join it to the medial crus'),
  作用: e('與內側腳共同圍成淺腹股溝環，並承托通過此環的精索或子宮圓韌帶', 'With the medial crus it bounds the superficial inguinal ring and supports the spermatic cord or round ligament passing through it'),
  },
@@ -2326,7 +2326,7 @@ Object.assign(CARD_EXTRAS, {
  附著肌肉: e('腹直肌、橫膈胸骨部與胸橫肌；白線以其為上端附著', 'Rectus abdominis, the sternal part of the diaphragm and transversus thoracis; the linea alba is attached to it above'),
  },
  'pubic symphysis': {
- 主要標誌: e('左右恥骨體在中線以纖維軟骨性的恥骨間盤連接；其外上方是恥骨脊與恥骨粗隆，下方兩側恥骨下支圍成恥骨弓', 'The bodies of the two pubic bones meet in the midline through a fibrocartilaginous interpubic disc; the pubic crest and pubic tubercle lie lateral and above it, and the two inferior pubic rami below form the subpubic arch'),
+ 主要標誌: e('左右恥骨體在中線以纖維軟骨性的恥骨間盤連接；其外上方是恥骨脊與恥骨結節，下方兩側恥骨下支圍成恥骨弓', 'The bodies of the two pubic bones meet in the midline through a fibrocartilaginous interpubic disc; the pubic crest and pubic tubercle lie lateral and above it, and the two inferior pubic rami below form the subpubic arch'),
  相關關節: e('屬軟骨聯合（纖維軟骨關節），由恥骨上韌帶與恥骨弓狀韌帶加固；構成骨盆環的前方連接，妊娠期會變得較鬆動', 'A cartilaginous joint (symphysis) strengthened by the superior pubic and arcuate pubic ligaments; it closes the pelvic ring in front and loosens during pregnancy'),
  附著肌肉: e('腹直肌與錐狀肌；鄰近的恥骨體與恥骨下支上有長收肌、短收肌、股薄肌與恥骨直腸肌附著', 'Rectus abdominis and pyramidalis; on the adjacent pubic body and inferior ramus attach adductor longus, adductor brevis, gracilis and puborectalis'),
  },
@@ -3023,8 +3023,8 @@ Object.assign(CARD_EXTRAS, {
     附著肌肉: e('坐骨粗隆：半腱肌、股二頭肌長頭、半膜肌、大收肌（後部）、下孖肌；粗隆外側部：方形股肌；坐骨棘：上孖肌、尾骨肌與肛提肌；閉孔邊緣：閉孔內肌、閉孔外肌；坐骨枝：坐骨海綿體肌、會陰深橫肌', 'Ischial tuberosity: semitendinosus, long head of biceps femoris, semimembranosus, the hamstring part of adductor magnus and inferior gemellus; its lateral part: quadratus femoris; ischial spine: superior gemellus, coccygeus and levator ani; margin of the obturator foramen: obturator internus and externus; ramus: ischiocavernosus and deep transverse perineal muscle'),
   },
   'pubis': {
-    主要標誌: e('髖骨前下方的一塊，由構成髖臼前部的恥骨上枝、位於中線旁的恥骨體與向下後外方延伸的恥骨下枝組成；上枝上緣為恥骨梳線，體上緣為恥骨脊，脊的外側端為恥骨粗隆，體的內側面為與對側相接的聯合面；上、下枝與坐骨共同圍成閉孔', 'The anteroinferior part of the hip bone, made of the superior ramus that forms the front of the acetabulum, the body beside the midline and the inferior ramus that runs backward and outward; the upper border of the superior ramus is the pecten pubis, the upper border of the body is the pubic crest ending laterally in the pubic tubercle, and the medial surface of the body is the symphyseal surface meeting its fellow; the rami and the ischium bound the obturator foramen'),
-    相關關節: e('左右恥骨體構成恥骨聯合（軟骨聯合）；上枝參與髖臼前部（髖關節），在髂恥隆凸處與髂骨相接；下枝與坐骨枝癒合；腹股溝韌帶內側端附於恥骨粗隆，恥骨梳韌帶沿恥骨梳線走行', 'The two pubic bodies form the pubic symphysis (a cartilaginous joint); the superior ramus takes part in the front of the acetabulum (hip joint) and meets the ilium at the iliopubic eminence; the inferior ramus fuses with the ischial ramus; the inguinal ligament attaches medially to the pubic tubercle and the pectineal ligament runs along the pecten pubis'),
+    主要標誌: e('髖骨前下方的一塊，由構成髖臼前部的恥骨上枝、位於中線旁的恥骨體與向下後外方延伸的恥骨下枝組成；上枝上緣為恥骨梳線，體上緣為恥骨脊，脊的外側端為恥骨結節，體的內側面為與對側相接的聯合面；上、下枝與坐骨共同圍成閉孔', 'The anteroinferior part of the hip bone, made of the superior ramus that forms the front of the acetabulum, the body beside the midline and the inferior ramus that runs backward and outward; the upper border of the superior ramus is the pecten pubis, the upper border of the body is the pubic crest ending laterally in the pubic tubercle, and the medial surface of the body is the symphyseal surface meeting its fellow; the rami and the ischium bound the obturator foramen'),
+    相關關節: e('左右恥骨體構成恥骨聯合（軟骨聯合）；上枝參與髖臼前部（髖關節），在髂恥隆凸處與髂骨相接；下枝與坐骨枝癒合；腹股溝韌帶內側端附於恥骨結節，恥骨梳韌帶沿恥骨梳線走行', 'The two pubic bodies form the pubic symphysis (a cartilaginous joint); the superior ramus takes part in the front of the acetabulum (hip joint) and meets the ilium at the iliopubic eminence; the inferior ramus fuses with the ischial ramus; the inguinal ligament attaches medially to the pubic tubercle and the pectineal ligament runs along the pecten pubis'),
     附著肌肉: e('腹直肌、錐狀肌、聯合肌腱（恥骨脊與恥骨梳線內側）；恥骨肌（恥骨梳線）；長收肌、短收肌、股薄肌、大收肌（體與下枝前面）；閉孔外肌、閉孔內肌（閉孔邊緣）；恥骨直腸肌與恥骨尾骨肌（體後面）', 'Rectus abdominis, pyramidalis and the conjoint tendon (pubic crest and medial pecten); pectineus (pecten pubis); adductor longus, adductor brevis, gracilis and adductor magnus (front of body and inferior ramus); obturator externus and internus (margin of the foramen); puborectalis and pubococcygeus (back of the body)'),
   },
   'obturator foramen': {
@@ -3049,7 +3049,7 @@ Object.assign(CARD_EXTRAS, {
   },
   'anterior superior iliac spine': {
     主要標誌: e('髂脊前端圓鈍的突起，位於髂骨前緣上方，是腹股溝外側的骨性標誌，體表容易摸到；其下方有一個淺切跡，再往下為髂前下棘；外股皮神經從其內側附近穿出至大腿', 'The rounded projection at the front end of the iliac crest at the top of the anterior border of the ilium, an easily palpated bony landmark on the lateral side of the groin; a shallow notch lies below it, then the anterior inferior iliac spine, and the lateral femoral cutaneous nerve passes close to its medial side'),
-    相關關節: e('不構成關節；腹股溝韌帶外側端附於此，向內止於恥骨粗隆；與恥骨聯合上緣的連線的中點為股動脈的定位參考', 'Not a joint; the lateral end of the inguinal ligament attaches here and runs to the pubic tubercle, and the midpoint between it and the pubic symphysis is the surface guide to the femoral artery'),
+    相關關節: e('不構成關節；腹股溝韌帶外側端附於此，向內止於恥骨結節；與恥骨聯合上緣的連線的中點為股動脈的定位參考', 'Not a joint; the lateral end of the inguinal ligament attaches here and runs to the pubic tubercle, and the midpoint between it and the pubic symphysis is the surface guide to the femoral artery'),
     附著肌肉: e('縫匠肌（起於前上髂棘與其下切跡上部）、闊筋膜張肌（起於其後方的髂脊外唇與附近）；腹外斜肌止於鄰近的髂脊前部，腹內斜肌與腹橫肌起於髂脊前三分之二', 'Sartorius (from the spine and the upper part of the notch below it) and tensor fasciae latae (from the outer lip of the crest just behind it); external oblique inserts on, and internal oblique and transversus abdominis arise from, the anterior part of the crest nearby'),
   },
   'anterior inferior iliac spine': {
@@ -3098,7 +3098,7 @@ Object.assign(CARD_EXTRAS, {
     附著肌肉: e('臀小肌起於其上方、臀前線與本線之間的髂骨外面；線下方的髖臼上方溝有股直肌反折頭', 'Gluteus minimus arises from the outer ilium above it, between the anterior gluteal line and this line; the groove above the acetabulum below it gives origin to the reflected head of rectus femoris'),
   },
   'body of pubis': {
-    主要標誌: e('恥骨位於中線旁的扁厚部分，向外上連恥骨上枝、向下後連恥骨下枝；上緣為恥骨脊，脊的外側端為恥骨粗隆；內側面為恥骨聯合面，前面粗糙，後面光滑並朝向骨盆，與膀胱相鄰', 'The flattened thick part of the pubis beside the midline, continuing upward and outward as the superior ramus and downward and backward as the inferior ramus; its upper border is the pubic crest ending laterally in the pubic tubercle, its medial face is the symphyseal surface, and its front surface is rough while the back surface is smooth, faces the pelvis and lies next to the bladder'),
+    主要標誌: e('恥骨位於中線旁的扁厚部分，向外上連恥骨上枝、向下後連恥骨下枝；上緣為恥骨脊，脊的外側端為恥骨結節；內側面為恥骨聯合面，前面粗糙，後面光滑並朝向骨盆，與膀胱相鄰', 'The flattened thick part of the pubis beside the midline, continuing upward and outward as the superior ramus and downward and backward as the inferior ramus; its upper border is the pubic crest ending laterally in the pubic tubercle, its medial face is the symphyseal surface, and its front surface is rough while the back surface is smooth, faces the pelvis and lies next to the bladder'),
     相關關節: e('左右恥骨體在中線構成恥骨聯合（軟骨聯合），由恥骨上韌帶與恥骨下韌帶加固；與髂骨、坐骨在髖臼處原有 Y 形軟骨相接', 'The two bodies form the pubic symphysis at the midline (a cartilaginous joint) strengthened by the superior and inferior pubic ligaments; it meets the ilium and ischium at the acetabulum in the Y-shaped cartilage of the young pelvis'),
     附著肌肉: e('前面：長收肌、短收肌、股薄肌與閉孔外肌；上緣：腹直肌與錐狀肌；後面：恥骨直腸肌、恥骨尾骨肌（肛提肌）與閉孔內肌', 'Front surface: adductor longus, adductor brevis, gracilis and obturator externus; upper border: rectus abdominis and pyramidalis; back surface: puborectalis and pubococcygeus (levator ani) and obturator internus'),
   },
@@ -3108,22 +3108,22 @@ Object.assign(CARD_EXTRAS, {
     附著肌肉: e('關節面本身沒有肌肉附著；前方有腹直肌、錐狀肌與腹外斜肌腱膜的纖維交織，周圍的恥骨體上有長收肌、股薄肌附著', 'No muscle attaches to the articular surface itself; in front, fibres of rectus abdominis, pyramidalis and the external oblique aponeurosis interlace, and adductor longus and gracilis attach to the surrounding body'),
   },
   'pubic crest': {
-    主要標誌: e('恥骨體上緣的粗糙稜線，從外側的恥骨粗隆向內延伸到恥骨聯合面上緣；外側接恥骨梳線，內側端靠近中線，是體表恥骨聯合上方可摸到的骨緣', 'The rough ridge along the upper border of the pubic body running from the pubic tubercle laterally to the upper edge of the symphyseal surface medially; the pecten pubis continues from it laterally, and its medial end near the midline can be felt above the pubic symphysis'),
-    相關關節: e('位於恥骨聯合上方；恥骨上韌帶沿其上緣走行，腹股溝韌帶附於其外側端的恥骨粗隆，腔隙韌帶向外延伸至恥骨梳線', 'It lies above the pubic symphysis; the superior pubic ligament runs along its upper edge, the inguinal ligament attaches to the pubic tubercle at its lateral end, and the lacunar ligament extends laterally to the pecten pubis'),
+    主要標誌: e('恥骨體上緣的粗糙稜線，從外側的恥骨結節向內延伸到恥骨聯合面上緣；外側接恥骨梳線，內側端靠近中線，是體表恥骨聯合上方可摸到的骨緣', 'The rough ridge along the upper border of the pubic body running from the pubic tubercle laterally to the upper edge of the symphyseal surface medially; the pecten pubis continues from it laterally, and its medial end near the midline can be felt above the pubic symphysis'),
+    相關關節: e('位於恥骨聯合上方；恥骨上韌帶沿其上緣走行，腹股溝韌帶附於其外側端的恥骨結節，腔隙韌帶向外延伸至恥骨梳線', 'It lies above the pubic symphysis; the superior pubic ligament runs along its upper edge, the inguinal ligament attaches to the pubic tubercle at its lateral end, and the lacunar ligament extends laterally to the pecten pubis'),
     附著肌肉: e('腹直肌（外側腱起自恥骨脊，內側腱交織於恥骨聯合前方）、錐狀肌；腹內斜肌與腹橫肌的聯合肌腱附於恥骨脊與恥骨梳線內側', 'Rectus abdominis (its lateral tendon from the crest and its medial tendon interlacing in front of the symphysis) and pyramidalis; the conjoint tendon of internal oblique and transversus abdominis attaches to the crest and the medial part of the pecten'),
   },
   'superior pubic ramus': {
-    主要標誌: e('恥骨自體部向外上、後方伸出的一段，連到髖臼前部並與髂骨在髂恥隆凸處會合；上面為恥骨梳線，內側端連恥骨體（上緣有恥骨脊與恥骨粗隆），下面有閉孔溝與閉孔嵴，構成閉孔上緣', 'The part of the pubis passing from the body outward, upward and backward to the front of the acetabulum, meeting the ilium at the iliopubic eminence; its upper surface is the pecten pubis, its medial end joins the body (with the pubic crest and tubercle on its upper border), and its lower surface carries the obturator groove and crest, forming the upper border of the obturator foramen'),
+    主要標誌: e('恥骨自體部向外上、後方伸出的一段，連到髖臼前部並與髂骨在髂恥隆凸處會合；上面為恥骨梳線，內側端連恥骨體（上緣有恥骨脊與恥骨結節），下面有閉孔溝與閉孔嵴，構成閉孔上緣', 'The part of the pubis passing from the body outward, upward and backward to the front of the acetabulum, meeting the ilium at the iliopubic eminence; its upper surface is the pecten pubis, its medial end joins the body (with the pubic crest and tubercle on its upper border), and its lower surface carries the obturator groove and crest, forming the upper border of the obturator foramen'),
     相關關節: e('外側端參與髖臼前部（髖關節），並在髂恥隆凸與髂骨相接；內側經恥骨體連到恥骨聯合；恥骨梳韌帶沿其上緣走行，恥股韌帶附於其下面', 'Its outer end takes part in the front of the acetabulum (hip joint) and meets the ilium at the iliopubic eminence; medially it continues through the body to the pubic symphysis; the pectineal ligament runs along its upper edge and the pubofemoral ligament attaches to its lower surface'),
     附著肌肉: e('恥骨肌（恥骨梳線）；腰小肌肌腱止於恥骨梳線；閉孔外肌與閉孔內肌起於其下面的閉孔邊緣；腹內斜肌與腹橫肌的聯合肌腱附著於其內側的梳線', 'Pectineus (pecten pubis); the tendon of psoas minor inserts on the pecten; obturator externus and internus arise from the margin of the obturator foramen below it; the conjoint tendon of internal oblique and transversus abdominis attaches to the medial part of the pecten'),
   },
   'pecten pubis': {
-    主要標誌: e('恥骨上枝上面的銳利稜線，從髂恥隆凸向內前延伸到恥骨粗隆；與髂骨弓狀線相連成界線，構成骨盆入口外側緣的前段，並是骨盆緣的一部分', 'The sharp ridge on the upper surface of the superior pubic ramus running from the iliopubic eminence inward and forward to the pubic tubercle; it continues the arcuate line of the ilium into the linea terminalis, forming the front part of the side of the pelvic inlet'),
+    主要標誌: e('恥骨上枝上面的銳利稜線，從髂恥隆凸向內前延伸到恥骨結節；與髂骨弓狀線相連成界線，構成骨盆入口外側緣的前段，並是骨盆緣的一部分', 'The sharp ridge on the upper surface of the superior pubic ramus running from the iliopubic eminence inward and forward to the pubic tubercle; it continues the arcuate line of the ilium into the linea terminalis, forming the front part of the side of the pelvic inlet'),
     相關關節: e('恥骨梳韌帶（庫柏韌帶）沿其全長附著，腔隙韌帶由腹股溝韌帶內側端反折附於其內側段；不構成關節', 'The pectineal (Cooper) ligament is attached along its length, and the lacunar ligament reflects from the medial end of the inguinal ligament onto its medial part; it is not a joint'),
     附著肌肉: e('恥骨肌起於梳線及其前方的骨面；腰小肌肌腱止於其上；腹內斜肌與腹橫肌的聯合肌腱附於其內側段', 'Pectineus arises from the ridge and the bone in front of it; the tendon of psoas minor inserts on it; the conjoint tendon of internal oblique and transversus abdominis attaches to its medial part'),
   },
   'obturator crest': {
-    主要標誌: e('恥骨上枝下面的銳利稜線，從恥骨粗隆延伸到髖臼切跡，形成閉孔上緣的前緣；其後方是閉孔溝，兩者合組閉孔上緣的骨性結構', 'The sharp ridge on the lower surface of the superior pubic ramus running from the pubic tubercle to the acetabular notch, forming the front margin of the upper edge of the obturator foramen; the obturator groove lies behind it, and together they make the bony upper edge of the foramen'),
+    主要標誌: e('恥骨上枝下面的銳利稜線，從恥骨結節延伸到髖臼切跡，形成閉孔上緣的前緣；其後方是閉孔溝，兩者合組閉孔上緣的骨性結構', 'The sharp ridge on the lower surface of the superior pubic ramus running from the pubic tubercle to the acetabular notch, forming the front margin of the upper edge of the obturator foramen; the obturator groove lies behind it, and together they make the bony upper edge of the foramen'),
     相關關節: e('恥股韌帶起自閉孔嵴與恥骨上枝，向外下融入髖關節囊前下部；閉孔膜附於閉孔邊緣', 'The pubofemoral ligament arises from the crest and the superior pubic ramus and blends with the front lower part of the hip joint capsule; the obturator membrane attaches to the margin of the foramen'),
     附著肌肉: e('閉孔外肌起於閉孔邊緣的外面（含此嵴）；閉孔內肌起於邊緣內面；恥骨肌不附於此，位於其上方的梳線', 'Obturator externus arises from the outer side of the margin (including this crest) and obturator internus from the inner side; pectineus does not attach here but to the pecten above'),
   },
@@ -3351,7 +3351,7 @@ Object.assign(CARD_EXTRAS, {
  位置: e('股鞘最內側的小腔室，長約 1 至 2 公分，由股環向下延伸到隱靜脈裂孔附近，位於股靜脈的內側', 'The most medial compartment of the femoral sheath, about 1 to 2 cm long, extending down from the femoral ring toward the saphenous opening, medial to the femoral vein'),
  邊界: e('上口為股環：前方是腹股溝韌帶，後方是恥骨梳韌帶與恥骨肌筋膜，內側是腔隙韌帶，外側是股靜脈；管壁由股鞘構成', 'The upper opening is the femoral ring: the inguinal ligament in front, the pectineal ligament and pectineal fascia behind, the lacunar ligament medially and the femoral vein laterally; the walls are formed by the femoral sheath'),
  內容物: e('疏鬆的脂肪、淋巴管與一個深腹股溝淋巴結（克洛凱淋巴結）；沒有血管或神經', 'Loose fat, lymphatic vessels and a deep inguinal lymph node (node of Cloquet); no vessels or nerves'),
- 臨床意義: e('是股疝的出口：腸管或網膜由股環擠入此管，疝囊位於恥骨粗隆的外下方；股環邊緣堅硬，容易發生嵌頓與絞窄，女性較常見', 'The route of a femoral hernia: bowel or omentum is pushed into the canal through the femoral ring, with the sac appearing below and lateral to the pubic tubercle; the rigid margins of the ring make incarceration and strangulation likely, and it is commoner in women'),
+ 臨床意義: e('是股疝的出口：腸管或網膜由股環擠入此管，疝囊位於恥骨結節的外下方；股環邊緣堅硬，容易發生嵌頓與絞窄，女性較常見', 'The route of a femoral hernia: bowel or omentum is pushed into the canal through the femoral ring, with the sac appearing below and lateral to the pubic tubercle; the rigid margins of the ring make incarceration and strangulation likely, and it is commoner in women'),
  },
  "mcburney's point": {
  位置: e('體表投影的標誌點，在右髂前上棘與臍的連線上，距髂前上棘約三分之一處（外三分之一與內三分之二交界）', 'A surface landmark on the line from the right anterior superior iliac spine to the umbilicus, about one-third of the way from the spine (junction of the lateral third and medial two-thirds)'),
@@ -5842,7 +5842,7 @@ Object.assign(CARD_EXTRAS, {
   },
   'superior pubic ligament': {
     所屬關節: e('恥骨聯合', 'Pubic symphysis'),
-    附著與連結: e('位於恥骨聯合上方的厚纖維帶，向兩側延伸，連接兩側恥骨嵴與恥骨粗隆', 'A thick fibrous band on the upper side of the pubic symphysis, extending to each side to join the pubic crests and pubic tubercles'),
+    附著與連結: e('位於恥骨聯合上方的厚纖維帶，向兩側延伸，連接兩側恥骨嵴與恥骨結節', 'A thick fibrous band on the upper side of the pubic symphysis, extending to each side to join the pubic crests and pubic tubercles'),
     功能: e('加強恥骨聯合的上面，限制兩側恥骨向上與向前分離', 'Strengthens the upper side of the pubic symphysis and limits upward and forward separation of the pubic bones'),
   },
   'inferior pubic ligament': {
