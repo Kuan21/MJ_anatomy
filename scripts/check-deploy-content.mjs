@@ -6,6 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const root = new URL('../', import.meta.url).pathname, problems = [];
+// the folder of the built site to scan: `dist` (the GitHub Pages build) unless a folder is given, e.g. `dist-cf` (the Cloudflare build)
+const SERVED = process.argv[2] ?? 'dist';
 const rel = f => path.relative(root, f);
 const BOOKS = /Netter|Moore[’']?s|Clinically Oriented|Gray[’']?s Anatomy for Students|Drake et al|Grant[’']?s|Sobotta|Rohen|Gilroy|Standring|Prometheus|Elsevier|Atlas of Human Anatomy|GROSS_SOURCE|NETTER_/i;
 const TEXT = /\.(json|md|txt|html|js|css|ts|tsx|mjs|svg)$/;
@@ -18,7 +20,7 @@ function* walk(dir) {
 }
 // 1a. served files (public/, and dist/ after a build)
 let served = 0;
-for (const dir of ['public', 'dist']) for (const f of walk(path.join(root, dir))) {
+for (const dir of ['public', SERVED]) for (const f of walk(path.join(root, dir))) {
   if (!TEXT.test(f) || fs.statSync(f).size > 30e6) continue;
   served++;
   const m = BOOKS.exec(fs.readFileSync(f, 'utf8'));
@@ -50,7 +52,7 @@ for (const dir of ['app', 'components', 'lib', 'hooks', 'web']) for (const f of 
 for (const f of imported) if (!ALLOWED_DOCS.has(f)) problems.push(`${f}: imported by the app, so it would be bundled into the site, but it is not on the allowlist`);
 // 2b. files made from the notes or the course summary never sit in public/ or dist/
 const NOTE_FILES = ['neuro-notes.json', 'neuro-notes-curation.json', 'neuro-notes-vs-model.md', 'curriculum-terms.json', 'glossary.json', 'paokao-checklist.json', 'paokao-names.json', 'paokao-audit.json', 'paokao-audit.md', 'heart-checklist.json', 'course-notes-source.md', 'naming-report.md'];
-for (const dir of ['public', 'dist']) for (const f of walk(path.join(root, dir))) if (NOTE_FILES.includes(path.basename(f))) problems.push(`${rel(f)}: a notes/summary file is served`);
+for (const dir of ['public', SERVED]) for (const f of walk(path.join(root, dir))) if (NOTE_FILES.includes(path.basename(f))) problems.push(`${rel(f)}: a notes/summary file is served`);
 // 2c. build and deploy paths: vite copies public/ only, the Pages artifact is dist/ only
 const vite = fs.readFileSync(path.join(root, 'vite.config.ts'), 'utf8');
 if (!/publicDir:\s*path\('\.\/public'\)/.test(vite)) problems.push('vite.config.ts: publicDir is not ./public');

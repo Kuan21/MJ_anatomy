@@ -9,7 +9,7 @@ const setupPage = read('app/quiz/setup-page.tsx'), page = read('app/quiz/page.ts
 assert.ok(!/題目範圍/.test(setupPage) && !/只考摘要/.test(setupPage), 'the Quiz setup page has no second range control');
 assert.ok(!/quiz-scope-field/.test(page) && !/data-scope=/.test(page) && !/只考摘要/.test(page), 'the single-region Quiz page has no second range control');
 assert.ok(/ExtendedToggle/.test(setupPage) && /ExtendedToggle/.test(page), 'both keep 「包括延伸範圍」');
-assert.ok(!/ExtendedToggle/.test(exam.replace(/import[^\n]*\n/g, '')), 'the mock exam has no 「包括延伸範圍」 tick (it asks the default range only, whatever the tick says)');
+assert.ok(!/ExtendedToggle/.test(exam.replace(/import[^\n]*\n/g, '')) || /<ExtendedToggle[^\n]*groupsOnly/.test(exam), 'the mock exam has no single 「包括延伸範圍」 tick; only the head and neck groups (groupsOnly), all off by default');
 assert.match(exam, /模擬考試只出預設範圍的構造/, 'the exam setup says what it asks');
 assert.match(exam, /extended: false/, 'the exam pool is always the default range');
 
