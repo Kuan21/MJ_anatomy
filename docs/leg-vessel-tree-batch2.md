@@ -20,7 +20,7 @@
 | Genicular anastomosis, inferior arc<br>膝關節動脈網下弧 | 膝下內側動脈，終止於膝下外側動脈 | 0.8→0.8 | 接到另一條血管 | L 87／R 81 |
 | Genicular anastomosis, medial link<br>膝關節動脈網內側連結 | 膝上內側動脈，終止於膝下內側動脈 | 0.8→0.8 | 接到另一條血管 | L 51／R 51 |
 | Genicular anastomosis, lateral link<br>膝關節動脈網外側連結 | 膝上外側動脈，終止於膝下外側動脈 | 0.8→0.8 | 接到另一條血管 | L 24／R 24 |
-| Anterior tibial recurrent artery<br>脛前返動脈 | 脛前動脈 | 1.6→0.8 | 末端（收細） | L 87／R 84 |
+| Anterior tibial recurrent artery<br>脛前返動脈 | 脛前動脈 | 1.6→0.8 | 末端（收細） | L 186／R 198 |
 
 ## 建法
 
