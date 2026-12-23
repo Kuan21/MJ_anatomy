@@ -33,3 +33,16 @@ export function freeAreaBesideRails(free:{left:number;right:number;top:number;bo
  }
  return out;
 }
+
+/** The box of a region view (a region button of the atlas, many parts): the parts the view is about, plus the parts that are drawn around them, so nothing of what is on the screen is cut at the edge.
+ * The hip bones belong to the picture of the pelvic organs, the ribs to the picture of the chest, though neither is among the parts of the region. A drawn part counts when its middle lies in the box of the region
+ * grown by `grow` of its size on every side, and when it is not much taller than the region (the long bones of the legs and the arms run on far beyond a region; they are cut by the edge on purpose). */
+export function regionFrameBox(focus:Box3,drawn:Box3[],grow=.3,tall=1.8){
+ const size=focus.getSize(new Vector3()),around=focus.clone().expandByVector(size.clone().multiplyScalar(grow)),out=focus.clone(),mid=new Vector3(),extent=new Vector3();
+ for(const b of drawn){
+  if(b.isEmpty()||!around.containsPoint(b.getCenter(mid)))continue;
+  if(b.getSize(extent).y>size.y*tall)continue;
+  out.union(b);
+ }
+ return out;
+}

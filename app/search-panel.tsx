@@ -4,6 +4,7 @@ import {Button} from '@/components/ui/button';
 import {Combobox,ComboboxInput,ComboboxContent,ComboboxList,ComboboxItem,ComboboxEmpty} from '@/components/ui/combobox';
 import type {Concept} from './anatomy';
 import {scopeOf} from './mj-scope';
+import {ORGAN_TITLES} from './organ/organ-ids';
 import {querySearchIndex,type SearchEntry} from './mj-search';
 import {relatedResults,relatedRows,isCerebellar,CEREBELLAR_TAG_EN,CEREBELLAR_TAG_ZH,RELATED_NOTE_EN,RELATED_NOTE_ZH} from './mj-related-search';
 
@@ -14,6 +15,8 @@ if(typeof window!=='undefined')(window as unknown as {__mjSearchMetrics:typeof s
 const keep=(list:number[],value:number)=>{list.push(value);if(list.length>400)list.shift();};
 const SUGGESTIONS=['heart','brain','liver','stomach','spleen','pancreas','urinary bladder','trachea'];
 /** What a result outside the atlas concepts is: the search index marks nerves, joint tissues, brain structures, neck vessels and special regions. */
+/** Where a structure of an organ detail mode is drawn: 「在器官詳細模式：胃」 (the eye and the ear have their own modes). */
+const organLabel=(organ?:string)=>`在器官詳細模式：${organ==='eye'?'眼':organ==='ear'?'耳':ORGAN_TITLES[organ as keyof typeof ORGAN_TITLES]??'器官'}`;
 const KIND_ZH:Record<string,string>={nerve:'神經',joint:'關節組織',brain:'腦',vessel:'血管',space:'特殊區域',heart:'心臟'};
 
 interface Props{index:SearchEntry[]|null;onChoose:(concept:Concept)=>void;onClose:()=>void}
@@ -50,7 +53,7 @@ function SearchPanel({index,onChoose,onClose}:Props){
     onCompositionStart={()=>{composing.current=true;clearTimeout(timer.current);}} onCompositionEnd={e=>{composing.current=false;commit((e.target as HTMLInputElement).value);}}/>
    <ComboboxContent className="anatomy-search-results"><ComboboxEmpty>{index?'找不到符合的構造，請換個寫法或輸入更少的字。':'正在建立搜尋索引…'}</ComboboxEmpty>
     {related&&<div className="search-related-note" role="note"><p>{RELATED_NOTE_ZH}<br/>{RELATED_NOTE_EN}</p><p className="search-related-reason">{related.related.reasonZh}<br/>{related.related.reasonEn}</p></div>}
-    <ComboboxList>{(e:SearchEntry)=><ComboboxItem key={e.concept.id} value={e}><span className="search-result-name">{e.english}{e.chinese&&<small>{e.chinese}</small>}</span>{related&&isCerebellar(e)&&<span className="search-region-tag" title={CEREBELLAR_TAG_EN}>{CEREBELLAR_TAG_ZH} {CEREBELLAR_TAG_EN}</span>}{scopeOf(e.concept.name,e.concept.elements)==='summary'&&<span className="scope-tag" title="範圍：摘要">摘要</span>}<span className="small-number">{e.kind?KIND_ZH[e.kind]??e.kind:`${e.concept.elements.length} 件`}</span></ComboboxItem>}</ComboboxList>
+    <ComboboxList>{(e:SearchEntry)=><ComboboxItem key={e.concept.id} value={e}><span className="search-result-name">{e.english}{e.chinese&&<small>{e.chinese}</small>}</span>{related&&isCerebellar(e)&&<span className="search-region-tag" title={CEREBELLAR_TAG_EN}>{CEREBELLAR_TAG_ZH} {CEREBELLAR_TAG_EN}</span>}{scopeOf(e.concept.name,e.concept.elements)==='summary'&&<span className="scope-tag" title="範圍：摘要">摘要</span>}<span className="small-number">{e.kind==='organ'?organLabel(e.organ):e.kind?KIND_ZH[e.kind]??e.kind:`${e.concept.elements.length} 件`}</span></ComboboxItem>}</ComboboxList>
    </ComboboxContent></Combobox>
   <p className="search-note" role="status">{index&&deferred.trim()&&!rows.length?'找不到符合的構造。可以試試英文名、中文名、不加左右，或輸入更少的字；腦部構造請在腦部詳細模式搜尋。':query?`最多顯示 ${SEARCH_LIMIT} 筆；輸入更多字可找到較小的構造。`:'可先搜尋主要器官，或輸入任何構造的中文或英文名稱。'}</p></section>;
 }

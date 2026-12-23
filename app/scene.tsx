@@ -16,7 +16,7 @@ import {createAssetQueue} from './asset-queue';
 import {structureProfile} from './mj-structure-info';
 import {prepareSurfaceNormals,updateSurfaceNormals} from './surface-normals';
 import {PointerTap} from './pointer-tap';
-import {focusFrame,freeAreaBesideRails} from './camera-framing';
+import {focusFrame,freeAreaBesideRails,regionFrameBox} from './camera-framing';
 import {hoverNameShown} from './hover-labels';
 import {indexArray,normalArray,positionArray} from './stream-geometry';
 import {CAMERA_TWEEN_MS,tweenProgress} from './camera-tween';
@@ -1475,6 +1475,8 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
     if(s.cameraFocusRange){const rg=s.cameraFocusRange;box.union(new T.Box3(new T.Vector3(rg.c[0]-rg.r,rg.c[1]-rg.r,rg.c[2]-rg.r),new T.Vector3(rg.c[0]+rg.r,rg.c[1]+rg.r,rg.c[2]+rg.r)));}
     if(s.cameraFocusNerve)for(const o of nerveMeshes){if(((o.userData.mjExactName as string|undefined)||o.name)===s.cameraFocusNerve){o.updateWorldMatrix(true,false);box.union(new T.Box3().setFromObject(o));}}
     if(s.cameraFocusNerve)for(const r of [...supplementaryJoints.rows,...cervicalVessels.rows]){if(r.mesh.name===s.cameraFocusNerve){r.mesh.updateWorldMatrix(true,false);box.union(new T.Box3().setFromObject(r.mesh));}}
+    // on a portrait screen a region (many parts) is framed with what is drawn around it, so the bones beside the organs and the ribs of the chest are not cut at the edge (regionFrameBox)
+    if(!box.isEmpty()&&camera.aspect<1&&el.clientWidth>=768&&wanted.size>12&&!s.cameraFocusRange&&!s.cameraFocusNerve){const drawn:T.Box3[]=[];atlas.parts.forEach((p,i)=>{if(wanted.has(p.id)||data[i*4+3]<.5)return;const mesh=pickers[i];if(mesh)drawn.push((mesh.geometry.boundingBox??bounds[i]).clone().applyMatrix4(mesh.matrixWorld));});box.copy(regionFrameBox(box,drawn));}
     if(!box.isEmpty()){
      lastFocusBox=box.clone();
      const center=box.getCenter(new T.Vector3()),dir=s.cameraFocusRange?new T.Vector3(...s.cameraFocusRange.dir).normalize():s.cameraFocusDir?new T.Vector3(...s.cameraFocusDir).normalize():camera.position.clone().sub(controls.target).normalize();
