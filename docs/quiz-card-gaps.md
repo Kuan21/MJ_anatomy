@@ -117,17 +117,17 @@
 - 足背靜脈弓（Dorsal venous arch of left foot）：缺 來源、走向、主要分支、引流範圍
 - 脛前靜脈（anterior tibial vein）：缺 來源、走向、主要分支、引流範圍
 - 股深靜脈（deep femoral vein）：缺 來源、走向、主要分支、引流範圍
-- 穿靜脈群（set of perforating veins）：缺 來源、走向、主要分支、引流範圍
+- 穿靜脈群（Set of left perforating veins）：缺 來源、走向、主要分支、引流範圍
 - 大隱靜脈（great saphenous vein）：缺 來源、走向、主要分支、引流範圍
 - 膝靜脈（genicular vein）：缺 來源、走向、主要分支、引流範圍
-- 足底靜脈弓屬支（tributary of plantar venous arch）：缺 來源、走向、主要分支、引流範圍
+- 足底靜脈弓屬支（Tributary of left plantar venous arch）：缺 來源、走向、主要分支、引流範圍
 - 膕靜脈（popliteal vein）：缺 來源、走向、主要分支、引流範圍
 - 脛後靜脈（posterior tibial vein）：缺 來源、走向、主要分支、引流範圍
-- 足底趾靜脈群（set of plantar digital veins）：缺 來源、走向、主要分支、引流範圍
+- 足底趾靜脈群（Set of left plantar digital veins）：缺 來源、走向、主要分支、引流範圍
 - 小隱靜脈（small saphenous vein）：缺 來源、走向、主要分支、引流範圍
 - 足底靜脈弓（Plantar venous arch of left foot）：缺 來源、走向、主要分支、引流範圍
 - 腓靜脈（fibular vein）：缺 來源、走向、主要分支、引流範圍
-- 背側趾靜脈群（set of dorsal digital veins）：缺 來源、走向、主要分支、引流範圍
+- 背側趾靜脈群（Set of left dorsal digital veins）：缺 來源、走向、主要分支、引流範圍
 - 背側蹠骨靜脈（dorsal metatarsal vein）：缺 來源、走向、主要分支、引流範圍
 - 旋股外側靜脈（lateral circumflex femoral vein）：缺 來源、走向、主要分支、引流範圍
 - 旋股內側靜脈（medial circumflex femoral vein）：缺 來源、走向、主要分支、引流範圍
@@ -346,7 +346,7 @@
 - 第一掌側總指動脈（first common palmar digital artery）：缺 來源、走向、主要分支、供應範圍
 - 第二掌側總指動脈（second common palmar digital artery）：缺 來源、走向、主要分支、供應範圍
 - 第三掌側總指動脈（third common palmar digital artery）：缺 來源、走向、主要分支、供應範圍
-- 背側指（趾）動脈群（set of dorsal digital arteries）：缺 來源、走向、主要分支、供應範圍
+- 背側指（趾）動脈群（Set of left dorsal digital arteries）：缺 來源、走向、主要分支、供應範圍
 - 胸肩峰動脈胸肌支（Pectoral branch of left thoraco-acromial artery）：缺 來源、走向、主要分支、供應範圍
 - 肱深動脈中副支（Middle collateral branch of left deep brachial artery）：缺 來源、走向、主要分支、供應範圍
 - 食指內側掌側固有指動脈（Medial proper palmar digital artery of left index finger）：缺 來源、走向、主要分支、供應範圍
@@ -355,7 +355,7 @@
 - 小指外側掌側固有指動脈（Lateral proper palmar digital artery of left little finger）：缺 來源、走向、主要分支、供應範圍
 - 第四掌側總指動脈（fourth common palmar digital artery）：缺 來源、走向、主要分支、供應範圍
 - 拇主要動脈（arteria princeps pollicis）：缺 來源、走向、主要分支、供應範圍
-- 背側掌骨動脈群（set of dorsal metacarpal arteries）：缺 來源、走向、主要分支、供應範圍
+- 背側掌骨動脈群（Set of right dorsal metacarpal arteries）：缺 來源、走向、主要分支、供應範圍
 - 中指內側掌側固有指動脈（Medial proper palmar digital artery of right middle finger）：缺 來源、走向、主要分支、供應範圍
 - 無名指內側掌側固有指動脈（Medial proper palmar digital artery of right ring finger）：缺 來源、走向、主要分支、供應範圍
 - 上尺側副動脈（superior ulnar collateral artery）：缺 來源、走向、主要分支、供應範圍
@@ -859,7 +859,7 @@
 
 - 環咽韌帶（cricopharyngeal ligament）：缺 所屬關節、附著與連結、功能
 
-### 特殊空間與孔：1 / 4 項資料完整
+### 特殊空間與孔：2 / 5 項資料完整
 
 - 頸後三角（posterior triangle of the neck）：缺 位置
 - 頸動脈三角（carotid triangle）：缺 位置
@@ -992,7 +992,7 @@
 
 - 環咽韌帶（cricopharyngeal ligament）：缺 所屬關節、附著與連結、功能
 
-### 特殊空間與孔：1 / 4 項資料完整
+### 特殊空間與孔：2 / 5 項資料完整
 
 - 頸後三角（posterior triangle of the neck）：缺 位置
 - 頸動脈三角（carotid triangle）：缺 位置
@@ -1125,7 +1125,7 @@
 
 - 環咽韌帶（cricopharyngeal ligament）：缺 所屬關節、附著與連結、功能
 
-### 特殊空間與孔：1 / 4 項資料完整
+### 特殊空間與孔：2 / 5 項資料完整
 
 - 頸後三角（posterior triangle of the neck）：缺 位置
 - 頸動脈三角（carotid triangle）：缺 位置

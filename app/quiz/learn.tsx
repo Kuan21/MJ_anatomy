@@ -1,5 +1,5 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
-import {AlertCircle, ArrowLeft, ArrowRight, Check, CheckCircle2, Eye, Layers, Lock, Maximize2, Play, RotateCcw, Target, XCircle} from 'lucide-react';
+import {AlertCircle, ArrowLeft, ArrowRight, Check, CheckCircle2, Eye, Layers, Lock, Maximize2, Pause, Play, RotateCcw, Target, XCircle} from 'lucide-react';
 import {FOCUS_COUNT_LEARN, QUIZ_CATEGORIES, QUIZ_REGIONS, categoryOf, type QuizCatalogue, type SceneFocus, type QuizRegionId, type QuizSettings, type QuizStructure} from './catalogue';
 import {AnswerCard, Name, QuizScene} from './parts';
 import {structureCard} from './card';
@@ -15,6 +15,7 @@ import {ExtendedToggle} from './setup-parts';
 import {useCatalogue} from './use-catalogue';
 import type {QuizView} from './viewer';
 import {useAutoZoom} from './auto-zoom';
+import {TOUR_STEP_MS, hasTour, loadTourOn, saveTourOn, tourHidden, tourOtherSides, tourMove, laterParts} from './tour';
 import './quiz.css';
 
 const STEPS: {id: LessonStep; zh: string; en: string; kicker: string}[] = [
@@ -36,6 +37,8 @@ interface Run {
   firsts: {id: string; ok: boolean}[];
   requeued: boolean;
   done?: {correct: number; total: number; passed: boolean; wrongIds: string[]};
+  /** The anatomy tour at the start of a chapter (按章節): on while it plays; the lesson is on its 認識 step underneath and goes on with it when the tour is over or skipped. */
+  tour?: {playing: boolean};
 }
 interface Answer {pickedId: string | null; ok: boolean; relation?: 'typed-part' | 'typed-whole'}
 
@@ -74,6 +77,8 @@ function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: Quiz
   // 按類型 (the lessons cut by the kind of structure) or 按章節 (the lessons cut by dissection chapter, regions with a chapter table only); the two keep their own progress
   const chaptered = hasChapters(regionId), [mapMode, setMapModeState] = useState<'type' | 'chapter'>(() => chaptered ? loadMapMode(regionId) : 'type');
   const setMapMode = (mode: 'type' | 'chapter') => {setMapModeState(mode); saveMapMode(regionId, mode);};
+  const [tourOn, setTourOnState] = useState(loadTourOn);
+  const setTourOn = (on: boolean) => {setTourOnState(on); saveTourOn(on);};
   const typeLessons = useMemo(() => buildLessons(catalogue, settings), [catalogue, settings]);
   const chapterLessons = useMemo(() => chaptered ? buildChapterLessons(catalogue, settings) : [], [catalogue, settings, chaptered]);
   const lessons = mapMode === 'chapter' && chapterLessons.length ? chapterLessons : typeLessons;
@@ -121,7 +126,7 @@ function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: Quiz
   const startLesson = (lesson: Lesson) => {
     setProgress(p => {const next = markStarted(p, keyOf(lesson), today); saveProgress(regionId, next); return next;});
     const picked = pickSides(lesson.items, roundSeed(lesson));
-    begin({kind: 'lesson', lesson, title: {en: lesson.en, zh: lesson.zh}, step: 'know', queue: picked, picked, pos: 0, firsts: [], requeued: false});
+    begin({kind: 'lesson', lesson, title: {en: lesson.en, zh: lesson.zh}, step: 'know', queue: picked, picked, pos: 0, firsts: [], requeued: false, ...(tourOn && hasTour(lesson) ? {tour: {playing: true}} : {})});
   };
   /** Skip the two learning steps: straight to the pass test (same 80 % bar, spaced review and weak marks). A retest uses a new seed so the order differs. */
   const startTest = (lesson: Lesson, retest = false) => {
@@ -166,8 +171,19 @@ function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: Quiz
     setFlagged(flaggedOf(regionId));
   };
   const go = (r: Run, patch: Partial<Run>, first: string) => {prepare(structures.get(first)); setRun({...r, ...patch});};
+  // ---- 解剖導覽 (the tour at the start of a chapter) ----
+  const endTour = () => {if (run?.tour) go(run, {tour: undefined, pos: 0}, run.queue[0]);};
+  const tourBy = (direction: 1 | -1) => {
+    if (!run?.tour) return;
+    const move = tourMove(run.pos, run.queue.length, direction);
+    if (move.done) return endTour();
+    if (move.pos !== run.pos) go(run, {pos: move.pos}, run.queue[move.pos]);
+  };
+  const tourPlay = (playing: boolean) => setRun(r => r?.tour ? {...r, tour: {playing}} : r);
+  const tourRef = useRef(tourBy); tourRef.current = tourBy;
   const next = () => {
     if (!run) return;
+    if (run.tour) return tourBy(1);
     if (run.step === 'know') {
       if (run.pos + 1 < run.queue.length) return go(run, {pos: run.pos + 1}, run.queue[run.pos + 1]);
       const queue = seededShuffle(run.picked ?? run.lesson!.ids, `${regionId}:${run.lesson!.key}:practice`);
@@ -184,6 +200,12 @@ function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: Quiz
     }
     finish(run);
   };
+  // the tour goes on by itself a few seconds after a structure is shown (and not before the structure is drawn)
+  useEffect(() => {
+    if (!run?.tour?.playing || !shown) return;
+    const timer = window.setTimeout(() => tourRef.current(1), TOUR_STEP_MS);
+    return () => window.clearTimeout(timer);
+  }, [run?.tour?.playing, questionKey, shown]); // eslint-disable-line react-hooks/exhaustive-deps
   // Enter moves on
   useEffect(() => {
     if (!run || run.done || (run.step !== 'know' && !answer)) return;
@@ -223,17 +245,21 @@ function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: Quiz
   // ---- lesson play ----
   if (run && target) {
     const step = STEPS.find(s => s.id === run.step)!, category = QUIZ_CATEGORIES.find(c => c.id === categoryOf(target));
-    const know = run.step === 'know', stepNo = STEPS.indexOf(step);
-    const hide = autoHidden(regionId, catalogue, target);
+    const know = run.step === 'know', touring = !!run.tour;
+    // the chapter's first part has a fourth, first step: the anatomy tour
+    const steps = run.kind === 'lesson' && (touring || (hasTour(run.lesson) && tourOn)) ? [{id: 'tour' as const, zh: '解剖導覽'}, ...STEPS] : STEPS;
+    const stepNo = touring ? 0 : steps.findIndex(s => s.id === run.step);
+    const hide = [...autoHidden(regionId, catalogue, target), ...(touring ? [...tourHidden(run.queue, run.pos, sidesOf), ...tourOtherSides(run.queue, run.pos, sidesOf), ...laterParts(run.lesson, chapterLessons, sidesOf)] : [])];
     // 認識: nothing is picked, so the scene is the target, the bones and the structures nearest to the target; the practice step (where every candidate must be there) is brought into memory meanwhile
-    const focus: SceneFocus | undefined = know ? {count: FOCUS_COUNT_LEARN} : undefined, knowNext = know && run.pos + 1 < run.queue.length;
+    const focus: SceneFocus | undefined = know ? {count: FOCUS_COUNT_LEARN, ...(touring ? {keep: run.lesson!.items.flatMap(i => i.ids)} : {})} : undefined, knowNext = know && run.pos + 1 < run.queue.length;
     const last = run.pos + 1 >= run.queue.length, goesOn = !(last && (run.step === 'test' || run.requeued || !run.firsts.some(f => !f.ok)));
     return <>
       <LearnHeader regionId={regionId} right={<button data-slot="quiz-button" className="quiz-quiet" onClick={leave}>離開關卡 <ArrowLeft size={16}/></button>}/>
       <div className={`quiz-play-layout is-lesson ${know ? 'is-naming' : ''}`} data-step={run.step}>
         <section className="quiz-stage" aria-label="3D 模型">
-          <QuizScene key={sceneRetry} catalogue={catalogue} view={{key: questionKey, target, section: 'all', side: target.side === 'left' || target.side === 'right' ? target.side : settings.side, answered: !!answer, pickedId: answer?.pickedId ?? null, hidden: hide.length ? [...hidden, ...hide] : hidden, context, peeling, command, mode: know ? 'name' : 'find', clarity: .45, only: false, highlightIds: [], progressive: true, focus, next: nextTarget ? {catalogue, target: nextTarget, focus: knowNext ? focus : undefined, warm: know ? target : undefined} : know ? {catalogue, target, focus, warm: target} : undefined, lesson: know ? {seed: `${regionId}:${target.id}`, apart: false} : undefined, zoom: know ? 'target' : autoZoom ? 'area' : undefined}}
+          <QuizScene key={sceneRetry} catalogue={catalogue} view={{key: questionKey, target, section: 'all', side: target.side === 'left' || target.side === 'right' ? target.side : settings.side, answered: !!answer, pickedId: answer?.pickedId ?? null, hidden: hide.length ? [...hidden, ...hide] : hidden, context, peeling, command, mode: know ? 'name' : 'find', clarity: .45, only: false, highlightIds: [], progressive: true, focus, next: nextTarget ? {catalogue, target: nextTarget, focus: knowNext ? focus : undefined, warm: know ? target : undefined} : know ? {catalogue, target, focus, warm: target} : undefined, lesson: know ? {seed: `${regionId}:${target.id}`, apart: false} : undefined, zoom: know ? 'target' : autoZoom ? 'area' : undefined, fly: touring ? 'previous' : undefined}}
             onReady={(key, value) => setReadiness({key, ready: value})} onShown={(key, value) => setSeen({key, shown: value})} onProgress={(loaded, total) => setLoad({loaded, total})} onError={setError} onPick={choose} onMessage={setMessage}/>
+          {touring && shown && <div className="tour-label" role="status" aria-live="polite"><Name structure={target}/><small>{run.pos + 1} / {run.queue.length}</small></div>}
           <div className="quiz-stage-caption"><span>{region.label}</span><span>{category?.label} · {target.side === 'midline' ? '中線' : target.side === 'right' ? '右側' : '左側'}</span></div>
           <div className="quiz-view-buttons" aria-label="模型視角"><button data-slot="quiz-button" onClick={() => changeView('front')}>前面</button><button data-slot="quiz-button" onClick={() => changeView('back')}>後面</button><button data-slot="quiz-button" onClick={() => changeView('side')}>側面</button>
             {regionId === 'lung' || regionId === 'brain' ? <button data-slot="quiz-button" onClick={() => changeView('medial')}>內側面</button> : null}
@@ -242,16 +268,19 @@ function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: Quiz
           {!shown && !error && <div className="quiz-loading" role="status"><span className="quiz-spinner"/><strong>載入本題模型</strong><small>{load.loaded} / {load.total || '…'} 個模型套件</small></div>}
           {shown && !ready && !error && <div className="quiz-loading-chip" role="status"><span className="quiz-spinner"/>其餘構造載入中 {load.loaded} / {load.total}</div>}
           {error && <div className="quiz-model-error" role="alert"><strong>暫時未能作答</strong><p>{error}</p><button data-slot="quiz-button" className="quiz-primary" onClick={() => {setError(''); setReadiness({key: '', ready: false}); setSceneRetry(n => n + 1);}}>重新載入模型</button></div>}
-          <div className="quiz-stage-hint">{know ? '紫色標示的是這個構造 · 拖曳旋轉 · 滾輪／雙指縮放' : answer ? '可旋轉模型，對照正確位置' : peeling ? '移開遮擋中：點選構造會暫時隱藏，不計分' : '拖曳旋轉 · 滾輪／雙指縮放 · 點選作答'}</div>
+          <div className="quiz-stage-hint">{touring ? (run.tour!.playing ? '解剖導覽播放中 · 可暫停、上一步、下一步或略過' : '已暫停 · 拖曳旋轉 · 按「播放」繼續') : know ? '紫色標示的是這個構造 · 拖曳旋轉 · 滾輪／雙指縮放' : answer ? '可旋轉模型，對照正確位置' : peeling ? '移開遮擋中：點選構造會暫時隱藏，不計分' : '拖曳旋轉 · 滾輪／雙指縮放 · 點選作答'}</div>
         </section>
 
         <aside className="quiz-question-card" aria-label="學習關卡" data-target={target.id} data-step={run.step}>
           <div className="quiz-progress-label"><span>{run.title.zh}</span><b>{Math.min(run.pos + 1, run.queue.length)} <span>/ {run.queue.length}</span></b></div>
           <progress className="quiz-progress" value={know ? run.pos + 1 : run.pos + (answer ? 1 : 0)} max={run.queue.length} aria-label="本步驟進度"/>
-          {run.kind === 'lesson' && <ol className="lesson-rounds" aria-label="三個步驟">{STEPS.map((s, n) => <li key={s.id} className={n === stepNo ? 'is-now' : n < stepNo ? 'is-done' : ''} aria-current={n === stepNo ? 'step' : undefined}>{n < stepNo ? <Check size={12}/> : <b>{n + 1}</b>}{s.zh}</li>)}</ol>}
+          {run.kind === 'lesson' && <ol className="lesson-rounds" aria-label={`${steps.length === 4 ? '四' : '三'}個步驟`}>{steps.map((s, n) => <li key={s.id} className={n === stepNo ? 'is-now' : n < stepNo ? 'is-done' : ''} aria-current={n === stepNo ? 'step' : undefined}>{n < stepNo ? <Check size={12}/> : <b>{n + 1}</b>}{s.zh}</li>)}</ol>}
           {run.step === 'practice' && run.requeued && run.pos >= run.queue.length - run.firsts.filter(f => !f.ok).length && <p className="lesson-again" role="status"><RotateCcw size={13}/> 剛才答錯的構造再出現一次</p>}
-          <div className="quiz-question-heading"><span className="quiz-kicker">{answer ? 'ANSWER · 答案' : step.kicker}</span><span className="quiz-system-label" style={{borderColor: category?.color}}>{category?.label}</span></div>
-          {know ? <>
+          <div className="quiz-question-heading"><span className="quiz-kicker">{answer ? 'ANSWER · 答案' : touring ? 'TOUR · 解剖導覽' : step.kicker}</span><span className="quiz-system-label" style={{borderColor: category?.color}}>{category?.label}</span></div>
+          {touring ? <>
+            <h1 className="quiz-target" ref={title} tabIndex={-1}><Name structure={target}/></h1>
+            <p className="lesson-copy-note" role="status" aria-live="polite">由淺到深逐個看：紫色標示的是現在這個構造，已看過的留在畫面上，還沒看的先隱藏。</p>
+          </> : know ? <>
             <h1 className="quiz-target" ref={title} tabIndex={-1}><Name structure={target}/></h1>
             <p className="lesson-copy-note">紫色標示的就是這個構造。看完名稱與重點，再按「下一個」。</p>
             <AnswerCard structure={target} lesson/>
@@ -276,7 +305,12 @@ function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: Quiz
             {answer && (run.step === 'practice' || !answer.ok) && <AnswerCard structure={target} lesson/>}
           </>}
           <div className="quiz-question-actions">
-            {know ? <>
+            {touring ? <div className="tour-controls" role="group" aria-label="解剖導覽控制">
+              <button data-slot="quiz-button" className="quiz-secondary" data-tour="prev" disabled={run.pos === 0} onClick={() => tourBy(-1)}><ArrowLeft size={16}/>上一步</button>
+              <button data-slot="quiz-button" className="quiz-secondary" data-tour="toggle" aria-pressed={!run.tour!.playing} onClick={() => tourPlay(!run.tour!.playing)}>{run.tour!.playing ? <><Pause size={16}/>暫停</> : <><Play size={16}/>播放</>}</button>
+              <button data-slot="quiz-button" className="quiz-primary" data-tour="next" onClick={() => tourBy(1)}>{run.pos + 1 >= run.queue.length ? '開始認識' : '下一步'}<ArrowRight size={18}/></button>
+              <button data-slot="quiz-button" className="quiz-text-button" data-tour="skip" onClick={endTour}>略過導覽</button>
+            </div> : know ? <>
               <button data-slot="quiz-button" className="quiz-secondary" disabled={run.pos === 0} onClick={() => go(run, {pos: run.pos - 1}, run.queue[run.pos - 1])}><ArrowLeft size={16}/>上一個</button>
               <button data-slot="quiz-button" className="quiz-primary" onClick={next}>{last ? (run.kind === 'lesson' ? '開始練習' : '完成') : '下一個'}<ArrowRight size={18}/></button>
             </> : answer ? <button data-slot="quiz-button" className="quiz-primary" onClick={next}>{!last ? '下一題' : goesOn ? '進入過關測驗' : '查看成績'}<ArrowRight size={18}/></button>
@@ -298,6 +332,7 @@ function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: Quiz
         <p>每關三步：<b>認識</b>（逐個看位置與重點）→ <b>練習</b>（在模型上找，有提示）→ <b>過關測驗</b>（沒有提示，答對 80% 以上解鎖下一關）。</p>
         {chaptered && <div className="learn-map-mode quiz-segmented" role="group" aria-label="關卡排法"><button data-slot="quiz-button" data-map-mode="type" aria-pressed={mapMode === 'type'} onClick={() => setMapMode('type')}>按類型</button><button data-slot="quiz-button" data-map-mode="chapter" aria-pressed={mapMode === 'chapter'} onClick={() => setMapMode('chapter')}>按章節</button></div>}
         {mapMode === 'chapter' && lessons === chapterLessons && <p className="lesson-hub-note">按解剖實習的次序分章，只含預設範圍；進度與「按類型」分開記。</p>}
+        {mapMode === 'chapter' && lessons === chapterLessons && <label className="quiz-context-toggle learn-tour-toggle"><input type="checkbox" checked={tourOn} onChange={e => setTourOn(e.target.checked)}/>每章開頭先看解剖導覽（由淺到深逐個結構）</label>}
         <p className="lesson-hub-total"><b>{lessons.length} 關 · 已過關 {passedCount}</b></p>
       </div>
       <div className="lesson-hub-extra">
