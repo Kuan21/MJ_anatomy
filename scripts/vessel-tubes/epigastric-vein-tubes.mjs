@@ -5,8 +5,8 @@
 //   - runs up beside the superior epigastric artery, on its lateral side, a wall's thickness away from it,
 //   - and ends where the internal thoracic vein of its side starts (the vein it drains into); where the atlas has no internal thoracic vein the tube ends in a rounded tip a little above the top of the artery.
 // Reads only the atlas, so it can run in the stream step.
-import {leanWorld, sweepChain} from './leg-artery-tubes.mjs';
-import {centrelineOf} from './leg-centreline.mjs';
+import {leanWorld, sweepChain} from '../lib/leg-artery-tubes.mjs';
+import {centrelineOf} from '../lib/leg-centreline.mjs';
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k], len = a => Math.hypot(a[0], a[1], a[2]);
 const lerp = (a, b, t) => add(mul(a, 1 - t), mul(b, t));
