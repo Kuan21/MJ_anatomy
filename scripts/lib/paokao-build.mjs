@@ -45,6 +45,7 @@ import neckSchematic from '../paokao-structures/neck-schematic.mjs';
 import retropharyngealSpace from '../paokao-structures/retropharyngeal-space.mjs';
 import headSpaces from '../paokao-structures/head-spaces.mjs';
 import headMucosa from '../paokao-structures/head-mucosa.mjs';
+import headSpecialSpaces from '../paokao-structures/head-special-spaces.mjs';
 import headneckGlands from '../paokao-structures/headneck-glands.mjs';
 import headneckNeckParts from '../paokao-structures/headneck-neck-parts.mjs';
 import headneckBellies from '../paokao-structures/headneck-bellies.mjs';
@@ -107,6 +108,7 @@ export function buildAll() {
   lateSpecs.push(...headSpaces(U));   // orbit, cranial fossae, temporal, infratemporal and pterygopalatine fossae (scripts/paokao-structures/head-spaces.mjs): last, so that earlier ids stay as they are
   lateSpecs.push(...lumbarSplanchnic(U, [...specs, ...lateSpecs]));   // lumbar splanchnic nerves L1–L4 (schematic), after the plexuses they join; last so earlier ids stay
   lateSpecs.push(...headMucosa(U, [...specs, ...lateSpecs]));   // palatopharyngeal and palatoglossal arches, aryepiglottic folds, external nose, foramen cecum (scripts/paokao-structures/head-mucosa.mjs), last so earlier ids stay
+  lateSpecs.push(...headSpecialSpaces());   // soft palate, fauces, nasal cavity, laryngeal inlet: special spaces, marker only (scripts/paokao-structures/head-special-spaces.mjs), last so earlier ids stay
   lateSpecs.push(...penileDorsalNerve(U, w, [...specs, ...lateSpecs]));   // left and right dorsal nerve of the penis (male, schematic): from the cut end of the pudendal nerve along the dorsal artery of the penis to the glans (scripts/paokao-structures/penile-dorsal-nerve.mjs), last so earlier ids stay
   for (const s of [...specs, ...lateSpecs]) {
     const pieces = [];

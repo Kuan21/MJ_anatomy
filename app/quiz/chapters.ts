@@ -10,9 +10,11 @@ export interface ChapterDef {id: string; en: string; zh: string; names: readonly
 
 export const ABDOMEN_CHAPTERS: readonly ChapterDef[] = [
   {id: 'anterior-wall', en: 'Anterior abdominal wall', zh: '前腹壁', names: [
-    'rectus abdominis', 'external oblique', 'internal oblique', 'transversus abdominis', 'pyramidalis', 'linea alba', 'rectus sheath', 'semilunar line', 'tendinous intersections',
-    'superior epigastric artery', 'superior epigastric vein', 'inferior epigastric artery', 'inferior epigastric vein', 'superficial epigastric artery', 'superficial epigastric vein',
-    'superficial circumflex iliac artery', 'superficial circumflex iliac vein', 'iliohypogastric nerve', 'ilio-inguinal nerve']},
+    // from the surface to the depth: the vessels of the superficial fascia, the three flat muscles with the nerves between them, the rectus sheath and the rectus with its midline marks, the deep vessels
+    'superficial epigastric artery', 'superficial epigastric vein', 'superficial circumflex iliac artery', 'superficial circumflex iliac vein',
+    'external oblique', 'internal oblique', 'iliohypogastric nerve', 'ilio-inguinal nerve', 'transversus abdominis',
+    'rectus sheath', 'rectus abdominis', 'pyramidalis', 'linea alba', 'semilunar line', 'tendinous intersections',
+    'superior epigastric artery', 'superior epigastric vein', 'inferior epigastric artery', 'inferior epigastric vein']},
   {id: 'inguinal', en: 'Inguinal region (male and female)', zh: '腹股溝區（男、女）', names: [
     'inguinal ligament', 'superficial inguinal ring', 'deep inguinal ring', 'transversalis fascia', 'spermatic cord', 'ductus deferens', 'cremaster', 'cremasteric artery', 'cremasteric vein',
     'pampiniform venous plexus', 'testis', 'epididymis', 'tunica vaginalis', 'tunica albuginea of testis', 'round ligament of uterus',

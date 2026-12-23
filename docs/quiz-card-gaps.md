@@ -866,7 +866,7 @@
 
 - 環咽韌帶（cricopharyngeal ligament）：缺 所屬關節、附著與連結、功能
 
-### 特殊空間與孔：1 / 4 項資料完整
+### 特殊空間與孔：2 / 5 項資料完整
 
 - 頸後三角（posterior triangle of the neck）：缺 位置
 - 頸動脈三角（carotid triangle）：缺 位置
@@ -1006,7 +1006,7 @@
 
 - 環咽韌帶（cricopharyngeal ligament）：缺 所屬關節、附著與連結、功能
 
-### 特殊空間與孔：1 / 4 項資料完整
+### 特殊空間與孔：2 / 5 項資料完整
 
 - 頸後三角（posterior triangle of the neck）：缺 位置
 - 頸動脈三角（carotid triangle）：缺 位置
@@ -1146,7 +1146,7 @@
 
 - 環咽韌帶（cricopharyngeal ligament）：缺 所屬關節、附著與連結、功能
 
-### 特殊空間與孔：1 / 4 項資料完整
+### 特殊空間與孔：2 / 5 項資料完整
 
 - 頸後三角（posterior triangle of the neck）：缺 位置
 - 頸動脈三角（carotid triangle）：缺 位置
