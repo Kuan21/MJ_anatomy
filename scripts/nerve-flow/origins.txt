@@ -1,0 +1,246 @@
+# child < the structure(s) it leaves, counted outwards from the brain and spinal cord (names as in docs/nerve-direction-draft.md, any letter case; both sides alike)
+# @brain, @cord: the central end. A name after "=" is the same structure from another source and is drawn with it.
+# --- cranial
+Olfactory nerve (I) < @brain
+optic tract < @brain
+Optic chiasm < optic tract
+Optic nerve (II) = optic nerve < Optic chiasm
+Oculomotor nerve (III) < @brain
+Superior branch of oculomotor nerve < Oculomotor nerve (III)
+Inferior branch of oculomotor nerve < Oculomotor nerve (III)
+Trochlear nerve (IV) = trochlear nerve < @brain
+Sensory root of trigeminal nerve < @brain
+Motor root of trigeminal nerve < @brain
+Trigeminal nerve (V) < Sensory root of trigeminal nerve, Motor root of trigeminal nerve
+Abducens nerve (VI) < @brain
+Facial nerve (VII) < @brain
+Vestibulocochlear nerve (VIII) < @brain
+Cochlear nerve < Vestibulocochlear nerve (VIII)
+Vestibular nerve < Vestibulocochlear nerve (VIII)
+Glossopharyngeal nerve (IX) < @brain
+Vagus nerve (X) < @brain
+spinal root of accessory nerve < @cord
+Accessory nerve (XI) < @brain, spinal root of accessory nerve
+Hypoglossal nerve (XII) < @brain
+# --- trigeminal
+Ophthalmic nerve < Trigeminal nerve (V)
+frontal nerve < Ophthalmic nerve
+supra-orbital nerve < frontal nerve
+supratrochlear nerve < frontal nerve
+lacrimal nerve < Ophthalmic nerve
+nasociliary nerve < Ophthalmic nerve
+infratrochlear nerve < nasociliary nerve
+anterior ethmoidal nerve < nasociliary nerve
+posterior ethmoidal nerve < nasociliary nerve
+long ciliary nerve < nasociliary nerve
+Communicating branch of nasociliary nerve with ciliary ganglion < nasociliary nerve
+Short ciliary nerve < ciliary ganglion
+Maxillary nerve < Trigeminal nerve (V)
+Meningeal branch of maxillary nerve < Maxillary nerve
+zygomatic nerve < Maxillary nerve
+zygomaticofacial nerve < zygomatic nerve
+zygomaticotemporal nerve < zygomatic nerve
+pterygopalatine nerve < Maxillary nerve
+greater palatine nerve < pterygopalatine ganglion
+lesser palatine nerve < pterygopalatine ganglion
+nasopalatine nerve < pterygopalatine ganglion
+pharyngeal nerve < pterygopalatine ganglion
+Anterior division of mandibular nerve < Trigeminal nerve (V)
+Posterior division of mandibular nerve < Trigeminal nerve (V)
+meningeal branch of mandibular nerve < Trigeminal nerve (V)
+Buccal nerve < Anterior division of mandibular nerve
+auriculotemporal nerve < Posterior division of mandibular nerve
+Lingual nerve < Posterior division of mandibular nerve
+Inferior alveolar nerve < Posterior division of mandibular nerve
+Mental nerve < Inferior alveolar nerve
+Nerve to mylohyoid muscle < Inferior alveolar nerve
+masseteric nerve < Anterior division of mandibular nerve
+deep temporal nerve < Anterior division of mandibular nerve
+nerve to lateral pterygoid < Anterior division of mandibular nerve
+nerve to medial pterygoid < Trigeminal nerve (V)
+# --- facial, autonomic of the head
+geniculate ganglion < Facial nerve (VII)
+Temporal branch of facial nerve < Facial nerve (VII)
+Zygomatic branch of facial nerve < Facial nerve (VII)
+Buccal branch of facial nerve < Facial nerve (VII)
+Marginal mandibular branch of facial nerve < Facial nerve (VII)
+Cervical branch of facial nerve < Facial nerve (VII)
+greater petrosal nerve < geniculate ganglion
+deep petrosal nerve < superior cervical ganglion
+nerve of pterygoid canal < greater petrosal nerve, deep petrosal nerve
+pterygopalatine ganglion < nerve of pterygoid canal
+lesser petrosal nerve < Glossopharyngeal nerve (IX)
+otic ganglion < lesser petrosal nerve
+ciliary ganglion < Inferior branch of oculomotor nerve
+submandibular ganglion < Lingual nerve
+# --- vagus
+superior laryngeal nerve < Vagus nerve (X)
+external branch of superior laryngeal nerve < superior laryngeal nerve
+internal branch of superior laryngeal nerve < superior laryngeal nerve
+recurrent laryngeal nerve < Vagus nerve (X)
+inferior laryngeal nerve < recurrent laryngeal nerve
+Esophageal plexus < Vagus nerve (X)
+Anterior vagal trunk < Esophageal plexus
+Posterior vagal trunk < Esophageal plexus
+# --- spinal nerves, neck
+Anterior root of spinal nerve < @cord
+Posterior root of spinal nerve < @cord
+Spinal ganglion < Posterior root of spinal nerve
+C1..C8 spinal nerve < Anterior root of spinal nerve, Spinal ganglion
+dorsal ramus of C1..C8 spinal nerve < C1..C8 spinal nerve
+Suboccipital nerve < dorsal ramus of C1 spinal nerve
+Greater occipital nerve < dorsal ramus of C2 spinal nerve
+Third occipital nerve < dorsal ramus of C3 spinal nerve
+Lesser occipital nerve < C2 spinal nerve
+Great auricular nerve < C2 spinal nerve, C3 spinal nerve
+transverse cervical nerve < C2 spinal nerve, C3 spinal nerve
+supraclavicular nerves < C3 spinal nerve, C4 spinal nerve
+superior root of ansa cervicalis < C1 spinal nerve, Hypoglossal nerve (XII)
+inferior root of ansa cervicalis < C2 spinal nerve, C3 spinal nerve
+ansa cervicalis < superior root of ansa cervicalis, inferior root of ansa cervicalis
+phrenic nerve < C3 spinal nerve, C4 spinal nerve, C5 spinal nerve
+# --- brachial plexus
+Roots of brachial plexus < C5 spinal nerve, C6 spinal nerve, C7 spinal nerve, C8 spinal nerve
+Superior trunk of brachial plexus < Roots of brachial plexus
+Middle trunk of brachial plexus < Roots of brachial plexus
+Inferior trunk of brachial plexus < Roots of brachial plexus
+Anterior division of superior trunk of brachial plexus < Superior trunk of brachial plexus
+Posterior division of superior trunk of brachial plexus < Superior trunk of brachial plexus
+Anterior division of middle trunk of brachial plexus < Middle trunk of brachial plexus
+Posterior division of middle trunk of brachial plexus < Middle trunk of brachial plexus
+Anterior division of inferior trunk of brachial plexus < Inferior trunk of brachial plexus
+Posterior division of inferior trunk of brachial plexus < Inferior trunk of brachial plexus
+lateral cord of brachial plexus < Anterior division of superior trunk of brachial plexus, Anterior division of middle trunk of brachial plexus
+medial cord of brachial plexus < Anterior division of inferior trunk of brachial plexus
+Posterior cord of brachial plexus < Posterior division of superior trunk of brachial plexus, Posterior division of middle trunk of brachial plexus, Posterior division of inferior trunk of brachial plexus
+Dorsal scapular nerve < Roots of brachial plexus
+Long thoracic nerve < Roots of brachial plexus
+Subclavian nerve < Superior trunk of brachial plexus
+Suprascapular nerve < Superior trunk of brachial plexus
+Lateral pectoral nerve < lateral cord of brachial plexus
+Medial pectoral nerve < medial cord of brachial plexus
+Superior subscapular nerve < Posterior cord of brachial plexus
+Inferior subscapular nerve < Posterior cord of brachial plexus
+Thoracodorsal nerve < Posterior cord of brachial plexus
+Axillary nerve < Posterior cord of brachial plexus
+Muscular branches of axillary nerve < Axillary nerve
+Superior lateral brachial cutaneous nerve < Axillary nerve
+Musculocutaneous nerve < lateral cord of brachial plexus
+Lateral antebrachial cutaneous nerve < Musculocutaneous nerve
+Medial brachial cutaneous nerve < medial cord of brachial plexus
+Medial antebrachial cutaneous nerve < medial cord of brachial plexus
+Anterior branch of medial antebrachial cutaneous nerve < Medial antebrachial cutaneous nerve
+Posterior branch of medial antebrachial cutaneous nerve < Medial antebrachial cutaneous nerve
+intercostobrachial nerve < Intercostal nerves
+lateral root of median nerve < lateral cord of brachial plexus
+medial root of median nerve < medial cord of brachial plexus
+Median nerve < lateral root of median nerve, medial root of median nerve
+Muscular branches of median nerve < Median nerve
+Anterior interosseous nerve of forearm < Median nerve
+Palmar branch of median nerve < Median nerve
+recurrent branch of median nerve < Median nerve
+Common palmar digital branches of median nerve < Median nerve
+Proper palmar digital branches of median nerve < Common palmar digital branches of median nerve
+Communicating branch of median nerve with ulnar nerve < Median nerve
+Ulnar nerve < medial cord of brachial plexus
+Muscular branches of ulnar nerve < Ulnar nerve
+Dorsal branch of ulnar nerve < Ulnar nerve
+Dorsal digital branches of ulnar nerve < Dorsal branch of ulnar nerve
+Palmar branch of ulnar nerve < Ulnar nerve
+Superficial branch of ulnar nerve < Ulnar nerve
+Common palmar digital branches of ulnar nerve < Superficial branch of ulnar nerve
+Proper palmar digital branches of ulnar nerve < Common palmar digital branches of ulnar nerve, Superficial branch of ulnar nerve
+Deep branch of ulnar nerve < Ulnar nerve
+Radial nerve < Posterior cord of brachial plexus
+Muscular branches of radial nerve < Radial nerve
+Inferior lateral brachial cutaneous nerve < Radial nerve
+Posterior antebrachial cutaneous nerve < Radial nerve
+Deep branch of radial nerve < Radial nerve
+Posterior interosseous nerve of forearm < Deep branch of radial nerve
+Superficial branch of radial nerve < Radial nerve
+Dorsal digital branches of radial nerve < Superficial branch of radial nerve
+# --- thorax
+Intercostal nerves < Anterior root of spinal nerve, Spinal ganglion
+subcostal nerve < Anterior root of spinal nerve, Spinal ganglion
+dorsal ramus of thoracic spinal nerve < Anterior root of spinal nerve, Spinal ganglion
+posterior cutaneous branch of dorsal ramus of thoracic spinal nerve < dorsal ramus of thoracic spinal nerve
+# --- lumbar and sacral plexus
+lumbar plexus < Anterior root of spinal nerve, Spinal ganglion
+sacral plexus < Anterior root of spinal nerve, Spinal ganglion, lumbosacral trunk
+lumbosacral trunk < lumbar plexus
+Iliohypogastric nerve < lumbar plexus
+Ilio-inguinal nerve < lumbar plexus
+Genitofemoral nerve < lumbar plexus
+Genital branch of genitofemoral nerve < Genitofemoral nerve
+Femoral branch of genitofemoral nerve < Genitofemoral nerve
+Lateral femoral cutaneous nerve < lumbar plexus
+Femoral nerve < lumbar plexus
+Anterior cutaneous branches of femoral nerve < Femoral nerve
+nerve to vastus medialis < Femoral nerve
+Saphenous nerve < Femoral nerve
+Infrapatellar branch of saphenous nerve < Saphenous nerve
+Medial crural cutaneous branches of saphenous nerve < Saphenous nerve
+Obturator nerve < lumbar plexus
+Anterior branch of obturator nerve < Obturator nerve
+Posterior branch of obturator nerve < Obturator nerve
+accessory obturator nerve < lumbar plexus
+Superior gluteal nerve < sacral plexus
+inferior gluteal nerve < sacral plexus
+Nerve to piriformis muscle < sacral plexus
+nerve to obturator internus < sacral plexus
+Nerve to quadratus femoris muscle < sacral plexus
+Anterior root of posterior femoral cutaneous nerve < sacral plexus
+Posterior root of posterior femoral cutaneous nerve < sacral plexus
+Posterior femoral cutaneous nerve < Anterior root of posterior femoral cutaneous nerve, Posterior root of posterior femoral cutaneous nerve
+Pudendal nerve < sacral plexus
+dorsal nerve of clitoris < Pudendal nerve
+posterior labial nerve < Pudendal nerve
+Sciatic nerve < sacral plexus
+Tibial nerve < Sciatic nerve
+Medial sural cutaneous nerve < Tibial nerve
+lateral sural cutaneous nerve < Common fibular nerve
+Sural communicating branch of common fibular nerve < Common fibular nerve
+Sural nerve < Medial sural cutaneous nerve, Sural communicating branch of common fibular nerve
+lateral dorsal cutaneous nerve < Sural nerve
+Common fibular nerve < Sciatic nerve
+Superficial fibular nerve < Common fibular nerve
+Medial dorsal cutaneous nerve of foot < Superficial fibular nerve
+Intermediate dorsal cutaneous nerve of foot < Superficial fibular nerve
+Dorsal digital branches of superficial fibular nerve < Medial dorsal cutaneous nerve of foot, Intermediate dorsal cutaneous nerve of foot
+Deep fibular nerve < Common fibular nerve
+Muscular branches of deep fibular nerve < Deep fibular nerve
+lateral branch of deep fibular nerve < Deep fibular nerve
+medial branch of deep fibular nerve < Deep fibular nerve
+Dorsal digital branches of deep fibular nerve < medial branch of deep fibular nerve
+Medial plantar nerve < Tibial nerve
+Common plantar digital branches of medial plantar nerve < Medial plantar nerve
+Proper plantar digital branches of medial plantar nerve < Common plantar digital branches of medial plantar nerve
+Lateral plantar nerve < Tibial nerve
+Common plantar digital branches of lateral plantar nerve < Lateral plantar nerve
+Proper plantar digital branches of lateral plantar nerve < Common plantar digital branches of lateral plantar nerve
+# --- autonomic
+white rami communicantes < Intercostal nerves
+Sympathetic trunk < white rami communicantes
+Ganglia of sympathetic trunk < Sympathetic trunk
+Sympathetic nerves < Sympathetic trunk
+inferior cervical ganglion < Sympathetic trunk
+middle cervical ganglion < Sympathetic trunk
+superior cervical ganglion < Sympathetic trunk
+lumbar part of sympathetic trunk < Sympathetic trunk
+sacral sympathetic trunk < lumbar part of sympathetic trunk
+Ganglion impar < sacral sympathetic trunk
+greater splanchnic nerve < Sympathetic trunk
+lesser splanchnic nerve < Sympathetic trunk
+least splanchnic nerve < Sympathetic trunk
+lumbar splanchnic nerves < lumbar part of sympathetic trunk
+sacral splanchnic nerves < sacral sympathetic trunk
+pelvic splanchnic nerves < sacral plexus
+celiac ganglion < greater splanchnic nerve
+superior mesenteric ganglion < lesser splanchnic nerve
+aorticorenal ganglion < lesser splanchnic nerve
+renal ganglion < least splanchnic nerve
+renal plexus < aorticorenal ganglion, renal ganglion
+Aortic plexus < celiac ganglion, superior mesenteric ganglion, lumbar splanchnic nerves
+Superior hypogastric plexus < Aortic plexus, lumbar splanchnic nerves
+hypogastric nerve < Superior hypogastric plexus
+inferior hypogastric plexus < hypogastric nerve, pelvic splanchnic nerves, sacral splanchnic nerves
