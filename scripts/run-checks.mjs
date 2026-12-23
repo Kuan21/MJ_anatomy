@@ -23,7 +23,8 @@ export function readSteps(listName, dir = path.join(root, 'scripts', 'checks')) 
 }
 
 /** The steps that make the generated files every other check reads (and the document list that one check writes): they run in every shard. Everything else is a check that only reads. */
-export const isShared = cmd => !/--check\b/.test(cmd) && /scripts\/prepare-[\w-]+\.mjs|scripts\/step-cache\.mjs|scripts\/list-quiz-card-gaps\.mjs/.test(cmd);
+export const isShared = cmd => (!/--check\b/.test(cmd) && /scripts\/prepare-[\w-]+\.mjs|scripts\/step-cache\.mjs|scripts\/list-quiz-card-gaps\.mjs/.test(cmd)) || /scripts\/list-organ-owners\.mjs/.test(cmd);
+// list-organ-owners.mjs (also with --check) is shared too: it writes .sites-runtime/mj-part-regions.mjs, which scripts/test-joint-anatomy.mjs of `check:motion` reads without making it itself (the sequential run always had it from the checks before).
 /** Seconds a step took in a CI run (scripts/checks/check-weights.json, command → seconds); a step it does not know counts as DEFAULT_WEIGHT. Only used to balance the shards, never to skip anything. */
 export const DEFAULT_WEIGHT = 4;
 export function loadWeights(dir = path.join(root, 'scripts', 'checks'), listName = 'check') {

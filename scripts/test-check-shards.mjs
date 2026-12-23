@@ -29,6 +29,7 @@ assert.equal(DEFAULT_WEIGHT > 0, true);
 assert.equal(isShared('node scripts/prepare-quiz.mjs'), true);
 assert.equal(isShared('node scripts/step-cache.mjs paokao -- node scripts/prepare-paokao.mjs'), true);
 assert.equal(isShared('node scripts/prepare-naming.mjs --check'), false);
+assert.equal(isShared('node scripts/list-organ-owners.mjs --check'), true, 'it writes .sites-runtime/mj-part-regions.mjs that check:motion reads (test-joint-anatomy)');
 assert.equal(isShared('node scripts/test-scene-loading.mjs'), false);
 assert.equal(isShared('node scripts/test-step-cache.mjs'), false, 'a test OF the step cache is a check, not the generator');
 assert.equal(isShared('node scripts/test-prepare-quiz.mjs'), false);
