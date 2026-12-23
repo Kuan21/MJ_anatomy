@@ -22,7 +22,7 @@ import ActiveFilters,{type FilterChip} from './active-filters';
 import {selectOnly,withCameraFocus} from './selection-state';
 import {SelectionToolbar} from './selection-toolbar';
 import {TeachingBar,TeachingLegend} from './teaching-panel';
-import {BloodFlowPanel,useBloodFlow} from './blood-flow/panel';
+import {BloodFlowBar,BloodFlowControls,isFlowOrgan,useBloodFlow} from './blood-flow/panel';
 import './blood-flow/blood-flow.css';
 import {modeById,resolveGroups,teachingContext,teachingScene} from './teaching-modes';
 import type {TeachingModeId,TeachingUi} from './teaching-modes';
@@ -325,8 +325,6 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
   if(id==='isolate')return commitTool(isolateTool,{explode:0});
   if(id==='context'&&atlas)return commitTool(f=>contextTool(f,ids,atlas.parts.map(p=>p.id)));};
  const runToolRef=useRef(runTool);runToolRef.current=runTool;
- // Blood-flow animation: off by default; the switch appears once a region has checked data (public/models/blood-flow/index.json).
- const flow=useBloodFlow(atlas?.parts,state,setState);
  // Teaching modes (head view): one button recolours the whole head-neck view by system; legend and 3D colours share one table. Leaving restores what was shown before.
  const [teach,setTeach]=useState<TeachingUi|null>(null);const teachSnap=useRef<Pick<SceneState,'visible'|'focusParts'|'fadedParts'|'lungTint'|'selected'>|null>(null);
  const headParts=useMemo(()=>{if(!atlas)return[];const ids=new Set(topRegionParts(atlas.parts,'head')??[]);return atlas.parts.filter(p=>ids.has(p.id));},[atlas]);
@@ -418,6 +416,12 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
  // only on this region's structures. ← restores what was shown before the first region was chosen.
  const regionIndex=useMemo(()=>atlas?buildRegionIndex(atlas.parts):null,[atlas]);
  const regionSets=useMemo(()=>atlas&&regionIndex&&GENERIC_REGIONS.includes(topRegion)&&studySide!=='both'?regionMembers(regionIndex,atlas.parts,topRegion as RegionKey,regionSub,studySide):null,[atlas,regionIndex,topRegion,regionSub,studySide]);
+ // Blood-flow animation: off by default; the choice stands in the panel of a region that has checked data (public/models/blood-flow/index.json), never in the whole-body view.
+ const flowOrgans=useMemo(()=>{if(!atlas||!regionIndex||topRegion==='whole'||topRegion==='organs')return [];const key=topRegion as RegionKey,subs=regionDef(key).subs?.filter(x=>x.id!=='wall')??[undefined],ids=new Set(subs.flatMap(x=>regionMembers(regionIndex,atlas.parts,key,x?.id,'both').focus));return atlas.parts.filter(p=>ids.has(p.id)&&isFlowOrgan(p)).map(p=>p.id);},[atlas,regionIndex,topRegion]);
+ const flow=useBloodFlow(atlas?.parts,state,setState,{region:teach||microAtlas||lungView?undefined:topRegion,organs:flowOrgans,settled:progress>=100&&!loadStatus?.busy});
+ const [phone,setPhone]=useState(()=>typeof window!=='undefined'&&!!window.matchMedia?.('(max-width:767px)').matches);
+ useEffect(()=>{const q=window.matchMedia?.('(max-width:767px)');if(!q)return;const f=()=>setPhone(q.matches);q.addEventListener('change',f);return()=>q.removeEventListener('change',f);},[]);
+ const flowMoving=state.explode>0||!!state.bodyMotion||!!Object.keys(state.partTransforms??{}).length;
  const applyRegion=(key:RegionKey,sub:string|undefined,side:'both'|Side,changed=true)=>{
   if(!atlas||!regionIndex)return;
   stopMotionAnimation();requestedPose.current=null;
@@ -591,7 +595,8 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
   <aside className={`left-workspace ${panel==='layers'?'mobile-open':''}`}>
   <section className={`layers-panel glass ${panel==='layers'?'mobile-open':''}`} aria-label="Anatomical layers">
    <Button variant="ghost" className="mobile-only close-systems" onClick={()=>setPanel(null)} aria-label="Close systems"><X size={18}/></Button>
-   {atlas&&!teach&&<BloodFlowPanel flow={flow} parts={atlas.parts} selected={state.selected} sex={state.sex} moving={state.explode>0||!!state.bodyMotion||!!Object.keys(state.partTransforms??{}).length}/>}
+   {atlas&&!teach&&<BloodFlowBar flow={flow} onPick={()=>setPanel(null)}/>}
+   {atlas&&flow.ui&&!phone&&<BloodFlowControls flow={flow} parts={atlas.parts} selected={state.selected} sex={state.sex} moving={flowMoving}/>}
    {topRegion==='head'&&atlas&&<TeachingBar active={teach?.mode??null} onPick={pickTeaching}/>}
    {teach&&<TeachingLegend ui={teach} groups={teachGroups} onChange={setTeach} onExit={leaveTeaching}/>}
    {!teach&&<div className="system-list">
@@ -684,6 +689,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
   </aside>
   <Button variant="ghost" className="mobile-only mobile-system-trigger glass" onClick={()=>{setMobileMotionOpen(false);openPanel('layers');}} aria-label="開啟系統面板"><Layers3 size={18}/> Systems｜系統</Button>
   {!microAtlas&&<Button variant="ghost" className="mobile-only mobile-motion-trigger glass" aria-expanded={mobileMotionOpen} aria-controls="motion-workspace" onClick={()=>{setMobileMotionOpen(v=>!v);setPanel(null);setDetails(false);}}>Tools｜工具 <Activity size={18}/></Button>}
+  {atlas&&flow.ui&&phone&&!microAtlas&&panel===null&&!details&&<BloodFlowControls sheet flow={flow} parts={atlas.parts} selected={state.selected} sex={state.sex} moving={flowMoving}/>}
   {!microAtlas&&!error&&<FoxLoader progress={progress} trouble={(loadStatus?.failed.length??0)>0||(atlas?.unavailable?.length??0)>0}/>}
   {!microAtlas&&!error&&<LoadBar progress={progress} failed={loadStatus?.failed??[]} unavailable={atlas?.unavailable??[]} busy={!!loadStatus?.busy} onRetry={()=>setRetryNonce(n=>n+1)}/>}
   {!microAtlas&&error&&<div className="loading glass error" role="alert"><p>{error}</p><Button variant="ghost" onClick={()=>location.reload()}>重新載入檢視器</Button></div>}

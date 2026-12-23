@@ -95,7 +95,19 @@ flow.update({...play, speed: 3}, .02, every, true, false); assert.ok(Math.abs(fl
 flow.update(paused, .02, id => id !== 'U', true, true); assert.ok(flow.stats().triangles < full, 'a hidden vessel carries no flow');
 assert.equal(flow.update(play, .02, every, false, false), true); assert.equal(flow.stats().on, false); assert.equal(flow.update(play, .02, every, false, false), false, 'a moved joint: hidden and at rest');
 flow.update({...play, restart: 1}, 0, every, true, true); assert.equal(flow.stats().run, 0, 'started again from the source');
+// a slow device: told once, then the flow keeps its speed while the picture is drawn less often
+{ const clock = performance.now.bind(performance); let t = clock(), told = 0; performance.now = () => t; try {
+  const S = new T.Scene(), slow = createFlowOverlay(S), ask = {...play, onSlow: () => told++}, step = (s, ms) => { t += ms; return slow.update(s, ms / 1000, every, true, false); };
+  slow.update(ask, 0, every, true, true); for (let i = 0; i < 80; i++) step(ask, 20); assert.equal(told, 0, 'fast enough: nothing changes');
+  for (let i = 0; i < 80; i++) step(ask, 120); assert.ok(told >= 1, 'a slow device is noticed');
+  const eased = {...play, eased: true}, from = slow.stats().run; let drawn = 0; for (let i = 0; i < 100; i++) if (step(eased, 20)) drawn++;
+  assert.ok(drawn < 30, 'an eased flow asks for fewer pictures'); assert.ok(Math.abs(slow.stats().run - from - 2 * FLOW_SPEED) < 1e-6, 'and keeps its speed'); slow.update(undefined, 0, every, true, true);
+} finally { performance.now = clock; } }
 assert.equal(flow.update(undefined, .02, every, true, false), true); assert.equal(scene.children.length, 0, 'switched off: taken out of the scene');
+// names: one spot per vessel in the middle of its way, the greatest first; a name never covers another or leaves the free part of the picture
+const {nameSpots, placeNames} = await quizModule('app/blood-flow/names.ts'), artPlan = planFlow(art.network), spots = nameSpots(art.network, chainsOf(art.network, artPlan));
+assert.equal(new Set(spots.map(s => s.vessel)).size, spots.length); assert.ok(spots.length > 0 && spots.every((s, i) => !i || spots[i - 1].weight >= s.weight));
+const B = (x, y) => ({x, y, w: 50, h: 20}); assert.deepEqual(placeNames([B(10, 10), B(20, 15), B(100, 10), B(-5, 10), B(10, 60)], {x: 0, y: 0, w: 200, h: 200}, 2), [true, false, true, false, false]);
 
 // 7. every region file on disk is sound, and the switch stays off the page until a region is ready
 const dir = new URL('./blood-flow/data/', import.meta.url), files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json')) : [];

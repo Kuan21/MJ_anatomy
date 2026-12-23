@@ -3,6 +3,9 @@
 import * as T from 'three';
 import {chainsOf, planFlow, type FlowPlan} from './plan';
 import type {FlowNetwork, KindFilter} from './types';
+import {FLOW_COLOURS} from './colours';
+import {createFlowNames, nameSpots, type FlowNameSpot} from './names';
+export {FLOW_COLOURS} from './colours';
 
 /** What the page asks the scene to play; undefined = off (nothing is loaded, built or drawn). */
 export interface BloodFlowState {
@@ -14,7 +17,15 @@ export interface BloodFlowState {
   speed: number;
   /** the flow starts again from the source when this number changes */
   restart: number;
+  /** names beside the vessels, one per vessel of the network; undefined = no names */
+  labels?: {en: string; zh: string}[];
+  /** told once when the picture stays below about 15 frames a second while the flow plays */
+  onSlow?: () => void;
+  /** draw the flow at most 12 times a second (slow devices) */
+  eased?: boolean;
 }
+/** A picture that takes longer than this is slow, and a device is slow when three of four in a row of this many are (one long pause does not count); time between two pictures of an eased flow. */
+export const SLOW_FRAME = .066, SLOW_COUNT = 32, EASED_STEP = 1 / 12;
 
 /** metres per second on the screen at speed 1 (much slower than blood, so that the way can be followed) and the distance between two pulses */
 export const FLOW_SPEED = .045, PULSE_GAP = .022;
@@ -53,14 +64,15 @@ void main() {
   gl_FragColor = vec4(mix(vTint, vec3(1.0), smoothstep(0.55, 1.0, max(body, front)) * 0.8), a);
   #include <colorspace_fragment>
 }`;
-export const FLOW_COLOURS = {artery: '#ff8a5c', vein: '#6fc3ff', portal: '#c9a2ff'} as const;
 
 export interface FlowOverlay {
   /** Follows the request; `shown` tells which meshes are on screen, `still` is true while the body is in its resting pose. Returns true when the picture has to be drawn again. */
   update(state: BloodFlowState | undefined, dt: number, shown: (id: string) => boolean, still: boolean, changed: boolean): boolean;
   /** For the screenshot scripts: the flow after `metres` of way. */
   seek(metres: number): void;
-  stats(): {on: boolean; run: number; length: number; triangles: number; vessels: string[]};
+  stats(): {on: boolean; run: number; length: number; triangles: number; vessels: string[]; names: number};
+  /** Moves the names after the picture was drawn; `selected` are the picked parts. */
+  names(camera: T.PerspectiveCamera, selected: string[]): void;
   resize(height: number, fov: number): void;
   dispose(): void;
 }
@@ -88,13 +100,14 @@ export function ribbons(net: FlowNetwork, plan: FlowPlan) {
   return {position, along, side, radius, arrival, phase, tint, index: Uint32Array.from(index), ranges};
 }
 
-export function createFlowOverlay(scene: T.Object3D): FlowOverlay {
+export function createFlowOverlay(scene: T.Object3D, host?: HTMLElement): FlowOverlay {
   let mesh: T.Mesh<T.BufferGeometry, T.ShaderMaterial> | null = null, plan: FlowPlan | null = null, all: ReturnType<typeof ribbons> | null = null, net: FlowNetwork | null = null;
-  let key = '', shownKey = '', restart = NaN, run = 0, wasVisible = false;
+  let key = '', shownKey = '', restart = NaN, run = 0, wasVisible = false, owed = 0, last = 0, spent = 0, counted = 0, spots: FlowNameSpot[] = [], asked: BloodFlowState | undefined, onScreen: boolean[] = [];
+  const names = host ? createFlowNames(host) : null;
   const uniforms = {run: {value: 0}, gap: {value: PULSE_GAP}, halfPixel: {value: .001}};
-  const drop = () => { if (mesh) { scene.remove(mesh); mesh.geometry.dispose(); mesh.material.dispose(); } mesh = null; plan = null; all = null; net = null; key = shownKey = ''; };
+  const drop = () => { if (mesh) { scene.remove(mesh); mesh.geometry.dispose(); mesh.material.dispose(); } mesh = null; plan = null; all = null; net = null; key = shownKey = ''; spots = []; onScreen = []; owed = last = spent = counted = 0; names?.clear(); };
   const build = (s: BloodFlowState) => {
-    drop(); net = s.network; plan = planFlow(net, {start: s.start, kind: s.kind}); all = ribbons(net, plan);
+    drop(); net = s.network; plan = planFlow(net, {start: s.start, kind: s.kind}); all = ribbons(net, plan); if (names) spots = nameSpots(net, chainsOf(net, plan));
     const g = new T.BufferGeometry();
     for (const [name, array, size] of [['position', all.position, 3], ['along', all.along, 3], ['side', all.side, 1], ['radius', all.radius, 1], ['arrival', all.arrival, 1], ['phase', all.phase, 1], ['tint', all.tint, 3]] as const) g.setAttribute(name, new T.BufferAttribute(array, size));
     mesh = new T.Mesh(g, new T.ShaderMaterial({uniforms, vertexShader: VERTEX, fragmentShader: FRAGMENT, transparent: true, depthWrite: false, side: T.DoubleSide, toneMapped: false}));
@@ -104,13 +117,14 @@ export function createFlowOverlay(scene: T.Object3D): FlowOverlay {
   const filter = (shown: (id: string) => boolean) => {
     if (!mesh || !all || !net) return false;
     const on = net.vessels.map(v => v.parts.some(shown)), k = on.map(x => x ? 1 : 0).join('');
-    if (k === shownKey) return false; shownKey = k;
+    if (k === shownKey) return false; shownKey = k; onScreen = on;
     const keep = all.ranges.filter(r => on[r.vessel]), index = new Uint32Array(keep.reduce((s, r) => s + r.to - r.from, 0)); let o = 0;
     for (const r of keep) { index.set(all.index.subarray(r.from, r.to), o); o += r.to - r.from; }
     mesh.geometry.setIndex(new T.BufferAttribute(index, 1)); return true;
   };
   return {
     update(s, dt, shown, still, changed) {
+      asked = s;
       if (!s) { if (!mesh) return false; drop(); restart = NaN; wasVisible = false; return true; }
       let draw = false; const want = s.network.region + '|' + (s.start ?? '') + '|' + s.kind;
       if (want !== key || s.network !== net) { build(s); key = want; run = 0; draw = true; changed = true; }
@@ -120,15 +134,20 @@ export function createFlowOverlay(scene: T.Object3D): FlowOverlay {
       if (mesh!.visible !== still) mesh!.visible = still;
       if (still !== wasVisible) { wasVisible = still; draw = true; }
       if (s.playing && still && mesh!.geometry.index!.count) {
-        run += dt * s.speed * FLOW_SPEED; draw = true;
+        run += dt * s.speed * FLOW_SPEED; owed += dt;
+        if (!s.eased || owed >= EASED_STEP) { owed = 0; draw = true; }
+        // the time between pictures while it plays
+        const now = performance.now(), took = (now - last) / 1000; last = now;
+        if (!s.onSlow) spent = counted = 0; else { if (took > SLOW_FRAME) spent++; if (++counted === SLOW_COUNT) { if (spent > counted * .75) s.onSlow(); spent = counted = 0; } }
         // once everything flows, whole pulse gaps are taken off so the number stays small and the picture does not jump
         const full = plan!.length + PULSE_GAP; if (run > full + PULSE_GAP * 64) run -= PULSE_GAP * 64;
       }
       uniforms.run.value = run; return draw;
     },
     seek(m) { run = m; uniforms.run.value = m; },
-    stats: () => ({on: !!mesh?.visible, run, length: plan?.length ?? 0, triangles: (mesh?.geometry.index?.count ?? 0) / 3, vessels: plan && net ? plan.vessels.map(i => net!.vessels[i].name) : []}),
+    stats: () => ({on: !!mesh?.visible, run, length: plan?.length ?? 0, triangles: (mesh?.geometry.index?.count ?? 0) / 3, vessels: plan && net ? plan.vessels.map(i => net!.vessels[i].name) : [], names: names?.count() ?? 0}),
+    names(camera, selected) { if (!names) return; if (!asked || !net || !plan || !mesh?.visible) { names.clear(); return; } const picked = new Set(selected), v = net.vessels, start = asked.start; names.update(net, plan, spots, asked.labels, camera, i => v[i].name === start || v[i].parts.some(id => picked.has(id)), i => onScreen[i]); },
     resize(height, fov) { uniforms.halfPixel.value = Math.tan(fov * Math.PI / 360) / Math.max(1, height); },
-    dispose: drop,
+    dispose() { drop(); names?.dispose(); },
   };
 }
