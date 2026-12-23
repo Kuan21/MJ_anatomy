@@ -35,7 +35,7 @@ const NOTE = '示意模型：依周圍結構位置自行建立的薄層，厚度
 export const PREVERTEBRAL = {
   cover: ['Left longus capitis', 'Right longus capitis', 'Superior oblique part of left longus colli', 'Superior oblique part of right longus colli', 'Vertical intermediate part of left longus colli',
     'Vertical intermediate part of right longus colli', 'Inferior oblique part of left longus colli', 'Inferior oblique part of right longus colli', 'Left scalenus anterior', 'Right scalenus anterior',
-    'Left scalenus medius', 'Right scalenus medius', 'Atlas', 'Axis', 'Third cervical vertebra', 'Fourth cervical vertebra', 'Fifth cervical vertebra', 'Sixth cervical vertebra', 'Seventh cervical vertebra', 'First thoracic vertebra', 'Second thoracic vertebra', 'Third thoracic vertebra'],
+    'Left scalenus medius', 'Right scalenus medius', 'Left rectus capitis anterior', 'Right rectus capitis anterior', 'Left rectus capitis lateralis', 'Right rectus capitis lateralis', 'Atlas', 'Axis', 'Third cervical vertebra', 'Fourth cervical vertebra', 'Fifth cervical vertebra', 'Sixth cervical vertebra', 'Seventh cervical vertebra', 'First thoracic vertebra', 'Second thoracic vertebra', 'Third thoracic vertebra'],
   avoid: ['Left common carotid artery', 'Right common carotid artery', 'Left internal carotid artery', 'Right internal carotid artery', 'Left internal jugular vein', 'Right internal jugular vein', 'Esophagus', 'Trachea',
     'Left inferior pharyngeal constrictor', 'Right inferior pharyngeal constrictor', 'Left middle pharyngeal constrictor', 'Right middle pharyngeal constrictor', 'Left superior pharyngeal constrictor', 'Right superior pharyngeal constrictor',
     'Pharyngeal raphe', 'Left inferior thyroid artery', 'Right inferior thyroid artery', 'Thyroid gland', 'Cricoid cartilage', 'Thyroid cartilage', 'Hyoid bone',
@@ -46,8 +46,9 @@ export const PREVERTEBRAL = {
   // underside of the occipital bone above the front of longus capitis, and below the first rib it narrows along the front of the upper thoracic vertebral bodies to about T3
   outline: {edges: ['Left longus capitis', 'Right longus capitis', 'Superior oblique part of left longus colli', 'Superior oblique part of right longus colli', 'Vertical intermediate part of left longus colli',
     'Vertical intermediate part of right longus colli', 'Inferior oblique part of left longus colli', 'Inferior oblique part of right longus colli', 'Left scalenus anterior', 'Right scalenus anterior',
-    'Left scalenus medius', 'Right scalenus medius'], cap: 'Occipital bone', capFront: ['Left longus capitis', 'Right longus capitis'], capGap: .0012, capSigma: .003, margin: .0015, sigma: .009,
-    dy: .002, bottom: 1.384, tipFrom: 1.405, tipWidth: .0035, curve: .004},
+    'Left scalenus medius', 'Right scalenus medius', 'Left rectus capitis anterior', 'Right rectus capitis anterior', 'Left rectus capitis lateralis', 'Right rectus capitis lateralis'],
+    cap: 'Occipital bone', capFront: ['Left longus capitis', 'Right longus capitis', 'Left rectus capitis anterior', 'Right rectus capitis anterior', 'Left rectus capitis lateralis', 'Right rectus capitis lateralis'], capGap: .0012, capSigma: .003, capBone: true, margin: .0015, sigma: .0045,
+    dy: .002, bottom: 1.384, tipFrom: 1.462, tipWidth: .008, curve: .003},
   y: [1.384, 1.575], dy: .002, cols: 36, gap: .0006, thick: .0005, smooth: 12, ease: 8, easePasses: 60,
 };
 export const PRETRACHEAL = {
@@ -128,7 +129,7 @@ export function fasciaDrape(U, {cover, avoid, y: [y0, y1], width, round, dy, col
  *  - top: in each 1 mm column the upper end of the `capFront` meshes (where they attach to the skull base), and never above the underside of the `cap` bone less `capGap` (a ray straight up
  *    from their front); smoothed across (Gaussian `capSigma`), so the upper edge follows the attachment along the bone instead of a drawn curve;
  *  - bottom: below `tipFrom` the width eases down to `tipWidth` (half width) by the last row at `bottom`, so the lower end narrows along the vertebral bodies instead of ending square. */
-export function structureOutline(U, {edges, cap, capFront, capGap, capSigma, margin, sigma, dy, bottom, tipFrom, tipWidth, curve}) {
+export function structureOutline(U, {edges, cap, capFront, capGap, capSigma, capBone = false, margin, sigma, dy, bottom, tipFrom, tipWidth, curve}) {
   const P = edges.filter(n => U.has(n)).flatMap(n => { const p = U.mesh(n).positions, o = []; for (let i = 0; i < p.length; i += 3) o.push([p[i], p[i + 1], p[i + 2]]); return o; });
   const yTopEdge = Math.max(...P.map(p => p[1])), step = .001, H = [];
   for (let y = yTopEdge; y >= bottom - 1e-9; y -= step) { const s = P.filter(p => Math.abs(p[1] - y) < .002); H.push(s.length ? [y, Math.min(...s.map(p => p[0])), Math.max(...s.map(p => p[0]))] : [y, null, null]); }
@@ -140,7 +141,17 @@ export function structureOutline(U, {edges, cap, capFront, capGap, capSigma, mar
   const under = cols.map(x => { const near = front.filter(p => Math.abs(p[0] - x) < .003 && p[1] > yTopEdge - .03), z = near.length ? Math.max(...near.map(p => p[2])) : null;
     if (z === null) return null; const h = U.rayHit(cap, [x, yTopEdge - .04, z], [0, 1, 0]), m = Math.max(...near.map(p => p[1]));
     // the muscle's own upper end in this column is where it (and the fascia over it) attaches to the bone; the fascia never runs above the bone itself
-    return Math.min(m, h ? h.point[1] - capGap : Infinity); });
+    return capBone ? {z, bone: h ? h.point[1] - capGap : null, m} : Math.min(m, h ? h.point[1] - capGap : Infinity); });
+  if (capBone) {
+    // the top follows the underside of the skull base itself, across the whole width (also between the two longus capitis, where no muscle is): a column without muscle in front takes the
+    // depth of the nearest column that has one, and the bone is found straight above it
+    const zs = under.map((u, i) => u?.z ?? null);
+    for (let i = 0; i < under.length; i++) { let z = zs[i]; if (z === null) { for (let d = 1; d < under.length && z === null; d++) z = zs[i - d] ?? zs[i + d] ?? null; }
+      if (z === null) { under[i] = Infinity; continue; }
+      // straight up from the front of the muscles; where that passes in front of the bone, step back (up to 3 cm) to the first depth at which the skull base is overhead
+      let h = null; for (let dz = 0; dz <= .03 && h === null; dz += .001) h = U.rayHit(cap, [cols[i], yTopEdge - .04, z - dz], [0, 1, 0])?.point[1] ?? null;
+      under[i] = h === null ? Infinity : h - capGap; }
+  }
   for (let i = 0; i < under.length; i++) if (under[i] === null) under[i] = Infinity;   // no bone above: the sides alone decide
   const finite = under.map(v => Number.isFinite(v)), top = gauss(under.map((v, i) => finite[i] ? v : yTopEdge + 1), capSigma, step);
   const topAt = x => { const i = Math.max(0, Math.min(cols.length - 1, Math.round((x - x0) / step))); return top[i]; };
