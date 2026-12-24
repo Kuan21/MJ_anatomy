@@ -20,10 +20,10 @@ export function nameSpots(net: FlowNetwork, chains: {vessel: number; points: num
 
 export interface NameBox {x: number; y: number; w: number; h: number}
 const apart = (a: NameBox, b: NameBox) => a.x > b.x + b.w + 4 || b.x > a.x + a.w + 4 || a.y > b.y + b.h + 3 || b.y > a.y + a.h + 3;
-/** The boxes that fit, in the order given: inside `free` and clear of the ones before. Exported for the tests. */
-export function placeNames(wanted: NameBox[], free: NameBox, most: number): boolean[] {
+/** The boxes that fit, in the order given: inside `free`, clear of `taken` (panels) and of the ones before. Exported for the tests. */
+export function placeNames(wanted: NameBox[], free: NameBox, most: number, taken: NameBox[] = []): boolean[] {
   const kept: NameBox[] = [];
-  return wanted.map(b => { const ok = kept.length < most && b.x >= free.x && b.y >= free.y && b.x + b.w <= free.x + free.w && b.y + b.h <= free.y + free.h && kept.every(k => apart(k, b)); if (ok) kept.push(b); return ok; });
+  return wanted.map(b => { const ok = kept.length < most && b.x >= free.x && b.y >= free.y && b.x + b.w <= free.x + free.w && b.y + b.h <= free.y + free.h && kept.every(k => apart(k, b)) && taken.every(k => apart(k, b)); if (ok) kept.push(b); return ok; });
 }
 
 export function createFlowNames(host: HTMLElement) {
@@ -54,7 +54,8 @@ export function createFlowNames(host: HTMLElement) {
         if (!item.box.isConnected) { layer.appendChild(item.box); item.w = item.box.offsetWidth; item.h = item.box.offsetHeight; }
         point.set(...item.spot.at).project(camera); return point.z > 1 ? {x: -1e4, y: 0, w: 1, h: 1} : {x: (point.x + 1) * w / 2 + 8, y: (1 - point.y) * h / 2 - item.h / 2, w: item.w, h: item.h};
       });
-      const keep = placeNames(boxes, free, phone ? 2 : w < 1200 ? 8 : 12), on = new Set<HTMLElement>();
+      const panels = phone ? [] : [...host.ownerDocument.querySelectorAll('.right-tool-rail,.right-workspace>*')].map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => ({x: r.x, y: r.y, w: r.width, h: r.height}));
+      const keep = placeNames(boxes, free, phone ? 2 : w < 1200 ? 8 : 12, panels), on = new Set<HTMLElement>();
       order.forEach(({item}, k) => { if (!keep[k]) return; on.add(item.box); item.box.style.transform = `translate(${Math.round(boxes[k].x)}px,${Math.round(boxes[k].y)}px)`; });
       for (const i of items) i.box.style.visibility = on.has(i.box) ? 'visible' : 'hidden';
     },

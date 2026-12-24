@@ -55,7 +55,7 @@ function main() {
   const data = {version: 1, region: 'nerves', label: {en: 'Nerves', zh: '神經'}, ready: false, vessels}, problems = dataProblems(data); if (problems.length) throw new Error(problems.slice(0, 10).join('\n'));
   const geo = new Map(), meshesOf = name => { if (!geo.has(name)) { const d = drawn.get(name); geo.set(name, (anchors[name] ?? (d ? own(d.o, d.side) : [])).map(m => { const g = m.get(); return {id: m.id, positions: g.positions, indices: g.indices}; })); } return geo.get(name); };
   const {network, report} = buildNetwork(data, meshesOf);
-  network.vessels.forEach((v, i) => { const c = classes.get(drawn.get(vessels[i].name).o.name.toLowerCase()); v.kind = 'nerve'; Object.assign(v, {zh: c.zh, sense: c.sense}, c.class.includes('內臟') ? {visceral: true} : {}); });
+  network.vessels.forEach((v, i) => { const c = classes.get(drawn.get(vessels[i].name).o.name.toLowerCase()); v.kind = 'nerve'; Object.assign(v, {zh: ({left: '左', right: '右'}[drawn.get(vessels[i].name).side] ?? '') + c.zh, sense: c.sense}, c.class.includes('內臟') ? {visceral: true} : {}); });
   const body = JSON.stringify(network); const out = path.resolve(arg('out') ?? path.join(root, 'public/models/nerve-flow/nerves.json')); fs.mkdirSync(path.dirname(out), {recursive: true}); fs.writeFileSync(out, body);
   const apart = report.gaps.filter(g => g.from !== g.to);
   console.log(`Nerves: ${vessels.length} structures of ${origins.length} names, ${report.joined} joints closed, ${apart.length} open, ${report.gaps.length - apart.length} in several pieces, ${network.owner.length} points, ${(body.length / 1024).toFixed(0)} KB (${(zlib.gzipSync(body).length / 1024).toFixed(0)} KB packed).`);

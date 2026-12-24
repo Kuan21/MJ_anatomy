@@ -108,6 +108,7 @@ assert.equal(flow.update(undefined, .02, every, true, false), true); assert.equa
 const {nameSpots, placeNames} = await quizModule('app/blood-flow/names.ts'), artPlan = planFlow(art.network), spots = nameSpots(art.network, chainsOf(art.network, artPlan));
 assert.equal(new Set(spots.map(s => s.vessel)).size, spots.length); assert.ok(spots.length > 0 && spots.every((s, i) => !i || spots[i - 1].weight >= s.weight));
 const B = (x, y) => ({x, y, w: 50, h: 20}); assert.deepEqual(placeNames([B(10, 10), B(20, 15), B(100, 10), B(-5, 10), B(10, 60)], {x: 0, y: 0, w: 200, h: 200}, 2), [true, false, true, false, false]);
+assert.deepEqual(placeNames([B(10, 10), B(100, 10)], {x: 0, y: 0, w: 200, h: 200}, 5, [B(20, 15)]), [false, true], "names keep clear of the panels");
 
 // 7. every region file on disk is sound, and the switch stays off the page until a region is ready
 const dir = new URL('./blood-flow/data/', import.meta.url), files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json')) : [];
