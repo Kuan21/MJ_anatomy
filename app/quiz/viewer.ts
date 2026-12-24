@@ -43,7 +43,7 @@ export interface QuizViewState {
   /** 學習「認識」: the camera opens zoomed on the target itself (from a direction where most of it is seen) and whatever stands in front of it is drawn as faint glass. Every other step and mode opens on the region or section, never on the answer. */
   zoom?: 'target' | 'area';
   /** With `zoom`: the opening view starts on the whole region and flies to the target in about 0.6 s (看結構寫名稱; 學習「認識」 opens on the target at once). */
-  fly?: boolean;
+  fly?: boolean | 'previous';
   /** Mock exam: the target is not painted; a thin needle is stuck into a point of its surface that can be seen from the opening view (mode 'name'). */
   pin?: boolean;
   /** Show the model as soon as the target and the bones around it are in (`shown`), and bring in the rest in the background: `ready` (the question can be answered) then follows
@@ -176,7 +176,9 @@ const coversTarget = (region: QuizCatalogue['region'], target: QuizStructure, st
   && (region === 'brain' ? coversBrainTarget(target as {layer?: BrainLayer}, structure as {layer?: BrainLayer}) : region === 'ear' ? coversEarTarget(target, structure) : region === 'eye' ? coversEyeTarget(target, structure) : (ORGAN_IDS as string[]).includes(region ?? '') ? coversOrganTarget(target, structure) : region === 'head-neck' ? coversHeadNeckTarget(target, structure) : region === 'abdomen' && coversTrunkTarget(target, structure));
 /** The structures a question draws: the whole scene of the region, or (mode 'name' with `focus`) the reduced one. */
 export function questionScene(catalogue: QuizCatalogue, target: QuizStructure, section: QuizSection, side: QuizSide, focus?: SceneFocus): QuizStructure[] {
-  const sec = section === 'all' ? target.sections[0] : section, full = sceneStructures(catalogue, target, sec, side);
+  const sec = section === 'all' ? target.sections[0] : section, fromScene = sceneStructures(catalogue, target, sec, side);
+  // the anatomy tour keeps what it has shown, also when it is of another system than the structure in turn (the nerves and vessels of the wall are drawn with its muscles)
+  const kept = focus?.keep ? new Set(focus.keep) : undefined, inScene = new Set(fromScene.map(s => s.id)), full = kept ? [...fromScene, ...catalogue.structures.filter(s => kept.has(s.id) && !inScene.has(s.id))] : fromScene;
   return withMarkHosts(focus ? focusStructures(full, target, focus, s => coversTarget(catalogue.region, target, s) || isReferenceOrgan(catalogue.region, target, s) || (target.system === 'tendon' && s.system === 'muscular' && ownerMuscleNames(target.name).includes(s.name))) : full, catalogue, target);
 }
 /** The package indices of one question in loading order (what the viewer loads for it). */
@@ -303,7 +305,7 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
   /** Brain quiz: a structure that lies in front of a deep target is drawn as faint glass and cannot be picked, so the target is in view (rules: app/quiz/brain.ts). */
   // Head-and-neck quiz: the outer coats of the eyeball are glass while a part inside the same eye is the question (app/quiz/headneck.ts).
   const isCover = (structure: QuizStructure) => !!state && coversTarget(catalogue.region, state.target, structure);
-  const BRAIN_GLASS = .09;
+  const BRAIN_GLASS = .09, TOUR_SEEN_OPACITY = .38;
   /** 學習「認識」 (zoom 'target'): the structures that stand between the camera and the target, found from the opening view; drawn as faint glass like the covers of the other regions. */
   const autoGlass = new Set<string>();
   const computeAutoGlass = () => {
@@ -408,7 +410,7 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
       const isContext = space ? naming && !isTarget : structure.system !== state.target.system;
       // the muscle a tendon was cut from is always drawn with it (faint, like the other context), so the tendon is never a loose fragment
       const isOwner = state.target.system === 'tendon' && structure.system === 'muscular' && ownerMuscleNames(state.target.name).includes(structure.name);
-      mesh.visible = allowed.has(structure.id) && (naming ? (!state.only || isTarget || isNeighbour || isOwner) : (state.answered || !hidden.has(structure.id) || isOwner)) && (!isContext || state.context || isTarget || isNeighbour || isOwner);
+      mesh.visible = allowed.has(structure.id) && (naming ? (!state.only || isTarget || isNeighbour || isOwner) && !(state.fly === 'previous' && !isTarget && hidden.has(structure.id)) : (state.answered || !hidden.has(structure.id) || isOwner)) && (!isContext || state.context || isTarget || isNeighbour || isOwner);
       const base = QUIZ_SYSTEMS.find(s => s.id === structure.system)!.color;
       const material = mesh.material;
       const lit = isAnswer || isWrong || (naming && ((isTarget && !pinned) || isNeighbour));
@@ -422,6 +424,8 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
       const refOpacity = refOrgan(structure) && !isTarget ? (refCover.has(structure.id) ? REF_ORGAN_FRONT : REF_ORGAN) : undefined;
       material.opacity = glass ? BRAIN_GLASS : refOpacity !== undefined && !isNeighbour && !isAnswer && !isWrong ? refOpacity : naming ? (isNeighbour ? (hidesTarget(mesh) ? .5 : 1) : isTarget ? 1 : isContext ? .06 + .34 * clarity : .12 + .6 * clarity)
         : isAnswer && space ? 1 : isAnswer || isWrong ? .85 : isContext ? .2 : state.answered ? .16 : 1;
+      // anatomy tour: what the tour has already shown stays clearly visible, even when it covers the structure in turn (so the layers pile up, not vanish)
+      if (state.fly === 'previous' && !isTarget && state.focus?.keep?.includes(structure.id)) material.opacity = Math.max(material.opacity, TOUR_SEEN_OPACITY);
       // The highlight of a space member is strongest near the space (see setSpaceFade); the question itself (nothing answered yet in level 1) shows the members like any other structure.
       const fades = space && isTarget && (naming || state.answered);
       if (fades) {
@@ -483,7 +487,8 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
     };
     let best = directions[0], bestScore = -1;
     for (const dir of directions) {
-      const score = fraction(dir);
+      // the anatomy tour looks from the front when the structure is as well seen from there (the trunk is learnt from its front: the midline, the lines of the abdominal wall)
+      const score = fraction(dir) + (state?.fly === 'previous' ? .3 * Math.max(0, dir.z) : 0);
       if (score >= .5 && !bestSeen) return dir;
       if (score > bestScore) {best = dir; bestScore = score;}
     }
@@ -544,6 +549,7 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
   let framedAs: QuizView | undefined;
   const frameModel = (view: QuizView, silent = false) => {
     if (!state) return;
+    const before = {position: camera.position.clone(), target: controls.target.clone()};
     if (state.zoom) framedAs = view === 'fit' ? undefined : view === 'random' ? (state.zoom === 'area' ? 'area' : 'know') : view === 'direction' ? framedAs : view;
     const region = QUIZ_REGIONS[catalogue.region ?? 'lower-limb'];
     const section = state.section === 'all' ? state.target.sections[0] : state.section;
@@ -588,7 +594,8 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
     // 看結構寫名稱 (state.fly): each question opens on the whole region and flies to the target in a short, smooth move; the glass and the faint organs above were found from the final view
     if (zoomed && state.fly && view === 'know' && !silent && !reducedMotion()) {
       const overview = wholeBox().union(box), centre = overview.getCenter(new T.Vector3());
-      flight = {from: {position: centre.clone().addScaledVector(direction, framingDistance(overview, direction, camera.fov, camera.aspect, .86, .86, region.frame.minDistance)), target: centre}, to: {position: camera.position.clone(), target: controls.target.clone()}, began: performance.now()};
+      // `fly: 'previous'` (the anatomy tour): from where the camera was, so the move goes from one structure to the next; otherwise from the whole region
+      flight = {from: state.fly === 'previous' ? before : {position: centre.clone().addScaledVector(direction, framingDistance(overview, direction, camera.fov, camera.aspect, .86, .86, region.frame.minDistance)), target: centre}, to: {position: camera.position.clone(), target: controls.target.clone()}, began: performance.now()};
       camera.position.copy(flight.from.position); controls.target.copy(flight.from.target); controls.update();
     } else flight = undefined;
     if (view === 'random' || view === 'direction') callbacks.direction?.(state.key, [direction.x, direction.y, direction.z]);

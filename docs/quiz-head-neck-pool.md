@@ -2,13 +2,13 @@
 
 此檔由 `node scripts/report-quiz-headneck.mjs` 產生，請勿手改（排除與分組由 `scripts/prepare-quiz.mjs` 依 `app/quiz/headneck.ts` 的規則決定；說明見 `docs/quiz-head-neck.md`）。來源是主站已有的頭頸構造（圖譜、面部與補充肌肉、神經疊圖、頸部血管、補充結構包、關節組織），沒有新增或修改任何 3D 模型。腦的構造不在這裡（有獨立的「腦」Quiz）。
 
-可出題：946 個構造（左右分開計），去掉左右後 523 個名稱。不出題：298 項（逐項列在下方，原因見各小節）。
+可出題：948 個構造（左右分開計），去掉左右後 524 個名稱。不出題：298 項（逐項列在下方，原因見各小節）。
 
 ## 各區段 × 類別（格內為「構造數 / 去掉左右後的名稱數」）
 
 | 區段 | 骨 | 肌肉 | 神經 | 動脈 | 靜脈 | 韌帶與筋膜 | 關節 | 特殊空間與孔 | 器官結構 | 合計 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 顱骨與下頜 | 226 / 136 | — | — | — | — | — | 10 / 5 | 46 / 24 | 9 / 5 | 291 / 170 |
+| 顱骨與下頜 | 226 / 136 | — | — | — | — | — | 10 / 5 | 48 / 25 | 9 / 5 | 293 / 171 |
 | 頸椎與舌骨 | 21 / 18 | — | — | — | — | 2 / 1 | — | — | — | 23 / 19 |
 | 面部與咀嚼肌 | — | 51 / 26 | — | — | — | 1 / 1 | — | — | — | 52 / 27 |
 | 頸部肌肉 | — | 79 / 40 | — | — | — | 1 / 1 | — | 2 / 1 | — | 82 / 42 |
@@ -16,24 +16,24 @@
 | 口、鼻、咽與喉 | 7 / 4 | 40 / 21 | — | — | — | 13 / 9 | 2 / 1 | 1 / 1 | 103 / 62 | 166 / 98 |
 | 腦神經與頸神經 | — | — | 177 / 89 | — | — | — | — | — | — | 177 / 89 |
 | 頭頸血管 | — | — | — | 69 / 35 | 36 / 18 | — | — | — | — | 105 / 53 |
-| 全部頭頸 | 248 / 155 | 184 / 94 | 177 / 89 | 69 / 35 | 36 / 18 | 23 / 15 | 12 / 6 | 49 / 26 | 148 / 85 | 946 / 523 |
+| 全部頭頸 | 248 / 155 | 184 / 94 | 177 / 89 | 69 / 35 | 36 / 18 | 23 / 15 | 12 / 6 | 51 / 27 | 148 / 85 | 948 / 524 |
 
 類別對照：顱骨、頸椎、舌骨與鼻甲 → 骨；面部、咀嚼、頸部、眼外、咽喉與舌肌 → 肌肉；腦神經與頸神經 → 神經；動脈、靜脈 → 動脈、靜脈；顳顎關節的關節囊、關節盤與韌帶 → 關節；莖突舌骨韌帶、甲狀舌骨膜、聲帶韌帶、咽縫、帽狀腱膜與眼的制止韌帶等 → 韌帶與筋膜；眼球與淚器、舌、牙與牙齦、唾液腺、喉軟骨、鼻軟骨、會厭、氣管 → 器官結構；枕下三角 → 特殊空間與孔。沿用現有類別，沒有新增類別。
 
 ## 資料卡
 
-資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：815 / 946；部分欄位有資料：64；完全沒有資料：67。完整的缺漏清單在 `docs/quiz-card-gaps.md`。
+資料卡只使用主站已有的資料；沒有資料的欄位顯示「尚無資料」，不自行補寫。欄位齊全：748 / 948；部分欄位有資料：131；完全沒有資料：69。完整的缺漏清單在 `docs/quiz-card-gaps.md`。
 
 | 系統 | 構造數 | 欄位齊全 | 部分有資料 | 完全沒有資料 |
 | --- | --- | --- | --- | --- |
-| 骨骼 | 289 | 261 | 22 | 6 |
-| 肌肉 | 184 | 184 | 0 | 0 |
-| 神經 | 177 | 126 | 40 | 11 |
+| 骨骼 | 289 | 254 | 29 | 6 |
+| 肌肉 | 184 | 172 | 12 | 0 |
+| 神經 | 177 | 84 | 82 | 11 |
 | 動脈 | 69 | 62 | 2 | 5 |
 | 靜脈 | 36 | 36 | 0 | 0 |
-| 頭頸器官構造 | 171 | 128 | 0 | 43 |
+| 頭頸器官構造 | 171 | 126 | 0 | 45 |
 | 關節構造 | 12 | 10 | 0 | 2 |
-| 特殊空間與孔 | 8 | 8 | 0 | 0 |
+| 特殊空間與孔 | 10 | 4 | 6 | 0 |
 
 ## 眼球內部構造（外層變半透明）
 
@@ -45,18 +45,16 @@
 
 - Anterior commissure
 - Anterior communicating artery
-- anterior inferior cerebellar artery
-- Anterior inferior cerebellar artery
 - Anterior part of left superior temporal gyrus [left]
 - Anterior part of right superior temporal gyrus [right]
 - Anterior temporal branch of left lateral occipital artery [left]
 - Anterior temporal branch of right lateral occipital artery [right]
 - Anterolateral central branch of left middle cerebral artery [left]
 - Anterolateral central branch of right middle cerebral artery [right]
-- artery of central sulcus
-- Artery of central sulcus
+- Artery of left central sulcus [left]
 - Artery of left postcentral sulcus [left]
 - Artery of left precentral sulcus [left]
+- Artery of right central sulcus [right]
 - Artery of right postcentral sulcus [right]
 - Artery of right precentral sulcus [right]
 - Basilar artery
@@ -93,6 +91,7 @@
 - Left angular gyrus [left]
 - Left anterior cerebral artery [left]
 - Left anterior choroidal artery [left]
+- Left anterior inferior cerebellar artery [left]
 - Left anterior temporal artery [left]
 - Left callosomarginal artery [left]
 - Left caudate nucleus [left]
@@ -178,6 +177,7 @@
 - Right angular gyrus [right]
 - Right anterior cerebral artery [right]
 - Right anterior choroidal artery [right]
+- Right anterior inferior cerebellar artery [right]
 - Right anterior temporal artery [right]
 - Right callosomarginal artery [right]
 - Right caudate nucleus [right]
@@ -225,8 +225,8 @@
 - Right thalamoperforating artery [right]
 - Right thalamus [right]
 - Septum of telencephalon
-- set of posterior temporal branches of lateral occipital artery
-- Set of posterior temporal branches of lateral occipital artery
+- Set of posterior temporal branches of left lateral occipital artery [left]
+- Set of posterior temporal branches of right lateral occipital artery [right]
 - Sphenoid part of left middle cerebral artery [left]
 - Sphenoid part of right middle cerebral artery [right]
 - Stria terminalis
