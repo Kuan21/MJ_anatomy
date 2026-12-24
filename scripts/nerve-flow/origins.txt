@@ -45,9 +45,11 @@ greater palatine nerve < pterygopalatine ganglion
 lesser palatine nerve < pterygopalatine ganglion
 nasopalatine nerve < pterygopalatine ganglion
 pharyngeal nerve < pterygopalatine ganglion
-Anterior division of mandibular nerve < Trigeminal nerve (V)
-Posterior division of mandibular nerve < Trigeminal nerve (V)
-meningeal branch of mandibular nerve < Trigeminal nerve (V)
+# the trunk is not a structure of the model (only its two divisions are): the flow passes from the trigeminal nerve straight into its branches
+Mandibular nerve (no model) < Trigeminal nerve (V)
+Anterior division of mandibular nerve < Mandibular nerve (no model)
+Posterior division of mandibular nerve < Mandibular nerve (no model)
+meningeal branch of mandibular nerve < Mandibular nerve (no model)
 Buccal nerve < Anterior division of mandibular nerve
 auriculotemporal nerve < Posterior division of mandibular nerve
 Lingual nerve < Posterior division of mandibular nerve
@@ -57,7 +59,7 @@ Nerve to mylohyoid muscle < Inferior alveolar nerve
 masseteric nerve < Anterior division of mandibular nerve
 deep temporal nerve < Anterior division of mandibular nerve
 nerve to lateral pterygoid < Anterior division of mandibular nerve
-nerve to medial pterygoid < Trigeminal nerve (V)
+nerve to medial pterygoid < Mandibular nerve (no model)
 # --- facial, autonomic of the head
 geniculate ganglion < Facial nerve (VII)
 Temporal branch of facial nerve < Facial nerve (VII)
@@ -100,7 +102,8 @@ inferior root of ansa cervicalis < C2 spinal nerve, C3 spinal nerve
 ansa cervicalis < superior root of ansa cervicalis, inferior root of ansa cervicalis
 phrenic nerve < C3 spinal nerve, C4 spinal nerve, C5 spinal nerve
 # --- brachial plexus
-Roots of brachial plexus < C5 spinal nerve, C6 spinal nerve, C7 spinal nerve, C8 spinal nerve
+# T1 has no model of its own: its share comes from the thoracic roots and spinal ganglia
+Roots of brachial plexus < C5 spinal nerve, C6 spinal nerve, C7 spinal nerve, C8 spinal nerve, Anterior root of spinal nerve, Spinal ganglion
 Superior trunk of brachial plexus < Roots of brachial plexus
 Middle trunk of brachial plexus < Roots of brachial plexus
 Inferior trunk of brachial plexus < Roots of brachial plexus
@@ -219,7 +222,8 @@ Lateral plantar nerve < Tibial nerve
 Common plantar digital branches of lateral plantar nerve < Lateral plantar nerve
 Proper plantar digital branches of lateral plantar nerve < Common plantar digital branches of lateral plantar nerve
 # --- autonomic
-white rami communicantes < Intercostal nerves
+# white rami: T1 to L2 (T12: subcostal nerve; L1 and L2: the part of the lumbar plexus formed by their anterior rami)
+white rami communicantes < Intercostal nerves, subcostal nerve, lumbar plexus
 Sympathetic trunk < white rami communicantes
 Ganglia of sympathetic trunk < Sympathetic trunk
 Sympathetic nerves < Sympathetic trunk
@@ -234,6 +238,7 @@ lesser splanchnic nerve < Sympathetic trunk
 least splanchnic nerve < Sympathetic trunk
 lumbar splanchnic nerves < lumbar part of sympathetic trunk
 sacral splanchnic nerves < sacral sympathetic trunk
+# from the anterior rami of S2 to S4, which the model draws as part of the sacral plexus
 pelvic splanchnic nerves < sacral plexus
 celiac ganglion < greater splanchnic nerve
 superior mesenteric ganglion < lesser splanchnic nerve

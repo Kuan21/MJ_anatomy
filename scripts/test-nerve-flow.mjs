@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {bySide, readClasses, readOrigins, sideOf} from './build-nerve-flow.mjs';
 const classes = readClasses(), origins = readOrigins(), by = new Map(origins.flatMap(o => [o.name, ...o.same].map(n => [n.toLowerCase(), o])));
 assert.deepEqual([...classes.keys()].filter(k => !by.has(k)), [], 'every nerve of the list has an origin');
-assert.deepEqual([...by.keys()].filter(k => !classes.has(k)), [], 'every origin belongs to a nerve of the list');
+assert.deepEqual([...by.keys()].filter(k => !classes.has(k) && !k.endsWith('(no model)')), [], 'every origin belongs to a nerve of the list');
 for (const o of origins) for (const f of o.from) assert.ok(f === '@brain' || f === '@cord' || by.has(f.toLowerCase()), `${o.name}: unknown origin ${f}`);
 // every nerve leads back to the brain or spinal cord, never round in a circle
 const state = new Map(), central = o => { if (state.get(o) === 1) throw new Error(`${o.name} leads back to itself`); if (state.has(o)) return; state.set(o, 1); for (const f of o.from) if (f[0] !== '@') central(by.get(f.toLowerCase())); state.set(o, 2); };
