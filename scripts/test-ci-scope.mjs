@@ -64,4 +64,4 @@ console.log('CI scope passed: fast lane only for hand-written documents, the par
 assert.match(job('check'), /Save step cache[\s\S]*actions\/cache\/save@v4[\s\S]*step-cache-v1-/, 'the check shards save the step cache');
 
 // a job that hangs must not hold the next deploy for the default six hours: every job has its own time limit (the shards, with a cold rebuild of the slow step, are the longest)
-for (const [name, minutes] of [['check', 180], ['motion', 90], ['vessels', 90], ['site', 90], ['build', 10]]) assert.match(job(name), new RegExp(`\\n    timeout-minutes: ${minutes}\\n`), `${name} stops after ${minutes} minutes`);
+for (const [name, minutes] of [['check', 180], ['motion', 180], ['vessels', 180], ['site', 180], ['build', 10]]) assert.match(job(name), new RegExp(`\\n    timeout-minutes: ${minutes}\\n`), `${name} stops after ${minutes} minutes`);
