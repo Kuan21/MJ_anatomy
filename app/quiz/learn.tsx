@@ -1,20 +1,22 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {AlertCircle, ArrowLeft, ArrowRight, Check, CheckCircle2, Eye, Layers, Lock, Maximize2, Pause, Play, RotateCcw, Target, XCircle} from 'lucide-react';
-import {FOCUS_COUNT_LEARN, QUIZ_CATEGORIES, QUIZ_REGIONS, categoryOf, type QuizCatalogue, type SceneFocus, type QuizRegionId, type QuizSettings, type QuizStructure} from './catalogue';
+import {FOCUS_COUNT_LEARN, QUIZ_CATEGORIES, QUIZ_REGIONS, categoryOf, learnHashOf, type QuizCatalogue, type SceneFocus, type QuizRegionId, type QuizSettings, type QuizStructure} from './catalogue';
 import {AnswerCard, Name, QuizScene} from './parts';
 import {structureCard} from './card';
 import {buildChapterLessons, hasChapters} from './chapters';
 import {buildLessons, hintFor, pairKeyOf, pickSides, scopeKeyOf, seededShuffle, type Lesson} from './lessons';
 import {applyReview, dayKey, dueIds, loadReview, resultKey, saveReview} from './lesson-progress';
 import {addMistakes, loadMistakes, scopeOf} from './mistakes';
+import {groupReview, reviewGroupOf, reviewRound, solveEverywhere} from './review-hub';
 import {autoHidden, judgePick, openingHidden} from './find-round';
-import {PASS_RATE, loadMapMode, saveMapMode, loadProgress, migrateOnce, migrateProgress, loadUnlockAll, mapOf, markStarted, needReview, percentOf, passes, recordTest, saveProgress, saveUnlockAll, type LessonStep} from './learn-progress';
+import {PASS_RATE, loadMapMode, saveMapMode, loadProgress, migrateOnce, migrateGroupsOnce, migrateProgress, loadUnlockAll, mapOf, markStarted, needReview, percentOf, passes, recordTest, saveProgress, saveUnlockAll, type LessonStep} from './learn-progress';
 import {neighbours} from './level2';
 import {ModeNav} from './mode-nav';
 import {ExtendedToggle} from './setup-parts';
 import {useCatalogue} from './use-catalogue';
 import type {QuizView} from './viewer';
 import {useAutoZoom} from './auto-zoom';
+import {hasLessonGroups} from './lesson-groups';
 import {cleanGroups, isGroupedRegion, type ExtGroupId} from './extended-groups';
 import {TOUR_STEP_MS, hasTour, loadTourOn, saveTourOn, tourHidden, tourOtherSides, tourMove, laterParts} from './tour';
 import './quiz.css';
@@ -86,7 +88,9 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
   const setMapMode = (mode: 'type' | 'chapter') => {setMapModeState(mode); saveMapMode(regionId, mode);};
   const [tourOn, setTourOnState] = useState(loadTourOn);
   const setTourOn = (on: boolean) => {setTourOnState(on); saveTourOn(on);};
-  const typeLessons = useMemo(() => buildLessons(catalogue, settings), [catalogue, settings]);
+  const typeLessons = useMemo(() => buildLessons(catalogue, settings, undefined, {region: regionId}), [catalogue, settings, regionId]);
+  // the cut by position, before the groups: its progress is carried over to the groups once (migrateGroupsOnce)
+  const positionLessons = useMemo(() => hasLessonGroups(regionId) ? buildLessons(catalogue, settings) : [], [catalogue, settings, regionId]);
   const chapterLessons = useMemo(() => chaptered ? buildChapterLessons(catalogue, settings) : [], [catalogue, settings, chaptered]);
   const lessons = mapMode === 'chapter' && chapterLessons.length ? chapterLessons : typeLessons;
   const structures = useMemo(() => new Map(catalogue.structures.map(s => [s.id, s])), [catalogue]);
@@ -98,7 +102,8 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
   const [progress, setProgress] = useState(() => {
     const loaded = loadProgress(regionId), keyOfLesson = (l: {key: string}) => resultKey(scopeKey, l.key);
     const byId = new Map(catalogue.structures.map(s => [s.id, s])), nameOf = (id: string) => { const s = byId.get(id); return s ? pairKeyOf(s) : id; };
-    return migrateOnce(regionId, loaded, () => migrateProgress(loaded, keyOfLesson, legacyLessons.map(l => ({key: l.key, itemKeys: [...new Set(l.ids.map(nameOf))]})), typeLessons.map(l => ({key: l.key, itemKeys: l.items.map(i => nameOf(i.id))}))));
+    const pairs = migrateOnce(regionId, loaded, () => migrateProgress(loaded, keyOfLesson, legacyLessons.map(l => ({key: l.key, itemKeys: [...new Set(l.ids.map(nameOf))]})), typeLessons.map(l => ({key: l.key, itemKeys: l.items.map(i => nameOf(i.id))}))));
+    return positionLessons.length ? migrateGroupsOnce(regionId, scopeKey, pairs, () => migrateProgress(pairs, keyOfLesson, positionLessons.map(l => ({key: l.key, itemKeys: l.items.map(i => nameOf(i.id))})), typeLessons.map(l => ({key: l.key, itemKeys: l.items.map(i => nameOf(i.id))}))), typeLessons.map(l => keyOfLesson(l))) : pairs;
   }), [unlockAll, setUnlockAll] = useState(() => loadUnlockAll());
   const [review, setReview] = useState(() => loadReview(regionId)), [flagged, setFlagged] = useState(() => flaggedOf(regionId));
   const [run, setRun] = useState<Run | null>(null), runs = useRef(0);
@@ -144,6 +149,17 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
   };
   const startReview = () => begin({kind: 'review', title: {en: 'Review due today', zh: '今日複習'}, step: 'test', queue: seededShuffle(dueHere, `${regionId}:${today}:review`), pos: 0, firsts: [], requeued: false});
   const leave = () => {setRun(null); setAnswer(null); setFlagged(flaggedOf(regionId));};
+  /** 我要溫 → 「只溫這組」 (#/learn/<region>?review=<group>): a review round of the structures of that group that are still on the review list of this region. The address is cleaned at once, so a reload does not start it again. */
+  const reviewStarted = useRef(false);
+  useEffect(() => {
+    const group = reviewGroupOf(location.hash); if (group === null || reviewStarted.current) return;
+    reviewStarted.current = true; history.replaceState(null, '', location.pathname + location.search + learnHashOf(regionId));
+    const ids = [...flaggedOf(regionId)], round = reviewRound(catalogue.structures, region.sections, ids, group), seen = new Set<string>();
+    const queue = round.map(x => x.id).filter(id => structures.has(id)).filter(id => {const k = (siblings.get(id) ?? [id])[0]; if (seen.has(k)) return false; seen.add(k); return true;})
+      .map(id => pickSides([{key: id, id, ids: siblings.get(id) ?? [id]}], `${regionId}:${today}:myreview`)[0]);
+    const label = group === 'all' ? null : groupReview(catalogue.structures, region.sections, ids).find(g => g.id === group);
+    if (queue.length) begin({kind: 'review', title: {en: `Review${label ? ': ' + label.english : ''}`, zh: `重溫${label ? '：' + label.label : ''}`}, step: 'test', queue: seededShuffle(queue, `${regionId}:${today}:myreview`), pos: 0, firsts: [], requeued: false});
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   /** A first attempt of the pass test or of a review: it feeds the spaced review and the list of structures that need another look. */
   const remember = (id: string, ok: boolean) => {
@@ -151,6 +167,8 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
     const ids = sidesOf(id);
     setReview(rv => {let next = rv; for (const x of ids) next = applyReview(next, x, ok, today); saveReview(regionId, next); return next;});
     addMistakes(mistakeScope, ok ? [] : ids, ok ? ids : []);
+    // a structure answered right in a review round (我要溫) leaves the review list of every level, not only of the lessons
+    if (ok && run?.kind === 'review') solveEverywhere(regionId, ids);
   };
   const settle = (picked: QuizStructure | null, ok: boolean, relation?: Answer['relation']) => {
     if (!run || !target) return;
