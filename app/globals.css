@@ -1447,6 +1447,13 @@ h1 .edition{font-family:inherit;font-weight:500;font-size:10px;letter-spacing:.0
 .teach-groups em{font-style:normal;font-size:10px;color:#87929d;font-variant-numeric:tabular-nums}
 .teach-flow{margin:0 0 4px 36px;font-size:10.5px;line-height:1.45;color:#66727f}
 
+/* 手機：載入失敗的提示卡原本貼在畫面底邊中間，蓋住 Systems 與 Tools 按鈕的文字；改放在兩顆按鈕上方（Systems 頂端在 100 px、Tools 頂端在 68 px，再上面是「目前篩選」那一條，約 74–116 px），不再重疊 */
+@media(max-width:767px){.load-fail{bottom:calc(128px + env(safe-area-inset-bottom))}}
+/* 平板：提示卡置中時會壓到左邊的面板（直向約 18–278 px），改貼在面板右邊 */
+@media(min-width:768px) and (max-width:1100px){.load-fail{left:300px;transform:none;max-width:calc(100vw - 320px)}}
+/* 左下角的「Source & credits」連結：在平板與桌面是一般流程裡的元素，會被走動的狐狸（z-index 7）蓋住，抬到狐狸之上（位置不變） */
+@media(min-width:768px){.workspace-credit{position:relative;z-index:8}}
+
 /* 資訊按鈕（標題旁的 ⓘ）：縮小、無外框與底色、平時淡出，貼近「可點選構造」那行；觸控範圍仍是 44 px */
 .identity .info-button{flex:none;width:44px;min-width:44px;height:44px;min-height:44px;margin:-13px 0 -13px -14px;padding:0;border:0;border-radius:50%;background:transparent;box-shadow:none;color:inherit;opacity:.45;transition:opacity .15s}
 .identity .info-button svg{width:11px;height:11px}
