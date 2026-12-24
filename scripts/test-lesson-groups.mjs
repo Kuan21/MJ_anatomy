@@ -76,6 +76,26 @@ assert.ok(JSON.parse(store.getItem('mj-learn:head'))[keyOf(oldMuscle[0])], 'the 
 const fresh = P.migrateGroupsOnce('abdomen', 'scope', {}, () => {throw new Error('nothing to migrate');}, [], store);
 assert.deepEqual(fresh, {}, 'no progress, nothing to do');
 
+// the second cut: a device that carried its progress over to the FIRST cut (its mark is set) carries it over again, so lessons passed in the first cut stay passed
+{
+  const nerves = {...catalogue, structures: [...structures, ...['superior trunk of brachial plexus', 'middle trunk of brachial plexus', 'inferior trunk of brachial plexus', 'recurrent laryngeal nerve'].map(m => make(m, 'nervous')), ...['mental protuberance', 'alveolar part of mandible'].map(m => make(m, 'skeletal'))]};
+  const id = ls => ls.map(l => ({key: l.key, itemKeys: l.items.map(i => nameOf(i.id))}));
+  const nameOf2 = i => { const x = nerves.structures.find(y => y.id === i); return x ? L.pairKeyOf(x) : i; };
+  const firstCut = L.buildLessons(nerves, settings, undefined, {region: 'neck', legacy: true}), current = L.buildLessons(nerves, settings, undefined, {region: 'neck'});
+  assert.notDeepEqual(firstCut.map(l => l.key), current.map(l => l.key), 'the two cuts differ (the brachial plexus has its own group now)');
+  const itemsOf = ls => ls.map(l => ({key: l.key, itemKeys: l.items.map(i => nameOf2(i.id))}));
+  const passedFirst = Object.fromEntries(firstCut.map(l => [keyOf(l), {passed: true, best: 90, tries: 1, at: '2026-12-23'}]));
+  const st = (() => { const m = new Map(); return {getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k), m}; })();
+  // a device that never used the groups: untouched here (the position cut is carried over by migrateGroupsOnce)
+  assert.equal(P.migrateGroupsV2Once('neck', 'sc', passedFirst, () => {throw new Error('must not run');}, st), passedFirst, 'no first-cut mark, nothing to carry');
+  assert.ok(st.getItem('mj-learn-groups2:neck:sc'), 'and the mark is saved, so it never runs later');
+  const st2 = (() => { const m = new Map([['mj-learn-groups:neck:sc', '1']]); return {getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k), m}; })();
+  const next = P.migrateGroupsV2Once('neck', 'sc', passedFirst, () => P.migrateProgress(passedFirst, keyOf, itemsOf(firstCut), itemsOf(current)), st2);
+  for (const l of current) assert.equal(next[keyOf(l)]?.passed, true, `${l.zh}: passed in the first cut, still passed`);
+  const some = {[keyOf(firstCut.find(l => l.category === 'nerve'))]: {passed: true, best: 90, tries: 1, at: '2026-12-23'}};
+  assert.equal(P.migrateGroupsV2Once('neck', 'sc', some, () => {throw new Error('runs twice');}, st2), some, 'not run a second time');
+  void id;
+}
 // names that must land where they belong (core review of the first cut: nothing unrelated in a group that its name does not fit)
 {
   const at = (region, category, name) => { const defs = G.LESSON_GROUPS[region][category]; return defs[G.groupIndexOf(defs, name)].id; };
@@ -83,12 +103,26 @@ assert.deepEqual(fresh, {}, 'no progress, nothing to do');
     ['head', 'nerve', 'deep temporal nerve', 'trigeminal'], ['head', 'nerve', 'masseteric nerve', 'trigeminal'], ['head', 'nerve', 'nerve to lateral pterygoid', 'trigeminal'], ['head', 'nerve', 'nerve to medial pterygoid', 'trigeminal'],
     ['head', 'nerve', 'greater petrosal nerve', 'facial-ganglia'], ['head', 'nerve', 'lesser petrosal nerve', 'facial-ganglia'], ['head', 'nerve', 'deep petrosal nerve', 'facial-ganglia'], ['head', 'nerve', 'nerve of pterygoid canal', 'facial-ganglia'], ['head', 'nerve', 'geniculate ganglion', 'facial-ganglia'],
     ['head', 'nerve', 'ciliary ganglion', 'orbit-nerves'], ['head', 'nerve', 'facial nerve (vii)', 'cranial'], ['neck', 'nerve', 'recurrent laryngeal nerve', 'neck-nerves'], ['neck', 'nerve', 'superior cervical ganglion', 'neck-nerves'],
-    ['neck', 'bone', 'thyroid notch', 'thyroid-marks'], ['neck', 'bone', 'superior horn of thyroid cartilage', 'thyroid-marks'], ['neck', 'bone', 'oblique line of thyroid cartilage', 'thyroid-marks'], ['neck', 'bone', 'thyroid prominence', 'thyroid-marks'], ['head', 'bone', 'zygomatic bone', 'skull'], ['head', 'bone', 'inferior nasal concha', 'skull'], ['head', 'bone', 'superior orbital fissure', 'skull'], ['head', 'bone', 'external acoustic meatus', 'skull'], ['head', 'bone', 'choana', 'skull'], ['head', 'bone', 'hard palate', 'skull'], ['head', 'bone', 'dens', 'hyoid-spine'], ['head', 'bone', 'dens of axis', 'hyoid-spine'], ['head', 'bone', 'mandible', 'mandible'], ['neck', 'bone', 'hyoid bone', 'hyoid-spine'],
+    ['neck', 'bone', 'thyroid notch', 'thyroid-marks'], ['neck', 'bone', 'superior horn of thyroid cartilage', 'thyroid-marks'], ['neck', 'bone', 'oblique line of thyroid cartilage', 'thyroid-marks'], ['neck', 'bone', 'thyroid prominence', 'thyroid-marks'], ['head', 'bone', 'zygomatic bone', 'skull'], ['head', 'bone', 'inferior nasal concha', 'skull'], ['head', 'bone', 'superior orbital fissure', 'skull'], ['head', 'bone', 'external acoustic meatus', 'skull'], ['head', 'bone', 'choana', 'skull'], ['head', 'bone', 'hard palate', 'skull'], ['head', 'bone', 'dens', 'cervical-spine'], ['head', 'bone', 'dens of axis', 'cervical-spine'], ['head', 'bone', 'mandible', 'mandible'], ['neck', 'bone', 'hyoid bone', 'hyoid-spine'],
     ['head', 'organ', 'anterior cranial fossa', 'cranial-fossae'], ['head', 'organ', 'middle cranial fossa', 'cranial-fossae'], ['head', 'organ', 'palatine tonsil', 'tonsils'], ['head', 'organ', 'pharyngeal tonsil', 'tonsils'], ['head', 'organ', 'infratemporal fossa', 'fossae'], ['head', 'organ', 'pterygopalatine fossa', 'fossae'],
     ['head', 'organ', 'semilunar hiatus', 'nose'], ['head', 'organ', 'common tendinous ring', 'orbit'], ['head', 'organ', 'lacrimal gland', 'orbit'], ['neck', 'organ', 'thyroid cartilage', 'larynx'], ['neck', 'organ', 'trachea', 'larynx'], ['neck', 'organ', 'retropharyngeal space', 'pharyngeal-space'],
     ['neck', 'space', 'carotid triangle', 'neck-triangles'], ['neck', 'space', 'posterior triangle of the neck', 'neck-triangles'], ['head', 'space', 'foramen ovale', 'foramina'],
     ['neck', 'artery', 'superior laryngeal artery', 'neck-arteries'], ['neck', 'artery', 'cricothyroid artery', 'neck-arteries'], ['neck', 'artery', 'superior thyroid artery', 'neck-arteries'], ['head', 'artery', 'internal carotid artery', 'internal'], ['head', 'artery', 'ophthalmic artery', 'internal'],
     ['head', 'muscle', 'orbital part of orbicularis oculi', 'face'], ['neck', 'muscle', 'sternocleidomastoid', 'anterior-neck'], ['neck', 'muscle', 'platysma', 'anterior-neck'], ['head', 'muscle', 'platysma', 'face'],
+    // the extended range (LG-08): everything lands in a group that its name fits, also when 「包括延伸範圍」 is on
+    ['head', 'organ', 'tarsal plate of upper eyelid', 'orbit'], ['head', 'organ', 'corona ciliaris', 'orbit'], ['head', 'organ', 'cornea', 'orbit'], ['head', 'organ', 'lens', 'orbit'], ['head', 'organ', 'optic part of retina', 'orbit'], ['head', 'organ', 'lacrimal sac', 'orbit'], ['head', 'organ', 'nasolacrimal duct', 'orbit'],
+    ['head', 'organ', 'first upper molar tooth', 'oral'], ['head', 'organ', 'gingiva of lower jaw', 'oral'], ['head', 'organ', 'tongue', 'oral'], ['head', 'organ', 'lip', 'oral'], ['head', 'organ', 'accessory parotid gland', 'salivary'],
+    ['head', 'organ', 'major alar cartilage', 'nose'], ['head', 'organ', 'lateral nasal cartilage', 'nose'], ['head', 'organ', 'nasopharynx', 'pharyngeal-space'], ['neck', 'organ', 'oropharynx', 'pharyngeal-space'], ['neck', 'organ', 'laryngopharynx', 'pharyngeal-space'], ['neck', 'organ', 'pharyngeal raphe', 'pharyngeal-space'],
+    ['neck', 'organ', 'hyo-epiglottic ligament', 'larynx'], ['neck', 'organ', 'median thyrohyoid ligament', 'larynx'], ['neck', 'organ', 'cricopharyngeal ligament', 'larynx'], ['neck', 'organ', 'nuchal origin of trapezius', 'nuchal-structures'],
+    ['head', 'bone', 'palatine bone', 'skull'], ['head', 'bone', 'crista galli', 'skull'], ['head', 'bone', 'frontal bone', 'skull'], ['head', 'bone', 'infratemporal crest', 'skull'], ['head', 'bone', 'mandibular fossa', 'skull'], ['head', 'bone', 'ramus of mandible', 'mandible'], ['neck', 'bone', 'posterior arch of atlas', 'cervical-spine'], ['neck', 'bone', 'groove for vertebral artery', 'cervical-spine'], ['neck', 'bone', 'carotid tubercle', 'hyoid-spine'], ['neck', 'bone', 'jugular notch', 'hyoid-spine'],
+    ['neck', 'nerve', 'c1 spinal nerve', 'spinal-nerves'], ['neck', 'nerve', 'dorsal ramus of c3 spinal nerve', 'spinal-nerves'], ['neck', 'nerve', 'greater occipital nerve', 'spinal-nerves'], ['neck', 'nerve', 'suboccipital nerve', 'spinal-nerves'], ['head', 'nerve', 'cochlear nerve', 'cranial'], ['head', 'nerve', 'vestibular nerve', 'cranial'], ['head', 'nerve', 'sensory root of trigeminal nerve', 'trigeminal'], ['head', 'nerve', 'anterior division of mandibular nerve', 'trigeminal'],
+    ['neck', 'muscle', 'cervical rotator', 'nuchal-muscles'], ['neck', 'muscle', 'semispinalis capitis', 'nuchal-muscles'], ['neck', 'muscle', 'obliquus capitis inferior', 'nuchal-muscles'], ['neck', 'muscle', 'levator scapulae', 'nuchal-muscles'], ['head', 'muscle', 'temporoparietalis', 'face'], ['head', 'muscle', 'nasalis', 'face'], ['neck', 'muscle', 'aryepiglotticus', 'pharynx'],
+    ['neck', 'artery', 'superficial cervical artery', 'neck-arteries'], ['head', 'artery', 'parietal branch of superficial temporal artery', 'face-arteries'], ['head', 'artery', 'frontal branch of superficial temporal artery', 'face-arteries'],
+    ['head', 'ligament', 'check ligament of lateral rectus', 'eye-ligaments'], ['head', 'joint', 'sphenomandibular ligament', 'joints'], ['neck', 'space', 'suboccipital triangle', 'suboccipital'],
+    // review of the extended range (the whole range switched on): what the names say is what the group holds
+    ['head', 'organ', 'palatopharyngeal arch', 'oral'], ['head', 'organ', 'palatoglossal arch', 'oral'], ['head', 'organ', 'foramen cecum of tongue', 'oral'], ['head', 'organ', 'external nose', 'nose'], ['head', 'bone', 'mental protuberance', 'mandible'], ['head', 'bone', 'mental tubercle', 'mandible'],
+    ['neck', 'joint', 'cricopharyngeal ligament', 'joints'], ['neck', 'joint', 'cricoarytenoid joint', 'joints'], ['head', 'bone', 'alveolar process of mandible', 'mandible'], ['head', 'bone', 'alveolar process of maxilla', 'skull'], ['neck', 'ligament', 'thyro-epiglottic ligament', 'throat-ligaments'], ['neck', 'ligament', 'thyroepiglottic ligament', 'throat-ligaments'], ['neck', 'ligament', 'hyo-epiglottic ligament', 'throat-ligaments'], ['neck', 'ligament', 'stylohyoid ligament', 'ligaments'], ['head', 'joint', 'temporomandibular joint', 'joints'], ['neck', 'ligament', 'median thyrohyoid ligament', 'throat-ligaments'], ['neck', 'bone', 'cervical intervertebral disc', 'cervical-spine'], ['neck', 'bone', 'mylohyoid line', 'mandible'], ['head', 'bone', 'sublingual fossa', 'mandible'], ['head', 'bone', 'submandibular fossa', 'mandible'], ['neck', 'bone', 'hyoid bone', 'hyoid-spine'], ['head', 'joint', 'lateral temporomandibular ligament', 'joints'], ['head', 'joint', 'articular disc of temporomandibular joint', 'joints'],
+    ['head', 'organ', 'choroid plexus of cerebral hemisphere', 'ventricles'], ['neck', 'nerve', 'superior trunk of brachial plexus', 'brachial'], ['neck', 'nerve', 'sympathetic trunk', 'neck-nerves'],
   ];
   for (const [region, category, name, group] of cases) assert.equal(at(region, category, name), group, `${region} ${category}: ${name} → ${group}`);
   // an unknown structure goes to the group named "other…", never into a group its name does not fit
@@ -98,6 +132,14 @@ assert.deepEqual(fresh, {}, 'no progress, nothing to do');
     assert.equal(new Set(defs.map(d => d.id)).size, defs.length, `${region} ${category}: group ids are unique`);
     assert.equal(new Set(defs.map(d => d.zh)).size, defs.length, `${region} ${category}: group names are unique`);
   }
+}
+// the group of 「其他…」 is never joined to another group, so no lesson holds structures that its name does not fit
+{
+  const mk = (id, name, system, y) => ({id, name, chinese: name, system, side: 'midline', sections: ['skull'], meshIds: [id], bounds: [[0, y, 0], [.01, y + .01, .01]], source: 'BodyParts3D'});
+  const bank = {version: 1, region: 'head-neck', packages: [], structures: [mk('a', 'Some new nerve', 'nervous', 1), mk('b', 'C1 spinal nerve', 'nervous', .9), mk('c', 'Greater occipital nerve', 'nervous', .8)]};
+  const cut = L.buildLessons(bank, settings, undefined, {region: 'neck'}).filter(l => l.category === 'nerve');
+  assert.deepEqual(cut.map(l => l.zh), ['脊神經與頸神經叢', '其他神經'], 'a small group of 「其他…」 stays on its own');
+  assert.equal(cut.find(l => l.zh === '其他神經').other, true);
 }
 // small lessons of different kinds next to each other are joined (one ligament, three joints, one vein), as long as the result holds at most MAX_SIZE
 {
@@ -113,6 +155,7 @@ assert.deepEqual(fresh, {}, 'no progress, nothing to do');
 const learn = fs.readFileSync(new URL('../app/quiz/learn.tsx', import.meta.url), 'utf8');
 assert.match(learn, /buildLessons\(catalogue, settings, undefined, \{region: regionId\}\)/, 'learning cuts by group');
 assert.match(learn, /migrateGroupsOnce\(regionId, scopeKey/, 'learning carries the old progress over');
+assert.match(learn, /migrateGroupsV2Once\(regionId, scopeKey/, 'and the progress of the first cut too');
 console.log('Lesson groups passed: one lesson per structure, names, merge and split, progress carried over.');
 
 // with a generated bank (node scripts/prepare-quiz.mjs): the head and the neck, as the learner sees them
@@ -137,4 +180,19 @@ for (const region of ['head', 'neck']) for (const [category, defs] of Object.ent
   for (const d of defs.filter(x => !x.rest)) assert.ok(!d.test.test('zzz unknown structure'), `${region} ${category}: group ${d.id} must not match everything`);
   const r = defs.find(x => x.rest); assert.ok(r.zh.startsWith('其他') || defs.length === 1, `${region} ${category}: the rest group is named 其他…`);
   assert.equal(defs.indexOf(r) >= 0, true);
+}
+
+// the choroid plexus is an organ structure (not a nerve); the neck's brachial plexus has its own group, not 「其他神經」
+{
+  const C = await quizModule('app/quiz/catalogue.ts');
+  assert.equal(C.categoryOf({name: 'Choroid plexus of cerebral hemisphere', system: 'nervous'}), 'organ');
+  assert.equal(C.categoryOf({name: 'Optic nerve (II)', system: 'nervous'}), 'nerve');
+  assert.equal(C.categoryOf({name: 'Cricopharyngeal ligament', system: 'joint'}), 'joint', 'a structure of the joint system stays in the joint category (test-quiz-joints)');
+  assert.ok(G.LESSON_GROUPS.neck.nerve.some(d => d.zh === '臂神經叢') && !G.LESSON_GROUPS.neck.nerve.some(d => !d.rest && d.zh === '其他神經'));
+}
+
+// no two groups of the lessons carry the same name, whichever category they are in (the names of the lessons are never repeated)
+for (const region of ['head', 'neck']) {
+  const names = Object.values(G.LESSON_GROUPS[region]).flat().map(d => d.zh);
+  assert.deepEqual(names.filter((n, i) => names.indexOf(n) !== i), [], `${region}: no group name is used twice`);
 }

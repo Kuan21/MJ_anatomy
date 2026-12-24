@@ -114,6 +114,20 @@ export function migrateGroupsOnce(region: string, scope: string, progress: Progr
   } catch {return progress;}
 }
 
+const GROUP_MARK2 = (region: string, scope: string) => `mj-learn-groups2:${region}:${scope}`;
+/** The groups were recut once more (the second cut, after the first shipped): a device that already carried its progress over to the FIRST cut (its mark is set) carries it over again, by item name, from the first cut's lessons (`run` rebuilds them from
+ * lesson-groups-v1.ts) to the current ones, so a lesson passed in the first cut stays passed; a lesson of the current cut whose key did not change but whose items did is judged by its items too. A device that never used the groups is not touched here
+ * (migrateGroupsOnce carries its position-cut progress). Runs once per scope (a mark is saved). Pure apart from the store. */
+export function migrateGroupsV2Once(region: string, scope: string, progress: ProgressMap, run: () => ProgressMap, store: Store | null = defaultStore()): ProgressMap {
+  try {
+    if (!store || store.getItem(GROUP_MARK2(region, scope))) return progress;
+    let next = progress;
+    if (store.getItem(GROUP_MARK(region, scope)) && Object.keys(progress).length) {next = run(); saveProgress(region, next, store);}
+    store.setItem(GROUP_MARK2(region, scope), '1');
+    return next;
+  } catch {return progress;}
+}
+
 export function loadUnlockAll(store: Store | null = defaultStore()): boolean {
   return !!read<{unlockAll?: boolean}>(SETTINGS, {}, store).unlockAll;
 }

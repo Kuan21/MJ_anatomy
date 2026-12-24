@@ -43,25 +43,25 @@ assert.match(fn(page, 'focusSelected'), /withCameraFocus/, 'the Focus button ask
 assert.ok(!/isolate:true/.test(fn(page, 'focusSelected')), 'Focus does not isolate');
 assert.equal((page.match(/onClick=\{focusSelected\}/g) ?? []).length, 1, 'the nerve card Focus button uses focusSelected');
 assert.match(page, /if\(id==='focus'\)return focusSelected\(\)/, 'the toolbar Aim button (key F) uses focusSelected');
-assert.match(page, /不在目前視野，按 Focus 查看/, 'out-of-view hint on the info card');
+assert.match(page, /不在目前視野，按「Focus 放大」查看/, 'out-of-view hint on the info card');
 const heartViewer = fs.readFileSync('app/organ/heart-viewer.ts', 'utf8');
 const update = heartViewer.slice(heartViewer.indexOf('const update = '), heartViewer.indexOf('const pickAt ='));
 assert.ok(!/moved\s*&&/.test(update) && /focusNonce/.test(update), 'heart: selecting does not turn the camera, only focusNonce does');
 const heart = fs.readFileSync('app/organ/heart.tsx', 'utf8');
 assert.match(heart, /focusNonce: \(v\.focusNonce \?\? 0\) \+ 1/, 'heart Focus button raises focusNonce');
-assert.match(heart, /不在目前視野，按 Focus 查看/);
+assert.match(heart, /不在目前視野，按「Focus 放大」查看/);
 const brain = fs.readFileSync('app/organ/brain.tsx', 'utf8');
 const chooseBrain = brain.slice(brain.indexOf('const choose = '), brain.indexOf('const focusOn'));
 assert.ok(!/go\(|command/.test(chooseBrain), 'brain: choose only selects');
 const selectBrain = brain.slice(brain.indexOf('const select = '), brain.indexOf('const choose = '));
 assert.ok(!/hiddenGroups|command/.test(selectBrain), 'brain: select neither re-shows layers nor moves the camera');
 assert.match(brain, /onClick=\{\(\) => focusOn\(selected\.id\)\}/, 'brain Focus button');
-assert.match(brain, /不在目前視野，按 Focus 查看/);
+assert.match(brain, /不在目前視野，按「Focus 放大」查看/);
 const organDetail = fs.readFileSync('app/organ/organ-detail.tsx', 'utf8');
 const chooseOrgan = organDetail.slice(organDetail.indexOf('const choose = '), organDetail.indexOf('const focusOn'));
 assert.ok(!/go\(|command/.test(chooseOrgan), 'organ detail: choose only selects');
 assert.match(organDetail, /onClick=\{\(\) => focusOn\(selected\.key\)\}/, 'organ detail Focus button');
-assert.match(organDetail, /不在目前視野，按 Focus 查看/);
+assert.match(organDetail, /不在目前視野，按「Focus 放大」查看/);
 
 // the ear detail mode: choosing only selects; Focus is the only button that moves the camera, and the viewer turns the camera only for a new command id
 const ear = fs.readFileSync('app/ear-detail.tsx', 'utf8');
@@ -70,7 +70,7 @@ assert.ok(!/go\(|command/.test(chooseEar), 'ear: choose only selects');
 const selectEar = ear.slice(ear.indexOf('const select = '), ear.indexOf('// Selecting (model, list'));
 assert.ok(!/hiddenGroups|peel|command/.test(selectEar), 'ear: select neither re-shows layers nor moves the camera');
 assert.match(ear, /onClick=\{\(\) => focusOn\(selected\)\}/, 'ear Focus button');
-assert.match(ear, /不在目前視野，按 Focus 查看/);
+assert.match(ear, /不在目前視野，按「Focus 放大」查看/);
 const earViewer = fs.readFileSync('app/mj-ear-viewer.ts', 'utf8');
 const earUpdate = earViewer.slice(earViewer.indexOf('const update = '), earViewer.indexOf('const pickAt ='));
 assert.ok(/command !== next\.command\.id/.test(earUpdate) && !/selectedIds/.test(earUpdate), 'ear viewer: only a new command moves the camera, never a selection');
