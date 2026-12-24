@@ -754,3 +754,4 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .setup-extended-groups{margin-top:16px}
 .setup-extended-groups .setup-extended{padding-top:0;margin:0}
 .quiz-app .quiz-back{flex:none}.quiz-app .quiz-back>span{white-space:nowrap}
+@media(max-width:380px){.quiz-app .quiz-back>span{display:none}}
