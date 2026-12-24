@@ -432,6 +432,43 @@ Object.assign(CARD_EXTRAS['left inferior pulmonary vein'], pv('左', '下葉', '
 Object.assign(CARD_EXTRAS['right superior pulmonary vein'], pv('右', '上葉與中葉', 'upper and middle lobes of the right lung'));
 Object.assign(CARD_EXTRAS['right inferior pulmonary vein'], pv('右', '下葉', 'lower lobe of the right lung'));
 
+// ===== R01 begin: segmental bronchial trees of both lungs (card batch R01). Standard anatomy only; a field we are not sure of stays out. =====
+{
+  // [zh name, en name, lobe zh, lobe en, segment zh, segment en, position zh, position en]
+  const SEGMENTS: Array<[string, string, string, string, string]> = [
+    ['right apical segmental bronchial tree', '右上葉尖段', '尖段（第一段）', '位在右肺上葉最上方，向上伸入肺尖', 'Right upper lobe, apical segment (S1): the uppermost part, reaching into the lung apex'],
+    ['right posterior segmental bronchial tree', '右上葉後段', '後段（第二段）', '位在右肺上葉的後外側，貼近第二到第四肋骨後部', 'Right upper lobe, posterior segment (S2): the back and outer part, against the back of ribs two to four'],
+    ['right anterior segmental bronchial tree', '右上葉前段', '前段（第三段）', '位在右肺上葉的前部，貼近前胸壁', 'Right upper lobe, anterior segment (S3): the front part, against the anterior chest wall'],
+    ['lateral segmental bronchial tree', '右中葉外側段', '外側段（第四段）', '位在右肺中葉外側，貼近腋區胸壁，後下方鄰斜裂', 'Right middle lobe, lateral segment (S4): the outer part, against the axillary chest wall and bordered behind and below by the oblique fissure'],
+    ['medial segmental bronchial tree', '右中葉內側段', '內側段（第五段）', '位在右肺中葉內側，貼近縱隔與右心緣', 'Right middle lobe, medial segment (S5): the inner part, against the mediastinum and right heart border'],
+    ['right superior segmental bronchial tree', '右下葉上段', '上段（第六段）', '位在右肺下葉最上方，貼近肺後部，在斜裂上部的後方', 'Right lower lobe, superior segment (S6): the uppermost part of the lower lobe, lying at the back behind the upper part of the oblique fissure'],
+    ['right medial basal segmental bronchial tree', '右下葉內側底段', '內側底段（第七段）', '位在右肺下葉底部的內側，緊貼縱隔與橫膈', 'Right lower lobe, medial basal segment (S7): the inner part of the base, against the mediastinum and diaphragm'],
+    ['right anterior basal segmental bronchial tree', '右下葉前底段', '前底段（第八段）', '位在右肺下葉底部的前側，貼近橫膈與前下方胸壁', 'Right lower lobe, anterior basal segment (S8): the front of the base, against the diaphragm and lower anterior chest wall'],
+    ['right lateral basal segmental bronchial tree', '右下葉外側底段', '外側底段（第九段）', '位在右肺下葉底部的外側，貼近側胸壁與橫膈', 'Right lower lobe, lateral basal segment (S9): the outer part of the base, against the lateral chest wall and diaphragm'],
+    ['right posterior basal segmental bronchial tree', '右下葉後底段', '後底段（第十段）', '位在右肺下葉底部的後側，是下葉最靠後的一段', 'Right lower lobe, posterior basal segment (S10): the back of the base, the most posterior segment of the lower lobe'],
+    ['left apical segmental bronchial tree', '左上葉尖段', '尖段（與後段合稱尖後段，即第一加第二段）', '位在左肺上葉最上方，向上伸入肺尖，常與後段共用一條段支氣管', 'Left upper lobe, apical segment (usually combined with the posterior segment as the apicoposterior segment, with a shared segmental bronchus)'],
+    ['left posterior segmental bronchial tree', '左上葉後段', '後段（與尖段合稱尖後段，即第一加第二段）', '位在左肺上葉的後外側，貼近後上胸壁', 'Left upper lobe, posterior segment (combined with the apical segment as the apicoposterior segment): the back and outer part, against the posterior upper chest wall'],
+    ['left anterior segmental bronchial tree', '左上葉前段', '前段（第三段）', '位在左肺上葉的前側，貼近前胸壁', 'Left upper lobe, anterior segment (S3): the front part, against the anterior chest wall'],
+    ['superior lingular bronchial tree', '左上葉上舌段', '上舌段（第四段）', '位在左肺舌葉（左肺上葉前下方的舌狀部分）上部，緊接在心切跡的下方', 'Left upper lobe, superior lingular segment (S4): the upper part of the lingula (the tongue-shaped lower front part of the left upper lobe), just below the cardiac notch'],
+    ['inferior lingular bronchial tree', '左上葉下舌段', '下舌段（第五段）', '位在左肺舌葉下部，貼近心臟左緣，下方靠近橫膈', 'Left upper lobe, inferior lingular segment (S5): the lower part of the lingula, against the left heart border and close to the diaphragm below'],
+    ['left superior segmental bronchial tree', '左下葉上段', '上段（第六段）', '位在左肺下葉最上方，沿後側向上', 'Left lower lobe, superior segment (S6): the uppermost part of the lower lobe, at the back'],
+    ['left medial basal segmental bronchial tree', '左下葉內側底段', '內側底段（常與前底段合稱前內側底段）', '位在左肺下葉底部的內側，鄰縱隔與心臟，常與前底段合成同一段', 'Left lower lobe, medial basal segment (often joined with the anterior basal segment as the anteromedial basal segment): the inner part of the base, near the mediastinum and heart'],
+    ['left anterior basal segmental bronchial tree', '左下葉前底段', '前底段（第八段）', '位在左肺下葉底部的前側，貼近橫膈與前下方胸壁', 'Left lower lobe, anterior basal segment (S8): the front of the base, against the diaphragm and lower anterior chest wall'],
+    ['left lateral basal segmental bronchial tree', '左下葉外側底段', '外側底段（第九段）', '位在左肺下葉底部的外側，貼近側胸壁與橫膈', 'Left lower lobe, lateral basal segment (S9): the outer part of the base, against the lateral chest wall and diaphragm'],
+    ['left posterior basal segmental bronchial tree', '左下葉後底段', '後底段（第十段）', '位在左肺下葉底部的後側，是左下葉最靠後的一段', 'Left lower lobe, posterior basal segment (S10): the back of the base, the most posterior segment of the left lower lobe'],
+  ];
+  for (const [key, zhName, segZh, posZh, posEn] of SEGMENTS) {
+    CARD_EXTRAS[key] = {
+      位置: e(`${zhName}${segZh.replace(/^[^（]*/, '')}的支氣管樹：${posZh}`, posEn),
+      組成: e('由該肺段的段支氣管及其逐級分出的細支氣管組成；段支氣管是三級（段）支氣管，管壁有軟骨片與平滑肌，管徑愈小軟骨愈少，到細支氣管就沒有軟骨', 'The segmental bronchus of this bronchopulmonary segment and the bronchioles that branch from it; a segmental bronchus is a tertiary bronchus whose wall has cartilage plates and smooth muscle, the cartilage thinning as the airways narrow until the bronchioles have none'),
+      毗鄰: e('段支氣管與同一肺段的肺動脈分支伴行，兩者位在肺段中央，肺靜脈分支走在相鄰肺段之間的結締組織隔，所以每個肺段可以獨立切除', 'The segmental bronchus runs with the segmental branch of the pulmonary artery in the centre of the segment, while tributaries of the pulmonary veins run in the connective-tissue septa between neighbouring segments, so each segment can be resected on its own'),
+      血液供應: e('支氣管壁由支氣管動脈（來自胸主動脈或肋間後動脈）供應，氣體交換部分由同一肺段的肺動脈分支供應', 'The airway wall is supplied by bronchial arteries (from the thoracic aorta or posterior intercostal arteries) while the gas-exchanging parts are supplied by the segmental branch of the pulmonary artery'),
+      神經支配: e('迷走神經的副交感纖維使支氣管平滑肌收縮、增加黏液分泌，交感纖維（第二至第五胸節）使其舒張；兩者組成肺叢，從肺門進入', 'Parasympathetic fibres from the vagus constrict the bronchial smooth muscle and increase mucus secretion while sympathetic fibres (T2–T5) relax it; both reach the airway through the pulmonary plexus at the hilum'),
+    };
+  }
+}
+// ===== R01 end =====
+
 // ===== B04–B05 begin: head-and-neck muscles, ligaments and organ structures (card batches B04 and B05). Standard anatomy only; a field we are not sure of stays out. =====
 const PHARYNX_NERVE = {
   神經支配: e('迷走神經的咽支，經咽神經叢', 'Pharyngeal branches of the vagus nerve, through the pharyngeal plexus'),
