@@ -1048,8 +1048,6 @@
 
 | 中文名 | 對應英文 |
 |---|---|
-| 動眼神經 | Inferior branch of oculomotor nerve；Superior branch of oculomotor nerve；nucleus of oculomotor nerve；accessory nucleus of oculomotor nerve |
-| 鼻睫神經 | nasociliary nerve；Communicating branch of nasociliary nerve with ciliary ganglion |
 | 滑車 | Trochlea of superior oblique；trochlear nerve (IV) |
 | 拇收肌斜頭 | Oblique head of adductor hallucis；Oblique head of adductor pollicis |
 | 拇收肌橫頭 | Transverse head of adductor hallucis；Transverse head of adductor pollicis |
@@ -1062,6 +1060,7 @@
 | 腹腔動脈幹 | Celiac artery；Celiac trunk |
 | 結腸邊緣動脈 | Marginal colic artery；Marginal artery of colon |
 | 正中神經 | communicating branch of median nerve with ulnar nerve；median nerve |
+| 動眼神經 | nucleus of oculomotor nerve；accessory nucleus of oculomotor nerve |
 
 （`muscle-layers.json` 本身將 Extensor/Flexor pollicis longus 與 Extensor/Flexor hallucis longus 都寫成「伸拇長肌」「屈拇長肌」，手部與足部同名，請確認是否要改為「伸拇趾長肌」「屈拇趾長肌」。）
 
@@ -1101,7 +1100,7 @@
 | frontal nerve | glossary.json（其他筆記） | 額神經 |
 | common tendinous ring | 台灣解剖學名詞（程式內建對照表） | 總腱環 |
 | Check ligament of medial rectus | 台灣解剖學名詞（程式內建對照表） | 內直肌制止韌帶 |
-| Inferior branch of oculomotor nerve | 台灣解剖學名詞（程式內建對照表） | 動眼神經 |
+| Inferior branch of oculomotor nerve | 台灣解剖學名詞（程式內建對照表） | 動眼神經下支 |
 | inferior oblique | glossary.json（其他筆記） | 下斜肌 |
 | inferior rectus | glossary.json（其他筆記） | 下直肌 |
 | infratrochlear nerve | 台灣解剖學名詞（程式內建對照表） | 滑車下神經 |
@@ -1117,7 +1116,7 @@
 | medial rectus | glossary.json（其他筆記） | 內直肌 |
 | lacrimal sac | 台灣解剖學名詞（程式內建對照表） | 淚囊 |
 | nasociliary nerve | glossary.json（其他筆記） | 鼻睫神經 |
-| Communicating branch of nasociliary nerve with ciliary ganglion | 台灣解剖學名詞（程式內建對照表） | 鼻睫神經 |
+| Communicating branch of nasociliary nerve with ciliary ganglion | 台灣解剖學名詞（程式內建對照表） | 鼻睫神經至睫狀神經節的交通支 |
 | ophthalmic nerve | 台灣解剖學名詞（程式內建對照表） | 眼神經 |
 | optic nerve | glossary.json（其他筆記） | 視神經 |
 | posterior ethmoidal nerve | glossary.json（其他筆記） | 後篩神經 |
@@ -1126,7 +1125,7 @@
 | long ciliary nerve | glossary.json（其他筆記） | 長睫神經 |
 | Short ciliary nerve | glossary.json（其他筆記） | 短睫神經 |
 | Suspensory ligament of lens | 台灣解剖學名詞（程式內建對照表） | 水晶體懸韌帶 |
-| Superior branch of oculomotor nerve | 台灣解剖學名詞（程式內建對照表） | 動眼神經 |
+| Superior branch of oculomotor nerve | 台灣解剖學名詞（程式內建對照表） | 動眼神經上支 |
 | superior oblique | 台灣解剖學名詞（程式內建對照表） | 上斜肌 |
 | superior rectus | glossary.json（其他筆記） | 上直肌 |
 | Tarsal plate of upper eyelid | 台灣解剖學名詞（程式內建對照表） | 上眼瞼瞼板 |
