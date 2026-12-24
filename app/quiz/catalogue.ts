@@ -129,6 +129,8 @@ const SYSTEM_CATEGORY: Record<QuizSystem, QuizCategory> = {skeletal: 'bone', mus
 /** One category per structure: spaces and ligaments are recognised by name; every other structure follows its body system. */
 export function categoryOf(structure: {name: string; system: QuizSystem}): QuizCategory {
   // Joint soft tissue is 'joint' only; the name rules below never reach it, and they never produce 'joint'.
+  // the ligaments of the larynx and pharynx are ligaments, even where the model files them under the joints
+  if (structure.system === 'joint' && /(cricopharyngeal|cricothyroid|cricotracheal|thyrohyoid|hyoepiglottic|hyo-epiglottic) ligament/i.test(structure.name)) return 'ligament';
   if (structure.system === 'joint') return 'joint';
   if (structure.system === 'space') return 'space';
   if (structure.system === 'muscular' || structure.system === 'skeletal') {
