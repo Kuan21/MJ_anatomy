@@ -1,0 +1,63 @@
+// The docs fast lane of the Deploy workflow: only a pull request whose every changed file is a hand-written document (scripts/ci-scope.mjs) skips the full build.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {spawnSync} from 'node:child_process';
+import {fastLane, isFastDoc, parseNameStatus} from './ci-scope.mjs';
+
+const E = (status, ...paths) => ({status, paths});
+assert.equal(fastLane([E('M', 'docs/registry/效能與版面.md')]), true);
+assert.equal(fastLane([E('A', 'docs/review-log/pr-785.md'), E('A', 'docs/roadmap-updates/pr-785.md'), E('M', 'docs/registry/總管.md')]), true);
+assert.equal(fastLane([E('M', 'docs/roadmap-updates/applied/pr-12.md'), E('M', 'docs/qa-report.md'), E('A', 'docs/history/second-exam-sprint-2026-11.md')]), true);
+// nothing changed, or anything else mixed in: the full lane
+assert.equal(fastLane([]), false, 'an empty list is never fast');
+assert.equal(fastLane([E('A', 'docs/review-log/pr-785.md'), E('M', 'app/quiz/lessons.ts')]), false, 'one code file makes it full');
+assert.equal(fastLane([E('A', 'docs/review-log/pr-785.md'), E('M', 'package.json')]), false);
+assert.equal(fastLane([E('A', 'docs/review-log/pr-785.md'), E('M', '.github/workflows/deploy-preview.yml')]), false, 'a change of the workflow is checked by the full lane');
+assert.equal(fastLane([E('M', 'scripts/ci-scope.mjs')]), false, 'a change of the classifier itself is never fast (and the workflow runs the base copy)');
+assert.equal(fastLane([E('A', 'docs/review-log/pr-785.md'), E('M', 'scripts/ci-scope.mjs')]), false, 'not even when it hides among documents');
+// an existing review log is an input of a check of the full lane (the synonym rows): it may be added in the fast lane, never changed, deleted or renamed there
+assert.equal(fastLane([E('M', 'docs/review-log/pr-12.md')]), false, 'editing an existing review log is full');
+assert.equal(fastLane([E('D', 'docs/review-log/pr-12.md')]), false, 'deleting one is full');
+assert.equal(fastLane([E('R', 'docs/review-log/pr-12.md', 'docs/review-log/pr-13.md')]), false, 'renaming one is full');
+assert.equal(fastLane([E('R', 'docs/registry/a.md', 'docs/registry/b.md')]), true, 'a rename between fast documents is fast');
+assert.equal(fastLane([E('R', 'docs/registry/a.md', 'app/a.ts')]), false, 'a rename out of the list is full');
+// generated documents, folder indexes and other documents are checked by the full lane
+for (const f of ['docs/WORK_REGISTRY.md', 'docs/owner-visibility-audit.md', 'docs/review-log/README.md', 'docs/depth-classification.md', 'docs/coverage-report.md', 'docs/learn-chapters-draft.md', 'docs/data.json', 'docs/registry/x.json', 'docs/registry/sub/x.md', 'README.md', 'ROADMAP.md', 'CLAUDE.md', 'public/ATTRIBUTION.md', 'docs/review-log/pr-x.md', 'docs/review-log/../app/x.md'])
+  assert.equal(isFastDoc(f), false, `${f} is not a fast document`);
+// git's own output: NUL separated, names not quoted (a Chinese file name is kept whole)
+const z = (...a) => a.join('\0') + '\0';
+assert.deepEqual(parseNameStatus(z('A', 'docs/review-log/pr-1.md', 'M', 'docs/registry/效能與版面.md', 'R100', 'docs/registry/a.md', 'docs/registry/b.md')), [E('A', 'docs/review-log/pr-1.md'), E('M', 'docs/registry/效能與版面.md'), E('R', 'docs/registry/a.md', 'docs/registry/b.md')]);
+const run = input => spawnSync('node', ['scripts/ci-scope.mjs'], {input, encoding: 'utf8'}).stdout.trim();
+assert.equal(run(z('A', 'docs/review-log/pr-1.md', 'M', 'docs/registry/效能與版面.md')), 'fast=true');
+assert.equal(run(z('A', 'docs/review-log/pr-1.md', 'M', 'app/a.ts')), 'fast=false');
+assert.equal(run(z('M', 'docs/review-log/pr-1.md')), 'fast=false');
+assert.equal(run(''), 'fast=false');
+// wiring: the workflow has a scope job, the parallel jobs only run when it is not the fast lane, and `build` (the required check) gates on all of them
+const wf = fs.readFileSync('.github/workflows/deploy-preview.yml', 'utf8');
+const job = name => {const m = new RegExp(`\\n  ${name}:\\n([\\s\\S]*?)(?=\\n  [a-z]+:\\n|$)`).exec(wf); assert.ok(m, `job ${name}`); return m[1];};
+assert.match(job('scope'), /github\.event_name == 'pull_request'/, 'only pull requests can be fast');
+assert.match(job('scope'), /git show HEAD\^1:scripts\/ci-scope\.mjs > "\$RUNNER_TEMP\/ci-scope\.mjs"/, 'the classifier is the copy of the BASE, not of the pull request');
+assert.match(job('scope'), /node "\$RUNNER_TEMP\/ci-scope\.mjs"/, 'and that copy is the one that runs');
+assert.ok(!/node scripts\/ci-scope\.mjs/.test(wf), 'the workflow never runs the classifier the pull request brings');
+assert.match(job('scope'), /git -c core\.quotepath=off diff --name-status -z HEAD\^1 HEAD/, 'names and statuses, NUL separated, never quoted');
+assert.match(job('scope'), /\[ "\$fast" = "true" \] \|\| fast=false/, 'anything but a clear true is the full lane');
+for (const name of ['check', 'motion', 'vessels']) {
+  assert.match(job(name), /needs: scope/, `${name} waits for the scope`);
+  assert.match(job(name), /if: needs\.scope\.outputs\.fast != 'true'/, `${name} is skipped in the fast lane`);
+}
+const build = job('build'), site = job('site');
+assert.match(build, /needs: \[scope, check, motion, vessels, site\]/, '`build` waits for every job, the site included');
+assert.match(build, /if: \$\{\{ !cancelled\(\) \}\}/, '`build` still runs when a job failed, so that it can fail itself (a skipped required check would count as passed)');
+for (const r of ['needs.scope.result', 'needs.check.result', 'needs.motion.result', 'needs.vessels.result', 'needs.site.result']) assert.ok(build.includes(r), `the gate reads ${r}`);
+assert.match(build, /!= "success"[\s\S]*exit 1/, 'the gate fails on anything but success');
+// the site is built after the checks, only when they all passed and it is not the fast lane; its steps keep their own lines (a step is never held back by a condition of its own)
+assert.match(site, /needs: \[scope, check, motion, vessels\]/, 'the site waits for every check job');
+assert.match(site, /if: needs\.scope\.outputs\.fast != 'true'/, 'and is skipped in the fast lane');
+for (const step of ['- run: npm run build -- --base /MJ_anatomy/', 'actions/upload-pages-artifact@v4', 'Build the Cloudflare version', 'Upload to Cloudflare Pages']) assert.ok(site.includes(step), `${step} is a step of the site job`);
+assert.ok(!build.includes('upload-pages-artifact') && !build.includes('wrangler') && !build.includes('npm run build'), '`build` builds nothing itself');
+for (const cmd of ['npm run check -- --shard=${{ matrix.shard }}/3', 'npm run check -- --prepare', 'npm run check:motion', 'npm run check:vessels:accept']) assert.ok(wf.includes(cmd), cmd);
+assert.match(wf, /deploy:[\s\S]*needs: build/, 'the deploy still waits for `build`');
+assert.match(wf, /concurrency:\n  group: pages-\$\{\{ github\.ref \}\}\n  cancel-in-progress: true/, 'the concurrency is unchanged');
+console.log('CI scope passed: fast lane only for hand-written documents, the parallel jobs and the gate are wired.');
+// a rebuild of the slow generated files (step cache miss) is saved by the check shards, so the other jobs and the build job of the same run do not rebuild it
+assert.match(job('check'), /Save step cache[\s\S]*actions\/cache\/save@v4[\s\S]*step-cache-v1-/, 'the check shards save the step cache');

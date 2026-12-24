@@ -6,9 +6,9 @@
 
 | 類別 | 不重複詞數 | 意思 |
 |---|---|---|
-| 一、已有 | 1523 | 模型有，而且可以用搜尋／圖層揀到 |
+| 一、已有 | 1522 | 模型有，而且可以用搜尋／圖層揀到 |
 | 二、模型有但 UI 搵唔到 | 0 | 模型有幾何，但搜尋唔到（見下面清單；已修好者會喺「修復」一節列明） |
-| 三、模型冇 | 889 | 交俾第 2 部分補模型 |
+| 三、模型冇 | 890 | 交俾第 2 部分補模型 |
 | 骨性標誌 | 191 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
 | 雜訊（已略去） | 650 | 唔係解剖結構 |
 
@@ -92,7 +92,7 @@
 
 ## 神經系統　`20250321_解剖_神經系統__W5_2`
 
-已有 53　·　UI 搵唔到 0　·　模型冇 63　·　骨標誌 6　·　雜訊 26
+已有 54　·　UI 搵唔到 0　·　模型冇 62　·　骨標誌 6　·　雜訊 26
 
 **三、模型冇**
 
@@ -153,7 +153,6 @@
 - taste buds（味蕾）
 - inner ear（內耳）
 - larynx（控制喉）
-- soft palate（軟顎）
 - coccygeal（尾椎）
 - dermatomes（皮節）
 - lateral horn（自主神經節）
@@ -162,7 +161,7 @@
 
 ## 生殖系統＋喉　`20250411_解剖_生殖系統_曾__喉部_陳___W8`
 
-已有 45　·　UI 搵唔到 0　·　模型冇 56　·　骨標誌 3　·　雜訊 17
+已有 46　·　UI 搵唔到 0　·　模型冇 55　·　骨標誌 3　·　雜訊 17
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -185,7 +184,6 @@
 - Tubuloalveolar exocrine gland（泡狀的複合式外分泌腺）
 - vocal cord
 - lateral cricothyroid ligament
-- piriform recess
 - infraglottic cavity
 - Seminiferous tubules（曲細精管）
 - Colliculus seminalis
@@ -650,7 +648,7 @@
 
 ## 頭部 I（顏面、腮腺、頭皮）　`解剖_0929`
 
-已有 110　·　UI 搵唔到 0　·　模型冇 46　·　骨標誌 7　·　雜訊 35
+已有 109　·　UI 搵唔到 0　·　模型冇 47　·　骨標誌 7　·　雜訊 35
 
 **三、模型冇**
 
@@ -661,6 +659,7 @@
 - Lateral nasal v（走一路收集鼻外側靜脈）
 - Superior ophthalmic vein（上眼靜脈）
 - Danger Triangle
+- Supratrochlear artery（滑車上動脈）
 - likely to be damaged A
 - division of the trigeminal nerve
 - main trunk
@@ -703,7 +702,7 @@
 
 ## 頭部 II　`解剖_1013`
 
-已有 145　·　UI 搵唔到 0　·　模型冇 89　·　骨標誌 13　·　雜訊 57
+已有 146　·　UI 搵唔到 0　·　模型冇 88　·　骨標誌 13　·　雜訊 57
 
 **三、模型冇**
 
@@ -726,7 +725,6 @@
 - deep temporal a
 - Inferior ophthalmic v（下眼靜脈）
 - emissary v（導靜脈）
-- Nasal cavity（鼻腔）
 - roof of oral cavity（口腔頂部）
 - Posterior superior alveolar nerve（後上齒槽神經）
 - Middle superior alveolar nerve（中上齒槽神經）
@@ -942,11 +940,7 @@
 
 ## 頭部 IV　`解剖_1117`
 
-已有 103　·　UI 搵唔到 0　·　模型冇 64　·　骨標誌 9　·　雜訊 20
-
-**一、已有（部分配對：模型件較概括／較細，請覆核）**
-
-- Long posterior ciliary a → Left posterior ciliary artery［specific］
+已有 100　·　UI 搵唔到 0　·　模型冇 67　·　骨標誌 9　·　雜訊 20
 
 **三、模型冇**
 
@@ -959,7 +953,9 @@
 - potential space（素層之間有一潛在空間）
 - optic disc（視盤）
 - Anterior ciliary a（前睫動脈）
+- Posterior ciliary a（後睫動脈）
 - Short posterior ciliary a（短後睫動脈）
+- Long posterior ciliary a（長後睫動脈）
 - Ophthalmic vein（眼靜脈）
 - Ceruminous gland（含有耵聹腺）
 - Tympanic membrane（鼓膜）
@@ -1014,10 +1010,11 @@
 - fovea centralis（中央小凹）
 - macula lutea（黃斑部）
 - cniii（動眼神經）
+- central artery of retina（視網膜中央動脈）
 
 ## 頸部 III　`解剖_1124-2_頸III_`
 
-已有 78　·　UI 搵唔到 0　·　模型冇 31　·　骨標誌 3　·　雜訊 27
+已有 79　·　UI 搵唔到 0　·　模型冇 30　·　骨標誌 3　·　雜訊 27
 
 **一、已有（部分配對：模型件較概括／較細，請覆核）**
 
@@ -1052,7 +1049,6 @@
 - roof of pharynx（頂後壁）
 - opening of pharyngotympanic tube（管開口周圍）
 - cn ix, glossopharyngeal n（舌咽神經）
-- soft palate（軟顎）
 - vagus nerve, cnx（條肌肉不是由迷走神經）
 - elevates the pharynx and larynx（參與提升咽部和喉部）
 - pharyngo-esophageal junction（狹窄）

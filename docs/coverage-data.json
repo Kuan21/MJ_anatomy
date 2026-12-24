@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1523,
+  "have": 1522,
   "findability": 0,
-  "missing": 889,
+  "missing": 890,
   "landmark": 191,
   "noise": 650
  },
@@ -4665,6 +4665,14 @@
      "system": "skeletal"
     },
     {
+     "term": "soft palate",
+     "zh": "軟顎",
+     "kind": "exact",
+     "model": "Soft palate",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "sternocleidomastoid",
      "zh": "胸鎖乳突肌",
      "kind": "exact",
@@ -4910,10 +4918,6 @@
     {
      "term": "larynx",
      "zh": "控制喉"
-    },
-    {
-     "term": "soft palate",
-     "zh": "軟顎"
     },
     {
      "term": "coccygeal",
@@ -5193,6 +5197,14 @@
      "system": "connective"
     },
     {
+     "term": "piriform recess",
+     "zh": null,
+     "kind": "exact",
+     "model": "Right piriform recess",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "testis",
      "zh": "睪丸",
      "kind": "exact",
@@ -5389,10 +5401,6 @@
     },
     {
      "term": "lateral cricothyroid ligament",
-     "zh": null
-    },
-    {
-     "term": "piriform recess",
      "zh": null
     },
     {
@@ -11859,18 +11867,10 @@
     {
      "term": "Supraorbital artery",
      "zh": "分支包括眶上動脈",
-     "kind": "exact",
-     "model": "Left supraorbital artery",
+     "kind": "contained",
+     "model": "Right supraorbital foramen",
      "source": "paokao",
-     "system": "arterial"
-    },
-    {
-     "term": "Supratrochlear artery",
-     "zh": "滑車上動脈",
-     "kind": "exact",
-     "model": "Left supratrochlear artery",
-     "source": "paokao",
-     "system": "arterial"
+     "system": "skeletal"
     },
     {
      "term": "Stylopharyngeus muscle",
@@ -12174,6 +12174,10 @@
     {
      "term": "Danger Triangle",
      "zh": null
+    },
+    {
+     "term": "Supratrochlear artery",
+     "zh": "滑車上動脈"
     },
     {
      "term": "likely to be damaged A",
@@ -12905,6 +12909,14 @@
      "system": "skeletal"
     },
     {
+     "term": "Nasal cavity",
+     "zh": "鼻腔",
+     "kind": "exact",
+     "model": "Right nasal cavity",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "Greater palatine foramen",
      "zh": "腭大孔",
      "kind": "exact",
@@ -13275,10 +13287,10 @@
     {
      "term": "the infraorbital artery",
      "zh": null,
-     "kind": "exact",
-     "model": "Left infraorbital artery",
+     "kind": "contained",
+     "model": "Right infraorbital foramen",
      "source": "paokao",
-     "system": "arterial"
+     "system": "skeletal"
     },
     {
      "term": "Glossopharyngeal n",
@@ -13606,10 +13618,6 @@
     {
      "term": "emissary v",
      "zh": "導靜脈"
-    },
-    {
-     "term": "Nasal cavity",
-     "zh": "鼻腔"
     },
     {
      "term": "roof of oral cavity",
@@ -17025,22 +17033,6 @@
      "system": "arterial"
     },
     {
-     "term": "Posterior ciliary a",
-     "zh": "後睫動脈",
-     "kind": "exact",
-     "model": "Left posterior ciliary artery",
-     "source": "paokao",
-     "system": "arterial"
-    },
-    {
-     "term": "Long posterior ciliary a",
-     "zh": "長後睫動脈",
-     "kind": "specific",
-     "model": "Left posterior ciliary artery",
-     "source": "paokao",
-     "system": "arterial"
-    },
-    {
      "term": "Cavernous sinus",
      "zh": "海綿竇",
      "kind": "exact",
@@ -17407,14 +17399,6 @@
      "model": "Left levator palpebrae superioris",
      "source": "atlas",
      "system": "muscular"
-    },
-    {
-     "term": "central artery of retina",
-     "zh": "視網膜中央動脈",
-     "kind": "exact",
-     "model": "Left central artery of retina",
-     "source": "paokao",
-     "system": "arterial"
     }
    ],
    "findability": [],
@@ -17456,8 +17440,16 @@
      "zh": "前睫動脈"
     },
     {
+     "term": "Posterior ciliary a",
+     "zh": "後睫動脈"
+    },
+    {
      "term": "Short posterior ciliary a",
      "zh": "短後睫動脈"
+    },
+    {
+     "term": "Long posterior ciliary a",
+     "zh": "長後睫動脈"
     },
     {
      "term": "Ophthalmic vein",
@@ -17674,6 +17666,10 @@
     {
      "term": "cniii",
      "zh": "動眼神經"
+    },
+    {
+     "term": "central artery of retina",
+     "zh": "視網膜中央動脈"
     }
    ],
    "landmark": [
@@ -18313,6 +18309,14 @@
      "system": "lymphatic"
     },
     {
+     "term": "soft palate",
+     "zh": "軟顎",
+     "kind": "exact",
+     "model": "Soft palate",
+     "source": "paokao",
+     "system": "connective"
+    },
+    {
      "term": "uvula",
      "zh": "懸雍垂",
      "kind": "contained",
@@ -18454,10 +18458,6 @@
     {
      "term": "cn ix, glossopharyngeal n",
      "zh": "舌咽神經"
-    },
-    {
-     "term": "soft palate",
-     "zh": "軟顎"
     },
     {
      "term": "vagus nerve, cnx",
