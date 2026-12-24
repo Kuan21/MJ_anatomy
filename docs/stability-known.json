@@ -1769,11 +1769,6 @@
    "measure": 2.7,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
-  "penetration|FJ2262-END|FJ3368": {
-   "name": "Radial collateral branch of right deep brachial artery",
-   "measure": 2.5,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
   "penetration|FJ2268|FJ3362": {
    "name": "Right axillary artery",
    "measure": 4,
@@ -1847,11 +1842,6 @@
   "penetration|FJ2303|FJ3384": {
    "name": "Right suprascapular artery",
    "measure": 2.7,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2362-END|FJ3368": {
-   "name": "Middle collateral branch of right deep brachial artery",
-   "measure": 2.8,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|FJ3416|FJ3155": {

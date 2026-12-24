@@ -10,6 +10,7 @@ import {resweepTube} from './lib/vessel-resweep.mjs';
 import {buildLegArteryTubes} from './lib/leg-artery-tubes.mjs';
 import {buildSuperiorEpigastricVeins} from './vessel-tubes/epigastric-vein-tubes.mjs';
 import {addEpigastricRoot} from './vessel-tubes/epigastric-root.mjs';
+import {buildUpperSingleTubes} from './vessel-tubes/upper-single-tubes.mjs';
 import {TriGrid} from './lib/stability-geom.mjs';
 import {LARYNX_REPAIR,repairSheet,repairPasses} from './lib/larynx-repair.mjs';
 import {quizModule} from './quiz-modules.mjs';
@@ -38,6 +39,7 @@ const SMOOTH_MAX_TRIANGLES=3000,smoothed=part=>(part.system==='arterial'||part.s
 // lower-limb arteries rebuilt as continuous tubes along their centreline (scripts/lib/leg-artery-tubes.mjs): the part keeps its id and name, only its surface is replaced
 const legTubes=buildLegArteryTubes();let legTubeParts=0;
 // the superior epigastric veins: the atlas holds copies of the superficial epigastric veins under this name; they become tubes along the superior epigastric arteries (scripts/vessel-tubes/epigastric-vein-tubes.mjs)
+const upperTrunkTubes=buildUpperSingleTubes();   // upper-limb arteries (ids in scripts/vessel-tubes/upper-artery-ids.json) and the palmar arches: one continuous tube each (see scripts/vessel-tubes/upper-single-tubes.mjs)
 const epiVeinTubes=buildSuperiorEpigastricVeins();   // kept apart from legTubes: work/leg-artery-paths.json (an input of the paokao step) lists only the leg tubes
 const RESWEEP_VESSELS=/^(?:Left|Right) (?:(?:superior|inferior) gluteal|internal pudendal) vein$|^(?:Left|Right) superficial epigastric artery$/;let resweptParts=0;const resweepEnds={},resweepTapers={};
 const unshaped=[],roundedTips=[];let repairedLarynx=0,smoothedParts=0,triangles=0,shapedTapers=0,shapedFlares=0;const skippedParts=[];
@@ -59,7 +61,8 @@ const groinBy=new Map((process.env.MJ_NO_GROIN?[]:groinPlans(atlas.parts.filter(
 // A superior gluteal vein is anchored at the point where it meets the internal iliac vein of its side (the source mesh is a loop of stacked bars whose far arm leads nowhere): the middle of the closest pair of vertices, when they are within 4 mm.
 // The pelvic bones: a swept vessel never goes into them (the source mesh of the inferior gluteal and sacral region does, by up to 3 mm, and the stability check counts that): a vertex of the new tube that lies inside a bone is moved just outside its face.
 const resweepBones=new TriGrid(.008);for(const q of atlas.parts.filter(x=>x.system==='skeletal'&&/^(?:(?:Left|Right) hip bone|Sacrum|Coccyx)$/.test(x.name))){const g=rawGeometry(q.id);resweepBones.add(q.id,g.positions,g.indices);}
-const pushOutOfBone=pos=>{let moved=0;for(let i=0;i<pos.length;i+=3){const h=resweepBones.nearest(pos[i],pos[i+1],pos[i+2],.006);if(!h)continue;if((pos[i]-h.qx)*h.nx+(pos[i+1]-h.qy)*h.ny+(pos[i+2]-h.qz)*h.nz>=0)continue;pos[i]=h.qx+h.nx*.0003;pos[i+1]=h.qy+h.ny*.0003;pos[i+2]=h.qz+h.nz*.0003;moved++;}return moved;};
+const resweepArmBones=new TriGrid(.008);for(const q of atlas.parts.filter(x=>x.system==='skeletal'&&anatomicalRegion(x)==='upper-limb')){const g=rawGeometry(q.id);resweepArmBones.add(q.id,g.positions,g.indices);}   // the bones of the arm and hand: the upper-limb arteries rebuilt as tubes never go into them
+const pushOutOfBone=(pos,grid=resweepBones)=>{let moved=0;for(let i=0;i<pos.length;i+=3){const h=grid.nearest(pos[i],pos[i+1],pos[i+2],.006);if(!h)continue;if((pos[i]-h.qx)*h.nx+(pos[i+1]-h.qy)*h.ny+(pos[i+2]-h.qz)*h.nz>=0)continue;pos[i]=h.qx+h.nx*.0003;pos[i+1]=h.qy+h.ny*.0003;pos[i+2]=h.qz+h.nz*.0003;moved++;}return moved;};
 const resweepAnchors=new Map();
 for(const part of atlas.parts.filter(q=>/^(?:Left|Right) superior gluteal vein$/.test(q.name))){
  const f=rawGeometry(part.id).positions,side=part.name.split(' ')[0];let best=Infinity,anchor=null;
@@ -90,9 +93,9 @@ for(const part of atlas.parts){
   const r=repairSheet(f32,u32,{passes:repairPasses(part.id)});
   positions=Buffer.from(r.positions.buffer);normals=Buffer.from(r.normals.buffer);indices=Buffer.from(r.indices.buffer);part.vertexCount=r.positions.length/3;part.indexCount=r.indices.length;part.repaired=true;repairedLarynx++;
  }
- else if(legTubes.has(part.id)||epiVeinTubes.has(part.id)){
-  const t=legTubes.get(part.id)??epiVeinTubes.get(part.id);
-  positions=Buffer.from(t.positions.buffer);normals=Buffer.from(packedNormals(t.positions,t.indices).buffer);indices=Buffer.from(t.indices.buffer);part.vertexCount=t.positions.length/3;part.indexCount=t.indices.length;part.bounds=boundsOf(t.positions);part.smoothed=true;part.resweep=true;part.legTube=true;delete part.groinCut;delete part.groinPlane;smoothedParts++;legTubeParts++;resweepEnds[part.id]={ends:(t.paths??[t.path]).flatMap(q=>[q[0],q[q.length-1]]),path:t.path,leg:true,tol:.0045};
+ else if(legTubes.has(part.id)||epiVeinTubes.has(part.id)||(upperTrunkTubes.has(part.id)&&!hashBound.has(part.id)&&!hashBound.has(part.name))){
+  const t=legTubes.get(part.id)??epiVeinTubes.get(part.id)??upperTrunkTubes.get(part.id);if(upperTrunkTubes.has(part.id))pushOutOfBone(t.positions,resweepArmBones);   // an arm artery never goes into a bone of the arm or hand
+  positions=Buffer.from(t.positions.buffer);normals=Buffer.from(packedNormals(t.positions,t.indices).buffer);indices=Buffer.from(t.indices.buffer);part.vertexCount=t.positions.length/3;part.indexCount=t.indices.length;part.bounds=boundsOf(t.positions);part.smoothed=true;part.resweep=true;part.legTube=true;delete part.groinCut;delete part.groinPlane;smoothedParts++;legTubeParts++;resweepEnds[part.id]={ends:(t.paths??[t.path]).flatMap(q=>[q[0],q[q.length-1]]),path:t.path,leg:t.leg!==false,tol:.0045};
  }
  else if(smoothed(part)&&RESWEEP_VESSELS.test(part.name)&&(()=>{
   const f32=new Float32Array(positions.buffer.slice(positions.byteOffset,positions.byteOffset+positions.length)),u32=new Uint32Array(indices.buffer.slice(indices.byteOffset,indices.byteOffset+indices.length));

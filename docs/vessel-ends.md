@@ -1,14 +1,14 @@
 # 血管末端審核
 
-共檢查 8774 個血管末端（動脈與靜脈；每個血管網格的各分支尖端）。
+共檢查 8595 個血管末端（動脈與靜脈；每個血管網格的各分支尖端）。
 
 | 處理 | 數量 | 說明 |
 | --- | ---: | --- |
-| 原本已相連 | 2869 | 末端接到同類型的上游或分支血管，不處理 |
-| 補接（connector） | 454 | 12 mm 內有同類型血管，加一條細而彎的連接管，接回母血管 |
-| 樣條橋接（bridge） | 174 | 上肢與下肢：下一段血管距離大於本段管徑一半者，加一條口徑漸變的樣條連接管（半徑由本段漸變到下一段），取代簡單連接管 |
-| 漸細（fade） | 2529 | 半徑 1.8 mm 以下的小血管，真實解剖上止於肌肉、器官或筋膜；末端收成尖端，資料卡註明「末端逐漸變細，進入周圍組織」 |
-| 進入器官／其他（enters） | 2748 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
+| 原本已相連 | 2846 | 末端接到同類型的上游或分支血管，不處理 |
+| 補接（connector） | 449 | 12 mm 內有同類型血管，加一條細而彎的連接管，接回母血管 |
+| 樣條橋接（bridge） | 168 | 上肢與下肢：下一段血管距離大於本段管徑一半者，加一條口徑漸變的樣條連接管（半徑由本段漸變到下一段），取代簡單連接管 |
+| 漸細（fade） | 2453 | 半徑 1.8 mm 以下的小血管，真實解剖上止於肌肉、器官或筋膜；末端收成尖端，資料卡註明「末端逐漸變細，進入周圍組織」 |
+| 進入器官／其他（enters） | 2679 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
 
 ## 補接與未處理清單
 
@@ -207,13 +207,10 @@
 | Left thoracodorsal vein (FJ2254) | gap × 1 | 1 | 11.1 | 9.2 |
 | Left ulnar artery (FJ2258) | enters × 15 | 2.2 | 5.7 | 0 |
 | Left ulnar vein (FJ2260) | enters × 26 | 1.9 | 4.8 | 0 |
-| Radial collateral branch of left deep brachial artery (FJ2261) | enters × 1 | 0 | 3.3 | 1.2 |
-| Radial collateral branch of right deep brachial artery (FJ2262) | enters × 4 | 0 | 4 | 0.1 |
 | Acromial branch of right thoraco-acromial artery (FJ2263) | gap × 1 | 1.6 | 6.1 | 4.5 |
 | Right anterior circumflex humeral artery (FJ2264) | enters × 3 | 0 | 13.9 | 1.5 |
 | Right anterior circumflex humeral vein (FJ2265) | enters × 3 | 2.5 | 12.1 | 0.3 |
 | Right anterior interosseous artery (FJ2266) | enters × 6 | 0 | 13.1 | 0 |
-| Right inferior ulnar collateral artery (FJ2267) | gap × 2 | 1.2 | 9.7 | 4.3 |
 | Right axillary artery (FJ2268) | enters × 10 | 2.8 | 3.5 | 0.6 |
 | Right axillary artery (FJ2268) | gap × 3 | 2.6 | 5.8 | 5.5 |
 | Right axillary vein (FJ2269) | enters × 23 | 2.4 | 2.7 | 0.5 |
@@ -222,7 +219,6 @@
 | Right basilic vein (FJ2270) | gap × 1 | 1.8 | 11.3 | 7.6 |
 | Right brachial artery (FJ2271) | enters × 32 | 2.3 | 3 | 0.1 |
 | Right cephalic vein (FJ2272) | enters × 25 | 2.6 | 7.4 | 0.1 |
-| Right deep brachial artery (FJ2277) | enters × 7 | 2 | 2.5 | 0.1 |
 | Right deep cervical artery (FJ2278) | enters × 1 | 0 | 30.5 | 2.7 |
 | Dorsal venous network of right hand (FJ2280) | enters × 5 | 0 | 6.1 | 0.6 |
 | Right dorsal scapular artery (FJ2284) | enters × 7 | 0 | 8.3 | 0.1 |
@@ -245,7 +241,6 @@
 | Right ulnar artery (FJ2310) | enters × 20 | 2.2 | 4.2 | 0.2 |
 | Right ulnar vein (FJ2312) | enters × 21 | 1.9 | 3.3 | 0.1 |
 | Left medial brachial vein (FJ2313) | enters × 35 | 2.5 | 3.6 | 0.4 |
-| Left arteria radialis indicis (FJ2314) | enters × 2 | 0 | 6.3 | 0.8 |
 | Set of left dorsal digital arteries (FJ2318) | enters × 1 | 0 | 3 | 2.7 |
 | Left palmar metacarpal vein (FJ2320) | enters × 4 | 0 | 9.6 | 3 |
 | Left palmar metacarpal vein (FJ2320) | gap × 1 | 0.7 | 9.2 | 5.6 |
@@ -259,15 +254,7 @@
 | Proper palmar digital vein of left little finger (FJ2329) | enters × 1 | 0 | 5.6 | 0.7 |
 | Pectoral branch of left thoraco-acromial artery (FJ2330) | enters × 13 | 2.2 | 4.4 | 0.5 |
 | Pectoral branch of left thoraco-acromial artery (FJ2330) | gap × 2 | 2.3 | 5.3 | 4.4 |
-| Middle collateral branch of left deep brachial artery (FJ2331) | enters × 2 | 0 | 11 | 1.7 |
-| Left arteria radialis indicis (FJ2332) | enters × 1 | 0 | 3.3 | 3.4 |
-| Medial proper palmar digital artery of left index finger (FJ2333) | enters × 3 | 0 | 2.8 | 1.4 |
-| Lateral proper palmar digital artery of left middle finger (FJ2334) | enters × 4 | 0 | 3.9 | 2.1 |
-| Lateral proper palmar digital artery of left ring finger (FJ2335) | enters × 4 | 0 | 3.1 | 2 |
-| Lateral proper palmar digital artery of left little finger (FJ2336) | enters × 1 | 0 | 5.7 | 4.6 |
-| Left arteria princeps pollicis (FJ2338) | enters × 3 | 0 | 8.2 | 0.7 |
-| Left arteria princeps pollicis (FJ2338) | gap × 1 | 0.8 | 9 | 4 |
-| Left arteria princeps pollicis (FJ2339) | enters × 3 | 0 | 4 | 2.2 |
+| Left arteria princeps pollicis (FJ2338) | enters × 1 | 0 | 8.2 | 2.4 |
 | Proper palmar digital vein of left middle finger (FJ2340) | enters × 1 | 0 | 10.4 | 1.8 |
 | Right medial brachial vein (FJ2341) | enters × 37 | 2.6 | 2.6 | 0.5 |
 | Set of right dorsal digital arteries (FJ2346) | enters × 2 | 0 | 2.6 | 0.3 |
@@ -284,21 +271,8 @@
 | Proper palmar digital vein of right ring finger (FJ2359) | enters × 2 | 0 | 6.9 | 1 |
 | Pectoral branch of right thoraco-acromial artery (FJ2361) | enters × 13 | 2.1 | 8.6 | 0.2 |
 | Pectoral branch of right thoraco-acromial artery (FJ2361) | gap × 1 | 2.3 | 9.5 | 4.9 |
-| Middle collateral branch of right deep brachial artery (FJ2362) | enters × 8 | 0 | 2.6 | 0.1 |
-| Right arteria radialis indicis (FJ2363) | enters × 4 | 0 | 2.6 | 1.3 |
-| Medial proper palmar digital artery of right index finger (FJ2364) | enters × 1 | 0 | 3.1 | 1.7 |
-| Lateral proper palmar digital artery of right middle finger (FJ2365) | enters × 3 | 0 | 3.8 | 2.7 |
-| Lateral proper palmar digital artery of right ring finger (FJ2366) | enters × 4 | 0 | 3 | 1.1 |
-| Medial proper palmar digital artery of right middle finger (FJ2367) | enters × 3 | 0 | 3.4 | 1.8 |
-| Lateral proper palmar digital artery of right little finger (FJ2368) | enters × 2 | 0 | 3.6 | 5.1 |
-| Medial proper palmar digital artery of right ring finger (FJ2369) | gap × 1 | 0.7 | 4.2 | 6.7 |
-| Medial proper palmar digital artery of right ring finger (FJ2369) | enters × 2 | 0 | 6.8 | 5.3 |
+| Right arteria radialis indicis (FJ2363) | enters × 1 | 0 | 2.7 | 2.4 |
 | Right fourth common palmar digital artery (FJ2370) | enters × 2 | 0 | 2.5 | 0.1 |
-| Right arteria princeps pollicis (FJ2371) | enters × 2 | 0 | 7.3 | 1 |
-| Right arteria princeps pollicis (FJ2372) | enters × 2 | 0 | 3 | 2.1 |
-| Right superior ulnar collateral artery (FJ2373) | enters × 2 | 0 | 21.4 | 0.1 |
-| Right superior ulnar collateral artery (FJ2373) | gap × 1 | 1.4 | 5.9 | 5.6 |
-| Left superior ulnar collateral artery (FJ2374) | enters × 3 | 0 | 2.5 | 0.4 |
 | Left portal vein (FJ2404) | gap × 10 | 2.7 | 3.8 | 4.2 |
 | Left portal vein (FJ2404) | enters × 11 | 2.8 | 2.5 | 0.9 |
 | Middle hepatic vein (FJ2414) | gap × 14 | 3.1 | 2.6 | 4.4 |

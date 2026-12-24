@@ -1,0 +1,55 @@
+// Single upper-limb arteries (the palmar arches) whose source mesh the one-vessel re-sweep (scripts/lib/vessel-resweep.mjs) does not cover completely: the palmar arches bend back on themselves. Each is rebuilt as one continuous round tube (16 sides) along the longest run through its own mesh; id and name stay as they are. A mesh whose longest run is
+// not about as long as the mesh itself (it is several vessels in one) is left as it is.
+// Not rebuilt on purpose: the axillary and brachial arteries. A tube over the axillary -> brachial -> radial chain was built and looked right, but the shoulder poses of `check:motion` open the pair of
+// meshes at the joint (2.5-4.3 mm at 180 degrees of flexion; two meshes that share a ring or even identical vertices are paired by the check with neighbouring vertices whose weights differ by ~1.3 % per mm,
+// and the axillary free end then looks for another vessel to join). Those two stay the smoothed source meshes; see docs/vessel-junction-repairs.md.
+// Lives in scripts/vessel-tubes/ (not scripts/lib/): the paokao step cache hashes the whole of scripts/lib/.
+import {leanWorld, sweepChain} from '../lib/leg-artery-tubes.mjs';
+import {centrelineOf} from '../lib/leg-centreline.mjs';
+import {resweepTube} from '../lib/vessel-resweep.mjs';
+import fs from 'node:fs';
+
+export const UPPER_TUBE_SIDES = 16;
+const smoothSeries = (v, passes = 3) => { let a = v.slice(); for (let p = 0; p < passes; p++) a = a.map((x, i) => (a[Math.max(0, i - 1)] + 2 * x + a[Math.min(a.length - 1, i + 1)]) / 4); return a; };
+const medianFilter = (v, k = 2) => v.map((_, i) => { const w = v.slice(Math.max(0, i - k), i + k + 1).sort((x, y) => x - y); return w[w.length >> 1]; });
+const smoothPoints = (P, passes) => { let Q = P.map(p => p.slice()); for (let k = 0; k < passes; k++) Q = Q.map((p, i) => i === 0 || i === Q.length - 1 ? p : [0, 1, 2].map(a => (Q[i - 1][a] + 2 * p[a] + Q[i + 1][a]) / 4)); return Q; };
+/** Radius along `path` from the mesh itself: every vertex belongs to its nearest path point, and the radius there is a low percentile of those vertices' distances (side stubs and neighbouring vessels sit farther out and are left out). */
+function radiiFromMesh(path, positions, pct = .2) {
+  const bins = path.map(() => []);
+  for (let i = 0; i < positions.length; i += 3) { let best = 0, bd = Infinity; for (let k = 0; k < path.length; k++) { const d = (positions[i] - path[k][0]) ** 2 + (positions[i + 1] - path[k][1]) ** 2 + (positions[i + 2] - path[k][2]) ** 2; if (d < bd) { bd = d; best = k; } } if (bd < .006 ** 2) bins[best].push(Math.sqrt(bd)); }
+  const r = bins.map(b => b.length >= 3 ? b.sort((x, y) => x - y)[Math.floor(b.length * pct)] : NaN);
+  const known = r.map((x, i) => (Number.isFinite(x) ? i : -1)).filter(i => i >= 0); if (!known.length) return r.map(() => .0015);
+  return r.map((x, i) => { if (Number.isFinite(x)) return x; let a = -1, b = -1; for (const k of known) { if (k < i) a = k; else if (k > i && b < 0) b = k; } if (a < 0) return r[b]; if (b < 0) return r[a]; return r[a] + (r[b] - r[a]) * (i - a) / (b - a); });
+}
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+
+const SINGLES = [];
+
+/** @returns Map partId -> {positions, indices, path, name, side, leg: false} */
+export function buildUpperSingleTubes() {
+  const w = leanWorld(), out = new Map(), ids = JSON.parse(fs.readFileSync(new URL('./upper-artery-ids.json', import.meta.url), 'utf8'));
+  // the vessels the one-vessel re-sweep covers completely: its course and radius, swept again as one continuous 16-sided tube that ends in a rounded tip (the same way as the leg arteries)
+  for (const id of ids) {
+    const e = w.entries.find(x => x.id === id && x.system === 'arterial'); if (!e) continue;
+    const g = e.load(), geo = {positions: Float32Array.from(g.positions), indices: Uint32Array.from(g.indices)}, sw = resweepTube(geo.positions, geo.indices, {sides: 16});
+    if (!sw || sw.coverage < .9) continue;
+    const keep = [0]; let acc = 0; for (let i = 1; i < sw.line.length; i++) { acc += dist(sw.line[i].c, sw.line[i - 1].c); if (acc >= .003 || i === sw.line.length - 1) { keep.push(i); acc = 0; } }
+    const path = smoothPoints(keep.map(i => sw.line[i].c), 4), rad = smoothSeries(medianFilter(keep.map(i => sw.line[i].r), 2), 6);
+    const [one] = sweepChain([{path, rad}], {sides: UPPER_TUBE_SIDES, per: 2});
+    out.set(id, {positions: one.positions, indices: one.indices, path: one.path, name: e.name, side: e.name.split(' ')[0], leg: false});
+  }
+  for (const name of SINGLES) {
+    const list = w.find(name).filter(e => e.system === 'arterial'); if (list.length !== 1) continue;
+    const e = list[0], g = e.load(), geo = {positions: Float32Array.from(g.positions), indices: Uint32Array.from(g.indices)};
+    let rings; try { rings = centrelineOf(geo); } catch { continue; }
+    if (rings.length < 6) continue;
+    const bb = [0, 1, 2].map(a => { let lo = Infinity, hi = -Infinity; for (let i = a; i < geo.positions.length; i += 3) { lo = Math.min(lo, geo.positions[i]); hi = Math.max(hi, geo.positions[i]); } return hi - lo; }), diag = Math.hypot(...bb);
+    let run = 0; for (let i = 1; i < rings.length; i++) run += dist(rings[i].c, rings[i - 1].c);
+    if (process.env.UPPER_TUBE_LOG) console.log(`${name}: run ${(run * 1000).toFixed(0)} mm, mesh diagonal ${(diag * 1000).toFixed(0)} mm`);
+    if (run < .8 * diag || run > 1.8 * diag) continue;
+    const path = smoothPoints(rings.map(r => r.c), 4), rad = smoothSeries(medianFilter(radiiFromMesh(path, geo.positions), 3), 8);
+    const [one] = sweepChain([{path, rad}], {sides: UPPER_TUBE_SIDES, per: 2});
+    out.set(e.id, {positions: one.positions, indices: one.indices, path: one.path, name: e.name, side: name.split(' ')[0], leg: false});
+  }
+  return out;
+}
