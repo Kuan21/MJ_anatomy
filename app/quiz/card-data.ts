@@ -6232,3 +6232,217 @@ CARD_EXTRAS['white rami communicantes'] = CARD_EXTRAS['white ramus communicans']
 CARD_EXTRAS['pelvic splanchnic nerve'] = CARD_EXTRAS['pelvic splanchnic nerves'];
 CARD_EXTRAS['thoracoabdominal nerves'] = CARD_EXTRAS['thoraco-abdominal nerves'];
 // ===== NV1-alias end =====
+// ===== V01 begin: viscera whose main-atlas card had no text (kidney, urethra, pancreas, large and small bowel, rectum, adrenal gland, spleen, pineal body, pituitary gland, liver segments and bile duct tributaries). Standard anatomy only. =====
+Object.assign(CARD_EXTRAS, {
+  'kidney': {
+    位置: e('位於後腹壁的腹膜後間隙，脊柱兩側，約在第十二胸椎到第三腰椎之間；右腎被肝壓低，比左腎略低約一至二公分；腎門約平第一腰椎', 'Retroperitoneal on the posterior abdominal wall beside the vertebral column, from about T12 to L3; the right kidney is pushed down by the liver and lies one to two centimetres lower than the left; the hilum is at about L1'),
+    組成: e('外有纖維囊，其外是腎周脂肪與腎筋膜；內部分皮質與髓質，髓質由腎錐體組成，錐體尖端成腎乳頭，伸入腎小盞；腎小盞合成腎大盞，再匯成腎盂，續接輸尿管', 'Enclosed by a fibrous capsule, surrounded by perirenal fat and the renal fascia; inside, a cortex and a medulla made of renal pyramids whose tips form papillae projecting into the minor calyces; these join into major calyces and the renal pelvis, which continues as the ureter'),
+    毗鄰: e('後方為橫膈、腰大肌、腰方肌與腹橫肌，並有肋下神經、髂腹下神經與髂腹股溝神經經過；上極鄰腎上腺；右腎前方有肝、十二指腸降部與結腸右曲；左腎前方有胃、胰尾、脾與結腸左曲', 'Behind lie the diaphragm, psoas major, quadratus lumborum and transversus abdominis, with the subcostal, iliohypogastric and ilioinguinal nerves passing; the adrenal gland sits on the upper pole; in front of the right kidney are the liver, descending duodenum and right colic flexure, in front of the left the stomach, tail of the pancreas, spleen and left colic flexure'),
+    血液供應: e('腎動脈由腹主動脈在第一至第二腰椎高度發出，入腎門前分前、後兩支，再分成節段動脈；靜脈為腎靜脈，注入下腔靜脈，左腎靜脈較長，越過腹主動脈前方', 'The renal artery arises from the abdominal aorta at L1–L2 and divides into anterior and posterior divisions and then segmental arteries; the renal vein drains into the inferior vena cava, the left one being longer and crossing in front of the aorta'),
+    神經支配: e('交感纖維來自腹腔叢與腎叢（內臟小神經與最小神經），副交感來自迷走神經；痛覺沿交感路徑回到第十至第十二胸節，常放射到腰部與側腹', 'Sympathetic fibres come from the coeliac and renal plexuses (lesser and least splanchnic nerves) and parasympathetic fibres from the vagus; pain travels with the sympathetic fibres to T10–T12 and is felt in the loin and flank'),
+  },
+  'urethra': {
+    位置: e('膀胱出口到體外的管道；男性約十八至二十公分，穿過前列腺、尿生殖膈與陰莖，女性僅約四公分，在陰道前方、恥骨聯合後方下行', 'The passage from the bladder outlet to the exterior; about 18–20 cm in men, passing through the prostate, the urogenital diaphragm and the penis, and only about 4 cm in women, running down in front of the vagina and behind the pubic symphysis'),
+    組成: e('男性分前列腺部、膜部與海綿體部（陰莖部）三段，前列腺部有射精管與前列腺管開口，膜部最窄並有尿道外括約肌，海綿體部在尿道球處擴大並以尿道外口開在龜頭；女性尿道短而直，開口於前庭，尿道外口在陰道口前方', 'In men it has prostatic, membranous and spongy (penile) parts: the ejaculatory ducts and prostatic ducts open into the prostatic part, the membranous part is narrowest and surrounded by the external urethral sphincter, and the spongy part widens in the bulb and ends at the external orifice on the glans; the female urethra is short and straight and opens into the vestibule in front of the vaginal orifice'),
+    毗鄰: e('男性前列腺部被前列腺包繞，膜部穿過會陰深袋，海綿體部位於尿道海綿體內；女性後方緊貼陰道前壁，前方為恥骨聯合與陰蒂', 'In men the prostatic part is surrounded by the prostate, the membranous part crosses the deep perineal pouch and the spongy part lies in the corpus spongiosum; in women the back of the urethra lies against the front wall of the vagina and in front are the pubic symphysis and clitoris'),
+    血液供應: e('男性主要來自膀胱下動脈與直腸中動脈（前列腺部）、內陰動脈分支（膜部與海綿體部）；女性來自內陰動脈與陰道動脈', 'In men the inferior vesical and middle rectal arteries (prostatic part) and branches of the internal pudendal artery (membranous and spongy parts); in women the internal pudendal and vaginal arteries'),
+    神經支配: e('近端由下腹下叢的交感與骨盆內臟神經支配，遠端的體感由陰部神經提供；尿道外括約肌為骨骼肌，受陰部神經控制', 'The upper part is supplied from the inferior hypogastric plexus (sympathetic and pelvic splanchnic fibres) and the lower part receives somatic sensation from the pudendal nerve, which also supplies the skeletal-muscle external urethral sphincter'),
+  },
+  'pancreas': {
+    位置: e('位在腹膜後，橫跨第一至第二腰椎前方，由右向左斜向上行：胰頭在十二指腸的 C 形環內，向左依序為頸、體，胰尾伸到脾門', 'Retroperitoneal, lying across the front of L1–L2 and sloping up from right to left: the head sits in the C-loop of the duodenum, followed by the neck and body, with the tail reaching the splenic hilum'),
+    組成: e('分頭、鉤突、頸、體與尾；大部分是外分泌腺，產生消化酶並由胰管送入十二指腸，散在其中的胰島是內分泌部，分泌胰島素、升糖素等激素', 'Divided into head, uncinate process, neck, body and tail; most of it is exocrine tissue making digestive enzymes that drain by the pancreatic duct into the duodenum, with scattered islets forming the endocrine part that secretes insulin, glucagon and other hormones'),
+    毗鄰: e('前方隔網膜囊鄰胃後壁；後方有下腔靜脈、腹主動脈、左腎與左腎上腺；脾靜脈沿胰體後面走行，並與腸繫膜上靜脈在胰頸後方匯成肝門靜脈；腸繫膜上血管從胰頸與鉤突之間穿過', 'In front, the lesser sac and posterior wall of the stomach; behind lie the inferior vena cava, aorta, left kidney and left adrenal gland; the splenic vein runs along the back of the body and joins the superior mesenteric vein behind the neck to form the portal vein; the superior mesenteric vessels pass between the neck and the uncinate process'),
+    血液供應: e('胰頭由胃十二指腸動脈的上胰十二指腸動脈與腸繫膜上動脈的下胰十二指腸動脈供應；胰體與胰尾主要由脾動脈的胰支供應', 'The head is supplied by the superior pancreaticoduodenal artery (from the gastroduodenal) and the inferior pancreaticoduodenal artery (from the superior mesenteric); the body and tail mainly by pancreatic branches of the splenic artery'),
+    神經支配: e('迷走神經的副交感纖維促進分泌，交感纖維來自腹腔叢，痛覺沿交感路徑傳入，常表現為放射到背部的上腹痛', 'Parasympathetic fibres from the vagus promote secretion and sympathetic fibres come from the coeliac plexus; pain travels with the sympathetic fibres and is felt in the epigastrium radiating to the back'),
+  },
+  'parenchyma of pancreas': {
+    位置: e('構成胰的實質部分，占滿胰頭、頸、體與尾，周圍有薄層結締組織被膜，沒有厚的纖維囊', 'The working tissue that makes up the head, neck, body and tail of the pancreas, covered by a thin connective-tissue capsule rather than a thick fibrous one'),
+    組成: e('外分泌部的腺泡分泌消化酶，經小導管匯入胰管；內分泌部的胰島散布其間，由 α、β、δ 等細胞組成，分泌升糖素、胰島素與體抑素', 'Exocrine acini secrete digestive enzymes into small ducts that join the pancreatic duct; endocrine islets are scattered between them and consist of alpha, beta and delta cells that secrete glucagon, insulin and somatostatin'),
+  },
+  'pancreatic duct': {
+    位置: e('主胰管（Wirsung 管）沿胰的長軸偏後走行，從胰尾向右到胰頭，在十二指腸降部內側壁與總膽管匯合', 'The main pancreatic duct (of Wirsung) runs along the length of the gland slightly towards its back, from the tail to the right through the head, and meets the common bile duct at the medial wall of the descending duodenum'),
+    組成: e('由許多小導管逐級匯合而成；多數人與總膽管合成肝胰壺腹，開口於十二指腸大乳頭，開口處有奧迪括約肌；另有副胰管開口於小乳頭，出現率與走向有個體差異', 'Formed by the successive union of smaller ducts; in most people it joins the common bile duct to form the hepatopancreatic ampulla opening at the major duodenal papilla, guarded by the sphincter of Oddi; an accessory pancreatic duct may open at the minor papilla, and its presence and course vary'),
+    血液供應: e('導管壁由胰的各支動脈供應，與胰實質共用上、下胰十二指腸動脈與脾動脈胰支', 'The duct wall shares the supply of the gland: the pancreaticoduodenal arteries and pancreatic branches of the splenic artery'),
+  },
+  'pancreatic duct tree': {
+    位置: e('胰內的導管系統整體，從胰實質中的小導管匯合到主胰管，並通到十二指腸', 'The whole duct system inside the pancreas, from small ducts in the parenchyma joining into the main pancreatic duct and leading to the duodenum'),
+    組成: e('腺泡導管合成小葉間導管，再入主胰管；主胰管多與總膽管共同開口於十二指腸大乳頭，副胰管開口於小乳頭', 'Acinar ducts join into interlobular ducts that drain into the main pancreatic duct; the main duct usually opens with the common bile duct at the major duodenal papilla and the accessory duct at the minor papilla'),
+  },
+  'ascending colon': {
+    位置: e('大腸右側的垂直段，長約十二至十五公分，從盲腸上端在右髂窩起，沿右側腹壁上行到肝右葉下方的結腸右曲（肝曲）；腹膜只覆蓋前面與兩側，屬腹膜後位', 'The vertical right-hand part of the large intestine, about 12–15 cm long, rising from the upper end of the caecum in the right iliac fossa along the right side of the abdomen to the right colic (hepatic) flexure under the right lobe of the liver; peritoneum covers only its front and sides, so it is retroperitoneal'),
+    組成: e('壁外有三條結腸帶、結腸袋與腹膜脂垂；黏膜無絨毛，有許多杯狀細胞與隱窩，主要功能是吸收水分與電解質', 'The wall has three taeniae coli, haustra and epiploic appendages; the mucosa has no villi but many crypts and goblet cells, and its main task is absorbing water and electrolytes'),
+    毗鄰: e('後方有腰方肌、髂肌、右腎與髂腹下、髂腹股溝神經；前方鄰前腹壁與大網膜；內側為小腸襻；外側有右結腸旁溝', 'Behind lie quadratus lumborum, iliacus, the right kidney and the iliohypogastric and ilioinguinal nerves; in front are the anterior abdominal wall and greater omentum; medially are loops of small bowel and laterally the right paracolic gutter'),
+    血液供應: e('腸繫膜上動脈的迴結腸動脈與右結腸動脈；靜脈對應注入腸繫膜上靜脈', 'The ileocolic and right colic branches of the superior mesenteric artery; the veins drain correspondingly into the superior mesenteric vein'),
+    神經支配: e('交感纖維來自腹腔叢與腸繫膜上叢，副交感來自迷走神經；迷走神經的支配到橫結腸近側三分之二為止，骨盆內臟神經的支配要到橫結腸遠側三分之一才開始', 'Sympathetic fibres from the coeliac and superior mesenteric plexuses and parasympathetic fibres from the vagus; the vagal supply ends at the proximal two-thirds of the transverse colon, and the pelvic splanchnic supply begins only in its distal third'),
+  },
+  'transverse colon': {
+    位置: e('從結腸右曲橫過上腹到左側的結腸左曲，長約五十公分，是大腸最長且最活動的一段，常下垂成弓形，有時低到骨盆入口；為腹膜內位器官', 'Runs from the right colic flexure across the upper abdomen to the left colic flexure, about 50 cm long, the longest and most mobile part of the large intestine, often sagging in an arch and sometimes reaching the pelvic brim; it is intraperitoneal'),
+    組成: e('由橫結腸繫膜懸吊在後腹壁，繫膜根沿胰的前面橫過；前面連大網膜（胃結腸韌帶）；有三條結腸帶與腹膜脂垂', 'Suspended from the posterior abdominal wall by the transverse mesocolon, whose root crosses the front of the pancreas; the greater omentum hangs from it (gastrocolic ligament); it has three taeniae coli and epiploic appendages'),
+    毗鄰: e('上方鄰肝、膽囊、胃大彎與脾；下方鄰小腸襻；後方有十二指腸降部、胰與左腎；前方貼大網膜與前腹壁', 'Above lie the liver, gallbladder, greater curvature of the stomach and spleen; below are loops of small bowel; behind are the descending duodenum, pancreas and left kidney; in front are the greater omentum and anterior abdominal wall'),
+    血液供應: e('近側（右側）三分之二由腸繫膜上動脈的中結腸動脈供應，遠側（左側）三分之一由腸繫膜下動脈的左結腸動脈供應，兩者在脾曲附近吻合，邊緣動脈沿腸緣相連', 'The proximal two-thirds are supplied by the middle colic artery from the superior mesenteric artery and the distal third by the left colic artery from the inferior mesenteric; they anastomose near the splenic flexure through the marginal artery'),
+    神經支配: e('近側三分之二由迷走神經與腸繫膜上叢的交感纖維支配，遠側三分之一由骨盆內臟神經與腸繫膜下叢支配', 'The proximal two-thirds are supplied by the vagus and sympathetic fibres from the superior mesenteric plexus, the distal third by the pelvic splanchnic nerves and the inferior mesenteric plexus'),
+  },
+  'descending colon': {
+    位置: e('大腸左側的垂直段，長約二十五公分，從結腸左曲（脾曲）沿左腹壁下行到左髂窩，續接乙狀結腸；屬腹膜後位，位置比升結腸略深而窄', 'The vertical left-hand part of the large intestine, about 25 cm long, descending from the left colic (splenic) flexure along the left side of the abdomen to the left iliac fossa where it becomes the sigmoid colon; retroperitoneal, narrower and lying deeper than the ascending colon'),
+    組成: e('管徑較升結腸細，壁內肌層較厚，有結腸帶、結腸袋與腹膜脂垂；儲存並推送已成形的糞便', 'Narrower than the ascending colon with a thicker muscle wall, taeniae coli, haustra and epiploic appendages; it stores and propels formed stool'),
+    毗鄰: e('後方有左腎外側緣、腰方肌、腹橫肌與髂腰肌；前方與外側鄰小腸襻與前腹壁；外側有左結腸旁溝', 'Behind lie the lateral border of the left kidney, quadratus lumborum, transversus abdominis and iliopsoas; in front and laterally are loops of small bowel and the anterior abdominal wall; the left paracolic gutter lies lateral to it'),
+    血液供應: e('腸繫膜下動脈的左結腸動脈與乙狀結腸動脈；靜脈經腸繫膜下靜脈注入脾靜脈或腸繫膜上靜脈', 'The left colic and sigmoid branches of the inferior mesenteric artery; the veins drain through the inferior mesenteric vein into the splenic or superior mesenteric vein'),
+    神經支配: e('交感纖維來自腸繫膜下叢，副交感來自骨盆內臟神經（第二至第四薦節）', 'Sympathetic fibres from the inferior mesenteric plexus and parasympathetic fibres from the pelvic splanchnic nerves (S2–S4)'),
+  },
+  'rectum': {
+    位置: e('大腸的末段，約十二至十五公分，在第三薦椎高度續接乙狀結腸，順薦骨前面的凹面下行，穿過骨盆底續接肛管；上段的前面與兩側有腹膜覆蓋，中段只有前面被腹膜覆蓋，下段在腹膜外', 'The last part of the large intestine, about 12–15 cm long, beginning at S3 as the continuation of the sigmoid colon, following the concavity of the sacrum and passing through the pelvic floor to become the anal canal; its upper part is covered by peritoneum in front and at the sides, the middle part is covered by peritoneum in front only and the lower part lies below the peritoneum'),
+    組成: e('沒有結腸帶與袋，縱肌層擴展成完整一層；有上、中、下三個側彎，對應腔內的三條直腸橫襞，下段膨大成直腸壺腹；黏膜富含杯狀細胞，下端與肛管交界處有肛柱', 'Has no taeniae or haustra, its longitudinal muscle forming a complete layer; three lateral curves, matching the three transverse rectal folds inside, and a dilated lower part, the rectal ampulla; its mucosa is rich in goblet cells and the anal columns begin at the junction with the anal canal'),
+    毗鄰: e('後方為薦骨、尾骨、薦正中血管與薦神經叢分支；男性前方有膀胱、精囊、輸精管壺腹與前列腺（上方隔著直腸膀胱陷凹），女性前方為子宮頸與陰道後壁（上方隔著子宮直腸陷凹）', 'Behind lie the sacrum, coccyx, median sacral vessels and branches of the sacral plexus; in men in front are the bladder, seminal vesicles, ampullae of the vas deferens and prostate (with the rectovesical pouch above), and in women the cervix and posterior vaginal wall (with the rectouterine pouch above)'),
+    血液供應: e('上直腸動脈（腸繫膜下動脈的延續）供應大部分；中直腸動脈來自內髂動脈，下直腸動脈來自內陰動脈；靜脈在直腸壁形成叢，上直腸靜脈入門脈系統，中、下直腸靜脈入體循環，是門脈與體循環的交通部位', 'The superior rectal artery (continuation of the inferior mesenteric) supplies most of it, the middle rectal artery comes from the internal iliac and the inferior rectal artery from the internal pudendal; veins form a plexus in the wall, the superior rectal vein draining to the portal system and the middle and inferior ones to the systemic system, a portal–systemic anastomosis'),
+    神經支配: e('交感來自下腹下叢，副交感來自骨盆內臟神經（第二至第四薦節），控制蠕動與排便反射；肛門以上的內臟痛覺沿副交感路徑傳入', 'Sympathetic supply from the inferior hypogastric plexus and parasympathetic supply from the pelvic splanchnic nerves (S2–S4), which drive motility and the defaecation reflex; visceral sensation above the anal canal travels with the parasympathetic fibres'),
+  },
+  'taenia libera': {
+    位置: e('結腸三條縱行肌帶中的一條，位在結腸前面，沿腸管全長可見，向下在盲腸處會合到闌尾根部', 'One of the three longitudinal muscle bands of the colon, the free band lying on the front of the bowel and visible along its length, converging at the base of the appendix in the caecum'),
+    組成: e('由結腸縱肌集中成寬約一公分的帶狀，比所在腸管短，使腸壁收縮成結腸袋；另兩條為網膜帶與繫膜帶', 'The longitudinal muscle of the colon gathered into a band about 1 cm wide, shorter than the bowel it covers, which gathers the wall into haustra; the other two bands are the omental and mesocolic taeniae'),
+  },
+  'proximal part of jejunum': {
+    位置: e('空腸的起始部分，從十二指腸空腸曲開始，位在左上腹與臍區；整段空腸約占空迴腸全長的前五分之二', 'The first part of the jejunum, beginning at the duodenojejunal flexure in the left upper abdomen and umbilical region; the whole jejunum makes up about the proximal two-fifths of the jejunoileum'),
+    組成: e('管徑較大、壁較厚、血管較豐富，所以活體呈較紅色；黏膜有高而密的環狀皺襞，絨毛粗大，派氏斑很少；在腸繫膜上形成較少的動脈弓與長的直血管', 'Wider, thicker-walled and more vascular, so redder in life; the mucosa has tall closely set circular folds and large villi with few Peyer patches; its mesentery shows few arterial arcades and long straight vessels'),
+    血液供應: e('腸繫膜上動脈的空腸動脈，經過一至兩層動脈弓再發出直血管；靜脈注入腸繫膜上靜脈', 'Jejunal branches of the superior mesenteric artery, with one or two rows of arcades before the straight vessels; the veins drain into the superior mesenteric vein'),
+    神經支配: e('迷走神經的副交感纖維與腸繫膜上叢的交感纖維', 'Parasympathetic fibres from the vagus and sympathetic fibres from the superior mesenteric plexus'),
+  },
+  'middle part of jejunum': {
+    位置: e('空腸的中段，位在左上腹到臍區之間，接續近段、通向遠段，與迴腸之間沒有明確的界線', 'The middle of the jejunum between the left upper abdomen and the umbilical region, continuous with the proximal and distal parts, with no sharp boundary to the ileum'),
+    組成: e('壁結構與整個空腸相同：環狀皺襞高而密，絨毛長，派氏斑稀少；向遠端逐漸變細、皺襞變低', 'Its wall resembles the rest of the jejunum, with tall closely set circular folds, long villi and few Peyer patches, gradually narrowing with lower folds towards its far end'),
+    血液供應: e('腸繫膜上動脈的空腸動脈；形成一至兩層動脈弓', 'Jejunal branches of the superior mesenteric artery forming one or two rows of arcades'),
+    神經支配: e('迷走神經與腸繫膜上叢的交感纖維', 'The vagus and sympathetic fibres of the superior mesenteric plexus'),
+  },
+  'distal part of jejunum': {
+    位置: e('空腸的遠段，位在臍區與左側腹之間，向遠端逐漸過渡到迴腸', 'The far part of the jejunum between the umbilical and left lateral regions, gradually passing into the ileum'),
+    組成: e('管徑與皺襞已漸減，絨毛變短、派氏斑開始增加，腸繫膜上的動脈弓增為兩至三層', 'The calibre and the folds are reducing, the villi are shorter, Peyer patches begin to increase and the mesenteric arcades become two or three rows'),
+    血液供應: e('腸繫膜上動脈的空腸動脈與近端迴腸動脈', 'Jejunal and the first ileal branches of the superior mesenteric artery'),
+    神經支配: e('迷走神經與腸繫膜上叢的交感纖維', 'The vagus and sympathetic fibres of the superior mesenteric plexus'),
+  },
+  'proximal part of ileum': {
+    位置: e('迴腸的近段，緊接空腸，主要在臍區與下腹部，沒有明確的外在分界；整段迴腸約占空迴腸全長的遠側五分之三', 'The first part of the ileum following the jejunum, mainly in the umbilical and lower abdominal regions with no sharp external boundary; the ileum makes up about the distal three-fifths of the jejunoileum'),
+    組成: e('管徑較小、壁較薄；環狀皺襞變低而稀疏，絨毛較短；派氏斑（集合淋巴小結）漸多，位在對著腸繫膜緣的一側', 'Narrower and thinner-walled; the circular folds are lower and sparse and the villi shorter; Peyer patches (aggregated lymphoid follicles) become more numerous on the side opposite the mesenteric border'),
+    血液供應: e('腸繫膜上動脈的迴腸動脈，動脈弓層數增至三至五層，直血管變短', 'Ileal branches of the superior mesenteric artery with three to five rows of arcades and short straight vessels'),
+    神經支配: e('迷走神經與腸繫膜上叢的交感纖維', 'The vagus and sympathetic fibres of the superior mesenteric plexus'),
+  },
+  'middle part of ileum': {
+    位置: e('迴腸的中段，位在臍區與下腹部，與近段與遠段相連，常伸入骨盆腔', 'The middle of the ileum in the umbilical and lower abdominal regions, continuous with the proximal and distal parts and often dipping into the pelvis'),
+    組成: e('皺襞稀少而低，派氏斑最明顯，吸收膽鹽與維生素 B12 的功能集中在迴腸的遠段', 'Folds are low and few and Peyer patches are most evident; absorption of bile salts and vitamin B12 is concentrated towards the far end of the ileum'),
+    血液供應: e('腸繫膜上動脈的迴腸動脈，多層動脈弓與短直血管', 'Ileal branches of the superior mesenteric artery with multiple arcades and short straight vessels'),
+    神經支配: e('迷走神經與腸繫膜上叢的交感纖維', 'The vagus and sympathetic fibres of the superior mesenteric plexus'),
+  },
+  'distal part of ileum': {
+    位置: e('迴腸的末段，常在右髂窩與骨盆入口，向右上方斜入盲腸內側壁，連接處為迴盲口', 'The last part of the ileum, often lying in the right iliac fossa and pelvic brim, which runs obliquely upwards and to the right into the medial wall of the caecum at the ileocaecal junction'),
+    組成: e('末端有迴盲瓣（兩片唇狀瓣）與括約肌，控制內容物進入大腸並防止逆流；黏膜的派氏斑在此最多', 'Ends in the ileocaecal valve (two lips) with a sphincter, controlling passage into the large intestine and preventing reflux; Peyer patches are most numerous here'),
+    血液供應: e('腸繫膜上動脈的迴腸動脈與迴結腸動脈的迴腸支', 'Ileal branches of the superior mesenteric artery and the ileal branch of the ileocolic artery'),
+    神經支配: e('迷走神經與腸繫膜上叢的交感纖維', 'The vagus and sympathetic fibres of the superior mesenteric plexus'),
+  },
+  'mesentery of small intestine': {
+    位置: e('把空腸與迴腸懸吊在後腹壁的扇形腹膜雙層，繫膜根長約十五公分，從第二腰椎左側（十二指腸空腸曲）斜向右下到右髂窩（迴盲連接處）', 'The fan-shaped double fold of peritoneum that suspends the jejunum and ileum from the posterior abdominal wall; its root is about 15 cm long and runs obliquely from the left of L2 (duodenojejunal flexure) to the right iliac fossa (ileocaecal junction)'),
+    組成: e('兩層腹膜夾著腸繫膜上動、靜脈及其分支、淋巴管、淋巴結、神經叢與脂肪；越靠近小腸緣，血管形成的動脈弓越多', 'Two layers of peritoneum enclose the superior mesenteric artery and vein and their branches, lymphatics, lymph nodes, nerve plexuses and fat; arterial arcades increase towards the bowel edge'),
+    毗鄰: e('繫膜根越過十二指腸水平部、腹主動脈、下腔靜脈、右輸尿管與右腰大肌', 'The root crosses the horizontal part of the duodenum, the aorta, the inferior vena cava, the right ureter and the right psoas major'),
+  },
+  'adrenal gland': {
+    位置: e('位在腹膜後，緊貼左、右腎的上極內側，約在第十一胸椎至第一腰椎高度，被腎筋膜與脂肪包住；右側呈三角形，左側呈半月形', 'Retroperitoneal, capping the medial side of the upper pole of each kidney at about T11–L1, enclosed with it in renal fascia and fat; the right gland is pyramidal and the left crescent-shaped'),
+    組成: e('外層皮質分泌皮質醇、醛固酮與雄激素前驅物，內層髓質由嗜鉻細胞組成，分泌腎上腺素與正腎上腺素；髓質受來自胸神經內臟神經的交感節前纖維直接支配', 'The outer cortex secretes cortisol, aldosterone and androgen precursors and the inner medulla consists of chromaffin cells secreting adrenaline and noradrenaline; the medulla is supplied directly by preganglionic sympathetic fibres from the splanchnic nerves'),
+    毗鄰: e('右腎上腺前方是肝與下腔靜脈，內側是右膈腳；左腎上腺前方是胃後壁與胰，內側是左膈腳與腹主動脈', 'The right gland has the liver and inferior vena cava in front and the right crus medially; the left has the posterior wall of the stomach and the pancreas in front and the left crus and aorta medially'),
+    血液供應: e('每側有三組動脈：來自下膈動脈的上腎上腺動脈、來自腹主動脈的中腎上腺動脈、來自腎動脈的下腎上腺動脈；每側只有一條腎上腺靜脈，右側很短，直接注入下腔靜脈，左側注入左腎靜脈', 'Three arteries on each side: the superior suprarenal from the inferior phrenic, the middle from the aorta and the inferior from the renal artery; there is a single suprarenal vein, very short on the right and draining straight into the inferior vena cava, and on the left draining into the left renal vein'),
+  },
+  'spleen': {
+    位置: e('位在左上腹的左季肋區，貼著橫膈下面，對著第九至第十一肋的後外側；長軸約沿第十肋；正常大小時在左肋弓下摸不到', 'In the left hypochondrium under the diaphragm, behind the ninth to eleventh ribs with its long axis along the tenth rib; a normal spleen cannot be felt below the left costal margin'),
+    組成: e('腹膜內位器官，除脾門外表面都被腹膜覆蓋；實質分紅髓（濾血、清除老化紅血球）與白髓（淋巴組織，產生免疫反應）；上緣有切跡', 'An intraperitoneal organ covered by peritoneum except at the hilum; its pulp is divided into red pulp (blood filtering and removal of old red cells) and white pulp (lymphoid tissue for immune responses); the upper border has notches'),
+    毗鄰: e('膈面貼橫膈，隔著橫膈鄰左肺與肋骨；臟面接觸胃後壁（胃面）、左腎（腎面）、結腸左曲（結腸面）與胰尾；脾門有胃脾韌帶與脾腎韌帶附著', 'The diaphragmatic surface lies against the diaphragm, with the left lung and ribs beyond; the visceral surface touches the posterior wall of the stomach, the left kidney, the left colic flexure and the tail of the pancreas; the gastrosplenic and splenorenal ligaments attach at the hilum'),
+    血液供應: e('脾動脈（腹腔動脈幹的分支）沿胰上緣彎曲走行，在脾門前分支；脾靜脈接受短胃靜脈與胃網膜左靜脈，與腸繫膜上靜脈匯成肝門靜脈', 'The splenic artery from the coeliac trunk runs along the upper border of the pancreas and divides before the hilum; the splenic vein receives short gastric and left gastro-omental veins and joins the superior mesenteric vein to form the portal vein'),
+    神經支配: e('腹腔叢的交感纖維沿脾動脈到達，並有迷走神經分支', 'Sympathetic fibres from the coeliac plexus travel along the splenic artery, with some vagal branches'),
+  },
+  'pituitary gland': {
+    位置: e('位在蝶骨體的垂體窩（蝶鞍）內，在視交叉的後下方，藉垂體柄連到下視丘；上面有鞍膈覆蓋，下方隔著薄骨板是蝶竇', 'Sits in the hypophysial fossa (sella turcica) of the body of the sphenoid, behind and below the optic chiasm and joined to the hypothalamus by the infundibulum; a diaphragma sellae covers it above and the sphenoid sinus lies below across a thin plate of bone'),
+    組成: e('分前葉（腺垂體）與後葉（神經垂體）；前葉分泌生長激素、泌乳素、促腎上腺皮質素、促甲狀腺素與促性腺激素，後葉儲存並釋放下視丘合成的抗利尿激素與催產素', 'Divided into the anterior lobe (adenohypophysis) and posterior lobe (neurohypophysis); the anterior lobe secretes growth hormone, prolactin, ACTH, TSH and gonadotropins and the posterior lobe stores and releases antidiuretic hormone and oxytocin made in the hypothalamus'),
+    毗鄰: e('兩側是海綿竇，內有頸內動脈與第三、四、六對腦神經及第五對的眼支與上頜支；前上方為視交叉，所以垂體瘤向上生長常壓迫視交叉，造成雙顳側偏盲', 'The cavernous sinuses lie on each side, containing the internal carotid artery and cranial nerves III, IV, VI and the ophthalmic and maxillary divisions of V; the optic chiasm is above and in front, so upward growth of a tumour often compresses it and causes bitemporal hemianopia'),
+    血液供應: e('來自頸內動脈的上、下垂體動脈；前葉經垂體門脈系統從下視丘取得釋放激素', 'Superior and inferior hypophysial arteries from the internal carotid; the anterior lobe receives hypothalamic releasing hormones through the hypophysial portal system'),
+  },
+  'pineal body': {
+    位置: e('位在第三腦室後方、胼胝體壓部的下方與上丘之間，藉松果體柄連到後連合與韁連合附近', 'Lies behind the third ventricle below the splenium of the corpus callosum and between the superior colliculi, attached by a stalk near the posterior and habenular commissures'),
+    組成: e('小的松果狀內分泌腺，主要細胞是松果體細胞，分泌褪黑激素，與晝夜節律有關；成人常見鈣化，X 光片上可作為腦中線的標誌', 'A small cone-shaped endocrine gland whose main cells, pinealocytes, secrete melatonin and relate to the day–night rhythm; it often calcifies in adults, which makes it a midline landmark on radiographs'),
+    神經支配: e('節後交感纖維來自頸上神經節，隨血管進入，調節褪黑激素的分泌（受光線影響，經視網膜到視交叉上核再下行）', 'Postganglionic sympathetic fibres from the superior cervical ganglion enter with the blood vessels and regulate melatonin release, which is controlled by light through the retina and suprachiasmatic nucleus'),
+  },
+});
+// ----- liver segments and the bile duct tributaries that drain them (Couinaud numbering) -----
+for (const [seg, zhPos, enPos, zhNeigh, enNeigh] of [
+  ['ii', '左外葉的上段（後上段）', 'the upper (posterior superior) part of the left lateral section', '位在肝左葉後上部，貼近橫膈與左三角韌帶', 'lies at the back and top of the left lobe against the diaphragm and the left triangular ligament'],
+  ['iii', '左外葉的下段（前下段）', 'the lower (anterior inferior) part of the left lateral section', '位在肝左葉前下部，貼近前腹壁與胃的前壁', 'lies at the front and bottom of the left lobe against the anterior abdominal wall and the stomach'],
+  ['iv', '左內葉（方形葉）', 'the left medial section (quadrate lobe)', '位在鐮狀韌帶與膽囊窩、下腔靜脈之間，方形葉面向肝門', 'lies between the falciform ligament and the gallbladder fossa and inferior vena cava, with its quadrate part facing the porta hepatis'],
+  ['v', '右前葉的下段', 'the lower part of the right anterior section', '位在膽囊窩旁的右葉前下部', 'lies at the front and bottom of the right lobe beside the gallbladder fossa'],
+  ['vi', '右後葉的下段', 'the lower part of the right posterior section', '位在右葉後下部，貼近右腎與結腸右曲', 'lies at the back and bottom of the right lobe against the right kidney and right colic flexure'],
+  ['vii', '右後葉的上段', 'the upper part of the right posterior section', '位在右葉後上部，貼近橫膈與肝裸區', 'lies at the back and top of the right lobe against the diaphragm and the bare area'],
+  ['viii', '右前葉的上段', 'the upper part of the right anterior section', '位在右葉前上部，貼近橫膈穹窿', 'lies at the front and top of the right lobe under the dome of the diaphragm'],
+] as const) {
+  CARD_EXTRAS[`hepatovenous segment ${seg}`] = {
+    位置: e(`依肝靜脈與門靜脈分區的肝段，${zhPos}`, `A liver segment defined by the hepatic and portal venous pattern: ${enPos}`),
+    毗鄰: e(zhNeigh, `It ${enNeigh}`),
+    血液供應: e('每個肝段有獨立的門靜脈與肝動脈分支入肝，膽汁由各自的肝管支匯入左或右肝管；靜脈血經肝靜脈回流到下腔靜脈', 'Each segment has its own branches of the portal vein and hepatic artery entering it and its own bile duct tributary draining to the left or right hepatic duct; venous blood returns by the hepatic veins to the inferior vena cava'),
+  };
+}
+for (const [name, zhSeg, enSeg, zhSide, enSide] of [
+  ['lateral superior tributary of left hepatic biliary tree', '第二肝段（左外葉上段）', 'segment II (upper part of the left lateral section)', '左肝管', 'left hepatic duct'],
+  ['lateral inferior tributary of left hepatic biliary tree', '第三肝段（左外葉下段）', 'segment III (lower part of the left lateral section)', '左肝管', 'left hepatic duct'],
+  ['medial superior tributary of left hepatic biliary tree', '第四肝段上部（左內葉上段）', 'the upper part of segment IV (left medial section)', '左肝管', 'left hepatic duct'],
+  ['medial inferior tributary of left hepatic biliary tree', '第四肝段下部（左內葉下段、方形葉）', 'the lower part of segment IV (left medial section, quadrate lobe)', '左肝管', 'left hepatic duct'],
+  ['anterior superior tributary of right hepatic biliary tree', '第八肝段（右前葉上段）', 'segment VIII (upper part of the right anterior section)', '右前葉肝管，再匯入右肝管', 'right anterior sectoral duct and then the right hepatic duct'],
+  ['anterior inferior tributary of right hepatic biliary tree', '第五肝段（右前葉下段）', 'segment V (lower part of the right anterior section)', '右前葉肝管，再匯入右肝管', 'right anterior sectoral duct and then the right hepatic duct'],
+  ['posterior superior tributary of right hepatic biliary tree', '第七肝段（右後葉上段）', 'segment VII (upper part of the right posterior section)', '右後葉肝管，再匯入右肝管', 'right posterior sectoral duct and then the right hepatic duct'],
+  ['posterior inferior tributary of right hepatic biliary tree', '第六肝段（右後葉下段）', 'segment VI (lower part of the right posterior section)', '右後葉肝管，再匯入右肝管', 'right posterior sectoral duct and then the right hepatic duct'],
+  ['caudate lobe tributary of left hepatic biliary tree', '第一肝段（尾狀葉）', 'segment I (caudate lobe)', '左肝管（尾狀葉的膽汁也可流入右肝管）', 'left hepatic duct (bile from the caudate lobe may also drain to the right hepatic duct)'],
+  ['left duct of caudate lobe of liver', '第一肝段（尾狀葉）左側部', 'the left part of segment I (caudate lobe)', '左肝管', 'left hepatic duct'],
+] as const) {
+  CARD_EXTRAS[name] = {
+    位置: e(`肝內膽管的一支小分支，收集${zhSeg}的膽汁`, `A small intrahepatic bile duct branch collecting bile from ${enSeg}`),
+    走向: e(`沿同一肝段的門靜脈與肝動脈分支（門管區）走行，與它們合稱三合體，向肝門匯入${zhSide}`, `Runs with the portal vein and hepatic artery branches of the same segment in the portal tract (the portal triad) and joins the ${enSide} towards the porta hepatis`),
+  };
+}
+// ----- other generic-card leftovers found by the site scan -----
+Object.assign(CARD_EXTRAS, {
+  'hepatovenous segment ix': {
+    位置: e('依肝靜脈分區的第九段，指緊貼下腔靜脈前面的尾狀葉部分，位在肝後方、肝門與下腔靜脈之間', 'The ninth hepatovenous segment, the caudate part of the liver lying directly in front of the inferior vena cava between the porta hepatis and the vena cava'),
+    血液供應: e('由門靜脈左、右支與肝動脈的小分支同時供應，靜脈血經短小的肝靜脈直接注入下腔靜脈', 'Supplied by small branches from both the left and right portal veins and hepatic arteries; its venous blood drains through short hepatic veins straight into the inferior vena cava'),
+  },
+  'calcaneal tendon': {
+    位置: e('人體最粗大的肌腱，由腓腸肌與比目魚肌匯合而成，沿小腿後方下行，附著在跟骨後面的粗隆', 'The thickest tendon of the body, formed by the union of gastrocnemius and soleus, running down the back of the leg to the posterior surface of the calcaneus'),
+    組成: e('約十五公分長，前方隔著脂肪墊與跟骨後囊（跟腱囊）相鄰；纖維呈螺旋狀扭轉，使力量集中在跟骨', 'About 15 cm long, separated from the bone by a retrocalcaneal bursa and fat pad; its fibres spiral so that force concentrates on the calcaneus'),
+    神經支配: e('主要感覺來自腓腸神經的分支；所屬的小腿三頭肌由脛神經支配', 'Its sensation comes mainly from branches of the sural nerve; the triceps surae it belongs to is supplied by the tibial nerve'),
+    血液供應: e('脛後動脈與腓動脈的分支；中段血流較少，是容易受傷與斷裂的部位', 'Branches of the posterior tibial and fibular arteries; the mid-portion has a poorer supply and is the usual site of injury and rupture'),
+  },
+  'tendon of levator palpebrae superioris': {
+    位置: e('提上瞼肌的肌腱膜，從眼眶頂部向前延伸，附著在上眼瞼瞼板前面與皮膚', 'The aponeurosis of levator palpebrae superioris, extending forward from the roof of the orbit to the front of the upper tarsal plate and skin of the upper eyelid'),
+    神經支配: e('動眼神經上支；與其相連的上瞼板肌（穆勒肌）受交感神經支配', 'Superior division of the oculomotor nerve; the attached superior tarsal (Müller) muscle receives sympathetic fibres'),
+  },
+  'lacrimal lake': {
+    位置: e('內眥處上、下眼瞼緣之間的小凹，淚液在此聚集，中央可見淚阜', 'The small pool at the medial angle of the eye between the upper and lower lid margins where tears collect, with the lacrimal caruncle at its centre'),
+    毗鄰: e('淚液由上、下淚點吸入淚小管，經淚囊與鼻淚管排到下鼻道', 'Tears drain through the upper and lower lacrimal puncta into the canaliculi, then the lacrimal sac and nasolacrimal duct to the inferior meatus of the nose'),
+  },
+  'corona ciliaris': {
+    位置: e('睫狀體內表面的皺褶區，位在虹膜後方，約占睫狀體前三分之一，呈約七十條放射狀的睫狀突', 'The folded inner surface of the ciliary body behind the iris, the anterior third of the body, made up of about seventy radial ciliary processes'),
+    組成: e('睫狀突分泌房水，並附著晶狀體懸韌帶（睫狀小帶）', 'The processes secrete aqueous humour and give attachment to the suspensory fibres of the lens (zonule)'),
+    神經支配: e('副交感纖維經睫狀神經節與短睫狀神經支配睫狀肌，交感纖維來自頸上神經節', 'Parasympathetic fibres reach the ciliary muscle through the ciliary ganglion and short ciliary nerves; sympathetic fibres come from the superior cervical ganglion'),
+  },
+  'external ear': {
+    位置: e('位在頭部兩側，包括耳廓與外耳道，收集聲波並導向鼓膜', 'On each side of the head, comprising the auricle and the external acoustic meatus, collecting sound and directing it to the tympanic membrane'),
+    組成: e('耳廓以彈性軟骨為支架，覆以薄皮膚，下端的耳垂沒有軟骨；外耳道外三分之一為軟骨部，內三分之二為骨部', 'The auricle has an elastic-cartilage framework under thin skin, the lobule has none; the outer third of the meatus is cartilaginous and the inner two-thirds bony'),
+    神經支配: e('大耳神經、耳顳神經、枕小神經與迷走神經耳支分區供應皮膚', 'Skin supplied by the great auricular, auriculotemporal and lesser occipital nerves and the auricular branch of the vagus'),
+    血液供應: e('後耳動脈與顳淺動脈的耳前支', 'Posterior auricular artery and the anterior auricular branches of the superficial temporal artery'),
+  },
+  'eyebrow': {
+    位置: e('位在眼眶上緣上方的一條毛髮帶，內側較寬，向外側逐漸變細', 'A band of hair above the supraorbital margin, broader medially and tapering laterally'),
+    組成: e('底下有額肌、皺眉肌與眼輪匝肌的纖維，能使眉毛上提、內聚或下壓；功能是擋住汗水與光線', 'Fibres of frontalis, corrugator supercilii and orbicularis oculi lie beneath and raise, draw together or lower the brow; it keeps sweat and light out of the eye'),
+    神經支配: e('皮膚由眶上神經與滑車上神經支配；肌肉由顏面神經支配', 'Skin supplied by the supraorbital and supratrochlear nerves; the muscles by the facial nerve'),
+  },
+  'hair of head': {
+    位置: e('覆蓋頭皮的毛髮，毛囊位在真皮與皮下組織，毛根斜向埋入皮膚', 'The hair covering the scalp, with follicles in the dermis and subcutaneous tissue and the roots set obliquely in the skin'),
+    組成: e('每根毛髮由毛幹與毛根組成，毛囊附有皮脂腺與立毛肌；毛髮的生長有生長期、退化期與休止期', 'Each hair has a shaft and a root and the follicle is attached to a sebaceous gland and arrector pili muscle; growth cycles through growth, regression and resting phases'),
+  },
+  'pubic hair': {
+    位置: e('長在恥骨區（恥骨聯合上方的恥丘）與外生殖器周圍，上緣的形狀男女不同，女性呈橫線，男性常向肚臍延伸呈菱形', 'Grows over the pubic region (mons pubis above the pubic symphysis) and around the external genitalia; the upper border is roughly horizontal in women and often extends towards the umbilicus in men'),
+    組成: e('在青春期受雄激素影響才長出，屬於性徵毛髮；毛囊連有頂漿腺與皮脂腺', 'Appears at puberty under androgen influence as a secondary sexual hair, its follicles associated with apocrine and sebaceous glands'),
+    神經支配: e('皮膚由髂腹股溝神經與生殖股神經支配', 'Skin supplied by the ilioinguinal and genitofemoral nerves'),
+  },
+});
+// ===== V01 end =====
