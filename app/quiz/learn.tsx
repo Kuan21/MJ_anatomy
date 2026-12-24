@@ -7,7 +7,7 @@ import {buildChapterLessons, hasChapters} from './chapters';
 import {buildLessons, hintFor, pairKeyOf, pickSides, scopeKeyOf, seededShuffle, type Lesson} from './lessons';
 import {applyReview, dayKey, dueIds, loadReview, resultKey, saveReview} from './lesson-progress';
 import {addMistakes, loadMistakes, scopeOf} from './mistakes';
-import {groupReview, reviewGroupOf, reviewRound, solveEverywhere} from './review-hub';
+import {groupReview, reviewGroupOf, reviewLessons, reviewRound, scanReview, solveEverywhere} from './review-hub';
 import {autoHidden, judgePick, openingHidden} from './find-round';
 import {PASS_RATE, loadMapMode, saveMapMode, loadProgress, migrateOnce, migrateGroupsOnce, migrateProgress, loadUnlockAll, mapOf, markStarted, needReview, percentOf, passes, recordTest, saveProgress, saveUnlockAll, type LessonStep} from './learn-progress';
 import {neighbours} from './level2';
@@ -154,10 +154,10 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
   useEffect(() => {
     const group = reviewGroupOf(location.hash); if (group === null || reviewStarted.current) return;
     reviewStarted.current = true; history.replaceState(null, '', location.pathname + location.search + learnHashOf(regionId));
-    const ids = [...flaggedOf(regionId)], round = reviewRound(catalogue.structures, region.sections, ids, group), seen = new Set<string>();
+    const ids = [...new Set([...flaggedOf(regionId), ...(scanReview()[regionId] ?? [])])], reviewBy = reviewLessons(regionId, catalogue), round = reviewRound(catalogue.structures, region.sections, ids, group, reviewBy), seen = new Set<string>();
     const queue = round.map(x => x.id).filter(id => structures.has(id)).filter(id => {const k = (siblings.get(id) ?? [id])[0]; if (seen.has(k)) return false; seen.add(k); return true;})
       .map(id => pickSides([{key: id, id, ids: siblings.get(id) ?? [id]}], `${regionId}:${today}:myreview`)[0]);
-    const label = group === 'all' ? null : groupReview(catalogue.structures, region.sections, ids).find(g => g.id === group);
+    const label = group === 'all' ? null : groupReview(catalogue.structures, region.sections, ids, reviewBy).find(g => g.id === group);
     if (queue.length) begin({kind: 'review', title: {en: `Review${label ? ': ' + label.english : ''}`, zh: `重溫${label ? '：' + label.label : ''}`}, step: 'test', queue: seededShuffle(queue, `${regionId}:${today}:myreview`), pos: 0, firsts: [], requeued: false});
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
