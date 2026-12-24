@@ -46,6 +46,7 @@ jobs:
     needs: scope
     if: needs.scope.outputs.fast != 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
@@ -68,6 +69,7 @@ jobs:
     needs: scope
     if: needs.scope.outputs.fast != 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup-build
@@ -77,6 +79,7 @@ jobs:
     needs: scope
     if: needs.scope.outputs.fast != 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup-build
@@ -89,6 +92,7 @@ jobs:
     needs: [scope, check, motion, vessels, site]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - name: Gate (no parallel job may have failed)
         run: |
@@ -113,6 +117,7 @@ jobs:
     needs: [scope, check, motion, vessels]
     if: needs.scope.outputs.fast != 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup-build

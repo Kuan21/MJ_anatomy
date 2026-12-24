@@ -62,3 +62,6 @@ assert.match(job('check'), /Save step cache\n        if: \(success\(\) \|\| fail
 console.log('CI scope passed: fast lane only for hand-written documents, the parallel jobs and the gate are wired.');
 // a rebuild of the slow generated files (step cache miss) is saved by the check shards, so the other jobs and the build job of the same run do not rebuild it
 assert.match(job('check'), /Save step cache[\s\S]*actions\/cache\/save@v4[\s\S]*step-cache-v1-/, 'the check shards save the step cache');
+
+// a job that hangs must not hold the next deploy for the default six hours: every job has its own time limit (the shards, with a cold rebuild of the slow step, are the longest)
+for (const [name, minutes] of [['check', 180], ['motion', 90], ['vessels', 90], ['site', 90], ['build', 10]]) assert.match(job(name), new RegExp(`\\n    timeout-minutes: ${minutes}\\n`), `${name} stops after ${minutes} minutes`);
