@@ -42,7 +42,7 @@ const parts: OrganPartDef[] = [
   }, {schematic: true}),
   part('Intestinal trunk', 'Intestinal trunk', '腸幹', 'trunks', '#a9c86f', {
     loc: b('A short lymph trunk in front of the aorta near the origin of the superior mesenteric artery, running down and back to the cisterna chyli.', '一條短的淋巴幹，在上腸繫膜動脈起點附近的主動脈前方，向下向後到乳糜池。'),
-    course: b('It is formed by the efferent vessels of the pre-aortic nodes (coeliac, superior mesenteric and inferior mesenteric) and opens into the cisterna chyli, sometimes into the left lumbar trunk.', '由主動脈前淋巴結（腹腔、上腸繫膜與下腸繫膜淋巴結）的輸出管匯成，注入乳糜池，有時注入左腰幹。'),
+    course: b('It is formed by the efferent vessels of the pre-aortic nodes (celiac, superior mesenteric and inferior mesenteric) and opens into the cisterna chyli, sometimes into the left lumbar trunk.', '由主動脈前淋巴結（腹腔、上腸繫膜與下腸繫膜淋巴結）的輸出管匯成，注入乳糜池，有時注入左腰幹。'),
     contents: b('Lymph of the gut and its glands (stomach to upper anal canal, liver, pancreas, spleen), including the fat absorbed by the small intestine (chyle).', '腸道與其腺體（由胃到肛管上段，以及肝、胰、脾）的淋巴，包括小腸吸收的脂肪（乳糜）。'),
     note: TRUNK_NOTE,
     links: ['Cisterna chyli', 'Pre-aortic nodes', 'Celiac nodes', 'Superior mesenteric nodes', 'Inferior mesenteric nodes'],
@@ -64,20 +64,20 @@ const parts: OrganPartDef[] = [
 
   // ---- node groups (card only)
   node('Pre-aortic nodes', '主動脈前淋巴結', {
-    loc: b('Nodes on the front of the abdominal aorta, gathered round the origins of its three unpaired gut arteries: the coeliac, superior mesenteric and inferior mesenteric groups.', '位在腹主動脈前面的淋巴結，聚集在三條不成對腸道動脈的起點周圍，分為腹腔、上腸繫膜與下腸繫膜三群。'),
+    loc: b('Nodes on the front of the abdominal aorta, gathered round the origins of its three unpaired gut arteries: the celiac, superior mesenteric and inferior mesenteric groups.', '位在腹主動脈前面的淋巴結，聚集在三條不成對腸道動脈的起點周圍，分為腹腔、上腸繫膜與下腸繫膜三群。'),
     course: b('They receive the nodes that lie along the branches of those arteries; their efferent vessels form the intestinal trunk.', '接收沿這些動脈分支分布的淋巴結；輸出管匯成腸幹。'),
     fn: b('The last filter for lymph of the gut from the abdominal oesophagus to the upper anal canal, and of the liver, gallbladder, pancreas and spleen.', '是腹段食道到肛管上段的腸道，以及肝、膽囊、胰、脾淋巴的最後一站。'),
     links: ['Celiac nodes', 'Superior mesenteric nodes', 'Inferior mesenteric nodes', 'Intestinal trunk'],
   }),
   node('Celiac nodes', '腹腔淋巴結', {
-    loc: b('Pre-aortic nodes around the coeliac trunk, just below the aortic hiatus at about T12.', '圍繞腹腔動脈幹的主動脈前淋巴結，約在第十二胸椎、主動脈裂孔下方。'),
+    loc: b('Pre-aortic nodes around the celiac trunk, just below the aortic hiatus at about T12.', '圍繞腹腔幹的主動脈前淋巴結，約在第十二胸椎、主動脈裂孔下方。'),
     course: b('They receive the gastric, hepatic and pancreaticosplenic nodes and send lymph on to the intestinal trunk.', '接收胃、肝與胰脾淋巴結的淋巴，再送到腸幹。'),
     fn: b('Drain the foregut organs: lower oesophagus, stomach, upper duodenum, liver, gallbladder, pancreas (in part) and spleen.', '引流前腸器官：食道下段、胃、十二指腸上段、肝、膽囊、胰（部分）與脾。'),
     links: ['Pre-aortic nodes', 'Intestinal trunk', 'Celiac trunk'],
   }),
   node('Superior mesenteric nodes', '上腸繫膜淋巴結', {
     loc: b('Pre-aortic nodes at the root of the superior mesenteric artery, behind the neck of the pancreas, at about L1.', '位在上腸繫膜動脈根部的主動脈前淋巴結，在胰頸後方，約第一腰椎高度。'),
-    course: b('They receive the mesenteric, ileocolic and colic nodes along the branches of the artery and drain to the intestinal trunk, partly through the coeliac nodes.', '接收沿動脈分支的腸繫膜、迴結腸與結腸淋巴結，注入腸幹，部分先經腹腔淋巴結。'),
+    course: b('They receive the mesenteric, ileocolic and colic nodes along the branches of the artery and drain to the intestinal trunk, partly through the celiac nodes.', '接收沿動脈分支的腸繫膜、迴結腸與結腸淋巴結，注入腸幹，部分先經腹腔淋巴結。'),
     fn: b('Drain the midgut: lower duodenum, jejunum, ileum, caecum, appendix, ascending colon and about two thirds of the transverse colon.', '引流中腸：十二指腸下段、空腸、迴腸、盲腸、闌尾、升結腸與約三分之二的橫結腸。'),
     links: ['Pre-aortic nodes', 'Intestinal trunk', 'Superior mesenteric artery'],
   }),
@@ -154,8 +154,8 @@ const parts: OrganPartDef[] = [
   // ---- context: vessels and vertebrae
   context('Abdominal aorta', '腹主動脈', 'arteries', '#b03a2e', b('The aorta enters the abdomen through the aortic hiatus at T12 and divides at L4 into the two common iliac arteries.', '主動脈在第十二胸椎經主動脈裂孔進入腹部，在第四腰椎分為左右總髂動脈。'),
     b('The cisterna chyli lies behind and to the right of it, the left lumbar trunk crosses behind it, and the aortic nodes surround it.', '乳糜池在它的右後方，左腰幹由它後方越過，主動脈各群淋巴結環繞在它周圍。')),
-  context('Celiac trunk', '腹腔動脈幹', 'arteries', '#c0392b', b('The first unpaired branch of the abdominal aorta, at T12.', '腹主動脈第一條不成對分支，在第十二胸椎高度。'),
-    b('The coeliac nodes lie around it.', '腹腔淋巴結圍繞在它周圍。')),
+  context('Celiac trunk', '腹腔幹', 'arteries', '#c0392b', b('The first unpaired branch of the abdominal aorta, at T12.', '腹主動脈第一條不成對分支，在第十二胸椎高度。'),
+    b('The celiac nodes lie around it.', '腹腔淋巴結圍繞在它周圍。')),
   context('Superior mesenteric artery', '上腸繫膜動脈', 'arteries', '#c0392b', b('The artery of the midgut, leaving the aorta at L1.', '中腸的動脈，在第一腰椎高度由主動脈發出。'),
     b('The superior mesenteric nodes lie at its root and the intestinal trunk starts close by.', '上腸繫膜淋巴結在它的根部，腸幹在附近起始。')),
   context('Inferior mesenteric artery', '下腸繫膜動脈', 'arteries', '#c0392b', b('The artery of the hindgut, leaving the aorta at L3.', '後腸的動脈，在第三腰椎高度由主動脈發出。'),
