@@ -731,7 +731,7 @@
 
 ## 頭頸（Head and neck）
 
-### 骨骼：155 / 177 項資料完整
+### 骨骼：156 / 178 項資料完整
 
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
 - 第四頸椎（Fourth cervical vertebra）：缺 附著肌肉
@@ -829,7 +829,7 @@
 
 ## 頭（Head）
 
-### 骨骼：155 / 177 項資料完整
+### 骨骼：156 / 178 項資料完整
 
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
 - 第四頸椎（Fourth cervical vertebra）：缺 附著肌肉
@@ -927,7 +927,7 @@
 
 ## 頸（Neck）
 
-### 骨骼：155 / 177 項資料完整
+### 骨骼：156 / 178 項資料完整
 
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
 - 第四頸椎（Fourth cervical vertebra）：缺 附著肌肉
