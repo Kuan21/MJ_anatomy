@@ -19,7 +19,7 @@ const plain = (name: string) => name.toLowerCase().replace(/\b(left|right)\b/g, 
 /** Ordered: the first rule that matches decides (so the more specific rules come first). */
 const RULES: readonly [ExtGroupId, RegExp][] = [
   // spine and the back of the neck
-  ['spine', /cervical vertebra|intervertebral disk|\batlas\b|\baxis\b|spinal nerve|dorsal ramus|suboccipital|greater occipital|third occipital|obliquus capitis|rectus capitis posterior|semispinalis|splenius|spinalis|longissimus|rotator|intertransversari|interspinales|levator scapulae|nuchal origin|trapezius/],
+  ['spine', /groove for (the )?vertebral artery|vertebral artery groove|sulcus (for|of) (the )?vertebral artery|cervical vertebra|intervertebral disk|\batlas\b|\baxis\b|spinal nerve|dorsal ramus|suboccipital|greater occipital|third occipital|obliquus capitis|rectus capitis posterior|semispinalis|splenius|spinalis|longissimus|rotator|intertransversari|interspinales|levator scapulae|nuchal origin|trapezius/],
   // oral cavity
   ['oral', /tooth|teeth|gingiva|tongue|\blip\b|accessory parotid|pterygomandibular raphe|sphenomandibular ligament|stylomandibular ligament|\bfrenulum|uvula|palate|\boral\b/],
   // nasal cavity

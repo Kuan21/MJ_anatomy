@@ -85,6 +85,12 @@
   "Esophageal vein": [
    "Left gastric vein"
   ],
+  "External carotid artery.l": [
+   "Left common carotid artery"
+  ],
+  "External carotid artery.r": [
+   "Right common carotid artery"
+  ],
   "Hemiazygos vein": [
    "Azygos vein"
   ],
@@ -96,6 +102,9 @@
   ],
   "Inferior trunk of brachial plexus.r": [
    "Right C8 spinal nerve"
+  ],
+  "Left angular artery": [
+   "Left facial artery"
   ],
   "Left anterior circumflex humeral artery": [
    "Left axillary artery"
@@ -132,6 +141,12 @@
   ],
   "Left ascending cervical artery": [
    "Left inferior thyroid artery"
+  ],
+  "Left ascending palatine artery": [
+   "Left facial artery"
+  ],
+  "Left ascending pharyngeal artery": [
+   "External carotid artery.l"
   ],
   "Left axillary artery": [
    "Left subclavian artery"
@@ -220,6 +235,9 @@
   "Left external iliac vein": [
    "Left common iliac vein"
   ],
+  "Left facial artery": [
+   "External carotid artery.l"
+  ],
   "Left femoral artery": [
    "Left external iliac artery"
   ],
@@ -234,6 +252,9 @@
   ],
   "Left fourth common palmar digital artery": [
    "Left superficial palmar arterial arch"
+  ],
+  "Left frontal branch of superficial temporal artery": [
+   "Left superficial temporal artery"
   ],
   "Left gastric artery": [
    "Celiac trunk"
@@ -258,6 +279,9 @@
   ],
   "Left inferior gluteal nerve": [
    "Sciatic nerve.l"
+  ],
+  "Left inferior labial artery": [
+   "Left facial artery"
   ],
   "Left inferior lateral genicular artery": [
    "Left popliteal artery"
@@ -308,6 +332,9 @@
   "Left lateral mammary artery": [
    "Left lateral thoracic artery"
   ],
+  "Left lateral nasal artery": [
+   "Left facial artery"
+  ],
   "Left lateral plantar artery": [
    "Left posterior tibial artery"
   ],
@@ -334,6 +361,12 @@
   ],
   "Left lesser splanchnic nerve": [
    "Sympathetic trunk.l"
+  ],
+  "Left lingual artery": [
+   "External carotid artery.l"
+  ],
+  "Left maxillary artery": [
+   "External carotid artery.l"
   ],
   "Left medial brachial vein": [
    "Left axillary vein"
@@ -369,6 +402,9 @@
   "Left nerve to obturator internus": [
    "Sciatic nerve.l"
   ],
+  "Left occipital artery": [
+   "External carotid artery.l"
+  ],
   "Left ovarian artery": [
    "Abdominal aorta"
   ],
@@ -378,6 +414,9 @@
   "Left paraumbilical veins": [
    "Left superficial epigastric vein",
    "Trunk of left portal vein"
+  ],
+  "Left parietal branch of superficial temporal artery": [
+   "Left superficial temporal artery"
   ],
   "Left patent part of umbilical artery": [
    "Left internal iliac artery"
@@ -399,6 +438,9 @@
   ],
   "Left popliteal vein": [
    "Left femoral vein"
+  ],
+  "Left posterior auricular artery": [
+   "External carotid artery.l"
   ],
   "Left posterior circumflex humeral artery": [
    "Left axillary artery"
@@ -493,14 +535,23 @@
   "Left superficial palmar venous arch": [
    "Left ulnar vein"
   ],
+  "Left superficial temporal artery": [
+   "External carotid artery.l"
+  ],
   "Left superior gluteal artery": [
    "Left internal iliac artery"
+  ],
+  "Left superior labial artery": [
+   "Left facial artery"
   ],
   "Left superior phrenic artery": [
    "Descending thoracic aorta"
   ],
   "Left superior thoracic artery": [
    "Left axillary artery"
+  ],
+  "Left superior thyroid artery": [
+   "External carotid artery.l"
   ],
   "Left superior ulnar collateral artery": [
    "Left brachial artery"
@@ -525,6 +576,9 @@
   ],
   "Left thyrocervical trunk": [
    "Left subclavian artery"
+  ],
+  "Left tonsillar branch of facial artery": [
+   "Left facial artery"
   ],
   "Left transverse cervical artery": [
    "Left thyrocervical trunk"
@@ -617,6 +671,9 @@
   "Radial collateral branch of right deep brachial artery": [
    "Right deep brachial artery"
   ],
+  "Right angular artery": [
+   "Right facial artery"
+  ],
   "Right anterior circumflex humeral artery": [
    "Right axillary artery"
   ],
@@ -652,6 +709,12 @@
   ],
   "Right ascending cervical artery": [
    "Right inferior thyroid artery"
+  ],
+  "Right ascending palatine artery": [
+   "Right facial artery"
+  ],
+  "Right ascending pharyngeal artery": [
+   "External carotid artery.r"
   ],
   "Right axillary artery": [
    "Right subclavian artery"
@@ -740,6 +803,9 @@
   "Right external iliac vein": [
    "Right common iliac vein"
   ],
+  "Right facial artery": [
+   "External carotid artery.r"
+  ],
   "Right femoral artery": [
    "Right external iliac artery"
   ],
@@ -754,6 +820,9 @@
   ],
   "Right fourth common palmar digital artery": [
    "Right superficial palmar arterial arch"
+  ],
+  "Right frontal branch of superficial temporal artery": [
+   "Right superficial temporal artery"
   ],
   "Right great saphenous vein": [
    "Right femoral vein"
@@ -772,6 +841,9 @@
   ],
   "Right inferior gluteal nerve": [
    "Sciatic nerve.r"
+  ],
+  "Right inferior labial artery": [
+   "Right facial artery"
   ],
   "Right inferior lateral genicular artery": [
    "Right popliteal artery"
@@ -822,6 +894,9 @@
   "Right lateral mammary artery": [
    "Right lateral thoracic artery"
   ],
+  "Right lateral nasal artery": [
+   "Right facial artery"
+  ],
   "Right lateral plantar artery": [
    "Right posterior tibial artery"
   ],
@@ -848,6 +923,12 @@
   ],
   "Right lesser splanchnic nerve": [
    "Sympathetic trunk.r"
+  ],
+  "Right lingual artery": [
+   "External carotid artery.r"
+  ],
+  "Right maxillary artery": [
+   "External carotid artery.r"
   ],
   "Right medial brachial vein": [
    "Right axillary vein"
@@ -883,6 +964,9 @@
   "Right nerve to obturator internus": [
    "Sciatic nerve.r"
   ],
+  "Right occipital artery": [
+   "External carotid artery.r"
+  ],
   "Right ovarian artery": [
    "Abdominal aorta"
   ],
@@ -892,6 +976,9 @@
   "Right paraumbilical veins": [
    "Right superficial epigastric vein",
    "Trunk of left portal vein"
+  ],
+  "Right parietal branch of superficial temporal artery": [
+   "Right superficial temporal artery"
   ],
   "Right patent part of umbilical artery": [
    "Right internal iliac artery"
@@ -913,6 +1000,9 @@
   ],
   "Right popliteal vein": [
    "Right femoral vein"
+  ],
+  "Right posterior auricular artery": [
+   "External carotid artery.r"
   ],
   "Right posterior circumflex humeral artery": [
    "Right axillary artery"
@@ -1007,14 +1097,23 @@
   "Right superficial palmar venous arch": [
    "Right ulnar vein"
   ],
+  "Right superficial temporal artery": [
+   "External carotid artery.r"
+  ],
   "Right superior gluteal artery": [
    "Right internal iliac artery"
+  ],
+  "Right superior labial artery": [
+   "Right facial artery"
   ],
   "Right superior phrenic artery": [
    "Descending thoracic aorta"
   ],
   "Right superior thoracic artery": [
    "Right axillary artery"
+  ],
+  "Right superior thyroid artery": [
+   "External carotid artery.r"
   ],
   "Right superior ulnar collateral artery": [
    "Right brachial artery"
@@ -1039,6 +1138,9 @@
   ],
   "Right thyrocervical trunk": [
    "Right subclavian artery"
+  ],
+  "Right tonsillar branch of facial artery": [
+   "Right facial artery"
   ],
   "Right transverse cervical artery": [
    "Right thyrocervical trunk"

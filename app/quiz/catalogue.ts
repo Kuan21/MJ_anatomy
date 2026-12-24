@@ -136,6 +136,8 @@ export function categoryOf(structure: {name: string; system: QuizSystem}): QuizC
     if (LIGAMENT_NAME.test(structure.name) && !/tensor fasciae|membranous/i.test(structure.name)) return 'ligament';
   }
   if (structure.system === 'respiratory' && /ligament/i.test(structure.name)) return 'ligament';
+  // the choroid plexus is a tissue of the ventricles, not a nerve: it is an organ structure (taught with the ventricles)
+  if (structure.system === 'nervous' && /choroid plexus/i.test(structure.name)) return 'organ';
   // head and neck: the ligaments, membranes, raphes and aponeurosis among the organ structures (stylohyoid ligament, thyrohyoid membrane, pharyngeal raphe, epicranial aponeurosis…); the check and suspensory ligaments of the eye too
   if (structure.system === 'headorgan' && LIGAMENT_NAME.test(structure.name)) return 'ligament';
   // eye model: the check ligaments, the suspensory ligament of the lens and the common tendinous ring
