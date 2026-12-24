@@ -65,7 +65,7 @@ export function chapterOf(chapters: readonly ChapterDef[], name: string): {def: 
 export function buildChapterLessons(catalogue: QuizCatalogue, settings: QuizSettings, chapters: readonly ChapterDef[] | undefined = CHAPTERS[catalogue.region as QuizRegionId]): Lesson[] {
   if (!chapters) return [];
   const all = QUIZ_CATEGORIES.map(c => c.id);
-  const pool = namingPool(catalogue, {...settings, side: 'both', categories: all, extended: false}).filter(inLessons).filter(s => !extendedOnly(s, catalogue.region));
+  const pool = namingPool(catalogue, {...settings, side: 'both', categories: all, extended: false, extendedGroups: undefined}).filter(inLessons).filter(s => !extendedOnly(s, catalogue.region));
   const placed = new Map<string, {s: QuizStructure; index: number; order: number}[]>();
   for (const s of pool) {
     const at = chapterOf(chapters, s.name); if (!at) continue;

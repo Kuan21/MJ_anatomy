@@ -1,20 +1,24 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {AlertCircle, ArrowLeft, ArrowRight, Check, CheckCircle2, Eye, Layers, Lock, Maximize2, Pause, Play, RotateCcw, Target, XCircle} from 'lucide-react';
-import {FOCUS_COUNT_LEARN, QUIZ_CATEGORIES, QUIZ_REGIONS, categoryOf, type QuizCatalogue, type SceneFocus, type QuizRegionId, type QuizSettings, type QuizStructure} from './catalogue';
+import {FOCUS_COUNT_LEARN, QUIZ_CATEGORIES, QUIZ_REGIONS, categoryOf, learnHashOf, type QuizCatalogue, type SceneFocus, type QuizRegionId, type QuizSettings, type QuizStructure} from './catalogue';
 import {AnswerCard, Name, QuizScene} from './parts';
 import {structureCard} from './card';
 import {buildChapterLessons, hasChapters} from './chapters';
 import {buildLessons, hintFor, pairKeyOf, pickSides, scopeKeyOf, seededShuffle, type Lesson} from './lessons';
 import {applyReview, dayKey, dueIds, loadReview, resultKey, saveReview} from './lesson-progress';
 import {addMistakes, loadMistakes, scopeOf} from './mistakes';
+import {groupReview, reviewGroupOf, reviewLessons, reviewRound, scanReview, solveEverywhere} from './review-hub';
 import {autoHidden, judgePick, openingHidden} from './find-round';
-import {PASS_RATE, loadMapMode, saveMapMode, loadProgress, migrateOnce, migrateProgress, loadUnlockAll, mapOf, markStarted, needReview, percentOf, passes, recordTest, saveProgress, saveUnlockAll, type LessonStep} from './learn-progress';
+import {PASS_RATE, loadMapMode, saveMapMode, loadProgress, migrateOnce, migrateGroupsOnce, migrateGroupsV2Once, migrateProgress, loadUnlockAll, mapOf, markStarted, needReview, percentOf, passes, recordTest, saveProgress, saveUnlockAll, type LessonStep} from './learn-progress';
 import {neighbours} from './level2';
 import {ModeNav} from './mode-nav';
 import {ExtendedToggle} from './setup-parts';
 import {useCatalogue} from './use-catalogue';
 import type {QuizView} from './viewer';
 import {useAutoZoom} from './auto-zoom';
+import {hasLessonGroups} from './lesson-groups';
+import {extGroupCounts} from './ext-group-counts';
+import {cleanGroups, isGroupedRegion, type ExtGroupId} from './extended-groups';
 import {TOUR_STEP_MS, hasTour, loadTourOn, saveTourOn, tourHidden, tourOtherSides, tourMove, laterParts} from './tour';
 import './quiz.css';
 
@@ -49,15 +53,21 @@ const flaggedOf = (regionId: QuizRegionId) => new Set([...loadMistakes(scopeOf(r
 const EXTENDED_KEY = 'mj-learn-extended';
 const loadExtended = () => {try {return localStorage.getItem(EXTENDED_KEY) === '1';} catch {return false;}};
 const saveExtended = (on: boolean) => {try {if (on) localStorage.setItem(EXTENDED_KEY, '1'); else localStorage.removeItem(EXTENDED_KEY);} catch {/* private window */}};
+/** 頭、頸「延伸範圍」的分組（app/quiz/extended-groups.ts）：打開的組別，每個區域各記一份，預設全關。 */
+const groupsKey = (region: string) => `mj-learn-extended-groups:${region}`;
+const loadGroups = (region: string): ExtGroupId[] => {try {return cleanGroups(JSON.parse(localStorage.getItem(groupsKey(region)) ?? '[]'));} catch {return [];}};
+const saveGroups = (region: string, groups: ExtGroupId[]) => {try {if (groups.length) localStorage.setItem(groupsKey(region), JSON.stringify(groups)); else localStorage.removeItem(groupsKey(region));} catch {/* private window */}};
 export default function LearnRegion({region: regionId}: {region: QuizRegionId}) {
   const region = QUIZ_REGIONS[regionId];
   const {catalogue, error: catalogueError, reload} = useCatalogue(regionId);
   // 「包括延伸範圍」 (regions with a default range only): a separate set of lessons with its own progress key, remembered on this device
   const [extended, setExtended] = useState(loadExtended);
-  const settings = useMemo<QuizSettings>(() => ({section: 'all', side: region.defaultSide ?? 'right', systems: [], categories: QUIZ_CATEGORIES.map(c => c.id), scope: 'all', extended, count: 9999}), [region, extended]);
+  const [groups, setGroups] = useState<ExtGroupId[]>(() => loadGroups(regionId));
+  useEffect(() => {setGroups(loadGroups(regionId));}, [regionId]);
+  const settings = useMemo<QuizSettings>(() => ({section: 'all', side: region.defaultSide ?? 'right', systems: [], categories: QUIZ_CATEGORIES.map(c => c.id), scope: 'all', extended: extended && !isGroupedRegion(regionId), extendedGroups: groups.length ? groups : undefined, count: 9999}), [region, extended, groups, regionId]);
   useEffect(() => {document.title = `${region.label}學習 · MJ Anatomy`;}, [region]);
   return <main className="quiz-app learn-app" lang="zh-Hant" data-region={regionId}>
-    {catalogue ? <LearnBody catalogue={catalogue} regionId={regionId} settings={settings} onExtended={on => {saveExtended(on); setExtended(on);}}/> : <>
+    {catalogue ? <LearnBody catalogue={catalogue} regionId={regionId} settings={settings} onExtended={on => {saveExtended(on); setExtended(on);}} onGroups={next => {saveGroups(regionId, next); setGroups(next);}}/> : <>
       <LearnHeader regionId={regionId}/>
       <div className="lesson-hub" role="status">{catalogueError ? <div className="quiz-error" role="alert">{catalogueError}<button data-slot="quiz-button" onClick={reload}>重新載入題庫</button></div> : <p className="quiz-pool-note">正在準備關卡…</p>}</div>
     </>}
@@ -65,13 +75,13 @@ export default function LearnRegion({region: regionId}: {region: QuizRegionId}) 
 }
 function LearnHeader({regionId, right}: {regionId: QuizRegionId; right?: React.ReactNode}) {
   return <header className="quiz-header">
-    <a className="quiz-back" href="#/learn" aria-label="返回區域選擇"><ArrowLeft size={18}/><span>區域選擇</span></a>
+    <a className="quiz-back" href="#/learn" aria-label="返回區域選擇"><ArrowLeft size={18}/><span>返回區域選擇</span></a>
     <ModeNav current="learn"/>
     {right ?? <span className="quiz-header-tag">{QUIZ_REGIONS[regionId].tag}</span>}
   </header>;
 }
 
-function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: QuizCatalogue; regionId: QuizRegionId; settings: QuizSettings; onExtended: (on: boolean) => void}) {
+function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catalogue: QuizCatalogue; regionId: QuizRegionId; settings: QuizSettings; onExtended: (on: boolean) => void; onGroups: (next: ExtGroupId[]) => void}) {
   const [autoZoom, setAutoZoom] = useAutoZoom();
   const region = QUIZ_REGIONS[regionId], scopeKey = scopeKeyOf(settings), mistakeScope = scopeOf(regionId, 2);
   // 按類型 (the lessons cut by the kind of structure) or 按章節 (the lessons cut by dissection chapter, regions with a chapter table only); the two keep their own progress
@@ -79,19 +89,26 @@ function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: Quiz
   const setMapMode = (mode: 'type' | 'chapter') => {setMapModeState(mode); saveMapMode(regionId, mode);};
   const [tourOn, setTourOnState] = useState(loadTourOn);
   const setTourOn = (on: boolean) => {setTourOnState(on); saveTourOn(on);};
-  const typeLessons = useMemo(() => buildLessons(catalogue, settings), [catalogue, settings]);
+  const typeLessons = useMemo(() => buildLessons(catalogue, settings, undefined, {region: regionId}), [catalogue, settings, regionId]);
+  // the cut by position, before the groups: its progress is carried over to the groups once (migrateGroupsOnce)
+  const positionLessons = useMemo(() => hasLessonGroups(regionId) ? buildLessons(catalogue, settings) : [], [catalogue, settings, regionId]);
+  // the first cut by group (kept in lesson-groups-v1.ts): progress saved for it is carried over to the current cut once (migrateGroupsV2Once)
+  const firstCutLessons = useMemo(() => hasLessonGroups(regionId) ? buildLessons(catalogue, settings, undefined, {region: regionId, legacy: true}) : [], [catalogue, settings, regionId]);
   const chapterLessons = useMemo(() => chaptered ? buildChapterLessons(catalogue, settings) : [], [catalogue, settings, chaptered]);
   const lessons = mapMode === 'chapter' && chapterLessons.length ? chapterLessons : typeLessons;
   const structures = useMemo(() => new Map(catalogue.structures.map(s => [s.id, s])), [catalogue]);
   // the chapter lessons cut the default range only, so their progress does not depend on the extended range
-  const chapterScopeKey = scopeKeyOf({...settings, extended: false});
+  const chapterScopeKey = scopeKeyOf({...settings, extended: false, extendedGroups: undefined});
   const keyOf = (l: {key: string}) => resultKey(l.key.startsWith('ch-') ? chapterScopeKey : scopeKey, l.key);
   const today = useMemo(() => dayKey(), []);
   const legacyLessons = useMemo(() => buildLessons(catalogue, settings, undefined, {merge: false}), [catalogue, settings]);
   const [progress, setProgress] = useState(() => {
     const loaded = loadProgress(regionId), keyOfLesson = (l: {key: string}) => resultKey(scopeKey, l.key);
     const byId = new Map(catalogue.structures.map(s => [s.id, s])), nameOf = (id: string) => { const s = byId.get(id); return s ? pairKeyOf(s) : id; };
-    return migrateOnce(regionId, loaded, () => migrateProgress(loaded, keyOfLesson, legacyLessons.map(l => ({key: l.key, itemKeys: [...new Set(l.ids.map(nameOf))]})), typeLessons.map(l => ({key: l.key, itemKeys: l.items.map(i => nameOf(i.id))}))));
+    const pairs = migrateOnce(regionId, loaded, () => migrateProgress(loaded, keyOfLesson, legacyLessons.map(l => ({key: l.key, itemKeys: [...new Set(l.ids.map(nameOf))]})), typeLessons.map(l => ({key: l.key, itemKeys: l.items.map(i => nameOf(i.id))}))));
+    const itemsOf = (ls: typeof typeLessons) => ls.map(l => ({key: l.key, itemKeys: l.items.map(i => nameOf(i.id))}));
+    const second = firstCutLessons.length ? migrateGroupsV2Once(regionId, scopeKey, pairs, () => migrateProgress(pairs, keyOfLesson, itemsOf(firstCutLessons), itemsOf(typeLessons))) : pairs;
+    return positionLessons.length ? migrateGroupsOnce(regionId, scopeKey, second, () => migrateProgress(second, keyOfLesson, positionLessons.map(l => ({key: l.key, itemKeys: l.items.map(i => nameOf(i.id))})), typeLessons.map(l => ({key: l.key, itemKeys: l.items.map(i => nameOf(i.id))}))), typeLessons.map(l => keyOfLesson(l))) : second;
   }), [unlockAll, setUnlockAll] = useState(() => loadUnlockAll());
   const [review, setReview] = useState(() => loadReview(regionId)), [flagged, setFlagged] = useState(() => flaggedOf(regionId));
   const [run, setRun] = useState<Run | null>(null), runs = useRef(0);
@@ -137,6 +154,17 @@ function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: Quiz
   };
   const startReview = () => begin({kind: 'review', title: {en: 'Review due today', zh: '今日複習'}, step: 'test', queue: seededShuffle(dueHere, `${regionId}:${today}:review`), pos: 0, firsts: [], requeued: false});
   const leave = () => {setRun(null); setAnswer(null); setFlagged(flaggedOf(regionId));};
+  /** 我要溫 → 「只溫這組」 (#/learn/<region>?review=<group>): a review round of the structures of that group that are still on the review list of this region. The address is cleaned at once, so a reload does not start it again. */
+  const reviewStarted = useRef(false);
+  useEffect(() => {
+    const group = reviewGroupOf(location.hash); if (group === null || reviewStarted.current) return;
+    reviewStarted.current = true; history.replaceState(null, '', location.pathname + location.search + learnHashOf(regionId));
+    const ids = [...new Set([...flaggedOf(regionId), ...(scanReview()[regionId] ?? [])])], reviewBy = reviewLessons(regionId, catalogue), round = reviewRound(catalogue.structures, region.sections, ids, group, reviewBy), seen = new Set<string>();
+    const queue = round.map(x => x.id).filter(id => structures.has(id)).filter(id => {const k = (siblings.get(id) ?? [id])[0]; if (seen.has(k)) return false; seen.add(k); return true;})
+      .map(id => pickSides([{key: id, id, ids: siblings.get(id) ?? [id]}], `${regionId}:${today}:myreview`)[0]);
+    const label = group === 'all' ? null : groupReview(catalogue.structures, region.sections, ids, reviewBy).find(g => g.id === group);
+    if (queue.length) begin({kind: 'review', title: {en: `Review${label ? ': ' + label.english : ''}`, zh: `重溫${label ? '：' + label.label : ''}`}, step: 'test', queue: seededShuffle(queue, `${regionId}:${today}:myreview`), pos: 0, firsts: [], requeued: false});
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   /** A first attempt of the pass test or of a review: it feeds the spaced review and the list of structures that need another look. */
   const remember = (id: string, ok: boolean) => {
@@ -144,6 +172,8 @@ function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: Quiz
     const ids = sidesOf(id);
     setReview(rv => {let next = rv; for (const x of ids) next = applyReview(next, x, ok, today); saveReview(regionId, next); return next;});
     addMistakes(mistakeScope, ok ? [] : ids, ok ? ids : []);
+    // a structure answered right in a review round (我要溫) leaves the review list of every level, not only of the lessons
+    if (ok && run?.kind === 'review') solveEverywhere(regionId, ids);
   };
   const settle = (picked: QuizStructure | null, ok: boolean, relation?: Answer['relation']) => {
     if (!run || !target) return;
@@ -340,7 +370,7 @@ function LearnBody({catalogue, regionId, settings, onExtended}: {catalogue: Quiz
           <span><b lang="zh-Hant">今日複習</b><small lang="en">Review due today</small><em>{dueHere.length ? `${dueHere.length} 個構造到了複習日` : '今天沒有需要複習的構造；過關測驗答對的構造會在 1、3、7、14、30 天後回來'}</em></span>
           <button data-slot="quiz-button" className="quiz-primary" disabled={!dueHere.length} onClick={startReview}>開始複習 <ArrowRight size={16}/></button>
         </div>
-        <ExtendedToggle regions={[regionId]} checked={settings.extended === true} onChange={onExtended}/>
+        <ExtendedToggle regions={[regionId]} checked={settings.extended === true} onChange={onExtended} groups={settings.extendedGroups} onGroups={onGroups} counts={extGroupCounts(catalogue)}/>
       </div>
       {!lessons.length && <p className="quiz-pool-note is-empty" role="status">這個區域暫時沒有關卡。</p>}
       {map.map(({category, items}) => {

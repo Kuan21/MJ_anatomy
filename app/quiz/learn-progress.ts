@@ -97,6 +97,37 @@ export function migrateOnce(region: string, progress: ProgressMap, run: () => Pr
   } catch {return progress;}
 }
 
+const GROUP_MARK = (region: string, scope: string) => `mj-learn-groups:${region}:${scope}`;
+/** The map by kind of a region was recut into anatomical groups (app/quiz/lesson-groups.ts). Progress saved for the old cut (by position) is carried over by item name once per scope (a mark is saved): a lesson of the new cut is passed
+ * when at least PASS_RATE of its items were in passed lessons of the old cut. A new lesson that already has progress (from the older migration of left–right pairs) keeps it. Pure apart from the store. */
+export function migrateGroupsOnce(region: string, scope: string, progress: ProgressMap, run: () => ProgressMap, newKeys: string[], store: Store | null = defaultStore()): ProgressMap {
+  try {
+    if (!store || store.getItem(GROUP_MARK(region, scope))) return progress;
+    let next = progress;
+    if (Object.keys(progress).length) {
+      next = run();
+      for (const k of newKeys) if (progress[k]) next[k] = progress[k];
+      saveProgress(region, next, store);
+    }
+    store.setItem(GROUP_MARK(region, scope), '1');
+    return next;
+  } catch {return progress;}
+}
+
+const GROUP_MARK2 = (region: string, scope: string) => `mj-learn-groups2:${region}:${scope}`;
+/** The groups were recut once more (the second cut, after the first shipped): a device that already carried its progress over to the FIRST cut (its mark is set) carries it over again, by item name, from the first cut's lessons (`run` rebuilds them from
+ * lesson-groups-v1.ts) to the current ones, so a lesson passed in the first cut stays passed; a lesson of the current cut whose key did not change but whose items did is judged by its items too. A device that never used the groups is not touched here
+ * (migrateGroupsOnce carries its position-cut progress). Runs once per scope (a mark is saved). Pure apart from the store. */
+export function migrateGroupsV2Once(region: string, scope: string, progress: ProgressMap, run: () => ProgressMap, store: Store | null = defaultStore()): ProgressMap {
+  try {
+    if (!store || store.getItem(GROUP_MARK2(region, scope))) return progress;
+    let next = progress;
+    if (store.getItem(GROUP_MARK(region, scope)) && Object.keys(progress).length) {next = run(); saveProgress(region, next, store);}
+    store.setItem(GROUP_MARK2(region, scope), '1');
+    return next;
+  } catch {return progress;}
+}
+
 export function loadUnlockAll(store: Store | null = defaultStore()): boolean {
   return !!read<{unlockAll?: boolean}>(SETTINGS, {}, store).unlockAll;
 }

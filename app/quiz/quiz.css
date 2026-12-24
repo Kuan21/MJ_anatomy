@@ -731,3 +731,27 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .tour-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%}
 .tour-controls .quiz-text-button{margin-left:auto}
 .learn-tour-toggle{margin:6px 0 0}
+
+/* 我要溫 (app/quiz/review-page.tsx) */
+.review-hub-page .review-region{display:flex;flex-direction:column;gap:14px;margin-bottom:16px}
+.review-hub-page .review-region-head,.review-hub-page .review-group-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.review-hub-page .review-region-head h2{font-size:18px;margin:0;flex:1 1 auto}
+.review-hub-page .review-group-head h3{font-size:15px;margin:0;flex:1 1 auto}
+.review-hub-page h2 small,.review-hub-page h3 small{display:block;font-size:11px;font-weight:400;color:var(--quiz-muted,#6b7280)}
+.review-hub-page .review-count{font-size:13px;color:var(--quiz-muted,#6b7280)}
+.quiz-app.review-hub-page a.review-start{justify-content:center;text-align:center;text-decoration:none;color:#fff;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.review-hub-page .review-group{border-top:1px solid var(--quiz-line);padding-top:12px}
+.review-hub-page .review-names{display:flex;flex-wrap:wrap;gap:6px 8px;list-style:none;margin:10px 0 0;padding:0}
+.review-hub-page .review-names li{font-size:13px;padding:4px 10px;border:1px solid var(--quiz-line);border-radius:999px;display:flex;gap:6px;align-items:baseline}
+.review-hub-page .review-names small{font-size:11px;color:var(--quiz-muted,#6b7280)}
+.review-hub-page .review-empty p{margin:0;font-size:14px}
+@media (max-width:640px){.review-hub-page .review-start{flex:1 1 100%}}
+/* 頭、頸「包括延伸範圍」的分組：一個欄位下五個勾選，預設全關 */
+.setup-extended-groups{margin:10px 0 2px;padding:0;border:0;min-width:0;display:grid;gap:2px}
+.setup-extended-groups>legend{padding:0;font-size:12px;font-weight:700}
+.setup-extended-groups>legend small{margin-left:6px;font-size:11px;font-weight:400;color:var(--quiz-muted,#6b6b6b)}
+.quiz-setup-scopecard>.setup-extended-groups{flex:none}
+.setup-extended-groups{margin-top:16px}
+.setup-extended-groups .setup-extended{padding-top:0;margin:0}
+.quiz-app .quiz-back{flex:none}.quiz-app .quiz-back>span{white-space:nowrap}
+@media(max-width:380px){.quiz-app .quiz-back>span{display:none}}
