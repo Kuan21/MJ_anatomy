@@ -7,6 +7,30 @@ const e = (zh: string, en: string) => ({zh, en});
  * docs/quiz-card-gaps.md instead of being guessed.
  */
 export const CARD_EXTRAS: Record<string, CardExtra> = {
+  'superior trunk of brachial plexus': {
+    來源: e('第五、六頸神經（C5、C6）前支合成', 'Union of the ventral rami of C5 and C6'),
+    走向: e('由前斜角肌與中斜角肌之間穿出，在頸後三角下部向外下方行，約在鎖骨上方分成前股與後股', 'Emerges between scalenus anterior and medius, runs laterally and downward in the lower posterior triangle and divides into anterior and posterior divisions above the clavicle'),
+    主要分支: e('肩胛上神經與鎖骨下肌神經', 'Suprascapular nerve and nerve to subclavius'),
+    支配範圍: e('肩與上臂外側的肌肉及皮膚（經由後續的外側束與後束及肩胛上神經）', 'Muscles and skin of the shoulder and lateral arm, through the suprascapular nerve and the later lateral and posterior cords'),
+  },
+  'middle trunk of brachial plexus': {
+    來源: e('第七頸神經（C7）前支延續而成', 'Continuation of the ventral ramus of C7'),
+    走向: e('由前斜角肌與中斜角肌之間穿出，位於上幹與下幹之間，約在鎖骨上方分成前股與後股', 'Emerges between scalenus anterior and medius, lies between the superior and inferior trunks and divides into anterior and posterior divisions above the clavicle'),
+    主要分支: e('沒有獨立的分支，直接分成前股與後股', 'No separate branches; it divides directly into anterior and posterior divisions'),
+    支配範圍: e('經由後束與外側束，支配上肢的伸肌群與部分前臂屈肌及相關皮膚', 'Through the posterior and lateral cords, the extensors of the upper limb, some forearm flexors and their skin'),
+  },
+  'inferior trunk of brachial plexus': {
+    來源: e('第八頸神經與第一胸神經（C8、T1）前支合成', 'Union of the ventral rami of C8 and T1'),
+    走向: e('由前斜角肌與中斜角肌之間穿出，位於鎖骨下動脈後方並貼近第一肋，向外下方行並分成前股與後股', 'Emerges between scalenus anterior and medius, lies posterior to the subclavian artery on the first rib and divides into anterior and posterior divisions'),
+    主要分支: e('沒有獨立的分支，直接分成前股與後股', 'No separate branches; it divides directly into anterior and posterior divisions'),
+    支配範圍: e('經由內側束與後束，支配前臂屈肌的一部分、手的內在肌與前臂內側皮膚', 'Through the medial and posterior cords, part of the forearm flexors, the intrinsic muscles of the hand and the skin of the medial forearm'),
+  },
+  'anterior spinal artery': {
+    來源: e('由左右椎動脈顱內段各發出一小支，在延髓腹側合成一條', 'Formed on the front of the medulla by the union of one small branch from each intracranial vertebral artery'),
+    走向: e('沿脊髓前正中裂下行，一直延伸到脊髓末端', 'Descends along the anterior median fissure of the spinal cord to its lower end'),
+    主要分支: e('溝連合動脈（穿入前正中裂，左右分別供應脊髓），並接受來自根動脈的補充', 'Sulcal (sulcocommissural) arteries entering the anterior median fissure, reinforced by radicular arteries'),
+    供應範圍: e('脊髓前方約三分之二，包括前角、前索與側索的前部', 'About the anterior two thirds of the spinal cord, including the anterior horns, anterior columns and the front of the lateral columns'),
+  },
   'suboccipital nerve': {
     來源: e('第一頸神經（C1）後支', 'Dorsal ramus of C1'),
     走向: e('在枕骨與寰椎後弓之間、椎動脈上方穿出，進入枕下三角（示意模型）', 'Emerges between the occipital bone and the posterior arch of the atlas, above the vertebral artery, into the suboccipital triangle (schematic model)'),
