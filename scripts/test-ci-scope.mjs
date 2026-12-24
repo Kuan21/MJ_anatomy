@@ -75,3 +75,15 @@ assert.match(job('check'), /Save step cache[\s\S]*actions\/cache\/save@v4[\s\S]*
     for (const other of names.filter(x => x !== n)) assert.ok(skipped(mutated, other), `${other}: unaffected`);
   }
 }
+// the gate itself, run for real: its script is taken from the workflow, the `${{ }}` values are filled in, and bash runs it. In the full lane every job must be `success`: a skipped, failed or cancelled job fails the gate
+{
+  const gate = /- name: Gate[^\n]*\n\s+run: \|\n([\s\S]*?)(?=\n      - )/.exec(job('build'))?.[1];
+  assert.ok(gate, 'the gate script is found');
+  const runGate = (fast, results) => spawnSync('bash', ['-c', gate.replace(/\$\{\{ needs\.scope\.outputs\.fast \}\}/g, fast).replace(/\$\{\{ needs\.(\w+)\.result \}\}/g, (_, n) => results[n] ?? 'success')], {encoding: 'utf8'}).status;
+  const jobs = ['scope', 'check', 'motion', 'vessels', 'site'];
+  assert.equal(runGate('false', {}), 0, 'the full lane with everything green passes');
+  for (const j of jobs) for (const bad of ['skipped', 'failure', 'cancelled'])
+    assert.notEqual(runGate('false', {[j]: bad}), 0, `the full lane: ${j} ${bad} fails the gate`);
+  assert.equal(runGate('true', {check: 'skipped', motion: 'skipped', vessels: 'skipped', site: 'skipped'}), 0, 'the docs fast lane: the skipped jobs are expected');
+  for (const bad of ['skipped', 'failure', 'cancelled']) assert.notEqual(runGate('true', {check: 'skipped', motion: 'skipped', vessels: 'skipped', site: 'skipped', scope: bad}), 0, `the fast lane: scope ${bad} fails the gate`);
+}
