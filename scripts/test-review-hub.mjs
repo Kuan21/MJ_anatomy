@@ -47,6 +47,8 @@ const lesson = (key, zh, ids) => ({key, zh, en: key, items: ids.map(id => ({key:
 const byLesson = R.groupReview(structures, sections, ['a', 'c', 'q'], [lesson('nerve-1', '腦神經', ['c']), lesson('bone-1', '顱骨', ['a'])]);
 assert.deepEqual(byLesson.map(g => [g.id, g.label, g.structures.map(x => x.id)]), [['nerve-1', '腦神經', ['c']], ['bone-1', '顱骨', ['a']], ['other', '其他', ['q']]]);
 assert.deepEqual(R.reviewRound(structures, sections, ['a', 'c'], 'bone-1', [lesson('bone-1', '顱骨', ['a'])]).map(x => x.id), ['a']);
+// a structure that is only drawn in a part (viewOnly) is not listed there
+assert.deepEqual(R.groupReview([{id: 'v', name: 'v', sections: ['gut'], viewOnly: true}, s('a', ['gut'])], sections, ['v', 'a']).flatMap(g => g.structures.map(x => x.id)), ['a']);
 // the address of 「只溫這組」
 assert.equal(R.reviewStartHash('abdomen', 'gut'), '#/learn/abdomen?review=gut'); assert.equal(R.reviewGroupOf('#/learn/abdomen?review=gut'), 'gut'); assert.equal(R.reviewGroupOf('#/learn/abdomen'), null);
 assert.equal(R.REVIEW_HASH, '#/review');

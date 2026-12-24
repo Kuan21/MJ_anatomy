@@ -15,6 +15,6 @@ for (const region of ['head', 'neck']) {
   assert.ok(groups.length > 1, `${region}: the list is cut into several groups`);
   const names = new Set(lessons.map(l => l.zh));
   for (const g of groups) assert.ok(g.id === 'other' || names.has(g.label), `${region}: group ${g.label} is a lesson name`);
-  assert.equal(groups.flatMap(g => g.structures).length, ids.length, `${region}: no structure lost`);
+  assert.equal(groups.flatMap(g => g.structures).length, catalogue.structures.filter(s => ids.includes(s.id) && !s.viewOnly).length, `${region}: no asked structure lost`);
 }
 console.log('review groups (real catalogues) passed: 頭 and 頸 lists are cut by the lessons of the 按類型 map');

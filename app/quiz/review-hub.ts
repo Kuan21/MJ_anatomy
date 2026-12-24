@@ -22,7 +22,7 @@ export function scanReview(store: Store | null = local()): Record<string, string
       if (Array.isArray(list)) for (const id of list) if (typeof id === 'string') (out[m[1]] ??= new Set()).add(id);
     } catch { /* an unreadable list is left as it is */ }
   }
-  // 頭頸 was one region before it was split into 頭 and 頸: its old lists stay readable, each structure is found under whichever of the two holds it (the page keeps only the ids the region's catalogue knows)
+  // 頭頸 was one region before it was split into 頭 and 頸: its old lists stay readable, each structure is found under whichever of the two holds it (the page keeps only the structures the region asks: a structure of the other part is only drawn there, `viewOnly`, and is skipped)
   const old = out['head-neck'];
   if (old) {delete out['head-neck']; for (const region of ['head', 'neck']) for (const id of old) (out[region] ??= new Set()).add(id);}
   return Object.fromEntries(Object.entries(out).map(([region, ids]) => [region, [...ids]]));
@@ -36,7 +36,7 @@ export function groupReview(structures: QuizStructure[], sections: QuizSectionDe
   const want = new Set(ids), byId = new Map(structures.map(s => [s.id, s])), groups = new Map<string, ReviewGroup>();
   const real = sections.filter(s => s.id !== 'all');
   for (const id of want) {
-    const s = byId.get(id); if (!s) continue;
+    const s = byId.get(id); if (!s || s.viewOnly) continue;
     const section = real.find(x => s.sections.includes(x.id as QuizStructure['sections'][number])), gid = section?.id ?? 'other';
     if (!groups.has(gid)) groups.set(gid, {id: gid, label: section?.label ?? '其他', english: section?.english ?? 'Other', structures: []});
     groups.get(gid)!.structures.push(s);
@@ -50,7 +50,7 @@ function groupByLessons(structures: QuizStructure[], ids: Iterable<string>, less
   for (const l of lessons) for (const item of l.items) for (const id of item.ids) lessonOf.set(id, l);
   const groups = new Map<string, ReviewGroup>();
   for (const id of want) {
-    const s = byId.get(id); if (!s) continue;
+    const s = byId.get(id); if (!s || s.viewOnly) continue;
     const l = lessonOf.get(id), gid = l?.key ?? 'other';
     if (!groups.has(gid)) groups.set(gid, {id: gid, label: l?.zh ?? '其他', english: l?.en ?? 'Other', structures: []});
     groups.get(gid)!.structures.push(s);
