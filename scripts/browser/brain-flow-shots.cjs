@@ -15,7 +15,7 @@ let failed=0;const ok=(name,pass,info='')=>{if(!pass)failed++;console.log((pass?
  await p.locator('.flow-play').click();await p.waitForTimeout(800);const run=(await stats()).run;await p.waitForTimeout(1000);ok('pause holds it',(await stats()).run===run);
  if(await p.locator('.flow-bar button').nth(0).getAttribute('aria-pressed')!=='true')await bar.nth(0).click();
  if(mode==='phone')await p.evaluate(()=>window.scrollTo(0,0));
- await seek(s.length*.4);await shot('1-start');await seek(s.length+.05);await shot('2-all');
+ await seek(s.length*.4);await shot('1-start');await seek(s.length+.05);await shot('2-all');const named=await p.locator('.flow-name').evaluateAll(l=>l.filter(e=>e.style.visibility!=='hidden').length);ok('names: many on a wide screen, none on a phone until one is picked',mode==='phone'?named===0:named>3,String(named));
  for(const [k,n] of [[1,'3-arteries'],[2,'4-veins']]){await bar.nth(k).click();await p.waitForTimeout(1500);await seek(s.length+.05);if(mode==='phone')await p.evaluate(()=>document.querySelector('.organ-app').scrollTo(0,0));const v=await stats();ok(n,v.vessels.length>0&&v.triangles>0,`${v.vessels.length}`);await shot(n);}
  const small=await p.evaluate(()=>[...document.querySelectorAll('.flow-bar button,.flow-panel button,.flow-panel select,.flow-panel summary,.flow-panel label')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<43.5).map(e=>e.textContent));ok('everything to touch is at least 44 px',!small.length,small.join('|'));
  ok('no sideways scroll',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

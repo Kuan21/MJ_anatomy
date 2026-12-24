@@ -45,7 +45,7 @@ export function createFlowNames(host: HTMLElement) {
           return {spot, box, w: 0, h: 0};
         });
       }
-      const w = host.clientWidth, h = host.clientHeight, phone = w < 768, picked = items.map(i => chosen(i.spot.vessel) && shown(i.spot.vessel));
+      const w = host.clientWidth, h = host.clientHeight, phone = (host.ownerDocument.defaultView?.innerWidth ?? w) < 768, picked = items.map(i => chosen(i.spot.vessel) && shown(i.spot.vessel));
       const now = [w, h, picked.map(Number).join(''), items.map(i => +shown(i.spot.vessel)).join(''), ...camera.matrixWorld.elements.map(x => x.toFixed(4)), ...camera.projectionMatrix.elements.map(x => x.toFixed(4))].join();
       if (now === seen) return; seen = now;
       const side = phone ? null : host.ownerDocument.querySelector('.layers-panel')?.getBoundingClientRect(), left = side && side.width ? side.right + 6 : 6, free = {x: left, y: phone ? 150 : 130, w: w - left - 8, h: h - (phone ? 300 : 210)};

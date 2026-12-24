@@ -17,9 +17,9 @@ const NERVE_URL='models/nerve-flow/nerves.json';
 const zhOfPart=(p:Part)=>structureProfile(p.name,p.system,p).chinese??p.name;
 export const cleanBase=(url:string)=>`${import.meta.env.BASE_URL}${url.replace(/^\//,'')}`;
 const SPEEDS=[.25,.5,1,1.5,2,3];
-/** Systems of the organs a region draws see-through; the spleen is the only lymphatic organ that counts. */
-const ORGAN_SYSTEMS:SystemId[]=['digestive','urinary','endocrine','lymphatic'];
-export const isFlowOrgan=(p:Part)=>ORGAN_SYSTEMS.includes(p.system)&&(p.system!=='lymphatic'||/spleen/i.test(p.name));
+/** Systems of the organs a region draws see-through; the spleen is the only lymphatic organ that counts, and of the heart the walls (its cavities are solid casts that would hide the coronary vessels). */
+const ORGAN_SYSTEMS:SystemId[]=['digestive','urinary','endocrine','lymphatic','cardiac','respiratory'];
+export const isFlowOrgan=(p:Part)=>ORGAN_SYSTEMS.includes(p.system)&&(p.system!=='lymphatic'||/spleen/i.test(p.name))&&(p.system!=='cardiac'||/^wall of /i.test(p.name));
 export const flowVisible=(kind:KindFilter,organs:boolean):SystemId[]=>['skeletal',...(kind==='vein'?[]:['arterial' as const]),...(kind==='artery'?[]:['venous' as const]),...(organs?ORGAN_SYSTEMS:[])];
 
 /** what one of the four choices changes: the nerve view starts without organs, so that only vessels and nerves are left (the switch brings them back) */
