@@ -713,6 +713,37 @@
 | 已看過的本側保留 | 符合：第 7、8、10 步仍看得到之前看過的左腹外斜肌、右腹內斜肌。 |
 | 其他 | 控制鍵、開始認識、略過、開關、按類型正常；無頁面錯誤。腹直肌鞘（中線）第 10 步兩側照常顯示。 |
 
+## 「我要溫」（#794）實測（2026-12-24，總管派工）
+
+- 版本：main a5fefa6 的程式在本機建置，題庫用 main 最近一次成功的正式建置；學習、Quiz、模擬考試的題庫檔都沒有被 #794 改動。
+- 方法：
+  - 先在瀏覽器存入作答紀錄，涵蓋各層級（找構造、學習關卡、打名稱、模擬考試共用的 L1～L3）、同一構造出現在兩層、成對結構左右各一，以及兩種舊格式：L2 的舊打名稱紀錄、舊「頭頸」合併區的紀錄。
+  - 再開「我要溫」，按「只溫這組」與「整區重溫」實際作答，答錯與答對各一次。
+  - 測桌面（1500×950）、iPad（820×1180）、手機（390×844）。三種尺寸結果相同，沒有頁面錯誤。
+
+| 項目 | 結果 |
+| --- | --- |
+| ① 按區域、小組列出，與紀錄一致 | ✓ 頭 3 個（面部與咀嚼肌、口與鼻、頭部血管各 1）、頸 2 個、胸腔 2 個。同一構造在兩層只算一次；左右兩側只列一個名稱。「小組」是各區域的區段（如「胸廓骨架」），不是學習按類型的小組。 |
+| ①' 舊格式紀錄 | L2 的舊打名稱紀錄 ✓ 有列出；舊「頭頸」合併區（`mj-quiz-mistakes:head-neck:…`）的紀錄 ✗ 沒有出現（見 RH-01） |
+| ② 只溫這組 | ✓ 進入學習頁的重溫關卡，標題「重溫：胸廓骨架」，題數等於該組構造數，網址參數隨即清掉（重新整理不會重開）。答錯（「不會，顯示答案」）後構造留在清單；在模型上點對後，該構造左右兩側都從 L1～L3 的清單移出，其他構造不受影響。 |
+| ③ 整區重溫 | ✓ 頭區 3 題，依序作答 |
+| ④ 作答紀錄不遺失 | ✓ 頁面只讀紀錄，不改寫；只有在重溫中答對才移出。用過提示的打名稱判為「接近」，會記為要重溫（依程式確認，未另外在畫面上操作）。 |
+| ⑥ 名稱直接 | 頁面說明、「只溫這組」「整區重溫」都照字面運作 ✓；但見 RH-02 |
+
+- **RH-01（C）舊「頭頸」合併區的作答紀錄沒有列出。** 2026-12-09 起「頭頸」合併區改為隱藏，只保留頭、頸兩區。「我要溫」用 `orderedRegions()` 列區域，會略過隱藏的區域，所以 12-09 以前在頭頸合併區答錯的構造不出現。紀錄本身還在瀏覽器裡，沒有刪除，只是看不到。建議把 `head-neck` 的紀錄依構造位置分到頭、頸兩區顯示（可用 `viewOfPart`），或在頭頸兩區各自讀入。
+- **RH-02（D）清單寫左側，題目可能問右側。** 例如清單列「左第一肋骨」，重溫卻問「右第一肋骨」。原因是一對結構只列一個名稱，出題時再隨機選邊。答錯時另一側也會加入清單；答對任一側，兩側同時移出。功能不錯，但「名稱直接」的角度，建議清單寫成不分左右的名稱（如「第一肋骨（左／右）」），或出題時固定用清單上那一側。
+- **RH-03（D）手機上「返回圖譜」折成兩行。**
+
+截圖（pr-screenshots 9a536e0，`review-hub-qa/`）：
+- [桌面：我要溫](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/9a536e0cceaf7b99eb0b104bbf01586b04602930/review-hub-qa/desk-hub.png)
+- [iPad：我要溫](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/9a536e0cceaf7b99eb0b104bbf01586b04602930/review-hub-qa/ipad-hub.png)
+- [手機：我要溫](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/9a536e0cceaf7b99eb0b104bbf01586b04602930/review-hub-qa/phone-hub.png)
+- [桌面：只溫這組開始](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/9a536e0cceaf7b99eb0b104bbf01586b04602930/review-hub-qa/desk-round.png)
+- [桌面：答錯後](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/9a536e0cceaf7b99eb0b104bbf01586b04602930/review-hub-qa/desk-round-end.png)
+- [手機：只溫這組](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/9a536e0cceaf7b99eb0b104bbf01586b04602930/review-hub-qa/phone-round.png)
+- [桌面：整區重溫](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/9a536e0cceaf7b99eb0b104bbf01586b04602930/review-hub-qa/desk-headall.png)
+- [桌面：顯示正確位置](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/9a536e0cceaf7b99eb0b104bbf01586b04602930/review-hub-qa/desk-green.png)
+
 ## #793 延伸分組第二輪、#789 快線反向測試、#790 最終覆查（2026-12-24，總管派工）
 
 | PR | head | 結論 | 說明 |
