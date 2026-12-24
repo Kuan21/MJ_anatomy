@@ -132,6 +132,8 @@ export function buildNetwork(data, meshesOf) {
         if (a && b && a.e !== b.e) report.unsure.push(`${v.name} ${Math.round(lengthOf(best.g) * 1000)} mm long: by the neighbour ${q(a.e)} (${Math.round(a.d * 1000)}), by its own piece ${q(b.e)} (${Math.round(b.d * 1000)}), used ${q(best.e)}`); }
       roots[vi].push(best.e); home.push(...best.g.flatMap(idsOf));
       if (best.t === undefined) border[vi] = true; else { links.push(spreads(v) ? [best.t, best.e] : [best.e, best.t]); }
+      // a vessel between two neighbours that touches neither (anterior communicating artery) is entered, or left, at both its ends
+      if (!more && inside.length > 1) { const ends = best.g.flatMap(leavesOf), used = new Set([best.e]); for (const n of inside) { let m = null; for (const t of parts[index.get(n)].flatMap(idsOf)) for (const e of ends) { const d = dist(nodes[t].p, nodes[e].p); if (!m || d < m.d) m = {d, e, t}; } if (m && !used.has(m.e)) { used.add(m.e); roots[vi].push(m.e); links.push(spreads(v) ? [m.t, m.e] : [m.e, m.t]); } } }
       if (more) { const others = groups[vi].filter(g => g !== best.g).flat(), mm = Math.round(Math.min(...best.g.flatMap(a => others.map(b => Math.min(contact(a, b).gap, roughGap(a, b))))) * 10000) / 10, was = report.gaps.find(x => x.from === v.name && x.to === v.name); if (was) was.mm = Math.min(was.mm, mm); else report.gaps.push({from: v.name, to: v.name, mm}); }
     }
   });
@@ -192,6 +194,6 @@ export function dataProblems(data) {
 /** Notes on varying origins for the information cards: {structure name: {en, zh}} (app/mj-vessel-variation.json). */
 export function variationNotes(regions) {
   const out = {};
-  for (const data of regions) for (const v of data.vessels) if (v.variation) for (const n of [v.name, ...(v.copies ?? [])]) out[n] = v.variation;
+  for (const data of regions) if (data.model !== 'brain') /* a model of its own: its notes stand in its own panel */ for (const v of data.vessels) if (v.variation) for (const n of [v.name, ...(v.copies ?? [])]) out[n] = v.variation;
   return Object.fromEntries(Object.entries(out).sort(([a], [b]) => (a < b ? -1 : 1)));
 }

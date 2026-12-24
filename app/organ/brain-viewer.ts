@@ -7,6 +7,8 @@ import {mergeGeometries, mergeVertices} from 'three/examples/jsm/utils/BufferGeo
 import {PointerTap} from '../pointer-tap';
 import {framingDistance} from '../camera-framing';
 import {BRAIN_GROUPS, describeBrainNode} from './brain-catalogue';
+import {createFlowOverlay, type BloodFlowState, type FlowOverlay} from '../blood-flow/overlay';
+import {flowId} from './brain-flow';
 import type {CsfSource} from './csf-scene';
 import {LABEL, classFields, partField, voxelize, type VoxelGrid, type VoxelInput} from './brain-voxels';
 import {SCHEMATIC} from './brain-schematic';
@@ -335,6 +337,20 @@ export function createBrainViewer(host: HTMLDivElement, callbacks: Callbacks) {
     };
   };
 
+  // ---- blood-flow animation (app/blood-flow): nothing is built or redrawn while it is off
+  let flow: FlowOverlay | null = null, flowState: BloodFlowState | undefined, flowTime = 0, flowSeen: BrainViewState | undefined;
+  const flowParts = new Map<string, string>();
+  const moveFlow = () => {
+    const now = performance.now(), dt = Math.min(.1, (now - flowTime) / 1000); flowTime = now;
+    if (!loaded || (!flow && !flowState)) return;
+    if (!flow) {flow = createFlowOverlay(scene, host); for (const p of parts.values()) flowParts.set(flowId(p), p.id);}
+    flow.resize(renderer.domElement.clientHeight, camera.fov);
+    // the ribbons are not cut by the section plane, so no flow is drawn while the brain is cut open
+    if (flow.update(flowState, dt, id => !!meshes.get(flowParts.get(id) ?? '')?.visible, !planeActive(), flowSeen !== state)) dirty = true;
+    flowSeen = state;
+  };
+  const setFlow = (next: BloodFlowState | undefined) => {flowState = next; dirty = true;};
+
   const update = (next: BrainViewState) => {
     state = next;
     if (command !== next.command.id) {command = next.command.id; if (loaded) frameModel(next.command.view, next.command.focus);}
@@ -382,16 +398,18 @@ export function createBrainViewer(host: HTMLDivElement, callbacks: Callbacks) {
   const observer = new ResizeObserver(resize); observer.observe(host); resize();
   // frame hooks: the hearing animation of the ear detail mode draws its pulses and moves the camera from here (it borrows the loaded scene instead of loading a second brain)
   const frameHooks = new Set<() => void>();
-  const render = () => {if (disposed) return; frame = requestAnimationFrame(render); controls.update(); for (const hook of frameHooks) hook(); if (dirty) {renderer.render(scene, camera); dirty = false;}};
+  const render = () => {if (disposed) return; frame = requestAnimationFrame(render); controls.update(); for (const hook of frameHooks) hook(); moveFlow(); if (dirty) {renderer.render(scene, camera); dirty = false; flow?.names(camera, (state?.selectedIds ?? []).flatMap(id => {const p = parts.get(id); return p ? [flowId(p)] : [];}));}};
   render();
   return {
-    update, exportForCsf,
+    update, exportForCsf, setFlow,
+    /** For the screenshot scripts. */
+    flowStats: () => flow?.stats(), flowSeek: (metres: number) => {flow?.seek(metres); dirty = true;},
     /** What the hearing animation needs from the loaded model (null until it is loaded): the scene, camera and orbit controls, the meshes by part id, a way to ask for a redraw and a per-frame hook. */
     hearing: () => loaded ? {scene, camera, controls, meshes, parts, invalidate: () => {dirty = true;}, onFrame: (hook: () => void) => {frameHooks.add(hook); return () => {frameHooks.delete(hook);};}} : null,
     /** Screenshots and tests: the canvas as it is drawn now. */
     get canvas() {return canvas;},
     dispose() {
-      disposed = true; cancelAnimationFrame(frame); observer.disconnect(); controls.dispose(); draco.dispose();
+      disposed = true; flow?.dispose(); cancelAnimationFrame(frame); observer.disconnect(); controls.dispose(); draco.dispose();
       canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move); canvas.removeEventListener('pointerup', up);
       canvas.removeEventListener('pointercancel', cancel); canvas.removeEventListener('webglcontextlost', lost);
       const geometries = new Set<T.BufferGeometry>();

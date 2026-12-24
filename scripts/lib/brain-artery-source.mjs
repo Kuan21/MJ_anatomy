@@ -5,14 +5,16 @@ import {createRequire} from 'node:module';
 
 const root = new URL('../../', import.meta.url);
 /** [{label, side, positions: Float32Array, index: Uint32Array}] */
-export async function loadBrainArteries() {
+export const loadBrainArteries = () => loadBrainVessels(['arteries']);
+/** The same for any categories of the model; `name` and `region` are kept as well, as the brain viewer names a structure from them. */
+export async function loadBrainVessels(categories) {
   const factory = createRequire(import.meta.url)(new URL('.sites-runtime/nerve-draco.cjs', root).pathname);
   const draco = await factory({wasmBinary: fs.readFileSync(new URL('public/draco/draco_decoder.wasm', root))});
   const b = fs.readFileSync(new URL('public/models/brain.glb', root)), n = b.readUInt32LE(12), j = JSON.parse(b.subarray(20, 20 + n)), bin = b.subarray(28 + n);
   const out = [];
   for (const node of j.nodes) {
     const x = node.extras ?? {};
-    if (x.bx_cat !== 'arteries' || node.mesh === undefined) continue;
+    if (!categories.includes(x.bx_cat) || node.mesh === undefined) continue;
     const pos = [], idx = [];
     for (const p of j.meshes[node.mesh].primitives) {
       const ext = p.extensions.KHR_draco_mesh_compression, v = j.bufferViews[ext.bufferView], buf = new draco.DecoderBuffer(), d = new draco.Decoder(), m = new draco.Mesh();
@@ -25,7 +27,7 @@ export async function loadBrainArteries() {
       for (let f = 0; f < m.num_faces(); f++) {d.GetFaceFromMesh(m, f, faces); idx.push(base + faces.GetValue(0), base + faces.GetValue(1), base + faces.GetValue(2));}
       for (const o of [values, faces, m, d, buf]) draco.destroy(o);
     }
-    out.push({label: String(x.bx_label), side: String(x.bx_side ?? ''), positions: Float32Array.from(pos), index: Uint32Array.from(idx)});
+    out.push({name: node.name, cat: x.bx_cat, region: String(x.bx_region ?? ''), label: String(x.bx_label), side: String(x.bx_side ?? ''), positions: Float32Array.from(pos), index: Uint32Array.from(idx)});
   }
   return out;
 }

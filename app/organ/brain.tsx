@@ -10,6 +10,10 @@ import {cranialQuery, matchesCranial, singularQuery} from '../mj-cranial-search'
 import {chineseMatches} from '../mj-search';
 import {factOf, markSharedFacts} from './brain-facts';
 import {NoteCardView} from './brain-note-card';
+import {flowId, useBrainFlow} from './brain-flow';
+import {BloodFlowBar, BloodFlowControls} from '../blood-flow/panel';
+import type {BloodFlowState} from '../blood-flow/overlay';
+import '../blood-flow/blood-flow.css';
 import {SECTION_AXES, type BrainPart, type BrainView, type BrainViewState, type SectionAxis} from './brain-types';
 // the circle of Willis animation (3D, own scene) is loaded only when it is opened
 const WillisAnimation = lazy(() => import('../willis/willis-animation'));
@@ -27,8 +31,8 @@ const AXES: SectionAxis[] = ['none', 'sagittal', 'coronal', 'horizontal'];
 const CUT: Record<Exclude<SectionAxis, 'none'>, {flip: boolean; view: BrainView}> = {sagittal: {flip: false, view: 'right'}, coronal: {flip: true, view: 'front'}, horizontal: {flip: true, view: 'top'}};
 const SIDE_ZH = {left: '左', right: '右', mid: '正中'} as const;
 
-function BrainScene({view, exportRef, onReady, onError, onProgress, onPick, onBusy}: {
-  view: BrainViewState; exportRef: {current: (() => CsfSource | null) | null}; onReady: (parts: BrainPart[]) => void; onError: (m: string) => void; onProgress: (p: number) => void; onPick: (id: string | null) => void; onBusy: (busy: boolean) => void;
+function BrainScene({view, flow, exportRef, onReady, onError, onProgress, onPick, onBusy}: {
+  view: BrainViewState; flow: BloodFlowState | undefined; exportRef: {current: (() => CsfSource | null) | null}; onReady: (parts: BrainPart[]) => void; onError: (m: string) => void; onProgress: (p: number) => void; onPick: (id: string | null) => void; onBusy: (busy: boolean) => void;
 }) {
   const host = useRef<HTMLDivElement>(null), viewer = useRef<ReturnType<typeof createBrainViewer> | null>(null);
   const callbacks = useRef({onReady, onError, onProgress, onPick, onBusy}); callbacks.current = {onReady, onError, onProgress, onPick, onBusy};
@@ -41,10 +45,12 @@ function BrainScene({view, exportRef, onReady, onError, onProgress, onPick, onBu
       });
       exportRef.current = () => viewer.current?.exportForCsf() ?? null;
       viewer.current.update(latest.current);
+      if (new URLSearchParams(location.search).has('mjview')) (window as unknown as {__mjBrain: unknown}).__mjBrain = {flow: () => viewer.current?.flowStats(), flowSeek: (m: number) => viewer.current?.flowSeek(m)};   // screenshot scripts
     } catch {callbacks.current.onError('無法啟動 3D 顯示。請改用支援 WebGL 的瀏覽器開啟。');}
     return () => {viewer.current?.dispose(); viewer.current = null;};
   }, []);
   useEffect(() => {viewer.current?.update(view);}, [view]);
+  useEffect(() => {viewer.current?.setFlow(flow);}, [flow]);
   return <div className="organ-canvas" ref={host}/>;
 }
 
@@ -175,12 +181,13 @@ export default function BrainDetail({initialCranial = false}: {initialCranial?: 
       {n.leaf.length > 0 && <ul>{n.leaf.map(p => <OrganPartRow key={p.id} selected={view.selectedIds.includes(p.id)} en={displayEn(p)} zh={`${p.zh}${p.schematic ? '　〔示意〕' : ''}`} onSelect={() => choose(p.id)} visible={partVisible(p)} onVisible={() => setNodeVisible([p], !partVisible(p))}/>)}</ul>}
     </OrganGroupNode>;
   };
+  const flow = useBrainFlow(ready, view, setView, peripheral);
   const section = view.section;
   const chooseAxis = (axis: SectionAxis) => {
     if (axis === 'none') {patch({section: {...section, axis}}); return;}
     setView(v => ({...v, section: {axis, offset: .5, flip: CUT[axis].flip}, command: {id: v.command.id + 1, view: CUT[axis].view}}));
   };
-  const reset = () => setView(v => ({...defaults, hiddenParts: peripheral.current, command: {id: v.command.id + 1, view: 'front'}}));
+  const reset = () => {flow.stop(); setView(v => ({...defaults, hiddenParts: peripheral.current, command: {id: v.command.id + 1, view: 'front'}}));};
 
   return <OrganDetailLayout title="腦部詳細模式" labels={{left: '腦部構造清單', stage: '腦部 3D 模型', panel: '腦部控制與說明'}}
     headerActions={<div className="organ-header-actions"><button className="csf-toggle" aria-pressed={csf} disabled={!ready} onClick={() => {setWillis(false); setCranialView(false); setCsf(v => !v);}}>CSF 流向</button><button className="csf-toggle" aria-pressed={willis} onClick={() => {setCsf(false); setCranialView(false); setWillis(v => !v);}}>Willis 環血流｜Circle of Willis</button><button className="csf-toggle" aria-pressed={cranialView} onClick={() => {setCsf(false); setWillis(false); setCranialView(v => !v);}}>腦神經｜Cranial nerves</button></div>}
@@ -188,6 +195,8 @@ export default function BrainDetail({initialCranial = false}: {initialCranial?: 
     left={<OrganLeftColumn onAllOn={() => patch({hiddenGroups: [], hiddenParts: [], isolate: null, fullNerves: true})} onAllOff={() => patch({hiddenGroups: BRAIN_GROUPS.map(g => g.id), isolate: null})}
       query={query} onQuery={setQuery} ready={ready}
       extras={<>
+          <BloodFlowBar flow={flow}/>
+          {flow.ui && <BloodFlowControls flow={flow} parts={[]} selected={parts.filter(p => view.selectedIds.includes(p.id)).map(flowId)} sex="male" moving={section.axis !== 'none'}/>}
           <OrganSegmented label="皮質顯示">
             <button aria-pressed={!!view.glass} onClick={toggleGlass} title="Glass cortex｜玻璃皮質：皮質半透明，深部核團、腦室、白質束一直可見"><span lang="en">Glass cortex</span><small lang="zh-Hant">玻璃皮質</small></button>
           </OrganSegmented>
@@ -231,7 +240,7 @@ export default function BrainDetail({initialCranial = false}: {initialCranial?: 
     </OrganLeftColumn>}
     stage={<OrganStage ready={ready} error={error} percent={percent} loadingName="腦部模型" busy={cutBusy ? {title: '正在計算平滑切面', note: '第一次切開需要幾秒'} : null}
       onView={id => go(id as BrainView)} onReset={reset}
-      canvas={<BrainScene view={view} exportRef={exportRef} onReady={p => {markSharedFacts(p.map(q => q.en)); peripheral.current = p.filter(q => q.peripheral).map(q => q.id); setView(v => ({...v, hiddenParts: [...new Set([...v.hiddenParts, ...peripheral.current])]})); setParts(p); setReady(true);}} onError={setError} onProgress={setPercent} onPick={select} onBusy={setCutBusy}/>}/>}
+      canvas={<BrainScene view={view} flow={csf || willis || cranialView ? undefined : flow.scene} exportRef={exportRef} onReady={p => {markSharedFacts(p.map(q => q.en)); peripheral.current = p.filter(q => q.peripheral).map(q => q.id); setView(v => ({...v, hiddenParts: [...new Set([...v.hiddenParts, ...peripheral.current])]})); setParts(p); setReady(true);}} onError={setError} onProgress={setPercent} onPick={select} onBusy={setCutBusy}/>}/>}
     panel={<OrganPanel
       info={<>
           {noteCard && notes ? <NoteCardView card={noteCard} data={notes} hasModel={!!noteCard.mesh?.length} approxModel={!noteCard.mesh?.length && !!noteCard.approx?.length} onFocus={() => openNote(noteCard)} onClose={() => setNoteId(null)}/> : selected ? <>

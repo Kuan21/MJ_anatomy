@@ -34,7 +34,7 @@ export interface FlowVessel {
   /** The blood goes on into these vessels through the tissue of an organ, without a joint in the model (liver: portal branches to hepatic veins). */
   through?: {organ: Text2; to: string[]};
 }
-export interface FlowRegionData {version: 1; region: string; label: Text2; /** checked data only: false keeps the region out of the site */ready: boolean; vessels: FlowVessel[]}
+export interface FlowRegionData {version: 1; region: string; label: Text2; /** checked data only: false keeps the region out of the site */ready: boolean;/** 'brain': the vessels of the brain detail mode, a model of its own */model?: 'brain'; vessels: FlowVessel[]}
 
 export interface NetworkVessel {
   name: string;
