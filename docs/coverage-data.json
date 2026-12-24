@@ -1,9 +1,9 @@
 {
  "totals": {
   "terms": 3816,
-  "have": 1522,
+  "have": 1526,
   "findability": 0,
-  "missing": 890,
+  "missing": 886,
   "landmark": 191,
   "noise": 650
  },
@@ -11867,10 +11867,18 @@
     {
      "term": "Supraorbital artery",
      "zh": "分支包括眶上動脈",
-     "kind": "contained",
-     "model": "Right supraorbital foramen",
+     "kind": "exact",
+     "model": "Left supraorbital artery",
      "source": "paokao",
-     "system": "skeletal"
+     "system": "arterial"
+    },
+    {
+     "term": "Supratrochlear artery",
+     "zh": "滑車上動脈",
+     "kind": "exact",
+     "model": "Left supratrochlear artery",
+     "source": "paokao",
+     "system": "arterial"
     },
     {
      "term": "Stylopharyngeus muscle",
@@ -12174,10 +12182,6 @@
     {
      "term": "Danger Triangle",
      "zh": null
-    },
-    {
-     "term": "Supratrochlear artery",
-     "zh": "滑車上動脈"
     },
     {
      "term": "likely to be damaged A",
@@ -13287,10 +13291,10 @@
     {
      "term": "the infraorbital artery",
      "zh": null,
-     "kind": "contained",
-     "model": "Right infraorbital foramen",
+     "kind": "exact",
+     "model": "Left infraorbital artery",
      "source": "paokao",
-     "system": "skeletal"
+     "system": "arterial"
     },
     {
      "term": "Glossopharyngeal n",
@@ -17033,6 +17037,22 @@
      "system": "arterial"
     },
     {
+     "term": "Posterior ciliary a",
+     "zh": "後睫動脈",
+     "kind": "exact",
+     "model": "Left posterior ciliary artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
+     "term": "Long posterior ciliary a",
+     "zh": "長後睫動脈",
+     "kind": "specific",
+     "model": "Left posterior ciliary artery",
+     "source": "paokao",
+     "system": "arterial"
+    },
+    {
      "term": "Cavernous sinus",
      "zh": "海綿竇",
      "kind": "exact",
@@ -17399,6 +17419,14 @@
      "model": "Left levator palpebrae superioris",
      "source": "atlas",
      "system": "muscular"
+    },
+    {
+     "term": "central artery of retina",
+     "zh": "視網膜中央動脈",
+     "kind": "exact",
+     "model": "Left central artery of retina",
+     "source": "paokao",
+     "system": "arterial"
     }
    ],
    "findability": [],
@@ -17440,16 +17468,8 @@
      "zh": "前睫動脈"
     },
     {
-     "term": "Posterior ciliary a",
-     "zh": "後睫動脈"
-    },
-    {
      "term": "Short posterior ciliary a",
      "zh": "短後睫動脈"
-    },
-    {
-     "term": "Long posterior ciliary a",
-     "zh": "長後睫動脈"
     },
     {
      "term": "Ophthalmic vein",
@@ -17666,10 +17686,6 @@
     {
      "term": "cniii",
      "zh": "動眼神經"
-    },
-    {
-     "term": "central artery of retina",
-     "zh": "視網膜中央動脈"
     }
    ],
    "landmark": [
