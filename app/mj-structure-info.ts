@@ -311,7 +311,8 @@ function displayEnglish(name:string,system:SystemId,part?:Part){
   const n=norm(stripSide(name));
   // whole words only (as detailKey): "maxillary nerve" contains the letters of "axillary nerve" but is not it (NV-01)
   const key=Object.keys(detailed).filter(k=>k.includes('nerve')&&(` ${n} `).includes(` ${k} `)).sort((a,b)=>b.length-a.length)[0];
-  if(key){
+  // a named branch ("dorsal digital branches of ulnar nerve") keeps its own name: collapsing it to the parent nerve gave a card with the parent's English and the branch's Chinese (ZD-05)
+  if(key&&(n===key||!/\b(?:branch|branches|ramus|rami|nerve to|communicating)\b/.test(n))){
    const side=/\bleft\b|(?:^|\.)l(?:\.|$)/i.test(name)?'Left ':/\bright\b|(?:^|\.)r(?:\.|$)/i.test(name)?'Right ':'';
    canonical=side+key;
   }
