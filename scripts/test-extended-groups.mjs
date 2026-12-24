@@ -77,3 +77,20 @@ console.log('Extended groups passed: groups, default pool unchanged, settings an
 assert.equal(G.extGroupOf('Temporal bone', 'skeletal'), 'bone');
 assert.equal(G.extGroupOf('Infratemporal crest', 'skeletal'), 'bone');
 assert.equal(G.extGroupOf('Frontal branch of superficial temporal artery', 'arterial'), 'other');
+
+// EG-01/02: a group with no question in the region is not shown; the groove of the vertebral artery goes with the atlas to 脊柱與頸後
+{
+  const K = await quizModule('app/quiz/ext-group-counts.ts');
+  assert.equal(G.extGroupOf('Groove for vertebral artery', 'skeletal'), 'spine');
+  assert.equal(G.extGroupOf('Posterior arch of atlas', 'skeletal'), 'spine');
+  assert.equal(G.extGroupOf('Groove for vertebral artery of atlas', 'skeletal'), 'spine');
+  const mk = (id, name, system, extension) => ({id, name, chinese: name, system, side: 'midline', sections: ['neck'], meshIds: [id], bounds: [[0, 1, 0], [.01, 1.01, .01]], source: 'BodyParts3D', ...(extension ? {extension: true} : {})});
+  const neck = {version: 1, region: 'head-neck', packages: [], structures: [mk('d', 'Hyoid bone', 'skeletal'), mk('a', 'Fourth cervical vertebra', 'skeletal', true), mk('b', 'Jugular notch', 'skeletal', true), mk('c', 'C3 spinal nerve', 'nervous', true), {...mk('v', 'Tongue', 'headorgan', true), viewOnly: true}]};
+  assert.deepEqual(K.extGroupCounts(neck), {bone: 1, oral: 0, nasal: 0, spine: 2, other: 0}, 'the other part\'s structure (viewOnly) does not count: the tongue is not asked in the neck');
+  assert.equal(K.sumExtGroupCounts([]), undefined, 'no catalogue: unknown, show every group');
+  assert.equal(K.sumExtGroupCounts([neck, undefined]), undefined, 'a catalogue still loading: unknown');
+  assert.deepEqual(K.sumExtGroupCounts([neck, neck]), {bone: 2, oral: 0, nasal: 0, spine: 4, other: 0});
+  const parts = fs.readFileSync('app/quiz/setup-parts.tsx', 'utf8');
+  assert.match(parts, /EXT_GROUPS\.filter\(g => !counts \|\| counts\[g\.id\] !== 0 \|\| picked\.includes\(g\.id\)\)/, 'a group of 0 is hidden, unless it is on');
+  for (const f of ['learn', 'page', 'setup-page']) assert.match(fs.readFileSync(`app/quiz/${f}.tsx`, 'utf8'), /counts=\{/, `${f} passes the counts`);
+}
