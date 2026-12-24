@@ -64,8 +64,8 @@
 | HN-27 | iPad 直向（820×1180） | 主圖譜區域列與系統面板 | 區域列（←、頭頸、雙側、左側、右側）蓋住系統面板第一行「Skeleton 骨骼」，直向時無法看到或點到骨骼開關；3D 模型被擠在兩個面板之間，顯示很小。橫向（1180×820）沒有溢出或遮擋。 | 1 倍解析度截圖（[直向](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/02f374f2e37b1273426f9eb04d6933bdb11caeed/qa-report/head-neck/hn27-ipad-portrait-overlap.jpg)） | — | 影響使用（iPad 優先） | 總管 |
 | HN-06 | 腦／Quiz | 腦 Quiz 英文大小寫 | 416 題中 383 題在 Left／Right 後保留大寫，例如「Left Lateral sulcus」「Right Pons」，與主圖譜寫法（Left lateral…）不一致。 | `quiz-brain.json` | — | 外觀小問題 | 總管（Quiz） |
 | HN-07 | 頭頸／名稱 | 字形「頷／頜」「腭／顎」 | `docs/quiz-head-neck-name-decisions.md` 已決定統一用「頜」「顎」，但網站仍兩種並存：Quiz 中文名「右下頷神經前股、後股」「右上頷神經腦膜支」，#337 資訊卡「下頷神經」「上頷竇」「硬腭」，主圖譜資訊卡「腭咽肌」。 | 已部署資料與資訊卡文字 | FIPAT TA2（名詞對照） | 外觀小問題 | 總管（套用名稱決定） |
-| HN-08 | 頭頸／眼、喉 | 5 個結構的範圍框（bounds） | Right sclera、Suspensory ligament of right lens、Left conus elasticus、Right aryepiglotticus、Straight part of right cricothyroid 的 atlas.json 範圍框跨到對側（例如 Right sclera 範圍 x −44～+31 mm，實際網格 −44～−17 mm）。可能影響 Focus 取景與「不在目前視野」提示。 | atlas.json bounds 對比實際頂點 | — | 外觀小問題 | 頭頸模型 |
-| HN-09 | 頭頸 | 名稱分左右側的極小碎片 | Right sternocleidomastoid、Right thyrohyoid、Right rectus capitis anterior、Right medial pterygoid、Right cornea、Right choroid 的網格內有數個面積 < 0.2 mm² 的三角形落在對側；肉眼看不到，只記錄。 | 逐個網格連通分量分析 | — | 外觀小問題 | 頭頸模型 |
+| HN-08 | 頭頸／眼、喉 | 5 個結構的範圍框（bounds） | 右鞏膜 Right sclera、右晶狀體懸韌帶 Suspensory ligament of right lens、左彈性圓錐 Left conus elasticus、右杓會厭肌 Right aryepiglotticus、右環甲肌直部 Straight part of right cricothyroid 的 atlas.json 範圍框跨到對側（例如右鞏膜範圍 x −44～+31 mm，實際網格 −44～−17 mm）。可能影響 Focus 取景與「不在目前視野」提示。 | atlas.json bounds 對比實際頂點 | — | 外觀小問題 | 頭頸模型 |
+| HN-09 | 頭頸 | 名稱分左右側的極小碎片 | 右胸鎖乳突肌 Right sternocleidomastoid、右甲狀舌骨肌 Right thyrohyoid、右頭前直肌 Right rectus capitis anterior、右翼內肌 Right medial pterygoid、右角膜 Right cornea、右脈絡膜 Right choroid 的網格內有數個面積 < 0.2 mm² 的三角形落在對側；肉眼看不到，只記錄。 | 逐個網格連通分量分析 | — | 外觀小問題 | 頭頸模型 |
 
 ### 11 左右核對（完成）
 
@@ -113,7 +113,7 @@
 方法：用網站的檢視工具逐一開啟頭頸 690 個結構（中心 y ≥ 1.40 m）的資訊卡，讀取顯示的英文名與中文名，與必考清單比對；另查名稱後綴、拉丁文、重複與大小寫。
 
 - 690 張資訊卡的英文 Left／Right 與中文 左／右 全部一致。
-- 沒有 `.l／.r／.001` 後綴殘留、沒有拉丁文；頭頸範圍內沒有兩個不同結構同名。全身另有 8 組同名不同結構（Right／Left transversus thoracis、Right／Left ureter、Urinary bladder、Sacrum、Right／Left hip bone），留待骨盆與腹部核對時處理。
+- 沒有 `.l／.r／.001` 後綴殘留、沒有拉丁文；頭頸範圍內沒有兩個不同結構同名。全身另有 8 組同名不同結構（右／左胸橫肌 Right／Left transversus thoracis、右／左輸尿管 Right／Left ureter、膀胱 Urinary bladder、薦骨 Sacrum、右／左髖骨 Right／Left hip bone），留待骨盆與腹部核對時處理。
 - 顯示名稱小寫開頭只剩 1 個：nuchal origin of trapezius（外觀小問題，頭頸模型或總管）。
 - 顯示中文名用「頷／腭」的：左／右翼下頷縫、左／右腭咽肌（併入 HN-07）。
 - 690 張中 252 張對得到必考清單，204 張中文相同，**29 張不同**。其中 4 張是網站寫得更完整，可以接受；其餘 25 張（24 個構造）用詞不同，見下表。
@@ -596,37 +596,37 @@
 
 | 區域 | 血管 → 下一段 | 間隙（mm） |
 |---|---|---|
-| 下肢 | Left popliteal vein → Left genicular vein | 28.0 |
-| 下肢 | Right posterior tibial vein → Right fibular vein | 22.9 |
-| 下肢 | Right fibular vein → Right posterior tibial vein | 20.1 |
-| 下肢 | Right fibular vein → Right posterior tibial vein | 18.3 |
-| 下肢 | Right deep femoral artery → Right femoral artery | 17.7 |
-| 下肢 | Left deep femoral artery → Left perforating branch of deep femoral artery | 17.6 |
-| 下肢 | Set of perforating arteries → Set of perforating arteries | 17.5 |
-| 下肢 | Left popliteal artery → Left femoral artery | 17.3 |
-| 下肢 | Set of perforating arteries → Set of perforating arteries | 14.9 |
-| 下肢 | Left medial superior genicular artery → Left anterior tibial recurrent artery | 9.8 |
-| 下肢 | Left anterior tibial vein → Left anterior tibial vein | 7.6 |
-| 下肢 | Plantar venous arch of left foot → Plantar metatarsal vein | 5.3 |
-| 上肢 | Left median cubital vein → Left basilic vein | 26.5 |
-| 上肢 | Right median cubital vein → Right cephalic vein | 26.4 |
-| 上肢 | Right median cubital vein → Right basilic vein | 24.9 |
-| 上肢 | Left median cubital vein → Left basilic vein | 21.3 |
-| 上肢 | Pectoral branch of left thoraco-acromial artery → Trunk of left thoraco-acromial artery | 19.3 |
-| 上肢 | Acromial branch of right thoraco-acromial artery → Trunk of right thoraco-acromial artery | 17.9 |
-| 上肢 | Right superficial palmar arterial arch → Right first common palmar digital artery | 17.7 |
-| 上肢 | Pectoral branch of right thoraco-acromial artery → Trunk of right thoraco-acromial artery | 16.4 |
-| 上肢 | Left median cubital vein → Left basilic vein | 15.8 |
-| 上肢 | Right anterior circumflex humeral vein → Right axillary vein | 15.0 |
-| 上肢 | Right superficial palmar arterial arch → Right ulnar artery | 13.8 |
-| 上肢 | Dorsal venous network of left hand → Left cephalic vein | 12.2 |
-| 上肢 | Middle collateral branch of left deep brachial artery → Left deep brachial artery | 8.0 |
-| 上肢 | Middle collateral branch of left deep brachial artery → Left deep brachial artery | 7.5 |
-| 上肢 | Right posterior interosseous artery → Right common interosseous artery | 5.4 |
-| 上肢 | Left recurrent interosseous artery → Left common interosseous artery | 5.1 |
-| 上肢 | Medial proper palmar digital artery of right index finger → Lateral proper palmar digital artery of right middle finger | 4.5 |
-| 上肢 | Left palmar metacarpal vein → Left radial vein | 1.4 |
-| 上肢 | Left deep palmar venous arch → Left radial vein | 0.7 |
+| 下肢 | 左膕靜脈 Left popliteal vein → 左膝靜脈 Left genicular vein | 28.0 |
+| 下肢 | 右脛後靜脈 Right posterior tibial vein → 右腓靜脈 Right fibular vein | 22.9 |
+| 下肢 | 右腓靜脈 Right fibular vein → 右脛後靜脈 Right posterior tibial vein | 20.1 |
+| 下肢 | 右腓靜脈 Right fibular vein → 右脛後靜脈 Right posterior tibial vein | 18.3 |
+| 下肢 | 右股深動脈 Right deep femoral artery → 右股動脈 Right femoral artery | 17.7 |
+| 下肢 | 左股深動脈 Left deep femoral artery → 左股深動脈穿通支 Left perforating branch of deep femoral artery | 17.6 |
+| 下肢 | 穿通動脈群 Set of perforating arteries → 穿通動脈群 Set of perforating arteries | 17.5 |
+| 下肢 | 左膕動脈 Left popliteal artery → 左股動脈 Left femoral artery | 17.3 |
+| 下肢 | 穿通動脈群 Set of perforating arteries → 穿通動脈群 Set of perforating arteries | 14.9 |
+| 下肢 | 左膝上內側動脈 Left medial superior genicular artery → 左脛前返動脈 Left anterior tibial recurrent artery | 9.8 |
+| 下肢 | 左脛前靜脈 Left anterior tibial vein → 左脛前靜脈 Left anterior tibial vein | 7.6 |
+| 下肢 | 左足底靜脈弓 Plantar venous arch of left foot → 蹠側蹠骨靜脈 Plantar metatarsal vein | 5.3 |
+| 上肢 | 左正中肘靜脈 Left median cubital vein → 左貴要靜脈 Left basilic vein | 26.5 |
+| 上肢 | 右正中肘靜脈 Right median cubital vein → 右頭靜脈 Right cephalic vein | 26.4 |
+| 上肢 | 右正中肘靜脈 Right median cubital vein → 右貴要靜脈 Right basilic vein | 24.9 |
+| 上肢 | 左正中肘靜脈 Left median cubital vein → 左貴要靜脈 Left basilic vein | 21.3 |
+| 上肢 | 左胸肩峰動脈胸肌支 Pectoral branch of left thoraco-acromial artery → 左胸肩峰動脈幹 Trunk of left thoraco-acromial artery | 19.3 |
+| 上肢 | 右胸肩峰動脈肩峰支 Acromial branch of right thoraco-acromial artery → 右胸肩峰動脈幹 Trunk of right thoraco-acromial artery | 17.9 |
+| 上肢 | 右淺掌動脈弓 Right superficial palmar arterial arch → 右第一掌側總指動脈 Right first common palmar digital artery | 17.7 |
+| 上肢 | 右胸肩峰動脈胸肌支 Pectoral branch of right thoraco-acromial artery → 右胸肩峰動脈幹 Trunk of right thoraco-acromial artery | 16.4 |
+| 上肢 | 左正中肘靜脈 Left median cubital vein → 左貴要靜脈 Left basilic vein | 15.8 |
+| 上肢 | 右旋肱前靜脈 Right anterior circumflex humeral vein → 右腋靜脈 Right axillary vein | 15.0 |
+| 上肢 | 右淺掌動脈弓 Right superficial palmar arterial arch → 右尺動脈 Right ulnar artery | 13.8 |
+| 上肢 | 左手背靜脈網 Dorsal venous network of left hand → 左頭靜脈 Left cephalic vein | 12.2 |
+| 上肢 | 左肱深動脈中副支 Middle collateral branch of left deep brachial artery → 左肱深動脈 Left deep brachial artery | 8.0 |
+| 上肢 | 左肱深動脈中副支 Middle collateral branch of left deep brachial artery → 左肱深動脈 Left deep brachial artery | 7.5 |
+| 上肢 | 右骨間後動脈 Right posterior interosseous artery → 右總骨間動脈 Right common interosseous artery | 5.4 |
+| 上肢 | 左骨間返動脈 Left recurrent interosseous artery → 左總骨間動脈 Left common interosseous artery | 5.1 |
+| 上肢 | 右食指內側掌側固有指動脈 Medial proper palmar digital artery of right index finger → 右中指外側掌側固有指動脈 Lateral proper palmar digital artery of right middle finger | 4.5 |
+| 上肢 | 左掌側掌骨靜脈 Left palmar metacarpal vein → 左橈靜脈 Left radial vein | 1.4 |
+| 上肢 | 左深掌靜脈弓 Left deep palmar venous arch → 左橈靜脈 Left radial vein | 0.7 |
 
 其中較顯眼的是主幹斷開：左膕動脈與左股動脈之間 17.3 mm、右股深動脈與右股動脈之間 17.7 mm、左膕靜脈與膝靜脈 28.0 mm、兩側正中肘靜脈與貴要／頭靜脈 21–27 mm。四肢已考完，使用者 2026-11-18 批准考試後第一優先修。
 
@@ -701,6 +701,249 @@
 | TG-04 | **已改。** 第 1–4 步（淺層血管）畫面只有目前與看過的血管、骨骼與淡色器官，沒有腹壁肌肉；第 5 步腹外斜肌才出現，之後逐層疊起。桌面與 iPad 相同。 |
 | TG-01、TG-03 | 不退步：第 7、8、10 步看得到之前的側腹肌；第 2、8 步正面、第 6 步左前斜。 |
 | 備註 | 第 5 步（左腹外斜肌）起，畫面另一側也有一塊淡色的腹外斜肌，應是成對結構的另一側一併顯示。若設計上只要本側，請總管確認；不列為問題。 |
+
+### #781 成對結構只顯示本側：改前改後（2026-12-24，使用者要求）
+
+- 改前：#761 head `9991ba4`（CI run 51338699627）；改後：#781 head `b3b21f7`（CI run 51398658744）。都是正式 build，同路徑（學習 → 腹部 → 按章節 → 前腹壁・1/2）、同尺寸，第 5–10 步。
+- [桌面改前改後](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/fd8d60869b38735d6d171e5f71e57faefc7d1aec/pr-781-qa/desktop-before-after.png)、[iPad 改前改後](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/fd8d60869b38735d6d171e5f71e57faefc7d1aec/pr-781-qa/ipad-before-after.png)、[GIF（改後第 4–10 步）](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/fd8d60869b38735d6d171e5f71e57faefc7d1aec/pr-781-qa/tour-own-side.gif)。
+
+| 項目 | 結果 |
+|---|---|
+| 對側不淡色顯示 | 符合。改前第 5 步起，畫面另一側有淡色的右腹外斜肌；改後第 5–9 步只見本側：第 6 步右腹內斜肌前方不再蓋著右腹外斜肌，第 9 步右腹橫肌旁只留已看過的右腹內斜肌。桌面與 iPad 相同。 |
+| 已看過的本側保留 | 符合：第 7、8、10 步仍看得到之前看過的左腹外斜肌、右腹內斜肌。 |
+| 其他 | 控制鍵、開始認識、略過、開關、按類型正常；無頁面錯誤。腹直肌鞘（中線）第 10 步兩側照常顯示。 |
+
+## 神經走向分類清單抽查（2026-12-24，總管派工）
+
+- 對象：分支 `archive/blood-flow-regions`（00bc4b3）的 `docs/nerve-direction-draft.md`（252 條）。
+- 方法：抽查 85 條（表中 50 列，同類合併一列），以「未查」的為主，涵蓋總管指定的各類。依公開資料（1918 年公有領域解剖教科書、CC BY 4.0 開放解剖生理學教材）核對纖維成分，判斷分類與方向是否合理。
+
+**判斷準則（與草稿相同）：** 運動＝中樞 → 周邊；感覺＝周邊 → 中樞；混合＝兩向；運動（內臟）只畫中樞 → 周邊；混合（內臟）含內臟運動與內臟感覺兩向。
+
+### 抽查結果
+
+| 結構 | 草稿分類 | 判斷 | 說明 |
+| --- | --- | --- | --- |
+| 交感神經幹 | 運動（內臟） | **建議改** | 見 ND-01 |
+| 交感神經幹神經節 | 運動（內臟） | 合理 | 節後神經元在此；內臟感覺只穿過，不換元 |
+| 上、中、下頸交感神經節 | 運動（內臟） | 合理 | 同上 |
+| 交感神經幹腰段、薦交感神經幹 | 運動（內臟） | **建議改** | 同 ND-01 |
+| 奇神經節 | 運動（內臟） | 合理 | |
+| 白交通支 | 混合（內臟） | 合理 | 節前纖維外出、內臟感覺返回 |
+| 大內臟神經 | 混合（內臟） | 合理 | 胸段節前纖維到腹腔神經節；上腹部器官的內臟感覺沿此返回 |
+| 小內臟神經 | 混合（內臟） | 合理 | 同上 |
+| 最小內臟神經 | 混合（內臟） | 合理 | 同上（腎） |
+| 腰內臟神經 | 混合（內臟） | 合理 | 節前纖維到主動脈前神經叢；下腹與骨盆上部的內臟感覺沿此返回 |
+| 薦內臟神經 | 混合（內臟） | **存疑** | 見 ND-02 |
+| 骨盆內臟神經 | 混合（內臟） | 合理 | 第 2～4 薦神經的副交感節前纖維；骨盆器官的內臟感覺沿此返回 |
+| 腹腔神經節、上腸繫膜神經節 | 運動（內臟） | 合理 | 交感在此換元，副交感與內臟感覺只穿過 |
+| 主動脈叢、上腹下神經叢、下腹神經、下腹下神經叢 | 混合（內臟） | 合理 | 神經叢同時有外出的自主纖維與返回的內臟感覺 |
+| 迷走神經 | 混合 | 合理 | 咽喉肌運動、副交感節前、一般感覺與內臟感覺 |
+| 前、後迷走神經幹，食道神經叢 | 混合（內臟） | 合理 | 腹部段只剩副交感與內臟感覺 |
+| 上喉神經 | 混合 | 合理 | 外支運動、內支感覺 |
+| 喉返神經、下喉神經 | 混合 | 合理 | 環甲肌以外的喉內肌，與聲帶以下的黏膜感覺 |
+| 舌咽神經 | 混合 | 合理 | 莖突咽肌、咽與舌後部感覺、味覺、副交感 |
+| 小岩神經 | 運動（內臟） | 合理 | 舌咽神經的副交感節前纖維，到耳神經節 |
+| 顏面神經 | 混合 | 合理 | |
+| 顏面神經顳支、顴支、下頜緣支、頸支 | 運動 | 合理 | 表情肌運動支 |
+| 大岩神經 | 混合 | 合理 | 副交感節前（到翼顎神經節）加軟顎味覺 |
+| 深岩神經 | 運動（內臟） | 合理 | 上頸交感神經節的節後纖維 |
+| 翼管神經 | 混合 | 合理 | 由大岩神經與深岩神經合成 |
+| 膝狀神經節 | 感覺 | 合理 | 是顏面神經的感覺神經節，不是自主神經節 |
+| 三叉神經感覺根 / 運動根 | 感覺 / 運動 | 合理 | 運動根只加入下頜神經 |
+| 眼神經、上頜神經 | 感覺 | 合理 | |
+| 下頜神經前股 | 混合 | 合理 | 咀嚼肌運動支加頰神經 |
+| 頰神經 | 感覺 | 合理 | 與顏面神經頰支不同（後者為運動） |
+| 舌神經 | 感覺 | 合理 | 依草稿第 8 點，中途加入的鼓索不改變分類 |
+| 耳顳神經 | 感覺 | 合理 | 同上（到腮腺的分泌纖維） |
+| 頦神經 | 感覺 | 合理 | |
+| 深顳神經、翼外肌神經、翼內肌神經 | 運動 | 合理 | |
+| 短睫神經 | 混合 | 合理 | 副交感與交感節後纖維外出，眼球感覺返回 |
+| 舌下神經 | 運動 | 合理 | |
+| 副神經、副神經脊髓根 | 運動 | 合理 | |
+| 頸神經袢與上、下根 | 運動 | 合理 | 舌骨下肌群；上根是走在舌下神經內的第一頸神經纖維 |
+| 第二至第八頸脊神經後支 | 混合 | 合理 | 頸後肌與皮膚 |
+| 胸脊神經後支 | 混合 | 合理 | |
+| 枕下神經（第一頸脊神經後支） | 運動 | 合理 | |
+| 枕大神經 | 感覺 | 合理 | 以皮支為主（途中有到頭半棘肌的細支），依草稿第 7 點的反向原則 |
+| 第三枕神經、耳大神經、橫頸神經、鎖骨上神經 | 感覺 | 合理 | 皮神經 |
+| 內側前臂皮神經前支、外側前臂皮神經、股後皮神經前／後根、腓腸神經、足背外側皮神經 | 感覺 | 合理 | 皮神經（皮神經都帶到汗腺與血管的交感節後纖維，「含自主神經」欄的「—」已註明不代表沒有） |
+| 生殖股神經生殖支 | 混合 | 合理 | 提睪肌運動加外陰皮膚感覺 |
+| 生殖股神經股支 | 感覺 | 合理 | |
+| 陰部神經 | 混合 | 合理 | |
+| 陰蒂背神經、後陰唇神經 | 感覺 | 合理 | |
+| 正中神經掌側總指支 | 混合 | 合理 | 帶到第一、二蚓狀肌的運動纖維 |
+| 尺神經淺支 | 混合 | 合理 | 掌短肌 |
+
+結論：85 條中 81 條合理；3 條建議改分類（ND-01：交感神經幹、交感神經幹腰段、薦交感神經幹）；1 條存疑（ND-02：薦內臟神經）。
+
+### 問題
+
+- **ND-01（C）交感神經幹與第 2 點、第 3 點不一致。** 草稿說內臟感覺纖維「經白交通支與後根進入脊髓」，所以把白交通支與大、小、最小、腰內臟神經都標成混合（內臟）。但這些內臟感覺纖維在內臟神經與白交通支之間，必定沿交感神經幹上下走（草稿自己也寫「內臟感覺只是通過」）。只要「通過」就算混合，交感神經幹本身也該是混合（內臟）。
+  - 建議：交感神經幹、交感神經幹腰段與薦段改為混合（內臟）。
+  - 神經節（交感神經幹神經節、頸交感神經節、腹腔神經節等）是換元的地方，維持運動（內臟）。
+  - 這樣「幹與神經畫兩向、節只畫外出」，與第 3 點、第 5 點同一原則。
+- **ND-02（D，存疑）薦內臟神經。** 薦內臟神經是薦段交感幹神經節發出的節後纖維，到下腹下神經叢。骨盆器官的內臟感覺，公開資料記載的路線是：
+  - 經骨盆內臟神經回到第 2～4 薦段；
+  - 或經下腹神經、腰內臟神經回到胸腰段。
+  
+  沒有查到經薦內臟神經返回的記載。依草稿「查不到就不加」的原則，建議先標運動（內臟）；查到再改。
+- **ND-03（D）名稱不一致。** 同一份清單裡，「大岩神經」「小岩神經」與決定第 2 點的「岩大神經」並存；「翼顎神經節」「翼顎神經」與網站學習關卡已用的「翼腭窩」用字不同。依規則，中文名一律跟網站現有用詞，實作前請統一。
+- **補充（不影響分類）：** 「Communicating branch of nasociliary nerve with ciliary ganglion」的中文名寫成「鼻睫神經」，與母神經同名，草稿已註明實作時要補。
+
+## #732 椎前筋膜第二輪、#790 CI 平行化重審、#793 延伸分組修正覆查（2026-12-24，總管派工）
+
+詳細結果在各 PR 的留言，這裡只列結論。
+
+| PR | 結論 | 未決事項 |
+| --- | --- | --- |
+| #732 椎前筋膜第二輪（第二類） | 正式 build（b5ce95f）實測：連續薄片、兩側在斜角肌處最寬、上緣沿顱底、第 7 頸椎以下平順收窄、沒有尖底或平底、沒有看到浮空；桌面、iPad 都拍了 | 穿模只能從 Quiz 的淡化視圖判斷；正面輪廓左右對稱、像花瓶，請使用者在正面圖判斷是否接受 |
+| #790 CI 平行化（41958e0） | workflow 結構六項通過（Gate 上游含 site；跳過不算通過；快線不會誤判；Pages 與 Cloudflare 步驟與 main 逐行相同；deploy 不變；快線不能自選） | **CI-01（B）** motion job 失敗：test-joint-anatomy 讀 `.sites-runtime/mj-part-regions.mjs`，這個檔案由 check 清單第 106 步產生。平行化後 motion 沒有它，是隱藏的次序依賴。修好、CI 全綠前不可開 auto-merge |
+| #793 延伸分組修正（7eebac4） | 預設範圍不變、舊進度保留、EG-02 已修、學習與 Quiz 隱藏 0 題的組、已存的空組仍可關閉、LG-08 大致修好；桌面、iPad、手機相同 | **EG-03（C）** 模擬考試頁沒有傳 counts，頸仍顯示 0 題的兩組；**LG-09（D）** 延伸全開時：「眼眶與眼球＋…」三關混入斜方肌項部起點與腭咽弓；「其他骨」都是顱骨標誌（頦隆凸、頦結節屬下頜骨）；「其他器官結構」可歸到鼻、口腔；頸「關節」只有環咽韌帶（是韌帶）；頭「其他神經」是腦室脈絡叢（不是神經，建議移出神經類）；頸「其他神經」是臂神經叢三幹（建議改名「臂神經叢」） |
+
+截圖：#732 在 pr-screenshots `e4a3e49` 的 `pr-732-qa/`，#793 在 `2161bbf` 的 `pr-793-qa/`。
+
+## 頭、頸延伸範圍分組（#787）與按類型重分組（#792）覆查（2026-12-24，總管派工）
+
+### #787 延伸範圍分組（main 1b8f8ad，已合併）
+依正式 build 的頭頸題庫，用合併後的程式計算各組題數（雙側、全部類型）：
+
+| 項目 | 頭 | 頸 | 結果 |
+| --- | --- | --- | --- |
+| 預設（全關）題數，合併前 | 386 | 219 | — |
+| 預設（全關）題數，合併後 | 386 | 219 | 通過，與合併前相同 |
+| 骨性結構 | +182 | +2 | |
+| 口腔 | +40 | +0 | 見 EG-01 |
+| 鼻腔 | +10 | +1 | |
+| 脊柱與頸後 | +29 | +41 | |
+| 其他 | +85 | +19 | |
+| 五組加總 | 346 | 63 | 通過，等於延伸結構總數，每個延伸結構只屬一組 |
+| 全開 | 732 | 282 | 通過，等於合併前「包括延伸範圍」打開時的題數 |
+
+- **EG-01（D）** 頸的「口腔」組沒有任何結構（+0），打開後題數不變，使用者會以為開關沒有作用。建議頸的設定不顯示空的組，或在組名旁顯示題數。
+- **EG-02（D）** 頸的「椎動脈溝」（Groove for vertebral artery，寰椎上的骨面標誌）歸在「骨性結構」，沒有歸在「脊柱與頸後」；頭的寰椎各部則歸在「脊柱與頸後」，兩處不一致。
+- 「其他」組（頭 85 個）主要是眼球各層、淚道、眼瞼板與部分動脈，與說明「眼球、淚道、喉的韌帶、咽的細部等」相符。
+
+### #792 按類型重分組（PR head 6fa817b，第一類）
+逐關列出結構、檢查每關所屬小組（右側、預設範圍，另測雙側與五組全開）：
+
+| 檢查 | 結果 |
+| --- | --- |
+| 每關只屬一個小組 | 通過；太小的小組與相鄰小組合併，名稱寫成「A＋B」 |
+| 沒有「A～B」與「B～A」 | 通過，四種設定都沒有「～」 |
+| 名稱不重複 | 通過 |
+| 太大的小組切成 1/2、2/2 | 通過（例如顏面表情肌 1/2、2/2，三叉神經的分支 1/3～3/3，孔與管 1/3～3/3） |
+| 每關約 6～10 個 | 大致符合；頭最多 12 個（腦神經、鼻與鼻竇等），最少 4 個；頸最少 3 個（頸部三角、靜脈） |
+| 肌肉七組 | 通過：顏面表情肌、咀嚼肌、眼外肌、舌肌與軟顎肌、咽肌與喉肌、頸前肌、頸外側與頸深層肌，次序由淺到深 |
+| 頭 / 頸關卡數 | 頭 28 關、頸 17 關（預設範圍）；五組全開時頭 56 關、頸 22 關 |
+
+覆查中發現、作者已修正的問題（9e56e31 → e4d9239 → 6fa817b）：
+
+| 編號 | 問題 | 修正後 |
+| --- | --- | --- |
+| LG-01 | 頭「頸部的神經」收進深顳神經、岩大／岩小／岩深神經、翼管神經、膝狀神經節、翼內外肌神經、咬肌神經 | 這些分到「三叉神經的分支」與「顏面神經的分支與副交感神經節」 |
+| LG-02 | 頭「下頜骨＋舌骨與頸部的骨」含後鼻孔、硬顎 | 後鼻孔、硬顎歸到顱骨 |
+| LG-03 | 頭「眼眶的結構＋喉、氣管與咽後間隙」實際是顱窩、扁桃體、顳下窩、翼腭窩 | 另設「扁桃體」「顱窩」「顳下窩與翼腭窩」 |
+| LG-04 | 頸「孔與管」實際是頸部三個三角 | 改名「頸部三角」 |
+| LG-05 | 頸「頸內動脈、眼動脈與椎動脈」含喉上動脈、環甲動脈（甲狀腺上動脈的分支） | 歸到「頸部動脈與頸外動脈分支」 |
+| LG-07 | 頸地圖第一關「顱骨」內容是甲狀軟骨上角、甲狀切迹、甲狀軟骨斜線、喉結 | 改為「甲狀軟骨的標誌」；骨分組不再設「其餘全收」 |
+
+仍待決：
+- **LG-06（D，存疑）** 頸「頸前肌」含胸鎖乳突肌。依公開資料，胸鎖乳突肌是頸前三角與頸後三角的分界，常與頸外側肌群一起講；它應該放在頸前肌還是頸外側肌群，以使用者給的分組為準，請總管對照。
+- **LG-08（C）** 打開延伸範圍分組後，各類型「其他…」接住的延伸結構，會再與前一個小組合併成名稱不符的關。例如頭五組全開時出現「喉與氣管＋咽後間隙＋其他器官結構・1/5～5/5」（36 個），內容是眼球各層、牙齒、舌、唇、鼻軟骨，沒有喉也沒有氣管。另外「其他骨・1/3～3/3」收了頭頂、矢狀竇溝、眉弓、前床突、雞冠等顱骨標誌，應歸在「顱骨」；「其他神經」收了 C1～C5 脊神經與後支，可歸在「頸部的神經」或另設一組。預設範圍（全關）沒有這個問題。建議延伸結構也依小組規則歸組，或者讓「其他…」不再與前一組合併。
+
+舊進度遷移實測：
+- 做法：在合併前的正式 build（b3b21f7）寫入舊格式的 localStorage 進度：
+  - 頭：骨 1～3、肌肉 1～6、神經 1～2 已過關，神經 3 進行中；
+  - 頸：肌肉 1～6 已過關；
+  - 需重溫：頭 3 個、頸 2 個（Quiz 錯題）。
+- 再換成 #792 的程式（6fa817b 在本機 build，模型與題庫資料用同一份正式 build；#792 沒有改資料）重新載入。
+
+| 項目 | 改前 | 改後 | 結果 |
+| --- | --- | --- | --- |
+| 頭：骨 | 骨 1～3 已過關 | 顱骨 1/2、2/2、下頜骨＋舌骨與頸部的骨 已過關 | 通過 |
+| 頭：肌肉 | 肌肉 1～6 已過關 | 肌肉七組的 8 關全部已過關 | 通過 |
+| 頭：神經 | 神經 1～2 已過關、神經 3 進行中 | 眼眶的神經 1/2、2/2 已過關；腦神經、三叉神經的分支 1/3 進行中 | 通過（依 80% 規則） |
+| 頸：肌肉 | 肌肉 1～6 已過關 | 肌肉 6 關全部已過關 | 通過 |
+| 需重溫 | 頭 3、頸 2 | 頭 3（分在兩關）、頸 2 | 通過，沒有遺失 |
+| 舊紀錄 | — | 舊鍵保留，另加遷移標記（每個範圍一次） | 通過 |
+
+桌面（1500×950）、iPad（820×1180）、手機（390×844）三種尺寸結果相同，都沒有頁面錯誤。
+
+#787 三處設定頁實測（同一個 build）：
+- 學習、Quiz 自選範圍、模擬考試三處，都顯示「包括延伸範圍（頭、頸）」與同樣五組、同樣說明，預設全關。
+- 學習頁的頭逐組打開：28 → 40 → 44 → 46 → 49 → 55 關；全部關回後回到 28 關。三種尺寸相同。
+- 模擬考試另有一行說明「頭、頸另可個別加入延伸範圍的分組（預設全關）」。
+
+截圖：
+- 舊進度：頭 [改前](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/77e79706af41dd0fe53ee968233267c0f415027f/extgroups-qa/desk-inject-head.png)／[改後](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/77e79706af41dd0fe53ee968233267c0f415027f/extgroups-qa/desk-read-head.png)；頸 [改前](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/77e79706af41dd0fe53ee968233267c0f415027f/extgroups-qa/desk-inject-neck.png)／[改後](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/77e79706af41dd0fe53ee968233267c0f415027f/extgroups-qa/desk-read-neck.png)；[iPad 改後](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/77e79706af41dd0fe53ee968233267c0f415027f/extgroups-qa/ipad-read-head.png)、[手機改後](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/77e79706af41dd0fe53ee968233267c0f415027f/extgroups-qa/phone-read-head.png)
+- 分組開關：[學習五組全開](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/77e79706af41dd0fe53ee968233267c0f415027f/extgroups-qa/desk-learn-allon.png)、[Quiz 桌面](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/77e79706af41dd0fe53ee968233267c0f415027f/extgroups-qa/desk-quiz.png)、[模擬考試 iPad](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/77e79706af41dd0fe53ee968233267c0f415027f/extgroups-qa/ipad-exam.png)、[Quiz 手機](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/77e79706af41dd0fe53ee968233267c0f415027f/extgroups-qa/phone-quiz.png)
+
+說明：#792 的程式是本機 build，因為 CI 的 build 一直被新推送取消；之後的正式 build 若結果不同，再補記。
+
+## 血流走向動畫：iPad 與手機實測（2026-12-24，總管派工）
+
+- 對象：main `58785e8`（#749 合併）的正式 build（CI run 51379075232），本機 `vite preview`，軟體繪圖。裝置：iPad 直向 820×1180、iPad 橫向 1180×820、手機 390×844（觸控）。只讀不改。
+- 目前只有腹部有資料，所以面板沒有「區域」選單；「由哪裡開始」有 188 條（動脈 106、靜脈 82）。
+- GIF（約 10 秒）：[iPad 直向](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3188b38aa606ef93bdc066529e66362a0374b752/flow-mobile-qa/flow-ipad.gif)、[手機](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3188b38aa606ef93bdc066529e66362a0374b752/flow-mobile-qa/flow-phone.gif)。連續截圖：[iPad 直向](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3188b38aa606ef93bdc066529e66362a0374b752/flow-mobile-qa/ipad-sheet.png)（面板、開啟、暫停、只看動脈、只看靜脈、由腹主動脈開始、由門靜脈分支開始、面板底部）、[iPad 橫向](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3188b38aa606ef93bdc066529e66362a0374b752/flow-mobile-qa/ipadL-sheet.png)、[手機](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3188b38aa606ef93bdc066529e66362a0374b752/flow-mobile-qa/phone-sheet.png)。
+
+| 項目 | 結果 |
+|---|---|
+| ① 版面是否擋住模型 | iPad 直向、橫向：面板在左側（占畫面 26%／17%），不擋模型。手機：系統面板占畫面 38%，開著時蓋住模型中央（FL-01）。 |
+| ② 觸控尺寸（實測） | 暫停／播放、重新開始、全部／只看動脈／只看靜脈：高 44 px，符合。開關本體 34×20 px，但整列（含文字）44 px 高都可點，可以接受。速度滑桿高 16 px、「由哪裡開始」選單高 40 px，低於 44 px（FL-03）。 |
+| ③ 控制項 | 三種裝置都可用：暫停後按鈕變「播放」，再按回「暫停」；速度用方向鍵可到 3×，點滑桿左端得 0.25×、點 40% 處得 1×；三個顯示鈕切換正常（`aria-pressed` 隨之改變）；「由哪裡開始」選腹主動脈、門靜脈分支都會重新由該處流動。 |
+| ④ 卡頓 | 軟體繪圖下每秒約 2.5–3.8 幀，不能代表實機。相對比較：開啟動畫播放時 3.0 幀、關閉時 2.5 幀、暫停時 5.4 幀，開啟動畫沒有變慢。三種裝置都沒有頁面錯誤、沒有重新載入或當掉。 |
+| ⑤ 中英標籤 | 面板內沒有文字被截或重疊；「全部／All」等按鈕中英兩行都在按鈕內。「由哪裡開始」選單因名稱長（最長 70 字元）只顯示前段，屬選單正常行為。iPad 橫向最後一行說明被截（FL-04）。 |
+| ⑥ 區域與動脈／靜脈／全部 | 腹部：全部、只看動脈、只看靜脈都會顯示對應血管並流動；其他區域沒有資料，面板不出現區域選單。 |
+
+| 編號 | 裝置 | 步驟 | 現象 | 位置 | 嚴重度 | 截圖 | 建議負責 |
+|---|---|---|---|---|---|---|---|
+| FL-01 | 手機 390×844 | 按「Systems｜系統」→ 開「血流走向」 | 系統面板（300×422 px）蓋住畫面中央，看不到流動；要按右上角 × 關閉面板才看得到（關閉後動畫照常播放）。建議開啟後自動收起面板，或改為底部半高。 | 系統面板 | D | [開啟時](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3188b38aa606ef93bdc066529e66362a0374b752/flow-mobile-qa/phone-2-on.png)、[關閉面板後](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3188b38aa606ef93bdc066529e66362a0374b752/flow-mobile-qa/phone-8-closed.png) | 血流走向動畫 |
+| FL-02 | iPad 直向、橫向、手機 | 開「血流走向」 | 鏡頭仍是全身，腹部血管只占畫面一小塊，要自己放大才看得清流動。建議開啟時鏡頭移到該區域（腹部）。 | 3D 畫面 | D | [iPad 直向](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3188b38aa606ef93bdc066529e66362a0374b752/flow-mobile-qa/ipad-detail.png) | 血流走向動畫 |
+| FL-03 | 三種裝置 | 拖速度滑桿、點「由哪裡開始」 | 速度滑桿可觸控高度 16 px、選單 40 px，低於 44 px，手指不易對準。 | 血流面板 | D | [iPad 直向](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3188b38aa606ef93bdc066529e66362a0374b752/flow-mobile-qa/ipad-detail.png) | 血流走向動畫 |
+| FL-04 | iPad 橫向 1180×820 | 開「血流走向」 | 血流區塊在系統面板內另有一層捲動（內容 406 px、可視 372 px），最後一行「示意動畫：只表示方向與先後……」只露出上半。 | 血流面板底部 | D | [截圖](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3188b38aa606ef93bdc066529e66362a0374b752/flow-mobile-qa/ipadL-clipped.png) | 血流走向動畫 |
+| FL-05 | 手機 | 任何畫面 | 右下角的狐狸圖示蓋住「Tools｜工具」與「Systems｜系統」按鈕的文字（全站，不只血流動畫）。 | 底部按鈕列 | D | [截圖](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3188b38aa606ef93bdc066529e66362a0374b752/flow-mobile-qa/phone-2-on.png) | 效能與版面 |
+
+## 資訊卡抽查：#755、#767（2026-12-24，總管派工）
+
+- 方式：讀 PR 分支的 `app/quiz/card-data.ts`、`scripts/paokao-structures/face-veins.mjs` 新增或改動的欄位（不開瀏覽器），依公開資料（Gray's Anatomy 1918、OpenStax）核對內容；同時看是否用自己的話、有無頁碼或筆記用語、有無編造的分支、變異是否註明。兩個 PR 新增欄位都不多，所以全部看過，不只抽樣。
+- 結果：#755 9 項（臂神經叢上、中、下幹，前脊髓動脈，5 條面部靜脈的引流範圍）、#767 33 項（彈性圓錐、頸神經叢與三叉神經各分支的「主要分支」、6 條咽肌的「血液供應」、下頜骨、舌骨、顴骨、下鼻甲的「附著肌肉」）。依公開資料核對，絕大多數相符；沒有頁碼或筆記用語；「沒有具名分支」的寫法用在真正的終末支，沒有編造分支；後篩神經註明「部分人缺如」。各 PR 的問題都少於 3 項，不必整份重查。
+
+| 編號 | PR | 結構 | 欄位 | 現在的寫法 | 問題 | 依公開資料 | 建議 |
+|---|---|---|---|---|---|---|---|
+| IC-01 | #755 | 臂神經叢下幹 | 走向 | 「位於鎖骨下動脈後上方並貼近第一肋」 | 下幹躺在第一肋上，位於鎖骨下動脈（第三段）的正後方；「後上方」是上幹、中幹的位置。總管要求的寫法是「後方」。 | 下幹在第一肋上、鎖骨下動脈後方 | 改為「位於鎖骨下動脈後方，貼近第一肋」（英文 behind the subclavian artery） |
+| IC-02 | #767 | 枕小神經 | 主要分支 | 「終末皮支，沒有具名分支」 | 一般記載枕小神經有一條耳支，分布耳廓背面上部；說「沒有具名分支」不夠準。 | 枕小神經發出耳支到耳廓上部背面 | 改為「耳支（耳廓背面上部）與分布耳後、枕外側頭皮的皮支」 |
+| IC-03 | #767 | 下鼻甲 | 附著肌肉 | 「以上緣接上頜骨、顎骨與篩骨」 | 同一張卡的「相關關節」寫了四塊骨（含淚骨），這裡少了淚骨，前後不一致。 | 下鼻甲以淚突接淚骨 | 補「淚骨」，或刪去這半句，只留「沒有明顯的肌肉附著」 |
+
+- 其他（不算錯，可選）：舌神經的「主要分支」可補「到下頜下神經節的分支」；淺顳靜脈、下頜後靜脈等 #755 改寫的引流範圍與現有走向一致。
+- 兩個 PR 都是草稿、CI `build` 綠（#755 `723237f`、#767 `990ee1f`）。依抽查規則，改好 IC-01 至 IC-03 即可交總管，不必重新整份核對。
+
+## 全站「直接度」核對（2026-12-24，總管派工）
+
+- 對象：#781 head `b3b21f7` 的正式 build（CI run 51398658744，含 #761、#781；main 最新的 `335913a` 尚未 build 完）。桌面 1500×950 為主，iPad 820×1180、手機 390×844 抽查。範圍：首頁、學習（按類型、按章節）、Quiz 設定、模擬考試設定、搜尋、資訊卡。課名以程式讀出全部 30 個學習區的關卡名稱比對。
+- 嚴重度都是 D（不影響使用，但讓人困惑或多按幾下）；ZD-05 是內容錯誤，列 C。
+
+| 編號 | 類別 | 位置 | 現象 | 截圖 | 建議 |
+|---|---|---|---|---|---|
+| ZD-01 | 同一東西不同名 | 首頁系統面板的區域按鈕 vs 學習、Quiz、模擬考試的區域 | 首頁是「頭頸、腹腔、臀區」，學習／Quiz／模擬考試是「頭、頸、腹部」，而且沒有臀區。同一個區域在兩處名稱不同，從圖譜轉到學習時對不上。 | [iPad 首頁](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/directness-qa/ipad-home.png) | 統一用「腹部」（或兩處都用「腹腔」），並在學習頁註明臀區屬於下肢或背部 |
+| ZD-02 | 課名重複 | 學習 → 各區 → 按類型 | 關卡副標只由結構所屬分區自動組成，同一類型內很多關同名：頭「神經 1–7」都叫「腦神經與頸神經」、「骨 1–3」都叫「顱骨與下頜」；上肢「腕・手」出現在 10 關；下肢「踝・足」10 關；腹部「動脈 1–6」都叫「腹部血管」；腹部分區 1、2 都叫「九個分區」。只靠號碼分辨。 | [頭](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/directness-qa/learn-head-lessons.png)、[上肢](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/directness-qa/learn-upper-limb-lessons.png) | 同名時改用章節模式的「名稱・1/3」寫法，或在副標列出第一個與最後一個結構名稱 |
+| ZD-03 | 課名與內容不符 | 學習 → 頸、頭 → 按類型 | 頸的「骨 1」與「特殊空間與孔 1」副標是「顱骨與下頜」；頭的「韌帶與筋膜 1・面部與咀嚼肌」、「關節 1・顱骨與下頜」、「器官結構 1・顱骨與下頜」。「A～B」的次序也前後顛倒（頭「肌肉 1・面部與咀嚼肌～眼與眼眶」、「肌肉 2・眼與眼眶～面部與咀嚼肌」）。器官頁出現「神經 1・神經」「動脈 1・動脈」這類重複字。 | [頸](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/directness-qa/learn-neck-lessons.png) | 副標用該關實際內容的類別名稱；「A～B」固定由淺到深或由上到下排序；器官頁只有一類時省去重複字 |
+| ZD-04 | 章節與器官同名 | 學習 → 腹部 → 按章節，及學習首頁「器官」 | 腹部的章節有「腎」「橫膈」，器官區也有「腎 Kidney」「橫膈 Diaphragm」兩個獨立頁，題目不同。學生不易分辨該去哪一個。 | [腹部按章節](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/directness-qa/abdomen-chapter.png) | 章節名稱加上範圍，例如「腎（腹部位置與血管）」，或在器官頁註明「器官細部」 |
+| ZD-05 | 資訊卡英中不符（C） | 首頁 → 搜尋「ulnar nerve」→ 點第一筆結果 | 資訊卡英文標題「Left ulnar nerve」，中文卻是「左尺神經背側指支」；內容（神經根、走向、支配範圍）是尺神經本身。資料檔裡「Left ulnar nerve」的中文是「左尺神經」，所以是資訊卡取中文名時取錯，可能不只這一條。 | [資訊卡](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/directness-qa/card-ulnar.png) | 查資訊卡標題中文的來源（`app/page.tsx` 的選取與 `structureProfile`），全站同類一次修好 |
+| ZD-06 | 按鈕名稱與動作 | 首頁 | 重設類按鈕有四個：左上角標題「MJ Anatomy」本身是「回到初始設定」、系統面板「重設」、「還原隱藏」、體位工具的「Reset view and layers」；第一次打開就顯示「已隱藏 14 件」，按下方「已隱藏 14 件 ×」與面板的「還原隱藏」做同一件事但名稱不同。資訊卡底部有「Clear 清除」，右上角又有「×（Close）」；提示寫「按 Focus 查看」，按鈕卻是「Focus 放大」。 | [iPad 首頁](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/directness-qa/ipad-home.png)、[資訊卡](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/directness-qa/card-ulnar.png) | 合併成「重設視角」「顯示全部」兩個並寫清楚範圍；預設隱藏的 14 件改稱「預設隱藏」；提示與按鈕用同一個詞 |
+| ZD-07 | 超過三步 | 首頁 → 模擬考試 | 首頁沒有模擬考試入口：學習或 Quiz → 模擬考試 → 選區域 → 開始考試，共 4 下；只考某區某類型（例如上肢動脈）：Quiz → 全部取消 → 動脈 → 上肢 → 開始測驗，共 5 下。 | [手機模擬考試](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/directness-qa/phone-exam.png) | 首頁加「模擬考試」入口；Quiz 內容類型加「只選這一類」（長按或旁邊小按鈕） |
+| ZD-08 | 手機入口不清楚 | 手機首頁右上角 | 4 個圖示（學習、Quiz、詳細模式、名稱標籤）只有圖示沒有字，桌面版的學習與 Quiz 有字。 | [手機首頁](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/directness-qa/phone-home.png) | 手機至少保留「學習」「Quiz」兩個字 |
+| ZD-09 | 搜尋要等 | 首頁 → 搜尋 | 模型載入後約 2 分鐘內，搜尋框只顯示「正在建立搜尋索引…」（本機軟體繪圖，實機可能較快，但沒有進度或預估時間）。 | [搜尋](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/directness-qa/search-indexing.png) | 先用已載入的名稱清單即時搜尋，索引建好後再補完整結果；或顯示進度 |
+| ZD-10 | 名稱不一致（小） | 首頁系統面板、學習、Quiz | 「Organs」沒有中文（其他系統都有）；「Reproductive 生殖 0」顯示 0 件；首頁叫「結締」，Quiz 叫「韌帶與筋膜」；學習首頁的返回叫「返回圖譜」，進入區域後左上角變「區域選擇」。 | [iPad 首頁](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/directness-qa/ipad-home.png) | 補「器官」；0 件時說明要先選性別；同一類用同一名稱 |
+
+- 沒有問題的部分：學習的「按章節」課名都清楚（「前腹壁・1/2」這種寫法）；查一個結構的資訊卡只要「搜尋 → 輸入 → 點結果」；開血流動畫、換視角、隱藏結構都在三步內；iPad 與手機的學習、Quiz、模擬考試頁面與桌面內容相同，沒有缺按鈕。
+- 建議負責：ZD-01 至 ZD-04、ZD-07、ZD-10 屬學習／Quiz（總管）；ZD-05 由總管派工；ZD-06、ZD-08、ZD-09 屬效能與版面。
+
+## 四肢血管驗收基準（2026-12-24，總管派工）
+
+- 對象：main `58785e8` 的正式 build，桌面 1500×950，只開動脈與靜脈（其他系統關閉），區域按鈕「上肢」「下肢」，體位正面、側面、背面各一張。這是三個四肢血管 PR（上肢動脈、上肢靜脈、下肢靜脈）合併前的對照組；之後驗收用同一設定比對六項標準。
+- 上肢：[正面](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/limb-vessel-baseline/base-upper-front.png)、[側面](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/limb-vessel-baseline/base-upper-side.png)、[背面](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/limb-vessel-baseline/base-upper-back.png)。下肢：[正面](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/limb-vessel-baseline/base-lower-front.png)、[側面](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/limb-vessel-baseline/base-lower-side.png)、[背面](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cb74df6936aa88ca83da05ac782b4837a87f2db8/limb-vessel-baseline/base-lower-back.png)。
+- 拍攝時沒有頁面錯誤。目前所見：上下肢的血管都是連續的，有很多細小分支；這張基準只作比對，不判定合格與否。
 
 ## 考後全站回歸核對（2026-12-22，使用者要求）
 
