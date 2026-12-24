@@ -849,13 +849,13 @@ Object.assign(CARD_EXTRAS, {
   },
   'median thyrohyoid ligament': {
     位置: e('甲狀舌骨膜正中增厚的帶狀部分，位在舌骨與甲狀軟骨上緣之間的頸前中線', 'The thickened central part of the thyrohyoid membrane, in the front midline of the neck between the hyoid and the upper border of the thyroid cartilage'),
-    附著: e('上端附著於舌骨體與大角的上緣，下端附著於甲狀切跡兩旁的甲狀軟骨上緣', 'Attached above to the hyoid body and the upper border of the greater horn and below to the upper border of the thyroid cartilage beside the thyroid notch'),
+    附著: e('上端附著於舌骨體的後上緣，下端附著於甲狀切跡（甲狀軟骨上緣正中的凹口）；附著到舌骨大角的是兩側的外側部分，不屬於正中韌帶', 'Attached above to the back of the upper border of the hyoid body and below to the thyroid notch in the midline of the upper border of the thyroid cartilage; the part reaching the greater horn of the hyoid is the lateral part of the membrane, not this ligament'),
     作用: e('把喉懸吊在舌骨下方，吞嚥時讓喉隨舌骨一同上提；前方隔著一個黏液囊與舌骨相鄰', 'Suspends the larynx from the hyoid so that the larynx rises with it in swallowing; a bursa lies between the ligament and the hyoid in front'),
   },
   'conus elasticus': {
     位置: e('喉內的彈性纖維膜，從環狀軟骨弓向上呈圓錐形收窄，位於聲帶下方的聲門下區', 'The elastic membrane of the larynx that rises from the cricoid arch in a cone, lying below the vocal folds in the subglottic region'),
     附著: e('下緣附著於環狀軟骨弓的上緣；上緣游離，前方附著於甲狀軟骨兩板交會處的內面，後方附著於杓狀軟骨的聲帶突', 'Its lower border is attached to the upper border of the cricoid arch; the free upper border runs from the inner angle of the thyroid cartilage in front to the vocal process of the arytenoid cartilage behind'),
-    作用: e('游離的上緣增厚成聲帶韌帶，構成聲帶的支架；前方正中增厚的部分就是環甲正中韌帶，彈性圓錐也限制喉內黏膜下腫脹向下擴散', 'Its free upper edge thickens as the vocal ligament, the framework of the vocal fold; the thickened front midline part is the median cricothyroid ligament'),
+    作用: e('游離的上緣增厚成聲帶韌帶，構成聲帶的支架；前方正中增厚的部分就是環甲正中韌帶', 'Its free upper edge thickens as the vocal ligament, the framework of the vocal fold; the thickened front midline part is the median cricothyroid ligament'),
   },
   'lateral nasal cartilage': {
     位置: e('外鼻中上部兩側的三角形透明軟骨片，位在鼻骨下緣與大翼軟骨之間，構成鼻背下方的側壁', 'A triangular plate of hyaline cartilage on each side of the middle part of the external nose, between the lower border of the nasal bone and the alar cartilage, forming the side wall below the bridge'),
@@ -898,8 +898,8 @@ Object.assign(CARD_EXTRAS, {
   const base = CARD_EXTRAS['intervertebral disk'];
   for (const [key, zh, en, regionZh] of REGION) {
     CARD_EXTRAS[`intervertebral disk of ${key}`] = {
-      位置: e(`與${zh}相鄰的椎間盤，屬於${regionZh}段的椎間盤，位在${zh}椎體與相鄰椎體之間`, `The intervertebral disk next to ${en}, one of the ${regionZh === '頸椎' ? 'cervical' : regionZh === '胸椎' ? 'thoracic' : 'lumbar'} disks, lying between its body and the neighbouring vertebral body`),
-      ...(regionZh === '頸椎' ? {作用: e('頸椎的椎間盤相對較薄，但活動度大，讓頸部能屈伸、側彎與旋轉；頸椎椎體上緣兩側的鉤突與椎間盤側緣形成鉤椎關節', 'Cervical disks are thin but allow free flexion, extension, side bending and rotation of the neck; the uncinate processes on the sides of the upper surface of each cervical body form uncovertebral joints with the disk edges')} :
+      位置: e(`${regionZh}段的椎間盤，位在${zh}椎體與其下一節椎體之間`, `The intervertebral disk below ${en}, one of the ${regionZh === '頸椎' ? 'cervical' : regionZh === '胸椎' ? 'thoracic' : 'lumbar'} disks, lying between its body and the vertebral body below`),
+      ...(regionZh === '頸椎' ? {作用: e('頸椎的椎間盤相對較薄，但活動度大，讓頸部能屈伸、側彎與旋轉；頸椎椎體上緣兩側的鉤突，與上一節椎體下面兩側相接，形成鉤椎關節，椎間盤只延伸到它的內側', 'Cervical disks are thin but allow free flexion, extension, side bending and rotation of the neck; the uncinate processes on the sides of the upper surface of each cervical body meet the sides of the underside of the vertebra above to form the uncovertebral joints, and the disk reaches only as far as their inner side')} :
          regionZh === '胸椎' ? {作用: e('胸椎的椎間盤最薄，且與肋骨相連的胸廓限制了活動，因此胸椎的屈伸與旋轉幅度較小', 'Thoracic disks are the thinnest and the ribs and thoracic cage limit movement, so flexion, extension and rotation are modest')} :
          {作用: e('腰椎的椎間盤最厚，承受最大的體重負荷，使下背部能做較大的屈伸與側彎；是椎間盤突出最常見的部位', 'Lumbar disks are the thickest and carry the largest body-weight load, allowing considerable flexion, extension and side bending in the lower back; this is the commonest site of disk herniation')}),
       組成: base.組成,
@@ -912,7 +912,7 @@ Object.assign(CARD_EXTRAS, {
     ['first', '第一', 'the first', '與胸骨柄形成軟骨結合（不可動關節），位在鎖骨內側端下方；鎖骨下肌與肋鎖韌帶附著於此', 'joins the manubrium by a synchondrosis (an immovable joint) beneath the medial end of the clavicle; subclavius and the costoclavicular ligament attach to it'],
     ['second', '第二', 'the second', '與胸骨柄和胸骨體交界處（胸骨角）兩側的肋凹形成滑膜關節，胸骨角是臨床上數肋骨的起點', 'forms a synovial joint at the notches on either side of the sternal angle (the manubriosternal junction), the clinical starting point for counting ribs'],
     ['third', '第三', 'the third', '與胸骨體上部的肋凹形成滑膜關節', 'forms a synovial joint at a notch on the upper body of the sternum'],
-    ['fourth', '第四', 'the fourth', '與胸骨體的肋凹形成滑膜關節，約平第四肋間，男性乳頭常落在這一高度', 'forms a synovial joint at a notch on the body of the sternum; the male nipple usually lies at about this level'],
+    ['fourth', '第四', 'the fourth', '與胸骨體的肋凹形成滑膜關節，位在第四肋間隙的高度附近，男性乳頭通常落在第四肋間隙', 'forms a synovial joint at a notch on the body of the sternum; the male nipple usually lies at about this level'],
     ['fifth', '第五', 'the fifth', '與胸骨體下部的肋凹形成滑膜關節', 'forms a synovial joint at a notch on the lower body of the sternum'],
     ['sixth', '第六', 'the sixth', '與胸骨體下部的肋凹形成滑膜關節，並與第七肋軟骨以小的關節面相接', 'forms a synovial joint at a notch on the lower body of the sternum and meets the seventh cartilage by a small articular surface'],
     ['seventh', '第七', 'the seventh', '是真肋中最下面也最長的軟骨，與胸骨體最下部及劍突附近形成滑膜關節，下緣參與構成肋弓', 'the lowest and longest cartilage of the true ribs; it forms a synovial joint with the lowest part of the sternal body near the xiphoid process and its lower border helps form the costal margin'],
