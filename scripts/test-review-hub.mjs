@@ -33,6 +33,20 @@ assert.deepEqual(groups.map(g => [g.id, g.structures.map(x => x.id)]), [['gut', 
 assert.deepEqual(R.reviewRound(structures, sections, ['a', 'c', 'd'], 'gut').map(x => x.id), ['a', 'd']);
 assert.deepEqual(R.reviewRound(structures, sections, ['a', 'c', 'd'], 'all').map(x => x.id).sort(), ['a', 'c', 'd']);
 assert.deepEqual(R.reviewRound(structures, sections, ['a'], 'nerves'), []);
+// RH-01: the old 頭頸 lists (before 頭 and 頸 were split) stay on the page: found under both, and solving clears the old list too
+const old = fake(); M.saveMistakes('head-neck:L1', ['h1', 'n1'], old); M.saveMistakes('head:L3', ['h2'], old);
+const oldScan = R.scanReview(old);
+assert.equal(oldScan['head-neck'], undefined, 'no hidden region on the page');
+assert.deepEqual([...oldScan.head].sort(), ['h1', 'h2', 'n1']); assert.deepEqual([...oldScan.neck].sort(), ['h1', 'n1']);
+R.solveEverywhere('head', ['h1'], old);
+assert.deepEqual(M.loadMistakes('head-neck:L1', old), ['n1'], 'solved in 頭: gone from the old list as well');
+// RH-02: a pair is listed without its side
+assert.equal(R.plainName('Left sternocleidomastoid'), 'sternocleidomastoid'); assert.equal(R.plainName('右胸鎖乳突肌'), '胸鎖乳突肌'); assert.equal(R.plainName('Right ventricle of heart'), 'ventricle of heart');
+// groups of a region with a table (頭, 頸): the lessons of the 按類型 map
+const lesson = (key, zh, ids) => ({key, zh, en: key, items: ids.map(id => ({key: id, id, ids: [id]})), ids});
+const byLesson = R.groupReview(structures, sections, ['a', 'c', 'q'], [lesson('nerve-1', '腦神經', ['c']), lesson('bone-1', '顱骨', ['a'])]);
+assert.deepEqual(byLesson.map(g => [g.id, g.label, g.structures.map(x => x.id)]), [['nerve-1', '腦神經', ['c']], ['bone-1', '顱骨', ['a']], ['other', '其他', ['q']]]);
+assert.deepEqual(R.reviewRound(structures, sections, ['a', 'c'], 'bone-1', [lesson('bone-1', '顱骨', ['a'])]).map(x => x.id), ['a']);
 // the address of 「只溫這組」
 assert.equal(R.reviewStartHash('abdomen', 'gut'), '#/learn/abdomen?review=gut'); assert.equal(R.reviewGroupOf('#/learn/abdomen?review=gut'), 'gut'); assert.equal(R.reviewGroupOf('#/learn/abdomen'), null);
 assert.equal(R.REVIEW_HASH, '#/review');
