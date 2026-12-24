@@ -462,3 +462,5 @@
  .top-actions .top-link.quiz-link{width:40px}
  .identity h1{font-size:19px;letter-spacing:-1px}
 }
+/* ZD-06: why 14 structures are hidden when the page opens */
+.hidden-structures .hidden-note{margin:6px 0 4px;font-size:11px;line-height:1.5;color:#5a6672}
