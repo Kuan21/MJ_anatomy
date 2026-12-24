@@ -108,19 +108,19 @@ export default function thoraxNerves(U) {
         tubes: [{pts, r: [.0009, .0007], samples: 30}],
         card: {origin: [en_origin, zh_origin], course: [`Runs down the side of the vertebral bodies, pierces the crus of the diaphragm and ends in the ${ganglion[0]}`, `沿椎體側面下行，穿過橫膈腳，終於${ganglion[1]}`],
           supply: ['Preganglionic sympathetic fibres to the abdominal viscera', '腹腔內臟的交感神經節前纖維']}, refs: []});
-      base('greater splanchnic nerve', '大內臟神經', 'Thoracic sympathetic trunk, ganglia T5–T9', '胸交感神經幹第五至第九胸節', greater, ['coeliac ganglion', '腹腔神經節']);
+      base('greater splanchnic nerve', '大內臟神經', 'Thoracic sympathetic trunk, ganglia T5–T9', '胸交感神經幹第五至第九胸節', greater, ['celiac ganglion', '腹腔神經節']);
       base('lesser splanchnic nerve', '小內臟神經', 'Thoracic sympathetic trunk, ganglia T10–T11', '胸交感神經幹第十至第十一胸節', lesser, ['aorticorenal ganglion', '主動脈腎神經節']);
       base('least splanchnic nerve', '最小內臟神經', 'Thoracic sympathetic trunk, ganglion T12', '胸交感神經幹第十二胸節', least, ['renal plexus (renal ganglion)', '腎神經叢（腎神經節）']);
       const gang = (nm, zh, c, ax, tubes) => out.push({
         name: `${S.w} ${nm}`, zh: `${S.zh}${zh}`, system: 'nervous', kind: 'ganglion',
         geometry: [U.ellipsoid(c, ax[0], ax[1], ax[2])], ...(tubes ? {tubes} : {}),
         card: {origin: ['Prevertebral sympathetic ganglion on the aorta', '主動脈旁的椎前交感神經節'], course: [`Lies at the origin of the ${ax[3]}`, `位於${ax[4]}起始處`], supply: ['Relay for splanchnic nerve fibres to the abdominal viscera', '內臟神經纖維換元後分布到腹腔內臟']}, refs: []});
-      gang('celiac ganglion', '腹腔神經節', gCeliac, [.0058, .0042, .0034, 'coeliac trunk', '腹腔動脈']);
+      gang('celiac ganglion', '腹腔神經節', gCeliac, [.0058, .0042, .0034, 'celiac trunk', '腹腔幹']);
       gang('aorticorenal ganglion', '主動脈腎神經節', gAort, [.0045, .0035, .0030, 'renal artery', '腎動脈']);
       // The superior mesenteric ganglion is joined to the coeliac ganglion above it by the fibres of the coeliac plexus that continue down the front of the aorta to the origin of the
       // superior mesenteric artery (before, the ganglion touched no other nerve: QA NV-04). The strand runs a little lateral of the two arteries, on the front of the aorta.
       const smgLink = [gSma, add(lerp(gSma, gCeliac, .35), P(S.sx * .003, 0, -.001)), add(lerp(gSma, gCeliac, .7), P(S.sx * .002, 0, -.001)), gCeliac];
-      gang('superior mesenteric ganglion', '上腸繫膜神經節', gSma, [.0040, .0032, .0028, 'superior mesenteric artery', '腸繫膜上動脈'], [{pts: smgLink, r: [.0007, .0007], samples: 16}]);
+      gang('superior mesenteric ganglion', '上腸繫膜神經節', gSma, [.0040, .0032, .0028, 'superior mesenteric artery', '上腸繫膜動脈'], [{pts: smgLink, r: [.0007, .0007], samples: 16}]);
       gang('renal ganglion', '腎神經節', gRenal, [.0035, .0028, .0026, 'renal artery near the renal hilum', '腎動脈靠近腎門處']);
     }
   }
@@ -143,7 +143,7 @@ export default function thoraxNerves(U) {
       // It lies behind and to the right of the oesophagus, clear of the aorta, which runs down behind and to the left; the coeliac branch runs down in front of the aorta.
       tubes: [{pts: [ring(c[0], 2.5, R * 1.02), ring(lerp(c[0], c[1], .5), 3.2), ...backTrunk.slice(1)], r: [.0012, .0010], samples: 32},
         {pts: (() => { const e = backTrunk[5], g = G.r.celiac; return [e, add(lerp(e, g, .3), P(-.004, 0, .004)), add(lerp(e, g, .65), P(-.004, 0, .004)), g]; })(), r: [.0009, .0008], samples: 20}],
-      card: {origin: ['Right vagus nerve, mainly, after the oesophageal plexus', '主要來自右側迷走神經，經食道神經叢重組'], course: ['Runs on the back of the oesophagus through the oesophageal hiatus to the abdomen; its coeliac branch runs to the coeliac ganglion', '沿食道後面下行，經食道裂孔入腹腔；腹腔支走到腹腔神經節'], supply: ['Stomach (posterior gastric branches) and the coeliac plexus (coeliac branches)', '胃（後胃支）與腹腔叢（腹腔支）']}, refs: []});
+      card: {origin: ['Right vagus nerve, mainly, after the oesophageal plexus', '主要來自右側迷走神經，經食道神經叢重組'], course: ['Runs on the back of the oesophagus through the oesophageal hiatus to the abdomen; its celiac branch runs to the celiac ganglion', '沿食道後面下行，經食道裂孔入腹腔；腹腔支走到腹腔神經節'], supply: ['Stomach (posterior gastric branches) and the celiac plexus (celiac branches)', '胃（後胃支）與腹腔叢（腹腔支）']}, refs: []});
     // plexus: three interlacing strands wound round the lower oesophagus
     const strand = (phase, turns) => c.map((cc, i) => ring(cc, phase + (i / (c.length - 1)) * turns, R * 1.02));
     out.push({
