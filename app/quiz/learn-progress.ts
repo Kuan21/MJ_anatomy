@@ -97,6 +97,23 @@ export function migrateOnce(region: string, progress: ProgressMap, run: () => Pr
   } catch {return progress;}
 }
 
+const GROUP_MARK = (region: string, scope: string) => `mj-learn-groups:${region}:${scope}`;
+/** The map by kind of a region was recut into anatomical groups (app/quiz/lesson-groups.ts). Progress saved for the old cut (by position) is carried over by item name once per scope (a mark is saved): a lesson of the new cut is passed
+ * when at least PASS_RATE of its items were in passed lessons of the old cut. A new lesson that already has progress (from the older migration of left–right pairs) keeps it. Pure apart from the store. */
+export function migrateGroupsOnce(region: string, scope: string, progress: ProgressMap, run: () => ProgressMap, newKeys: string[], store: Store | null = defaultStore()): ProgressMap {
+  try {
+    if (!store || store.getItem(GROUP_MARK(region, scope))) return progress;
+    let next = progress;
+    if (Object.keys(progress).length) {
+      next = run();
+      for (const k of newKeys) if (progress[k]) next[k] = progress[k];
+      saveProgress(region, next, store);
+    }
+    store.setItem(GROUP_MARK(region, scope), '1');
+    return next;
+  } catch {return progress;}
+}
+
 export function loadUnlockAll(store: Store | null = defaultStore()): boolean {
   return !!read<{unlockAll?: boolean}>(SETTINGS, {}, store).unlockAll;
 }
