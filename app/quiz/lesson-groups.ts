@@ -60,7 +60,7 @@ export const headNeckGroups = (part: 'head' | 'neck'): CategoryGroups => ({
     rest('other-ligaments', '其他韌帶與筋膜', 'Other ligaments and fasciae'),
   ],
   joint: [
-    alone('throat-ligaments', '喉與咽的韌帶', 'Ligaments of the larynx and pharynx', /(cricopharyngeal|cricothyroid|cricotracheal|thyrohyoid|hyoepiglottic|hyo-epiglottic) ligament/),
+    alone('larynx-joints', '喉的關節與關節韌帶', 'Joints and joint ligaments of the larynx', /(cricoarytenoid|cricothyroid|cricopharyngeal|cricotracheal|thyrohyoid|hyoepiglottic|hyo-epiglottic)/),
     g('joints', '關節', 'Joints', /(joint|capsule|disc|ligament)/),
     rest('other-joints', '其他關節', 'Other joints'),
   ],

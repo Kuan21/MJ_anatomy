@@ -101,7 +101,7 @@ assert.deepEqual(fresh, {}, 'no progress, nothing to do');
     ['head', 'ligament', 'check ligament of lateral rectus', 'eye-ligaments'], ['head', 'joint', 'sphenomandibular ligament', 'joints'], ['neck', 'space', 'suboccipital triangle', 'suboccipital'],
     // review of the extended range (the whole range switched on): what the names say is what the group holds
     ['head', 'organ', 'palatopharyngeal arch', 'oral'], ['head', 'organ', 'palatoglossal arch', 'oral'], ['head', 'organ', 'foramen cecum of tongue', 'oral'], ['head', 'organ', 'external nose', 'nose'], ['head', 'bone', 'mental protuberance', 'mandible'], ['head', 'bone', 'mental tubercle', 'mandible'],
-    ['neck', 'joint', 'cricopharyngeal ligament', 'throat-ligaments'], ['neck', 'ligament', 'median thyrohyoid ligament', 'throat-ligaments'], ['neck', 'bone', 'cervical intervertebral disc', 'cervical-spine'], ['neck', 'bone', 'mylohyoid line', 'mandible'], ['head', 'bone', 'sublingual fossa', 'mandible'], ['head', 'bone', 'submandibular fossa', 'mandible'], ['neck', 'bone', 'hyoid bone', 'hyoid-spine'], ['head', 'joint', 'lateral temporomandibular ligament', 'joints'], ['head', 'joint', 'articular disc of temporomandibular joint', 'joints'],
+    ['neck', 'joint', 'cricopharyngeal ligament', 'larynx-joints'], ['neck', 'joint', 'cricoarytenoid joint', 'larynx-joints'], ['neck', 'joint', 'cricothyroid joint', 'larynx-joints'], ['head', 'joint', 'temporomandibular joint', 'joints'], ['neck', 'ligament', 'median thyrohyoid ligament', 'throat-ligaments'], ['neck', 'bone', 'cervical intervertebral disc', 'cervical-spine'], ['neck', 'bone', 'mylohyoid line', 'mandible'], ['head', 'bone', 'sublingual fossa', 'mandible'], ['head', 'bone', 'submandibular fossa', 'mandible'], ['neck', 'bone', 'hyoid bone', 'hyoid-spine'], ['head', 'joint', 'lateral temporomandibular ligament', 'joints'], ['head', 'joint', 'articular disc of temporomandibular joint', 'joints'],
     ['head', 'organ', 'choroid plexus of cerebral hemisphere', 'ventricles'], ['neck', 'nerve', 'superior trunk of brachial plexus', 'brachial'], ['neck', 'nerve', 'sympathetic trunk', 'neck-nerves'],
   ];
   for (const [region, category, name, group] of cases) assert.equal(at(region, category, name), group, `${region} ${category}: ${name} → ${group}`);
@@ -168,4 +168,10 @@ for (const region of ['head', 'neck']) for (const [category, defs] of Object.ent
   assert.equal(C.categoryOf({name: 'Optic nerve (II)', system: 'nervous'}), 'nerve');
   assert.equal(C.categoryOf({name: 'Cricopharyngeal ligament', system: 'joint'}), 'joint', 'a structure of the joint system stays in the joint category (test-quiz-joints)');
   assert.ok(G.LESSON_GROUPS.neck.nerve.some(d => d.zh === '臂神經叢') && !G.LESSON_GROUPS.neck.nerve.some(d => !d.rest && d.zh === '其他神經'));
+}
+
+// no two groups of the lessons carry the same name, whichever category they are in (the names of the lessons are never repeated)
+for (const region of ['head', 'neck']) {
+  const names = Object.values(G.LESSON_GROUPS[region]).flat().map(d => d.zh);
+  assert.deepEqual(names.filter((n, i) => names.indexOf(n) !== i), [], `${region}: no group name is used twice`);
 }
