@@ -834,7 +834,7 @@
 
 （全部完整）
 
-### 頭頸器官構造：82 / 100 項資料完整
+### 頭頸器官構造：84 / 100 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明
@@ -852,8 +852,6 @@
 - 上排中門齒（upper central incisor tooth）：缺 說明
 - 上排側門齒（upper lateral incisor tooth）：缺 說明
 - 上排犬齒（upper canine tooth）：缺 說明
-- 睫狀冠（corona ciliaris）：缺 說明
-- 淚湖（lacrimal lake）：缺 說明
 
 ### 關節構造：5 / 6 項資料完整
 
@@ -967,7 +965,7 @@
 
 （全部完整）
 
-### 頭頸器官構造：82 / 100 項資料完整
+### 頭頸器官構造：84 / 100 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明
@@ -985,8 +983,6 @@
 - 上排中門齒（upper central incisor tooth）：缺 說明
 - 上排側門齒（upper lateral incisor tooth）：缺 說明
 - 上排犬齒（upper canine tooth）：缺 說明
-- 睫狀冠（corona ciliaris）：缺 說明
-- 淚湖（lacrimal lake）：缺 說明
 
 ### 關節構造：5 / 6 項資料完整
 
@@ -1100,7 +1096,7 @@
 
 （全部完整）
 
-### 頭頸器官構造：82 / 100 項資料完整
+### 頭頸器官構造：84 / 100 項資料完整
 
 - 上顎牙齦（Gingiva of upper jaw）：缺 說明
 - 下顎牙齦（Gingiva of lower jaw）：缺 說明
@@ -1118,8 +1114,6 @@
 - 上排中門齒（upper central incisor tooth）：缺 說明
 - 上排側門齒（upper lateral incisor tooth）：缺 說明
 - 上排犬齒（upper canine tooth）：缺 說明
-- 睫狀冠（corona ciliaris）：缺 說明
-- 淚湖（lacrimal lake）：缺 說明
 
 ### 關節構造：5 / 6 項資料完整
 
@@ -1229,20 +1223,10 @@
 - 卵巢靜脈（ovarian vein）：缺 主要分支
 - 淺旋髂靜脈（superficial circumflex iliac vein）：缺 主要分支
 
-### 腹盆器官構造：63 / 78 項資料完整
+### 腹盆器官構造：73 / 78 項資料完整
 
-- 胰臟（Pancreas）：缺 說明
-- 胰管（Pancreatic duct）：缺 說明
-- 脾臟（Spleen）：缺 說明
-- 升結腸（Ascending colon）：缺 說明
-- 降結腸（Descending colon）：缺 說明
-- 游離結腸帶（Taenia libera）：缺 說明
-- 橫結腸（Transverse colon）：缺 說明
 - 迴腸（Ileum）：缺 說明
 - 空腸（Jejunum）：缺 說明
-- 腎上腺（adrenal gland）：缺 說明
-- 腎臟（kidney）：缺 說明
-- 小腸繫膜（Mesentery of small intestine）：缺 說明
 - 腹直肌鞘（Rectus sheath）：缺 說明
 - 主動脈裂孔（Aortic hiatus）：缺 說明
 - 肝（Liver）：缺 資料卡
@@ -1298,10 +1282,8 @@
 - 卵巢靜脈（ovarian vein）：缺 主要分支
 - 子宮靜脈（uterine vein）：缺 來源、走向、主要分支、引流範圍
 
-### 腹盆器官構造：68 / 81 項資料完整
+### 腹盆器官構造：70 / 81 項資料完整
 
-- 直腸（Rectum）：缺 說明
-- 尿道（Urethra）：缺 說明
 - 陰蒂頭（Glans of clitoris）：缺 說明
 - 陰蒂體（Body of clitoris）：缺 說明
 - 陰蒂腳（crus of clitoris）：缺 說明
