@@ -35,7 +35,7 @@ const nearest = (nodes, p, ids) => { let best = -1, d = Infinity; for (const i o
 export function buildNetwork(data, meshesOf) {
   const nodes = [], adj = [], owner = [], partOf = [], V = data.vessels, index = new Map(V.map((v, i) => [v.name, i]));
   const report = {vessels: V.length, joined: 0, gaps: [], disagree: [], turns: [], moved: [], unsure: [], missing: [], unreached: [], copies: [], thin: [], flank: []};
-  const skeletons = new Map(), load = name => { if (!skeletons.has(name)) skeletons.set(name, meshesOf(name).flatMap(m => shellsOf(skeletonOf(m)).map(s => ({id: m.id, ...s}))).filter(s => s.nodes.length)); return skeletons.get(name); };
+  const skeletons = new Map(), load = name => { if (!skeletons.has(name)) skeletons.set(name, meshesOf(name).flatMap(m => shellsOf(skeletonOf(m)).map(s => ({id: m.id, ...(m.alias ? {alias: m.alias} : {}), ...s}))).filter(s => s.nodes.length)); return skeletons.get(name); };
   const add = (a, b) => { const w = dist(nodes[a].p, nodes[b].p); adj[a].push([b, w]); adj[b].push([a, w]); };
   const parts = V.map((v, vi) => {
     const list = load(v.name).slice().sort((a, b) => b.nodes.length - a.nodes.length), kept = [];
@@ -114,7 +114,7 @@ export function buildNetwork(data, meshesOf) {
     // a loose piece that lies right beside the vessel one step higher belongs there
     if (spreads(v) && inside.length) { const high = ancestors(vi).filter(n => !inside.includes(V[n].name)).flatMap(n => parts[n].flatMap(idsOf)), ends = loose.flatMap(g => g.flatMap(leavesOf)); near.push(...high.filter(t => ends.some(e => dist(nodes[t].p, nodes[e].p) - nodes[t].r < .006))); }
     // the neighbour of a vessel that leaves the region is only looked at; without a mesh of it, its partner of the other side is, mirrored
-    const beyond = inside.length ? [] : outside.flatMap(n => { const own = load(n); if (own.length) return own.flatMap(s => s.pts); const other = n.replace(/\b(Left|Right|left|right)\b/, w => ({Left: 'Right', Right: 'Left', left: 'right', right: 'left'})[w]); return other === n ? [] : load(other).flatMap(s => s.pts.map(([x, y, z]) => [-x, y, z])); }).filter((_, k) => k % 3 === 0);
+    const beyond = inside.length ? [] : outside.flatMap(n => { const own = load(n); if (own.length) return own.flatMap(s => s.pts); const other = n.replace(/\b(Left|Right|left|right)\b/, w => ({Left: 'Right', Right: 'Left', left: 'right', right: 'left'})[w]); return other === n ? [] : load(other).flatMap(s => s.pts.map(([x, y, z]) => [-x, y, z])); }).concat(/* `beside`: a structure that runs where the vessel leaves for one the model does not have; looked at only to tell the ends apart */ inside.length ? [] : (v.beside ?? []).flatMap(n => load(n).flatMap(s => s.pts))).filter((_, k) => k % 3 === 0);
     while (loose.length) {
       let best = null;
       for (const g of loose) {
@@ -166,7 +166,7 @@ export function buildNetwork(data, meshesOf) {
   for (const c of cross) edges.push(...c);
   for (const l of links) edges.push(...l);
   const network = {version: 1, region: data.region, label: data.label,
-    vessels: V.map((v, i) => ({name: v.name, kind: v.kind, parts: [...new Set([...parts[i].flatMap(p => [p.id, ...(p.also ?? [])]), ...(v.copies ?? []).flatMap(n => meshesOf(n).map(m => m.id))])], ...(border[i] ? {border: true} : {}), ...(v.kind === 'vein' && v.distributes ? {portal: true} : {}), ...(v.variation ? {variation: v.variation} : {}), ...(v.through ? {through: {organ: v.through.organ, to: v.through.to.map(n => index.get(n)).filter(n => n !== undefined)}} : {})})),
+    vessels: V.map((v, i) => ({name: v.name, kind: v.kind, parts: [...new Set([...parts[i].flatMap(p => [p.id, ...(p.also ?? [])]), ...load(v.name).flatMap(s => s.alias ?? []), ...(v.copies ?? []).flatMap(n => meshesOf(n).map(m => m.id))])], ...(border[i] ? {border: true} : {}), ...(v.kind === 'vein' && v.distributes ? {portal: true} : {}), ...(v.variation ? {variation: v.variation} : {}), ...(v.zh ? {zh: v.zh} : {}), ...(v.through ? {through: {organ: v.through.organ, to: v.through.to.map(n => index.get(n)).filter(n => n !== undefined)}} : {})})),
     nodes: nodes.flatMap(x => [...x.p, x.r].map(n => Math.round(n * 1e4))), owner, edges, open: links.length, gaps: report.gaps};
   return {network, report};
 }

@@ -21,7 +21,9 @@ if (files.length) {
   for (const p of atlas.parts) if (p.kind !== 'region' && p.kind !== 'landmark') (byName.get(p.name) ?? byName.set(p.name, []).get(p.name)).push(p);
   // the small shifts the viewer applies when it loads a mesh (app/scene.tsx): the centreline must run in the vessel as it is drawn
   const [{shiftHilumPart}, {shiftIvcPart}, {shiftSubclavianPart}] = await Promise.all(['renal-hilum-shift', 'ivc-shift', 'subclavian-shift'].map(m => quizModule(`app/biomechanics-v2/${m}.ts`)));
-  const meshesOf = name => (byName.get(name) ?? []).map(p => { const g = geometry(p), positions = Float32Array.from(g.positions); for (const s of [shiftSubclavianPart, shiftHilumPart, shiftIvcPart]) s(p.id, positions); return {id: p.id, positions, indices: g.indices}; });
+  // the carotids and the internal jugular veins are drawn from a model of their own (app/biomechanics-v2/neck-vessels.ts), which takes the place of the atlas meshes; its mesh names serve as part ids
+  const {neckVesselMeshes} = await import('./blood-flow/neck.mjs'), neck = await neckVesselMeshes(root);
+  const meshesOf = name => neck.get(name) ?? (byName.get(name) ?? []).map(p => { const g = geometry(p), positions = Float32Array.from(g.positions); for (const s of [shiftSubclavianPart, shiftHilumPart, shiftIvcPart]) s(p.id, positions); return {id: p.id, positions, indices: g.indices}; });
   for (const f of files) {
     const data = JSON.parse(fs.readFileSync(path.join(dataDir, f), 'utf8')), problems = dataProblems(data);
     if (problems.length) { bad += problems.length; console.error(`${data.region}: ${problems.length} problems in the joints`); for (const p of problems.slice(0, 20)) console.error('  ' + p); continue; }

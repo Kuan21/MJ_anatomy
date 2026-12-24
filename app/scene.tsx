@@ -1305,7 +1305,7 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
   };
   // Blood-flow animation (app/blood-flow): the code is fetched when it is first switched on; while it is off or paused it costs nothing and asks for no frame.
   type FlowOverlay=import('./blood-flow/overlay').FlowOverlay;let flow:FlowOverlay|null=null,nerveFlow:FlowOverlay|null=null,flowAsked=false,flowSeen:SceneState|null=null;
-  const partShown=(id:string)=>{const i=partIndexById.get(id);return i!==undefined&&data[i*4+3]>.5&&!!pickers[i];};   // on screen: switched on and its package has arrived
+  const partShown=(id:string)=>{const neck=cervicalVessels.rows.find(r=>r.mesh.name===id);if(neck)return neck.mesh.visible;const i=partIndexById.get(id);return i!==undefined&&data[i*4+3]>.5&&!!pickers[i];};   // on screen: switched on and its package has arrived
   let nervesShown=new Set<string>();const nerveShown=(id:string)=>nervesShown.has(id)||partShown(id);
   let flowCheck=0;
   const updateFlow=(dt:number)=>{

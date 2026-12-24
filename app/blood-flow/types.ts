@@ -22,6 +22,10 @@ export interface FlowVessel {
   variation?: Text2;
   /** Other structure names of the site drawn with the same mesh: one flow for all of them. */
   copies?: string[];
+  /** a structure that runs where the vessel leaves for one the model does not have (cavernous sinus): only tells its two ends apart */
+  beside?: string[];
+  /** Chinese name, for a vessel that is no part of the body model of its own (external carotid arteries) */
+  zh?: string;
   /** false: the joint is known to be open in the model. The builder measures every joint as well; it never closes one. */
   connected: boolean;
   gap?: {side: 'upstream' | 'downstream'; with: string; reason: string}[];

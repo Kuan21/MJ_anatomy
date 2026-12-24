@@ -50,9 +50,9 @@ export function useBloodFlow(parts:Part[]|undefined,state:SceneState,setState:(f
  // the vessels of this region, the bones of the view and the organs (see-through): a vessel outside the region would look as if its blood stood still
  useEffect(()=>{
   if(!network||!parts||!before.current||!kind)return;const from=before.current.focusParts,near=from?new Set(from):null,vessels=network.vessels.flatMap(v=>v.parts),bones=parts.filter(p=>p.system==='skeletal'&&(!near||near.has(p.id))).map(p=>p.id);
-  // with the nerves on, the bones step back too; the nerves are those of the region that have a direction
+  // the skull would hide the vessels inside it, so the bones of the head are always see-through; with the nerves on, the bones of every region step back too; the nerves are those of the region that have a direction
   const known=withNerves&&nerveNet?new Set(nerveNet.vessels.flatMap(v=>v.parts)):null,nerves=known?(regionNerves?.ids??[]).filter(id=>known.has(id)):[];
-  const ids=[...bones,...vessels,...nerves,...(withOrgans?organs:[])],faded=[...(before.current.fadedParts??[]),...(withNerves?bones:[]),...(withOrgans?organs:[])];
+  const ids=[...bones,...vessels,...nerves,...(withOrgans?organs:[])],faded=[...(before.current.fadedParts??[]),...(withNerves||network.region==='head'?bones:[]),...(withOrgans?organs:[])];
   shown.current=ids;const nerveFilter=withNerves?regionNerves?.filter:before.current.nerveFilter;setState(s=>({...s,nerveFilter,focusParts:ids,flowVessels:vessels,flowOrgans:withOrgans?organs:undefined,fadedParts:faded.length?faded:undefined,visible:[...flowVisible(kind,!!withOrgans),...(withNerves?['nervous' as const]:[])]}));
  },[network,parts,organs,regionNerves,kind,withOrgans,withNerves,nerveNet]);
  const clear=()=>{before.current=null;shown.current=undefined;setUi(null);setLoaded(null);};
@@ -69,7 +69,7 @@ export function useBloodFlow(parts:Part[]|undefined,state:SceneState,setState:(f
   if((next.kind&&next.kind!==u.kind)||(next.nerves!==undefined&&next.nerves!==u.nerves)){to.restart=u.restart+1;const v=network?.vessels.find(x=>x.name===u.start);if(v&&next.kind!=='both'&&v.kind!==next.kind)to.start=undefined;}
   return to;
  });
- const labels=useMemo(()=>{if(!network||!parts)return undefined;const byId=new Map(parts.map(p=>[p.id,p]));return network.vessels.map(v=>{const p=v.parts.map(id=>byId.get(id)).find(Boolean);return {en:v.name,zh:p?zhOfPart(p):''};});},[network,parts]);
+ const labels=useMemo(()=>{if(!network||!parts)return undefined;const byId=new Map(parts.map(p=>[p.id,p]));return network.vessels.map(v=>{const p=v.parts.map(id=>byId.get(id)).find(Boolean);return {en:v.name,zh:v.zh??(p?zhOfPart(p):'')};});},[network,parts]);
  // once per run and only when everything has arrived: a slow device is shown the arteries alone (fewer vessels to draw); the reader can take the veins back
  const slow=useRef(()=>{});slow.current=()=>setUi(u=>u&&!u.eased?{...u,eased:true,...(u.kind==='both'&&!u.start?{kind:'artery' as const,restart:u.restart+1}:{})}:u);
  const onSlow=useRef(()=>slow.current()).current;
@@ -95,7 +95,7 @@ export function BloodFlowControls({flow,parts,selected,sex,moving,sheet=false}:{
  const {ui,network,change}=flow;
  const [open,setOpen]=useState(false);
  const byId=useMemo(()=>new Map(parts.map(p=>[p.id,p])),[parts]);
- const rows=useMemo(()=>network?network.vessels.map((v,i)=>{const p=v.parts.map(id=>byId.get(id)).find(Boolean);return {i,v,zh:p?zhOfPart(p):v.name};}).filter(r=>r.v.parts.length):[],[network,byId]);
+ const rows=useMemo(()=>network?network.vessels.map((v,i)=>{const p=v.parts.map(id=>byId.get(id)).find(Boolean);return {i,v,zh:v.zh??(p?zhOfPart(p):v.name)};}).filter(r=>r.v.parts.length):[],[network,byId]);
  if(!ui)return null;
  const zhOf=(name:string)=>rows.find(r=>r.v.name===name)?.zh??name;
  const picked=rows.find(r=>selected.some(id=>r.v.parts.includes(id))&&(ui.kind==='both'||r.v.kind===ui.kind)),start=ui.start?rows.find(r=>r.v.name===ui.start):undefined;
@@ -110,7 +110,7 @@ export function BloodFlowControls({flow,parts,selected,sex,moving,sheet=false}:{
   <label className="flow-switch"><span><b>{ui.nerves?'神經名稱':'血管名稱'}</b><small lang="en">{ui.nerves?'Nerve names':'Vessel names'}</small></span><input type="checkbox" role="switch" checked={ui.names} onChange={e=>change({names:e.target.checked})} aria-label={`在 3D 畫面顯示${ui.nerves?'神經':'血管'}名稱`}/></label>
   <label className="flow-pick"><span>由哪裡開始</span><select value={ui.start??''} onChange={e=>change({start:e.target.value||undefined,restart:ui.restart+1,playing:true})}><option value="">整個區域</option>{(['artery','vein'] as const).filter(k=>ui.kind==='both'||ui.kind===k).map(k=><optgroup key={k} label={k==='artery'?'動脈 Arteries':'靜脈 Veins'}>{rows.filter(r=>r.v.kind===k).map(r=><option key={r.i} value={r.v.name}>{r.zh}　{r.v.name}</option>)}</optgroup>)}</select></label>
   {picked&&picked.v.name!==ui.start&&<button type="button" className="flow-from" onClick={()=>change({start:picked.v.name,restart:ui.restart+1,playing:true})}><span>由所選血管開始：{picked.zh}</span><small lang="en">{picked.v.name}</small></button>}
-  {start&&!start.v.parts.some(id=>{const p=byId.get(id);return !!p&&matchesSex(p,sex);})&&<p className="flow-note" role="status">這條血管只屬於男性或女性：請先在 Organs → 生殖系統選「男」或「女」，才會顯示。</p>}
+  {start&&start.v.parts.some(id=>byId.has(id))&&!start.v.parts.some(id=>{const p=byId.get(id);return !!p&&matchesSex(p,sex);})&&<p className="flow-note" role="status">這條血管只屬於男性或女性：請先在 Organs → 生殖系統選「男」或「女」，才會顯示。</p>}
   {start?.v.variation&&<p className="flow-note">起點有變異：{start.v.variation.zh}</p>}
   {ui.eased&&<p className="flow-note" role="status">裝置較慢，已自動減少重畫次數，並由總覽改為只看動脈；要看靜脈可再選「總覽」或「靜脈」。</p>}
   {moving&&<p className="flow-note" role="status">關節活動或分解顯示時暫停顯示血流，回到原位後恢復。</p>}
