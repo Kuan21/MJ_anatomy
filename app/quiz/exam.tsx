@@ -3,7 +3,7 @@ import {AlertCircle, ArrowLeft, ArrowRight, Check, Target, X} from 'lucide-react
 import {FOCUS_COUNT_EXAM, QUIZ_CATEGORIES, QUIZ_REGIONS, categoryOf, learnHashOf, type QuizCatalogue, type QuizRegionId, type QuizStructure} from './catalogue';
 import {ModeNav} from './mode-nav';
 import {addHistory} from '../study-records/store';
-import {CategoryPicker, RegionPicker, toggleRegionIn, toggleSectionIn} from './setup-parts';
+import {CategoryPicker, ExtendedToggle, RegionPicker, toggleRegionIn, toggleSectionIn} from './setup-parts';
 import {EXAM_DEFAULTS, EXAM_LIMITS, clock, loadExamSetup, saveExamSetup, remainingSeconds, withSide, type ExamSetup} from './exam-setup';
 import {composeExam, difficultyMap, examEligible, needsSide, onePerPair, type Difficulty, type ExamQuestion} from './exam-difficulty';
 import {settingsFor} from './setup';
@@ -13,7 +13,9 @@ import {addMistakes, scopeOf} from './mistakes';
 import {QuizScene} from './parts';
 import {HandCompare, HandwritingPad, WritingSwitch, GRADE_LABEL, InkThumb, useWritingMode, type PadHandle} from './handwriting-ui';
 import {boardHint, boardLines, formatScore, gradeScore, saveInk, type HandGrade} from './handwriting';
-import {fetchCatalogue} from './use-catalogue';
+import {fetchCatalogue, useCatalogues} from './use-catalogue';
+import {sumExtGroupCounts} from './ext-group-counts';
+import {isGroupedRegion} from './extended-groups';
 import {preloadQuestions, type QuizView} from './viewer';
 import './quiz.css';
 
@@ -36,6 +38,8 @@ export default function ExamPage() {
   useEffect(() => {saveExamSetup(setup);}, [setup]);
   const chosen = Object.keys(setup.regions) as QuizRegionId[];
   const update = (patch: Partial<ExamSetup>) => setSetup(s => ({...s, ...patch}));
+  // the groups of the extended range that hold no question in the chosen regions are not listed (the same counts as in Learn and Quiz)
+  const extChosen = chosen.filter(isGroupedRegion), {loaded: extLoaded} = useCatalogues(extChosen);
 
   const begin = async () => {
     setProblem(''); setPhase('loading');
@@ -44,7 +48,7 @@ export default function ExamPage() {
       await Promise.all(chosen.map(async id => {loaded[id] = await fetchCatalogue(id);}));
       const pool: ExamQuestion[] = [];
       for (const id of chosen) {
-        const cat = loaded[id]!, levels = difficultyMap(cat, id), mine = {...setup, level: 3 as const, side: 'both' as const, scope: 'all' as const, /* the exam asks the default range only: 「延伸範圍」 (settings.extended, see questionPool) is never on here */ extended: false, language: 'any' as const, needSide: true};
+        const cat = loaded[id]!, levels = difficultyMap(cat, id), mine = {...setup, level: 3 as const, side: 'both' as const, scope: 'all' as const, /* 「延伸範圍」 as one switch (settings.extended, see questionPool) is never on here; the head and neck groups (extendedGroups) are the only extended structures the exam can add, all off by default */ extended: false, extendedGroups: setup.extendedGroups, language: 'any' as const, needSide: true};
         for (const s of namingPool(cat, settingsFor(mine as never, id)).filter(examEligible)) pool.push({region: id, structure: s, difficulty: levels.get(s.id) ?? 'medium'});
       }
       if (!pool.length) {setProblem('選定的範圍沒有可出的題目，請調整區域或內容類型。'); setPhase('setup'); return;}
@@ -113,7 +117,8 @@ export default function ExamPage() {
         </fieldset>
         {problem && <div className="quiz-error" role="alert">{problem}</div>}
         </div>
-        <p className="setup-extended-note">模擬考試只出預設範圍的構造（Quiz 設定頁的「包括延伸範圍」不影響考試）。</p>
+        <ExtendedToggle regions={chosen} checked={false} onChange={() => undefined} groups={setup.extendedGroups} onGroups={extendedGroups => update({extendedGroups})} counts={sumExtGroupCounts(extChosen.map(id => extLoaded[id]))} groupsOnly/>
+        <p className="setup-extended-note">模擬考試只出預設範圍的構造；頭、頸另可個別加入延伸範圍的分組（預設全關）。</p>
         <div className="quiz-start-row"><div className="exam-start-fields"><label className="exam-field"><span>題數（站數）</span><input className="exam-number" type="number" inputMode="numeric" min={EXAM_LIMITS.count[0]} max={EXAM_LIMITS.count[1]} value={setup.count} aria-label="題數" onChange={e => update({count: Math.round(Number(e.target.value)) || 0})} onBlur={() => update({count: Math.min(EXAM_LIMITS.count[1], Math.max(EXAM_LIMITS.count[0], setup.count || EXAM_DEFAULTS.count))})}/><small className="exam-hint">預設 {EXAM_DEFAULTS.count} 題</small></label><label className="exam-field"><span>每題秒數</span><input className="exam-number" type="number" inputMode="numeric" min={EXAM_LIMITS.seconds[0]} max={EXAM_LIMITS.seconds[1]} value={setup.seconds} aria-label="每題秒數" onChange={e => update({seconds: Math.round(Number(e.target.value)) || 0})} onBlur={() => update({seconds: Math.min(EXAM_LIMITS.seconds[1], Math.max(EXAM_LIMITS.seconds[0], setup.seconds || EXAM_DEFAULTS.seconds))})}/><small className="exam-hint">預設 {EXAM_DEFAULTS.seconds} 秒</small></label><label className="quiz-context-toggle setup-remember exam-remember"><input type="checkbox" checked={setup.remember} onChange={e => update({remember: e.target.checked})}/>記住這次的設定</label></div><div className="quiz-start-text">
           <p className="quiz-pool-note" role="status">{chosen.length ? `已選 ${chosen.length} 個區域，共 ${setup.count} 題，每題 ${setup.seconds} 秒（約 ${clock(setup.count * setup.seconds)}）` : '請先選擇至少一個區域。'}</p>
         </div>

@@ -6,6 +6,8 @@ import {ModeNav} from './mode-nav';
 import {CategoryPicker, ExtendedToggle, RegionPicker, toggleRegionIn, toggleSectionIn} from './setup-parts';
 import {namingPool} from './level2';
 import {useCatalogues} from './use-catalogue';
+import {sumExtGroupCounts} from './ext-group-counts';
+import {isGroupedRegion} from './extended-groups';
 import {useLetterSettings} from './letters-ui';
 import './quiz.css';
 
@@ -86,7 +88,7 @@ export default function QuizSetupPage() {
         </fieldset>
         {failed.length > 0 && <div className="quiz-error" role="alert">{failed.map(id => QUIZ_REGIONS[id].label).join('、')}的題庫未能載入。<button data-slot="quiz-button" onClick={reload}>重新載入</button></div>}
           </div>
-        <ExtendedToggle regions={chosen} checked={setup.extended === true} onChange={extended => update({extended})}/>
+        <ExtendedToggle regions={chosen} checked={setup.extended === true} onChange={extended => update({extended})} groups={setup.extendedGroups} onGroups={extendedGroups => update({extendedGroups})} counts={sumExtGroupCounts(chosen.filter(isGroupedRegion).map(id => loaded[id]))}/>
         <div className="quiz-start-row"><div className="quiz-start-text">
           <p className={`quiz-pool-note quiz-scope-count ${total || !chosen.length ? '' : 'is-empty'}`} role="status" aria-live="polite" data-count={total}>{!chosen.length ? '請先選擇至少一個區域。' : waiting ? '正在準備題庫…' : total ? <>此範圍共 <b>{total}</b> 題，本回抽 <b>{asked}</b> 題</> : `此範圍暫無題目，請調整區段、內容類型或左右側${!setup.extended && chosen.some(id => EXTENDED_NOTE[id]) ? '，或勾選「包括延伸範圍」' : ''}。`}</p>
           {!setup.categories.length && <p className="quiz-start-warn"><AlertCircle size={13}/> 請至少選一種內容類型。</p>}</div>
