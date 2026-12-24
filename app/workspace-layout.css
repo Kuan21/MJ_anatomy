@@ -462,6 +462,8 @@
  .top-actions .top-link.quiz-link{width:40px}
  .identity h1{font-size:19px;letter-spacing:-1px}
 }
+/* ZD-06: why 14 structures are hidden when the page opens */
+.hidden-structures .hidden-note{margin:6px 0 4px;font-size:11px;line-height:1.5;color:#5a6672}
 /* ZD-07: the mock exam has its own entrance on the home page (學習 · Quiz · 模擬考試 side by side). The row is 330 px wide (same edges as the card below), so on desktop and iPad the three study links share the free width and show words only; on a phone they stay round icons. */
 @media(min-width:768px){
  .top-actions{gap:6px}
