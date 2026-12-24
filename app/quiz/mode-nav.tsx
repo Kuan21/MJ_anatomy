@@ -1,6 +1,7 @@
 import {EXAM_HASH, LEARN_HUB_HASH} from './catalogue';
+import {REVIEW_HASH} from './review-hub';
 
-export type StudyMode = 'learn' | 'quiz' | 'exam' | 'records';
+export type StudyMode = 'learn' | 'quiz' | 'exam' | 'review' | 'records';
 /** 學習記錄: history of Quiz runs and mock exams, export and import (kept in this browser). */
 export const RECORDS_HASH = '#/records';
 /** The three separate entrances: learn (guided lessons), Quiz (checking yourself) and the mock exam (hardest). The exam entrance is only live once the exam page exists. */
@@ -13,6 +14,7 @@ export const STUDY_MODES: {id: StudyMode; label: string; english: string; hash: 
 export function ModeNav({current}: {current: StudyMode}) {
   return <nav className="mode-nav" aria-label="學習模式">
     {STUDY_MODES.map(m => <a key={m.id} className={`mode-nav-link mode-${m.id}`} href={m.hash} aria-current={m.id === current ? 'page' : undefined} title={m.note}>{m.label}</a>)}
+    <a className="mode-nav-link mode-review" href={REVIEW_HASH} aria-current={current === 'review' ? 'page' : undefined} title="只溫答錯、用過提示或需要重溫的構造">我要溫</a>
     <a className="mode-nav-link mode-records" href={RECORDS_HASH} aria-current={current === 'records' ? 'page' : undefined} title="做過的 Quiz 與模擬考試、匯出與匯入記錄">記錄</a>
   </nav>;
 }
