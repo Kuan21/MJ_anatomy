@@ -6105,15 +6105,15 @@ Object.assign(CARD_EXTRAS, {
   'ascending colon': {
     位置: e('大腸右側的垂直段，長約十二至十五公分，從盲腸上端在右髂窩起，沿右側腹壁上行到肝右葉下方的結腸右曲（肝曲）；腹膜只覆蓋前面與兩側，屬腹膜後位', 'The vertical right-hand part of the large intestine, about 12–15 cm long, rising from the upper end of the caecum in the right iliac fossa along the right side of the abdomen to the right colic (hepatic) flexure under the right lobe of the liver; peritoneum covers only its front and sides, so it is retroperitoneal'),
     組成: e('壁外有三條結腸帶、結腸袋與腹膜脂垂；黏膜無絨毛，有許多杯狀細胞與隱窩，主要功能是吸收水分與電解質', 'The wall has three taeniae coli, haustra and epiploic appendages; the mucosa has no villi but many crypts and goblet cells, and its main task is absorbing water and electrolytes'),
-    毗鄰: e('後方有腰方肌、腸骨肌、右腎與髂腹下、髂腹股溝神經；前方鄰前腹壁與大網膜；內側為小腸襻；外側有右結腸旁溝', 'Behind lie quadratus lumborum, iliacus, the right kidney and the iliohypogastric and ilioinguinal nerves; in front are the anterior abdominal wall and greater omentum; medially are loops of small bowel and laterally the right paracolic gutter'),
+    毗鄰: e('後方有腰方肌、髂肌、右腎與髂腹下、髂腹股溝神經；前方鄰前腹壁與大網膜；內側為小腸襻；外側有右結腸旁溝', 'Behind lie quadratus lumborum, iliacus, the right kidney and the iliohypogastric and ilioinguinal nerves; in front are the anterior abdominal wall and greater omentum; medially are loops of small bowel and laterally the right paracolic gutter'),
     血液供應: e('腸繫膜上動脈的迴結腸動脈與右結腸動脈；靜脈對應注入腸繫膜上靜脈', 'The ileocolic and right colic branches of the superior mesenteric artery; the veins drain correspondingly into the superior mesenteric vein'),
-    神經支配: e('交感纖維來自腹腔叢與腸繫膜上叢，副交感來自迷走神經；結腸右曲以後的部分改由骨盆內臟神經供應', 'Sympathetic fibres from the coeliac and superior mesenteric plexuses and parasympathetic fibres from the vagus; the part beyond the left colic flexure is supplied by the pelvic splanchnic nerves'),
+    神經支配: e('交感纖維來自腹腔叢與腸繫膜上叢，副交感來自迷走神經；迷走神經的支配到橫結腸近側三分之二為止，骨盆內臟神經的支配要到橫結腸遠側三分之一才開始', 'Sympathetic fibres from the coeliac and superior mesenteric plexuses and parasympathetic fibres from the vagus; the vagal supply ends at the proximal two-thirds of the transverse colon, and the pelvic splanchnic supply begins only in its distal third'),
   },
   'transverse colon': {
     位置: e('從結腸右曲橫過上腹到左側的結腸左曲，長約五十公分，是大腸最長且最活動的一段，常下垂成弓形，有時低到骨盆入口；為腹膜內位器官', 'Runs from the right colic flexure across the upper abdomen to the left colic flexure, about 50 cm long, the longest and most mobile part of the large intestine, often sagging in an arch and sometimes reaching the pelvic brim; it is intraperitoneal'),
     組成: e('由橫結腸繫膜懸吊在後腹壁，繫膜根沿胰的前面橫過；前面連大網膜（胃結腸韌帶）；有三條結腸帶與腹膜脂垂', 'Suspended from the posterior abdominal wall by the transverse mesocolon, whose root crosses the front of the pancreas; the greater omentum hangs from it (gastrocolic ligament); it has three taeniae coli and epiploic appendages'),
     毗鄰: e('上方鄰肝、膽囊、胃大彎與脾；下方鄰小腸襻；後方有十二指腸降部、胰與左腎；前方貼大網膜與前腹壁', 'Above lie the liver, gallbladder, greater curvature of the stomach and spleen; below are loops of small bowel; behind are the descending duodenum, pancreas and left kidney; in front are the greater omentum and anterior abdominal wall'),
-    血液供應: e('前三分之二由腸繫膜上動脈的中結腸動脈供應，後三分之一由腸繫膜下動脈的左結腸動脈供應，兩者在脾曲附近吻合，邊緣動脈沿腸緣相連', 'The proximal two-thirds are supplied by the middle colic artery from the superior mesenteric artery and the distal third by the left colic artery from the inferior mesenteric; they anastomose near the splenic flexure through the marginal artery'),
+    血液供應: e('近側（右側）三分之二由腸繫膜上動脈的中結腸動脈供應，遠側（左側）三分之一由腸繫膜下動脈的左結腸動脈供應，兩者在脾曲附近吻合，邊緣動脈沿腸緣相連', 'The proximal two-thirds are supplied by the middle colic artery from the superior mesenteric artery and the distal third by the left colic artery from the inferior mesenteric; they anastomose near the splenic flexure through the marginal artery'),
     神經支配: e('近側三分之二由迷走神經與腸繫膜上叢的交感纖維支配，遠側三分之一由骨盆內臟神經與腸繫膜下叢支配', 'The proximal two-thirds are supplied by the vagus and sympathetic fibres from the superior mesenteric plexus, the distal third by the pelvic splanchnic nerves and the inferior mesenteric plexus'),
   },
   'descending colon': {
@@ -6125,8 +6125,8 @@ Object.assign(CARD_EXTRAS, {
   },
   'rectum': {
     位置: e('大腸的末段，約十二至十五公分，在第三薦椎高度續接乙狀結腸，順薦骨前面的凹面下行，穿過骨盆底續接肛管；上段的前面與兩側有腹膜覆蓋，中段只有前面被腹膜覆蓋，下段在腹膜外', 'The last part of the large intestine, about 12–15 cm long, beginning at S3 as the continuation of the sigmoid colon, following the concavity of the sacrum and passing through the pelvic floor to become the anal canal; its upper part is covered by peritoneum in front and at the sides, the middle part is covered by peritoneum in front only and the lower part lies below the peritoneum'),
-    組成: e('沒有結腸帶與袋，縱肌層擴展成完整一層；有上、中、下三個側彎（直腸橫襞），下段膨大成直腸壺腹；黏膜富含杯狀細胞，下端與肛管交界處有肛柱', 'Has no taeniae or haustra, its longitudinal muscle forming a complete layer; three lateral curves with transverse rectal folds, and a dilated lower part, the rectal ampulla; its mucosa is rich in goblet cells and the anal columns begin at the junction with the anal canal'),
-    毗鄰: e('後方為薦骨、尾骨、骶中血管與骶叢分支；男性前方有膀胱、精囊、輸精管壺腹與前列腺（中隔直腸膀胱陷凹），女性前方為子宮頸與陰道後壁（隔子宮直腸陷凹）', 'Behind lie the sacrum, coccyx, median sacral vessels and branches of the sacral plexus; in men in front are the bladder, seminal vesicles, ampullae of the vas deferens and prostate (with the rectovesical pouch above), and in women the cervix and posterior vaginal wall (with the rectouterine pouch above)'),
+    組成: e('沒有結腸帶與袋，縱肌層擴展成完整一層；有上、中、下三個側彎，對應腔內的三條直腸橫襞，下段膨大成直腸壺腹；黏膜富含杯狀細胞，下端與肛管交界處有肛柱', 'Has no taeniae or haustra, its longitudinal muscle forming a complete layer; three lateral curves, matching the three transverse rectal folds inside, and a dilated lower part, the rectal ampulla; its mucosa is rich in goblet cells and the anal columns begin at the junction with the anal canal'),
+    毗鄰: e('後方為薦骨、尾骨、薦正中血管與薦神經叢分支；男性前方有膀胱、精囊、輸精管壺腹與前列腺（上方隔著直腸膀胱陷凹），女性前方為子宮頸與陰道後壁（上方隔著子宮直腸陷凹）', 'Behind lie the sacrum, coccyx, median sacral vessels and branches of the sacral plexus; in men in front are the bladder, seminal vesicles, ampullae of the vas deferens and prostate (with the rectovesical pouch above), and in women the cervix and posterior vaginal wall (with the rectouterine pouch above)'),
     血液供應: e('上直腸動脈（腸繫膜下動脈的延續）供應大部分；中直腸動脈來自內髂動脈，下直腸動脈來自內陰動脈；靜脈在直腸壁形成叢，上直腸靜脈入門脈系統，中、下直腸靜脈入體循環，是門脈與體循環的交通部位', 'The superior rectal artery (continuation of the inferior mesenteric) supplies most of it, the middle rectal artery comes from the internal iliac and the inferior rectal artery from the internal pudendal; veins form a plexus in the wall, the superior rectal vein draining to the portal system and the middle and inferior ones to the systemic system, a portal–systemic anastomosis'),
     神經支配: e('交感來自下腹下叢，副交感來自骨盆內臟神經（第二至第四薦節），控制蠕動與排便反射；肛門以上的內臟痛覺沿副交感路徑傳入', 'Sympathetic supply from the inferior hypogastric plexus and parasympathetic supply from the pelvic splanchnic nerves (S2–S4), which drive motility and the defaecation reflex; visceral sensation above the anal canal travels with the parasympathetic fibres'),
   },
@@ -6135,7 +6135,7 @@ Object.assign(CARD_EXTRAS, {
     組成: e('由結腸縱肌集中成寬約一公分的帶狀，比所在腸管短，使腸壁收縮成結腸袋；另兩條為網膜帶與繫膜帶', 'The longitudinal muscle of the colon gathered into a band about 1 cm wide, shorter than the bowel it covers, which gathers the wall into haustra; the other two bands are the omental and mesocolic taeniae'),
   },
   'proximal part of jejunum': {
-    位置: e('小腸從十二指腸空腸曲開始的近段，位在左上腹與臍區，約占空腸與迴腸合計長度的前五分之二', 'The first part of the small intestine after the duodenojejunal flexure, in the left upper abdomen and umbilical region, forming about the first two-fifths of the combined jejunum and ileum'),
+    位置: e('空腸的起始部分，從十二指腸空腸曲開始，位在左上腹與臍區；整段空腸約占空迴腸全長的前五分之二', 'The first part of the jejunum, beginning at the duodenojejunal flexure in the left upper abdomen and umbilical region; the whole jejunum makes up about the proximal two-fifths of the jejunoileum'),
     組成: e('管徑較大、壁較厚、血管較豐富，所以活體呈較紅色；黏膜有高而密的環狀皺襞，絨毛粗大，派氏斑很少；在腸繫膜上形成較少的動脈弓與長的直血管', 'Wider, thicker-walled and more vascular, so redder in life; the mucosa has tall closely set circular folds and large villi with few Peyer patches; its mesentery shows few arterial arcades and long straight vessels'),
     血液供應: e('腸繫膜上動脈的空腸動脈，經過一至兩層動脈弓再發出直血管；靜脈注入腸繫膜上靜脈', 'Jejunal branches of the superior mesenteric artery, with one or two rows of arcades before the straight vessels; the veins drain into the superior mesenteric vein'),
     神經支配: e('迷走神經的副交感纖維與腸繫膜上叢的交感纖維', 'Parasympathetic fibres from the vagus and sympathetic fibres from the superior mesenteric plexus'),
@@ -6153,7 +6153,7 @@ Object.assign(CARD_EXTRAS, {
     神經支配: e('迷走神經與腸繫膜上叢的交感纖維', 'The vagus and sympathetic fibres of the superior mesenteric plexus'),
   },
   'proximal part of ileum': {
-    位置: e('迴腸的近段，緊接空腸，主要在臍區與下腹部，沒有明確的外在分界；迴腸約占小腸遠端的五分之三', 'The first part of the ileum following the jejunum, mainly in the umbilical and lower abdominal regions with no sharp external boundary; the ileum makes up about the distal three-fifths of the jejunoileum'),
+    位置: e('迴腸的近段，緊接空腸，主要在臍區與下腹部，沒有明確的外在分界；整段迴腸約占空迴腸全長的遠側五分之三', 'The first part of the ileum following the jejunum, mainly in the umbilical and lower abdominal regions with no sharp external boundary; the ileum makes up about the distal three-fifths of the jejunoileum'),
     組成: e('管徑較小、壁較薄；環狀皺襞變低而稀疏，絨毛較短；派氏斑（集合淋巴小結）漸多，位在對著腸繫膜緣的一側', 'Narrower and thinner-walled; the circular folds are lower and sparse and the villi shorter; Peyer patches (aggregated lymphoid follicles) become more numerous on the side opposite the mesenteric border'),
     血液供應: e('腸繫膜上動脈的迴腸動脈，動脈弓層數增至三至五層，直血管變短', 'Ileal branches of the superior mesenteric artery with three to five rows of arcades and short straight vessels'),
     神經支配: e('迷走神經與腸繫膜上叢的交感纖維', 'The vagus and sympathetic fibres of the superior mesenteric plexus'),
@@ -6242,7 +6242,7 @@ Object.assign(CARD_EXTRAS, {
   'calcaneal tendon': {
     位置: e('人體最粗大的肌腱，由腓腸肌與比目魚肌匯合而成，沿小腿後方下行，附著在跟骨後面的粗隆', 'The thickest tendon of the body, formed by the union of gastrocnemius and soleus, running down the back of the leg to the posterior surface of the calcaneus'),
     組成: e('約十五公分長，前方隔著脂肪墊與跟骨後囊（跟腱囊）相鄰；纖維呈螺旋狀扭轉，使力量集中在跟骨', 'About 15 cm long, separated from the bone by a retrocalcaneal bursa and fat pad; its fibres spiral so that force concentrates on the calcaneus'),
-    神經支配: e('脛神經的分支；肌肉由脛神經支配', 'Branches of the tibial nerve (the muscles are supplied by the tibial nerve)'),
+    神經支配: e('主要感覺來自腓腸神經的分支；所屬的小腿三頭肌由脛神經支配', 'Its sensation comes mainly from branches of the sural nerve; the triceps surae it belongs to is supplied by the tibial nerve'),
     血液供應: e('脛後動脈與腓動脈的分支；中段血流較少，是容易受傷與斷裂的部位', 'Branches of the posterior tibial and fibular arteries; the mid-portion has a poorer supply and is the usual site of injury and rupture'),
   },
   'tendon of levator palpebrae superioris': {
