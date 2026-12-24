@@ -4,6 +4,8 @@ import {namingPool} from './level2';
 export {seededShuffle} from './seeded';
 import {cleanKey, type AnswerLanguage} from './naming';
 import {seededRandom} from './seeded';
+import {LESSON_GROUPS, groupIndexOf, type LessonGroupDef} from './lesson-groups';
+import {LESSON_GROUPS_V1} from './lesson-groups-v1';
 
 /** Level 2 (學習關卡): the question bank of the region is cut into small lessons. The cut is generated from the catalogue, so a new region or category needs data only.
  * One lesson is one category, ordered from the top of the body downwards (proximal to distal in the limbs), about `target` structures each; the human-readable
@@ -28,6 +30,8 @@ export interface Lesson {
   zh: string;
   /** Only in the chapter map (按章節, app/quiz/chapters.ts): the chapter this lesson belongs to and which part of it this is (a chapter of more than MAX_SIZE structures is cut into parts). */
   chapter?: LessonChapter;
+  /** Only in the map by group (app/quiz/lesson-groups.ts): this lesson is a group of what no other group claims (named 「其他…」); it is never joined to another lesson, so no lesson of another name holds it. */
+  other?: true;
 }
 export interface LessonChapter {id: string; index: number; en: string; zh: string; part: number; parts: number}
 /** A left–right pair is one item of a lesson: `key` is the name without left and right (and the sex of the pelvic copies), `ids` holds the sides that exist. */
@@ -80,9 +84,57 @@ function rangeLabel(catalogue: QuizCatalogue, members: QuizStructure[]): {en: st
   return first.id === last.id ? {en: first.english, zh: first.label} : {en: `${first.english} – ${last.english}`, zh: `${first.label}～${last.label}`};
 }
 
+/** The lessons of one category of a region with a table of groups: the structures go to the first group whose test matches their plain name (the last group takes the rest); a group with fewer than MIN_SIZE structures joins
+ * the next one (named 「A＋B」; the last one joins the one before); a group of more than MAX_SIZE structures is cut into nearly equal parts (「名稱・1/2」). Every structure is in exactly one lesson; the order is the table's. */
+export function groupedLessons(category: QuizCategory, defs: readonly LessonGroupDef[] | undefined, reps: QuizStructure[], repOf: Map<string, {item: LessonItem; rep: QuizStructure}>, legacy = false): Lesson[] {
+  if (!defs?.length || !reps.length) return [];
+  const slots = defs.map(def => ({ids: [def.id], zh: [def.zh], en: [def.en], members: [] as QuizStructure[], other: !legacy && (!!def.rest || !!def.alone)}));
+  for (const s of reps) {
+    slots[groupIndexOf(defs, cleanKey(s.name))].members.push(s);
+  }
+  let rows = slots.filter(r => r.members.length);
+  // small groups join the next one, the last small one joins the one before
+  for (let i = 0; i < rows.length;) {
+    const row = rows[i];
+    if (row.members.length >= MIN_SIZE || rows.length === 1 || row.other) {i++; continue;}
+    // a small group joins its neighbour, but never the group of 「其他…」 (that one keeps its own name and its own lesson); `legacy` is the first cut (#792): the next group, else the one before, and then it stops
+    const next = rows[i + 1], before = rows[i - 1], first = legacy ? i + 1 < rows.length : !!next && !next.other;
+    const into = legacy ? (first ? next : before) : first ? next : before && !before.other ? before : undefined;
+    if (!into) {i++; continue;}
+    if (first) {into.ids.unshift(...row.ids); into.zh.unshift(...row.zh); into.en.unshift(...row.en); into.members.unshift(...row.members);}
+    else {into.ids.push(...row.ids); into.zh.push(...row.zh); into.en.push(...row.en); into.members.push(...row.members);}
+    rows = rows.filter(r => r !== row);
+    if (legacy && !first) break;
+  }
+  const lessons: Lesson[] = []; let number = 0;
+  for (const row of rows) {
+    const members = [...row.members].sort(byPosition), id = row.ids.join('+'), zh = row.zh.join('＋'), en = row.en.join(' + ');
+    let from = 0;
+    const sizes = members.length > MAX_SIZE ? chunkSizes(members.length, DEFAULT_TARGET) : [members.length];
+    sizes.forEach((size, i) => {
+      const part = members.slice(from, from + size); from += size; number++;
+      const tag = sizes.length > 1 ? `${i + 1}/${sizes.length}` : '';
+      lessons.push({key: `${category}-${id}${tag ? `-${i + 1}` : ''}`, category, number, ids: part.map(s => s.id), items: part.map(s => repOf.get(s.id)!.item), en: tag ? `${en} ${tag}` : en, zh: tag ? `${zh}・${tag}` : zh, ...(row.other ? {other: true as const} : {})});
+    });
+  }
+  return lessons;
+}
+
+/** Across the kinds: lessons of fewer than MIN_SIZE structures next to each other (a kind with one ligament, the three joints, the single vein) are joined into one lesson, named 「A＋B」, as long as it holds at most MAX_SIZE. */
+export function joinSmallLessons(lessons: Lesson[], legacy = false): Lesson[] {
+  const out: Lesson[] = [];
+  for (const l of lessons) {
+    const last = out[out.length - 1];
+    if (last && (legacy || (!last.other && !l.other)) && last.items.length < MIN_SIZE && l.items.length < MIN_SIZE && last.items.length + l.items.length <= MAX_SIZE)
+      out[out.length - 1] = {...last, key: `${last.key}+${l.key}`, ids: [...last.ids, ...l.ids], items: [...last.items, ...l.items], zh: `${last.zh}＋${l.zh}`, en: `${last.en} + ${l.en}`};
+    else out.push(l);
+  }
+  return out.map((l, i) => ({...l, number: i + 1}));
+}
+
 /** Every structure that can be asked (the same bank as levels 1 and 3) is in exactly one lesson. `settings.categories` only chooses which lessons are listed. */
-export function buildLessons(catalogue: QuizCatalogue, settings: QuizSettings, rules: LessonOverrides = overrides as LessonOverrides, options: {merge?: boolean} = {}): Lesson[] {
-  const merge = options.merge !== false;
+export function buildLessons(catalogue: QuizCatalogue, settings: QuizSettings, rules: LessonOverrides = overrides as LessonOverrides, options: {merge?: boolean; /** the learn region: a region with a table of groups (app/quiz/lesson-groups.ts) is cut by group, not by position */ region?: QuizRegionId; /** the cut of the groups as it first shipped (lesson-groups-v1.ts, the first rules): only to carry old progress over (migrateGroupsV2Once) */ legacy?: boolean} = {}): Lesson[] {
+  const merge = options.merge !== false, legacy = options.legacy === true, groups = options.region ? (legacy ? LESSON_GROUPS_V1[options.region as 'head' | 'neck'] : LESSON_GROUPS[options.region]) : undefined;
   const region = catalogue.region ?? 'lower-limb', target = rules.target ?? DEFAULT_TARGET;
   const all = QUIZ_CATEGORIES.map(c => c.id);
   // the structures whose availability leaves the lessons out (e.g. the decussation of the superior cerebellar peduncles, level 3 only) are in no lesson
@@ -92,6 +144,7 @@ export function buildLessons(catalogue: QuizCatalogue, settings: QuizSettings, r
   const lessons: Lesson[] = [];
   for (const category of QUIZ_CATEGORIES) {
     const grouped = itemsOf(pool.filter(s => categoryOf(s) === category.id), settings.side), repOf = new Map(grouped.map(g => [g.rep.id, g]));
+    if (groups && merge) {lessons.push(...groupedLessons(category.id, groups[category.id], grouped.map(g => g.rep).sort(byPosition), repOf, legacy)); continue;}
     const members = (merge ? grouped.map(g => g.rep) : pool.filter(s => categoryOf(s) === category.id)).sort(byPosition);
     const pinned = (rules.pin?.[`${region}/${category.id}`] ?? []).map(cleanKey);
     if (pinned.length) members.sort((a, b) => {
@@ -106,7 +159,7 @@ export function buildLessons(catalogue: QuizCatalogue, settings: QuizSettings, r
         en: named?.en ?? `${category.english} ${number}${section ? ` · ${section.en}` : ''}`, zh: named?.zh ?? `${category.label} ${number}${section ? `・${section.zh}` : ''}`});
     });
   }
-  return lessons.filter(l => shown.includes(l.category));
+  return (groups && merge ? joinSmallLessons(lessons.filter(l => shown.includes(l.category)), legacy) : lessons.filter(l => shown.includes(l.category)));
 }
 
 /** Card fields that can serve as a location line, best first. A structure without any of them gets no location line (nothing is invented). */

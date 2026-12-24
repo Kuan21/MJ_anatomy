@@ -133,7 +133,7 @@ export default function EarDetail() {
       canvas={<EarScene view={view} onReady={ids => {setModelIds(new Set(ids)); setReady(true);}} onError={setError} onProgress={setPercent} onPick={select}/>}/>}
     panel={<OrganPanel
       info={selected ? <>
-        {out && <p className="organ-out-of-view" role="status" lang="zh-Hant">不在目前視野，按 Focus 查看</p>}
+        {out && <p className="organ-out-of-view" role="status" lang="zh-Hant">不在目前視野，按「Focus 放大」查看</p>}
         <h2 className="organ-info-title" lang="en">{selected.en}</h2>
         <p className="organ-info-zh" lang="zh-Hant">{selected.zh}</p>
         <p lang="zh-Hant">分區：{group?.parent ? `${group.parent.zh}　${group.zh}` : group?.zh}｜右耳{selected.schematic ? '｜示意模型' : ''}{!selected.model ? '｜只有資訊卡' : selected.mark ? '｜骨面標示' : ''}</p>
