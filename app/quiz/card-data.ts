@@ -451,6 +451,43 @@ Object.assign(CARD_EXTRAS['left inferior pulmonary vein'], pv('左', '下葉', '
 Object.assign(CARD_EXTRAS['right superior pulmonary vein'], pv('右', '上葉與中葉', 'upper and middle lobes of the right lung'));
 Object.assign(CARD_EXTRAS['right inferior pulmonary vein'], pv('右', '下葉', 'lower lobe of the right lung'));
 
+// ===== R01 begin: segmental bronchial trees of both lungs (card batch R01). Standard anatomy only; a field we are not sure of stays out. =====
+{
+  // [zh name, en name, lobe zh, lobe en, segment zh, segment en, position zh, position en]
+  const SEGMENTS: Array<[string, string, string, string, string]> = [
+    ['right apical segmental bronchial tree', '右上葉尖段', '尖段（第一段）', '位在右肺上葉最上方，向上伸入肺尖', 'Right upper lobe, apical segment (S1): the uppermost part, reaching into the lung apex'],
+    ['right posterior segmental bronchial tree', '右上葉後段', '後段（第二段）', '位在右肺上葉的後外側，貼近第二到第四肋骨後部', 'Right upper lobe, posterior segment (S2): the back and outer part, against the back of ribs two to four'],
+    ['right anterior segmental bronchial tree', '右上葉前段', '前段（第三段）', '位在右肺上葉的前部，貼近前胸壁', 'Right upper lobe, anterior segment (S3): the front part, against the anterior chest wall'],
+    ['lateral segmental bronchial tree', '右中葉外側段', '外側段（第四段）', '位在右肺中葉外側，貼近腋區胸壁，後下方鄰斜裂', 'Right middle lobe, lateral segment (S4): the outer part, against the axillary chest wall and bordered behind and below by the oblique fissure'],
+    ['medial segmental bronchial tree', '右中葉內側段', '內側段（第五段）', '位在右肺中葉內側，貼近縱隔與右心緣', 'Right middle lobe, medial segment (S5): the inner part, against the mediastinum and right heart border'],
+    ['right superior segmental bronchial tree', '右下葉上段', '上段（第六段）', '位在右肺下葉最上方，貼近肺後部，在斜裂上部的後方', 'Right lower lobe, superior segment (S6): the uppermost part of the lower lobe, lying at the back behind the upper part of the oblique fissure'],
+    ['right medial basal segmental bronchial tree', '右下葉內側底段', '內側底段（第七段）', '位在右肺下葉底部的內側，緊貼縱隔與橫膈', 'Right lower lobe, medial basal segment (S7): the inner part of the base, against the mediastinum and diaphragm'],
+    ['right anterior basal segmental bronchial tree', '右下葉前底段', '前底段（第八段）', '位在右肺下葉底部的前側，貼近橫膈與前下方胸壁', 'Right lower lobe, anterior basal segment (S8): the front of the base, against the diaphragm and lower anterior chest wall'],
+    ['right lateral basal segmental bronchial tree', '右下葉外側底段', '外側底段（第九段）', '位在右肺下葉底部的外側，貼近側胸壁與橫膈', 'Right lower lobe, lateral basal segment (S9): the outer part of the base, against the lateral chest wall and diaphragm'],
+    ['right posterior basal segmental bronchial tree', '右下葉後底段', '後底段（第十段）', '位在右肺下葉底部的後側，是下葉最靠後的一段', 'Right lower lobe, posterior basal segment (S10): the back of the base, the most posterior segment of the lower lobe'],
+    ['left apical segmental bronchial tree', '左上葉尖段', '尖段（與後段合稱尖後段，即第一加第二段）', '位在左肺上葉最上方，向上伸入肺尖，常與後段共用一條段支氣管', 'Left upper lobe, apical segment (usually combined with the posterior segment as the apicoposterior segment, with a shared segmental bronchus)'],
+    ['left posterior segmental bronchial tree', '左上葉後段', '後段（與尖段合稱尖後段，即第一加第二段）', '位在左肺上葉的後外側，貼近後上胸壁', 'Left upper lobe, posterior segment (combined with the apical segment as the apicoposterior segment): the back and outer part, against the posterior upper chest wall'],
+    ['left anterior segmental bronchial tree', '左上葉前段', '前段（第三段）', '位在左肺上葉的前側，貼近前胸壁', 'Left upper lobe, anterior segment (S3): the front part, against the anterior chest wall'],
+    ['superior lingular bronchial tree', '左上葉上舌段', '上舌段（第四段）', '位在左肺舌葉（左肺上葉前下方的舌狀部分）上部，緊接在心切跡的下方', 'Left upper lobe, superior lingular segment (S4): the upper part of the lingula (the tongue-shaped lower front part of the left upper lobe), just below the cardiac notch'],
+    ['inferior lingular bronchial tree', '左上葉下舌段', '下舌段（第五段）', '位在左肺舌葉下部，貼近心臟左緣，下方靠近橫膈', 'Left upper lobe, inferior lingular segment (S5): the lower part of the lingula, against the left heart border and close to the diaphragm below'],
+    ['left superior segmental bronchial tree', '左下葉上段', '上段（第六段）', '位在左肺下葉最上方，沿後側向上', 'Left lower lobe, superior segment (S6): the uppermost part of the lower lobe, at the back'],
+    ['left medial basal segmental bronchial tree', '左下葉內側底段', '內側底段（常與前底段合稱前內側底段）', '位在左肺下葉底部的內側，鄰縱隔與心臟，常與前底段合成同一段', 'Left lower lobe, medial basal segment (often joined with the anterior basal segment as the anteromedial basal segment): the inner part of the base, near the mediastinum and heart'],
+    ['left anterior basal segmental bronchial tree', '左下葉前底段', '前底段（第八段）', '位在左肺下葉底部的前側，貼近橫膈與前下方胸壁', 'Left lower lobe, anterior basal segment (S8): the front of the base, against the diaphragm and lower anterior chest wall'],
+    ['left lateral basal segmental bronchial tree', '左下葉外側底段', '外側底段（第九段）', '位在左肺下葉底部的外側，貼近側胸壁與橫膈', 'Left lower lobe, lateral basal segment (S9): the outer part of the base, against the lateral chest wall and diaphragm'],
+    ['left posterior basal segmental bronchial tree', '左下葉後底段', '後底段（第十段）', '位在左肺下葉底部的後側，是左下葉最靠後的一段', 'Left lower lobe, posterior basal segment (S10): the back of the base, the most posterior segment of the left lower lobe'],
+  ];
+  for (const [key, zhName, segZh, posZh, posEn] of SEGMENTS) {
+    CARD_EXTRAS[key] = {
+      位置: e(`${zhName}${segZh.replace(/^[^（]*/, '')}的支氣管樹：${posZh}`, posEn),
+      組成: e('由該肺段的段支氣管及其逐級分出的細支氣管組成；段支氣管是三級（段）支氣管，管壁有軟骨片與平滑肌，管徑愈小軟骨愈少，到細支氣管就沒有軟骨', 'The segmental bronchus of this bronchopulmonary segment and the bronchioles that branch from it; a segmental bronchus is a tertiary bronchus whose wall has cartilage plates and smooth muscle, the cartilage thinning as the airways narrow until the bronchioles have none'),
+      毗鄰: e('段支氣管與同一肺段的肺動脈分支伴行，兩者位在肺段中央，肺靜脈分支走在相鄰肺段之間的結締組織隔，所以每個肺段可以獨立切除', 'The segmental bronchus runs with the segmental branch of the pulmonary artery in the centre of the segment, while tributaries of the pulmonary veins run in the connective-tissue septa between neighbouring segments, so each segment can be resected on its own'),
+      血液供應: e('支氣管壁由支氣管動脈（來自胸主動脈或肋間後動脈）供應，氣體交換部分由同一肺段的肺動脈分支供應', 'The airway wall is supplied by bronchial arteries (from the thoracic aorta or posterior intercostal arteries) while the gas-exchanging parts are supplied by the segmental branch of the pulmonary artery'),
+      神經支配: e('迷走神經的副交感纖維使支氣管平滑肌收縮、增加黏液分泌，交感纖維（第二至第五胸節）使其舒張；兩者組成肺叢，從肺門進入', 'Parasympathetic fibres from the vagus constrict the bronchial smooth muscle and increase mucus secretion while sympathetic fibres (T2–T5) relax it; both reach the airway through the pulmonary plexus at the hilum'),
+    };
+  }
+}
+// ===== R01 end =====
+
 // ===== B04–B05 begin: head-and-neck muscles, ligaments and organ structures (card batches B04 and B05). Standard anatomy only; a field we are not sure of stays out. =====
 const PHARYNX_NERVE = {
   神經支配: e('迷走神經的咽支，經咽神經叢', 'Pharyngeal branches of the vagus nerve, through the pharyngeal plexus'),
@@ -827,6 +864,135 @@ Object.assign(CARD_EXTRAS, {
   },
 });
 // ===== B06 end =====
+
+// ===== N01 begin: ligaments, membranes, cartilages and intervertebral disks that only had the generic card (card batch N01). Standard anatomy only; a field we are not sure of stays out. =====
+Object.assign(CARD_EXTRAS, {
+  'check ligament of lateral rectus': {
+    位置: e('外直肌肌鞘向外側延伸出的一片筋膜帶，位在眼眶外側壁與眼球外側之間', 'A band of fascia extending from the sheath of lateral rectus to the lateral wall of the orbit, beside the outer side of the eyeball'),
+    附著: e('一端連外直肌的肌鞘，另一端附著於眶外側壁（顴骨的眶面）', 'One end joins the sheath of lateral rectus and the other attaches to the lateral wall of the orbit (the orbital surface of the zygomatic bone)'),
+    作用: e('限制眼球過度外轉，並把外直肌的拉力分散給眼眶筋膜，使眼球轉動時位置穩定', 'Limits over-rotation of the eye outwards and spreads the pull of lateral rectus into the orbital fascia so the globe stays steady as it turns'),
+  },
+  'check ligament of medial rectus': {
+    位置: e('內直肌肌鞘向內側延伸出的一片筋膜帶，位在眼眶內側壁與眼球內側之間', 'A band of fascia extending from the sheath of medial rectus to the medial wall of the orbit, beside the inner side of the eyeball'),
+    附著: e('一端連內直肌的肌鞘，另一端附著於眶內側壁（淚骨）', 'One end joins the sheath of medial rectus and the other attaches to the medial wall of the orbit (the lacrimal bone)'),
+    作用: e('限制眼球過度內轉，並把內直肌的拉力分散給眼眶筋膜，使眼球轉動時位置穩定', 'Limits over-rotation of the eye inwards and spreads the pull of medial rectus into the orbital fascia so the globe stays steady as it turns'),
+  },
+  'interosseous membrane of forearm': {
+    位置: e('張在橈骨與尺骨骨幹之間的堅韌纖維膜，把前臂分成前方（屈肌）與後方（伸肌）兩個區室', 'A tough fibrous sheet stretched between the shafts of the radius and ulna, dividing the forearm into anterior (flexor) and posterior (extensor) compartments'),
+    附著: e('附著於橈骨與尺骨相對的骨間緣；大部分纖維由橈骨斜向下內方走向尺骨', 'Attached to the facing interosseous borders of the radius and ulna; most fibres run obliquely downwards and medially from the radius to the ulna'),
+    作用: e('把落在橈骨上的力量（例如手撐地時由腕傳來的衝擊）轉給尺骨，並提供前臂深層肌肉的附著面；上方的缺口與下方的小孔供骨間後動脈與骨間前動脈的分支通過', 'Passes force received by the radius (for example a fall on the hand) to the ulna and gives attachment to deep forearm muscles; a gap above and a small opening below let the posterior and anterior interosseous vessels pass through'),
+  },
+  'interosseous membrane of leg': {
+    位置: e('張在脛骨與腓骨骨幹之間的纖維膜，把小腿前、後兩個區室分開', 'A fibrous sheet between the shafts of the tibia and fibula, separating the anterior and posterior compartments of the leg'),
+    附著: e('附著於脛骨與腓骨相對的骨間緣；纖維主要由脛骨斜向下外方走向腓骨', 'Attached to the facing interosseous borders of the tibia and fibula; its fibres mainly run obliquely downwards and laterally from the tibia to the fibula'),
+    作用: e('連結兩骨並分擔力量，同時提供脛前肌、伸趾長肌與脛後肌等的附著面；上部的開口讓脛前動脈與靜脈由後側進入前側區室', 'Binds the two bones together, shares load between them and gives origin to tibialis anterior, extensor digitorum longus and tibialis posterior; an opening in its upper part lets the anterior tibial vessels pass from the back to the front compartment'),
+  },
+  'iliotibial tract': {
+    位置: e('沿大腿外側走行的一條粗厚縱行筋膜帶，是闊筋膜在外側增厚的部分', 'A thick longitudinal band of fascia down the outer thigh, formed by thickening of the fascia lata'),
+    附著: e('上方起於髂脊外唇，並接受闊筋膜張肌與臀大肌大部分纖維的止點；下方止於脛骨外髁前外側的蓋迪結節（Gerdy 結節）', 'Begins from the outer lip of the iliac crest and receives the insertions of tensor fasciae latae and most of gluteus maximus; ends on the anterolateral tubercle of the lateral tibial condyle (Gerdy tubercle)'),
+    作用: e('在站立與行走時把骨盆與膝外側穩定在一起，防止骨盆向對側下垂；膝伸直時位在膝關節軸前方，屈曲超過約三十度後移到軸後方，協助伸與屈的穩定', 'Steadies the pelvis on the outer knee in standing and walking and stops the pelvis dropping to the opposite side; it lies in front of the knee axis when the knee is straight and moves behind it beyond about thirty degrees of flexion'),
+    神經支配: e('其上的肌肉由上臀神經（闊筋膜張肌）與下臀神經（臀大肌）支配', 'Its muscles are supplied by the superior gluteal nerve (tensor fasciae latae) and the inferior gluteal nerve (gluteus maximus)'),
+  },
+  'long plantar ligament': {
+    位置: e('足底最長的韌帶，位在足底淺層，從後方的跟骨一直延伸到足前部', 'The longest ligament of the foot, lying superficially in the sole and running from the heel bone to the front of the foot'),
+    附著: e('起於跟骨下面（前結節後方的粗隆區），向前分成深淺兩層：深層止於骰骨粗隆，淺層繼續向前，止於第二至第四（有時含第五）蹠骨底', 'Arises from the underside of the calcaneus behind the anterior tubercle and runs forwards in two layers: the deep fibres end on the tuberosity of the cuboid, the superficial fibres continue to the bases of the second to fourth (sometimes fifth) metatarsals'),
+    作用: e('支撐足縱弓外側部分，並把骰骨下方的溝變成管道，讓腓骨長肌腱由外踝後方轉向足底', 'Supports the lateral part of the longitudinal arch and converts the groove under the cuboid into a tunnel for the tendon of fibularis longus on its way across the sole'),
+  },
+  'tendinous arch of levator ani': {
+    位置: e('覆蓋閉孔內肌內面的筋膜（閉孔筋膜）增厚形成的弓形腱帶，在骨盆側壁上由前向後橫過', 'A thickened arch of the obturator fascia on the inner surface of obturator internus, running front to back along the pelvic side wall'),
+    附著: e('前端附著於恥骨體靠近恥骨聯合處，後端附著於坐骨棘', 'Attached in front to the body of the pubis near the symphysis and behind to the ischial spine'),
+    作用: e('提肛肌（恥骨尾骨肌與髂骨尾骨肌）的部分纖維由此起始，使它成為骨盆底肌肉在側壁上的起點線；它的上方是骨盆腔，下方是坐骨肛門窩', 'Provides the origin of part of levator ani (pubococcygeus and iliococcygeus), forming the line of origin on the side wall; the pelvic cavity lies above it and the ischioanal fossa below'),
+  },
+  'hyo-epiglottic ligament': {
+    位置: e('位於舌根與會厭之間的中線處，是會厭前方的黏膜下纖維帶', 'A fibrous band in the midline between the base of the tongue and the epiglottis, beneath the mucosa in front of the epiglottis'),
+    附著: e('上方附著於舌骨體上緣，下方連到會厭前面', 'Attached above to the upper border of the body of the hyoid and below to the front of the epiglottis'),
+    作用: e('把會厭固定在舌骨上，並隨舌骨升降；兩側的黏膜皺襞圍出會厭谷', 'Anchors the epiglottis to the hyoid so that it moves with it; folds of mucosa on either side enclose the epiglottic valleculae'),
+  },
+  'thyro-epiglottic ligament': {
+    位置: e('位於喉內中線，連接會厭與甲狀軟骨的短而強韌的彈性纖維帶', 'A short, strong elastic band in the midline of the larynx joining the epiglottis to the thyroid cartilage'),
+    附著: e('上端連會厭柄（會厭下端的細莖），下端附著於甲狀軟骨兩板交會處的內面，位在甲狀切跡的下方、聲帶附著點的上方', 'Joins the stalk of the epiglottis above to the inner angle of the thyroid cartilage below the thyroid notch and above the attachment of the vocal folds'),
+    作用: e('固定會厭的位置，吞嚥時讓會厭向後下傾，蓋住喉口', 'Holds the epiglottis in position so that it tips backwards and downwards over the laryngeal inlet in swallowing'),
+  },
+  'median thyrohyoid ligament': {
+    位置: e('甲狀舌骨膜正中增厚的帶狀部分，位在舌骨與甲狀軟骨上緣之間的頸前中線', 'The thickened central part of the thyrohyoid membrane, in the front midline of the neck between the hyoid and the upper border of the thyroid cartilage'),
+    附著: e('上端附著於舌骨體的後上緣，下端附著於甲狀切跡（甲狀軟骨上緣正中的凹口）；附著到舌骨大角的是兩側的外側部分，不屬於正中韌帶', 'Attached above to the back of the upper border of the hyoid body and below to the thyroid notch in the midline of the upper border of the thyroid cartilage; the part reaching the greater horn of the hyoid is the lateral part of the membrane, not this ligament'),
+    作用: e('把喉懸吊在舌骨下方，吞嚥時讓喉隨舌骨一同上提；前方隔著一個黏液囊與舌骨相鄰', 'Suspends the larynx from the hyoid so that the larynx rises with it in swallowing; a bursa lies between the ligament and the hyoid in front'),
+  },
+  'conus elasticus': {
+    位置: e('喉內的彈性纖維膜，從環狀軟骨弓向上呈圓錐形收窄，位於聲帶下方的聲門下區', 'The elastic membrane of the larynx that rises from the cricoid arch in a cone, lying below the vocal folds in the subglottic region'),
+    附著: e('下緣附著於環狀軟骨弓的上緣；上緣游離，前方附著於甲狀軟骨兩板交會處的內面，後方附著於杓狀軟骨的聲帶突', 'Its lower border is attached to the upper border of the cricoid arch; the free upper border runs from the inner angle of the thyroid cartilage in front to the vocal process of the arytenoid cartilage behind'),
+    作用: e('游離的上緣增厚成聲帶韌帶，構成聲帶的支架；前方正中增厚的部分就是環甲正中韌帶', 'Its free upper edge thickens as the vocal ligament, the framework of the vocal fold; the thickened front midline part is the median cricothyroid ligament'),
+  },
+  'lateral nasal cartilage': {
+    位置: e('外鼻中上部兩側的三角形透明軟骨片，位在鼻骨下緣與大翼軟骨之間，構成鼻背下方的側壁', 'A triangular plate of hyaline cartilage on each side of the middle part of the external nose, between the lower border of the nasal bone and the alar cartilage, forming the side wall below the bridge'),
+    附著: e('上緣被鼻骨與上頜骨額突的下緣覆蓋；內側與鼻中隔軟骨相連（兩者在上部常融合成一片）；下緣以纖維組織與大翼軟骨相接', 'The upper edge lies under the nasal bone and the frontal process of the maxilla; it joins the septal cartilage medially (the two are often continuous above) and the alar cartilage below by fibrous tissue'),
+    作用: e('維持外鼻中段的形狀與鼻腔通道的寬度，吸氣時避免鼻側壁塌陷', 'Keeps the shape of the middle of the external nose and the width of the nasal passage so the side wall does not collapse on inspiration'),
+  },
+  'intervertebral disk': {
+    位置: e('位於相鄰兩個椎體之間，從第二頸椎與第三頸椎之間往下到第五腰椎與薦椎之間，寰椎與枕骨、寰椎與樞椎之間沒有椎間盤', 'Lies between adjacent vertebral bodies from the space between C2 and C3 down to that between L5 and the sacrum; there is no disk between the skull and the atlas or between the atlas and axis'),
+    組成: e('外圍是堅韌的纖維環（同心圓排列的膠原纖維層，相鄰層纖維方向交叉），中央是富含水分的髓核；上下面貼著椎體的透明軟骨終板', 'A tough outer annulus fibrosus of concentric collagen layers whose fibres cross in neighbouring layers surrounds a watery central nucleus pulposus; hyaline cartilage end plates cover the upper and lower faces against the vertebral bodies'),
+    作用: e('吸收脊柱受到的壓力並讓相鄰椎體間能彎曲、旋轉；白天受壓脫水，夜間復水，所以人早上略高於晚上；後外側纖維環較薄，是髓核突出壓迫脊神經根的常見位置', 'Absorbs compression and lets neighbouring vertebrae bend and rotate; it loses water under daytime load and regains it overnight, so people are slightly taller in the morning; the annulus is thinnest at the back and side, the usual site for a nucleus to bulge and press on a nerve root'),
+    神經支配: e('外層纖維環由竇椎神經（脊神經的返回支）與灰交通支的分支支配，髓核與深層沒有神經', 'The outer annulus is supplied by the sinuvertebral nerve (a recurrent branch of the spinal nerve) and branches of the grey rami; the nucleus and deep annulus have no nerve supply'),
+  },
+});
+{
+  // intervertebral disks of single vertebrae: the generic disk card plus which part of the spine the disk belongs to
+  const REGION: Array<[string, string, string, string]> = [
+    ['axis', '樞椎（第二頸椎）', 'the axis (C2)', '頸椎'],
+    ['third cervical vertebra', '第三頸椎', 'the third cervical vertebra', '頸椎'],
+    ['fourth cervical vertebra', '第四頸椎', 'the fourth cervical vertebra', '頸椎'],
+    ['fifth cervical vertebra', '第五頸椎', 'the fifth cervical vertebra', '頸椎'],
+    ['sixth cervical vertebra', '第六頸椎', 'the sixth cervical vertebra', '頸椎'],
+    ['seventh cervical vertebra', '第七頸椎', 'the seventh cervical vertebra', '頸椎'],
+    ['first thoracic vertebra', '第一胸椎', 'the first thoracic vertebra', '胸椎'],
+    ['second thoracic vertebra', '第二胸椎', 'the second thoracic vertebra', '胸椎'],
+    ['third thoracic vertebra', '第三胸椎', 'the third thoracic vertebra', '胸椎'],
+    ['fourth thoracic vertebra', '第四胸椎', 'the fourth thoracic vertebra', '胸椎'],
+    ['fifth thoracic vertebra', '第五胸椎', 'the fifth thoracic vertebra', '胸椎'],
+    ['sixth thoracic vertebra', '第六胸椎', 'the sixth thoracic vertebra', '胸椎'],
+    ['seventh thoracic vertebra', '第七胸椎', 'the seventh thoracic vertebra', '胸椎'],
+    ['eighth thoracic vertebra', '第八胸椎', 'the eighth thoracic vertebra', '胸椎'],
+    ['ninth thoracic vertebra', '第九胸椎', 'the ninth thoracic vertebra', '胸椎'],
+    ['tenth thoracic vertebra', '第十胸椎', 'the tenth thoracic vertebra', '胸椎'],
+    ['eleventh thoracic vertebra', '第十一胸椎', 'the eleventh thoracic vertebra', '胸椎'],
+    ['first lumbar vertebra', '第一腰椎', 'the first lumbar vertebra', '腰椎'],
+    ['second lumbar vertebra', '第二腰椎', 'the second lumbar vertebra', '腰椎'],
+    ['third lumbar vertebra', '第三腰椎', 'the third lumbar vertebra', '腰椎'],
+    ['fourth lumbar vertebra', '第四腰椎', 'the fourth lumbar vertebra', '腰椎'],
+    ['fifth lumbar vertebra', '第五腰椎', 'the fifth lumbar vertebra', '腰椎'],
+  ];
+  const base = CARD_EXTRAS['intervertebral disk'];
+  for (const [key, zh, en, regionZh] of REGION) {
+    CARD_EXTRAS[`intervertebral disk of ${key}`] = {
+      位置: e(`${regionZh}段的椎間盤，位在${zh}椎體與其下一節椎體之間`, `The intervertebral disk below ${en}, one of the ${regionZh === '頸椎' ? 'cervical' : regionZh === '胸椎' ? 'thoracic' : 'lumbar'} disks, lying between its body and the vertebral body below`),
+      ...(regionZh === '頸椎' ? {作用: e('頸椎的椎間盤相對較薄，但活動度大，讓頸部能屈伸、側彎與旋轉；頸椎椎體上緣兩側的鉤突，與上一節椎體下面兩側相接，形成鉤椎關節，椎間盤只延伸到它的內側', 'Cervical disks are thin but allow free flexion, extension, side bending and rotation of the neck; the uncinate processes on the sides of the upper surface of each cervical body meet the sides of the underside of the vertebra above to form the uncovertebral joints, and the disk reaches only as far as their inner side')} :
+         regionZh === '胸椎' ? {作用: e('胸椎的椎間盤最薄，且與肋骨相連的胸廓限制了活動，因此胸椎的屈伸與旋轉幅度較小', 'Thoracic disks are the thinnest and the ribs and thoracic cage limit movement, so flexion, extension and rotation are modest')} :
+         {作用: e('腰椎的椎間盤最厚，承受最大的體重負荷，使下背部能做較大的屈伸與側彎；是椎間盤突出最常見的部位', 'Lumbar disks are the thickest and carry the largest body-weight load, allowing considerable flexion, extension and side bending in the lower back; this is the commonest site of disk herniation')}),
+      組成: base.組成,
+    };
+  }
+}
+{
+  // costal cartilages 1-7: the true ribs, joined to the sternum
+  const COSTAL: Array<[string, string, string, string, string]> = [
+    ['first', '第一', 'the first', '與胸骨柄形成軟骨結合（不可動關節），位在鎖骨內側端下方；鎖骨下肌與肋鎖韌帶附著於此', 'joins the manubrium by a synchondrosis (an immovable joint) beneath the medial end of the clavicle; subclavius and the costoclavicular ligament attach to it'],
+    ['second', '第二', 'the second', '與胸骨柄和胸骨體交界處（胸骨角）兩側的肋凹形成滑膜關節，胸骨角是臨床上數肋骨的起點', 'forms a synovial joint at the notches on either side of the sternal angle (the manubriosternal junction), the clinical starting point for counting ribs'],
+    ['third', '第三', 'the third', '與胸骨體上部的肋凹形成滑膜關節', 'forms a synovial joint at a notch on the upper body of the sternum'],
+    ['fourth', '第四', 'the fourth', '與胸骨體的肋凹形成滑膜關節，位在第四肋間隙的高度附近，男性乳頭通常落在第四肋間隙', 'forms a synovial joint at a notch on the body of the sternum; the male nipple usually lies at about this level'],
+    ['fifth', '第五', 'the fifth', '與胸骨體下部的肋凹形成滑膜關節', 'forms a synovial joint at a notch on the lower body of the sternum'],
+    ['sixth', '第六', 'the sixth', '與胸骨體下部的肋凹形成滑膜關節，並與第七肋軟骨以小的關節面相接', 'forms a synovial joint at a notch on the lower body of the sternum and meets the seventh cartilage by a small articular surface'],
+    ['seventh', '第七', 'the seventh', '是真肋中最下面也最長的軟骨，與胸骨體最下部及劍突附近形成滑膜關節，下緣參與構成肋弓', 'the lowest and longest cartilage of the true ribs; it forms a synovial joint with the lowest part of the sternal body near the xiphoid process and its lower border helps form the costal margin'],
+  ];
+  for (const [key, zh, en, jointZh, jointEn] of COSTAL) {
+    CARD_EXTRAS[`${key} costal cartilage`] = {
+      位置: e(`${zh}肋骨前端延續的一段透明軟骨，位在肋骨與胸骨之間，${zh}肋是真肋，軟骨直接連到胸骨`, `The bar of hyaline cartilage continuing the front end of ${en} rib between the rib and the sternum; it belongs to a true rib and reaches the sternum directly`),
+      附著: e(`外端與肋骨前端相接（肋軟骨關節，不可動）；內端${jointZh}`, `The outer end joins the end of the rib (an immovable costochondral junction); the inner end ${jointEn}`),
+      作用: e('使胸廓前部有彈性，吸氣時肋骨上提、軟骨輕微扭轉，讓胸廓前後徑與橫徑增大；老年後常鈣化而變硬', 'Gives the front of the chest wall its spring; as the ribs rise in inspiration the cartilages twist slightly, increasing the front-to-back and transverse diameters of the chest, and they often calcify and stiffen with age'),
+    };
+  }
+}
+// ===== N01 end =====
+
 
 // Head-and-neck cranial and trigeminal-branch nerves (card batch B01). Standard anatomy only; fields we are not sure of stay out.
 Object.assign(CARD_EXTRAS, {
