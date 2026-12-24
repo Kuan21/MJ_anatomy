@@ -322,7 +322,7 @@
 | Right iliacus | 右髂肌 |  | iliopsoas muscle |
 | Right psoas major | 右腰大肌 |  | iliopsoas muscle |
 | Right external oblique | 右腹外斜肌 | Right external abdominal oblique |  |
-| Celiac artery | 腹腔動脈幹 | Celiac trunk |  |
+| Celiac artery | 腹腔幹 | Celiac trunk |  |
 | Ileum | 迴腸 | Ileum |  |
 | Jejunum | 空腸 | Jejunum |  |
 | Right hip bone | 右髖骨 | Right coxal bone |  |
