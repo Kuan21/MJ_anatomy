@@ -202,7 +202,7 @@ export default function HeartDetail() {
             {item.parts.length === 0 && <p className="organ-nomodel" lang="zh-Hant">此構造在目前的模型中沒有對應的三維網格，因此無法在模型上高亮，只提供文字說明。</p>}
             <button className="organ-clear" onClick={() => {setItem(null); patch({highlight: []});}}>取消選取</button>
           </> : selected ? <>
-            {selectedHidden && <p className="organ-out-of-view" role="status" lang="zh-Hant">不在目前視野，按 Focus 查看</p>}
+            {selectedHidden && <p className="organ-out-of-view" role="status" lang="zh-Hant">不在目前視野，按「Focus 放大」查看</p>}
             <h2 className="organ-info-title" lang="en">{selected.name}</h2>
             <p className="organ-info-zh" lang="zh-Hant">{selected.chinese}</p>
             <p lang="zh-Hant">{selected.description.zh}</p>
