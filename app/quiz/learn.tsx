@@ -9,7 +9,7 @@ import {applyReview, dayKey, dueIds, loadReview, resultKey, saveReview} from './
 import {addMistakes, loadMistakes, scopeOf} from './mistakes';
 import {groupReview, reviewGroupOf, reviewRound, solveEverywhere} from './review-hub';
 import {autoHidden, judgePick, openingHidden} from './find-round';
-import {PASS_RATE, loadMapMode, saveMapMode, loadProgress, migrateOnce, migrateGroupsOnce, migrateProgress, loadUnlockAll, mapOf, markStarted, needReview, percentOf, passes, recordTest, saveProgress, saveUnlockAll, type LessonStep} from './learn-progress';
+import {PASS_RATE, loadMapMode, saveMapMode, loadProgress, migrateOnce, migrateGroupsOnce, migrateGroupsV2Once, migrateProgress, loadUnlockAll, mapOf, markStarted, needReview, percentOf, passes, recordTest, saveProgress, saveUnlockAll, type LessonStep} from './learn-progress';
 import {neighbours} from './level2';
 import {ModeNav} from './mode-nav';
 import {ExtendedToggle} from './setup-parts';
@@ -92,6 +92,8 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
   const typeLessons = useMemo(() => buildLessons(catalogue, settings, undefined, {region: regionId}), [catalogue, settings, regionId]);
   // the cut by position, before the groups: its progress is carried over to the groups once (migrateGroupsOnce)
   const positionLessons = useMemo(() => hasLessonGroups(regionId) ? buildLessons(catalogue, settings) : [], [catalogue, settings, regionId]);
+  // the first cut by group (kept in lesson-groups-v1.ts): progress saved for it is carried over to the current cut once (migrateGroupsV2Once)
+  const firstCutLessons = useMemo(() => hasLessonGroups(regionId) ? buildLessons(catalogue, settings, undefined, {region: regionId, legacy: true}) : [], [catalogue, settings, regionId]);
   const chapterLessons = useMemo(() => chaptered ? buildChapterLessons(catalogue, settings) : [], [catalogue, settings, chaptered]);
   const lessons = mapMode === 'chapter' && chapterLessons.length ? chapterLessons : typeLessons;
   const structures = useMemo(() => new Map(catalogue.structures.map(s => [s.id, s])), [catalogue]);
@@ -104,7 +106,9 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
     const loaded = loadProgress(regionId), keyOfLesson = (l: {key: string}) => resultKey(scopeKey, l.key);
     const byId = new Map(catalogue.structures.map(s => [s.id, s])), nameOf = (id: string) => { const s = byId.get(id); return s ? pairKeyOf(s) : id; };
     const pairs = migrateOnce(regionId, loaded, () => migrateProgress(loaded, keyOfLesson, legacyLessons.map(l => ({key: l.key, itemKeys: [...new Set(l.ids.map(nameOf))]})), typeLessons.map(l => ({key: l.key, itemKeys: l.items.map(i => nameOf(i.id))}))));
-    return positionLessons.length ? migrateGroupsOnce(regionId, scopeKey, pairs, () => migrateProgress(pairs, keyOfLesson, positionLessons.map(l => ({key: l.key, itemKeys: l.items.map(i => nameOf(i.id))})), typeLessons.map(l => ({key: l.key, itemKeys: l.items.map(i => nameOf(i.id))}))), typeLessons.map(l => keyOfLesson(l))) : pairs;
+    const itemsOf = (ls: typeof typeLessons) => ls.map(l => ({key: l.key, itemKeys: l.items.map(i => nameOf(i.id))}));
+    const second = firstCutLessons.length ? migrateGroupsV2Once(regionId, scopeKey, pairs, () => migrateProgress(pairs, keyOfLesson, itemsOf(firstCutLessons), itemsOf(typeLessons))) : pairs;
+    return positionLessons.length ? migrateGroupsOnce(regionId, scopeKey, second, () => migrateProgress(second, keyOfLesson, positionLessons.map(l => ({key: l.key, itemKeys: l.items.map(i => nameOf(i.id))})), typeLessons.map(l => ({key: l.key, itemKeys: l.items.map(i => nameOf(i.id))}))), typeLessons.map(l => keyOfLesson(l))) : second;
   }), [unlockAll, setUnlockAll] = useState(() => loadUnlockAll());
   const [review, setReview] = useState(() => loadReview(regionId)), [flagged, setFlagged] = useState(() => flaggedOf(regionId));
   const [run, setRun] = useState<Run | null>(null), runs = useRef(0);

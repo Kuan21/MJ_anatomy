@@ -76,6 +76,26 @@ assert.ok(JSON.parse(store.getItem('mj-learn:head'))[keyOf(oldMuscle[0])], 'the 
 const fresh = P.migrateGroupsOnce('abdomen', 'scope', {}, () => {throw new Error('nothing to migrate');}, [], store);
 assert.deepEqual(fresh, {}, 'no progress, nothing to do');
 
+// the second cut: a device that carried its progress over to the FIRST cut (its mark is set) carries it over again, so lessons passed in the first cut stay passed
+{
+  const nerves = {...catalogue, structures: [...structures, ...['superior trunk of brachial plexus', 'middle trunk of brachial plexus', 'inferior trunk of brachial plexus', 'recurrent laryngeal nerve'].map(m => make(m, 'nervous')), ...['mental protuberance', 'alveolar part of mandible'].map(m => make(m, 'skeletal'))]};
+  const id = ls => ls.map(l => ({key: l.key, itemKeys: l.items.map(i => nameOf(i.id))}));
+  const nameOf2 = i => { const x = nerves.structures.find(y => y.id === i); return x ? L.pairKeyOf(x) : i; };
+  const firstCut = L.buildLessons(nerves, settings, undefined, {region: 'neck', legacy: true}), current = L.buildLessons(nerves, settings, undefined, {region: 'neck'});
+  assert.notDeepEqual(firstCut.map(l => l.key), current.map(l => l.key), 'the two cuts differ (the brachial plexus has its own group now)');
+  const itemsOf = ls => ls.map(l => ({key: l.key, itemKeys: l.items.map(i => nameOf2(i.id))}));
+  const passedFirst = Object.fromEntries(firstCut.map(l => [keyOf(l), {passed: true, best: 90, tries: 1, at: '2026-12-23'}]));
+  const st = (() => { const m = new Map(); return {getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k), m}; })();
+  // a device that never used the groups: untouched here (the position cut is carried over by migrateGroupsOnce)
+  assert.equal(P.migrateGroupsV2Once('neck', 'sc', passedFirst, () => {throw new Error('must not run');}, st), passedFirst, 'no first-cut mark, nothing to carry');
+  assert.ok(st.getItem('mj-learn-groups2:neck:sc'), 'and the mark is saved, so it never runs later');
+  const st2 = (() => { const m = new Map([['mj-learn-groups:neck:sc', '1']]); return {getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k), m}; })();
+  const next = P.migrateGroupsV2Once('neck', 'sc', passedFirst, () => P.migrateProgress(passedFirst, keyOf, itemsOf(firstCut), itemsOf(current)), st2);
+  for (const l of current) assert.equal(next[keyOf(l)]?.passed, true, `${l.zh}: passed in the first cut, still passed`);
+  const some = {[keyOf(firstCut.find(l => l.category === 'nerve'))]: {passed: true, best: 90, tries: 1, at: '2026-12-23'}};
+  assert.equal(P.migrateGroupsV2Once('neck', 'sc', some, () => {throw new Error('runs twice');}, st2), some, 'not run a second time');
+  void id;
+}
 // names that must land where they belong (core review of the first cut: nothing unrelated in a group that its name does not fit)
 {
   const at = (region, category, name) => { const defs = G.LESSON_GROUPS[region][category]; return defs[G.groupIndexOf(defs, name)].id; };
@@ -101,7 +121,7 @@ assert.deepEqual(fresh, {}, 'no progress, nothing to do');
     ['head', 'ligament', 'check ligament of lateral rectus', 'eye-ligaments'], ['head', 'joint', 'sphenomandibular ligament', 'joints'], ['neck', 'space', 'suboccipital triangle', 'suboccipital'],
     // review of the extended range (the whole range switched on): what the names say is what the group holds
     ['head', 'organ', 'palatopharyngeal arch', 'oral'], ['head', 'organ', 'palatoglossal arch', 'oral'], ['head', 'organ', 'foramen cecum of tongue', 'oral'], ['head', 'organ', 'external nose', 'nose'], ['head', 'bone', 'mental protuberance', 'mandible'], ['head', 'bone', 'mental tubercle', 'mandible'],
-    ['neck', 'joint', 'cricopharyngeal ligament', 'larynx-joints'], ['neck', 'joint', 'cricoarytenoid joint', 'larynx-joints'], ['neck', 'joint', 'cricothyroid joint', 'larynx-joints'], ['head', 'joint', 'temporomandibular joint', 'joints'], ['neck', 'ligament', 'median thyrohyoid ligament', 'throat-ligaments'], ['neck', 'bone', 'cervical intervertebral disc', 'cervical-spine'], ['neck', 'bone', 'mylohyoid line', 'mandible'], ['head', 'bone', 'sublingual fossa', 'mandible'], ['head', 'bone', 'submandibular fossa', 'mandible'], ['neck', 'bone', 'hyoid bone', 'hyoid-spine'], ['head', 'joint', 'lateral temporomandibular ligament', 'joints'], ['head', 'joint', 'articular disc of temporomandibular joint', 'joints'],
+    ['neck', 'joint', 'cricopharyngeal ligament', 'joints'], ['neck', 'joint', 'cricoarytenoid joint', 'joints'], ['head', 'bone', 'alveolar process of mandible', 'mandible'], ['head', 'bone', 'alveolar process of maxilla', 'skull'], ['neck', 'ligament', 'thyro-epiglottic ligament', 'throat-ligaments'], ['neck', 'ligament', 'thyroepiglottic ligament', 'throat-ligaments'], ['neck', 'ligament', 'hyo-epiglottic ligament', 'throat-ligaments'], ['neck', 'ligament', 'stylohyoid ligament', 'ligaments'], ['head', 'joint', 'temporomandibular joint', 'joints'], ['neck', 'ligament', 'median thyrohyoid ligament', 'throat-ligaments'], ['neck', 'bone', 'cervical intervertebral disc', 'cervical-spine'], ['neck', 'bone', 'mylohyoid line', 'mandible'], ['head', 'bone', 'sublingual fossa', 'mandible'], ['head', 'bone', 'submandibular fossa', 'mandible'], ['neck', 'bone', 'hyoid bone', 'hyoid-spine'], ['head', 'joint', 'lateral temporomandibular ligament', 'joints'], ['head', 'joint', 'articular disc of temporomandibular joint', 'joints'],
     ['head', 'organ', 'choroid plexus of cerebral hemisphere', 'ventricles'], ['neck', 'nerve', 'superior trunk of brachial plexus', 'brachial'], ['neck', 'nerve', 'sympathetic trunk', 'neck-nerves'],
   ];
   for (const [region, category, name, group] of cases) assert.equal(at(region, category, name), group, `${region} ${category}: ${name} → ${group}`);
@@ -135,6 +155,7 @@ assert.deepEqual(fresh, {}, 'no progress, nothing to do');
 const learn = fs.readFileSync(new URL('../app/quiz/learn.tsx', import.meta.url), 'utf8');
 assert.match(learn, /buildLessons\(catalogue, settings, undefined, \{region: regionId\}\)/, 'learning cuts by group');
 assert.match(learn, /migrateGroupsOnce\(regionId, scopeKey/, 'learning carries the old progress over');
+assert.match(learn, /migrateGroupsV2Once\(regionId, scopeKey/, 'and the progress of the first cut too');
 console.log('Lesson groups passed: one lesson per structure, names, merge and split, progress carried over.');
 
 // with a generated bank (node scripts/prepare-quiz.mjs): the head and the neck, as the learner sees them

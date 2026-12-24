@@ -46,7 +46,7 @@ export const headNeckGroups = (part: 'head' | 'neck'): CategoryGroups => ({
     rest('other-veins', '其他靜脈', 'Other veins'),
   ],
   bone: [
-    g('mandible', '下頜骨', 'Mandible', /(\bmandible\b|mandibular (?!fossa)|coronoid|condylar|mental (protuberance|tubercle)|sublingual fossa|fossa for (the )?sublingual gland|submandibular fossa|fossa for (the )?submandibular gland|mylohyoid (line|groove)|digastric fossa|genial|alveolar|\bramus\b)/),
+    g('mandible', '下頜骨', 'Mandible', /(\bmandible\b|mandibular (?!fossa)|coronoid|condylar|mental (protuberance|tubercle)|sublingual fossa|fossa for (the )?sublingual gland|submandibular fossa|fossa for (the )?submandibular gland|mylohyoid (line|groove)|digastric fossa|genial|alveolar (part|process|arch) of (the )?mandible|mandibular alveolar|\bramus\b)/),
     g('skull', '顱骨', 'Skull', /(concha|zygomatic|fissure|meatus|acoustic|orbital|palate|choana|aperture|clivus|sella|fossa|cribriform|styloid|temporal|sphenoid|ethmoid|occipital|frontal|parietal|maxilla|nasal bone|lacrimal bone|vomer|mastoid|pterygoid|hypophysial|jugular foramen|skull|cranial|nasion|bregma|lambda|suture|pterion|inion|glabella|nuchal line|palatine bone|crista galli|vertex|articular tubercle)/),
     g('cervical-spine', '頸椎與椎間盤', 'Cervical vertebrae and intervertebral discs', /(\batlas\b|\baxis\b|\bdens\b|vertebra|intervertebral|\bcervical\b)/),
     g('hyoid-spine', '舌骨與頸部的骨', 'Hyoid bone and the bones of the neck', /(\bhyoid\b|manubrium|carotid tubercle|jugular notch)/),
@@ -55,12 +55,11 @@ export const headNeckGroups = (part: 'head' | 'neck'): CategoryGroups => ({
   ],
   ligament: [
     g('eye-ligaments', '眼的韌帶', 'Ligaments of the eye', /(check ligament|suspensory ligament of lens|tarsal plate)/),
-    g('throat-ligaments', '喉與咽的韌帶', 'Ligaments of the larynx and pharynx', /(cricopharyngeal|cricothyroid|cricotracheal|thyrohyoid|hyoepiglottic|hyo-epiglottic|vocal|vestibular|stylohyoid) ligament|ligament of (the )?(larynx|pharynx)/),
+    g('throat-ligaments', '喉與咽的韌帶', 'Ligaments of the larynx and pharynx', /(cricopharyngeal|cricothyroid|cricotracheal|thyrohyoid|hyo-?epiglottic|thyro-?epiglottic|vocal|vestibular) ligament|ligament of (the )?(larynx|pharynx)/),
     g('ligaments', '韌帶與筋膜', 'Ligaments and fasciae', /(ligament|membrane|aponeurosis|fascia|retinaculum|raphe|septum)/),
     rest('other-ligaments', '其他韌帶與筋膜', 'Other ligaments and fasciae'),
   ],
   joint: [
-    alone('larynx-joints', '喉的關節與關節韌帶', 'Joints and joint ligaments of the larynx', /(cricoarytenoid|cricothyroid|cricopharyngeal|cricotracheal|thyrohyoid|hyoepiglottic|hyo-epiglottic)/),
     g('joints', '關節', 'Joints', /(joint|capsule|disc|ligament)/),
     rest('other-joints', '其他關節', 'Other joints'),
   ],
