@@ -204,11 +204,11 @@ const landmarkZh:[string,string][]=[
 ];
 
 const systemZh:Record<SystemId,string>={
- skeletal:'骨骼',serous:'漿膜',muscular:'肌肉',arterial:'動脈',venous:'靜脈',nervous:'神經',digestive:'消化系統',respiratory:'呼吸系統',urinary:'泌尿系統',reproductive:'生殖系統',lymphatic:'淋巴系統',endocrine:'內分泌系統',integumentary:'體表／皮膚',connective:'結締組織',tendon:'肌腱',sensory:'感覺器官',cardiac:'心臟'
+ skeletal:'骨骼',serous:'漿膜',muscular:'肌肉',arterial:'動脈',venous:'靜脈',nervous:'神經',digestive:'消化系統',respiratory:'呼吸系統',urinary:'泌尿系統',reproductive:'生殖系統',lymphatic:'淋巴系統',endocrine:'內分泌系統',integumentary:'體表／皮膚',connective:'韌帶與筋膜',tendon:'肌腱',sensory:'感覺器官',cardiac:'心臟'
 };
 
 /** English name of each system, written above the Chinese one in the category line of a card (English first, Chinese second, like every other card). */
-export const systemEn:Record<SystemId,string>={skeletal:'Skeleton',serous:'Serous membrane',muscular:'Muscle',arterial:'Artery',venous:'Vein',nervous:'Nerve',digestive:'Digestive',respiratory:'Respiratory',urinary:'Urinary',reproductive:'Reproductive',lymphatic:'Lymphatic',endocrine:'Endocrine',integumentary:'Body surface',connective:'Connective tissue',tendon:'Tendon',sensory:'Sensory organ',cardiac:'Cardiac'};
+export const systemEn:Record<SystemId,string>={skeletal:'Skeleton',serous:'Serous membrane',muscular:'Muscle',arterial:'Artery',venous:'Vein',nervous:'Nerve',digestive:'Digestive',respiratory:'Respiratory',urinary:'Urinary',reproductive:'Reproductive',lymphatic:'Lymphatic',endocrine:'Endocrine',integumentary:'Body surface',connective:'Ligaments and fasciae',tendon:'Tendon',sensory:'Sensory organ',cardiac:'Cardiac'};
 
 const norm=(s:string)=>s.toLowerCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim();
 const stripSide=(s:string)=>s.replace(/\b(left|right)\b/gi,'').replace(/(?:^|\.)[lr](?=\.|$)/gi,' ').replace(/[._]+/g,' ').replace(/\s+/g,' ').trim();
@@ -282,6 +282,7 @@ function chineseNameBase(name:string,system:SystemId){
  if(/\bnerve\b/i.test(base)){
   let x=norm(base);
   const nerveTerms:[string,string][]=[
+   ['superior branch of oculomotor','動眼神經上支'],['inferior branch of oculomotor','動眼神經下支'],['communicating branch of nasociliary nerve with ciliary ganglion','鼻睫神經至睫狀神經節的交通支'],
    ['musculocutaneous','肌皮'],['suprascapular','肩胛上'],['dorsal scapular','肩胛背'],['long thoracic','胸長'],['thoracodorsal','胸背'],['anterior interosseous','前骨間'],['posterior interosseous','後骨間'],['medial antebrachial cutaneous','內側前臂皮'],['lateral antebrachial cutaneous','外側前臂皮'],['medial brachial cutaneous','內側上臂皮'],['posterior antebrachial cutaneous','後前臂皮'],['superficial branch of radial','橈神經淺支'],['deep branch of radial','橈神經深支'],['dorsal branch of ulnar','尺神經背支'],['palmar branch of median','正中神經掌支'],['palmar branch of ulnar','尺神經掌支'],['proper palmar digital','固有掌側指'],['common palmar digital','總掌側指'],['axillary','腋'],['median','正中'],['ulnar','尺'],['radial','橈'],['ophthalmic','眼'],['optic','視'],['oculomotor','動眼'],['trochlear','滑車'],['lacrimal','淚腺'],['frontal','額'],['nasociliary','鼻睫'],['ciliary','睫狀'],['ethmoidal','篩']
   ];
   for(const [en,zh] of nerveTerms){if((` ${x} `).includes(` ${en} `))return side+zh+(zh.endsWith('支')?'':'神經');}   // whole words: "maxillary" is not "axillary" (NV-01)
@@ -514,11 +515,12 @@ export function cardExtraFor(...names:(string|undefined)[]){
  return undefined;
 }
 /** Main-atlas cards and quiz cards share one text: a field written in card-data.ts replaces the same field of the profile, the other fields are added before the model note. Structures without card text are left as they are. */
-function withCardExtras(p:StructureProfile,names:(string|undefined)[]):StructureProfile{
+function withCardExtras(p:StructureProfile,names:(string|undefined)[],skipSame=false):StructureProfile{
  const extra=cardExtraFor(...names);
  if(!extra||!p.facts)return p;
  const facts=[...p.facts],added:BilingualFact[]=[];
  for(const [label,v] of Object.entries(extra)){
+  if(skipSame&&facts.some(f=>f.valueZh===v.zh))continue;   // a mark's description taken word for word from this entry is not shown a second time
   const fact:BilingualFact={labelEn:EXTRA_LABEL_EN[label]??label,labelZh:label,valueEn:v.en??'',valueZh:v.zh};
   // the quiz text's 來源 of a nerve is the 神經根 field of a schematic nerve card: it replaces it rather than saying the origin twice
   const at=facts.findIndex(f=>f.labelZh===label||(f.labelEn===fact.labelEn&&label!=='所屬關節')||(label==='來源'&&f.labelZh==='神經根'));
@@ -552,10 +554,12 @@ export function withBrainCard(p:StructureProfile,index:Map<string,BrainCardLite>
 }
 /** A landmark or region patch on a bone or organ surface (scripts/paokao-structures/pelvis-regions.mjs …): it keeps its own card. */
 export function isSurfaceMark(part?:{id:string}):boolean{return!!part&&['landmark','region'].includes(PAOKAO[part.id]?.kind??'');}
+/** A surface mark whose card gives only its bone and description (no related structures) and whose name has a checked card in card-data.ts (the posterior cranial fossa coloured on the skull base) shows that card's other fields as well. */
+function takesQuizCard(part:{id:string}):boolean{const c=PAOKAO[part.id];return!!c&&!(c.supply&&(c.supply[0]||c.supply[1]))&&!!cardExtraFor(c.name);}
 export function structureProfile(rawName:string,system:SystemId,part?:Part):StructureProfile{
  // A surface mark (a landmark or region patch on a bone or organ) keeps its own card: the quiz card text of a structure that merely shares its name (the arcuate line of
  // the rectus sheath for the arcuate line of the ilium; the pubic symphysis joint for its mark on the pubic bones) is not merged into it.
- let p=isSurfaceMark(part)?structureProfileRaw(rawName,system,part):withCardExtras(structureProfileRaw(rawName,system,part),[part?.name,rawName]);
+ let p=isSurfaceMark(part)&&!takesQuizCard(part!)?structureProfileRaw(rawName,system,part):withCardExtras(structureProfileRaw(rawName,system,part),[part?.name,rawName],isSurfaceMark(part));
  const variant=system==='arterial'?ORIGIN_VARIANTS.find(v=>v.test.test((part?.name??rawName).trim())):undefined;
  if(variant&&p.facts){
   const origin:BilingualFact={labelEn:'Origin',labelZh:'來源',valueEn:variant.en,valueZh:variant.zh},at=p.facts.findIndex(f=>f.labelZh==='來源'||f.labelEn==='Origin');
