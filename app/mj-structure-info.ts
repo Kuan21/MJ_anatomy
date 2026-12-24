@@ -282,7 +282,6 @@ function chineseNameBase(name:string,system:SystemId){
  if(/\bnerve\b/i.test(base)){
   let x=norm(base);
   const nerveTerms:[string,string][]=[
-   ['superior branch of oculomotor','動眼神經上支'],['inferior branch of oculomotor','動眼神經下支'],['communicating branch of nasociliary nerve with ciliary ganglion','鼻睫神經至睫狀神經節的交通支'],
    ['musculocutaneous','肌皮'],['suprascapular','肩胛上'],['dorsal scapular','肩胛背'],['long thoracic','胸長'],['thoracodorsal','胸背'],['anterior interosseous','前骨間'],['posterior interosseous','後骨間'],['medial antebrachial cutaneous','內側前臂皮'],['lateral antebrachial cutaneous','外側前臂皮'],['medial brachial cutaneous','內側上臂皮'],['posterior antebrachial cutaneous','後前臂皮'],['superficial branch of radial','橈神經淺支'],['deep branch of radial','橈神經深支'],['dorsal branch of ulnar','尺神經背支'],['palmar branch of median','正中神經掌支'],['palmar branch of ulnar','尺神經掌支'],['proper palmar digital','固有掌側指'],['common palmar digital','總掌側指'],['axillary','腋'],['median','正中'],['ulnar','尺'],['radial','橈'],['ophthalmic','眼'],['optic','視'],['oculomotor','動眼'],['trochlear','滑車'],['lacrimal','淚腺'],['frontal','額'],['nasociliary','鼻睫'],['ciliary','睫狀'],['ethmoidal','篩']
   ];
   for(const [en,zh] of nerveTerms){if((` ${x} `).includes(` ${en} `))return side+zh+(zh.endsWith('支')?'':'神經');}   // whole words: "maxillary" is not "axillary" (NV-01)
