@@ -29,7 +29,7 @@ export const CARD_EXTRAS: Record<string, CardExtra> = {
     來源: e('第二、三頸神經（C2–C3）前支，頸神經叢', 'Ventral rami of C2–C3 (cervical plexus)'),
     走向: e('自胸鎖乳突肌後緣的 Erb 點穿出，沿後緣上行至耳後頭皮（示意模型）', 'Emerges at Erb point on the posterior border of sternocleidomastoid and ascends to the scalp behind the ear (schematic model)'),
     支配範圍: e('耳後頭皮與耳廓內側上部的感覺', 'Sensation of the scalp behind the ear and the upper medial auricle'),
-    主要分支: e('終末皮支，沒有具名分支；分布於耳廓背面上部與耳後、枕外側頭皮', 'Terminal cutaneous nerve with no named branches; it supplies the upper back of the auricle and the scalp behind the ear and over the lateral occiput'),
+    主要分支: e('耳支（到耳廓背面上部）與分布於耳後、枕外側頭皮的皮支', 'An auricular branch to the upper back of the auricle and cutaneous branches to the scalp behind the ear and over the lateral occiput'),
   },
   'great auricular nerve': {
     來源: e('第二、三頸神經（C2–C3）前支，頸神經叢', 'Ventral rami of C2–C3 (cervical plexus)'),
@@ -693,7 +693,7 @@ Object.assign(CARD_EXTRAS, {
     位置: e('鼻腔外側壁的下部，是獨立的顏面骨，下方覆蓋下鼻道', 'Lower part of the lateral wall of the nasal cavity; an independent facial bone that roofs the inferior nasal meatus'),
     主要標誌: e('向下捲曲的薄骨板；淚突、篩突、上頜突', 'A thin scroll of bone curling downward; lacrimal, ethmoidal and maxillary processes'),
     相關關節: e('上頜骨、淚骨、顎骨垂直板與篩骨鉤突', 'Maxilla, lacrimal bone, perpendicular plate of the palatine bone and the uncinate process of the ethmoid'),
-    附著肌肉: e('沒有明顯的肌肉附著；是獨立的薄骨片，表面覆蓋鼻黏膜，以上緣接上頜骨、顎骨與篩骨', 'No notable muscle attachment; a separate thin bone covered by nasal mucosa, joined along its upper border to the maxilla, palatine bone and ethmoid'),
+    附著肌肉: e('沒有明顯的肌肉附著；是獨立的薄骨片，表面覆蓋鼻黏膜，以上緣接上頜骨、淚骨、顎骨與篩骨', 'No notable muscle attachment; a separate thin bone covered by nasal mucosa, joined along its upper border to the maxilla, lacrimal bone, palatine bone and ethmoid'),
   },
   'ethmoid': {
     位置: e('位於兩眼眶之間、鼻腔的上部，額骨之下、蝶骨之前；由篩板、垂直板與兩側篩骨迷路組成', 'Between the two orbits in the upper nasal cavity, below the frontal bone and in front of the sphenoid; made of the cribriform plate, the perpendicular plate and two lateral labyrinths'),
