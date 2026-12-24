@@ -75,7 +75,7 @@ export default function LearnRegion({region: regionId}: {region: QuizRegionId}) 
 }
 function LearnHeader({regionId, right}: {regionId: QuizRegionId; right?: React.ReactNode}) {
   return <header className="quiz-header">
-    <a className="quiz-back" href="#/learn" aria-label="返回區域選擇"><ArrowLeft size={18}/><span>區域選擇</span></a>
+    <a className="quiz-back" href="#/learn" aria-label="返回區域選擇"><ArrowLeft size={18}/><span>返回區域選擇</span></a>
     <ModeNav current="learn"/>
     {right ?? <span className="quiz-header-tag">{QUIZ_REGIONS[regionId].tag}</span>}
   </header>;

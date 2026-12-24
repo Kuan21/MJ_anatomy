@@ -204,11 +204,11 @@ const landmarkZh:[string,string][]=[
 ];
 
 const systemZh:Record<SystemId,string>={
- skeletal:'骨骼',serous:'漿膜',muscular:'肌肉',arterial:'動脈',venous:'靜脈',nervous:'神經',digestive:'消化系統',respiratory:'呼吸系統',urinary:'泌尿系統',reproductive:'生殖系統',lymphatic:'淋巴系統',endocrine:'內分泌系統',integumentary:'體表／皮膚',connective:'結締組織',tendon:'肌腱',sensory:'感覺器官',cardiac:'心臟'
+ skeletal:'骨骼',serous:'漿膜',muscular:'肌肉',arterial:'動脈',venous:'靜脈',nervous:'神經',digestive:'消化系統',respiratory:'呼吸系統',urinary:'泌尿系統',reproductive:'生殖系統',lymphatic:'淋巴系統',endocrine:'內分泌系統',integumentary:'體表／皮膚',connective:'韌帶與筋膜',tendon:'肌腱',sensory:'感覺器官',cardiac:'心臟'
 };
 
 /** English name of each system, written above the Chinese one in the category line of a card (English first, Chinese second, like every other card). */
-export const systemEn:Record<SystemId,string>={skeletal:'Skeleton',serous:'Serous membrane',muscular:'Muscle',arterial:'Artery',venous:'Vein',nervous:'Nerve',digestive:'Digestive',respiratory:'Respiratory',urinary:'Urinary',reproductive:'Reproductive',lymphatic:'Lymphatic',endocrine:'Endocrine',integumentary:'Body surface',connective:'Connective tissue',tendon:'Tendon',sensory:'Sensory organ',cardiac:'Cardiac'};
+export const systemEn:Record<SystemId,string>={skeletal:'Skeleton',serous:'Serous membrane',muscular:'Muscle',arterial:'Artery',venous:'Vein',nervous:'Nerve',digestive:'Digestive',respiratory:'Respiratory',urinary:'Urinary',reproductive:'Reproductive',lymphatic:'Lymphatic',endocrine:'Endocrine',integumentary:'Body surface',connective:'Ligaments and fasciae',tendon:'Tendon',sensory:'Sensory organ',cardiac:'Cardiac'};
 
 const norm=(s:string)=>s.toLowerCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim();
 const stripSide=(s:string)=>s.replace(/\b(left|right)\b/gi,'').replace(/(?:^|\.)[lr](?=\.|$)/gi,' ').replace(/[._]+/g,' ').replace(/\s+/g,' ').trim();
