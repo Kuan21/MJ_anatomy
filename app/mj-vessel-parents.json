@@ -298,6 +298,9 @@
   "Left inferior vesical artery": [
    "Left internal iliac artery"
   ],
+  "Left internal carotid artery": [
+   "Left common carotid artery"
+  ],
   "Left internal iliac artery": [
    "Left common iliac artery"
   ],
@@ -853,6 +856,9 @@
   ],
   "Right inferior vesical artery": [
    "Right internal iliac artery"
+  ],
+  "Right internal carotid artery": [
+   "Right common carotid artery"
   ],
   "Right internal iliac artery": [
    "Right common iliac artery"

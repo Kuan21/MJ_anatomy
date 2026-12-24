@@ -336,6 +336,12 @@
    "parent": "Pre-hepatic portal vein",
    "sided": false,
    "why": "The left gastric vein drains the lesser curvature of the stomach and the lower oesophagus into the portal vein."
+  },
+  {
+   "child": "% internal carotid artery",
+   "parent": "% common carotid artery",
+   "sided": true,
+   "why": "The common carotid artery divides at the upper border of the thyroid cartilage into the external and internal carotid arteries."
   }
  ]
 }
