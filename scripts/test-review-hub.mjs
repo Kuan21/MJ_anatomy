@@ -41,7 +41,7 @@ assert.deepEqual([...oldScan.head].sort(), ['h1', 'h2', 'n1']); assert.deepEqual
 R.solveEverywhere('head', ['h1'], old);
 assert.deepEqual(M.loadMistakes('head-neck:L1', old), ['n1'], 'solved in 頭: gone from the old list as well');
 // RH-02: a pair is listed without its side
-assert.equal(R.plainName('Left sternocleidomastoid'), 'sternocleidomastoid'); assert.equal(R.plainName('右胸鎖乳突肌'), '胸鎖乳突肌'); assert.equal(R.plainName('Right ventricle of heart'), 'ventricle of heart');
+assert.equal(R.plainName('Left sternocleidomastoid'), 'sternocleidomastoid'); assert.equal(R.plainName('右胸鎖乳突肌'), '胸鎖乳突肌'); assert.equal(R.plainName('Right ventricle of heart'), 'ventricle of heart'); assert.equal(R.plainName('Deep part of right masseter'), 'Deep part of masseter'); assert.equal(R.plainName('Inferior branch of left oculomotor nerve'), 'Inferior branch of oculomotor nerve');
 // groups of a region with a table (頭, 頸): the lessons of the 按類型 map
 const lesson = (key, zh, ids) => ({key, zh, en: key, items: ids.map(id => ({key: id, id, ids: [id]})), ids});
 const byLesson = R.groupReview(structures, sections, ['a', 'c', 'q'], [lesson('nerve-1', '腦神經', ['c']), lesson('bone-1', '顱骨', ['a'])]);

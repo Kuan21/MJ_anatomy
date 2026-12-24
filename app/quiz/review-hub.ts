@@ -65,7 +65,7 @@ export function reviewLessons(regionId: string, catalogue: QuizCatalogue): Lesso
   return buildLessons(catalogue, settings, undefined, {region: regionId as QuizRegionId});
 }
 /** A left–right pair is listed once, by its name without the side (the question may ask either side). */
-export const plainName = (name: string) => name.replace(/^(left|right)\s+/i, '').replace(/^[左右]/, '');
+export const plainName = (name: string) => name.replace(/\b(?:left|right)\s+/gi, '').replace(/^[左右]/, '');
 /** The structures of a review round for one group ('all' = the whole list of the region). */
 export function reviewRound(structures: QuizStructure[], sections: QuizSectionDef[], ids: Iterable<string>, group: string, lessons?: Lesson[]): QuizStructure[] {
   const groups = groupReview(structures, sections, ids, lessons);
