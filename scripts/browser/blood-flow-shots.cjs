@@ -20,7 +20,7 @@ let failed=0;const ok=(name,pass,info='')=>{if(!pass)failed++;console.log((pass?
  await panel();ok('whole body: no blood-flow choice',await bar.count()===0);
  await p.locator('.region-tabs-panel button',{hasText:region}).first().click();await p.waitForTimeout(2500);await panel();
  if(mode==='off'){ok('no data: no choice',await bar.count()===0);ok('no data: no overlay code asked for',!asked.some(u=>/overlay/.test(u)),asked.join(' '));await b.close();process.exit(failed?1:0);}
- ok('region: three choices, none pressed',await bar.locator('button').count()===3&&await bar.locator('button[aria-pressed=true]').count()===0);ok('off: only the region list was read',asked.join()==='index.json',asked.join(' '));await shot(`${mode}-before`);
+ ok('region: four choices, none pressed',await bar.locator('button').count()===4&&await bar.locator('button[aria-pressed=true]').count()===0);ok('off: only the region list was read',asked.join()==='index.json',asked.join(' '));await shot(`${mode}-before`);
  const kind=async k=>{if(phone){if(!await p.locator('.flow-sheet-body').count())await p.locator('.flow-icon').first().click();await p.locator('.flow-sheet .flow-kinds button').nth(k).click();}else{const q=bar.locator('button').nth(k);/* pressing the one that is on ends the flow */if(await q.getAttribute('aria-pressed')!=='true')await q.click();}};
  await pick(0);await p.waitForFunction(()=>window.__mjView.flow()?.on);await shot(`${mode}-0-as-opened`);await look();const s=await stats();ok('on: flow drawn',s.triangles>0,`${s.triangles} triangles, ${s.vessels.length} vessels, ${s.length.toFixed(3)} m`);
  await p.waitForTimeout(1500);ok('it moves by itself',(await stats()).run>s.run);

@@ -2,7 +2,9 @@
 //   scripts/blood-flow/data/<region>.json   FlowRegionData  what joins what (names only; checked by a person), one file per region
 //   public/models/blood-flow/<region>.json  FlowNetwork     built from it and the meshes by scripts/build-blood-flow.mjs (centrelines, directions, gaps)
 //   app/blood-flow/plan.ts                  FlowPlan        what plays for the vessel or region picked, worked out in the browser
-export type VesselKind = 'artery' | 'vein';
+export type VesselKind = 'artery' | 'vein' | 'nerve';
+/** How the signal of a nerve runs along lines that all lead outwards from the brain and spinal cord: out (motor), in (sensory), both (mixed). */
+export type NerveSense = 'out' | 'in' | 'both';
 export type KindFilter = 'both' | VesselKind;
 export interface Text2 {en: string; zh: string}
 
@@ -38,6 +40,11 @@ export interface NetworkVessel {
   /** its flow starts (artery) or ends (vein) at the edge of the region */
   border?: boolean;
   portal?: boolean;
+  /** nerves only (scripts/build-nerve-flow.mjs) */
+  sense?: NerveSense;
+  /** nerves only: the motor fibres go to organs, vessels and glands */
+  visceral?: boolean;
+  zh?: string;
   variation?: Text2;
   through?: {organ: Text2; to: number[]};
 }

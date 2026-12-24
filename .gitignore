@@ -92,3 +92,4 @@ next-env.d.ts
 
 # Blood-flow centrelines, built from the meshes and scripts/blood-flow/data before dev/build
 /public/models/blood-flow/
+/public/models/nerve-flow/

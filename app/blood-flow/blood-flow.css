@@ -10,7 +10,7 @@
 .flow-bar button:focus-visible,.flow-panel :is(button,select,input):focus-visible{outline:2px solid #263b48;outline-offset:2px}
 .flow-controls,.flow-kinds{display:flex;gap:4px}
 .flow-bar button,.flow-panel button{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #18253618;border-radius:7px;background:none;font-size:12px;color:#26313c}
-.flow-kinds button{flex-direction:column;gap:1px}.flow-kinds small{font-size:9.5px;color:#66727f}
+.flow-kinds{flex-wrap:wrap}.flow-kinds button{flex-direction:column;gap:1px;flex:1 1 28%}.flow-kinds button:nth-child(4){flex-basis:100%}.flow-kinds small{font-size:9.5px;color:#66727f}
 .flow-bar button.on,.flow-panel button.on{background:#263b4814;border-color:#263b4850;color:#1d3340}
 .flow-speed,.flow-pick{display:flex;align-items:center;gap:8px;min-height:44px;font-size:12px;color:#26313c}
 .flow-speed>span,.flow-pick>span{flex-shrink:0}.flow-speed input{flex:1;min-width:0;height:44px;accent-color:#263b48}.flow-speed output{width:38px;text-align:right;font-variant-numeric:tabular-nums}

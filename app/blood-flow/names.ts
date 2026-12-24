@@ -3,7 +3,7 @@
 import * as T from 'three';
 import type {FlowPlan} from './plan';
 import type {FlowNetwork} from './types';
-import {FLOW_COLOURS} from './colours';
+import {flowColour} from './colours';
 
 export interface FlowNameSpot {vessel: number; at: [number, number, number]; weight: number}
 
@@ -41,7 +41,7 @@ export function createFlowNames(host: HTMLElement) {
         clear(); labelsOf = labels; planOf = plan;
         items = spots.map(spot => {
           const box = document.createElement('div'), en = document.createElement('b'), zh = document.createElement('span'), v = net.vessels[spot.vessel], l = labels[spot.vessel];
-          box.className = 'flow-name'; box.style.setProperty('--flow', FLOW_COLOURS[v.portal ? 'portal' : v.kind]); en.lang = 'en'; en.textContent = l.en; zh.textContent = l.zh; box.appendChild(en); if (l.zh) box.appendChild(zh); box.style.visibility = 'hidden';
+          box.className = 'flow-name'; box.style.setProperty('--flow', flowColour(v)); en.lang = 'en'; en.textContent = l.en; zh.textContent = l.zh; box.appendChild(en); if (l.zh) box.appendChild(zh); box.style.visibility = 'hidden';
           return {spot, box, w: 0, h: 0};
         });
       }

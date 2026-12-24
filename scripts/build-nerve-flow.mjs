@@ -1,5 +1,5 @@
-// Centrelines and outward directions of the nerves, for the mode「血流與神經走向」. Not part of the site build yet.
-//   node scripts/build-nerve-flow.mjs --out=<file> [--report]
+// Centrelines and outward directions of the nerves, for the mode「血流與神經走向」. 
+//   node scripts/build-nerve-flow.mjs [--out=<file>] [--report]      (default: public/models/nerve-flow/nerves.json)
 // Reads the class of every nerve from docs/nerve-direction-draft.md and where it leaves from scripts/nerve-flow/origins.txt. The network runs outwards from the brain and spinal cord;
 // `sense` says how the signal runs on it: out (motor), in (sensory: the same lines, played backwards), both (mixed). Same measuring as the blood vessels: a joint that is open in the model stays open.
 import fs from 'node:fs';
@@ -55,8 +55,8 @@ function main() {
   const data = {version: 1, region: 'nerves', label: {en: 'Nerves', zh: '神經'}, ready: false, vessels}, problems = dataProblems(data); if (problems.length) throw new Error(problems.slice(0, 10).join('\n'));
   const geo = new Map(), meshesOf = name => { if (!geo.has(name)) { const d = drawn.get(name); geo.set(name, (anchors[name] ?? (d ? own(d.o, d.side) : [])).map(m => { const g = m.get(); return {id: m.id, positions: g.positions, indices: g.indices}; })); } return geo.get(name); };
   const {network, report} = buildNetwork(data, meshesOf);
-  network.vessels.forEach((v, i) => { const c = classes.get(drawn.get(vessels[i].name).o.name.toLowerCase()); delete v.kind; Object.assign(v, {zh: c.zh, class: c.class, sense: c.sense}, c.autonomic ? {autonomic: true} : {}); });
-  const body = JSON.stringify(network); if (arg('out')) fs.writeFileSync(path.resolve(arg('out')), body);
+  network.vessels.forEach((v, i) => { const c = classes.get(drawn.get(vessels[i].name).o.name.toLowerCase()); v.kind = 'nerve'; Object.assign(v, {zh: c.zh, sense: c.sense}, c.class.includes('內臟') ? {visceral: true} : {}); });
+  const body = JSON.stringify(network); const out = path.resolve(arg('out') ?? path.join(root, 'public/models/nerve-flow/nerves.json')); fs.mkdirSync(path.dirname(out), {recursive: true}); fs.writeFileSync(out, body);
   const apart = report.gaps.filter(g => g.from !== g.to);
   console.log(`Nerves: ${vessels.length} structures of ${origins.length} names, ${report.joined} joints closed, ${apart.length} open, ${report.gaps.length - apart.length} in several pieces, ${network.owner.length} points, ${(body.length / 1024).toFixed(0)} KB (${(zlib.gzipSync(body).length / 1024).toFixed(0)} KB packed).`);
   console.log('without a mesh:', noMesh.join('; ') || 'none');
