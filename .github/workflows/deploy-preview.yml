@@ -9,9 +9,11 @@ permissions:
   contents: read
   pages: write
   id-token: write
+# A newer run of a PULL REQUEST replaces its older run (only the latest push of a branch matters). A run on main is never cancelled by the next merge: it runs to the end (so the checks finish, the step cache is saved and the site is deployed);
+# GitHub keeps at most one waiting run per group and replaces an older waiting run by the newer one, so a burst of merges costs one run in progress plus one for the newest main, not one per merge.
 concurrency:
   group: pages-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   # 1. Which lane? (scripts/ci-scope.mjs) A pull request whose every changed file is a hand-written document takes the docs fast lane: only the document checks, no build. Anything else, and every push to main, takes the full lane.
   scope:
@@ -44,6 +46,7 @@ jobs:
     needs: scope
     if: needs.scope.outputs.fast != 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
@@ -54,9 +57,9 @@ jobs:
         id: setup
       - run: npm run check -- --shard=${{ matrix.shard }}/3
       # When the slow generated files had to be rebuilt (no usable step cache), the shard that did it saves them, so the later jobs of the same run (and the next runs) find them: otherwise every job would rebuild them,
-      # and the build job once more at the end. A key that already exists is simply kept.
+      # and the build job once more at the end. A key that already exists is simply kept. It is saved also when a later check of the shard failed (the entry is checked by its hashes when it is used), so a red run does not throw the slow step away.
       - name: Save step cache
-        if: success() && hashFiles('.step-cache/INDEX') != '' && steps.setup.outputs.step-cache-matched-key != format('step-cache-v1-{0}', hashFiles('.step-cache/INDEX'))
+        if: (success() || failure()) && hashFiles('.step-cache/INDEX') != '' && steps.setup.outputs.step-cache-matched-key != format('step-cache-v1-{0}', hashFiles('.step-cache/INDEX'))
         continue-on-error: true
         uses: actions/cache/save@v4
         with:
@@ -66,6 +69,7 @@ jobs:
     needs: scope
     if: needs.scope.outputs.fast != 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup-build
@@ -75,6 +79,7 @@ jobs:
     needs: scope
     if: needs.scope.outputs.fast != 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup-build
@@ -87,6 +92,7 @@ jobs:
     needs: [scope, check, motion, vessels, site]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
@@ -117,6 +123,7 @@ jobs:
     needs: [scope, check, motion, vessels]
     if: needs.scope.outputs.fast != 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup-build
