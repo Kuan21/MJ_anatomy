@@ -10,7 +10,7 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 |---|---|
 | Fragments | 31 |
 | Vessel, nerve and tendon walls inside bone | 387 |
-| Coincident faces (z-fighting) | 69 |
+| Coincident faces (z-fighting) | 67 |
 | Straight cuts in meshes | 36 |
 | Triangle stretch over 2x in the limit poses | 129 |
 | Structures that leave their bone in the limit poses | 149 |
@@ -443,7 +443,7 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Vestibulocochlear nerve (VIII).r | 4.7 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
 | Left posterior interosseous artery | 6.5 | 使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項 |
 
-## Coincident faces (z-fighting) (69)
+## Coincident faces (z-fighting) (67)
 
 | structure | size | detail |
 |---|---|---|
@@ -497,8 +497,6 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Superior mesenteric artery | 430 | faces coincide with Superior mesenteric artery: two layers share the same surface; to be offset or one of them removed |
 | Celiac artery | 238 | faces coincide with Celiac trunk: two layers share the same surface; to be offset or one of them removed |
 | Marginal colic artery | 718 | faces coincide with Marginal artery of colon: two layers share the same surface; to be offset or one of them removed |
-| Left superficial epigastric vein | 193 | faces coincide with Left superior epigastric vein: two layers share the same surface; to be offset or one of them removed |
-| Right superficial epigastric vein | 199 | faces coincide with Right superior epigastric vein: two layers share the same surface; to be offset or one of them removed |
 | Right lobe branch of right hepatic artery | 177 | faces coincide with Posterior superior segmental hepatic artery: two layers share the same surface; to be offset or one of them removed |
 | Hepatovenous segment VII | 557 | faces coincide with Hepatovenous segment VI: two layers share the same surface; to be offset or one of them removed |
 | Left conus elasticus | 77 | faces coincide with Left vocalis: two layers share the same surface; to be offset or one of them removed |
