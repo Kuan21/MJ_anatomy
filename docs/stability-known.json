@@ -4561,6 +4561,66 @@
    "reason": "triangles stretch beyond 2x at head extension 35: the schematic facial artery follows the neck soft-tissue skin weights, which stretch the same way as the 15 neck stretch exceptions; not a vessel connection error. User approved 2026-11-22 (option A); to be removed when the neck skin weights are smoothed (option C).",
    "fraction": 0.0004180602006688963,
    "severity": 3
+  },
+  "penetration|PK:Left central artery of retina|FJ3394": {
+   "name": "Left central artery of retina",
+   "measure": 2.7,
+   "reason": "opening: optic canal (its orbital opening). origin on the ophthalmic artery beside the optic canal, where the start of the branch lies against the sphenoid: the first ring of the tube is inside the coarse bone surface (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管)"
+  },
+  "penetration|PK:Left lacrimal artery|FJ3394": {
+   "name": "Left lacrimal artery",
+   "measure": 2.9,
+   "reason": "opening: optic canal (its orbital opening). origin on the ophthalmic artery beside the optic canal, where the start of the branch lies against the sphenoid: the first ring of the tube is inside the coarse bone surface (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管)"
+  },
+  "penetration|PK:Left posterior ciliary artery|FJ3394": {
+   "name": "Left posterior ciliary artery",
+   "measure": 2.2,
+   "reason": "opening: optic canal (its orbital opening). origin on the ophthalmic artery beside the optic canal, where the start of the branch lies against the sphenoid: the first ring of the tube is inside the coarse bone surface (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管)"
+  },
+  "penetration|PK:Left posterior ethmoidal artery|FJ3200": {
+   "name": "Left posterior ethmoidal artery",
+   "measure": 3.4,
+   "reason": "opening: posterior ethmoidal foramen. the ethmoidal foramina are closed in this bone mesh: the artery runs through its foramen with the ethmoidal nerve of the same name (which is listed here for the same bone) (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管)"
+  },
+  "penetration|PK:Left anterior ethmoidal artery|FJ3200": {
+   "name": "Left anterior ethmoidal artery",
+   "measure": 3.4,
+   "reason": "opening: anterior ethmoidal foramen. the ethmoidal foramina are closed in this bone mesh: the artery runs through its foramen with the ethmoidal nerve of the same name (which is listed here for the same bone) (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管)"
+  },
+  "penetration|PK:Left infraorbital artery|FJ3269": {
+   "name": "Left infraorbital artery",
+   "measure": 3.1,
+   "reason": "opening: infraorbital groove and infraorbital canal. the infraorbital canal is closed in this bone mesh: the artery runs in the canal with the infraorbital nerve (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管)"
+  },
+  "penetration|PK:Right central artery of retina|FJ3394": {
+   "name": "Right central artery of retina",
+   "measure": 2.5,
+   "reason": "opening: optic canal (its orbital opening). origin on the ophthalmic artery beside the optic canal, where the start of the branch lies against the sphenoid: the first ring of the tube is inside the coarse bone surface (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管)"
+  },
+  "penetration|PK:Right lacrimal artery|FJ3394": {
+   "name": "Right lacrimal artery",
+   "measure": 2.7,
+   "reason": "opening: optic canal (its orbital opening). origin on the ophthalmic artery beside the optic canal, where the start of the branch lies against the sphenoid: the first ring of the tube is inside the coarse bone surface (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管)"
+  },
+  "penetration|PK:Right posterior ciliary artery|FJ3394": {
+   "name": "Right posterior ciliary artery",
+   "measure": 2.3,
+   "reason": "opening: optic canal (its orbital opening). origin on the ophthalmic artery beside the optic canal, where the start of the branch lies against the sphenoid: the first ring of the tube is inside the coarse bone surface (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管)"
+  },
+  "penetration|PK:Right posterior ethmoidal artery|FJ3200": {
+   "name": "Right posterior ethmoidal artery",
+   "measure": 3.6,
+   "reason": "opening: posterior ethmoidal foramen. the ethmoidal foramina are closed in this bone mesh: the artery runs through its foramen with the ethmoidal nerve of the same name (which is listed here for the same bone) (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管)"
+  },
+  "penetration|PK:Right anterior ethmoidal artery|FJ3200": {
+   "name": "Right anterior ethmoidal artery",
+   "measure": 3.9,
+   "reason": "opening: anterior ethmoidal foramen. the ethmoidal foramina are closed in this bone mesh: the artery runs through its foramen with the ethmoidal nerve of the same name (which is listed here for the same bone) (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管)"
+  },
+  "penetration|PK:Right infraorbital artery|FJ3375": {
+   "name": "Right infraorbital artery",
+   "measure": 3.6,
+   "reason": "opening: infraorbital groove and infraorbital canal. the infraorbital canal is closed in this bone mesh: the artery runs in the canal with the infraorbital nerve (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管)"
   }
  }
 }

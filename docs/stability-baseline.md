@@ -9,7 +9,7 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | check | violations |
 |---|---|
 | Fragments | 31 |
-| Vessel, nerve and tendon walls inside bone | 387 |
+| Vessel, nerve and tendon walls inside bone | 399 |
 | Coincident faces (z-fighting) | 69 |
 | Straight cuts in meshes | 36 |
 | Triangle stretch over 2x in the limit poses | 129 |
@@ -51,7 +51,7 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Acromial branch of left thoraco-acromial artery | 1 | 使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項 |
 | Right ulnar artery | 1 | 使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項 |
 
-## Vessel, nerve and tendon walls inside bone (387)
+## Vessel, nerve and tendon walls inside bone (399)
 
 | structure | size | detail |
 |---|---|---|
@@ -442,6 +442,18 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Vestibulocochlear nerve (VIII).r | 4.4 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
 | Vestibulocochlear nerve (VIII).r | 4.7 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
 | Left posterior interosseous artery | 6.5 | 使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項 |
+| Left central artery of retina | 2.7 | opening: optic canal (its orbital opening). origin on the ophthalmic artery beside the optic canal, where the start of the branch lies against the sphenoid: the first ring of the tube is inside the coarse bone surface (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管) |
+| Left lacrimal artery | 2.9 | opening: optic canal (its orbital opening). origin on the ophthalmic artery beside the optic canal, where the start of the branch lies against the sphenoid: the first ring of the tube is inside the coarse bone surface (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管) |
+| Left posterior ciliary artery | 2.2 | opening: optic canal (its orbital opening). origin on the ophthalmic artery beside the optic canal, where the start of the branch lies against the sphenoid: the first ring of the tube is inside the coarse bone surface (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管) |
+| Left posterior ethmoidal artery | 3.4 | opening: posterior ethmoidal foramen. the ethmoidal foramina are closed in this bone mesh: the artery runs through its foramen with the ethmoidal nerve of the same name (which is listed here for the same bone) (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管) |
+| Left anterior ethmoidal artery | 3.4 | opening: anterior ethmoidal foramen. the ethmoidal foramina are closed in this bone mesh: the artery runs through its foramen with the ethmoidal nerve of the same name (which is listed here for the same bone) (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管) |
+| Left infraorbital artery | 3.1 | opening: infraorbital groove and infraorbital canal. the infraorbital canal is closed in this bone mesh: the artery runs in the canal with the infraorbital nerve (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管) |
+| Right central artery of retina | 2.5 | opening: optic canal (its orbital opening). origin on the ophthalmic artery beside the optic canal, where the start of the branch lies against the sphenoid: the first ring of the tube is inside the coarse bone surface (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管) |
+| Right lacrimal artery | 2.7 | opening: optic canal (its orbital opening). origin on the ophthalmic artery beside the optic canal, where the start of the branch lies against the sphenoid: the first ring of the tube is inside the coarse bone surface (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管) |
+| Right posterior ciliary artery | 2.3 | opening: optic canal (its orbital opening). origin on the ophthalmic artery beside the optic canal, where the start of the branch lies against the sphenoid: the first ring of the tube is inside the coarse bone surface (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管) |
+| Right posterior ethmoidal artery | 3.6 | opening: posterior ethmoidal foramen. the ethmoidal foramina are closed in this bone mesh: the artery runs through its foramen with the ethmoidal nerve of the same name (which is listed here for the same bone) (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管) |
+| Right anterior ethmoidal artery | 3.9 | opening: anterior ethmoidal foramen. the ethmoidal foramina are closed in this bone mesh: the artery runs through its foramen with the ethmoidal nerve of the same name (which is listed here for the same bone) (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管) |
+| Right infraorbital artery | 3.6 | opening: infraorbital groove and infraorbital canal. the infraorbital canal is closed in this bone mesh: the artery runs in the canal with the infraorbital nerve (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管) |
 
 ## Coincident faces (z-fighting) (69)
 

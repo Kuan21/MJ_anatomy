@@ -109,6 +109,9 @@
   "Left anterior circumflex humeral artery": [
    "Left axillary artery"
   ],
+  "Left anterior ethmoidal artery": [
+   "Left ophthalmic artery"
+  ],
   "Left anterior intercostal arteries": [
    "Left internal thoracic artery"
   ],
@@ -163,6 +166,9 @@
   "Left brachiocephalic vein": [
    "Superior vena cava"
   ],
+  "Left central artery of retina": [
+   "Left ophthalmic artery"
+  ],
   "Left cephalic vein": [
    "Left axillary vein"
   ],
@@ -216,6 +222,9 @@
   ],
   "Left dorsal artery of penis": [
    "Left internal pudendal artery"
+  ],
+  "Left dorsal nasal artery": [
+   "Left ophthalmic artery"
   ],
   "Left dorsal nerve of clitoris": [
    "Pudendal nerve.l"
@@ -301,6 +310,9 @@
   "Left inferior vesical artery": [
    "Left internal iliac artery"
   ],
+  "Left infraorbital artery": [
+   "External carotid artery.l"
+  ],
   "Left internal iliac artery": [
    "Left common iliac artery"
   ],
@@ -312,6 +324,9 @@
   ],
   "Left internal thoracic artery": [
    "Left subclavian artery"
+  ],
+  "Left lacrimal artery": [
+   "Left ophthalmic artery"
   ],
   "Left lateral brachial vein": [
    "Left axillary vein"
@@ -405,6 +420,9 @@
   "Left occipital artery": [
    "External carotid artery.l"
   ],
+  "Left ophthalmic artery": [
+   "Left internal carotid artery"
+  ],
   "Left ovarian artery": [
    "Abdominal aorta"
   ],
@@ -442,11 +460,17 @@
   "Left posterior auricular artery": [
    "External carotid artery.l"
   ],
+  "Left posterior ciliary artery": [
+   "Left ophthalmic artery"
+  ],
   "Left posterior circumflex humeral artery": [
    "Left axillary artery"
   ],
   "Left posterior circumflex humeral vein": [
    "Left axillary vein"
+  ],
+  "Left posterior ethmoidal artery": [
+   "Left ophthalmic artery"
   ],
   "Left posterior intercostal veins": [
    "Hemiazygos vein"
@@ -559,8 +583,14 @@
   "Left superior vesical artery": [
    "Left patent part of umbilical artery"
   ],
+  "Left supraorbital artery": [
+   "Left ophthalmic artery"
+  ],
   "Left suprascapular artery": [
    "Left thyrocervical trunk"
+  ],
+  "Left supratrochlear artery": [
+   "Left ophthalmic artery"
   ],
   "Left supreme intercostal artery": [
    "Left subclavian artery"
@@ -677,6 +707,9 @@
   "Right anterior circumflex humeral artery": [
    "Right axillary artery"
   ],
+  "Right anterior ethmoidal artery": [
+   "Right ophthalmic artery"
+  ],
   "Right anterior intercostal arteries": [
    "Right internal thoracic artery"
   ],
@@ -731,6 +764,9 @@
   "Right brachiocephalic vein": [
    "Superior vena cava"
   ],
+  "Right central artery of retina": [
+   "Right ophthalmic artery"
+  ],
   "Right cephalic vein": [
    "Right axillary vein"
   ],
@@ -784,6 +820,9 @@
   ],
   "Right dorsal artery of penis": [
    "Right internal pudendal artery"
+  ],
+  "Right dorsal nasal artery": [
+   "Right ophthalmic artery"
   ],
   "Right dorsal nerve of clitoris": [
    "Pudendal nerve.r"
@@ -860,6 +899,9 @@
   "Right inferior vesical artery": [
    "Right internal iliac artery"
   ],
+  "Right infraorbital artery": [
+   "External carotid artery.r"
+  ],
   "Right internal iliac artery": [
    "Right common iliac artery"
   ],
@@ -874,6 +916,9 @@
   ],
   "Right internal thoracic vein": [
    "Right brachiocephalic vein"
+  ],
+  "Right lacrimal artery": [
+   "Right ophthalmic artery"
   ],
   "Right lateral brachial vein": [
    "Right axillary vein"
@@ -967,6 +1012,9 @@
   "Right occipital artery": [
    "External carotid artery.r"
   ],
+  "Right ophthalmic artery": [
+   "Right internal carotid artery"
+  ],
   "Right ovarian artery": [
    "Abdominal aorta"
   ],
@@ -1004,11 +1052,17 @@
   "Right posterior auricular artery": [
    "External carotid artery.r"
   ],
+  "Right posterior ciliary artery": [
+   "Right ophthalmic artery"
+  ],
   "Right posterior circumflex humeral artery": [
    "Right axillary artery"
   ],
   "Right posterior circumflex humeral vein": [
    "Right axillary vein"
+  ],
+  "Right posterior ethmoidal artery": [
+   "Right ophthalmic artery"
   ],
   "Right posterior intercostal veins": [
    "Azygos vein"
@@ -1121,8 +1175,14 @@
   "Right superior vesical artery": [
    "Right patent part of umbilical artery"
   ],
+  "Right supraorbital artery": [
+   "Right ophthalmic artery"
+  ],
   "Right suprascapular artery": [
    "Right thyrocervical trunk"
+  ],
+  "Right supratrochlear artery": [
+   "Right ophthalmic artery"
   ],
   "Right supreme intercostal artery": [
    "Right subclavian artery"
