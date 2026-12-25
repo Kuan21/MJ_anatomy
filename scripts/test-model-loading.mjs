@@ -80,8 +80,15 @@ for(let i=0;i<atlas.parts.length;i++){
   // a gluteal vein of the pelvis swept again along its own centre line (scripts/lib/vessel-resweep.mjs): a clean tube that spans the source mesh along its longest axis, inside the source box (4 mm, the radius of the tube), valid indices, outward normals
   assert.ok(/^(?:Left|Right) (?:(?:superior|inferior) gluteal|internal pudendal) vein$|^(?:Left|Right) superficial epigastric artery$/.test(before.name)&&after.vertexCount>40,`${before.name}: resweep`);
   const pos=positionsOf(delivered[after.chunk],after),idx=indicesOf(delivered[after.chunk],after),sb=sourceBuffers[before.chunk],src=new Float32Array(sb.buffer.slice(sb.byteOffset+before.positions,sb.byteOffset+before.positions+before.vertexCount*12));
-  for(let k=0;k<3;k++){let lo=Infinity,hi=-Infinity;for(let v=k;v<pos.length;v+=3){lo=Math.min(lo,pos[v]);hi=Math.max(hi,pos[v]);}const slack=/superficial epigastric artery$/.test(before.name)?.016:.004;   // the superficial epigastric arteries now start at the femoral artery (scripts/vessel-tubes/epigastric-root.mjs): the root reaches up to 16 mm beyond the free end of the source mesh
-  assert.ok(lo>before.bounds[0][k]-slack&&hi<before.bounds[1][k]+slack,`${before.name}: swept vessel outside the source box`);}
+  // the superficial epigastric arteries start at the femoral artery (scripts/vessel-tubes/epigastric-root.mjs): their first rings (12 vertices each) form the root, which reaches up to 16 mm beyond the free end of the source mesh. Only those rings are allowed that
+  // distance; every other vertex of the vessel must stay inside the source box with the same 4 mm as the other swept vessels (the 4 mm is not relaxed for the vessel as a whole)
+  const isEpi=/superficial epigastric artery$/.test(before.name),RING=12,ringN=Math.floor(pos.length/3/RING);let rootRings=0;
+  if(isEpi){let len=0,prev=null;for(let r=0;r<ringN;r++){const c=[0,0,0];for(let q=0;q<RING;q++)for(let a=0;a<3;a++)c[a]+=pos[(r*RING+q)*3+a]/RING;if(prev)len+=Math.hypot(c[0]-prev[0],c[1]-prev[1],c[2]-prev[2]);if(len>.022)break;rootRings=r+1;prev=c;}}
+  const ringC=r=>{const c=[0,0,0];for(let q=0;q<RING;q++)for(let a=0;a<3;a++)c[a]+=pos[(r*RING+q)*3+a]/RING;return c;},c0=isEpi?ringC(0):null,c1=isEpi?ringC(ringN-1):null;   // the cap vertices after the last ring belong to whichever end they are nearer to
+  const isRootVertex=v=>v<rootRings*RING||(v>=ringN*RING&&Math.hypot(pos[v*3]-c0[0],pos[v*3+1]-c0[1],pos[v*3+2]-c0[2])<Math.hypot(pos[v*3]-c1[0],pos[v*3+1]-c1[1],pos[v*3+2]-c1[2]));
+  for(let k=0;k<3;k++){let lo=Infinity,hi=-Infinity,rlo=Infinity,rhi=-Infinity;for(let v=0;v<pos.length/3;v++){const x=pos[v*3+k];if(isEpi&&isRootVertex(v)){rlo=Math.min(rlo,x);rhi=Math.max(rhi,x);}else{lo=Math.min(lo,x);hi=Math.max(hi,x);}}
+  assert.ok(lo>before.bounds[0][k]-.004&&hi<before.bounds[1][k]+.004,`${before.name}: swept vessel outside the source box`);
+  if(isEpi)assert.ok(rlo>before.bounds[0][k]-.016&&rhi<before.bounds[1][k]+.016,`${before.name}: root of the swept vessel more than 16 mm outside the source box`);}
   assert.ok(idx.every(v=>v<after.vertexCount),`${before.name}: index out of range`);
   // the swept vessel spans the source along its longest axis (the crumpled stretches of the source are mostly junk, so a share of source vertices near the new tube is not asked for: the superior gluteal veins have a loop of stacked bars)
   const ext=(a,k)=>{let lo=Infinity,hi=-Infinity;for(let v=k;v<a.length;v+=3){lo=Math.min(lo,a[v]);hi=Math.max(hi,a[v]);}return hi-lo;};
