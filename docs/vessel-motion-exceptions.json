@@ -2,44 +2,44 @@
  "note": "Vessel pairs that open more than half a diameter (and more than 1 mm beyond their rest gap) at a joint pose. Known; a new one fails `npm run check:motion`. Only vessels that are not anatomically joined may be listed; `reasons` holds the reason of each pair added since 2026-11-13 (older entries have none).",
  "summary": {
   "shoulder abduction 90": {
-   "pairs": 282,
+   "pairs": 288,
    "exceptions": 11,
    "worstOpeningMm": 9.5
   },
   "shoulder flexion 90": {
-   "pairs": 282,
+   "pairs": 288,
    "exceptions": 8,
    "worstOpeningMm": 5.6
   },
   "elbow flexion 90": {
-   "pairs": 282,
+   "pairs": 288,
    "exceptions": 0,
    "worstOpeningMm": 0.7
   },
   "shoulder abduction 180 (limit)": {
-   "pairs": 282,
+   "pairs": 288,
    "exceptions": 16,
    "worstOpeningMm": 18.1
   },
   "shoulder flexion 180 (limit)": {
-   "pairs": 282,
+   "pairs": 288,
    "exceptions": 18,
    "worstOpeningMm": 17.5
   },
   "elbow flexion 140 (limit)": {
-   "pairs": 282,
+   "pairs": 288,
    "exceptions": 0,
    "worstOpeningMm": 1
   },
   "wrist flexion 80 (limit)": {
-   "pairs": 282,
+   "pairs": 288,
    "exceptions": 0,
    "worstOpeningMm": 0.1
   },
   "wrist flexion -70 (limit)": {
-   "pairs": 282,
+   "pairs": 288,
    "exceptions": 0,
-   "worstOpeningMm": 0.3
+   "worstOpeningMm": 0.2
   },
   "hip flexion 90": {
    "pairs": 260,

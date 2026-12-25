@@ -4,14 +4,14 @@
 
 | 姿勢 | 量測的血管對 | 例外 | 最大開口 (mm) |
 | --- | ---: | ---: | ---: |
-| shoulder abduction 90 | 282 | 11 | 9.5 |
-| shoulder flexion 90 | 282 | 8 | 5.6 |
-| elbow flexion 90 | 282 | 0 | 0.7 |
-| shoulder abduction 180 (limit) | 282 | 16 | 18.1 |
-| shoulder flexion 180 (limit) | 282 | 18 | 17.5 |
-| elbow flexion 140 (limit) | 282 | 0 | 1 |
-| wrist flexion 80 (limit) | 282 | 0 | 0.1 |
-| wrist flexion -70 (limit) | 282 | 0 | 0.3 |
+| shoulder abduction 90 | 288 | 11 | 9.5 |
+| shoulder flexion 90 | 288 | 8 | 5.6 |
+| elbow flexion 90 | 288 | 0 | 0.7 |
+| shoulder abduction 180 (limit) | 288 | 16 | 18.1 |
+| shoulder flexion 180 (limit) | 288 | 18 | 17.5 |
+| elbow flexion 140 (limit) | 288 | 0 | 1 |
+| wrist flexion 80 (limit) | 288 | 0 | 0.1 |
+| wrist flexion -70 (limit) | 288 | 0 | 0.2 |
 | hip flexion 90 | 260 | 5 | 43.7 |
 | knee flexion 90 | 260 | 1 | 5.5 |
 | hip flexion 120 + knee 130 (limit) | 260 | 7 | 57.9 |
