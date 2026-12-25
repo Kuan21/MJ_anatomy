@@ -62,6 +62,33 @@ assert.match(job('check'), /Save step cache\n        if: \(success\(\) \|\| fail
 console.log('CI scope passed: fast lane only for hand-written documents, the parallel jobs and the gate are wired.');
 // a rebuild of the slow generated files (step cache miss) is saved by the check shards, so the other jobs and the build job of the same run do not rebuild it
 assert.match(job('check'), /Save step cache[\s\S]*actions\/cache\/save@v4[\s\S]*step-cache-v1-/, 'the check shards save the step cache');
+// the other way round: take the skip condition away from one job at a time, and the check on that job must fail (and only on that job)
+{
+  const jobOf = (text, name) => new RegExp(`\\n  ${name}:\\n([\\s\\S]*?)(?=\\n  [a-z]+:\\n|$)`).exec(text)?.[1] ?? '';
+  const skipped = (text, name) => /needs: (\[)?scope/.test(jobOf(text, name)) && /^    if: needs\.scope\.outputs\.fast != 'true'$/m.test(jobOf(text, name));
+  const names = ['check', 'motion', 'vessels', 'site'];
+  for (const n of names) assert.ok(skipped(wf, n), `${n}: has its skip condition`);
+  for (const n of names) {
+    const body = jobOf(wf, n), without = body.replace(/^    if: needs\.scope\.outputs\.fast != 'true'\n/m, '');
+    assert.notEqual(without, body, `${n}: has a skip condition to take away`);
+    const mutated = wf.replace(body, without);
+    assert.ok(!skipped(mutated, n), `${n}: without its skip condition the check fails`);
+    for (const other of names.filter(x => x !== n)) assert.ok(skipped(mutated, other), `${other}: unaffected`);
+  }
+}
+// the gate itself, run for real: its script is taken from the workflow, the `${{ }}` values are filled in, and bash runs it. In the full lane every job must be `success`: a skipped, failed or cancelled job fails the gate
+{
+  const gate = /- name: Gate[^\n]*\n\s+run: \|\n([\s\S]*?)(?=\n      - )/.exec(job('build'))?.[1];
+  assert.ok(gate, 'the gate script is found');
+  const runGate = (fast, results) => spawnSync('bash', ['-c', gate.replace(/\$\{\{ needs\.scope\.outputs\.fast \}\}/g, fast).replace(/\$\{\{ needs\.(\w+)\.result \}\}/g, (_, n) => results[n] ?? 'success')], {encoding: 'utf8'}).status;
+  const jobs = ['scope', 'check', 'motion', 'vessels', 'site'];
+  assert.equal(runGate('false', {}), 0, 'the full lane with everything green passes');
+  for (const j of jobs) for (const bad of ['skipped', 'failure', 'cancelled'])
+    assert.notEqual(runGate('false', {[j]: bad}), 0, `the full lane: ${j} ${bad} fails the gate`);
+  assert.equal(runGate('true', {check: 'skipped', motion: 'skipped', vessels: 'skipped', site: 'skipped'}), 0, 'the docs fast lane: the skipped jobs are expected');
+  for (const bad of ['skipped', 'failure', 'cancelled']) assert.notEqual(runGate('true', {check: 'skipped', motion: 'skipped', vessels: 'skipped', site: 'skipped', scope: bad}), 0, `the fast lane: scope ${bad} fails the gate`);
+}
+
 
 // a job that hangs must not hold the next deploy for the default six hours: every job has its own time limit (the shards, with a cold rebuild of the slow step, are the longest)
 for (const [name, minutes] of [['check', 180], ['motion', 180], ['vessels', 180], ['site', 180], ['build', 10]]) assert.match(job(name), new RegExp(`\\n    timeout-minutes: ${minutes}\\n`), `${name} stops after ${minutes} minutes`);
