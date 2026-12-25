@@ -1254,11 +1254,6 @@
    "measure": 4,
    "reason": "mesh has pieces detached from its main body: source mesh or build leaves them behind; to be removed in the display-error fixes (stabilisation section 2)"
   },
-  "fragments|FJ2242-END": {
-   "name": "Left radial artery",
-   "measure": 3,
-   "reason": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項"
-  },
   "fragments|FJ2263-END": {
    "name": "Acromial branch of right thoraco-acromial artery",
    "measure": 1,
@@ -1744,11 +1739,6 @@
    "measure": 5,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
-  "penetration|FJ2242-END|FJ3277": {
-   "name": "Left radial artery",
-   "measure": 3.1,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
   "penetration|FJ2250|FJ3237": {
    "name": "Left suprascapular vein",
    "measure": 4,
@@ -1807,21 +1797,6 @@
   "penetration|FJ2284|FJ1532": {
    "name": "Right dorsal scapular artery",
    "measure": 6.7,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2294-END|FJ3349": {
-   "name": "Right radial artery",
-   "measure": 3.1,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2294|FJ3349": {
-   "name": "Right radial artery",
-   "measure": 2.1,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2295-END|FJ3368": {
-   "name": "Right radial recurrent artery",
-   "measure": 2.9,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|FJ2302|FJ3362": {
@@ -4503,11 +4478,6 @@
   },
   "fragments|FJ2211-END": {
    "name": "Acromial branch of left thoraco-acromial artery",
-   "measure": 1,
-   "reason": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項"
-  },
-  "fragments|FJ2310-END": {
-   "name": "Right ulnar artery",
    "measure": 1,
    "reason": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項"
   },

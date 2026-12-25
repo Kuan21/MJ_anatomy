@@ -1,14 +1,14 @@
 # 血管末端審核
 
-共檢查 8595 個血管末端（動脈與靜脈；每個血管網格的各分支尖端）。
+共檢查 8414 個血管末端（動脈與靜脈；每個血管網格的各分支尖端）。
 
 | 處理 | 數量 | 說明 |
 | --- | ---: | --- |
-| 原本已相連 | 2846 | 末端接到同類型的上游或分支血管，不處理 |
+| 原本已相連 | 2835 | 末端接到同類型的上游或分支血管，不處理 |
 | 補接（connector） | 449 | 12 mm 內有同類型血管，加一條細而彎的連接管，接回母血管 |
-| 樣條橋接（bridge） | 168 | 上肢與下肢：下一段血管距離大於本段管徑一半者，加一條口徑漸變的樣條連接管（半徑由本段漸變到下一段），取代簡單連接管 |
-| 漸細（fade） | 2453 | 半徑 1.8 mm 以下的小血管，真實解剖上止於肌肉、器官或筋膜；末端收成尖端，資料卡註明「末端逐漸變細，進入周圍組織」 |
-| 進入器官／其他（enters） | 2679 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
+| 樣條橋接（bridge） | 156 | 上肢與下肢：下一段血管距離大於本段管徑一半者，加一條口徑漸變的樣條連接管（半徑由本段漸變到下一段），取代簡單連接管 |
+| 漸細（fade） | 2381 | 半徑 1.8 mm 以下的小血管，真實解剖上止於肌肉、器官或筋膜；末端收成尖端，資料卡註明「末端逐漸變細，進入周圍組織」 |
+| 進入器官／其他（enters） | 2593 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
 
 ## 補接與未處理清單
 
@@ -194,8 +194,6 @@
 | Left median antebrachial vein (FJ2234) | gap × 1 | 1.7 | 11.1 | 4.1 |
 | Left median cubital vein (FJ2235) | enters × 8 | 2.1 | 4.1 | 0.3 |
 | Left posterior circumflex humeral artery (FJ2239) | enters × 1 | 0 | 4.6 | 4.9 |
-| Left radial artery (FJ2242) | enters × 21 | 2.1 | 2.6 | 0.1 |
-| Left radial recurrent artery (FJ2243) | enters × 5 | 0 | 4.1 | 0.1 |
 | Left radial vein (FJ2244) | enters × 14 | 2 | 2.9 | 0.2 |
 | Left recurrent interosseous artery (FJ2245) | enters × 2 | 0 | 4.1 | 1.8 |
 | Left superficial palmar arterial arch (FJ2248) | enters × 1 | 0 | 8 | 0.9 |
@@ -205,7 +203,6 @@
 | Left thoracodorsal artery (FJ2253) | gap × 1 | 2.1 | 3.1 | 11 |
 | Left thoracodorsal vein (FJ2254) | enters × 3 | 0 | 5 | 1.3 |
 | Left thoracodorsal vein (FJ2254) | gap × 1 | 1 | 11.1 | 9.2 |
-| Left ulnar artery (FJ2258) | enters × 15 | 2.2 | 5.7 | 0 |
 | Left ulnar vein (FJ2260) | enters × 26 | 1.9 | 4.8 | 0 |
 | Acromial branch of right thoraco-acromial artery (FJ2263) | gap × 1 | 1.6 | 6.1 | 4.5 |
 | Right anterior circumflex humeral artery (FJ2264) | enters × 3 | 0 | 13.9 | 1.5 |
@@ -228,8 +225,6 @@
 | Right median cubital vein (FJ2287) | gap × 2 | 1.2 | 7.8 | 6.2 |
 | Right posterior circumflex humeral artery (FJ2291) | enters × 2 | 0 | 4.1 | 4.7 |
 | Right posterior circumflex humeral artery (FJ2292) | gap × 1 | 1.2 | 3.9 | 4.7 |
-| Right radial artery (FJ2294) | enters × 21 | 2.1 | 6.6 | 0 |
-| Right radial recurrent artery (FJ2295) | enters × 4 | 1.8 | 5.5 | 0.3 |
 | Right radial vein (FJ2296) | enters × 8 | 2 | 2.9 | 0.6 |
 | Right recurrent interosseous artery (FJ2297) | enters × 1 | 0 | 4.1 | 0.6 |
 | Right superficial palmar arterial arch (FJ2300) | enters × 3 | 0 | 5.6 | 0.3 |
@@ -238,7 +233,6 @@
 | Right thoracodorsal artery (FJ2305) | gap × 1 | 1.9 | 11.6 | 8.6 |
 | Right thoracodorsal artery (FJ2305) | enters × 6 | 1.8 | 12.9 | 2 |
 | Right thoracodorsal vein (FJ2306) | enters × 6 | 0 | 12.9 | 1.2 |
-| Right ulnar artery (FJ2310) | enters × 20 | 2.2 | 4.2 | 0.2 |
 | Right ulnar vein (FJ2312) | enters × 21 | 1.9 | 3.3 | 0.1 |
 | Left medial brachial vein (FJ2313) | enters × 35 | 2.5 | 3.6 | 0.4 |
 | Set of left dorsal digital arteries (FJ2318) | enters × 1 | 0 | 3 | 2.7 |
