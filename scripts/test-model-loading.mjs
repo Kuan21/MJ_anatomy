@@ -78,7 +78,7 @@ for(let i=0;i<atlas.parts.length;i++){
  }
  if(after.resweep){
   // a gluteal vein of the pelvis swept again along its own centre line (scripts/lib/vessel-resweep.mjs): a clean tube that spans the source mesh along its longest axis, inside the source box (4 mm, the radius of the tube), valid indices, outward normals
-  assert.ok(/^(?:Left|Right) (?:(?:superior|inferior) gluteal|internal pudendal) vein$|^(?:Left|Right) superficial epigastric artery$/.test(before.name)&&after.vertexCount>40,`${before.name}: resweep`);
+  assert.ok((/^(?:Left|Right) (?:(?:superior|inferior) gluteal|internal pudendal) vein$|^(?:Left|Right) superficial epigastric artery$/.test(before.name))&&after.vertexCount>40,`${before.name}: resweep`);
   const pos=positionsOf(delivered[after.chunk],after),idx=indicesOf(delivered[after.chunk],after),sb=sourceBuffers[before.chunk],src=new Float32Array(sb.buffer.slice(sb.byteOffset+before.positions,sb.byteOffset+before.positions+before.vertexCount*12));
   for(let k=0;k<3;k++){let lo=Infinity,hi=-Infinity;for(let v=k;v<pos.length;v+=3){lo=Math.min(lo,pos[v]);hi=Math.max(hi,pos[v]);}const slack=/superficial epigastric artery$/.test(before.name)?.016:.004;   // the superficial epigastric arteries now start at the femoral artery (scripts/vessel-tubes/epigastric-root.mjs): the root reaches up to 16 mm beyond the free end of the source mesh
   assert.ok(lo>before.bounds[0][k]-slack&&hi<before.bounds[1][k]+slack,`${before.name}: swept vessel outside the source box`);}
