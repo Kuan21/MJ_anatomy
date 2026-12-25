@@ -42,44 +42,44 @@
    "worstOpeningMm": 2.4
   },
   "hip flexion 90": {
-   "pairs": 258,
-   "exceptions": 5,
-   "worstOpeningMm": 43.7
+   "pairs": 205,
+   "exceptions": 1,
+   "worstOpeningMm": 29.3
   },
   "knee flexion 90": {
-   "pairs": 258,
-   "exceptions": 1,
-   "worstOpeningMm": 5.5
+   "pairs": 205,
+   "exceptions": 0,
+   "worstOpeningMm": 0.4
   },
   "hip flexion 120 + knee 130 (limit)": {
-   "pairs": 258,
-   "exceptions": 7,
-   "worstOpeningMm": 57.9
+   "pairs": 205,
+   "exceptions": 1,
+   "worstOpeningMm": 38.4
   },
   "hip extension -20 (limit)": {
-   "pairs": 258,
-   "exceptions": 3,
-   "worstOpeningMm": 10.4
+   "pairs": 205,
+   "exceptions": 1,
+   "worstOpeningMm": 4.1
   },
   "ankle dorsiflexion 20 (limit)": {
-   "pairs": 258,
+   "pairs": 205,
    "exceptions": 0,
    "worstOpeningMm": 0
   },
   "ankle plantar flexion -30 (limit)": {
-   "pairs": 258,
+   "pairs": 205,
    "exceptions": 0,
-   "worstOpeningMm": 0.2
+   "worstOpeningMm": 0.3
   },
   "hip abduction 35 (limit)": {
-   "pairs": 258,
-   "exceptions": 3,
-   "worstOpeningMm": 5.8
+   "pairs": 205,
+   "exceptions": 1,
+   "worstOpeningMm": 2.9
   },
   "hip rotation 20 (limit)": {
-   "pairs": 258,
-   "exceptions": 4,
-   "worstOpeningMm": 8.7
+   "pairs": 205,
+   "exceptions": 1,
+   "worstOpeningMm": 6.6
   }
  },
  "weightExceptions": [
@@ -106,11 +106,7 @@
   "shoulder flexion 180 (limit)|right|FJ2341|FJ2269|junction": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項",
   "wrist flexion -70 (limit)|left|FJ2244|FJ2320|end-to-end": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項",
   "wrist flexion -70 (limit)|left|FJ2248|FJ2258|end-to-end": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項",
-  "wrist flexion -70 (limit)|right|FJ2300|FJ2310|junction": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項",
-  "hip flexion 90|left|FJ2099|FJ3484|end-to-end": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項",
-  "hip flexion 120 + knee 130 (limit)|left|FJ2099|FJ3484|end-to-end": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項",
-  "hip extension -20 (limit)|left|FJ2099|FJ3484|end-to-end": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項",
-  "hip abduction 35 (limit)|left|FJ2099|FJ3484|end-to-end": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項"
+  "wrist flexion -70 (limit)|right|FJ2300|FJ2310|junction": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項"
  },
  "exceptions": {
   "shoulder abduction 90|left|FJ2217|FJ3486|junction": 2.9,
@@ -175,28 +171,10 @@
   "wrist flexion -70 (limit)|right|FJ2294|PK:Right superficial palmar branch of radial artery|end-to-end": 5.9,
   "wrist flexion -70 (limit)|right|FJ2300|FJ2310|junction": 15.8,
   "wrist flexion -70 (limit)|right|PKC:Right deep palmar venous arch|FJ2296|end-to-end": 2.4,
-  "hip flexion 90|left|FJ2099|FJ3484|junction": 34.4,
-  "hip flexion 90|left|FJ2099|FJ2122|end-to-end": 43.7,
-  "hip flexion 90|left|FJ2099|FJ3484|end-to-end": 26.4,
-  "hip flexion 90|left|FJ2188|FJ2099|junction": 26.4,
-  "hip flexion 90|right|FJ2201|FJ2135|junction": 25.9,
-  "knee flexion 90|left|FJ2124|FJ2097|end-to-end": 5.6,
-  "hip flexion 120 + knee 130 (limit)|left|FJ2099|FJ3484|junction": 44.6,
-  "hip flexion 120 + knee 130 (limit)|left|FJ2099|FJ2122|end-to-end": 57.9,
-  "hip flexion 120 + knee 130 (limit)|left|FJ2099|FJ3484|end-to-end": 42.7,
-  "hip flexion 120 + knee 130 (limit)|left|FJ2124|FJ2097|end-to-end": 8.4,
-  "hip flexion 120 + knee 130 (limit)|left|FJ2188|FJ2099|junction": 26.9,
-  "hip flexion 120 + knee 130 (limit)|right|FJ2132|FJ2182|end-to-end": 1.1,
-  "hip flexion 120 + knee 130 (limit)|right|FJ2201|FJ2135|junction": 26.3,
-  "hip extension -20 (limit)|left|FJ2099|FJ3484|junction": 6.3,
-  "hip extension -20 (limit)|left|FJ2099|FJ2122|end-to-end": 7.8,
-  "hip extension -20 (limit)|left|FJ2099|FJ3484|end-to-end": 10.4,
-  "hip abduction 35 (limit)|left|FJ2099|FJ3484|junction": 4.8,
-  "hip abduction 35 (limit)|left|FJ2099|FJ2122|end-to-end": 4,
-  "hip abduction 35 (limit)|left|FJ2099|FJ3484|end-to-end": 5.8,
-  "hip rotation 20 (limit)|left|FJ2099|FJ3484|junction": 9.8,
-  "hip rotation 20 (limit)|left|FJ2099|FJ2122|end-to-end": 8.7,
-  "hip rotation 20 (limit)|left|FJ2188|FJ2099|junction": 25.6,
-  "hip rotation 20 (limit)|right|FJ2201|FJ2135|junction": 27.8
+  "hip flexion 90|left|FJ2099|FJ3484|junction": 30,
+  "hip flexion 120 + knee 130 (limit)|left|FJ2099|FJ3484|junction": 39.2,
+  "hip extension -20 (limit)|left|FJ2099|FJ3484|junction": 4.8,
+  "hip abduction 35 (limit)|left|FJ2099|FJ3484|junction": 3.6,
+  "hip rotation 20 (limit)|left|FJ2099|FJ3484|junction": 7.3
  }
 }
