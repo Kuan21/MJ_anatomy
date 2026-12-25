@@ -7,6 +7,9 @@ const e = (zh: string, en: string) => ({zh, en});
  * docs/quiz-card-gaps.md instead of being guessed.
  */
 export const CARD_EXTRAS: Record<string, CardExtra> = {
+  'conus elasticus': {
+    說明: e('喉內的彈性纖維膜，上緣游離而增厚形成聲韌帶，前方附於甲狀軟骨，後方附於杓狀軟骨聲帶突，下端附於環狀軟骨上緣；前方增厚的正中部分即環甲正中韌帶', 'Elastic membrane inside the larynx whose free upper edge forms the vocal ligament, attached in front to the thyroid cartilage, behind to the vocal process of the arytenoid and below to the upper border of the cricoid; its thickened front part is the median cricothyroid ligament'),
+  },
   'suboccipital nerve': {
     來源: e('第一頸神經（C1）後支', 'Dorsal ramus of C1'),
     走向: e('在枕骨與寰椎後弓之間、椎動脈上方穿出，進入枕下三角（示意模型）', 'Emerges between the occipital bone and the posterior arch of the atlas, above the vertebral artery, into the suboccipital triangle (schematic model)'),
@@ -26,11 +29,13 @@ export const CARD_EXTRAS: Record<string, CardExtra> = {
     來源: e('第二、三頸神經（C2–C3）前支，頸神經叢', 'Ventral rami of C2–C3 (cervical plexus)'),
     走向: e('自胸鎖乳突肌後緣的 Erb 點穿出，沿後緣上行至耳後頭皮（示意模型）', 'Emerges at Erb point on the posterior border of sternocleidomastoid and ascends to the scalp behind the ear (schematic model)'),
     支配範圍: e('耳後頭皮與耳廓內側上部的感覺', 'Sensation of the scalp behind the ear and the upper medial auricle'),
+    主要分支: e('耳支（到耳廓背面上部）與分布於耳後、枕外側頭皮的皮支', 'An auricular branch to the upper back of the auricle and cutaneous branches to the scalp behind the ear and over the lateral occiput'),
   },
   'great auricular nerve': {
     來源: e('第二、三頸神經（C2–C3）前支，頸神經叢', 'Ventral rami of C2–C3 (cervical plexus)'),
     走向: e('自 Erb 點穿出，斜向上越過胸鎖乳突肌淺面，往下頜角與腮腺方向行（示意模型）', 'Emerges at Erb point and crosses sternocleidomastoid obliquely upward toward the angle of the mandible and the parotid gland (schematic model)'),
     支配範圍: e('腮腺區皮膚、下頜角與耳廓的感覺', 'Sensation of the skin over the parotid, the angle of the mandible and the auricle'),
+    主要分支: e('前支（腮腺與臉頰的皮膚）與後支（乳突區與耳廓後面）', 'Anterior branch (skin over the parotid and cheek) and posterior branch (mastoid region and back of the auricle)'),
   },
   'suboccipital venous plexus': {
     來源: e('枕下三角內環繞椎動脈的靜脈網（示意模型）', 'Venous network around the vertebral artery in the suboccipital triangle (schematic model)'),
@@ -131,6 +136,7 @@ export const CARD_EXTRAS: Record<string, CardExtra> = {
   'axis': {
     主要標誌: e('齒突、大而分叉的棘突、上關節面、橫突孔', 'Dens (odontoid process), large bifid spinous process, superior articular facets, transverse foramina'),
     相關關節: e('寰軸關節（正中與外側）、與第三頸椎之間的椎間盤與關節突關節', 'Median and lateral atlanto-axial joints; intervertebral disc and facet joints with C3'),
+    附著肌肉: e('椎體前面有頸長肌；棘突有頭下斜肌、頭後大直肌、頸半棘肌與多裂肌；橫突有提肩胛肌、頸夾肌與橫突間肌', 'Longus colli on the front of the body; obliquus capitis inferior, rectus capitis posterior major, semispinalis cervicis and multifidus on the spine; levator scapulae, splenius cervicis and intertransversarii on the transverse process'),
   },
 };
 
@@ -142,16 +148,19 @@ Object.assign(CARD_EXTRAS, {
     來源: e('下頜神經（V3）後股的分支，在顳下窩內發出', 'A branch of the posterior division of the mandibular nerve (V3), given off in the infratemporal fossa'),
     走向: e('在外翼肌深面下行，位置在下齒槽神經的前方；沿內翼肌與下頜支之間向前下，途中自後方接上鼓索神經；再貼近下頜第三大臼齒內側的骨面進入口腔底，在舌骨舌肌表面前行，從頜下腺管的下方由外側繞到內側，分支入舌前部', 'Descends deep to lateral pterygoid, in front of the inferior alveolar nerve; runs between medial pterygoid and the mandibular ramus, is joined from behind by the chorda tympani, passes close to the bone medial to the third lower molar into the floor of the mouth, runs forward on hyoglossus and crosses from lateral to medial beneath the submandibular duct before breaking up in the front of the tongue'),
     支配範圍: e('舌前三分之二（界溝以前）的一般感覺（觸、壓、冷熱、痛）、口腔底與舌側牙齦的黏膜感覺；加入的鼓索神經另帶來舌前三分之二的味覺，以及到下頜下神經節的副交感節前纖維，再由節後纖維支配頜下腺與舌下腺；本身沒有運動纖維', 'General sensation (touch, pressure, temperature, pain) of the front two-thirds of the tongue, and of the mucosa of the floor of the mouth and the lingual gingiva; the joined chorda tympani adds taste from the front two-thirds and preganglionic parasympathetic fibres to the submandibular ganglion, whose postganglionic fibres supply the submandibular and sublingual glands; it has no motor fibres of its own'),
+    主要分支: e('舌支（分布舌前三分之二）、口底黏膜與舌側牙齦的分支、至舌下神經的交通支，並與鼓索會合', 'Lingual branches to the front two thirds of the tongue, branches to the floor of the mouth and lingual gingiva, a communication to the hypoglossal nerve, and the joining of the chorda tympani'),
   },
   'meningeal branch of maxillary nerve': {
     來源: e('上頜神經（V2）在進入圓孔之前、仍在中顱窩時發出的細小感覺支', 'A small sensory branch of the maxillary nerve (V2), given off in the middle cranial fossa before the nerve enters the foramen rotundum'),
     走向: e('是上頜神經中唯一在圓孔之前就分出的分支，向後外方進入中顱窩的硬腦膜，與中腦膜動脈同行', 'The only branch of the maxillary nerve that leaves it before the foramen rotundum; it turns into the dura mater of the middle cranial fossa and accompanies the middle meningeal artery'),
     支配範圍: e('中顱窩的硬腦膜（以前部為主）的一般感覺；純感覺', 'General sensation of the dura mater of the middle cranial fossa, mainly its front part; purely sensory'),
+    主要分支: e('終末支，沒有具名分支；細支分布於中顱窩前部的硬腦膜', 'Terminal nerve with no named branches; fine twigs spread in the dura of the front of the middle cranial fossa'),
   },
   'lacrimal nerve': {
     來源: e('眼神經（V1）三條分支中最外側、最細的一條，在上眶裂附近分出', 'The most lateral and smallest of the three branches of the ophthalmic nerve (V1), arising near the superior orbital fissure'),
     走向: e('經上眶裂、在總腱環之外進入眼眶，沿外直肌上緣向前外行到淚腺；途中接受顴神經（V2）的交通支', 'Enters the orbit via the superior orbital fissure, lying outside the common tendinous ring, and runs forward along the upper border of lateral rectus to the lacrimal gland; on the way it receives a communicating branch from the zygomatic nerve (V2)'),
     支配範圍: e('淚腺、鄰近結膜與上眼瞼外側皮膚的一般感覺；顴神經交通支帶來翼顎神經節的副交感節後纖維，經它到達淚腺，促進淚液分泌', 'General sensation of the lacrimal gland, the adjacent conjunctiva and the skin of the lateral upper eyelid; the communicating branch from the zygomatic nerve carries postganglionic parasympathetic fibres from the pterygopalatine ganglion that stimulate tear secretion'),
+    主要分支: e('終末支，沒有具名分支；分布於淚腺與上眼瞼外側皮膚，並轉送來自顴神經的副交感纖維到淚腺', 'Terminal nerve with no named branches; it supplies the lacrimal gland and the skin of the lateral upper eyelid and carries parasympathetic fibres from the zygomatic nerve to the gland'),
   },
   'abducens nerve (vi)': {
     來源: e('第六對腦神經，由腦橋的外旋神經核發出，在腦橋與延腦之間的橋延溝出腦', 'Cranial nerve VI, arising from the abducens nucleus of the pons and leaving the brainstem at the pontomedullary groove'),
@@ -177,16 +186,19 @@ Object.assign(CARD_EXTRAS, {
     來源: e('鼻睫神經（V1）的終末分支之一，在眼眶內側壁發出', 'One of the terminal branches of the nasociliary nerve (V1), given off at the medial wall of the orbit'),
     走向: e('與前篩動脈同行，經前篩孔離開眼眶進入前顱窩，沿篩板上面前行，再經篩板前方的小縫下降入鼻腔；分出內側與外側鼻支，終末支（外鼻神經）在鼻骨與鼻軟骨交界處穿出到鼻背皮膚', 'Accompanies the anterior ethmoidal artery out of the orbit through the anterior ethmoidal foramen into the anterior cranial fossa, runs forward on the cribriform plate and descends into the nasal cavity through a slit at its front; it gives medial and lateral nasal branches, and its terminal external nasal branch emerges between the nasal bone and the nasal cartilage to the skin of the nasal dorsum'),
     支配範圍: e('前、中篩竇，前顱窩的硬腦膜，鼻腔前上部的黏膜（鼻中隔與外側壁），以及鼻尖與鼻翼的皮膚；純感覺', 'The anterior and middle ethmoidal cells, the dura of the anterior cranial fossa, the mucosa of the anterosuperior nasal cavity (septum and lateral wall) and the skin of the tip and alae of the nose; purely sensory'),
+    主要分支: e('內側鼻支與外側鼻支（分布鼻腔前上部黏膜）、鼻外支（出鼻骨下緣後延續為鼻外神經，分布鼻背與鼻尖皮膚）、前顱窩硬腦膜的細支', 'Medial and lateral internal nasal branches to the front of the nasal cavity, the external nasal branch (leaves below the nasal bone as the external nasal nerve to the dorsum and tip of the nose) and fine twigs to the dura of the anterior cranial fossa'),
   },
   'nasociliary nerve': {
     來源: e('眼神經（V1）的三條分支之一，是其中分支最多的一條', 'One of the three branches of the ophthalmic nerve (V1), and the one with the most branches'),
     走向: e('經上眶裂、在總腱環之內入眼眶，從外側向內跨過視神經上方，沿眼眶內側壁前行；依序分出到睫狀神經節的感覺根、長睫神經、後篩神經與前篩神經，終末延續為滑車下神經；短睫神經則由睫狀神經節發出，內含它的感覺纖維', 'Enters the orbit through the superior orbital fissure inside the common tendinous ring, crosses above the optic nerve from lateral to medial and runs along the medial orbital wall; it gives the sensory root of the ciliary ganglion and the long ciliary, posterior ethmoidal and anterior ethmoidal nerves and ends as the infratrochlear nerve; the short ciliary nerves arise from the ciliary ganglion and contain its sensory fibres'),
     支配範圍: e('眼球（角膜、虹膜、睫狀體）、篩竇與蝶竇黏膜、鼻腔前上部黏膜、鼻背與鼻尖皮膚、內眼角附近眼瞼與淚囊的一般感覺；純感覺', 'General sensation of the eyeball (cornea, iris, ciliary body), the mucosa of the ethmoidal and sphenoidal sinuses and the anterosuperior nasal cavity, the skin of the nasal dorsum and tip, and the eyelids and lacrimal sac near the medial angle; purely sensory'),
+    主要分支: e('睫狀神經節的感覺根、長睫神經、後篩神經、前篩神經與滑車下神經', 'Sensory root of the ciliary ganglion, long ciliary nerves, posterior ethmoidal, anterior ethmoidal and infratrochlear nerves'),
   },
   'posterior ethmoidal nerve': {
     來源: e('鼻睫神經（V1）在眼眶內側壁發出的細小分支', 'A slender branch of the nasociliary nerve (V1) arising at the medial wall of the orbit'),
     走向: e('與後篩動脈同行，經後篩孔離開眼眶，進入後篩竇與蝶竇', 'Accompanies the posterior ethmoidal artery through the posterior ethmoidal foramen out of the orbit to the posterior ethmoidal and sphenoidal sinuses'),
     支配範圍: e('後篩竇與蝶竇黏膜的一般感覺；純感覺', 'General sensation of the mucosa of the posterior ethmoidal cells and the sphenoidal sinus; purely sensory'),
+    主要分支: e('沒有具名分支；終末支分布於蝶竇與後篩竇黏膜（部分人缺如）', 'No named branches; its terminal twigs supply the mucosa of the sphenoidal and posterior ethmoidal sinuses (absent in some people)'),
   },
   'optic nerve (ii)': {
     來源: e('第二對腦神經，由視網膜神經節細胞的軸突在視盤匯集，穿過鞏膜後極離開眼球而成；胚胎來源是腦的延伸', 'Cranial nerve II, formed by the axons of the retinal ganglion cells gathering at the optic disc and leaving the eyeball through the posterior sclera; developmentally an outgrowth of the brain'),
@@ -197,16 +209,19 @@ Object.assign(CARD_EXTRAS, {
     來源: e('眼神經（V1）三條分支中位於中間的一條', 'The middle one of the three branches of the ophthalmic nerve (V1)'),
     走向: e('經上眶裂、在總腱環之外入眼眶，沿提上眼瞼肌上表面與眶頂骨膜之間向前，約在眼眶中部分成眶上神經與滑車上神經', 'Enters the orbit via the superior orbital fissure, lying outside the common tendinous ring, runs forward between the roof periosteum and levator palpebrae superioris and divides about the middle of the orbit into the supra-orbital and supratrochlear nerves'),
     支配範圍: e('經兩條終末支傳導前額、上眼瞼與前頭皮的一般感覺；純感覺', 'Through its two terminal branches, general sensation of the forehead, upper eyelid and anterior scalp; purely sensory'),
+    主要分支: e('眶上神經與滑車上神經', 'Supra-orbital nerve and supratrochlear nerve'),
   },
   'supra-orbital nerve': {
     來源: e('額神經（V1）較大、位置較外側的終末支', 'The larger, lateral terminal branch of the frontal nerve (V1)'),
     走向: e('在提上眼瞼肌上方向前，經眶上切跡或眶上孔出眼眶（位置在眶上緣內側三分之一附近），分成淺支與深支，上行到前額與頭皮', 'Runs forward above levator palpebrae superioris and leaves the orbit through the supra-orbital notch or foramen near the medial third of the supra-orbital margin, then divides into superficial and deep branches that ascend to the forehead and scalp'),
     支配範圍: e('上眼瞼的皮膚與結膜、前額皮膚與前頭皮直到頭頂的一般感覺；純感覺', 'General sensation of the skin and conjunctiva of the upper eyelid, the forehead and the scalp as far back as the vertex; purely sensory'),
+    主要分支: e('內側支與外側支（也可分為淺支與深支），分別分布前額中部與頭頂前部', 'Medial and lateral branches (or superficial and deep branches) to the forehead and the front of the scalp'),
   },
   'supratrochlear nerve': {
     來源: e('額神經（V1）較小、位置較內側的終末支', 'The smaller, medial terminal branch of the frontal nerve (V1)'),
     走向: e('沿眶頂內側向前，經滑車上方，與滑車上動脈同行，越過眶上緣內側（比眶上神經更靠近正中）上行到前額', 'Runs forward along the medial part of the orbital roof above the trochlea, accompanies the supratrochlear artery over the medial supra-orbital margin (nearer the midline than the supra-orbital nerve) and ascends to the forehead'),
     支配範圍: e('前額近正中處的皮膚、上眼瞼內側的皮膚與結膜的一般感覺；純感覺', 'General sensation of the skin of the forehead near the midline and of the skin and conjunctiva of the medial upper eyelid; purely sensory'),
+    主要分支: e('終末支，沒有具名分支；向上分成數條細的皮支，分布於前額內側與上眼瞼內側', 'Terminal nerve with no named branches; it divides into fine cutaneous twigs for the medial forehead and the medial upper eyelid'),
   },
   'superior branch of oculomotor nerve': {
     來源: e('動眼神經（III）在上眶裂內、總腱環之內分出的較細上支', 'The smaller upper division of the oculomotor nerve (III), given off at the superior orbital fissure within the common tendinous ring'),
@@ -222,21 +237,25 @@ Object.assign(CARD_EXTRAS, {
     來源: e('鼻睫神經（V1）在眼眶內發出的細支，通常有兩條', 'A slender branch of the nasociliary nerve (V1) given off in the orbit, usually two in number'),
     走向: e('在鼻睫神經跨過視神經處發出，與短睫神經並行向前，穿過視神經附近的鞏膜後部入眼球，在鞏膜與脈絡膜之間向前到睫狀體與虹膜', 'Arises where the nasociliary nerve crosses the optic nerve, runs forward beside the short ciliary nerves, pierces the sclera near the optic nerve and passes forward between the sclera and the choroid to the ciliary body and iris'),
     支配範圍: e('虹膜、睫狀體與角膜的一般感覺；並帶有頸上神經節來的交感節後纖維，支配瞳孔開大肌', 'General sensation of the iris, ciliary body and cornea; it also carries sympathetic postganglionic fibres from the superior cervical ganglion to dilator pupillae'),
+    主要分支: e('終末支，沒有具名分支；穿過鞏膜後沿脈絡膜上腔前行，分布於虹膜、睫狀體與角膜', 'Terminal nerve with no named branches; it pierces the sclera, runs forward in the suprachoroidal space and ends in the iris, ciliary body and cornea'),
   },
   'short ciliary nerve': {
     來源: e('睫狀神經節前緣發出的六至十條細神經', 'Six to ten fine nerves leaving the front of the ciliary ganglion'),
     走向: e('分成上、下兩群環繞視神經，與短後睫動脈伴行，穿過視神經周圍的鞏膜入眼球，在鞏膜與脈絡膜之間向前', 'Pass in an upper and a lower group around the optic nerve with the short posterior ciliary arteries, pierce the sclera around the optic nerve and run forward between the sclera and the choroid'),
     支配範圍: e('副交感節後纖維支配睫狀肌（調焦）與瞳孔括約肌（縮瞳）；也帶來鼻睫神經的感覺纖維（角膜、虹膜、睫狀體）與經過神經節的交感纖維（眼球內血管）', 'Postganglionic parasympathetic fibres to the ciliary muscle (accommodation) and sphincter pupillae (constriction); they also carry sensory fibres from the nasociliary nerve (cornea, iris, ciliary body) and sympathetic fibres passing through the ganglion (intraocular vessels)'),
+    主要分支: e('終末支，沒有具名分支；由睫狀神經節發出約 6–10 條，環繞視神經進入眼球，分布於睫狀肌、瞳孔括約肌與脈絡膜', 'Terminal nerves with no named branches; about 6–10 leave the ciliary ganglion, enter the eyeball around the optic nerve and end in the ciliary muscle, sphincter pupillae and choroid'),
   },
   'ciliary ganglion': {
     來源: e('眼眶內的副交感神經節；節前纖維來自中腦的動眼神經副核，隨動眼神經下支（到下斜肌的分支）而來', 'A parasympathetic ganglion of the orbit; its preganglionic fibres come from the accessory nucleus of the oculomotor nerve in the midbrain, by way of the inferior branch of the oculomotor nerve (the branch to inferior oblique)'),
     走向: e('只有針頭般大小，位在眼眶後部、視神經與外直肌之間；有三條根：副交感根（動眼神經，在此換神經元）、感覺根（鼻睫神經）、交感根（來自頸內動脈周圍神經叢），後兩者只是穿過，不換神經元；節後纖維組成短睫神經', 'Pin-head sized, in the posterior orbit between the optic nerve and lateral rectus; it has three roots: a parasympathetic root (oculomotor nerve, where the neurons synapse), a sensory root (nasociliary nerve) and a sympathetic root (from the plexus around the internal carotid artery), the last two passing through without synapsing; its postganglionic fibres form the short ciliary nerves'),
     支配範圍: e('經短睫神經分布到睫狀肌（調焦）與瞳孔括約肌（縮瞳）', 'Through the short ciliary nerves, the ciliary muscle (accommodation) and sphincter pupillae (constriction)'),
+    主要分支: e('短睫狀神經（約 6–10 條），帶副交感纖維到睫狀肌與瞳孔括約肌，帶感覺與交感纖維到眼球', 'Short ciliary nerves (about 6–10), carrying parasympathetic fibres to the ciliary muscle and sphincter pupillae and sensory and sympathetic fibres to the eyeball'),
   },
   'infratrochlear nerve': {
     來源: e('鼻睫神經（V1）的終末支，在前篩神經發出之後延續而成', 'The terminal branch of the nasociliary nerve (V1), continuing after the anterior ethmoidal nerve has been given off'),
     走向: e('沿眼眶內側壁、內直肌上緣向前，在上斜肌滑車的下方離開眼眶，到達內眼角', 'Runs forward along the medial orbital wall above the upper border of medial rectus, leaves the orbit below the trochlea of superior oblique and reaches the medial angle of the eye'),
     支配範圍: e('內眼角附近的眼瞼與結膜、淚囊、淚阜，以及鼻根與鼻背上部皮膚的一般感覺；純感覺', 'General sensation of the eyelids and conjunctiva near the medial angle, the lacrimal sac and caruncle, and the skin of the root and upper dorsum of the nose; purely sensory'),
+    主要分支: e('終末支；沒有具名分支，分成眼瞼支與鼻側皮支，分布於內眼角、淚囊、淚阜與鼻根', 'Terminal nerve with no named branches; it divides into palpebral and nasal twigs for the medial canthus, lacrimal sac, caruncle and root of the nose'),
   },
   'vestibulocochlear nerve (viii)': {
     來源: e('第八對腦神經，由來自前庭神經節的前庭神經與來自螺旋神經節的耳蝸神經合成', 'Cranial nerve VIII, formed by the vestibular nerve from the vestibular ganglion and the cochlear nerve from the spiral ganglion'),
@@ -432,6 +451,43 @@ Object.assign(CARD_EXTRAS['left inferior pulmonary vein'], pv('左', '下葉', '
 Object.assign(CARD_EXTRAS['right superior pulmonary vein'], pv('右', '上葉與中葉', 'upper and middle lobes of the right lung'));
 Object.assign(CARD_EXTRAS['right inferior pulmonary vein'], pv('右', '下葉', 'lower lobe of the right lung'));
 
+// ===== R01 begin: segmental bronchial trees of both lungs (card batch R01). Standard anatomy only; a field we are not sure of stays out. =====
+{
+  // [zh name, en name, lobe zh, lobe en, segment zh, segment en, position zh, position en]
+  const SEGMENTS: Array<[string, string, string, string, string]> = [
+    ['right apical segmental bronchial tree', '右上葉尖段', '尖段（第一段）', '位在右肺上葉最上方，向上伸入肺尖', 'Right upper lobe, apical segment (S1): the uppermost part, reaching into the lung apex'],
+    ['right posterior segmental bronchial tree', '右上葉後段', '後段（第二段）', '位在右肺上葉的後外側，貼近第二到第四肋骨後部', 'Right upper lobe, posterior segment (S2): the back and outer part, against the back of ribs two to four'],
+    ['right anterior segmental bronchial tree', '右上葉前段', '前段（第三段）', '位在右肺上葉的前部，貼近前胸壁', 'Right upper lobe, anterior segment (S3): the front part, against the anterior chest wall'],
+    ['lateral segmental bronchial tree', '右中葉外側段', '外側段（第四段）', '位在右肺中葉外側，貼近腋區胸壁，後下方鄰斜裂', 'Right middle lobe, lateral segment (S4): the outer part, against the axillary chest wall and bordered behind and below by the oblique fissure'],
+    ['medial segmental bronchial tree', '右中葉內側段', '內側段（第五段）', '位在右肺中葉內側，貼近縱隔與右心緣', 'Right middle lobe, medial segment (S5): the inner part, against the mediastinum and right heart border'],
+    ['right superior segmental bronchial tree', '右下葉上段', '上段（第六段）', '位在右肺下葉最上方，貼近肺後部，在斜裂上部的後方', 'Right lower lobe, superior segment (S6): the uppermost part of the lower lobe, lying at the back behind the upper part of the oblique fissure'],
+    ['right medial basal segmental bronchial tree', '右下葉內側底段', '內側底段（第七段）', '位在右肺下葉底部的內側，緊貼縱隔與橫膈', 'Right lower lobe, medial basal segment (S7): the inner part of the base, against the mediastinum and diaphragm'],
+    ['right anterior basal segmental bronchial tree', '右下葉前底段', '前底段（第八段）', '位在右肺下葉底部的前側，貼近橫膈與前下方胸壁', 'Right lower lobe, anterior basal segment (S8): the front of the base, against the diaphragm and lower anterior chest wall'],
+    ['right lateral basal segmental bronchial tree', '右下葉外側底段', '外側底段（第九段）', '位在右肺下葉底部的外側，貼近側胸壁與橫膈', 'Right lower lobe, lateral basal segment (S9): the outer part of the base, against the lateral chest wall and diaphragm'],
+    ['right posterior basal segmental bronchial tree', '右下葉後底段', '後底段（第十段）', '位在右肺下葉底部的後側，是下葉最靠後的一段', 'Right lower lobe, posterior basal segment (S10): the back of the base, the most posterior segment of the lower lobe'],
+    ['left apical segmental bronchial tree', '左上葉尖段', '尖段（與後段合稱尖後段，即第一加第二段）', '位在左肺上葉最上方，向上伸入肺尖，常與後段共用一條段支氣管', 'Left upper lobe, apical segment (usually combined with the posterior segment as the apicoposterior segment, with a shared segmental bronchus)'],
+    ['left posterior segmental bronchial tree', '左上葉後段', '後段（與尖段合稱尖後段，即第一加第二段）', '位在左肺上葉的後外側，貼近後上胸壁', 'Left upper lobe, posterior segment (combined with the apical segment as the apicoposterior segment): the back and outer part, against the posterior upper chest wall'],
+    ['left anterior segmental bronchial tree', '左上葉前段', '前段（第三段）', '位在左肺上葉的前側，貼近前胸壁', 'Left upper lobe, anterior segment (S3): the front part, against the anterior chest wall'],
+    ['superior lingular bronchial tree', '左上葉上舌段', '上舌段（第四段）', '位在左肺舌葉（左肺上葉前下方的舌狀部分）上部，緊接在心切跡的下方', 'Left upper lobe, superior lingular segment (S4): the upper part of the lingula (the tongue-shaped lower front part of the left upper lobe), just below the cardiac notch'],
+    ['inferior lingular bronchial tree', '左上葉下舌段', '下舌段（第五段）', '位在左肺舌葉下部，貼近心臟左緣，下方靠近橫膈', 'Left upper lobe, inferior lingular segment (S5): the lower part of the lingula, against the left heart border and close to the diaphragm below'],
+    ['left superior segmental bronchial tree', '左下葉上段', '上段（第六段）', '位在左肺下葉最上方，沿後側向上', 'Left lower lobe, superior segment (S6): the uppermost part of the lower lobe, at the back'],
+    ['left medial basal segmental bronchial tree', '左下葉內側底段', '內側底段（常與前底段合稱前內側底段）', '位在左肺下葉底部的內側，鄰縱隔與心臟，常與前底段合成同一段', 'Left lower lobe, medial basal segment (often joined with the anterior basal segment as the anteromedial basal segment): the inner part of the base, near the mediastinum and heart'],
+    ['left anterior basal segmental bronchial tree', '左下葉前底段', '前底段（第八段）', '位在左肺下葉底部的前側，貼近橫膈與前下方胸壁', 'Left lower lobe, anterior basal segment (S8): the front of the base, against the diaphragm and lower anterior chest wall'],
+    ['left lateral basal segmental bronchial tree', '左下葉外側底段', '外側底段（第九段）', '位在左肺下葉底部的外側，貼近側胸壁與橫膈', 'Left lower lobe, lateral basal segment (S9): the outer part of the base, against the lateral chest wall and diaphragm'],
+    ['left posterior basal segmental bronchial tree', '左下葉後底段', '後底段（第十段）', '位在左肺下葉底部的後側，是左下葉最靠後的一段', 'Left lower lobe, posterior basal segment (S10): the back of the base, the most posterior segment of the left lower lobe'],
+  ];
+  for (const [key, zhName, segZh, posZh, posEn] of SEGMENTS) {
+    CARD_EXTRAS[key] = {
+      位置: e(`${zhName}${segZh.replace(/^[^（]*/, '')}的支氣管樹：${posZh}`, posEn),
+      組成: e('由該肺段的段支氣管及其逐級分出的細支氣管組成；段支氣管是三級（段）支氣管，管壁有軟骨片與平滑肌，管徑愈小軟骨愈少，到細支氣管就沒有軟骨', 'The segmental bronchus of this bronchopulmonary segment and the bronchioles that branch from it; a segmental bronchus is a tertiary bronchus whose wall has cartilage plates and smooth muscle, the cartilage thinning as the airways narrow until the bronchioles have none'),
+      毗鄰: e('段支氣管與同一肺段的肺動脈分支伴行，兩者位在肺段中央，肺靜脈分支走在相鄰肺段之間的結締組織隔，所以每個肺段可以獨立切除', 'The segmental bronchus runs with the segmental branch of the pulmonary artery in the centre of the segment, while tributaries of the pulmonary veins run in the connective-tissue septa between neighbouring segments, so each segment can be resected on its own'),
+      血液供應: e('支氣管壁由支氣管動脈（來自胸主動脈或肋間後動脈）供應，氣體交換部分由同一肺段的肺動脈分支供應', 'The airway wall is supplied by bronchial arteries (from the thoracic aorta or posterior intercostal arteries) while the gas-exchanging parts are supplied by the segmental branch of the pulmonary artery'),
+      神經支配: e('迷走神經的副交感纖維使支氣管平滑肌收縮、增加黏液分泌，交感纖維（第二至第五胸節）使其舒張；兩者組成肺叢，從肺門進入', 'Parasympathetic fibres from the vagus constrict the bronchial smooth muscle and increase mucus secretion while sympathetic fibres (T2–T5) relax it; both reach the airway through the pulmonary plexus at the hilum'),
+    };
+  }
+}
+// ===== R01 end =====
+
 // ===== B04–B05 begin: head-and-neck muscles, ligaments and organ structures (card batches B04 and B05). Standard anatomy only; a field we are not sure of stays out. =====
 const PHARYNX_NERVE = {
   神經支配: e('迷走神經的咽支，經咽神經叢', 'Pharyngeal branches of the vagus nerve, through the pharyngeal plexus'),
@@ -448,36 +504,42 @@ Object.assign(CARD_EXTRAS, {
     止點: e('在後方止於咽縫上部；最上緣以咽顱底筋膜附著於枕骨底部的咽結節', 'Upper part of the pharyngeal raphe at the back; its top edge reaches the pharyngeal tubercle of the occipital bone through the pharyngobasilar fascia'),
     作用: e('收縮咽壁，吞嚥時自上而下依序推動食團，並協助封閉鼻咽', 'Narrows the pharyngeal wall and drives the food bolus downward in sequence during swallowing, helping to seal off the nasopharynx'),
     ...PHARYNX_NERVE,
+    血液供應: e('咽升動脈的咽支為主，並有升顎動脈、扁桃腺支與背舌動脈的分支', 'Mainly pharyngeal branches of the ascending pharyngeal artery, with branches of the ascending palatine artery, the tonsillar branch and the dorsal lingual arteries'),
   },
   'middle pharyngeal constrictor': {
     起點: e('舌骨大角與小角，以及莖突舌骨韌帶下部', 'Greater and lesser horns of the hyoid bone and the lower part of the stylohyoid ligament'),
     止點: e('咽縫；肌纖維呈扇形散開，上部覆蓋上咽縮肌下緣，下部被下咽縮肌上緣覆蓋', 'Pharyngeal raphe; the fibres fan out, the upper ones overlapping the lower edge of the superior constrictor and the lower ones lying under the upper edge of the inferior constrictor'),
     作用: e('收縮咽壁中部，把食團往下推向食道', 'Narrows the middle part of the pharyngeal wall and pushes the bolus on toward the oesophagus'),
     ...PHARYNX_NERVE,
+    血液供應: e('咽升動脈的咽支為主，並有舌動脈與顏面動脈的小分支', 'Mainly pharyngeal branches of the ascending pharyngeal artery, with small branches of the lingual and facial arteries'),
   },
   'inferior pharyngeal constrictor': {
     起點: e('甲狀軟骨斜線及其後方的區域（甲咽部），以及環狀軟骨外側面（環咽部）', 'Oblique line of the thyroid cartilage and the area behind it (thyropharyngeus), and the side of the cricoid cartilage (cricopharyngeus)'),
     止點: e('咽縫；最下方的環咽部纖維呈環形，向下續接食道', 'Pharyngeal raphe; the lowest, cricopharyngeal fibres run circularly and continue into the oesophagus'),
     作用: e('收縮下部咽壁推送食團；環咽部平時收縮，使食道上口保持關閉，防止食物逆流', 'Narrows the lower pharyngeal wall to push the bolus on; the cricopharyngeal part stays contracted at rest, keeping the upper oesophageal opening shut and preventing reflux'),
     神經支配: e('迷走神經的咽支，經咽神經叢；下部另有喉外神經與喉返神經的分支', 'Pharyngeal branches of the vagus nerve through the pharyngeal plexus; the lower part also receives branches of the external laryngeal and recurrent laryngeal nerves'),
+    血液供應: e('甲狀腺上動脈的咽支與甲狀腺下動脈的咽支為主，並有咽升動脈小分支', 'Pharyngeal branches of the superior and inferior thyroid arteries, with small branches of the ascending pharyngeal artery'),
   },
   'palatopharyngeus': {
     起點: e('硬顎後緣與軟顎的顎腱膜，分為前後兩束，中間夾著提顎帆肌', 'Posterior border of the hard palate and the palatine aponeurosis of the soft palate, in two bundles with levator veli palatini between them'),
     止點: e('咽側壁；與莖突咽肌會合後，附著於甲狀軟骨後緣並融入咽壁', 'Side wall of the pharynx; joined by stylopharyngeus, it attaches to the posterior border of the thyroid cartilage and blends into the pharyngeal wall'),
     作用: e('吞嚥時縮短並抬高咽部與喉，並把顎咽弓拉近、縮窄口咽入口；肌肉本身形成顎咽弓，構成扁桃體窩的後界', 'Shortens and raises the pharynx and larynx in swallowing and draws the palatopharyngeal arches together, narrowing the oropharyngeal isthmus; the muscle forms the palatopharyngeal arch, the back wall of the tonsillar fossa'),
     ...PHARYNX_NERVE,
+    血液供應: e('咽升動脈、升顎動脈與降顎動脈的分支', 'Branches of the ascending pharyngeal, ascending palatine and descending palatine arteries'),
   },
   'salpingopharyngeus': {
     起點: e('咽鼓管軟骨部的下緣，靠近咽口處', 'Lower edge of the cartilaginous part of the pharyngotympanic tube, near its pharyngeal opening'),
     止點: e('向下與顎咽肌纖維會合，融入咽側壁', 'Runs down to merge with the fibres of palatopharyngeus in the side wall of the pharynx'),
     作用: e('吞嚥時抬高咽側壁與喉；肌肉被包在咽鼓管咽皺襞內', 'Raises the side wall of the pharynx and the larynx in swallowing; the muscle lies inside the salpingopharyngeal fold'),
     ...PHARYNX_NERVE,
+    血液供應: e('咽升動脈與升顎動脈的分支', 'Branches of the ascending pharyngeal and ascending palatine arteries'),
   },
   'stylopharyngeus': {
     起點: e('顳骨莖突基部的內側面', 'Medial side of the base of the styloid process of the temporal bone'),
     止點: e('在上、中咽縮肌之間入咽壁，附著於甲狀軟骨的後緣與上緣，纖維並混入咽壁與顎咽肌', 'Enters the pharyngeal wall between the superior and middle constrictors and attaches to the posterior and upper borders of the thyroid cartilage, its fibres also blending with the pharyngeal wall and palatopharyngeus'),
     作用: e('吞嚥時抬高咽部與喉，同時擴大咽腔，便於食團通過', 'Raises the pharynx and larynx in swallowing and widens the pharyngeal cavity so the bolus can pass'),
     神經支配: e('舌咽神經，是咽肌中唯一不由迷走神經支配的肌肉；神經與此肌伴行，一同在上、中咽縮肌之間進入咽壁', 'Glossopharyngeal nerve, the only pharyngeal muscle not supplied by the vagus nerve; the nerve accompanies the muscle and enters the pharyngeal wall with it between the superior and middle constrictors'),
+    血液供應: e('咽升動脈的咽支為主', 'Mainly pharyngeal branches of the ascending pharyngeal artery'),
   },
   'thyro-arytenoid': {
     起點: e('甲狀軟骨交角內面的下半部與環甲正中韌帶', 'Lower half of the inner surface of the angle of the thyroid cartilage and the median cricothyroid ligament'),
@@ -620,11 +682,13 @@ Object.assign(CARD_EXTRAS, {
     位置: e('顏面下部，是頭部唯一可動的骨；由水平的馬蹄形下頜體與兩側向上的下頜支組成', 'Lower part of the face and the only movable bone of the head; a horizontal horseshoe-shaped body with an upright ramus on each side'),
     主要標誌: e('下頜體與牙槽部、頦隆凸、頦孔、斜線、下頜舌骨肌線；下頜角；下頜支上的下頜孔與小舌、髁突、冠突、下頜切跡', 'Body with the alveolar part, mental protuberance, mental foramen, oblique line and mylohyoid line; angle of the mandible; on the ramus the mandibular foramen with its lingula, condylar process, coronoid process and mandibular notch'),
     相關關節: e('顳顎關節（髁突與顳骨的下頜窩）', 'Temporomandibular joint (condylar process with the mandibular fossa of the temporal bone)'),
+    附著肌肉: e('咬肌與翼內肌附於下頜支與下頜角；顳肌附於冠突；翼外肌附於髁突頸；下頜舌骨肌附於下頜舌骨肌線；頦舌肌與頦舌骨肌附於頦棘；二腹肌前腹附於二腹肌窩；另有頰肌、降下唇肌、降口角肌與頦肌', 'Masseter and medial pterygoid on the ramus and angle; temporalis on the coronoid process; lateral pterygoid on the neck of the condyle; mylohyoid on the mylohyoid line; genioglossus and geniohyoid on the mental spines; anterior belly of digastric in the digastric fossa; also buccinator, depressor labii inferioris, depressor anguli oris and mentalis'),
   },
   'hyoid bone': {
     位置: e('頸前部，位於下頜骨與甲狀軟骨之間，約在第三頸椎的高度；呈馬蹄形', 'Front of the neck between the mandible and the thyroid cartilage, at about the level of C3; horseshoe-shaped'),
     主要標誌: e('體、一對大角、一對小角', 'Body, a pair of greater horns and a pair of lesser horns'),
     相關關節: e('不與其他骨形成典型關節，由肌肉與韌帶懸吊（莖突舌骨韌帶、甲狀舌骨膜等）；體與大角之間有小關節', 'Forms no typical joint with another bone and is suspended by muscles and ligaments (stylohyoid ligament, thyrohyoid membrane and others); small joints lie between the body and the greater horns'),
+    附著肌肉: e('舌骨上肌群（二腹肌以中間腱的筋膜環繫於舌骨、莖突舌骨肌、下頜舌骨肌、頦舌骨肌）、舌骨下肌群（胸骨舌骨肌、肩胛舌骨肌、甲狀舌骨肌）、舌骨舌肌與中咽縮肌', 'Suprahyoid muscles (the digastric intermediate-tendon sling, stylohyoid, mylohyoid, geniohyoid), infrahyoid muscles (sternohyoid, omohyoid, thyrohyoid), hyoglossus and the middle pharyngeal constrictor'),
   },
   'frontal bone': {
     位置: e('構成前額、眼眶上壁與前顱底的前部', 'Forms the forehead, the roof of the orbit and the front of the anterior cranial base'),
@@ -635,6 +699,7 @@ Object.assign(CARD_EXTRAS, {
     位置: e('面頰隆起處，構成眼眶的外側壁與下緣的一部分', 'The prominence of the cheek, forming part of the lateral wall and the lower margin of the orbit'),
     主要標誌: e('額突、顳突、上頜突、眶面；顴面孔與顴顳孔', 'Frontal process, temporal process, maxillary process, orbital surface; zygomaticofacial and zygomaticotemporal foramina'),
     相關關節: e('額骨（顴額縫）、上頜骨（顴上頜縫）、蝶骨大翼，並與顳骨顴突相接成顴弓', 'Frontal bone (frontozygomatic suture), maxilla (zygomaticomaxillary suture) and the greater wing of the sphenoid; joins the zygomatic process of the temporal bone to form the zygomatic arch'),
+    附著肌肉: e('顴大肌與顴小肌起於顴面；咬肌起於顴弓下緣與內側面；顳筋膜附於顴弓上緣', 'Zygomaticus major and minor arise from its lateral surface; masseter arises from the lower border and inner surface of the zygomatic arch; temporal fascia attaches to the upper border of the arch'),
   },
   'maxilla': {
     位置: e('顏面中部，左右兩塊在中線相接；構成上顎、眼眶下壁、鼻腔外側壁與硬顎前部', 'Middle of the face, the two bones meeting in the midline; forms the upper jaw, the floor of the orbit, the lateral wall of the nasal cavity and the front of the hard palate'),
@@ -665,6 +730,7 @@ Object.assign(CARD_EXTRAS, {
     位置: e('鼻腔外側壁的下部，是獨立的顏面骨，下方覆蓋下鼻道', 'Lower part of the lateral wall of the nasal cavity; an independent facial bone that roofs the inferior nasal meatus'),
     主要標誌: e('向下捲曲的薄骨板；淚突、篩突、上頜突', 'A thin scroll of bone curling downward; lacrimal, ethmoidal and maxillary processes'),
     相關關節: e('上頜骨、淚骨、顎骨垂直板與篩骨鉤突', 'Maxilla, lacrimal bone, perpendicular plate of the palatine bone and the uncinate process of the ethmoid'),
+    附著肌肉: e('沒有明顯的肌肉附著；是獨立的薄骨片，表面覆蓋鼻黏膜，以上緣接上頜骨、淚骨、顎骨與篩骨', 'No notable muscle attachment; a separate thin bone covered by nasal mucosa, joined along its upper border to the maxilla, lacrimal bone, palatine bone and ethmoid'),
   },
   'ethmoid': {
     位置: e('位於兩眼眶之間、鼻腔的上部，額骨之下、蝶骨之前；由篩板、垂直板與兩側篩骨迷路組成', 'Between the two orbits in the upper nasal cavity, below the frontal bone and in front of the sphenoid; made of the cribriform plate, the perpendicular plate and two lateral labyrinths'),
@@ -799,6 +865,135 @@ Object.assign(CARD_EXTRAS, {
 });
 // ===== B06 end =====
 
+// ===== N01 begin: ligaments, membranes, cartilages and intervertebral disks that only had the generic card (card batch N01). Standard anatomy only; a field we are not sure of stays out. =====
+Object.assign(CARD_EXTRAS, {
+  'check ligament of lateral rectus': {
+    位置: e('外直肌肌鞘向外側延伸出的一片筋膜帶，位在眼眶外側壁與眼球外側之間', 'A band of fascia extending from the sheath of lateral rectus to the lateral wall of the orbit, beside the outer side of the eyeball'),
+    附著: e('一端連外直肌的肌鞘，另一端附著於眶外側壁（顴骨的眶面）', 'One end joins the sheath of lateral rectus and the other attaches to the lateral wall of the orbit (the orbital surface of the zygomatic bone)'),
+    作用: e('限制眼球過度外轉，並把外直肌的拉力分散給眼眶筋膜，使眼球轉動時位置穩定', 'Limits over-rotation of the eye outwards and spreads the pull of lateral rectus into the orbital fascia so the globe stays steady as it turns'),
+  },
+  'check ligament of medial rectus': {
+    位置: e('內直肌肌鞘向內側延伸出的一片筋膜帶，位在眼眶內側壁與眼球內側之間', 'A band of fascia extending from the sheath of medial rectus to the medial wall of the orbit, beside the inner side of the eyeball'),
+    附著: e('一端連內直肌的肌鞘，另一端附著於眶內側壁（淚骨）', 'One end joins the sheath of medial rectus and the other attaches to the medial wall of the orbit (the lacrimal bone)'),
+    作用: e('限制眼球過度內轉，並把內直肌的拉力分散給眼眶筋膜，使眼球轉動時位置穩定', 'Limits over-rotation of the eye inwards and spreads the pull of medial rectus into the orbital fascia so the globe stays steady as it turns'),
+  },
+  'interosseous membrane of forearm': {
+    位置: e('張在橈骨與尺骨骨幹之間的堅韌纖維膜，把前臂分成前方（屈肌）與後方（伸肌）兩個區室', 'A tough fibrous sheet stretched between the shafts of the radius and ulna, dividing the forearm into anterior (flexor) and posterior (extensor) compartments'),
+    附著: e('附著於橈骨與尺骨相對的骨間緣；大部分纖維由橈骨斜向下內方走向尺骨', 'Attached to the facing interosseous borders of the radius and ulna; most fibres run obliquely downwards and medially from the radius to the ulna'),
+    作用: e('把落在橈骨上的力量（例如手撐地時由腕傳來的衝擊）轉給尺骨，並提供前臂深層肌肉的附著面；上方的缺口與下方的小孔供骨間後動脈與骨間前動脈的分支通過', 'Passes force received by the radius (for example a fall on the hand) to the ulna and gives attachment to deep forearm muscles; a gap above and a small opening below let the posterior and anterior interosseous vessels pass through'),
+  },
+  'interosseous membrane of leg': {
+    位置: e('張在脛骨與腓骨骨幹之間的纖維膜，把小腿前、後兩個區室分開', 'A fibrous sheet between the shafts of the tibia and fibula, separating the anterior and posterior compartments of the leg'),
+    附著: e('附著於脛骨與腓骨相對的骨間緣；纖維主要由脛骨斜向下外方走向腓骨', 'Attached to the facing interosseous borders of the tibia and fibula; its fibres mainly run obliquely downwards and laterally from the tibia to the fibula'),
+    作用: e('連結兩骨並分擔力量，同時提供脛前肌、伸趾長肌與脛後肌等的附著面；上部的開口讓脛前動脈與靜脈由後側進入前側區室', 'Binds the two bones together, shares load between them and gives origin to tibialis anterior, extensor digitorum longus and tibialis posterior; an opening in its upper part lets the anterior tibial vessels pass from the back to the front compartment'),
+  },
+  'iliotibial tract': {
+    位置: e('沿大腿外側走行的一條粗厚縱行筋膜帶，是闊筋膜在外側增厚的部分', 'A thick longitudinal band of fascia down the outer thigh, formed by thickening of the fascia lata'),
+    附著: e('上方起於髂脊外唇，並接受闊筋膜張肌與臀大肌大部分纖維的止點；下方止於脛骨外髁前外側的蓋迪結節（Gerdy 結節）', 'Begins from the outer lip of the iliac crest and receives the insertions of tensor fasciae latae and most of gluteus maximus; ends on the anterolateral tubercle of the lateral tibial condyle (Gerdy tubercle)'),
+    作用: e('在站立與行走時把骨盆與膝外側穩定在一起，防止骨盆向對側下垂；膝伸直時位在膝關節軸前方，屈曲超過約三十度後移到軸後方，協助伸與屈的穩定', 'Steadies the pelvis on the outer knee in standing and walking and stops the pelvis dropping to the opposite side; it lies in front of the knee axis when the knee is straight and moves behind it beyond about thirty degrees of flexion'),
+    神經支配: e('其上的肌肉由上臀神經（闊筋膜張肌）與下臀神經（臀大肌）支配', 'Its muscles are supplied by the superior gluteal nerve (tensor fasciae latae) and the inferior gluteal nerve (gluteus maximus)'),
+  },
+  'long plantar ligament': {
+    位置: e('足底最長的韌帶，位在足底淺層，從後方的跟骨一直延伸到足前部', 'The longest ligament of the foot, lying superficially in the sole and running from the heel bone to the front of the foot'),
+    附著: e('起於跟骨下面（前結節後方的粗隆區），向前分成深淺兩層：深層止於骰骨粗隆，淺層繼續向前，止於第二至第四（有時含第五）蹠骨底', 'Arises from the underside of the calcaneus behind the anterior tubercle and runs forwards in two layers: the deep fibres end on the tuberosity of the cuboid, the superficial fibres continue to the bases of the second to fourth (sometimes fifth) metatarsals'),
+    作用: e('支撐足縱弓外側部分，並把骰骨下方的溝變成管道，讓腓骨長肌腱由外踝後方轉向足底', 'Supports the lateral part of the longitudinal arch and converts the groove under the cuboid into a tunnel for the tendon of fibularis longus on its way across the sole'),
+  },
+  'tendinous arch of levator ani': {
+    位置: e('覆蓋閉孔內肌內面的筋膜（閉孔筋膜）增厚形成的弓形腱帶，在骨盆側壁上由前向後橫過', 'A thickened arch of the obturator fascia on the inner surface of obturator internus, running front to back along the pelvic side wall'),
+    附著: e('前端附著於恥骨體靠近恥骨聯合處，後端附著於坐骨棘', 'Attached in front to the body of the pubis near the symphysis and behind to the ischial spine'),
+    作用: e('提肛肌（恥骨尾骨肌與髂骨尾骨肌）的部分纖維由此起始，使它成為骨盆底肌肉在側壁上的起點線；它的上方是骨盆腔，下方是坐骨肛門窩', 'Provides the origin of part of levator ani (pubococcygeus and iliococcygeus), forming the line of origin on the side wall; the pelvic cavity lies above it and the ischioanal fossa below'),
+  },
+  'hyo-epiglottic ligament': {
+    位置: e('位於舌根與會厭之間的中線處，是會厭前方的黏膜下纖維帶', 'A fibrous band in the midline between the base of the tongue and the epiglottis, beneath the mucosa in front of the epiglottis'),
+    附著: e('上方附著於舌骨體上緣，下方連到會厭前面', 'Attached above to the upper border of the body of the hyoid and below to the front of the epiglottis'),
+    作用: e('把會厭固定在舌骨上，並隨舌骨升降；兩側的黏膜皺襞圍出會厭谷', 'Anchors the epiglottis to the hyoid so that it moves with it; folds of mucosa on either side enclose the epiglottic valleculae'),
+  },
+  'thyro-epiglottic ligament': {
+    位置: e('位於喉內中線，連接會厭與甲狀軟骨的短而強韌的彈性纖維帶', 'A short, strong elastic band in the midline of the larynx joining the epiglottis to the thyroid cartilage'),
+    附著: e('上端連會厭柄（會厭下端的細莖），下端附著於甲狀軟骨兩板交會處的內面，位在甲狀切跡的下方、聲帶附著點的上方', 'Joins the stalk of the epiglottis above to the inner angle of the thyroid cartilage below the thyroid notch and above the attachment of the vocal folds'),
+    作用: e('固定會厭的位置，吞嚥時讓會厭向後下傾，蓋住喉口', 'Holds the epiglottis in position so that it tips backwards and downwards over the laryngeal inlet in swallowing'),
+  },
+  'median thyrohyoid ligament': {
+    位置: e('甲狀舌骨膜正中增厚的帶狀部分，位在舌骨與甲狀軟骨上緣之間的頸前中線', 'The thickened central part of the thyrohyoid membrane, in the front midline of the neck between the hyoid and the upper border of the thyroid cartilage'),
+    附著: e('上端附著於舌骨體的後上緣，下端附著於甲狀切跡（甲狀軟骨上緣正中的凹口）；附著到舌骨大角的是兩側的外側部分，不屬於正中韌帶', 'Attached above to the back of the upper border of the hyoid body and below to the thyroid notch in the midline of the upper border of the thyroid cartilage; the part reaching the greater horn of the hyoid is the lateral part of the membrane, not this ligament'),
+    作用: e('把喉懸吊在舌骨下方，吞嚥時讓喉隨舌骨一同上提；前方隔著一個黏液囊與舌骨相鄰', 'Suspends the larynx from the hyoid so that the larynx rises with it in swallowing; a bursa lies between the ligament and the hyoid in front'),
+  },
+  'conus elasticus': {
+    位置: e('喉內的彈性纖維膜，從環狀軟骨弓向上呈圓錐形收窄，位於聲帶下方的聲門下區', 'The elastic membrane of the larynx that rises from the cricoid arch in a cone, lying below the vocal folds in the subglottic region'),
+    附著: e('下緣附著於環狀軟骨弓的上緣；上緣游離，前方附著於甲狀軟骨兩板交會處的內面，後方附著於杓狀軟骨的聲帶突', 'Its lower border is attached to the upper border of the cricoid arch; the free upper border runs from the inner angle of the thyroid cartilage in front to the vocal process of the arytenoid cartilage behind'),
+    作用: e('游離的上緣增厚成聲帶韌帶，構成聲帶的支架；前方正中增厚的部分就是環甲正中韌帶', 'Its free upper edge thickens as the vocal ligament, the framework of the vocal fold; the thickened front midline part is the median cricothyroid ligament'),
+  },
+  'lateral nasal cartilage': {
+    位置: e('外鼻中上部兩側的三角形透明軟骨片，位在鼻骨下緣與大翼軟骨之間，構成鼻背下方的側壁', 'A triangular plate of hyaline cartilage on each side of the middle part of the external nose, between the lower border of the nasal bone and the alar cartilage, forming the side wall below the bridge'),
+    附著: e('上緣被鼻骨與上頜骨額突的下緣覆蓋；內側與鼻中隔軟骨相連（兩者在上部常融合成一片）；下緣以纖維組織與大翼軟骨相接', 'The upper edge lies under the nasal bone and the frontal process of the maxilla; it joins the septal cartilage medially (the two are often continuous above) and the alar cartilage below by fibrous tissue'),
+    作用: e('維持外鼻中段的形狀與鼻腔通道的寬度，吸氣時避免鼻側壁塌陷', 'Keeps the shape of the middle of the external nose and the width of the nasal passage so the side wall does not collapse on inspiration'),
+  },
+  'intervertebral disk': {
+    位置: e('位於相鄰兩個椎體之間，從第二頸椎與第三頸椎之間往下到第五腰椎與薦椎之間，寰椎與枕骨、寰椎與樞椎之間沒有椎間盤', 'Lies between adjacent vertebral bodies from the space between C2 and C3 down to that between L5 and the sacrum; there is no disk between the skull and the atlas or between the atlas and axis'),
+    組成: e('外圍是堅韌的纖維環（同心圓排列的膠原纖維層，相鄰層纖維方向交叉），中央是富含水分的髓核；上下面貼著椎體的透明軟骨終板', 'A tough outer annulus fibrosus of concentric collagen layers whose fibres cross in neighbouring layers surrounds a watery central nucleus pulposus; hyaline cartilage end plates cover the upper and lower faces against the vertebral bodies'),
+    作用: e('吸收脊柱受到的壓力並讓相鄰椎體間能彎曲、旋轉；白天受壓脫水，夜間復水，所以人早上略高於晚上；後外側纖維環較薄，是髓核突出壓迫脊神經根的常見位置', 'Absorbs compression and lets neighbouring vertebrae bend and rotate; it loses water under daytime load and regains it overnight, so people are slightly taller in the morning; the annulus is thinnest at the back and side, the usual site for a nucleus to bulge and press on a nerve root'),
+    神經支配: e('外層纖維環由竇椎神經（脊神經的返回支）與灰交通支的分支支配，髓核與深層沒有神經', 'The outer annulus is supplied by the sinuvertebral nerve (a recurrent branch of the spinal nerve) and branches of the grey rami; the nucleus and deep annulus have no nerve supply'),
+  },
+});
+{
+  // intervertebral disks of single vertebrae: the generic disk card plus which part of the spine the disk belongs to
+  const REGION: Array<[string, string, string, string]> = [
+    ['axis', '樞椎（第二頸椎）', 'the axis (C2)', '頸椎'],
+    ['third cervical vertebra', '第三頸椎', 'the third cervical vertebra', '頸椎'],
+    ['fourth cervical vertebra', '第四頸椎', 'the fourth cervical vertebra', '頸椎'],
+    ['fifth cervical vertebra', '第五頸椎', 'the fifth cervical vertebra', '頸椎'],
+    ['sixth cervical vertebra', '第六頸椎', 'the sixth cervical vertebra', '頸椎'],
+    ['seventh cervical vertebra', '第七頸椎', 'the seventh cervical vertebra', '頸椎'],
+    ['first thoracic vertebra', '第一胸椎', 'the first thoracic vertebra', '胸椎'],
+    ['second thoracic vertebra', '第二胸椎', 'the second thoracic vertebra', '胸椎'],
+    ['third thoracic vertebra', '第三胸椎', 'the third thoracic vertebra', '胸椎'],
+    ['fourth thoracic vertebra', '第四胸椎', 'the fourth thoracic vertebra', '胸椎'],
+    ['fifth thoracic vertebra', '第五胸椎', 'the fifth thoracic vertebra', '胸椎'],
+    ['sixth thoracic vertebra', '第六胸椎', 'the sixth thoracic vertebra', '胸椎'],
+    ['seventh thoracic vertebra', '第七胸椎', 'the seventh thoracic vertebra', '胸椎'],
+    ['eighth thoracic vertebra', '第八胸椎', 'the eighth thoracic vertebra', '胸椎'],
+    ['ninth thoracic vertebra', '第九胸椎', 'the ninth thoracic vertebra', '胸椎'],
+    ['tenth thoracic vertebra', '第十胸椎', 'the tenth thoracic vertebra', '胸椎'],
+    ['eleventh thoracic vertebra', '第十一胸椎', 'the eleventh thoracic vertebra', '胸椎'],
+    ['first lumbar vertebra', '第一腰椎', 'the first lumbar vertebra', '腰椎'],
+    ['second lumbar vertebra', '第二腰椎', 'the second lumbar vertebra', '腰椎'],
+    ['third lumbar vertebra', '第三腰椎', 'the third lumbar vertebra', '腰椎'],
+    ['fourth lumbar vertebra', '第四腰椎', 'the fourth lumbar vertebra', '腰椎'],
+    ['fifth lumbar vertebra', '第五腰椎', 'the fifth lumbar vertebra', '腰椎'],
+  ];
+  const base = CARD_EXTRAS['intervertebral disk'];
+  for (const [key, zh, en, regionZh] of REGION) {
+    CARD_EXTRAS[`intervertebral disk of ${key}`] = {
+      位置: e(`${regionZh}段的椎間盤，位在${zh}椎體與其下一節椎體之間`, `The intervertebral disk below ${en}, one of the ${regionZh === '頸椎' ? 'cervical' : regionZh === '胸椎' ? 'thoracic' : 'lumbar'} disks, lying between its body and the vertebral body below`),
+      ...(regionZh === '頸椎' ? {作用: e('頸椎的椎間盤相對較薄，但活動度大，讓頸部能屈伸、側彎與旋轉；頸椎椎體上緣兩側的鉤突，與上一節椎體下面兩側相接，形成鉤椎關節，椎間盤只延伸到它的內側', 'Cervical disks are thin but allow free flexion, extension, side bending and rotation of the neck; the uncinate processes on the sides of the upper surface of each cervical body meet the sides of the underside of the vertebra above to form the uncovertebral joints, and the disk reaches only as far as their inner side')} :
+         regionZh === '胸椎' ? {作用: e('胸椎的椎間盤最薄，且與肋骨相連的胸廓限制了活動，因此胸椎的屈伸與旋轉幅度較小', 'Thoracic disks are the thinnest and the ribs and thoracic cage limit movement, so flexion, extension and rotation are modest')} :
+         {作用: e('腰椎的椎間盤最厚，承受最大的體重負荷，使下背部能做較大的屈伸與側彎；是椎間盤突出最常見的部位', 'Lumbar disks are the thickest and carry the largest body-weight load, allowing considerable flexion, extension and side bending in the lower back; this is the commonest site of disk herniation')}),
+      組成: base.組成,
+    };
+  }
+}
+{
+  // costal cartilages 1-7: the true ribs, joined to the sternum
+  const COSTAL: Array<[string, string, string, string, string]> = [
+    ['first', '第一', 'the first', '與胸骨柄形成軟骨結合（不可動關節），位在鎖骨內側端下方；鎖骨下肌與肋鎖韌帶附著於此', 'joins the manubrium by a synchondrosis (an immovable joint) beneath the medial end of the clavicle; subclavius and the costoclavicular ligament attach to it'],
+    ['second', '第二', 'the second', '與胸骨柄和胸骨體交界處（胸骨角）兩側的肋凹形成滑膜關節，胸骨角是臨床上數肋骨的起點', 'forms a synovial joint at the notches on either side of the sternal angle (the manubriosternal junction), the clinical starting point for counting ribs'],
+    ['third', '第三', 'the third', '與胸骨體上部的肋凹形成滑膜關節', 'forms a synovial joint at a notch on the upper body of the sternum'],
+    ['fourth', '第四', 'the fourth', '與胸骨體的肋凹形成滑膜關節，位在第四肋間隙的高度附近，男性乳頭通常落在第四肋間隙', 'forms a synovial joint at a notch on the body of the sternum; the male nipple usually lies at about this level'],
+    ['fifth', '第五', 'the fifth', '與胸骨體下部的肋凹形成滑膜關節', 'forms a synovial joint at a notch on the lower body of the sternum'],
+    ['sixth', '第六', 'the sixth', '與胸骨體下部的肋凹形成滑膜關節，並與第七肋軟骨以小的關節面相接', 'forms a synovial joint at a notch on the lower body of the sternum and meets the seventh cartilage by a small articular surface'],
+    ['seventh', '第七', 'the seventh', '是真肋中最下面也最長的軟骨，與胸骨體最下部及劍突附近形成滑膜關節，下緣參與構成肋弓', 'the lowest and longest cartilage of the true ribs; it forms a synovial joint with the lowest part of the sternal body near the xiphoid process and its lower border helps form the costal margin'],
+  ];
+  for (const [key, zh, en, jointZh, jointEn] of COSTAL) {
+    CARD_EXTRAS[`${key} costal cartilage`] = {
+      位置: e(`${zh}肋骨前端延續的一段透明軟骨，位在肋骨與胸骨之間，${zh}肋是真肋，軟骨直接連到胸骨`, `The bar of hyaline cartilage continuing the front end of ${en} rib between the rib and the sternum; it belongs to a true rib and reaches the sternum directly`),
+      附著: e(`外端與肋骨前端相接（肋軟骨關節，不可動）；內端${jointZh}`, `The outer end joins the end of the rib (an immovable costochondral junction); the inner end ${jointEn}`),
+      作用: e('使胸廓前部有彈性，吸氣時肋骨上提、軟骨輕微扭轉，讓胸廓前後徑與橫徑增大；老年後常鈣化而變硬', 'Gives the front of the chest wall its spring; as the ribs rise in inspiration the cartilages twist slightly, increasing the front-to-back and transverse diameters of the chest, and they often calcify and stiffen with age'),
+    };
+  }
+}
+// ===== N01 end =====
+
+
 // Head-and-neck cranial and trigeminal-branch nerves (card batch B01). Standard anatomy only; fields we are not sure of stay out.
 Object.assign(CARD_EXTRAS, {
   'facial nerve (vii)': {
@@ -840,21 +1035,25 @@ Object.assign(CARD_EXTRAS, {
     來源: e('三叉神經第一支（V1），由三叉神經節前內側發出', 'First division of the trigeminal nerve (V1), arising from the anteromedial part of the trigeminal ganglion'),
     走向: e('向前走在海綿竇外側壁，於上眶裂附近分成淚神經、額神經與鼻睫神經，經上眶裂入眼眶；額神經在眶內向前，延續為眶上神經，穿眶上孔到前額', 'Runs forward in the lateral wall of the cavernous sinus, divides near the superior orbital fissure into the lacrimal, frontal and nasociliary nerves, and enters the orbit through the fissure; the frontal nerve runs forward in the orbit and continues as the supra-orbital nerve through the supra-orbital foramen to the forehead'),
     支配範圍: e('純感覺：前額與頭頂前部皮膚、上眼瞼、鼻背與鼻尖、角膜與眼球、淚腺、鼻腔上部黏膜', 'Purely sensory: skin of the forehead and anterior scalp, upper eyelid, dorsum and tip of the nose, cornea and eyeball, lacrimal gland and the upper nasal mucosa'),
+    主要分支: e('淚神經、額神經與鼻睫神經，並有返回小腦幕的小腦幕支', 'Lacrimal, frontal and nasociliary nerves, plus a recurrent meningeal branch to the tentorium cerebelli'),
   },
   'maxillary nerve': {
     來源: e('三叉神經第二支（V2），由三叉神經節中部發出', 'Second division of the trigeminal nerve (V2), arising from the middle of the trigeminal ganglion'),
     走向: e('經海綿竇外側壁，在圓孔前先分出腦膜支，再由圓孔出顱入翼顎窩；在翼顎窩分出顴神經與後上齒槽神經，並與翼顎神經節相連；之後穿下眶裂進入眼眶，延續為眶下神經，途中發出中上（部分人有）與前上齒槽神經，最後由眶下孔到達臉部', 'Passes through the lateral wall of the cavernous sinus, gives a meningeal branch before the foramen rotundum, then leaves the skull by it into the pterygopalatine fossa; there it gives the zygomatic and posterior superior alveolar nerves and is connected to the pterygopalatine ganglion; it then enters the orbit through the inferior orbital fissure as the infra-orbital nerve, which gives middle (present in some people) and anterior superior alveolar branches on its way and reaches the face at the infra-orbital foramen'),
     支配範圍: e('純感覺：下眼瞼、鼻側與上唇間的臉部皮膚、顴部與顳部前方皮膚、上排牙齒與牙齦、上頜竇、鼻腔與硬顎黏膜', 'Purely sensory: facial skin between the lower eyelid and upper lip, skin of the cheek bone and anterior temple, upper teeth and gingiva, maxillary sinus, nasal cavity and palatal mucosa'),
+    主要分支: e('腦膜支、顴神經、翼顎神經、後上齒槽神經，並延續為眶下神經（再分出中、前上齒槽神經）', 'Meningeal branch, zygomatic nerve, pterygopalatine nerves and posterior superior alveolar nerve; it continues as the infraorbital nerve (which gives the middle and anterior superior alveolar nerves)'),
   },
   'mental nerve': {
     來源: e('下齒槽神經的終末分支之一', 'A terminal branch of the inferior alveolar nerve'),
     走向: e('下齒槽神經在下頜管內前行，於小臼齒附近分成頦神經與切牙神經；頦神經由頦孔穿出，向上分布於下唇與頦部', 'The inferior alveolar nerve divides in the mandibular canal near the premolars into the mental and incisive nerves; the mental nerve emerges through the mental foramen and spreads to the lower lip and chin'),
     支配範圍: e('純感覺：下唇與頦部的皮膚、下唇黏膜與前牙區唇側牙齦', 'Purely sensory: skin of the lower lip and chin, mucosa of the lower lip and the labial gingiva of the anterior teeth'),
+    主要分支: e('頦支（頦部皮膚）、下唇支與牙齦支', 'Mental, labial and gingival branches'),
   },
   'buccal nerve': {
     來源: e('下頜神經前股的感覺分支（三叉神經 V3）', 'Sensory branch of the anterior division of the mandibular nerve (trigeminal V3)'),
     走向: e('自顳下窩由外翼肌兩個頭之間穿出，沿頰肌表面向前下行，分支穿過頰肌到達口腔', 'Emerges in the infratemporal fossa between the two heads of lateral pterygoid, runs forward and downward over buccinator, and sends branches through it into the mouth'),
     支配範圍: e('頰部皮膚與頰內側黏膜、下排後牙頰側牙齦的一般感覺；不支配頰肌，頰肌屬顏面神經運動支配', 'General sensation of the skin of the cheek, the lining of the cheek and the buccal gingiva of the lower posterior teeth; it does not supply buccinator, which receives facial nerve motor fibres'),
+    主要分支: e('終末支，沒有具名分支；分布於頰部皮膚與頰黏膜，並有細支到下頜臼齒頰側牙齦', 'Terminal nerve with no named branches; it supplies the skin and mucosa of the cheek and the buccal gingiva of the lower molars'),
   },
   'glossopharyngeal nerve (ix)': {
     來源: e('第九對腦神經，自延髓橄欖後方上部出腦', 'Cranial nerve IX, leaving the medulla behind the upper part of the olive'),
@@ -885,11 +1084,13 @@ Object.assign(CARD_EXTRAS, {
     來源: e('下頜神經後股最粗的分支', 'The largest branch of the posterior division of the mandibular nerve'),
     走向: e('在內翼肌與下頜支之間下行，經下頜孔入下頜管，沿下牙根下方前行，於頦孔附近分成頦神經與切牙神經；入孔前先分出下頜舌骨肌神經', 'Descends between medial pterygoid and the mandibular ramus, enters the mandibular canal via the mandibular foramen, runs below the tooth roots and divides near the mental foramen into the mental and incisive nerves; the nerve to mylohyoid leaves it before it enters the foramen'),
     支配範圍: e('下排牙齒與牙周組織的感覺；經頦神經支配下唇與頦部；經下頜舌骨肌神經運動支配下頜舌骨肌與二腹肌前腹', 'Sensation of the lower teeth and periodontium; the mental nerve supplies the lower lip and chin; the nerve to mylohyoid is motor to mylohyoid and the anterior belly of digastric'),
+    主要分支: e('下頜舌骨肌神經（入下頜孔前分出）、下排牙齒與牙齦的齒支、頦神經與門齒支（在頦孔附近分出）', 'Nerve to mylohyoid (given off before the mandibular foramen), dental and gingival branches to the lower teeth, the mental nerve and the incisive branch (near the mental foramen)'),
   },
   'nerve to mylohyoid muscle': {
     來源: e('下齒槽神經在進入下頜孔之前分出的運動支', 'A motor branch of the inferior alveolar nerve given off just before it enters the mandibular foramen'),
     走向: e('沿下頜支內面的下頜舌骨肌溝向下前行，再走在下頜舌骨肌的下面', 'Runs down and forward in the mylohyoid groove on the inner surface of the mandible, then along the lower surface of mylohyoid'),
     支配範圍: e('運動支配下頜舌骨肌與二腹肌前腹', 'Motor to mylohyoid and the anterior belly of digastric'),
+    主要分支: e('終末支：肌支到下頜舌骨肌與二腹肌前腹，沒有其他具名分支', 'Terminal muscular branches to the mylohyoid and the anterior belly of the digastric, with no other named branches'),
   },
 });
 
@@ -899,8 +1100,8 @@ Object.assign(CARD_EXTRAS, {
     位置: e('腹腔左上部，介於食道與十二指腸之間，大部分在左季肋區與上腹部；入口（賁門）約在第十一胸椎高度，出口（幽門）約在第一腰椎的幽門平面，略偏右', 'Left upper abdomen between the oesophagus and the duodenum, mostly in the left hypochondrium and epigastrium; the inlet (cardia) lies at about T11 and the outlet (pylorus) at about L1 on the transpyloric plane, a little right of the midline'),
     組成: e('J 形的中空肌性囊袋，可依充盈程度改變形狀；分賁門、胃底、胃體與幽門部，另有胃小彎、胃大彎兩緣；壁的肌層有三層（斜、環、縱），黏膜在空胃時形成皺襞', 'J-shaped hollow muscular bag whose shape changes with filling; divided into cardia, fundus, body and pyloric part, with lesser and greater curvatures; the muscle coat has three layers (oblique, circular, longitudinal) and the mucosa forms rugae when empty'),
     毗鄰: e('前面鄰橫膈、前腹壁與肝左葉；後面為網膜囊，其後依序有胰、脾動脈、左腎與左腎上腺、脾，構成胃床；上方連食道，下方續十二指腸；小彎連小網膜，大彎連大網膜', 'In front, the diaphragm and anterior abdominal wall and the left lobe of the liver; behind lies the lesser sac and, beyond it, the pancreas, splenic artery, left kidney and suprarenal gland and the spleen, which form the stomach bed; the oesophagus enters above and the duodenum continues below; the lesser omentum is attached to the lesser curvature and the greater omentum to the greater curvature'),
-    血液供應: e('皆源自腹腔動脈幹：小彎有左胃動脈與右胃動脈相吻合；大彎有左、右胃網膜動脈相吻合；胃底由脾動脈的短胃動脈與後胃動脈供應；靜脈最後注入肝門靜脈系統', 'All from the coeliac trunk: the left and right gastric arteries anastomose along the lesser curvature; the left and right gastro-omental arteries anastomose along the greater curvature; the fundus receives short gastric and posterior gastric arteries from the splenic artery; the veins drain into the portal system'),
-    神經支配: e('副交感來自迷走神經的前幹與後幹，促進蠕動與分泌；交感纖維經腹腔叢隨動脈到胃，抑制蠕動並使幽門收縮；痛覺循交感路徑傳入，常表現為上腹部疼痛', 'Parasympathetic supply from the anterior and posterior vagal trunks, increasing motility and secretion; sympathetic fibres reach the stomach from the coeliac plexus along the arteries, inhibiting motility and tightening the pylorus; pain travels with the sympathetic pathway and is felt in the epigastrium'),
+    血液供應: e('皆源自腹腔幹：小彎有左胃動脈與右胃動脈相吻合；大彎有左、右胃網膜動脈相吻合；胃底由脾動脈的短胃動脈與後胃動脈供應；靜脈最後注入肝門靜脈系統', 'All from the celiac trunk: the left and right gastric arteries anastomose along the lesser curvature; the left and right gastro-omental arteries anastomose along the greater curvature; the fundus receives short gastric and posterior gastric arteries from the splenic artery; the veins drain into the portal system'),
+    神經支配: e('副交感來自迷走神經的前幹與後幹，促進蠕動與分泌；交感纖維經腹腔叢隨動脈到胃，抑制蠕動並使幽門收縮；痛覺循交感路徑傳入，常表現為上腹部疼痛', 'Parasympathetic supply from the anterior and posterior vagal trunks, increasing motility and secretion; sympathetic fibres reach the stomach from the celiac plexus along the arteries, inhibiting motility and tightening the pylorus; pain travels with the sympathetic pathway and is felt in the epigastrium'),
   },
   'fundus of stomach': {
     位置: e('胃的最上部，在賁門水平以上向左上方膨出的圓頂，頂端貼著左側橫膈穹窿，約在第五肋間隙的高度', 'Uppermost part of the stomach, the dome bulging up and to the left above the level of the cardia, in contact with the left dome of the diaphragm at about the level of the fifth intercostal space'),
@@ -931,7 +1132,7 @@ Object.assign(CARD_EXTRAS, {
     組成: e('由幽門竇、幽門管與幽門括約肌組成；管壁肌層明顯增厚，黏膜皺襞在幽門處形成瓣狀突起', 'Made up of the pyloric antrum, the pyloric canal and the pyloric sphincter; its muscle wall is much thickened and the mucosal folds form a valve-like projection at the opening'),
     毗鄰: e('前方與上方鄰肝方形葉、膽囊與前腹壁；後方為胰頭與胃十二指腸動脈；下方連十二指腸上部', 'In front and above lie the quadrate lobe of the liver, the gallbladder and the anterior abdominal wall; behind lie the head of the pancreas and the gastroduodenal artery; below it continues into the superior part of the duodenum'),
     血液供應: e('右胃動脈與右胃網膜動脈（來自胃十二指腸動脈）', 'Right gastric artery and right gastro-omental artery (from the gastroduodenal artery)'),
-    神經支配: e('迷走神經與經腹腔叢的交感纖維，與胃其他部分相同', 'Vagus nerve and sympathetic fibres through the coeliac plexus, as for the rest of the stomach'),
+    神經支配: e('迷走神經與經腹腔叢的交感纖維，與胃其他部分相同', 'Vagus nerve and sympathetic fibres through the celiac plexus, as for the rest of the stomach'),
   },
   'pyloric antrum': {
     位置: e('幽門部的近側段，從胃角切跡向右延伸到幽門管，管腔較寬', 'Proximal part of the pyloric region, running right from the angular incisure to the pyloric canal; its lumen is wide'),
@@ -955,7 +1156,7 @@ Object.assign(CARD_EXTRAS, {
     位置: e('胃的右側緣與上緣，凹面向右上，自賁門起弧形向下到幽門', 'Right and upper border of the stomach, concave towards the upper right, curving down from the cardia to the pylorus'),
     形態與附著: e('胃的右上緣，短而凹，最低點為胃角切跡；小網膜（肝胃韌帶）附著於此緣，向上連到肝', 'The short concave right-upper border of the stomach, lowest at the angular incisure; the lesser omentum (hepatogastric ligament) attaches along it and runs up to the liver'),
     毗鄰: e('左、右胃動脈沿此緣相接成弧，並有胃冠狀靜脈與胃周淋巴結；迷走神經的胃支沿此緣分布；胃潰瘍多發生在小彎近胃角處', 'The left and right gastric arteries join in an arcade alongside this border, together with the gastric veins and the gastric lymph nodes; gastric branches of the vagus follow it; gastric ulcers are common on the lesser curvature near the angular incisure'),
-    血液供應: e('左胃動脈（來自腹腔動脈幹）與右胃動脈（來自肝固有動脈）', 'Left gastric artery (from the coeliac trunk) and right gastric artery (from the proper hepatic artery)'),
+    血液供應: e('左胃動脈（來自腹腔幹）與右胃動脈（來自肝固有動脈）', 'Left gastric artery (from the celiac trunk) and right gastric artery (from the proper hepatic artery)'),
   },
   'greater curvature of stomach': {
     位置: e('胃的左側緣與下緣，凸面向左下，自賁門切跡起越過胃底，沿胃體左下方弧行到幽門，長度約為小彎的四倍', 'Left and lower border of the stomach, convex to the lower left, starting at the cardial notch, arching over the fundus and running down the left side of the body to the pylorus; it is roughly four times as long as the lesser curvature'),
@@ -985,7 +1186,7 @@ Object.assign(CARD_EXTRAS, {
     組成: e('分上部、降部、下部（水平部）與升部四段；黏膜有環狀皺襞與絨毛，十二指腸腺（Brunner 腺）分泌鹼性黏液；膽管與胰管在降部開口', 'Four parts: superior, descending, inferior (horizontal) and ascending; the mucosa has circular folds and villi, and duodenal glands (Brunner glands) secrete alkaline mucus; the bile and pancreatic ducts open into the descending part'),
     毗鄰: e('環抱胰頭；右側鄰肝、膽囊與右腎；後方有下腔靜脈、腹主動脈與右腎血管；前方有橫結腸與其繫膜根；上腸繫膜血管跨過下部前方', 'Wraps the head of the pancreas; on the right lie the liver, gallbladder and right kidney; behind lie the inferior vena cava, abdominal aorta and right renal vessels; in front lie the transverse colon and the root of its mesocolon; the superior mesenteric vessels cross in front of the inferior part'),
     血液供應: e('上半（乳突以上）由胃十二指腸動脈的上胰十二指腸動脈供應，下半由上腸繫膜動脈的下胰十二指腸動脈供應，兩者在胰頭後方吻合', 'The upper half (above the papilla) is supplied by the superior pancreaticoduodenal arteries from the gastroduodenal artery and the lower half by the inferior pancreaticoduodenal arteries from the superior mesenteric artery; the two groups anastomose behind the pancreatic head'),
-    神經支配: e('迷走神經與來自腹腔叢、上腸繫膜叢的交感纖維', 'Vagus nerve and sympathetic fibres from the coeliac and superior mesenteric plexuses'),
+    神經支配: e('迷走神經與來自腹腔叢、上腸繫膜叢的交感纖維', 'Vagus nerve and sympathetic fibres from the celiac and superior mesenteric plexuses'),
   },
   'superior part of duodenum (duodenal cap)': {
     位置: e('自幽門起向右後上方走，約五公分，約在第一腰椎，止於十二指腸上曲', 'Runs from the pylorus backwards, upwards and to the right for about 5 cm at about L1, ending at the superior duodenal flexure'),
@@ -1043,7 +1244,7 @@ Object.assign(CARD_EXTRAS, {
     作用: e('調節膽汁與胰液流入十二指腸，平時收縮使膽囊儲存膽汁，進食後在膽囊收縮素作用下放鬆；也防止十二指腸內容物逆流入膽管與胰管', 'Regulates the flow of bile and pancreatic juice into the duodenum; it is normally contracted, letting the gallbladder store bile, and relaxes after a meal under the action of cholecystokinin; it also stops duodenal contents from flowing back into the ducts'),
   },
   'suspensory ligament of duodenum (ligament of treitz)': {
-    附著: e('上端起自右膈腳與包繞腹腔動脈幹起始部及上腸繫膜動脈根部附近的結締組織；下端止於十二指腸空腸彎曲及十二指腸升部', 'Upper end arises from the right crus of the diaphragm and from the connective tissue around the origin of the coeliac trunk and near the root of the superior mesenteric artery; lower end attaches to the duodenojejunal flexure and ascending duodenum'),
+    附著: e('上端起自右膈腳與包繞腹腔幹起始部及上腸繫膜動脈根部附近的結締組織；下端止於十二指腸空腸彎曲及十二指腸升部', 'Upper end arises from the right crus of the diaphragm and from the connective tissue around the origin of the celiac trunk and near the root of the superior mesenteric artery; lower end attaches to the duodenojejunal flexure and ascending duodenum'),
     毗鄰: e('斜向下走在胰體與脾靜脈的後方；內含平滑肌與纖維結締組織束；下端連到十二指腸空腸彎曲，位於十二指腸升部上端附近', 'Passes obliquely downward behind the pancreatic body and splenic vein; it contains smooth muscle and fibrous bands; its lower end joins the duodenojejunal flexure, near the upper end of the ascending duodenum'),
     作用: e('把十二指腸空腸彎曲向上懸吊固定，使十二指腸與空腸分界在手術與影像上可辨；是辨認十二指腸終點的標誌', 'Suspends and fixes the duodenojejunal flexure upward, making the boundary between duodenum and jejunum identifiable at surgery and on imaging; it is a landmark for the end of the duodenum'),
   },
@@ -1057,7 +1258,7 @@ Object.assign(CARD_EXTRAS, {
     組成: e('寬而短的囊袋，三條結腸帶在其後內側壁匯集到闌尾根部；通常四面被腹膜包被而沒有繫膜，故活動度較大，也可能有一小段腹膜後固定的變異', 'A wide, short pouch; the three taeniae coli converge on the base of the appendix on its posteromedial wall; it is usually covered by peritoneum on all sides without a mesentery and is therefore fairly mobile, although some are partly fixed to the posterior wall'),
     毗鄰: e('前方貼前腹壁（或被大網膜覆蓋），後方為髂肌、腰大肌與外股皮神經，後方常有盲腸後隱窩；內側有迴腸末段進入', 'In front lies the anterior abdominal wall (or the greater omentum); behind lie iliacus, psoas major and the lateral femoral cutaneous nerve, often with a retrocecal recess; the terminal ileum enters medially'),
     血液供應: e('迴結腸動脈的前、後盲腸動脈；靜脈經迴結腸靜脈回流至上腸繫膜靜脈', 'Anterior and posterior caecal arteries from the ileocolic artery; venous blood drains through the ileocolic vein to the superior mesenteric vein'),
-    神經支配: e('來自腹腔叢與上腸繫膜叢的交感纖維，以及迷走神經的副交感纖維', 'Sympathetic fibres from the coeliac and superior mesenteric plexuses and parasympathetic fibres from the vagus nerve'),
+    神經支配: e('來自腹腔叢與上腸繫膜叢的交感纖維，以及迷走神經的副交感纖維', 'Sympathetic fibres from the celiac and superior mesenteric plexuses and parasympathetic fibres from the vagus nerve'),
     作用: e('接收迴腸排入的內容物，吸收水分與電解質並開始形成糞便', 'Receives the contents of the ileum, absorbs water and electrolytes and begins to form faeces'),
   },
   'ileocecal valve': {
@@ -1071,7 +1272,7 @@ Object.assign(CARD_EXTRAS, {
     位置: e('小腸與大腸相接的部位，在右髂窩，包括迴腸末段、迴盲瓣、盲腸起始部與闌尾根部', 'Where the small intestine meets the large intestine in the right iliac fossa, including the terminal ileum, ileocecal valve, upper caecum and the base of the appendix'),
     組成: e('迴腸末段由內側進入盲腸與升結腸交界處；腸壁上有迴盲瓣，周圍有迴腸上、下隱窩與盲腸後隱窩等腹膜小凹', 'The terminal ileum enters at the medial side of the junction of caecum and ascending colon; the valve lies in the wall, and peritoneal recesses (superior and inferior ileocecal and retrocecal) surround it'),
     血液供應: e('迴結腸動脈（上腸繫膜動脈的分支），含迴腸支、盲腸前後支與闌尾動脈', 'Ileocolic artery (a branch of the superior mesenteric artery), giving ileal, anterior and posterior caecal branches and the appendicular artery'),
-    神經支配: e('腹腔叢、上腸繫膜叢的交感纖維與迷走神經的副交感纖維', 'Sympathetic fibres from the coeliac and superior mesenteric plexuses and vagal parasympathetic fibres'),
+    神經支配: e('腹腔叢、上腸繫膜叢的交感纖維與迷走神經的副交感纖維', 'Sympathetic fibres from the celiac and superior mesenteric plexuses and vagal parasympathetic fibres'),
     作用: e('是小腸排入大腸的通道；克隆氏症與腸結核常侵犯此處，闌尾炎的疼痛與壓痛也常在附近', 'The passage from small to large intestine; Crohn disease and intestinal tuberculosis often involve it, and the pain and tenderness of appendicitis are often found near it'),
   },
   'appendix': {
@@ -1079,7 +1280,7 @@ Object.assign(CARD_EXTRAS, {
     組成: e('壁含大量淋巴組織，腔窄；以闌尾繫膜懸吊於迴腸末段的腸繫膜下方，故為腹膜內位器官，三條結腸帶在其根部匯合', 'The wall is rich in lymphoid tissue and the lumen is narrow; it hangs from the mesentery of the terminal ileum by the mesoappendix, so it is intraperitoneal, and the three taeniae coli meet at its base'),
     毗鄰: e('尖端依位置可貼盲腸後壁、髂肌、骨盆緣、膀胱或右側卵巢與輸卵管', 'Depending on its position the tip can lie against the back of the caecum, iliacus, the pelvic brim, the bladder or the right ovary and uterine tube'),
     血液供應: e('闌尾動脈，來自迴結腸動脈，在迴腸末段後方進入闌尾繫膜；它是終末動脈，血流受阻易造成壞死穿孔', 'Appendicular artery from the ileocolic artery, passing behind the terminal ileum into the mesoappendix; it is an end artery, so obstruction readily leads to gangrene and perforation'),
-    神經支配: e('腹腔叢與上腸繫膜叢的交感纖維（痛覺傳入約第十胸椎節段，早期痛在臍周）與迷走神經的副交感纖維', 'Sympathetic fibres from the coeliac and superior mesenteric plexuses (pain afferents enter at about T10, so early pain is felt around the umbilicus) and vagal parasympathetic fibres'),
+    神經支配: e('腹腔叢與上腸繫膜叢的交感纖維（痛覺傳入約第十胸椎節段，早期痛在臍周）與迷走神經的副交感纖維', 'Sympathetic fibres from the celiac and superior mesenteric plexuses (pain afferents enter at about T10, so early pain is felt around the umbilicus) and vagal parasympathetic fibres'),
     作用: e('富含淋巴組織，屬腸道免疫的一部分；發炎波及壁腹膜時，疼痛會轉移到右下腹', 'Rich in lymphoid tissue and part of gut immunity; when inflammation (appendicitis) reaches the parietal peritoneum the pain shifts to the right lower abdomen'),
   },
   'mesoappendix': {
@@ -1091,8 +1292,8 @@ Object.assign(CARD_EXTRAS, {
     位置: e('腹腔右上部最大的實質器官，大部分在右季肋區並延伸到上腹部，上面貼橫膈，被下位肋骨保護；上界約在右第五肋間隙', 'Largest solid organ of the abdomen, lying mainly in the right hypochondrium and extending into the epigastrium under the diaphragm and protected by the lower ribs; its upper limit reaches about the right fifth intercostal space'),
     組成: e('分為右葉、左葉、方形葉與尾葉，並以鐮狀韌帶將前方的左、右葉分開；表面有橫膈面與臟面，臟面有肝門；表面被腹膜覆蓋，只有裸區例外；外有纖維性的格利森囊', 'Divided into right, left, quadrate and caudate lobes, with the falciform ligament separating the right and left lobes in front; it has diaphragmatic and visceral surfaces, the latter with the porta hepatis; it is covered with peritoneum except at the bare area, and has a fibrous capsule (Glisson capsule)'),
     毗鄰: e('上方為橫膈，隔著橫膈鄰右肺、胸膜與心臟；臟面鄰接胃、十二指腸、結腸右曲、右腎與腎上腺及膽囊；後方有下腔靜脈與食道', 'Above lies the diaphragm, and across it the right lung, pleura and heart; the visceral surface touches the stomach, duodenum, right colic flexure, right kidney and suprarenal gland and the gallbladder; behind lie the inferior vena cava and oesophagus'),
-    血液供應: e('雙重供血：肝固有動脈（來自腹腔動脈幹，約佔兩成至三成）帶來含氧血，門靜脈（約佔七成至八成）帶來來自腸道的血；靜脈經肝右、中、左靜脈注入下腔靜脈', 'A dual supply: the proper hepatic artery (from the coeliac trunk, roughly a quarter) brings oxygenated blood and the portal vein (roughly three quarters) brings blood from the gut; venous blood leaves through the right, middle and left hepatic veins into the inferior vena cava'),
-    神經支配: e('主要為腹腔叢（交感）與迷走神經（副交感）的纖維，隨肝動脈與門靜脈進入肝門；包膜的痛覺可由右膈神經傳導', 'Fibres mainly from the coeliac plexus (sympathetic) and the vagus nerve (parasympathetic), entering at the porta hepatis along the hepatic artery and portal vein; pain from the capsule can be carried by the right phrenic nerve'),
+    血液供應: e('雙重供血：肝固有動脈（來自腹腔幹，約佔兩成至三成）帶來含氧血，門靜脈（約佔七成至八成）帶來來自腸道的血；靜脈經肝右、中、左靜脈注入下腔靜脈', 'A dual supply: the proper hepatic artery (from the celiac trunk, roughly a quarter) brings oxygenated blood and the portal vein (roughly three quarters) brings blood from the gut; venous blood leaves through the right, middle and left hepatic veins into the inferior vena cava'),
+    神經支配: e('主要為腹腔叢（交感）與迷走神經（副交感）的纖維，隨肝動脈與門靜脈進入肝門；包膜的痛覺可由右膈神經傳導', 'Fibres mainly from the celiac plexus (sympathetic) and the vagus nerve (parasympathetic), entering at the porta hepatis along the hepatic artery and portal vein; pain from the capsule can be carried by the right phrenic nerve'),
     作用: e('代謝營養物質、合成血漿蛋白與凝血因子、解毒、製造膽汁、儲存肝醣與維生素，並在胎兒期造血', 'Metabolises nutrients, makes plasma proteins and clotting factors, detoxifies, produces bile, stores glycogen and vitamins and is haemopoietic in the fetus'),
   },
   'right lobe of liver': {
@@ -1100,7 +1301,7 @@ Object.assign(CARD_EXTRAS, {
     組成: e('臟面以膽囊窩與下腔靜脈溝為界；功能性右半肝為第五至第八段，形態上的右葉不包括方形葉（第四段）與尾葉（第一段）', 'On the visceral surface it is bounded by the gallbladder fossa and the groove for the inferior vena cava; the functional right hemiliver is segments V to VIII, and the morphological right lobe does not include the quadrate lobe (segment IV) or the caudate lobe (segment I)'),
     毗鄰: e('臟面接觸右腎、右腎上腺、結腸右曲與十二指腸；上方貼橫膈', 'Its visceral surface touches the right kidney, right suprarenal gland, right colic flexure and duodenum; above lies the diaphragm'),
     血液供應: e('肝右動脈與門靜脈右支；肝右靜脈引流至下腔靜脈', 'Right hepatic artery and right branch of the portal vein; the right hepatic vein drains to the inferior vena cava'),
-    神經支配: e('腹腔叢與迷走神經的纖維', 'Fibres from the coeliac plexus and the vagus nerve'),
+    神經支配: e('腹腔叢與迷走神經的纖維', 'Fibres from the celiac plexus and the vagus nerve'),
     作用: e('構成肝大部分的功能組織；右肝切除時沿肝中靜脈所在平面切開', 'Provides most of the functional liver tissue; a right hepatectomy divides the liver along the plane of the middle hepatic vein'),
   },
   'left lobe of liver': {
@@ -1108,7 +1309,7 @@ Object.assign(CARD_EXTRAS, {
     組成: e('臟面有胃壓跡與食道溝，左三角韌帶將其外側部固定到橫膈；依功能分區，在鐮狀韌帶左側為第二、三段，方形葉為第四段', 'Its visceral surface bears the gastric impression and oesophageal groove, and the left triangular ligament fixes its tip to the diaphragm; functionally, segments II and III lie left of the falciform ligament and the quadrate lobe corresponds to segment IV'),
     毗鄰: e('上方為橫膈與心臟，下方為胃前壁與小網膜；有時延伸到脾旁', 'Above lie the diaphragm and heart, below the front of the stomach and the lesser omentum; it may reach as far as the spleen'),
     血液供應: e('肝左動脈與門靜脈左支；肝左靜脈引流至下腔靜脈', 'Left hepatic artery and left branch of the portal vein; the left hepatic vein drains to the inferior vena cava'),
-    神經支配: e('腹腔叢與迷走神經的纖維', 'Fibres from the coeliac plexus and the vagus nerve'),
+    神經支配: e('腹腔叢與迷走神經的纖維', 'Fibres from the celiac plexus and the vagus nerve'),
     作用: e('構成肝的左側部分，可獨立做左側肝切除；功能上的左半肝為第二至第四段，解剖上的左葉不含方形葉', 'Forms the left part of the liver and can be resected separately; the functional left hemiliver is segments II to IV, whereas the anatomical left lobe does not include the quadrate lobe'),
   },
   'quadrate lobe of liver': {
@@ -1116,7 +1317,7 @@ Object.assign(CARD_EXTRAS, {
     組成: e('形似長方形的小葉，後方以肝門為界；在功能分區屬第四段，右為膽囊窩，左為肝圓韌帶裂', 'A small oblong lobe bounded behind by the porta hepatis; functionally it is segment IV, with the gallbladder fossa on its right and the fissure for the round ligament on its left'),
     毗鄰: e('下方接觸幽門與十二指腸上部', 'Below it lie the pylorus and the first part of the duodenum'),
     血液供應: e('肝左動脈（或其中間支）與門靜脈左支', 'Left hepatic artery (or its middle branch) and the left branch of the portal vein'),
-    神經支配: e('腹腔叢與迷走神經的纖維', 'Fibres from the coeliac plexus and the vagus nerve'),
+    神經支配: e('腹腔叢與迷走神經的纖維', 'Fibres from the celiac plexus and the vagus nerve'),
     作用: e('膽汁引流入左肝管；是肝臟面上認定肝門前緣的標誌', 'Its bile drains to the left hepatic duct; it marks the front border of the porta hepatis on the visceral surface'),
   },
   'caudate lobe of liver': {
@@ -1124,7 +1325,7 @@ Object.assign(CARD_EXTRAS, {
     組成: e('乳突突起向左下方突入小網膜，尾狀突在下腔靜脈與肝門之間連接右葉；在功能分區為第一段，血管與膽管分別來自左右兩側', 'Its papillary process projects to the left and downward into the lesser omentum, and the caudate process links it to the right lobe between the inferior vena cava and the porta hepatis; functionally it is segment I, receiving vessels and bile ducts from both sides'),
     毗鄰: e('前方為肝門，後方鄰下腔靜脈與右膈腳，左側貼小網膜上部（網膜囊上隱窩）', 'In front lies the porta hepatis, behind it the inferior vena cava and the right crus, and on its left it touches the upper lesser omentum (superior recess of the omental bursa)'),
     血液供應: e('肝左、右動脈與門靜脈左、右支雙側供應；肝短靜脈直接注入下腔靜脈', 'Supplied from both sides by the left and right hepatic arteries and portal branches; short hepatic veins drain directly into the inferior vena cava'),
-    神經支配: e('腹腔叢與迷走神經的纖維', 'Fibres from the coeliac plexus and the vagus nerve'),
+    神經支配: e('腹腔叢與迷走神經的纖維', 'Fibres from the celiac plexus and the vagus nerve'),
     作用: e('獨立的引流（直接進下腔靜脈）使它在布加氏症候群中常代償性肥大', 'Its separate venous drainage straight into the inferior vena cava often makes it enlarge in compensation in Budd-Chiari syndrome'),
   },
   'diaphragmatic surface of liver': {
@@ -1180,7 +1381,7 @@ Object.assign(CARD_EXTRAS, {
     組成: e('分為底、體、頸三部分，頸部續接膽囊管；容積約三十至五十毫升；黏膜在頸部呈螺旋瓣；下面被腹膜覆蓋，上面直接貼肝', 'Divided into fundus, body and neck, with the neck continuing into the cystic duct; capacity about 30 to 50 mL; the mucosa forms a spiral fold in the neck; the lower surface is covered by peritoneum while the upper surface is attached directly to the liver'),
     毗鄰: e('下方與十二指腸上部及結腸右曲相鄰，後內側為十二指腸上部，前方為肝下緣與腹前壁；頸部靠近肝門右端', 'Below it lie the right colic flexure and, posteromedially, the first part of the duodenum; in front are the inferior liver border and the anterior abdominal wall; its neck lies near the right end of the porta hepatis'),
     血液供應: e('膽囊動脈，通常來自肝右動脈，經膽囊三角至膽囊頸；靜脈經膽囊靜脈入門靜脈右支，或直接入肝', 'Cystic artery, usually from the right hepatic artery, reaching the neck through the cystohepatic triangle; veins drain through the cystic vein to the right branch of the portal vein or directly into the liver'),
-    神經支配: e('腹腔叢的交感纖維、迷走神經的副交感纖維，以及右膈神經的感覺纖維（膈下腹膜受刺激時，疼痛牽涉右肩）', 'Sympathetic fibres from the coeliac plexus, parasympathetic fibres from the vagus nerve and sensory fibres of the right phrenic nerve (irritation of the peritoneum near the diaphragm refers pain to the right shoulder)'),
+    神經支配: e('腹腔叢的交感纖維、迷走神經的副交感纖維，以及右膈神經的感覺纖維（膈下腹膜受刺激時，疼痛牽涉右肩）', 'Sympathetic fibres from the celiac plexus, parasympathetic fibres from the vagus nerve and sensory fibres of the right phrenic nerve (irritation of the peritoneum near the diaphragm refers pain to the right shoulder)'),
     作用: e('濃縮並儲存肝分泌的膽汁；進食後在膽囊收縮素作用下收縮，把膽汁經膽囊管與膽總管排入十二指腸', 'Concentrates and stores the bile made by the liver; after a meal it contracts under cholecystokinin and drives bile through the cystic and common bile ducts into the duodenum'),
   },
   'fundus of gallbladder': {
@@ -1239,7 +1440,7 @@ Object.assign(CARD_EXTRAS, {
     臨床意義: e('膽囊切除時要在此區辨清膽囊動脈與膽囊管再結紮，以避免誤傷肝右動脈、總肝管；動脈與膽管的變異很多', 'At cholecystectomy the cystic artery and duct are clearly identified in this area before they are ligated to avoid injury to the right hepatic artery and common hepatic duct; variations of the arteries and ducts are common'),
   },
   'cystic artery': {
-    來源: e('通常為肝右動脈的分支，在膽囊三角內發出；有變異，可來自肝左動脈、肝固有動脈、腹腔動脈幹或胃十二指腸動脈', 'Usually a branch of the right hepatic artery arising in the cystohepatic triangle; variants may come from the left hepatic, proper hepatic, coeliac or gastroduodenal arteries'),
+    來源: e('通常為肝右動脈的分支，在膽囊三角內發出；有變異，可來自肝左動脈、肝固有動脈、腹腔幹或胃十二指腸動脈', 'Usually a branch of the right hepatic artery arising in the cystohepatic triangle; variants may come from the left hepatic, proper hepatic, celiac or gastroduodenal arteries'),
     走向: e('經膽囊三角走向膽囊頸，分為淺支與深支，分別走在膽囊的游離面與肝側面', 'Runs through the cystohepatic triangle to the neck of the gallbladder and divides into superficial and deep branches along its free and hepatic surfaces'),
     供應範圍: e('膽囊與膽囊管', 'The gallbladder and cystic duct'),
   },
@@ -1252,7 +1453,7 @@ Object.assign(CARD_EXTRAS, {
     內容物: e('由前向後依次為腎靜脈、腎動脈（及其分支）與腎盂（接輸尿管）；此外有腎神經叢纖維、淋巴管與少量脂肪', 'From front to back the renal vein, the renal artery (and its branches) and the renal pelvis (continuing into the ureter); in addition renal plexus nerves, lymphatics and some fat'),
     毗鄰: e('右側靠近十二指腸降部，左側靠近胰體尾與脾血管；後方為腰大肌，並有腎上腺鄰近上極', 'On the right it lies near the descending duodenum, on the left near the body and tail of the pancreas and the splenic vessels; behind lies psoas major and the suprarenal gland lies near the upper pole'),
     血液供應: e('腎動脈（腹主動脈的分支），在腎門附近分為前、後支再入腎竇；靜脈由腎靜脈出腎，左腎靜脈較長，越過腹主動脈前方', 'Renal artery (a branch of the abdominal aorta), dividing into anterior and posterior branches near the hilum before entering the renal sinus; veins leave by the renal vein, the left being longer and crossing in front of the aorta'),
-    神經支配: e('腎神經叢（交感纖維來自腹腔神經節與主動脈腎神經節，副交感為迷走神經）隨腎動脈進入腎門；痛覺傳導約經第十至十二胸神經節段', 'The renal plexus (sympathetic fibres from the coeliac and aorticorenal ganglia, with vagal parasympathetic fibres) enters with the renal artery; pain is carried at about the T10 to T12 segments'),
+    神經支配: e('腎神經叢（交感纖維來自腹腔神經節與主動脈腎神經節，副交感為迷走神經）隨腎動脈進入腎門；痛覺傳導約經第十至十二胸神經節段', 'The renal plexus (sympathetic fibres from the celiac and aorticorenal ganglia, with vagal parasympathetic fibres) enters with the renal artery; pain is carried at about the T10 to T12 segments'),
     作用: e('腎的血管、淋巴與神經的進出口；腎外傷或手術時需在此控制腎蒂', 'The entrance and exit for the kidney vessels, lymphatics and nerves; the renal pedicle is controlled here in renal trauma and surgery'),
   },
   'renal pelvis': {
@@ -1271,7 +1472,7 @@ Object.assign(CARD_EXTRAS, {
   'abdominal aorta': {
     來源: e('主動脈在第十二胸椎（T12）下緣高度經橫膈的主動脈裂孔進入腹腔後續成腹主動脈', 'The continuation of the thoracic aorta after it passes through the aortic hiatus of the diaphragm at the lower border of T12'),
     走向: e('沿腰椎體前方稍偏左下行，右側為下腔靜脈，前方依次有胰、十二指腸第三部與腸繫膜根；約在第四腰椎（L4）高度分為左、右總髂動脈，分叉處另發出細小的正中薦動脈', 'Descends in front of the lumbar vertebral bodies slightly to the left of the midline, with the inferior vena cava on its right and the pancreas, third part of the duodenum and root of the mesentery in front; at about L4 it divides into the left and right common iliac arteries and gives off a slender median sacral artery at the fork'),
-    主要分支: e('不成對的內臟分支：腹腔動脈幹（約 T12）、上腸繫膜動脈（約 L1）、下腸繫膜動脈（約 L3）；成對分支：下膈動脈、中腎上腺動脈、腎動脈、生殖腺動脈、腰動脈、肋下動脈；分叉處另有正中薦動脈', 'Unpaired visceral branches: the celiac trunk (about T12), superior mesenteric artery (about L1) and inferior mesenteric artery (about L3); paired branches: inferior phrenic, middle suprarenal, renal, gonadal, lumbar and subcostal arteries; the median sacral artery arises at the bifurcation'),
+    主要分支: e('不成對的內臟分支：腹腔幹（約 T12）、上腸繫膜動脈（約 L1）、下腸繫膜動脈（約 L3）；成對分支：下膈動脈、中腎上腺動脈、腎動脈、生殖腺動脈、腰動脈、肋下動脈；分叉處另有正中薦動脈', 'Unpaired visceral branches: the celiac trunk (about T12), superior mesenteric artery (about L1) and inferior mesenteric artery (about L3); paired branches: inferior phrenic, middle suprarenal, renal, gonadal, lumbar and subcostal arteries; the median sacral artery arises at the bifurcation'),
     供應範圍: e('腹腔內臟、後腹壁、橫膈下面，並藉總髂動脈供應骨盆與下肢', 'The abdominal viscera, posterior abdominal wall and underside of the diaphragm, and through the common iliac arteries the pelvis and lower limbs'),
   },
   'celiac trunk': {
@@ -1281,7 +1482,7 @@ Object.assign(CARD_EXTRAS, {
     供應範圍: e('前腸衍生的器官：食道腹段、胃、十二指腸近端（至大十二指腸乳頭）、肝、膽囊、膽道、胰的大部分與脾', 'Foregut derivatives: the abdominal oesophagus, stomach, proximal duodenum (down to the major duodenal papilla), liver, gallbladder, bile ducts, most of the pancreas and the spleen'),
   },
   'left gastric artery': {
-    來源: e('腹腔動脈幹的三條分支中最小的一條，向左上走', 'The smallest of the three branches of the celiac trunk, running up and to the left'),
+    來源: e('腹腔幹的三條分支中最小的一條，向左上走', 'The smallest of the three branches of the celiac trunk, running up and to the left'),
     走向: e('在腹膜後向左上走到胃食道交界處，再轉向下，沿胃小彎走在小網膜兩層之間，與右胃動脈在小彎中部相接', 'Ascends retroperitoneally to the left towards the gastro-oesophageal junction, then turns down and runs along the lesser curvature between the layers of the lesser omentum to meet the right gastric artery'),
     主要分支: e('食道支（向上）；胃支（沿小彎的前、後壁）；有時另有肝左副動脈', 'Oesophageal branches (upward) and gastric branches along the front and back walls of the lesser curvature; sometimes an accessory left hepatic artery'),
     供應範圍: e('食道腹段下端與胃小彎側', 'The lower abdominal oesophagus and the lesser-curvature side of the stomach'),
@@ -1292,7 +1493,7 @@ Object.assign(CARD_EXTRAS, {
     供應範圍: e('食道腹段與下胸段；與主動脈胸部的食道支在此吻合', 'The abdominal and lower thoracic oesophagus; it anastomoses here with the oesophageal branches of the thoracic aorta'),
   },
   'splenic artery': {
-    來源: e('腹腔動脈幹最大的分支，向左走', 'The largest branch of the celiac trunk, running to the left'),
+    來源: e('腹腔幹最大的分支，向左走', 'The largest branch of the celiac trunk, running to the left'),
     走向: e('彎曲迂迴，沿胰體與胰尾上緣走，位於胃的後方、小網膜囊後壁，之後在脾腎韌帶內進入脾門，並在近脾門處分成數條終末支', 'Tortuous, running along the upper border of the body and tail of the pancreas behind the stomach and the back wall of the lesser sac, then within the splenorenal ligament to the splenic hilum, where it divides into terminal branches'),
     主要分支: e('胰支（常包括背胰動脈、大胰動脈）、短胃動脈、左胃網膜動脈、後胃動脈（不恆定）、脾門處的脾支', 'Pancreatic branches (often including the dorsal and greater pancreatic arteries), short gastric arteries, left gastro-omental artery, posterior gastric artery (inconstant) and the splenic branches at the hilum'),
     供應範圍: e('脾、胰體與胰尾、胃底與胃大彎左半', 'The spleen, body and tail of the pancreas, and the fundus and left part of the greater curvature of the stomach'),
@@ -1313,7 +1514,7 @@ Object.assign(CARD_EXTRAS, {
     供應範圍: e('胃底與胃體上部的後壁', 'The back wall of the fundus and upper body of the stomach'),
   },
   'dorsal pancreatic artery': {
-    來源: e('最常見起自脾動脈根部（約四成），也可起自腹腔動脈幹、總肝動脈或上腸繫膜動脈', 'Most often from the root of the splenic artery (about 40 per cent); it may instead arise from the celiac trunk, common hepatic or superior mesenteric artery'),
+    來源: e('最常見起自脾動脈根部（約四成），也可起自腹腔幹、總肝動脈或上腸繫膜動脈', 'Most often from the root of the splenic artery (about 40 per cent); it may instead arise from the celiac trunk, common hepatic or superior mesenteric artery'),
     走向: e('在胰頸後方向下走，分成左、右支；右支與前上胰十二指腸動脈相接，左支沿胰體下緣向左，續為胰下動脈', 'Descends behind the neck of the pancreas and divides into right and left branches; the right branch joins the anterior superior pancreaticoduodenal artery and the left branch runs along the lower border of the body of the pancreas as the inferior pancreatic artery'),
     供應範圍: e('胰頸與胰體；與前上胰十二指腸動脈及大胰動脈吻合', 'The neck and body of the pancreas, anastomosing with the anterior superior pancreaticoduodenal artery and the greater pancreatic artery'),
   },
@@ -1323,7 +1524,7 @@ Object.assign(CARD_EXTRAS, {
     供應範圍: e('胰體左段與胰尾', 'The left part of the body and the tail of the pancreas'),
   },
   'common hepatic artery': {
-    來源: e('腹腔動脈幹的右向分支', 'The rightward branch of the celiac trunk'),
+    來源: e('腹腔幹的右向分支', 'The rightward branch of the celiac trunk'),
     走向: e('在小網膜囊後壁的腹膜後，沿胰頸上緣向右走，到十二指腸上部上緣附近分為肝固有動脈與胃十二指腸動脈', 'Runs to the right along the upper border of the neck of the pancreas, behind the peritoneum of the back wall of the lesser sac, and divides near the upper border of the first part of the duodenum into the proper hepatic and gastroduodenal arteries'),
     主要分支: e('肝固有動脈、胃十二指腸動脈', 'Hepatic artery proper and gastroduodenal artery'),
     供應範圍: e('肝、膽道、胃右側、十二指腸近端與胰頭（經其分支）', 'The liver, bile ducts, right side of the stomach, proximal duodenum and head of the pancreas through its branches'),
@@ -1363,7 +1564,7 @@ Object.assign(CARD_EXTRAS, {
   },
   'superior pancreaticoduodenal artery': {
     來源: e('胃十二指腸動脈的分支，包括前、後兩支：後支在十二指腸上部後方較高處發出，前支為其終末支之一', 'Branches of the gastroduodenal artery, comprising anterior and posterior branches: the posterior branch arises higher up, behind the first part of the duodenum, and the anterior branch is one of its terminal branches'),
-    走向: e('沿胰頭與十二指腸降部之間的溝下行，與下胰十二指腸動脈吻合，構成腹腔動脈幹與上腸繫膜動脈之間的重要側支通路', 'Descends in the groove between the head of the pancreas and the descending duodenum and anastomoses with the inferior pancreaticoduodenal artery, forming an important collateral route between the celiac trunk and superior mesenteric artery'),
+    走向: e('沿胰頭與十二指腸降部之間的溝下行，與下胰十二指腸動脈吻合，構成腹腔幹與上腸繫膜動脈之間的重要側支通路', 'Descends in the groove between the head of the pancreas and the descending duodenum and anastomoses with the inferior pancreaticoduodenal artery, forming an important collateral route between the celiac trunk and superior mesenteric artery'),
     主要分支: e('前上胰十二指腸動脈、後上胰十二指腸動脈', 'Anterior and posterior superior pancreaticoduodenal arteries'),
     供應範圍: e('胰頭與十二指腸降部', 'The head of the pancreas and the descending duodenum'),
   },
@@ -1383,7 +1584,7 @@ Object.assign(CARD_EXTRAS, {
     供應範圍: e('十二指腸上部（球部）的上方與前後壁', 'The upper part and front and back walls of the first part (bulb) of the duodenum'),
   },
   'superior mesenteric artery': {
-    來源: e('約在第一腰椎（L1）高度，腹腔動脈幹下方約一公分處，由腹主動脈前壁發出', 'Arises from the front of the abdominal aorta at about L1, roughly 1 cm below the celiac trunk'),
+    來源: e('約在第一腰椎（L1）高度，腹腔幹下方約一公分處，由腹主動脈前壁發出', 'Arises from the front of the abdominal aorta at about L1, roughly 1 cm below the celiac trunk'),
     走向: e('先在胰頸與脾靜脈後方下行，越過左腎靜脈、鉤突與十二指腸第三部前方，進入腸繫膜根，在小腸繫膜內向右下走向右髂窩，終末與迴結腸動脈相吻合', 'First descends behind the neck of the pancreas and the splenic vein, crosses in front of the left renal vein, uncinate process and third part of the duodenum, then enters the root of the mesentery and runs down to the right iliac fossa, ending by anastomosing with the ileocolic artery'),
     主要分支: e('下胰十二指腸動脈；左側有空腸動脈與迴腸動脈；右側有中結腸動脈、右結腸動脈與迴結腸動脈', 'Inferior pancreaticoduodenal artery; on the left the jejunal and ileal arteries; on the right the middle colic, right colic and ileocolic arteries'),
     供應範圍: e('中腸衍生的器官：十二指腸（大十二指腸乳頭以下）、空腸、迴腸、盲腸、闌尾、升結腸與橫結腸近三分之二，另供應部分胰頭', 'Midgut derivatives: the duodenum below the major duodenal papilla, jejunum, ileum, caecum, appendix, ascending colon and the proximal two thirds of the transverse colon, plus part of the head of the pancreas'),
@@ -1640,7 +1841,7 @@ Object.assign(CARD_EXTRAS, {
     供應範圍: e('胸壁、縱隔內臟（氣管支氣管樹、食道、心包）與橫膈上面；肋間動脈與內胸動脈的前肋間支相吻合', 'The chest wall, the mediastinal viscera (bronchial tree, oesophagus, pericardium) and the upper surface of the diaphragm; the intercostal arteries anastomose with the anterior intercostal branches of the internal thoracic artery'),
   },
   'inferior phrenic artery': {
-    來源: e('腹主動脈，在橫膈主動脈裂孔下方、腹腔動脈幹起點附近發出；常與腹腔動脈幹共同起始，有時起自腎動脈', 'The abdominal aorta just below the aortic hiatus, close to the origin of the coeliac trunk; often it arises with the coeliac trunk from a common origin, and sometimes from the renal artery'),
+    來源: e('腹主動脈，在橫膈主動脈裂孔下方、腹腔幹起點附近發出；常與腹腔幹共同起始，有時起自腎動脈', 'The abdominal aorta just below the aortic hiatus, close to the origin of the celiac trunk; often it arises with the celiac trunk from a common origin, and sometimes from the renal artery'),
     走向: e('左、右各一，沿橫膈下面向外上行，經過腎上腺的上方', 'One on each side; ascends laterally along the under surface of the diaphragm, passing above the suprarenal gland'),
     主要分支: e('上腎上腺動脈（數條小支）；右側下膈動脈經下腔靜脈後方，左側經食道裂孔後外側，並發細支到食道下段；終末分成內側支與外側支', 'The superior suprarenal arteries (several small twigs); the right passes behind the inferior vena cava and the left behind and lateral to the oesophageal hiatus, with twigs to the lower oesophagus; it ends as medial and lateral branches'),
     供應範圍: e('橫膈下面，並以上腎上腺動脈供應腎上腺上部；與肌膈動脈、心包膜膈動脈與肋間動脈相吻合', 'The under surface of the diaphragm, and through the superior suprarenal arteries the upper part of the suprarenal gland; it anastomoses with the musculophrenic, pericardiacophrenic and intercostal arteries'),
@@ -2178,8 +2379,8 @@ Object.assign(CARD_EXTRAS, {
  },
  'median arcuate ligament': {
  附著: e('連接左右橫膈腳內側緣、橫跨主動脈前方的纖維弓，構成主動脈裂孔的前緣，約在第 12 胸椎高度', 'A fibrous arch joining the medial margins of the right and left crura of the diaphragm in front of the aorta, forming the anterior margin of the aortic hiatus at about the level of T12'),
- 毗鄰: e('後方是主動脈與胸管；腹腔動脈幹自其下緣下方發出；附近有腹腔神經節', 'The aorta and thoracic duct lie behind it; the celiac trunk arises just below its lower edge, near the celiac ganglia'),
- 作用: e('構成主動脈裂孔的前緣，使主動脈由胸腔進入腹腔時不受橫膈收縮擠壓；少數人此弓位置偏低而壓迫腹腔動脈幹起始部', 'Forms the front of the aortic hiatus so that the aorta passes from thorax to abdomen without being squeezed by the diaphragm; in some people the arch lies low and compresses the origin of the celiac trunk'),
+ 毗鄰: e('後方是主動脈與胸管；腹腔幹自其下緣下方發出；附近有腹腔神經節', 'The aorta and thoracic duct lie behind it; the celiac trunk arises just below its lower edge, near the celiac ganglia'),
+ 作用: e('構成主動脈裂孔的前緣，使主動脈由胸腔進入腹腔時不受橫膈收縮擠壓；少數人此弓位置偏低而壓迫腹腔幹起始部', 'Forms the front of the aortic hiatus so that the aorta passes from thorax to abdomen without being squeezed by the diaphragm; in some people the arch lies low and compresses the origin of the celiac trunk'),
  },
  'medial arcuate ligament': {
  附著: e('覆蓋腰大肌上部的筋膜增厚而成的腱弓，內側連於橫膈腳旁的腰椎體側面（約 L1–L2），外側附於第 1 腰椎橫突尖端', 'A tendinous arch formed by thickening of the fascia over the upper part of psoas major, attached medially to the side of the first or second lumbar vertebral body beside the crus and laterally to the tip of the transverse process of L1'),
@@ -3709,8 +3910,8 @@ Object.assign(CARD_EXTRAS, {
   },
   'celiac ganglion': {
     來源: e('大內臟神經與小內臟神經的交感節前纖維（約來自 T5–T11 脊髓節段）在此交換神經元；後迷走神經幹的副交感纖維穿過此處而不交換神經元', 'Receives sympathetic preganglionic fibres from the greater and lesser splanchnic nerves (roughly cord segments T5–T11), which synapse here; parasympathetic fibres of the posterior vagal trunk pass through without synapsing'),
-    走向: e('左右各一，屬椎前神經節，位於腹腔動脈根部兩側、膈腳的前面，是腹腔叢的主要神經節；右側的位於下腔靜脈後方，左側的靠近左腎上腺內側', 'One on each side, a prevertebral ganglion lying beside the root of the celiac trunk in front of the crura of the diaphragm; it is the chief ganglion of the celiac plexus, the right one lying behind the inferior vena cava and the left near the medial side of the left suprarenal gland'),
-    主要分支: e('節後纖維隨腹腔動脈及其分支（胃左動脈、肝總動脈、脾動脈）形成血管周圍神經叢，並與主動脈腎神經節、上腸繫膜神經節相連', 'Postganglionic fibres form perivascular plexuses along the celiac trunk and its branches (left gastric, common hepatic and splenic arteries) and connect with the aorticorenal and superior mesenteric ganglia'),
+    走向: e('左右各一，屬椎前神經節，位於腹腔幹根部兩側、膈腳的前面，是腹腔叢的主要神經節；右側的位於下腔靜脈後方，左側的靠近左腎上腺內側', 'One on each side, a prevertebral ganglion lying beside the root of the celiac trunk in front of the crura of the diaphragm; it is the chief ganglion of the celiac plexus, the right one lying behind the inferior vena cava and the left near the medial side of the left suprarenal gland'),
+    主要分支: e('節後纖維隨腹腔幹及其分支（胃左動脈、肝總動脈、脾動脈）形成血管周圍神經叢，並與主動脈腎神經節、上腸繫膜神經節相連', 'Postganglionic fibres form perivascular plexuses along the celiac trunk and its branches (left gastric, common hepatic and splenic arteries) and connect with the aorticorenal and superior mesenteric ganglia'),
     支配範圍: e('胃、十二指腸上部、肝、膽道、胰、脾與腎上腺的血管與腸壁，主要作用是使血管收縮並抑制蠕動與分泌', 'The vessels and walls of the stomach, upper duodenum, liver, biliary tract, pancreas, spleen and suprarenal glands, mainly constricting vessels and inhibiting motility and secretion'),
   },
   'aorticorenal ganglion': {
@@ -3721,7 +3922,7 @@ Object.assign(CARD_EXTRAS, {
   },
   'celiac plexus': {
     來源: e('由左右腹腔神經節、主動脈腎神經節與大、小內臟神經纖維組成，並含後迷走神經幹的副交感纖維', 'Formed by the right and left celiac ganglia, the aorticorenal ganglia and fibres of the greater and lesser splanchnic nerves, with parasympathetic fibres from the posterior vagal trunk'),
-    走向: e('又稱太陽神經叢，是腹部最大的自主神經叢，圍繞腹腔動脈與上腸繫膜動脈的根部，位於第 1 腰椎上緣高度、膈腳前面與胰的後方', 'Also called the solar plexus, the largest autonomic plexus of the abdomen, surrounding the roots of the celiac trunk and superior mesenteric artery at about the upper border of L1, in front of the crura of the diaphragm and behind the pancreas'),
+    走向: e('又稱太陽神經叢，是腹部最大的自主神經叢，圍繞腹腔幹與上腸繫膜動脈的根部，位於第 1 腰椎上緣高度、膈腳前面與胰的後方', 'Also called the solar plexus, the largest autonomic plexus of the abdomen, surrounding the roots of the celiac trunk and superior mesenteric artery at about the upper border of L1, in front of the crura of the diaphragm and behind the pancreas'),
     主要分支: e('膈叢、肝叢、脾叢、胃叢、胰叢、腎上腺叢、腎神經叢與上腸繫膜叢，並向下續為主動脈叢', 'The phrenic, hepatic, splenic, gastric, pancreatic, suprarenal and renal plexuses and the superior mesenteric plexus, continuing below as the aortic plexus'),
     支配範圍: e('上腹部大多數內臟：胃、肝、膽道、胰、脾、腎上腺與腎，以及中腸的上段；上腹內臟痛覺纖維經此叢傳入，臨床上可做腹腔叢阻斷以緩解胰癌引起的疼痛', 'Most upper abdominal organs: the stomach, liver, biliary tract, pancreas, spleen, suprarenal glands and kidneys, and the upper midgut; visceral pain fibres from the upper abdomen pass through it, so a celiac plexus block can relieve pain from pancreatic cancer'),
   },
@@ -3761,7 +3962,7 @@ Object.assign(CARD_EXTRAS, {
     位置: e('大腸介於降結腸與直腸之間的 S 形一段，長約 40 公分（個體差異大），起自左髂窩的骨盆入口緣，沿骨盆彎曲，約至第 3 薦椎高度續成直腸', 'The S-shaped part of the large bowel between the descending colon and the rectum, about 40 cm long but variable; it begins at the pelvic brim in the left iliac fossa, loops through the pelvis and becomes the rectum at about the level of S3'),
     組成: e('腸壁構造同其他結腸段；結腸帶在下端逐漸變寬，散開成直腸連續的縱走肌層；以乙狀結腸繫膜懸吊於後腹壁，屬腹膜內位，所以活動度大，也易扭轉', 'The wall has the same layers as the rest of the colon, and the taeniae widen and spread out into the continuous longitudinal muscle of the rectum; it hangs from the posterior abdominal wall by the sigmoid mesocolon, an intraperitoneal segment that is mobile and can twist'),
     毗鄰: e('乙狀結腸繫膜根呈倒 V 形，左輸尿管與左總髂動脈分叉處在繫膜根後方；男性蓋在膀胱上方，女性鄰子宮與膀胱；後方為薦骨，下端續成直腸；常與迴腸袢相鄰', 'The root of the sigmoid mesocolon is an inverted V with the left ureter and the bifurcation of the left common iliac artery behind it; in men it lies over the bladder, in women beside the uterus and bladder, with the sacrum behind and the rectum continuing from its lower end; loops of ileum are often alongside'),
-    血液供應: e('乙狀結腸動脈（來自腸繫膜下動脈），直腸乙狀結腸交界處有上直腸動脈的分支；靜脈經腸繫膜下靜脈回流至門靜脈系統', 'Sigmoid arteries from the inferior mesenteric artery, with branches of the superior rectal artery at the rectosigmoid junction; veins drain by the inferior mesenteric vein to the portal system'),
+    血液供應: e('乙狀結腸動脈（來自下腸繫膜動脈），直腸乙狀結腸交界處有上直腸動脈的分支；靜脈經下腸繫膜靜脈回流至門靜脈系統', 'Sigmoid arteries from the inferior mesenteric artery, with branches of the superior rectal artery at the rectosigmoid junction; veins drain by the inferior mesenteric vein to the portal system'),
     神經支配: e('交感神經經腰內臟神經與下腸繫膜叢；副交感神經來自骨盆內臟神經（S2–S4）', 'Sympathetic supply through lumbar splanchnic nerves and the inferior mesenteric plexus; parasympathetic supply from the pelvic splanchnic nerves (S2–S4)'),
     作用: e('暫時貯存並使糞便水分被吸收後排向直腸；常見憩室炎與乙狀結腸扭轉的好發部位', 'Stores faeces and finishes absorbing water before passing them to the rectum; a common site of diverticulitis and of volvulus'),
   },
@@ -3777,9 +3978,9 @@ Object.assign(CARD_EXTRAS, {
   },
   'paraduodenal fossa': {
     位置: e('十二指腸空腸彎曲附近的腹膜隱窩，以十二指腸升部左側的十二指腸旁隱窩為主；其上、下另有上、下十二指腸隱窩', 'A peritoneal recess near the duodenojejunal flexure, chiefly the paraduodenal fossa to the left of the ascending duodenum; the superior and inferior duodenal recesses lie above and below the flexure'),
-    邊界: e('十二指腸旁隱窩的前緣是含腸繫膜下靜脈與左結腸動脈升支的腹膜皺褶（十二指腸旁皺襞），後方為後腹壁壁層腹膜；上、下十二指腸隱窩分別在十二指腸空腸彎曲上下，由上、下十二指腸皺襞形成', 'The front of the paraduodenal fossa is a peritoneal fold (paraduodenal fold) containing the inferior mesenteric vein and the ascending branch of the left colic artery, with the posterior abdominal wall peritoneum behind; the superior and inferior duodenal recesses lie above and below the flexure and are formed by the superior and inferior duodenal folds'),
-    內容物: e('平時是空的凹陷，沒有固定內容物；皺襞內含腸繫膜下靜脈與左結腸動脈升支', 'Normally an empty pocket with no fixed contents; the fold contains the inferior mesenteric vein and the ascending branch of the left colic artery'),
-    臨床意義: e('小腸袢可鑽入隱窩造成內疝（十二指腸旁疝），其中以左側十二指腸旁疝較常見；手術切開皺襞時須避免傷到腸繫膜下靜脈', 'Loops of small bowel can slip into the recess and form an internal hernia (paraduodenal hernia), the left-sided type being the more common; the inferior mesenteric vein must be protected when the fold is incised'),
+    邊界: e('十二指腸旁隱窩的前緣是含下腸繫膜靜脈與左結腸動脈升支的腹膜皺褶（十二指腸旁皺襞），後方為後腹壁壁層腹膜；上、下十二指腸隱窩分別在十二指腸空腸彎曲上下，由上、下十二指腸皺襞形成', 'The front of the paraduodenal fossa is a peritoneal fold (paraduodenal fold) containing the inferior mesenteric vein and the ascending branch of the left colic artery, with the posterior abdominal wall peritoneum behind; the superior and inferior duodenal recesses lie above and below the flexure and are formed by the superior and inferior duodenal folds'),
+    內容物: e('平時是空的凹陷，沒有固定內容物；皺襞內含下腸繫膜靜脈與左結腸動脈升支', 'Normally an empty pocket with no fixed contents; the fold contains the inferior mesenteric vein and the ascending branch of the left colic artery'),
+    臨床意義: e('小腸袢可鑽入隱窩造成內疝（十二指腸旁疝），其中以左側十二指腸旁疝較常見；手術切開皺襞時須避免傷到下腸繫膜靜脈', 'Loops of small bowel can slip into the recess and form an internal hernia (paraduodenal hernia), the left-sided type being the more common; the inferior mesenteric vein must be protected when the fold is incised'),
   },
   'circular folds': {
     位置: e('小腸黏膜向腔內凸出的環形或半環形皺褶，自十二指腸降部起始附近（幽門下數公分）開始，在空腸上段最密最高，向迴腸逐漸變低變疏，到迴腸遠端消失', 'Circular or semicircular ridges of the small-bowel lining that begin in the duodenum a few centimetres below the pylorus, are tallest and most closely packed in the upper jejunum, become lower and sparser through the ileum and are absent in the distal ileum'),
@@ -4366,7 +4567,7 @@ Object.assign(CARD_EXTRAS, {
     臨床意義: e('輸出淋巴管匯成支氣管縱隔淋巴幹，再注入胸管或右淋巴管；乳癌經此途徑轉移到縱隔，且左右乳房的淋巴可經中線相互溝通', 'Efferents form the bronchomediastinal trunk, which ends in the thoracic duct or the right lymphatic duct; breast cancer can spread to the mediastinum by this route, and lymph from the two breasts can cross the midline'),
   },
   'esophageal branch of left inferior phrenic artery': {
-    來源: e('左下膈動脈的小分支，下膈動脈多直接起自腹主動脈（有時起自腹腔動脈）', 'A small branch of the left inferior phrenic artery, which usually arises directly from the abdominal aorta (sometimes from the celiac trunk)'),
+    來源: e('左下膈動脈的小分支，下膈動脈多直接起自腹主動脈（有時起自腹腔幹）', 'A small branch of the left inferior phrenic artery, which usually arises directly from the abdominal aorta (sometimes from the celiac trunk)'),
     走向: e('在橫膈下面接近食道裂孔處發出，沿橫膈向上走到食道的腹段', 'Arises on the underside of the diaphragm near the esophageal hiatus and runs upward along the diaphragm to the abdominal part of the esophagus'),
     主要分支: e('細小的食道壁分支，不另有命名的分支', 'Small twigs to the esophageal wall with no named branches'),
     供應範圍: e('食道腹段與下端，並與左胃動脈的食道支相吻合', 'The abdominal and lowest part of the esophagus, anastomosing with the esophageal branch of the left gastric artery'),
@@ -6066,3 +6267,217 @@ CARD_EXTRAS['white rami communicantes'] = CARD_EXTRAS['white ramus communicans']
 CARD_EXTRAS['pelvic splanchnic nerve'] = CARD_EXTRAS['pelvic splanchnic nerves'];
 CARD_EXTRAS['thoracoabdominal nerves'] = CARD_EXTRAS['thoraco-abdominal nerves'];
 // ===== NV1-alias end =====
+// ===== V01 begin: viscera whose main-atlas card had no text (kidney, urethra, pancreas, large and small bowel, rectum, adrenal gland, spleen, pineal body, pituitary gland, liver segments and bile duct tributaries). Standard anatomy only. =====
+Object.assign(CARD_EXTRAS, {
+  'kidney': {
+    位置: e('位於後腹壁的腹膜後間隙，脊柱兩側，約在第十二胸椎到第三腰椎之間；右腎被肝壓低，比左腎略低約一至二公分；腎門約平第一腰椎', 'Retroperitoneal on the posterior abdominal wall beside the vertebral column, from about T12 to L3; the right kidney is pushed down by the liver and lies one to two centimetres lower than the left; the hilum is at about L1'),
+    組成: e('外有纖維囊，其外是腎周脂肪與腎筋膜；內部分皮質與髓質，髓質由腎錐體組成，錐體尖端成腎乳頭，伸入腎小盞；腎小盞合成腎大盞，再匯成腎盂，續接輸尿管', 'Enclosed by a fibrous capsule, surrounded by perirenal fat and the renal fascia; inside, a cortex and a medulla made of renal pyramids whose tips form papillae projecting into the minor calyces; these join into major calyces and the renal pelvis, which continues as the ureter'),
+    毗鄰: e('後方為橫膈、腰大肌、腰方肌與腹橫肌，並有肋下神經、髂腹下神經與髂腹股溝神經經過；上極鄰腎上腺；右腎前方有肝、十二指腸降部與結腸右曲；左腎前方有胃、胰尾、脾與結腸左曲', 'Behind lie the diaphragm, psoas major, quadratus lumborum and transversus abdominis, with the subcostal, iliohypogastric and ilioinguinal nerves passing; the adrenal gland sits on the upper pole; in front of the right kidney are the liver, descending duodenum and right colic flexure, in front of the left the stomach, tail of the pancreas, spleen and left colic flexure'),
+    血液供應: e('腎動脈由腹主動脈在第一至第二腰椎高度發出，入腎門前分前、後兩支，再分成節段動脈；靜脈為腎靜脈，注入下腔靜脈，左腎靜脈較長，越過腹主動脈前方', 'The renal artery arises from the abdominal aorta at L1–L2 and divides into anterior and posterior divisions and then segmental arteries; the renal vein drains into the inferior vena cava, the left one being longer and crossing in front of the aorta'),
+    神經支配: e('交感纖維來自腹腔叢與腎叢（內臟小神經與最小神經），副交感來自迷走神經；痛覺沿交感路徑回到第十至第十二胸節，常放射到腰部與側腹', 'Sympathetic fibres come from the celiac and renal plexuses (lesser and least splanchnic nerves) and parasympathetic fibres from the vagus; pain travels with the sympathetic fibres to T10–T12 and is felt in the loin and flank'),
+  },
+  'urethra': {
+    位置: e('膀胱出口到體外的管道；男性約十八至二十公分，穿過前列腺、尿生殖膈與陰莖，女性僅約四公分，在陰道前方、恥骨聯合後方下行', 'The passage from the bladder outlet to the exterior; about 18–20 cm in men, passing through the prostate, the urogenital diaphragm and the penis, and only about 4 cm in women, running down in front of the vagina and behind the pubic symphysis'),
+    組成: e('男性分前列腺部、膜部與海綿體部（陰莖部）三段，前列腺部有射精管與前列腺管開口，膜部最窄並有尿道外括約肌，海綿體部在尿道球處擴大並以尿道外口開在龜頭；女性尿道短而直，開口於前庭，尿道外口在陰道口前方', 'In men it has prostatic, membranous and spongy (penile) parts: the ejaculatory ducts and prostatic ducts open into the prostatic part, the membranous part is narrowest and surrounded by the external urethral sphincter, and the spongy part widens in the bulb and ends at the external orifice on the glans; the female urethra is short and straight and opens into the vestibule in front of the vaginal orifice'),
+    毗鄰: e('男性前列腺部被前列腺包繞，膜部穿過會陰深袋，海綿體部位於尿道海綿體內；女性後方緊貼陰道前壁，前方為恥骨聯合與陰蒂', 'In men the prostatic part is surrounded by the prostate, the membranous part crosses the deep perineal pouch and the spongy part lies in the corpus spongiosum; in women the back of the urethra lies against the front wall of the vagina and in front are the pubic symphysis and clitoris'),
+    血液供應: e('男性主要來自膀胱下動脈與直腸中動脈（前列腺部）、內陰動脈分支（膜部與海綿體部）；女性來自內陰動脈與陰道動脈', 'In men the inferior vesical and middle rectal arteries (prostatic part) and branches of the internal pudendal artery (membranous and spongy parts); in women the internal pudendal and vaginal arteries'),
+    神經支配: e('近端由下腹下叢的交感與骨盆內臟神經支配，遠端的體感由陰部神經提供；尿道外括約肌為骨骼肌，受陰部神經控制', 'The upper part is supplied from the inferior hypogastric plexus (sympathetic and pelvic splanchnic fibres) and the lower part receives somatic sensation from the pudendal nerve, which also supplies the skeletal-muscle external urethral sphincter'),
+  },
+  'pancreas': {
+    位置: e('位在腹膜後，橫跨第一至第二腰椎前方，由右向左斜向上行：胰頭在十二指腸的 C 形環內，向左依序為頸、體，胰尾伸到脾門', 'Retroperitoneal, lying across the front of L1–L2 and sloping up from right to left: the head sits in the C-loop of the duodenum, followed by the neck and body, with the tail reaching the splenic hilum'),
+    組成: e('分頭、鉤突、頸、體與尾；大部分是外分泌腺，產生消化酶並由胰管送入十二指腸，散在其中的胰島是內分泌部，分泌胰島素、升糖素等激素', 'Divided into head, uncinate process, neck, body and tail; most of it is exocrine tissue making digestive enzymes that drain by the pancreatic duct into the duodenum, with scattered islets forming the endocrine part that secretes insulin, glucagon and other hormones'),
+    毗鄰: e('前方隔網膜囊鄰胃後壁；後方有下腔靜脈、腹主動脈、左腎與左腎上腺；脾靜脈沿胰體後面走行，並與上腸繫膜靜脈在胰頸後方匯成肝門靜脈；腸繫膜上血管從胰頸與鉤突之間穿過', 'In front, the lesser sac and posterior wall of the stomach; behind lie the inferior vena cava, aorta, left kidney and left adrenal gland; the splenic vein runs along the back of the body and joins the superior mesenteric vein behind the neck to form the portal vein; the superior mesenteric vessels pass between the neck and the uncinate process'),
+    血液供應: e('胰頭由胃十二指腸動脈的上胰十二指腸動脈與上腸繫膜動脈的下胰十二指腸動脈供應；胰體與胰尾主要由脾動脈的胰支供應', 'The head is supplied by the superior pancreaticoduodenal artery (from the gastroduodenal) and the inferior pancreaticoduodenal artery (from the superior mesenteric); the body and tail mainly by pancreatic branches of the splenic artery'),
+    神經支配: e('迷走神經的副交感纖維促進分泌，交感纖維來自腹腔叢，痛覺沿交感路徑傳入，常表現為放射到背部的上腹痛', 'Parasympathetic fibres from the vagus promote secretion and sympathetic fibres come from the celiac plexus; pain travels with the sympathetic fibres and is felt in the epigastrium radiating to the back'),
+  },
+  'parenchyma of pancreas': {
+    位置: e('構成胰的實質部分，占滿胰頭、頸、體與尾，周圍有薄層結締組織被膜，沒有厚的纖維囊', 'The working tissue that makes up the head, neck, body and tail of the pancreas, covered by a thin connective-tissue capsule rather than a thick fibrous one'),
+    組成: e('外分泌部的腺泡分泌消化酶，經小導管匯入胰管；內分泌部的胰島散布其間，由 α、β、δ 等細胞組成，分泌升糖素、胰島素與體抑素', 'Exocrine acini secrete digestive enzymes into small ducts that join the pancreatic duct; endocrine islets are scattered between them and consist of alpha, beta and delta cells that secrete glucagon, insulin and somatostatin'),
+  },
+  'pancreatic duct': {
+    位置: e('主胰管（Wirsung 管）沿胰的長軸偏後走行，從胰尾向右到胰頭，在十二指腸降部內側壁與總膽管匯合', 'The main pancreatic duct (of Wirsung) runs along the length of the gland slightly towards its back, from the tail to the right through the head, and meets the common bile duct at the medial wall of the descending duodenum'),
+    組成: e('由許多小導管逐級匯合而成；多數人與總膽管合成肝胰壺腹，開口於十二指腸大乳頭，開口處有奧迪括約肌；另有副胰管開口於小乳頭，出現率與走向有個體差異', 'Formed by the successive union of smaller ducts; in most people it joins the common bile duct to form the hepatopancreatic ampulla opening at the major duodenal papilla, guarded by the sphincter of Oddi; an accessory pancreatic duct may open at the minor papilla, and its presence and course vary'),
+    血液供應: e('導管壁由胰的各支動脈供應，與胰實質共用上、下胰十二指腸動脈與脾動脈胰支', 'The duct wall shares the supply of the gland: the pancreaticoduodenal arteries and pancreatic branches of the splenic artery'),
+  },
+  'pancreatic duct tree': {
+    位置: e('胰內的導管系統整體，從胰實質中的小導管匯合到主胰管，並通到十二指腸', 'The whole duct system inside the pancreas, from small ducts in the parenchyma joining into the main pancreatic duct and leading to the duodenum'),
+    組成: e('腺泡導管合成小葉間導管，再入主胰管；主胰管多與總膽管共同開口於十二指腸大乳頭，副胰管開口於小乳頭', 'Acinar ducts join into interlobular ducts that drain into the main pancreatic duct; the main duct usually opens with the common bile duct at the major duodenal papilla and the accessory duct at the minor papilla'),
+  },
+  'ascending colon': {
+    位置: e('大腸右側的垂直段，長約十二至十五公分，從盲腸上端在右髂窩起，沿右側腹壁上行到肝右葉下方的結腸右曲（肝曲）；腹膜只覆蓋前面與兩側，屬腹膜後位', 'The vertical right-hand part of the large intestine, about 12–15 cm long, rising from the upper end of the caecum in the right iliac fossa along the right side of the abdomen to the right colic (hepatic) flexure under the right lobe of the liver; peritoneum covers only its front and sides, so it is retroperitoneal'),
+    組成: e('壁外有三條結腸帶、結腸袋與腹膜脂垂；黏膜無絨毛，有許多杯狀細胞與隱窩，主要功能是吸收水分與電解質', 'The wall has three taeniae coli, haustra and epiploic appendages; the mucosa has no villi but many crypts and goblet cells, and its main task is absorbing water and electrolytes'),
+    毗鄰: e('後方有腰方肌、髂肌、右腎與髂腹下、髂腹股溝神經；前方鄰前腹壁與大網膜；內側為小腸襻；外側有右結腸旁溝', 'Behind lie quadratus lumborum, iliacus, the right kidney and the iliohypogastric and ilioinguinal nerves; in front are the anterior abdominal wall and greater omentum; medially are loops of small bowel and laterally the right paracolic gutter'),
+    血液供應: e('上腸繫膜動脈的迴結腸動脈與右結腸動脈；靜脈對應注入上腸繫膜靜脈', 'The ileocolic and right colic branches of the superior mesenteric artery; the veins drain correspondingly into the superior mesenteric vein'),
+    神經支配: e('交感纖維來自腹腔叢與上腸繫膜叢，副交感來自迷走神經；迷走神經的支配到橫結腸近側三分之二為止，骨盆內臟神經的支配要到橫結腸遠側三分之一才開始', 'Sympathetic fibres from the celiac and superior mesenteric plexuses and parasympathetic fibres from the vagus; the vagal supply ends at the proximal two-thirds of the transverse colon, and the pelvic splanchnic supply begins only in its distal third'),
+  },
+  'transverse colon': {
+    位置: e('從結腸右曲橫過上腹到左側的結腸左曲，長約五十公分，是大腸最長且最活動的一段，常下垂成弓形，有時低到骨盆入口；為腹膜內位器官', 'Runs from the right colic flexure across the upper abdomen to the left colic flexure, about 50 cm long, the longest and most mobile part of the large intestine, often sagging in an arch and sometimes reaching the pelvic brim; it is intraperitoneal'),
+    組成: e('由橫結腸繫膜懸吊在後腹壁，繫膜根沿胰的前面橫過；前面連大網膜（胃結腸韌帶）；有三條結腸帶與腹膜脂垂', 'Suspended from the posterior abdominal wall by the transverse mesocolon, whose root crosses the front of the pancreas; the greater omentum hangs from it (gastrocolic ligament); it has three taeniae coli and epiploic appendages'),
+    毗鄰: e('上方鄰肝、膽囊、胃大彎與脾；下方鄰小腸襻；後方有十二指腸降部、胰與左腎；前方貼大網膜與前腹壁', 'Above lie the liver, gallbladder, greater curvature of the stomach and spleen; below are loops of small bowel; behind are the descending duodenum, pancreas and left kidney; in front are the greater omentum and anterior abdominal wall'),
+    血液供應: e('近側（右側）三分之二由上腸繫膜動脈的中結腸動脈供應，遠側（左側）三分之一由下腸繫膜動脈的左結腸動脈供應，兩者在脾曲附近吻合，邊緣動脈沿腸緣相連', 'The proximal two-thirds are supplied by the middle colic artery from the superior mesenteric artery and the distal third by the left colic artery from the inferior mesenteric; they anastomose near the splenic flexure through the marginal artery'),
+    神經支配: e('近側三分之二由迷走神經與上腸繫膜叢的交感纖維支配，遠側三分之一由骨盆內臟神經與下腸繫膜叢支配', 'The proximal two-thirds are supplied by the vagus and sympathetic fibres from the superior mesenteric plexus, the distal third by the pelvic splanchnic nerves and the inferior mesenteric plexus'),
+  },
+  'descending colon': {
+    位置: e('大腸左側的垂直段，長約二十五公分，從結腸左曲（脾曲）沿左腹壁下行到左髂窩，續接乙狀結腸；屬腹膜後位，位置比升結腸略深而窄', 'The vertical left-hand part of the large intestine, about 25 cm long, descending from the left colic (splenic) flexure along the left side of the abdomen to the left iliac fossa where it becomes the sigmoid colon; retroperitoneal, narrower and lying deeper than the ascending colon'),
+    組成: e('管徑較升結腸細，壁內肌層較厚，有結腸帶、結腸袋與腹膜脂垂；儲存並推送已成形的糞便', 'Narrower than the ascending colon with a thicker muscle wall, taeniae coli, haustra and epiploic appendages; it stores and propels formed stool'),
+    毗鄰: e('後方有左腎外側緣、腰方肌、腹橫肌與髂腰肌；前方與外側鄰小腸襻與前腹壁；外側有左結腸旁溝', 'Behind lie the lateral border of the left kidney, quadratus lumborum, transversus abdominis and iliopsoas; in front and laterally are loops of small bowel and the anterior abdominal wall; the left paracolic gutter lies lateral to it'),
+    血液供應: e('下腸繫膜動脈的左結腸動脈與乙狀結腸動脈；靜脈經下腸繫膜靜脈注入脾靜脈或上腸繫膜靜脈', 'The left colic and sigmoid branches of the inferior mesenteric artery; the veins drain through the inferior mesenteric vein into the splenic or superior mesenteric vein'),
+    神經支配: e('交感纖維來自下腸繫膜叢，副交感來自骨盆內臟神經（第二至第四薦節）', 'Sympathetic fibres from the inferior mesenteric plexus and parasympathetic fibres from the pelvic splanchnic nerves (S2–S4)'),
+  },
+  'rectum': {
+    位置: e('大腸的末段，約十二至十五公分，在第三薦椎高度續接乙狀結腸，順薦骨前面的凹面下行，穿過骨盆底續接肛管；上段的前面與兩側有腹膜覆蓋，中段只有前面被腹膜覆蓋，下段在腹膜外', 'The last part of the large intestine, about 12–15 cm long, beginning at S3 as the continuation of the sigmoid colon, following the concavity of the sacrum and passing through the pelvic floor to become the anal canal; its upper part is covered by peritoneum in front and at the sides, the middle part is covered by peritoneum in front only and the lower part lies below the peritoneum'),
+    組成: e('沒有結腸帶與袋，縱肌層擴展成完整一層；有上、中、下三個側彎，對應腔內的三條直腸橫襞，下段膨大成直腸壺腹；黏膜富含杯狀細胞，下端與肛管交界處有肛柱', 'Has no taeniae or haustra, its longitudinal muscle forming a complete layer; three lateral curves, matching the three transverse rectal folds inside, and a dilated lower part, the rectal ampulla; its mucosa is rich in goblet cells and the anal columns begin at the junction with the anal canal'),
+    毗鄰: e('後方為薦骨、尾骨、薦正中血管與薦神經叢分支；男性前方有膀胱、精囊、輸精管壺腹與前列腺（上方隔著直腸膀胱陷凹），女性前方為子宮頸與陰道後壁（上方隔著子宮直腸陷凹）', 'Behind lie the sacrum, coccyx, median sacral vessels and branches of the sacral plexus; in men in front are the bladder, seminal vesicles, ampullae of the vas deferens and prostate (with the rectovesical pouch above), and in women the cervix and posterior vaginal wall (with the rectouterine pouch above)'),
+    血液供應: e('上直腸動脈（下腸繫膜動脈的延續）供應大部分；中直腸動脈來自內髂動脈，下直腸動脈來自內陰動脈；靜脈在直腸壁形成叢，上直腸靜脈入門脈系統，中、下直腸靜脈入體循環，是門脈與體循環的交通部位', 'The superior rectal artery (continuation of the inferior mesenteric) supplies most of it, the middle rectal artery comes from the internal iliac and the inferior rectal artery from the internal pudendal; veins form a plexus in the wall, the superior rectal vein draining to the portal system and the middle and inferior ones to the systemic system, a portal–systemic anastomosis'),
+    神經支配: e('交感來自下腹下叢，副交感來自骨盆內臟神經（第二至第四薦節），控制蠕動與排便反射；肛門以上的內臟痛覺沿副交感路徑傳入', 'Sympathetic supply from the inferior hypogastric plexus and parasympathetic supply from the pelvic splanchnic nerves (S2–S4), which drive motility and the defaecation reflex; visceral sensation above the anal canal travels with the parasympathetic fibres'),
+  },
+  'taenia libera': {
+    位置: e('結腸三條縱行肌帶中的一條，位在結腸前面，沿腸管全長可見，向下在盲腸處會合到闌尾根部', 'One of the three longitudinal muscle bands of the colon, the free band lying on the front of the bowel and visible along its length, converging at the base of the appendix in the caecum'),
+    組成: e('由結腸縱肌集中成寬約一公分的帶狀，比所在腸管短，使腸壁收縮成結腸袋；另兩條為網膜帶與繫膜帶', 'The longitudinal muscle of the colon gathered into a band about 1 cm wide, shorter than the bowel it covers, which gathers the wall into haustra; the other two bands are the omental and mesocolic taeniae'),
+  },
+  'proximal part of jejunum': {
+    位置: e('空腸的起始部分，從十二指腸空腸曲開始，位在左上腹與臍區；整段空腸約占空迴腸全長的前五分之二', 'The first part of the jejunum, beginning at the duodenojejunal flexure in the left upper abdomen and umbilical region; the whole jejunum makes up about the proximal two-fifths of the jejunoileum'),
+    組成: e('管徑較大、壁較厚、血管較豐富，所以活體呈較紅色；黏膜有高而密的環狀皺襞，絨毛粗大，派氏斑很少；在腸繫膜上形成較少的動脈弓與長的直血管', 'Wider, thicker-walled and more vascular, so redder in life; the mucosa has tall closely set circular folds and large villi with few Peyer patches; its mesentery shows few arterial arcades and long straight vessels'),
+    血液供應: e('上腸繫膜動脈的空腸動脈，經過一至兩層動脈弓再發出直血管；靜脈注入上腸繫膜靜脈', 'Jejunal branches of the superior mesenteric artery, with one or two rows of arcades before the straight vessels; the veins drain into the superior mesenteric vein'),
+    神經支配: e('迷走神經的副交感纖維與上腸繫膜叢的交感纖維', 'Parasympathetic fibres from the vagus and sympathetic fibres from the superior mesenteric plexus'),
+  },
+  'middle part of jejunum': {
+    位置: e('空腸的中段，位在左上腹到臍區之間，接續近段、通向遠段，與迴腸之間沒有明確的界線', 'The middle of the jejunum between the left upper abdomen and the umbilical region, continuous with the proximal and distal parts, with no sharp boundary to the ileum'),
+    組成: e('壁結構與整個空腸相同：環狀皺襞高而密，絨毛長，派氏斑稀少；向遠端逐漸變細、皺襞變低', 'Its wall resembles the rest of the jejunum, with tall closely set circular folds, long villi and few Peyer patches, gradually narrowing with lower folds towards its far end'),
+    血液供應: e('上腸繫膜動脈的空腸動脈；形成一至兩層動脈弓', 'Jejunal branches of the superior mesenteric artery forming one or two rows of arcades'),
+    神經支配: e('迷走神經與上腸繫膜叢的交感纖維', 'The vagus and sympathetic fibres of the superior mesenteric plexus'),
+  },
+  'distal part of jejunum': {
+    位置: e('空腸的遠段，位在臍區與左側腹之間，向遠端逐漸過渡到迴腸', 'The far part of the jejunum between the umbilical and left lateral regions, gradually passing into the ileum'),
+    組成: e('管徑與皺襞已漸減，絨毛變短、派氏斑開始增加，腸繫膜上的動脈弓增為兩至三層', 'The calibre and the folds are reducing, the villi are shorter, Peyer patches begin to increase and the mesenteric arcades become two or three rows'),
+    血液供應: e('上腸繫膜動脈的空腸動脈與近端迴腸動脈', 'Jejunal and the first ileal branches of the superior mesenteric artery'),
+    神經支配: e('迷走神經與上腸繫膜叢的交感纖維', 'The vagus and sympathetic fibres of the superior mesenteric plexus'),
+  },
+  'proximal part of ileum': {
+    位置: e('迴腸的近段，緊接空腸，主要在臍區與下腹部，沒有明確的外在分界；整段迴腸約占空迴腸全長的遠側五分之三', 'The first part of the ileum following the jejunum, mainly in the umbilical and lower abdominal regions with no sharp external boundary; the ileum makes up about the distal three-fifths of the jejunoileum'),
+    組成: e('管徑較小、壁較薄；環狀皺襞變低而稀疏，絨毛較短；派氏斑（集合淋巴小結）漸多，位在對著腸繫膜緣的一側', 'Narrower and thinner-walled; the circular folds are lower and sparse and the villi shorter; Peyer patches (aggregated lymphoid follicles) become more numerous on the side opposite the mesenteric border'),
+    血液供應: e('上腸繫膜動脈的迴腸動脈，動脈弓層數增至三至五層，直血管變短', 'Ileal branches of the superior mesenteric artery with three to five rows of arcades and short straight vessels'),
+    神經支配: e('迷走神經與上腸繫膜叢的交感纖維', 'The vagus and sympathetic fibres of the superior mesenteric plexus'),
+  },
+  'middle part of ileum': {
+    位置: e('迴腸的中段，位在臍區與下腹部，與近段與遠段相連，常伸入骨盆腔', 'The middle of the ileum in the umbilical and lower abdominal regions, continuous with the proximal and distal parts and often dipping into the pelvis'),
+    組成: e('皺襞稀少而低，派氏斑最明顯，吸收膽鹽與維生素 B12 的功能集中在迴腸的遠段', 'Folds are low and few and Peyer patches are most evident; absorption of bile salts and vitamin B12 is concentrated towards the far end of the ileum'),
+    血液供應: e('上腸繫膜動脈的迴腸動脈，多層動脈弓與短直血管', 'Ileal branches of the superior mesenteric artery with multiple arcades and short straight vessels'),
+    神經支配: e('迷走神經與上腸繫膜叢的交感纖維', 'The vagus and sympathetic fibres of the superior mesenteric plexus'),
+  },
+  'distal part of ileum': {
+    位置: e('迴腸的末段，常在右髂窩與骨盆入口，向右上方斜入盲腸內側壁，連接處為迴盲口', 'The last part of the ileum, often lying in the right iliac fossa and pelvic brim, which runs obliquely upwards and to the right into the medial wall of the caecum at the ileocaecal junction'),
+    組成: e('末端有迴盲瓣（兩片唇狀瓣）與括約肌，控制內容物進入大腸並防止逆流；黏膜的派氏斑在此最多', 'Ends in the ileocaecal valve (two lips) with a sphincter, controlling passage into the large intestine and preventing reflux; Peyer patches are most numerous here'),
+    血液供應: e('上腸繫膜動脈的迴腸動脈與迴結腸動脈的迴腸支', 'Ileal branches of the superior mesenteric artery and the ileal branch of the ileocolic artery'),
+    神經支配: e('迷走神經與上腸繫膜叢的交感纖維', 'The vagus and sympathetic fibres of the superior mesenteric plexus'),
+  },
+  'mesentery of small intestine': {
+    位置: e('把空腸與迴腸懸吊在後腹壁的扇形腹膜雙層，繫膜根長約十五公分，從第二腰椎左側（十二指腸空腸曲）斜向右下到右髂窩（迴盲連接處）', 'The fan-shaped double fold of peritoneum that suspends the jejunum and ileum from the posterior abdominal wall; its root is about 15 cm long and runs obliquely from the left of L2 (duodenojejunal flexure) to the right iliac fossa (ileocaecal junction)'),
+    組成: e('兩層腹膜夾著腸繫膜上動、靜脈及其分支、淋巴管、淋巴結、神經叢與脂肪；越靠近小腸緣，血管形成的動脈弓越多', 'Two layers of peritoneum enclose the superior mesenteric artery and vein and their branches, lymphatics, lymph nodes, nerve plexuses and fat; arterial arcades increase towards the bowel edge'),
+    毗鄰: e('繫膜根越過十二指腸水平部、腹主動脈、下腔靜脈、右輸尿管與右腰大肌', 'The root crosses the horizontal part of the duodenum, the aorta, the inferior vena cava, the right ureter and the right psoas major'),
+  },
+  'adrenal gland': {
+    位置: e('位在腹膜後，緊貼左、右腎的上極內側，約在第十一胸椎至第一腰椎高度，被腎筋膜與脂肪包住；右側呈三角形，左側呈半月形', 'Retroperitoneal, capping the medial side of the upper pole of each kidney at about T11–L1, enclosed with it in renal fascia and fat; the right gland is pyramidal and the left crescent-shaped'),
+    組成: e('外層皮質分泌皮質醇、醛固酮與雄激素前驅物，內層髓質由嗜鉻細胞組成，分泌腎上腺素與正腎上腺素；髓質受來自胸神經內臟神經的交感節前纖維直接支配', 'The outer cortex secretes cortisol, aldosterone and androgen precursors and the inner medulla consists of chromaffin cells secreting adrenaline and noradrenaline; the medulla is supplied directly by preganglionic sympathetic fibres from the splanchnic nerves'),
+    毗鄰: e('右腎上腺前方是肝與下腔靜脈，內側是右膈腳；左腎上腺前方是胃後壁與胰，內側是左膈腳與腹主動脈', 'The right gland has the liver and inferior vena cava in front and the right crus medially; the left has the posterior wall of the stomach and the pancreas in front and the left crus and aorta medially'),
+    血液供應: e('每側有三組動脈：來自下膈動脈的上腎上腺動脈、來自腹主動脈的中腎上腺動脈、來自腎動脈的下腎上腺動脈；每側只有一條腎上腺靜脈，右側很短，直接注入下腔靜脈，左側注入左腎靜脈', 'Three arteries on each side: the superior suprarenal from the inferior phrenic, the middle from the aorta and the inferior from the renal artery; there is a single suprarenal vein, very short on the right and draining straight into the inferior vena cava, and on the left draining into the left renal vein'),
+  },
+  'spleen': {
+    位置: e('位在左上腹的左季肋區，貼著橫膈下面，對著第九至第十一肋的後外側；長軸約沿第十肋；正常大小時在左肋弓下摸不到', 'In the left hypochondrium under the diaphragm, behind the ninth to eleventh ribs with its long axis along the tenth rib; a normal spleen cannot be felt below the left costal margin'),
+    組成: e('腹膜內位器官，除脾門外表面都被腹膜覆蓋；實質分紅髓（濾血、清除老化紅血球）與白髓（淋巴組織，產生免疫反應）；上緣有切跡', 'An intraperitoneal organ covered by peritoneum except at the hilum; its pulp is divided into red pulp (blood filtering and removal of old red cells) and white pulp (lymphoid tissue for immune responses); the upper border has notches'),
+    毗鄰: e('膈面貼橫膈，隔著橫膈鄰左肺與肋骨；臟面接觸胃後壁（胃面）、左腎（腎面）、結腸左曲（結腸面）與胰尾；脾門有胃脾韌帶與脾腎韌帶附著', 'The diaphragmatic surface lies against the diaphragm, with the left lung and ribs beyond; the visceral surface touches the posterior wall of the stomach, the left kidney, the left colic flexure and the tail of the pancreas; the gastrosplenic and splenorenal ligaments attach at the hilum'),
+    血液供應: e('脾動脈（腹腔幹的分支）沿胰上緣彎曲走行，在脾門前分支；脾靜脈接受短胃靜脈與胃網膜左靜脈，與上腸繫膜靜脈匯成肝門靜脈', 'The splenic artery from the celiac trunk runs along the upper border of the pancreas and divides before the hilum; the splenic vein receives short gastric and left gastro-omental veins and joins the superior mesenteric vein to form the portal vein'),
+    神經支配: e('腹腔叢的交感纖維沿脾動脈到達，並有迷走神經分支', 'Sympathetic fibres from the celiac plexus travel along the splenic artery, with some vagal branches'),
+  },
+  'pituitary gland': {
+    位置: e('位在蝶骨體的垂體窩（蝶鞍）內，在視交叉的後下方，藉垂體柄連到下視丘；上面有鞍膈覆蓋，下方隔著薄骨板是蝶竇', 'Sits in the hypophysial fossa (sella turcica) of the body of the sphenoid, behind and below the optic chiasm and joined to the hypothalamus by the infundibulum; a diaphragma sellae covers it above and the sphenoid sinus lies below across a thin plate of bone'),
+    組成: e('分前葉（腺垂體）與後葉（神經垂體）；前葉分泌生長激素、泌乳素、促腎上腺皮質素、促甲狀腺素與促性腺激素，後葉儲存並釋放下視丘合成的抗利尿激素與催產素', 'Divided into the anterior lobe (adenohypophysis) and posterior lobe (neurohypophysis); the anterior lobe secretes growth hormone, prolactin, ACTH, TSH and gonadotropins and the posterior lobe stores and releases antidiuretic hormone and oxytocin made in the hypothalamus'),
+    毗鄰: e('兩側是海綿竇，內有頸內動脈與第三、四、六對腦神經及第五對的眼支與上頜支；前上方為視交叉，所以垂體瘤向上生長常壓迫視交叉，造成雙顳側偏盲', 'The cavernous sinuses lie on each side, containing the internal carotid artery and cranial nerves III, IV, VI and the ophthalmic and maxillary divisions of V; the optic chiasm is above and in front, so upward growth of a tumour often compresses it and causes bitemporal hemianopia'),
+    血液供應: e('來自頸內動脈的上、下垂體動脈；前葉經垂體門脈系統從下視丘取得釋放激素', 'Superior and inferior hypophysial arteries from the internal carotid; the anterior lobe receives hypothalamic releasing hormones through the hypophysial portal system'),
+  },
+  'pineal body': {
+    位置: e('位在第三腦室後方、胼胝體壓部的下方與上丘之間，藉松果體柄連到後連合與韁連合附近', 'Lies behind the third ventricle below the splenium of the corpus callosum and between the superior colliculi, attached by a stalk near the posterior and habenular commissures'),
+    組成: e('小的松果狀內分泌腺，主要細胞是松果體細胞，分泌褪黑激素，與晝夜節律有關；成人常見鈣化，X 光片上可作為腦中線的標誌', 'A small cone-shaped endocrine gland whose main cells, pinealocytes, secrete melatonin and relate to the day–night rhythm; it often calcifies in adults, which makes it a midline landmark on radiographs'),
+    神經支配: e('節後交感纖維來自頸上神經節，隨血管進入，調節褪黑激素的分泌（受光線影響，經視網膜到視交叉上核再下行）', 'Postganglionic sympathetic fibres from the superior cervical ganglion enter with the blood vessels and regulate melatonin release, which is controlled by light through the retina and suprachiasmatic nucleus'),
+  },
+});
+// ----- liver segments and the bile duct tributaries that drain them (Couinaud numbering) -----
+for (const [seg, zhPos, enPos, zhNeigh, enNeigh] of [
+  ['ii', '左外葉的上段（後上段）', 'the upper (posterior superior) part of the left lateral section', '位在肝左葉後上部，貼近橫膈與左三角韌帶', 'lies at the back and top of the left lobe against the diaphragm and the left triangular ligament'],
+  ['iii', '左外葉的下段（前下段）', 'the lower (anterior inferior) part of the left lateral section', '位在肝左葉前下部，貼近前腹壁與胃的前壁', 'lies at the front and bottom of the left lobe against the anterior abdominal wall and the stomach'],
+  ['iv', '左內葉（方形葉）', 'the left medial section (quadrate lobe)', '位在鐮狀韌帶與膽囊窩、下腔靜脈之間，方形葉面向肝門', 'lies between the falciform ligament and the gallbladder fossa and inferior vena cava, with its quadrate part facing the porta hepatis'],
+  ['v', '右前葉的下段', 'the lower part of the right anterior section', '位在膽囊窩旁的右葉前下部', 'lies at the front and bottom of the right lobe beside the gallbladder fossa'],
+  ['vi', '右後葉的下段', 'the lower part of the right posterior section', '位在右葉後下部，貼近右腎與結腸右曲', 'lies at the back and bottom of the right lobe against the right kidney and right colic flexure'],
+  ['vii', '右後葉的上段', 'the upper part of the right posterior section', '位在右葉後上部，貼近橫膈與肝裸區', 'lies at the back and top of the right lobe against the diaphragm and the bare area'],
+  ['viii', '右前葉的上段', 'the upper part of the right anterior section', '位在右葉前上部，貼近橫膈穹窿', 'lies at the front and top of the right lobe under the dome of the diaphragm'],
+] as const) {
+  CARD_EXTRAS[`hepatovenous segment ${seg}`] = {
+    位置: e(`依肝靜脈與門靜脈分區的肝段，${zhPos}`, `A liver segment defined by the hepatic and portal venous pattern: ${enPos}`),
+    毗鄰: e(zhNeigh, `It ${enNeigh}`),
+    血液供應: e('每個肝段有獨立的門靜脈與肝動脈分支入肝，膽汁由各自的肝管支匯入左或右肝管；靜脈血經肝靜脈回流到下腔靜脈', 'Each segment has its own branches of the portal vein and hepatic artery entering it and its own bile duct tributary draining to the left or right hepatic duct; venous blood returns by the hepatic veins to the inferior vena cava'),
+  };
+}
+for (const [name, zhSeg, enSeg, zhSide, enSide] of [
+  ['lateral superior tributary of left hepatic biliary tree', '第二肝段（左外葉上段）', 'segment II (upper part of the left lateral section)', '左肝管', 'left hepatic duct'],
+  ['lateral inferior tributary of left hepatic biliary tree', '第三肝段（左外葉下段）', 'segment III (lower part of the left lateral section)', '左肝管', 'left hepatic duct'],
+  ['medial superior tributary of left hepatic biliary tree', '第四肝段上部（左內葉上段）', 'the upper part of segment IV (left medial section)', '左肝管', 'left hepatic duct'],
+  ['medial inferior tributary of left hepatic biliary tree', '第四肝段下部（左內葉下段、方形葉）', 'the lower part of segment IV (left medial section, quadrate lobe)', '左肝管', 'left hepatic duct'],
+  ['anterior superior tributary of right hepatic biliary tree', '第八肝段（右前葉上段）', 'segment VIII (upper part of the right anterior section)', '右前葉肝管，再匯入右肝管', 'right anterior sectoral duct and then the right hepatic duct'],
+  ['anterior inferior tributary of right hepatic biliary tree', '第五肝段（右前葉下段）', 'segment V (lower part of the right anterior section)', '右前葉肝管，再匯入右肝管', 'right anterior sectoral duct and then the right hepatic duct'],
+  ['posterior superior tributary of right hepatic biliary tree', '第七肝段（右後葉上段）', 'segment VII (upper part of the right posterior section)', '右後葉肝管，再匯入右肝管', 'right posterior sectoral duct and then the right hepatic duct'],
+  ['posterior inferior tributary of right hepatic biliary tree', '第六肝段（右後葉下段）', 'segment VI (lower part of the right posterior section)', '右後葉肝管，再匯入右肝管', 'right posterior sectoral duct and then the right hepatic duct'],
+  ['caudate lobe tributary of left hepatic biliary tree', '第一肝段（尾狀葉）', 'segment I (caudate lobe)', '左肝管（尾狀葉的膽汁也可流入右肝管）', 'left hepatic duct (bile from the caudate lobe may also drain to the right hepatic duct)'],
+  ['left duct of caudate lobe of liver', '第一肝段（尾狀葉）左側部', 'the left part of segment I (caudate lobe)', '左肝管', 'left hepatic duct'],
+] as const) {
+  CARD_EXTRAS[name] = {
+    位置: e(`肝內膽管的一支小分支，收集${zhSeg}的膽汁`, `A small intrahepatic bile duct branch collecting bile from ${enSeg}`),
+    走向: e(`沿同一肝段的門靜脈與肝動脈分支（門管區）走行，與它們合稱三合體，向肝門匯入${zhSide}`, `Runs with the portal vein and hepatic artery branches of the same segment in the portal tract (the portal triad) and joins the ${enSide} towards the porta hepatis`),
+  };
+}
+// ----- other generic-card leftovers found by the site scan -----
+Object.assign(CARD_EXTRAS, {
+  'hepatovenous segment ix': {
+    位置: e('依肝靜脈分區的第九段，指緊貼下腔靜脈前面的尾狀葉部分，位在肝後方、肝門與下腔靜脈之間', 'The ninth hepatovenous segment, the caudate part of the liver lying directly in front of the inferior vena cava between the porta hepatis and the vena cava'),
+    血液供應: e('由門靜脈左、右支與肝動脈的小分支同時供應，靜脈血經短小的肝靜脈直接注入下腔靜脈', 'Supplied by small branches from both the left and right portal veins and hepatic arteries; its venous blood drains through short hepatic veins straight into the inferior vena cava'),
+  },
+  'calcaneal tendon': {
+    位置: e('人體最粗大的肌腱，由腓腸肌與比目魚肌匯合而成，沿小腿後方下行，附著在跟骨後面的粗隆', 'The thickest tendon of the body, formed by the union of gastrocnemius and soleus, running down the back of the leg to the posterior surface of the calcaneus'),
+    組成: e('約十五公分長，前方隔著脂肪墊與跟骨後囊（跟腱囊）相鄰；纖維呈螺旋狀扭轉，使力量集中在跟骨', 'About 15 cm long, separated from the bone by a retrocalcaneal bursa and fat pad; its fibres spiral so that force concentrates on the calcaneus'),
+    神經支配: e('主要感覺來自腓腸神經的分支；所屬的小腿三頭肌由脛神經支配', 'Its sensation comes mainly from branches of the sural nerve; the triceps surae it belongs to is supplied by the tibial nerve'),
+    血液供應: e('脛後動脈與腓動脈的分支；中段血流較少，是容易受傷與斷裂的部位', 'Branches of the posterior tibial and fibular arteries; the mid-portion has a poorer supply and is the usual site of injury and rupture'),
+  },
+  'tendon of levator palpebrae superioris': {
+    位置: e('提上瞼肌的肌腱膜，從眼眶頂部向前延伸，附著在上眼瞼瞼板前面與皮膚', 'The aponeurosis of levator palpebrae superioris, extending forward from the roof of the orbit to the front of the upper tarsal plate and skin of the upper eyelid'),
+    神經支配: e('動眼神經上支；與其相連的上瞼板肌（穆勒肌）受交感神經支配', 'Superior division of the oculomotor nerve; the attached superior tarsal (Müller) muscle receives sympathetic fibres'),
+  },
+  'lacrimal lake': {
+    位置: e('內眥處上、下眼瞼緣之間的小凹，淚液在此聚集，中央可見淚阜', 'The small pool at the medial angle of the eye between the upper and lower lid margins where tears collect, with the lacrimal caruncle at its centre'),
+    毗鄰: e('淚液由上、下淚點吸入淚小管，經淚囊與鼻淚管排到下鼻道', 'Tears drain through the upper and lower lacrimal puncta into the canaliculi, then the lacrimal sac and nasolacrimal duct to the inferior meatus of the nose'),
+  },
+  'corona ciliaris': {
+    位置: e('睫狀體內表面的皺褶區，位在虹膜後方，約占睫狀體前三分之一，呈約七十條放射狀的睫狀突', 'The folded inner surface of the ciliary body behind the iris, the anterior third of the body, made up of about seventy radial ciliary processes'),
+    組成: e('睫狀突分泌房水，並附著晶狀體懸韌帶（睫狀小帶）', 'The processes secrete aqueous humour and give attachment to the suspensory fibres of the lens (zonule)'),
+    神經支配: e('副交感纖維經睫狀神經節與短睫狀神經支配睫狀肌，交感纖維來自頸上神經節', 'Parasympathetic fibres reach the ciliary muscle through the ciliary ganglion and short ciliary nerves; sympathetic fibres come from the superior cervical ganglion'),
+  },
+  'external ear': {
+    位置: e('位在頭部兩側，包括耳廓與外耳道，收集聲波並導向鼓膜', 'On each side of the head, comprising the auricle and the external acoustic meatus, collecting sound and directing it to the tympanic membrane'),
+    組成: e('耳廓以彈性軟骨為支架，覆以薄皮膚，下端的耳垂沒有軟骨；外耳道外三分之一為軟骨部，內三分之二為骨部', 'The auricle has an elastic-cartilage framework under thin skin, the lobule has none; the outer third of the meatus is cartilaginous and the inner two-thirds bony'),
+    神經支配: e('大耳神經、耳顳神經、枕小神經與迷走神經耳支分區供應皮膚', 'Skin supplied by the great auricular, auriculotemporal and lesser occipital nerves and the auricular branch of the vagus'),
+    血液供應: e('後耳動脈與顳淺動脈的耳前支', 'Posterior auricular artery and the anterior auricular branches of the superficial temporal artery'),
+  },
+  'eyebrow': {
+    位置: e('位在眼眶上緣上方的一條毛髮帶，內側較寬，向外側逐漸變細', 'A band of hair above the supraorbital margin, broader medially and tapering laterally'),
+    組成: e('底下有額肌、皺眉肌與眼輪匝肌的纖維，能使眉毛上提、內聚或下壓；功能是擋住汗水與光線', 'Fibres of frontalis, corrugator supercilii and orbicularis oculi lie beneath and raise, draw together or lower the brow; it keeps sweat and light out of the eye'),
+    神經支配: e('皮膚由眶上神經與滑車上神經支配；肌肉由顏面神經支配', 'Skin supplied by the supraorbital and supratrochlear nerves; the muscles by the facial nerve'),
+  },
+  'hair of head': {
+    位置: e('覆蓋頭皮的毛髮，毛囊位在真皮與皮下組織，毛根斜向埋入皮膚', 'The hair covering the scalp, with follicles in the dermis and subcutaneous tissue and the roots set obliquely in the skin'),
+    組成: e('每根毛髮由毛幹與毛根組成，毛囊附有皮脂腺與立毛肌；毛髮的生長有生長期、退化期與休止期', 'Each hair has a shaft and a root and the follicle is attached to a sebaceous gland and arrector pili muscle; growth cycles through growth, regression and resting phases'),
+  },
+  'pubic hair': {
+    位置: e('長在恥骨區（恥骨聯合上方的恥丘）與外生殖器周圍，上緣的形狀男女不同，女性呈橫線，男性常向肚臍延伸呈菱形', 'Grows over the pubic region (mons pubis above the pubic symphysis) and around the external genitalia; the upper border is roughly horizontal in women and often extends towards the umbilicus in men'),
+    組成: e('在青春期受雄激素影響才長出，屬於性徵毛髮；毛囊連有頂漿腺與皮脂腺', 'Appears at puberty under androgen influence as a secondary sexual hair, its follicles associated with apocrine and sebaceous glands'),
+    神經支配: e('皮膚由髂腹股溝神經與生殖股神經支配', 'Skin supplied by the ilioinguinal and genitofemoral nerves'),
+  },
+});
+// ===== V01 end =====

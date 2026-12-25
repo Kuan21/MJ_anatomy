@@ -1,10 +1,11 @@
 // Left and right dorsal nerve of the clitoris (female only), a schematic continuous tube built on the meshes that are already there (every point is measured, none is typed in).
-// The nerve starts at the lower end the atlas gives the pudendal nerve of its side (at the back of the pudendal canal), follows the internal pudendal artery forward on its inner (midline) side
-// to the deep perineal pouch, runs forward along the upper face of the crus of the clitoris, passes onto the upper (dorsal) face of the body of the clitoris, one side of the midline each,
+// The nerve starts at the cut end of the pudendal nerve of its side (the front end of the pudendal canal, scripts/lib/nerve-trim.mjs), joins the internal pudendal artery 20 mm in front of that end
+// and follows it forward on its inner (midline) side to the deep perineal pouch, runs forward along the upper face of the crus of the clitoris, passes onto the upper (dorsal) face of the body of the clitoris, one side of the midline each,
 // and ends on the upper face of the glans. Every slice of the path is a point of the mesh it runs on, lifted by the radius of the tube; the stretch near the hip bone is pushed off the bone
 // in the same way as the deep artery of the clitoris, so nothing enters the bone.
 import {sub, add, mul, unit, lerp, smoothPts} from '../lib/paokao-util.mjs';
 import {catMesh} from './perineal-muscles.mjs';
+import {trimFor} from '../lib/nerve-trim.mjs';
 
 const SIDES = [{w: 'Right', s: 'r', sx: -1, zh: '右'}, {w: 'Left', s: 'l', sx: 1, zh: '左'}];
 const KEEP = .0009;                       // centre line stays at least this far outside the hip bones (about the radius of the tube)
@@ -30,9 +31,10 @@ export default function clitoralDorsalNerve(U, prior) {
     const ipa = find(`${S.w} internal pudendal artery`), crus = find(`${S.w} crus of clitoris`, 'female');
     if (!ipa) throw new Error(`dorsal nerve of clitoris: no ${S.w} internal pudendal artery`);
     if (!crus) throw new Error(`dorsal nerve of clitoris: no ${S.w} crus of clitoris`);
-    const start = U.tips(`Pudendal nerve.${S.s}`, .01).reduce((a, t) => t[1] < a[1] ? t : a);
-    // along the internal pudendal artery from the point nearest the nerve's end, moved 3 mm towards the midline and 2 mm down (the nerve lies medial to the artery)
-    const aPts = ipa.tubes[0].pts; let i0 = aPts.findIndex(p => p[1] < .873);   // the artery from the pudendal canal on (below the turn round the ischial spine)
+    // the nerve leaves the cut end of the pudendal nerve (scripts/lib/nerve-trim.mjs; it starts 0.8 mm inside the end, so the two touch)
+    const trim = trimFor(`Pudendal nerve.${S.s}.001`), start = sub(trim.c, mul(trim.n, .0008));
+    // along the internal pudendal artery from the point 20 mm in front of the cut end of the pudendal nerve, moved 3 mm towards the midline and 2 mm down (the nerve lies medial to the artery)
+    const aPts = ipa.tubes[0].pts; let i0 = aPts.findIndex(p => p[2] > trim.c[2] + .020);
     const along = aPts.slice(i0).filter((_, i, a) => i % 3 === 0 || i === a.length - 1).map(p => add(p, [-S.sx * .003, -.002, 0]));
     const CV = verts(catMesh(crus.geometry).positions);
     let zlo = 9, zhi = -9; for (const v of CV) { zlo = Math.min(zlo, v[2]); zhi = Math.max(zhi, v[2]); }
