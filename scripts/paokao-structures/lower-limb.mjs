@@ -113,8 +113,9 @@ export default function lowerLimb(U) {
     // Lateral plantar vein: venae comitantes of the lateral plantar artery into the posterior tibial veins.
     {
       const lp = `${S.w} lateral plantar artery`, tips = U.tips(lp, .004), a = tips.reduce((p, t) => t[1] > p[1] ? t : p), b = tips.reduce((p, t) => t[1] < p[1] ? t : p);
-      out.push({name: `${S.w} lateral plantar vein`, zh: `${S.zh}足底外側靜脈`, system: 'venous', kind: 'vein', parent: lp,
-        tubes: [{pts: [add(a, P(S.sx * .003, .004, -.002)), add(lerp(a, b, .5), P(S.sx * .003, 0, -.003)), add(b, P(S.sx * .003, -.001, -.002))], r: [.0016, .0011], samples: 20}],
+      // it drains into the posterior tibial vein (its parent), and runs on the plantar side of the artery: above it the wall reached into the cuboid
+      out.push({name: `${S.w} lateral plantar vein`, zh: `${S.zh}足底外側靜脈`, system: 'venous', kind: 'vein', parent: `${S.w} posterior tibial vein`,
+        tubes: [{pts: [add(a, P(S.sx * .003, -.002, -.002)), add(lerp(a, b, .5), P(S.sx * .002, -.004, -.002)), add(b, P(S.sx * .002, -.004, -.001))], r: [.0016, .0011], samples: 20, sides: 16}],
         card: {origin: ['Plantar venous arch', '足底靜脈弓'], course: ['Accompanies the lateral plantar artery and nerve and joins the medial plantar vein behind the medial malleolus to form the posterior tibial vein', '伴隨足底外側動脈與神經，在內踝後方與足底內側靜脈合成脛後靜脈'], supply: ['Drains the lateral plantar region and the plantar muscles', '回收足底外側與足底肌肉的血液']}, refs: []});
     }
     // ---- Gluteal and internal pudendal arteries (branches of the internal iliac artery that leave the pelvis through the greater sciatic foramen).
