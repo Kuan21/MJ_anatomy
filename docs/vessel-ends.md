@@ -1,14 +1,14 @@
 # 血管末端審核
 
-共檢查 8415 個血管末端（動脈與靜脈；每個血管網格的各分支尖端）。
+共檢查 8192 個血管末端（動脈與靜脈；每個血管網格的各分支尖端）。
 
 | 處理 | 數量 | 說明 |
 | --- | ---: | --- |
-| 原本已相連 | 2835 | 末端接到同類型的上游或分支血管，不處理 |
-| 補接（connector） | 449 | 12 mm 內有同類型血管，加一條細而彎的連接管，接回母血管 |
-| 樣條橋接（bridge） | 156 | 上肢與下肢：下一段血管距離大於本段管徑一半者，加一條口徑漸變的樣條連接管（半徑由本段漸變到下一段），取代簡單連接管 |
-| 漸細（fade） | 2382 | 半徑 1.8 mm 以下的小血管，真實解剖上止於肌肉、器官或筋膜；末端收成尖端，資料卡註明「末端逐漸變細，進入周圍組織」 |
-| 進入器官／其他（enters） | 2593 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
+| 原本已相連 | 2831 | 末端接到同類型的上游或分支血管，不處理 |
+| 補接（connector） | 446 | 12 mm 內有同類型血管，加一條細而彎的連接管，接回母血管 |
+| 樣條橋接（bridge） | 141 | 上肢與下肢：下一段血管距離大於本段管徑一半者，加一條口徑漸變的樣條連接管（半徑由本段漸變到下一段），取代簡單連接管 |
+| 漸細（fade） | 2282 | 半徑 1.8 mm 以下的小血管，真實解剖上止於肌肉、器官或筋膜；末端收成尖端，資料卡註明「末端逐漸變細，進入周圍組織」 |
+| 進入器官／其他（enters） | 2492 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
 
 ## 補接與未處理清單
 
@@ -187,14 +187,11 @@
 | Left brachial artery (FJ2219) | enters × 30 | 2.9 | 2.8 | 0 |
 | Left cephalic vein (FJ2220) | enters × 23 | 2.5 | 5.5 | 0.2 |
 | Left deep brachial artery (FJ2225) | enters × 6 | 2 | 4.6 | 0.1 |
-| Dorsal venous network of left hand (FJ2228) | enters × 2 | 0 | 9.2 | 0.7 |
 | Left dorsal scapular artery (FJ2232) | enters × 13 | 0 | 9.8 | 0.3 |
 | Left lateral thoracic vein (FJ2233) | enters × 24 | 0 | 5.7 | 0 |
 | Left median antebrachial vein (FJ2234) | enters × 19 | 0 | 15.1 | 0.2 |
 | Left median antebrachial vein (FJ2234) | gap × 1 | 1.7 | 11.1 | 4.1 |
-| Left median cubital vein (FJ2235) | enters × 8 | 2.1 | 4.1 | 0.3 |
 | Left posterior circumflex humeral artery (FJ2239) | enters × 1 | 0 | 4.6 | 4.9 |
-| Left radial vein (FJ2244) | enters × 14 | 2 | 2.9 | 0.2 |
 | Left recurrent interosseous artery (FJ2245) | enters × 2 | 0 | 4.1 | 1.8 |
 | Left superficial palmar arterial arch (FJ2248) | enters × 1 | 0 | 8 | 0.9 |
 | Left suprascapular vein (FJ2250) | enters × 3 | 0 | 15.1 | 0.8 |
@@ -203,7 +200,6 @@
 | Left thoracodorsal artery (FJ2253) | gap × 1 | 2.1 | 3.1 | 11 |
 | Left thoracodorsal vein (FJ2254) | enters × 3 | 0 | 5 | 1.3 |
 | Left thoracodorsal vein (FJ2254) | gap × 1 | 1 | 11.1 | 9.2 |
-| Left ulnar vein (FJ2260) | enters × 26 | 1.9 | 4.8 | 0 |
 | Acromial branch of right thoraco-acromial artery (FJ2263) | gap × 1 | 1.6 | 6.1 | 4.5 |
 | Right anterior circumflex humeral artery (FJ2264) | enters × 3 | 0 | 13.9 | 1.5 |
 | Right anterior circumflex humeral vein (FJ2265) | enters × 3 | 2.5 | 12.1 | 0.3 |
@@ -221,11 +217,8 @@
 | Right dorsal scapular artery (FJ2284) | enters × 7 | 0 | 8.3 | 0.1 |
 | Right lateral thoracic vein (FJ2285) | enters × 32 | 0 | 6.6 | 0 |
 | Right median antebrachial vein (FJ2286) | enters × 14 | 0 | 15.4 | 0.2 |
-| Right median cubital vein (FJ2287) | enters × 7 | 2.1 | 6.4 | 0.2 |
-| Right median cubital vein (FJ2287) | gap × 2 | 1.2 | 7.8 | 6.2 |
 | Right posterior circumflex humeral artery (FJ2291) | enters × 2 | 0 | 4.1 | 4.7 |
 | Right posterior circumflex humeral artery (FJ2292) | gap × 1 | 1.2 | 3.9 | 4.7 |
-| Right radial vein (FJ2296) | enters × 8 | 2 | 2.9 | 0.6 |
 | Right recurrent interosseous artery (FJ2297) | enters × 1 | 0 | 4.1 | 0.6 |
 | Right superficial palmar arterial arch (FJ2300) | enters × 3 | 0 | 5.6 | 0.3 |
 | Right suprascapular vein (FJ2302) | enters × 5 | 0 | 5 | 0.4 |
@@ -233,12 +226,9 @@
 | Right thoracodorsal artery (FJ2305) | gap × 1 | 1.9 | 11.6 | 8.6 |
 | Right thoracodorsal artery (FJ2305) | enters × 6 | 1.8 | 12.9 | 2 |
 | Right thoracodorsal vein (FJ2306) | enters × 6 | 0 | 12.9 | 1.2 |
-| Right ulnar vein (FJ2312) | enters × 21 | 1.9 | 3.3 | 0.1 |
 | Left medial brachial vein (FJ2313) | enters × 35 | 2.5 | 3.6 | 0.4 |
 | Set of left dorsal digital arteries (FJ2318) | enters × 1 | 0 | 3 | 2.7 |
-| Left palmar metacarpal vein (FJ2320) | enters × 4 | 0 | 9.6 | 3 |
-| Left palmar metacarpal vein (FJ2320) | gap × 1 | 0.7 | 9.2 | 5.6 |
-| Proper palmar digital vein of left little finger (FJ2321) | enters × 4 | 0 | 9.4 | 0.1 |
+| Left palmar metacarpal vein (FJ2320) | enters × 1 | 0 | 9.6 | 3 |
 | Left palmar metacarpal vein (FJ2323) | enters × 3 | 0 | 13.2 | 1 |
 | Proper palmar digital vein of left index finger (FJ2324) | enters × 5 | 0 | 7.4 | 0.6 |
 | Proper palmar digital vein of left index finger (FJ2325) | enters × 2 | 0 | 7.6 | 0.9 |
@@ -255,9 +245,9 @@
 | Set of right dorsal metacarpal arteries (FJ2347) | gap × 1 | 0.9 | 8.9 | 4.9 |
 | Set of left dorsal metacarpal arteries (FJ2348) | enters × 1 | 0 | 5.6 | 0 |
 | Proper palmar digital vein of right little finger (FJ2349) | enters × 1 | 0 | 5.6 | 0.8 |
-| Right palmar metacarpal vein (FJ2350) | enters × 4 | 0 | 9.6 | 2.7 |
+| Right palmar metacarpal vein (FJ2350) | enters × 1 | 0 | 9.6 | 3 |
 | Proper palmar digital vein of right little finger (FJ2351) | enters × 6 | 0 | 5.3 | 0.7 |
-| Right palmar metacarpal vein (FJ2353) | enters × 6 | 0 | 9.6 | 1.1 |
+| Right palmar metacarpal vein (FJ2353) | enters × 1 | 0 | 9.6 | 1.8 |
 | Proper palmar digital vein of right index finger (FJ2354) | enters × 2 | 0 | 5.6 | 0.3 |
 | Proper palmar digital vein of right index finger (FJ2355) | enters × 3 | 0 | 7.5 | 0.3 |
 | Proper palmar digital vein of right middle finger (FJ2357) | enters × 4 | 0 | 4.5 | 0.6 |
