@@ -94,7 +94,7 @@ for(const part of atlas.parts){
   positions=Buffer.from(r.positions.buffer);normals=Buffer.from(r.normals.buffer);indices=Buffer.from(r.indices.buffer);part.vertexCount=r.positions.length/3;part.indexCount=r.indices.length;part.repaired=true;repairedLarynx++;
  }
  else if(legTubes.has(part.id)||epiVeinTubes.has(part.id)||(upperTrunkTubes.has(part.id)&&!hashBound.has(part.id)&&!hashBound.has(part.name))){
-  const t=legTubes.get(part.id)??epiVeinTubes.get(part.id)??upperTrunkTubes.get(part.id);if(upperTrunkTubes.has(part.id))pushOutOfBone(t.positions,resweepArmBones);   // an arm artery never goes into a bone of the arm or hand
+  const t=legTubes.get(part.id)??epiVeinTubes.get(part.id)??upperTrunkTubes.get(part.id);   // the arm tubes are lifted off the bones along their centre line (scripts/vessel-tubes/upper-single-tubes.mjs), so they stay round
   positions=Buffer.from(t.positions.buffer);normals=Buffer.from(packedNormals(t.positions,t.indices).buffer);indices=Buffer.from(t.indices.buffer);part.vertexCount=t.positions.length/3;part.indexCount=t.indices.length;part.bounds=boundsOf(t.positions);part.smoothed=true;part.resweep=true;part.legTube=true;delete part.groinCut;delete part.groinPlane;smoothedParts++;legTubeParts++;resweepEnds[part.id]={ends:(t.paths??[t.path]).flatMap(q=>[q[0],q[q.length-1]]),path:t.path,leg:t.leg!==false,tol:.0045};
  }
  else if(smoothed(part)&&RESWEEP_VESSELS.test(part.name)&&(()=>{
