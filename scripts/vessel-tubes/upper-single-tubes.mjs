@@ -7,6 +7,7 @@
 import {leanWorld, sweepChain} from '../lib/leg-artery-tubes.mjs';
 import {centrelineOf} from '../lib/leg-centreline.mjs';
 import {resweepTube} from '../lib/vessel-resweep.mjs';
+import {TriGrid} from '../lib/stability-geom.mjs';
 import fs from 'node:fs';
 
 export const UPPER_TUBE_SIDES = 16;
@@ -21,9 +22,37 @@ function radiiFromMesh(path, positions, pct = .2) {
   const known = r.map((x, i) => (Number.isFinite(x) ? i : -1)).filter(i => i >= 0); if (!known.length) return r.map(() => .0015);
   return r.map((x, i) => { if (Number.isFinite(x)) return x; let a = -1, b = -1; for (const k of known) { if (k < i) a = k; else if (k > i && b < 0) b = k; } if (a < 0) return r[b]; if (b < 0) return r[a]; return r[a] + (r[b] - r[a]) * (i - a) / (b - a); });
 }
+
+// A thin vessel that lies on a bone must not be flattened against it (projecting the tube's vertices onto the bone surface turned the dorsal carpal, collateral and recurrent branches into flat ribbons): the whole centre line is lifted
+// off the bone instead, to the tube radius plus 0.4 mm, and smoothed, so the tube stays a round tube that rests on the bone.
+const LIMB_BONE = /^(?:(?:Left|Right) (?:humerus|radius|ulna|scapula|clavicle|scaphoid|lunate|triquetral|pisiform|trapezium|trapezoid|capitate|hamate|(?:first|second|third|fourth|fifth) metacarpal bone)|(?:Proximal|Middle|Distal) phalanx of (?:left|right) (?:thumb|index finger|middle finger|ring finger|little finger))$/;
+function limbBoneGrid(w) {
+  const grid = new TriGrid(.008);
+  for (const e of w.entries) { if (e.system !== 'skeletal' || !LIMB_BONE.test(e.name)) continue; const g = e.load(); grid.add(e.id, Float32Array.from(g.positions), Uint32Array.from(g.indices)); }
+  return grid;
+}
+function liftOffBone(path, rad, grid) {
+  let P = path.map(p => p.slice());
+  for (let round = 0; round < 3; round++) {
+    for (let i = 0; i < P.length; i++) {
+      const h = grid.nearest(P[i][0], P[i][1], P[i][2], .012); if (!h) continue;
+      const need = rad[i] + .0004, sd = (P[i][0] - h.qx) * h.nx + (P[i][1] - h.qy) * h.ny + (P[i][2] - h.qz) * h.nz;
+      if (sd < need) { P[i][0] += h.nx * (need - sd); P[i][1] += h.ny * (need - sd); P[i][2] += h.nz * (need - sd); }
+    }
+    P = smoothPoints(P, 2);
+  }
+  // final pass: no point is left inside the clearance (the smoothing may have moved one back)
+  for (let i = 0; i < P.length; i++) {
+    const h = grid.nearest(P[i][0], P[i][1], P[i][2], .012); if (!h) continue;
+    const need = rad[i] + .0003, sd = (P[i][0] - h.qx) * h.nx + (P[i][1] - h.qy) * h.ny + (P[i][2] - h.qz) * h.nz;
+    if (sd < need) { P[i][0] += h.nx * (need - sd); P[i][1] += h.ny * (need - sd); P[i][2] += h.nz * (need - sd); }
+  }
+  return P;
+}
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
 // the radial arteries are drawn a little wider than the swept radius measures: the radialis indicis branch and the dorsal carpal branches meet the trunk wall, and a thinner trunk would leave them a gap
+const MEET = [['FJ2231', 'FJ2236'], ['FJ2283', 'FJ2288']], MEET_RADIUS = .0007;
 const RADIUS_SCALE = {FJ2294: 1.1, FJ2242: 1.1, FJ2296: 1.15, FJ2244: 1.15};
 // the radial arteries turn sharply at the wrist, where the radialis indicis and the dorsal carpal branches meet them: their course is followed more closely (a finer step, fewer smoothing passes) than the long straight vessels'
 const FINE = {FJ2294: {step: .0015, passes: 2}, FJ2242: {step: .0015, passes: 2}, FJ2296: {step: .0015, passes: 2}, FJ2244: {step: .0015, passes: 2}};
@@ -36,7 +65,7 @@ const SINGLES = [];
 
 /** @returns Map partId -> {positions, indices, path, name, side, leg: false} */
 export function buildUpperSingleTubes() {
-  const w = leanWorld(), out = new Map(), ids = [...JSON.parse(fs.readFileSync(new URL('./upper-artery-ids.json', import.meta.url), 'utf8')), ...JSON.parse(fs.readFileSync(new URL('./upper-vein-ids.json', import.meta.url), 'utf8'))];
+  const w = leanWorld(), bones = limbBoneGrid(w), out = new Map(), pending = new Map(), ids = [...JSON.parse(fs.readFileSync(new URL('./upper-artery-ids.json', import.meta.url), 'utf8')), ...JSON.parse(fs.readFileSync(new URL('./upper-vein-ids.json', import.meta.url), 'utf8'))];
   // the vessels the one-vessel re-sweep covers completely: its course and radius, swept again as one continuous 16-sided tube that ends in a rounded tip (the same way as the leg arteries)
   for (const id of ids) {
     const e = w.entries.find(x => x.id === id && (x.system === 'arterial' || x.system === 'venous')); if (!e) continue;
@@ -75,6 +104,21 @@ export function buildUpperSingleTubes() {
         }
       }
     }
+    pending.set(id, {path, rad, e});
+  }
+  // vessels whose source meshes touch end to end (the dorsal carpal arch is the radial and ulnar dorsal carpal branches meeting): each tube is carried on to the other's end point with a radius that is not allowed to fall away, so the two overlap and the arch stays closed
+  for (const [a, b] of MEET) {
+    const A = pending.get(a), B = pending.get(b); if (!A || !B) continue;
+    let best = Infinity, ia = 0, ib = 0;
+    for (const i of [0, A.path.length - 1]) for (const j of [0, B.path.length - 1]) { const d = dist(A.path[i], B.path[j]); if (d < best) { best = d; ia = i; ib = j; } }
+    if (best > .006) continue;
+    const join = (X, ix, other) => { const r = Math.max(X.rad[ix], MEET_RADIUS); if (ix === 0) { X.path = [other.slice(), ...X.path]; X.rad = [r, ...X.rad]; } else { X.path = [...X.path, other.slice()]; X.rad = [...X.rad, r]; } };
+    const pa = A.path[ia].slice(), pb = B.path[ib].slice(), mid = [0, 1, 2].map(k => (pa[k] + pb[k]) / 2);
+    join(A, ia, mid); join(B, ib, mid);
+    for (const X of [A, B]) { const n = X.rad.length, i0 = X.path[0] === mid || dist(X.path[0], mid) < 1e-9 ? 0 : n - 1; for (let k = 0; k < 4; k++) { const i = i0 === 0 ? k : n - 1 - k; X.rad[i] = Math.max(X.rad[i], MEET_RADIUS * (1 - k * .2)); } }
+  }
+  for (const [id, { path: p0, rad, e }] of pending) {
+    const path = liftOffBone(p0, rad, bones);
     const [one] = sweepChain([{path, rad}], {sides: UPPER_TUBE_SIDES, per: 2});
     out.set(id, {positions: one.positions, indices: one.indices, path: one.path, name: e.name, side: e.name.split(' ')[0], leg: false});
   }
