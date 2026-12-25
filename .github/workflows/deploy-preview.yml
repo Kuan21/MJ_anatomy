@@ -9,46 +9,124 @@ permissions:
   contents: read
   pages: write
   id-token: write
+# A newer run of a PULL REQUEST replaces its older run (only the latest push of a branch matters). A run on main is never cancelled by the next merge: it runs to the end (so the checks finish, the step cache is saved and the site is deployed);
+# GitHub keeps at most one waiting run per group and replaces an older waiting run by the newer one, so a burst of merges costs one run in progress plus one for the newest main, not one per merge.
 concurrency:
   group: pages-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
-  build:
+  # 1. Which lane? (scripts/ci-scope.mjs) A pull request whose every changed file is a hand-written document takes the docs fast lane: only the document checks, no build. Anything else, and every push to main, takes the full lane.
+  scope:
     runs-on: ubuntu-24.04
+    outputs:
+      fast: ${{ steps.scope.outputs.fast }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-          cache: npm
-      - run: npm ci
-      # Pinned upstream files (checked by sha256 in the prepare scripts) are cached so a build does not depend on raw.githubusercontent.com every time.
-      # The cache is private to this repository; the files are not redistributed.
-      - uses: actions/cache@v4
-        with:
-          path: |
-            work/heart-source.glb
-            work/facial.bin
-            work/supplement/*.stl
-            public/models/brain.glb
-          key: pinned-downloads-${{ hashFiles('scripts/heart-parts.json', 'scripts/prepare-heart.mjs', 'scripts/prepare-facial.mjs', 'scripts/prepare-supplement.mjs', 'scripts/supplement-parts.json', 'scripts/prepare-brain.mjs') }}
-      # Slow generated files (scripts/step-cache.mjs: prepare-paokao) are kept between runs. An entry is used only when every declared input is unchanged and every cached file matches its recorded hash;
-      # anything else rebuilds as before, and every check below still runs on the restored files. A pull request reads the caches of main and of its own branch, main saves its own.
-      - name: Restore step cache
-        id: step-cache
-        uses: actions/cache/restore@v4
+      - name: Classify the change (docs fast lane)
+        if: github.event_name == 'pull_request'
+        id: scope
+        run: |
+          # The classifier is the copy of the BASE of the pull request (HEAD^1 of the merge commit), never the one the pull request brings: a change of scripts/ci-scope.mjs cannot choose its own lane.
+          # A base without the file (the pull request that introduces it) takes the full lane.
+          fast=false
+          if git rev-parse --verify -q HEAD^2 > /dev/null && git show HEAD^1:scripts/ci-scope.mjs > "$RUNNER_TEMP/ci-scope.mjs" 2> /dev/null; then
+            git -c core.quotepath=off diff --name-status -z HEAD^1 HEAD | node "$RUNNER_TEMP/ci-scope.mjs" > "$RUNNER_TEMP/scope.txt" && fast=$(sed -n 's/^fast=//p' "$RUNNER_TEMP/scope.txt" | tail -n 1)
+          fi
+          [ "$fast" = "true" ] || fast=false
+          echo "fast=$fast" >> "$GITHUB_OUTPUT"
+          echo "docs fast lane: $fast"
+  # 2. The checks run in parallel jobs. `npm run check` is cut into balanced shards (scripts/run-checks.mjs --shard, weights in scripts/checks/check-weights.json): every shard first makes the generated files
+  #    (the shared steps), then runs its part of the checks. The timing tests (check:motion) run alone on their own machine, so nothing competes with them for the CPU and no limit is loosened.
+  check:
+    needs: scope
+    if: needs.scope.outputs.fast != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup-build
+        id: setup
+      - run: npm run check -- --shard=${{ matrix.shard }}/3
+      # When the slow generated files had to be rebuilt (no usable step cache), the shard that did it saves them, so the later jobs of the same run (and the next runs) find them: otherwise every job would rebuild them,
+      # and the build job once more at the end. A key that already exists is simply kept. It is saved also when a later check of the shard failed (the entry is checked by its hashes when it is used), so a red run does not throw the slow step away.
+      - name: Save step cache
+        if: (success() || failure()) && hashFiles('.step-cache/INDEX') != '' && steps.setup.outputs.step-cache-matched-key != format('step-cache-v1-{0}', hashFiles('.step-cache/INDEX'))
+        continue-on-error: true
+        uses: actions/cache/save@v4
         with:
           path: .step-cache
-          key: step-cache-v1-none-${{ github.sha }}
-          restore-keys: |
-            step-cache-v1-
-      - run: npm run check
+          key: step-cache-v1-${{ hashFiles('.step-cache/INDEX') }}
+  motion:
+    needs: scope
+    if: needs.scope.outputs.fast != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup-build
+      - run: npm run check -- --prepare
       - run: npm run check:motion
+  vessels:
+    needs: scope
+    if: needs.scope.outputs.fast != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup-build
+      - run: npm run check -- --prepare
       - run: npm run check:vessels
       - run: npm run check:vessels:accept
+  # 3. `build` (the required check, the job name auto-merge waits for): it passes only when every job above passed (a failed or cancelled job fails it; a skipped job counts only in the docs fast lane).
+  #    In the fast lane it also runs the document checks. The site itself is built by the `site` job below, after the checks, exactly as before.
+  build:
+    needs: [scope, check, motion, vessels, site]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Gate (no parallel job may have failed)
+        run: |
+          fast="${{ needs.scope.outputs.fast }}"
+          if [ "${{ needs.scope.result }}" != "success" ]; then echo "The scope job did not pass: ${{ needs.scope.result }}"; exit 1; fi
+          if [ "$fast" != "true" ]; then
+            for r in "check=${{ needs.check.result }}" "motion=${{ needs.motion.result }}" "vessels=${{ needs.vessels.result }}" "site=${{ needs.site.result }}"; do
+              if [ "${r#*=}" != "success" ]; then echo "A job did not pass: ${r}"; exit 1; fi
+            done
+          fi
+          echo "gate passed (docs fast lane: ${fast:-false})"
+      - uses: actions/checkout@v5
+      - name: Document checks (docs fast lane)
+        if: needs.scope.outputs.fast == 'true'
+        run: |
+          node scripts/pr-docs.mjs check
+          node scripts/registry.mjs check
+          node scripts/check-zh.mjs
+          node scripts/check-no-notes.mjs
+  # 4. The site: built only when every check job passed, with the same steps as before (GitHub Pages with --base /MJ_anatomy/, the Pages artifact, then the Cloudflare version and its upload on main).
+  site:
+    needs: [scope, check, motion, vessels]
+    if: needs.scope.outputs.fast != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup-build
+        id: setup
+      # The same prepare stage as the check jobs (through the step cache): the generated files and the slow paokao step are restored first, so `prebuild` finds them up to date instead of making them again.
+      - run: npm run check -- --prepare
       - run: npm run build -- --base /MJ_anatomy/
       - name: Save step cache
-        if: success() && hashFiles('.step-cache/INDEX') != '' && steps.step-cache.outputs.cache-matched-key != format('step-cache-v1-{0}', hashFiles('.step-cache/INDEX'))
+        if: success() && hashFiles('.step-cache/INDEX') != '' && steps.setup.outputs.step-cache-matched-key != format('step-cache-v1-{0}', hashFiles('.step-cache/INDEX'))
         uses: actions/cache/save@v4
         with:
           path: .step-cache
@@ -57,6 +135,34 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
+      # The Cloudflare Pages version (intro page at /, the app at /app/) is made from the same, already checked, generated files and uploaded with wrangler (Cloudflare does not build it:
+      # a build there runs out of time). Nothing above changes: the GitHub Pages artifact is `dist`, built with --base /MJ_anatomy/. On main a problem here never stops the GitHub Pages deploy.
+      - name: Build the Cloudflare version
+        continue-on-error: ${{ github.ref == 'refs/heads/main' }}
+        run: |
+          npx vite build --base /app/ --outDir ../dist-cf/app --emptyOutDir
+          node scripts/cloudflare-layout.mjs dist-cf
+          node scripts/check-no-notes.mjs dist-cf
+          node scripts/check-deploy-content.mjs dist-cf
+          node scripts/cloudflare-limits.mjs dist-cf
+      # Only on main (a push, or a manual run on main); never on a pull request. Without the two secrets (a fork, a repository without them) the step ends quietly. A failure here is reported but does not fail the job.
+      # The secrets only reach this step as environment variables; nothing prints them and the step does not trace commands. Only the result and the error lines are printed, never file names.
+      - name: Upload to Cloudflare Pages
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && hashFiles('dist-cf/index.html') != ''
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "Cloudflare upload skipped: no credentials in this run."; exit 0; fi
+          if npx --yes wrangler@4.171.1 pages deploy dist-cf --project-name=mj-anatomy --branch=main --commit-dirty=true > "$RUNNER_TEMP/wrangler.log" 2>&1; then
+            echo "Cloudflare upload: passed."
+          else
+            echo "Cloudflare upload: FAILED. Error lines:"
+            grep -iE "error|✘|cannot|not allowed|forbidden|unauthorized" "$RUNNER_TEMP/wrangler.log" | head -n 5 | cut -c1-240 || true
+            exit 1
+          fi
+          rm -f "$RUNNER_TEMP/wrangler.log"
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     permissions:
