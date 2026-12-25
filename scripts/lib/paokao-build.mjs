@@ -64,6 +64,7 @@ import neckSmallBranches from '../paokao-structures/neck-small-branches.mjs';
 import orbitalArteries from '../paokao-structures/orbital-arteries.mjs';
 import sphenoparietalSinus from '../paokao-structures/sphenoparietal-sinus.mjs';
 import lumbarSplanchnic from '../paokao-structures/lumbar-splanchnic.mjs';
+import penileDorsalNerve from '../paokao-structures/penile-dorsal-nerve.mjs';
 import {clearBones} from './nerve-bone-clearance.mjs';
 
 export function buildAll() {
@@ -109,6 +110,7 @@ export function buildAll() {
   lateSpecs.push(...lumbarSplanchnic(U, [...specs, ...lateSpecs]));   // lumbar splanchnic nerves L1–L4 (schematic), after the plexuses they join; last so earlier ids stay
   lateSpecs.push(...headMucosa(U, [...specs, ...lateSpecs]));   // palatopharyngeal and palatoglossal arches, aryepiglottic folds, external nose, foramen cecum (scripts/paokao-structures/head-mucosa.mjs), last so earlier ids stay
   lateSpecs.push(...headSpecialSpaces());   // soft palate, fauces, nasal cavity, laryngeal inlet: special spaces, marker only (scripts/paokao-structures/head-special-spaces.mjs), last so earlier ids stay
+  lateSpecs.push(...penileDorsalNerve(U, w, [...specs, ...lateSpecs]));   // left and right dorsal nerve of the penis (male, schematic): from the cut end of the pudendal nerve along the dorsal artery of the penis to the glans (scripts/paokao-structures/penile-dorsal-nerve.mjs), last so earlier ids stay
   lateSpecs.push(...orbitalArteries(U, w));   // branches of the ophthalmic artery (its two terminal branches included), its terminal part and the infraorbital artery (schematic tubes, scripts/paokao-structures/orbital-arteries.mjs), last so earlier ids stay
   for (const s of [...specs, ...lateSpecs]) {
     const pieces = [];
