@@ -9,6 +9,7 @@ import {buildSchematics} from './lib/nerve-schematics.mjs';
 import {correctNerve} from './lib/nerve-corrections.mjs';
 import {clearBones} from './lib/nerve-bone-clearance.mjs';
 import {splitNerve} from './lib/nerve-split.mjs';
+import {trimNerve} from './lib/nerve-trim.mjs';
 const root=new URL('../',import.meta.url),out=new URL('public/models/stream/',root);
 fs.mkdirSync(out,{recursive:true});fs.mkdirSync(new URL('.sites-runtime/',root),{recursive:true});
 fs.copyFileSync(new URL('public/draco/draco_wasm_wrapper.js',root),new URL('.sites-runtime/nerve-draco.cjs',root));
@@ -33,12 +34,14 @@ for(const [i,node] of gltf.nodes.entries()){
   const status=decoder.DecodeBufferToMesh(buffer,mesh);if(!status.ok())throw Error(name+': '+status.error_msg());
   const values=new draco.DracoFloat32Array(),attribute=decoder.GetAttributeByUniqueId(mesh,ext.attributes.POSITION);
   decoder.GetAttributeFloatForAllPoints(mesh,attribute,values);
-  const positions=new Float32Array(mesh.num_points()*3),v=new Vector3();
+  let positions=new Float32Array(mesh.num_points()*3);const v=new Vector3();
   for(let k=0;k<mesh.num_points();k++){v.set(values.GetValue(k*3),values.GetValue(k*3+1),values.GetValue(k*3+2)).applyMatrix4(matrix(i));positions.set(v.toArray(),k*3);}
-  const indices=new Uint32Array(mesh.num_faces()*3),face=new draco.DracoInt32Array();
+  let indices=new Uint32Array(mesh.num_faces()*3);const face=new draco.DracoInt32Array();
   for(let k=0;k<mesh.num_faces();k++){decoder.GetFaceFromMesh(mesh,k,face);for(let j=0;j<3;j++)indices[k*3+j]=face.GetValue(j);}
   correctNerve(name,positions,indices);
   {const c=clearBones(positions,indices);if(c.inside)cleared.push({name,...c});}
+  // the pudendal nerve ends where it divides (scripts/lib/nerve-trim.mjs): its terminal branches are built as their own structures
+  {const t=trimNerve(name,positions,indices);if(t){positions=t.positions;indices=t.indices;}}
   // a nerve whose named branches are drawn in its own mesh (the facial nerve) keeps the trunk here; each branch becomes its own mesh at the end of the stream,
   // so the index of every other mesh stays as it was (scripts/lib/nerve-split.mjs)
   let positionsOut=positions,indicesOut=indices;
