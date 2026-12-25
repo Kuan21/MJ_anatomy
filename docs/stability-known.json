@@ -1264,11 +1264,6 @@
    "measure": 1,
    "reason": "mesh has pieces detached from its main body: source mesh or build leaves them behind; to be removed in the display-error fixes (stabilisation section 2)"
   },
-  "fragments|FJ2320-END": {
-   "name": "Left palmar metacarpal vein",
-   "measure": 1,
-   "reason": "mesh has pieces detached from its main body: source mesh or build leaves them behind; to be removed in the display-error fixes (stabilisation section 2)"
-  },
   "fragments|FJ2551": {
    "name": "Right puborectalis",
    "measure": 1,
@@ -1732,11 +1727,6 @@
   "penetration|FJ2232|FJ1532M": {
    "name": "Left dorsal scapular artery",
    "measure": 6.3,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2235-END|FJ3262": {
-   "name": "Left median cubital vein",
-   "measure": 5,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|FJ2250|FJ3237": {
