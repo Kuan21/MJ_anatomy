@@ -11,6 +11,8 @@ const VIEWS={
  kneeBack:V('knee-back',[sx*.075,.41,-.03],[0,0,-1],.45),kneeMedial:V('knee-medial',[sx*.07,.41,-.01],[-sx,0,0],.5),
  foot:V('foot-dorsum',[sx*.09,.03,.06],[0,.8,.6],.4),ankleMedial:V('ankle-medial',[sx*.07,.07,0],[-sx,.05,0],.35),
  lateral:V('lateral',[sx*.08,.5,.1],[sx,0,0],1.4),
+ // the superficial epigastric vein where it joins the great saphenous vein below the inguinal ligament: front and from medially, close
+ sevFront:V('sev-front',[sx*.04,.88,.04],[0,.1,1],.2),sevMedial:V('sev-medial',[sx*.04,.88,.04],[-sx*.7,.15,.7],.2),
  // motion mode: the posed limb sits where the page puts it (hip near y 0.99, knee near y 0.41 when the thigh hangs)
  poseHipLat:V('lateral',[sx*.08,1.0,.42],[sx,0,0],1.9),poseGroinMed:V('groin-medial',[sx*.08,.98,.08],[-sx,.15,.25],.6),
  poseKneeMed:V('knee-medial',[sx*.075,.53,-.08],[-sx,0,0],.6),poseKneeBack:V('knee-back',[sx*.075,.53,-.08],[0,.3,-1],.6),
@@ -36,6 +38,8 @@ const SETS=ipad?{
  const shoot=async(set,names)=>{for(const n of names){const v=VIEWS[n];
    await p.evaluate(([t,d,r])=>window.__mjView.look(t,d,r),[v.target,v.dir,v.d]);await p.waitForTimeout(5000);
    const name=`${tag}-${device}-${side}-${set}-${v.name}.png`;await p.screenshot({path:`${out}/${name}`});console.log('shot',name);}};
+ // ONLY=view,view: just these views, veins alone and with the muscles (a close-up asked for in review)
+ if(process.env.ONLY){const only=process.env.ONLY.split(',');await shoot('veins',only);await row('Muscles').locator('[role=switch]').click();await p.waitForTimeout(6000);await shoot('muscles',only);await b.close();return;}
  if(!process.env.POSES_ONLY){await shoot('veins',SETS.veins);
  await row('Muscles').locator('[role=switch]').click();await p.waitForTimeout(6000);
  await shoot('muscles',SETS.muscles);

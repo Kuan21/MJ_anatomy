@@ -4,6 +4,7 @@ import {gzipSync} from 'node:zlib';
 import ts from 'typescript';
 import {indicesOf, normalsOf, positionsOf} from './lib/stream-geometry.mjs';
 import {GROIN_PAIRS} from './lib/groin-weld.mjs';
+import {pointInside} from './lib/leg-centreline.mjs';
 const source=fs.readFileSync(new URL('../app/model-download.ts',import.meta.url),'utf8');
 const code=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText;
 const {decodeModelResponse,fetchModelBuffer,loadMissingChunks}=await import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`);
@@ -74,9 +75,13 @@ for(let i=0;i<atlas.parts.length;i++){
   // a vein of the leg rebuilt the same way along the centreline of its own atlas mesh (scripts/vessel-tubes/leg-vein-tubes.mjs) is held to the same checks
   assert.ok(before.system==='arterial'||before.system==='venous',`${before.name}: rebuilt leg vessel`);assert.ok(after.vertexCount>=100&&after.resweep,`${before.name}: rebuilt leg artery is a smooth tube`);
   const pos=positionsOf(delivered[after.chunk],after),idx=indicesOf(delivered[after.chunk],after);
-  // the femoral vein carries on into the external iliac vein at the groin, up its lumen (leg-vein-tubes.mjs, step 2b; the weld tube of the vessel-ends step does the same on the atlas femoral vein): its box reaches the boxes of that vein
-  const into=GROIN_PAIRS.find(([,f])=>f===before.name&&/vein/.test(f))?.[0],boxes=[before.bounds,...(into?atlas.parts.filter(p=>p.name===into).map(p=>p.bounds):[])];
-  for(let k=0;k<3;k++){let lo=Infinity,hi=-Infinity;for(let v=k;v<pos.length;v+=3){lo=Math.min(lo,pos[v]);hi=Math.max(hi,pos[v]);}assert.ok(lo>Math.min(...boxes.map(b=>b[0][k]))-.04&&hi<Math.max(...boxes.map(b=>b[1][k]))+.04,`${before.name}: rebuilt leg artery outside the source box`);}
+  // every vertex within 40 mm of the source box; the femoral vein alone carries on into the external iliac vein at the groin, up its lumen (leg-vein-tubes.mjs, step 2b; the weld tube of
+  // the vessel-ends step does the same on the atlas femoral vein): a vertex of it outside its own box must lie inside the delivered external iliac vein, not merely near it
+  const into=GROIN_PAIRS.find(([,f])=>f===before.name&&/vein/.test(f))?.[0];
+  const hosts=into?streamed.parts.filter(p=>p.name===into).map(p=>({pos:positionsOf(delivered[p.chunk],p),idx:indicesOf(delivered[p.chunk],p)})):[];
+  const inBox=v=>[0,1,2].every(k=>pos[v+k]>before.bounds[0][k]-.04&&pos[v+k]<before.bounds[1][k]+.04);
+  let outside=0;for(let v=0;v<pos.length;v+=3){if(inBox(v))continue;const p=[pos[v],pos[v+1],pos[v+2]];if(hosts.some(h=>pointInside(p,h)))continue;outside++;}
+  assert.equal(outside,0,`${before.name}: rebuilt leg vessel outside the source box (${outside} vertices)`);
   assert.ok(idx.every(v=>v<after.vertexCount),`${before.name}: index out of range`);continue;
  }
  if(after.resweep){
