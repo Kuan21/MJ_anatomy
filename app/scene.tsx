@@ -556,9 +556,11 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
   // Bone landmarks (tuberosities, tubercles, crests …) are patches lifted 0.3 mm off their bone and drawn in the bone colour: they get the same polygon offset as the lung marks, otherwise they fight the bone underneath and show as dotted, net-like patches.
   // They write no depth and are drawn after the anatomy in a fixed order (renderOrder 2, part order inside the batch): two marks on the same place (the pelvic brim and the
   // arcuate line on it) then draw one over the other instead of fighting (scripts/lib/stability-static.mjs skips mark–mark pairs for this reason).
-  {const mark=materialFor('skeletal');mark.polygonOffset=true;mark.polygonOffsetFactor=-2;mark.polygonOffsetUnits=-2;mark.depthWrite=false;mark.userData.mjDecal=true;mats.set('skeletal:mark',mark);}
+  // A bone or region mark is drawn in the transparent pass (still at full opacity), after the faded batches (renderOrder -1 < 2): a see-through part in front of it (its own faded host bone, a faded septum)
+  // then lies under it instead of washing it out. It still depth-tests against every solid part, so a solid bone in front still hides it.
+  {const mark=materialFor('skeletal');mark.polygonOffset=true;mark.polygonOffsetFactor=-2;mark.polygonOffsetUnits=-2;mark.depthWrite=false;mark.transparent=true;mark.userData.mjDecal=true;mats.set('skeletal:mark',mark);}
   // Marks on an organ surface (kind 'region': the apex of the bladder, the pectinate line …) are drawn like the bone marks, in their organ's system colour.
-  {const mark=materialFor('urinary');mark.polygonOffset=true;mark.polygonOffsetFactor=-2;mark.polygonOffsetUnits=-2;mark.depthWrite=false;mark.userData.mjDecal=true;mats.set('region:mark',mark);}
+  {const mark=materialFor('urinary');mark.polygonOffset=true;mark.polygonOffsetFactor=-2;mark.polygonOffsetUnits=-2;mark.depthWrite=false;mark.transparent=true;mark.userData.mjDecal=true;mats.set('region:mark',mark);}
   const renderBatches:{mesh:T.Mesh;fade:T.Mesh;parts:{index:number;offset:number;geometry:T.BufferGeometry}[];mask:string}[]=[];
   // Faded parts (the other side of a limb, the rib cage in the lung view, whatever hides a focused structure) are drawn by a twin of each batch with a see-through material: a smooth 30 % blend, not a dot pattern.
   const fadeMats=new Map<T.Material,T.MeshStandardMaterial>();

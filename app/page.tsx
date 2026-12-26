@@ -514,18 +514,21 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
    // mid-sagittal style opening (nasal cavity), seen from the other half (lookOf): the skin and face muscles of the shown side are hidden; the septum is faded, or, when the septum itself is the question, kept and the lateral wall faded
    const open=def.openSide,nearSide=spaceSides[0],septumPicked=!!open&&!!spaceItem&&open.septum.includes(spaceItem);
    const nearHide=open?scope.filter(id=>{const p=parts.get(id);if(!p)return false;const nm=p.name.toLowerCase(),onNear=anatomicalSide(p)===nearSide;return onNear&&open.hideSystems.includes(p.system);}):[];
-   const openFade=open?[...new Set(shown0.filter(id=>{const nm=(parts.get(id)?.name??'').toLowerCase();return nm==='nasal mucosa'||(septumPicked?open.wall.test(nm):open.septumRe.test(nm));}))]:[];
-   const hidden=new Set(nearHide.filter(id=>!(septumPicked&&openFade.includes(id)))),shown=shown0.filter(id=>!hidden.has(id));
+   // the mucosa lines both faces (septum and lateral wall), so from the midline it would lie as a double layer over the conchae: it is left out until it is the item picked, then drawn faded
+   const mucosaPicked=!!open&&spaceItem==='Nasal mucosa',mucosa=open?shown0.filter(id=>(parts.get(id)?.name??'').toLowerCase()==='nasal mucosa'):[];
+   const openFade=open?[...new Set(shown0.filter(id=>{const nm=(parts.get(id)?.name??'').toLowerCase();return (mucosaPicked&&nm==='nasal mucosa')||(septumPicked?open.wall.test(nm):open.septumRe.test(nm));}))]:[];
+   const hidden=new Set([...nearHide.filter(id=>!(septumPicked&&openFade.includes(id))),...(mucosaPicked?[]:mucosa)]),shown=shown0.filter(id=>!hidden.has(id));
    const bones=def.openView?[]:scope.filter(id=>parts.get(id)?.system==='skeletal'&&!hidden.has(id)),lifted=spaceRoofOn?[]:roofIds;
    const around=spaceSurround?scope.filter(id=>!lifted.includes(id)&&!hidden.has(id)&&!(open&&['nervous','arterial','venous'].includes(parts.get(id)?.system??''))):[];
    const focus=[...new Set([...shown,...bones,...around])],faded=[...new Set([...(spaceSurround?around.filter(id=>!shown.includes(id)&&!bones.includes(id)):[]),...openFade,...(open?bones.filter(id=>!shown.includes(id)):[])])];
    const range=rangesOf(def,spaceSides),nerves=[...new Set(rows.filter(r=>r.role!=='roof'||spaceRoofOn).flatMap(r=>r.nerves))];
-   const labels=rows.filter(r=>r.ids.length||r.nerves.length).map(r=>({key:`${r.role}:${r.item.en}`,text:`${r.item.en} ${r.item.zh} — ${spaceRoleText(r.item,r.role)}`,ids:r.ids,nerves:r.nerves,content:false,color:colorOf(r.system)}));
+   const labels=rows.filter(r=>r.ids.length||r.nerves.length).map(r=>({key:`${r.role}:${r.item.en}`,text:`${r.item.en} ${r.item.zh} — ${spaceRoleText(r.item,r.role)}`,ids:r.ids,nerves:r.nerves,content:false,color:colorOf(open?.markSystem&&r.ids.some(id=>{const k=(parts.get(id) as {kind?:string}|undefined)?.kind;return k==='landmark'||k==='region';})?open.markSystem as SystemId:r.system)}));
    const roofs=lifted.length&&range[0]?[{ids:lifted,color:colorOf(rows.find(r=>r.role==='roof'&&r.ids.length)?.system??'muscular'),c:range[0].c,r:def.r,dir:lookOf(def,spaceSides[0])}]:undefined;
    // a surface mark listed as a part of the region (the superior and middle nasal conchae on the ethmoid) is a decal, drawn only while picked, hovered or tinted:
-   // it gets the colour of its system so it shows solid, also on a faded host bone (the ethmoid is faded with the septum, its conchae stay solid)
+   // it gets the colour of its system (or the region's markSystem: the superior and middle conchae take the colour of the inferior concha, so the three read as one set and show on the bone) so it shows solid, also on a faded host bone
    const marks=shown.filter(id=>{const k=(parts.get(id) as {kind?:string}|undefined)?.kind;return k==='landmark'||k==='region';});
-   const markTint=[...new Set(marks.map(id=>parts.get(id)!.system))].map(sys=>({ids:marks.filter(id=>parts.get(id)!.system===sys),color:colorOf(sys)}));
+   const markSys=(id:string)=>(open?.markSystem as SystemId|undefined)??parts.get(id)!.system;
+   const markTint=[...new Set(marks.map(markSys))].map(sys=>({ids:marks.filter(id=>markSys(id)===sys),color:colorOf(sys)}));
    return{ids:shown,nerves,focus,faded,markTint,systems:[...new Set(shown.map(id=>parts.get(id)?.system).filter(Boolean))] as SystemId[],range,rangeIds:[] as string[],contentIds:[] as string[],labels,outlines:undefined,solid:true,roofs};
   }
   const all=[...spaceItems.boundaries,...spaceItems.contents],picked=all.find(x=>x.item.en===spaceItem&&x.item.zh);
