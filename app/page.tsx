@@ -497,7 +497,9 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
  /** outline of a space on each side shown: its edges as vertex references, coloured like the labels of the boundaries that form them */
  const outlinesOf=(def:SpaceDef,sides:Side[])=>{const shape=SPACE_SHAPES[def.id],data=(SPACE_SHAPE_DATA as unknown as Record<string,Partial<Record<Side,{chains:{edge:number;refs:OutlineRef[]}[];apex?:OutlineRef}>>>)[def.id];if(!shape||!data)return undefined;const out=sides.map(sd=>{const d=data[sd];return d?{fill:shape.fill,chains:d.chains.map(c=>({color:SHAPE_COLORS[shape.edges[c.edge]!.color],refs:c.refs})),apex:d.apex}:null;}).filter((x):x is NonNullable<typeof x>=>!!x);return out.length?out:undefined;};
  const edgeColorOf=(def:SpaceDef,en:string)=>{const shape=SPACE_SHAPES[def.id],edge=shape?.edges.find(e=>e.items.includes(en));return edge?SHAPE_COLORS[edge.color]:undefined;};
- const lookOf=(def:SpaceDef,sd:Side):[number,number,number]=>[def.look[0]*(sd==='left'?1:-1),def.look[1],def.look[2]];
+ // an opened space (the nasal cavity) is seen like a mid-sagittal section: from the other half, through the faded septum, onto the medial face of the lateral wall,
+ // where the superior, middle and inferior conchae, the meatuses and the sphenoethmoidal recess are (the conchae of the ethmoid are marks on that medial face: seen from outside they are hidden)
+ const lookOf=(def:SpaceDef,sd:Side):[number,number,number]=>[def.look[0]*(sd==='left'?1:-1)*(def.openSide?-1:1),def.look[1],def.look[2]];
  const spaceView=useMemo(()=>{
   if(!atlas||!spaceItems)return null;
   if(spaceItems.def.solid){
@@ -509,9 +511,9 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
    const roofIds=[...new Set(rows.filter(r=>r.role==='roof').flatMap(r=>r.ids))],shown0=[...new Set(rows.filter(r=>r.role!=='roof'||spaceRoofOn).flatMap(r=>r.ids))];
    const anchor=parts.get(rows.flatMap(r=>r.ids)[0]??''),bodyRegion=anchor?anatomicalRegion(anchor):undefined;
    const scope=bodyRegion?atlas.parts.filter(p=>anatomicalRegion(p)===bodyRegion&&(spaceSides.includes(anatomicalSide(p) as Side)||anatomicalSide(p)==='midline')&&REGIONAL_VISIBLE.includes(p.system)).map(p=>p.id):[];
-   // mid-sagittal style opening (nasal cavity): the near side's skin, face muscles, nasal bone and maxilla are hidden; the septum is faded, or, when the septum itself is the question, kept and the lateral wall faded
+   // mid-sagittal style opening (nasal cavity), seen from the other half (lookOf): the skin and face muscles of the shown side are hidden; the septum is faded, or, when the septum itself is the question, kept and the lateral wall faded
    const open=def.openSide,nearSide=spaceSides[0],septumPicked=!!open&&!!spaceItem&&open.septum.includes(spaceItem);
-   const nearHide=open?scope.filter(id=>{const p=parts.get(id);if(!p)return false;const nm=p.name.toLowerCase(),onNear=anatomicalSide(p)===nearSide;return onNear&&(open.hideSystems.includes(p.system)||(!septumPicked&&open.hide.test(nm)));}):[];
+   const nearHide=open?scope.filter(id=>{const p=parts.get(id);if(!p)return false;const nm=p.name.toLowerCase(),onNear=anatomicalSide(p)===nearSide;return onNear&&open.hideSystems.includes(p.system);}):[];
    const openFade=open?[...new Set(shown0.filter(id=>{const nm=(parts.get(id)?.name??'').toLowerCase();return nm==='nasal mucosa'||(septumPicked?open.wall.test(nm):open.septumRe.test(nm));}))]:[];
    const hidden=new Set(nearHide.filter(id=>!(septumPicked&&openFade.includes(id)))),shown=shown0.filter(id=>!hidden.has(id));
    const bones=def.openView?[]:scope.filter(id=>parts.get(id)?.system==='skeletal'&&!hidden.has(id)),lifted=spaceRoofOn?[]:roofIds;
