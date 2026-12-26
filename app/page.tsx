@@ -497,7 +497,9 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
  /** outline of a space on each side shown: its edges as vertex references, coloured like the labels of the boundaries that form them */
  const outlinesOf=(def:SpaceDef,sides:Side[])=>{const shape=SPACE_SHAPES[def.id],data=(SPACE_SHAPE_DATA as unknown as Record<string,Partial<Record<Side,{chains:{edge:number;refs:OutlineRef[]}[];apex?:OutlineRef}>>>)[def.id];if(!shape||!data)return undefined;const out=sides.map(sd=>{const d=data[sd];return d?{fill:shape.fill,chains:d.chains.map(c=>({color:SHAPE_COLORS[shape.edges[c.edge]!.color],refs:c.refs})),apex:d.apex}:null;}).filter((x):x is NonNullable<typeof x>=>!!x);return out.length?out:undefined;};
  const edgeColorOf=(def:SpaceDef,en:string)=>{const shape=SPACE_SHAPES[def.id],edge=shape?.edges.find(e=>e.items.includes(en));return edge?SHAPE_COLORS[edge.color]:undefined;};
- const lookOf=(def:SpaceDef,sd:Side):[number,number,number]=>[def.look[0]*(sd==='left'?1:-1),def.look[1],def.look[2]];
+ // an opened space (the nasal cavity) is seen like a mid-sagittal section: from the other half, through the faded septum, onto the medial face of the lateral wall,
+ // where the superior, middle and inferior conchae, the meatuses and the sphenoethmoidal recess are (the conchae of the ethmoid are marks on that medial face: seen from outside they are hidden)
+ const lookOf=(def:SpaceDef,sd:Side):[number,number,number]=>[def.look[0]*(sd==='left'?1:-1)*(def.openSide?-1:1),def.look[1],def.look[2]];
  const spaceView=useMemo(()=>{
   if(!atlas||!spaceItems)return null;
   if(spaceItems.def.solid){
@@ -509,18 +511,22 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
    const roofIds=[...new Set(rows.filter(r=>r.role==='roof').flatMap(r=>r.ids))],shown0=[...new Set(rows.filter(r=>r.role!=='roof'||spaceRoofOn).flatMap(r=>r.ids))];
    const anchor=parts.get(rows.flatMap(r=>r.ids)[0]??''),bodyRegion=anchor?anatomicalRegion(anchor):undefined;
    const scope=bodyRegion?atlas.parts.filter(p=>anatomicalRegion(p)===bodyRegion&&(spaceSides.includes(anatomicalSide(p) as Side)||anatomicalSide(p)==='midline')&&REGIONAL_VISIBLE.includes(p.system)).map(p=>p.id):[];
-   // mid-sagittal style opening (nasal cavity): the near side's skin, face muscles, nasal bone and maxilla are hidden; the septum is faded, or, when the septum itself is the question, kept and the lateral wall faded
+   // mid-sagittal style opening (nasal cavity), seen from the other half (lookOf): the skin and face muscles of the shown side are hidden; the septum is faded, or, when the septum itself is the question, kept and the lateral wall faded
    const open=def.openSide,nearSide=spaceSides[0],septumPicked=!!open&&!!spaceItem&&open.septum.includes(spaceItem);
-   const nearHide=open?scope.filter(id=>{const p=parts.get(id);if(!p)return false;const nm=p.name.toLowerCase(),onNear=anatomicalSide(p)===nearSide;return onNear&&(open.hideSystems.includes(p.system)||(!septumPicked&&open.hide.test(nm)));}):[];
+   const nearHide=open?scope.filter(id=>{const p=parts.get(id);if(!p)return false;const nm=p.name.toLowerCase(),onNear=anatomicalSide(p)===nearSide;return onNear&&open.hideSystems.includes(p.system);}):[];
    const openFade=open?[...new Set(shown0.filter(id=>{const nm=(parts.get(id)?.name??'').toLowerCase();return nm==='nasal mucosa'||(septumPicked?open.wall.test(nm):open.septumRe.test(nm));}))]:[];
    const hidden=new Set(nearHide.filter(id=>!(septumPicked&&openFade.includes(id)))),shown=shown0.filter(id=>!hidden.has(id));
    const bones=def.openView?[]:scope.filter(id=>parts.get(id)?.system==='skeletal'&&!hidden.has(id)),lifted=spaceRoofOn?[]:roofIds;
    const around=spaceSurround?scope.filter(id=>!lifted.includes(id)&&!hidden.has(id)&&!(open&&['nervous','arterial','venous'].includes(parts.get(id)?.system??''))):[];
-   const focus=[...new Set([...shown,...bones,...around])],faded=[...new Set([...(spaceSurround?around.filter(id=>!shown.includes(id)&&!bones.includes(id)):[]),...openFade])];
+   const focus=[...new Set([...shown,...bones,...around])],faded=[...new Set([...(spaceSurround?around.filter(id=>!shown.includes(id)&&!bones.includes(id)):[]),...openFade,...(open?bones.filter(id=>!shown.includes(id)):[])])];
    const range=rangesOf(def,spaceSides),nerves=[...new Set(rows.filter(r=>r.role!=='roof'||spaceRoofOn).flatMap(r=>r.nerves))];
    const labels=rows.filter(r=>r.ids.length||r.nerves.length).map(r=>({key:`${r.role}:${r.item.en}`,text:`${r.item.en} ${r.item.zh} — ${spaceRoleText(r.item,r.role)}`,ids:r.ids,nerves:r.nerves,content:false,color:colorOf(r.system)}));
    const roofs=lifted.length&&range[0]?[{ids:lifted,color:colorOf(rows.find(r=>r.role==='roof'&&r.ids.length)?.system??'muscular'),c:range[0].c,r:def.r,dir:lookOf(def,spaceSides[0])}]:undefined;
-   return{ids:shown,nerves,focus,faded,systems:[...new Set(shown.map(id=>parts.get(id)?.system).filter(Boolean))] as SystemId[],range,rangeIds:[] as string[],contentIds:[] as string[],labels,outlines:undefined,solid:true,roofs};
+   // a surface mark listed as a part of the region (the superior and middle nasal conchae on the ethmoid) is a decal, drawn only while picked, hovered or tinted:
+   // it gets the colour of its system so it shows solid, also on a faded host bone (the ethmoid is faded with the septum, its conchae stay solid)
+   const marks=shown.filter(id=>{const k=(parts.get(id) as {kind?:string}|undefined)?.kind;return k==='landmark'||k==='region';});
+   const markTint=[...new Set(marks.map(id=>parts.get(id)!.system))].map(sys=>({ids:marks.filter(id=>parts.get(id)!.system===sys),color:colorOf(sys)}));
+   return{ids:shown,nerves,focus,faded,markTint,systems:[...new Set(shown.map(id=>parts.get(id)?.system).filter(Boolean))] as SystemId[],range,rangeIds:[] as string[],contentIds:[] as string[],labels,outlines:undefined,solid:true,roofs};
   }
   const all=[...spaceItems.boundaries,...spaceItems.contents],picked=all.find(x=>x.item.en===spaceItem&&x.item.zh);
   const full=[...new Set(spaceHits.flatMap(h=>h.highlight))],fullNerves=[...new Set(spaceHits.flatMap(h=>h.nerves))];
@@ -566,7 +572,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
  // With 另一側淡化 the hidden side stays in the scene, faded: the scene draws the ids in fadedParts see-through. Nerves and schematic veins of the other side stay hidden.
  const fadedSide=useMemo(()=>{if(!atlas||!fadeOther||studySide==='both'||!state.focusParts)return null;if(regionSets)return regionSets.other;if(topRegion!=='upper'&&topRegion!=='lower')return null;const other=studySide==='left'?'right':'left';return motionRegionIds(topRegion).filter(id=>{const p=parts.get(id);return !!p&&p.system!=='integumentary'&&anatomicalSide(p)===other;});},[atlas,fadeOther,studySide,topRegion,regionSets,!!state.focusParts]);// eslint-disable-line react-hooks/exhaustive-deps
  const mergedFocus=useMemo(()=>fadedSide&&state.focusParts?[...state.focusParts,...fadedSide]:state.focusParts,[fadedSide,state.focusParts]);
- const baseSceneState=spaceView?{...state,focusParts:spaceView.focus,fadedParts:spaceView.faded,highlightNerves:spaceView.nerves,spaceRange:spaceView.range,spaceRangeIds:spaceView.rangeIds,spaceOutlines:spaceView.outlines,spaceContentIds:spaceView.contentIds,spaceLabels:spaceView.labels,spaceSolid:spaceView.solid||undefined,spaceSurround:spaceView.solid?spaceSurround:undefined,spaceRoofs:spaceView.roofs,visible:[...new Set([...state.visible,...REGIONAL_VISIBLE])]}:fadedSide?{...state,focusParts:mergedFocus,fadedParts:[...(state.fadedParts??[]),...fadedSide]}:state;
+ const baseSceneState=spaceView?{...state,focusParts:spaceView.focus,fadedParts:spaceView.faded,highlightNerves:spaceView.nerves,spaceRange:spaceView.range,spaceRangeIds:spaceView.rangeIds,spaceOutlines:spaceView.outlines,spaceContentIds:spaceView.contentIds,spaceLabels:spaceView.labels,spaceSolid:spaceView.solid||undefined,spaceSurround:spaceView.solid?spaceSurround:undefined,...(spaceView.markTint?.length?{lungTint:[...(state.lungTint??[]),...spaceView.markTint]}:{}),spaceRoofs:spaceView.roofs,nerveFilter:spaceView.solid&&SPACES.find(x=>x.id===spaceId)?.openSide?(()=>false):state.nerveFilter,visible:[...new Set([...state.visible,...REGIONAL_VISIBLE])]}:fadedSide?{...state,focusParts:mergedFocus,fadedParts:[...(state.fadedParts??[]),...fadedSide]}:state;
  // Selecting the hilum also lights the real meshes that enter it (bronchus orange, pulmonary artery red, pulmonary veins blue), so their arrangement can be read off the model.
  const hilumRoot=lungLabelRows.length&&chosen&&/^hilum of (?:left|right) lung$/i.test(chosen.name)&&atlas&&lungSide!=='both'?lungHilumRoot(atlas,lungSide):null;
  const hilumIds=hilumRoot?[...hilumRoot.bronchus,...hilumRoot.artery,...hilumRoot.veins]:[];
