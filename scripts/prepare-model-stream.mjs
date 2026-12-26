@@ -91,7 +91,7 @@ for(const part of atlas.parts){
  }
  else if(legTubes.has(part.id)||legVeinTubes.has(part.id)){
   const t=legTubes.get(part.id)??legVeinTubes.get(part.id);
-  positions=Buffer.from(t.positions.buffer);normals=Buffer.from(packedNormals(t.positions,t.indices).buffer);indices=Buffer.from(t.indices.buffer);part.vertexCount=t.positions.length/3;part.indexCount=t.indices.length;part.bounds=boundsOf(t.positions);part.smoothed=true;part.resweep=true;part.legTube=true;delete part.groinCut;delete part.groinPlane;smoothedParts++;legTubeParts++;resweepEnds[part.id]={ends:(t.paths??[t.path]).flatMap(q=>[q[0],q[q.length-1]]),path:t.path,leg:true,tol:.0045};
+  positions=Buffer.from(t.positions.buffer);normals=Buffer.from(packedNormals(t.positions,t.indices).buffer);indices=Buffer.from(t.indices.buffer);part.vertexCount=t.positions.length/3;part.indexCount=t.indices.length;part.bounds=boundsOf(t.positions);part.smoothed=true;part.resweep=true;part.legTube=true;delete part.groinCut;delete part.groinPlane;smoothedParts++;legTubeParts++;resweepEnds[part.id]={ends:t.ends??(t.paths??[t.path]).flatMap(q=>[q[0],q[q.length-1]]),path:t.path,leg:true,tol:.0045};
  }
  else if(smoothed(part)&&RESWEEP_VESSELS.test(part.name)&&(()=>{
   const f32=new Float32Array(positions.buffer.slice(positions.byteOffset,positions.byteOffset+positions.length)),u32=new Uint32Array(indices.buffer.slice(indices.byteOffset,indices.byteOffset+indices.length));

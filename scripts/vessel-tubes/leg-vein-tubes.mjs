@@ -32,7 +32,7 @@ export const VEINS = [
   {name: 'anterior tibial vein', into: ['anterior tibial vein', 'popliteal vein']},   // the atlas's short piece at the knee (the recurrent vein along the lateral condyle) drains into the long one
   {name: 'posterior tibial vein', into: ['popliteal vein']},
   {name: 'fibular vein', into: ['posterior tibial vein', 'popliteal vein']},
-  {pattern: /^Dorsal venous arch of (left|right) foot$/, into: ['great saphenous vein', 'small saphenous vein']},
+  {pattern: /^Dorsal venous arch of (left|right) foot$/, into: ['great saphenous vein', 'small saphenous vein'], both: true},
   {name: 'dorsal metatarsal vein', into: ['dorsal venous arch'], set: true},
   {pattern: /^Plantar venous arch of (left|right) foot$/, into: ['posterior tibial vein']},
   {pattern: /^Tributary of (left|right) plantar venous arch$/, into: ['plantar venous arch'], set: true},
@@ -452,6 +452,10 @@ export function buildLegVeinTubes({world = leanWorld(), report = null} = {}) {
   //   - the drained end is no thicker than 0.8 of the receiving vein, so its rounded cap stays behind the receiving wall.
   // Free ends that reach nothing stay rounded tips.
   const recv = tv => tv.groinFrom ? tv.P.slice(0, tv.groinFrom) : tv.P;   // where another vein may join: not on the groin carry-on of the femoral vein
+  // where a drained end that reaches its vein directly (no bridge; not the small veins of a set) is carried to: as recv, less the last 5 mm at a free end of the receiving vein, so an end that joins at that end
+  // (the anterior tibial vein at the lower end of the popliteal vein, which it forms with the posterior tibial vein) lies inside the receiving lumen, not against its rounded cap
+  const AIM_IN = .005, trimEnd = P => { let run = 0, k = 0; while (k < P.length - 2 && run < AIM_IN) { run += dist(P[k], P[k + 1]); k++; } return P.slice(k); };
+  const aimOn = tv => { const P = recv(tv); if (lineLen(P.map(c => ({c}))) < .03) return P; const a = trimEnd(P); return tv.groinFrom ? a : trimEnd(a.slice().reverse()).reverse(); };
   const BRIDGE = .06, drained = [], hard = {Left: solidsBySide.Left.list, Right: solidsBySide.Right.list};
   for (const x of lines.values()) {
     // a piece may drain into another mesh of its own name only when that one is longer (the main vein, not the short piece beside it)
@@ -459,8 +463,12 @@ export function buildLegVeinTubes({world = leanWorld(), report = null} = {}) {
     const others = (x.spec.into ?? []).flatMap(b => byBase(x.side, b)).filter(t => t !== x && (t.base !== x.base || total(t) > total(x))).flatMap(t => t.vessels.filter(tv => !tv.branch).map(tv => ({t, tv})));
     for (const v of x.vessels) {
       // a branch of the mesh's own tree starts on the vessel it leaves (same mesh); any other vessel drains into the veins named for it
-      const cands = v.branch ? x.vessels.filter(o => o !== v && !o.branch).map(tv => ({t: x, tv})) : others, ends = v.branch ? [v.atStart ? 0 : v.P.length - 1] : [0, v.P.length - 1];
+      const cands = v.branch ? x.vessels.filter(o => o !== v && !o.branch).map(tv => ({t: x, tv})) : others;
       if (!cands.length) continue;
+      // which ends may drain: a branch its junction end; a vein that drains at both ends (`both`: the dorsal venous arch, medially into the great and laterally into the small saphenous vein) each end in turn; any other the nearer end
+      const plans = v.branch ? [v.atStart ? 'start' : 'end'] : x.spec.both ? ['start', 'end'] : ['either'];
+      for (const plan of plans) {
+      const ends = plan === 'start' ? [0] : plan === 'end' ? [v.P.length - 1] : [0, v.P.length - 1];
       let best = null;
       for (const which of ends) for (const {t, tv} of cands) { const n = nearestOnPath(recv(tv), v.P[which]), rT = tv.R[Math.min(tv.R.length - 1, n.i)], gap = n.d - rT; if (!best || gap < best.gap) best = {which, t, tv, n, gap, rT}; }
       if (process.env.LEG_VEIN_LOG) console.log(`into ${x.name}${v.branch ? ' (branch)' : ''} -> ${best?.t.name}: gap ${(best?.gap * 1e3).toFixed(1)} mm`);
@@ -469,19 +477,20 @@ export function buildLegVeinTubes({world = leanWorld(), report = null} = {}) {
       const rr = Math.min(v.R[best.which], best.rT * .8);
       if (best.gap > INTO_REACH) {
         // aim a little beyond the end along its own direction, onto the receiving centreline
-        const aim = clearOnPath(recv(best.tv), add(end, mul(tOut, Math.min(.02, best.gap * .5))), rr, hard[x.side]), T = aim.q, tvT = unit(sub(best.tv.P[aim.i + 1], best.tv.P[aim.i])), dT = dot(tvT, tOut) >= 0 ? tvT : mul(tvT, -1);
+        const aimP = recv(best.tv), aim = clearOnPath(aimP, add(end, mul(tOut, Math.min(.02, best.gap * .5))), rr, hard[x.side]), T = aim.q, tvT = unit(sub(aimP[Math.min(aimP.length - 1, aim.i + 1)], aimP[Math.min(aimP.length - 2, aim.i)])), dT = dot(tvT, tOut) >= 0 ? tvT : mul(tvT, -1);
         const h = dist(end, T) * .45, c1 = add(end, mul(tOut, h)), c2 = sub(T, mul(dT, h)), n = Math.max(3, Math.round(dist(end, T) / .003)), bridge = [];
         for (let k = 1; k <= n; k++) { const s = k / n, u = 1 - s; bridge.push([0, 1, 2].map(a => u * u * u * end[a] + 3 * u * u * s * c1[a] + 3 * u * s * s * c2[a] + s * s * s * T[a])); }
         const rb = bridge.map((_, k) => v.R[best.which] + (rr - v.R[best.which]) * ((k + 1) / n));
         if (atStart) { v.P = [...bridge.reverse(), ...v.P]; v.R = [...rb.reverse(), ...v.R]; } else { v.P = [...v.P, ...bridge]; v.R = [...v.R, ...rb]; }
       } else {
-        const tgt = clearOnPath(recv(best.tv), best.n.q, rr, hard[x.side]).q, off = sub(tgt, end), fadeLen = Math.max(.015, dist(tgt, end) * 2), order = atStart ? v.P.map((_, i) => i) : v.P.map((_, i) => v.P.length - 1 - i);
+        const tgt = clearOnPath(x.spec.set || best.t.spec.set ? recv(best.tv) : aimOn(best.tv), best.n.q, rr, hard[x.side]).q, off = sub(tgt, end), fadeLen = Math.max(.015, dist(tgt, end) * 2), order = atStart ? v.P.map((_, i) => i) : v.P.map((_, i) => v.P.length - 1 - i);
         let run = 0; order.forEach((idx, k) => { if (k) run += dist(v.P[idx], v.P[order[k - 1]]); const wgt = Math.cos(Math.min(1, run / fadeLen) * Math.PI / 2); v.P[idx] = add(v.P[idx], mul(off, wgt)); });
         order.slice(0, 6).forEach((idx, k) => { v.R[idx] = rr + (v.R[idx] - rr) * (k / 6); });
       }
       // smooth the bend once more, with the drained end held on the receiving centreline
       const keep = new Set([atStart ? 0 : v.P.length - 1]); v.P = smoothLine(v.P, 6, keep);
       drained.push({v, tv: best.tv, atStart, vein: x.name, id: x.id, into: best.t.name, gapMm: +(best.gap * 1e3).toFixed(1), bridged: best.gap > INTO_REACH});
+      }
     }
   }
   // 3b. second pass off the bones and muscles (see clearPass), after the drained ends were carried into their veins: every end that drains, every chain joint and every point where another vein drains in stays put
@@ -505,9 +514,16 @@ export function buildLegVeinTubes({world = leanWorld(), report = null} = {}) {
   }
   for (const x of lines.values()) {
     if (done.has(x.id)) continue;
-    const pos = [], idx = [], paths = [];
-    for (const v of x.vessels) { const m = sweepChain([{path: v.P, rad: v.R}], {sides: SIDES_N, per: 1})[0], base = pos.length / 3; for (const q of m.positions) pos.push(q); for (const q of m.indices) idx.push(q + base); paths.push(m.path); }
-    out.set(x.id, {positions: Float32Array.from(pos), indices: Uint32Array.from(idx), path: paths[0], paths, name: x.name, side: x.side, set: x.vessels.length > 1});
+    const pos = [], idx = [], paths = [], ends = [];
+    for (const v of x.vessels) {
+      const m = sweepChain([{path: v.P, rad: v.R}], {sides: SIDES_N, per: 1})[0], base = pos.length / 3; for (const q of m.positions) pos.push(q); for (const q of m.indices) idx.push(q + base); paths.push(m.path);
+      // the free ends only: a branch of the mesh's own tree starts inside the vessel it leaves (same structure), so that end is a junction, not an end of the structure
+      const q = m.path, a = q[0], b = q[q.length - 1];
+      if (!v.branch) { ends.push(a, b); continue; }
+      const near = p => Math.min(...x.vessels.filter(o => o !== v && !o.branch).flatMap(o => o.P.map(c => dist(c, p))));
+      ends.push(near(a) < near(b) ? b : a);
+    }
+    out.set(x.id, {positions: Float32Array.from(pos), indices: Uint32Array.from(idx), path: paths[0], paths, ends, name: x.name, side: x.side, set: x.vessels.length > 1});
   }
   if (report) for (const x of lines.values()) report.push({id: x.id, name: x.name, tubes: x.vessels.length, joins: x.vessels.flatMap(v => v.joins.map(g => +(g * 1e3).toFixed(1))), dropped: x.vessels.reduce((s, v) => s + v.dropped, 0), drained: drained.filter(d => d.id === x.id).map(({v, ...d}) => d), cleared: cleared.filter(c => c.id === x.id).map(() => 'pushed')});
   return out;

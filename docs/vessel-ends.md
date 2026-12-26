@@ -1,14 +1,14 @@
 # 血管末端審核
 
-共檢查 7936 個血管末端（動脈與靜脈；每個血管網格的各分支尖端）。
+共檢查 7927 個血管末端（動脈與靜脈；每個血管網格的各分支尖端）。
 
 | 處理 | 數量 | 說明 |
 | --- | ---: | --- |
-| 原本已相連 | 2790 | 末端接到同類型的上游或分支血管，不處理 |
+| 原本已相連 | 2785 | 末端接到同類型的上游或分支血管，不處理 |
 | 補接（connector） | 430 | 12 mm 內有同類型血管，加一條細而彎的連接管，接回母血管 |
-| 樣條橋接（bridge） | 90 | 上肢與下肢：下一段血管距離大於本段管徑一半者，加一條口徑漸變的樣條連接管（半徑由本段漸變到下一段），取代簡單連接管 |
+| 樣條橋接（bridge） | 89 | 上肢與下肢：下一段血管距離大於本段管徑一半者，加一條口徑漸變的樣條連接管（半徑由本段漸變到下一段），取代簡單連接管 |
 | 漸細（fade） | 2273 | 半徑 1.8 mm 以下的小血管，真實解剖上止於肌肉、器官或筋膜；末端收成尖端，資料卡註明「末端逐漸變細，進入周圍組織」 |
-| 進入器官／其他（enters） | 2353 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
+| 進入器官／其他（enters） | 2350 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
 
 ## 補接與未處理清單
 
@@ -107,7 +107,6 @@
 | Posterior segmental branch of left renal artery (FJ2054) | gap × 1 | 1.6 | 3.4 | 6.2 |
 | Posterior segmental branch of left renal artery (FJ2054) | enters × 3 | 2 | 2.6 | 2 |
 | Deep dorsal vein of penis (FJ2056) | enters × 2 | 0 | 4.5 | 0.6 |
-| Dorsal venous arch of left foot (FJ2059) | enters × 1 | 0 | 3 | 5.8 |
 | Left anterior tibial recurrent artery (FJ2066) | enters × 2 | 0 | 2.6 | 0.8 |
 | Left lateral circumflex femoral artery (FJ2078) | enters × 1 | 0 | 25.1 | 0.5 |
 | Left medial superior genicular artery (FJ2083) | enters × 1 | 0 | 3.3 | 5.2 |
@@ -131,13 +130,13 @@
 | Right genicular vein (FJ2182) | enters × 1 | 0 | 3.5 | 2.6 |
 | Left anterior tibial vein (FJ2183) | enters × 1 | 0 | 21.8 | 0.6 |
 | Set of left dorsal digital veins (FJ2185) | enters × 1 | 0 | 7.1 | 1.1 |
-| Left lateral circumflex femoral vein (FJ2188) | enters × 3 | 0 | 12 | 0.4 |
+| Left lateral circumflex femoral vein (FJ2188) | enters × 2 | 0 | 12 | 0.4 |
 | Left fibular vein (FJ2190) | enters × 2 | 0 | 13.1 | 0.2 |
 | Set of right perforating veins (FJ2192) | enters × 1 | 0 | 11.8 | 11.2 |
 | Right anterior tibial vein (FJ2193) | enters × 1 | 0 | 21.8 | 0.3 |
 | Right fibular artery (FJ2197) | enters × 1 | 0 | 28.4 | 0.1 |
 | Set of right dorsal digital veins (FJ2198) | enters × 1 | 0 | 7.8 | 0.9 |
-| Right lateral circumflex femoral vein (FJ2201) | enters × 3 | 0 | 11.9 | 0.1 |
+| Right lateral circumflex femoral vein (FJ2201) | enters × 2 | 0 | 11.9 | 0.1 |
 | Set of plantar digital arteries proper (FJ2205) | enters × 1 | 0 | 13.1 | 2.5 |
 | Superficial dorsal vein of penis (FJ2208) | enters × 1 | 0 | 2.9 | 0.7 |
 | Left anterior circumflex humeral artery (FJ2212) | enters × 5 | 2.6 | 3.6 | 1 |

@@ -1566,12 +1566,12 @@
   },
   "penetration|FJ2183|FJ1439M": {
    "name": "Left anterior tibial vein",
-   "measure": 7.6,
+   "measure": 7.5,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|FJ2193|FJ1439": {
    "name": "Right anterior tibial vein",
-   "measure": 7,
+   "measure": 6.9,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|FJ2212-END|FJ3262": {

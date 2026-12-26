@@ -127,6 +127,9 @@
   "Left anterior tibial artery": [
    "Left popliteal artery"
   ],
+  "Left anterior tibial vein": [
+   "Left popliteal vein"
+  ],
   "Left anterior ulnar recurrent artery": [
    "Left ulnar artery"
   ],
@@ -339,7 +342,7 @@
    "Left posterior tibial artery"
   ],
   "Left lateral plantar vein": [
-   "Left posterior tibial vein"
+   "Left lateral plantar artery"
   ],
   "Left lateral root of median nerve": [
    "Left lateral cord of brachial plexus"
@@ -695,6 +698,9 @@
   "Right anterior tibial artery": [
    "Right popliteal artery"
   ],
+  "Right anterior tibial vein": [
+   "Right popliteal vein"
+  ],
   "Right anterior ulnar recurrent artery": [
    "Right ulnar artery"
   ],
@@ -901,7 +907,7 @@
    "Right posterior tibial artery"
   ],
   "Right lateral plantar vein": [
-   "Right posterior tibial vein"
+   "Right lateral plantar artery"
   ],
   "Right lateral root of median nerve": [
    "Right lateral cord of brachial plexus"
