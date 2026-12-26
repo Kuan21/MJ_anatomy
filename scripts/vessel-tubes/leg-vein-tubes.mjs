@@ -32,7 +32,7 @@ export const VEINS = [
   {name: 'anterior tibial vein', into: ['anterior tibial vein', 'popliteal vein']},   // the atlas's short piece at the knee (the recurrent vein along the lateral condyle) drains into the long one
   {name: 'posterior tibial vein', into: ['popliteal vein']},
   {name: 'fibular vein', into: ['posterior tibial vein', 'popliteal vein']},
-  {pattern: /^Dorsal venous arch of (left|right) foot$/, into: ['great saphenous vein', 'small saphenous vein'], both: true},
+  {pattern: /^Dorsal venous arch of (left|right) foot$/, into: ['great saphenous vein', 'small saphenous vein', 'plantar venous arch'], both: true},  // the medial piece also meets the plantar arch round the medial border of the foot
   {name: 'dorsal metatarsal vein', into: ['dorsal venous arch'], set: true},
   {pattern: /^Plantar venous arch of (left|right) foot$/, into: ['posterior tibial vein']},
   {pattern: /^Tributary of (left|right) plantar venous arch$/, into: ['plantar venous arch'], set: true},

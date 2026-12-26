@@ -9,7 +9,7 @@ const VIEWS={
  front:V('front',[sx*.08,.42,0],[0,0,1],1.5),medial:V('medial',[sx*.08,.47,0],[-sx,0,0],1.65),back:V('back',[sx*.08,.42,0],[0,0,-1],1.5),
  groin:V('groin',[sx*.075,.83,.04],[0,0,1],.55),groinOblique:V('groin-oblique',[sx*.075,.8,.04],[-sx*.6,.1,1],.45),
  kneeBack:V('knee-back',[sx*.075,.41,-.03],[0,0,-1],.45),kneeMedial:V('knee-medial',[sx*.07,.41,-.01],[-sx,0,0],.5),
- foot:V('foot-dorsum',[sx*.09,.03,.06],[0,.8,.6],.4),ankleMedial:V('ankle-medial',[sx*.07,.07,0],[-sx,.05,0],.35),
+ foot:V('foot-dorsum',[sx*.09,.03,.06],[0,.8,.6],.4),footMedial:V('foot-medial',[sx*.085,.035,.06],[-sx,.35,.25],.2),ankleMedial:V('ankle-medial',[sx*.07,.07,0],[-sx,.05,0],.35),
  lateral:V('lateral',[sx*.08,.5,.1],[sx,0,0],1.4),
  // the superficial epigastric vein where it joins the great saphenous vein below the inguinal ligament: front and from medially, close
  sevFront:V('sev-front',[sx*.04,.88,.04],[0,.1,1],.2),sevMedial:V('sev-medial',[sx*.04,.88,.04],[-sx*.7,.15,.7],.2),
