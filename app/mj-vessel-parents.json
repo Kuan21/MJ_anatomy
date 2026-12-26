@@ -127,6 +127,9 @@
   "Left anterior tibial artery": [
    "Left popliteal artery"
   ],
+  "Left anterior tibial vein": [
+   "Left popliteal vein"
+  ],
   "Left anterior ulnar recurrent artery": [
    "Left ulnar artery"
   ],
@@ -694,6 +697,9 @@
   ],
   "Right anterior tibial artery": [
    "Right popliteal artery"
+  ],
+  "Right anterior tibial vein": [
+   "Right popliteal vein"
   ],
   "Right anterior ulnar recurrent artery": [
    "Right ulnar artery"

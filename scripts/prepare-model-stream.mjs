@@ -8,6 +8,7 @@ import {gzipSync} from 'node:zlib';
 import {smoothTube,packedNormals} from './lib/mesh-smooth.mjs';
 import {resweepTube} from './lib/vessel-resweep.mjs';
 import {buildLegArteryTubes} from './lib/leg-artery-tubes.mjs';
+import {buildLegVeinTubes} from './vessel-tubes/leg-vein-tubes.mjs';
 import {TriGrid} from './lib/stability-geom.mjs';
 import {LARYNX_REPAIR,repairSheet,repairPasses} from './lib/larynx-repair.mjs';
 import {quizModule} from './quiz-modules.mjs';
@@ -35,6 +36,8 @@ const SMOOTH_MAX_TRIANGLES=3000,smoothed=part=>(part.system==='arterial'||part.s
 // The gluteal veins of the pelvis are crumpled in the source (the superior ones are stacks of misaligned bars, the inferior ones carry a few huge flat triangles): smoothing only rounds the mess, so they are swept again along their own centre line.
 // lower-limb arteries rebuilt as continuous tubes along their centreline (scripts/lib/leg-artery-tubes.mjs): the part keeps its id and name, only its surface is replaced
 const legTubes=buildLegArteryTubes();let legTubeParts=0;
+// lower-limb veins rebuilt the same way, each along the centreline of its own atlas mesh (scripts/vessel-tubes/leg-vein-tubes.mjs); kept apart from legTubes: work/leg-artery-paths.json (an input of the paokao step) lists only the leg arteries
+const legVeinTubes=buildLegVeinTubes();
 const RESWEEP_VESSELS=/^(?:Left|Right) (?:(?:superior|inferior) gluteal|internal pudendal) vein$|^(?:Left|Right) superficial epigastric artery$/;let resweptParts=0;const resweepEnds={},resweepTapers={};
 const unshaped=[],roundedTips=[];let repairedLarynx=0,smoothedParts=0,triangles=0,shapedTapers=0,shapedFlares=0;const skippedParts=[];
 const dir=new URL('../public/models/',import.meta.url),out=new URL('stream/',dir);
@@ -86,9 +89,9 @@ for(const part of atlas.parts){
   const r=repairSheet(f32,u32,{passes:repairPasses(part.id)});
   positions=Buffer.from(r.positions.buffer);normals=Buffer.from(r.normals.buffer);indices=Buffer.from(r.indices.buffer);part.vertexCount=r.positions.length/3;part.indexCount=r.indices.length;part.repaired=true;repairedLarynx++;
  }
- else if(legTubes.has(part.id)){
-  const t=legTubes.get(part.id);
-  positions=Buffer.from(t.positions.buffer);normals=Buffer.from(packedNormals(t.positions,t.indices).buffer);indices=Buffer.from(t.indices.buffer);part.vertexCount=t.positions.length/3;part.indexCount=t.indices.length;part.bounds=boundsOf(t.positions);part.smoothed=true;part.resweep=true;part.legTube=true;delete part.groinCut;delete part.groinPlane;smoothedParts++;legTubeParts++;resweepEnds[part.id]={ends:(t.paths??[t.path]).flatMap(q=>[q[0],q[q.length-1]]),path:t.path,leg:true,tol:.0045};
+ else if(legTubes.has(part.id)||legVeinTubes.has(part.id)){
+  const t=legTubes.get(part.id)??legVeinTubes.get(part.id);
+  positions=Buffer.from(t.positions.buffer);normals=Buffer.from(packedNormals(t.positions,t.indices).buffer);indices=Buffer.from(t.indices.buffer);part.vertexCount=t.positions.length/3;part.indexCount=t.indices.length;part.bounds=boundsOf(t.positions);part.smoothed=true;part.resweep=true;part.legTube=true;delete part.groinCut;delete part.groinPlane;smoothedParts++;legTubeParts++;resweepEnds[part.id]={ends:t.ends??(t.paths??[t.path]).flatMap(q=>[q[0],q[q.length-1]]),path:t.path,leg:true,tol:.0045};
  }
  else if(smoothed(part)&&RESWEEP_VESSELS.test(part.name)&&(()=>{
   const f32=new Float32Array(positions.buffer.slice(positions.byteOffset,positions.byteOffset+positions.length)),u32=new Uint32Array(indices.buffer.slice(indices.byteOffset,indices.byteOffset+indices.length));

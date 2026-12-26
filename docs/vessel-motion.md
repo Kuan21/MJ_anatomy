@@ -12,14 +12,14 @@
 | elbow flexion 140 (limit) | 327 | 1 | 2.7 |
 | wrist flexion 80 (limit) | 327 | 0 | 0.3 |
 | wrist flexion -70 (limit) | 327 | 8 | 2.4 |
-| hip flexion 90 | 258 | 5 | 43.7 |
-| knee flexion 90 | 258 | 1 | 5.5 |
-| hip flexion 120 + knee 130 (limit) | 258 | 7 | 57.9 |
-| hip extension -20 (limit) | 258 | 3 | 10.4 |
-| ankle dorsiflexion 20 (limit) | 258 | 0 | 0 |
-| ankle plantar flexion -30 (limit) | 258 | 0 | 0.2 |
-| hip abduction 35 (limit) | 258 | 3 | 5.8 |
-| hip rotation 20 (limit) | 258 | 4 | 8.7 |
+| hip flexion 90 | 202 | 1 | 29.3 |
+| knee flexion 90 | 202 | 0 | 0.5 |
+| hip flexion 120 + knee 130 (limit) | 202 | 1 | 38.4 |
+| hip extension -20 (limit) | 202 | 1 | 4.1 |
+| ankle dorsiflexion 20 (limit) | 202 | 0 | 0 |
+| ankle plantar flexion -30 (limit) | 202 | 0 | 0.2 |
+| hip abduction 35 (limit) | 202 | 1 | 2.9 |
+| hip rotation 20 (limit) | 202 | 1 | 6.6 |
 
 連接管背端與所屬血管分離超過 2 mm 的組合：8 個。
 
@@ -121,55 +121,32 @@
 | Left superficial palmar arterial arch (FJ2248) → Left ulnar artery (FJ2258) | left | 0 | 1.3 | 2.51 |  |
 | Left radial vein (FJ2244) → Left palmar metacarpal vein (FJ2320) | left | 0 | 1.2 | 1.74 |  |
 
-## hip flexion 90（5 個例外）
+## hip flexion 90（1 個例外）
 
 | 血管對 | 側 | 靜止間隙 (mm) | 擺姿後 (mm) | 管徑 (mm) | 備註 |
 | --- | --- | ---: | ---: | ---: | --- |
-| Left deep femoral vein (FJ2099) → Left superficial epigastric vein (FJ2122) | left | 0 | 43.7 | 4.86 | 未綁定：the next segment；下一段在trunk |
-| Left deep femoral vein (FJ2099) → Left external iliac vein (FJ3484) | left | 1.98 | 34.4 | 5.36 | 未綁定：the next segment；下一段在trunk |
-| Left deep femoral vein (FJ2099) → Left external iliac vein (FJ3484) | left | 0 | 26.4 | 5.14 | 未綁定：the next segment；下一段在trunk |
-| Left lateral circumflex femoral vein (FJ2188) → Left deep femoral vein (FJ2099) | left | 25.03 | 26.4 | 4.33 |  |
-| Right lateral circumflex femoral vein (FJ2201) → Right deep femoral vein (FJ2135) | right | 24.77 | 25.9 | 4.23 |  |
+| Left deep femoral vein (FJ2099) → Left external iliac vein (FJ3484) | left | 0.74 | 30 | 4.59 | 未綁定：the next segment；下一段在trunk |
 
-## knee flexion 90（1 個例外）
+## hip flexion 120 + knee 130 (limit)（1 個例外）
 
 | 血管對 | 側 | 靜止間隙 (mm) | 擺姿後 (mm) | 管徑 (mm) | 備註 |
 | --- | --- | ---: | ---: | ---: | --- |
-| Left genicular vein (FJ2124) → Left anterior tibial vein (FJ2097) | left | 0.06 | 5.6 | 1.64 |  |
+| Left deep femoral vein (FJ2099) → Left external iliac vein (FJ3484) | left | 0.74 | 39.2 | 4.59 | 未綁定：the next segment；下一段在trunk |
 
-## hip flexion 120 + knee 130 (limit)（7 個例外）
-
-| 血管對 | 側 | 靜止間隙 (mm) | 擺姿後 (mm) | 管徑 (mm) | 備註 |
-| --- | --- | ---: | ---: | ---: | --- |
-| Left deep femoral vein (FJ2099) → Left superficial epigastric vein (FJ2122) | left | 0 | 57.9 | 4.86 | 未綁定：the next segment；下一段在trunk |
-| Left deep femoral vein (FJ2099) → Left external iliac vein (FJ3484) | left | 1.98 | 44.6 | 5.36 | 未綁定：the next segment；下一段在trunk |
-| Left deep femoral vein (FJ2099) → Left external iliac vein (FJ3484) | left | 0 | 42.7 | 5.14 | 未綁定：the next segment；下一段在trunk |
-| Left lateral circumflex femoral vein (FJ2188) → Left deep femoral vein (FJ2099) | left | 25.03 | 26.9 | 4.33 |  |
-| Right lateral circumflex femoral vein (FJ2201) → Right deep femoral vein (FJ2135) | right | 24.77 | 26.3 | 4.23 |  |
-| Left genicular vein (FJ2124) → Left anterior tibial vein (FJ2097) | left | 0.06 | 8.4 | 1.64 |  |
-| Right anterior tibial vein (FJ2132) → Right genicular vein (FJ2182) | right | 0 | 1.1 | 1.13 |  |
-
-## hip extension -20 (limit)（3 個例外）
+## hip extension -20 (limit)（1 個例外）
 
 | 血管對 | 側 | 靜止間隙 (mm) | 擺姿後 (mm) | 管徑 (mm) | 備註 |
 | --- | --- | ---: | ---: | ---: | --- |
-| Left deep femoral vein (FJ2099) → Left external iliac vein (FJ3484) | left | 0 | 10.4 | 5.14 | 未綁定：the next segment；下一段在trunk |
-| Left deep femoral vein (FJ2099) → Left superficial epigastric vein (FJ2122) | left | 0 | 7.8 | 4.86 | 未綁定：the next segment；下一段在trunk |
-| Left deep femoral vein (FJ2099) → Left external iliac vein (FJ3484) | left | 1.98 | 6.3 | 5.36 | 未綁定：the next segment；下一段在trunk |
+| Left deep femoral vein (FJ2099) → Left external iliac vein (FJ3484) | left | 0.74 | 4.8 | 4.59 | 未綁定：the next segment；下一段在trunk |
 
-## hip abduction 35 (limit)（3 個例外）
+## hip abduction 35 (limit)（1 個例外）
 
 | 血管對 | 側 | 靜止間隙 (mm) | 擺姿後 (mm) | 管徑 (mm) | 備註 |
 | --- | --- | ---: | ---: | ---: | --- |
-| Left deep femoral vein (FJ2099) → Left external iliac vein (FJ3484) | left | 0 | 5.8 | 5.14 | 未綁定：the next segment；下一段在trunk |
-| Left deep femoral vein (FJ2099) → Left external iliac vein (FJ3484) | left | 1.98 | 4.8 | 5.36 | 未綁定：the next segment；下一段在trunk |
-| Left deep femoral vein (FJ2099) → Left superficial epigastric vein (FJ2122) | left | 0 | 4 | 4.86 | 未綁定：the next segment；下一段在trunk |
+| Left deep femoral vein (FJ2099) → Left external iliac vein (FJ3484) | left | 0.74 | 3.6 | 4.59 | 未綁定：the next segment；下一段在trunk |
 
-## hip rotation 20 (limit)（4 個例外）
+## hip rotation 20 (limit)（1 個例外）
 
 | 血管對 | 側 | 靜止間隙 (mm) | 擺姿後 (mm) | 管徑 (mm) | 備註 |
 | --- | --- | ---: | ---: | ---: | --- |
-| Right lateral circumflex femoral vein (FJ2201) → Right deep femoral vein (FJ2135) | right | 26.39 | 27.8 | 4.38 |  |
-| Left lateral circumflex femoral vein (FJ2188) → Left deep femoral vein (FJ2099) | left | 24.4 | 25.6 | 4.12 |  |
-| Left deep femoral vein (FJ2099) → Left external iliac vein (FJ3484) | left | 1.98 | 9.8 | 5.36 | 未綁定：the next segment；下一段在trunk |
-| Left deep femoral vein (FJ2099) → Left superficial epigastric vein (FJ2122) | left | 0 | 8.7 | 4.86 | 未綁定：the next segment；下一段在trunk |
+| Left deep femoral vein (FJ2099) → Left external iliac vein (FJ3484) | left | 0.74 | 7.3 | 4.59 | 未綁定：the next segment；下一段在trunk |

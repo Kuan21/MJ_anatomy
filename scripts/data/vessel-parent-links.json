@@ -116,6 +116,12 @@
    "why": "The popliteal vein continues as the femoral vein."
   },
   {
+   "child": "% anterior tibial vein",
+   "parent": "% popliteal vein",
+   "sided": true,
+   "why": "The anterior tibial veins pass back above the interosseous membrane and join the posterior tibial veins to form the popliteal vein."
+  },
+  {
    "child": "% femoral vein",
    "parent": "% external iliac vein",
    "sided": true,

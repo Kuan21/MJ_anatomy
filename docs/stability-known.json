@@ -1539,54 +1539,14 @@
    "measure": 6.3,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
-  "penetration|FJ2097-END|FJ1439M": {
-   "name": "Left anterior tibial vein",
-   "measure": 7.6,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2097|FJ1423M": {
-   "name": "Left anterior tibial vein",
-   "measure": 6.9,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
   "penetration|FJ2097|FJ1439M": {
    "name": "Left anterior tibial vein",
-   "measure": 7.4,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2107-END|FJ3282": {
-   "name": "Left genicular vein",
-   "measure": 2.4,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2117-END|FJ3282": {
-   "name": "Left popliteal vein",
-   "measure": 2.7,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2117|FJ3259": {
-   "name": "Left popliteal vein",
-   "measure": 3.3,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2117|FJ3282": {
-   "name": "Left popliteal vein",
-   "measure": 3.9,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2118-END|FJ1440M": {
-   "name": "Left posterior tibial vein",
-   "measure": 5.9,
+   "measure": 6.5,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|FJ2118|FJ1440M": {
    "name": "Left posterior tibial vein",
-   "measure": 6.9,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2129-END|FJ1410": {
-   "name": "Plantar venous arch of right foot",
-   "measure": 5.5,
+   "measure": 6.1,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|FJ2130|FJ1439": {
@@ -1594,109 +1554,24 @@
    "measure": 5.1,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
-  "penetration|FJ2132-END|FJ1423": {
-   "name": "Right anterior tibial vein",
-   "measure": 5.6,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2132|FJ1423": {
-   "name": "Right anterior tibial vein",
-   "measure": 4.8,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
   "penetration|FJ2132|FJ1439": {
    "name": "Right anterior tibial vein",
-   "measure": 7.4,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2171-END|FJ3365": {
-   "name": "Right popliteal vein",
-   "measure": 4.5,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2171|FJ3365": {
-   "name": "Right popliteal vein",
-   "measure": 3.9,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2171|FJ3387": {
-   "name": "Right popliteal vein",
-   "measure": 3.8,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2173-END|FJ1440": {
-   "name": "Right posterior tibial vein",
-   "measure": 6.1,
+   "measure": 6.5,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|FJ2173|FJ1440": {
    "name": "Right posterior tibial vein",
-   "measure": 7,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2183-END|FJ1440M": {
-   "name": "Left anterior tibial vein",
-   "measure": 5.9,
+   "measure": 6.5,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|FJ2183|FJ1439M": {
    "name": "Left anterior tibial vein",
-   "measure": 8,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2184|FJ3256": {
-   "name": "Left fibular vein",
-   "measure": 5.7,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2187-END|FJ1440M": {
-   "name": "Left fibular vein",
-   "measure": 7,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2187|FJ1440M": {
-   "name": "Left fibular vein",
-   "measure": 4.5,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2189|FJ3259": {
-   "name": "Left medial circumflex femoral vein",
-   "measure": 5.5,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2193-END|FJ1439": {
-   "name": "Right anterior tibial vein",
-   "measure": 7.7,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2193-END|FJ1440": {
-   "name": "Right anterior tibial vein",
-   "measure": 5.8,
+   "measure": 7.5,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|FJ2193|FJ1439": {
    "name": "Right anterior tibial vein",
-   "measure": 8,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2194|FJ3360": {
-   "name": "Right fibular vein",
-   "measure": 5.4,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2200-END|FJ1440": {
-   "name": "Right fibular vein",
-   "measure": 6.4,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2200|FJ1440": {
-   "name": "Right fibular vein",
-   "measure": 4.9,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2202|FJ3365": {
-   "name": "Right medial circumflex femoral vein",
-   "measure": 5.5,
+   "measure": 6.9,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|FJ2212-END|FJ3262": {
@@ -2039,11 +1914,6 @@
    "measure": 6.7,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
-  "penetration|PK:Left lateral plantar vein|FJ3258": {
-   "name": "Left lateral plantar vein",
-   "measure": 2.8,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
   "penetration|PK:Left least splanchnic nerve|FJ3227": {
    "name": "Left least splanchnic nerve",
    "measure": 2.2,
@@ -2193,11 +2063,6 @@
    "name": "Right inferior gluteal nerve",
    "measure": 3.3,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds Re-baselined once on 2026-11-11 when the nerve meshes were regenerated from the official files (the value rose slightly); to be reduced again by moving the nerve off the neighbouring structure."
-  },
-  "penetration|PK:Right lateral plantar vein|FJ3364": {
-   "name": "Right lateral plantar vein",
-   "measure": 2.8,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|PK:Right least splanchnic nerve|FJ3156": {
    "name": "Right least splanchnic nerve",
@@ -4430,16 +4295,6 @@
    "name": "Marginal colic artery",
    "measure": 718,
    "reason": "faces coincide with Marginal artery of colon: two layers share the same surface; to be offset or one of them removed"
-  },
-  "zfight|FJ2122|FJ3530": {
-   "name": "Left superficial epigastric vein",
-   "measure": 193,
-   "reason": "faces coincide with Left superior epigastric vein: two layers share the same surface; to be offset or one of them removed"
-  },
-  "zfight|FJ2178|FJ3615": {
-   "name": "Right superficial epigastric vein",
-   "measure": 199,
-   "reason": "faces coincide with Right superior epigastric vein: two layers share the same surface; to be offset or one of them removed"
   },
   "zfight|FJ2394|FJ3116": {
    "name": "Right lobe branch of right hepatic artery",
