@@ -466,13 +466,16 @@ export function buildLegVeinTubes({world = leanWorld(), report = null} = {}) {
       const cands = v.branch ? x.vessels.filter(o => o !== v && !o.branch).map(tv => ({t: x, tv})) : others;
       if (!cands.length) continue;
       // which ends may drain: a branch its junction end; a vein that drains at both ends (`both`: the dorsal venous arch, medially into the great and laterally into the small saphenous vein) each end in turn; any other the nearer end
-      const plans = v.branch ? [v.atStart ? 'start' : 'end'] : x.spec.both ? ['start', 'end'] : ['either'];
+      // a vein that drains at both ends drains each end into a different vein: the arch joins the great saphenous vein once, at its medial end; a short piece of it with both ends near
+      // that vein (the medial piece of the dorsal venous arch) must not have its other end bridged back onto it as well, which closed it into a loop bulging out past the first metatarsal
+      const plans = v.branch ? [v.atStart ? 'start' : 'end'] : x.spec.both ? ['start', 'end'] : ['either'], took = new Set();
       for (const plan of plans) {
       const ends = plan === 'start' ? [0] : plan === 'end' ? [v.P.length - 1] : [0, v.P.length - 1];
       let best = null;
-      for (const which of ends) for (const {t, tv} of cands) { const n = nearestOnPath(recv(tv), v.P[which]), rT = tv.R[Math.min(tv.R.length - 1, n.i)], gap = n.d - rT; if (!best || gap < best.gap) best = {which, t, tv, n, gap, rT}; }
+      for (const which of ends) for (const {t, tv} of cands) { if (took.has(t)) continue; const n = nearestOnPath(recv(tv), v.P[which]), rT = tv.R[Math.min(tv.R.length - 1, n.i)], gap = n.d - rT; if (!best || gap < best.gap) best = {which, t, tv, n, gap, rT}; }
       if (process.env.LEG_VEIN_LOG) console.log(`into ${x.name}${v.branch ? ' (branch)' : ''} -> ${best?.t.name}: gap ${(best?.gap * 1e3).toFixed(1)} mm`);
-      if (!best || best.gap > (x.spec.set || v.branch ? INTO_REACH : BRIDGE)) continue;
+      // the second end of a vein that drains at both ends only joins a vein it reaches directly, never across a bridge (the medial piece of the arch would otherwise cross the foot a second time)
+      if (!best || best.gap > (x.spec.set || v.branch || took.size ? INTO_REACH : BRIDGE)) continue;
       const atStart = best.which === 0, end = v.P[best.which], inner = v.P[atStart ? Math.min(v.P.length - 1, 3) : Math.max(0, v.P.length - 4)], tOut = unit(sub(end, inner));
       const rr = Math.min(v.R[best.which], best.rT * .8);
       if (best.gap > INTO_REACH) {
@@ -489,6 +492,7 @@ export function buildLegVeinTubes({world = leanWorld(), report = null} = {}) {
       }
       // smooth the bend once more, with the drained end held on the receiving centreline
       const keep = new Set([atStart ? 0 : v.P.length - 1]); v.P = smoothLine(v.P, 6, keep);
+      took.add(best.t);
       drained.push({v, tv: best.tv, atStart, vein: x.name, id: x.id, into: best.t.name, gapMm: +(best.gap * 1e3).toFixed(1), bridged: best.gap > INTO_REACH});
       }
     }
