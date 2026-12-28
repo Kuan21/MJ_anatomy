@@ -306,7 +306,7 @@ export default function RegionQuiz({region: regionId = 'lower-limb', block}: {re
         </div>}
 
         </>}
-        {answer && !lettersAuto && <AnswerCard structure={target}/>}
+        {answer && !lettersAuto && <AnswerCard structure={target} catalogue={catalogue}/>}
         {naming && answer && !lettersAuto && near.length > 0 && <section className="quiz-neighbours" aria-label="鄰近相關構造"><h3>鄰近相關構造 <small>點擊在模型上高亮</small></h3><div>{near.map(n => {const shade = neighbourShade(highlightIds, n.id); return <button key={n.id} data-slot="quiz-button" aria-pressed={!!shade} style={shade ? {background: shade.fill, borderColor: shade.edge} : undefined} onClick={() => setHighlightIds(h => h.includes(n.id) ? h.filter(x => x !== n.id) : [...h, n.id])}><Name structure={n}/></button>;})}</div></section>}
         <div className="quiz-question-actions">
           {phase === 'review' ? <button data-slot="quiz-button" className="quiz-primary" onClick={() => setPhase('summary')}><ArrowLeft size={18}/>返回成績</button> : answer ? <button data-slot="quiz-button" className="quiz-primary" onClick={nextQuestion}>{index + 1 === session.queue.length ? '查看成績' : '下一題'}<ArrowRight size={18}/></button> : naming ? null : <button data-slot="quiz-button" className="quiz-secondary" disabled={!ready} onClick={reveal}><Eye size={17}/>不會，顯示答案</button>}

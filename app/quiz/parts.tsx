@@ -4,6 +4,7 @@ import {PronounceButton} from '../pronunciation/PronounceButton';
 import {createQuizViewer, type QuizViewState} from './viewer';
 import {structureCard} from './card';
 import {ContentPending} from './learn-info';
+import {companionsOf} from './companions';
 import {acceptedNames, judgeName, preferredName, sideConflict, type AnswerLanguage} from './naming';
 import type {QuizCatalogue, QuizStructure} from './catalogue';
 
@@ -52,8 +53,9 @@ export function Name({structure}: {structure: QuizStructure}) {
 }
 
 /** Shown under the correct answer, right or wrong: English name (large), Chinese name (small), then the fields for that kind of structure. */
-export function AnswerCard({structure, lesson = false}: {structure: QuizStructure; lesson?: boolean}) {
+export function AnswerCard({structure, lesson = false, catalogue}: {structure: QuizStructure; lesson?: boolean; /** with the catalogue the card also lists 「伴行結構」 */ catalogue?: QuizCatalogue}) {
   const card = useMemo(() => structureCard(structure), [structure]);
+  const companions = useMemo(() => catalogue ? companionsOf(catalogue, structure) : [], [catalogue, structure]);
   const blank = card.fields.length === 0;
   // Guided lessons: a structure with no card text shows 「資料整理中」 instead of a list of empty fields.
   if (lesson && blank) return <section className="quiz-info-card" aria-label="構造資料卡" data-system={card.system}>
@@ -74,6 +76,7 @@ export function AnswerCard({structure, lesson = false}: {structure: QuizStructur
           <dd>{f.zh || f.en ? <>{f.zh && <span lang="zh-Hant">{f.zh}</span>}{f.en && <small lang="en">{f.en}</small>}</> : <span className="quiz-info-none">尚無資料</span>}</dd>
         </div>)}
     </dl>
+    {companions.length > 0 && <div className="quiz-info-companions" aria-label="伴行結構"><h3>伴行結構</h3>{companions.map(row => <p key={row.id}><span className="quiz-info-where">{row.where}</span>{row.items.map(i => <span key={i.key} className="quiz-info-companion"><span lang="en">{i.english}</span>{i.chinese && <small lang="zh-Hant">{i.chinese}</small>}</span>)}</p>)}</div>}
     {blank && <p className="quiz-info-note">此構造尚未建立詳細資料，欄位留空。</p>}
   </section>;
 }
