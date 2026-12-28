@@ -36,4 +36,23 @@ assert.match(parts, /companionsOf\(catalogue, structure\)/, 'the card asks for t
 assert.match(parts, /<h3>伴行結構<\/h3>/, 'and calls them what they are');
 assert.match(fs.readFileSync('app/quiz/learn.tsx', 'utf8'), /<AnswerCard structure=\{target\} lesson catalogue=\{catalogue\}\/>/);
 assert.match(fs.readFileSync('app/quiz/page.tsx', 'utf8'), /<AnswerCard structure=\{target\} catalogue=\{catalogue\}\/>/);
+// hyphen-insensitive: the site spells both "supra-orbital" and "supraorbital"
+const hy = {structures: [make('Supraorbital artery', '眶上動脈'), make('Supra-orbital nerve', '眶上神經')]};
+assert.ok(C.companionsOf(hy, {name: 'Supraorbital artery'}).length >= 1, 'two spellings of one name are one name');
+// the intracranial carotid and the vagus are not in the carotid sheath: the brain bank does not show it
+const sheath = {structures: [make('Common carotid artery', '總頸動脈'), make('Internal carotid artery', '內頸動脈'), make('Internal jugular vein', '內頸靜脈')]};
+assert.ok(C.companionsOf({...sheath, region: 'head-neck'}, {name: 'Common carotid artery'}).some(r => r.id === 'carotid-sheath'), 'the neck shows the carotid sheath');
+assert.ok(!C.companionsOf({...sheath, region: 'brain'}, {name: 'Internal carotid artery'}).some(r => r.id === 'carotid-sheath'), 'the brain bank does not');
+assert.ok(!C.COMPANION_GROUPS.some(g => g.id === 'recurrent-laryngeal'), 'crossing structures are not companions');
+
+// every member must be a real site name (checked when the generated question banks exist, as in CI)
+const banks = fs.readdirSync('public/models').filter(f => /^quiz-.*\.json$/.test(f));
+if (banks.length) {
+  const have = new Set();
+  for (const f of banks) { const d = JSON.parse(fs.readFileSync(`public/models/${f}`, 'utf8')); for (const s of d.structures ?? []) have.add(C.companionKey(s.name)); }
+  const missing = [];
+  for (const g of C.COMPANION_GROUPS) for (const n of g.names) if (!have.has(C.companionKey(n))) missing.push(`${g.id}: ${n}`);
+  assert.deepEqual(missing, [], 'members that no question bank has');
+}
+
 console.log('Companions passed: well-formed groups, only members the model has, never itself, card wiring.');
