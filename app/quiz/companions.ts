@@ -34,7 +34,7 @@ export const COMPANION_GROUPS: readonly CompanionGroup[] = [
   {id: 'renal-hilum', where: '同在腎門：由前向後依序是腎靜脈、腎動脈、腎盂（腎盂向下接輸尿管）', names: ['renal vein', 'renal artery', 'ureter']},
   // pelvis and perineum
   {id: 'pudendal-canal', where: '同在陰部管內', names: ['internal pudendal artery', 'internal pudendal vein', 'pudendal nerve']},
-  {id: 'obturator-canal', where: '同由閉孔管穿過', names: ['obturator artery', 'obturator vein', 'obturator nerve']},
+  {id: 'obturator-canal', where: '同由閉孔管穿過', names: ['obturator vein', 'obturator nerve']},
   {id: 'superior-gluteal', where: '同由梨狀肌上孔出骨盆', names: ['superior gluteal artery', 'superior gluteal vein', 'superior gluteal nerve']},
   {id: 'inferior-gluteal', where: '同由梨狀肌下孔出骨盆', names: ['inferior gluteal artery', 'inferior gluteal vein', 'inferior gluteal nerve', 'sciatic nerve']},
   {id: 'dorsal-penis', where: '同沿陰莖背面', names: ['dorsal artery of penis', 'deep dorsal vein of penis', 'dorsal nerve of penis']},
