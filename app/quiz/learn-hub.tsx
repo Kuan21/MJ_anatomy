@@ -2,6 +2,7 @@ import {useEffect, useMemo} from 'react';
 import {ArrowLeft, ChevronRight, GraduationCap} from 'lucide-react';
 import {learnHashOf, orderedRegions} from './catalogue';
 import {loadProgress} from './learn-progress';
+import {badgeName, loadBadgeSummary} from './badges';
 import {ModeNav} from './mode-nav';
 import {RegionGroups} from './setup-parts';
 import './quiz.css';
@@ -11,8 +12,9 @@ export default function LearnHub() {
   useEffect(() => {document.title = '學習 · MJ Anatomy';}, []);
   const regions = orderedRegions();
   const cleared = useMemo(() => Object.fromEntries(regions.map(r => [r.id, Object.values(loadProgress(r.id)).filter(p => p.passed).length])), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const badges = useMemo(() => Object.fromEntries(regions.map(r => [r.id, loadBadgeSummary(r.id)])), []); // eslint-disable-line react-hooks/exhaustive-deps
   const card = (r: typeof regions[number]) => <a key={r.id} className="quiz-hub-card" href={learnHashOf(r.id)} data-part={r.id}>
-    <span className="quiz-hub-text"><b>{r.label}</b><small>{r.english}</small><em>{cleared[r.id] ? `已過關 ${cleared[r.id]} 關` : '尚未開始'}</em></span><ChevronRight size={18}/>
+    <span className="quiz-hub-text"><b>{r.label}</b><small>{r.english}</small><em>{cleared[r.id] ? `已過關 ${cleared[r.id]} 關` : '尚未開始'}{badges[r.id] && badges[r.id]!.tier !== 'none' ? <span className="learn-badge-chip" data-badge={badges[r.id]!.tier}>{badgeName(badges[r.id]!.tier)}</span> : null}</em></span><ChevronRight size={18}/>
   </a>;
   return <main className="quiz-app quiz-hub learn-hub-page" lang="zh-Hant">
     <header className="quiz-header">
