@@ -6,9 +6,9 @@
 
 | 類別 | 不重複詞數 | 意思 |
 |---|---|---|
-| 一、已有 | 1522 | 模型有，而且可以用搜尋／圖層揀到 |
+| 一、已有 | 1526 | 模型有，而且可以用搜尋／圖層揀到 |
 | 二、模型有但 UI 搵唔到 | 0 | 模型有幾何，但搜尋唔到（見下面清單；已修好者會喺「修復」一節列明） |
-| 三、模型冇 | 890 | 交俾第 2 部分補模型 |
+| 三、模型冇 | 886 | 交俾第 2 部分補模型 |
 | 骨性標誌 | 191 | 結節、窩、切跡等，屬已有骨件嘅表面特徵，模型唔另外分件 |
 | 雜訊（已略去） | 650 | 唔係解剖結構 |
 
@@ -648,7 +648,7 @@
 
 ## 頭部 I（顏面、腮腺、頭皮）　`解剖_0929`
 
-已有 109　·　UI 搵唔到 0　·　模型冇 47　·　骨標誌 7　·　雜訊 35
+已有 110　·　UI 搵唔到 0　·　模型冇 46　·　骨標誌 7　·　雜訊 35
 
 **三、模型冇**
 
@@ -659,7 +659,6 @@
 - Lateral nasal v（走一路收集鼻外側靜脈）
 - Superior ophthalmic vein（上眼靜脈）
 - Danger Triangle
-- Supratrochlear artery（滑車上動脈）
 - likely to be damaged A
 - division of the trigeminal nerve
 - main trunk
@@ -940,7 +939,11 @@
 
 ## 頭部 IV　`解剖_1117`
 
-已有 100　·　UI 搵唔到 0　·　模型冇 67　·　骨標誌 9　·　雜訊 20
+已有 103　·　UI 搵唔到 0　·　模型冇 64　·　骨標誌 9　·　雜訊 20
+
+**一、已有（部分配對：模型件較概括／較細，請覆核）**
+
+- Long posterior ciliary a → Left posterior ciliary artery［specific］
 
 **三、模型冇**
 
@@ -953,9 +956,7 @@
 - potential space（素層之間有一潛在空間）
 - optic disc（視盤）
 - Anterior ciliary a（前睫動脈）
-- Posterior ciliary a（後睫動脈）
 - Short posterior ciliary a（短後睫動脈）
-- Long posterior ciliary a（長後睫動脈）
 - Ophthalmic vein（眼靜脈）
 - Ceruminous gland（含有耵聹腺）
 - Tympanic membrane（鼓膜）
@@ -1010,7 +1011,6 @@
 - fovea centralis（中央小凹）
 - macula lutea（黃斑部）
 - cniii（動眼神經）
-- central artery of retina（視網膜中央動脈）
 
 ## 頸部 III　`解剖_1124-2_頸III_`
 
