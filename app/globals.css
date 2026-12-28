@@ -1460,3 +1460,16 @@ h1 .edition{font-family:inherit;font-weight:500;font-size:10px;letter-spacing:.0
 .identity .info-button:hover,.identity .info-button:focus-visible,.identity .info-button:active{opacity:1;background:transparent}
 .identity .identity-row{gap:0;align-items:center;pointer-events:auto}
 .identity .info-button{pointer-events:auto}
+
+/* 30 秒新手導覽：頁面下方的小卡片（不遮住模型與它提到的按鈕） */
+.welcome-tour{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;width:min(420px,calc(100vw - 24px));padding:14px 16px;border-radius:14px;display:flex;flex-direction:column;gap:6px;box-shadow:0 8px 28px #1825362e}
+.welcome-tour:focus{outline:none}
+.welcome-tour h2{margin:0;font-size:16px;font-weight:620}
+.welcome-tour p{margin:0;font-size:13.5px;line-height:1.55;color:#44515f}
+.welcome-tour-head,.welcome-tour-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.welcome-tour-count{font-size:11.5px;color:#7c8793;font-variant-numeric:tabular-nums}
+.welcome-tour button{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 10px;border-radius:8px;background:transparent;color:inherit;font-size:13px}
+.welcome-tour-next{background:#1d3340!important;color:#fff!important}
+.welcome-tour button:disabled{opacity:.4}
+/* the phone has its two buttons (Systems, Tools) at the bottom: the card stands above them */
+@media(max-width:767px){.welcome-tour{bottom:calc(148px + env(safe-area-inset-bottom))}}
