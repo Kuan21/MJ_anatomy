@@ -19,6 +19,7 @@ import {useAutoZoom} from './auto-zoom';
 import {hasLessonGroups} from './lesson-groups';
 import {extGroupCounts} from './ext-group-counts';
 import {cleanGroups, isGroupedRegion, type ExtGroupId} from './extended-groups';
+import {DAILY_COUNT, dailyStatus, loadDaily, nextDaily, pickDaily, saveDaily} from './daily';
 import {TOUR_STEP_MS, hasTour, loadTourOn, saveTourOn, tourHidden, tourOtherSides, tourMove, laterParts} from './tour';
 import './quiz.css';
 
@@ -30,6 +31,8 @@ const STEPS: {id: LessonStep; zh: string; en: string; kicker: string}[] = [
 interface Run {
   id: number;
   kind: 'lesson' | 'review';
+  /** 每日 10 題: a review round made of the day's ten (its result is kept for the card on the map). */
+  daily?: true;
   lesson?: Lesson;
   title: {en: string; zh: string};
   step: LessonStep;
@@ -110,6 +113,7 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
     const second = firstCutLessons.length ? migrateGroupsV2Once(regionId, scopeKey, pairs, () => migrateProgress(pairs, keyOfLesson, itemsOf(firstCutLessons), itemsOf(typeLessons))) : pairs;
     return positionLessons.length ? migrateGroupsOnce(regionId, scopeKey, second, () => migrateProgress(second, keyOfLesson, positionLessons.map(l => ({key: l.key, itemKeys: l.items.map(i => nameOf(i.id))})), typeLessons.map(l => ({key: l.key, itemKeys: l.items.map(i => nameOf(i.id))}))), typeLessons.map(l => keyOfLesson(l))) : second;
   }), [unlockAll, setUnlockAll] = useState(() => loadUnlockAll());
+  const [daily, setDaily] = useState(() => loadDaily(regionId));
   const [review, setReview] = useState(() => loadReview(regionId)), [flagged, setFlagged] = useState(() => flaggedOf(regionId));
   const [run, setRun] = useState<Run | null>(null), runs = useRef(0);
   const [answer, setAnswer] = useState<Answer | null>(null), [hidden, setHidden] = useState<string[]>([]), [peeling, setPeeling] = useState(false), [context, setContext] = useState(true);
@@ -154,6 +158,17 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
     const queue = seededShuffle(picked, `${regionId}:${lesson.key}:test${again}`);
     begin({kind: 'lesson', lesson, title: {en: lesson.en, zh: lesson.zh}, step: 'test', queue, picked, pos: 0, firsts: [], requeued: false});
   };
+  /** 每日 10 題: the day's ten (see daily.ts) as a round without hints. */
+  const startDaily = () => {
+    const itemOf = new Map<string, string>(); for (const l of [...typeLessons, ...chapterLessons]) for (const i of l.items) for (const id of i.ids) itemOf.set(id, i.id);
+    const asItem = (ids: string[]) => [...new Set(ids.map(id => itemOf.get(id)).filter((x): x is string => !!x))];
+    const passedItems = [...typeLessons, ...chapterLessons].filter(l => progress[keyOf(l)]?.passed).flatMap(l => l.items.map(i => i.id));
+    const seed = `${regionId}:${today}:daily`;
+    const chosen = pickDaily(seed, {due: asItem(dueIds(review, today)), weak: asItem([...flagged]), passed: passedItems, other: typeLessons.flatMap(l => l.items.map(i => i.id))});
+    if (!chosen.length) return;
+    const items = chosen.map(id => ({key: id, id, ids: siblings.get(id) ?? [id]}));
+    begin({kind: 'review', daily: true, title: {en: 'Daily 10', zh: '每日 10 題'}, step: 'test', queue: seededShuffle(pickSides(items, seed), seed), pos: 0, firsts: [], requeued: false});
+  };
   const startReview = () => begin({kind: 'review', title: {en: 'Review due today', zh: '今日複習'}, step: 'test', queue: seededShuffle(dueHere, `${regionId}:${today}:review`), pos: 0, firsts: [], requeued: false});
   const leave = () => {setRun(null); setAnswer(null); setFlagged(flaggedOf(regionId));};
   /** 我要溫 → 「只溫這組」 (#/learn/<region>?review=<group>): a review round of the structures of that group that are still on the review list of this region. The address is cleaned at once, so a reload does not start it again. */
@@ -196,6 +211,7 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
 
   const finish = (r: Run) => {
     const correct = r.firsts.filter(f => f.ok).length, total = r.firsts.length, wrongIds = r.firsts.filter(f => !f.ok).map(f => f.id);
+    if (r.daily && total > 0) {const next = nextDaily(loadDaily(regionId), today, correct, total); saveDaily(regionId, next); setDaily(next);}
     if (r.kind === 'lesson' && r.lesson) {
       const next = recordTest(progress, keyOf(r.lesson), correct, total, today); setProgress(next); saveProgress(regionId, next);
       setRun({...r, done: {correct, total, passed: passes(correct, total), wrongIds}});
@@ -257,8 +273,8 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
     return <>
       <LearnHeader regionId={regionId}/>
       <section className="quiz-summary lesson-result" aria-label="測驗成績" data-passed={d.passed}>
-        <span className="quiz-kicker">{run.kind === 'lesson' ? 'PASS TEST' : 'REVIEW'}</span>
-        <h1 ref={title} tabIndex={-1}>{run.kind === 'lesson' ? (d.passed ? '過關了！' : '還差一點，再重溫一下。') : '複習完成。'}</h1>
+        <span className="quiz-kicker">{run.kind === 'lesson' ? 'PASS TEST' : run.daily ? 'DAILY 10' : 'REVIEW'}</span>
+        <h1 ref={title} tabIndex={-1}>{run.kind === 'lesson' ? (d.passed ? '過關了！' : '還差一點，再重溫一下。') : run.daily ? '今日 10 題完成。' : '複習完成。'}</h1>
         <p className="lesson-result-name"><b lang="en">{run.title.en}</b><small lang="zh-Hant">{run.title.zh}</small></p>
         <div className="quiz-result-score"><strong>{d.correct}</strong><span>/ {d.total}<small>答對題數（{percentOf(d.correct, d.total)}%）{run.kind === 'lesson' ? `，需達 ${Math.round(PASS_RATE * 100)}% 才過關` : ''}</small></span></div>
         {run.kind === 'lesson' && <p className="learn-unlock" role="status">{d.passed ? (nextLesson ? '已解鎖下一關。' : '這個類別的關卡已全部過關。') : '未達 80%：先重溫答錯的構造，再測一次。'}</p>}
@@ -357,6 +373,7 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
   // ---- level map ----
   // 繼續上次的關卡: the lesson opened last on this map, or the next open one when it has been passed since (read when the map is drawn, so it is always the latest)
   const resume = continueLesson(map, loadLast(regionId, mapMode));
+  const dailyState = dailyStatus(daily, today), dailyPool = typeLessons.reduce((n, l) => n + l.items.length, 0);
   return <>
     <LearnHeader regionId={regionId}/>
     <section className="lesson-hub learn-map" aria-label="關卡地圖" data-passed={passedCount} data-total={lessons.length}>
@@ -374,6 +391,10 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
           <span><b lang="zh-Hant">繼續上次的關卡</b><small lang="en">Continue where you left off</small><em>{resume.lesson.zh} · {resume.lesson.ids.length} 個構造{progress[keyOf(resume.lesson)]?.started ? ' · 進行中' : ''}</em></span>
           <button data-slot="quiz-button" className="quiz-primary" data-action="resume" onClick={() => startLesson(resume.lesson)}>繼續 <ArrowRight size={16}/></button>
         </div>}
+        <div className="lesson-card lesson-daily" data-done={dailyState.doneToday ? 'true' : 'false'}>
+          <span><b lang="zh-Hant">每日 10 題</b><small lang="en">Daily 10</small><em>{dailyState.doneToday ? `今天已完成：答對 ${daily!.correct} / ${daily!.total}` : `今天的 ${Math.min(DAILY_COUNT, dailyPool)} 題：先考到期複習與需重溫的構造，再補已過關的關卡`}{dailyState.streak > 0 ? ` · 已連續 ${dailyState.streak} 天` : ''}</em></span>
+          <button data-slot="quiz-button" className="quiz-primary" data-action="daily" disabled={!dailyPool} onClick={startDaily}>{dailyState.doneToday ? '再做一次' : '開始'} <ArrowRight size={16}/></button>
+        </div>
         <div className="lesson-card lesson-review" data-due={dueHere.length}>
           <span><b lang="zh-Hant">今日複習</b><small lang="en">Review due today</small><em>{dueHere.length ? `${dueHere.length} 個構造到了複習日` : '今天沒有需要複習的構造；過關測驗答對的構造會在 1、3、7、14、30 天後回來'}</em></span>
           <button data-slot="quiz-button" className="quiz-primary" disabled={!dueHere.length} onClick={startReview}>開始複習 <ArrowRight size={16}/></button>
