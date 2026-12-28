@@ -1438,7 +1438,7 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
      // the muscle of a selected tendon stays on screen (faded) as a reference, whatever the filters say, as long as Muscles is switched on
      if(refMuscles.has(p.id))return visible.has('muscular');
      if(!baseVisible(p))return false;
-     if(cranialVaultVisible&&!lungLobe&&!flowing.has(p.id)&&intracranial.test(p.name))return false;   // the blood flow shows the arteries of the brain through the see-through skull
+     if(cranialVaultVisible&&!flowing.has(p.id)&&!lungLobe&&intracranial.test(p.name))return false;   // the blood flow shows the arteries of the brain through the see-through skull
      if(replacedBrain)return false;
      return true;
     };
