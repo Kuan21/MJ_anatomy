@@ -39,7 +39,8 @@ assert.ok(/selectedData\[p\.index\*4\+2\]>0/.test(scene), 'faded parts must be r
 const lungMaterial = scene.match(/const lungMat=materialFor\([^}]*\}/)?.[0] ?? '';
 assert.ok(/roughness=1/.test(lungMaterial) && /FrontSide/.test(lungMaterial) && /envMapIntensity/.test(lungMaterial), 'one matte lung material');
 
-assert.ok(/const lungLobe=\/\\blobe of/.test(scene) && /!lungLobe&&brainLoaded/.test(scene) && /!lungLobe&&intracranial/.test(scene), 'lung lobes must be exempt from the brain-name patterns (\\blobe\\b) that hide cerebral lobes');
+// lung lobes are kept by the cranial-cavity condition of the brain-name rules (scripts/test-brain-name-scope.mjs checks every part of the atlas)
+assert.ok(/const replacedBrain=brainLoaded&&inCranium&&/.test(scene) && /cranialVaultVisible&&inCranium&&intracranial/.test(scene), 'lung lobes must not be hidden by the brain-name patterns (\\blobe\\b) that hide cerebral lobes');
 
 // --- 2. meshes ---------------------------------------------------------------------------------------------------------------------------------------------
 const readJson = f => JSON.parse(gunzipSync(fs.readFileSync(new URL(`../public/models/${f}`, import.meta.url))));
