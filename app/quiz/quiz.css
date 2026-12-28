@@ -755,3 +755,7 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .setup-extended-groups .setup-extended{padding-top:0;margin:0}
 .quiz-app .quiz-back{flex:none}.quiz-app .quiz-back>span{white-space:nowrap}
 @media(max-width:380px){.quiz-app .quiz-back>span{display:none}}
+/* 模擬考試：提示音開關（考試頂端；觸控範圍至少 44 px） */
+.exam-sound{display:inline-flex;align-items:center;gap:6px;min-height:44px;white-space:nowrap}
+.exam-sound[aria-pressed="false"]{opacity:.6}
+.exam-sound-setting{margin:6px 0}

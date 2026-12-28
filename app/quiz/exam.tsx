@@ -1,5 +1,5 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
-import {AlertCircle, ArrowLeft, ArrowRight, Check, Target, X} from 'lucide-react';
+import {AlertCircle, ArrowLeft, ArrowRight, Bell, BellOff, Check, Target, X} from 'lucide-react';
 import {FOCUS_COUNT_EXAM, QUIZ_CATEGORIES, QUIZ_REGIONS, categoryOf, learnHashOf, type QuizCatalogue, type QuizRegionId, type QuizStructure} from './catalogue';
 import {ModeNav} from './mode-nav';
 import {addHistory} from '../study-records/store';
@@ -14,6 +14,7 @@ import {QuizScene} from './parts';
 import {HandCompare, HandwritingPad, WritingSwitch, GRADE_LABEL, InkThumb, useWritingMode, type PadHandle} from './handwriting-ui';
 import {boardHint, boardLines, formatScore, gradeScore, saveInk, type HandGrade} from './handwriting';
 import {fetchCatalogue, useCatalogues} from './use-catalogue';
+import {bell, tick, ticksBetween, unlock} from './exam-sound';
 import {sumExtGroupCounts} from './ext-group-counts';
 import {isGroupedRegion} from './extended-groups';
 import {preloadQuestions, type QuizView} from './viewer';
@@ -42,6 +43,7 @@ export default function ExamPage() {
   const extChosen = chosen.filter(isGroupedRegion), {loaded: extLoaded} = useCatalogues(extChosen);
 
   const begin = async () => {
+    unlock(); // the browser lets the page make sound only after a click: the start button is that click
     setProblem(''); setPhase('loading');
     try {
       const loaded: Partial<Record<QuizRegionId, QuizCatalogue>> = {};
@@ -81,7 +83,7 @@ export default function ExamPage() {
   };
 
   if (phase === 'grading') return <ExamGrading stations={stations} onDone={settle}/>;
-  if (phase === 'running') return <ExamRun catalogues={catalogues} questions={questions} reserve={reserve} seconds={seconds} onFinish={finish} onQuit={() => setPhase('setup')}/>;
+  if (phase === 'running') return <ExamRun catalogues={catalogues} questions={questions} reserve={reserve} seconds={seconds} sound={setup.sound !== false} onFinish={finish} onQuit={() => setPhase('setup')}/>;
   if (phase === 'result') return <ExamResult catalogues={catalogues} stations={stations} planned={questions.length} elapsed={elapsed} seconds={seconds} onAgain={() => void begin()} onSetup={() => setPhase('setup')}/>;
   return <main className="quiz-app quiz-setup-page exam-setup-page" lang="zh-Hant">
     <header className="quiz-header">
@@ -119,6 +121,7 @@ export default function ExamPage() {
         </div>
         <ExtendedToggle regions={chosen} checked={false} onChange={() => undefined} groups={setup.extendedGroups} onGroups={extendedGroups => update({extendedGroups})} counts={sumExtGroupCounts(extChosen.map(id => extLoaded[id]))} groupsOnly/>
         <p className="setup-extended-note">模擬考試只出預設範圍的構造；頭、頸另可個別加入延伸範圍的分組（預設全關）。</p>
+        <label className="quiz-context-toggle setup-extended exam-sound-setting"><input type="checkbox" checked={setup.sound !== false} onChange={e => update({sound: e.target.checked})}/><span>提示音<small>最後 5 秒每秒一聲滴答，時間到響一聲鐘；考完響三聲。考試中也能隨時關閉</small></span></label>
         <div className="quiz-start-row"><div className="exam-start-fields"><label className="exam-field"><span>題數（站數）</span><input className="exam-number" type="number" inputMode="numeric" min={EXAM_LIMITS.count[0]} max={EXAM_LIMITS.count[1]} value={setup.count} aria-label="題數" onChange={e => update({count: Math.round(Number(e.target.value)) || 0})} onBlur={() => update({count: Math.min(EXAM_LIMITS.count[1], Math.max(EXAM_LIMITS.count[0], setup.count || EXAM_DEFAULTS.count))})}/><small className="exam-hint">預設 {EXAM_DEFAULTS.count} 題</small></label><label className="exam-field"><span>每題秒數</span><input className="exam-number" type="number" inputMode="numeric" min={EXAM_LIMITS.seconds[0]} max={EXAM_LIMITS.seconds[1]} value={setup.seconds} aria-label="每題秒數" onChange={e => update({seconds: Math.round(Number(e.target.value)) || 0})} onBlur={() => update({seconds: Math.min(EXAM_LIMITS.seconds[1], Math.max(EXAM_LIMITS.seconds[0], setup.seconds || EXAM_DEFAULTS.seconds))})}/><small className="exam-hint">預設 {EXAM_DEFAULTS.seconds} 秒</small></label><label className="quiz-context-toggle setup-remember exam-remember"><input type="checkbox" checked={setup.remember} onChange={e => update({remember: e.target.checked})}/>記住這次的設定</label></div><div className="quiz-start-text">
           <p className="quiz-pool-note" role="status">{chosen.length ? `已選 ${chosen.length} 個區域，共 ${setup.count} 題，每題 ${setup.seconds} 秒（約 ${clock(setup.count * setup.seconds)}）` : '請先選擇至少一個區域。'}</p>
         </div>
@@ -129,12 +132,15 @@ export default function ExamPage() {
   </main>;
 }
 
-function ExamRun({catalogues, questions: planned, reserve, seconds, onFinish, onQuit}: {catalogues: Partial<Record<QuizRegionId, QuizCatalogue>>; questions: ExamQuestion[]; reserve: ExamQuestion[]; seconds: number; onFinish: (s: Station[], spent: number) => void; onQuit: () => void}) {
-  const [index, setIndex] = useState(0), [typed, setTyped] = useState(''), [side, setSide] = useState<'left' | 'right' | null>(null), [left, setLeft] = useState(seconds);
+function ExamRun({catalogues, questions: planned, reserve, seconds, sound: soundOn, onFinish, onQuit}: {sound: boolean; catalogues: Partial<Record<QuizRegionId, QuizCatalogue>>; questions: ExamQuestion[]; reserve: ExamQuestion[]; seconds: number; onFinish: (s: Station[], spent: number) => void; onQuit: () => void}) {
+  const [index, setIndex] = useState(0), [typed, setTyped] = useState(''), [side, setSide] = useState<'left' | 'right' | null>(null), [left, setLeft] = useState(seconds), [sound, setSound] = useState(soundOn);
+  const soundNow = useRef(sound); soundNow.current = sound;
+  const lastStation = useRef(false);
   const [readiness, setReadiness] = useState({key: '', ready: false}), [load, setLoad] = useState({loaded: 0, total: 0}), [error, setError] = useState(''), [sceneRetry, setSceneRetry] = useState(0);
   const [command, setCommand] = useState<{id: number; view: QuizView}>({id: 0, view: 'front'}), [message, setMessage] = useState(''), [slow, setSlow] = useState(false);
   const angle = useRef<{key: string; direction: [number, number, number]} | null>(null), done = useRef<Station[]>([]), startedAt = useRef(0), runStart = useRef(performance.now()), submitted = useRef(false), input = useRef<HTMLInputElement>(null);
   const [questions, setQuestions] = useState(planned), spare = useRef([...reserve]), swaps = useRef(0);
+  lastStation.current = index + 1 >= questions.length;
   const question = questions[index], target = question.structure, catalogue = catalogues[question.region]!;
   const questionKey = `${index}:${target.id}`, ready = readiness.key === questionKey && readiness.ready && !error;
   const paired = needsSide(target), category = QUIZ_CATEGORIES.find(c => c.id === categoryOf(target));
@@ -160,7 +166,7 @@ function ExamRun({catalogues, questions: planned, reserve, seconds, onFinish, on
     const verdict = answer && !handwriting ? judgeName(answer, target, {language: 'any', needSide: paired}, related) : {result: 'wrong' as const};
     const station: Station = {question, typed: text.trim(), side: paired ? chosenSide : null, ...(handwriting ? {hand: true, ink} : {}), result: handwriting ? (ink ? 'wrong' : 'blank') : !text.trim() ? 'blank' : verdict.result, seconds: Math.min(seconds, Math.round(spent)), angle: angle.current?.key === questionKey ? angle.current.direction : undefined};
     done.current = [...done.current, station];
-    if (index + 1 >= questions.length) onFinish(done.current, (performance.now() - runStart.current) / 1000);
+    if (index + 1 >= questions.length) {if (soundNow.current) bell(3); onFinish(done.current, (performance.now() - runStart.current) / 1000);}
     else {setIndex(index + 1); setTyped(''); setSide(null); setLeft(seconds); setMessage(''); setError(''); startedAt.current = 0;}
   };
   const submitRef = useRef(submit); submitRef.current = submit;
@@ -169,10 +175,14 @@ function ExamRun({catalogues, questions: planned, reserve, seconds, onFinish, on
   useEffect(() => {
     if (!ready) return;
     startedAt.current = performance.now(); setLeft(seconds); input.current?.focus();
+    let before = seconds;
     const timer = window.setInterval(() => {
       const remaining = remainingSeconds(startedAt.current, performance.now(), seconds);
       setLeft(remaining);
-      if (remaining <= 0) {window.clearInterval(timer); void submitRef.current();}
+      // the last 5 seconds tick once each; time up rings the bell (the sound can be switched off at the top of the page)
+      if (soundNow.current) for (const s of ticksBetween(before, remaining)) tick(s);
+      before = remaining;
+      if (remaining <= 0) {window.clearInterval(timer); if (soundNow.current && !lastStation.current) bell(1); void submitRef.current();}
     }, 200);
     return () => window.clearInterval(timer);
   }, [ready, questionKey, seconds]);
@@ -185,6 +195,7 @@ function ExamRun({catalogues, questions: planned, reserve, seconds, onFinish, on
     <header className="quiz-header">
       <span className="quiz-brand exam-brand">模擬考試</span>
       <span className="exam-station" aria-live="polite">第 {index + 1} / {questions.length} 站</span>
+      <button data-slot="quiz-button" className="quiz-quiet exam-sound" aria-pressed={sound} aria-label={sound ? '提示音：開（點一下關閉）' : '提示音：關（點一下開啟）'} onClick={() => setSound(on => !on)}>{sound ? <Bell size={16}/> : <BellOff size={16}/>} 提示音{sound ? '開' : '關'}</button>
       <button data-slot="quiz-button" className="quiz-quiet" onClick={quit}>離開 <X size={16}/></button>
     </header>
     <div className={`quiz-play-layout is-naming is-exam${handwriting ? ' is-hand' : ''}`}>
