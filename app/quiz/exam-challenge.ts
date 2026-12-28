@@ -21,11 +21,14 @@ export function loadBest(id: Challenge['id'], store: Pick<Storage, 'getItem'> | 
 }
 /** Is a result better than the best (a higher score; a first result is always a record, but only when something was answered right: 0 is not worth a record)? */
 export const beats = (score: number, best: BestScore | null) => score > 0 && (!best || score > best.score);
-/** Keeps the result when it is a record; returns the best that stands afterwards and whether this result is the new record. */
-export function recordBest(id: Challenge['id'], score: number, total: number, day: string, store: Store | null = defaultStore()): {best: BestScore | null; record: boolean} {
+/** Keeps the result when it is a record; returns the best that stands afterwards and whether this result is the new record. A record is only a record when it was really kept: when the storage is blocked or full, `unsaved` says so (and `record` stays false), so the page never shows 「新紀錄！」 for a result that is gone the next visit. */
+export function recordBest(id: Challenge['id'], score: number, total: number, day: string, store: Store | null = defaultStore()): {best: BestScore | null; record: boolean; unsaved: boolean} {
   const old = loadBest(id, store);
-  if (!beats(score, old) || total <= 0) return {best: old, record: false};
+  if (!beats(score, old) || total <= 0) return {best: old, record: false, unsaved: false};
   const best = {score, total, at: day};
-  try {store?.setItem(KEY(id), JSON.stringify(best));} catch {/* not remembered */}
-  return {best, record: true};
+  try {
+    if (!store) throw new Error('no storage');
+    store.setItem(KEY(id), JSON.stringify(best));
+  } catch {return {best: old, record: false, unsaved: true};}
+  return {best, record: true, unsaved: false};
 }
