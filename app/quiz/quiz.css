@@ -777,6 +777,7 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .exam-challenge-row{display:flex;flex-wrap:wrap;gap:8px}
 .exam-challenge{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:44px;padding:8px 12px;text-align:left}
 .exam-challenge small,.exam-challenge em{font-size:11.5px;font-style:normal;color:#66727f}
-.exam-challenge[aria-pressed="true"]{border-color:#1d3340;background:#eef3f6}
+.exam-challenge[aria-pressed="true"]{border-color:#1d3340;background:#d6e4ec;box-shadow:inset 0 0 0 2px #1d3340}
+.exam-challenge[aria-pressed="true"] b::before{content:"✓ "}
 .exam-challenge-result{margin:6px 0 10px;font-size:14px}
 .exam-challenge-result[data-record="true"]{color:#1d6b4a;font-weight:600}
