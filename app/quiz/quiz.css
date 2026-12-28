@@ -762,6 +762,14 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .exam-sound{display:inline-flex;align-items:center;gap:6px;min-height:44px;white-space:nowrap}
 .exam-sound[aria-pressed="false"]{opacity:.6}
 .exam-sound-setting{margin:6px 0}
+/* 學習「地區徽章」：地圖上的徽章與入口卡片上的小標籤 */
+.learn-badge{margin:6px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px}
+.learn-badge small{flex-basis:100%;font-size:11.5px;color:#7c8793}
+.learn-badge-chip{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:600;border:1px solid #1825362e;background:#fff;color:#44515f}
+.learn-badge .learn-badge-chip{margin-left:0}
+[data-badge="bronze"].learn-badge-chip,.learn-badge[data-badge="bronze"] .learn-badge-chip{background:#f6e7d8;border-color:#d7a679;color:#7a4a1f}
+[data-badge="silver"].learn-badge-chip,.learn-badge[data-badge="silver"] .learn-badge-chip{background:#eceff2;border-color:#aab4be;color:#46525e}
+[data-badge="gold"].learn-badge-chip,.learn-badge[data-badge="gold"] .learn-badge-chip{background:#fbf0c9;border-color:#d9b84a;color:#7a5d0d}
 /* 模擬考試「計時挑戰」 */
 .exam-challenge-row{display:flex;flex-wrap:wrap;gap:8px}
 .exam-challenge{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:44px;padding:8px 12px;text-align:left}
