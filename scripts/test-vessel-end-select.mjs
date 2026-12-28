@@ -2,7 +2,7 @@
 //   1. picking either part selects both, the vessel first (its card is the one shown);
 //   2. the card of an end piece never says "schematic model generated from the surface of the neighbouring structure", and it keeps the vessel's tapered-end note;
 //   3. what a click selects is one continuous piece: checked for every vessel of the head and neck and of the pelvis and perineum, and for the three vessels
-//      reported broken (left median antebrachial vein, right testicular artery, right deep femoral vein);
+//      reported broken (left median antebrachial vein, right testicular artery, right deep femoral vein), with or without an end piece;
 //   4. negative control: the end piece of the left median antebrachial vein selected on its own (the old behaviour) is several pieces, and the check must say so.
 // The vessels that stay broken even with their end piece (49, docs/schematic-models-report.md) are a geometry job for after the exam and are not checked here.
 import assert from 'node:assert/strict';
@@ -51,8 +51,14 @@ const NAMED = ['Left median antebrachial vein', 'Right testicular artery', 'Righ
 const scope = ends.filter(e => { const m = byId.get(e.id.slice(0, -4)); return ['head-neck', 'pelvis'].includes(zone(m)) || NAMED.includes(m.name); });
 const broken = [];
 for (const e of scope) { const n = pieceSizes(vesselUnit(e.id, has).map(id => g(byId.get(id)))).length; if (n > 1) broken.push(`${e.name} (${e.id}): ${n} pieces`); }
+// a named vessel that no longer has an end piece (the leg veins rebuilt as one tube along their centreline need none) is checked all the same: what a click selects is one piece
+for (const n of NAMED) {
+  if (scope.some(e => e.name === n)) continue;
+  const parts = atlas.parts.filter(p => p.name === n && p.stream !== 'vessel-ends');
+  assert.ok(parts.length > 0, `${n} is checked`);
+  for (const p of parts) { const k = pieceSizes(vesselUnit(p.id, has).map(id => g(byId.get(id)))).length; if (k > 1) broken.push(`${n} (${p.id}, no end piece): ${k} pieces`); }
+}
 assert.equal(broken.length, 0, `selected vessel broken into pieces:\n${broken.join('\n')}`);
-for (const n of NAMED) assert.ok(scope.some(e => e.name === n), `${n} is checked`);
 
 // 4. negative control
 const control = ends.find(e => e.name === 'Left median antebrachial vein');

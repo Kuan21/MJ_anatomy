@@ -36,7 +36,7 @@ const EXAM_FOCUS = {count: FOCUS_COUNT_EXAM};
 export default function ExamPage() {
   const [phase, setPhase] = useState<Phase>('setup'), [setup, setSetup] = useState<ExamSetup>(() => loadExamSetup()), [open, setOpen] = useState<string[]>([]);
   const [catalogues, setCatalogues] = useState<Partial<Record<QuizRegionId, QuizCatalogue>>>({}), [questions, setQuestions] = useState<ExamQuestion[]>([]), [reserve, setReserve] = useState<ExamQuestion[]>([]), [stations, setStations] = useState<Station[]>([]);
-  const [challenge, setChallenge] = useState<{zh: string; best: BestScore | null; record: boolean} | null>(null), [prep, setPrep] = useState({done: 0, total: 0}), [problem, setProblem] = useState(''), [seconds, setSeconds] = useState(EXAM_DEFAULTS.seconds), [elapsed, setElapsed] = useState(0);
+  const [challenge, setChallenge] = useState<{zh: string; best: BestScore | null; record: boolean; unsaved: boolean} | null>(null), [prep, setPrep] = useState({done: 0, total: 0}), [problem, setProblem] = useState(''), [seconds, setSeconds] = useState(EXAM_DEFAULTS.seconds), [elapsed, setElapsed] = useState(0);
   useEffect(() => {document.title = '模擬考試 · MJ Anatomy';}, []);
   useEffect(() => {saveExamSetup(setup);}, [setup]);
   const chosen = Object.keys(setup.regions) as QuizRegionId[];
@@ -237,7 +237,7 @@ function ExamRun({catalogues, questions: planned, reserve, seconds, sound: sound
   </main>;
 }
 
-function ExamResult({catalogues, stations, planned, elapsed, seconds, challenge, onAgain, onSetup}: {challenge: {zh: string; best: BestScore | null; record: boolean} | null; catalogues: Partial<Record<QuizRegionId, QuizCatalogue>>; stations: Station[]; planned: number; elapsed: number; seconds: number; onAgain: () => void; onSetup: () => void}) {
+function ExamResult({catalogues, stations, planned, elapsed, seconds, challenge, onAgain, onSetup}: {challenge: {zh: string; best: BestScore | null; record: boolean; unsaved: boolean} | null; catalogues: Partial<Record<QuizRegionId, QuizCatalogue>>; stations: Station[]; planned: number; elapsed: number; seconds: number; onAgain: () => void; onSetup: () => void}) {
   const correct = stations.reduce((n, st) => n + stationScore(st), 0), byRegion = new Map<QuizRegionId, Station[]>();
   for (const st of stations) byRegion.set(st.question.region, [...(byRegion.get(st.question.region) ?? []), st]);
   const wrong = (st: Station) => st.result !== 'correct';
@@ -248,7 +248,7 @@ function ExamResult({catalogues, stations, planned, elapsed, seconds, challenge,
     <section className="quiz-summary exam-summary" aria-label="考試成績">
       <span className="quiz-kicker">EXAM RESULT</span><h1 tabIndex={-1}>考試結束</h1>
       <div className="quiz-result-score"><strong>{formatScore(correct)}</strong><span>/ {planned}<small>答對題數（{planned ? Math.round(correct / planned * 100) : 0}%）· 用時 {clock(elapsed)}（每題限時 {seconds} 秒）</small></span></div>
-      {challenge && <p className="exam-challenge-result" role="status" data-record={challenge.record ? 'true' : 'false'}><b>{challenge.zh}</b>{challenge.record ? ` 新紀錄！${formatScore(correct)} / ${planned}` : challenge.best ? ` 最佳成績：${formatScore(challenge.best.score)} / ${challenge.best.total}（這次 ${formatScore(correct)} / ${planned}）` : ' 還沒有最佳成績，答對才會記錄'}</p>}
+      {challenge && <p className="exam-challenge-result" role="status" data-record={challenge.record ? 'true' : 'false'}><b>{challenge.zh}</b>{challenge.record ? ` 新紀錄！${formatScore(correct)} / ${planned}` : challenge.unsaved ? ` 這次 ${formatScore(correct)} / ${planned}，成績未能儲存（瀏覽器不允許儲存或空間已滿）` : challenge.best ? ` 最佳成績：${formatScore(challenge.best.score)} / ${challenge.best.total}（這次 ${formatScore(correct)} / ${planned}）` : ' 還沒有最佳成績，答對才會記錄'}</p>}
       <div className="run-regions">{[...byRegion.entries()].map(([id, list]) => {
         const bad = list.filter(wrong);
         return <div key={id} className="run-region" data-region={id}><div className="run-region-head"><b>{QUIZ_REGIONS[id].label}</b><span>答對 {formatScore(list.reduce((n, st) => n + stationScore(st), 0))} / {list.length}</span></div>
