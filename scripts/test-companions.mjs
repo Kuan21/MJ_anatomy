@@ -45,14 +45,15 @@ assert.ok(C.companionsOf({...sheath, region: 'head-neck'}, {name: 'Common caroti
 assert.ok(!C.companionsOf({...sheath, region: 'brain'}, {name: 'Internal carotid artery'}).some(r => r.id === 'carotid-sheath'), 'the brain bank does not');
 assert.ok(!C.COMPANION_GROUPS.some(g => g.id === 'recurrent-laryngeal'), 'crossing structures are not companions');
 
-// every member must be a real site name (checked when the generated question banks exist, as in CI)
+// every member must be a real site name: a name of a question bank or of the site's own structure lists (checked when the generated banks exist, as in CI)
 const banks = fs.readdirSync('public/models').filter(f => /^quiz-.*\.json$/.test(f));
 if (banks.length) {
-  const have = new Set();
+  const have = new Set(), add = v => { if (typeof v === 'string') have.add(C.companionKey(v)); else if (Array.isArray(v)) v.forEach(add); else if (v && typeof v === 'object') Object.values(v).forEach(add); };
   for (const f of banks) { const d = JSON.parse(fs.readFileSync(`public/models/${f}`, 'utf8')); for (const s of d.structures ?? []) have.add(C.companionKey(s.name)); }
+  for (const f of fs.readdirSync('app').filter(f => /^mj-.*\.json$/.test(f))) add(JSON.parse(fs.readFileSync(`app/${f}`, 'utf8')));
   const missing = [];
   for (const g of C.COMPANION_GROUPS) for (const n of g.names) if (!have.has(C.companionKey(n))) missing.push(`${g.id}: ${n}`);
-  assert.deepEqual(missing, [], 'members that no question bank has');
+  assert.deepEqual(missing, [], 'members that no question bank or structure list has');
 }
 
 console.log('Companions passed: well-formed groups, only members the model has, never itself, card wiring.');
