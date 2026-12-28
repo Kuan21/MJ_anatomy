@@ -717,7 +717,7 @@
 
 （全部完整）
 
-### 動脈：3 / 3 項資料完整
+### 動脈：12 / 12 項資料完整
 
 （全部完整）
 
@@ -789,7 +789,7 @@
 - 枕大神經（greater occipital nerve）：缺 主要分支
 - 第三枕神經（third occipital nerve）：缺 主要分支
 
-### 動脈：31 / 35 項資料完整
+### 動脈：40 / 44 項資料完整
 
 - 前脊髓動脈（Anterior spinal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
@@ -887,7 +887,7 @@
 - 枕大神經（greater occipital nerve）：缺 主要分支
 - 第三枕神經（third occipital nerve）：缺 主要分支
 
-### 動脈：31 / 35 項資料完整
+### 動脈：40 / 44 項資料完整
 
 - 前脊髓動脈（Anterior spinal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
@@ -985,7 +985,7 @@
 - 枕大神經（greater occipital nerve）：缺 主要分支
 - 第三枕神經（third occipital nerve）：缺 主要分支
 
-### 動脈：31 / 35 項資料完整
+### 動脈：40 / 44 項資料完整
 
 - 前脊髓動脈（Anterior spinal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍

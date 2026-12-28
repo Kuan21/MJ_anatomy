@@ -306,8 +306,8 @@
    "parent": "% thyrocervical trunk",
    "sided": true,
    "why": "The inferior thyroid artery is a branch of the thyrocervical trunk of the subclavian artery."
-   },
-   {
+  },
+  {
    "child": "% dorsal artery of penis",
    "parent": "% internal pudendal artery",
    "sided": true,
@@ -336,6 +336,12 @@
    "parent": "Pre-hepatic portal vein",
    "sided": false,
    "why": "The left gastric vein drains the lesser curvature of the stomach and the lower oesophagus into the portal vein."
+  },
+  {
+   "child": "% ophthalmic artery",
+   "parent": "% internal carotid artery",
+   "sided": true,
+   "why": "The ophthalmic artery is the first large branch of the internal carotid artery, given off as it leaves the cavernous sinus beside the anterior clinoid process; it enters the orbit through the optic canal."
   }
  ]
 }
