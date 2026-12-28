@@ -37,7 +37,7 @@ const mean = ps => mul(ps.reduce(add, [0, 0, 0]), 1 / ps.length);
 
 export default function lumbarSplanchnic(U, specs) {
   const out = [], byName = n => { const s = specs.find(x => x.name === n); if (!s) throw new Error(`lumbar-splanchnic: ${n} not built`); return s; };
-  const ap = byName('Aortic plexus').tubes, shp = byName('Superior hypogastric plexus').tubes[0].pts;
+  const ap = byName('Aortic plexus').tubes, shpT = byName('Superior hypogastric plexus').tubes, shp = [shpT[0].pts[0], shpT[1].pts[0]];   // its right and left top corners (lumbosacral-plexus.mjs)
   // the great vessels the branches pass beside (those the world has)
   const vessels = ['Abdominal aorta', 'Inferior vena cava', 'Right common iliac artery', 'Left common iliac artery', 'Right common iliac vein', 'Left common iliac vein'].filter(n => U.has(n));
   // as the viewer shows them: the renal vessels after their hilum shift (app/biomechanics-v2/renal-hilum-shift.ts), then the vena cava and its moved tributaries after
@@ -122,7 +122,7 @@ export default function lumbarSplanchnic(U, specs) {
         pts.push(end);
         return {pts, r: R, samples: 24, from: trunk, to: k < 2 ? side : front, behind: true};
       }
-      return {pts: curve(a, b, k === 3 ? [0, 0, -.002] : [0, -.002, .006], 8), r: R, samples: 24, from: trunk, to: k < 2 ? side : k === 2 || sx > 0 ? front : shp};
+      return {pts: curve(a, b, k === 3 ? [0, 0, -.002] : [0, -.002, .006], 8), r: R, samples: 24, from: trunk, to: k < 2 ? side : k === 2 || sx > 0 ? front : shpT[0].pts};
     });
     out.push({name: `${S.w} lumbar splanchnic nerves`, zh: `${S.zh}腰內臟神經`, system: 'nervous', kind: 'nerve', tubes, card: CARD, refs: []});
   }

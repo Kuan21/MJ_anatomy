@@ -67,6 +67,14 @@ import lumbarSplanchnic from '../paokao-structures/lumbar-splanchnic.mjs';
 import penileDorsalNerve from '../paokao-structures/penile-dorsal-nerve.mjs';
 import {clearBones} from './nerve-bone-clearance.mjs';
 
+/** A tube's radius along its path (0 to 1) with a domed end where `round` asks for one ([start, end]): within one radius of that end the radius follows a quarter circle down
+ *  to a tenth of it, so a free end reads as rounded rather than cut flat. The arc length is measured on the control points. */
+function roundedRadius(t) {
+  const r0 = t.r[0], r1 = t.r[1] ?? r0, P = t.pts; let L = 0; for (let i = 1; i < P.length; i++) L += Math.hypot(...P[i].map((v, a) => v - P[i - 1][a]));
+  const dome = (d, r) => d >= r ? 1 : Math.max(.1, Math.sqrt(1 - (1 - d / r) ** 2));
+  return u => { const r = r0 + (r1 - r0) * u; return r * Math.min(t.round[0] ? dome(u * L, r) : 1, t.round[1] ? dome((1 - u) * L, r) : 1); };
+}
+
 export function buildAll() {
   const w = loadWorld(), U = makeUtil(w), specs = [...thorax(U), ...thoraxNerves(U), ...upperLimb(U), ...limbVeins(U), ...lowerLimb(U), ...thoraxExtra(U), ...landmarks(U), ...membranes(U), ...knee(U), ...spacesMuscles(U), ...lungs(U), ...neckBreastVulva(U)], built = [];
   const lateSpecs = [...lungs(U, 'late'), ...tendonsUpperLimb(U, w), ...zanatomyUpperLimb(), ...ligamentsUpperLimb(U), ...tendonsLowerLimb(), ...zanatomyLowerLimb(U), ...ligamentsLowerLimb(U), ...occipitalAponeurosis(U, w), ...neckLymphatics(U), ...headBoneLandmarks(U), ...retropharyngealSpace(U)], late = [];
@@ -114,7 +122,7 @@ export function buildAll() {
   lateSpecs.push(...orbitalArteries(U, w));   // branches of the ophthalmic artery (its two terminal branches included), its terminal part and the infraorbital artery (schematic tubes, scripts/paokao-structures/orbital-arteries.mjs), last so earlier ids stay
   for (const s of [...specs, ...lateSpecs]) {
     const pieces = [];
-    for (const t of s.tubes ?? []) pieces.push(U.tube(t.pts, t.r[0], t.r[1] ?? t.r[0], t.samples ?? 24, t.sides ?? 12));
+    for (const t of s.tubes ?? []) pieces.push(U.tube(t.pts, t.round ? roundedRadius(t) : t.r[0], t.r[1] ?? t.r[0], t.samples ?? 24, t.sides ?? 12));
     for (const r of s.ribbons ?? []) pieces.push(U.ribbon(r.pts, r.width, r.thick, r.hint));
     for (const g of s.geometry ?? []) pieces.push(g);
     if (!pieces.length) throw new Error(`paokao: ${s.name} has no geometry`);

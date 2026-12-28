@@ -67,7 +67,8 @@ export default function abdomenNerves(U, specs) {
     const smg = ['Right', 'Left'].map(w => centreOf(`${w} superior mesenteric ganglion`)), yTop = Math.min(...smg.map(p => p[1])) - .0095, yBot = U.mesh(A).lo[1] + .006;
     const on = (y, sx, deg, lift = .0016) => { const c = ring(y), a = sx * deg * Math.PI / 180, p = hit(c, a); return add(p, mul(P(Math.sin(a), 0, Math.cos(a)), lift)); };
     const N = 8, ys = Array.from({length: N + 1}, (_, i) => yTop + (yBot - yTop) * i / N);
-    const shp = spec('Superior hypogastric plexus').tubes[0].pts, shpEnd = sx => sx < 0 ? shp[0] : shp[shp.length - 1];
+    // the top corners of the superior hypogastric plexus: the first points of its right (tube 0) and left (tube 1) strands (scripts/paokao-structures/lumbosacral-plexus.mjs)
+    const shpT = spec('Superior hypogastric plexus').tubes, shpEnd = sx => shpT[sx < 0 ? 0 : 1].pts[0];
     const tubes = [];
     for (const sx of [-1, 1]) {
       // two strands a side: one on the front of the aorta beside the midline (35° from the front) and one on its side (75°); below the aorta they run on to the
@@ -76,8 +77,9 @@ export default function abdomenNerves(U, specs) {
       // the front strand begins at the lowest point of the superior mesenteric ganglion of its side (the junction point the abdominal-viscera work keeps for
       // the plexus, NV-04, in world mm), and runs down onto the front of the aorta
       const smgLow = SMG_LOW[sx < 0 ? 'Right' : 'Left'];
-      tubes.push({pts: [smgLow, lerp(smgLow, front[0], .5), ...front, lerp(front[N], shpEnd(sx), .5), shpEnd(sx)], r: [.0009, .0008], samples: 44});
-      tubes.push({pts: [...side, lerp(side[N], shpEnd(sx), .55)], r: [.0008, .0007], samples: 36});
+      const join = lerp(front[N], shpEnd(sx), .5);   // a point of the front strand below the aorta: the side strand ends on it, so it has no free end
+      tubes.push({pts: [smgLow, lerp(smgLow, front[0], .5), ...front, join, shpEnd(sx)], r: [.0009, .0008], samples: 44});
+      tubes.push({pts: [...side, lerp(side[N], join, .6), join], r: [.0008, .0007], samples: 36});
       // oblique links between the side and the front strand of each side
       for (const i of [1, 3, 5, 7]) tubes.push({pts: [side[i], on((ys[i] + ys[i + 1]) / 2, sx, 55, .0019), front[i + 1]], r: [.0006, .0006], samples: 8});
     }
