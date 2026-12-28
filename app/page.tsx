@@ -39,7 +39,7 @@ import {LUNG_CATEGORIES,LUNG_CATEGORY,lungCategoryOf,type LungCategoryKey} from 
 import {buildSearchIndex,type SearchEntry,type SearchSource} from './mj-search';
 import SearchPanel from './search-panel';
 import WelcomeTour from './welcome-tour';
-import {tourSeen} from './welcome-tour-steps';
+import {tourForced,tourSeen} from './welcome-tour-steps';
 import {normalizeAtlasSystems} from './mj-system-classifier';
 import {anatomicalRegion,anatomicalSide,partsInRegion,topRegionParts} from './mj-part-regions';
 import {REGION_BAR,regionDef,buildRegionIndex,regionMembers,regionVisible,regionDirection,regionZoom,regionNerveFilter,quizHrefFor,type RegionKey} from './mj-region-bar';
@@ -123,7 +123,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
  const detailTitle=useRef<HTMLHeadingElement>(null);
  const [hoverLabels,setHoverLabels]=useState(readHoverLabels);
  const toggleHoverLabels=()=>setHoverLabels(v=>{writeHoverLabels(!v);return !v;});
- const [welcome,setWelcome]=useState(()=>!tourSeen());
+ const [forcedTour]=useState(()=>tourForced()),[welcome,setWelcome]=useState(()=>tourForced()||!tourSeen());
  const [atlas,setAtlas]=useState<Atlas|null>(null),[state,setState]=useState(initial),[progress,setProgress]=useState(0),[error,setError]=useState(''),[panel,setPanel]=useState<'layers'|'search'|null>(null),[details,setDetails]=useState(false),[about,setAbout]=useState(false),[chosen,setChosen]=useState<Concept|null>(null),[externalNerve,setExternalNerve]=useState<string|null>(null);
  const [loadStatus,setLoadStatus]=useState<AnatomyLoadStatus|null>(null),[retryNonce,setRetryNonce]=useState(0);
  const breastIds=useMemo(()=>atlas?atlas.parts.filter(p=>BREAST_HIDDEN_AT_START.test(p.name)).map(p=>p.id):[],[atlas]);
@@ -643,7 +643,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
    <div className="panel-foot"><span>可見 {visibleCount.toLocaleString()} 件{((state.hiddenParts?.length??0)+(state.hiddenNerves?.length??0))>0&&<small> · 隱藏 {(state.hiddenParts?.length??0)+(state.hiddenNerves?.length??0)} 件</small>}</span><div className="panel-foot-actions">{((state.hiddenParts?.length??0)+(state.hiddenNerves?.length??0))>0&&<Button variant="ghost" onClick={restoreHidden}><Undo2 size={14}/> 顯示已隱藏</Button>}<Button variant="ghost" onClick={()=>setState(s=>({...s,visible:[],selected:[],isolate:false}))}>全部隱藏</Button><Button variant="ghost" onClick={reset}><RotateCcw size={14}/> 重設全部</Button></div></div>{((state.hiddenParts?.length??0)+(state.hiddenNerves?.length??0))>0&&<details className="hidden-structures"><summary>Hidden structures｜已隱藏 <span>{state.hiddenParts?.length}</span></summary>{breastIds.some(id=>(state.hiddenParts??[]).includes(id))&&<p className="hidden-note">開啟時預設隱藏乳房構造；按「顯示已隱藏」即可顯示。</p>}<div>{(state.hiddenParts??[]).slice(0,24).map(id=>{const hp=profileForPart(id);return <Button variant="ghost" key={id} onClick={()=>restorePart(id)}><span>{hp?.english??parts.get(id)?.name??id}{hp?.chinese&&<small>{hp.chinese}</small>}</span><Undo2 size={13}/></Button>})}</div></details>}
   </section>
   <footer className="studio-footer workspace-credit"><Button variant="ghost" onClick={()=>{setDetails(false);setPanel(null);setAbout(true);}}>Source & credits｜來源與授權 <ArrowUpRight size={12}/></Button><Button variant="ghost" className="welcome-again" onClick={()=>setWelcome(true)}>新手導覽</Button></footer>
-  {welcome&&<WelcomeTour onClose={()=>setWelcome(false)}/>}
+  {welcome&&<WelcomeTour remember={!forcedTour} onClose={()=>setWelcome(false)}/>}
   </aside>
   {lungView&&<aside className="lung-focus glass" aria-label="肺部聚焦">
    <div className="lung-focus-row"><h3 className="bn-stack"><span className="bn-en">Lungs</span><small className="bn-zh">肺</small></h3><Button variant="ghost" className="lung-focus-back bn-stack" onClick={exitLungView} aria-label="返回"><span className="bn-en">Back</span><small className="bn-zh">返回</small></Button></div>

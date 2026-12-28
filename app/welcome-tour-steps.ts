@@ -19,6 +19,9 @@ export function tourSeen(store: Pick<Storage, 'getItem'> | null = defaultStore()
 export function markTourSeen(store: Pick<Storage, 'setItem'> | null = defaultStore()) {
   try {store?.setItem(KEY, '1');} catch {/* not remembered */}
 }
+/** `?tour=1` (or `#/?tour=1`) forces the tour to show, also in an automated browser, and the visit leaves nothing in the storage: it is for checking the tour, never part of normal use. */
+export const tourForced = (search = typeof location !== 'undefined' ? location.search : '', hash = typeof location !== 'undefined' ? location.hash : ''): boolean =>
+  /(?:^|[?&])tour=1(?:&|$)/.test(search) || /[?&]tour=1(?:&|$)/.test(hash);
 /** The step after / before, never outside the list; `done` after the last. */
 export const nextStep = (index: number) => index + 1 >= TOUR_STEPS.length ? {done: true as const, index} : {done: false as const, index: index + 1};
 export const prevStep = (index: number) => Math.max(0, index - 1);

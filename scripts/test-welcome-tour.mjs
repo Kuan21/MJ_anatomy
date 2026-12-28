@@ -25,12 +25,15 @@ assert.equal(T.tourSeen({getItem() {throw new Error('blocked');}}, false), true,
 assert.equal(T.tourSeen(null, false), true);
 assert.equal(T.tourSeen({getItem: () => null}, true), true, 'an automated browser never gets it');
 assert.doesNotThrow(() => T.markTourSeen({setItem() {throw new Error('full');}}));
+// ?tour=1 forces it (for checking, also in an automated browser) and leaves nothing in the storage
+assert.equal(T.tourForced('?tour=1', ''), true); assert.equal(T.tourForced('?a=2&tour=1', ''), true); assert.equal(T.tourForced('', '#/?tour=1'), true); assert.equal(T.tourForced('?tour=1&b=2', ''), true);
+assert.equal(T.tourForced('', ''), false); assert.equal(T.tourForced('?tour=0', ''), false); assert.equal(T.tourForced('?tour=10', ''), false); assert.equal(T.tourForced('?mytour=1', ''), false, 'only the parameter tour');
 // steps
 assert.deepEqual(T.nextStep(0), {done: false, index: 1}); assert.deepEqual(T.nextStep(3), {done: true, index: 3}); assert.equal(T.prevStep(0), 0); assert.equal(T.prevStep(2), 1);
 // the page: shown on the first visit, a button at the foot opens it again, skipping and finishing remember
 const tour = fs.readFileSync('app/welcome-tour.tsx', 'utf8');
-assert.match(page, /useState\(\(\)=>!tourSeen\(\)\)/, 'shown only when not seen'); assert.match(page, /className="welcome-again" onClick=\{\(\)=>setWelcome\(true\)\}>新手導覽/, 'a button at the foot opens it again');
-assert.match(page, /\{welcome&&<WelcomeTour onClose=\{\(\)=>setWelcome\(false\)\}\/>\}/);
-assert.match(tour, /const close = \(\) => \{markTourSeen\(\); onClose\(\);\}/, 'finishing and skipping remember'); assert.match(tour, /e\.key === 'Escape'/, 'Escape skips');
+assert.match(page, /className="welcome-again" onClick=\{\(\)=>setWelcome\(true\)\}>新手導覽/, 'a button at the foot opens it again');
+assert.match(page, /\{welcome&&<WelcomeTour remember=\{!forcedTour\} onClose=\{\(\)=>setWelcome\(false\)\}\/>\}/); assert.match(page, /useState\(\(\)=>tourForced\(\)\|\|!tourSeen\(\)\)/, 'forced by the address, or not seen');
+assert.match(tour, /const close = \(\) => \{if \(remember\) markTourSeen\(\); onClose\(\);\}/, 'finishing and skipping remember (unless forced by the address)'); assert.match(tour, /e\.key === 'Escape'/, 'Escape skips');
 assert.match(tour, /data-action="skip"[\s\S]*略過/); assert.match(tour, /開始使用/);
 console.log('Welcome tour passed: four short cards, remembered, opened again, names the real buttons, never for automated browsers.');
