@@ -167,11 +167,11 @@ const parts: OrganPartDef[] = [
 
   // ---- arteries
   art('Abdominal aorta', '腹主動脈', {
-    loc: b('The aorta below the diaphragm; only the stretch beside the celiac trunk is shown.', '橫膈以下的主動脈；這裡只顯示腹腔動脈幹旁的一段。'),
-    course: b('Its front gives the celiac trunk at the level of T12.', '前壁在第十二胸椎高度發出腹腔動脈幹。'),
+    loc: b('The aorta below the diaphragm; only the stretch beside the celiac trunk is shown.', '橫膈以下的主動脈；這裡只顯示腹腔幹旁的一段。'),
+    course: b('Its front gives the celiac trunk at the level of T12.', '前壁在第十二胸椎高度發出腹腔幹。'),
     rel: b('The inferior vena cava lies on its right.', '下腔靜脈在它的右側。'),
   }, {opacity: .55}),
-  art('Celiac trunk', '腹腔動脈幹', {
+  art('Celiac trunk', '腹腔幹', {
     loc: b('A short branch of the front of the aorta below the aortic hiatus.', '主動脈前壁在主動脈裂孔下方發出的短分支。'),
     course: b('It divides into the left gastric, common hepatic and splenic arteries.', '分成左胃動脈、總肝動脈與脾動脈。'),
     fn: b('Supplies the foregut organs, including the liver and gallbladder.', '供應前腸器官，包括肝與膽囊。'),
@@ -252,12 +252,12 @@ const parts: OrganPartDef[] = [
 
   // ---- nerves
   part('Right celiac ganglion', 'Right celiac ganglion', '右腹腔神經節', 'nerves', GANGLION, {
-    loc: b('Beside the root of the celiac trunk on the right crus of the diaphragm.', '位於腹腔動脈幹根部旁的右橫膈腳上。'),
+    loc: b('Beside the root of the celiac trunk on the right crus of the diaphragm.', '位於腹腔幹根部旁的右橫膈腳上。'),
     rel: b('The greater splanchnic nerve enters it.', '大內臟神經進入此節。'),
     fn: b('Sympathetic relay for the liver and gallbladder; fibres reach them along the hepatic artery.', '肝與膽囊的交感神經中繼站，纖維沿肝動脈到達。'),
   }, {quizSystem: 'nervous', side: 'right'}),
   part('Left celiac ganglion', 'Left celiac ganglion', '左腹腔神經節', 'nerves', GANGLION, {
-    loc: b('Beside the root of the celiac trunk on the left crus.', '位於腹腔動脈幹根部旁的左橫膈腳上。'),
+    loc: b('Beside the root of the celiac trunk on the left crus.', '位於腹腔幹根部旁的左橫膈腳上。'),
     rel: b('Joined to the right ganglion by the celiac plexus.', '以腹腔叢與右側神經節相連。'),
     fn: b('Sympathetic relay for the foregut organs.', '前腸器官的交感神經中繼站。'),
   }, {quizSystem: 'nervous', side: 'left'}),

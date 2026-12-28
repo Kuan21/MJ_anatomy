@@ -19,10 +19,10 @@
 
 | 來源 | 結構數 |
 |---|---|
-| 台灣解剖學名詞（程式內建對照表） | 1231 |
+| 台灣解剖學名詞（程式內建對照表） | 1227 |
 | muscle-layers.json | 88 |
-| glossary.json（其他筆記） | 68 |
-| 必考清單用詞（app/mj-required-names.json） | 62 |
+| glossary.json（其他筆記） | 67 |
+| 必考清單用詞（app/mj-required-names.json） | 67 |
 | glossary.json（跑考摘要） | 31 |
 
 ## 二、已改名（前後對照）
@@ -1057,7 +1057,7 @@
 | 視丘髓紋 | stria medullaris of thalamus；stria medullaris thalami |
 | 眶回 | Orbital gyrus；orbital gyri |
 | 松果體 | Pineal body；pineal gland |
-| 腹腔動脈幹 | Celiac artery；Celiac trunk |
+| 腹腔幹 | Celiac artery；Celiac trunk |
 | 結腸邊緣動脈 | Marginal colic artery；Marginal artery of colon |
 | 正中神經 | communicating branch of median nerve with ulnar nerve；median nerve |
 | 動眼神經 | nucleus of oculomotor nerve；accessory nucleus of oculomotor nerve |
@@ -1444,7 +1444,7 @@
 | Posterior part of superior temporal gyrus | 台灣解剖學名詞（程式內建對照表） | 顳上回後部 |
 | supramarginal gyrus | 台灣解剖學名詞（程式內建對照表） | 緣上回 |
 | Tentorium cerebelli | 必考清單用詞（app/mj-required-names.json） | 小腦天幕 |
-| Celiac artery | 台灣解剖學名詞（程式內建對照表） | 腹腔動脈幹 |
+| Celiac artery | 台灣解剖學名詞（程式內建對照表） | 腹腔幹 |
 | Hepatic portal vein | 台灣解剖學名詞（程式內建對照表） | 肝門靜脈 |
 | Hepatovenous segment IX | 台灣解剖學名詞（程式內建對照表） | 肝第 IX 段 |
 | Tributary of middle hepatic vein | 台灣解剖學名詞（程式內建對照表） | 中肝靜脈屬支 |
@@ -1455,7 +1455,7 @@
 | Pancreatic duct | 台灣解剖學名詞（程式內建對照表） | 胰管 |
 | Caudate lobe branch of portal vein | 台灣解剖學名詞（程式內建對照表） | 門靜脈尾狀葉葉支 |
 | Caudate lobe branch of hepatic artery | 台灣解剖學名詞（程式內建對照表） | 肝動脈尾狀葉葉支 |
-| Superior mesenteric artery | 台灣解剖學名詞（程式內建對照表） | 上腸繫膜動脈 |
+| Superior mesenteric artery | 必考清單用詞（app/mj-required-names.json） | 上腸繫膜動脈 |
 | Descending thoracic aorta | 台灣解剖學名詞（程式內建對照表） | 胸主動脈 |
 | Abdominal aorta | 台灣解剖學名詞（程式內建對照表） | 腹主動脈 |
 | Bronchial artery | 台灣解剖學名詞（程式內建對照表） | 支氣管動脈 |
@@ -2019,7 +2019,7 @@
 | Brachiocephalic artery | 台灣解剖學名詞（程式內建對照表） | 頭臂動脈 |
 | Bronchial branch of arch of aorta | 台灣解剖學名詞（程式內建對照表） | 主動脈弓支氣管支 |
 | Caudal pancreatic artery | 台灣解剖學名詞（程式內建對照表） | 胰尾動脈 |
-| Celiac trunk | 台灣解剖學名詞（程式內建對照表） | 腹腔動脈幹 |
+| Celiac trunk | 必考清單用詞（app/mj-required-names.json） | 腹腔幹 |
 | Descending aorta | 台灣解剖學名詞（程式內建對照表） | 降主動脈 |
 | Descending branch of colic artery | 台灣解剖學名詞（程式內建對照表） | 結腸動脈降支 |
 | Dorsal pancreatic artery | glossary.json（其他筆記） | 背胰動脈 |
@@ -2031,8 +2031,8 @@
 | Ileal vein | 台灣解剖學名詞（程式內建對照表） | 迴腸靜脈 |
 | Ileocolic artery | glossary.json（其他筆記） | 迴結腸動脈 |
 | Inferior vena cava | 台灣解剖學名詞（程式內建對照表） | 下腔靜脈 |
-| Inferior mesenteric artery | glossary.json（其他筆記） | 下腸繫膜動脈 |
-| Inferior mesenteric vein | 台灣解剖學名詞（程式內建對照表） | 下腸繫膜靜脈 |
+| Inferior mesenteric artery | 必考清單用詞（app/mj-required-names.json） | 下腸繫膜動脈 |
+| Inferior mesenteric vein | 必考清單用詞（app/mj-required-names.json） | 下腸繫膜靜脈 |
 | Inferior pancreatic artery | 台灣解剖學名詞（程式內建對照表） | 胰下動脈 |
 | Inferior pancreaticoduodenal artery | glossary.json（其他筆記） | 下胰十二指腸動脈 |
 | Inferior phrenic vein | 必考清單用詞（app/mj-required-names.json） | 下膈靜脈 |
@@ -2090,7 +2090,7 @@
 | Splenic vein | 台灣解剖學名詞（程式內建對照表） | 脾靜脈 |
 | Trunk of superior mesenteric artery | 台灣解剖學名詞（程式內建對照表） | 上腸繫膜動脈幹 |
 | Superior vena cava | 台灣解剖學名詞（程式內建對照表） | 上腔靜脈 |
-| Superior mesenteric vein | 台灣解剖學名詞（程式內建對照表） | 上腸繫膜靜脈 |
+| Superior mesenteric vein | 必考清單用詞（app/mj-required-names.json） | 上腸繫膜靜脈 |
 | Superior phrenic vein | 台灣解剖學名詞（程式內建對照表） | 膈上靜脈 |
 | Superior rectal artery | glossary.json（其他筆記） | 上直腸動脈 |
 | Superior rectal vein | 必考清單用詞（app/mj-required-names.json） | 上直腸靜脈 |

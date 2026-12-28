@@ -1,9 +1,10 @@
 // Left and right posterior labial nerve and posterior labial artery (female only), schematic continuous tubes built on meshes that are already there (every point is measured, none is typed in).
-// The nerve is the perineal branch of the pudendal nerve: it starts at the lower end the atlas gives the pudendal nerve of its side, follows the internal pudendal artery forward on its outer side, then runs
-// forward in the superficial perineal pouch just below the bulb of the vestibule. The artery is the branch of the internal pudendal artery (the superficial perineal artery) that follows the same way a little
+// The nerve is the perineal branch of the pudendal nerve: it starts at the cut end of the pudendal nerve of its side (the front end of the pudendal canal, scripts/lib/nerve-trim.mjs), joins the internal
+// pudendal artery 20 mm in front of that end and follows it forward on its outer side, then runs forward in the superficial perineal pouch just below the bulb of the vestibule. The artery is the branch of the internal pudendal artery (the superficial perineal artery) that follows the same way a little
 // closer to the bulb. The labia themselves are not modelled in the atlas, so both end beside the front half of the bulb, where they turn out into the labia. Both are kept clear of the hip bone.
 import {sub, add, mul, unit, smoothPts} from '../lib/paokao-util.mjs';
 import {catMesh} from './perineal-muscles.mjs';
+import {trimFor} from '../lib/nerve-trim.mjs';
 
 const SIDES = [{w: 'Right', s: 'r', sx: -1, zh: '右'}, {w: 'Left', s: 'l', sx: 1, zh: '左'}];
 const KEEP = .0009;
@@ -47,9 +48,10 @@ export default function posteriorLabial(U, prior) {
       return pts0;
     };
     const build = keys => clear(smoothPts(keys.filter((p, i) => i === 0 || dist(p, keys[i - 1]) > .002), 44));
-    // nerve: from the lower end of the pudendal nerve, along the artery (3 mm to its outer side and 2 mm down), then below the bulb 4 mm down and 2.5 mm out
-    const start = U.tips(`Pudendal nerve.${S.s}`, .01).reduce((a, t) => t[1] < a[1] ? t : a);
-    const alongN = aPts.slice(i0).filter((_, i, a) => i % 3 === 0 || i === a.length - 1).map(p => add(p, [S.sx * .003, -.002, 0]));
+    // nerve: from the cut end of the pudendal nerve, along the artery (3 mm to its outer side and 2 mm down), then below the bulb 4 mm down and 2.5 mm out
+    // the nerve leaves the cut end of the pudendal nerve (scripts/lib/nerve-trim.mjs; it starts 0.8 mm inside the end, so the two touch) and joins the artery 20 mm in front of that end
+    const trim = trimFor(`Pudendal nerve.${S.s}.001`), start = sub(trim.c, mul(trim.n, .0008)), iN = aPts.findIndex(p => p[2] > trim.c[2] + .020);
+    const alongN = aPts.slice(iN).filter((_, i, a) => i % 3 === 0 || i === a.length - 1).map(p => add(p, [S.sx * .003, -.002, 0]));
     const nerve = build([start, ...alongN, ...route(.004, .0025)]);
     // artery: leaves the internal pudendal artery where it passes below the pudendal canal (on its centre line), then below the bulb 2.5 mm down and 1 mm out
     const alongA = aPts.slice(i0).filter((_, i, a) => i % 3 === 0 || i === a.length - 1);

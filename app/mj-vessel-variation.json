@@ -5,19 +5,19 @@
  },
  "Common hepatic artery": {
   "en": "Arises from the superior mesenteric artery in a minority",
-  "zh": "少數由腸繫膜上動脈發出"
+  "zh": "少數由上腸繫膜動脈發出"
  },
  "Dorsal pancreatic artery": {
   "en": "Often arises from the celiac trunk, common hepatic or superior mesenteric artery",
-  "zh": "也常由腹腔動脈幹、肝總動脈或腸繫膜上動脈發出"
+  "zh": "也常由腹腔幹、肝總動脈或上腸繫膜動脈發出"
  },
  "Inferior mesenteric vein": {
   "en": "In about a third it drains into the superior mesenteric vein or the confluence",
-  "zh": "約三分之一注入腸繫膜上靜脈或兩者匯合處"
+  "zh": "約三分之一注入上腸繫膜靜脈或兩者匯合處"
  },
  "Inferior pancreatic artery": {
   "en": "Occasionally arises from the superior mesenteric artery",
-  "zh": "偶由腸繫膜上動脈發出"
+  "zh": "偶由上腸繫膜動脈發出"
  },
  "Inferior pancreaticoduodenal artery": {
   "en": "Often shares a trunk with the first jejunal artery",
@@ -45,7 +45,7 @@
  },
  "Left inferior phrenic artery": {
   "en": "Arises from the abdominal aorta or the celiac trunk (both common), occasionally from the renal artery",
-  "zh": "由腹主動脈或腹腔動脈幹發出（兩者都常見），偶由腎動脈發出"
+  "zh": "由腹主動脈或腹腔幹發出（兩者都常見），偶由腎動脈發出"
  },
  "Left renal artery": {
   "en": "Accessory renal arteries are common",
@@ -89,7 +89,7 @@
  },
  "Right inferior phrenic artery": {
   "en": "Arises from the abdominal aorta or the celiac trunk (both common), occasionally from the renal artery",
-  "zh": "由腹主動脈或腹腔動脈幹發出（兩者都常見），偶由腎動脈發出"
+  "zh": "由腹主動脈或腹腔幹發出（兩者都常見），偶由腎動脈發出"
  },
  "Right renal artery": {
   "en": "Accessory renal arteries are common",
@@ -105,6 +105,6 @@
  },
  "Trunk of right hepatic artery": {
   "en": "In about 10% or more a replaced right hepatic artery arises from the superior mesenteric artery",
-  "zh": "約一成以上為「替代肝右動脈」由腸繫膜上動脈發出"
+  "zh": "約一成以上為「替代肝右動脈」由上腸繫膜動脈發出"
  }
 }
