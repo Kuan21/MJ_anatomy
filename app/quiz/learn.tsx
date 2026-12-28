@@ -9,7 +9,7 @@ import {applyReview, dayKey, dueIds, loadReview, resultKey, saveReview} from './
 import {addMistakes, loadMistakes, scopeOf} from './mistakes';
 import {groupReview, reviewGroupOf, reviewLessons, reviewRound, scanReview, solveEverywhere} from './review-hub';
 import {autoHidden, judgePick, openingHidden} from './find-round';
-import {PASS_RATE, loadMapMode, saveMapMode, loadProgress, migrateOnce, migrateGroupsOnce, migrateGroupsV2Once, migrateProgress, loadUnlockAll, mapOf, markStarted, needReview, percentOf, passes, recordTest, saveProgress, saveUnlockAll, type LessonStep} from './learn-progress';
+import {PASS_RATE, loadMapMode, saveMapMode, loadLast, saveLast, continueLesson, loadProgress, migrateOnce, migrateGroupsOnce, migrateGroupsV2Once, migrateProgress, loadUnlockAll, mapOf, markStarted, needReview, percentOf, passes, recordTest, saveProgress, saveUnlockAll, type LessonStep} from './learn-progress';
 import {neighbours} from './level2';
 import {ModeNav} from './mode-nav';
 import {ExtendedToggle} from './setup-parts';
@@ -141,12 +141,14 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
   /** Which side of every pair a round asks is drawn from this seed: the same round gives the same sides, the next round (another try of the pass test) draws again. */
   const roundSeed = (lesson: Lesson) => `${regionId}:${lesson.key}:round${progress[keyOf(lesson)]?.tries ?? 0}`;
   const startLesson = (lesson: Lesson) => {
+    saveLast(regionId, mapMode, lesson.key);
     setProgress(p => {const next = markStarted(p, keyOf(lesson), today); saveProgress(regionId, next); return next;});
     const picked = pickSides(lesson.items, roundSeed(lesson));
     begin({kind: 'lesson', lesson, title: {en: lesson.en, zh: lesson.zh}, step: 'know', queue: picked, picked, pos: 0, firsts: [], requeued: false, ...(tourOn && hasTour(lesson) ? {tour: {playing: true}} : {})});
   };
   /** Skip the two learning steps: straight to the pass test (same 80 % bar, spaced review and weak marks). A retest uses a new seed so the order differs. */
   const startTest = (lesson: Lesson, retest = false) => {
+    saveLast(regionId, mapMode, lesson.key);
     setProgress(p => {const next = markStarted(p, keyOf(lesson), today); saveProgress(regionId, next); return next;});
     const again = retest ? `:again${runs.current + 1}` : '', picked = pickSides(lesson.items, roundSeed(lesson) + again);
     const queue = seededShuffle(picked, `${regionId}:${lesson.key}:test${again}`);
@@ -353,6 +355,8 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
   }
 
   // ---- level map ----
+  // 繼續上次的關卡: the lesson opened last on this map, or the next open one when it has been passed since (read when the map is drawn, so it is always the latest)
+  const resume = continueLesson(map, loadLast(regionId, mapMode));
   return <>
     <LearnHeader regionId={regionId}/>
     <section className="lesson-hub learn-map" aria-label="關卡地圖" data-passed={passedCount} data-total={lessons.length}>
@@ -366,6 +370,10 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
         <p className="lesson-hub-total"><b>{lessons.length} 關 · 已過關 {passedCount}</b></p>
       </div>
       <div className="lesson-hub-extra">
+        {resume && <div className="lesson-card lesson-resume" data-resume={resume.lesson.key}>
+          <span><b lang="zh-Hant">繼續上次的關卡</b><small lang="en">Continue where you left off</small><em>{resume.lesson.zh} · {resume.lesson.ids.length} 個構造{progress[keyOf(resume.lesson)]?.started ? ' · 進行中' : ''}</em></span>
+          <button data-slot="quiz-button" className="quiz-primary" data-action="resume" onClick={() => startLesson(resume.lesson)}>繼續 <ArrowRight size={16}/></button>
+        </div>}
         <div className="lesson-card lesson-review" data-due={dueHere.length}>
           <span><b lang="zh-Hant">今日複習</b><small lang="en">Review due today</small><em>{dueHere.length ? `${dueHere.length} 個構造到了複習日` : '今天沒有需要複習的構造；過關測驗答對的構造會在 1、3、7、14、30 天後回來'}</em></span>
           <button data-slot="quiz-button" className="quiz-primary" disabled={!dueHere.length} onClick={startReview}>開始複習 <ArrowRight size={16}/></button>

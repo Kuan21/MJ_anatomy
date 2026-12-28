@@ -68,6 +68,23 @@ export function mapOf(lessons: Lesson[], keyOf: (l: Pick<Lesson, 'key'>) => stri
   for (const l of lessons) {const group = l.chapter?.id ?? l.category; groups.set(group, [...(groups.get(group) ?? []), l]);}
   return [...groups.entries()].map(([category, items]) => ({category, items: items.map((lesson, i) => ({lesson, state: stateOf(items, i, keyOf, progress, unlockAll)}))}));
 }
+/** 「繼續上次的關卡」: the lesson that was opened last on this map (by kind or by chapter, each remembers its own) is where the learner goes on. A lesson that was passed since leads to the next open lesson of the map, one that is
+ * locked or no longer on the map to nothing (the button is not shown). `map` is what mapOf returns. */
+const LAST = (region: string, mode: string) => `mj-learn-last:${region}:${mode}`;
+export function loadLast(region: string, mode: string, store: Pick<Storage, 'getItem'> | null = defaultStoreOf()): string | null {
+  try {const v = store?.getItem(LAST(region, mode)); return v && typeof v === 'string' ? v : null;} catch {return null;}
+}
+export function saveLast(region: string, mode: string, key: string, store: Pick<Storage, 'setItem'> | null = defaultStoreOf()) {
+  try {store?.setItem(LAST(region, mode), key);} catch {/* not remembered */}
+}
+export function continueLesson<L extends {key: string}>(map: {items: {lesson: L; state: LessonState}[]}[], last: string | null): {lesson: L; state: LessonState} | undefined {
+  if (!last) return undefined;
+  const flat = map.flatMap(g => g.items), at = flat.findIndex(i => i.lesson.key === last);
+  if (at < 0) return undefined;
+  if (flat[at].state === 'current') return flat[at];
+  if (flat[at].state === 'locked') return undefined;
+  return flat.slice(at + 1).find(i => i.state === 'current');
+}
 /** The structures of a lesson that the learner got wrong in the Quiz, the pass test or the mock exam and has not answered correctly since. */
 export const needReview = (ids: string[], flagged: Set<string>) => ids.filter(id => flagged.has(id));
 
