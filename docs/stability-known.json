@@ -4431,16 +4431,6 @@
    "measure": 718,
    "reason": "faces coincide with Marginal artery of colon: two layers share the same surface; to be offset or one of them removed"
   },
-  "zfight|FJ2122|FJ3530": {
-   "name": "Left superficial epigastric vein",
-   "measure": 193,
-   "reason": "faces coincide with Left superior epigastric vein: two layers share the same surface; to be offset or one of them removed"
-  },
-  "zfight|FJ2178|FJ3615": {
-   "name": "Right superficial epigastric vein",
-   "measure": 199,
-   "reason": "faces coincide with Right superior epigastric vein: two layers share the same surface; to be offset or one of them removed"
-  },
   "zfight|FJ2394|FJ3116": {
    "name": "Right lobe branch of right hepatic artery",
    "measure": 177,
