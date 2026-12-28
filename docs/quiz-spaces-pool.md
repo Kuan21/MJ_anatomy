@@ -135,4 +135,4 @@
 
 - 軟顎（Soft palate），undefined；畫得出：Palatine bone (hard palate)、Levator veli palatini、Tensor veli palatini、Palatoglossus、Palatopharyngeus、Uvular muscle；題庫沒有：Tongue、Palatine tonsil
 - 咽門（Fauces），undefined；畫得出：Palatoglossus、Palatopharyngeus、Uvular muscle；題庫沒有：Tongue、Palatine tonsil
-- 鼻腔（Nasal cavity），undefined；畫得出：Ethmoid、Vomer、Nasal bone、Maxilla、Palatine bone、Inferior nasal concha、Sphenoid bone、Lacrimal bone；題庫沒有：Septal nasal cartilage、Nasal mucosa
+- 鼻腔（Nasal cavity），undefined；畫得出：Ethmoid、Vomer、Nasal bone、Maxilla、Palatine bone、Superior nasal concha、Middle nasal concha、Inferior nasal concha、Sphenoid bone、Lacrimal bone；題庫沒有：Septal nasal cartilage、Nasal mucosa
