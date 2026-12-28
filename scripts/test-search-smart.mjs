@@ -33,6 +33,20 @@ assert.deepEqual(find('carot').entries, [], 'a word still being typed is left al
 // the ordinary search is unchanged: a query it answers is answered by it, the smart search is only the fallback in the panel
 assert.deepEqual(M.querySearchIndex(index, 'carotid').map(e => e.english).sort(), ['Common carotid artery', 'External carotid artery', 'Internal carotid artery']);
 assert.deepEqual(M.querySearchIndex(index, 'latisimus dorsi'), [], 'the ordinary search still finds nothing for a slip');
+// the same order and one result per structure as the ordinary search: the brain, organ and heart models of a structure come after the main model and are dropped as its duplicates
+{
+  const ent = (n, kind) => ({concept: {id: `${kind ?? 'main'}:${n}`, name: n, elements: []}, english: n, ...(kind ? {kind} : {})});
+  const dup = M.buildSearchIndex([ent('Vagus nerve (x)', 'brain'), ent('Vagus nerve (x)'), ent('Vagus nerve (x)', 'organ'), ent('Internal carotid artery', 'brain'), ent('Internal carotid artery'), ent('Internal carotid artery', 'heart'), ent('Ulnar vein'), ent('Ulnar nerve'), ent('Ulnar artery')]);
+  const kinds = r => r.entries.map(e => `${e.kind ?? 'main'}:${e.english}`);
+  assert.deepEqual(kinds(S.smartSearch(dup, 'nerve vagus')), ['main:Vagus nerve (x)'], 'one result per structure, the main model');
+  assert.deepEqual(kinds(S.smartSearch(dup, 'vagas nerve')), ['main:Vagus nerve (x)'], 'a mended word too'); assert.equal(S.smartSearch(dup, 'vagas nerve').corrected, 'vagus nerve');
+  assert.deepEqual(kinds(S.smartSearch(dup, 'carotid internal')), ['main:Internal carotid artery']);
+  assert.deepEqual(kinds(S.smartSearch(dup, 'carotid internal')), M.querySearchIndex(dup, 'internal carotid artery').map(e => `${e.kind ?? 'main'}:${e.english}`), 'the same list and order as the ordinary search of the full name');
+  assert.deepEqual(S.smartSearch(dup, 'ulnr').entries.map(e => e.english), M.querySearchIndex(dup, 'ulnar').map(e => e.english), 'a mended word lists what the ordinary search of the right word lists, in its order');
+}
+// the Chinese names people type for the internal and external carotid arteries (the site writes 內頸動脈、外頸動脈)
+assert.equal(M.chineseMatches('內頸動脈', '頸內動脈'), true); assert.equal(M.chineseMatches('左內頸動脈', '頸內動脈'), true); assert.equal(M.chineseMatches('外頸動脈', '頸外動脈'), true); assert.equal(M.chineseMatches('內頸動脈', '內頸動脈'), true);
+assert.equal(M.chineseMatches('內頸動脈', '頸外動脈'), false, 'internal is not external');
 // distance
 assert.equal(S.editDistance('abcd', 'abcd'), 0); assert.equal(S.editDistance('abcd', 'abdc'), 1); assert.equal(S.editDistance('abcd', 'abxd'), 1); assert.equal(S.editDistance('abcd', 'abcde'), 1); assert.ok(S.editDistance('abcd', 'wxyz') > 2);
 // a result limit, and the speed with a big index (typing never waits)
