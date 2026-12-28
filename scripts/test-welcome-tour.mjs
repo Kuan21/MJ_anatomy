@@ -13,10 +13,20 @@ assert.ok(chars / 8 <= T.TOUR_SECONDS, `the whole tour reads in ${T.TOUR_SECONDS
 assert.ok(!/共筆|筆記|跑考|課堂/.test(JSON.stringify(T.TOUR_STEPS)), 'no words of the notes');
 // it names the buttons that the page has, by the names written on them
 const page = fs.readFileSync('app/page.tsx', 'utf8'), all = T.TOUR_STEPS.map(s => s.body).join('');
-for (const label of ['Find a structure｜搜尋', '學習', 'Quiz', '模擬考試', '詳細模式', '新手導覽']) {
+for (const label of ['學習', 'Quiz', '模擬考試', '新手導覽']) {
   assert.ok(all.includes(label), `the tour names 「${label}」`);
   assert.ok(page.includes(label.split('｜')[0]) || page.includes(label), `the page has 「${label}」`);
 }
+// the two icon-only buttons are described as they look, not by a name the screen does not show
+assert.ok(all.includes('右上角的放大鏡圖示') && all.includes('右上角的四格圖示（詳細模式）'), 'the search and detail buttons are named by their icons');
+assert.ok(!all.includes('Find a structure'), 'no name that is not on the screen');
+assert.ok(page.includes('<LayoutGrid') && page.includes('Search'), 'the page has those icons');
+// the card is outside the left panel (hidden on a phone) and a phone has its own button to open it again
+const leftPanel = page.slice(page.indexOf('<aside className={`left-workspace'), page.indexOf('</aside>', page.indexOf('<aside className={`left-workspace')));
+assert.ok(!leftPanel.includes('<WelcomeTour'), 'the tour card is not inside the left panel');
+assert.match(page, /className="mobile-only mobile-tour-again"[^\n]*setWelcome\(true\)/, 'a phone has a button that opens the tour again');
+const css = fs.readFileSync('app/globals.css', 'utf8');
+assert.match(css, /\.welcome-tour\{position:fixed;right:/, 'the card sits at the bottom right, above the row of active filters');
 // seen or not
 const mem = new Map(), store = {getItem: k => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v)};
 assert.equal(T.tourSeen(store, false), false, 'first visit: shown');

@@ -2,9 +2,9 @@
 export interface TourStep {id: string; title: string; body: string}
 export const TOUR_STEPS: readonly TourStep[] = [
   {id: 'select', title: '點構造，看資料', body: '在 3D 模型上點任何一個構造，右側會出現它的資訊卡。用滑鼠或手指拖曳旋轉，滾輪或雙指縮放。'},
-  {id: 'search', title: '用名字找構造', body: '按上方的「Find a structure｜搜尋」（鍵盤按 / 也可以），輸入中文或英文名稱，點結果就會選到那個構造。'},
+  {id: 'search', title: '用名字找構造', body: '按右上角的放大鏡圖示（鍵盤按 / 也可以），輸入中文或英文名稱，點結果就會選到那個構造。'},
   {id: 'study', title: '三種方式練習', body: '「學習」一關一關走：認識、練習、過關測驗。「Quiz」自己選範圍檢測。「模擬考試」倒數計時、順序打散。'},
-  {id: 'more', title: '還有這些', body: '「詳細模式」看心、腦、眼、耳等器官；左邊的面板切換系統與圖層；頁面最下方的「新手導覽」可以再看一次。'},
+  {id: 'more', title: '還有這些', body: '右上角的四格圖示（詳細模式）看心、腦、眼、耳等器官；左邊的面板切換系統與圖層；頁面最下方的「新手導覽」可以再看一次。'},
 ];
 export const TOUR_SECONDS = 30;
 const KEY = 'mj-welcome-tour';
