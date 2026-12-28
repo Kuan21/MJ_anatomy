@@ -66,4 +66,7 @@ export const EYE_CORE: readonly string[] = [
   'Ophthalmic artery', 'Superior ophthalmic vein', 'Inferior ophthalmic vein', 'Optic nerve', 'Zygomatic bone', 'Optic canal', 'Superior orbital fissure', 'Supraorbital foramen', 'Infraorbital foramen',
   // added 2026-12-21: the optic chiasm, and the other openings of the orbit (the openings of the skull stay in the default range)
   'Optic chiasm', 'Inferior orbital fissure', 'Anterior ethmoidal foramen', 'Posterior ethmoidal foramen',
+  // added 2026-12-28: the branches of the ophthalmic artery and the infraorbital artery (PR #752), all on the required list
+  'Central artery of retina', 'Lacrimal artery', 'Posterior ciliary artery', 'Supraorbital artery', 'Posterior ethmoidal artery', 'Anterior ethmoidal artery',
+  'Supratrochlear artery', 'Dorsal nasal artery', 'Infraorbital artery',
 ];

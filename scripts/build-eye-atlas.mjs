@@ -204,7 +204,7 @@ for(const part of orbit){
 //   the maxilla (infraorbital canal) and comes out on the face at the infraorbital foramen, about 1 cm below the infraorbital margin
 //   on the vertical line of the supraorbital notch, where it spreads into inferior palpebral, nasal and superior labial branches.
 const INFRAORBITAL='infraorbital-nerve';
-let infraorbitalExit,tubeMesh,toWorld;// the tube builder and the globe-frame mapping are reused by the ophthalmic veins below
+let infraorbitalExit,infraorbitalCourse,tubeMesh,toWorld;// the tube builder and the globe-frame mapping are reused by the ophthalmic veins below
 {
  const bone=id=>orbit.find(p=>p.id===id),tris=[];
  for(const id of ['FJ3269','FJ3287']){const b=bone(id),pos=b.positions,ix=b.indices,v=i=>[pos[i*3],pos[i*3+1],pos[i*3+2]];for(let i=0;i<ix.length;i+=3)tris.push([v(ix[i]),v(ix[i+1]),v(ix[i+2])]);}
@@ -247,6 +247,7 @@ let infraorbitalExit,tubeMesh,toWorld;// the tube builder and the globe-frame ma
  tubeMesh=tube;toWorld=at;
  // the fissure end: behind, below and a little to the nasal side of the back of the groove, in the gap between the sphenoid and the maxilla
  const first=groove[0],start=[first[0]+3.5,first[1]-4.5,first[2]-8.5];
+ infraorbitalCourse=[start,...groove,...canal,exit];
  const pieces=[tube([start,...groove,...canal,exit],1.15,1.05)];
  // branches on the face, 1 mm in front of the bone: inferior palpebral (up), external and internal nasal (toward the nose), superior labial (down)
  const onFace=(x,y)=>[x,y,frontZ(x,y)+1];
@@ -257,7 +258,8 @@ let infraorbitalExit,tubeMesh,toWorld;// the tube builder and the globe-frame ma
  orbit.push({id:INFRAORBITAL,positions,normals:vertexNormals(positions,indices),indices});
  fitted[INFRAORBITAL]={built:'tube along the orbital floor and through the maxilla',marginToForamenMm:10,lineOfSupraorbitalNotchMm:+lineX.toFixed(1)};
 }
-for(const part of [...orbit,...globeParts])add(part.id,part.positions,part.normals,part.indices);
+// the ophthalmic artery is written after the tubes: its terminal part (`ophthalmic-artery-end` below) is joined to it
+for(const part of [...orbit,...globeParts])if(part.id!=='FJ1695M')add(part.id,part.positions,part.normals,part.indices);
 
 // ---- openings of the orbit, marked on the bone surface (no extra geometry): for each opening, the vertices of the bones around it.
 //   optic canal               where the optic nerve is enclosed by the sphenoid;
@@ -350,24 +352,87 @@ const VEINS={
   'oculomotor-nerve':{radius:[.75,.75],touch:['FJ1321','FJ1293','FJ1295','FJ1304'],paths:[[[12.8,8.7,-33],[12.8,8.8,-34.5],[12.8,8.9,-36.1],[12.9,9.1,-37.6],[13,9.3,-39.1],[13.1,9.5,-40.7],[13.2,9.6,-42.2],[13.3,9.8,-43.7],[13.4,10,-45.2],[13.4,10.1,-46.8],[13.4,10.2,-48.3],[13.4,10.2,-49.8],[13.4,10.3,-51.4],[13.4,10.4,-52.9],[13.4,10.4,-54.5],[13.4,10.5,-56]]]},
   'abducens-nerve':{radius:[.45,.45],touch:['FJ1304'],paths:[[[13.8,4.6,-50],[13.6,5,-48.6],[13.3,5.4,-47.2],[13.1,5.8,-45.7],[12.8,6.2,-44.3],[12.6,6.6,-42.9],[12.3,7,-41.5],[12.1,7.4,-40.1],[11.8,7.8,-38.7],[11.5,8.2,-37.2],[11.3,8.6,-35.8],[11,9,-34.4],[10.8,9.4,-33],[10.5,9.8,-31.6],[10.2,10.2,-30.2],[9.5,10.3,-28.9],[8.6,10.3,-27.7],[7.8,10.3,-26.4],[6.8,10.3,-25.4],[5.8,10.2,-24.3],[4.7,10.1,-23.2],[3.7,10,-22.1],[2.7,9.9,-21]]]},
  };
+ // ---- arteries of the orbit (使用者 2026-12-22): seven branches of the ophthalmic artery and the infraorbital artery, schematic tubes built the same way.
+ //   Courses (Gray's Anatomy 1918; OpenStax): the ophthalmic artery enters below and lateral to the optic nerve, crosses above it to the medial side
+ //   and runs forward under the roof to the upper medial corner, where its terminal supratrochlear branch leaves the orbit.
+ //   central retinal artery   first branch, near the optic canal; runs forward below the optic nerve and enters it about 1 cm behind the eyeball,
+ //                            then runs in the centre of the nerve to the optic disc (that part lies inside the nerve);
+ //   lacrimal artery          near the optic canal; runs forward along the upper border of the lateral rectus with the lacrimal nerve to the lacrimal gland;
+ //   posterior ciliary arteries  beside the optic nerve; several twigs that run forward around the nerve and pierce the sclera around its entry;
+ //   supraorbital artery      where the ophthalmic artery crosses the optic nerve; goes up on the medial side of the superior rectus and runs forward
+ //                            with the supraorbital nerve under the roof to the supraorbital notch;
+ //   posterior / anterior ethmoidal artery  from the medial part of the course; medially, between the superior oblique and the medial rectus, to the
+ //                            ethmoidal foramen of the same name with the nerve of the same name;
+ //   terminal part            the front part of the ophthalmic artery lies against the medial roof in this atlas, on its far side; its terminal part is
+ //                            a tube (使用者 2026-12-24) from where the atlas artery still lies in the orbit, forward under the roof along the medial wall,
+ //                            between the superior oblique and the medial rectus, to the upper medial corner, where it divides into its two terminal
+ //                            branches. It is joined to the ophthalmic artery (one part).
+ //   supratrochlear artery    terminal branch; leaves the orbit at its upper medial corner over the medial part of the supraorbital margin, above the
+ //                            trochlea, with the supratrochlear nerve and climbs on the front of the frontal bone; it does not cross the frontal sinus
+ //                            (使用者 2026-12-23).
+ //   dorsal nasal artery      terminal branch; leaves the orbit below the trochlea and above the medial palpebral ligament with the infratrochlear
+ //                            nerve and runs down on the side of the root of the nose (the nasal bone is not part of this model).
+ //   infraorbital artery      not a branch of the ophthalmic artery: it comes from the third part of the maxillary artery in the pterygopalatine fossa;
+ //                            here it begins at the inferior orbital fissure and runs with the infraorbital nerve, on its lateral side, through the
+ //                            groove and canal to the infraorbital foramen (the part from the maxillary artery is in the main view).
+ //   `touch`: the parent artery, the nerve it runs with and the structure it ends in (gland, globe, bone at the foramen) may be touched.
+ const OA='FJ1695M',SC='VH_M_sclera_L';
+ const ARTERIES={
+  'central-retinal-artery':{radius:[.3,.3],touch:[OA,'FJ3394','FJ1313',SC],paths:[[[16.7,13.6,-37.6],[16.5,12.3,-36.1],[16.1,11.1,-34.6],[15.5,10.1,-33],[14.7,9.2,-31.5],[13.6,8.5,-30],[12.7,8.1,-28.4],[11.4,7,-27.1],[10.2,6.3,-25.5],[9.1,5.8,-23.7],[8.1,5.4,-22.1],[7,5.1,-20.7],[5.9,4.6,-19.1],[4.8,3.9,-17.5],[3.7,3.3,-15.9],[2.8,2.8,-14.5],[1.9,2.3,-13],[1,1.8,-11.4]]]},
+  'lacrimal-artery':{radius:[.45,.45],touch:['superior-ophthalmic-vein','FJ1290','FJ1330',OA,'FJ3394','FJ1313','FJ1300','FJ1304','FJ1299'],paths:[[[16.8,14.6,-35.2],[15.3,14.1,-34.4],[13.7,13.6,-33.6],[11.9,12.8,-32.5],[10.1,12.5,-31.5],[8.7,12,-29.9],[7.3,11.9,-28.1],[6,12.2,-26.1],[5.2,12.5,-24.1],[4.4,12.7,-22.4],[3.3,13,-20.7],[2.1,13.2,-19.1],[0.6,13.3,-17.6],[-0.7,13.5,-16],[-2.3,13.6,-14.8],[-4,13.7,-13.7],[-5.5,13.6,-12.5],[-7,13.5,-11.1],[-8.5,13.6,-9.4],[-9.6,13.9,-7.7],[-10.3,14,-5.7],[-10.6,14,-4.5]]]},
+  'posterior-ciliary-artery':{radius:[.3,.3],touch:['central-retinal-artery',OA,'FJ3394','FJ1310','FJ1311','FJ1313',SC,'FJ1318','FJ1319','FJ1288'],paths:[[[17,15.6,-33.2],[16,13.6,-32.4],[14.9,12.4,-30.8],[13.7,11.8,-29.2],[12.8,11.2,-27.5],[11.7,10.5,-26],[10.6,9.8,-24.6],[9.6,9.1,-23.2],[8.5,8.4,-21.7],[7.5,7.7,-20.2],[6.5,7,-18.6],[5.7,6.3,-17.1],[4.9,5.7,-15.5],[4.3,5.1,-13.8],[3.9,4.8,-12.8]],[[8,8,-21],[6.7,8.3,-19.8],[5.4,8.4,-18.6],[3.8,7.9,-17.3],[2.2,7.2,-16],[0.7,6.2,-15],[-0.8,5.2,-14],[-2.6,4,-12.9]],[[8,8,-21],[7.3,6.2,-20.2],[6.7,4.4,-19.4],[6.1,2.6,-18.5],[5.8,1.1,-17.1],[5.6,-0.3,-15.5],[5.2,-1.5,-13.7],[5,-2,-12.8]],[[5.4,8.6,-18.6],[4.3,7,-18.3],[3.1,5.4,-18],[2,3.8,-17.7],[0.8,2.3,-17.1],[-0.3,0.8,-16.2],[-1.3,-0.6,-15.1],[-2.2,-1.8,-13.7],[-2.6,-2.4,-13]]]},
+  'supraorbital-artery':{radius:[.45,.45],touch:[OA,'FJ3394','FJ1325','FJ1290','FJ3200'],paths:[[[17.3,17.6,-29],[16.1,18.5,-27.3],[15,19.3,-25.6],[13.9,19.8,-24],[12.8,20.2,-22.4],[11.7,20.4,-20.8],[10.6,20.5,-19.2],[9.6,20.7,-17.6],[8.8,21,-15.9],[8,21.4,-14.2],[7.2,21.9,-12.4],[6.5,22.6,-10.5],[5.8,23.2,-8.6],[5.2,23.9,-6.8],[4.6,24.6,-4.9],[4.2,25,-2.9],[3.9,25.5,-0.9],[3.7,25.8,1],[3.7,25.9,2.9],[3.6,26,4.7],[3.6,26,6.7],[3.7,25.8,8.8],[3.7,25.6,10.9],[3.8,25.5,13],[4,25.9,15.1],[4.2,26.5,17.1],[4.3,27.7,18.5],[4.4,29,19.7],[4.4,30.5,20.6],[4.4,32.3,21],[4.3,34.2,21.5],[4.3,36,21.9]]]},
+  'posterior-ethmoidal-artery':{radius:[.35,.35],touch:[OA,'FJ1315','FJ3199','FJ3200'],paths:[[[17.2,16.9,-18.6],[18.3,14.9,-18.4],[19.2,13.2,-18.1],[20.2,11.8,-17.8],[22,11,-17.4]]]},
+  'anterior-ethmoidal-artery':{radius:[.4,.4],touch:[OA,'FJ1283','FJ3199','FJ3200'],paths:[[[17.6,19,-12],[18.4,17.1,-11.7],[19.1,15.4,-11.4],[19.6,13.6,-11.1],[20.5,11.9,-10.8],[22.2,10.8,-10.4]]]},
+  'ophthalmic-artery-end':{joinTo:OA,radius:[.6,.6],touch:[OA,'FJ3394','FJ3200','posterior-ethmoidal-artery','anterior-ethmoidal-artery'],paths:[[[17,16.3,-22.4],[17.2,16.2,-20.2],[17.5,16.1,-18.1],[17.7,16,-16],[17.8,16,-14],[18,16,-12],[17.9,16.1,-10],[17.9,16.1,-8],[17.8,16.2,-6],[17.5,16.2,-4],[17.3,16.2,-2],[17.4,16.1,0],[17.1,16.2,1.8],[17,16.2,3.7],[17,16.1,5.7],[16.9,16.4,7.6]]]},
+  'supratrochlear-artery':{radius:[.45,.45],touch:['ophthalmic-artery-end','FJ1326','FJ3200'],paths:[[[16.9,16.4,7.6],[15.9,17.4,9],[14.9,17.8,10.4],[14.5,18.2,12.1],[14.4,18.4,14],[14.4,18.5,16.1],[14.5,19,18.1],[14.7,20,19.7],[15,21.5,21.2],[15.5,23.4,22.4],[15.8,25.2,23.3],[16.2,27,23.9],[16.5,29,24.6],[16.8,31,25.1],[17.1,33,25.4],[17.3,35,25.6]]]},
+  'dorsal-nasal-artery':{radius:[.4,.4],touch:['ophthalmic-artery-end','supratrochlear-artery','FJ1310','FJ1296','FJ3200','FJ3269'],paths:[[[16.9,16.4,7.6],[17.6,15.4,9.6],[18.3,14.7,11.6],[18.8,14.3,13.4],[19.2,13.6,14.6],[20.8,11.2,15.4],[21.8,9.6,16.4],[22.3,8.2,18.1],[22.6,6.4,19.9],[22.9,4.3,21.4],[23.3,2.2,22.3],[23.7,0.1,22.9],[23.9,-1.6,23.3],[24,-2.5,23.4]]]},
+  'infraorbital-artery':{radius:[.5,.5],touch:[INFRAORBITAL,'FJ3269','FJ3394','FJ3287','FJ3273'],paths:[infraorbitalCourse.map(([x,y,z])=>[x+1.1,y-.3,z])]},
+ };
  const builtTubes={};
- for(const [id,{radius:[r0,r1],paths,touch=[]}] of [...Object.entries(VEINS),...Object.entries(NERVES)]){
-  const pieces=paths.map(points=>tubeMesh(points,r1,r0)),clear={},inside={};
+ // development only (EYE_FIT=1): push the points of the artery paths out of the structures they may not touch, then print them to be pasted above
+ const unitV=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l);},cross3=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ const fitPath=(points,r,touch,others,fixedPts)=>{
+  const meshes=[...neighbours,'VH_M_sclera_L',...Object.keys(others)].filter(n=>!touch.includes(n)).map(n=>others[n]??(n==='VH_M_sclera_L'?{positions:sclera,indices:globeParts.find(g=>g.id===n).indices}:orbit.find(p=>p.id===n)));
+  // resample at about 1 mm
+  let P=[];for(let i=0;i+1<points.length;i++){const a=points[i],b=points[i+1],n=Math.max(1,Math.round(Math.hypot(...sub3(b,a))));for(let k=0;k<n;k++)P.push(a.map((v,j)=>v+(b[j]-v)*k/n));}P.push(points[points.length-1]);
+  const keep=P.map(p=>fixedPts.some(f=>Math.hypot(...sub3(p,f))<.01));keep[0]=keep[P.length-1]=true;keep[1]=true;
+  const need=r+(+process.env.EYE_NEED||.24),dist=q=>{let m=Infinity;const w=toWorld(...q);for(const g of meshes){const d=closest(w,g.positions,g.indices)/MM;if(d<m)m=d;}return m;};
+  // first a search on the disc across the path at each point (radius up to 1.8 mm): the place with the most room, a little favouring the original
+  for(let pass=0;pass<2;pass++){P=P.map((p,i)=>{if(keep[i])return p;const t=unitV(sub3(P[Math.min(i+1,P.length-1)],P[Math.max(i-1,0)])),u=unitV(cross3(t,Math.abs(t[1])<.9?[0,1,0]:[1,0,0])),v=cross3(t,u);
+    let best=p,score=Math.min(dist(p)-need,0);if(score>=0)return p;
+    for(let rr=.3;rr<=1.81;rr+=.3)for(let a=0;a<12;a++){const c=Math.cos(a/12*2*Math.PI)*rr,d2=Math.sin(a/12*2*Math.PI)*rr,q=p.map((x,k)=>x+u[k]*c+v[k]*d2),sc=Math.min(dist(q)-need,0)-.02*rr;if(sc>score){score=sc;best=q;}}
+    return best;});
+   P=P.map((p,i)=>keep[i]||i===0||i===P.length-1?p:p.map((v,k)=>.6*v+.2*(P[i-1][k]+P[i+1][k])));}
+  for(let it=0;it<150;it++){let moved=0;
+   P=P.map((p,i)=>{if(keep[i])return p;const d=dist(p);if(d>=need)return p;const h=.15,g=[0,1,2].map(k=>{const a=[...p],b=[...p];a[k]+=h;b[k]-=h;return (dist(a)-dist(b))/(2*h);}),l=Math.hypot(...g)||1;moved++;return p.map((v,k)=>v+g[k]/l*Math.min(.5,need-d+.1));});
+   if(it%3===2)P=P.map((p,i)=>keep[i]||i===0||i===P.length-1?p:p.map((v,k)=>.6*v+.2*(P[i-1][k]+P[i+1][k])));
+   if(!moved)break;}
+  return P.filter((p,i)=>i%2===0||i===P.length-1).map(p=>p.map(v=>+v.toFixed(1)));
+ };
+ if(process.env.EYE_FIT){const done={},mk=(paths,r)=>{const pc=paths.map(q=>tubeMesh(q,r,r)),pos=[],ix=[];for(const q of pc){const b=pos.length/3;for(let k=0;k<q.pos.length;k+=3)pos.push(...toWorld(q.pos[k],q.pos[k+1],q.pos[k+2]));for(const x of q.idx)ix.push(x+b);}return {positions:new Float32Array(pos),indices:new Uint32Array(ix)};};for(const [id,v] of [...Object.entries(VEINS),...Object.entries(NERVES)])done[id]=mk(v.paths,v.radius[1]);for(const [id,a] of Object.entries(ARTERIES)){if(process.env.EYE_FIT!=='1'&&!process.env.EYE_FIT.split(',').includes(id))continue;const fixedPts=a.fixed??[];a.paths=a.paths.map(pts=>fitPath(pts,a.radius[1],a.touch,done,fixedPts));console.log('FIT',id,JSON.stringify(a.paths));{const pc=a.paths.map(q=>tubeMesh(q,a.radius[1],a.radius[0])),pos=[],ix=[];for(const q of pc){const b=pos.length/3;for(let k=0;k<q.pos.length;k+=3)pos.push(...toWorld(q.pos[k],q.pos[k+1],q.pos[k+2]));for(const x of q.idx)ix.push(x+b);}done[id]={positions:new Float32Array(pos),indices:new Uint32Array(ix)};}}}
+ for(const [id,{radius:[r0,r1],paths,touch=[]}] of [...Object.entries(VEINS),...Object.entries(NERVES),...Object.entries(ARTERIES)]){
+  const pieces=paths.map(points=>tubeMesh(points,r1,r0)),clear={},inside={},where={};
   // clearance along each centre line, sampled every 0.5 mm: distance to the surface of each neighbour minus the tube radius
   for(const points of paths){
    for(let i=0;i+1<points.length;i++){const [a,b]=[points[i],points[i+1]],len=Math.hypot(...sub3(b,a)),steps=Math.max(1,Math.ceil(len/.5));
     for(let s=0;s<=steps;s++){const t=s/steps,q=toWorld(...a.map((v,k)=>v+(b[k]-v)*t)),r=r1*MM;
      for(const n of [...neighbours,'VH_M_sclera_L',...Object.keys(builtTubes)]){const part=builtTubes[n]??(n==='VH_M_sclera_L'?{positions:sclera,indices:globeParts.find(g=>g.id===n).indices}:orbit.find(p=>p.id===n));const d=(closest(q,part.positions,part.indices)-r)/MM;
-      if(touch.includes(n)){if(!(n in inside)||d<inside[n])inside[n]=d;continue;}if(!(n in clear)||d<clear[n])clear[n]=d;}}}
+      if(touch.includes(n)){if(!(n in inside)||d<inside[n])inside[n]=d;continue;}if(!(n in clear)||d<clear[n]){clear[n]=d;if(process.env.EYE_DEV)where[n]=a.map((v,k)=>+(v+(b[k]-v)*t).toFixed(1));}}}}
   }
   const worst=Object.entries(clear).sort((a,b)=>a[1]-b[1]).slice(0,4);
-  if(worst[0][1]<.2)throw new Error(`${id}: tube meets ${worst[0][0]} (clearance ${worst[0][1].toFixed(2)} mm)`);
-  for(const [n,d] of Object.entries(inside))if(d<-r1)throw new Error(`${id}: centre line runs inside ${n} (${d.toFixed(2)} mm)`);
+  if(process.env.EYE_DEV){for(const [n,d] of Object.entries(clear))if(d<.2)console.log('DEV',id,'meets',n,d.toFixed(2),JSON.stringify(where[n]));for(const [n,d] of Object.entries(inside))if(d<-r1)console.log('DEV',id,'inside',n,d.toFixed(2));}
+  else if(worst[0][1]<.2)throw new Error(`${id}: tube meets ${worst[0][0]} (clearance ${worst[0][1].toFixed(2)} mm)`);
+  if(!process.env.EYE_DEV)for(const [n,d] of Object.entries(inside))if(d<-r1)throw new Error(`${id}: centre line runs inside ${n} (${d.toFixed(2)} mm)`);
   const count=pieces.reduce((m,q)=>m+q.pos.length,0),positions=new Float32Array(count),indices=new Uint32Array(pieces.reduce((m,q)=>m+q.idx.length,0));
   let v=0,i=0;for(const q of pieces){for(let k=0;k<q.pos.length;k+=3)positions.set(toWorld(q.pos[k],q.pos[k+1],q.pos[k+2]),v+k);for(const x of q.idx)indices[i++]=x+v/3;v+=q.pos.length;}
-  add(id,positions,vertexNormals(positions,indices),indices);builtTubes[id]={positions,indices};
-  fitted[id]={built:'tube through the gaps of the orbit (schematic)',nearestMm:Object.fromEntries(worst.map(([n,d])=>[n,+d.toFixed(2)]))};
+  if(!ARTERIES[id]?.joinTo)add(id,positions,vertexNormals(positions,indices),indices);builtTubes[id]={positions,indices};
+  fitted[id]={built:'tube through the gaps of the orbit (schematic)',nearestMm:Object.fromEntries(worst.map(([n,d])=>[n,+d.toFixed(2)])),...(id in ARTERIES?{course:paths.map(q=>q.map(p=>toWorld(...p).map(round)))}:{})};
  }
+// the ophthalmic artery with its terminal part (a schematic tube from where the atlas artery still lies in the orbit, forward under the roof to the upper
+// medial corner, where it divides into the supratrochlear and dorsal nasal arteries; 使用者 2026-12-24): one part, so it is selected as one structure
+{const oa=orbit.find(p=>p.id==='FJ1695M'),end=builtTubes['ophthalmic-artery-end'],n=oa.positions.length/3,positions=new Float32Array([...oa.positions,...end.positions]),indices=new Uint32Array([...oa.indices,...Array.from(end.indices,x=>x+n)]);
+ add('FJ1695M',positions,new Float32Array([...oa.normals,...vertexNormals(end.positions,end.indices)]),indices);}
 }
 
 const bin=Buffer.concat(segments),gz=gzipSync(bin,{level:9});

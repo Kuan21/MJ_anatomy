@@ -42,6 +42,8 @@ export interface QuizViewState {
   lesson?: {seed: string; apart: boolean};
   /** 學習「認識」: the camera opens zoomed on the target itself (from a direction where most of it is seen) and whatever stands in front of it is drawn as faint glass. Every other step and mode opens on the region or section, never on the answer. */
   zoom?: 'target' | 'area';
+  /** 拉近猜: with zoom 'target', the camera distance is this factor of the distance that frames the target (below 1 is closer, above 1 is wider; the same direction at every stage). Not set: the framing is as it was. */
+  zoomScale?: number;
   /** With `zoom`: the opening view starts on the whole region and flies to the target in about 0.6 s (看結構寫名稱; 學習「認識」 opens on the target at once). */
   fly?: boolean | 'previous';
   /** Mock exam: the target is not painted; a thin needle is stuck into a point of its surface that can be seen from the opening view (mode 'name'). */
@@ -586,7 +588,7 @@ export function createQuizViewer(host: HTMLDivElement, catalogue: QuizCatalogue,
     if (view === 'side') direction.set(state.target.side === 'right' || catalogue.region === 'ear' ? -1 : 1, .03, .02).normalize();
     if (direction.lengthSq() < .5) direction.set(0, 0, 1);
     controls.target.copy(box.getCenter(new T.Vector3()));
-    camera.position.copy(controls.target).addScaledVector(direction, framingDistance(box, direction, camera.fov, camera.aspect, area ? .66 : .86, area ? .66 : .86, region.frame.minDistance));
+    camera.position.copy(controls.target).addScaledVector(direction, framingDistance(box, direction, camera.fov, camera.aspect, area ? .66 : .86, area ? .66 : .86, region.frame.minDistance) * (zoomed && state.zoomScale ? state.zoomScale : 1));
     controls.update(); dirty = true;
     if (area) offCentre(box);
     if (zoomed) computeAutoGlass();

@@ -38,6 +38,8 @@ import {scopeOf,SCOPE_LABEL} from './mj-scope';
 import {LUNG_CATEGORIES,LUNG_CATEGORY,lungCategoryOf,type LungCategoryKey} from './mj-lung-categories';
 import {buildSearchIndex,type SearchEntry,type SearchSource} from './mj-search';
 import SearchPanel from './search-panel';
+import WelcomeTour from './welcome-tour';
+import {tourForced,tourSeen} from './welcome-tour-steps';
 import {normalizeAtlasSystems} from './mj-system-classifier';
 import {anatomicalRegion,anatomicalSide,partsInRegion,topRegionParts} from './mj-part-regions';
 import {REGION_BAR,regionDef,buildRegionIndex,regionMembers,regionVisible,regionDirection,regionZoom,regionNerveFilter,quizHrefFor,type RegionKey} from './mj-region-bar';
@@ -121,6 +123,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
  const detailTitle=useRef<HTMLHeadingElement>(null);
  const [hoverLabels,setHoverLabels]=useState(readHoverLabels);
  const toggleHoverLabels=()=>setHoverLabels(v=>{writeHoverLabels(!v);return !v;});
+ const [forcedTour]=useState(()=>tourForced()),[welcome,setWelcome]=useState(()=>tourForced()||!tourSeen());
  const [atlas,setAtlas]=useState<Atlas|null>(null),[state,setState]=useState(initial),[progress,setProgress]=useState(0),[error,setError]=useState(''),[panel,setPanel]=useState<'layers'|'search'|null>(null),[details,setDetails]=useState(false),[about,setAbout]=useState(false),[chosen,setChosen]=useState<Concept|null>(null),[externalNerve,setExternalNerve]=useState<string|null>(null);
  const [loadStatus,setLoadStatus]=useState<AnatomyLoadStatus|null>(null),[retryNonce,setRetryNonce]=useState(0);
  const breastIds=useMemo(()=>atlas?atlas.parts.filter(p=>BREAST_HIDDEN_AT_START.test(p.name)).map(p=>p.id):[],[atlas]);
@@ -497,7 +500,9 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
  /** outline of a space on each side shown: its edges as vertex references, coloured like the labels of the boundaries that form them */
  const outlinesOf=(def:SpaceDef,sides:Side[])=>{const shape=SPACE_SHAPES[def.id],data=(SPACE_SHAPE_DATA as unknown as Record<string,Partial<Record<Side,{chains:{edge:number;refs:OutlineRef[]}[];apex?:OutlineRef}>>>)[def.id];if(!shape||!data)return undefined;const out=sides.map(sd=>{const d=data[sd];return d?{fill:shape.fill,chains:d.chains.map(c=>({color:SHAPE_COLORS[shape.edges[c.edge]!.color],refs:c.refs})),apex:d.apex}:null;}).filter((x):x is NonNullable<typeof x>=>!!x);return out.length?out:undefined;};
  const edgeColorOf=(def:SpaceDef,en:string)=>{const shape=SPACE_SHAPES[def.id],edge=shape?.edges.find(e=>e.items.includes(en));return edge?SHAPE_COLORS[edge.color]:undefined;};
- const lookOf=(def:SpaceDef,sd:Side):[number,number,number]=>[def.look[0]*(sd==='left'?1:-1),def.look[1],def.look[2]];
+ // an opened space (the nasal cavity) is seen like a mid-sagittal section: from the other half, through the faded septum, onto the medial face of the lateral wall,
+ // where the superior, middle and inferior conchae, the meatuses and the sphenoethmoidal recess are (the conchae of the ethmoid are marks on that medial face: seen from outside they are hidden)
+ const lookOf=(def:SpaceDef,sd:Side):[number,number,number]=>[def.look[0]*(sd==='left'?1:-1)*(def.openSide?-1:1),def.look[1],def.look[2]];
  const spaceView=useMemo(()=>{
   if(!atlas||!spaceItems)return null;
   if(spaceItems.def.solid){
@@ -509,18 +514,25 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
    const roofIds=[...new Set(rows.filter(r=>r.role==='roof').flatMap(r=>r.ids))],shown0=[...new Set(rows.filter(r=>r.role!=='roof'||spaceRoofOn).flatMap(r=>r.ids))];
    const anchor=parts.get(rows.flatMap(r=>r.ids)[0]??''),bodyRegion=anchor?anatomicalRegion(anchor):undefined;
    const scope=bodyRegion?atlas.parts.filter(p=>anatomicalRegion(p)===bodyRegion&&(spaceSides.includes(anatomicalSide(p) as Side)||anatomicalSide(p)==='midline')&&REGIONAL_VISIBLE.includes(p.system)).map(p=>p.id):[];
-   // mid-sagittal style opening (nasal cavity): the near side's skin, face muscles, nasal bone and maxilla are hidden; the septum is faded, or, when the septum itself is the question, kept and the lateral wall faded
+   // mid-sagittal style opening (nasal cavity), seen from the other half (lookOf): the skin and face muscles of the shown side are hidden; the septum is faded, or, when the septum itself is the question, kept and the lateral wall faded
    const open=def.openSide,nearSide=spaceSides[0],septumPicked=!!open&&!!spaceItem&&open.septum.includes(spaceItem);
-   const nearHide=open?scope.filter(id=>{const p=parts.get(id);if(!p)return false;const nm=p.name.toLowerCase(),onNear=anatomicalSide(p)===nearSide;return onNear&&(open.hideSystems.includes(p.system)||(!septumPicked&&open.hide.test(nm)));}):[];
-   const openFade=open?[...new Set(shown0.filter(id=>{const nm=(parts.get(id)?.name??'').toLowerCase();return nm==='nasal mucosa'||(septumPicked?open.wall.test(nm):open.septumRe.test(nm));}))]:[];
-   const hidden=new Set(nearHide.filter(id=>!(septumPicked&&openFade.includes(id)))),shown=shown0.filter(id=>!hidden.has(id));
+   const nearHide=open?scope.filter(id=>{const p=parts.get(id);if(!p)return false;const nm=p.name.toLowerCase(),onNear=anatomicalSide(p)===nearSide;return onNear&&open.hideSystems.includes(p.system);}):[];
+   // the mucosa lines both faces (septum and lateral wall), so from the midline it would lie as a double layer over the conchae: it is left out until it is the item picked, then drawn faded
+   const mucosaPicked=!!open&&spaceItem==='Nasal mucosa',mucosa=open?shown0.filter(id=>(parts.get(id)?.name??'').toLowerCase()==='nasal mucosa'):[];
+   const openFade=open?[...new Set(shown0.filter(id=>{const nm=(parts.get(id)?.name??'').toLowerCase();return (mucosaPicked&&nm==='nasal mucosa')||(septumPicked?open.wall.test(nm):open.septumRe.test(nm));}))]:[];
+   const hidden=new Set([...nearHide.filter(id=>!(septumPicked&&openFade.includes(id))),...(mucosaPicked?[]:mucosa)]),shown=shown0.filter(id=>!hidden.has(id));
    const bones=def.openView?[]:scope.filter(id=>parts.get(id)?.system==='skeletal'&&!hidden.has(id)),lifted=spaceRoofOn?[]:roofIds;
    const around=spaceSurround?scope.filter(id=>!lifted.includes(id)&&!hidden.has(id)&&!(open&&['nervous','arterial','venous'].includes(parts.get(id)?.system??''))):[];
-   const focus=[...new Set([...shown,...bones,...around])],faded=[...new Set([...(spaceSurround?around.filter(id=>!shown.includes(id)&&!bones.includes(id)):[]),...openFade])];
+   const focus=[...new Set([...shown,...bones,...around])],faded=[...new Set([...(spaceSurround?around.filter(id=>!shown.includes(id)&&!bones.includes(id)):[]),...openFade,...(open?bones.filter(id=>!shown.includes(id)):[])])];
    const range=rangesOf(def,spaceSides),nerves=[...new Set(rows.filter(r=>r.role!=='roof'||spaceRoofOn).flatMap(r=>r.nerves))];
-   const labels=rows.filter(r=>r.ids.length||r.nerves.length).map(r=>({key:`${r.role}:${r.item.en}`,text:`${r.item.en} ${r.item.zh} — ${spaceRoleText(r.item,r.role)}`,ids:r.ids,nerves:r.nerves,content:false,color:colorOf(r.system)}));
+   const labels=rows.filter(r=>r.ids.length||r.nerves.length).map(r=>({key:`${r.role}:${r.item.en}`,text:`${r.item.en} ${r.item.zh} — ${spaceRoleText(r.item,r.role)}`,ids:r.ids,nerves:r.nerves,content:false,color:colorOf(open?.markSystem&&r.ids.some(id=>{const k=(parts.get(id) as {kind?:string}|undefined)?.kind;return k==='landmark'||k==='region';})?open.markSystem as SystemId:r.system)}));
    const roofs=lifted.length&&range[0]?[{ids:lifted,color:colorOf(rows.find(r=>r.role==='roof'&&r.ids.length)?.system??'muscular'),c:range[0].c,r:def.r,dir:lookOf(def,spaceSides[0])}]:undefined;
-   return{ids:shown,nerves,focus,faded,systems:[...new Set(shown.map(id=>parts.get(id)?.system).filter(Boolean))] as SystemId[],range,rangeIds:[] as string[],contentIds:[] as string[],labels,outlines:undefined,solid:true,roofs};
+   // a surface mark listed as a part of the region (the superior and middle nasal conchae on the ethmoid) is a decal, drawn only while picked, hovered or tinted:
+   // it gets the colour of its system (or the region's markSystem: the superior and middle conchae take the colour of the inferior concha, so the three read as one set and show on the bone) so it shows solid, also on a faded host bone
+   const marks=shown.filter(id=>{const k=(parts.get(id) as {kind?:string}|undefined)?.kind;return k==='landmark'||k==='region';});
+   const markSys=(id:string)=>(open?.markSystem as SystemId|undefined)??parts.get(id)!.system;
+   const markTint=[...new Set(marks.map(markSys))].map(sys=>({ids:marks.filter(id=>markSys(id)===sys),color:colorOf(sys),strong:true}));
+   return{ids:shown,nerves,focus,faded,markTint,systems:[...new Set(shown.map(id=>parts.get(id)?.system).filter(Boolean))] as SystemId[],range,rangeIds:[] as string[],contentIds:[] as string[],labels,outlines:undefined,solid:true,roofs};
   }
   const all=[...spaceItems.boundaries,...spaceItems.contents],picked=all.find(x=>x.item.en===spaceItem&&x.item.zh);
   const full=[...new Set(spaceHits.flatMap(h=>h.highlight))],fullNerves=[...new Set(spaceHits.flatMap(h=>h.nerves))];
@@ -566,7 +578,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
  // With 另一側淡化 the hidden side stays in the scene, faded: the scene draws the ids in fadedParts see-through. Nerves and schematic veins of the other side stay hidden.
  const fadedSide=useMemo(()=>{if(!atlas||!fadeOther||studySide==='both'||!state.focusParts)return null;if(regionSets)return regionSets.other;if(topRegion!=='upper'&&topRegion!=='lower')return null;const other=studySide==='left'?'right':'left';return motionRegionIds(topRegion).filter(id=>{const p=parts.get(id);return !!p&&p.system!=='integumentary'&&anatomicalSide(p)===other;});},[atlas,fadeOther,studySide,topRegion,regionSets,!!state.focusParts]);// eslint-disable-line react-hooks/exhaustive-deps
  const mergedFocus=useMemo(()=>fadedSide&&state.focusParts?[...state.focusParts,...fadedSide]:state.focusParts,[fadedSide,state.focusParts]);
- const baseSceneState=spaceView?{...state,focusParts:spaceView.focus,fadedParts:spaceView.faded,highlightNerves:spaceView.nerves,spaceRange:spaceView.range,spaceRangeIds:spaceView.rangeIds,spaceOutlines:spaceView.outlines,spaceContentIds:spaceView.contentIds,spaceLabels:spaceView.labels,spaceSolid:spaceView.solid||undefined,spaceSurround:spaceView.solid?spaceSurround:undefined,spaceRoofs:spaceView.roofs,visible:[...new Set([...state.visible,...REGIONAL_VISIBLE])]}:fadedSide?{...state,focusParts:mergedFocus,fadedParts:[...(state.fadedParts??[]),...fadedSide]}:state;
+ const baseSceneState=spaceView?{...state,focusParts:spaceView.focus,fadedParts:spaceView.faded,highlightNerves:spaceView.nerves,spaceRange:spaceView.range,spaceRangeIds:spaceView.rangeIds,spaceOutlines:spaceView.outlines,spaceContentIds:spaceView.contentIds,spaceLabels:spaceView.labels,spaceSolid:spaceView.solid||undefined,spaceSurround:spaceView.solid?spaceSurround:undefined,...(spaceView.markTint?.length?{lungTint:[...(state.lungTint??[]),...spaceView.markTint]}:{}),spaceRoofs:spaceView.roofs,nerveFilter:spaceView.solid&&SPACES.find(x=>x.id===spaceId)?.openSide?(()=>false):state.nerveFilter,visible:[...new Set([...state.visible,...REGIONAL_VISIBLE])]}:fadedSide?{...state,focusParts:mergedFocus,fadedParts:[...(state.fadedParts??[]),...fadedSide]}:state;
  // Selecting the hilum also lights the real meshes that enter it (bronchus orange, pulmonary artery red, pulmonary veins blue), so their arrangement can be read off the model.
  const hilumRoot=lungLabelRows.length&&chosen&&/^hilum of (?:left|right) lung$/i.test(chosen.name)&&atlas&&lungSide!=='both'?lungHilumRoot(atlas,lungSide):null;
  const hilumIds=hilumRoot?[...hilumRoot.bronchus,...hilumRoot.artery,...hilumRoot.veins]:[];
@@ -596,6 +608,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
   <aside className={`left-workspace ${panel==='layers'?'mobile-open':''}`}>
   <section className={`layers-panel glass ${panel==='layers'?'mobile-open':''}`} aria-label="Anatomical layers">
    <Button variant="ghost" className="mobile-only close-systems" onClick={()=>setPanel(null)} aria-label="Close systems"><X size={18}/></Button>
+   <Button variant="ghost" className="mobile-only mobile-tour-again" onClick={()=>{setPanel(null);setWelcome(true);}}>新手導覽</Button>
    {atlas&&!teach&&<BloodFlowPanel flow={flow} parts={atlas.parts} selected={state.selected} sex={state.sex} moving={state.explode>0||!!state.bodyMotion||!!Object.keys(state.partTransforms??{}).length}/>}
    {topRegion==='head'&&atlas&&<TeachingBar active={teach?.mode??null} onPick={pickTeaching}/>}
    {teach&&<TeachingLegend ui={teach} groups={teachGroups} onChange={setTeach} onExit={leaveTeaching}/>}
@@ -630,8 +643,10 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
     </nav>;})()}
    <div className="panel-foot"><span>可見 {visibleCount.toLocaleString()} 件{((state.hiddenParts?.length??0)+(state.hiddenNerves?.length??0))>0&&<small> · 隱藏 {(state.hiddenParts?.length??0)+(state.hiddenNerves?.length??0)} 件</small>}</span><div className="panel-foot-actions">{((state.hiddenParts?.length??0)+(state.hiddenNerves?.length??0))>0&&<Button variant="ghost" onClick={restoreHidden}><Undo2 size={14}/> 顯示已隱藏</Button>}<Button variant="ghost" onClick={()=>setState(s=>({...s,visible:[],selected:[],isolate:false}))}>全部隱藏</Button><Button variant="ghost" onClick={reset}><RotateCcw size={14}/> 重設全部</Button></div></div>{((state.hiddenParts?.length??0)+(state.hiddenNerves?.length??0))>0&&<details className="hidden-structures"><summary>Hidden structures｜已隱藏 <span>{state.hiddenParts?.length}</span></summary>{breastIds.some(id=>(state.hiddenParts??[]).includes(id))&&<p className="hidden-note">開啟時預設隱藏乳房構造；按「顯示已隱藏」即可顯示。</p>}<div>{(state.hiddenParts??[]).slice(0,24).map(id=>{const hp=profileForPart(id);return <Button variant="ghost" key={id} onClick={()=>restorePart(id)}><span>{hp?.english??parts.get(id)?.name??id}{hp?.chinese&&<small>{hp.chinese}</small>}</span><Undo2 size={13}/></Button>})}</div></details>}
   </section>
-  <footer className="studio-footer workspace-credit"><Button variant="ghost" onClick={()=>{setDetails(false);setPanel(null);setAbout(true);}}>Source & credits｜來源與授權 <ArrowUpRight size={12}/></Button></footer>
+  <footer className="studio-footer workspace-credit"><Button variant="ghost" onClick={()=>{setDetails(false);setPanel(null);setAbout(true);}}>Source & credits｜來源與授權 <ArrowUpRight size={12}/></Button><Button variant="ghost" className="welcome-again" onClick={()=>setWelcome(true)}>新手導覽</Button></footer>
   </aside>
+  {/* outside the left panel: that panel is hidden on a phone, the tour must still be seen and opened again there */}
+  {welcome&&<WelcomeTour remember={!forcedTour} onClose={()=>setWelcome(false)}/>}
   {lungView&&<aside className="lung-focus glass" aria-label="肺部聚焦">
    <div className="lung-focus-row"><h3 className="bn-stack"><span className="bn-en">Lungs</span><small className="bn-zh">肺</small></h3><Button variant="ghost" className="lung-focus-back bn-stack" onClick={exitLungView} aria-label="返回"><span className="bn-en">Back</span><small className="bn-zh">返回</small></Button></div>
    <div className="lung-focus-sides" role="group" aria-label="左右肺">{([['both','Both','雙側'],['left','Left','左肺'],['right','Right','右肺']] as ['both'|Side,string,string][]).map(([id,en,label])=><Button key={id} variant="ghost" aria-pressed={lungSide===id} onClick={()=>applySide(id)}><span className="bn-stack"><span className="bn-en">{en}</span><small className="bn-zh">{label}</small></span></Button>)}</div>
