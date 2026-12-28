@@ -265,6 +265,8 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .lesson-card em{display:block;font-style:normal;font-size:12px;color:var(--quiz-muted);margin-top:5px;line-height:1.6}
 .quiz-app .lesson-review{border-color:#e7c768;background:#fffaf0}
 .quiz-app .lesson-resume{border-color:#8fb7dd;background:#f3f8fd}
+.quiz-app .lesson-daily{border-color:#9fd2bd;background:#f6fbf8}
+.quiz-app .lesson-daily[data-done="true"]{border-color:var(--quiz-line);background:#ffffffcc}
 .quiz-app .lesson-review[data-due="0"]{border-color:var(--quiz-line);background:#ffffffcc}
 .lesson-card-actions{display:flex;align-items:center;gap:6px;flex:none}
 .quiz-app .lesson-mistakes{background:#fbf3e6;border-color:#ecd9b5}
@@ -315,8 +317,8 @@ button.quiz-review-item:hover{background:#f4f7f9}
   .lesson-hub{padding:26px 16px 50px}
   .lesson-grid{grid-template-columns:1fr}
   .lesson-card{padding:13px 14px}
-  .lesson-review,.lesson-resume,.lesson-mistakes{flex-wrap:wrap}
-  .lesson-review .quiz-primary,.lesson-resume .quiz-primary{width:100%}
+  .lesson-review,.lesson-resume,.lesson-daily,.lesson-mistakes{flex-wrap:wrap}
+  .lesson-review .quiz-primary,.lesson-resume .quiz-primary,.lesson-daily .quiz-primary{width:100%}
   .is-lesson .lesson-rounds{margin-bottom:8px}
   .is-lesson .lesson-rounds li{padding:3px 2px;font-size:10px}
   .is-lesson .lesson-hint{padding:8px 11px}
