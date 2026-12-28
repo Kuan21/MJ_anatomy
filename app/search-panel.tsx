@@ -6,6 +6,7 @@ import type {Concept} from './anatomy';
 import {scopeOf} from './mj-scope';
 import {ORGAN_TITLES} from './organ/organ-ids';
 import {querySearchIndex,type SearchEntry} from './mj-search';
+import {smartSearch} from './mj-search-smart';
 import {relatedResults,relatedRows,isCerebellar,CEREBELLAR_TAG_EN,CEREBELLAR_TAG_ZH,RELATED_NOTE_EN,RELATED_NOTE_ZH} from './mj-related-search';
 
 export const SEARCH_LIMIT=50,SEARCH_DEBOUNCE_MS=150;
@@ -42,16 +43,19 @@ function SearchPanel({index,onChoose,onClose}:Props){
  },[index,deferred]);
  // related search: names the site does not model as such list the closest structures first (same rows as any result), then the ordinary matches
  const related=useMemo(()=>index&&deferred.trim()?relatedResults(index,deferred):undefined,[index,deferred]);
+ // nothing found: the words in any order, then a typing slip mended (「你是不是要找…」); the ordinary results always come first
+ const smart=useMemo(()=>index&&deferred.trim()&&!items.length&&!related?smartSearch(index,deferred,SEARCH_LIMIT):undefined,[index,deferred,items,related]);
  const rows=useMemo(()=>{
-  if(!related)return items;
+  if(!related)return smart&&smart.entries.length?smart.entries:items;
   return relatedRows(related.entries,items,SEARCH_LIMIT);
- },[related,items]);
+ },[related,items,smart]);
  useEffect(()=>{if(resultsAt.current){keep(searchMetrics.results,performance.now()-resultsAt.current);resultsAt.current=0;}},[rows]);
  return <section className="search-panel glass" aria-label="搜尋構造"><div className="panel-heading"><span>Find a structure｜搜尋構造</span><Button variant="ghost" className="icon-button" onClick={onClose} aria-label="關閉搜尋"><X size={18}/></Button></div>
   <Combobox<SearchEntry> items={rows} value={null} onValueChange={entry=>{if(entry)onChoose(entry.concept);}} inputValue={typed} onInputValueChange={change} itemToStringLabel={e=>e.english} filter={null} open onOpenChange={open=>{if(!open)onClose();}}>
    <ComboboxInput autoFocus placeholder="Heart, femur, median nerve, 正中神經…" aria-label="輸入構造的中文或英文名稱" showTrigger={false}
     onCompositionStart={()=>{composing.current=true;clearTimeout(timer.current);}} onCompositionEnd={e=>{composing.current=false;commit((e.target as HTMLInputElement).value);}}/>
    <ComboboxContent className="anatomy-search-results"><ComboboxEmpty>{index?'找不到符合的構造，請換個寫法或輸入更少的字。':'正在建立搜尋索引…'}</ComboboxEmpty>
+    {smart&&smart.entries.length>0&&<div className="search-related-note" role="note"><p>{smart.corrected?`沒有完全符合的構造。你是不是要找「${smart.corrected}」？以下是它的結果。`:'沒有完全符合的構造；以下是名稱同時包含你輸入的每個字（順序不拘）的構造。'}</p></div>}
     {related&&<div className="search-related-note" role="note"><p>{RELATED_NOTE_ZH}<br/>{RELATED_NOTE_EN}</p><p className="search-related-reason">{related.related.reasonZh}<br/>{related.related.reasonEn}</p></div>}
     <ComboboxList>{(e:SearchEntry)=><ComboboxItem key={e.concept.id} value={e}><span className="search-result-name">{e.english}{e.chinese&&<small>{e.chinese}</small>}</span>{related&&isCerebellar(e)&&<span className="search-region-tag" title={CEREBELLAR_TAG_EN}>{CEREBELLAR_TAG_ZH} {CEREBELLAR_TAG_EN}</span>}{scopeOf(e.concept.name,e.concept.elements)==='summary'&&<span className="scope-tag" title="範圍：摘要">摘要</span>}<span className="small-number">{e.kind==='organ'?organLabel(e.organ):e.kind?KIND_ZH[e.kind]??e.kind:`${e.concept.elements.length} 件`}</span></ComboboxItem>}</ComboboxList>
    </ComboboxContent></Combobox>
