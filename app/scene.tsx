@@ -1406,6 +1406,7 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
     // They become available again when the skull is hidden/peeled or when an
     // intracranial structure is explicitly isolated.
     const vaultParts=atlas.parts.filter(part=>cranialVault.test(part.name));
+    const flowing=new Set(s.flowVessels??[]);
     const cranialVaultVisible=vaultParts.length>0&&vaultParts.every(baseVisible);
     const brainInFocus=!focus||atlas.parts.some(p=>p.system==='nervous'&&brainTargetPattern.test(p.name)&&focus.has(p.id));
     const legacyBrainParenchyma=/brain|cerebr|cerebell|telenceph|dienceph|mesenceph|metenceph|myelenceph|\bgyrus\b|sulcus|lobule|\blobe\b|hemisphere|white matter|gray matter|cortex|insula|midbrain|pons|medulla oblongata|thalam|hypothalam|fornix|ventricle|choroid plexus|corpus callosum|hippocamp|amygdal|caudate|putamen|globus pallidus|internal capsule|commissure|colliculus|geniculate(?! ganglion)|habenula|mammillary|stria terminalis|stria medullaris|septum of telencephalon|tuber cinereum|interpeduncular fossa|lamina terminalis|peduncle of midbrain|cerebral aqueduct/i;
@@ -1430,14 +1431,14 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
      const intracranialLegacy=p.system==='nervous'&&cy>1.38&&Math.abs(cx)<.36&&Math.abs(cz)<.34&&!/cranial.?nerve|\bnerve\b|tract|root|ganglion/i.test(p.name);
      // The lung lobes are named "… lobe of … lung": the brain-name patterns below must never take them for cerebral lobes (once the brain model had loaded, they were hidden as legacy brain parenchyma and only the surface marks stayed on screen).
      const lungLobe=/\blobe of (?:right |left )?lung$/i.test(p.name);
-     const replacedBrain=!lungLobe&&brainLoaded&&(legacyBrainParenchyma.test(p.name)||intracranialLegacy);
+     const replacedBrain=!lungLobe&&brainLoaded&&!flowing.has(p.id)/* an artery named after the brain is not the brain */&&(legacyBrainParenchyma.test(p.name)||intracranialLegacy);
      // A selected structure overrides the region, depth and layer filters, never a system switch that is off: the switches of the left panel decide what is drawn in every mode.
      // ... nor the sex shown: a picked hip-bone landmark has a male and a female copy (one concept), and only the copy on the bone that is drawn may show.
      if(selection.has(p.id)&&visible.has(p.system)&&(((p as {kind?:string}).kind!=='landmark'&&(p as {kind?:string}).kind!=='region')||matchesSex(p,s.sex))&&!replacedBrain&&(!cranialVaultVisible||!intracranial.test(p.name)||s.isolate))return true;
      // the muscle of a selected tendon stays on screen (faded) as a reference, whatever the filters say, as long as Muscles is switched on
      if(refMuscles.has(p.id))return visible.has('muscular');
      if(!baseVisible(p))return false;
-     if(cranialVaultVisible&&!lungLobe&&intracranial.test(p.name))return false;
+     if(cranialVaultVisible&&!lungLobe&&!flowing.has(p.id)&&intracranial.test(p.name))return false;   // the blood flow shows the arteries of the brain through the see-through skull
      if(replacedBrain)return false;
      return true;
     };
