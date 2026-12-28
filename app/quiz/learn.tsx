@@ -19,6 +19,7 @@ import {useAutoZoom} from './auto-zoom';
 import {hasLessonGroups} from './lesson-groups';
 import {extGroupCounts} from './ext-group-counts';
 import {cleanGroups, isGroupedRegion, type ExtGroupId} from './extended-groups';
+import {BADGES, badgeOf, saveBadgeSummary} from './badges';
 import {DAILY_COUNT, dailyStatus, loadDaily, nextDaily, pickDaily, saveDaily} from './daily';
 import {TOUR_STEP_MS, hasTour, loadTourOn, saveTourOn, tourHidden, tourOtherSides, tourMove, laterParts} from './tour';
 import './quiz.css';
@@ -133,6 +134,8 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
   const dueHere = useMemo(() => {const seen = new Set<string>(); return dueIds(review, today).filter(id => structures.has(id)).filter(id => {const k = (siblings.get(id) ?? [id])[0]; if (seen.has(k)) return false; seen.add(k); return true;}).map(id => pickSides([{key: id, id, ids: siblings.get(id) ?? [id]}], `${regionId}:${today}:review`)[0]);}, [review, today, structures, siblings, regionId]);
   const map = useMemo(() => mapOf(lessons, keyOf, progress, unlockAll), [lessons, progress, unlockAll]); // eslint-disable-line react-hooks/exhaustive-deps
   const passedCount = lessons.filter(l => progress[keyOf(l)]?.passed).length;
+  // the learning entrance has no lessons loaded: the map leaves the counts it saw there (the badge of the region)
+  useEffect(() => {if (lessons.length) saveBadgeSummary(regionId, passedCount, lessons.length);}, [regionId, passedCount, lessons.length]);
   const hint = useMemo(() => target && run?.step === 'practice' ? hintFor(target, structureCard(target).fields) : null, [target, run?.step]);
   const near = useMemo(() => target && run?.step === 'practice' ? neighbours(catalogue, target, 3) : [], [catalogue, target, run?.step]);
   const changeView = (view: QuizView) => setCommand(c => ({id: c.id + 1, view}));
@@ -373,6 +376,7 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
   // ---- level map ----
   // 繼續上次的關卡: the lesson opened last on this map, or the next open one when it has been passed since (read when the map is drawn, so it is always the latest)
   const resume = continueLesson(map, loadLast(regionId, mapMode));
+  const badge = badgeOf(passedCount, lessons.length);
   const dailyState = dailyStatus(daily, today), dailyPool = typeLessons.reduce((n, l) => n + l.items.length, 0);
   return <>
     <LearnHeader regionId={regionId}/>
@@ -385,6 +389,7 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
         {mapMode === 'chapter' && lessons === chapterLessons && <p className="lesson-hub-note">按解剖實習的次序分章，只含預設範圍；進度與「按類型」分開記。</p>}
         {mapMode === 'chapter' && lessons === chapterLessons && <label className="quiz-context-toggle learn-tour-toggle"><input type="checkbox" checked={tourOn} onChange={e => setTourOn(e.target.checked)}/>每章開頭先看解剖導覽（由淺到深逐個結構）</label>}
         <p className="lesson-hub-total"><b>{lessons.length} 關 · 已過關 {passedCount}</b></p>
+        {lessons.length > 0 && <p className="learn-badge" data-badge={badge.tier} role="status"><span className="learn-badge-chip">{badge.tier === 'none' ? '尚未獲得徽章' : BADGES.find(b => b.tier === badge.tier)!.zh}</span>{badge.next ? `再過關 ${badge.next.more} 關得${badge.next.zh}` : '全部過關，已得金徽章。'}<small>過關 1/3 得銅徽章，2/3 得銀徽章，全部過關得金徽章</small></p>}
       </div>
       <div className="lesson-hub-extra">
         {resume && <div className="lesson-card lesson-resume" data-resume={resume.lesson.key}>
