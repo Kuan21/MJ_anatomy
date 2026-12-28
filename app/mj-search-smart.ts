@@ -1,4 +1,4 @@
-import type {SearchEntry} from './mj-search';
+import {orderHits, type SearchEntry} from './mj-search';
 
 /** 「更聰明的搜尋」: what the ordinary search does when it finds nothing. Two helps, in this order:
  * 1. the words in any order: "carotid internal" finds "internal carotid artery" (every word of the query is in the name, the order does not matter);
@@ -36,11 +36,12 @@ export function editDistance(a: string, b: string, max = 2): number {
 }
 const allowed = (word: string) => word.length >= 8 ? 2 : word.length >= 4 ? 1 : 0;
 
-/** Entries that contain every word (as a piece of a name), the shortest names first. */
+/** Entries that contain every word (as a piece of a name), in the order of the ordinary search. */
 function containing(index: SearchEntry[], terms: string[], limit: number): SearchEntry[] {
-  const hits = index.filter(e => terms.every(t => e.hay.includes(t)));
-  hits.sort((a, b) => a.english.length - b.english.length);
-  return hits.slice(0, limit);
+  // the same order and the same one-result-per-structure as the ordinary search (orderHits): a word at the start of a name ranks before one in the middle
+  const hits: {entry: SearchEntry; rank: number}[] = [];
+  for (const entry of index) if (terms.every(t => entry.hay.includes(t))) hits.push({entry, rank: terms.every(t => entry.hay.startsWith(t) || entry.hay.includes(`\n${t}`)) ? 1 : 2});
+  return orderHits(hits, limit);
 }
 /** The nearest word that names use for a word of the query: itself when some name has it (or begins with it), else the word one or two letters off that most structures use; undefined when there is none. */
 function mend(vocab: Map<string, number>, word: string): string | undefined {

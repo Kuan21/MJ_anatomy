@@ -15,6 +15,8 @@ import {HandCompare, HandwritingPad, WritingSwitch, GRADE_LABEL, InkThumb, useWr
 import {boardHint, boardLines, formatScore, gradeScore, saveInk, type HandGrade} from './handwriting';
 import {fetchCatalogue, useCatalogues} from './use-catalogue';
 import {bell, tick, ticksBetween, unlock} from './exam-sound';
+import {CHALLENGES, challengeOf, loadBest, recordBest, type BestScore} from './exam-challenge';
+import {dayKey} from './lesson-progress';
 import {sumExtGroupCounts} from './ext-group-counts';
 import {isGroupedRegion} from './extended-groups';
 import {preloadQuestions, type QuizView} from './viewer';
@@ -34,7 +36,7 @@ const EXAM_FOCUS = {count: FOCUS_COUNT_EXAM};
 export default function ExamPage() {
   const [phase, setPhase] = useState<Phase>('setup'), [setup, setSetup] = useState<ExamSetup>(() => loadExamSetup()), [open, setOpen] = useState<string[]>([]);
   const [catalogues, setCatalogues] = useState<Partial<Record<QuizRegionId, QuizCatalogue>>>({}), [questions, setQuestions] = useState<ExamQuestion[]>([]), [reserve, setReserve] = useState<ExamQuestion[]>([]), [stations, setStations] = useState<Station[]>([]);
-  const [prep, setPrep] = useState({done: 0, total: 0}), [problem, setProblem] = useState(''), [seconds, setSeconds] = useState(EXAM_DEFAULTS.seconds), [elapsed, setElapsed] = useState(0);
+  const [challenge, setChallenge] = useState<{zh: string; best: BestScore | null; record: boolean} | null>(null), [prep, setPrep] = useState({done: 0, total: 0}), [problem, setProblem] = useState(''), [seconds, setSeconds] = useState(EXAM_DEFAULTS.seconds), [elapsed, setElapsed] = useState(0);
   useEffect(() => {document.title = '模擬考試 · MJ Anatomy';}, []);
   useEffect(() => {saveExamSetup(setup);}, [setup]);
   const chosen = Object.keys(setup.regions) as QuizRegionId[];
@@ -78,13 +80,16 @@ export default function ExamPage() {
       addMistakes(scope, ok ? [] : [st.question.structure.id], ok ? [st.question.structure.id] : []);
     }
     setStations(all); setPhase('result');
+    // set up as one of the timed challenges: the score is compared with the best of that round on this device
+    const round = challengeOf(all.length, setup.seconds), score = all.reduce((n, st) => n + stationScore(st), 0);
+    setChallenge(round ? {zh: round.zh, ...recordBest(round.id, score, all.length, dayKey())} : null);
     // the result goes into the history of 學習記錄 (kept in this browser only)
     addHistory({kind: 'exam', scope: [...new Set(all.map(st => QUIZ_REGIONS[st.question.region].label))].join('、'), count: all.length, score: all.reduce((n, st) => n + stationScore(st), 0), seconds: Math.round(spent)});
   };
 
   if (phase === 'grading') return <ExamGrading stations={stations} onDone={settle}/>;
   if (phase === 'running') return <ExamRun catalogues={catalogues} questions={questions} reserve={reserve} seconds={seconds} sound={setup.sound !== false} onFinish={finish} onQuit={() => setPhase('setup')}/>;
-  if (phase === 'result') return <ExamResult catalogues={catalogues} stations={stations} planned={questions.length} elapsed={elapsed} seconds={seconds} onAgain={() => void begin()} onSetup={() => setPhase('setup')}/>;
+  if (phase === 'result') return <ExamResult catalogues={catalogues} stations={stations} planned={questions.length} elapsed={elapsed} seconds={seconds} challenge={challenge} onAgain={() => void begin()} onSetup={() => setPhase('setup')}/>;
   return <main className="quiz-app quiz-setup-page exam-setup-page" lang="zh-Hant">
     <header className="quiz-header">
       <a className="quiz-back" href="#/" aria-label="返回圖譜"><ArrowLeft size={18}/><span>返回圖譜</span></a>
@@ -108,6 +113,9 @@ export default function ExamPage() {
             <li>每站倒數從模型載入完成後才開始計時；時間到會自動交出目前寫的答案，進入下一站。</li>
           </ul>
         </div>
+        <fieldset className="exam-challenges"><legend>計時挑戰 <small>一鍵設好題數與每站秒數，最佳成績會記在這個瀏覽器</small></legend>
+          <div className="exam-challenge-row">{CHALLENGES.map(c => {const best = loadBest(c.id), on = setup.count === c.count && setup.seconds === c.seconds; return <button key={c.id} type="button" data-slot="quiz-button" className="quiz-secondary exam-challenge" data-challenge={c.id} aria-pressed={on} onClick={() => update({count: c.count, seconds: c.seconds})}><b>{c.zh}</b><small>{c.count} 站 × {c.seconds} 秒</small><em>{best ? `最佳 ${formatScore(best.score)} / ${best.total}` : '尚無成績'}</em></button>;})}</div>
+        </fieldset>
         <fieldset><legend>內容類型 <small>預設全部</small></legend>
           <CategoryPicker value={setup.categories} onChange={categories => update({categories})} count={() => null}/>
         </fieldset>
@@ -229,7 +237,7 @@ function ExamRun({catalogues, questions: planned, reserve, seconds, sound: sound
   </main>;
 }
 
-function ExamResult({catalogues, stations, planned, elapsed, seconds, onAgain, onSetup}: {catalogues: Partial<Record<QuizRegionId, QuizCatalogue>>; stations: Station[]; planned: number; elapsed: number; seconds: number; onAgain: () => void; onSetup: () => void}) {
+function ExamResult({catalogues, stations, planned, elapsed, seconds, challenge, onAgain, onSetup}: {challenge: {zh: string; best: BestScore | null; record: boolean} | null; catalogues: Partial<Record<QuizRegionId, QuizCatalogue>>; stations: Station[]; planned: number; elapsed: number; seconds: number; onAgain: () => void; onSetup: () => void}) {
   const correct = stations.reduce((n, st) => n + stationScore(st), 0), byRegion = new Map<QuizRegionId, Station[]>();
   for (const st of stations) byRegion.set(st.question.region, [...(byRegion.get(st.question.region) ?? []), st]);
   const wrong = (st: Station) => st.result !== 'correct';
@@ -240,6 +248,7 @@ function ExamResult({catalogues, stations, planned, elapsed, seconds, onAgain, o
     <section className="quiz-summary exam-summary" aria-label="考試成績">
       <span className="quiz-kicker">EXAM RESULT</span><h1 tabIndex={-1}>考試結束</h1>
       <div className="quiz-result-score"><strong>{formatScore(correct)}</strong><span>/ {planned}<small>答對題數（{planned ? Math.round(correct / planned * 100) : 0}%）· 用時 {clock(elapsed)}（每題限時 {seconds} 秒）</small></span></div>
+      {challenge && <p className="exam-challenge-result" role="status" data-record={challenge.record ? 'true' : 'false'}><b>{challenge.zh}</b>{challenge.record ? ` 新紀錄！${formatScore(correct)} / ${planned}` : challenge.best ? ` 最佳成績：${formatScore(challenge.best.score)} / ${challenge.best.total}（這次 ${formatScore(correct)} / ${planned}）` : ' 還沒有最佳成績，答對才會記錄'}</p>}
       <div className="run-regions">{[...byRegion.entries()].map(([id, list]) => {
         const bad = list.filter(wrong);
         return <div key={id} className="run-region" data-region={id}><div className="run-region-head"><b>{QUIZ_REGIONS[id].label}</b><span>答對 {formatScore(list.reduce((n, st) => n + stationScore(st), 0))} / {list.length}</span></div>
