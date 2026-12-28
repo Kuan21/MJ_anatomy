@@ -26,6 +26,13 @@ export function placeNames(wanted: NameBox[], free: NameBox, most: number, taken
   return wanted.map(b => { const ok = kept.length < most && b.x >= free.x && b.y >= free.y && b.x + b.w <= free.x + free.w && b.y + b.h <= free.y + free.h && kept.every(k => apart(k, b)) && taken.every(k => apart(k, b)); if (ok) kept.push(b); return ok; });
 }
 
+/** Left edge of a name: to the right of its point. A picked vessel is always named, so there the name changes sides (or moves in) when the right side is too narrow. */
+export function nameLeft(px: number, w: number, free: {x: number; w: number}, picked: boolean): number {
+  const right = px + 8, end = free.x + free.w - w;
+  if (!picked || right <= end || px < free.x || px > free.x + free.w) return right;
+  return px - 8 - w >= free.x ? px - 8 - w : Math.max(free.x, end);
+}
+
 export function createFlowNames(host: HTMLElement) {
   const layer = document.createElement('div'); layer.className = 'flow-names'; layer.setAttribute('aria-hidden', 'true'); host.appendChild(layer);
   let items: {spot: FlowNameSpot; box: HTMLDivElement; w: number; h: number}[] = [], seen = '', labelsOf: unknown = null, planOf: FlowPlan | null = null;
@@ -50,9 +57,10 @@ export function createFlowNames(host: HTMLElement) {
       if (now === seen) return; seen = now;
       const side = phone ? null : host.ownerDocument.querySelector('.layers-panel')?.getBoundingClientRect(), left = side && side.width ? side.right + 6 : 6, free = {x: left, y: phone ? 150 : 130, w: w - left - 8, h: h - (phone ? 300 : 210)};
       const order = items.map((item, i) => ({item, i})).filter(({item, i}) => shown(item.spot.vessel) && (!phone || picked[i])).sort((a, b) => +picked[b.i] - +picked[a.i]).slice(0, 40);
-      const boxes = order.map(({item}) => {
+      const boxes = order.map(({item, i}) => {
         if (!item.box.isConnected) { layer.appendChild(item.box); item.w = item.box.offsetWidth; item.h = item.box.offsetHeight; }
-        point.set(...item.spot.at).project(camera); return point.z > 1 ? {x: -1e4, y: 0, w: 1, h: 1} : {x: (point.x + 1) * w / 2 + 8, y: (1 - point.y) * h / 2 - item.h / 2, w: item.w, h: item.h};
+        point.set(...item.spot.at).project(camera); if (point.z > 1) return {x: -1e4, y: 0, w: 1, h: 1};
+        const px = (point.x + 1) * w / 2; return {x: nameLeft(px, item.w, free, picked[i]), y: (1 - point.y) * h / 2 - item.h / 2, w: item.w, h: item.h};
       });
       const panels = phone ? [] : [...host.ownerDocument.querySelectorAll('.right-tool-rail,.right-workspace>*')].map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => ({x: r.x, y: r.y, w: r.width, h: r.height}));
       const keep = placeNames(boxes, free, phone ? 2 : w < 1200 ? 8 : 12, panels), on = new Set<HTMLElement>();

@@ -105,10 +105,11 @@ flow.update({...play, restart: 1}, 0, every, true, true); assert.equal(flow.stat
 } finally { performance.now = clock; } }
 assert.equal(flow.update(undefined, .02, every, true, false), true); assert.equal(scene.children.length, 0, 'switched off: taken out of the scene');
 // names: one spot per vessel in the middle of its way, the greatest first; a name never covers another or leaves the free part of the picture
-const {nameSpots, placeNames} = await quizModule('app/blood-flow/names.ts'), artPlan = planFlow(art.network), spots = nameSpots(art.network, chainsOf(art.network, artPlan));
+const {nameSpots, placeNames, nameLeft} = await quizModule('app/blood-flow/names.ts'), artPlan = planFlow(art.network), spots = nameSpots(art.network, chainsOf(art.network, artPlan));
 assert.equal(new Set(spots.map(s => s.vessel)).size, spots.length); assert.ok(spots.length > 0 && spots.every((s, i) => !i || spots[i - 1].weight >= s.weight));
 const B = (x, y) => ({x, y, w: 50, h: 20}); assert.deepEqual(placeNames([B(10, 10), B(20, 15), B(100, 10), B(-5, 10), B(10, 60)], {x: 0, y: 0, w: 200, h: 200}, 2), [true, false, true, false, false]);
 assert.deepEqual(placeNames([B(10, 10), B(100, 10)], {x: 0, y: 0, w: 200, h: 200}, 5, [B(20, 15)]), [false, true], "names keep clear of the panels");
+const F = {x: 6, w: 376}; assert.equal(nameLeft(100, 170, F, true), 108); assert.equal(nameLeft(230, 170, F, true), 52, 'a picked name changes sides at the right edge'); assert.equal(nameLeft(200, 250, F, true), 132, 'and moves in when neither side is wide enough'); assert.equal(nameLeft(230, 170, F, false), 238); assert.equal(nameLeft(500, 170, F, true), 508, 'a vessel off the screen stays unnamed');
 
 // 7. every region file on disk is sound, and the switch stays off the page until a region is ready
 const dir = new URL('./blood-flow/data/', import.meta.url), files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json')) : [];
