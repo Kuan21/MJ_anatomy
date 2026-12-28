@@ -1,13 +1,13 @@
 [
  {
   "region": "spine",
-  "belong": 2786,
+  "belong": 2798,
   "still": [],
   "flung": []
  },
  {
   "region": "head",
-  "belong": 1107,
+  "belong": 1127,
   "still": [],
   "flung": []
  },
@@ -25,13 +25,13 @@
  },
  {
   "region": "leftArm",
-  "belong": 303,
+  "belong": 294,
   "still": [],
   "flung": []
  },
  {
   "region": "rightArm",
-  "belong": 300,
+  "belong": 288,
   "still": [],
   "flung": []
  }

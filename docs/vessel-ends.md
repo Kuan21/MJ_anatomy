@@ -1,14 +1,14 @@
 # 血管末端審核
 
-共檢查 7519 個血管末端（動脈與靜脈；每個血管網格的各分支尖端）。
+共檢查 7523 個血管末端（動脈與靜脈；每個血管網格的各分支尖端）。
 
 | 處理 | 數量 | 說明 |
 | --- | ---: | --- |
 | 原本已相連 | 2704 | 末端接到同類型的上游或分支血管，不處理 |
-| 補接（connector） | 425 | 12 mm 內有同類型血管，加一條細而彎的連接管，接回母血管 |
+| 補接（connector） | 426 | 12 mm 內有同類型血管，加一條細而彎的連接管，接回母血管 |
 | 樣條橋接（bridge） | 71 | 上肢與下肢：下一段血管距離大於本段管徑一半者，加一條口徑漸變的樣條連接管（半徑由本段漸變到下一段），取代簡單連接管 |
-| 漸細（fade） | 2126 | 半徑 1.8 mm 以下的小血管，真實解剖上止於肌肉、器官或筋膜；末端收成尖端，資料卡註明「末端逐漸變細，進入周圍組織」 |
-| 進入器官／其他（enters） | 2193 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
+| 漸細（fade） | 2127 | 半徑 1.8 mm 以下的小血管，真實解剖上止於肌肉、器官或筋膜；末端收成尖端，資料卡註明「末端逐漸變細，進入周圍組織」 |
+| 進入器官／其他（enters） | 2195 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
 
 ## 補接與未處理清單
 
@@ -212,7 +212,8 @@
 | Proper palmar digital vein of left little finger (FJ2329) | enters × 1 | 0 | 5.6 | 0.7 |
 | Pectoral branch of left thoraco-acromial artery (FJ2330) | enters × 13 | 2.2 | 4.4 | 0.5 |
 | Pectoral branch of left thoraco-acromial artery (FJ2330) | gap × 2 | 2.3 | 5.3 | 4.4 |
-| Left arteria princeps pollicis (FJ2338) | enters × 1 | 0 | 8.2 | 2.4 |
+| Left arteria princeps pollicis (FJ2338) | enters × 3 | 0 | 8.2 | 0.7 |
+| Left arteria princeps pollicis (FJ2338) | gap × 1 | 0.8 | 9 | 4 |
 | Proper palmar digital vein of left middle finger (FJ2340) | enters × 1 | 0 | 10.4 | 1.8 |
 | Right medial brachial vein (FJ2341) | enters × 37 | 2.6 | 2.6 | 0.5 |
 | Set of right dorsal digital arteries (FJ2346) | enters × 2 | 0 | 2.6 | 0.3 |
