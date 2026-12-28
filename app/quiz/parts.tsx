@@ -52,6 +52,12 @@ export function Name({structure}: {structure: QuizStructure}) {
   return <><span className="bn-en" lang="en">{structure.name}</span>{structure.chinese && <small className="bn-zh" lang="zh-Hant">{structure.chinese}</small>}</>;
 }
 
+/** 「伴行結構」: the structures that run in the same sheath, canal or bundle (nothing when the catalogue has none of them). Also under 「資料整理中」, since the neighbours are known even when the card text is not. */
+function CompanionList({rows}: {rows: ReturnType<typeof companionsOf>}) {
+  if (!rows.length) return null;
+  return <div className="quiz-info-companions" aria-label="伴行結構"><h3>伴行結構</h3>{rows.map(row => <p key={row.id}><span className="quiz-info-where">{row.where}</span>{row.items.map(i => <span key={i.key} className="quiz-info-companion"><span lang="en">{i.english}</span>{i.chinese && <small lang="zh-Hant">{i.chinese}</small>}</span>)}</p>)}</div>;
+}
+
 /** Shown under the correct answer, right or wrong: English name (large), Chinese name (small), then the fields for that kind of structure. */
 export function AnswerCard({structure, lesson = false, catalogue}: {structure: QuizStructure; lesson?: boolean; /** with the catalogue the card also lists 「伴行結構」 */ catalogue?: QuizCatalogue}) {
   const card = useMemo(() => structureCard(structure), [structure]);
@@ -63,6 +69,7 @@ export function AnswerCard({structure, lesson = false, catalogue}: {structure: Q
     <PronounceButton name={card.english}/>
     {card.chinese && <p className="quiz-info-zh" lang="zh-Hant">{card.chinese}</p>}
     <ContentPending/>
+    <CompanionList rows={companions}/>
   </section>;
   return <section className="quiz-info-card" aria-label="構造資料卡" data-system={card.system}>
     <h2 lang="en">{card.english}</h2>
@@ -76,7 +83,7 @@ export function AnswerCard({structure, lesson = false, catalogue}: {structure: Q
           <dd>{f.zh || f.en ? <>{f.zh && <span lang="zh-Hant">{f.zh}</span>}{f.en && <small lang="en">{f.en}</small>}</> : <span className="quiz-info-none">尚無資料</span>}</dd>
         </div>)}
     </dl>
-    {companions.length > 0 && <div className="quiz-info-companions" aria-label="伴行結構"><h3>伴行結構</h3>{companions.map(row => <p key={row.id}><span className="quiz-info-where">{row.where}</span>{row.items.map(i => <span key={i.key} className="quiz-info-companion"><span lang="en">{i.english}</span>{i.chinese && <small lang="zh-Hant">{i.chinese}</small>}</span>)}</p>)}</div>}
+    <CompanionList rows={companions}/>
     {blank && <p className="quiz-info-note">此構造尚未建立詳細資料，欄位留空。</p>}
   </section>;
 }

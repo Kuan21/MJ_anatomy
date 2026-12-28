@@ -56,4 +56,11 @@ if (banks.length) {
   assert.deepEqual(missing, [], 'members that no question bank or structure list has');
 }
 
+// a card with no text (「資料整理中」) lists the companions too, and shows no empty column when there are none
+const partsSrc = fs.readFileSync('app/quiz/parts.tsx', 'utf8');
+const pending = partsSrc.slice(partsSrc.indexOf('if (lesson && blank)'), partsSrc.indexOf('</section>;', partsSrc.indexOf('if (lesson && blank)')));
+assert.match(pending, /<ContentPending\/>[\s\S]*<CompanionList rows=\{companions\}\/>/, 'the pending card also lists the companions');
+assert.match(partsSrc, /function CompanionList[\s\S]*?if \(!rows\.length\) return null;/, 'no members, no empty column');
+assert.equal((partsSrc.match(/<CompanionList /g) ?? []).length, 2, 'the full card and the pending card both use the one list');
+
 console.log('Companions passed: well-formed groups, only members the model has, never itself, card wiring.');
