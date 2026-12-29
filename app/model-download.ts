@@ -22,7 +22,7 @@ export async function decodeModelResponse(response:Response,expectedBytes:number
    buffer=out.buffer.slice(out.byteOffset,out.byteOffset+out.byteLength) as ArrayBuffer;
   }else buffer=await new Response(gzip?body.pipeThrough(new DecompressionStream('gzip')):body).arrayBuffer();
  }else buffer=await response.arrayBuffer();
- if(expectedBytes>0&&buffer.byteLength!==expectedBytes)throw new Error('模型沒有完整載入，請重新整理頁面。');
+ if(expectedBytes>0&&buffer.byteLength!==expectedBytes)throw new Error('模型不完整，請重新整理頁面。');
  return buffer;
 }
 
