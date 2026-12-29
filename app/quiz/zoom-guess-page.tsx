@@ -62,7 +62,7 @@ function ZoomRegion({regionId, onBack}: {regionId: QuizRegionId; onBack: () => v
   const submit = () => {
     if (!target || state.done || !typed.trim()) return;
     const verdict = judgeName(typed.trim(), target, {language: 'any', needSide: false}, related);
-    if (verdict.result === 'close') {setNote('接近了，再檢查一下寫法。'); return;}
+    if (verdict.result === 'close') {setNote('接近了，但寫法不對，這題算錯。'); return;}
     const next = guess(state, verdict.result === 'correct');
     setNote(verdict.result === 'correct' ? '' : next.done ? '' : '不對，鏡頭拉遠一階，再看一次。'); back(next); setTyped('');
   };
