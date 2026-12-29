@@ -48,6 +48,19 @@ for (const [q, ids] of [['uvula', ['FMA46733']], ['Uvula', ['FMA46733']], ['懸�
   assert.ok(r, `related result for ${q}`);
   for (const id of ids) assert.ok(r.entries.some(e => e.concept.id === id), `${q} shows ${id}`);
 }
+// a side word in front names one side: only that side's structures are listed; bracketed words are ignored
+const ids = q => relatedResults(index, q)?.entries.map(e => e.concept.id).sort();
+assert.deepEqual(ids('Right gonadal vein'), ['FMA14341', 'PK-883'].sort());
+assert.deepEqual(ids('Left gonadal vein'), ['FMA14345', 'PK-885'].sort());
+assert.deepEqual(ids('右生殖腺靜脈'), ['FMA14341', 'PK-883'].sort());
+assert.deepEqual(ids('左 生殖腺動脈'), ['FMA14760', 'PK-884'].sort());
+assert.deepEqual(ids('Right ureterovesical junction'), ['PK-1388']);
+assert.ok(ids('Gonadal vein').length === 4, 'no side lists both sides');
+assert.ok(ids('Prevertebral (preaortic) ganglia')?.includes('PK-18'), 'bracketed words ignored');
+assert.ok(ids('Ureterovesical junction (entrance to bladder)')?.includes('PK-1382'));
+assert.ok(ids('輸尿管膀胱連接部（膀胱入口）')?.includes('PK-1388'));
+assert.ok(!ids('Left prevertebral ganglia').includes('PK-18'), 'left query drops the right celiac ganglion');
+assert.equal(relatedFor('Left femur'), undefined);
 assert.equal(relatedFor('femur'), undefined);
 assert.equal(relatedFor('   '), undefined);
 assert.equal(relatedFor('uvu'), undefined, 'exact names only');
