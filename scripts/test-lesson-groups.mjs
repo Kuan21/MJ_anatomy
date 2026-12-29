@@ -153,7 +153,7 @@ assert.deepEqual(fresh, {}, 'no progress, nothing to do');
 
 // wiring
 const learn = fs.readFileSync(new URL('../app/quiz/learn.tsx', import.meta.url), 'utf8');
-assert.match(learn, /buildLessons\(catalogue, settings, undefined, \{region: regionId\}\)/, 'learning cuts by group');
+assert.match(learn, /buildLessons\(catalogue, settings, undefined, \{region: regionId(, sections: hasSectionLessons\(regionId\))?\}\)/, 'learning cuts by group');
 assert.match(learn, /migrateGroupsOnce\(regionId, scopeKey/, 'learning carries the old progress over');
 assert.match(learn, /migrateGroupsV2Once\(regionId, scopeKey/, 'and the progress of the first cut too');
 console.log('Lesson groups passed: one lesson per structure, names, merge and split, progress carried over.');

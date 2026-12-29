@@ -4,7 +4,7 @@ import {FOCUS_COUNT_LEARN, QUIZ_CATEGORIES, QUIZ_REGIONS, categoryOf, learnHashO
 import {AnswerCard, Name, QuizScene} from './parts';
 import {structureCard} from './card';
 import {CHAPTERS, buildChapterLessons, hasChapters} from './chapters';
-import {buildLessons, hintFor, pairKeyOf, pickSides, scopeKeyOf, seededShuffle, type Lesson} from './lessons';
+import {buildLessons, hasSectionLessons, hintFor, pairKeyOf, pickSides, scopeKeyOf, seededShuffle, type Lesson} from './lessons';
 import {applyReview, dayKey, dueIds, loadReview, resultKey, saveReview} from './lesson-progress';
 import {addMistakes, loadMistakes, scopeOf} from './mistakes';
 import {groupReview, reviewGroupOf, reviewLessons, reviewRound, scanReview, solveEverywhere} from './review-hub';
@@ -93,9 +93,9 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
   const setMapMode = (mode: 'type' | 'chapter') => {setMapModeState(mode); saveMapMode(regionId, mode);};
   const [tourOn, setTourOnState] = useState(loadTourOn);
   const setTourOn = (on: boolean) => {setTourOnState(on); saveTourOn(on);};
-  const typeLessons = useMemo(() => buildLessons(catalogue, settings, undefined, {region: regionId}), [catalogue, settings, regionId]);
+  const typeLessons = useMemo(() => buildLessons(catalogue, settings, undefined, {region: regionId, sections: hasSectionLessons(regionId)}), [catalogue, settings, regionId]);
   // the cut by position, before the groups: its progress is carried over to the groups once (migrateGroupsOnce)
-  const positionLessons = useMemo(() => hasLessonGroups(regionId) ? buildLessons(catalogue, settings) : [], [catalogue, settings, regionId]);
+  const positionLessons = useMemo(() => hasLessonGroups(regionId) || hasSectionLessons(regionId) ? buildLessons(catalogue, settings) : [], [catalogue, settings, regionId]);
   // the first cut by group (kept in lesson-groups-v1.ts): progress saved for it is carried over to the current cut once (migrateGroupsV2Once)
   const firstCutLessons = useMemo(() => hasLessonGroups(regionId) ? buildLessons(catalogue, settings, undefined, {region: regionId, legacy: true}) : [], [catalogue, settings, regionId]);
   const chapterLessons = useMemo(() => chaptered ? buildChapterLessons(catalogue, settings, CHAPTERS[regionId]) : [], [catalogue, settings, chaptered, regionId]);
@@ -334,7 +334,7 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
           </> : know ? <>
             <h1 className="quiz-target" ref={title} tabIndex={-1}><Name structure={target}/></h1>
             <p className="lesson-copy-note">紫色標示的就是這個構造。看完名稱與重點，再按「下一個」。</p>
-            <AnswerCard structure={target} lesson/>
+            <AnswerCard structure={target} lesson catalogue={catalogue}/>
           </> : <>
             <h1 className="quiz-target" ref={title} tabIndex={-1}><Name structure={target}/></h1>
             {!answer ? <div className="quiz-answer-tools">
@@ -353,7 +353,7 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
               {answer.pickedId && !answer.ok && structures.get(answer.pickedId) && <div className="quiz-answer-name"><span><i className="wrong-dot"/>你點選的是</span><b><Name structure={structures.get(answer.pickedId)!}/></b></div>}
               <button data-slot="quiz-button" className="quiz-text-button" onClick={() => changeView('answer')}><Target size={15}/>放大正確位置</button>
             </div>}
-            {answer && (run.step === 'practice' || !answer.ok) && <AnswerCard structure={target} lesson/>}
+            {answer && (run.step === 'practice' || !answer.ok) && <AnswerCard structure={target} lesson catalogue={catalogue}/>}
           </>}
           <div className="quiz-question-actions">
             {touring ? <div className="tour-controls" role="group" aria-label="解剖導覽控制">

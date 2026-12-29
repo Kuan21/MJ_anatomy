@@ -4,14 +4,14 @@
 
 | 姿勢 | 量測的血管對 | 例外 | 最大開口 (mm) |
 | --- | ---: | ---: | ---: |
-| shoulder abduction 90 | 327 | 11 | 9.5 |
-| shoulder flexion 90 | 327 | 8 | 5.6 |
-| elbow flexion 90 | 327 | 1 | 1.7 |
-| shoulder abduction 180 (limit) | 327 | 16 | 18.1 |
-| shoulder flexion 180 (limit) | 327 | 18 | 17.5 |
-| elbow flexion 140 (limit) | 327 | 1 | 2.7 |
-| wrist flexion 80 (limit) | 327 | 0 | 0.3 |
-| wrist flexion -70 (limit) | 327 | 8 | 2.4 |
+| shoulder abduction 90 | 288 | 11 | 9.5 |
+| shoulder flexion 90 | 288 | 8 | 5.6 |
+| elbow flexion 90 | 288 | 0 | 0.7 |
+| shoulder abduction 180 (limit) | 288 | 16 | 18.1 |
+| shoulder flexion 180 (limit) | 288 | 18 | 17.5 |
+| elbow flexion 140 (limit) | 288 | 0 | 1 |
+| wrist flexion 80 (limit) | 288 | 0 | 0.1 |
+| wrist flexion -70 (limit) | 288 | 0 | 0.8 |
 | hip flexion 90 | 204 | 1 | 29.3 |
 | knee flexion 90 | 204 | 0 | 0.5 |
 | hip flexion 120 + knee 130 (limit) | 204 | 1 | 38.4 |
@@ -51,12 +51,6 @@
 | Left axillary vein (FJ2217) → Left subclavian vein (FJ3486) | left | 1.66 | 2.8 | 3.47 | 下一段在trunk |
 | Right basilic vein (FJ2270) → Right axillary vein (FJ2269) | right | 0 | 2 | 3.89 |  |
 | Left posterior circumflex humeral artery (FJ2240) → Left posterior circumflex humeral artery (FJ2239) | left | 0 | 1.8 | 1.87 |  |
-
-## elbow flexion 90（1 個例外）
-
-| 血管對 | 側 | 靜止間隙 (mm) | 擺姿後 (mm) | 管徑 (mm) | 備註 |
-| --- | --- | ---: | ---: | ---: | --- |
-| Left median cubital vein (FJ2235) → Left basilic vein (FJ2218) | left | 0 | 1.7 | 2.71 |  |
 
 ## shoulder abduction 180 (limit)（16 個例外）
 
@@ -101,25 +95,6 @@
 | Trunk of right thoraco-acromial artery (FJ2304) → Acromial branch of right thoraco-acromial artery (FJ2263) | right | 0 | 1.7 | 3.22 |  |
 | Left circumflex scapular vein (FJ2222) → Left suprascapular vein (FJ2250) | left | 0 | 1.5 | 1.74 |  |
 | Left suprascapular vein (FJ2250) → Left circumflex scapular vein (FJ2222) | left | 0 | 1.5 | 1.6 |  |
-
-## elbow flexion 140 (limit)（1 個例外）
-
-| 血管對 | 側 | 靜止間隙 (mm) | 擺姿後 (mm) | 管徑 (mm) | 備註 |
-| --- | --- | ---: | ---: | ---: | --- |
-| Left median cubital vein (FJ2235) → Left basilic vein (FJ2218) | left | 0 | 2.7 | 2.71 |  |
-
-## wrist flexion -70 (limit)（8 個例外）
-
-| 血管對 | 側 | 靜止間隙 (mm) | 擺姿後 (mm) | 管徑 (mm) | 備註 |
-| --- | --- | ---: | ---: | ---: | --- |
-| Right superficial palmar arterial arch (FJ2300) → Right ulnar artery (FJ2310) | right | 13.79 | 15.8 | 2.86 |  |
-| Right radial artery (FJ2294) → Right superficial palmar branch of radial artery (PK-44) | right | 4.88 | 5.9 | 1.01 |  |
-| Left deep palmar venous arch (PKC-320) → Left radial vein (FJ2244) | left | 0.74 | 2.8 | 1.32 |  |
-| Left palmar metacarpal vein (FJ2320) → Left radial vein (FJ2244) | left | 1.4 | 2.6 | 1.64 |  |
-| Right deep palmar venous arch (PKC-319) → Right radial vein (FJ2296) | right | 0 | 2.4 | 1.39 |  |
-| Left palmar metacarpal vein (FJ2320) → Left radial vein (FJ2244) | left | 0 | 1.8 | 1.23 |  |
-| Left superficial palmar arterial arch (FJ2248) → Left ulnar artery (FJ2258) | left | 0 | 1.3 | 2.51 |  |
-| Left radial vein (FJ2244) → Left palmar metacarpal vein (FJ2320) | left | 0 | 1.2 | 1.74 |  |
 
 ## hip flexion 90（1 個例外）
 

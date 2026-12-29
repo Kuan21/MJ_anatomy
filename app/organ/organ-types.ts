@@ -59,6 +59,8 @@ export interface OrganDef {
   parts: OrganPartDef[];
   /** Meshes (manifest ids) that make up the organ itself; context meshes are left out of the framing and the section range. */
   coreGroups: string[];
+  /** Neighbouring parts the first view frames together with the organ (the core groups), so the opening view places the organ instead of being a close-up. */
+  frameParts?: string[];
   /** Explanation of the layers, in order. */
   peelNote: string;
   scope: string[];
