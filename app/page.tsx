@@ -155,7 +155,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
   })().then(data=>{if(!abort.signal.aborted)setAtlas(data);}).catch(e=>{if(!abort.signal.aborted)setError('模型沒有載入，請重新整理頁面。');});
   return()=>abort.abort();
  },[]);
- useEffect(()=>{if(panel!=='search'||extras.length)return;const abort=new AbortController();void fetchModelBuffer(`${import.meta.env.BASE_URL}models/search-extras.json.gz`,0,true,abort.signal).then(b=>{if(!abort.signal.aborted)setExtras(JSON.parse(new TextDecoder().decode(b)) as Extra[]);}).catch(e=>{if(!abort.signal.aborted)console.warn('Search index extras unavailable',e);});return()=>abort.abort();},[panel,extras.length]);
+ useEffect(()=>{if(extras.length)return;const abort=new AbortController();void fetchModelBuffer(`${import.meta.env.BASE_URL}models/search-extras.json.gz`,0,true,abort.signal).then(b=>{if(!abort.signal.aborted)setExtras(JSON.parse(new TextDecoder().decode(b)) as Extra[]);}).catch(e=>{if(!abort.signal.aborted){console.warn('Search index extras unavailable',e);setExtrasFailed(true);}});return()=>abort.abort();},[extras.length]);
  // Esc closes the topmost layer: an open panel, then the about sheet, then the structure card.
  const escRef=useRef({panel,details,about});escRef.current={panel,details,about};
  useEffect(()=>{const key=(e:KeyboardEvent)=>{if(e.key==='/'&&!(e.target instanceof HTMLInputElement)&&!(e.target instanceof HTMLTextAreaElement)){e.preventDefault();setPanel('search');setDetails(false);}
@@ -248,9 +248,20 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
  const visibleCount=useMemo(()=>{if(!atlas||!owners)return 0;const v=partVisibility(owners,state);return atlas.parts.filter(p=>!v.hidden.has(p.id)&&((v.selection.has(p.id)&&v.visible.has(p.system))||(v.refMuscles.has(p.id)&&v.visible.has('muscular'))||v.base(p))).length;
  },[atlas,owners,state.hiddenParts,state.selected,state.depthFilter,state.muscleRegion,state.muscleLayer,state.faceMuscleLayer,state.heartOpen,state.sex,state.hiddenSerous,state.isolate,state.focusParts,state.visible]);
  // Search index: built once in idle slices after the atlas is ready (and again when the extra names arrive), then queried per keystroke by the search panel.
- const [searchIndex,setSearchIndex]=useState<SearchEntry[]|null>(null),searchFast=useRef(false),searchKick=useRef<(()=>void)|null>(null);
+ const [searchIndex,setSearchIndex]=useState<SearchEntry[]|null>(null),searchFast=useRef(false),searchKick=useRef<(()=>void)|null>(null),fullIndexReady=useRef(false);
+ // The first search index comes from a small file of names (search-names.json.gz, with search-extras) that is fetched at once: the search works while the atlas is still being processed. The index built from the whole atlas replaces it when ready.
+ const [searchNames,setSearchNames]=useState<{i:string;n:string;p:string[];e:string;z?:string}[]|null>(null),[namesFailed,setNamesFailed]=useState(false),[extrasFailed,setExtrasFailed]=useState(false);
+ useEffect(()=>{const abort=new AbortController();void fetchModelBuffer(`${import.meta.env.BASE_URL}models/search-names.json.gz`,0,true,abort.signal).then(b=>{if(!abort.signal.aborted)setSearchNames(JSON.parse(new TextDecoder().decode(b)));}).catch(e=>{if(!abort.signal.aborted){console.warn('Search names unavailable',e);setNamesFailed(true);}});return()=>abort.abort();},[]);
  useEffect(()=>{
-  if(!atlas)return;
+  if(!searchNames||!(extras.length||extrasFailed)||fullIndexReady.current)return;
+  const sources:SearchSource[]=searchNames.map(c=>({concept:{id:c.i,name:c.n,elements:c.p},english:c.e,chinese:c.z}));
+  for(const x of extras){const profile=structureProfile(x.n,x.s);sources.push({concept:{id:`extra:${x.k}:${x.raw??x.n}`,name:x.n,elements:[] as string[]},english:profile.english??x.n,chinese:x.z??profile.chinese,kind:x.k,group:x.g,organ:x.o});}
+  for(const d of SPACES){const re=new RegExp(`^(?:left |right )?${d.part}$`,'i');if(searchNames.some(q=>re.test(q.n)))continue;sources.push({concept:{id:`space:${d.id}`,name:d.en,elements:[] as string[]},english:d.en,chinese:d.zh,kind:'space'});}
+  setSearchIndex(prev=>fullIndexReady.current?prev:buildSearchIndex(sources));
+ },[searchNames,extras,extrasFailed]);
+ useEffect(()=>{
+  // the index built from the whole atlas is the fallback for a names file that did not load (the names index above answers the same and costs the busy page nothing)
+  if(!atlas||!namesFailed)return;
   let cancelled=false;const sources:SearchSource[]=[],queue:(()=>void)[]=[];
   const concepts=atlas.concepts;
   for(let i=0;i<concepts.length;i+=150)queue.push(()=>{for(const c of concepts.slice(i,i+150)){const p=c.elements.map(id=>parts.get(id)).find(Boolean),profile=p?structureProfile(c.name,p.system,p):undefined;sources.push({concept:c,english:profile?.english??c.name,chinese:profile?.chinese});}});
@@ -259,12 +270,12 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
   queue.push(()=>{for(const d of SPACES){const re=new RegExp(`^(?:left |right )?${d.part}$`,'i');if(atlas.parts.some(q=>re.test(q.name)&&q.system!=='muscular'))continue;sources.push({concept:{id:`space:${d.id}`,name:d.en,elements:[] as string[]},english:d.en,chinese:d.zh,kind:'space'});}});
   const idle=(fn:()=>void)=>'requestIdleCallback' in window?(window as unknown as {requestIdleCallback:(f:()=>void,o?:{timeout:number})=>number}).requestIdleCallback(fn,{timeout:400}):setTimeout(fn,16);
   // The index is built in the idle gaps of the page. Once someone opens the search, the rest is built at once (a job per turn of the browser, no waiting for an idle gap), so the first search does not wait for a busy page to become idle.
-  let finished=false;
-  const step=()=>{if(cancelled||finished)return;const job=queue.shift();if(job){job();if(searchFast.current)setTimeout(step,0);else idle(step);}else{finished=true;setSearchIndex(buildSearchIndex(sources));}};
+  let finished=false;fullIndexReady.current=false;
+  const step=()=>{if(cancelled||finished)return;const job=queue.shift();if(job){job();if(searchFast.current)setTimeout(step,0);else idle(step);}else{finished=true;fullIndexReady.current=true;setSearchIndex(buildSearchIndex(sources));}};
   searchKick.current=()=>{searchFast.current=true;setTimeout(step,0);};
   idle(step);
   return()=>{cancelled=true;searchKick.current=null;};
- },[atlas,parts,extras]);
+ },[atlas,parts,extras,namesFailed]);
  // Anything picked from search, a list or a related-structure chip is brought into view: its system is switched on, it is un-hidden and every filter that would keep it out of the scene is lifted.
  const revealState=(s:SceneState,ids:string[]):SceneState=>{const picked=ids.map(id=>parts.get(id)).filter((p):p is NonNullable<typeof p>=>!!p);return{...s,hiddenParts:(s.hiddenParts??[]).filter(x=>!ids.includes(x)),visible:[...new Set([...s.visible,...picked.map(p=>p.system),...picked.flatMap(p=>{const o=owners?.organ.get(p.id);return o?[o]:[];})])],muscleLayer:picked.some(p=>p.system==='muscular')?'all':s.muscleLayer,depthFilter:'all',focusParts:s.focusParts?[...new Set([...s.focusParts,...ids])]:s.focusParts,cameraFocusNerve:undefined};};
  // A special region (axillary fossa, carpal tunnel …) found by search or opened from a card is shown the way the dissection panel shows it: its boundaries and contents highlighted near the region, nothing drawn for the space itself.
@@ -278,7 +289,11 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
  const choose=(c:Concept)=>{if(c.id.startsWith('space:')){const d=SPACES.find(x=>c.id===`space:${x.id}`);if(d){setRightTool('dissection');setPanel(null);setDetails(false);showWorkspaceOnPhone();pickSpaceRef.current(d);return;}}const sp=spaceOfParts(c.elements);if(!sp)leaveSpace();const x=extraOf(c);if(x){chooseExtra(x);return;}if(sp){setRightTool('dissection');setPanel(null);setDetails(false);showWorkspaceOnPhone();pickSpaceRef.current(sp);return;}setExternalNerve(null);setChosen(c);setState(s=>selectOnly(s,c.elements));setDetails(true);setPanel(null);};
  // The search panel is memoised; it gets one stable callback so typing or dragging a joint never re-renders it through a new onChoose.
  const closePanel=useCallback(()=>setPanel(null),[]);
- const chooseRef=useRef(choose);chooseRef.current=choose;const chooseStable=useCallback((c:Concept)=>chooseRef.current(c),[]);
+ const chooseRef=useRef(choose);chooseRef.current=choose;
+ // A structure picked from the first (names-only) index before the atlas is ready is selected as soon as the atlas arrives; the panel says so meanwhile.
+ const atlasRef=useRef<Atlas|null>(null);atlasRef.current=atlas;const pendingPick=useRef<Concept|null>(null),[waitingFor,setWaitingFor]=useState('');
+ const chooseStable=useCallback((c:Concept)=>{if(!atlasRef.current){pendingPick.current=c;setWaitingFor(c.name.replace(/\.[lr](\.\d+)?$/i,''));return;}chooseRef.current(c);},[]);
+ useEffect(()=>{if(atlas&&pendingPick.current){const c=pendingPick.current;pendingPick.current=null;setWaitingFor('');chooseRef.current(c);}},[atlas]);
  useEffect(()=>{if(!atlas)return;return registerAtlasTools(atlas,c=>flushSync(()=>choose(c)));},[atlas]);
  const [layerPicked,setLayerPicked]=useState<string|null>(null);
  // A space picked in the dissection panel (e.g. the quadrangular space): its boundary structures and contents are highlighted, everything else of the region is faded.
@@ -667,7 +682,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
    <small className="lung-focus-help"><span>Only the respiratory system is shown; the see-through rib cage follows the Skeleton switch (the Rib cage reference switch above is the same switch). The pleura is off until you press ＋. Lowering the lung opacity switches on the bronchial tree and pulmonary vessels.</span><span>只顯示呼吸系統；半透明胸廓跟著 Skeleton 開關（上方的「胸廓參照」就是同一個開關）。胸膜預設關閉，按「＋」加開。降低肺透明度會自動打開支氣管樹與肺血管，才看得到肺內構造。</span></small>
   </aside>}
   {!microAtlas&&<ActiveFilters chips={filterChips}/>}
-  {panel==='search'&&<SearchPanel index={searchIndex} onChoose={chooseStable} onClose={closePanel}/>}
+  {panel==='search'&&<SearchPanel index={searchIndex} onChoose={chooseStable} onClose={closePanel} waitingFor={waitingFor}/>}
   <aside id="motion-workspace" className={`right-workspace ${mobileMotionOpen?'mobile-motion-open':''}`} aria-label="模型檢視與關節動作">
    <Button variant="ghost" className="mobile-only motion-close" onClick={()=>setMobileMotionOpen(false)} aria-label="關閉動作面板">收起動作 <X size={18}/></Button>
    <nav className="right-tool-rail glass" aria-label="模型檢視工具">{([['view','體位'],['dissection','分層解剖'],['depth','組織深度']] as const).map(([id,label])=><Button variant="ghost" key={id} aria-expanded={rightTool===id} aria-controls={`tool-${id}`} onClick={()=>setRightTool(v=>v===id?null:id)}>{label}</Button>)}{(topRegion==='lower'||topRegion==='upper')&&<Button variant="ghost" className="flow-entry" onClick={()=>setFlowOpen({limb:topRegion})}>走向動畫</Button>}</nav>
