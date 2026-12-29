@@ -11,7 +11,10 @@ const {structureProfile} = await quizModule('app/mj-structure-info.ts');
 const {normalizeAtlasSystems} = await quizModule('app/mj-system-classifier.ts');
 const {mergeAtlasStreams} = await quizModule('app/mj-facial-atlas.ts');
 const models = new URL('../public/models/', import.meta.url), read = f => JSON.parse(gunzipSync(fs.readFileSync(new URL(f, models))));
-const atlas = mergeAtlasStreams(normalizeAtlasSystems(read('atlas-stream.json.gz')), [read('facial/facial-stream.json.gz'), read('supplement/supplement-stream.json.gz')]);
+// every package the app merges into the atlas (app/mj-facial-atlas.ts), so a target drawn by any of them is found as on the site
+const STREAMS = [...fs.readFileSync(new URL('../app/mj-facial-atlas.ts', import.meta.url), 'utf8').matchAll(/\['([^']*-stream\.json\.gz)'/g)].map(m => m[1]);
+assert.ok(STREAMS.length >= 6, 'atlas packages listed');
+const atlas = mergeAtlasStreams(normalizeAtlasSystems(read('atlas-stream.json.gz')), STREAMS.map(read));
 const parts = new Map(atlas.parts.map(p => [p.id, p]));
 const sources = atlas.concepts.map(c => {
   const p = c.elements.map(id => parts.get(id)).find(Boolean), profile = p ? structureProfile(c.name, p.system, p) : undefined;

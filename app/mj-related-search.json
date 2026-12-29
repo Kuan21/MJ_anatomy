@@ -248,6 +248,461 @@
    ],
    "reasonZh": "胸腹神經是第七至第十一肋間神經離開肋間隙後，在腹壁內斜向前下走的一段，支配腹壁肌肉與皮膚；站上把它畫在肋間神經之內，沒有另外分開。",
    "reasonEn": "The thoraco-abdominal nerves are the 7th to 11th intercostal nerves after they leave the intercostal spaces and run forwards and down in the abdominal wall, supplying its muscles and skin; the site draws them as part of the intercostal nerves, not separately."
+  },
+  {
+   "en": "Frontal lobe",
+   "zh": "額葉",
+   "more": [
+    "Lobus frontalis"
+   ],
+   "targets": [
+    {
+     "id": "FMA72653",
+     "name": "Right superior frontal gyrus"
+    },
+    {
+     "id": "FMA72654",
+     "name": "Left superior frontal gyrus"
+    },
+    {
+     "id": "FMA72655",
+     "name": "Right middle frontal gyrus"
+    },
+    {
+     "id": "FMA72656",
+     "name": "Left middle frontal gyrus"
+    },
+    {
+     "id": "FMA72657",
+     "name": "Right inferior frontal gyrus"
+    },
+    {
+     "id": "FMA72658",
+     "name": "Left inferior frontal gyrus"
+    },
+    {
+     "id": "FMA72661",
+     "name": "Right precentral gyrus"
+    },
+    {
+     "id": "FMA72662",
+     "name": "Left precentral gyrus"
+    }
+   ],
+   "reasonZh": "額葉是大腦半球中央溝以前的部分；站上沒有整個腦葉的單一結構，改為列出組成額葉外側面的額上、中、下回與中央前回。",
+   "reasonEn": "The frontal lobe is the part of each hemisphere in front of the central sulcus; the site has no single lobe structure and lists the gyri that make up its outer surface instead."
+  },
+  {
+   "en": "Parietal lobe",
+   "zh": "頂葉",
+   "more": [
+    "Lobus parietalis"
+   ],
+   "targets": [
+    {
+     "id": "FMA72665",
+     "name": "Right postcentral gyrus"
+    },
+    {
+     "id": "FMA72666",
+     "name": "Left postcentral gyrus"
+    },
+    {
+     "id": "FMA72671",
+     "name": "Right superior parietal lobule"
+    },
+    {
+     "id": "FMA72672",
+     "name": "Left superior parietal lobule"
+    },
+    {
+     "id": "FMA72667",
+     "name": "Right supramarginal gyrus"
+    },
+    {
+     "id": "FMA72668",
+     "name": "Left supramarginal gyrus"
+    }
+   ],
+   "reasonZh": "頂葉位於中央溝之後、頂枕溝之前；站上沒有整個腦葉的單一結構，改為列出中央後回、頂上小葉與緣上回。",
+   "reasonEn": "The parietal lobe lies behind the central sulcus and in front of the parieto-occipital sulcus; the site lists its gyri and lobules instead of one lobe structure."
+  },
+  {
+   "en": "Temporal lobe",
+   "zh": "顳葉",
+   "more": [
+    "Lobus temporalis"
+   ],
+   "targets": [
+    {
+     "id": "extra:brain:Right superior temporal gyrus (Lateral part)",
+     "name": "Right superior temporal gyrus (Lateral part)"
+    },
+    {
+     "id": "extra:brain:Left superior temporal gyrus (Lateral part)",
+     "name": "Left superior temporal gyrus (Lateral part)"
+    },
+    {
+     "id": "FMA72685",
+     "name": "Right middle temporal gyrus"
+    },
+    {
+     "id": "FMA72686",
+     "name": "Left middle temporal gyrus"
+    },
+    {
+     "id": "FMA72687",
+     "name": "Right inferior temporal gyrus"
+    },
+    {
+     "id": "FMA72688",
+     "name": "Left inferior temporal gyrus"
+    }
+   ],
+   "reasonZh": "顳葉位於外側溝下方；站上沒有整個腦葉的單一結構，改為列出顳上、中、下回。",
+   "reasonEn": "The temporal lobe lies below the lateral sulcus; the site lists the superior, middle and inferior temporal gyri instead of one lobe structure."
+  },
+  {
+   "en": "Diencephalon",
+   "zh": "間腦",
+   "more": [],
+   "targets": [
+    {
+     "id": "FMA258714",
+     "name": "Right thalamus"
+    },
+    {
+     "id": "FMA258716",
+     "name": "Left thalamus"
+    },
+    {
+     "id": "FMA62008",
+     "name": "Hypothalamus"
+    }
+   ],
+   "reasonZh": "間腦位於兩側大腦半球之間、中腦上方，主要由視丘與下視丘組成；站上分開繪出這兩部分。",
+   "reasonEn": "The diencephalon sits between the hemispheres above the midbrain and consists mainly of the thalamus and hypothalamus, which the site draws separately."
+  },
+  {
+   "en": "Corpora quadrigemina",
+   "zh": "四疊體",
+   "more": [
+    "Quadrigeminal bodies",
+    "Quadrigeminal plate"
+   ],
+   "targets": [
+    {
+     "id": "FMA73422",
+     "name": "Right superior colliculus"
+    },
+    {
+     "id": "FMA73423",
+     "name": "Left superior colliculus"
+    },
+    {
+     "id": "FMA73434",
+     "name": "Right inferior colliculus"
+    },
+    {
+     "id": "FMA73435",
+     "name": "Left inferior colliculus"
+    }
+   ],
+   "reasonZh": "四疊體是中腦背面的四個隆起，即左右上丘與左右下丘；站上分開繪出這四個隆起。",
+   "reasonEn": "The corpora quadrigemina are the four bumps on the back of the midbrain, the paired superior and inferior colliculi, which the site draws one by one."
+  },
+  {
+   "en": "Olfactory bulb",
+   "zh": "嗅球",
+   "more": [],
+   "targets": [
+    {
+     "id": "extra:nerve:Olfactory nerve (I).r.001",
+     "name": "Right olfactory nerve (I)"
+    },
+    {
+     "id": "extra:nerve:Olfactory nerve (I).l.001",
+     "name": "Left olfactory nerve (I)"
+    }
+   ],
+   "reasonZh": "嗅球是嗅神經進入顱腔後的膨大末端，位於額葉下面；站上沒有嗅球本身，最接近的是嗅神經。",
+   "reasonEn": "The olfactory bulb is the swollen end of the olfactory pathway under the frontal lobe; the site does not draw it, and the olfactory nerve is the closest structure."
+  },
+  {
+   "en": "Longitudinal fissure",
+   "zh": "大腦縱裂",
+   "more": [
+    "Longitudinal cerebral fissure"
+   ],
+   "targets": [
+    {
+     "id": "extra:brain:falx cerebri",
+     "name": "Falx cerebri"
+    }
+   ],
+   "reasonZh": "大腦縱裂是分隔左右大腦半球的深裂；它是空隙，站上繪出伸入其中的大腦鐮。",
+   "reasonEn": "The longitudinal fissure is the deep cleft between the two hemispheres; it is a gap, and the site draws the falx cerebri that sits in it."
+  },
+  {
+   "en": "Dura mater",
+   "zh": "硬腦膜",
+   "more": [
+    "Cranial dura mater"
+   ],
+   "targets": [
+    {
+     "id": "extra:brain:falx cerebri",
+     "name": "Falx cerebri"
+    },
+    {
+     "id": "FMA83966",
+     "name": "Tentorium cerebelli"
+    }
+   ],
+   "reasonZh": "硬腦膜是包住腦的最外層腦膜；站上沒有整層硬腦膜，只繪出它向內折入的大腦鐮與小腦天幕。",
+   "reasonEn": "The dura mater is the outermost covering of the brain; the site does not draw the whole layer, only its inward folds, the falx cerebri and the tentorium cerebelli."
+  },
+  {
+   "en": "Meningeal layer",
+   "zh": "腦膜層",
+   "more": [
+    "Meningeal layer of dura mater"
+   ],
+   "targets": [
+    {
+     "id": "extra:brain:falx cerebri",
+     "name": "Falx cerebri"
+    },
+    {
+     "id": "FMA83966",
+     "name": "Tentorium cerebelli"
+    }
+   ],
+   "reasonZh": "腦膜層是硬腦膜的內層，向內折成大腦鐮與小腦天幕；站上沒有這一層本身，只繪出這些折疊。",
+   "reasonEn": "The meningeal layer is the inner layer of the dura mater and folds inward as the falx cerebri and tentorium cerebelli; the site draws only these folds."
+  },
+  {
+   "en": "Dural venous sinuses",
+   "zh": "硬腦膜靜脈竇",
+   "more": [
+    "Dural sinuses",
+    "Venous sinuses of dura mater"
+   ],
+   "targets": [
+    {
+     "id": "extra:brain:superior sagittal sinus",
+     "name": "Superior sagittal sinus"
+    },
+    {
+     "id": "extra:brain:inferior sagittal sinus",
+     "name": "Inferior sagittal sinus"
+    },
+    {
+     "id": "extra:brain:straight sinus",
+     "name": "Straight sinus"
+    },
+    {
+     "id": "extra:brain:Right transverse sinus",
+     "name": "Right transverse sinus"
+    },
+    {
+     "id": "extra:brain:Left transverse sinus",
+     "name": "Left transverse sinus"
+    },
+    {
+     "id": "extra:brain:Right sigmoid sinus",
+     "name": "Right sigmoid sinus"
+    },
+    {
+     "id": "extra:brain:Left sigmoid sinus",
+     "name": "Left sigmoid sinus"
+    },
+    {
+     "id": "extra:brain:Right cavernous sinus",
+     "name": "Right cavernous sinus"
+    },
+    {
+     "id": "extra:brain:Left cavernous sinus",
+     "name": "Left cavernous sinus"
+    }
+   ],
+   "reasonZh": "硬腦膜靜脈竇是硬腦膜兩層之間收集腦部靜脈血的管道，沒有合稱的單一結構；站上分開繪出各個竇。",
+   "reasonEn": "The dural venous sinuses are the channels between the layers of the dura that collect venous blood from the brain; the site draws each sinus separately."
+  },
+  {
+   "en": "Cerebral arterial circle",
+   "zh": "大腦動脈環",
+   "more": [
+    "Circle of Willis",
+    "Arterial circle of Willis",
+    "Willis 環"
+   ],
+   "targets": [
+    {
+     "id": "FMA50169",
+     "name": "Anterior communicating artery"
+    },
+    {
+     "id": "FMA50085",
+     "name": "Right posterior communicating artery"
+    },
+    {
+     "id": "FMA50086",
+     "name": "Left posterior communicating artery"
+    },
+    {
+     "id": "FMA50639",
+     "name": "Right precommunicating part of posterior cerebral artery"
+    },
+    {
+     "id": "FMA50640",
+     "name": "Left precommunicating part of posterior cerebral artery"
+    }
+   ],
+   "reasonZh": "大腦動脈環是腦底由前交通動脈、後交通動脈與兩側大腦前、後動脈起始段圍成的環；站上分開繪出組成它的動脈。",
+   "reasonEn": "The cerebral arterial circle is the ring at the base of the brain formed by the communicating arteries and the first parts of the cerebral arteries; the site draws these arteries separately."
+  },
+  {
+   "en": "Paranasal sinuses",
+   "zh": "副鼻竇",
+   "more": [
+    "Paranasal sinus",
+    "鼻旁竇"
+   ],
+   "targets": [
+    {
+     "id": "PK-939",
+     "name": "Frontal sinus"
+    },
+    {
+     "id": "PK-940",
+     "name": "Sphenoid sinus"
+    },
+    {
+     "id": "PK-941",
+     "name": "Right anterior ethmoidal sinus"
+    },
+    {
+     "id": "PK-942",
+     "name": "Left anterior ethmoidal sinus"
+    },
+    {
+     "id": "PK-947",
+     "name": "Right maxillary sinus"
+    },
+    {
+     "id": "PK-948",
+     "name": "Left maxillary sinus"
+    }
+   ],
+   "reasonZh": "副鼻竇是鼻腔周圍顱骨內的含氣空腔，沒有合稱的單一結構；站上分開繪出額竇、蝶竇、篩竇與上頜竇。",
+   "reasonEn": "The paranasal sinuses are the air spaces in the skull bones around the nasal cavity; the site draws the frontal, sphenoid, ethmoidal and maxillary sinuses separately."
+  },
+  {
+   "en": "Permanent teeth",
+   "zh": "恆齒",
+   "more": [
+    "Secondary teeth",
+    "恒齒"
+   ],
+   "targets": [
+    {
+     "id": "FMA55681",
+     "name": "Right upper central incisor tooth"
+    },
+    {
+     "id": "FMA55680",
+     "name": "Right upper lateral incisor tooth"
+    },
+    {
+     "id": "FMA55686",
+     "name": "Right lower canine tooth"
+    },
+    {
+     "id": "FMA55689",
+     "name": "Right first upper premolar tooth"
+    },
+    {
+     "id": "FMA55698",
+     "name": "Right first upper molar tooth"
+    }
+   ],
+   "reasonZh": "恆齒是取代乳齒的第二套牙齒；站上繪出的牙齒都是恆齒，分門齒、犬齒、前臼齒與臼齒逐顆列出。",
+   "reasonEn": "The permanent teeth are the second set that replaces the milk teeth; every tooth the site draws is permanent, listed tooth by tooth."
+  },
+  {
+   "en": "Oval window",
+   "zh": "卵圓窗",
+   "more": [
+    "Vestibular window",
+    "Fenestra vestibuli",
+    "前庭窗"
+   ],
+   "targets": [
+    {
+     "id": "extra:organ:Stapes",
+     "name": "Stapes"
+    }
+   ],
+   "reasonZh": "卵圓窗是中耳內側壁通往前庭的開口，由鐙骨底板封住；站上沒有開口本身，最接近的是鐙骨。",
+   "reasonEn": "The oval window is the opening from the middle ear into the vestibule, closed by the footplate of the stapes; the site draws the stapes, not the opening."
+  },
+  {
+   "en": "Round window",
+   "zh": "圓窗",
+   "more": [
+    "Cochlear window",
+    "Fenestra cochleae",
+    "耳蝸窗"
+   ],
+   "targets": [
+    {
+     "id": "extra:organ:Scala tympani",
+     "name": "Scala tympani"
+    }
+   ],
+   "reasonZh": "圓窗是中耳內側壁上通往鼓階的開口，由一層膜封住；站上沒有開口本身，最接近的是鼓階。",
+   "reasonEn": "The round window is the membrane-covered opening from the middle ear into the scala tympani; the site draws the scala tympani, not the opening."
+  },
+  {
+   "en": "Helicotrema",
+   "zh": "耳蝸孔",
+   "more": [
+    "蝸孔"
+   ],
+   "targets": [
+    {
+     "id": "extra:organ:Scala vestibuli",
+     "name": "Scala vestibuli"
+    },
+    {
+     "id": "extra:organ:Scala tympani",
+     "name": "Scala tympani"
+    }
+   ],
+   "reasonZh": "耳蝸孔是耳蝸頂端前庭階與鼓階相通的小孔；站上沒有這個小孔本身，最接近的是相通的兩條階。",
+   "reasonEn": "The helicotrema is the small opening at the tip of the cochlea where the scala vestibuli and scala tympani meet; the site draws the two scalae."
+  },
+  {
+   "en": "Terminal sulcus",
+   "zh": "界溝",
+   "more": [
+    "Sulcus terminalis",
+    "Terminal sulcus of tongue",
+    "舌界溝"
+   ],
+   "targets": [
+    {
+     "id": "FMA54640",
+     "name": "Tongue"
+    },
+    {
+     "id": "PK-1618",
+     "name": "Foramen cecum"
+    }
+   ],
+   "reasonZh": "界溝是舌背上分開舌前三分之二與後三分之一的 V 形淺溝，尖端是盲孔；站上沒有這條溝本身，改為列出舌與盲孔。",
+   "reasonEn": "The terminal sulcus is the V-shaped groove on the back of the tongue that divides its front two thirds from the back third, with the foramen cecum at its tip; the site lists the tongue and the foramen cecum."
   }
  ]
 }
