@@ -60,7 +60,7 @@
 
 #### 解剖鼻煙盒（Anatomical snuffbox）
 
-- 中心交會距離：0.0069 公尺
+- 中心交會距離：0.0067 公尺
 - 邊界（畫出）：Extensor pollicis longus、Abductor pollicis longus、Extensor pollicis brevis、Radius (styloid process)
 - 底（畫出）：Scaphoid、Trapezium
 - 內容物（畫出）：Radial artery
@@ -101,7 +101,7 @@
 
 #### 內收肌裂孔（Adductor hiatus）
 
-- 中心交會距離：0.0097 公尺
+- 中心交會距離：0.0103 公尺
 - 邊界（畫出）：Adductor magnus、Femur
 - 內容物（畫出）：Femoral artery、Femoral vein、Popliteal artery、Popliteal vein
 

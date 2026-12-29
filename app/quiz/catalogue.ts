@@ -233,7 +233,7 @@ const BRAIN_SECTIONS: QuizSectionDef[] = [
 QUIZ_REGIONS.brain = {
   id: 'brain', group: 'organ', label: '腦', english: 'Brain', tag: '腦篇', file: 'quiz-brain.json', hash: '#/quiz/brain', atlasHash: '#/organ/brain',
   headline: ['看名稱，', '點出位置。'], description: ['由大腦皮質、深部核團、腦室、白質纖維束、腦幹與小腦，到腦神經根與腦血管，在 3D 腦模型上練習辨認。', '每答一題，立即顯示正確位置與資料卡。'],
-  scope: '採用腦部詳細模型。題目只涵蓋模型中真正有的網格：腦膜、顱外的腦神經分支與主站畫面上的示意形狀不出題。題目是深部構造（基底核、視丘、腦室、白質纖維束、腦幹核團、海馬）時，大腦皮質、小腦與包覆的大塊構造會改為淡色半透明，穿過該構造的纖維束也一併淡化，目標可以直接看見並點選；腦葉的內側面請改選單側，再用「內側面」視角觀看。',
+  scope: '採用腦部詳細模型。題目只涵蓋模型中真正有的網格：腦膜、顱外的腦神經分支與圖譜畫面上的示意形狀不出題。題目是深部構造（基底核、視丘、腦室、白質纖維束、腦幹核團、海馬）時，大腦皮質、小腦與包覆的大塊構造會改為淡色半透明，穿過該構造的纖維束也一併淡化，目標可以直接看見並點選；腦葉的內側面請改選單側，再用「內側面」視角觀看。',
   defaultView: 'side', defaultSide: 'right', systems: ['brain', 'nervous', 'arterial', 'venous'],
   frame: {x: .08, z: [-.11, .1]}, sections: BRAIN_SECTIONS,
 };
@@ -287,7 +287,7 @@ const HEAD_NECK_SECTIONS: QuizSectionDef[] = [
 QUIZ_REGIONS['head-neck'] = {
   id: 'head-neck', label: '頭頸', english: 'Head and neck', tag: '頭頸篇', file: 'quiz-head-neck.json', hash: '#/quiz/head-neck', atlasHash: '#/atlas/whole',
   headline: ['看名稱，', '點出位置。'], description: ['由顱骨、面部與頸部肌肉、腦神經，到頭頸血管與眼、口、喉的構造，在 3D 模型上練習辨認。', '每答一題，立即顯示正確位置與資料卡。'],
-  scope: '採用現有圖譜的固定解剖姿勢，預設由前方觀看。題目只涵蓋主站已有的頭頸構造；腦的構造另有獨立的「腦」Quiz，這裡不重複。模型沒有的構造（例如顏面動脈、腮腺、甲狀腺）不會出題。眼球內部的構造（水晶體、虹膜、玻璃體等）題目開始時，外層的鞏膜與角膜會變成淡色半透明。',
+  scope: '採用現有圖譜的固定解剖姿勢，預設由前方觀看。題目只涵蓋圖譜已有的頭頸構造；腦的構造另有獨立的「腦」Quiz，這裡不重複。模型沒有的構造不會出題。眼球內部的構造（水晶體、虹膜、玻璃體等）題目開始時，外層的鞏膜與角膜會變成淡色半透明。',
   defaultView: 'front', defaultSide: 'right', systems: ['skeletal', 'muscular', 'nervous', 'arterial', 'venous', 'headorgan', 'joint', 'space'],
   frame: {x: .11, z: [-.12, .1]}, sections: HEAD_NECK_SECTIONS,
 };
@@ -318,7 +318,7 @@ const ABDOMEN_SECTIONS: QuizSectionDef[] = [
 QUIZ_REGIONS.abdomen = {
   id: 'abdomen', group: 'region', label: '腹部', english: 'Abdomen', tag: '腹部篇', file: 'quiz-abdomen.json', hash: '#/quiz/abdomen', atlasHash: '#/atlas/whole',
   headline: ['看名稱，', '點出位置。'], description: ['由腹壁、胃腸與腹膜、肝膽胰脾，到腎與後腹壁、腹部血管與神經，在 3D 模型上練習辨認。', '每答一題，立即顯示正確位置與資料卡。'],
-  scope: '採用現有圖譜的固定解剖姿勢，預設由前方觀看。題目只涵蓋主站腹部已有模型的構造；肝實質、膽道樹、胰實質與腎內血管等器官內部構造，由各器官的詳細模式 Quiz 出題，這裡不重複。模型沒有的構造（例如大網膜、小網膜、肝整體、食道腹段、腹股溝管）不會出題。題目是較深層的內臟（胰、十二指腸、腎、腎上腺、輸尿管）時，位於它前方的內臟會變成淡淡的玻璃。',
+  scope: '採用現有圖譜的固定解剖姿勢，預設由前方觀看。題目只涵蓋圖譜腹部已有模型的構造；肝實質、膽道樹、胰實質與腎內血管等器官內部構造，由各器官的詳細模式 Quiz 出題，這裡不重複。模型沒有的構造（例如大網膜、小網膜、肝整體、食道腹段、腹股溝管）不會出題。題目是較深層的內臟（胰、十二指腸、腎、腎上腺、輸尿管）時，位於它前方的內臟會變成淡淡的玻璃。',
   defaultView: 'front', defaultSide: 'both', systems: ['skeletal', 'muscular', 'nervous', 'arterial', 'venous', 'trunkorgan'],
   frame: {x: .2, z: [-.12, .14]}, sections: ABDOMEN_SECTIONS,
 };
@@ -336,7 +336,7 @@ const PELVIS_SECTIONS: QuizSectionDef[] = [
 QUIZ_REGIONS.pelvis = {
   id: 'pelvis', group: 'region', label: '骨盆與會陰', english: 'Pelvis and perineum', tag: '骨盆與會陰篇', file: 'quiz-pelvis.json', hash: '#/quiz/pelvis', atlasHash: '#/atlas/whole',
   headline: ['看名稱，', '點出位置。'], description: ['由骨盆骨與韌帶、盆底肌、盆腔血管與神經，到男女生殖器官、泌尿與直腸，在 3D 模型上練習辨認。', '每答一題，立即顯示正確位置與資料卡。'],
-  scope: '採用現有圖譜的固定解剖姿勢，預設由前方觀看。題目只涵蓋主站骨盆與會陰已有模型的構造，模型沒有的構造（例如會陰膜、會陰體、陰囊、大小陰唇）不會出題。男性與女性的構造各自畫在對應性別的骨盆上：題目是男性構造（前列腺、精囊、睪丸、陰莖等）時畫男性骨盆，是女性構造（子宮、卵巢、陰道、陰蒂等）時畫女性骨盆，不會同時出現另一性別的構造；兩性共有的構造（髖骨、盆底肌、血管等）用男性骨盆。題目是較深層的內臟時，位於它前方的內臟變成淡淡的玻璃。',
+  scope: '採用現有圖譜的固定解剖姿勢，預設由前方觀看。題目只涵蓋圖譜骨盆與會陰已有模型的構造，模型沒有的構造（例如會陰膜、會陰體、陰囊、大小陰唇）不會出題。男性與女性的構造各自畫在對應性別的骨盆上：題目是男性構造（前列腺、精囊、睪丸、陰莖等）時畫男性骨盆，是女性構造（子宮、卵巢、陰道、陰蒂等）時畫女性骨盆，不會同時出現另一性別的構造；兩性共有的構造（髖骨、盆底肌、血管等）用男性骨盆。題目是較深層的內臟時，位於它前方的內臟變成淡淡的玻璃。',
   defaultView: 'front', defaultSide: 'both', systems: ['skeletal', 'muscular', 'nervous', 'arterial', 'venous', 'joint', 'trunkorgan'],
   frame: {x: .2, z: [-.1, .13]}, sections: PELVIS_SECTIONS,
 };

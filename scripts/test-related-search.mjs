@@ -11,7 +11,10 @@ const {structureProfile} = await quizModule('app/mj-structure-info.ts');
 const {normalizeAtlasSystems} = await quizModule('app/mj-system-classifier.ts');
 const {mergeAtlasStreams} = await quizModule('app/mj-facial-atlas.ts');
 const models = new URL('../public/models/', import.meta.url), read = f => JSON.parse(gunzipSync(fs.readFileSync(new URL(f, models))));
-const atlas = mergeAtlasStreams(normalizeAtlasSystems(read('atlas-stream.json.gz')), [read('facial/facial-stream.json.gz'), read('supplement/supplement-stream.json.gz')]);
+// every package the app merges into the atlas (app/mj-facial-atlas.ts), so a target drawn by any of them is found as on the site
+const STREAMS = [...fs.readFileSync(new URL('../app/mj-facial-atlas.ts', import.meta.url), 'utf8').matchAll(/\['([^']*-stream\.json\.gz)'/g)].map(m => m[1]);
+assert.ok(STREAMS.length >= 6, 'atlas packages listed');
+const atlas = mergeAtlasStreams(normalizeAtlasSystems(read('atlas-stream.json.gz')), STREAMS.map(read));
 const parts = new Map(atlas.parts.map(p => [p.id, p]));
 const sources = atlas.concepts.map(c => {
   const p = c.elements.map(id => parts.get(id)).find(Boolean), profile = p ? structureProfile(c.name, p.system, p) : undefined;
@@ -40,11 +43,24 @@ for (const e of RELATED_ENTRIES) {
 }
 
 // behaviour: exact name (case / spaces / hyphens ignored), English or Chinese, shows the closest structures
-for (const [q, ids] of [['uvula', ['FMA46733']], ['Uvula', ['FMA46733']], ['懸雍垂', ['FMA46733']], ['懸壅垂', ['FMA46733']], ['aryepiglottic fold', ['FMA46604', 'FMA46605']], ['Lacrimal ducts', ['FMA59555', 'FMA59582']], ['neural layer of retina', ['FMA58607']], ['cranium', ['FMA52734', 'FMA52735']], ['opening of carotid canal', ['FMA52738']], ['cerebral peduncle', ['FMA62394']], ['大腦腳', ['FMA62394']], ['soft palate', ['FMA46728', 'FMA46733']], ['軟顎', ['FMA46731']], ['Occipitofrontalis', ['FMA46759', 'FMA46761']], ['額枕肌', ['FMA46760']]]) {
+for (const [q, ids] of [['uvula', ['FMA46733']], ['Uvula', ['FMA46733']], ['懸雍垂', ['FMA46733']], ['懸壅垂', ['FMA46733']], ['aryepiglottic fold', ['FMA46604', 'FMA46605']], ['Lacrimal ducts', ['FMA59555', 'FMA59582']], ['neural layer of retina', ['FMA58607']], ['cranium', ['FMA52734', 'FMA52735']], ['opening of carotid canal', ['FMA52738']], ['cerebral peduncle', ['FMA62394']], ['大腦腳', ['FMA62394']], ['soft palate', ['FMA46728', 'FMA46733']], ['軟顎', ['FMA46731']], ['Occipitofrontalis', ['FMA46759', 'FMA46761']], ['額枕肌', ['FMA46760']], ['枕額肌', ['FMA46760']], ['臟層腹膜', ['extra:organ:Peritoneal cavity']], ['生殖腺動脈', ['FMA14759', 'PK-884']], ['Gonadal vein', ['FMA14345', 'PK-883']], ['椎前神經節', ['PK-18', 'extra:organ:Inferior mesenteric ganglion']], ['輸尿管膀胱連接部', ['PK-1382', 'PK-1388']], ['枕內嵴', ['PK-1039']], ['胸內臟神經', ['PK-15', 'PK-27', 'PK-17']], ['深旋髂動脈', ['FMA18806', 'PK-985']]]) {
   const r = relatedResults(index, q);
   assert.ok(r, `related result for ${q}`);
   for (const id of ids) assert.ok(r.entries.some(e => e.concept.id === id), `${q} shows ${id}`);
 }
+// a side word in front names one side: only that side's structures are listed; bracketed words are ignored
+const ids = q => relatedResults(index, q)?.entries.map(e => e.concept.id).sort();
+assert.deepEqual(ids('Right gonadal vein'), ['FMA14341', 'PK-883'].sort());
+assert.deepEqual(ids('Left gonadal vein'), ['FMA14345', 'PK-885'].sort());
+assert.deepEqual(ids('右生殖腺靜脈'), ['FMA14341', 'PK-883'].sort());
+assert.deepEqual(ids('左 生殖腺動脈'), ['FMA14760', 'PK-884'].sort());
+assert.deepEqual(ids('Right ureterovesical junction'), ['PK-1388']);
+assert.ok(ids('Gonadal vein').length === 4, 'no side lists both sides');
+assert.ok(ids('Prevertebral (preaortic) ganglia')?.includes('PK-18'), 'bracketed words ignored');
+assert.ok(ids('Ureterovesical junction (entrance to bladder)')?.includes('PK-1382'));
+assert.ok(ids('輸尿管膀胱連接部（膀胱入口）')?.includes('PK-1388'));
+assert.ok(!ids('Left prevertebral ganglia').includes('PK-18'), 'left query drops the right celiac ganglion');
+assert.equal(relatedFor('Left femur'), undefined);
 assert.equal(relatedFor('femur'), undefined);
 assert.equal(relatedFor('   '), undefined);
 assert.equal(relatedFor('uvu'), undefined, 'exact names only');
@@ -73,10 +89,10 @@ assert.deepEqual(relatedRows(sample, [], 50), sample);
 const src = fs.readFileSync('app/search-panel.tsx', 'utf8');
 assert.ok(/related&&isCerebellar\(e\)/.test(src), 'the tag is shown only on a related search');
 
-// the data is used only by the search panel: not by the Quiz, the synonym tables, the structure cards or the alias lists
+// the data is used only by the search panel: not by the Quiz, the synonym tables, the structure cards or the alias lists (tests may read it to check what search finds)
 const usesIt = f => /mj-related-search/.test(fs.readFileSync(f, 'utf8'));
 const walk = d => fs.readdirSync(d, {withFileTypes: true}).flatMap(x => x.isDirectory() ? (x.name === 'node_modules' ? [] : walk(`${d}/${x.name}`)) : [`${d}/${x.name}`]);
-const users = [...walk('app'), ...walk('scripts'), ...walk('docs')].filter(f => /\.(ts|tsx|mjs|json)$/.test(f) && !f.endsWith('mj-related-search.json') && !f.endsWith('mj-related-search.ts') && !f.endsWith('test-related-search.mjs') && usesIt(f));
+const users = [...walk('app'), ...walk('scripts'), ...walk('docs')].filter(f => /\.(ts|tsx|mjs|json)$/.test(f) && !f.endsWith('mj-related-search.json') && !f.endsWith('mj-related-search.ts') && !/^scripts\/test-[^/]*\.mjs$/.test(f) && usesIt(f));
 assert.deepEqual(users, ['app/search-panel.tsx'], `only the search panel reads the related data: ${users.join(', ')}`);
 const quizSources = walk('app/quiz');
 assert.ok(quizSources.length > 0 && quizSources.every(f => !usesIt(f)), 'Quiz does not use related search');
