@@ -1521,8 +1521,8 @@ Object.assign(CARD_EXTRAS, {
   'anterior division of renal artery': {
     來源: e('腎動脈在腎門附近的分叉，位置較靠前', 'The anterior of the two divisions of the renal artery near the hilum'),
     走向: e('越過腎盂前方進入腎竇，向腎的前部分布', 'Passes in front of the renal pelvis into the renal sinus and spreads to the front of the kidney'),
-    主要分支: e('尖段、上前段、中前段、下前段動脈', 'Apical, upper anterior, middle anterior and lower anterior segmental arteries'),
-    供應範圍: e('腎的前部與上、下兩極，共四個腎段', 'The front of the kidney and its two poles, four renal segments'),
+    主要分支: e('尖段、上前段、中前段、下前段與下段動脈', 'Apical, upper anterior, middle anterior, lower anterior and inferior segmental arteries'),
+    供應範圍: e('腎的前部與上、下兩極，共五個腎段（尖段、上前段、中前段、下前段與下段）', 'The front of the kidney and its two poles, five renal segments (apical, upper anterior, middle anterior, lower anterior and inferior)'),
   },
   'posterior division of renal artery': {
     來源: e('腎動脈在腎門附近的分叉，位置較靠後', 'The posterior of the two divisions of the renal artery near the hilum'),
@@ -1545,7 +1545,7 @@ Object.assign(CARD_EXTRAS, {
   'trunk of gastroduodenal artery': {
     來源: e('總肝動脈，在十二指腸第一部上緣後方分出', 'Common hepatic artery, behind the upper border of the first part of the duodenum'),
     走向: e('在十二指腸第一部後方下行，到胰頸前方分成兩條終支', 'Descends behind the first part of the duodenum and divides in front of the neck of the pancreas into its two terminal branches'),
-    主要分支: e('右胃網膜動脈、胰十二指腸上前動脈；另有十二指腸上動脈與幽門上支', 'Right gastro-omental and superior anterior pancreaticoduodenal arteries; also supraduodenal and pyloric branches'),
+    主要分支: e('右胃網膜動脈、胰十二指腸上前動脈與胰十二指腸上後動脈；另有十二指腸上動脈與幽門上支', 'Right gastro-omental, superior anterior pancreaticoduodenal and superior posterior pancreaticoduodenal arteries; also supraduodenal and pyloric branches'),
     供應範圍: e('胃幽門部、十二指腸第一與第二部、胰頭，及大彎側胃壁', 'The pyloric part of the stomach, the first and second parts of the duodenum, the head of the pancreas and the greater curvature of the stomach'),
   },
   'colic vein': {
@@ -1561,10 +1561,10 @@ Object.assign(CARD_EXTRAS, {
     引流範圍: e('胰頭與十二指腸', 'Head of the pancreas and the duodenum'),
   },
   'superior phrenic vein': {
-    來源: e('橫膈上面與胸膜的小靜脈', 'Small veins of the upper surface of the diaphragm and the pleura'),
-    走向: e('沿橫膈上面向前，與上膈動脈伴行，注入肌膈靜脈、心包膈靜脈與縱隔的靜脈', 'Runs forward on the upper surface of the diaphragm beside the superior phrenic artery and drains into the musculophrenic and pericardiacophrenic veins and the veins of the mediastinum'),
+    來源: e('橫膈上面後部的小靜脈', 'Small veins of the posterior part of the upper surface of the diaphragm'),
+    走向: e('位於橫膈上面後部，與上膈動脈伴行，向後上注入奇靜脈系（右側注入奇靜脈，左側注入半奇靜脈）', 'Lies on the posterior part of the upper surface of the diaphragm beside the superior phrenic artery and drains backward and upward into the azygos system (the azygos vein on the right, the hemi-azygos vein on the left)'),
     主要分支: e('終末支，沒有具名分支', 'Terminal vessels; no named tributaries'),
-    引流範圍: e('橫膈上面、鄰近的壁胸膜與縱隔結構', 'Upper surface of the diaphragm and the nearby parietal pleura'),
+    引流範圍: e('橫膈上面後部及鄰近的壁胸膜', 'Posterior part of the upper surface of the diaphragm and the nearby parietal pleura'),
   },
   'abdominal aorta': {
     來源: e('主動脈在第十二胸椎（T12）下緣高度經橫膈的主動脈裂孔進入腹腔後續成腹主動脈', 'The continuation of the thoracic aorta after it passes through the aortic hiatus of the diaphragm at the lower border of T12'),
