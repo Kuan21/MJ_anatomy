@@ -45,15 +45,25 @@ for (const v of JSON.parse(gunzipSync(read('neck-vessels.json.gz'))).vessels) en
   for (const p of [...heart.parts, ...(heart.bodyparts3d ?? []), ...(heart.mj ?? [])]) if (!/pericardium$/i.test(norm(p.name)) && !known.has(norm(p.name)) && !known.has(norm(p.name) + 's') && !known.has(norm(p.name).replace(/s$/, ''))) entries.push({n: p.name, s: systemOf(p), k: 'heart', z: p.zh});
 }
 // organ detail modes (stomach, liver, kidney … , the eye and the ear): structures that only these modes draw are found by search too and send the user to the mode (k 'organ', o = the mode). A name the main atlas or an earlier entry
-// already has is not added a second time.
+// already has is not added a second time. The two sides of a pair are two names: 「Left colic flexure」 is not a copy of 「Right colic flexure」 (they used to be treated as one, and only the side that came first could be found).
 {
   const norm = s => s.toLowerCase().replace(/\s*\([^)]*\)/g, '').replace(/\b(left|right)\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
-  const known = new Set(JSON.parse(gunzipSync(read('atlas-stream.json.gz'))).concepts.map(c => norm(c.name)));
+  const sidedKey = s => s.toLowerCase().replace(/\s*\([^)]*\)/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const hasSide = s => /^(left|right)\b/i.test(s.trim());
+  const known = new Set(), unsidedBase = new Set(), knownSided = new Set();
+  // `known`: every name without its side; `unsidedBase`: the names that carry no side (they cover both sides); `knownSided`: the names that carry a side, with it
+  const seed = name => { const k = norm(name); known.add(k); if (hasSide(name)) knownSided.add(sidedKey(name)); else unsidedBase.add(k); };
+  for (const c of JSON.parse(gunzipSync(read('atlas-stream.json.gz'))).concepts) seed(c.name);
   for (const f of ['facial/facial-stream.json.gz', 'supplement/supplement-stream.json.gz', 'female/female-stream.json.gz', 'serous/serous-stream.json.gz', 'paokao/paokao-stream.json.gz']) {
-    try { for (const p of JSON.parse(gunzipSync(read(f))).parts ?? []) known.add(norm(p.name)); } catch { /* package not built yet */ }
+    try { for (const p of JSON.parse(gunzipSync(read(f))).parts ?? []) seed(p.name); } catch { /* package not built yet */ }
   }
-  for (const e of entries) known.add(norm(e.n));
-  const add = (en, zh, o, group) => { const k = norm(en); if (!k || known.has(k)) return; known.add(k); entries.push({n: en, z: zh, s: 'connective', k: 'organ', o}); };
+  for (const e of entries) seed(e.n);
+  const add = (en, zh, o, group) => {
+    const k = norm(en); if (!k) return;
+    if (hasSide(en)) { const sk = sidedKey(en); if (knownSided.has(sk) || unsidedBase.has(k)) return; knownSided.add(sk); }
+    else { if (known.has(k)) return; known.add(k); unsidedBase.add(k); }
+    entries.push({n: en, z: zh, s: 'connective', k: 'organ', o});
+  };
   const {ORGAN_IDS} = await quizModule('app/organ/organ-ids.ts');
   for (const id of ORGAN_IDS) {
     const def = Object.values(await quizModule(`app/organ/organs/${id}.ts`)).find(d => d?.id === id);
