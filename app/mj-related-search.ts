@@ -7,7 +7,12 @@ import type {SearchEntry} from './mj-search';
  * structure card, and the Quiz and the synonym tables do not read it.
  */
 export interface RelatedEntry{en:string;zh:string;more?:string[];targets:{id:string;name:string}[];reasonZh:string;reasonEn:string}
+/** A structure the site has no model of yet (docs/headneck-missing-models.md): searching its name says so instead of listing structures that only share a word with it. */
+export interface UnmodeledEntry{en:string;zh:string;more?:string[]}
 export const RELATED_ENTRIES=(data as {entries:RelatedEntry[]}).entries;
+export const UNMODELED_ENTRIES=(data as {unmodeled:UnmodeledEntry[]}).unmodeled;
+export const UNMODELED_NOTE_ZH='站上還沒有這個結構的模型';
+export const UNMODELED_NOTE_EN='This structure is not modeled on the site yet';
 export const RELATED_NOTE_ZH='站上沒有這個結構本身，以下是最接近的結構';
 export const RELATED_NOTE_EN='This structure is not modeled on the site; the closest structure is shown below';
 
@@ -17,6 +22,12 @@ export function relatedFor(query:string):RelatedEntry|undefined{
  const q=fold(query.trim());
  if(!q)return undefined;
  return RELATED_ENTRIES.find(e=>[e.en,e.zh,...(e.more??[])].some(t=>fold(t)===q));
+}
+/** The structure without a model that a query names exactly (same matching as a related entry), or undefined. */
+export function unmodeledFor(query:string):UnmodeledEntry|undefined{
+ const q=fold(query.trim());
+ if(!q)return undefined;
+ return UNMODELED_ENTRIES.find(e=>[e.en,e.zh,...(e.more??[])].some(t=>fold(t)===q));
 }
 /** The closest structures of a related query, taken from the search index in the order the data lists them. */
 export function relatedResults(index:SearchEntry[],query:string):{related:RelatedEntry;entries:SearchEntry[]}|undefined{

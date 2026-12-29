@@ -704,5 +704,57 @@
    "reasonZh": "界溝是舌背上分開舌前三分之二與後三分之一的 V 形淺溝，尖端是盲孔；站上沒有這條溝本身，改為列出舌與盲孔。",
    "reasonEn": "The terminal sulcus is the V-shaped groove on the back of the tongue that divides its front two thirds from the back third, with the foramen cecum at its tip; the site lists the tongue and the foramen cecum."
   }
+ ],
+ "unmodeled": [
+  {
+   "en": "Arachnoid mater",
+   "zh": "蜘蛛膜",
+   "more": [
+    "Arachnoid"
+   ]
+  },
+  {
+   "en": "Pia mater",
+   "zh": "軟腦膜"
+  },
+  {
+   "en": "Subarachnoid space",
+   "zh": "蜘蛛膜下腔"
+  },
+  {
+   "en": "Cerebellomedullary cistern",
+   "zh": "小腦延腦池",
+   "more": [
+    "Cisterna magna",
+    "大池"
+   ]
+  },
+  {
+   "en": "Epidural space",
+   "zh": "硬膜外腔"
+  },
+  {
+   "en": "Periosteal layer",
+   "zh": "骨膜層",
+   "more": [
+    "Periosteal layer of dura mater",
+    "硬腦膜骨膜層"
+   ]
+  },
+  {
+   "en": "Middle meningeal artery",
+   "zh": "中腦膜動脈",
+   "more": [
+    "腦膜中動脈"
+   ]
+  },
+  {
+   "en": "Pterygoid venous plexus",
+   "zh": "翼靜脈叢",
+   "more": [
+    "Pterygoid plexus",
+    "翼叢"
+   ]
+  }
  ]
 }
