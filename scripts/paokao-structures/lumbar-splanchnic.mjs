@@ -45,7 +45,7 @@ export default function lumbarSplanchnic(U, specs) {
   const shown = n => { let pos = [], idx = []; for (const e of U.find(n)) { const g = e.load(), q = Float32Array.from(g.positions), base = pos.length / 3; shiftHilumPart(e.id, q); shiftIvcPart(e.id, q); pos = pos.concat(Array.from(q)); for (const i of g.indices) idx.push(i + base); } return meshOf(Float32Array.from(pos), Uint32Array.from(idx)); };
   // on the right, behind the vena cava, the branches also pass the right renal vessels and the right suprarenal vessels (in front of them or below them) and the lumbar and
   // ascending lumbar vessels on the vertebral bodies
-  const BEHIND = ['Right renal vein', 'Right suprarenal vein', 'Right renal artery', 'Trunk of right renal artery', 'Right middle suprarenal artery', 'Left ascending lumbar vein', 'Ascending lumbar vein', 'Lumbar artery', 'Lumbar vein'].filter(n => U.has(n));
+  const BEHIND = ['Right renal vein', 'Right suprarenal vein', 'Right renal artery', 'Trunk of right renal artery', 'Right middle suprarenal artery', 'Right ascending lumbar vein', 'Ascending lumbar vein', 'Lumbar artery', 'Lumbar vein'].filter(n => U.has(n));
   const SHOWN = new Map([IVC, ...BEHIND].map(n => [n, shown(n)]));
   const ivcMoved = SHOWN.get(IVC);
   // nearest surface point and outward normal (of the meshes as shown)
