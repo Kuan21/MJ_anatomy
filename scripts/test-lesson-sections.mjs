@@ -46,7 +46,7 @@ assert.ok(!names.some(x => x.includes('～')), 'no ranges in the names');
   const names = ['Celiac trunk', 'Left gastric artery', 'Splenic artery', 'Common hepatic artery', 'Superior mesenteric artery', 'Middle colic artery', 'Ileocolic artery', 'Jejunal arteries', 'Inferior mesenteric artery', 'Sigmoid arteries', 'Left colic artery', 'Superior rectal artery', 'Renal artery', 'Suprarenal arteries', 'Testicular artery', 'Ovarian artery', 'Lumbar arteries', 'Inferior phrenic artery', 'Median sacral artery', 'Abdominal aorta'];
   const as = names.map((n, i) => mka(i, n)), rep = new Map(as.map(s => [s.id, {item: {key: s.id, id: s.id, ids: [s.id]}, rep: s}]));
   const z = L.sectionLessons({region: 'abdomen', structures: as}, {id: 'artery', label: '動脈', english: 'Arteries'}, as, rep).map(l => l.zh);
-  assert.ok(z.includes('動脈・腹腔幹與分支') && z.includes('動脈・腸繫膜上動脈與分支') && z.includes('動脈・腸繫膜下動脈與分支') && z.some(n => n.startsWith('動脈・腎、腎上腺與生殖腺的動脈')), `named by vessel: ${z.join(' | ')}`);
+  assert.ok(z.includes('動脈・腹腔幹與分支') && z.includes('動脈・上腸繫膜動脈與分支') && z.includes('動脈・下腸繫膜動脈與分支') && z.some(n => n.startsWith('動脈・腎、腎上腺與生殖腺的動脈')), `named by vessel: ${z.join(' | ')}`);
   assert.ok(!z.some(n => /腹部血管/.test(n)), 'no 「腹部血管」 numbered lessons');
   assert.equal(new Set(z).size, z.length, 'no repeated names');
 }

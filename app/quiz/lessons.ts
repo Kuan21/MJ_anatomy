@@ -149,7 +149,7 @@ const spinePart = (name: string): LessonPart | null => {
   if (/lumbar|lumbo/.test(n)) return SPINE[2];
   return null;
 };
-const ABD_ARTERIES: LessonPart[] = [{id: 'celiac', zh: '腹腔幹與分支', en: 'Celiac trunk and branches'}, {id: 'sma', zh: '腸繫膜上動脈與分支', en: 'Superior mesenteric artery and branches'}, {id: 'imaa', zh: '腸繫膜下動脈與分支', en: 'Inferior mesenteric artery and branches'}, {id: 'renal', zh: '腎、腎上腺與生殖腺的動脈', en: 'Renal, suprarenal and gonadal arteries'}, {id: 'aorta', zh: '腹主動脈與其他分支', en: 'Abdominal aorta and other branches'}];
+const ABD_ARTERIES: LessonPart[] = [{id: 'celiac', zh: '腹腔幹與分支', en: 'Celiac trunk and branches'}, {id: 'sma', zh: '上腸繫膜動脈與分支', en: 'Superior mesenteric artery and branches'}, {id: 'imaa', zh: '下腸繫膜動脈與分支', en: 'Inferior mesenteric artery and branches'}, {id: 'renal', zh: '腎、腎上腺與生殖腺的動脈', en: 'Renal, suprarenal and gonadal arteries'}, {id: 'aorta', zh: '腹主動脈與其他分支', en: 'Abdominal aorta and other branches'}];
 const abdominalArtery = (name: string): LessonPart | null => {
   const n = name.toLowerCase();
   if (/celiac|hepatic|splenic|gastric|gastroduodenal|gastro-omental|gastroepiploic|cystic|pancreatic/.test(n)) return ABD_ARTERIES[0];
