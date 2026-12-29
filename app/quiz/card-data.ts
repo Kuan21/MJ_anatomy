@@ -69,7 +69,7 @@ export const CARD_EXTRAS: Record<string, CardExtra> = {
   'basilar artery': {
     來源: e('左右椎動脈在橋延溝處會合', 'Union of the two vertebral arteries at the pontomedullary groove'),
     走向: e('沿橋腦腹側的基底溝向上，到橋腦上緣、腳間池處分成左右後大腦動脈', 'Ascends in the basilar groove on the front of the pons and divides into the two posterior cerebral arteries at its upper border, in the interpeduncular cistern'),
-    主要分支: e('前下小腦動脈、迷路動脈、橋動脈、上小腦動脈；終支為左右後大腦動脈', 'Anterior inferior cerebellar, labyrinthine and pontine arteries and the superior cerebellar artery; ends as the two posterior cerebral arteries'),
+    主要分支: e('前下小腦動脈、迷路動脈（常改由前下小腦動脈發出）、橋動脈、上小腦動脈；終支為左右後大腦動脈', 'Anterior inferior cerebellar, labyrinthine (often arising instead from the anterior inferior cerebellar artery) and pontine arteries and the superior cerebellar artery; ends as the two posterior cerebral arteries'),
     供應範圍: e('橋腦、中腦、小腦，並經後大腦動脈供應枕葉與顳葉內下面', 'Pons, midbrain and cerebellum, and through the posterior cerebral arteries the occipital lobe and the lower medial temporal lobe'),
   },
   'superior cerebellar artery': {
@@ -98,7 +98,7 @@ export const CARD_EXTRAS: Record<string, CardExtra> = {
   },
   'posterior communicating artery': {
     來源: e('頸內動脈（視交叉外側、近海綿竇出口處）', 'Internal carotid artery, beside the optic chiasm near its exit from the cavernous sinus'),
-    走向: e('向後內走，經視束與動眼神經上方，與後大腦動脈會合', 'Runs backward and medially above the optic tract and the oculomotor nerve to join the posterior cerebral artery'),
+    走向: e('向後內走，在視束下方、動眼神經上方通過，與後大腦動脈會合', 'Runs backward and medially below the optic tract and above the oculomotor nerve to join the posterior cerebral artery'),
     主要分支: e('視丘與下視丘的細小穿通支，沒有另列具名分支', 'Small perforating branches to the thalamus and hypothalamus; no named branches'),
     供應範圍: e('連接頸內動脈與後大腦動脈，構成腦底動脈環的後側部分；穿通支供應視丘前部與下視丘', 'Joins the internal carotid and posterior cerebral arteries as the back of the cerebral arterial circle; its perforators supply the anterior thalamus and hypothalamus'),
   },
@@ -141,7 +141,7 @@ export const CARD_EXTRAS: Record<string, CardExtra> = {
   'pericallosal artery': {
     來源: e('前大腦動脈在前交通動脈之後的延續', 'Continuation of the anterior cerebral artery beyond the anterior communicating artery'),
     走向: e('繞胼胝體膝，沿胼胝體上面向後，到壓部附近', 'Curves around the genu of the corpus callosum and runs back along its upper surface toward the splenium'),
-    主要分支: e('旁中央動脈、楔前葉動脈與胼胝體小支', 'Paracentral and precuneal arteries and small callosal branches'),
+    主要分支: e('旁中央動脈（常改由胼緣動脈發出）、楔前葉動脈與胼胝體小支', 'Paracentral (often arising instead from the callosomarginal artery) and precuneal arteries and small callosal branches'),
     供應範圍: e('胼胝體、扣帶回及大腦半球內側面頂葉部分（旁中央小葉與楔前葉）', 'Corpus callosum, cingulate gyrus and the medial parietal cortex (paracentral lobule and precuneus)'),
   },
   'artery of postcentral sulcus': {
@@ -151,7 +151,7 @@ export const CARD_EXTRAS: Record<string, CardExtra> = {
     供應範圍: e('中央後溝周圍的中央後回（初級體感覺皮質）', 'Postcentral gyrus around the postcentral sulcus (primary somatosensory cortex)'),
   },
   'branch of middle cerebral artery to angular gyrus': {
-    來源: e('中大腦動脈的下終支', 'Inferior terminal division of the middle cerebral artery'),
+    來源: e('中大腦動脈的下終支（也可由上終支發出）', 'Inferior terminal division of the middle cerebral artery (it may also arise from the superior terminal division)'),
     走向: e('沿外側溝後端向後上走，到頂葉下部的角回', 'Runs backward and upward from the back of the lateral sulcus to the angular gyrus of the lower parietal lobe'),
     主要分支: e('圖譜分段，沒有另列具名分支', 'A segment of the atlas; no named branches are listed separately'),
     供應範圍: e('角回及其鄰近的頂葉下小葉', 'Angular gyrus and the adjoining inferior parietal lobule'),
