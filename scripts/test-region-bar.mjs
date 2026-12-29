@@ -14,7 +14,7 @@ for (const f of ['mj-part-regions', 'mj-region-bar']) {
 const bar = await import(new URL('mj-region-bar.mjs', tmp));
 const {atlas} = loadFullAtlas(), parts = atlas.parts, index = bar.buildRegionIndex(parts);
 
-assert.deepEqual(bar.REGION_BAR.map(r => r.label), ['全身', '頭頸', '上肢', '胸腔', '背部', '腹腔', '骨盆與會陰', '臀區', '下肢']);
+assert.deepEqual(bar.REGION_BAR.map(r => r.label), ['全身', '頭頸', '上肢', '胸腔', '背部', '腹部', '骨盆與會陰', '臀區', '下肢']);
 assert.deepEqual(bar.REGION_BAR.filter(r => r.paired).map(r => r.label), ['頭頸', '上肢', '胸腔', '背部', '臀區', '下肢']);
 assert.deepEqual(bar.regionDef('chest').subs.map(s => s.label).sort(), ['縱隔與心臟', '胸壁', '肺與胸膜'].sort());
 assert.deepEqual(bar.regionDef('abdomen').subs.map(s => s.label).sort(), ['後腹壁（腎、大血管）', '腹壁', '腹腔器官'].sort());

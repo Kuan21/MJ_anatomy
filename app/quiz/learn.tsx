@@ -4,7 +4,7 @@ import {FOCUS_COUNT_LEARN, QUIZ_CATEGORIES, QUIZ_REGIONS, categoryOf, learnHashO
 import {AnswerCard, Name, QuizScene} from './parts';
 import {structureCard} from './card';
 import {CHAPTERS, buildChapterLessons, hasChapters} from './chapters';
-import {buildLessons, hintFor, pairKeyOf, pickSides, scopeKeyOf, seededShuffle, type Lesson} from './lessons';
+import {buildLessons, hasSectionLessons, hintFor, pairKeyOf, pickSides, scopeKeyOf, seededShuffle, type Lesson} from './lessons';
 import {applyReview, dayKey, dueIds, loadReview, resultKey, saveReview} from './lesson-progress';
 import {addMistakes, loadMistakes, scopeOf} from './mistakes';
 import {groupReview, reviewGroupOf, reviewLessons, reviewRound, scanReview, solveEverywhere} from './review-hub';
@@ -93,9 +93,9 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
   const setMapMode = (mode: 'type' | 'chapter') => {setMapModeState(mode); saveMapMode(regionId, mode);};
   const [tourOn, setTourOnState] = useState(loadTourOn);
   const setTourOn = (on: boolean) => {setTourOnState(on); saveTourOn(on);};
-  const typeLessons = useMemo(() => buildLessons(catalogue, settings, undefined, {region: regionId}), [catalogue, settings, regionId]);
+  const typeLessons = useMemo(() => buildLessons(catalogue, settings, undefined, {region: regionId, sections: hasSectionLessons(regionId)}), [catalogue, settings, regionId]);
   // the cut by position, before the groups: its progress is carried over to the groups once (migrateGroupsOnce)
-  const positionLessons = useMemo(() => hasLessonGroups(regionId) ? buildLessons(catalogue, settings) : [], [catalogue, settings, regionId]);
+  const positionLessons = useMemo(() => hasLessonGroups(regionId) || hasSectionLessons(regionId) ? buildLessons(catalogue, settings) : [], [catalogue, settings, regionId]);
   // the first cut by group (kept in lesson-groups-v1.ts): progress saved for it is carried over to the current cut once (migrateGroupsV2Once)
   const firstCutLessons = useMemo(() => hasLessonGroups(regionId) ? buildLessons(catalogue, settings, undefined, {region: regionId, legacy: true}) : [], [catalogue, settings, regionId]);
   const chapterLessons = useMemo(() => chaptered ? buildChapterLessons(catalogue, settings, CHAPTERS[regionId]) : [], [catalogue, settings, chaptered, regionId]);

@@ -132,8 +132,39 @@ export function joinSmallLessons(lessons: Lesson[], legacy = false): Lesson[] {
   return out.map((l, i) => ({...l, number: i + 1}));
 }
 
+/** The regions whose by-type lessons are cut by the region's own sections (ZD-01/02/03): a lesson holds one section only, named 「類別・區域」 (with 1/2 when a section needs more than one lesson), and the lessons of a kind
+ * follow the order of the sections (the limbs from the root to the end of the limb). Two small neighbouring sections of one kind are joined as 「A＋B」 (no more than MAX_SIZE together); a structure with no section goes to 「其他」 at the end. */
+export const SECTIONED_REGIONS: readonly QuizRegionId[] = ['lower-limb', 'upper-limb', 'thorax', 'back', 'abdomen', 'pelvis'];
+export const hasSectionLessons = (region: QuizRegionId | string | undefined) => SECTIONED_REGIONS.includes(region as QuizRegionId);
+export function sectionLessons(catalogue: QuizCatalogue, category: {id: QuizCategory; label: string; english: string}, reps: QuizStructure[], repOf: Map<string, {item: LessonItem; rep: QuizStructure}>): Lesson[] {
+  const defs = (QUIZ_REGIONS[(catalogue.region ?? 'lower-limb') as QuizRegionId]?.sections ?? []).filter(d => d.id !== 'all');
+  const rows = defs.map(d => ({ids: [d.id], zh: [d.label], en: [d.english], members: [] as QuizStructure[]}));
+  const rest = {ids: ['other'], zh: ['其他'], en: ['Other'], members: [] as QuizStructure[]};
+  for (const r of reps) { const d = sectionOf(defs, r); (d ? rows[defs.indexOf(d)] : rest).members.push(r); }
+  const list = [...rows, rest].filter(r => r.members.length);
+  // two small neighbours (fewer than MIN_SIZE each) become one lesson, named 「A＋B」
+  for (let i = 0; i + 1 < list.length;) {
+    const a = list[i], b = list[i + 1];
+    if (a.members.length < MIN_SIZE && b.members.length < MIN_SIZE && a.members.length + b.members.length <= MAX_SIZE && b.ids[0] !== 'other') {
+      a.ids.push(...b.ids); a.zh.push(...b.zh); a.en.push(...b.en); a.members.push(...b.members); list.splice(i + 1, 1);
+    } else i++;
+  }
+  const out: Lesson[] = [];
+  for (const row of list) {
+    const members = [...row.members].sort(byPosition), id = row.ids.join('+'), zh = `${category.label}・${row.zh.join('＋')}`, en = `${category.english} · ${row.en.join(' + ')}`;
+    const sizes = members.length > MAX_SIZE ? chunkSizes(members.length, DEFAULT_TARGET) : [members.length];
+    let from = 0;
+    sizes.forEach((size, i) => {
+      const part = members.slice(from, from + size); from += size;
+      const tag = sizes.length > 1 ? `${i + 1}/${sizes.length}` : '';
+      out.push({key: `${category.id}-s-${id}${tag ? `-${i + 1}` : ''}`, category: category.id, number: 0, ids: part.map(x => x.id), items: part.map(x => repOf.get(x.id)!.item), en: tag ? `${en} ${tag}` : en, zh: tag ? `${zh}・${tag}` : zh});
+    });
+  }
+  return out;
+}
+
 /** Every structure that can be asked (the same bank as levels 1 and 3) is in exactly one lesson. `settings.categories` only chooses which lessons are listed. */
-export function buildLessons(catalogue: QuizCatalogue, settings: QuizSettings, rules: LessonOverrides = overrides as LessonOverrides, options: {merge?: boolean; /** the learn region: a region with a table of groups (app/quiz/lesson-groups.ts) is cut by group, not by position */ region?: QuizRegionId; /** the cut of the groups as it first shipped (lesson-groups-v1.ts, the first rules): only to carry old progress over (migrateGroupsV2Once) */ legacy?: boolean} = {}): Lesson[] {
+export function buildLessons(catalogue: QuizCatalogue, settings: QuizSettings, rules: LessonOverrides = overrides as LessonOverrides, options: {merge?: boolean; /** the learn region: a region with a table of groups (app/quiz/lesson-groups.ts) is cut by group, not by position */ region?: QuizRegionId; /** the cut of the groups as it first shipped (lesson-groups-v1.ts, the first rules): only to carry old progress over (migrateGroupsV2Once) */ legacy?: boolean; /** the region's own sections cut the by-type lessons (SECTIONED_REGIONS) */ sections?: boolean} = {}): Lesson[] {
   const merge = options.merge !== false, legacy = options.legacy === true, groups = options.region ? (legacy ? LESSON_GROUPS_V1[options.region as 'head' | 'neck'] : LESSON_GROUPS[options.region]) : undefined;
   const region = catalogue.region ?? 'lower-limb', target = rules.target ?? DEFAULT_TARGET;
   const all = QUIZ_CATEGORIES.map(c => c.id);
@@ -144,6 +175,7 @@ export function buildLessons(catalogue: QuizCatalogue, settings: QuizSettings, r
   const lessons: Lesson[] = [];
   for (const category of QUIZ_CATEGORIES) {
     const grouped = itemsOf(pool.filter(s => categoryOf(s) === category.id), settings.side), repOf = new Map(grouped.map(g => [g.rep.id, g]));
+    if (options.sections && !groups && merge) {lessons.push(...sectionLessons(catalogue, category, grouped.map(g => g.rep), repOf)); continue;}
     if (groups && merge) {lessons.push(...groupedLessons(category.id, groups[category.id], grouped.map(g => g.rep).sort(byPosition), repOf, legacy)); continue;}
     const members = (merge ? grouped.map(g => g.rep) : pool.filter(s => categoryOf(s) === category.id)).sort(byPosition);
     const pinned = (rules.pin?.[`${region}/${category.id}`] ?? []).map(cleanKey);
@@ -159,6 +191,7 @@ export function buildLessons(catalogue: QuizCatalogue, settings: QuizSettings, r
         en: named?.en ?? `${category.english} ${number}${section ? ` · ${section.en}` : ''}`, zh: named?.zh ?? `${category.label} ${number}${section ? `・${section.zh}` : ''}`});
     });
   }
+  if (options.sections && !groups && merge) return lessons.filter(l => shown.includes(l.category)).map((l, i) => ({...l, number: i + 1}));
   return (groups && merge ? joinSmallLessons(lessons.filter(l => shown.includes(l.category)), legacy) : lessons.filter(l => shown.includes(l.category)));
 }
 
