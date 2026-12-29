@@ -1,5 +1,5 @@
 import {useEffect, useRef, useState} from 'react';
-import {AlertCircle, ArrowLeft, Download, History, Upload} from 'lucide-react';
+import {AlertCircle, ArrowLeft, Download, Upload} from 'lucide-react';
 import {ModeNav} from '../quiz/mode-nav';
 import {HISTORY_SHOWN, clearHistory, collectRecords, exportFileName, exportRecords, importRecords, loadHistory, requestPersistence, type HistoryEntry, type ImportSummary, type PersistState} from './store';
 import '../quiz/quiz.css';
@@ -61,11 +61,10 @@ export default function StudyRecords() {
     <header className="quiz-header">
       <a className="quiz-back" href="#/" aria-label="返回圖譜"><ArrowLeft size={18}/><span>返回圖譜</span></a>
       <ModeNav current="records"/>
-      <span className="quiz-header-tag">記錄</span>
+      <span className="quiz-header-tag">學習記錄</span>
     </header>
     <div className="records-content">
       <section className="quiz-intro quiz-intro-wide">
-        <div className="quiz-kicker"><History size={15}/> YOUR RECORDS</div>
         <h1 tabIndex={-1}>學習記錄</h1>
         <p>這裡列出最近做過的 Quiz 與模擬考試，也可以把學習關卡、星星與記錄匯出成檔案，在電腦與 iPad 之間搬移。記錄只存在這部裝置的這個瀏覽器，不會上傳。</p>
         <p className="records-notice" role="note"><AlertCircle size={14}/> 使用私密瀏覽，或清除網站資料，會把記錄一併清掉；iPad 建議用 Safari 的「加入主畫面」，從主畫面圖示開啟使用。</p>

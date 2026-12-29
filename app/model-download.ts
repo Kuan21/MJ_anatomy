@@ -3,7 +3,7 @@
  * `onData` is called for every network chunk so the caller can measure stalls instead of total time.
  */
 export async function decodeModelResponse(response:Response,expectedBytes:number,compressed:boolean,onData?:()=>void):Promise<ArrayBuffer>{
- if(!response.ok)throw new Error('解剖資料檔載入失敗。');
+ if(!response.ok)throw new Error('模型沒有載入，請重新整理頁面。');
  // Peek at one network chunk, then decode the stream. Do not retain the
  // entire compressed file beside its decoded copy on memory-limited WebKit.
  let buffer:ArrayBuffer;
@@ -22,7 +22,7 @@ export async function decodeModelResponse(response:Response,expectedBytes:number
    buffer=out.buffer.slice(out.byteOffset,out.byteOffset+out.byteLength) as ArrayBuffer;
   }else buffer=await new Response(gzip?body.pipeThrough(new DecompressionStream('gzip')):body).arrayBuffer();
  }else buffer=await response.arrayBuffer();
- if(expectedBytes>0&&buffer.byteLength!==expectedBytes)throw new Error('解剖資料檔不完整，請重新載入檢視器。');
+ if(expectedBytes>0&&buffer.byteLength!==expectedBytes)throw new Error('模型沒有完整載入，請重新整理頁面。');
  return buffer;
 }
 
