@@ -11,7 +11,10 @@ const {structureProfile} = await quizModule('app/mj-structure-info.ts');
 const {normalizeAtlasSystems} = await quizModule('app/mj-system-classifier.ts');
 const {mergeAtlasStreams} = await quizModule('app/mj-facial-atlas.ts');
 const models = new URL('../public/models/', import.meta.url), read = f => JSON.parse(gunzipSync(fs.readFileSync(new URL(f, models))));
-const atlas = mergeAtlasStreams(normalizeAtlasSystems(read('atlas-stream.json.gz')), [read('facial/facial-stream.json.gz'), read('supplement/supplement-stream.json.gz')]);
+// every package the app merges into the atlas (app/mj-facial-atlas.ts), so a target drawn by any of them is found as on the site
+const STREAMS = [...fs.readFileSync(new URL('../app/mj-facial-atlas.ts', import.meta.url), 'utf8').matchAll(/\['([^']*-stream\.json\.gz)'/g)].map(m => m[1]);
+assert.ok(STREAMS.length >= 6, 'atlas packages listed');
+const atlas = mergeAtlasStreams(normalizeAtlasSystems(read('atlas-stream.json.gz')), STREAMS.map(read));
 const parts = new Map(atlas.parts.map(p => [p.id, p]));
 const sources = atlas.concepts.map(c => {
   const p = c.elements.map(id => parts.get(id)).find(Boolean), profile = p ? structureProfile(c.name, p.system, p) : undefined;
@@ -73,10 +76,10 @@ assert.deepEqual(relatedRows(sample, [], 50), sample);
 const src = fs.readFileSync('app/search-panel.tsx', 'utf8');
 assert.ok(/related&&isCerebellar\(e\)/.test(src), 'the tag is shown only on a related search');
 
-// the data is used only by the search panel: not by the Quiz, the synonym tables, the structure cards or the alias lists
+// the data is used only by the search panel: not by the Quiz, the synonym tables, the structure cards or the alias lists (tests may read it to check what search finds)
 const usesIt = f => /mj-related-search/.test(fs.readFileSync(f, 'utf8'));
 const walk = d => fs.readdirSync(d, {withFileTypes: true}).flatMap(x => x.isDirectory() ? (x.name === 'node_modules' ? [] : walk(`${d}/${x.name}`)) : [`${d}/${x.name}`]);
-const users = [...walk('app'), ...walk('scripts'), ...walk('docs')].filter(f => /\.(ts|tsx|mjs|json)$/.test(f) && !f.endsWith('mj-related-search.json') && !f.endsWith('mj-related-search.ts') && !f.endsWith('test-related-search.mjs') && usesIt(f));
+const users = [...walk('app'), ...walk('scripts'), ...walk('docs')].filter(f => /\.(ts|tsx|mjs|json)$/.test(f) && !f.endsWith('mj-related-search.json') && !f.endsWith('mj-related-search.ts') && !/^scripts\/test-[^/]*\.mjs$/.test(f) && usesIt(f));
 assert.deepEqual(users, ['app/search-panel.tsx'], `only the search panel reads the related data: ${users.join(', ')}`);
 const quizSources = walk('app/quiz');
 assert.ok(quizSources.length > 0 && quizSources.every(f => !usesIt(f)), 'Quiz does not use related search');
