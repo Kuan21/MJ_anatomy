@@ -150,7 +150,7 @@ export default function lumbosacralPlexus(U) {
     const ihpC = U.onSurface(re, P(sx * .03, rc[1] - .005, rc[2]), .004);
     // starts inside the lower corner of its side of the superior hypogastric plexus (the plexus strand runs on into it), so the two tubes join without a seam
     const shpC = shpGeom.lower(sx);
-    const hyp = [lerp(shpGeom.aboveLower(sx), shpC, .4), shpC, U.onSurface(sacrum, P(sx * .016, sTop - .03, -.02), .006), lerp(U.onSurface(sacrum, P(sx * .018, sTop - .055, -.03), .008), ihpC, .5), ihpC];
+    const hyp = [lerp(shpGeom.aboveLower(sx), shpC, .4), shpC, add(shpC, P(sx * .0025, -.006, -.002)), U.onSurface(sacrum, P(sx * .016, sTop - .03, -.02), .006), lerp(U.onSurface(sacrum, P(sx * .018, sTop - .055, -.03), .008), ihpC, .5), ihpC];
     tubeSpec(`${S.w} hypogastric nerve`, `${S.zh}下腹神經`, [{pts: hyp, r: [.0013, .0012], samples: 30}], nerveCard(['From the superior hypogastric plexus in front of L5', '由 L5 前方的上腹下神經叢發出'], ['Descends into the pelvis in front of the sacrum, medial to the internal iliac vessels, to the inferior hypogastric plexus beside the rectum (schematic model)', '在薦骨前方、髂內血管內側下行入骨盆，至直腸旁的下腹下神經叢（示意模型）'], ['Sympathetic fibres to the pelvic viscera: ejaculation, the internal urethral sphincter, vasoconstriction', '至盆腔臟器的交感纖維：射精、尿道內括約肌、血管收縮']));
     const ihpPts = [-1, 0, 1].map(k => U.onSurface(re, P(sx * .028, rc[1] - .005 + k * .012, rc[2] + k * .006), .004));
     const plexTubes = [{pts: ihpPts, r: [.0016, .0016], samples: 20}, {pts: [ihpPts[0], add(ihpPts[1], P(sx * .004, 0, .008)), ihpPts[2]], r: [.0011, .0011], samples: 16}];
@@ -161,15 +161,17 @@ export default function lumbosacralPlexus(U) {
   }
   // ---------- superior hypogastric plexus, in front of L5 and the promontory, below the aortic bifurcation
   // A flat network (schematic): a right and a left strand from the top corners (the aortic plexus strands end there; abdomen-nerves.mjs and lumbar-splanchnic.mjs read the
-  // corners as the first point of tubes 0 and 1) down and slightly inwards to the lower corners, where the hypogastric nerves begin; two cross strands and a median strand
-  // between them make the net. Every end of a strand lies inside a wider strand or nerve except the top corners, which are rounded (`round`), since the aortic plexus above
+  // corners as the first point of tubes 0 and 1) down and slightly inwards to the lower corners, where the hypogastric nerves begin; two oblique cross strands make
+  // the net. Every end of a strand lies inside a wider strand or nerve except the top corners, which are rounded (`round`), since the aortic plexus above
   // is not shown in every view (the pelvic-organ sub-region).
   {
     const R = shpGeom.side(-1), L = shpGeom.side(1), on = shpGeom.on;
-    const upper = [R[1], on(0, .0158, .001), L[1]], lower = [R[3], on(0, .0074, .001), L[3]];
+    // the two cross strands run obliquely from the upper part of one side strand to the lower part of the other and cross in front of the middle of L5 (an X, which reads
+    // as a network rather than the rungs of a ladder)
+    const cross = sx => { const a = sx < 0 ? R : L, b = sx < 0 ? L : R; return [a[1], on(sx * .0012, .0105, .001), on(-sx * .0012, .0093, .001), b[3]]; };
     tubeSpec('Superior hypogastric plexus', '上腹下神經叢', [
       {pts: R, r: [.0013, .0013], samples: 20, round: [true, false]}, {pts: L, r: [.0013, .0013], samples: 20, round: [true, false]},
-      {pts: upper, r: [.001, .001], samples: 14}, {pts: lower, r: [.001, .001], samples: 14}, {pts: [upper[1], on(0, .0116, .0009), lower[1]], r: [.0009, .0009], samples: 10}],
+      {pts: cross(-1), r: [.001, .001], samples: 16}, {pts: cross(1), r: [.001, .001], samples: 16}],
       nerveCard(['Continuation of the aortic plexus below the aortic bifurcation, with the lumbar splanchnic nerves', '腹主動脈分叉以下主動脈叢的延續，並接受腰內臟神經'], ['Lies in front of L5 and the sacral promontory between the common iliac arteries and divides into the right and left hypogastric nerves (schematic model)', '位於 L5 與薦骨岬前方、兩側總髂動脈之間，分為左右下腹神經（示意模型）'], ['Presacral neurectomy for pelvic pain; injured in aortic and rectal surgery (retrograde ejaculation)', '盆腔痛可作薦前神經切除；主動脈與直腸手術損傷可致逆行射精']), {parent: LUMBAR[4]});
   }
   clearTubes(U, out);
