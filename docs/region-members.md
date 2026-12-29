@@ -83,7 +83,7 @@
 - **神經**（18）：C1 spinal nerve ×2；C2 spinal nerve ×2；C3 spinal nerve ×2；C4 spinal nerve ×2；C5 spinal nerve ×2；C6 spinal nerve ×2；C7 spinal nerve ×2；C8 spinal nerve ×2；dorsal ramus of C1 spinal nerve ×2；dorsal ramus of C2 spinal nerve ×2；dorsal ramus of C3 spinal nerve ×2；dorsal ramus of C4 spinal nerve ×2；dorsal ramus of C5 spinal nerve ×2；dorsal ramus of C6 spinal nerve ×2；dorsal ramus of C7 spinal nerve ×2；dorsal ramus of C8 spinal nerve ×2；dorsal ramus of thoracic spinal nerve ×2；posterior cutaneous branch of dorsal ramus of thoracic spinal nerve ×2
 - **骨**（52）：Atlas；Axis；Coccyx；Eighth thoracic vertebra；Eleventh thoracic vertebra；Fifth cervical vertebra；Fifth lumbar vertebra；Fifth thoracic vertebra；First lumbar vertebra；First thoracic vertebra；Fourth cervical vertebra；Fourth lumbar vertebra；Fourth thoracic vertebra；Intervertebral disk；Intervertebral disk of axis；Intervertebral disk of eighth thoracic vertebra；Intervertebral disk of eleventh thoracic vertebra；Intervertebral disk of fifth cervical vertebra；Intervertebral disk of fifth lumbar vertebra；Intervertebral disk of fifth thoracic vertebra；Intervertebral disk of first lumbar vertebra；Intervertebral disk of first thoracic vertebra；Intervertebral disk of fourth cervical vertebra；Intervertebral disk of fourth lumbar vertebra；Intervertebral disk of fourth thoracic vertebra；Intervertebral disk of ninth thoracic vertebra；Intervertebral disk of second lumbar vertebra；Intervertebral disk of second thoracic vertebra；Intervertebral disk of seventh cervical vertebra；Intervertebral disk of seventh thoracic vertebra；Intervertebral disk of sixth cervical vertebra；Intervertebral disk of sixth thoracic vertebra；Intervertebral disk of tenth thoracic vertebra；Intervertebral disk of third cervical vertebra；Intervertebral disk of third lumbar vertebra；Intervertebral disk of third thoracic vertebra；levator scapulae ×2；Ninth thoracic vertebra；Posterior arch of atlas；Sacrum ×2；Second lumbar vertebra；Second thoracic vertebra；Seventh cervical vertebra；Seventh thoracic vertebra；Sixth cervical vertebra；Sixth thoracic vertebra；Spinous process of axis；Tenth thoracic vertebra；Third cervical vertebra；Third lumbar vertebra；Third thoracic vertebra；Twelfth thoracic vertebra
 
-## 腹腔 → 腹腔器官
+## 腹部 → 腹腔器官
 
 269 個網格，143 個名稱；內部視圖中 14 個骨骼半透明。
 
@@ -95,7 +95,7 @@
 - **骨**（7）：eighth rib ×2；eleventh rib ×2；ninth rib ×2；seventh costal cartilage ×2；seventh rib ×2；tenth rib ×2；twelfth rib ×2
 - **靜脈**（44）：Anterior inferior segmental branch of portal vein；Anterior inferior segmental tributary of middle hepatic vein ×4；Anterior superior segmental branch of portal vein；Anterior superior segmental tributary of hepatic vein ×2；Caudate lobe branch of portal vein ×2；colic vein ×4；gastric vein ×3；gastroepiploic vein ×2；Hepatic portal vein；hepatic vein ×4；Hepatovenous segment II；Hepatovenous segment III；Hepatovenous segment IV；Hepatovenous segment IX；Hepatovenous segment V；Hepatovenous segment VI；Hepatovenous segment VII；Hepatovenous segment VIII ×2；Ileal vein；Ileocolic vein ×4；Inferior mesenteric vein；Inferior vena cava ×3；Lateral inferior segmental branch of portal vein；Lateral inferior segmental tributary of hepatic vein ×5；Lateral superior segmental branch of portal vein；Lateral superior segmental tributary of hepatic vein；Medial inferior segmental branch of portal vein；Medial inferior segmental tributary of middle hepatic vein ×4；Medial superior segmental branch of portal vein；Medial superior segmental tributary of hepatic vein；Middle colic vein；Middle hepatic vein ×2；Pancreaticoduodenal vein ×3；portal vein ×5；Posterior inferior segmental branch of portal vein；Posterior inferior segmental tributary of hepatic vein ×4；Posterior superior segmental branch of portal vein ×2；Posterior superior segmental tributary of hepatic vein ×2；Pre-hepatic portal vein；Sigmoid vein；Splenic vein；Superior mesenteric vein；Tributary of middle hepatic vein ×2；Trunk of portal vein ×2
 
-## 腹腔 → 腹壁
+## 腹部 → 腹壁
 
 59 個網格，28 個名稱。
 
@@ -106,7 +106,7 @@
 - **骨**（7）：eighth rib ×2；eleventh rib ×2；ninth rib ×2；seventh costal cartilage ×2；seventh rib ×2；tenth rib ×2；twelfth rib ×2
 - **靜脈**（5）：inferior epigastric vein ×4；subcostal vein ×2；superficial circumflex iliac vein ×2；superficial epigastric vein ×2；superior epigastric vein ×2
 
-## 腹腔 → 後腹壁（腎、大血管）
+## 腹部 → 後腹壁（腎、大血管）
 
 219 個網格，79 個名稱；內部視圖中 24 個骨骼半透明。
 
