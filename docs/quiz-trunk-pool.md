@@ -164,7 +164,7 @@
 - Duodenojejunal flexure（十二指腸空腸彎曲）
 - Cecum（盲腸）
 - Right colic flexure（右結腸彎曲）
-- Left colic flexure（左結腸彎曲）
+- Left colic flexure（左大腸彎）
 - Sigmoid colon（乙狀結腸）
 - Rectum（直腸）
 - Anus（肛門）
