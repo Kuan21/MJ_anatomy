@@ -1061,7 +1061,6 @@
 
 ### 動脈：30 / 59 項資料完整
 
-- 腹腔幹（Celiac artery）：缺 來源、走向、主要分支、供應範圍
 - 肋下動脈（subcostal artery）：缺 主要分支
 - 結腸邊緣動脈（Marginal artery of colon）：缺 來源、走向、主要分支、供應範圍
 - 左肝動脈（Left hepatic artery）：缺 主要分支
@@ -1071,6 +1070,7 @@
 - 前上胰十二指腸動脈（Anterior superior pancreaticoduodenal artery）：缺 主要分支
 - 闌尾動脈（Appendicular artery）：缺 主要分支
 - 胰尾動脈（Caudal pancreatic artery）：缺 來源、走向、主要分支、供應範圍
+- 腹腔幹（Celiac artery）：缺 來源、走向、主要分支、供應範圍
 - 左結腸動脈降支（Descending branch of left colic artery）：缺 來源、走向、主要分支、供應範圍
 - 背胰動脈（Dorsal pancreatic artery）：缺 主要分支
 - 大胰動脈（Great pancreatic artery）：缺 來源、走向、主要分支、供應範圍

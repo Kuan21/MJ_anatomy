@@ -80,6 +80,10 @@ for (const [sub, re, member] of [['wall', /^(?:Left|Right) common iliac (?:arter
   assert.ok(perineum.context.some(id => /femoral artery/i.test(index.byId.get(id).name)) && perineum.context.some(id => /femoral vein/i.test(index.byId.get(id).name)), 'perineum: the femoral vessels are context');
   const gonad = organs.context.filter(id => /testis|epididymis/i.test(index.byId.get(id).name));
   assert.ok(gonad.length === 4 && gonad.every(id => organs.faded.includes(id) && !organs.camera.includes(id)), 'pelvic organs: the testes and epididymides are faded context, not framed');
+  // the trunks the ovarian, vesical and sigmoid vessels leave or drain into are faded context too (their ends no longer hang in the air)
+  const trunk = re => organs.context.filter(id => re.test(index.byId.get(id).name));
+  assert.ok(trunk(/^Abdominal aorta$/).length === 1 && trunk(/^Inferior vena cava$/).length >= 1 && trunk(/^Left renal vein$/).length >= 1 && trunk(/^(?:Left|Right) internal iliac artery$/).length === 2, 'pelvic organs: aorta, vena cava, left renal vein and internal iliac arteries are context');
+  assert.ok(trunk(/^Abdominal aorta$/).every(id => organs.faded.includes(id) && !organs.camera.includes(id) && !index.tags.get(id)?.has('pelvis/organs')), 'pelvic organs: the aorta is faded context, not a member, not framed');
 }
 
 // every region has structures and the nerve rules exist

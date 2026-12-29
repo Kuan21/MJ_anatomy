@@ -322,7 +322,6 @@
 | Right iliacus | 右髂肌 |  | iliopsoas muscle |
 | Right psoas major | 右腰大肌 |  | iliopsoas muscle |
 | Right external oblique | 右腹外斜肌 | Right external abdominal oblique |  |
-| Celiac artery | 腹腔幹 | Celiac trunk |  |
 | Ileum | 迴腸 | Ileum |  |
 | Jejunum | 空腸 | Jejunum |  |
 | Right hip bone | 右髖骨 | Right coxal bone |  |
@@ -339,6 +338,7 @@
 | Left ninth rib | 左第九肋骨 | Left 9th rib |  |
 | Left seventh costal cartilage | 左第七肋軟骨 | Left 7th costal cartilage |  |
 | Ascending branch of left colic artery | 左結腸動脈升支 | Left ascending branch of colic artery |  |
+| Celiac artery | 腹腔幹 | Celiac trunk |  |
 | Descending branch of left colic artery | 左結腸動脈降支 | Left descending branch of colic artery |  |
 | Right greater splanchnic nerve | 右大內臟神經 |  | thoracic splanchnic nerve |
 | Right lesser splanchnic nerve | 右小內臟神經 |  | thoracic splanchnic nerve |

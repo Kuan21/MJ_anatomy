@@ -140,6 +140,10 @@ const CONTEXT_TRUNKS:{key:RegionKey;sub:string;re:RegExp;/** systems the structu
  // the external pudendal arteries of the perineum leave the femoral artery of the thigh; the deferent duct of the pelvic organs runs on to the testis and epididymis (2026-12-23)
  {key:'pelvis',sub:'perineum',re:/^(?:left|right) femoral (?:artery|vein)$/i},
  {key:'pelvis',sub:'organs',re:/^(?:left|right) (?:testis|epididymis)$/i,systems:['reproductive']},
+ // the vessels of the pelvic organs that leave (or drain into) a trunk above or beside the pelvis: the ovarian arteries come off the abdominal aorta, the right ovarian vein ends in the inferior vena cava and the left in the left renal vein,
+ // the inferior vesical arteries and the patent parts of the umbilical arteries come off the internal iliac arteries, the sigmoid and superior rectal vessels belong to the inferior mesenteric vessels; without the trunk their ends
+ // hang in the air (the bugfix round of 2026-12-29, RG-01 and RG-03)
+ {key:'pelvis',sub:'organs',re:/^(?:abdominal aorta|inferior vena cava|left renal vein|inferior mesenteric (?:artery|vein)|(?:left|right) internal iliac (?:artery|vein)|(?:left|right) patent part of umbilical artery)$/i},
 ];
 
 export interface RegionSet{focus:string[];/** drawn see-through (bones around a cavity, and the other side when 淡化另一側 is on) */faded:string[];/** structures of the region on the other side */other:string[];/** ids that give the camera its frame */camera:string[];/** faded trunks of the region above that are drawn as context (in focus and faded, not members of the region) */context:string[]}
