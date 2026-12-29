@@ -43,7 +43,7 @@ assert.match(fn(page, 'focusSelected'), /withCameraFocus/, 'the Focus button ask
 assert.ok(!/isolate:true/.test(fn(page, 'focusSelected')), 'Focus does not isolate');
 assert.equal((page.match(/onClick=\{focusSelected\}/g) ?? []).length, 1, 'the nerve card Focus button uses focusSelected');
 assert.match(page, /if\(id==='focus'\)return focusSelected\(\)/, 'the toolbar Aim button (key F) uses focusSelected');
-assert.match(page, /不在目前視野，按「Focus 放大」查看/, 'out-of-view hint on the info card');
+assert.match(page, /不在目前視野，按「對準」查看/, 'out-of-view hint on the info card');
 const heartViewer = fs.readFileSync('app/organ/heart-viewer.ts', 'utf8');
 const update = heartViewer.slice(heartViewer.indexOf('const update = '), heartViewer.indexOf('const pickAt ='));
 assert.ok(!/moved\s*&&/.test(update) && /focusNonce/.test(update), 'heart: selecting does not turn the camera, only focusNonce does');

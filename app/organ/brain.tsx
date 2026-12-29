@@ -189,7 +189,7 @@ export default function BrainDetail({initialCranial = false}: {initialCranial?: 
       query={query} onQuery={setQuery} ready={ready}
       extras={<>
           <OrganSegmented label="皮質顯示">
-            <button aria-pressed={!!view.glass} onClick={toggleGlass} title="Glass cortex｜玻璃皮質：皮質半透明，深部核團、腦室、白質束一直可見"><span lang="en">Glass cortex</span><small lang="zh-Hant">玻璃皮質</small></button>
+            <button aria-pressed={!!view.glass} onClick={toggleGlass} title="Transparent cortex｜透明皮質：皮質半透明，深部核團、腦室、白質束一直可見"><span lang="en">Transparent cortex</span><small lang="zh-Hant">透明皮質</small></button>
           </OrganSegmented>
           <OrganSegmented label="腦神經顯示範圍">
             <button aria-pressed={!view.fullNerves} onClick={() => patch({fullNerves: false})}><span lang="en">Near brain</span><small lang="zh-Hant">腦旁段</small></button>
@@ -221,7 +221,7 @@ export default function BrainDetail({initialCranial = false}: {initialCranial?: 
             {regionGroups.map(r => {
               const expanded = openRegions.includes(r.id);
               return <div className="organ-group" key={r.id}>
-                <div className="organ-group-row"><button className="organ-group-head" onClick={() => setOpenRegions(o => expanded ? o.filter(x => x !== r.id) : [...o, r.id])} aria-expanded={expanded}><span lang="zh-Hant">{r.label}</span><b>{r.cards.length}</b></button>
+                <div className="organ-group-row"><button className="organ-group-head" onClick={() => setOpenRegions(o => expanded ? o.filter(x => x !== r.id) : [...o, r.id])} aria-expanded={expanded}><span lang="zh-Hant">{r.label}</span></button>
                   <button className="organ-expand" aria-expanded={expanded} aria-label={`${expanded ? '收合' : '展開'}${r.label}`} onClick={() => setOpenRegions(o => expanded ? o.filter(x => x !== r.id) : [...o, r.id])}>{expanded ? <ChevronDown size={15}/> : <ChevronRight size={15}/>}</button></div>
                 {expanded && <ul>{r.cards.map(noteRow)}</ul>}
               </div>;
@@ -271,5 +271,5 @@ export default function BrainDetail({initialCranial = false}: {initialCranial?: 
       layers={{peel: view.peel, max: MAX_PEEL, onPeel: peel => patch({peel}), note: <small>由外而內：腦膜 → 皮質與小腦 → 腦幹 → 白質 → 基底核 → 間腦 → 腦室。目前已剝除 {view.peel} 層；血管與腦神經不受影響。</small>}}
       scope={{text: <>
           <p>皮質各葉、腦溝與腦迴、小腦、腦幹、白質纖維束、基底核、間腦、腦室與脈絡叢、腦神經根部、腦動脈（含 Willis 環）、靜脈竇與硬腦膜反摺。已移除脊髓與脊神經等不屬於腦的構造。</p>
-      </>, source: <p className="organ-source">切面灰白質分界為依皮質表面向內約 2.4 mm 產生的示意（體素 0.9 mm，以平滑場取等值面）。模型來源與授權見圖譜首頁的 Source & credits。</p>}}/>}/>;
+      </>, source: <p className="organ-source">切面灰白質分界為依皮質表面向內約 2.4 mm 產生的示意。模型來源與授權見圖譜首頁的 Source & credits。</p>}}/>}/>;
 }

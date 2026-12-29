@@ -24,26 +24,26 @@ const node = (key: string, en: string, zh: string, card: OrganCard) => part(key,
 
 export const SUPPLY_PARTS: OrganPartDef[] = [
   // ---- arteries
-  art('Celiac trunk', 'Celiac trunk', '腹腔動脈幹', {
+  art('Celiac trunk', 'Celiac trunk', '腹腔幹', {
     loc: b('A short, wide, unpaired branch from the front of the abdominal aorta, just below the aortic hiatus of the diaphragm (about the level of T12–L1).', '腹主動脈前壁短而粗的單一分支，位在橫膈主動脈裂孔的正下方，約第十二胸椎至第一腰椎的高度。'),
     course: b('It is only 1–2 cm long. It runs forward and slightly down above the upper border of the pancreas and ends by dividing into the left gastric, splenic and common hepatic arteries.', '全長約一至二公分，向前並稍向下，走在胰上緣之上，隨即分成左胃動脈、脾動脈與總肝動脈三支。'),
     rel: b('The celiac ganglia and plexus surround its root; the crura of the diaphragm lie behind it and the lesser sac and stomach in front.', '根部被腹腔神經節與腹腔叢包圍；後方為橫膈腳，前方隔著網膜囊與胃相對。'),
     fn: b('It supplies the derivatives of the foregut: lower oesophagus, stomach, upper duodenum, liver, gallbladder, pancreas and spleen.', '供應前腸來源的器官：食道下段、胃、十二指腸上部、肝、膽囊、胰與脾。'),
   }, {quizSystem: 'arterial'}),
   art('Left gastric artery', 'Left gastric artery', '左胃動脈', {
-    loc: b('The smallest branch of the celiac trunk. It rises up and to the left behind the lesser sac to the cardia, then turns down along the lesser curvature.', '腹腔動脈幹最小的分支，先向上向左走在網膜囊後方到達賁門附近，再轉向下沿胃小彎行走。'),
+    loc: b('The smallest branch of the celiac trunk. It rises up and to the left behind the lesser sac to the cardia, then turns down along the lesser curvature.', '腹腔幹最小的分支，先向上向左走在網膜囊後方到達賁門附近，再轉向下沿胃小彎行走。'),
     course: b('On the lesser curvature it runs between the two layers of the lesser omentum and ends by joining the right gastric artery. Oesophageal branches go up through the hiatus.', '沿胃小彎走在小網膜兩層之間，終點與右胃動脈吻合；食道支則經食道裂孔向上。'),
     rel: b('It is accompanied by the left gastric vein and the left gastric lymph nodes; the vagal gastric branches and sympathetic fibres follow the same line.', '與左胃靜脈、左胃淋巴結同行，迷走神經的胃支與交感神經纖維也沿同一路線。'),
     fn: b('It supplies the lower oesophagus and the part of the stomach next to the upper lesser curvature, on both the front and back walls.', '供應食道下段與靠近小彎上部的胃前壁及後壁。'),
   }, {quizSystem: 'arterial'}),
   art('Splenic artery', 'Splenic artery', '脾動脈', {
-    loc: b('The largest branch of the celiac trunk. It runs to the left along the upper border of the pancreas, in a winding course, behind the stomach (the stomach bed).', '腹腔動脈幹最大的分支，沿胰上緣向左走，路徑迂曲，位於胃後方（胃床）。'),
+    loc: b('The largest branch of the celiac trunk. It runs to the left along the upper border of the pancreas, in a winding course, behind the stomach (the stomach bed).', '腹腔幹最大的分支，沿胰上緣向左走，路徑迂曲，位於胃後方（胃床）。'),
     course: b('It ends at the hilum of the spleen by dividing into terminal branches. On the way it gives pancreatic branches, the posterior gastric artery, and near the end the short gastric arteries and the left gastro-omental artery.', '終點在脾門，分成末梢分支；途中發出胰支、後胃動脈，接近末端時發出短胃動脈與左胃網膜動脈。'),
     rel: b('The splenic vein runs just below it, and the splenic lymph nodes lie along it.', '脾靜脈在它的下方並行，脾淋巴結沿著它分布。'),
     fn: b('It supplies the spleen, the body and tail of the pancreas, and through its gastric branches the fundus and the upper part of the greater curvature.', '供應脾、胰體與胰尾，並以胃支供應胃底與大彎上部。'),
   }, {quizSystem: 'arterial'}),
   art('Common hepatic artery', 'Common hepatic artery', '總肝動脈', {
-    loc: b('A branch of the celiac trunk that runs to the right along the upper border of the head of the pancreas, toward the first part of the duodenum.', '腹腔動脈幹的分支，沿胰頭上緣向右走，朝十二指腸第一部而去。'),
+    loc: b('A branch of the celiac trunk that runs to the right along the upper border of the head of the pancreas, toward the first part of the duodenum.', '腹腔幹的分支，沿胰頭上緣向右走，朝十二指腸第一部而去。'),
     course: b('It gives off the gastroduodenal artery and then continues upward as the proper hepatic artery in the lesser omentum.', '發出胃十二指腸動脈後，續向上成為在小網膜內的肝固有動脈。'),
     rel: b('The portal vein lies behind it and the pancreas below it; the hepatic lymph nodes follow it.', '後方是肝門靜脈，下方是胰；肝淋巴結沿著它分布。'),
     fn: b('It supplies the liver, gallbladder, upper duodenum and head of the pancreas, and through its branches the pyloric part of the stomach.', '供應肝、膽囊、十二指腸上部與胰頭，並以分支供應胃的幽門側。'),
@@ -134,12 +134,12 @@ export const SUPPLY_PARTS: OrganPartDef[] = [
   }, {quizSystem: 'venous', schematic: true}),
   part('Splenic vein', 'Splenic vein', '脾靜脈', 'veins', PORTAL, {
     loc: b('It forms at the splenic hilum from several tributaries and runs to the right behind the body of the pancreas, below the splenic artery.', '在脾門由數條屬支匯合而成，在胰體後方、脾動脈下方向右走。'),
-    course: b('It receives the short gastric, left gastro-omental and posterior gastric veins and the pancreatic veins, and usually the inferior mesenteric vein. Behind the neck of the pancreas it joins the superior mesenteric vein to form the portal vein.', '接收短胃靜脈、左胃網膜靜脈、後胃靜脈與胰靜脈，通常還有腸繫膜下靜脈；在胰頸後方與上腸繫膜靜脈匯合成肝門靜脈。'),
+    course: b('It receives the short gastric, left gastro-omental and posterior gastric veins and the pancreatic veins, and usually the inferior mesenteric vein. Behind the neck of the pancreas it joins the superior mesenteric vein to form the portal vein.', '接收短胃靜脈、左胃網膜靜脈、後胃靜脈與胰靜脈，通常還有下腸繫膜靜脈；在胰頸後方與上腸繫膜靜脈匯合成肝門靜脈。'),
     rel: b('It lies in front of the left kidney and suprarenal gland and behind the stomach and pancreas.', '位於左腎與左腎上腺前方、胃與胰的後方。'),
     fn: b('It drains the spleen, the left part of the stomach and the pancreas into the portal system.', '把脾、胃左側與胰的血液送入肝門靜脈系統。'),
   }, {quizSystem: 'venous'}),
   part('Superior mesenteric vein', 'Superior mesenteric vein', '上腸繫膜靜脈', 'veins', PORTAL, {
-    loc: b('It runs up in the root of the mesentery to the right of the superior mesenteric artery and passes in front of the third part of the duodenum.', '在腸繫膜根部、腸繫膜上動脈右側向上走，越過十二指腸第三部前方。'),
+    loc: b('It runs up in the root of the mesentery to the right of the superior mesenteric artery and passes in front of the third part of the duodenum.', '在腸繫膜根部、上腸繫膜動脈右側向上走，越過十二指腸第三部前方。'),
     course: b('Behind the neck of the pancreas it joins the splenic vein to form the portal vein. The right gastro-omental vein enters it through the gastrocolic trunk.', '在胰頸後方與脾靜脈匯合成肝門靜脈；右胃網膜靜脈經胃結腸靜脈幹注入它。'),
     rel: b('The pancreatic head and the uncinate process lie to its right and behind it.', '胰頭與鉤突位在它的右側與後方。'),
     fn: b('It drains the small intestine, the caecum, the ascending and transverse colon, and part of the stomach and pancreas.', '回收小腸、盲腸、升結腸與橫結腸的血液，也回收部分胃與胰的血液。'),
@@ -154,7 +154,7 @@ export const SUPPLY_PARTS: OrganPartDef[] = [
 
   // ---- nerves
   nerve('Right vagus nerve', 'Right vagus nerve', '右迷走神經', {
-    loc: b('The model shows its lower part: down the side and then the back of the oesophagus, through the oesophageal hiatus and on toward the celiac region.', '模型顯示它的下段：沿食道側面、再到後面下行，穿過食道裂孔後朝腹腔動脈幹區域走。'),
+    loc: b('The model shows its lower part: down the side and then the back of the oesophagus, through the oesophageal hiatus and on toward the celiac region.', '模型顯示它的下段：沿食道側面、再到後面下行，穿過食道裂孔後朝腹腔幹區域走。'),
     course: b('Near the hiatus it forms the posterior vagal trunk. The trunk gives posterior gastric branches to the back wall of the stomach and a large celiac branch that joins the celiac plexus.', '接近食道裂孔時形成後迷走神經幹；後幹發出到胃後壁的胃後支，以及一條較大的腹腔支，匯入腹腔叢。'),
     rel: b('Below the roots of the lungs the two vagi spread onto the middle and lower oesophagus and form the oesophageal plexus; the fibres of the right vagus gather behind the oesophagus, those of the left in front.', '在肺根以下，兩側迷走神經分散到食道中下段，形成食道神經叢；右迷走神經的纖維最後集中在食道後面，左迷走神經的集中在前面。'),
     fn: b('Its parasympathetic fibres raise gastric acid secretion and gut movement and relax the pylorus; it also carries sensation back from the stomach.', '副交感纖維促進胃酸分泌與消化道蠕動、使幽門放鬆，也把胃的感覺傳回中樞。'),
@@ -186,13 +186,13 @@ export const SUPPLY_PARTS: OrganPartDef[] = [
     fn: b('It carries parasympathetic, sympathetic and sensory fibres to and from the oesophagus.', '傳送食道的副交感、交感與感覺纖維。'),
   }, {quizSystem: 'nervous'}),
   part('Right celiac ganglion', 'Right celiac ganglion', '右腹腔神經節', 'nerves', GANGLION, {
-    loc: b('One of two large sympathetic ganglia, on the right of the root of the celiac trunk, in front of the crus of the diaphragm.', '兩個大型交感神經節之一，位於腹腔動脈幹根部右側、橫膈腳前方。'),
+    loc: b('One of two large sympathetic ganglia, on the right of the root of the celiac trunk, in front of the crus of the diaphragm.', '兩個大型交感神經節之一，位於腹腔幹根部右側、橫膈腳前方。'),
     course: b('Preganglionic fibres of the greater splanchnic nerve end in it; postganglionic fibres leave to form the celiac plexus along the arteries.', '大內臟神經的節前纖維在此終止；節後纖維離開後形成沿動脈分布的腹腔叢。'),
     rel: b('It lies beside the right suprarenal gland and the inferior vena cava.', '靠近右腎上腺與下腔靜脈。'),
     fn: b('Relay station of the sympathetic supply to the stomach and the other foregut organs.', '胃與其他前腸器官交感支配的中繼站。'),
   }, {quizSystem: 'nervous', side: 'right'}),
   part('Left celiac ganglion', 'Left celiac ganglion', '左腹腔神經節', 'nerves', GANGLION, {
-    loc: b('The ganglion on the left of the root of the celiac trunk, in front of the left crus of the diaphragm.', '位於腹腔動脈幹根部左側、左橫膈腳前方的神經節。'),
+    loc: b('The ganglion on the left of the root of the celiac trunk, in front of the left crus of the diaphragm.', '位於腹腔幹根部左側、左橫膈腳前方的神經節。'),
     course: b('Like the right one, it receives the greater splanchnic nerve and sends postganglionic fibres along the arteries.', '和右側一樣，接收大內臟神經，並沿動脈送出節後纖維。'),
     rel: b('It lies beside the left suprarenal gland, behind the pancreas and the splenic vein.', '靠近左腎上腺，位在胰與脾靜脈的後方。'),
     fn: b('It relays sympathetic fibres to the stomach, spleen and pancreas.', '把交感纖維轉送到胃、脾與胰。'),
@@ -210,11 +210,11 @@ export const SUPPLY_PARTS: OrganPartDef[] = [
     fn: b('Sympathetic supply of the stomach and the other foregut organs, and a route for their pain sensation.', '胃與其他前腸器官的交感支配，也是它們痛覺的傳導路徑。'),
   }, {quizSystem: 'nervous', side: 'left'}),
   part('Celiac plexus', 'Celiac plexus', '腹腔叢', 'nerves', GANGLION, {
-    loc: b('The network of nerves around the root of the celiac trunk, made up of the two celiac ganglia and the fibres that reach them.', '圍繞腹腔動脈幹根部的神經網，由兩個腹腔神經節與到達它們的纖維組成。'),
+    loc: b('The network of nerves around the root of the celiac trunk, made up of the two celiac ganglia and the fibres that reach them.', '圍繞腹腔幹根部的神經網，由兩個腹腔神經節與到達它們的纖維組成。'),
     course: b('It receives the greater and lesser splanchnic nerves and the celiac branches of the vagus nerves, and sends fibres out along the left gastric, splenic and common hepatic arteries.', '接收大、小內臟神經與迷走神經的腹腔支，並沿左胃動脈、脾動脈與總肝動脈送出纖維。'),
     rel: b('It lies in front of the aorta and the crura of the diaphragm, behind the lesser sac and the pancreas.', '位於主動脈與橫膈腳前方、網膜囊與胰的後方。'),
     fn: b('It distributes the autonomic supply of the stomach and the other upper abdominal organs along their arteries.', '沿動脈把自主神經的支配分送給胃與其他上腹部器官。'),
-    note: b('Schematic model: strands joining the two ganglia and running along the three branches of the celiac trunk.', '示意模型：連接兩個神經節、並沿腹腔動脈幹三條分支走的細絲。'),
+    note: b('Schematic model: strands joining the two ganglia and running along the three branches of the celiac trunk.', '示意模型：連接兩個神經節、並沿腹腔幹三條分支走的細絲。'),
   }, {quizSystem: 'nervous', schematic: true}),
 
   // ---- lymph: cards only
@@ -239,7 +239,7 @@ export const SUPPLY_PARTS: OrganPartDef[] = [
     fn: b('Drain the lower part of the greater curvature and the greater omentum.', '引流胃大彎下部與大網膜。'),
   }),
   node('Celiac nodes', 'Celiac nodes', '腹腔淋巴結', {
-    loc: b('Nodes around the root of the celiac trunk, in front of the aorta below the diaphragm.', '位於腹腔動脈幹根部周圍、橫膈下方主動脈前面的淋巴結。'),
+    loc: b('Nodes around the root of the celiac trunk, in front of the aorta below the diaphragm.', '位於腹腔幹根部周圍、橫膈下方主動脈前面的淋巴結。'),
     course: b('They receive lymph from the gastric, splenic and hepatic nodes and send it down into the intestinal trunk, which ends in the cisterna chyli.', '接收胃、脾與肝淋巴結的淋巴，向下注入腸淋巴幹，最後進入乳糜池。'),
     fn: b('The final station for the lymph of the foregut organs, including the whole stomach.', '前腸器官（包括整個胃）淋巴的最後一站。'),
   }),
@@ -257,8 +257,8 @@ export const SUPPLY_PARTS: OrganPartDef[] = [
   }, {opacity: .5, quiz: false}),
 
   part('Abdominal aorta', 'Abdominal aorta', '腹主動脈', 'context', '#c4413a', {
-    loc: b('The main artery of the abdomen, in front of the vertebral bodies just left of the midline; only the short stretch around the origin of the celiac trunk is shown.', '腹部的主要動脈，位於椎體前方、中線稍左；這裡只顯示腹腔動脈幹起點附近的一小段。'),
-    rel: b('The celiac trunk leaves its front at about the level of the twelfth thoracic vertebra, just below the aortic hiatus of the diaphragm.', '腹腔動脈幹約在第十二胸椎高度、橫膈主動脈裂孔下方由其前壁分出。'),
+    loc: b('The main artery of the abdomen, in front of the vertebral bodies just left of the midline; only the short stretch around the origin of the celiac trunk is shown.', '腹部的主要動脈，位於椎體前方、中線稍左；這裡只顯示腹腔幹起點附近的一小段。'),
+    rel: b('The celiac trunk leaves its front at about the level of the twelfth thoracic vertebra, just below the aortic hiatus of the diaphragm.', '腹腔幹約在第十二胸椎高度、橫膈主動脈裂孔下方由其前壁分出。'),
     fn: b('Carries blood from the heart to the abdominal organs, the abdominal wall and the legs through its branches.', '經由其分支把心臟送出的血液輸往腹腔器官、腹壁與下肢。'),
   }, {opacity: .6, quiz: false}),
 

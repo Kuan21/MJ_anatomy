@@ -189,7 +189,7 @@ export default function RegionQuiz({region: regionId = 'lower-limb', block}: {re
     {phase === 'setup' && block && <div className="quiz-pool-note" role="status" style={{padding: 32}}>{catalogueError || '正在準備題目…'}{catalogueError && <button data-slot="quiz-button" onClick={() => setCatalogueRetry(n => n + 1)}>重新載入</button>}</div>}
     {phase === 'setup' && !block && <div className="quiz-setup-content">
       <section className="quiz-intro">
-        <div className="quiz-kicker"><Target size={15}/> FIND THE STRUCTURE</div>
+        <div className="quiz-kicker"><Target size={15}/> Quiz</div>
         <h1 ref={title} tabIndex={-1}>{region.headline[0]}<br/>{region.headline[1]}</h1>
         <p>{region.description[0]}<br/>{region.description[1]}</p>
         <div className="quiz-how">
@@ -203,11 +203,11 @@ export default function RegionQuiz({region: regionId = 'lower-limb', block}: {re
       </section>
 
       <section className="quiz-setup-card" aria-label={`設定${region.label}測驗`}>
-        <div className="quiz-card-heading"><span className="quiz-kicker">YOUR PRACTICE</span><span>{catalogue ? `${catalogue.structures.filter(s => s.sections.length).length} 個構造` : '載入目錄中…'}</span></div>
+        <div className="quiz-card-heading"><span className="quiz-kicker">本次練習</span><span>{catalogue ? `${catalogue.structures.filter(s => s.sections.length).length} 個構造` : '載入目錄中…'}</span></div>
         <fieldset className="quiz-level"><legend>等級 <small>Level</small></legend>
           <div className="quiz-level-grid">
-            <button data-slot="quiz-button" aria-pressed={level === 1} onClick={() => {setLevel(1); setSettings(v => ({...v, count: v.count === 5 ? 10 : v.count}));}}><span><b>第一級</b>看名稱找結構<small>Level 1 · name → structure</small></span>{level === 1 && <Check size={17}/>}</button>
-            <button data-slot="quiz-button" data-level="3" aria-pressed={level === 3} onClick={() => {setLevel(3); setSettings(v => ({...v, count: LEVEL3_COUNTS.includes(v.count) ? v.count : 10}));}}><span><b>第二級</b>看結構寫名稱<small>Level 2 · structure → name</small></span>{level === 3 && <Check size={17}/>}</button>
+            <button data-slot="quiz-button" aria-pressed={level === 1} onClick={() => {setLevel(1); setSettings(v => ({...v, count: v.count === 5 ? 10 : v.count}));}}><span><b>第一級</b>看名稱找結構<small>Level 1</small></span>{level === 1 && <Check size={17}/>}</button>
+            <button data-slot="quiz-button" data-level="3" aria-pressed={level === 3} onClick={() => {setLevel(3); setSettings(v => ({...v, count: LEVEL3_COUNTS.includes(v.count) ? v.count : 10}));}}><span><b>第二級</b>看結構寫名稱<small>Level 2</small></span>{level === 3 && <Check size={17}/>}</button>
           </div>
         </fieldset>
         <fieldset><legend><b>01</b> {regionId === 'thorax' ? '練習哪一類構造？' : '練習哪個部位？'}</legend>

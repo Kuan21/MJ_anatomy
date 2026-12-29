@@ -58,7 +58,7 @@ const EXACT:Record<string,string>={
  'coronary cusp of aortic valve':'主動脈瓣冠狀瓣','non-coronary cusp of aortic valve':'主動脈瓣無冠瓣','anterior semilunar cusp of pulmonary valve':'肺動脈瓣前半月瓣','semilunar cusp of pulmonary valve':'肺動脈瓣半月瓣',
  'inferolateral branch of coronary artery':'冠狀動脈下外側支','circumflex artery':'迴旋支','inferior vein of ventricle':'心室下靜脈','aortic arch':'主動脈弓','bifurcation of pulmonary trunk':'肺動脈幹分叉',
  'suboccipital nerve':'枕下神經','greater occipital nerve':'枕大神經','third occipital nerve':'第三枕神經','lesser occipital nerve':'枕小神經','great auricular nerve':'耳大神經','suboccipital venous plexus':'枕下靜脈叢',
- 'coronary sinus':'冠狀竇','celiac trunk':'腹腔動脈幹','celiac artery':'腹腔動脈幹','basilar artery':'基底動脈','anterior communicating artery':'前交通支','common hepatic artery':'總肝動脈','hepatic artery proper':'肝固有動脈',
+ 'coronary sinus':'冠狀竇','celiac trunk':'腹腔幹','celiac artery':'腹腔幹','basilar artery':'基底動脈','anterior communicating artery':'前交通支','common hepatic artery':'總肝動脈','hepatic artery proper':'肝固有動脈',
  'inferior mesenteric artery':'下腸繫膜動脈','ileocolic artery':'迴結腸動脈','ileal artery':'迴腸動脈','appendicular artery':'闌尾動脈','anterior cecal artery':'盲腸前動脈','lumbar artery':'腰動脈','marginal colic artery':'結腸邊緣動脈','marginal artery of colon':'結腸邊緣動脈',
  'anterior inferior cerebellar artery':'前下小腦動脈','anterior inferior pancreaticoduodenal artery':'前下胰十二指腸動脈','anterior superior pancreaticoduodenal artery':'前上胰十二指腸動脈','inferior pancreaticoduodenal artery':'胰十二指腸下動脈',
  'dorsal pancreatic artery':'胰背動脈','great pancreatic artery':'大胰動脈','inferior pancreatic artery':'胰下動脈','caudal pancreatic artery':'胰尾動脈',

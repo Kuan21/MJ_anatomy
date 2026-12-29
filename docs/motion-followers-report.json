@@ -1,37 +1,37 @@
 [
  {
   "region": "spine",
-  "belong": 2786,
+  "belong": 2798,
   "still": [],
   "flung": []
  },
  {
   "region": "head",
-  "belong": 1108,
+  "belong": 1127,
   "still": [],
   "flung": []
  },
  {
   "region": "leftLeg",
-  "belong": 241,
+  "belong": 222,
   "still": [],
   "flung": []
  },
  {
   "region": "rightLeg",
-  "belong": 238,
+  "belong": 222,
   "still": [],
   "flung": []
  },
  {
   "region": "leftArm",
-  "belong": 303,
+  "belong": 295,
   "still": [],
   "flung": []
  },
  {
   "region": "rightArm",
-  "belong": 300,
+  "belong": 288,
   "still": [],
   "flung": []
  }

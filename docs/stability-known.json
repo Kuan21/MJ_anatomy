@@ -1264,6 +1264,11 @@
    "measure": 1,
    "reason": "mesh has pieces detached from its main body: source mesh or build leaves them behind; to be removed in the display-error fixes (stabilisation section 2)"
   },
+  "fragments|FJ2320-END": {
+   "name": "Left palmar metacarpal vein",
+   "measure": 1,
+   "reason": "mesh has pieces detached from its main body: source mesh or build leaves them behind; to be removed in the display-error fixes (stabilisation section 2)"
+  },
   "fragments|FJ2551": {
    "name": "Right puborectalis",
    "measure": 1,
@@ -1529,54 +1534,14 @@
    "measure": 6.3,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
-  "penetration|FJ2097-END|FJ1439M": {
-   "name": "Left anterior tibial vein",
-   "measure": 7.6,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2097|FJ1423M": {
-   "name": "Left anterior tibial vein",
-   "measure": 6.9,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
   "penetration|FJ2097|FJ1439M": {
    "name": "Left anterior tibial vein",
-   "measure": 7.4,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2107-END|FJ3282": {
-   "name": "Left genicular vein",
-   "measure": 2.4,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2117-END|FJ3282": {
-   "name": "Left popliteal vein",
-   "measure": 2.7,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2117|FJ3259": {
-   "name": "Left popliteal vein",
-   "measure": 3.3,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2117|FJ3282": {
-   "name": "Left popliteal vein",
-   "measure": 3.9,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2118-END|FJ1440M": {
-   "name": "Left posterior tibial vein",
-   "measure": 5.9,
+   "measure": 6.5,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|FJ2118|FJ1440M": {
    "name": "Left posterior tibial vein",
-   "measure": 6.9,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2129-END|FJ1410": {
-   "name": "Plantar venous arch of right foot",
-   "measure": 5.5,
+   "measure": 6.1,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|FJ2130|FJ1439": {
@@ -1584,109 +1549,24 @@
    "measure": 5.1,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
-  "penetration|FJ2132-END|FJ1423": {
-   "name": "Right anterior tibial vein",
-   "measure": 5.6,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2132|FJ1423": {
-   "name": "Right anterior tibial vein",
-   "measure": 4.8,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
   "penetration|FJ2132|FJ1439": {
    "name": "Right anterior tibial vein",
-   "measure": 7.4,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2171-END|FJ3365": {
-   "name": "Right popliteal vein",
-   "measure": 4.5,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2171|FJ3365": {
-   "name": "Right popliteal vein",
-   "measure": 3.9,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2171|FJ3387": {
-   "name": "Right popliteal vein",
-   "measure": 3.8,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2173-END|FJ1440": {
-   "name": "Right posterior tibial vein",
-   "measure": 6.1,
+   "measure": 6.5,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|FJ2173|FJ1440": {
    "name": "Right posterior tibial vein",
-   "measure": 7,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2183-END|FJ1440M": {
-   "name": "Left anterior tibial vein",
-   "measure": 5.9,
+   "measure": 6.5,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|FJ2183|FJ1439M": {
    "name": "Left anterior tibial vein",
-   "measure": 8,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2184|FJ3256": {
-   "name": "Left fibular vein",
-   "measure": 5.7,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2187-END|FJ1440M": {
-   "name": "Left fibular vein",
-   "measure": 7,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2187|FJ1440M": {
-   "name": "Left fibular vein",
-   "measure": 4.5,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2189|FJ3259": {
-   "name": "Left medial circumflex femoral vein",
-   "measure": 5.5,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2193-END|FJ1439": {
-   "name": "Right anterior tibial vein",
-   "measure": 7.7,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2193-END|FJ1440": {
-   "name": "Right anterior tibial vein",
-   "measure": 5.8,
+   "measure": 7.5,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|FJ2193|FJ1439": {
    "name": "Right anterior tibial vein",
-   "measure": 8,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2194|FJ3360": {
-   "name": "Right fibular vein",
-   "measure": 5.4,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2200-END|FJ1440": {
-   "name": "Right fibular vein",
-   "measure": 6.4,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2200|FJ1440": {
-   "name": "Right fibular vein",
-   "measure": 4.9,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|FJ2202|FJ3365": {
-   "name": "Right medial circumflex femoral vein",
-   "measure": 5.5,
+   "measure": 6.9,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|FJ2212-END|FJ3262": {
@@ -1727,6 +1607,11 @@
   "penetration|FJ2232|FJ1532M": {
    "name": "Left dorsal scapular artery",
    "measure": 6.3,
+   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
+  },
+  "penetration|FJ2235-END|FJ3262": {
+   "name": "Left median cubital vein",
+   "measure": 5,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|FJ2250|FJ3237": {
@@ -1994,11 +1879,6 @@
    "measure": 6.7,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
-  "penetration|PK:Left lateral plantar vein|FJ3258": {
-   "name": "Left lateral plantar vein",
-   "measure": 2.8,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
   "penetration|PK:Left least splanchnic nerve|FJ3227": {
    "name": "Left least splanchnic nerve",
    "measure": 2.2,
@@ -2148,11 +2028,6 @@
    "name": "Right inferior gluteal nerve",
    "measure": 3.3,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds Re-baselined once on 2026-11-11 when the nerve meshes were regenerated from the official files (the value rose slightly); to be reduced again by moving the nerve off the neighbouring structure."
-  },
-  "penetration|PK:Right lateral plantar vein|FJ3364": {
-   "name": "Right lateral plantar vein",
-   "measure": 2.8,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|PK:Right least splanchnic nerve|FJ3156": {
    "name": "Right least splanchnic nerve",
@@ -4501,6 +4376,66 @@
    "reason": "triangles stretch beyond 2x at head extension 35: the schematic facial artery follows the neck soft-tissue skin weights, which stretch the same way as the 15 neck stretch exceptions; not a vessel connection error. User approved 2026-11-22 (option A); to be removed when the neck skin weights are smoothed (option C).",
    "fraction": 0.0004180602006688963,
    "severity": 3
+  },
+  "penetration|PK:Left central artery of retina|FJ3394": {
+   "name": "Left central artery of retina",
+   "measure": 2.7,
+   "reason": "opening: optic canal (its orbital opening). origin on the ophthalmic artery beside the optic canal, where the start of the branch lies against the sphenoid: the first ring of the tube is inside the coarse bone surface (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管)"
+  },
+  "penetration|PK:Left lacrimal artery|FJ3394": {
+   "name": "Left lacrimal artery",
+   "measure": 2.9,
+   "reason": "opening: optic canal (its orbital opening). origin on the ophthalmic artery beside the optic canal, where the start of the branch lies against the sphenoid: the first ring of the tube is inside the coarse bone surface (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管)"
+  },
+  "penetration|PK:Left posterior ciliary artery|FJ3394": {
+   "name": "Left posterior ciliary artery",
+   "measure": 2.2,
+   "reason": "opening: optic canal (its orbital opening). origin on the ophthalmic artery beside the optic canal, where the start of the branch lies against the sphenoid: the first ring of the tube is inside the coarse bone surface (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管)"
+  },
+  "penetration|PK:Left posterior ethmoidal artery|FJ3200": {
+   "name": "Left posterior ethmoidal artery",
+   "measure": 3.4,
+   "reason": "opening: posterior ethmoidal foramen. the ethmoidal foramina are closed in this bone mesh: the artery runs through its foramen with the ethmoidal nerve of the same name (which is listed here for the same bone) (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管)"
+  },
+  "penetration|PK:Left anterior ethmoidal artery|FJ3200": {
+   "name": "Left anterior ethmoidal artery",
+   "measure": 3.4,
+   "reason": "opening: anterior ethmoidal foramen. the ethmoidal foramina are closed in this bone mesh: the artery runs through its foramen with the ethmoidal nerve of the same name (which is listed here for the same bone) (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管)"
+  },
+  "penetration|PK:Left infraorbital artery|FJ3269": {
+   "name": "Left infraorbital artery",
+   "measure": 3.1,
+   "reason": "opening: infraorbital groove and infraorbital canal. the infraorbital canal is closed in this bone mesh: the artery runs in the canal with the infraorbital nerve (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管)"
+  },
+  "penetration|PK:Right central artery of retina|FJ3394": {
+   "name": "Right central artery of retina",
+   "measure": 2.5,
+   "reason": "opening: optic canal (its orbital opening). origin on the ophthalmic artery beside the optic canal, where the start of the branch lies against the sphenoid: the first ring of the tube is inside the coarse bone surface (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管)"
+  },
+  "penetration|PK:Right lacrimal artery|FJ3394": {
+   "name": "Right lacrimal artery",
+   "measure": 2.7,
+   "reason": "opening: optic canal (its orbital opening). origin on the ophthalmic artery beside the optic canal, where the start of the branch lies against the sphenoid: the first ring of the tube is inside the coarse bone surface (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管)"
+  },
+  "penetration|PK:Right posterior ciliary artery|FJ3394": {
+   "name": "Right posterior ciliary artery",
+   "measure": 2.3,
+   "reason": "opening: optic canal (its orbital opening). origin on the ophthalmic artery beside the optic canal, where the start of the branch lies against the sphenoid: the first ring of the tube is inside the coarse bone surface (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管)"
+  },
+  "penetration|PK:Right posterior ethmoidal artery|FJ3200": {
+   "name": "Right posterior ethmoidal artery",
+   "measure": 3.6,
+   "reason": "opening: posterior ethmoidal foramen. the ethmoidal foramina are closed in this bone mesh: the artery runs through its foramen with the ethmoidal nerve of the same name (which is listed here for the same bone) (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管)"
+  },
+  "penetration|PK:Right anterior ethmoidal artery|FJ3200": {
+   "name": "Right anterior ethmoidal artery",
+   "measure": 3.9,
+   "reason": "opening: anterior ethmoidal foramen. the ethmoidal foramina are closed in this bone mesh: the artery runs through its foramen with the ethmoidal nerve of the same name (which is listed here for the same bone) (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管)"
+  },
+  "penetration|PK:Right infraorbital artery|FJ3375": {
+   "name": "Right infraorbital artery",
+   "measure": 3.6,
+   "reason": "opening: infraorbital groove and infraorbital canal. the infraorbital canal is closed in this bone mesh: the artery runs in the canal with the infraorbital nerve (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管)"
   }
  }
 }
