@@ -76,10 +76,10 @@ assert.deepEqual(relatedRows(sample, [], 50), sample);
 const src = fs.readFileSync('app/search-panel.tsx', 'utf8');
 assert.ok(/related&&isCerebellar\(e\)/.test(src), 'the tag is shown only on a related search');
 
-// the data is used only by the search panel: not by the Quiz, the synonym tables, the structure cards or the alias lists
+// the data is used only by the search panel: not by the Quiz, the synonym tables, the structure cards or the alias lists (tests may read it to check what search finds)
 const usesIt = f => /mj-related-search/.test(fs.readFileSync(f, 'utf8'));
 const walk = d => fs.readdirSync(d, {withFileTypes: true}).flatMap(x => x.isDirectory() ? (x.name === 'node_modules' ? [] : walk(`${d}/${x.name}`)) : [`${d}/${x.name}`]);
-const users = [...walk('app'), ...walk('scripts'), ...walk('docs')].filter(f => /\.(ts|tsx|mjs|json)$/.test(f) && !f.endsWith('mj-related-search.json') && !f.endsWith('mj-related-search.ts') && !f.endsWith('test-related-search.mjs') && usesIt(f));
+const users = [...walk('app'), ...walk('scripts'), ...walk('docs')].filter(f => /\.(ts|tsx|mjs|json)$/.test(f) && !f.endsWith('mj-related-search.json') && !f.endsWith('mj-related-search.ts') && !/^scripts\/test-[^/]*\.mjs$/.test(f) && usesIt(f));
 assert.deepEqual(users, ['app/search-panel.tsx'], `only the search panel reads the related data: ${users.join(', ')}`);
 const quizSources = walk('app/quiz');
 assert.ok(quizSources.length > 0 && quizSources.every(f => !usesIt(f)), 'Quiz does not use related search');
