@@ -92,7 +92,7 @@ export function OrganGroupNode({en, zh, count, depth, expanded, visible, onExpan
   return <div className="organ-group">
     <div className={`system-row organ-group-row ${visible ? 'enabled' : ''}`}>
       <button className="row-arrow" aria-expanded={expanded} aria-label={`${expanded ? '收合' : '展開'}${zh}`} onClick={onExpand}>{expanded ? <ChevronDown size={13}/> : <ChevronRight size={13}/>}</button>
-      <button className="system-name" onClick={onExpand} aria-expanded={expanded}><span className="system-dot" style={{background: depth === 0 ? '#8aa0ad' : '#b6c3cb'}}/><span lang="en">{en}<small lang="zh-Hant">{zh}</small></span><span className="system-count">{count}</span></button>
+      <button className="system-name" onClick={onExpand} aria-expanded={expanded}><span className="system-dot" style={{background: depth === 0 ? '#8aa0ad' : '#b6c3cb'}}/><span lang="en">{en}<small lang="zh-Hant">{zh}</small></span></button>
       <Switch checked={visible} onCheckedChange={onVisible} aria-label={`${visible ? '隱藏' : '顯示'}${zh}`}/>
     </div>
     {expanded && <div className="organ-subtree">{children}</div>}
@@ -109,7 +109,7 @@ export function OrganPartRow({selected, en, zh, onSelect, visible, onVisible}: {
 
 /** The "All structures 全部構造 (n)" button that opens a flat list. */
 export function OrganAllToggle({count, open, onToggle}: {count: number; open: boolean; onToggle: () => void}) {
-  return <button className="organ-all-toggle" aria-expanded={open} onClick={onToggle}><span lang="en">All structures<small lang="zh-Hant">全部構造</small></span><b>{count}</b>{open ? <ChevronDown size={14}/> : <ChevronRight size={14}/>}</button>;
+  return <button className="organ-all-toggle" aria-expanded={open} onClick={onToggle}><span lang="en">All structures<small lang="zh-Hant">全部構造</small></span>{open ? <ChevronDown size={14}/> : <ChevronRight size={14}/>}</button>;
 }
 
 // ---- stage ---------------------------------------------------------------------------------------------------------
