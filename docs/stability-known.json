@@ -1609,11 +1609,6 @@
    "measure": 6.3,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
-  "penetration|FJ2235-END|FJ3262": {
-   "name": "Left median cubital vein",
-   "measure": 5,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
   "penetration|FJ2250|FJ3237": {
    "name": "Left suprascapular vein",
    "measure": 4,

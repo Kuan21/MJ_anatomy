@@ -53,24 +53,26 @@ const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
 // the radial arteries are drawn a little wider than the swept radius measures: the radialis indicis branch and the dorsal carpal branches meet the trunk wall, and a thinner trunk would leave them a gap
 const MEET = [['FJ2231', 'FJ2236'], ['FJ2283', 'FJ2288']], MEET_RADIUS = .0007;
-const RADIUS_SCALE = {FJ2294: 1.1, FJ2242: 1.1};
+const RADIUS_SCALE = {FJ2294: 1.1, FJ2242: 1.1, FJ2296: 1.15, FJ2244: 1.15};
 // the radial arteries turn sharply at the wrist, where the radialis indicis and the dorsal carpal branches meet them: their course is followed more closely (a finer step, fewer smoothing passes) than the long straight vessels'
-const FINE = {FJ2294: {step: .0015, passes: 2}, FJ2242: {step: .0015, passes: 2}};
+const FINE = {FJ2294: {step: .0015, passes: 2}, FJ2242: {step: .0015, passes: 2}, FJ2296: {step: .0015, passes: 2}, FJ2244: {step: .0015, passes: 2}};
 // the ulnar artery goes on into the superficial palmar arch: its tube is carried on along the arch's own course up to the arch's end (the source meshes overlap over that stretch; leaving the tube short would open a gap at the arch's end)
 // the radial arteries end in a blunt tip at the first metacarpal: the rounded cap of the new tube would otherwise stop short of where the branch that meets it ends, so the tube is carried on by about the radius of the cap
-const DOME_EXTRA = {FJ2294: .0016, FJ2242: .0016};
+const DOME_EXTRA = {FJ2294: .0016, FJ2242: .0016, FJ2296: .0016, FJ2244: .0016};
 // run: how far the tube is carried on, in metres along the arch's stub: to about 2 mm past the arch mesh's first end ring (the two arch meshes have it at different distances from the ulnar end: 14 and 22 mm); further, the tube's end would face the arch's far end instead
 const CONTINUES_INTO = {FJ2310: {arch: 'Right superficial palmar arterial arch', run: .018}, FJ2258: {arch: 'Left superficial palmar arterial arch', run: .024}};
 const SINGLES = [];
 
 /** @returns Map partId -> {positions, indices, path, name, side, leg: false} */
 export function buildUpperSingleTubes() {
-  const w = leanWorld(), bones = limbBoneGrid(w), out = new Map(), pending = new Map(), ids = JSON.parse(fs.readFileSync(new URL('./upper-artery-ids.json', import.meta.url), 'utf8'));
+  const w = leanWorld(), bones = limbBoneGrid(w), out = new Map(), pending = new Map(), ids = [...JSON.parse(fs.readFileSync(new URL('./upper-artery-ids.json', import.meta.url), 'utf8')), ...JSON.parse(fs.readFileSync(new URL('./upper-vein-ids.json', import.meta.url), 'utf8'))];
   // the vessels the one-vessel re-sweep covers completely: its course and radius, swept again as one continuous 16-sided tube that ends in a rounded tip (the same way as the leg arteries)
   for (const id of ids) {
-    const e = w.entries.find(x => x.id === id && x.system === 'arterial'); if (!e) continue;
+    const e = w.entries.find(x => x.id === id && (x.system === 'arterial' || x.system === 'venous')); if (!e) continue;
     const g = e.load(), geo = {positions: Float32Array.from(g.positions), indices: Uint32Array.from(g.indices)}, sw = resweepTube(geo.positions, geo.indices, {sides: 16});
-    if (!sw || sw.coverage < .9) continue;
+    if (!sw) continue;
+    // the one-vessel re-sweep must follow the whole mesh: nearly every vertex within 4 mm of its centre line (a vessel with a long stub or a branch fan is left as it is)
+    { let farN = 0; const P = geo.positions; for (let q = 0; q < P.length; q += 3) { let m = Infinity; for (const l of sw.line) { const d = Math.hypot(P[q] - l.c[0], P[q + 1] - l.c[1], P[q + 2] - l.c[2]); if (d < m) m = d; if (m < .004) break; } if (m >= .004) farN++; } if (farN > .02 * (P.length / 3)) continue; }
     const fine = FINE[id] ?? {step: .003, passes: 4}, keep = [0]; let acc = 0; for (let i = 1; i < sw.line.length; i++) { acc += dist(sw.line[i].c, sw.line[i - 1].c); if (acc >= fine.step || i === sw.line.length - 1) { keep.push(i); acc = 0; } }
     let path = smoothPoints(keep.map(i => sw.line[i].c), fine.passes), rad = smoothSeries(medianFilter(keep.map(i => sw.line[i].r * (RADIUS_SCALE[id] ?? 1)), 2), 6);
     if (DOME_EXTRA[id]) {

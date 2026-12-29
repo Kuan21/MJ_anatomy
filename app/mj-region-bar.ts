@@ -20,7 +20,7 @@ export const REGION_BAR:RegionDef[]=[
  {key:'upper',label:'上肢',en:'Upper limb',paired:true},
  {key:'chest',label:'胸腔',en:'Thorax',paired:true,subs:[{id:'mediastinum',label:'縱隔與心臟',en:'Mediastinum & heart'},{id:'wall',label:'胸壁',en:'Chest wall'},{id:'lung',label:'肺與胸膜',en:'Lungs & pleura'}]},
  {key:'back',label:'背部',en:'Back',paired:true},
- {key:'abdomen',label:'腹腔',en:'Abdomen',paired:false,subs:[{id:'organs',label:'腹腔器官',en:'Abdominal organs'},{id:'wall',label:'腹壁',en:'Abdominal wall'},{id:'retro',label:'後腹壁（腎、大血管）',en:'Posterior wall (kidneys, great vessels)'}]},
+ {key:'abdomen',label:'腹部',en:'Abdomen',paired:false,subs:[{id:'organs',label:'腹腔器官',en:'Abdominal organs'},{id:'wall',label:'腹壁',en:'Abdominal wall'},{id:'retro',label:'後腹壁（腎、大血管）',en:'Posterior wall (kidneys, great vessels)'}]},
  {key:'pelvis',label:'骨盆與會陰',en:'Pelvis & perineum',paired:false,subs:[{id:'organs',label:'骨盆器官',en:'Pelvic organs'},{id:'wall',label:'骨盆壁',en:'Pelvic wall'},{id:'perineum',label:'會陰',en:'Perineum'}]},
  {key:'gluteal',label:'臀區',en:'Gluteal region',paired:true},
  {key:'lower',label:'下肢',en:'Lower limb',paired:true},
