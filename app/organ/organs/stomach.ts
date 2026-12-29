@@ -172,7 +172,9 @@ const parts: OrganPartDef[] = [
 const ALL_PARTS: OrganPartDef[] = [...parts.filter(p => p.group !== 'context' && p.group !== 'info'), ...SUPPLY_PARTS.filter(p => p.group !== 'context'), ...parts.filter(p => p.group === 'context'), ...SUPPLY_PARTS.filter(p => p.group === 'context'), ...parts.filter(p => p.group === 'info')];
 
 export const STOMACH: OrganDef = {
-  id: 'stomach', zh: '胃', en: 'Stomach', manifest: 'models/organ/stomach/stomach.json', groups, parts: ALL_PARTS, coreGroups: ['zones', 'lines', 'wall'], zonesDefault: true, glassGroups: ['wall'],
+  id: 'stomach', zh: '胃', en: 'Stomach', manifest: 'models/organ/stomach/stomach.json', groups, parts: ALL_PARTS, coreGroups: ['zones', 'lines', 'wall'],
+  // the first view shows the stomach with the organs around it (duodenum, pancreas, spleen, diaphragm), not a close-up of its wall
+  frameParts: ['Duodenum', 'Pancreas', 'Spleen', 'Diaphragm'], zonesDefault: true, glassGroups: ['wall'],
   presets: [
     {id: 'organ', en: 'Organ', zh: '器官', show: ['wall', 'zones', 'lines', 'context', 'info', 'muscles'], zones: true},
     {id: 'arteries', en: 'Arteries', zh: '動脈', show: ['arteries'], ghost: ['wall']},
