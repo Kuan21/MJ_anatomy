@@ -248,7 +248,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
  const visibleCount=useMemo(()=>{if(!atlas||!owners)return 0;const v=partVisibility(owners,state);return atlas.parts.filter(p=>!v.hidden.has(p.id)&&((v.selection.has(p.id)&&v.visible.has(p.system))||(v.refMuscles.has(p.id)&&v.visible.has('muscular'))||v.base(p))).length;
  },[atlas,owners,state.hiddenParts,state.selected,state.depthFilter,state.muscleRegion,state.muscleLayer,state.faceMuscleLayer,state.heartOpen,state.sex,state.hiddenSerous,state.isolate,state.focusParts,state.visible]);
  // Search index: built once in idle slices after the atlas is ready (and again when the extra names arrive), then queried per keystroke by the search panel.
- const [searchIndex,setSearchIndex]=useState<SearchEntry[]|null>(null);
+ const [searchIndex,setSearchIndex]=useState<SearchEntry[]|null>(null),searchFast=useRef(false),searchKick=useRef<(()=>void)|null>(null);
  useEffect(()=>{
   if(!atlas)return;
   let cancelled=false;const sources:SearchSource[]=[],queue:(()=>void)[]=[];
@@ -258,9 +258,12 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
   // spaces that have no mesh of their own in the atlas (femoral triangle, adductor canal, popliteal fossa) are found by search too; they open in the dissection panel
   queue.push(()=>{for(const d of SPACES){const re=new RegExp(`^(?:left |right )?${d.part}$`,'i');if(atlas.parts.some(q=>re.test(q.name)&&q.system!=='muscular'))continue;sources.push({concept:{id:`space:${d.id}`,name:d.en,elements:[] as string[]},english:d.en,chinese:d.zh,kind:'space'});}});
   const idle=(fn:()=>void)=>'requestIdleCallback' in window?(window as unknown as {requestIdleCallback:(f:()=>void,o?:{timeout:number})=>number}).requestIdleCallback(fn,{timeout:400}):setTimeout(fn,16);
-  const step=()=>{if(cancelled)return;const job=queue.shift();if(job){job();idle(step);}else setSearchIndex(buildSearchIndex(sources));};
+  // The index is built in the idle gaps of the page. Once someone opens the search, the rest is built at once (a job per turn of the browser, no waiting for an idle gap), so the first search does not wait for a busy page to become idle.
+  let finished=false;
+  const step=()=>{if(cancelled||finished)return;const job=queue.shift();if(job){job();if(searchFast.current)setTimeout(step,0);else idle(step);}else{finished=true;setSearchIndex(buildSearchIndex(sources));}};
+  searchKick.current=()=>{searchFast.current=true;setTimeout(step,0);};
   idle(step);
-  return()=>{cancelled=true;};
+  return()=>{cancelled=true;searchKick.current=null;};
  },[atlas,parts,extras]);
  // Anything picked from search, a list or a related-structure chip is brought into view: its system is switched on, it is un-hidden and every filter that would keep it out of the scene is lifted.
  const revealState=(s:SceneState,ids:string[]):SceneState=>{const picked=ids.map(id=>parts.get(id)).filter((p):p is NonNullable<typeof p>=>!!p);return{...s,hiddenParts:(s.hiddenParts??[]).filter(x=>!ids.includes(x)),visible:[...new Set([...s.visible,...picked.map(p=>p.system),...picked.flatMap(p=>{const o=owners?.organ.get(p.id);return o?[o]:[];})])],muscleLayer:picked.some(p=>p.system==='muscular')?'all':s.muscleLayer,depthFilter:'all',focusParts:s.focusParts?[...new Set([...s.focusParts,...ids])]:s.focusParts,cameraFocusNerve:undefined};};
@@ -345,7 +348,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
 
  const toggle=(id:SystemId)=>{setDetails(false);setState(s=>({...s,selected:[],isolate:false,visible:s.visible.includes(id)?s.visible.filter(x=>x!==id):[...s.visible,id]}));};
  const reset=()=>{stopMotionAnimation();flow.stop();setMicroAtlas(null);setLungView(null);setLungMedial(false);setLungImpress(false);setRegionPrev(null);setRegionSub(undefined);setFadeOther(false);setSpaceId(null);setSpaceItem(null);setLayerPicked(null);setError('');setNotice('');setAbout(false);setMobileMotionOpen(false);setState(s=>({...initial,visible:DEFAULT_VISIBLE,reset:s.reset+1}));setTopRegion('whole');setStudySide('both');setRightTool(null);setChosen(null);setExternalNerve(null);setDetails(false);setPanel(null);setRegion('whole-body');setDissectionStage(0);setMotionPose(NEUTRAL_POSE);motionPoseRef.current=NEUTRAL_POSE;motionTargetRef.current=NEUTRAL_POSE;setMotionEdit(false);setMotionEnabled(false);};
- const openPanel=(next:'layers'|'search')=>{setDetails(false);setPanel(p=>p===next?null:next);};
+ const openPanel=(next:'layers'|'search')=>{setDetails(false);if(next==='search')searchKick.current?.();setPanel(p=>p===next?null:next);};
  const currentRegion=regionById(region);
  const canCut=!!atlas&&region!=='whole-body'&&!!currentRegion&&dissectionStage<currentRegion.stages.length-1;
  const profileBase=externalNerve?structureProfile(extras.find(x=>(x.raw??x.n)===externalNerve)?.n??externalNerve,externalSystem):chosen&&selected?structureProfile(chosen.name,selected.system,selected):null;
