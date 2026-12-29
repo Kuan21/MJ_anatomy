@@ -57,7 +57,7 @@ const slug=s=>s.replace(/[^a-z0-9]+/gi,'');
   await look([0,1.0,0],[0,0,1],3.2);await p.screenshot({path:`${out}/${tag}-regress-abdominal-wall-whole.png`});
   await look([0,1.08,0],[0,0,1],.5);await p.screenshot({path:`${out}/${tag}-regress-abdominal-wall-close.png`});
   await real(btn('下肢'));await p.waitForTimeout(3500);
-  await setSys({Skeleton:true,Muscles:false,Arteries:false,Veins:false,'Nervous system':true,'Connective tissue':false});
+  await setSys({Skeleton:true,Muscles:false,Arteries:false,Veins:false,'Nervous system':true,'Ligaments and fasciae':false});
   await real(p.locator('button',{hasText:/^右側$/}).first());await p.waitForTimeout(3000);
   await look([-0.09,0.45,0.02],[0,0,1],.5);await p.screenshot({path:`${out}/${tag}-regress-right-tibia-front.png`});
   await look([-0.09,0.45,0.02],[-1,0,0],.5);await p.screenshot({path:`${out}/${tag}-regress-right-tibia-side.png`});

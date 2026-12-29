@@ -33,7 +33,7 @@ export function PronounceButton({name}:{name:string}){
    <span className="pronounce-accent" role="group" aria-label="口音">
     {(['uk','us'] as const).map(a=><button type="button" key={a} aria-pressed={accent===a} onClick={()=>chooseAccent(a)}>{a==='uk'?'英式':'美式'}</button>)}
    </span>
-   <span className={`pronounce-status is-${status.status}`} title={status.status==='reviewed'?'發音已有人校對，或每個字都有 Wiktionary 音標與真人錄音':status.reason==='no-ipa'?'有字缺少音標，尚待校對':'由瀏覽器語音朗讀，尚待校對'}>{status.status==='reviewed'?'已校對':'發音待校對'}</span>
+   <span className={`pronounce-status is-${status.status}`} title={status.status==='reviewed'?'發音已有人校對，或每個字都有 Wiktionary 音標與真人錄音':status.reason==='no-ipa'?'有字缺少音標，發音僅供參考':'由瀏覽器語音朗讀，發音僅供參考'}>{status.status==='reviewed'?'已校對':'發音僅供參考'}</span>
    <button type="button" className="pronounce-more" aria-expanded={open} onClick={()=>setOpen(o=>!o)}>{open?'收起':'音標／查字典'}</button>
   </div>
   {open&&<div className="pronounce-detail">

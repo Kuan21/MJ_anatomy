@@ -5,6 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const root = new URL('../', import.meta.url).pathname, problems = [];
+// the folder of the built site to scan: `dist` (the GitHub Pages build) unless a folder is given, e.g. `dist-cf` (the Cloudflare build)
+const SERVED = process.argv[2] ?? 'dist';
 const FORBIDDEN = /[0-9]{4} ?p\.[0-9]|共筆|筆記|跑考|課堂|講義|Course notes|cmu-course|neuro-notes|M65×CM57|出處：神經解剖|CMU|中國醫藥大學|課件|上課|下圖|上圖|圖中|老師|師說|勘誤|學長|學姐|考古|[Ll]ecture[- ]notes?|課程摘要/;
 const TEXT = /\.(json|md|txt|html|js|css|ts|tsx|mjs|svg)$/;
 function* walk(dir) {
@@ -15,9 +17,9 @@ function* walk(dir) {
   }
 }
 // 1. no notes file is served
-for (const dir of ['public', 'dist']) for (const f of walk(path.join(root, dir))) if (/notes?[-_.]|course-notes|neuro-notes/i.test(path.basename(f)) && !/neuro-cards/.test(f)) problems.push(`${path.relative(root, f)}: a notes file must not be served`);
+for (const dir of ['public', SERVED]) for (const f of walk(path.join(root, dir))) if (/notes?[-_.]|course-notes|neuro-notes/i.test(path.basename(f)) && !/neuro-cards/.test(f)) problems.push(`${path.relative(root, f)}: a notes file must not be served`);
 // 2. served text carries no note citations or wording
-for (const dir of ['public', 'dist']) for (const f of walk(path.join(root, dir))) {
+for (const dir of ['public', SERVED]) for (const f of walk(path.join(root, dir))) {
   if (!TEXT.test(f) || fs.statSync(f).size > 30e6) continue;
   const m = FORBIDDEN.exec(fs.readFileSync(f, 'utf8'));
   if (m) problems.push(`${path.relative(root, f)}: contains "${m[0]}"`);

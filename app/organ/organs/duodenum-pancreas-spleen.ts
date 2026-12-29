@@ -35,7 +35,7 @@ const parts: OrganPartDef[] = [
   part('Duodenum', 'Duodenum', '十二指腸', 'organs', '#d9b48f', {
     loc: b('The first and shortest part of the small intestine, about 25 cm long. It curves in a C shape around the head of the pancreas, from the pylorus to the duodenojejunal flexure, at the level of L1–L3.', '小腸最前、最短的一段，長約 25 公分，呈 C 字形環繞胰頭，從幽門到十二指腸空腸彎曲，約在第一至第三腰椎高度。'),
     rel: b('Apart from its first 2–3 cm it is retroperitoneal, fixed to the back wall over the right kidney, inferior vena cava and aorta. The superior mesenteric vessels cross in front of its inferior part.', '除了開頭約二至三公分外都在腹膜後，固定在右腎、下腔靜脈與主動脈前方的後腹壁上；上腸繫膜動靜脈從它的下部前方越過。'),
-    blood: b('Above the papilla from the celiac trunk (supraduodenal and superior pancreaticoduodenal arteries); below it from the superior mesenteric artery (inferior pancreaticoduodenal arteries). Veins drain to the portal system.', '乳突以上由腹腔動脈幹供應（上十二指腸動脈、上胰十二指腸動脈）；以下由上腸繫膜動脈供應（下胰十二指腸動脈）。靜脈回流到門靜脈系統。'),
+    blood: b('Above the papilla from the celiac trunk (supraduodenal and superior pancreaticoduodenal arteries); below it from the superior mesenteric artery (inferior pancreaticoduodenal arteries). Veins drain to the portal system.', '乳突以上由腹腔幹供應（上十二指腸動脈、上胰十二指腸動脈）；以下由上腸繫膜動脈供應（下胰十二指腸動脈）。靜脈回流到門靜脈系統。'),
     nerve: b('Vagus nerves (parasympathetic) and sympathetic fibres through the celiac and superior mesenteric plexuses.', '迷走神經（副交感）與經腹腔叢、上腸繫膜叢而來的交感纖維。'),
     fn: b('It receives chyme from the stomach together with bile and pancreatic juice, neutralises the acid and begins most of chemical digestion.', '接收胃送來的食糜，以及膽汁與胰液，中和胃酸並開始大部分的化學消化。'),
     links: ['Superior part of duodenum', 'Descending part of duodenum', 'Inferior part of duodenum', 'Ascending part of duodenum', 'Major duodenal papilla'],
@@ -84,7 +84,7 @@ const parts: OrganPartDef[] = [
   part('Major duodenal papilla', 'Major duodenal papilla', '大十二指腸乳突', 'marks', '#8a5f3e', {
     loc: b('A small mound on the posteromedial wall of the descending part, about 7–10 cm from the pylorus. Its marking here is on the outer wall at the same place; the papilla itself lies inside.', '十二指腸降部後內側壁上的小隆起，距幽門約 7 至 10 公分。這裡把標示畫在同一位置的外壁上，乳突本身在腸腔內面。'),
     course: b('The hepatopancreatic ampulla, formed by the bile duct and the main pancreatic duct, opens at its tip; the sphincter of the ampulla surrounds it.', '由膽管與主胰管會合成的肝胰壺腹開口在它的頂端，周圍有肝胰壺腹括約肌。'),
-    fn: b('Bile and pancreatic juice enter the duodenum here; it marks the boundary between foregut and midgut, and thus between the celiac and superior mesenteric arterial territories.', '膽汁與胰液在這裡進入十二指腸；這裡也是前腸與中腸的分界，即腹腔動脈幹與上腸繫膜動脈供應範圍的分界。'),
+    fn: b('Bile and pancreatic juice enter the duodenum here; it marks the boundary between foregut and midgut, and thus between the celiac and superior mesenteric arterial territories.', '膽汁與胰液在這裡進入十二指腸；這裡也是前腸與中腸的分界，即腹腔幹與上腸繫膜動脈供應範圍的分界。'),
   }, {mark: line('Duodenum', 1), schematic: true, quizSystem: 'viscera'}),
   part('Minor duodenal papilla', 'Minor duodenal papilla', '小十二指腸乳突', 'marks', '#5a5f64', {
     loc: b('A smaller mound about 2 cm above and slightly in front of the major papilla, on the medial wall of the descending part. Marked on the outer wall at the same place.', '在大乳突上方約 2 公分、稍偏前的較小隆起，位於十二指腸降部內側壁；標示畫在同一位置的外壁上。'),
@@ -183,15 +183,15 @@ const parts: OrganPartDef[] = [
   // ---- arteries
   art('Abdominal aorta', '腹主動脈', {
     loc: b('The aorta below the diaphragm, from the aortic hiatus at T12 down the front of the lumbar vertebrae, slightly left of the midline. Only the stretch beside the pancreas is shown.', '橫膈以下的主動脈，由第十二胸椎的主動脈裂孔沿腰椎前方、正中線稍左下行。這裡只顯示胰臟旁的一段。'),
-    course: b('Its front gives the celiac trunk at T12 and the superior mesenteric artery at L1; the left renal vein and the inferior part of the duodenum cross in front of it below that.', '前壁在第十二胸椎發出腹腔動脈幹，在第一腰椎發出上腸繫膜動脈；其下方有左腎靜脈與十二指腸下部從前面越過。'),
+    course: b('Its front gives the celiac trunk at T12 and the superior mesenteric artery at L1; the left renal vein and the inferior part of the duodenum cross in front of it below that.', '前壁在第十二胸椎發出腹腔幹，在第一腰椎發出上腸繫膜動脈；其下方有左腎靜脈與十二指腸下部從前面越過。'),
   }, {opacity: .55}),
-  art('Celiac trunk', '腹腔動脈幹', {
+  art('Celiac trunk', '腹腔幹', {
     loc: b('A short, wide branch of the front of the aorta just below the aortic hiatus (T12), above the upper border of the pancreas.', '主動脈前壁在主動脈裂孔正下方（第十二胸椎）發出的短而粗的分支，位在胰上緣的上方。'),
     course: b('After 1–2 cm it divides into the left gastric, common hepatic and splenic arteries.', '走一至二公分後分成左胃動脈、總肝動脈與脾動脈。'),
     fn: b('It supplies the foregut organs: stomach, the duodenum down to the major papilla, liver, gallbladder, pancreas (with the superior mesenteric artery) and spleen.', '供應前腸器官：胃、大乳突以上的十二指腸、肝、膽囊、胰（與上腸繫膜動脈共同）及脾。'),
   }),
   art('Left gastric artery', '左胃動脈', {
-    course: b('The smallest branch of the celiac trunk; it rises to the cardia and runs along the lesser curvature of the stomach. Only its start is shown here.', '腹腔動脈幹最小的分支，上行到賁門再沿胃小彎走。這裡只顯示它的起始段。'),
+    course: b('The smallest branch of the celiac trunk; it rises to the cardia and runs along the lesser curvature of the stomach. Only its start is shown here.', '腹腔幹最小的分支，上行到賁門再沿胃小彎走。這裡只顯示它的起始段。'),
   }),
   art('Common hepatic artery', '總肝動脈', {
     course: b('Runs to the right along the upper border of the head of the pancreas, gives off the gastroduodenal artery, and continues as the hepatic artery proper.', '沿胰頭上緣向右走，發出胃十二指腸動脈後，延續為肝固有動脈。'),
@@ -226,7 +226,7 @@ const parts: OrganPartDef[] = [
     fn: b('Supplies the back of the head of the pancreas and the duodenum, and the lower bile duct.', '供應胰頭背面、十二指腸與膽管下段。'),
   }),
   art('Superior mesenteric artery', '上腸繫膜動脈', {
-    loc: b('Arises from the front of the aorta at L1, about 1 cm below the celiac trunk, behind the neck of the pancreas. Only its upper part is shown.', '在第一腰椎、腹腔動脈幹下方約 1 公分處由主動脈前壁發出，位在胰頸後方。這裡只顯示上段。'),
+    loc: b('Arises from the front of the aorta at L1, about 1 cm below the celiac trunk, behind the neck of the pancreas. Only its upper part is shown.', '在第一腰椎、腹腔幹下方約 1 公分處由主動脈前壁發出，位在胰頸後方。這裡只顯示上段。'),
     course: b('It runs down in front of the uncinate process and the inferior part of the duodenum into the root of the mesentery. Its first branch is the inferior pancreaticoduodenal artery.', '向下經胰鉤突與十二指腸下部前方進入小腸繫膜根。第一條分支是下胰十二指腸動脈。'),
     rel: b('The left renal vein passes between it and the aorta; the superior mesenteric vein lies on its right.', '左腎靜脈從它與主動脈之間穿過；上腸繫膜靜脈在它的右側。'),
     fn: b('It supplies the midgut: the duodenum below the major papilla, jejunum, ileum, caecum, appendix, ascending colon and most of the transverse colon.', '供應中腸：大乳突以下的十二指腸、空腸、迴腸、盲腸、闌尾、升結腸與大部分橫結腸。'),
@@ -236,17 +236,17 @@ const parts: OrganPartDef[] = [
   }),
   art('Anterior inferior pancreaticoduodenal artery', '前下胰十二指腸動脈', {
     course: b('Runs up on the front of the head of the pancreas to join the anterior superior pancreaticoduodenal artery.', '沿胰頭前面上行，與前上胰十二指腸動脈相接。'),
-    fn: b('With its partner it links the celiac and superior mesenteric territories, a route around a blockage of either.', '與上方的動脈一起把腹腔動脈幹與上腸繫膜動脈的供應範圍連起來，任一條阻塞時可作為繞道。'),
+    fn: b('With its partner it links the celiac and superior mesenteric territories, a route around a blockage of either.', '與上方的動脈一起把腹腔幹與上腸繫膜動脈的供應範圍連起來，任一條阻塞時可作為繞道。'),
   }),
   art('Posterior inferior pancreaticoduodenal artery', '後下胰十二指腸動脈', {
     course: b('Runs up on the back of the head of the pancreas to join the posterior superior pancreaticoduodenal artery.', '沿胰頭背面上行，與後上胰十二指腸動脈相接。'),
   }),
   art('Splenic artery', '脾動脈', {
-    course: b('The largest branch of the celiac trunk; it winds to the left along the upper border of the pancreas, behind the stomach, and divides at the hilum of the spleen.', '腹腔動脈幹最大的分支，沿胰上緣、在胃後方迂曲向左走，在脾門分支。'),
+    course: b('The largest branch of the celiac trunk; it winds to the left along the upper border of the pancreas, behind the stomach, and divides at the hilum of the spleen.', '腹腔幹最大的分支，沿胰上緣、在胃後方迂曲向左走，在脾門分支。'),
     fn: b('Supplies the spleen, the neck, body and tail of the pancreas, and through its gastric branches part of the stomach.', '供應脾、胰頸、胰體與胰尾，並以胃支供應部分的胃。'),
   }),
   art('Dorsal pancreatic artery', '背胰動脈', {
-    course: b('Usually from the start of the splenic artery (sometimes the celiac trunk or superior mesenteric artery); it runs down behind the neck of the pancreas and gives a right branch to the head and a left branch, the inferior pancreatic artery.', '通常由脾動脈起始處發出（有時由腹腔動脈幹或上腸繫膜動脈），沿胰頸後方下行，分出到胰頭的右支，以及成為下胰動脈的左支。'),
+    course: b('Usually from the start of the splenic artery (sometimes the celiac trunk or superior mesenteric artery); it runs down behind the neck of the pancreas and gives a right branch to the head and a left branch, the inferior pancreatic artery.', '通常由脾動脈起始處發出（有時由腹腔幹或上腸繫膜動脈），沿胰頸後方下行，分出到胰頭的右支，以及成為下胰動脈的左支。'),
   }),
   art('Greater pancreatic artery', '大胰動脈', {
     course: b('The largest pancreatic branch of the splenic artery; it enters the body of the pancreas at about its junction with the tail and runs along the pancreatic duct.', '脾動脈最大的胰支，約在胰體與胰尾交界處進入胰臟，沿胰管走。'),
@@ -293,11 +293,11 @@ const parts: OrganPartDef[] = [
 
   // ---- nerves
   part('Right celiac ganglion', 'Right celiac ganglion', '右腹腔神經節', 'nerves', GANGLION, {
-    loc: b('An irregular mass on the right crus of the diaphragm beside the root of the celiac trunk.', '位於腹腔動脈幹根部旁、右橫膈腳上的不規則團塊。'),
+    loc: b('An irregular mass on the right crus of the diaphragm beside the root of the celiac trunk.', '位於腹腔幹根部旁、右橫膈腳上的不規則團塊。'),
     fn: b('Sympathetic relay: fibres of the greater splanchnic nerve synapse here and go on to the foregut organs along the arteries.', '交感神經的中繼站：大內臟神經的纖維在這裡換元，再沿動脈分布到前腸器官。'),
   }, {quizSystem: 'nervous', side: 'right'}),
   part('Left celiac ganglion', 'Left celiac ganglion', '左腹腔神經節', 'nerves', GANGLION, {
-    loc: b('On the left crus of the diaphragm beside the root of the celiac trunk, joined to the right ganglion by the celiac plexus.', '位於腹腔動脈幹根部旁的左橫膈腳上，以腹腔叢與右側神經節相連。'),
+    loc: b('On the left crus of the diaphragm beside the root of the celiac trunk, joined to the right ganglion by the celiac plexus.', '位於腹腔幹根部旁的左橫膈腳上，以腹腔叢與右側神經節相連。'),
     fn: b('Sympathetic relay for the stomach, liver, pancreas and spleen.', '胃、肝、胰與脾的交感神經中繼站。'),
   }, {quizSystem: 'nervous', side: 'left'}),
   part('Right superior mesenteric ganglion', 'Right superior mesenteric ganglion', '右上腸繫膜神經節', 'nerves', GANGLION, {
@@ -309,7 +309,7 @@ const parts: OrganPartDef[] = [
     fn: b('Sympathetic relay for the midgut organs.', '中腸器官的交感神經中繼站。'),
   }, {quizSystem: 'nervous', side: 'left'}),
   nerve('Celiac plexus', '腹腔叢', {
-    loc: b('A dense network around the root of the celiac trunk, joining the two celiac ganglia; it continues along the branches of the trunk. Built here as schematic strands.', '環繞腹腔動脈幹根部、連接兩側腹腔神經節的密集神經網，並沿動脈幹的分支延伸。這裡是示意纖維。'),
+    loc: b('A dense network around the root of the celiac trunk, joining the two celiac ganglia; it continues along the branches of the trunk. Built here as schematic strands.', '環繞腹腔幹根部、連接兩側腹腔神經節的密集神經網，並沿動脈幹的分支延伸。這裡是示意纖維。'),
     contents: b('Sympathetic fibres from the greater and lesser splanchnic nerves and parasympathetic fibres from the vagal trunks (mainly the posterior one).', '來自大、小內臟神經的交感纖維，以及來自迷走神經幹（主要是後幹）的副交感纖維。'),
   }, {schematic: true}),
   nerve('Superior mesenteric plexus', '上腸繫膜叢', {
@@ -335,7 +335,7 @@ const parts: OrganPartDef[] = [
 
   // ---- lymph and peritoneal ligaments (card only)
   part('Celiac nodes', 'Celiac nodes', '腹腔淋巴結', 'lymph', '#9fb8a0', {
-    loc: b('Around the root of the celiac trunk.', '位在腹腔動脈幹根部周圍。'),
+    loc: b('Around the root of the celiac trunk.', '位在腹腔幹根部周圍。'),
     course: b('They receive lymph from the nodes along the branches of the trunk (including the pancreaticosplenic and pancreaticoduodenal nodes) and drain into the intestinal trunk and the cisterna chyli.', '接收沿動脈幹分支分布的淋巴結（包括胰脾淋巴結、胰十二指腸淋巴結）的淋巴，再注入腸幹與乳糜池。'),
   }, {cardOnly: true, quizSystem: 'viscera'}),
   part('Superior mesenteric nodes', 'Superior mesenteric nodes', '上腸繫膜淋巴結', 'lymph', '#9fb8a0', {
@@ -353,7 +353,7 @@ const parts: OrganPartDef[] = [
 
   // ---- related muscle and ligament
   part('Suspensory muscle of duodenum', 'Suspensory ligament of duodenum (ligament of Treitz)', '十二指腸懸韌帶（屈氏韌帶）', 'muscles', '#b8695c', {
-    course: b('A slender band of fibrous tissue and smooth muscle from the right crus of the diaphragm, beside the celiac trunk, down behind the pancreas and splenic vein to the duodenojejunal flexure. Built here as a schematic band.', '由腹腔動脈幹旁的右橫膈腳發出、含纖維與平滑肌的細帶，經胰臟與脾靜脈後方下行，到十二指腸空腸彎曲。這裡是示意帶。'),
+    course: b('A slender band of fibrous tissue and smooth muscle from the right crus of the diaphragm, beside the celiac trunk, down behind the pancreas and splenic vein to the duodenojejunal flexure. Built here as a schematic band.', '由腹腔幹旁的右橫膈腳發出、含纖維與平滑肌的細帶，經胰臟與脾靜脈後方下行，到十二指腸空腸彎曲。這裡是示意帶。'),
     fn: b('It holds up the duodenojejunal flexure and is thought to widen the angle there, helping contents to pass on into the jejunum.', '吊住十二指腸空腸彎曲，並被認為能加大該處的角度，幫助內容物進入空腸。'),
     note: b('It marks the boundary between the upper and lower gastrointestinal tract for bleeding.', '是臨床上區分上、下消化道出血的界線。'),
   }, {schematic: true, quizSystem: 'viscera'}),

@@ -33,6 +33,7 @@ yarn-error.log*
 .vercel
 next-env.d.ts
 /dist/
+/dist-cf/
 /.wrangler/
 /outputs/
 /work/
@@ -88,3 +89,6 @@ next-env.d.ts
 
 # step cache (scripts/step-cache.mjs): kept by CI with actions/cache, never committed
 /.step-cache/
+
+# Blood-flow centrelines, built from the meshes and scripts/blood-flow/data before dev/build
+/public/models/blood-flow/

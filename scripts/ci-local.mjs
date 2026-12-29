@@ -1,4 +1,4 @@
-// Runs the `build` job of .github/workflows/deploy-preview.yml on this machine, step for step and in the same order (the `run:` lines are read from the workflow, so this cannot drift from CI):
+// Runs the jobs of .github/workflows/deploy-preview.yml (check, motion, vessels, site) on this machine, one after another and in the same order (the `run:` lines are read from the workflow, so this cannot drift from CI; the shards of `check` become the full `npm run check`, see workflowSteps):
 // npm run check, check:motion, check:vessels, check:vessels:accept, build --base /MJ_anatomy/. Run it, and have it pass, before every push (CLAUDE.md).
 //   npm run ci:local [-- --from=<number|text>] [-- --with-install] [-- --list]
 //   --list           print the numbered steps and exit
@@ -14,16 +14,25 @@ import {fileURLToPath} from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const flag = n => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 
-export function workflowSteps(file = path.join(root, '.github/workflows/deploy-preview.yml'), job = 'build') {
+/** The commands of the parallel jobs, in the order CI's pieces are laid out: one machine runs them one after another. CI cuts `npm run check` into shards (`--shard=i/n`, every shard with the shared generators) and lets each other job make the
+ * generated files first (`--prepare`); on one machine the full `npm run check` already runs every step of every shard once and makes the generated files, so a shard line becomes the full check and a prepare line is dropped.
+ * A `run:` line that is neither of these is taken as it is. */
+export const PARALLEL_JOBS = ['check', 'motion', 'vessels', 'site'];
+export function workflowSteps(file = path.join(root, '.github/workflows/deploy-preview.yml'), jobs = PARALLEL_JOBS) {
   const lines = fs.readFileSync(file, 'utf8').split('\n'), steps = [];
-  let inJob = false;
+  let job = '';
   for (const line of lines) {
-    if (/^ {2}[\w-]+:\s*$/.test(line)) inJob = line.trim() === `${job}:`;
-    if (!inJob) continue;
+    if (/^ {2}[\w-]+:\s*$/.test(line)) job = line.trim().slice(0, -1);
+    if (!jobs.includes(job)) continue;
     const m = line.match(/^\s+- run:\s*(.*)$/);
-    if (m) { if (/^[|>]/.test(m[1])) throw new Error('ci-local: multi-line `run:` steps are not supported, put the commands in a script'); steps.push(m[1].trim()); }
+    if (!m) continue;
+    if (/^[|>]/.test(m[1])) throw new Error('ci-local: multi-line `run:` steps are not supported, put the commands in a script');
+    let cmd = m[1].trim();
+    if (/^npm run check -- --prepare$/.test(cmd)) continue;
+    if (/^npm run check -- --shard=.+$/.test(cmd)) cmd = 'npm run check';
+    if (!steps.includes(cmd)) steps.push(cmd);
   }
-  if (!steps.length) throw new Error(`ci-local: no run steps found for job ${job}`);
+  if (!steps.length) throw new Error(`ci-local: no run steps found for the jobs ${jobs.join(', ')}`);
   return steps;
 }
 

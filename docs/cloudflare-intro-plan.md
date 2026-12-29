@@ -9,7 +9,7 @@
 在現有 Deploy workflow（`.github/workflows/deploy-preview.yml`，不新增 workflow）的 `build` job，`upload-pages-artifact` 之後加幾個步驟（不改任何現有步驟，也不改 GitHub Pages 的 `deploy` job）：
 
 1. **產生 Cloudflare 版輸出**（同一個 job，沿用已經檢查通過、已生成的資料，不重跑 `prepare-*`）：
-   `npx vite build --base /app/ --outDir dist-cf/app --emptyOutDir`
+   `npx vite build --base /app/ --outDir ../dist-cf/app --emptyOutDir`
    直接呼叫 vite，所以不會觸發 `prebuild`／`postbuild`；生成檔在前面 `npm run check` 與 `npm run build` 時已經準備好。第二次 vite build 約 4–5 分鐘。
 2. **組版**：`node scripts/cloudflare-layout.mjs`：把介紹頁 `cloudflare/index.html` 複製成 `dist-cf/index.html`、放 `favicon.svg`、寫 `dist-cf/_redirects`（`/app /app/ 301`）。
 3. **檢查**（不放寬任何規則）：`check-no-notes.mjs` 與 `check-deploy-content.mjs` 各加一個選用參數指定要掃的資料夾（預設仍是 `dist`，不給參數時行為與現在完全相同），對 `dist-cf` 再跑一次；另外量**檔案總數與最大檔案**（見第 4 節），只印數字。
@@ -72,7 +72,7 @@ dist-cf/
 
 ```
 npm run build -- --base /MJ_anatomy/               # 與 CI 相同（GitHub Pages 版）
-npx vite build --base /app/ --outDir dist-cf/app --emptyOutDir
+npx vite build --base /app/ --outDir ../dist-cf/app --emptyOutDir
 node scripts/cloudflare-layout.mjs
 python3 -m http.server 8080 -d dist-cf
 # 瀏覽 http://localhost:8080/        → 介紹頁

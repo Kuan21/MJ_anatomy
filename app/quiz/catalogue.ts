@@ -1,4 +1,5 @@
 import {scopeOf} from '../mj-scope';
+import {groupOn, isGroupedRegion} from './extended-groups';
 import {TENDON_OWNERS} from '../mj-tendon-owners';
 import type {BrainLayer} from './brain';
 import {headNeckSection, type HeadNeckLayer} from './headneck';
@@ -135,6 +136,8 @@ export function categoryOf(structure: {name: string; system: QuizSystem}): QuizC
     if (LIGAMENT_NAME.test(structure.name) && !/tensor fasciae|membranous/i.test(structure.name)) return 'ligament';
   }
   if (structure.system === 'respiratory' && /ligament/i.test(structure.name)) return 'ligament';
+  // the choroid plexus is a tissue of the ventricles, not a nerve: it is an organ structure (taught with the ventricles)
+  if (structure.system === 'nervous' && /choroid plexus/i.test(structure.name)) return 'organ';
   // head and neck: the ligaments, membranes, raphes and aponeurosis among the organ structures (stylohyoid ligament, thyrohyoid membrane, pharyngeal raphe, epicranial aponeurosis…); the check and suspensory ligaments of the eye too
   if (structure.system === 'headorgan' && LIGAMENT_NAME.test(structure.name)) return 'ligament';
   // eye model: the check ligaments, the suspensory ligament of the lens and the common tendinous ring
@@ -230,7 +233,7 @@ const BRAIN_SECTIONS: QuizSectionDef[] = [
 QUIZ_REGIONS.brain = {
   id: 'brain', group: 'organ', label: '腦', english: 'Brain', tag: '腦篇', file: 'quiz-brain.json', hash: '#/quiz/brain', atlasHash: '#/organ/brain',
   headline: ['看名稱，', '點出位置。'], description: ['由大腦皮質、深部核團、腦室、白質纖維束、腦幹與小腦，到腦神經根與腦血管，在 3D 腦模型上練習辨認。', '每答一題，立即顯示正確位置與資料卡。'],
-  scope: '採用腦部詳細模型。題目只涵蓋模型中真正有的網格：腦膜、顱外的腦神經分支與主站畫面上的示意形狀不出題。題目是深部構造（基底核、視丘、腦室、白質纖維束、腦幹核團、海馬）時，大腦皮質、小腦與包覆的大塊構造會改為淡色半透明，穿過該構造的纖維束也一併淡化，目標可以直接看見並點選；腦葉的內側面請改選單側，再用「內側面」視角觀看。',
+  scope: '採用腦部詳細模型。題目只涵蓋模型中真正有的網格：腦膜、顱外的腦神經分支與圖譜畫面上的示意形狀不出題。題目是深部構造（基底核、視丘、腦室、白質纖維束、腦幹核團、海馬）時，大腦皮質、小腦與包覆的大塊構造會改為淡色半透明，穿過該構造的纖維束也一併淡化，目標可以直接看見並點選；腦葉的內側面請改選單側，再用「內側面」視角觀看。',
   defaultView: 'side', defaultSide: 'right', systems: ['brain', 'nervous', 'arterial', 'venous'],
   frame: {x: .08, z: [-.11, .1]}, sections: BRAIN_SECTIONS,
 };
@@ -284,7 +287,7 @@ const HEAD_NECK_SECTIONS: QuizSectionDef[] = [
 QUIZ_REGIONS['head-neck'] = {
   id: 'head-neck', label: '頭頸', english: 'Head and neck', tag: '頭頸篇', file: 'quiz-head-neck.json', hash: '#/quiz/head-neck', atlasHash: '#/atlas/whole',
   headline: ['看名稱，', '點出位置。'], description: ['由顱骨、面部與頸部肌肉、腦神經，到頭頸血管與眼、口、喉的構造，在 3D 模型上練習辨認。', '每答一題，立即顯示正確位置與資料卡。'],
-  scope: '採用現有圖譜的固定解剖姿勢，預設由前方觀看。題目只涵蓋主站已有的頭頸構造；腦的構造另有獨立的「腦」Quiz，這裡不重複。模型沒有的構造（例如顏面動脈、腮腺、甲狀腺）不會出題。眼球內部的構造（水晶體、虹膜、玻璃體等）題目開始時，外層的鞏膜與角膜會變成淡色半透明。',
+  scope: '採用現有圖譜的固定解剖姿勢，預設由前方觀看。題目只涵蓋圖譜已有的頭頸構造；腦的構造另有獨立的「腦」Quiz，這裡不重複。模型沒有的構造不會出題。眼球內部的構造（水晶體、虹膜、玻璃體等）題目開始時，外層的鞏膜與角膜會變成淡色半透明。',
   defaultView: 'front', defaultSide: 'right', systems: ['skeletal', 'muscular', 'nervous', 'arterial', 'venous', 'headorgan', 'joint', 'space'],
   frame: {x: .11, z: [-.12, .1]}, sections: HEAD_NECK_SECTIONS,
 };
@@ -315,7 +318,7 @@ const ABDOMEN_SECTIONS: QuizSectionDef[] = [
 QUIZ_REGIONS.abdomen = {
   id: 'abdomen', group: 'region', label: '腹部', english: 'Abdomen', tag: '腹部篇', file: 'quiz-abdomen.json', hash: '#/quiz/abdomen', atlasHash: '#/atlas/whole',
   headline: ['看名稱，', '點出位置。'], description: ['由腹壁、胃腸與腹膜、肝膽胰脾，到腎與後腹壁、腹部血管與神經，在 3D 模型上練習辨認。', '每答一題，立即顯示正確位置與資料卡。'],
-  scope: '採用現有圖譜的固定解剖姿勢，預設由前方觀看。題目只涵蓋主站腹部已有模型的構造；肝實質、膽道樹、胰實質與腎內血管等器官內部構造，由各器官的詳細模式 Quiz 出題，這裡不重複。模型沒有的構造（例如大網膜、小網膜、肝整體、食道腹段、腹股溝管）不會出題。題目是較深層的內臟（胰、十二指腸、腎、腎上腺、輸尿管）時，位於它前方的內臟會變成淡淡的玻璃。',
+  scope: '採用現有圖譜的固定解剖姿勢，預設由前方觀看。題目只涵蓋圖譜腹部已有模型的構造；肝實質、膽道樹、胰實質與腎內血管等器官內部構造，由各器官的詳細模式 Quiz 出題，這裡不重複。模型沒有的構造（例如大網膜、小網膜、肝整體、食道腹段、腹股溝管）不會出題。題目是較深層的內臟（胰、十二指腸、腎、腎上腺、輸尿管）時，位於它前方的內臟會變成淡淡的玻璃。',
   defaultView: 'front', defaultSide: 'both', systems: ['skeletal', 'muscular', 'nervous', 'arterial', 'venous', 'trunkorgan'],
   frame: {x: .2, z: [-.12, .14]}, sections: ABDOMEN_SECTIONS,
 };
@@ -333,7 +336,7 @@ const PELVIS_SECTIONS: QuizSectionDef[] = [
 QUIZ_REGIONS.pelvis = {
   id: 'pelvis', group: 'region', label: '骨盆與會陰', english: 'Pelvis and perineum', tag: '骨盆與會陰篇', file: 'quiz-pelvis.json', hash: '#/quiz/pelvis', atlasHash: '#/atlas/whole',
   headline: ['看名稱，', '點出位置。'], description: ['由骨盆骨與韌帶、盆底肌、盆腔血管與神經，到男女生殖器官、泌尿與直腸，在 3D 模型上練習辨認。', '每答一題，立即顯示正確位置與資料卡。'],
-  scope: '採用現有圖譜的固定解剖姿勢，預設由前方觀看。題目只涵蓋主站骨盆與會陰已有模型的構造，模型沒有的構造（例如會陰膜、會陰體、陰囊、大小陰唇）不會出題。男性與女性的構造各自畫在對應性別的骨盆上：題目是男性構造（前列腺、精囊、睪丸、陰莖等）時畫男性骨盆，是女性構造（子宮、卵巢、陰道、陰蒂等）時畫女性骨盆，不會同時出現另一性別的構造；兩性共有的構造（髖骨、盆底肌、血管等）用男性骨盆。題目是較深層的內臟時，位於它前方的內臟變成淡淡的玻璃。',
+  scope: '採用現有圖譜的固定解剖姿勢，預設由前方觀看。題目只涵蓋圖譜骨盆與會陰已有模型的構造，模型沒有的構造（例如會陰膜、會陰體、陰囊、大小陰唇）不會出題。男性與女性的構造各自畫在對應性別的骨盆上：題目是男性構造（前列腺、精囊、睪丸、陰莖等）時畫男性骨盆，是女性構造（子宮、卵巢、陰道、陰蒂等）時畫女性骨盆，不會同時出現另一性別的構造；兩性共有的構造（髖骨、盆底肌、血管等）用男性骨盆。題目是較深層的內臟時，位於它前方的內臟變成淡淡的玻璃。',
   defaultView: 'front', defaultSide: 'both', systems: ['skeletal', 'muscular', 'nervous', 'arterial', 'venous', 'joint', 'trunkorgan'],
   frame: {x: .2, z: [-.1, .13]}, sections: PELVIS_SECTIONS,
 };
@@ -451,6 +454,8 @@ export interface QuizSettings {
   scope?: 'all' | 'summary';
   /** 「延伸範圍」: also ask the structures of a region that are outside its default range (see extendedOnly); off by default. */
   extended?: boolean;
+  /** 頭、頸的「延伸範圍」分組（app/quiz/extended-groups.ts）：打開的組別，其延伸結構也出題；沒有（預設）＝只出預設範圍。 */
+  extendedGroups?: string[];
   count: number;
 }
 
@@ -699,7 +704,7 @@ export const EXTENDED_NOTE: Partial<Record<QuizRegionId, string>> = {eye: '眼�
 /** Does any structure of the catalogue need 「延伸範圍」? (the choosers show the switch only then) */
 export const extendedCount = (catalogue: QuizCatalogue) => catalogue.structures.filter(s => !s.contextOnly && extendedOnly(s, catalogue.region)).length;
 export function questionPool(catalogue: QuizCatalogue, settings: QuizSettings, level: 1 | 3 = 1): QuizStructure[] {
-  return catalogue.structures.filter(s => askedAtLevel(s, level) && (settings.extended || !extendedOnly(s, catalogue.region)) && (settings.scope !== 'summary' || inSummary(s, catalogue.region)) && (settings.categories ? settings.categories.includes(categoryOf(s)) : settings.systems.includes(s.system)) && s.sections.length > 0
+  return catalogue.structures.filter(s => askedAtLevel(s, level) && (settings.extended || !extendedOnly(s, catalogue.region) || (isGroupedRegion(catalogue.region) && groupOn(s, settings.extendedGroups))) && (settings.scope !== 'summary' || inSummary(s, catalogue.region)) && (settings.categories ? settings.categories.includes(categoryOf(s)) : settings.systems.includes(s.system)) && s.sections.length > 0
     && (settings.side === 'both' || s.side === 'midline' || settings.side === s.side)
     && (settings.sections?.length ? settings.sections.includes('all') || s.sections.some(x => settings.sections!.includes(x)) : settings.section === 'all' || s.sections.includes(settings.section)));
 }
@@ -741,7 +746,8 @@ export function sceneStructures(catalogue: QuizCatalogue, target: QuizStructure,
 
 /** A reduced scene for the questions where nothing is picked (學習「認識」步驟、模擬考試): the target, every bone (when the target is not a bone) and the `count` structures nearest to the target.
  * The far faint structures are neither loaded nor drawn, which is most of the triangles of a question. */
-export interface SceneFocus {count: number}
+/** `keep`: ids that stay in the scene whatever their distance (the structures of a chapter during the anatomy tour of 學習「按章節」, so each one can be shown in turn). */
+export interface SceneFocus {count: number; keep?: readonly string[]}
 /** 學習「認識」: 8 nearest. 模擬考試: 25 nearest (a real exam has plenty around the structure, so a station must not be easier than that). */
 export const FOCUS_COUNT_LEARN = 8, FOCUS_COUNT_EXAM = 25;
 /** Gap between the bounding boxes of two structures (0 when they overlap), the centre distance breaks a tie. */
@@ -751,7 +757,8 @@ const centreGap = (a: QuizStructure, b: QuizStructure) => Math.hypot(...[0, 1, 2
 export function focusStructures(scene: QuizStructure[], target: QuizStructure, focus: SceneFocus, always: (s: QuizStructure) => boolean = () => false): QuizStructure[] {
   // a space is drawn as its boundary and its neighbourhood already (sceneStructures); leave it whole
   if (target.space) return scene;
-  const fixed = (s: QuizStructure) => s.id === target.id || always(s) || (s.system === 'skeletal' && target.system !== 'skeletal');
+  const keep = focus.keep ? new Set(focus.keep) : undefined;
+  const fixed = (s: QuizStructure) => s.id === target.id || always(s) || !!keep?.has(s.id) || (s.system === 'skeletal' && target.system !== 'skeletal');
   const near = new Set(scene.filter(s => !fixed(s)).sort((a, b) => boxGap(a, target) - boxGap(b, target) || centreGap(a, target) - centreGap(b, target) || (a.id < b.id ? -1 : 1))
     .slice(0, focus.count).map(s => s.id));
   return scene.filter(s => fixed(s) || near.has(s.id));

@@ -1,7 +1,7 @@
 import * as T from 'three';
 
 /**
- * "Is the selected structure on screen?" for the info-card hint (不在目前視野，按 Focus 查看).
+ * "Is the selected structure on screen?" for the info-card hint (不在目前視野，按「Focus 放大」查看).
  *
  * The answer comes from the structure's own geometry, never from its bounding box: points are sampled ON the posed mesh
  * (vertices at the displayed pose), each point is tested against the camera frustum and the part of the canvas the info card

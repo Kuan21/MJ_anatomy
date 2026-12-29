@@ -45,7 +45,7 @@ const parts: OrganPartDef[] = [
   }),
   region(2, 'Epigastric region', 'Epigastric region', '上腹部（心窩區）', {
     loc: b('Upper middle region: between the two midclavicular lines, above the subcostal plane, below the xiphoid process and costal margins.', '上中區：兩條鎖骨中線之間、肋下平面以上，位在劍突與肋緣下方。'),
-    contents: b('Left lobe of the liver, the stomach (body and pyloric part), the first part of the duodenum, the pancreas, the abdominal aorta with the coeliac trunk, and the adrenal glands behind.', '肝左葉、胃（胃體與幽門部）、十二指腸第一部、胰、腹主動脈與腹腔動脈幹，後方有腎上腺。'),
+    contents: b('Left lobe of the liver, the stomach (body and pyloric part), the first part of the duodenum, the pancreas, the abdominal aorta with the celiac trunk, and the adrenal glands behind.', '肝左葉、胃（胃體與幽門部）、十二指腸第一部、胰、腹主動脈與腹腔幹，後方有腎上腺。'),
     note: b('Pain from foregut organs (stomach, duodenum, liver, gallbladder, pancreas) is first felt here.', '前腸器官（胃、十二指腸、肝、膽囊、胰）的疼痛最初在此處感到。'),
   }),
   region(3, 'Left hypochondriac region', 'Left hypochondriac region', '左季肋區', {

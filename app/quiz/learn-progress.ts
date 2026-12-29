@@ -68,6 +68,23 @@ export function mapOf(lessons: Lesson[], keyOf: (l: Pick<Lesson, 'key'>) => stri
   for (const l of lessons) {const group = l.chapter?.id ?? l.category; groups.set(group, [...(groups.get(group) ?? []), l]);}
   return [...groups.entries()].map(([category, items]) => ({category, items: items.map((lesson, i) => ({lesson, state: stateOf(items, i, keyOf, progress, unlockAll)}))}));
 }
+/** 「繼續上次的關卡」: the lesson that was opened last on this map (by kind or by chapter, each remembers its own) is where the learner goes on. A lesson that was passed since leads to the next open lesson of the map, one that is
+ * locked or no longer on the map to nothing (the button is not shown). `map` is what mapOf returns. */
+const LAST = (region: string, mode: string) => `mj-learn-last:${region}:${mode}`;
+export function loadLast(region: string, mode: string, store: Pick<Storage, 'getItem'> | null = defaultStoreOf()): string | null {
+  try {const v = store?.getItem(LAST(region, mode)); return v && typeof v === 'string' ? v : null;} catch {return null;}
+}
+export function saveLast(region: string, mode: string, key: string, store: Pick<Storage, 'setItem'> | null = defaultStoreOf()) {
+  try {store?.setItem(LAST(region, mode), key);} catch {/* not remembered */}
+}
+export function continueLesson<L extends {key: string}>(map: {items: {lesson: L; state: LessonState}[]}[], last: string | null): {lesson: L; state: LessonState} | undefined {
+  if (!last) return undefined;
+  const flat = map.flatMap(g => g.items), at = flat.findIndex(i => i.lesson.key === last);
+  if (at < 0) return undefined;
+  if (flat[at].state === 'current') return flat[at];
+  if (flat[at].state === 'locked') return undefined;
+  return flat.slice(at + 1).find(i => i.state === 'current');
+}
 /** The structures of a lesson that the learner got wrong in the Quiz, the pass test or the mock exam and has not answered correctly since. */
 export const needReview = (ids: string[], flagged: Set<string>) => ids.filter(id => flagged.has(id));
 
@@ -93,6 +110,37 @@ export function migrateOnce(region: string, progress: ProgressMap, run: () => Pr
     const next = Object.keys(progress).length ? run() : progress;
     if (next !== progress) saveProgress(region, next, store);
     store.setItem(PAIR_MARK(region), '1');
+    return next;
+  } catch {return progress;}
+}
+
+const GROUP_MARK = (region: string, scope: string) => `mj-learn-groups:${region}:${scope}`;
+/** The map by kind of a region was recut into anatomical groups (app/quiz/lesson-groups.ts). Progress saved for the old cut (by position) is carried over by item name once per scope (a mark is saved): a lesson of the new cut is passed
+ * when at least PASS_RATE of its items were in passed lessons of the old cut. A new lesson that already has progress (from the older migration of left–right pairs) keeps it. Pure apart from the store. */
+export function migrateGroupsOnce(region: string, scope: string, progress: ProgressMap, run: () => ProgressMap, newKeys: string[], store: Store | null = defaultStore()): ProgressMap {
+  try {
+    if (!store || store.getItem(GROUP_MARK(region, scope))) return progress;
+    let next = progress;
+    if (Object.keys(progress).length) {
+      next = run();
+      for (const k of newKeys) if (progress[k]) next[k] = progress[k];
+      saveProgress(region, next, store);
+    }
+    store.setItem(GROUP_MARK(region, scope), '1');
+    return next;
+  } catch {return progress;}
+}
+
+const GROUP_MARK2 = (region: string, scope: string) => `mj-learn-groups2:${region}:${scope}`;
+/** The groups were recut once more (the second cut, after the first shipped): a device that already carried its progress over to the FIRST cut (its mark is set) carries it over again, by item name, from the first cut's lessons (`run` rebuilds them from
+ * lesson-groups-v1.ts) to the current ones, so a lesson passed in the first cut stays passed; a lesson of the current cut whose key did not change but whose items did is judged by its items too. A device that never used the groups is not touched here
+ * (migrateGroupsOnce carries its position-cut progress). Runs once per scope (a mark is saved). Pure apart from the store. */
+export function migrateGroupsV2Once(region: string, scope: string, progress: ProgressMap, run: () => ProgressMap, store: Store | null = defaultStore()): ProgressMap {
+  try {
+    if (!store || store.getItem(GROUP_MARK2(region, scope))) return progress;
+    let next = progress;
+    if (store.getItem(GROUP_MARK(region, scope)) && Object.keys(progress).length) {next = run(); saveProgress(region, next, store);}
+    store.setItem(GROUP_MARK2(region, scope), '1');
     return next;
   } catch {return progress;}
 }

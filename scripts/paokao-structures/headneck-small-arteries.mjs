@@ -7,7 +7,7 @@
 //   Tonsillar branch: from the facial artery a little further on, up on the outside of the superior constrictor, then through it to the lateral surface of the palatine tonsil.
 // The two facial branches start inside the facial artery as drawn by eca-branches.mjs, so the junction has no gap; bones and laryngeal cartilages are never entered (the same relaxation).
 import {sub, add, mul, unit, len} from '../lib/paokao-util.mjs';
-import {BRANCHES, SIDES, SOLIDS, buildBranches, spline, relax, roundTube, SIDES_OF_TUBE} from './eca-branches.mjs';
+import {BRANCHES, SIDES, SOLIDS, buildBranches, spline, relax, roundTube, SIDES_OF_TUBE, upstreamOf} from './eca-branches.mjs';
 
 const NOTE = ['Schematic vessel: its course follows the standard description and it starts from its parent artery as drawn here; calibre and the smallest twigs are typical values.', '示意血管：走向依標準解剖描述，由本站畫出的母動脈發出；管徑為典型值，最細小的分支未畫出。'];
 const VERTEBRAE = ['Axis', 'Third cervical vertebra', 'Fourth cervical vertebra', 'Fifth cervical vertebra', 'Sixth cervical vertebra', 'Seventh cervical vertebra'];
@@ -42,7 +42,7 @@ export default function headneckSmallArteries(U) {
     buildBranches(U, S, FACIAL_BRANCHES, built, ORIGINS, [`${S.w} lateral plate of pterygoid process`, `${S.w} medial plate of pterygoid process`]);
     for (const def of FACIAL_BRANCHES) {
       const {path, r0, r1, flare} = built[def.key];
-      out.push({name: `${S.w} ${def.en}`, zh: `${S.zh}${def.zh}`, system: 'arterial', kind: 'artery', parent: `External carotid artery.${S.s}`,   // as the other branches of eca-branches.mjs: the external carotid artery is drawn at load time, not a structure of the table, so no path is listed above it
+      out.push({name: `${S.w} ${def.en}`, zh: `${S.zh}${def.zh}`, system: 'arterial', kind: 'artery', parent: upstreamOf(S, def.key, ORIGINS),   // the facial artery, which both branches leave (eca-branches.mjs upstreamOf)
         geometry: [roundTube(path, r0, r1, SIDES_OF_TUBE, flare)], cap: 1e9, card: def.card, refs: [], note: NOTE});
     }
     // ascending cervical artery: the first ring sits inside the inferior thyroid artery (the centre of its cross-section at originY)

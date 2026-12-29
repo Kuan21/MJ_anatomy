@@ -264,6 +264,9 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .lesson-card small{display:block;font-size:10px;color:var(--quiz-muted);margin-top:2px}
 .lesson-card em{display:block;font-style:normal;font-size:12px;color:var(--quiz-muted);margin-top:5px;line-height:1.6}
 .quiz-app .lesson-review{border-color:#e7c768;background:#fffaf0}
+.quiz-app .lesson-resume{border-color:#8fb7dd;background:#f3f8fd}
+.quiz-app .lesson-daily{border-color:#9fd2bd;background:#f6fbf8}
+.quiz-app .lesson-daily[data-done="true"]{border-color:var(--quiz-line);background:#ffffffcc}
 .quiz-app .lesson-review[data-due="0"]{border-color:var(--quiz-line);background:#ffffffcc}
 .lesson-card-actions{display:flex;align-items:center;gap:6px;flex:none}
 .quiz-app .lesson-mistakes{background:#fbf3e6;border-color:#ecd9b5}
@@ -314,8 +317,8 @@ button.quiz-review-item:hover{background:#f4f7f9}
   .lesson-hub{padding:26px 16px 50px}
   .lesson-grid{grid-template-columns:1fr}
   .lesson-card{padding:13px 14px}
-  .lesson-review,.lesson-mistakes{flex-wrap:wrap}
-  .lesson-review .quiz-primary{width:100%}
+  .lesson-review,.lesson-resume,.lesson-daily,.lesson-mistakes{flex-wrap:wrap}
+  .lesson-review .quiz-primary,.lesson-resume .quiz-primary,.lesson-daily .quiz-primary{width:100%}
   .is-lesson .lesson-rounds{margin-bottom:8px}
   .is-lesson .lesson-rounds li{padding:3px 2px;font-size:10px}
   .is-lesson .lesson-hint{padding:8px 11px}
@@ -400,7 +403,10 @@ button.quiz-review-item:hover{background:#f4f7f9}
   .is-exam .quiz-name-form label small{display:none}
 }
 /* the learning and exam play screens fill the window like the Quiz play screen (the header on top, the 3D stage and the question card below) */
-.learn-app:has(> .quiz-play-layout),.exam-app{height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.learn-app:has(> .quiz-play-layout),.zoom-guess:has(> .quiz-play-layout),.exam-app{height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+
+/* 拉近猜：階段文字不換行 */
+.zoom-stage{white-space:nowrap}
 
 /* background loading of the rest of a question's structures: a small chip, never a cover over the model */
 .quiz-loading-chip{position:absolute;left:14px;bottom:36px;z-index:3;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#ffffffd9;border:1px solid var(--quiz-line);font-size:11px;color:var(--quiz-muted);pointer-events:none}
@@ -724,3 +730,54 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .setup-extended-note{font-size:12px;color:var(--quiz-muted);margin:6px 0 0}
 /* 學習地圖：按類型／按章節 切換 */
 .learn-map-mode{max-width:320px;margin:12px 0 4px}
+
+/* 學習「按章節」解剖導覽 */
+.tour-label{position:absolute;left:12px;bottom:46px;z-index:3;display:flex;flex-direction:column;gap:2px;max-width:min(70%,420px);padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.92);box-shadow:0 1px 6px rgba(32,36,43,.15);pointer-events:none}
+.tour-label small{color:var(--quiz-muted);font-size:11px}
+.tour-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%}
+.tour-controls .quiz-text-button{margin-left:auto}
+.learn-tour-toggle{margin:6px 0 0}
+
+/* 我要溫 (app/quiz/review-page.tsx) */
+.review-hub-page .review-region{display:flex;flex-direction:column;gap:14px;margin-bottom:16px}
+.review-hub-page .review-region-head,.review-hub-page .review-group-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.review-hub-page .review-region-head h2{font-size:18px;margin:0;flex:1 1 auto}
+.review-hub-page .review-group-head h3{font-size:15px;margin:0;flex:1 1 auto}
+.review-hub-page h2 small,.review-hub-page h3 small{display:block;font-size:11px;font-weight:400;color:var(--quiz-muted,#6b7280)}
+.review-hub-page .review-count{font-size:13px;color:var(--quiz-muted,#6b7280)}
+.quiz-app.review-hub-page a.review-start{justify-content:center;text-align:center;text-decoration:none;color:#fff;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.review-hub-page .review-group{border-top:1px solid var(--quiz-line);padding-top:12px}
+.review-hub-page .review-names{display:flex;flex-wrap:wrap;gap:6px 8px;list-style:none;margin:10px 0 0;padding:0}
+.review-hub-page .review-names li{font-size:13px;padding:4px 10px;border:1px solid var(--quiz-line);border-radius:999px;display:flex;gap:6px;align-items:baseline}
+.review-hub-page .review-names small{font-size:11px;color:var(--quiz-muted,#6b7280)}
+.review-hub-page .review-empty p{margin:0;font-size:14px}
+@media (max-width:640px){.review-hub-page .review-start{flex:1 1 100%}}
+/* 頭、頸「包括延伸範圍」的分組：一個欄位下五個勾選，預設全關 */
+.setup-extended-groups{margin:10px 0 2px;padding:0;border:0;min-width:0;display:grid;gap:2px}
+.setup-extended-groups>legend{padding:0;font-size:12px;font-weight:700}
+.setup-extended-groups>legend small{margin-left:6px;font-size:11px;font-weight:400;color:var(--quiz-muted,#6b6b6b)}
+.quiz-setup-scopecard>.setup-extended-groups{flex:none}
+.setup-extended-groups{margin-top:16px}
+.setup-extended-groups .setup-extended{padding-top:0;margin:0}
+.quiz-app .quiz-back{flex:none}.quiz-app .quiz-back>span{white-space:nowrap}
+@media(max-width:380px){.quiz-app .quiz-back>span{display:none}}
+/* 模擬考試：提示音開關（考試頂端；觸控範圍至少 44 px） */
+.exam-sound{display:inline-flex;align-items:center;gap:6px;min-height:44px;white-space:nowrap}
+.exam-sound[aria-pressed="false"]{opacity:.6}
+.exam-sound-setting{margin:6px 0}
+/* 學習「地區徽章」：地圖上的徽章與入口卡片上的小標籤 */
+.learn-badge{margin:6px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px}
+.learn-badge small{flex-basis:100%;font-size:11.5px;color:#7c8793}
+.learn-badge-chip{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:600;border:1px solid #1825362e;background:#fff;color:#44515f}
+.learn-badge .learn-badge-chip{margin-left:0}
+[data-badge="bronze"].learn-badge-chip,.learn-badge[data-badge="bronze"] .learn-badge-chip{background:#f6e7d8;border-color:#d7a679;color:#7a4a1f}
+[data-badge="silver"].learn-badge-chip,.learn-badge[data-badge="silver"] .learn-badge-chip{background:#eceff2;border-color:#aab4be;color:#46525e}
+[data-badge="gold"].learn-badge-chip,.learn-badge[data-badge="gold"] .learn-badge-chip{background:#fbf0c9;border-color:#d9b84a;color:#7a5d0d}
+/* 模擬考試「計時挑戰」 */
+.exam-challenge-row{display:flex;flex-wrap:wrap;gap:8px}
+.exam-challenge{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:44px;padding:8px 12px;text-align:left}
+.exam-challenge small,.exam-challenge em{font-size:11.5px;font-style:normal;color:#66727f}
+.exam-challenge[aria-pressed="true"]{border-color:#1d3340;background:#d6e4ec;box-shadow:inset 0 0 0 2px #1d3340}
+.exam-challenge[aria-pressed="true"] b::before{content:"✓ "}
+.exam-challenge-result{margin:6px 0 10px;font-size:14px}
+.exam-challenge-result[data-record="true"]{color:#1d6b4a;font-weight:600}
