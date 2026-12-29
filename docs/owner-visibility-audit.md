@@ -54,7 +54,7 @@
 - 全部器官關閉：仍顯示 36 個網格（經過、沿著的構造）：C1 spinal nerve ×2；C2 spinal nerve ×2；C3 spinal nerve ×2；C4 spinal nerve ×2；C5 spinal nerve ×2；C6 spinal nerve ×2；C7 spinal nerve ×2；C8 spinal nerve ×2；dorsal ramus of C1 spinal nerve ×2；dorsal ramus of C2 spinal nerve ×2；dorsal ramus of C3 spinal nerve ×2；dorsal ramus of C4 spinal nerve ×2；dorsal ramus of C5 spinal nerve ×2；dorsal ramus of C6 spinal nerve ×2；dorsal ramus of C7 spinal nerve ×2；dorsal ramus of C8 spinal nerve ×2；dorsal ramus of thoracic spinal nerve ×2；posterior cutaneous branch of dorsal ramus of thoracic spinal nerve ×2
 - 肌肉關閉：肌腱、腱鞘與掌腱膜（跟著肌肉的）0 個網格；其餘結締組織中肌腱樣、筋膜樣、韌帶樣構造 30 個網格：Intervertebral disk；Intervertebral disk of axis；Intervertebral disk of eighth thoracic vertebra；Intervertebral disk of eleventh thoracic vertebra；Intervertebral disk of fifth cervical vertebra；Intervertebral disk of fifth lumbar vertebra；Intervertebral disk of fifth thoracic vertebra；Intervertebral disk of first lumbar vertebra；Intervertebral disk of first thoracic vertebra；Intervertebral disk of fourth cervical vertebra；Intervertebral disk of fourth lumbar vertebra；Intervertebral disk of fourth thoracic vertebra；Intervertebral disk of ninth thoracic vertebra；Intervertebral disk of second lumbar vertebra；Intervertebral disk of second thoracic vertebra；Intervertebral disk of seventh cervical vertebra；Intervertebral disk of seventh thoracic vertebra；Intervertebral disk of sixth cervical vertebra；Intervertebral disk of sixth thoracic vertebra；Intervertebral disk of tenth thoracic vertebra；Intervertebral disk of third cervical vertebra；Intervertebral disk of third lumbar vertebra；Intervertebral disk of third thoracic vertebra；Ligamentum flavum；denticulate ligament ×2；thoracolumbar fascia ×4
 
-## 腹腔 → 腹腔器官
+## 腹部 → 腹腔器官
 
 開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon、digestive、lymphatic；區域內血管與神經 153 個網格。
 
@@ -63,14 +63,14 @@
 - 全部器官關閉：仍顯示 42 個網格（經過、沿著的構造）：Abdominal aorta；Celiac artery ×2；Celiac trunk；Common hepatic artery ×2；Descending aorta；Hepatic artery proper ×2；Hepatic portal vein；Inferior mesenteric artery ×2；Inferior mesenteric vein；Inferior vena cava ×3；Pre-hepatic portal vein；Splenic artery ×6；Splenic vein；Superior mesenteric artery ×2；Superior mesenteric vein；Trunk of gastroduodenal artery；Trunk of hepatic artery ×2；Trunk of portal vein ×2；Trunk of superior mesenteric artery；celiac ganglion ×2；portal vein ×5；superior mesenteric ganglion ×2
 - 肌肉關閉：肌腱、腱鞘與掌腱膜（跟著肌肉的）0 個網格；其餘結締組織中肌腱樣、筋膜樣、韌帶樣構造 0 個網格
 
-## 腹腔 → 腹壁
+## 腹部 → 腹壁
 
 開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon；區域內血管與神經 26 個網格。
 
 - 全部器官關閉：仍顯示 26 個網格（經過、沿著的構造）：inferior epigastric artery ×4；inferior epigastric vein ×4；subcostal artery ×2；subcostal vein ×2；superficial circumflex iliac artery ×2；superficial circumflex iliac vein ×2；superficial epigastric artery ×2；superficial epigastric vein ×2；superior epigastric artery ×4；superior epigastric vein ×2
 - 肌肉關閉：肌腱、腱鞘與掌腱膜（跟著肌肉的）0 個網格；其餘結締組織中肌腱樣、筋膜樣、韌帶樣構造 3 個網格：inguinal ligament ×2；rectus sheath
 
-## 腹腔 → 後腹壁（腎、大血管）
+## 腹部 → 後腹壁（腎、大血管）
 
 開啟的系統：skeletal、muscular、arterial、venous、nervous、connective、tendon、urinary、endocrine、lymphatic、digestive；區域內血管與神經 154 個網格。
 
