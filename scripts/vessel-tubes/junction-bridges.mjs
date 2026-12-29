@@ -1,0 +1,153 @@
+// Junction bridges (腹部斷口): the vessels the blood-flow table (scripts/blood-flow/data/abdomen.json) lists as open, and the loose pieces of one vessel, get a round connector tube from their own open end
+// to the wall of the vessel they join, so the two meshes meet (within the 1 mm the vessel checks use) and the flow of the animation runs through. Nothing in the source meshes is moved.
+//   pair  {down, up}      the downstream vessel's open end nearest to `up` is joined to the wall of `up`
+//   self  {self}          every loose cluster of the vessel `self` (pieces that touch neither its own main cluster nor a neighbour named in `near`) is joined to the nearest wall of the others / of `near`
+// Each bridge is a Hermite curve from the end ring (leaving along the vessel's own axis) to a point just inside the target wall, tubed with the end radius (tapering a little), 12 sides. Pure geometry: the caller
+// (scripts/prepare-vessel-ends.mjs) adds the pieces to the vessel-ends stream as `<id>-END`, which belong to the downstream vessel. Lives in scripts/vessel-tubes/ (not scripts/lib/: the paokao step cache hashes all of scripts/lib/).
+import {tubeTips} from '../audit-vessel-ends.mjs';
+import {weldSurface, endFrame, bridgePath, sub, add, len, unit, dot} from '../lib/vessel-frames.mjs';
+import {tube} from '../lib/nerve-schematics.mjs';
+import {closestOnTri} from '../lib/heart-geom.mjs';
+
+export const TOUCH = .001, SIDES = 12;
+
+/** Triangle soup of the target meshes with a coarse cell grid, for nearest-point queries. */
+export class Soup {
+  constructor(meshes, cell = .004) {
+    this.cell = cell; this.tris = []; this.cells = new Map(); this.owner = [];
+    for (const m of meshes) for (let i = 0; i < m.idx.length; i += 3) {
+      const t = [0, 1, 2].map(k => [m.pos[m.idx[i + k] * 3], m.pos[m.idx[i + k] * 3 + 1], m.pos[m.idx[i + k] * 3 + 2]]), n = this.tris.length; this.tris.push(t); this.owner.push(m.id);
+      const lo = [0, 1, 2].map(a => Math.floor(Math.min(t[0][a], t[1][a], t[2][a]) / cell)), hi = [0, 1, 2].map(a => Math.floor(Math.max(t[0][a], t[1][a], t[2][a]) / cell));
+      for (let x = lo[0]; x <= hi[0]; x++) for (let y = lo[1]; y <= hi[1]; y++) for (let z = lo[2]; z <= hi[2]; z++) { const k = x + ',' + y + ',' + z; (this.cells.get(k) ?? this.cells.set(k, []).get(k)).push(n); }
+    }
+  }
+  /** nearest point on the soup within `max` (metres), or null */
+  nearest(p, max = .06) {
+    let best = null; const c = this.cell, r = Math.ceil(max / c), cx = Math.floor(p[0] / c), cy = Math.floor(p[1] / c), cz = Math.floor(p[2] / c), seen = new Set();
+    for (let ring = 0; ring <= r; ring++) {
+      if (best && best.d < (ring - 1) * c) break;
+      for (let x = cx - ring; x <= cx + ring; x++) for (let y = cy - ring; y <= cy + ring; y++) for (let z = cz - ring; z <= cz + ring; z++) {
+        if (Math.max(Math.abs(x - cx), Math.abs(y - cy), Math.abs(z - cz)) !== ring) continue;
+        for (const n of this.cells.get(x + ',' + y + ',' + z) ?? []) { if (seen.has(n)) continue; seen.add(n); const [a, b, d] = this.tris[n], q = closestOnTri(p, a, b, d), dd = len(sub(p, q)); if (dd <= max && (!best || dd < best.d)) best = {d: dd, q, tri: n, owner: this.owner[n]}; }
+      }
+    }
+    return best;
+  }
+}
+const normalOf = t => { const u = sub(t[1], t[0]), v = sub(t[2], t[0]), n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; return unit(n); };
+
+/** The open ends of one mesh: [{center, dir (out of the tube), radius}] from the skeleton tips; ends that are not tube ends (frame unclear) are left out. */
+export function openEnds(mesh) {
+  const g = {pos: mesh.pos, idx: mesh.idx}, t = tubeTips(g), W = weldSurface(mesh.pos, mesh.idx), out = [];
+  for (let k = 0; k < t.tips.length; k++) { const f = endFrame(W, t.pts[t.tips[k]]); if (f) out.push({...f, tip: t.pts[t.tips[k]], mesh: mesh.id}); }
+  return out;
+}
+
+/** Connected shells of a mesh (welded vertices), as separate {pos, idx} meshes. */
+export function shells(mesh) {
+  const key = new Map(), remap = new Uint32Array(mesh.pos.length / 3);
+  for (let i = 0; i < remap.length; i++) { const k = `${Math.round(mesh.pos[i * 3] * 1e5)},${Math.round(mesh.pos[i * 3 + 1] * 1e5)},${Math.round(mesh.pos[i * 3 + 2] * 1e5)}`; let v = key.get(k); if (v === undefined) { v = key.size; key.set(k, v); } remap[i] = v; }
+  const parent = Array.from({length: key.size}, (_, i) => i), find = x => { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; };
+  for (let i = 0; i < mesh.idx.length; i += 3) { const a = find(remap[mesh.idx[i]]), b = find(remap[mesh.idx[i + 1]]), c = find(remap[mesh.idx[i + 2]]); parent[b] = a; parent[c] = a; }
+  const groups = new Map();
+  for (let i = 0; i < mesh.idx.length; i += 3) { const r = find(remap[mesh.idx[i]]); (groups.get(r) ?? groups.set(r, []).get(r)).push(i); }
+  return [...groups.values()].map((tris, n) => { const map = new Map(), pos = [], idx = []; for (const i of tris) for (let k = 0; k < 3; k++) { const v = mesh.idx[i + k]; if (!map.has(v)) { map.set(v, pos.length / 3); pos.push(mesh.pos[v * 3], mesh.pos[v * 3 + 1], mesh.pos[v * 3 + 2]); } idx.push(map.get(v)); } return {id: mesh.id, shell: n, pos: Float32Array.from(pos), idx: Uint32Array.from(idx)}; });
+}
+
+/** Smallest distance from the vertices of `a` to the soup (metres). */
+const minDist = (a, soup, max = .05) => { let m = Infinity; for (let i = 0; i < a.pos.length; i += 3) { const h = soup.nearest([a.pos[i], a.pos[i + 1], a.pos[i + 2]], max); if (h && h.d < m) m = h.d; } return m; };
+
+/**
+ * The bridge from `down` (meshes) to the wall in `soup`. Two kinds of start are tried and the cheaper one is taken:
+ *   end   an open end of the vessel (tube tips); a bridge that must turn back on itself costs more (the end faces away from the wall)
+ *   side  the vessel's wall point nearest to the wall: the bridge starts on the vessel's own axis there and leaves it sideways, like the root of a small branch
+ * Returns {center, dir, radius, to, hit, kind, align, gapMm, path, mesh} or null. `hint` {at: [x,y,z] mm}: prefer the start nearest to that place.
+ */
+export function bridgeFrom(down, soup, {hint, back, through, side = true} = {}) {
+  const cands = [];
+  for (const m of down) {
+    const ends = openEnds(m);
+    for (const e of ends) {
+      const h = soup.nearest(e.center, .08); if (!h) continue;
+      const align = dot(e.dir, unit(sub(h.q, e.center)));
+      cands.push({kind: 'end', center: e.center, dir: e.dir, radius: e.radius, mesh: m.id, tip: e.tip, hit: h, align, cost: h.d * (1 + Math.max(0, .7 - align) * 1.5)});
+    }
+    if (side) {
+      let bd = Infinity, bi = -1, bh = null;
+      for (let i = 0; i < m.pos.length; i += 3) { const h = soup.nearest([m.pos[i], m.pos[i + 1], m.pos[i + 2]], .08); if (h && h.d < bd) { bd = h.d; bi = i; bh = h; } }
+      // a side start is only taken near the vessel's own open end (a branch leaves its trunk at its root, not from the middle of its course)
+      if (bh && (!ends.length || ends.some(e => len(sub(e.center, [m.pos[bi], m.pos[bi + 1], m.pos[bi + 2]])) < Math.max(.008, e.radius * 5)))) {
+        const W = weldSurface(m.pos, m.idx), f = endFrame(W, [m.pos[bi], m.pos[bi + 1], m.pos[bi + 2]]);
+        if (f) { const c = f.centroid, dir = unit(sub(bh.q, c)); cands.push({kind: 'side', center: c, dir, radius: Math.min(f.radius, bd > 0 ? f.radius : f.radius) * .9, mesh: m.id, tip: [m.pos[bi], m.pos[bi + 1], m.pos[bi + 2]], hit: bh, align: 1, cost: (bh.d + 0.0015) * 1.15}); }
+      }
+    }
+  }
+  if (hint) for (const c of cands) c.cost += len(sub(c.center, hint.map(v => v / 1000))) * 4;
+  cands.sort((a, b) => a.cost - b.cost);
+  const best = cands[0]; if (!best) return null;
+  const {center, dir, radius, hit} = best, n = normalOf(soup.tris[hit.tri]);
+  // join just inside the wall: from the side the bridge comes from (the normal that faces the start), by about half the radius
+  const sideSign = dot(n, sub(center, hit.q)) >= 0 ? 1 : -1, inward = n.map(v => -v * sideSign), depth = through ?? Math.min(.0012 + radius * .4, .003), to = add(hit.q, inward, depth);
+  const path = bridgePath(center, dir, to, unit(inward), {n: 9, back: back ?? (best.kind === 'side' ? 0 : Math.max(.003, radius * .8)), over: 0});
+  return {kind: best.kind, center, dir, radius, to, hit, align: best.align, gapMm: +(len(sub(hit.q, center)) * 1e3).toFixed(1), path, mesh: best.mesh, tip: best.tip};
+}
+
+/** Round tube along a bridge path: the start radius at the vessel, 0.86 of it at the wall. */
+export function bridgeGeometry(b, samples) {
+  const length = b.path.slice(1).reduce((a, q, k) => a + len(sub(q, b.path[k])), 0), s = samples ?? Math.max(24, Math.ceil(length * 1e3 / 1.2 / (b.path.length - 1)) * (b.path.length - 1));
+  return tube(b.path, b.radius * .96, b.radius * .86, s, SIDES);
+}
+
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+// The plan for a region: the open joints of its blood-flow table and the loose pieces of its vessels.
+
+export const MAX_SELF_MM = 45;   // a loose piece is joined only when its bridge is shorter than this: beyond it the piece is listed, not joined
+const SHELL_MIN_TRIANGLES = 20;   // smaller crumbs are not pieces of a vessel (the blood-flow network drops them too, 5 mm)
+const spreads = v => v.kind === 'artery' || !!v.distributes;
+/** Which vessel of a joint reaches over to the other: arteries and distributing veins (portal tree) branch downstream; draining veins gather from upstream. */
+export const rolesOf = (V, from, to) => spreads(V.get(to)) ? {branch: to, trunk: from} : {branch: from, trunk: to};
+
+const meshUnion = list => { const pos = [], idx = []; for (const m of list) { const base = pos.length / 3; for (const v of m.pos) pos.push(v); for (const i of m.idx) idx.push(i + base); } return {id: list[0]?.id, pos: Float32Array.from(pos), idx: Uint32Array.from(idx)}; };
+
+/**
+ * pairs [{from, to}] (blood-flow gaps between two vessels) and selfs [name] (vessels with loose pieces); `meshesOf(name)` gives [{id, pos, idx}] in the space the blood-flow table measures (hilum / vena cava shifts applied);
+ * V is the Map name -> vessel of scripts/blood-flow/data/*.json. Returns [{id, name, geometry, tip, kind, gapMm, from, to}] (geometry in measured space; the caller maps it back).
+ */
+export function planJunctions({pairs, selfs, meshesOf, V, overrides = {}, chains = []}) {
+  const out = [], notes = [];
+  const add1 = (name, b, label, branchMeshes) => { const geometry = bridgeGeometry(b); out.push({id: b.mesh, name, geometry, path: b.path, tip: b.tip, kind: b.kind, gapMm: b.gapMm, label, radiusMm: +(b.radius * 1e3).toFixed(2), to: b.to}); return geometry; };
+  for (const {from, to} of pairs) {
+    const {branch, trunk} = rolesOf(V, from, to), B = meshesOf(branch), T = meshesOf(trunk), label = `${from} > ${to}`;
+    if (!B.length || !T.length) { notes.push(`${label}: no mesh`); continue; }
+    const b = bridgeFrom(B, new Soup(T), overrides[label]);
+    if (!b) { notes.push(`${label}: no bridge found`); continue; }
+    add1(branch, b, label);
+  }
+  for (const name of selfs) {
+    const chain = spreads(V.get(name)) || chains.includes(name), all = meshesOf(name), shs = all.flatMap(shells).filter(s => s.idx.length >= SHELL_MIN_TRIANGLES * 3), v = V.get(name), named = (spreads(v) ? v.upstream : v.downstream).filter(n => n !== name);   // the side the blood-flow table roots a vessel on: a branch on its upstream vessel, a tributary on the vessel it drains into
+    const neigh = named.flatMap(meshesOf), nsoup = neigh.length ? new Soup(neigh) : null, label = `${name} (loose pieces)`;
+    // clusters: shells that touch
+    let clusters = shs.map(s => [s]);
+    const touching = (A, Bc) => { const sb = new Soup(Bc); return A.some(a => minDist(a, sb, TOUCH * 1.2) <= TOUCH); };
+    for (let merged = true; merged;) { merged = false; outer: for (let i = 0; i < clusters.length; i++) for (let j = i + 1; j < clusters.length; j++) if (touching(clusters[i], clusters[j])) { clusters[i] = clusters[i].concat(clusters[j]); clusters.splice(j, 1); merged = true; break outer; } }
+    // rooted: an open end of the cluster sits at the wall of the neighbour (a piece that only lies along the neighbour's wall is not joined to it: the flow of the animation starts at an end)
+    const rooted = c => nsoup && c.some(s => openEnds(s).some(e => { const h = nsoup.nearest(e.center, .01); return h && h.d <= TOUCH + e.radius * .5; }));
+    const home = clusters.filter(rooted), loose = clusters.filter(c => !rooted(c));
+    if (process.env.MJ_JUNCTION_DEBUG) console.log('CLUSTERS', name, clusters.map(c => c.length + ' shells ' + c.reduce((a, s) => a + s.idx.length / 3, 0) + ' tris' + (rooted(c) ? ' ROOTED' : ' loose')).join(' | '));
+    if (!loose.length) { notes.push(`${label}: every piece touches a neighbour`); continue; }
+    if (!home.length && chain) home.push(loose.splice(loose.reduce((k, c, i) => c.reduce((a, s) => a + s.idx.length, 0) > loose[k].reduce((a, s) => a + s.idx.length, 0) ? i : k, 0), 1)[0]);   // none touches a neighbour: the largest is the home
+    let attached = home.flat();   // meshes the loose pieces may join: the home clusters, the neighbours named, and every piece already joined
+    while (loose.length) {
+      let best = null;
+      for (let i = 0; i < loose.length; i++) {
+        const targets = chain ? [...attached, ...neigh] : neigh, b = bridgeFrom(loose[i], new Soup(targets), overrides[label]);
+        if (b && b.gapMm <= MAX_SELF_MM && (!best || b.gapMm < best.b.gapMm)) best = {i, b};
+      }
+      if (!best) { notes.push(`${label}: ${loose.length} piece(s) with no wall in reach`); break; }
+      const [c] = loose.splice(best.i, 1); add1(name, best.b, label); attached = attached.concat(c);
+    }
+  }
+  if (process.env.MJ_JUNCTION_DEBUG) console.log('PIECES before dedupe', out.map(q => q.label + ' ' + q.id + ' ' + q.gapMm + ' ' + q.to.map(v => Math.round(v * 1e3)).join(',') + ' from ' + q.path[0].map(v => Math.round(v * 1e3)).join(',')).join('\n'));
+  const kept = []; for (const q of out) if (!kept.some(k => k.id === q.id && len(sub(k.to, q.to)) < .001 && len(sub(k.path[0], q.path[0])) < .001)) kept.push(q);   // the same bridge asked for twice (a joint and a loose piece)
+  return {pieces: kept, notes};
+}

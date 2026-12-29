@@ -16,11 +16,13 @@ import {weldSurface, endFrame as endFrameOf, bridgePath, sub, add, len, unit} fr
 import {loadFullAtlas, STREAMS} from './lib/full-atlas.mjs';
 import {loadVessels, analyse, bridgeable, regionTools, pointInside} from './lib/vessel-segments.mjs';
 import {relationFor} from './lib/vessel-relation.mjs';
+import {planJunctions, rolesOf} from './vessel-tubes/junction-bridges.mjs';
+import {quizModule} from './quiz-modules.mjs';
 import {planTips, tipKey, NECK_ROOT_ARM_RIG, PELVIC_VESSELS} from './lib/vessel-tip-plan.mjs';
 
 const root = new URL('../', import.meta.url), file = f => fileURLToPath(new URL(f, root));
 const stamp = file('work/vessel-ends.stamp'), out = new URL('public/models/stream/', root), manifest = file('public/models/vessel-ends/vessel-ends-stream.json.gz');
-const inputs = ['work/resweep-ends.json', 'scripts/lib/full-atlas.mjs', 'scripts/prepare-vessel-ends.mjs', 'scripts/lib/groin-weld.mjs', 'scripts/lib/vessel-tip-plan.mjs', 'scripts/lib/vessel-relation.mjs', 'app/mj-vessel-parents.json', 'scripts/lib/vessel-tip-shape.mjs', 'scripts/audit-vessel-ends.mjs', 'scripts/lib/nerve-schematics.mjs', 'scripts/lib/vessel-frames.mjs', 'scripts/lib/vessel-segments.mjs', 'scripts/lib/tube-tips.mjs', 'scripts/lib/region-entry.ts', 'app/mj-part-regions.ts', 'public/models/atlas.json', 'public/models/atlas-stream.json', 'app/anatomy-source-overrides.json', ...STREAMS.filter(s => !s.startsWith('vessel-ends')).map(s => 'public/models/' + s)];
+const inputs = ['work/resweep-ends.json', 'scripts/lib/full-atlas.mjs', 'scripts/prepare-vessel-ends.mjs', 'scripts/lib/groin-weld.mjs', 'scripts/lib/vessel-tip-plan.mjs', 'scripts/lib/vessel-relation.mjs', 'app/mj-vessel-parents.json', 'scripts/lib/vessel-tip-shape.mjs', 'scripts/audit-vessel-ends.mjs', 'scripts/lib/nerve-schematics.mjs', 'scripts/lib/vessel-frames.mjs', 'scripts/lib/vessel-segments.mjs', 'scripts/lib/tube-tips.mjs', 'scripts/lib/region-entry.ts', 'app/mj-part-regions.ts', 'public/models/atlas.json', 'public/models/atlas-stream.json', 'app/anatomy-source-overrides.json', 'scripts/vessel-tubes/junction-bridges.mjs', 'scripts/vessel-tubes/junction-pairs.json', 'scripts/blood-flow/data/abdomen.json', 'app/biomechanics-v2/renal-hilum-shift.ts', 'app/biomechanics-v2/ivc-shift.ts', ...STREAMS.filter(s => !s.startsWith('vessel-ends')).map(s => 'public/models/' + s)];
 const hash = createHash('sha256').update(inputs.map(f => fs.readFileSync(file(f))).join('')).digest('hex');
 try { if (fs.readFileSync(stamp, 'utf8') === hash && fs.existsSync(manifest)) { console.log('Vessel ends: up to date.'); process.exit(0); } } catch {}
 
@@ -377,6 +379,21 @@ for (const p of atlas.parts.filter(q => LINK_FRAGMENTS.test(q.name))) {
   }
 }
 console.log(`Vessel ends: ${linked} link tube(s) between a vessel and a fragment of its own mesh.`);
+// Junction bridges (腹部斷口; scripts/vessel-tubes/junction-bridges.mjs): the open joints of the blood-flow table and the loose pieces of a vessel get a round connector from the vessel's own open end to the wall it joins.
+// The table measures the meshes as the viewer shows them (renal hilum and vena cava shifts applied), so the bridges are planned there and mapped back: the viewer applies the same shift to the `-END` piece of those vessels.
+{
+  const [{shiftHilumPart}, {shiftIvcPart}, {shiftSubclavianPart}] = await Promise.all(['renal-hilum-shift', 'ivc-shift', 'subclavian-shift'].map(m => quizModule('app/biomechanics-v2/' + m + '.ts')));
+  const shifters = [shiftSubclavianPart, shiftHilumPart, shiftIvcPart], shifted = (id, pos) => { const p = Float32Array.from(pos); for (const s of shifters) s(id, p); return p; };
+  const spec = JSON.parse(fs.readFileSync(file('scripts/vessel-tubes/junction-pairs.json'), 'utf8')), flow = JSON.parse(fs.readFileSync(file('scripts/blood-flow/data/' + spec.region + '.json'), 'utf8')), V = new Map(flow.vessels.map(v => [v.name, v]));
+  const byName = new Map(); for (const p of source.atlas.parts) if (p.kind !== 'region' && p.kind !== 'landmark') (byName.get(p.name) ?? byName.set(p.name, []).get(p.name)).push(p);
+  const meshesOf = name => (byName.get(name) ?? []).map(p => { const g = source.geometry(p); return {id: p.id, pos: shifted(p.id, g.positions), idx: g.indices}; });
+  const plan = planJunctions({pairs: spec.pairs, selfs: spec.selfs, meshesOf, V, overrides: spec.overrides, chains: spec.chains});
+  // back to the source space: the viewer shifts the piece by the same field as its vessel, so the piece is moved until it lands where it was planned
+  const unshift = (id, positions) => { const want = Float32Array.from(positions), cur = Float32Array.from(positions); for (let k = 0; k < 6; k++) { const s = shifted(id + '-END', cur); let worst = 0; for (let i = 0; i < cur.length; i++) { const d = want[i] - s[i]; cur[i] += d; worst = Math.max(worst, Math.abs(d)); } if (worst < 1e-6) break; } return cur; };
+  if (process.env.MJ_JUNCTION_LIST) for (const j of plan.pieces) console.log('JUNCTION', j.label, '|', j.id, j.kind, 'gap', j.gapMm, 'mm r', j.radiusMm, 'to', j.to.map(v => +(v * 1e3).toFixed(0)).join(','));
+  for (const j of plan.pieces) { const g = j.geometry, positions = unshift(j.id, g.positions); piece(j.id, {positions, indices: g.indices}, j.tip, 'junction'); }
+  console.log(`Vessel ends: ${plan.pieces.length} junction bridge(s) (${plan.pieces.filter(q => q.kind === 'side').length} from the side of a vessel); ${plan.notes.length} not built${plan.notes.length ? ': ' + plan.notes.join('; ') : ''}.`);
+}
 const byPart = new Map(); for (const q of pieces) { if (!byPart.has(q.id)) byPart.set(q.id, []); byPart.get(q.id).push(q.geometry); }
 
 fs.mkdirSync(out, {recursive: true}); fs.mkdirSync(new URL('public/models/vessel-ends/', root), {recursive: true}); fs.mkdirSync(new URL('work/', root), {recursive: true});
