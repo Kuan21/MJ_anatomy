@@ -63,4 +63,14 @@ assert.match(pending, /<ContentPending\/>[\s\S]*<CompanionList rows=\{companions
 assert.match(partsSrc, /function CompanionList[\s\S]*?if \(!rows\.length\) return null;/, 'no members, no empty column');
 assert.equal((partsSrc.match(/<CompanionList /g) ?? []).length, 2, 'the full card and the pending card both use the one list');
 
+// one order for the members: artery, vein, nerve (the rest last); a group that lists them by position says so in 「where」
+const rank = n => /arter(y|ies)/.test(n) ? 0 : /\bveins?\b|venous/.test(n) ? 1 : /nerves?\b|cord of brachial plexus/.test(n) ? 2 : 3;
+for (const g of C.COMPANION_GROUPS) {
+  const ranks = g.names.map(rank), sorted = [...ranks].sort((a, b) => a - b);
+  if (JSON.stringify(ranks) !== JSON.stringify(sorted)) assert.match(g.where, /(由[^，；。（）]*|)(依序|而內|向後|向前)/, `${g.id}: a group not listed as artery, vein, nerve says in 「where」 which order it follows`);
+}
+// the axillary sheath holds the artery and the cords of the plexus, not the vein
+const axSheath = C.COMPANION_GROUPS.find(g => g.id === 'axillary-sheath');
+assert.ok(axSheath.names.includes('axillary artery') && !axSheath.names.includes('axillary vein') && axSheath.names.some(n => /cord of brachial plexus/.test(n)), 'axillary sheath: artery and cords');
+
 console.log('Companions passed: well-formed groups, only members the model has, never itself, card wiring.');

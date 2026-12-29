@@ -13,10 +13,10 @@ export const COMPANION_GROUPS: readonly CompanionGroup[] = [
   {id: 'infra-orbital', where: '同由眶下溝、眶下管與眶下孔通過', names: ['infra-orbital artery', 'infra-orbital nerve']},
   {id: 'greater-palatine', where: '同在大顎管內下行到硬顎', names: ['greater palatine artery', 'greater palatine nerve']},
   {id: 'superficial-temporal', where: '同走在耳前，向上到頭皮', names: ['superficial temporal artery', 'superficial temporal vein', 'auriculotemporal nerve']},
-  {id: 'optic-canal', where: '同由視神經管進入眼眶', names: ['optic nerve (ii)', 'ophthalmic artery']},
+  {id: 'optic-canal', where: '同由視神經管進入眼眶', names: ['ophthalmic artery', 'optic nerve (ii)']},
   {id: 'superior-laryngeal', where: '同穿過甲狀舌骨膜進入喉', names: ['superior laryngeal artery', 'internal branch of superior laryngeal nerve']},
   // upper limb
-  {id: 'axillary-sheath', where: '同經腋窩：腋靜脈在腋動脈內側，常在腋鞘外（臂神經叢各束在鞘內，與腋動脈同行）', names: ['axillary artery', 'axillary vein']},
+  {id: 'axillary-sheath', where: '同在腋鞘內：腋鞘由頸部深筋膜向下延伸，包住腋動脈與臂神經叢的外側束、內側束與後束；腋靜脈在鞘的內側，通常不在鞘內', names: ['axillary artery', 'lateral cord of brachial plexus', 'medial cord of brachial plexus', 'posterior cord of brachial plexus']},
   {id: 'brachial-bundle', where: '同在上臂內側的肱二頭肌內側溝', names: ['brachial artery', 'medial brachial vein', 'lateral brachial vein', 'median nerve']},
   {id: 'radial-groove', where: '同在橈神經溝內繞過肱骨', names: ['deep brachial artery', 'radial nerve']},
   {id: 'quadrangular-space', where: '同穿過四邊孔', names: ['posterior circumflex humeral artery', 'axillary nerve']},
@@ -29,8 +29,8 @@ export const COMPANION_GROUPS: readonly CompanionGroup[] = [
   // thorax and abdomen
   {id: 'intercostal', where: '同在肋間隙，肋骨下緣的肋溝內', names: ['posterior intercostal arteries', 'posterior intercostal veins', 'intercostal nerves']},
   {id: 'subcostal', where: '同沿第十二肋下緣', names: ['subcostal artery', 'subcostal vein', 'subcostal nerve']},
-  {id: 'spermatic-cord', where: '同在精索內', names: ['ductus deferens', 'testicular artery', 'cremasteric artery', 'pampiniform venous plexus', 'genital branch of genitofemoral nerve']},
-  {id: 'portal-triad', where: '同在肝十二指腸韌帶內', names: ['portal vein', 'hepatic artery proper', 'bile duct (common bile duct)']},
+  {id: 'spermatic-cord', where: '同在精索內', names: ['testicular artery', 'cremasteric artery', 'pampiniform venous plexus', 'genital branch of genitofemoral nerve', 'ductus deferens']},
+  {id: 'portal-triad', where: '同在肝十二指腸韌帶內（由前向後：膽管在右前、肝動脈在左前、門靜脈在後方）', names: ['bile duct (common bile duct)', 'hepatic artery proper', 'portal vein']},
   {id: 'renal-hilum', where: '同在腎門：由前向後依序是腎靜脈、腎動脈、腎盂（腎盂向下接輸尿管）', names: ['renal vein', 'renal artery', 'ureter']},
   // pelvis and perineum
   {id: 'pudendal-canal', where: '同在陰部管內', names: ['internal pudendal artery', 'internal pudendal vein', 'pudendal nerve']},
@@ -45,6 +45,7 @@ export const COMPANION_GROUPS: readonly CompanionGroup[] = [
   {id: 'anterior-tibial', where: '同在小腿前側，沿骨間膜前面', names: ['anterior tibial artery', 'anterior tibial vein', 'deep fibular nerve']},
 ];
 
+/** Order of the members: arteries, then veins, then nerves (and what else runs with them), the same in every group. A group whose members lie in a fixed order says so in `where` (「由…依序」「由外而內」「由前向後」) and lists them in that order. */
 /** The key two spellings of one name share: plain name without hyphens ("supra-orbital" and "supraorbital" are one word). */
 export const companionKey = (name: string) => coreKey(name).replace(/-/g, '');
 const GROUP_KEYS = COMPANION_GROUPS.map(g => ({g, keys: new Set(g.names.map(companionKey))}));
