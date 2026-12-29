@@ -20,7 +20,7 @@ const SUGGESTIONS=['heart','brain','liver','stomach','spleen','pancreas','urinar
 const organLabel=(organ?:string)=>`在器官詳細模式：${organ==='eye'?'眼':organ==='ear'?'耳':ORGAN_TITLES[organ as keyof typeof ORGAN_TITLES]??'器官'}`;
 const KIND_ZH:Record<string,string>={nerve:'神經',joint:'關節組織',brain:'腦',vessel:'血管',space:'特殊區域',heart:'心臟'};
 
-interface Props{index:SearchEntry[]|null;onChoose:(concept:Concept)=>void;onClose:()=>void}
+interface Props{index:SearchEntry[]|null;onChoose:(concept:Concept)=>void;onClose:()=>void;}
 
 /**
  * Find-a-structure panel. It owns its own state, so typing re-renders only this panel (never the 3D scene, the layer list or the motion
