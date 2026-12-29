@@ -71,16 +71,16 @@ for (const [section, names] of Object.entries({
   visual: ['Optic nerve', 'Superior colliculus'], wall: ['Sclera', 'Ciliary body', 'Choroid', 'Trabecular meshwork'], retina: ['Retina', 'Fovea centralis'], lens: ['Lens', 'Vitreous body', 'Aqueous humor'],
 })) for (const name of names) assert.deepEqual(byName.get(name).sections, [section], `${name}: section`);
 
-// the default range (owner 2026-12-20): only the 36 core structures are asked unless 「包括延伸範圍」 is on; the others stay in the model and in the extended range
+// the default range (owner 2026-12-20): only the core structures (49 since 2026-12-28) are asked unless 「包括延伸範圍」 is on; the others stay in the model and in the extended range
 const core = {side: 'both', systems: SYSTEMS, count: 9999, section: 'all'};
-assert.equal(EYE_CORE.length, 40); assert.equal(new Set(EYE_CORE).size, 40);
+assert.equal(EYE_CORE.length, 49); assert.equal(new Set(EYE_CORE).size, 49);
 for (const name of EYE_CORE) assert.ok(byName.get(name), `${name}: a core structure is in the catalogue`);
 assert.deepEqual(questionPool(catalogue, core).map(s => s.name).sort(), [...EYE_CORE].sort(), 'level 1 asks the core by default');
-assert.equal(questionPool(catalogue, {...core, scope: 'summary'}).length, 40, 'the summary-only scope is the core');
-assert.equal(questionPool(catalogue, {...core, extended: true, scope: 'summary'}).length, 40);
-assert.equal(namingPool(catalogue, core).length, 40, 'level 3 and the mock exam ask the core by default');
-assert.equal(new Set(buildLessons(catalogue, core).flatMap(l => l.ids)).size, 40, 'the lessons cover the core by default');
-assert.equal(extendedCount(catalogue), catalogue.structures.length - 40);
+assert.equal(questionPool(catalogue, {...core, scope: 'summary'}).length, 49, 'the summary-only scope is the core');
+assert.equal(questionPool(catalogue, {...core, extended: true, scope: 'summary'}).length, 49);
+assert.equal(namingPool(catalogue, core).length, 49, 'level 3 and the mock exam ask the core by default');
+assert.equal(new Set(buildLessons(catalogue, core).flatMap(l => l.ids)).size, 49, 'the lessons cover the core by default');
+assert.equal(extendedCount(catalogue), catalogue.structures.length - 49);
 // other wordings of the default structures are accepted
 for (const [name, zh] of [['Lacrimal nerve', '淚腺神經'], ['Long ciliary nerve', '睫狀長神經'], ['Short ciliary nerve', '睫狀短神經'], ['Anterior ethmoidal nerve', '篩前神經'], ['Posterior ethmoidal nerve', '篩後神經']]) assert.equal(judgeName(zh, byName.get(name), {language: 'zh', needSide: false}).result, 'correct', `${name}: ${zh}`);
 for (const part of ['Superior', 'Inferior']) assert.equal(judgeName(`${part} division of oculomotor nerve`, byName.get(`${part} branch of oculomotor nerve`), {language: 'en', needSide: false}).result, 'correct');

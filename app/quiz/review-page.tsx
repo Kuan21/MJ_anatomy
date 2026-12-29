@@ -1,5 +1,5 @@
 import {useEffect, useMemo} from 'react';
-import {ArrowLeft, RotateCcw} from 'lucide-react';
+import {ArrowLeft} from 'lucide-react';
 import {QUIZ_REGIONS, orderedRegions, type QuizRegionId, type QuizStructure} from './catalogue';
 import {pairKeyOf} from './lessons';
 import {ModeNav} from './mode-nav';
@@ -20,11 +20,10 @@ export default function ReviewHub() {
     <header className="quiz-header">
       <a className="quiz-back" href="#/" aria-label="返回圖譜"><ArrowLeft size={18}/><span>返回圖譜</span></a>
       <ModeNav current="review"/>
-      <span className="quiz-header-tag">只溫不會的</span>
+      <span className="quiz-header-tag">我要溫</span>
     </header>
     <div className="quiz-hub-content">
       <section className="quiz-intro quiz-intro-wide quiz-hub-intro">
-        <div className="quiz-kicker"><RotateCcw size={15}/> REVIEW</div>
         <h1 tabIndex={-1}>我要溫</h1>
         <p>這裡只列出你答錯、用過提示或需要重溫的構造，從學習、Quiz 與模擬考試匯集而來。每一組按「只溫這組」，就只出這幾個構造的題目；溫對的會自動從清單移出。</p>
       </section>

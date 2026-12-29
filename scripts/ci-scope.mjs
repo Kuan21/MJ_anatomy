@@ -1,5 +1,5 @@
 // Decides whether a pull request may take the fast lane of the Deploy workflow (.github/workflows/deploy-preview.yml): only when EVERY changed file is a hand-written document of the list below.
-// Reads `git diff --name-status -z` from stdin (status, path, NUL separated; renames and copies carry two paths) and prints `fast=true` or `fast=false` (the line a workflow step appends to $GITHUB_OUTPUT).
+// Reads `git diff --raw -z` from stdin (`:oldmode newmode oldsha newsha status`, then the path, NUL separated; renames and copies carry two paths; the older `--name-status -z` form still parses but has no modes, so the command line never takes it as fast) and prints `fast=true` or `fast=false` (the line a workflow step appends to $GITHUB_OUTPUT).
 // An empty change is never fast. The workflow runs the copy of this file from the BASE of the pull request (not the one the pull request brings), so a change of this file cannot choose its own lane;
 // and this file is not on the list, so a pull request that changes it takes the full lane anyway. A push to main never reads this.
 import fs from 'node:fs';
@@ -17,13 +17,17 @@ export const FAST_DOCS = [
 export const ADD_ONLY = [/^docs\/review-log\//];
 export const isFastDoc = file => FAST_DOCS.some(re => re.test(file));
 /** `entries`: [{status, paths}] as `git diff --name-status` gives them. */
-export const fastLane = entries => entries.length > 0 && entries.every(({status, paths}) => paths.every(isFastDoc) && (!paths.some(f => ADD_ONLY.some(re => re.test(f))) || status === 'A'));
+/** A document is a regular file: mode 100644 (000000 on the side that does not exist). A symbolic link (120000), a submodule (160000) or an executable (100755) with a document's name is not a document. */
+export const regularModes = modes => modes.every(m => m === '100644' || m === '000000');
+export const fastLane = entries => entries.length > 0 && entries.every(({status, paths, modes}) => paths.every(isFastDoc) && (!modes || regularModes(modes)) && (!paths.some(f => ADD_ONLY.some(re => re.test(f))) || status === 'A'));
 /** Parses the NUL separated output of `git diff --name-status -z` (also plain lines `M<TAB>path` and bare paths, which count as modified). */
 export function parseNameStatus(text) {
   const tokens = text.includes('\0') ? text.split('\0') : text.split('\n');
   const out = [];
   for (let i = 0; i < tokens.length; i++) {
     const t = tokens[i].replace(/\r$/, ''); if (!t) continue;
+    const raw = /^:(\d{6}) (\d{6}) \w+ \w+ ([A-Z])\d*$/.exec(t);
+    if (raw && text.includes('\0')) {const n = /^[RC]/.test(t.slice(t.lastIndexOf(' ') + 1)) ? 2 : 1; out.push({status: raw[3], paths: tokens.slice(i + 1, i + 1 + n), modes: [raw[1], raw[2]]}); i += n; continue;}
     const tab = /^([A-Z]\d*)\t(.+)$/.exec(t);
     if (tab) {out.push({status: tab[1][0], paths: tab[2].split('\t')}); continue;}
     if (/^[A-Z]\d*$/.test(t) && text.includes('\0')) {const n = /^[RC]/.test(t) ? 2 : 1; out.push({status: t[0], paths: tokens.slice(i + 1, i + 1 + n)}); i += n; continue;}
@@ -33,5 +37,7 @@ export function parseNameStatus(text) {
 }
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/^.*\//, ''))) {
-  console.log(`fast=${fastLane(parseNameStatus(fs.readFileSync(0, 'utf8')))}`);
+  // the command line takes only the form with modes (`git diff --raw -z`): an entry without modes cannot be told from a link or a submodule, so it is the full lane
+  const entries = parseNameStatus(fs.readFileSync(0, 'utf8'));
+  console.log(`fast=${entries.every(e => e.modes) && fastLane(entries)}`);
 }

@@ -60,7 +60,7 @@
 
 #### 解剖鼻煙盒（Anatomical snuffbox）
 
-- 中心交會距離：0.0069 公尺
+- 中心交會距離：0.0067 公尺
 - 邊界（畫出）：Extensor pollicis longus、Abductor pollicis longus、Extensor pollicis brevis、Radius (styloid process)
 - 底（畫出）：Scaphoid、Trapezium
 - 內容物（畫出）：Radial artery
@@ -101,7 +101,7 @@
 
 #### 內收肌裂孔（Adductor hiatus）
 
-- 中心交會距離：0.0097 公尺
+- 中心交會距離：0.0103 公尺
 - 邊界（畫出）：Adductor magnus、Femur
 - 內容物（畫出）：Femoral artery、Femoral vein、Popliteal artery、Popliteal vein
 
@@ -135,4 +135,4 @@
 
 - 軟顎（Soft palate），undefined；畫得出：Palatine bone (hard palate)、Levator veli palatini、Tensor veli palatini、Palatoglossus、Palatopharyngeus、Uvular muscle；題庫沒有：Tongue、Palatine tonsil
 - 咽門（Fauces），undefined；畫得出：Palatoglossus、Palatopharyngeus、Uvular muscle；題庫沒有：Tongue、Palatine tonsil
-- 鼻腔（Nasal cavity），undefined；畫得出：Ethmoid、Vomer、Nasal bone、Maxilla、Palatine bone、Inferior nasal concha、Sphenoid bone、Lacrimal bone；題庫沒有：Septal nasal cartilage、Nasal mucosa
+- 鼻腔（Nasal cavity），undefined；畫得出：Ethmoid、Vomer、Nasal bone、Maxilla、Palatine bone、Superior nasal concha、Middle nasal concha、Inferior nasal concha、Sphenoid bone、Lacrimal bone；題庫沒有：Septal nasal cartilage、Nasal mucosa
