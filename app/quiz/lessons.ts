@@ -140,28 +140,39 @@ interface LessonPart {id: string; zh: string; en: string}
 /** Where the region's own sections do not describe the kind: the bones and joints of the back are named by the part of the spine (the muscle layers are for the muscles), and the vessels of the abdomen by the vessel they come from (the single
  * section 「腹部血管」 would only give numbered lessons). `section` limits the cut to one section; without it the cut replaces the sections. A structure that fits no part goes to the last row 「其他」. */
 interface Refinement {section?: string; parts: LessonPart[]; of: (name: string) => LessonPart | null}
-const SPINE: LessonPart[] = [{id: 'cervical', zh: '頸椎', en: 'Cervical spine'}, {id: 'thoracic', zh: '胸椎', en: 'Thoracic spine'}, {id: 'lumbar', zh: '腰椎', en: 'Lumbar spine'}, {id: 'sacrum', zh: '薦骨與尾骨', en: 'Sacrum and coccyx'}];
+const SPINE: LessonPart[] = [{id: 'cervical', zh: '枕骨與頸椎', en: 'Occipital bone and cervical spine'}, {id: 'thoracic', zh: '胸椎', en: 'Thoracic spine'}, {id: 'lumbar', zh: '腰椎', en: 'Lumbar spine'}, {id: 'sacrum', zh: '薦骨與尾骨', en: 'Sacrum and coccyx'}];
+const SPINE_LIGAMENTS: LessonPart = {id: 'ligaments', zh: '脊柱韌帶', en: 'Spinal ligaments'}, SCAPULA: LessonPart = {id: 'scapula', zh: '肩胛骨', en: 'Scapula'};
 const spinePart = (name: string): LessonPart | null => {
   const n = name.toLowerCase();
+  if (/longitudinal ligament|ligamentum flavum|interspinous|supraspinous|nuchal|ligamentum nuchae/.test(n)) return SPINE_LIGAMENTS;
+  if (/\bscapula/.test(n)) return SCAPULA;
   if (/\b(sacr|coccy)|sacral|sacrum|coccyx/.test(n)) return SPINE[3];
   if (/cervical|\batlas\b|\baxis\b|atlanto|occipit/.test(n)) return SPINE[0];
   if (/thoracic|costovertebral|costotransverse|\brib\b/.test(n)) return SPINE[1];
   if (/lumbar|lumbo/.test(n)) return SPINE[2];
   return null;
 };
-const ABD_ARTERIES: LessonPart[] = [{id: 'celiac', zh: '腹腔幹與分支', en: 'Celiac trunk and branches'}, {id: 'sma', zh: '上腸繫膜動脈與分支', en: 'Superior mesenteric artery and branches'}, {id: 'imaa', zh: '下腸繫膜動脈與分支', en: 'Inferior mesenteric artery and branches'}, {id: 'renal', zh: '腎、腎上腺與生殖腺的動脈', en: 'Renal, suprarenal and gonadal arteries'}, {id: 'aorta', zh: '腹主動脈與其他分支', en: 'Abdominal aorta and other branches'}];
+// The abdominal vessels, by the vessel they come from. The arrows of the rules: the inferior pancreaticoduodenal arteries belong to the superior mesenteric artery (so they are tested before 「pancreatic」), the hyphen in gastro-epiploic is allowed,
+// and the vessels that do not come from the aorta or go to the vena cava (the branches of the femoral, inferior epigastric and internal iliac arteries, the cremasteric vein, the pampiniform plexus) have a lesson of their own.
+const ABD_ARTERIES: LessonPart[] = [{id: 'celiac', zh: '腹腔幹與分支', en: 'Celiac trunk and branches'}, {id: 'sma', zh: '上腸繫膜動脈與分支', en: 'Superior mesenteric artery and branches'}, {id: 'imaa', zh: '下腸繫膜動脈與分支', en: 'Inferior mesenteric artery and branches'}, {id: 'renal', zh: '腎、腎上腺與生殖腺的動脈', en: 'Renal, suprarenal and gonadal arteries'}, {id: 'aorta', zh: '腹主動脈與其他分支', en: 'Abdominal aorta and other branches'}, {id: 'wall', zh: '腹壁與髂動脈的分支', en: 'Branches of the abdominal wall and iliac arteries'}];
 const abdominalArtery = (name: string): LessonPart | null => {
   const n = name.toLowerCase();
-  if (/celiac|hepatic|splenic|gastric|gastroduodenal|gastro-omental|gastroepiploic|cystic|pancreatic/.test(n)) return ABD_ARTERIES[0];
-  if (/superior mesenteric|jejunal|ileal|ileocolic|middle colic|right colic|inferior pancreaticoduodenal/.test(n)) return ABD_ARTERIES[1];
+  if (/inferior pancreaticoduodenal|superior mesenteric|jejunal|ileal|ileocolic|middle colic|right colic|cecal|caecal|appendicular/.test(n)) return ABD_ARTERIES[1];
   if (/inferior mesenteric|sigmoid|left colic|superior rectal/.test(n)) return ABD_ARTERIES[2];
   if (/renal|suprarenal|adrenal|testicular|ovarian|gonadal/.test(n)) return ABD_ARTERIES[3];
+  if (/circumflex iliac|cremasteric|iliolumbar|epigastric/.test(n)) return ABD_ARTERIES[5];
+  if (/celiac|hepatic|splenic|\bgastric|gastroduodenal|gastro-?omental|gastro-?epiploic|epiploic|cystic|supraduodenal|pancreatic|pancreaticoduodenal/.test(n)) return ABD_ARTERIES[0];
   return ABD_ARTERIES[4];
 };
-const ABD_VEINS: LessonPart[] = [{id: 'portal', zh: '肝門靜脈系統', en: 'Hepatic portal system'}, {id: 'ivc', zh: '下腔靜脈與屬支', en: 'Inferior vena cava and its tributaries'}];
-const abdominalVein = (name: string): LessonPart | null => /portal|splenic|mesenteric|gastric|gastro|cystic|pancreatic/.test(name.toLowerCase()) ? ABD_VEINS[0] : ABD_VEINS[1];
+const ABD_VEINS: LessonPart[] = [{id: 'portal', zh: '肝門靜脈系統', en: 'Hepatic portal system'}, {id: 'ivc', zh: '下腔靜脈與屬支', en: 'Inferior vena cava and its tributaries'}, {id: 'wall', zh: '腹壁、腹股溝與精索的靜脈', en: 'Veins of the abdominal wall, groin and spermatic cord'}];
+const abdominalVein = (name: string): LessonPart | null => {
+  const n = name.toLowerCase();
+  if (/circumflex iliac|cremasteric|pampiniform|epigastric/.test(n)) return ABD_VEINS[2];
+  return /portal|splenic|mesenteric|gastric|gastro|epiploic|cystic|pancreatic|colic|ileal|ileocolic|jejunal|sigmoid|superior rectal|appendicular|cecal|caecal|duoden/.test(n) ? ABD_VEINS[0] : ABD_VEINS[1];
+};
 function refinementOf(region: string, category: QuizCategory): Refinement | null {
-  if (region === 'back' && (category === 'bone' || category === 'joint')) return {parts: SPINE, of: spinePart};
+  if (region === 'back' && category === 'bone') return {parts: [...SPINE, SCAPULA], of: spinePart};
+  if (region === 'back' && category === 'joint') return {parts: [...SPINE, SPINE_LIGAMENTS], of: spinePart};
   if (region === 'abdomen' && category === 'artery') return {section: 'vessels', parts: ABD_ARTERIES, of: abdominalArtery};
   if (region === 'abdomen' && category === 'vein') return {section: 'vessels', parts: ABD_VEINS, of: abdominalVein};
   return null;
@@ -177,8 +188,8 @@ export function sectionLessons(catalogue: QuizCatalogue, category: {id: QuizCate
   else for (const d of defs) if (ref && d.id === ref.section) for (const part of ref.parts) rowOf(`${d.id}/${part.id}`, part.zh, part.en); else rowOf(d.id, d.label, d.english);
   for (const r of reps) {
     const d = sectionOf(defs, r);
-    if (ref && !ref.section) {const part = ref.of(r.name); (part ? byKey.get(part.id)! : rest).members.push(r);}
-    else if (d && ref && d.id === ref.section) {const part = ref.of(r.name) ?? ref.parts[ref.parts.length - 1]; byKey.get(`${d.id}/${part.id}`)!.members.push(r);}
+    if (ref && !ref.section) {const part = ref.of(r.name); (part && byKey.get(part.id) || rest).members.push(r);}
+    else if (d && ref && d.id === ref.section) {const part = ref.of(r.name) ?? ref.parts[ref.parts.length - 1]; (byKey.get(`${d.id}/${part.id}`) ?? rest).members.push(r);}
     else (d ? byKey.get(d.id)! : rest).members.push(r);
   }
   const list = [...rows, rest].filter(r => r.members.length);

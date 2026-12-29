@@ -27,28 +27,48 @@ assert.ok(names.includes('動脈・肘'), 'a small section next to big ones stay
 // 「A～B」 (a range) is gone
 assert.ok(!names.some(x => x.includes('～')), 'no ranges in the names');
 
-// the bones and joints of the back are named by the part of the spine, never by a muscle layer
+// the bones and joints of the back are named by the part of the spine (never by a muscle layer); the occipital bone is with the cervical spine, the scapula has its own lesson, the spinal ligaments are 「脊柱韌帶」
 {
-  const back = C.QUIZ_REGIONS.back.sections.find(d => d.id === 'deep'), mkb = (i, name, sys = 'skeletal') => ({id: `b${i}`, name, chinese: name, system: sys, side: 'midline', sections: ['deep'], meshIds: [`b${i}`], bounds: [[0, 1 - i * .002, 0], [1, 1 - i * .002 + .01, 1]], source: 'x'});
-  const names = ['First thoracic vertebra', 'Second thoracic vertebra', 'Third thoracic vertebra', 'Fourth thoracic vertebra', 'Third cervical vertebra', 'Fourth cervical vertebra', 'Atlas', 'Axis', 'First lumbar vertebra', 'Second lumbar vertebra', 'Third lumbar vertebra', 'Fourth lumbar vertebra', 'Sacrum', 'Coccyx', 'Sacral promontory', 'Sacral hiatus'];
+  const mkb = (i, name, sys = 'skeletal') => ({id: `b${i}`, name, chinese: name, system: sys, side: 'midline', sections: ['deep'], meshIds: [`b${i}`], bounds: [[0, 1 - i * .002, 0], [1, 1 - i * .002 + .01, 1]], source: 'x'});
+  const names = ['First thoracic vertebra', 'Second thoracic vertebra', 'Third thoracic vertebra', 'Fourth thoracic vertebra', 'Third cervical vertebra', 'Fourth cervical vertebra', 'Atlas', 'Axis', 'Occipital bone', 'First lumbar vertebra', 'Second lumbar vertebra', 'Third lumbar vertebra', 'Fourth lumbar vertebra', 'Sacrum', 'Coccyx', 'Sacral promontory', 'Sacral hiatus', 'Left scapula', 'Right scapula', 'Anterior longitudinal ligament', 'Posterior longitudinal ligament', 'Ligamentum flavum', 'Interspinous ligament', 'Supraspinous ligament', 'Nuchal ligament'];
   const bs = names.map((n, i) => mkb(i, n)), rep = new Map(bs.map(s => [s.id, {item: {key: s.id, id: s.id, ids: [s.id]}, rep: s}]));
-  const ls = L.sectionLessons({region: 'back', structures: bs}, {id: 'bone', label: '骨', english: 'Bones'}, bs, rep), z = ls.map(l => l.zh);
-  assert.deepEqual(z, ['骨・頸椎', '骨・胸椎', '骨・腰椎', '骨・薦骨與尾骨'], `spine parts, top to bottom: ${z.join(' | ')}`);
-  assert.ok(!z.some(n => /背肌|枕下|淺層|中層|深層/.test(n)), 'no muscle layer in a bone lesson');
-  const js = L.sectionLessons({region: 'back', structures: bs}, {id: 'joint', label: '關節', english: 'Joints'}, bs, rep).map(l => l.zh);
-  assert.ok(js.every(n => /^關節・(頸椎|胸椎|腰椎|薦骨與尾骨)/.test(n)), `joints too: ${js.join(' | ')}`);
-  const muscle = L.sectionLessons({region: 'back', structures: bs}, {id: 'muscle', label: '肌肉', english: 'Muscles'}, bs, rep).map(l => l.zh);
-  assert.ok(muscle.every(n => /^肌肉・深層固有背肌/.test(n)), 'muscles keep the muscle layers');
+  // the bones are the bone structures, the joints include the ligaments of the spine
+  const run = (cat, label, english) => { const list = cat === 'bone' ? bs.filter(s => !/ligament|flavum/i.test(s.name)) : bs.filter(s => !/scapula/i.test(s.name)); return L.sectionLessons({region: 'back', structures: list}, {id: cat, label, english}, list, rep); };
+  const z = run('bone', '骨', 'Bones').map(l => l.zh);
+  assert.ok(z.includes('骨・枕骨與頸椎') && z.includes('骨・胸椎') && z.includes('骨・腰椎') && z.includes('骨・薦骨與尾骨') && z.includes('骨・肩胛骨'), `spine parts and the scapula: ${z.join(' | ')}`);
+  assert.ok(!z.some(n => /背肌|枕下|淺層|中層|深層|其他/.test(n)), 'no muscle layer and no 「其他」 in a bone lesson');
+  const js = run('joint', '關節', 'Joints').map(l => l.zh);
+  assert.ok(js.some(n => n.startsWith('關節・脊柱韌帶')) && js.every(n => /^關節・(枕骨與頸椎|胸椎|腰椎|薦骨與尾骨|脊柱韌帶|肩胛骨)/.test(n)) && !js.some(n => /其他/.test(n)), `joints too: ${js.join(' | ')}`);
+  const ligamentLesson = run('joint', '關節', 'Joints').find(l => l.zh.startsWith('關節・脊柱韌帶'));
+  assert.equal(ligamentLesson.ids.length, 6, 'the six ligaments are together');
+  assert.ok(run('muscle', '肌肉', 'Muscles').every(l => /^肌肉・深層固有背肌/.test(l.zh)), 'muscles keep the muscle layers');
 }
-// the abdominal vessels are named by the vessel they come from, not by numbers
+// the abdominal vessels are named by the vessel they come from, not by numbers; every vessel goes to the right lesson
 {
-  const mka = (i, name) => ({id: `v${i}`, name, chinese: name, system: 'arterial', side: 'midline', sections: ['vessels'], meshIds: [`v${i}`], bounds: [[0, 1 - i * .002, 0], [1, 1 - i * .002 + .01, 1]], source: 'x'});
-  const names = ['Celiac trunk', 'Left gastric artery', 'Splenic artery', 'Common hepatic artery', 'Superior mesenteric artery', 'Middle colic artery', 'Ileocolic artery', 'Jejunal arteries', 'Inferior mesenteric artery', 'Sigmoid arteries', 'Left colic artery', 'Superior rectal artery', 'Renal artery', 'Suprarenal arteries', 'Testicular artery', 'Ovarian artery', 'Lumbar arteries', 'Inferior phrenic artery', 'Median sacral artery', 'Abdominal aorta'];
-  const as = names.map((n, i) => mka(i, n)), rep = new Map(as.map(s => [s.id, {item: {key: s.id, id: s.id, ids: [s.id]}, rep: s}]));
-  const z = L.sectionLessons({region: 'abdomen', structures: as}, {id: 'artery', label: '動脈', english: 'Arteries'}, as, rep).map(l => l.zh);
-  assert.ok(z.includes('動脈・腹腔幹與分支') && z.includes('動脈・上腸繫膜動脈與分支') && z.includes('動脈・下腸繫膜動脈與分支') && z.some(n => n.startsWith('動脈・腎、腎上腺與生殖腺的動脈')), `named by vessel: ${z.join(' | ')}`);
-  assert.ok(!z.some(n => /腹部血管/.test(n)), 'no 「腹部血管」 numbered lessons');
-  assert.equal(new Set(z).size, z.length, 'no repeated names');
+  const mk = (i, name, system) => ({id: `v${i}`, name, chinese: name, system, side: 'midline', sections: ['vessels'], meshIds: [`v${i}`], bounds: [[0, 1 - i * .002, 0], [1, 1 - i * .002 + .01, 1]], source: 'x'});
+  const lessonsOf = (cat, label, english, system, groups) => {
+    const all = Object.values(groups).flat(), vs = all.map((n, i) => mk(i, n, system)), rep = new Map(vs.map(s => [s.id, {item: {key: s.id, id: s.id, ids: [s.id]}, rep: s}]));
+    const ls = L.sectionLessons({region: 'abdomen', structures: vs}, {id: cat, label, english}, vs, rep), where = new Map(ls.flatMap(l => l.ids.map(id => [vs.find(v => v.id === id).name, l.zh.replace(/・\d+\/\d+$/, '')])));
+    return {ls, where, names: ls.map(l => l.zh)};
+  };
+  const arteries = {
+    '動脈・腹腔幹與分支': ['Celiac trunk', 'Left gastric artery', 'Splenic artery', 'Common hepatic artery', 'Hepatic artery proper', 'Cystic artery', 'Gastroduodenal artery', 'Right gastro-epiploic artery', 'Left gastro-epiploic artery', 'Right gastro-omental artery', 'Supraduodenal artery', 'Superior pancreaticoduodenal artery', 'Dorsal pancreatic artery'],
+    '動脈・上腸繫膜動脈與分支': ['Superior mesenteric artery', 'Middle colic artery', 'Right colic artery', 'Ileocolic artery', 'Jejunal arteries', 'Ileal arteries', 'Anterior cecal artery', 'Posterior cecal artery', 'Appendicular artery', 'Inferior pancreaticoduodenal artery', 'Anterior inferior pancreaticoduodenal artery', 'Posterior inferior pancreaticoduodenal artery'],
+    '動脈・下腸繫膜動脈與分支': ['Inferior mesenteric artery', 'Left colic artery', 'Sigmoid arteries', 'Superior rectal artery'],
+    '動脈・腎、腎上腺與生殖腺的動脈': ['Renal artery', 'Inferior suprarenal artery', 'Testicular artery', 'Ovarian artery'],
+    '動脈・腹主動脈與其他分支': ['Abdominal aorta', 'Lumbar arteries', 'Inferior phrenic artery', 'Median sacral artery'],
+    '動脈・腹壁與髂動脈的分支': ['Superficial circumflex iliac artery', 'Cremasteric artery', 'Iliolumbar artery', 'Inferior epigastric artery'],
+  };
+  const a = lessonsOf('artery', '動脈', 'Arteries', 'arterial', arteries);
+  for (const [lesson, names] of Object.entries(arteries)) for (const n of names) assert.equal(a.where.get(n), lesson, `${n} belongs to ${lesson}, not ${a.where.get(n)}`);
+  assert.ok(!a.names.some(n => /腹部血管/.test(n)) && new Set(a.names).size === a.names.length, 'no 「腹部血管」 numbered lessons, no repeated names');
+  const veins = {
+    '靜脈・肝門靜脈系統': ['Portal vein', 'Splenic vein', 'Superior mesenteric vein', 'Inferior mesenteric vein', 'Ileocolic vein', 'Ileal vein', 'Right colic vein', 'Middle colic vein', 'Left colic vein', 'Sigmoid vein', 'Left gastric vein', 'Right gastro-omental vein', 'Cystic vein', 'Superior rectal vein'],
+    '靜脈・下腔靜脈與屬支': ['Inferior vena cava', 'Renal vein', 'Hepatic veins', 'Testicular vein', 'Ovarian vein', 'Lumbar veins', 'Common iliac vein'],
+    '靜脈・腹壁、腹股溝與精索的靜脈': ['Superficial circumflex iliac vein', 'Cremasteric vein', 'Pampiniform venous plexus', 'Inferior epigastric vein'],
+  };
+  const v = lessonsOf('vein', '靜脈', 'Veins', 'venous', veins);
+  for (const [lesson, names] of Object.entries(veins)) for (const n of names) assert.equal(v.where.get(n), lesson, `${n} belongs to ${lesson}, not ${v.where.get(n)}`);
 }
 // a lesson never joins more than two names (A＋B)
 {
