@@ -682,7 +682,9 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
    <small className="lung-focus-help"><span>Only the respiratory system is shown; the see-through rib cage follows the Skeleton switch (the Rib cage reference switch above is the same switch). The pleura is off until you press ＋. Lowering the lung opacity switches on the bronchial tree and pulmonary vessels.</span><span>只顯示呼吸系統；半透明胸廓跟著 Skeleton 開關（上方的「胸廓參照」就是同一個開關）。胸膜預設關閉，按「＋」加開。降低肺透明度會自動打開支氣管樹與肺血管，才看得到肺內構造。</span></small>
   </aside>}
   {!microAtlas&&<ActiveFilters chips={filterChips}/>}
-  {panel==='search'&&<SearchPanel index={searchIndex} onChoose={chooseStable} onClose={closePanel} waitingFor={waitingFor}/>}
+  {panel==='search'&&<SearchPanel index={searchIndex} onChoose={chooseStable} onClose={closePanel}/>}
+  {/* the panel closes when a result is picked: the note that the pick waits for the model sits outside it */}
+  {waitingFor&&<div className="search-wait-note glass" role="status" aria-live="polite">模型還在載入，載入完成後會自動選取「{waitingFor}」。</div>}
   <aside id="motion-workspace" className={`right-workspace ${mobileMotionOpen?'mobile-motion-open':''}`} aria-label="模型檢視與關節動作">
    <Button variant="ghost" className="mobile-only motion-close" onClick={()=>setMobileMotionOpen(false)} aria-label="關閉動作面板">收起動作 <X size={18}/></Button>
    <nav className="right-tool-rail glass" aria-label="模型檢視工具">{([['view','體位'],['dissection','分層解剖'],['depth','組織深度']] as const).map(([id,label])=><Button variant="ghost" key={id} aria-expanded={rightTool===id} aria-controls={`tool-${id}`} onClick={()=>setRightTool(v=>v===id?null:id)}>{label}</Button>)}{(topRegion==='lower'||topRegion==='upper')&&<Button variant="ghost" className="flow-entry" onClick={()=>setFlowOpen({limb:topRegion})}>走向動畫</Button>}</nav>
