@@ -57,6 +57,7 @@ const t = performance.now(); S.smartSearch(big, 'gamnma12 brnach'); assert.ok(pe
 
 // the panel: the fallback runs only when nothing was found, the ordinary rows come first, the note says what happened
 const panel = fs.readFileSync('app/search-panel.tsx', 'utf8');
-assert.match(panel, /!items\.length&&!related\?smartSearch\(index,deferred,SEARCH_LIMIT\)/, 'only when the ordinary search found nothing');
+// (and not for a name the site has no model of: the panel says so instead, see test-search-headneck-required)
+assert.match(panel, /!items\.length&&!related&&!missing\?smartSearch\(index,deferred,SEARCH_LIMIT\)/, 'only when the ordinary search found nothing');
 assert.match(panel, /你是不是要找「\$\{smart\.corrected\}」/, 'it says what it understood');
 console.log('Smart search passed: any order of words, typing slips mended, no inventions, ordinary search unchanged, fast on a big index, panel wiring.');

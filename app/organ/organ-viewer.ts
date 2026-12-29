@@ -80,7 +80,7 @@ export function createOrganViewer(host: HTMLDivElement, def: OrganDef, callbacks
   const setClip = (mat: T.Material, on: boolean) => { mat.clippingPlanes = on ? [plane] : []; };
   type Item = {def: OrganPartDef; mesh: T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>; cap?: T.Mesh; stencil?: {back: T.Mesh; front: T.Mesh; quad: T.Mesh<T.PlaneGeometry, T.MeshStandardMaterial>}; box: T.Box3; host?: Item; faint?: boolean};
   const items = new Map<string, Item>(), hostLabels = new Map<string, {zone?: Uint8Array; line?: Uint8Array}>(), markFor = new Map<string, string>();
-  const core = new T.Box3();
+  const core = new T.Box3(), opening = new T.Box3();
   const groups = new Map(def.groups.map(g => [g.id, g]));
   let state: OrganViewState | undefined, disposed = false, dirty = true, frame = 0, command = -1, loaded = false, userMoved = false;
 
@@ -143,7 +143,7 @@ export function createOrganViewer(host: HTMLDivElement, def: OrganDef, callbacks
     dir.normalize();
     const area = new T.Box3(), framed = focus?.length ? focus : state?.isolate?.length ? state.isolate : [];
     for (const k of framed) { const it = items.get(k); if (it) area.union(it.box); }
-    if (area.isEmpty()) area.copy(core);
+    if (area.isEmpty()) area.copy(opening);
     const centre = area.getCenter(new T.Vector3()), target = new T.Box3(area.min.clone().addScalar(-.004), area.max.clone().addScalar(.004));
     controls.target.copy(centre);
     // the whole organ fills about two thirds of the canvas, so the neighbouring structures shown with it stay in view; a focused structure is framed closer
@@ -223,6 +223,7 @@ export function createOrganViewer(host: HTMLDivElement, def: OrganDef, callbacks
         for (const v of d.mark.values) { const k = `${d.mark.host}|${d.mark.channel}|${v}`; if (!d.term || !markFor.has(k)) markFor.set(k, d.key); }
       }
       if (core.isEmpty()) for (const it of items.values()) core.union(it.box);
+      opening.copy(core); for (const k of def.frameParts ?? []) { const it = items.get(k); if (!it) throw new Error(`frame part ${k} missing`); opening.union(it.box); }
       loaded = true; frameModel('front'); apply(); callbacks.ready();
     } catch (e) { if (!disposed) callbacks.error(`${def.zh}模型未能載入，請重新載入。`); }
   })();

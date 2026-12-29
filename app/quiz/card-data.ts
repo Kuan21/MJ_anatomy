@@ -83,6 +83,115 @@ export const CARD_EXTRAS: Record<string, CardExtra> = {
   'thoracodorsal nerve': {
     主要分支: e('肌支進入闊背肌', 'Muscular branches entering latissimus dorsi'),
   },
+  // Batch 1 of the generic-card write-up: the intracranial arteries drawn as atlas segments. A segment with no named branch of its own says so (終末支／圖譜分段) instead of inventing one.
+  'posterior inferior cerebellar artery': {
+    來源: e('椎動脈（約在橋延溝下方）', 'Vertebral artery, a little below the pontomedullary groove'),
+    走向: e('繞延髓外側向後，經橄欖旁、舌咽神經、迷走神經與副神經的根絲之間，再沿小腦扁桃體下緣轉向後，到小腦下面', 'Winds back around the side of the medulla between the roots of the glossopharyngeal, vagus and accessory nerves, then turns along the lower edge of the cerebellar tonsil to the underside of the cerebellum'),
+    主要分支: e('脈絡叢支（到第四腦室）、延髓外側支、扁桃體支、小腦下蚓支', 'Choroidal branch to the fourth ventricle, lateral medullary branches, tonsillar and inferior vermian branches'),
+    供應範圍: e('延髓外側部、第四腦室脈絡叢、小腦下面（扁桃體與下蚓部）', 'Lateral medulla, choroid plexus of the fourth ventricle and the underside of the cerebellum (tonsil and inferior vermis)'),
+  },
+  'basilar artery': {
+    來源: e('左右椎動脈在橋延溝處會合', 'Union of the two vertebral arteries at the pontomedullary groove'),
+    走向: e('沿橋腦腹側的基底溝向上，到橋腦上緣、腳間池處分成左右後大腦動脈', 'Ascends in the basilar groove on the front of the pons and divides into the two posterior cerebral arteries at its upper border, in the interpeduncular cistern'),
+    主要分支: e('前下小腦動脈、迷路動脈（常改由前下小腦動脈發出）、橋動脈、上小腦動脈；終支為左右後大腦動脈', 'Anterior inferior cerebellar, labyrinthine (often arising instead from the anterior inferior cerebellar artery) and pontine arteries and the superior cerebellar artery; ends as the two posterior cerebral arteries'),
+    供應範圍: e('橋腦、中腦、小腦，並經後大腦動脈供應枕葉與顳葉內下面', 'Pons, midbrain and cerebellum, and through the posterior cerebral arteries the occipital lobe and the lower medial temporal lobe'),
+  },
+  'superior cerebellar artery': {
+    來源: e('基底動脈末端，在後大腦動脈起點稍下方', 'End of the basilar artery, just below the origin of the posterior cerebral artery'),
+    走向: e('繞大腦腳向後，位在動眼神經與滑車神經之下、後大腦動脈之下，到小腦上面', 'Winds back around the cerebral peduncle, below the oculomotor and trochlear nerves and below the posterior cerebral artery, to the upper surface of the cerebellum'),
+    主要分支: e('內側支（走向小腦上蚓部）與外側支（走向小腦半球）', 'Medial branch toward the superior vermis and lateral branch to the hemisphere'),
+    供應範圍: e('小腦上面、橋腦上部與中腦下部、松果體', 'Upper surface of the cerebellum, upper pons, lower midbrain and the pineal gland'),
+  },
+  'medial branch of superior cerebellar artery': {
+    來源: e('上小腦動脈', 'Superior cerebellar artery'),
+    走向: e('向後內走到小腦上蚓部，沿蚓部兩側表面分布', 'Runs backward and medially to the superior vermis and spreads along its surface'),
+    主要分支: e('上蚓支', 'Superior vermian branch'),
+    供應範圍: e('小腦上蚓部及其鄰近的半球內側部', 'Superior vermis of the cerebellum and the adjoining medial hemisphere'),
+  },
+  'superior vermian branch of medial branch of superior cerebellar artery': {
+    來源: e('上小腦動脈的內側支', 'Medial branch of the superior cerebellar artery'),
+    走向: e('沿小腦上蚓部表面向後行', 'Runs backward along the surface of the superior vermis'),
+    主要分支: e('圖譜分段，沒有另列具名分支', 'A segment of the atlas; no named branches are listed separately'),
+    供應範圍: e('小腦上蚓部', 'Superior vermis of the cerebellum'),
+  },
+  'precommunicating part of posterior cerebral artery': {
+    來源: e('基底動脈的終末分叉', 'Terminal division of the basilar artery'),
+    走向: e('從分叉處向外側繞過大腦腳前面，到與後交通動脈會合處為止', 'Passes laterally from the bifurcation in front of the cerebral peduncle to the point where the posterior communicating artery joins'),
+    主要分支: e('視丘穿通支等細小穿通動脈', 'Thalamoperforating and other small perforating arteries'),
+    供應範圍: e('中腦與視丘內側部', 'Midbrain and the medial thalamus'),
+  },
+  'posterior communicating artery': {
+    來源: e('頸內動脈（視交叉外側、近海綿竇出口處）', 'Internal carotid artery, beside the optic chiasm near its exit from the cavernous sinus'),
+    走向: e('向後內走，在視束下方、動眼神經上方通過，與後大腦動脈會合', 'Runs backward and medially below the optic tract and above the oculomotor nerve to join the posterior cerebral artery'),
+    主要分支: e('視丘與下視丘的細小穿通支，沒有另列具名分支', 'Small perforating branches to the thalamus and hypothalamus; no named branches'),
+    供應範圍: e('連接頸內動脈與後大腦動脈，構成腦底動脈環的後側部分；穿通支供應視丘前部與下視丘', 'Joins the internal carotid and posterior cerebral arteries as the back of the cerebral arterial circle; its perforators supply the anterior thalamus and hypothalamus'),
+  },
+  'postcommunicating part of posterior cerebral artery': {
+    來源: e('後大腦動脈交通前部，在後交通動脈會合處之後', 'Continuation of the precommunicating part beyond the junction with the posterior communicating artery'),
+    走向: e('繞大腦腳外側向後，經環池到中腦後方，再沿枕葉與顳葉內下面分支', 'Winds back around the side of the cerebral peduncle through the ambient cistern, then branches over the medial and lower surfaces of the occipital and temporal lobes'),
+    主要分支: e('外側後脈絡叢動脈、顳下支，末端為頂枕動脈與距狀動脈', 'Lateral posterior choroidal artery and inferior temporal branches; ends as the parieto-occipital and calcarine arteries'),
+    供應範圍: e('中腦、視丘後部、顳葉下面與枕葉（含初級視覺皮質）', 'Midbrain, posterior thalamus, the underside of the temporal lobe and the occipital lobe including the primary visual cortex'),
+  },
+  'anterior communicating artery': {
+    來源: e('左右兩條前大腦動脈之間', 'Between the two anterior cerebral arteries'),
+    走向: e('短而橫的小動脈，在大腦縱裂底部、視交叉上方連接左右前大腦動脈', 'A short transverse vessel above the optic chiasm joining the two anterior cerebral arteries at the floor of the longitudinal fissure'),
+    主要分支: e('細小穿通支，圖譜沒有另列具名分支', 'Small perforating branches; no named branches are listed'),
+    供應範圍: e('構成腦底動脈環的前側，使左右前循環相通；穿通支供應視交叉上方與下視丘前部', 'Closes the front of the cerebral arterial circle, linking the two sides; its perforators supply the area above the optic chiasm and the anterior hypothalamus'),
+  },
+  'anterior cerebral artery': {
+    來源: e('頸內動脈的終末分支之一', 'One of the two terminal branches of the internal carotid artery'),
+    走向: e('向前內越過視神經上方，進入大腦縱裂，繞胼胝體膝向後，沿胼胝體上方行', 'Passes forward and medially over the optic nerve into the longitudinal fissure, curves around the genu of the corpus callosum and runs back along its upper surface'),
+    主要分支: e('內側紋狀動脈、眶額動脈、額極動脈、胼胝體周動脈、胼緣動脈；與對側以前交通動脈相連', 'Medial striate, orbitofrontal and frontopolar arteries, the pericallosal and callosomarginal arteries; joined to its fellow by the anterior communicating artery'),
+    供應範圍: e('大腦半球內側面的額葉與頂葉前部、胼胝體前部、外側面上緣一帶，穿通支供應尾狀核頭與內囊前肢', 'Medial frontal and anterior parietal cortex, the front of the corpus callosum and a strip along the upper lateral edge; perforators supply the head of the caudate nucleus and the anterior limb of the internal capsule'),
+  },
+  'splenial artery': {
+    來源: e('後大腦動脈（與胼胝體周動脈的末段相吻合）', 'Posterior cerebral artery; it anastomoses with the end of the pericallosal artery'),
+    走向: e('繞胼胝體壓部向前，貼著壓部的背側與下面', 'Curves around the splenium of the corpus callosum, closely applied to its upper and lower surfaces'),
+    主要分支: e('圖譜分段，沒有另列具名分支', 'A segment of the atlas; no named branches are listed separately'),
+    供應範圍: e('胼胝體壓部及其鄰近的腦組織', 'Splenium of the corpus callosum and the adjoining brain tissue'),
+  },
+  'insular part of middle cerebral artery': {
+    來源: e('中大腦動脈主幹（蝶骨部）在外側溝入口處分叉後', 'Middle cerebral artery after it divides at the entrance of the lateral sulcus'),
+    走向: e('貼著島葉表面，沿外側溝深處向上、向後走，在島蓋邊緣轉向外側', 'Lies on the surface of the insula, runs up and back in the depth of the lateral sulcus and turns outward at the edge of the opercula'),
+    主要分支: e('島葉支與上、下終支；圖譜沒有另列各皮質支', 'Insular branches and the superior and inferior terminal divisions; individual cortical branches are not listed separately'),
+    供應範圍: e('島葉與鄰近的額、頂、顳葉蓋部皮質', 'Insula and the cortex of the adjoining frontal, parietal and temporal opercula'),
+  },
+  'trunk of inferior terminal branch of middle cerebral artery': {
+    來源: e('中大腦動脈在外側溝入口分叉出的下終支', 'Inferior terminal division of the middle cerebral artery at the entrance of the lateral sulcus'),
+    走向: e('離開外側溝，向後下走向顳葉外側面', 'Leaves the lateral sulcus and runs backward and downward onto the lateral surface of the temporal lobe'),
+    主要分支: e('顳前、顳中、顳後動脈與角回動脈', 'Anterior, middle and posterior temporal arteries and the artery to the angular gyrus'),
+    供應範圍: e('顳葉外側面與頂葉下部的後方', 'Lateral surface of the temporal lobe and the back of the lower parietal lobe'),
+  },
+  'pericallosal artery': {
+    來源: e('前大腦動脈在前交通動脈之後的延續', 'Continuation of the anterior cerebral artery beyond the anterior communicating artery'),
+    走向: e('繞胼胝體膝，沿胼胝體上面向後，到壓部附近', 'Curves around the genu of the corpus callosum and runs back along its upper surface toward the splenium'),
+    主要分支: e('旁中央動脈（常改由胼緣動脈發出）、楔前葉動脈與胼胝體小支', 'Paracentral (often arising instead from the callosomarginal artery) and precuneal arteries and small callosal branches'),
+    供應範圍: e('胼胝體、扣帶回及大腦半球內側面頂葉部分（旁中央小葉與楔前葉）', 'Corpus callosum, cingulate gyrus and the medial parietal cortex (paracentral lobule and precuneus)'),
+  },
+  'artery of postcentral sulcus': {
+    來源: e('中大腦動脈的皮質支', 'Cortical branch of the middle cerebral artery'),
+    走向: e('沿中央後溝在大腦半球外側面向上行', 'Ascends in the postcentral sulcus on the lateral surface of the hemisphere'),
+    主要分支: e('圖譜分段，沒有另列具名分支', 'A segment of the atlas; no named branches are listed separately'),
+    供應範圍: e('中央後溝周圍的中央後回（初級體感覺皮質）', 'Postcentral gyrus around the postcentral sulcus (primary somatosensory cortex)'),
+  },
+  'branch of middle cerebral artery to angular gyrus': {
+    來源: e('中大腦動脈的下終支（也可由上終支發出）', 'Inferior terminal division of the middle cerebral artery (it may also arise from the superior terminal division)'),
+    走向: e('沿外側溝後端向後上走，到頂葉下部的角回', 'Runs backward and upward from the back of the lateral sulcus to the angular gyrus of the lower parietal lobe'),
+    主要分支: e('圖譜分段，沒有另列具名分支', 'A segment of the atlas; no named branches are listed separately'),
+    供應範圍: e('角回及其鄰近的頂葉下小葉', 'Angular gyrus and the adjoining inferior parietal lobule'),
+  },
+  'precuneal branch of pericallosal artery': {
+    來源: e('胼胝體周動脈', 'Pericallosal artery'),
+    走向: e('向後上離開胼胝體周動脈，沿大腦半球內側面頂葉上行', 'Leaves the pericallosal artery and ascends backward over the medial parietal surface'),
+    主要分支: e('終末支，沒有具名分支', 'Terminal branch; no named branches'),
+    供應範圍: e('楔前葉', 'Precuneus'),
+  },
+  'middle temporal branch of lateral occipital artery': {
+    來源: e('外側枕動脈（後大腦動脈的皮質支）', 'Lateral occipital artery, a cortical branch of the posterior cerebral artery'),
+    走向: e('向外側走到顳葉下面的中段', 'Runs laterally onto the middle part of the underside of the temporal lobe'),
+    主要分支: e('終末支，沒有具名分支', 'Terminal branch; no named branches'),
+    供應範圍: e('顳葉下面的中段（顳下回後部）', 'Middle part of the inferior surface of the temporal lobe (back of the inferior temporal gyrus)'),
+  },
   'vertebral artery': {
     來源: e('鎖骨下動脈第一段', 'First part of the subclavian artery'),
     走向: e('向上穿過第六至第一頸椎的橫突孔，繞過寰椎後弓上方，經枕骨大孔入顱，於橋延溝處與對側會合成基底動脈', 'Ascends through the transverse foramina of C6–C1, curves over the posterior arch of the atlas, enters the skull through the foramen magnum and joins its fellow to form the basilar artery at the pontomedullary junction'),
@@ -1493,6 +1602,103 @@ Object.assign(CARD_EXTRAS, {
 
 // ===== AB-A1 begin: abdominal aorta and its unpaired branches (card batch AB-A1). Standard anatomy only; a field we are not sure of stays out. =====
 Object.assign(CARD_EXTRAS, {
+  // Batch 4 of the generic-card write-up: abdominal arteries and veins drawn as atlas segments. A segment with no named branch of its own says so instead of inventing one.
+  'descending aorta': {
+    來源: e('主動脈弓末端，約在第四胸椎（T4）下緣高度續成', 'Continuation of the aortic arch at about the lower border of T4'),
+    走向: e('沿脊柱左前方下行，穿過橫膈的主動脈裂孔（約 T12）進入腹腔，續成腹主動脈；本結構包含胸段與腹段', 'Descends in front of and to the left of the vertebral column, passes through the aortic hiatus of the diaphragm at about T12 and continues as the abdominal aorta; the structure includes both thoracic and abdominal parts'),
+    主要分支: e('胸段：肋間後動脈、支氣管動脈、食道動脈、縱隔支、肋下動脈、上膈動脈；腹段：腹腔幹、上腸繫膜動脈、腎動脈、下腸繫膜動脈等', 'Thoracic part: posterior intercostal, bronchial, esophageal, mediastinal, subcostal and superior phrenic arteries; abdominal part: the celiac trunk, superior mesenteric, renal and inferior mesenteric arteries and others'),
+    供應範圍: e('胸壁、食道、支氣管、橫膈，以及腹腔內臟與後腹壁；經總髂動脈延伸到骨盆與下肢', 'The chest wall, esophagus, bronchi and diaphragm, the abdominal viscera and posterior abdominal wall, and through the common iliac arteries the pelvis and lower limbs'),
+  },
+  'celiac artery': {
+    來源: e('腹主動脈前壁，約在第十二胸椎（T12）高度、主動脈裂孔下方', 'Front of the abdominal aorta at about T12, just below the aortic hiatus'),
+    走向: e('非常短，幾乎水平向前，位於胰體上緣之上，隨即分成三支', 'Very short, running almost horizontally forward above the upper border of the pancreas before dividing into three branches'),
+    主要分支: e('左胃動脈、脾動脈、總肝動脈', 'Left gastric, splenic and common hepatic arteries'),
+    供應範圍: e('前腸衍生的器官：食道腹段、胃、十二指腸近端、肝、膽囊、胰的大部分與脾', 'Foregut derivatives: the abdominal esophagus, stomach, proximal duodenum, liver, gallbladder, most of the pancreas and the spleen'),
+  },
+  'trunk of superior mesenteric artery': {
+    來源: e('腹主動脈前壁，約在第一腰椎（L1）高度、腹腔幹起點下方', 'Front of the abdominal aorta at about L1, just below the origin of the celiac trunk'),
+    走向: e('向下向前越過胰頸後方、十二指腸第三部前方，進入小腸繫膜根，沿根部向右下走', 'Descends behind the neck of the pancreas and in front of the third part of the duodenum into the root of the mesentery, then runs down and to the right along it'),
+    主要分支: e('胰十二指腸下動脈、空腸動脈、迴腸動脈、迴結腸動脈、右結腸動脈、中結腸動脈', 'Inferior pancreaticoduodenal, jejunal, ileal, ileocolic, right colic and middle colic arteries'),
+    供應範圍: e('中腸衍生的腸段：十二指腸遠端、空腸、迴腸、盲腸、闌尾、升結腸與橫結腸近三分之二', 'Midgut derivatives: distal duodenum, jejunum, ileum, caecum, appendix, ascending colon and the proximal two thirds of the transverse colon'),
+  },
+  'ileal artery': {
+    來源: e('上腸繫膜動脈左側壁發出的多條分支', 'Several branches from the left side of the superior mesenteric artery'),
+    走向: e('在小腸繫膜內向迴腸走，彼此連成一層層動脈弓，再由弓發出直動脈到腸壁', 'Run in the mesentery to the ileum, join in successive arcades and give straight vessels to the bowel wall'),
+    主要分支: e('動脈弓與直動脈（末端為終動脈）', 'Arterial arcades and the straight arteries (vasa recta), which are end arteries'),
+    供應範圍: e('迴腸', 'The ileum'),
+  },
+  'ileal branch of inferior branch of ileocolic artery': {
+    來源: e('迴結腸動脈下支', 'Inferior branch of the ileocolic artery'),
+    走向: e('向左上沿迴腸末端的腸繫膜緣走，並與上腸繫膜動脈的迴腸動脈吻合', 'Runs up and to the left along the mesenteric border of the terminal ileum and anastomoses with the ileal arteries of the superior mesenteric artery'),
+    主要分支: e('終末支，沒有具名分支', 'Terminal branch; no named branches'),
+    供應範圍: e('迴腸末端', 'Terminal ileum'),
+  },
+  'marginal colic artery': {
+    來源: e('由各結腸動脈（迴結腸、右、中、左結腸動脈與乙狀結腸動脈）的上下行支在近腸壁處互相吻合而成', 'Formed by the anastomosis of the ascending and descending branches of the colic arteries near the wall of the colon'),
+    走向: e('沿結腸內側緣、靠近腸壁連續走行，由迴盲部一路到乙狀結腸', 'Runs continuously close to the colon wall along its mesenteric border from the ileocaecal junction to the sigmoid colon'),
+    主要分支: e('直動脈（到結腸壁），圖譜沒有另列其他具名分支', 'Straight arteries (vasa recta) to the colonic wall; no other named branches are listed'),
+    供應範圍: e('連通上、下腸繫膜動脈的供血，並供應結腸壁；是兩者之間重要的側支循環', 'Links the supply of the superior and inferior mesenteric arteries and nourishes the colonic wall'),
+  },
+  'marginal artery of colon': {
+    來源: e('由各結腸動脈的上下行支在近腸壁處互相吻合而成', 'Formed by the anastomosis of the ascending and descending branches of the colic arteries near the colon wall'),
+    走向: e('沿結腸內側緣、靠近腸壁連續走行', 'Runs continuously close to the wall of the colon along its mesenteric border'),
+    主要分支: e('直動脈（到結腸壁），圖譜沒有另列其他具名分支', 'Straight arteries (vasa recta) to the colonic wall; no other named branches are listed'),
+    供應範圍: e('結腸壁，並連通上、下腸繫膜動脈的供血', 'The wall of the colon, and a link between the superior and inferior mesenteric territories'),
+  },
+  'trunk of renal artery': {
+    來源: e('腹主動脈側壁，約在第一至第二腰椎（L1–L2）高度、上腸繫膜動脈起點下方', 'Side of the abdominal aorta at about L1–L2, just below the origin of the superior mesenteric artery'),
+    走向: e('橫向外行，經橫膈腳與腰大肌前方走向腎門，在腎門附近分成前支與後支', 'Runs transversely outward in front of the diaphragmatic crus and psoas major to the renal hilum, where it divides into anterior and posterior divisions'),
+    主要分支: e('前支與後支（腎門處的分叉）；幹本身另發下腎上腺動脈與輸尿管支', 'The anterior and posterior divisions at the hilum; the trunk itself gives off the inferior suprarenal artery and ureteric branches'),
+    供應範圍: e('腎臟、腎盂與輸尿管上段，並供應腎上腺下部', 'The kidney, renal pelvis and upper ureter, and the lower part of the suprarenal gland'),
+  },
+  'anterior division of renal artery': {
+    來源: e('腎動脈在腎門附近的分叉，位置較靠前', 'The anterior of the two divisions of the renal artery near the hilum'),
+    走向: e('越過腎盂前方進入腎竇，向腎的前部分布', 'Passes in front of the renal pelvis into the renal sinus and spreads to the front of the kidney'),
+    主要分支: e('尖段、上前段、下前段與下段動脈', 'Apical, upper anterior, lower anterior and inferior segmental arteries'),
+    供應範圍: e('腎的前部與上、下兩極，共四個前支段（尖段、上前段、下前段與下段）；加上後支的後段，全腎共五個腎段', 'The front of the kidney and its two poles, four anterior-division segments (apical, upper anterior, lower anterior and inferior); with the posterior segment supplied by the posterior division the kidney has five segments'),
+  },
+  'posterior division of renal artery': {
+    來源: e('腎動脈在腎門附近的分叉，位置較靠後', 'The posterior of the two divisions of the renal artery near the hilum'),
+    走向: e('越過腎盂後方進入腎竇，走向腎的後部', 'Passes behind the renal pelvis into the renal sinus to the back of the kidney'),
+    主要分支: e('後段動脈', 'Posterior segmental artery'),
+    供應範圍: e('腎的後部中段（後段）', 'The middle part of the back of the kidney (the posterior segment)'),
+  },
+  'inferior segmental branch of renal artery': {
+    來源: e('腎動脈前支', 'Anterior division of the renal artery'),
+    走向: e('進入腎竇，走向腎下極', 'Passes into the renal sinus to the lower pole of the kidney'),
+    主要分支: e('終末支，沒有具名分支；屬終動脈，彼此之間沒有吻合', 'Terminal branch with no named branches; it is an end artery with no anastomoses'),
+    供應範圍: e('腎的下段（下極）', 'The inferior segment (lower pole) of the kidney'),
+  },
+  'great pancreatic artery': {
+    來源: e('脾動脈，在胰體後方沿胰上緣走時發出', 'Splenic artery, as it runs along the upper border of the body of the pancreas'),
+    走向: e('向下進入胰體與胰尾後方，沿胰管附近向左右分支', 'Descends behind the body and tail of the pancreas and divides to the right and left near the pancreatic duct'),
+    主要分支: e('與背胰動脈、胰下動脈相吻合，圖譜沒有另列具名分支', 'Anastomoses with the dorsal and inferior pancreatic arteries; no named branches are listed'),
+    供應範圍: e('胰體與胰尾', 'Body and tail of the pancreas'),
+  },
+  'trunk of gastroduodenal artery': {
+    來源: e('總肝動脈，在十二指腸第一部上緣後方分出', 'Common hepatic artery, behind the upper border of the first part of the duodenum'),
+    走向: e('在十二指腸第一部後方下行，到胰頸前方分成兩條終支', 'Descends behind the first part of the duodenum and divides in front of the neck of the pancreas into its two terminal branches'),
+    主要分支: e('右胃網膜動脈、胰十二指腸上前動脈與胰十二指腸上後動脈；另有十二指腸上動脈與幽門上支', 'Right gastro-omental, superior anterior pancreaticoduodenal and superior posterior pancreaticoduodenal arteries; also supraduodenal and pyloric branches'),
+    供應範圍: e('胃幽門部、十二指腸第一與第二部、胰頭，及大彎側胃壁', 'The pyloric part of the stomach, the first and second parts of the duodenum, the head of the pancreas and the greater curvature of the stomach'),
+  },
+  'colic vein': {
+    來源: e('結腸壁與結腸系膜的小靜脈', 'Small veins of the colonic wall and mesocolon'),
+    走向: e('伴隨同名動脈走在結腸系膜內，右側與中間的注入上腸繫膜靜脈，左側的注入下腸繫膜靜脈', 'Runs in the mesocolon beside the colic arteries; the right and middle veins drain into the superior mesenteric vein, the left into the inferior mesenteric vein'),
+    主要分支: e('各結腸段的屬支，圖譜沒有另列具名分支', 'Tributaries from the colonic segments; no named tributaries are listed separately'),
+    引流範圍: e('升結腸、橫結腸與降結腸', 'Ascending, transverse and descending colon'),
+  },
+  'pancreaticoduodenal vein': {
+    來源: e('胰頭與十二指腸壁的小靜脈', 'Small veins of the head of the pancreas and the wall of the duodenum'),
+    走向: e('與胰十二指腸動脈弓伴行，分前、後上下四條，上方者注入門靜脈或其屬支，下方者注入上腸繫膜靜脈或其屬支', 'Accompanies the pancreaticoduodenal arterial arcades as anterior and posterior, superior and inferior veins; the upper ones drain to the portal vein or its tributaries and the lower to the superior mesenteric vein or its tributaries'),
+    主要分支: e('前、後上下各支，圖譜沒有另列分支', 'Anterior and posterior, upper and lower veins; no separate tributaries are listed'),
+    引流範圍: e('胰頭與十二指腸', 'Head of the pancreas and the duodenum'),
+  },
+  'superior phrenic vein': {
+    來源: e('橫膈上面後部的小靜脈', 'Small veins of the posterior part of the upper surface of the diaphragm'),
+    走向: e('位於橫膈上面後部，與上膈動脈伴行，向後上注入奇靜脈系（右側注入奇靜脈，左側注入半奇靜脈）', 'Lies on the posterior part of the upper surface of the diaphragm beside the superior phrenic artery and drains backward and upward into the azygos system (the azygos vein on the right, the hemi-azygos vein on the left)'),
+    主要分支: e('終末支，沒有具名分支', 'Terminal vessels; no named tributaries'),
+    引流範圍: e('橫膈上面後部及鄰近的壁胸膜', 'Posterior part of the upper surface of the diaphragm and the nearby parietal pleura'),
+  },
   'abdominal aorta': {
     來源: e('主動脈在第十二胸椎（T12）下緣高度經橫膈的主動脈裂孔進入腹腔後續成腹主動脈', 'The continuation of the thoracic aorta after it passes through the aortic hiatus of the diaphragm at the lower border of T12'),
     走向: e('沿腰椎體前方稍偏左下行，右側為下腔靜脈，前方依次有胰、十二指腸第三部與腸繫膜根；約在第四腰椎（L4）高度分為左、右總髂動脈，分叉處另發出細小的正中薦動脈', 'Descends in front of the lumbar vertebral bodies slightly to the left of the midline, with the inferior vena cava on its right and the pancreas, third part of the duodenum and root of the mesentery in front; at about L4 it divides into the left and right common iliac arteries and gives off a slender median sacral artery at the fork'),
