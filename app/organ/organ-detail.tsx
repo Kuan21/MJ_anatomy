@@ -83,7 +83,7 @@ function OrganDetailView({def}: {def: OrganDef}) {
   const outOfView = !!selected && !selected.cardOnly && ((view.hiddenGroups.includes(selected.group) && !view.ghost.includes(selected.group) && !groupOf(selected.group).showSelected) || view.hiddenParts.includes(selected.key) || (groupOf(selected.group).layer >= 0 && groupOf(selected.group).layer < view.peel) || (!!view.isolate && !view.isolate.includes(selected.key)));
   const field = (label: string, bi?: {en: string; zh: string}): ReactNode => bi ? <><dt>{label}</dt><dd lang="en">{bi.en}</dd><dd lang="zh-Hant">{bi.zh}</dd></> : null;
   const info = selected ? <>
-    {outOfView && <p className="organ-out-of-view" role="status" lang="zh-Hant">不在目前視野，按 Focus 查看</p>}
+    {outOfView && <p className="organ-out-of-view" role="status" lang="zh-Hant">不在目前視野，按「Focus 放大」查看</p>}
     <h2 className="organ-info-title" lang="en">{selected.en}</h2>
     <p className="organ-info-zh" lang="zh-Hant">{selected.zh}</p>
     <p lang="zh-Hant">分區：{groupOf(selected.group).zh}{selected.mark ? '｜表面標示' : ''}{selected.cardOnly && !selected.members ? '｜只有資訊卡，沒有模型' : ''}{selected.members ? '｜選取時一併標示它的組成構造' : ''}</p>

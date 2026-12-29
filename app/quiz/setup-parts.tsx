@@ -1,5 +1,6 @@
 import {Check, ChevronDown, ChevronRight} from 'lucide-react';
 import type {ReactNode} from 'react';
+import {EXT_GROUPS, cleanGroups, isGroupedRegion, type ExtGroupId} from './extended-groups';
 import {EXTENDED_NOTE, QUIZ_CATEGORIES, QUIZ_REGIONS, regionGroups, type QuizCategory, type QuizRegionDef, type QuizRegionId} from './catalogue';
 
 /** The region/section picker and the kind-of-structure picker, shared by the Quiz setup and the mock exam setup. The lists come from the question data. */
@@ -42,9 +43,16 @@ export function CategoryPicker({value, onChange, count}: {value: QuizCategory[];
   })}</div>;
 }
 
-/** 「包括延伸範圍」: shown only when a chosen region has a default range (EXTENDED_NOTE); off by default, so those regions ask only their default structures. */
-export function ExtendedToggle({regions, checked, onChange}: {regions: readonly string[]; checked: boolean; onChange: (on: boolean) => void}) {
-  const notes = regions.filter((id): id is QuizRegionId => !!EXTENDED_NOTE[id as QuizRegionId]);
-  if (!notes.length) return null;
-  return <label className="quiz-context-toggle setup-extended"><input type="checkbox" checked={checked} onChange={e => onChange(e.target.checked)}/><span>包括延伸範圍<small>{notes.map(id => `${QUIZ_REGIONS[id].label}：${EXTENDED_NOTE[id]}`).join('；')}{checked ? '，已加入題庫' : '，預設不出題'}</small></span></label>;
+/** 「包括延伸範圍」: shown only when a chosen region has a default range (EXTENDED_NOTE); off by default, so those regions ask only their default structures.
+ * The head and neck (GROUPED_REGIONS) have no single switch: their extended range is cut into groups (app/quiz/extended-groups.ts) that are switched on one by one, all off by default. */
+export function ExtendedToggle({regions, checked, onChange, groups, onGroups, groupsOnly, counts}: {regions: readonly string[]; checked: boolean; onChange: (on: boolean) => void; groups?: readonly string[]; onGroups?: (next: ExtGroupId[]) => void; /** how many structures each group holds in the chosen regions (extGroupCounts); a group of 0 is not shown (a group that is switched on stays, so it can be switched off); undefined shows every group */ counts?: Partial<Record<ExtGroupId, number>>; /** the mock exam: only the head and neck groups (the other regions have no extended range there) */ groupsOnly?: boolean}) {
+  const grouped = !!onGroups && regions.some(isGroupedRegion);
+  const notes = groupsOnly ? [] : regions.filter((id): id is QuizRegionId => !!EXTENDED_NOTE[id as QuizRegionId] && !(grouped && isGroupedRegion(id)));
+  const picked = cleanGroups(groups);
+  return <>
+    {notes.length > 0 && <label className="quiz-context-toggle setup-extended"><input type="checkbox" checked={checked} onChange={e => onChange(e.target.checked)}/><span>包括延伸範圍<small>{notes.map(id => `${QUIZ_REGIONS[id].label}：${EXTENDED_NOTE[id]}`).join('；')}{checked ? '，已加入題庫' : '，預設不出題'}</small></span></label>}
+    {grouped && <fieldset className="setup-extended-groups"><legend>包括延伸範圍（頭、頸）<small>{picked.length ? `已加入 ${picked.length} 組` : '預設不出題，可多選'}</small></legend>
+      {EXT_GROUPS.filter(g => !counts || counts[g.id] !== 0 || picked.includes(g.id)).map(g => <label key={g.id} className="quiz-context-toggle setup-extended"><input type="checkbox" data-ext-group={g.id} checked={picked.includes(g.id)} onChange={e => onGroups!(cleanGroups(e.target.checked ? [...picked, g.id] : picked.filter(x => x !== g.id)))}/><span>{g.label}<small>{g.note}</small></span></label>)}
+    </fieldset>}
+  </>;
 }

@@ -261,6 +261,10 @@ export function buildBranches(U, S, defs, built = {}, origins = ORIGINS, extraSo
   return built;
 }
 
+/** The structure a branch leaves, for the vessel tree (app/mj-vessel-parents.json): a branch of a branch ({from} / {fromEnd}) leaves that branch (the labial, lateral nasal and angular
+ *  arteries the facial artery, the frontal and parietal branches the superficial temporal artery); the others leave the external carotid artery. Only a label: the course is set by ORIGINS. */
+export const upstreamOf = (S, key, origins = ORIGINS) => { const o = origins[key], from = o?.from ?? o?.fromEnd; return from ? `${S.w} ${from}` : `External carotid artery.${S.s}`; };
+
 export default function ecaBranches(U) {
   const out = [];
   for (const S of SIDES) {
@@ -268,7 +272,7 @@ export default function ecaBranches(U) {
     for (const def of BRANCHES) {
       const {path, r0, r1, flare} = built[def.key];
       out.push({
-        name: `${S.w} ${def.en}`, zh: `${S.zh}${def.zh}`, system: 'arterial', kind: 'artery', parent: `External carotid artery.${S.s}`,
+        name: `${S.w} ${def.en}`, zh: `${S.zh}${def.zh}`, system: 'arterial', kind: 'artery', parent: upstreamOf(S, def.key),
         geometry: [roundTube(path, r0, r1, SIDES_OF_TUBE, flare)], cap: 1e9, card: def.card, refs: [],
         note: ['Schematic vessel: its course follows the standard description, and it starts from the external carotid artery or its branch as drawn here; calibre and the smallest twigs are typical values.', '示意血管：走向依標準解剖描述，由本站的頸外動脈或其分支發出；管徑為典型值，最細小的分支未畫出。'],
       });

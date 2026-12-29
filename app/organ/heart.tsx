@@ -175,7 +175,7 @@ export default function HeartDetail() {
             const hidden = view.hiddenGroups.includes(g.id), expanded = openGroups.includes(g.id);
             return <div className="organ-group" key={g.id}>
               <div className="organ-group-row">
-                <button className="organ-group-head" onClick={() => toggleGroup(g.id)} aria-pressed={!hidden} aria-label={`${hidden ? '顯示' : '隱藏'}${g.label}`}>{hidden ? <EyeOff size={15}/> : <Eye size={15}/>}<span lang="en">{g.english}<small lang="zh-Hant">{g.label}</small></span><b>{g.parts.length}</b></button>
+                <button className="organ-group-head" onClick={() => toggleGroup(g.id)} aria-pressed={!hidden} aria-label={`${hidden ? '顯示' : '隱藏'}${g.label}`}>{hidden ? <EyeOff size={15}/> : <Eye size={15}/>}<span lang="en">{g.english}<small lang="zh-Hant">{g.label}</small></span></button>
                 <button className="organ-expand" aria-expanded={expanded} aria-label={`${expanded ? '收合' : '展開'}${g.label}`} onClick={() => setOpenGroups(o => expanded ? o.filter(x => x !== g.id) : [...o, g.id])}>{expanded ? <ChevronDown size={15}/> : <ChevronRight size={15}/>}</button>
               </div>
               {expanded && <ul>{g.parts.map((p: HeartPart) => <li key={p.id} className={view.hiddenParts.includes(p.id) ? 'organ-part-hidden' : undefined}><button className="organ-part-eye" aria-pressed={!view.hiddenParts.includes(p.id)} aria-label={`${view.hiddenParts.includes(p.id) ? '顯示' : '隱藏'}${p.chinese}`} title={view.hiddenParts.includes(p.id) ? '已隱藏（打開心腔時隱藏的細分支）；按一下顯示' : '按一下隱藏'} onClick={() => patch({hiddenParts: view.hiddenParts.includes(p.id) ? view.hiddenParts.filter(x => x !== p.id) : [...view.hiddenParts, p.id]})}>{view.hiddenParts.includes(p.id) ? <EyeOff size={13}/> : <Eye size={13}/>}</button><button aria-pressed={view.selectedId === p.id} onClick={() => patch({selectedId: view.selectedId === p.id ? null : p.id})}><span lang="en">{p.name}</span><small lang="zh-Hant">{p.chinese}</small>{p.origin === '示意構造' && <i className="organ-nomodel-tag organ-mj-tag" lang="zh-Hant">示意構造</i>}</button></li>)}</ul>}
@@ -202,7 +202,7 @@ export default function HeartDetail() {
             {item.parts.length === 0 && <p className="organ-nomodel" lang="zh-Hant">此構造在目前的模型中沒有對應的三維網格，因此無法在模型上高亮，只提供文字說明。</p>}
             <button className="organ-clear" onClick={() => {setItem(null); patch({highlight: []});}}>取消選取</button>
           </> : selected ? <>
-            {selectedHidden && <p className="organ-out-of-view" role="status" lang="zh-Hant">不在目前視野，按 Focus 查看</p>}
+            {selectedHidden && <p className="organ-out-of-view" role="status" lang="zh-Hant">不在目前視野，按「Focus 放大」查看</p>}
             <h2 className="organ-info-title" lang="en">{selected.name}</h2>
             <p className="organ-info-zh" lang="zh-Hant">{selected.chinese}</p>
             <p lang="zh-Hant">{selected.description.zh}</p>

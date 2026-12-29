@@ -1,0 +1,35 @@
+name: Set up the build
+description: Node, npm packages and the two caches every job of the Deploy workflow needs (pinned downloads, step cache). Used by the parallel check jobs and by the final build job.
+outputs:
+  step-cache-matched-key:
+    description: The key of the step cache that was restored ('' when none)
+    value: ${{ steps.step-cache.outputs.cache-matched-key }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v5
+      with:
+        node-version: 24
+        cache: npm
+    - run: npm ci
+      shell: bash
+    # Pinned upstream files (checked by sha256 in the prepare scripts) are cached so a build does not depend on raw.githubusercontent.com every time.
+    # The cache is private to this repository; the files are not redistributed.
+    - uses: actions/cache@v4
+      with:
+        path: |
+          work/heart-source.glb
+          work/facial.bin
+          work/supplement/*.stl
+          public/models/brain.glb
+        key: pinned-downloads-${{ hashFiles('scripts/heart-parts.json', 'scripts/prepare-heart.mjs', 'scripts/prepare-facial.mjs', 'scripts/prepare-supplement.mjs', 'scripts/supplement-parts.json', 'scripts/prepare-brain.mjs') }}
+    # Slow generated files (scripts/step-cache.mjs: prepare-paokao) are kept between runs. An entry is used only when every declared input is unchanged and every cached file matches its recorded hash;
+    # anything else rebuilds as before, and every check still runs on the restored files. A pull request reads the caches of main and of its own branch, main saves its own (the build job saves).
+    - name: Restore step cache
+      id: step-cache
+      uses: actions/cache/restore@v4
+      with:
+        path: .step-cache
+        key: step-cache-v1-none-${{ github.sha }}
+        restore-keys: |
+          step-cache-v1-

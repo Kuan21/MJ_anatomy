@@ -139,7 +139,7 @@ export default function EyeDetail() {
         onError={setError} onProgress={setPercent} onPick={id => {if (id) select(id); else patch({selectedId: null});}}/>}/>}
     panel={<OrganPanel
       info={selected ? <>
-        {outOfView && <p className="organ-out-of-view" role="status" lang="zh-Hant">不在目前視野，按 Focus 查看</p>}
+        {outOfView && <p className="organ-out-of-view" role="status" lang="zh-Hant">不在目前視野，按「Focus 放大」查看</p>}
         <h2 className="organ-info-title" lang="en">{selected.name}</h2>
         <p className="organ-info-zh" lang="zh-Hant">{selected.zh}</p>
         <p lang="zh-Hant">分層：{selected.groupZh}（{selected.group}）</p>

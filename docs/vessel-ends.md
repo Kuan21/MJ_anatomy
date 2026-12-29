@@ -1,14 +1,14 @@
 # 血管末端審核
 
-共檢查 8823 個血管末端（動脈與靜脈；每個血管網格的各分支尖端）。
+共檢查 7523 個血管末端（動脈與靜脈；每個血管網格的各分支尖端）。
 
 | 處理 | 數量 | 說明 |
 | --- | ---: | --- |
-| 原本已相連 | 2916 | 末端接到同類型的上游或分支血管，不處理 |
-| 補接（connector） | 454 | 12 mm 內有同類型血管，加一條細而彎的連接管，接回母血管 |
-| 樣條橋接（bridge） | 174 | 上肢與下肢：下一段血管距離大於本段管徑一半者，加一條口徑漸變的樣條連接管（半徑由本段漸變到下一段），取代簡單連接管 |
-| 漸細（fade） | 2529 | 半徑 1.8 mm 以下的小血管，真實解剖上止於肌肉、器官或筋膜；末端收成尖端，資料卡註明「末端逐漸變細，進入周圍組織」 |
-| 進入器官／其他（enters） | 2750 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
+| 原本已相連 | 2704 | 末端接到同類型的上游或分支血管，不處理 |
+| 補接（connector） | 426 | 12 mm 內有同類型血管，加一條細而彎的連接管，接回母血管 |
+| 樣條橋接（bridge） | 71 | 上肢與下肢：下一段血管距離大於本段管徑一半者，加一條口徑漸變的樣條連接管（半徑由本段漸變到下一段），取代簡單連接管 |
+| 漸細（fade） | 2127 | 半徑 1.8 mm 以下的小血管，真實解剖上止於肌肉、器官或筋膜；末端收成尖端，資料卡註明「末端逐漸變細，進入周圍組織」 |
+| 進入器官／其他（enters） | 2195 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
 
 ## 補接與未處理清單
 
@@ -107,7 +107,6 @@
 | Posterior segmental branch of left renal artery (FJ2054) | gap × 1 | 1.6 | 3.4 | 6.2 |
 | Posterior segmental branch of left renal artery (FJ2054) | enters × 3 | 2 | 2.6 | 2 |
 | Deep dorsal vein of penis (FJ2056) | enters × 2 | 0 | 4.5 | 0.6 |
-| Dorsal venous arch of right foot (FJ2061) | enters × 1 | 0 | 15 | 7.5 |
 | Left anterior tibial recurrent artery (FJ2066) | enters × 2 | 0 | 2.6 | 0.8 |
 | Left lateral circumflex femoral artery (FJ2078) | enters × 1 | 0 | 25.1 | 0.5 |
 | Left medial superior genicular artery (FJ2083) | enters × 1 | 0 | 3.3 | 5.2 |
@@ -117,63 +116,28 @@
 | Left fibular artery (FJ2093) | enters × 1 | 0 | 28.4 | 0.1 |
 | Set of plantar digital arteries proper (FJ2095) | enters × 1 | 0 | 4 | 0.5 |
 | Plantar metatarsal artery (FJ2096) | enters × 1 | 0 | 4 | 2.1 |
-| Left anterior tibial vein (FJ2097) | enters × 3 | 0 | 5.9 | 1.7 |
-| Left anterior tibial vein (FJ2097) | gap × 1 | 1.4 | 10.7 | 5.9 |
-| Left deep femoral vein (FJ2099) | gap × 5 | 2.5 | 2.6 | 4.9 |
-| Left deep femoral vein (FJ2099) | enters × 18 | 2 | 2.7 | 0.1 |
-| Left femoral vein (FJ2102) | enters × 27 | 0 | 3.4 | 0.1 |
-| Left great saphenous vein (FJ2103) | enters × 19 | 2 | 23.1 | 0.3 |
-| Left great saphenous vein (FJ2103) | gap × 1 | 2.5 | 11 | 6.5 |
-| Left popliteal vein (FJ2117) | enters × 19 | 3.1 | 2.5 | 0.2 |
-| Left popliteal vein (FJ2117) | gap × 2 | 2.3 | 3.5 | 5.7 |
-| Left posterior tibial vein (FJ2118) | enters × 21 | 2.9 | 2.9 | 0.7 |
-| Left posterior tibial vein (FJ2118) | gap × 2 | 2.9 | 4.2 | 4.3 |
-| Set of left plantar digital veins (FJ2120) | enters × 5 | 0 | 12.2 | 0.5 |
-| Left small saphenous vein (FJ2121) | enters × 26 | 2.4 | 4.2 | 0.1 |
-| Left genicular vein (FJ2124) | enters × 5 | 2.6 | 2.6 | 0.1 |
-| Left genicular vein (FJ2125) | enters × 1 | 0 | 4 | 3.5 |
-| Plantar venous arch of right foot (FJ2129) | enters × 1 | 0 | 3.8 | 1.6 |
+| Left popliteal vein (FJ2117) | enters × 1 | 0 | 3.6 | 2.7 |
+| Set of left plantar digital veins (FJ2120) | enters × 1 | 0 | 999 | 5.7 |
+| Left genicular vein (FJ2124) | enters × 1 | 0 | 2.6 | 3.2 |
+| Left genicular vein (FJ2125) | enters × 3 | 0 | 3.2 | 2.5 |
 | Right anterior tibial recurrent artery (FJ2131) | enters × 1 | 0 | 21.9 | 0.6 |
-| Right anterior tibial vein (FJ2132) | enters × 5 | 0 | 5.5 | 1.5 |
-| Right anterior tibial vein (FJ2132) | gap × 2 | 0.8 | 3.5 | 4.8 |
-| Right deep femoral vein (FJ2135) | gap × 3 | 2.9 | 4.5 | 4.9 |
-| Right deep femoral vein (FJ2135) | enters × 21 | 2.2 | 3 | 0.4 |
-| Right femoral vein (FJ2144) | enters × 25 | 0 | 3.9 | 0.1 |
-| Right great saphenous vein (FJ2145) | enters × 25 | 2 | 8.3 | 0.2 |
-| Right great saphenous vein (FJ2145) | gap × 1 | 1.8 | 9.2 | 6.5 |
-| Right genicular vein (FJ2151) | gap × 1 | 1 | 8.4 | 4.4 |
-| Right genicular vein (FJ2151) | enters × 1 | 1.9 | 11.3 | 1.1 |
 | Right lateral circumflex femoral artery (FJ2158) | enters × 1 | 0 | 25 | 0.5 |
-| Tributary of right plantar venous arch (FJ2160) | enters × 2 | 0 | 2.6 | 0.2 |
 | Right medial superior genicular artery (FJ2166) | enters × 1 | 0 | 3.3 | 5.4 |
 | Right middle genicular artery (FJ2167) | enters × 1 | 0 | 22.2 | 0.2 |
-| Right popliteal vein (FJ2171) | enters × 13 | 2.8 | 2.6 | 0 |
-| Right popliteal vein (FJ2171) | gap × 2 | 2.2 | 4.6 | 4.5 |
-| Right posterior tibial vein (FJ2173) | enters × 22 | 2.5 | 2.6 | 0.8 |
-| Set of right plantar digital veins (FJ2175) | enters × 2 | 0 | 18.5 | 1.4 |
-| Right small saphenous vein (FJ2176) | enters × 25 | 2.4 | 12.5 | 0.2 |
-| Right genicular vein (FJ2181) | enters × 3 | 2.7 | 3.2 | 0.3 |
-| Left anterior tibial vein (FJ2183) | enters × 22 | 2.8 | 4.3 | 0 |
-| Left anterior tibial vein (FJ2183) | gap × 1 | 2.3 | 3.9 | 4.1 |
-| Left fibular vein (FJ2187) | enters × 28 | 2.9 | 8.8 | 0 |
-| Left lateral circumflex femoral vein (FJ2188) | enters × 9 | 2.2 | 19.9 | 0.2 |
-| Left lateral circumflex femoral vein (FJ2188) | gap × 2 | 2.3 | 9.7 | 6 |
-| Left medial circumflex femoral vein (FJ2189) | enters × 3 | 0 | 19.4 | 6.1 |
-| Left medial circumflex femoral vein (FJ2189) | gap × 1 | 1 | 3.6 | 5.9 |
-| Left fibular vein (FJ2190) | enters × 2 | 0 | 5.6 | 0.2 |
-| Left plantar metatarsal vein (FJ2191) | enters × 1 | 0 | 10.2 | 0.4 |
+| Right popliteal vein (FJ2171) | enters × 1 | 0 | 3.7 | 2.9 |
+| Set of right plantar digital veins (FJ2175) | enters × 1 | 0 | 999 | 6.3 |
+| Right genicular vein (FJ2181) | enters × 1 | 0 | 3.2 | 0.3 |
+| Right genicular vein (FJ2182) | enters × 1 | 0 | 3.5 | 2.6 |
+| Left anterior tibial vein (FJ2183) | enters × 1 | 0 | 21.8 | 0.6 |
+| Set of left dorsal digital veins (FJ2185) | enters × 1 | 0 | 7.1 | 1.1 |
+| Left lateral circumflex femoral vein (FJ2188) | enters × 2 | 0 | 12 | 0.4 |
+| Left fibular vein (FJ2190) | enters × 2 | 0 | 13.1 | 0.2 |
 | Set of right perforating veins (FJ2192) | enters × 1 | 0 | 11.8 | 11.2 |
-| Right anterior tibial vein (FJ2193) | enters × 19 | 2.9 | 4.8 | 0.1 |
+| Right anterior tibial vein (FJ2193) | enters × 1 | 0 | 21.8 | 0.3 |
 | Right fibular artery (FJ2197) | enters × 1 | 0 | 28.4 | 0.1 |
 | Set of right dorsal digital veins (FJ2198) | enters × 1 | 0 | 7.8 | 0.9 |
-| Right dorsal metatarsal vein (FJ2199) | enters × 4 | 0 | 5.6 | 0.9 |
-| Right fibular vein (FJ2200) | enters × 26 | 2.8 | 16.9 | 0.4 |
-| Right lateral circumflex femoral vein (FJ2201) | enters × 12 | 2.5 | 7.1 | 0.1 |
-| Right lateral circumflex femoral vein (FJ2201) | gap × 1 | 1.3 | 9.8 | 6.2 |
-| Right medial circumflex femoral vein (FJ2202) | enters × 2 | 0 | 15.6 | 0 |
-| Right medial circumflex femoral vein (FJ2202) | gap × 1 | 0.9 | 5.7 | 4.1 |
+| Right lateral circumflex femoral vein (FJ2201) | enters × 2 | 0 | 11.9 | 0.1 |
 | Set of plantar digital arteries proper (FJ2205) | enters × 1 | 0 | 13.1 | 2.5 |
-| Right plantar metatarsal vein (FJ2207) | enters × 1 | 0 | 4.4 | 1.7 |
 | Superficial dorsal vein of penis (FJ2208) | enters × 1 | 0 | 2.9 | 0.7 |
 | Left anterior circumflex humeral artery (FJ2212) | enters × 5 | 2.6 | 3.6 | 1 |
 | Left anterior circumflex humeral vein (FJ2213) | enters × 6 | 2.4 | 2.5 | 0 |
@@ -194,8 +158,6 @@
 | Left median antebrachial vein (FJ2234) | gap × 1 | 1.7 | 11.1 | 4.1 |
 | Left median cubital vein (FJ2235) | enters × 8 | 2.1 | 4.1 | 0.3 |
 | Left posterior circumflex humeral artery (FJ2239) | enters × 1 | 0 | 4.6 | 4.9 |
-| Left radial artery (FJ2242) | enters × 21 | 2.1 | 2.6 | 0.1 |
-| Left radial recurrent artery (FJ2243) | enters × 5 | 0 | 4.1 | 0.1 |
 | Left radial vein (FJ2244) | enters × 14 | 2 | 2.9 | 0.2 |
 | Left recurrent interosseous artery (FJ2245) | enters × 2 | 0 | 4.1 | 1.8 |
 | Left superficial palmar arterial arch (FJ2248) | enters × 1 | 0 | 8 | 0.9 |
@@ -205,15 +167,11 @@
 | Left thoracodorsal artery (FJ2253) | gap × 1 | 2.1 | 3.1 | 11 |
 | Left thoracodorsal vein (FJ2254) | enters × 3 | 0 | 5 | 1.3 |
 | Left thoracodorsal vein (FJ2254) | gap × 1 | 1 | 11.1 | 9.2 |
-| Left ulnar artery (FJ2258) | enters × 15 | 2.2 | 5.7 | 0 |
 | Left ulnar vein (FJ2260) | enters × 26 | 1.9 | 4.8 | 0 |
-| Radial collateral branch of left deep brachial artery (FJ2261) | enters × 1 | 0 | 3.3 | 1.2 |
-| Radial collateral branch of right deep brachial artery (FJ2262) | enters × 4 | 0 | 4 | 0.1 |
 | Acromial branch of right thoraco-acromial artery (FJ2263) | gap × 1 | 1.6 | 6.1 | 4.5 |
 | Right anterior circumflex humeral artery (FJ2264) | enters × 3 | 0 | 13.9 | 1.5 |
 | Right anterior circumflex humeral vein (FJ2265) | enters × 3 | 2.5 | 12.1 | 0.3 |
 | Right anterior interosseous artery (FJ2266) | enters × 6 | 0 | 13.1 | 0 |
-| Right inferior ulnar collateral artery (FJ2267) | gap × 2 | 1.2 | 9.7 | 4.3 |
 | Right axillary artery (FJ2268) | enters × 10 | 2.8 | 3.5 | 0.6 |
 | Right axillary artery (FJ2268) | gap × 3 | 2.6 | 5.8 | 5.5 |
 | Right axillary vein (FJ2269) | enters × 23 | 2.4 | 2.7 | 0.5 |
@@ -222,7 +180,6 @@
 | Right basilic vein (FJ2270) | gap × 1 | 1.8 | 11.3 | 7.6 |
 | Right brachial artery (FJ2271) | enters × 32 | 2.3 | 3 | 0.1 |
 | Right cephalic vein (FJ2272) | enters × 25 | 2.6 | 7.4 | 0.1 |
-| Right deep brachial artery (FJ2277) | enters × 7 | 2 | 2.5 | 0.1 |
 | Right deep cervical artery (FJ2278) | enters × 1 | 0 | 30.5 | 2.7 |
 | Dorsal venous network of right hand (FJ2280) | enters × 5 | 0 | 6.1 | 0.6 |
 | Right dorsal scapular artery (FJ2284) | enters × 7 | 0 | 8.3 | 0.1 |
@@ -232,8 +189,6 @@
 | Right median cubital vein (FJ2287) | gap × 2 | 1.2 | 7.8 | 6.2 |
 | Right posterior circumflex humeral artery (FJ2291) | enters × 2 | 0 | 4.1 | 4.7 |
 | Right posterior circumflex humeral artery (FJ2292) | gap × 1 | 1.2 | 3.9 | 4.7 |
-| Right radial artery (FJ2294) | enters × 21 | 2.1 | 6.6 | 0 |
-| Right radial recurrent artery (FJ2295) | enters × 4 | 1.8 | 5.5 | 0.3 |
 | Right radial vein (FJ2296) | enters × 8 | 2 | 2.9 | 0.6 |
 | Right recurrent interosseous artery (FJ2297) | enters × 1 | 0 | 4.1 | 0.6 |
 | Right superficial palmar arterial arch (FJ2300) | enters × 3 | 0 | 5.6 | 0.3 |
@@ -242,10 +197,8 @@
 | Right thoracodorsal artery (FJ2305) | gap × 1 | 1.9 | 11.6 | 8.6 |
 | Right thoracodorsal artery (FJ2305) | enters × 6 | 1.8 | 12.9 | 2 |
 | Right thoracodorsal vein (FJ2306) | enters × 6 | 0 | 12.9 | 1.2 |
-| Right ulnar artery (FJ2310) | enters × 20 | 2.2 | 4.2 | 0.2 |
 | Right ulnar vein (FJ2312) | enters × 21 | 1.9 | 3.3 | 0.1 |
 | Left medial brachial vein (FJ2313) | enters × 35 | 2.5 | 3.6 | 0.4 |
-| Left arteria radialis indicis (FJ2314) | enters × 2 | 0 | 6.3 | 0.8 |
 | Set of left dorsal digital arteries (FJ2318) | enters × 1 | 0 | 3 | 2.7 |
 | Left palmar metacarpal vein (FJ2320) | enters × 4 | 0 | 9.6 | 3 |
 | Left palmar metacarpal vein (FJ2320) | gap × 1 | 0.7 | 9.2 | 5.6 |
@@ -259,15 +212,8 @@
 | Proper palmar digital vein of left little finger (FJ2329) | enters × 1 | 0 | 5.6 | 0.7 |
 | Pectoral branch of left thoraco-acromial artery (FJ2330) | enters × 13 | 2.2 | 4.4 | 0.5 |
 | Pectoral branch of left thoraco-acromial artery (FJ2330) | gap × 2 | 2.3 | 5.3 | 4.4 |
-| Middle collateral branch of left deep brachial artery (FJ2331) | enters × 2 | 0 | 11 | 1.7 |
-| Left arteria radialis indicis (FJ2332) | enters × 1 | 0 | 3.3 | 3.4 |
-| Medial proper palmar digital artery of left index finger (FJ2333) | enters × 3 | 0 | 2.8 | 1.4 |
-| Lateral proper palmar digital artery of left middle finger (FJ2334) | enters × 4 | 0 | 3.9 | 2.1 |
-| Lateral proper palmar digital artery of left ring finger (FJ2335) | enters × 4 | 0 | 3.1 | 2 |
-| Lateral proper palmar digital artery of left little finger (FJ2336) | enters × 1 | 0 | 5.7 | 4.6 |
 | Left arteria princeps pollicis (FJ2338) | enters × 3 | 0 | 8.2 | 0.7 |
 | Left arteria princeps pollicis (FJ2338) | gap × 1 | 0.8 | 9 | 4 |
-| Left arteria princeps pollicis (FJ2339) | enters × 3 | 0 | 4 | 2.2 |
 | Proper palmar digital vein of left middle finger (FJ2340) | enters × 1 | 0 | 10.4 | 1.8 |
 | Right medial brachial vein (FJ2341) | enters × 37 | 2.6 | 2.6 | 0.5 |
 | Set of right dorsal digital arteries (FJ2346) | enters × 2 | 0 | 2.6 | 0.3 |
@@ -284,21 +230,8 @@
 | Proper palmar digital vein of right ring finger (FJ2359) | enters × 2 | 0 | 6.9 | 1 |
 | Pectoral branch of right thoraco-acromial artery (FJ2361) | enters × 13 | 2.1 | 8.6 | 0.2 |
 | Pectoral branch of right thoraco-acromial artery (FJ2361) | gap × 1 | 2.3 | 9.5 | 4.9 |
-| Middle collateral branch of right deep brachial artery (FJ2362) | enters × 8 | 0 | 2.6 | 0.1 |
-| Right arteria radialis indicis (FJ2363) | enters × 4 | 0 | 2.6 | 1.3 |
-| Medial proper palmar digital artery of right index finger (FJ2364) | enters × 1 | 0 | 3.1 | 1.7 |
-| Lateral proper palmar digital artery of right middle finger (FJ2365) | enters × 3 | 0 | 3.8 | 2.7 |
-| Lateral proper palmar digital artery of right ring finger (FJ2366) | enters × 4 | 0 | 3 | 1.1 |
-| Medial proper palmar digital artery of right middle finger (FJ2367) | enters × 3 | 0 | 3.4 | 1.8 |
-| Lateral proper palmar digital artery of right little finger (FJ2368) | enters × 2 | 0 | 3.6 | 5.1 |
-| Medial proper palmar digital artery of right ring finger (FJ2369) | gap × 1 | 0.7 | 4.2 | 6.7 |
-| Medial proper palmar digital artery of right ring finger (FJ2369) | enters × 2 | 0 | 6.8 | 5.3 |
+| Right arteria radialis indicis (FJ2363) | enters × 1 | 0 | 2.7 | 2.4 |
 | Right fourth common palmar digital artery (FJ2370) | enters × 2 | 0 | 2.5 | 0.1 |
-| Right arteria princeps pollicis (FJ2371) | enters × 2 | 0 | 7.3 | 1 |
-| Right arteria princeps pollicis (FJ2372) | enters × 2 | 0 | 3 | 2.1 |
-| Right superior ulnar collateral artery (FJ2373) | enters × 2 | 0 | 21.4 | 0.1 |
-| Right superior ulnar collateral artery (FJ2373) | gap × 1 | 1.4 | 5.9 | 5.6 |
-| Left superior ulnar collateral artery (FJ2374) | enters × 3 | 0 | 2.5 | 0.4 |
 | Left portal vein (FJ2404) | gap × 10 | 2.7 | 3.8 | 4.2 |
 | Left portal vein (FJ2404) | enters × 11 | 2.8 | 2.5 | 0.9 |
 | Middle hepatic vein (FJ2414) | gap × 14 | 3.1 | 2.6 | 4.4 |
@@ -607,8 +540,8 @@
 | Right common carotid artery (FJ3564) | enters × 7 | 2.6 | 6.6 | 0 |
 | Right common iliac artery (FJ3565) | enters × 9 | 1.9 | 2.5 | 3.2 |
 | Right common iliac vein (FJ3566) | enters × 6 | 0 | 2.8 | 5.9 |
+| Right external iliac vein (FJ3568) | gap × 3 | 2.4 | 2.6 | 4.8 |
 | Right external iliac vein (FJ3568) | enters × 31 | 2.5 | 3.6 | 1 |
-| Right external iliac vein (FJ3568) | gap × 1 | 2.4 | 11.4 | 4.8 |
 | Right internal iliac artery (FJ3569) | enters × 7 | 2.4 | 1.9 | 0.1 |
 | Right internal iliac vein (FJ3570) | enters × 3 | 0 | 3.9 | 0.6 |
 | Right internal iliac vein (FJ3571) | enters × 2 | 1.9 | 13 | 0.2 |
@@ -643,7 +576,6 @@
 | Right internal pudendal vein (FJ3610) | enters × 1 | 1.9 | 15 | 9 |
 | Right lateral sacral vein (FJ3611) | gap × 1 | 1.6 | 3.9 | 6.6 |
 | Right obturator vein (FJ3612) | enters × 2 | 2 | 3.1 | 3.4 |
-| Right superficial epigastric artery (FJ3614) | enters × 2 | 2.7 | 2.7 | 0.2 |
 | Right superior gluteal vein (FJ3616) | enters × 2 | 0 | 999 | 4.4 |
 | Right testicular artery (FJ3617) | gap × 3 | 1.5 | 3.3 | 4.3 |
 | Right testicular artery (FJ3617) | enters × 1 | 0 | 22.1 | 7.5 |

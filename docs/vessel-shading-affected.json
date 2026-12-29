@@ -1,0 +1,863 @@
+{
+ "note": "血管色調調查（docs/vessel-shading-investigation.md）：以固定三盞燈與頂點法線估算朝向鏡頭一側的漫射亮度，列出長度大於 3 公分且落在全站動靜脈最暗 15% 的血管。數值只供排名，不是螢幕亮度。柔和補光（#817）合併後，請用正式建置複查這些血管，以及外髂動脈接股動脈處的接口。",
+ "threshold": 0.83,
+ "count": 107,
+ "vessels": [
+  {
+   "id": "FJ2961",
+   "name": "Left apical segmental vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.25,
+   "verticalShare": 0.54,
+   "lengthM": 0.034
+  },
+  {
+   "id": "FJ1695M",
+   "name": "Left ophthalmic artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.26,
+   "verticalShare": 0.27,
+   "lengthM": 0.057
+  },
+  {
+   "id": "FJ1695",
+   "name": "Right ophthalmic artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.27,
+   "verticalShare": 0.27,
+   "lengthM": 0.057
+  },
+  {
+   "id": "FJ3468",
+   "name": "Left internal iliac artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.43,
+   "verticalShare": 0.58,
+   "lengthM": 0.11
+  },
+  {
+   "id": "FJ3042",
+   "name": "Anterior part of right apical segmental vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.44,
+   "verticalShare": 0.62,
+   "lengthM": 0.031
+  },
+  {
+   "id": "FJ3569",
+   "name": "Right internal iliac artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.44,
+   "verticalShare": 0.58,
+   "lengthM": 0.104
+  },
+  {
+   "id": "FJ3657",
+   "name": "Superior rectal vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.48,
+   "verticalShare": 0.48,
+   "lengthM": 0.106
+  },
+  {
+   "id": "FJ2174",
+   "name": "Set of perforating veins",
+   "system": "venous",
+   "estimatedFrontLight": 0.49,
+   "verticalShare": 0.3,
+   "lengthM": 0.073
+  },
+  {
+   "id": "FJ3541",
+   "name": "Median sacral vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.51,
+   "verticalShare": 0.81,
+   "lengthM": 0.164
+  },
+  {
+   "id": "FJ3511",
+   "name": "Left inferior epigastric artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.52,
+   "verticalShare": 0.93,
+   "lengthM": 0.215
+  },
+  {
+   "id": "FJ2633",
+   "name": "Diagonal branch of anterior descending branch of left coronary artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.53,
+   "verticalShare": 0.74,
+   "lengthM": 0.036
+  },
+  {
+   "id": "FJ3512",
+   "name": "Left inferior epigastric vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.53,
+   "verticalShare": 0.93,
+   "lengthM": 0.215
+  },
+  {
+   "id": "FJ3625",
+   "name": "Right inferior phrenic artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.54,
+   "verticalShare": 0.75,
+   "lengthM": 0.072
+  },
+  {
+   "id": "FJ3410",
+   "name": "Appendicular artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.55,
+   "verticalShare": 0.81,
+   "lengthM": 0.082
+  },
+  {
+   "id": "FJ3656",
+   "name": "Superior rectal artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.55,
+   "verticalShare": 0.47,
+   "lengthM": 0.106
+  },
+  {
+   "id": "FJ2138",
+   "name": "Set of perforating veins",
+   "system": "venous",
+   "estimatedFrontLight": 0.56,
+   "verticalShare": 0.43,
+   "lengthM": 0.06
+  },
+  {
+   "id": "FJ2649",
+   "name": "Circumflex branch of left coronary artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.56,
+   "verticalShare": 0.67,
+   "lengthM": 0.051
+  },
+  {
+   "id": "FJ3605",
+   "name": "Right inferior epigastric vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.57,
+   "verticalShare": 0.93,
+   "lengthM": 0.22
+  },
+  {
+   "id": "FJ3653",
+   "name": "Superior phrenic vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.58,
+   "verticalShare": 0.86,
+   "lengthM": 0.17
+  },
+  {
+   "id": "FJ2067",
+   "name": "Left arcuate artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.59,
+   "verticalShare": 0.48,
+   "lengthM": 0.056
+  },
+  {
+   "id": "FJ1659",
+   "name": "Right anterior temporal artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.6,
+   "verticalShare": 0.69,
+   "lengthM": 0.064
+  },
+  {
+   "id": "FJ2919",
+   "name": "Left posterior basal segmental artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.6,
+   "verticalShare": 0.66,
+   "lengthM": 0.058
+  },
+  {
+   "id": "FJ3471",
+   "name": "Left internal iliac vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.6,
+   "verticalShare": 0.83,
+   "lengthM": 0.08
+  },
+  {
+   "id": "FJ1979",
+   "name": "Left musculophrenic artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.61,
+   "verticalShare": 0.77,
+   "lengthM": 0.23
+  },
+  {
+   "id": "FJ3570",
+   "name": "Right internal iliac vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.61,
+   "verticalShare": 0.68,
+   "lengthM": 0.086
+  },
+  {
+   "id": "FJ3604",
+   "name": "Right inferior epigastric artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.61,
+   "verticalShare": 0.92,
+   "lengthM": 0.217
+  },
+  {
+   "id": "FJ2178",
+   "name": "Right superficial epigastric vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.62,
+   "verticalShare": 0.86,
+   "lengthM": 0.148
+  },
+  {
+   "id": "FJ2967",
+   "name": "Apical part of right apical segmental artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.63,
+   "verticalShare": 0.9,
+   "lengthM": 0.062
+  },
+  {
+   "id": "FJ3572",
+   "name": "Right internal iliac vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.63,
+   "verticalShare": 0.82,
+   "lengthM": 0.08
+  },
+  {
+   "id": "FJ2119",
+   "name": "Set of perforating veins",
+   "system": "venous",
+   "estimatedFrontLight": 0.64,
+   "verticalShare": 0.3,
+   "lengthM": 0.073
+  },
+  {
+   "id": "FJ3469",
+   "name": "Left internal iliac vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.64,
+   "verticalShare": 0.69,
+   "lengthM": 0.085
+  },
+  {
+   "id": "FJ3530",
+   "name": "Left superior epigastric vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.64,
+   "verticalShare": 0.88,
+   "lengthM": 0.144
+  },
+  {
+   "id": "FJ3571",
+   "name": "Right internal iliac vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.64,
+   "verticalShare": 0.78,
+   "lengthM": 0.073
+  },
+  {
+   "id": "FJ3611",
+   "name": "Right lateral sacral vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.64,
+   "verticalShare": 0.68,
+   "lengthM": 0.068
+  },
+  {
+   "id": "FJ2122",
+   "name": "Left superficial epigastric vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.65,
+   "verticalShare": 0.86,
+   "lengthM": 0.148
+  },
+  {
+   "id": "FJ3470",
+   "name": "Left internal iliac vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.65,
+   "verticalShare": 0.72,
+   "lengthM": 0.071
+  },
+  {
+   "id": "FJ1680M",
+   "name": "Middle temporal branch of left lateral occipital artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.66,
+   "verticalShare": 0.34,
+   "lengthM": 0.05
+  },
+  {
+   "id": "FJ2373",
+   "name": "Right superior ulnar collateral artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.66,
+   "verticalShare": 0.94,
+   "lengthM": 0.088
+  },
+  {
+   "id": "FJ3615",
+   "name": "Right superior epigastric vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.66,
+   "verticalShare": 0.86,
+   "lengthM": 0.148
+  },
+  {
+   "id": "FJ2204",
+   "name": "Set of plantar digital arteries proper",
+   "system": "arterial",
+   "estimatedFrontLight": 0.67,
+   "verticalShare": 0.24,
+   "lengthM": 0.058
+  },
+  {
+   "id": "FJ2225",
+   "name": "Left deep brachial artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.67,
+   "verticalShare": 0.87,
+   "lengthM": 0.08
+  },
+  {
+   "id": "FJ2374",
+   "name": "Left superior ulnar collateral artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.67,
+   "verticalShare": 0.94,
+   "lengthM": 0.088
+  },
+  {
+   "id": "FJ2133",
+   "name": "Right arcuate artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.68,
+   "verticalShare": 0.48,
+   "lengthM": 0.056
+  },
+  {
+   "id": "FJ2656",
+   "name": "Great cardiac vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.68,
+   "verticalShare": 0.65,
+   "lengthM": 0.061
+  },
+  {
+   "id": "FJ3496",
+   "name": "Left dorsal artery of penis",
+   "system": "arterial",
+   "estimatedFrontLight": 0.69,
+   "verticalShare": 0.36,
+   "lengthM": 0.139
+  },
+  {
+   "id": "FJ2100",
+   "name": "Set of perforating veins",
+   "system": "venous",
+   "estimatedFrontLight": 0.7,
+   "verticalShare": 0.43,
+   "lengthM": 0.06
+  },
+  {
+   "id": "FJ2949",
+   "name": "Left posterior basal segmental vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.7,
+   "verticalShare": 0.62,
+   "lengthM": 0.041
+  },
+  {
+   "id": "FJ3614",
+   "name": "Right superficial epigastric artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.7,
+   "verticalShare": 0.9,
+   "lengthM": 0.151
+  },
+  {
+   "id": "FJ1672",
+   "name": "Basilar artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.71,
+   "verticalShare": 0.9,
+   "lengthM": 0.031
+  },
+  {
+   "id": "FJ1686",
+   "name": "Right lateral frontobasal artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.71,
+   "verticalShare": 0.41,
+   "lengthM": 0.031
+  },
+  {
+   "id": "FJ2994",
+   "name": "Medial branch of right superior segmental artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.71,
+   "verticalShare": 0.7,
+   "lengthM": 0.056
+  },
+  {
+   "id": "FJ3452",
+   "name": "Inferior phrenic vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.71,
+   "verticalShare": 0.83,
+   "lengthM": 0.069
+  },
+  {
+   "id": "FJ1659M",
+   "name": "Left anterior temporal artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.73,
+   "verticalShare": 0.69,
+   "lengthM": 0.064
+  },
+  {
+   "id": "FJ1844",
+   "name": "Basilar artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.73,
+   "verticalShare": 0.89,
+   "lengthM": 0.033
+  },
+  {
+   "id": "FJ1686M",
+   "name": "Left lateral frontobasal artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.74,
+   "verticalShare": 0.41,
+   "lengthM": 0.031
+  },
+  {
+   "id": "FJ1988",
+   "name": "Left musculophrenic vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.74,
+   "verticalShare": 0.82,
+   "lengthM": 0.203
+  },
+  {
+   "id": "FJ2128",
+   "name": "Plantar venous arch of left foot",
+   "system": "venous",
+   "estimatedFrontLight": 0.74,
+   "verticalShare": 0.39,
+   "lengthM": 0.058
+  },
+  {
+   "id": "FJ2724",
+   "name": "Small cardiac vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.74,
+   "verticalShare": 0.86,
+   "lengthM": 0.045
+  },
+  {
+   "id": "FJ2924",
+   "name": "Left pulmonary artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.74,
+   "verticalShare": 0.56,
+   "lengthM": 0.122
+  },
+  {
+   "id": "FJ3056",
+   "name": "Right anterior basal segmental vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.74,
+   "verticalShare": 0.73,
+   "lengthM": 0.038
+  },
+  {
+   "id": "FJ2086",
+   "name": "Left popliteal artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.75,
+   "verticalShare": 0.96,
+   "lengthM": 0.197
+  },
+  {
+   "id": "FJ2097",
+   "name": "Left anterior tibial vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.75,
+   "verticalShare": 0.85,
+   "lengthM": 0.135
+  },
+  {
+   "id": "FJ3525",
+   "name": "Left internal pudendal vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.75,
+   "verticalShare": 0.74,
+   "lengthM": 0.129
+  },
+  {
+   "id": "FJ1682M",
+   "name": "Left internal carotid artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.76,
+   "verticalShare": 0.95,
+   "lengthM": 0.108
+  },
+  {
+   "id": "FJ1685M",
+   "name": "Left lateral frontobasal artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.76,
+   "verticalShare": 0.42,
+   "lengthM": 0.057
+  },
+  {
+   "id": "FJ2132",
+   "name": "Right anterior tibial vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.76,
+   "verticalShare": 0.85,
+   "lengthM": 0.135
+  },
+  {
+   "id": "FJ2150",
+   "name": "Right inferior lateral genicular artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.76,
+   "verticalShare": 0.59,
+   "lengthM": 0.068
+  },
+  {
+   "id": "FJ2190",
+   "name": "Right fibular vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.76,
+   "verticalShare": 0.98,
+   "lengthM": 0.18
+  },
+  {
+   "id": "FJ2209",
+   "name": "Right inferior thyroid artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.76,
+   "verticalShare": 0.89,
+   "lengthM": 0.037
+  },
+  {
+   "id": "FJ2822",
+   "name": "Hepatovenous segment VI",
+   "system": "venous",
+   "estimatedFrontLight": 0.76,
+   "verticalShare": 0.48,
+   "lengthM": 0.173
+  },
+  {
+   "id": "FJ3027",
+   "name": "Superior part of right anterior segmental vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.76,
+   "verticalShare": 0.73,
+   "lengthM": 0.036
+  },
+  {
+   "id": "FJ1670M",
+   "name": "Artery of left precentral sulcus",
+   "system": "arterial",
+   "estimatedFrontLight": 0.77,
+   "verticalShare": 0.87,
+   "lengthM": 0.031
+  },
+  {
+   "id": "FJ1717",
+   "name": "Posterior temporal branch of right middle cerebral artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.77,
+   "verticalShare": 0.55,
+   "lengthM": 0.065
+  },
+  {
+   "id": "FJ2076",
+   "name": "Left inferior lateral genicular artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.77,
+   "verticalShare": 0.58,
+   "lengthM": 0.067
+  },
+  {
+   "id": "FJ2095",
+   "name": "Set of plantar digital arteries proper",
+   "system": "arterial",
+   "estimatedFrontLight": 0.78,
+   "verticalShare": 0.23,
+   "lengthM": 0.058
+  },
+  {
+   "id": "FJ3529",
+   "name": "Left superficial epigastric artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.78,
+   "verticalShare": 0.95,
+   "lengthM": 0.155
+  },
+  {
+   "id": "FJ3607",
+   "name": "Right internal iliac vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.78,
+   "verticalShare": 0.73,
+   "lengthM": 0.037
+  },
+  {
+   "id": "FJ1720M",
+   "name": "Left thalamoperforating artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.79,
+   "verticalShare": 0.84,
+   "lengthM": 0.036
+  },
+  {
+   "id": "FJ1893",
+   "name": "Left portal vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.79,
+   "verticalShare": 0.46,
+   "lengthM": 0.107
+  },
+  {
+   "id": "FJ2273",
+   "name": "Right circumflex scapular artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.79,
+   "verticalShare": 0.34,
+   "lengthM": 0.039
+  },
+  {
+   "id": "FJ2723",
+   "name": "Trunk of right coronary artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.79,
+   "verticalShare": 0.67,
+   "lengthM": 0.109
+  },
+  {
+   "id": "FJ3522",
+   "name": "Left external iliac vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.79,
+   "verticalShare": 0.68,
+   "lengthM": 0.039
+  },
+  {
+   "id": "FJ3526",
+   "name": "Left lateral sacral vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.79,
+   "verticalShare": 0.69,
+   "lengthM": 0.067
+  },
+  {
+   "id": "FJ1676",
+   "name": "Right callosomarginal artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.8,
+   "verticalShare": 0.86,
+   "lengthM": 0.05
+  },
+  {
+   "id": "FJ2250",
+   "name": "Left suprascapular vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.8,
+   "verticalShare": 0.53,
+   "lengthM": 0.115
+  },
+  {
+   "id": "FJ2886",
+   "name": "Left anterior basal segmental artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.8,
+   "verticalShare": 0.91,
+   "lengthM": 0.04
+  },
+  {
+   "id": "FJ1682",
+   "name": "Right internal carotid artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.81,
+   "verticalShare": 0.95,
+   "lengthM": 0.108
+  },
+  {
+   "id": "FJ1688",
+   "name": "Medial branch of right superior cerebellar artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.81,
+   "verticalShare": 0.25,
+   "lengthM": 0.049
+  },
+  {
+   "id": "FJ2074",
+   "name": "Left femoral artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.81,
+   "verticalShare": 0.98,
+   "lengthM": 0.353
+  },
+  {
+   "id": "FJ2731",
+   "name": "Small cardiac vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.81,
+   "verticalShare": 0.37,
+   "lengthM": 0.047
+  },
+  {
+   "id": "FJ2915",
+   "name": "Left apical segmental artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.81,
+   "verticalShare": 0.91,
+   "lengthM": 0.08
+  },
+  {
+   "id": "FJ3464",
+   "name": "Left common iliac artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.81,
+   "verticalShare": 0.77,
+   "lengthM": 0.082
+  },
+  {
+   "id": "FJ3655",
+   "name": "Pancreaticoduodenal vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.81,
+   "verticalShare": 0.89,
+   "lengthM": 0.063
+  },
+  {
+   "id": "FJ1676M",
+   "name": "Left callosomarginal artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.82,
+   "verticalShare": 0.86,
+   "lengthM": 0.05
+  },
+  {
+   "id": "FJ1853",
+   "name": "Hepatic portal vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.82,
+   "verticalShare": 0.89,
+   "lengthM": 0.055
+  },
+  {
+   "id": "FJ1969",
+   "name": "Right musculophrenic artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.82,
+   "verticalShare": 0.77,
+   "lengthM": 0.23
+  },
+  {
+   "id": "FJ2170",
+   "name": "Right popliteal artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.82,
+   "verticalShare": 0.97,
+   "lengthM": 0.198
+  },
+  {
+   "id": "FJ2210",
+   "name": "Left inferior thyroid artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.82,
+   "verticalShare": 0.89,
+   "lengthM": 0.037
+  },
+  {
+   "id": "FJ2222",
+   "name": "Left circumflex scapular vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.82,
+   "verticalShare": 0.22,
+   "lengthM": 0.058
+  },
+  {
+   "id": "FJ3082",
+   "name": "Pre-hepatic portal vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.82,
+   "verticalShare": 0.89,
+   "lengthM": 0.055
+  },
+  {
+   "id": "FJ1670",
+   "name": "Artery of right precentral sulcus",
+   "system": "arterial",
+   "estimatedFrontLight": 0.83,
+   "verticalShare": 0.87,
+   "lengthM": 0.031
+  },
+  {
+   "id": "FJ1719",
+   "name": "set of posterior temporal branches of lateral occipital artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.83,
+   "verticalShare": 0.43,
+   "lengthM": 0.06
+  },
+  {
+   "id": "FJ1720",
+   "name": "Right thalamoperforating artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.83,
+   "verticalShare": 0.84,
+   "lengthM": 0.036
+  },
+  {
+   "id": "FJ1729",
+   "name": "Temporo-occipital branch of right middle cerebral artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.83,
+   "verticalShare": 0.35,
+   "lengthM": 0.133
+  },
+  {
+   "id": "FJ2823",
+   "name": "Hepatovenous segment VIII",
+   "system": "venous",
+   "estimatedFrontLight": 0.83,
+   "verticalShare": 0.51,
+   "lengthM": 0.167
+  },
+  {
+   "id": "FJ3463",
+   "name": "Anterior division of left renal artery",
+   "system": "arterial",
+   "estimatedFrontLight": 0.83,
+   "verticalShare": 0.54,
+   "lengthM": 0.06
+  },
+  {
+   "id": "FJ3513",
+   "name": "Left inferior gluteal vein",
+   "system": "venous",
+   "estimatedFrontLight": 0.83,
+   "verticalShare": 0.87,
+   "lengthM": 0.138
+  }
+ ]
+}

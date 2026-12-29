@@ -11,6 +11,7 @@ import {HandAnswered, HandCompare, HandwritingPad, WritingSwitch, GRADE_LABEL, u
 import {boardHint, boardLines, latestInk, saveInk, scoreOf, type HandGrade} from './handwriting';
 import {acceptedNames, judgeName, preferredName, relationOf, type AnswerLanguage} from './naming';
 import {namingPool, neighbours} from './level2';
+import {extGroupCounts} from './ext-group-counts';
 import {useAutoZoom} from './auto-zoom';
 import {addMistakes, clearMistakes, loadMistakes, migrateMistakes, scopeOf} from './mistakes';
 import {QuizScene, Name, AnswerCard, NameFeedback} from './parts';
@@ -188,7 +189,7 @@ export default function RegionQuiz({region: regionId = 'lower-limb', block}: {re
     {phase === 'setup' && block && <div className="quiz-pool-note" role="status" style={{padding: 32}}>{catalogueError || '正在準備題目…'}{catalogueError && <button data-slot="quiz-button" onClick={() => setCatalogueRetry(n => n + 1)}>重新載入</button>}</div>}
     {phase === 'setup' && !block && <div className="quiz-setup-content">
       <section className="quiz-intro">
-        <div className="quiz-kicker"><Target size={15}/> FIND THE STRUCTURE</div>
+        <div className="quiz-kicker"><Target size={15}/> Quiz</div>
         <h1 ref={title} tabIndex={-1}>{region.headline[0]}<br/>{region.headline[1]}</h1>
         <p>{region.description[0]}<br/>{region.description[1]}</p>
         <div className="quiz-how">
@@ -202,11 +203,11 @@ export default function RegionQuiz({region: regionId = 'lower-limb', block}: {re
       </section>
 
       <section className="quiz-setup-card" aria-label={`設定${region.label}測驗`}>
-        <div className="quiz-card-heading"><span className="quiz-kicker">YOUR PRACTICE</span><span>{catalogue ? `${catalogue.structures.filter(s => s.sections.length).length} 個構造` : '載入目錄中…'}</span></div>
+        <div className="quiz-card-heading"><span className="quiz-kicker">本次練習</span><span>{catalogue ? `${catalogue.structures.filter(s => s.sections.length).length} 個構造` : '載入目錄中…'}</span></div>
         <fieldset className="quiz-level"><legend>等級 <small>Level</small></legend>
           <div className="quiz-level-grid">
-            <button data-slot="quiz-button" aria-pressed={level === 1} onClick={() => {setLevel(1); setSettings(v => ({...v, count: v.count === 5 ? 10 : v.count}));}}><span><b>第一級</b>看名稱找結構<small>Level 1 · name → structure</small></span>{level === 1 && <Check size={17}/>}</button>
-            <button data-slot="quiz-button" data-level="3" aria-pressed={level === 3} onClick={() => {setLevel(3); setSettings(v => ({...v, count: LEVEL3_COUNTS.includes(v.count) ? v.count : 10}));}}><span><b>第二級</b>看結構寫名稱<small>Level 2 · structure → name</small></span>{level === 3 && <Check size={17}/>}</button>
+            <button data-slot="quiz-button" aria-pressed={level === 1} onClick={() => {setLevel(1); setSettings(v => ({...v, count: v.count === 5 ? 10 : v.count}));}}><span><b>第一級</b>看名稱找結構<small>Level 1</small></span>{level === 1 && <Check size={17}/>}</button>
+            <button data-slot="quiz-button" data-level="3" aria-pressed={level === 3} onClick={() => {setLevel(3); setSettings(v => ({...v, count: LEVEL3_COUNTS.includes(v.count) ? v.count : 10}));}}><span><b>第二級</b>看結構寫名稱<small>Level 2</small></span>{level === 3 && <Check size={17}/>}</button>
           </div>
         </fieldset>
         <fieldset><legend><b>01</b> {regionId === 'thorax' ? '練習哪一類構造？' : '練習哪個部位？'}</legend>
@@ -224,7 +225,7 @@ export default function RegionQuiz({region: regionId = 'lower-limb', block}: {re
           {sided && <fieldset><legend><b>03</b> 左右側</legend><div className="quiz-segmented">{([['right', '右側'], ['left', '左側'], ['both', '雙側']] as const).map(([id, label]) => <button data-slot="quiz-button" key={id} aria-pressed={settings.side === id} onClick={() => setSettings(s => ({...s, side: id}))}>{label}</button>)}</div></fieldset>}
           {<fieldset><legend>每回題數</legend><div className="quiz-segmented">{(level === 3 ? LEVEL3_COUNTS : [10, 20, 9999]).map(n => <button data-slot="quiz-button" key={n} aria-pressed={settings.count === n} onClick={() => setSettings(s => ({...s, count: n}))}>{n === 9999 ? '全部' : n}</button>)}</div></fieldset>}
         </div>
-        <ExtendedToggle regions={[regionId]} checked={settings.extended === true} onChange={extended => setSettings(s => ({...s, extended}))}/>
+        <ExtendedToggle regions={[regionId]} checked={settings.extended === true} onChange={extended => setSettings(s => ({...s, extended}))} groups={settings.extendedGroups} onGroups={extendedGroups => setSettings(s => ({...s, extendedGroups}))} counts={catalogue ? extGroupCounts(catalogue) : undefined}/>
         {level === 3 && <div className="quiz-options-row quiz-naming-options">
           <fieldset><legend>作答語言 <small>Language</small></legend><div className="quiz-segmented">{([['en', '英文'], ['zh', '中文'], ['any', '任一']] as const).map(([id, label]) => <button data-slot="quiz-button" key={id} aria-pressed={language === id} onClick={() => setLanguage(id)}>{label}</button>)}</div></fieldset>
           <fieldset><legend>鏡頭 <small>Camera</small></legend><label className="quiz-context-toggle"><input type="checkbox" checked={autoZoom} onChange={e => setAutoZoom(e.target.checked)}/>鏡頭自動對準題目</label></fieldset>

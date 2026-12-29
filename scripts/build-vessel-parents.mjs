@@ -6,8 +6,10 @@
 //   3. app/mj-vessel-branches.json the arterial tree behind the branch list of the artery cards
 //   4. app/data/vessel-tree/*.json the leg vessel tree (parent ids, the site's mesh name in `guide`)
 //   5. scripts/data/vessel-parent-links.json the continuations of the main trunks that none of the above carries (aorta, subclavian→axillary, brachiocephalic veins …)
+//   6. public/models/neck-vessels.json.gz  the carotid tubes the viewer draws at load time (not in the mesh world): the external carotid artery leaves the common carotid artery at the bifurcation
 // A parent is the structure a branch leaves (artery), drains into (vein) or comes off (nerve), so following parents from any structure ends at the aorta, a vena cava or a nerve root.
 import fs from 'node:fs';
+import {gunzipSync} from 'node:zlib';
 import {fileURLToPath} from 'node:url';
 import {expand} from './lib/topology.mjs';
 import {ARTERIES, VEINS, NERVES} from './topology-spec.mjs';
@@ -42,10 +44,18 @@ const linkName = (t, S) => S ? t.replaceAll('%', S.w).replace(/\.s$/, '.' + S.s)
 for (const l of links.links) for (const S of (l.sided ? [{w: 'Right', l: 'right', s: 'r'}, {w: 'Left', l: 'left', s: 'l'}] : [null])) for (const n of [linkName(l.child, S), linkName(l.parent, S)]) if (!world.has(n)) missing.push(n);
 if (missing.length) { console.error(`scripts/data/vessel-parent-links.json names structures the model does not have: ${[...new Set(missing)].join('; ')}`); process.exit(1); }
 for (const l of links.links) for (const S of (l.sided ? [{w: 'Right', l: 'right', s: 'r'}, {w: 'Left', l: 'left', s: 'l'}] : [null])) put(S ? l.child.replaceAll('%', S.w).replace(/\.s$/, '.' + S.s) : l.child, S ? l.parent.replaceAll('%', S.w).replace(/\.s$/, '.' + S.s) : l.parent);
+// the external carotid artery is drawn only from neck-vessels.json.gz (its tube replaces part of the common carotid artery mesh), so the mesh world does not have it; without this the
+// schematic branches that name it as their parent (scripts/paokao-structures/eca-branches.mjs) would be left out of the path
+const neckVessels = new Map(JSON.parse(gunzipSync(fs.readFileSync(file('public/models/neck-vessels.json.gz')))).vessels.map(v => [v.name, v.system]));
+for (const S of [{w: 'Right', s: 'r'}, {w: 'Left', s: 'l'}]) {
+  const eca = `External carotid artery.${S.s}`, cca = `${S.w} common carotid artery`;
+  if (neckVessels.get(eca) !== 'arterial' || !world.has(cca)) { console.error(`Vessel parents: ${eca} (neck-vessels.json.gz) or ${cca} (model) is missing`); process.exit(1); }
+  put(eca, cca);
+}
 const branches = JSON.parse(fs.readFileSync(file('app/mj-vessel-branches.json'), 'utf8'));
 for (const [child, parent] of Object.entries(branches.parents ?? {})) put(child, parent);
 // a parent must itself be an artery, a vein or a nerve of the model: some topology rules locate a branch by a bone ("second rib") and a bone is no part of a vessel path
-const vesselKind = n => world.find(n).some(e => ['arterial', 'venous', 'nervous'].includes(e.system));
+const vesselKind = n => ['arterial', 'venous', 'nervous'].includes(neckVessels.get(n)) || world.find(n).some(e => ['arterial', 'venous', 'nervous'].includes(e.system));
 const dropped = new Set();
 for (const [c, list] of parents) { const keep = list.filter(p => vesselKind(p) || (dropped.add(p), false)); if (keep.length) parents.set(c, keep); else parents.delete(c); }
 // 6. what the meshes say, for the structures that no table gives a parent: only candidates for the user to confirm (docs/vessel-parents-candidates.md), never used by the viewer

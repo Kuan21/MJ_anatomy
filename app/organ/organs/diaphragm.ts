@@ -106,8 +106,8 @@ const parts: OrganPartDef[] = [
   // ---- ligaments
   part('Median arcuate ligament', 'Median arcuate ligament', '正中弓狀韌帶', 'ligaments', '#e8e2c8', {
     loc: b('A fibrous arch joining the medial edges of the right and left crura in front of the aorta, at about the twelfth thoracic vertebra.', '連接左右橫膈腳內側緣的纖維弓，約在第十二胸椎高度、位在主動脈前方。'),
-    rel: b('The aortic hiatus lies behind it; the coeliac trunk arises from the aorta just below it.', '主動脈裂孔在它後方；腹腔動脈幹在它正下方由主動脈發出。'),
-    note: b('A ligament that lies unusually low can press on the coeliac trunk (median arcuate ligament syndrome). Here it is a schematic band along the lower edge of the arch.', '位置異常偏低時可壓迫腹腔動脈幹（正中弓狀韌帶症候群）。這裡是沿著拱形下緣畫成的示意帶。'),
+    rel: b('The aortic hiatus lies behind it; the celiac trunk arises from the aorta just below it.', '主動脈裂孔在它後方；腹腔幹在它正下方由主動脈發出。'),
+    note: b('A ligament that lies unusually low can press on the celiac trunk (median arcuate ligament syndrome). Here it is a schematic band along the lower edge of the arch.', '位置異常偏低時可壓迫腹腔幹（正中弓狀韌帶症候群）。這裡是沿著拱形下緣畫成的示意帶。'),
   }, {schematic: true}),
   part('Medial arcuate ligament', 'Medial arcuate ligament', '內側弓狀韌帶', 'ligaments', '#e8e2c8', {
     loc: b('A thickening of the fascia over the upper end of the psoas major on each side, from the side of the body of the first (or second) lumbar vertebra to the front of the tip of its transverse process.',
@@ -144,7 +144,7 @@ const parts: OrganPartDef[] = [
     rel: b('Its cardia continues from the oesophagus just below the oesophageal hiatus; its fundus fills the left dome.', '賁門在食道裂孔下方不遠處接續食道；胃底填在左側圓頂下。'),
     note: b('Shown see-through for orientation; not asked in the quiz here.', '半透明顯示作為定位，這裡不出題。')}, {opacity: .5}),
   ctx('Aorta', 'Aorta', '主動脈', 'organs', '#b03a2e', {loc: b('Passes from the thorax into the abdomen behind the median arcuate ligament, through the aortic hiatus.', '經正中弓狀韌帶後方的主動脈裂孔，由胸腔進入腹腔。'),
-    rel: b('The crura lie on each side of it; the coeliac trunk arises from its front just below the median arcuate ligament.', '兩側有橫膈腳；腹腔動脈幹在正中弓狀韌帶正下方由它的前面發出。'),
+    rel: b('The crura lie on each side of it; the celiac trunk arises from its front just below the median arcuate ligament.', '兩側有橫膈腳；腹腔幹在正中弓狀韌帶正下方由它的前面發出。'),
     note: b('Shown for orientation; not asked in the quiz here.', '作為定位，這裡不出題。')}),
   ctx('Inferior vena cava', 'Inferior vena cava', '下腔靜脈', 'organs', '#2e6fb0', {loc: b('Rises on the right of the aorta and passes through the vena caval hiatus into the right atrium.', '在主動脈右側上升，穿過腔靜脈裂孔進入右心房。'),
     rel: b('It lies in front of the right crus; the hepatic veins join it just below the diaphragm.', '位在橫膈右腳前方；肝靜脈在橫膈下方不遠處匯入。'),

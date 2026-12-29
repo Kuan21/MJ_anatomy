@@ -28,7 +28,7 @@ const VIEWS = [
         await pick(`${side === 'L' ? 'Left' : 'Right'} internal pudendal artery`);
         await p.evaluate(([t, d, r]) => window.__mjView.look(t, d, r), [T[side], dir, dist]); await sleep(3500);
         await p.screenshot({path: `${out}/${tag}-${sizeName}-${name}.png`, timeout: 240000}); console.log('shot', sizeName, name);
-        if (hide) { await p.locator('button', {hasText: '還原隱藏'}).first().click(); await sleep(2500); }
+        if (hide) { await p.locator('button', {hasText: '顯示已隱藏'}).first().click(); await sleep(2500); }
       } catch (e) { console.log('VIEW FAIL', sizeName, name, e.message.slice(0, 200)); }
     }
   }
