@@ -67,7 +67,7 @@ assert.equal((partsSrc.match(/<CompanionList /g) ?? []).length, 2, 'the full car
 const rank = n => /arter(y|ies)/.test(n) ? 0 : /\bveins?\b|venous/.test(n) ? 1 : /nerves?\b|cord of brachial plexus/.test(n) ? 2 : 3;
 for (const g of C.COMPANION_GROUPS) {
   const ranks = g.names.map(rank), sorted = [...ranks].sort((a, b) => a - b);
-  if (JSON.stringify(ranks) !== JSON.stringify(sorted)) assert.match(g.where, /(由[^，；。（）]*|)(依序|而內|向後|向前)/, `${g.id}: a group not listed as artery, vein, nerve says in 「where」 which order it follows`);
+  if (JSON.stringify(ranks) !== JSON.stringify(sorted)) assert.match(g.where, /由上而下|由淺到深|(由[^，；。（）]*|)(依序|而內|向後|向前)/, `${g.id}: a group not listed as artery, vein, nerve says in 「where」 which order it follows`);
 }
 // the axillary sheath holds the artery and the cords of the plexus, not the vein
 const axSheath = C.COMPANION_GROUPS.find(g => g.id === 'axillary-sheath');

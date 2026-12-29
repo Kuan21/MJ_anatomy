@@ -7,7 +7,7 @@ import {coreKey} from './trunk-core';
 export interface CompanionGroup {id: string; where: string; names: readonly string[]; /** the question banks (regions) in which the group is not shown (the brain bank draws the intracranial part of the internal carotid artery and the vagus nerve, which are not in the carotid sheath) */ notIn?: readonly string[]}
 export const COMPANION_GROUPS: readonly CompanionGroup[] = [
   // head and neck
-  {id: 'carotid-sheath', where: '同在頸動脈鞘內', names: ['common carotid artery', 'internal carotid artery', 'internal jugular vein', 'vagus nerve (x)'], notIn: ['brain']},
+  {id: 'carotid-sheath', where: '同在頸動脈鞘內：總頸動脈與頸內動脈在內側，內頸靜脈在外側，迷走神經在兩者後方之間', names: ['common carotid artery', 'internal carotid artery', 'internal jugular vein', 'vagus nerve (x)'], notIn: ['brain']},
   {id: 'supra-orbital', where: '同由眶上切跡或孔通過', names: ['supra-orbital artery', 'supra-orbital vein', 'supra-orbital nerve']},
   {id: 'supratrochlear', where: '同在眶內上方出眶，到前額（動脈與神經；滑車上靜脈走前額表面，不在其中）', names: ['supratrochlear artery', 'supratrochlear nerve']},
   {id: 'infra-orbital', where: '同由眶下溝、眶下管與眶下孔通過', names: ['infra-orbital artery', 'infra-orbital nerve']},
@@ -27,7 +27,7 @@ export const COMPANION_GROUPS: readonly CompanionGroup[] = [
   {id: 'posterior-interosseous', where: '同在前臂後側深層', names: ['posterior interosseous artery', 'posterior interosseous nerve of forearm']},
   {id: 'thoracodorsal', where: '同沿闊背肌內面下行', names: ['thoracodorsal artery', 'thoracodorsal nerve']},
   // thorax and abdomen
-  {id: 'intercostal', where: '同在肋間隙，肋骨下緣的肋溝內', names: ['posterior intercostal arteries', 'posterior intercostal veins', 'intercostal nerves']},
+  {id: 'intercostal', where: '同在肋間隙，肋骨下緣的肋溝內（由上而下：靜脈、動脈、神經）', names: ['posterior intercostal veins', 'posterior intercostal arteries', 'intercostal nerves']},
   {id: 'subcostal', where: '同沿第十二肋下緣', names: ['subcostal artery', 'subcostal vein', 'subcostal nerve']},
   {id: 'spermatic-cord', where: '同在精索內', names: ['testicular artery', 'cremasteric artery', 'pampiniform venous plexus', 'genital branch of genitofemoral nerve', 'ductus deferens']},
   {id: 'portal-triad', where: '同在肝十二指腸韌帶內（由前向後：膽管在右前、肝動脈在左前、門靜脈在後方）', names: ['bile duct (common bile duct)', 'hepatic artery proper', 'portal vein']},
@@ -40,7 +40,7 @@ export const COMPANION_GROUPS: readonly CompanionGroup[] = [
   {id: 'dorsal-penis', where: '同沿陰莖背面', names: ['dorsal artery of penis', 'deep dorsal vein of penis', 'dorsal nerve of penis']},
   // lower limb
   {id: 'femoral-triangle', where: '同在股三角內（由外而內：神經、動脈、靜脈）', names: ['femoral nerve', 'femoral artery', 'femoral vein']},
-  {id: 'popliteal', where: '同在膕窩深部', names: ['popliteal artery', 'popliteal vein', 'tibial nerve']},
+  {id: 'popliteal', where: '同在膕窩（由淺到深：脛神經、膕靜脈、膕動脈）', names: ['tibial nerve', 'popliteal vein', 'popliteal artery']},
   {id: 'posterior-tibial', where: '同在小腿後側，經內踝後方', names: ['posterior tibial artery', 'posterior tibial vein', 'tibial nerve']},
   {id: 'anterior-tibial', where: '同在小腿前側，沿骨間膜前面', names: ['anterior tibial artery', 'anterior tibial vein', 'deep fibular nerve']},
 ];
