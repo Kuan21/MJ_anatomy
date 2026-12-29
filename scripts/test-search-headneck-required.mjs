@@ -7,7 +7,7 @@ import {gunzipSync} from 'node:zlib';
 import {quizModule} from './quiz-modules.mjs';
 
 const {buildSearchIndex, querySearchIndex} = await quizModule('app/mj-search.ts');
-const {relatedResults} = await quizModule('app/mj-related-search.ts');
+const {relatedResults, unmodeledFor, UNMODELED_ENTRIES} = await quizModule('app/mj-related-search.ts');
 const {structureProfile} = await quizModule('app/mj-structure-info.ts');
 const {normalizeAtlasSystems} = await quizModule('app/mj-system-classifier.ts');
 const {mergeAtlasStreams} = await quizModule('app/mj-facial-atlas.ts');
@@ -50,4 +50,16 @@ assert.ok(querySearchIndex(index, '內喉神經', 50).some(e => e.chinese?.endsW
 assert.ok(querySearchIndex(index, '頸橫動脈深支', 50).some(e => e.chinese?.endsWith('肩胛背動脈')), '頸橫動脈深支 finds the dorsal scapular artery');
 assert.ok(querySearchIndex(index, '頸胸神經節', 50).some(e => e.chinese?.endsWith('下頸交感神經節')), '頸胸神經節 finds the inferior cervical ganglion');
 for (const [zh, en] of NOT_MODELED) assert.ok(!relatedResults(index, zh) && !relatedResults(index, en), `${en} has no made-up related entry`);
-console.log(`Head-and-neck required search OK: ${n} names found, ${NOT_MODELED.length} not modeled (listed for a model).`);
+// searching a name without a model says so (app/search-panel.tsx shows the note and no rows), instead of listing structures that only share a
+// word with it: 'Middle meningeal artery' used to list the meningeal branch of the maxillary nerve
+for (const [zh, en] of NOT_MODELED) for (const q of [zh, en, en.toLowerCase()]) assert.ok(unmodeledFor(q), `${q} is announced as not modeled`);
+assert.ok(querySearchIndex(index, 'Middle meningeal artery', 50).length > 0, 'the ordinary search alone still matches a word of it (so the note is needed)');
+// the list only holds names the site really lacks: no structure of the index has one of them as its own name, and no related entry uses one
+const fold = s => s.toLowerCase().replace(/[\s\-–]+/g, '');
+const own = new Set(index.flatMap(e => [e.english, e.chinese].filter(Boolean).map(s => fold(s.replace(/^(left|right)\s+|^[左右]/i, '')))));
+for (const e of UNMODELED_ENTRIES) for (const t of [e.en, e.zh, ...(e.more ?? [])]) {
+  assert.ok(!own.has(fold(t)), `${t} is a structure of the site, not a missing one`);
+  assert.ok(!relatedResults(index, t), `${t} is not also a related search`);
+}
+assert.ok(!unmodeledFor('Middle meningeal') && !unmodeledFor('meningeal'), 'only the whole name is announced, a part of it searches as usual');
+console.log(`Head-and-neck required search OK: ${n} names found, ${NOT_MODELED.length} not modeled (listed for a model, and the search says so).`);

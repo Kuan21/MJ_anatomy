@@ -916,5 +916,57 @@
    "reasonZh": "深旋髂動脈由外髂動脈發出，沿髂嵴內側走行，站上沒有單獨繪出動脈，改列它的起源外髂動脈與伴行的深旋髂靜脈。",
    "reasonEn": "The deep circumflex iliac artery arises from the external iliac artery and runs along the inner side of the iliac crest; the site does not draw the artery alone, so its origin, the external iliac artery, and the accompanying deep circumflex iliac vein are listed."
   }
+ ],
+ "unmodeled": [
+  {
+   "en": "Arachnoid mater",
+   "zh": "蜘蛛膜",
+   "more": [
+    "Arachnoid"
+   ]
+  },
+  {
+   "en": "Pia mater",
+   "zh": "軟腦膜"
+  },
+  {
+   "en": "Subarachnoid space",
+   "zh": "蜘蛛膜下腔"
+  },
+  {
+   "en": "Cerebellomedullary cistern",
+   "zh": "小腦延腦池",
+   "more": [
+    "Cisterna magna",
+    "大池"
+   ]
+  },
+  {
+   "en": "Epidural space",
+   "zh": "硬膜外腔"
+  },
+  {
+   "en": "Periosteal layer",
+   "zh": "骨膜層",
+   "more": [
+    "Periosteal layer of dura mater",
+    "硬腦膜骨膜層"
+   ]
+  },
+  {
+   "en": "Middle meningeal artery",
+   "zh": "中腦膜動脈",
+   "more": [
+    "腦膜中動脈"
+   ]
+  },
+  {
+   "en": "Pterygoid venous plexus",
+   "zh": "翼靜脈叢",
+   "more": [
+    "Pterygoid plexus",
+    "翼叢"
+   ]
+  }
  ]
 }
