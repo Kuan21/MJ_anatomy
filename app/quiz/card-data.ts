@@ -1473,7 +1473,7 @@ Object.assign(CARD_EXTRAS, {
   'descending aorta': {
     來源: e('主動脈弓末端，約在第四胸椎（T4）下緣高度續成', 'Continuation of the aortic arch at about the lower border of T4'),
     走向: e('沿脊柱左前方下行，穿過橫膈的主動脈裂孔（約 T12）進入腹腔，續成腹主動脈；本結構包含胸段與腹段', 'Descends in front of and to the left of the vertebral column, passes through the aortic hiatus of the diaphragm at about T12 and continues as the abdominal aorta; the structure includes both thoracic and abdominal parts'),
-    主要分支: e('胸段：肋間後動脈、支氣管動脈、食道動脈、縱隔支、肋下動脈、上膈動脈；腹段：腹腔動脈幹、上腸繫膜動脈、腎動脈、下腸繫膜動脈等', 'Thoracic part: posterior intercostal, bronchial, esophageal, mediastinal, subcostal and superior phrenic arteries; abdominal part: the celiac trunk, superior mesenteric, renal and inferior mesenteric arteries and others'),
+    主要分支: e('胸段：肋間後動脈、支氣管動脈、食道動脈、縱隔支、肋下動脈、上膈動脈；腹段：腹腔幹、上腸繫膜動脈、腎動脈、下腸繫膜動脈等', 'Thoracic part: posterior intercostal, bronchial, esophageal, mediastinal, subcostal and superior phrenic arteries; abdominal part: the celiac trunk, superior mesenteric, renal and inferior mesenteric arteries and others'),
     供應範圍: e('胸壁、食道、支氣管、橫膈，以及腹腔內臟與後腹壁；經總髂動脈延伸到骨盆與下肢', 'The chest wall, esophagus, bronchi and diaphragm, the abdominal viscera and posterior abdominal wall, and through the common iliac arteries the pelvis and lower limbs'),
   },
   'celiac artery': {
@@ -1483,7 +1483,7 @@ Object.assign(CARD_EXTRAS, {
     供應範圍: e('前腸衍生的器官：食道腹段、胃、十二指腸近端、肝、膽囊、胰的大部分與脾', 'Foregut derivatives: the abdominal esophagus, stomach, proximal duodenum, liver, gallbladder, most of the pancreas and the spleen'),
   },
   'trunk of superior mesenteric artery': {
-    來源: e('腹主動脈前壁，約在第一腰椎（L1）高度、腹腔動脈幹起點下方', 'Front of the abdominal aorta at about L1, just below the origin of the celiac trunk'),
+    來源: e('腹主動脈前壁，約在第一腰椎（L1）高度、腹腔幹起點下方', 'Front of the abdominal aorta at about L1, just below the origin of the celiac trunk'),
     走向: e('向下向前越過胰頸後方、十二指腸第三部前方，進入小腸繫膜根，沿根部向右下走', 'Descends behind the neck of the pancreas and in front of the third part of the duodenum into the root of the mesentery, then runs down and to the right along it'),
     主要分支: e('胰十二指腸下動脈、空腸動脈、迴腸動脈、迴結腸動脈、右結腸動脈、中結腸動脈', 'Inferior pancreaticoduodenal, jejunal, ileal, ileocolic, right colic and middle colic arteries'),
     供應範圍: e('中腸衍生的腸段：十二指腸遠端、空腸、迴腸、盲腸、闌尾、升結腸與橫結腸近三分之二', 'Midgut derivatives: distal duodenum, jejunum, ileum, caecum, appendix, ascending colon and the proximal two thirds of the transverse colon'),
