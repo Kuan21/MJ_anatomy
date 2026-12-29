@@ -1473,3 +1473,6 @@ h1 .edition{font-family:inherit;font-weight:500;font-size:10px;letter-spacing:.0
 .welcome-tour button:disabled{opacity:.4}
 /* the phone has its two buttons (Systems, Tools) at the bottom: the card stands above them */
 @media(max-width:767px){.welcome-tour{right:12px;left:12px;width:auto;bottom:calc(148px + env(safe-area-inset-bottom))}.mobile-tour-again{align-self:flex-start;min-height:44px;padding:0 12px;font-size:13px}}
+
+/* 搜尋選了結果但模型還沒載完：面板已關閉，提示放在畫面上方，載完自動選取後消失 */
+.search-wait-note{position:fixed;top:max(76px,calc(env(safe-area-inset-top) + 56px));left:50%;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:8px;max-width:min(92vw,520px);padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.4;color:#1d3340;box-shadow:0 8px 24px #1825362e}

@@ -338,7 +338,9 @@ const parts: OrganPartDef[] = [
 
 export const INGUINAL: OrganDef = {
   id: 'inguinal', zh: '腹股溝管', en: 'Inguinal canal', manifest: 'models/organ/inguinal/inguinal.json',
-  groups, parts, coreGroups: ['canal', 'ligaments'], zonesDefault: true, glassGroups: ['eo', 'muscles'],
+  groups, parts, coreGroups: ['canal', 'ligaments'],
+  // the first view follows the whole path: deep ring, canal and ligaments (the core, which also spans the superficial ring), then the cord down to the testis
+  frameParts: ['Spermatic cord', 'Testis'], zonesDefault: true, glassGroups: ['eo', 'muscles'],
   presets: [
     {id: 'all', en: 'All', zh: '全部', show: ['eo', 'coverings', 'muscles', 'canal', 'contents', 'posterior', 'ligaments', 'vessels', 'bone', 'cardonly'], zones: true},
     {id: 'canal', en: 'Canal and walls', zh: '管與管壁', show: ['canal', 'contents', 'posterior', 'ligaments', 'bone'], ghost: ['eo', 'muscles'], zones: false},

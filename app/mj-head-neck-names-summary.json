@@ -50,7 +50,9 @@
      "enAliases": [
       "Epicranial aponeurosis"
      ],
-     "zhAliases": []
+     "zhAliases": [
+      "顱頂腱膜"
+     ]
     }
    ]
   },
@@ -370,7 +372,8 @@
       "Internal branch of superior laryngeal nerve"
      ],
      "zhAliases": [
-      "喉上神經內支"
+      "喉上神經內支",
+      "內喉神經"
      ]
     }
    ]
@@ -389,7 +392,8 @@
       "External branch of superior laryngeal nerve"
      ],
      "zhAliases": [
-      "喉上神經外支"
+      "喉上神經外支",
+      "外喉神經"
      ]
     }
    ]
@@ -441,11 +445,13 @@
      "zh": "下頸交感神經節",
      "enAliases": [
       "Inferior cervical sympathetic ganglion",
-      "Stellate ganglion"
+      "Stellate ganglion",
+      "Cervicothoracic ganglion"
      ],
      "zhAliases": [
       "頸下交感神經節",
-      "星狀神經節"
+      "星狀神經節",
+      "頸胸神經節"
      ]
     }
    ]
@@ -810,6 +816,135 @@
      "enAliases": [],
      "zhAliases": [
       "脊髓前動脈"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-48",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Superficial cervical artery",
+     "zh": "頸淺動脈",
+     "enAliases": [
+      "Superficial branch of transverse cervical artery"
+     ],
+     "zhAliases": [
+      "頸橫動脈淺支",
+      "橫頸動脈淺支"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-49",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Uvular muscle",
+     "zh": "懸雍垂肌",
+     "enAliases": [
+      "Musculus uvulae"
+     ],
+     "zhAliases": [
+      "懸壅垂肌"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-50",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Vitreous body",
+     "zh": "玻璃體",
+     "enAliases": [
+      "Vitreous humor"
+     ],
+     "zhAliases": [
+      "玻璃狀液"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-51",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Deep temporal nerve",
+     "zh": "深顳神經",
+     "enAliases": [
+      "Temporalis nerve",
+      "Nerve to temporalis"
+     ],
+     "zhAliases": [
+      "顳肌神經",
+      "顳深神經"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-52",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Meningeal branch of mandibular nerve",
+     "zh": "下頜神經腦膜支",
+     "enAliases": [
+      "Meningeal nerve of V3",
+      "Nervus spinosus"
+     ],
+     "zhAliases": [
+      "腦膜分支",
+      "棘孔神經"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-53",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Lateral plate of pterygoid process",
+     "zh": "翼突外側板",
+     "enAliases": [
+      "Lateral pterygoid plate"
+     ],
+     "zhAliases": [
+      "外翼板"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HS-54",
+   "kind": "synonym",
+   "status": "applied",
+   "display": "alias",
+   "entries": [
+    {
+     "en": "Internal occipital protuberance",
+     "zh": "枕內粗隆",
+     "enAliases": [],
+     "zhAliases": [
+      "枕內隆突"
      ]
     }
    ]
