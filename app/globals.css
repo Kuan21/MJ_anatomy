@@ -1485,4 +1485,6 @@ h1 .edition{font-family:inherit;font-weight:500;font-size:10px;letter-spacing:.0
 .more-buttons button[aria-pressed="true"]{border-color:#1d3340;background:#d6e4ec}
 .system-list-more{margin-top:2px}
 .sel-more{margin-top:4px}
-@media(hover:none),(pointer:coarse){.sel-toolbar kbd{display:none}}
+/* the key letter shows only while a mouse rests on the button (or the keyboard focuses it), never on a touch screen */
+.sel-toolbar kbd{display:none}
+@media(hover:hover) and (pointer:fine){.sel-toolbar .sel-btn:hover kbd,.sel-toolbar .sel-btn:focus-visible kbd{display:block}}

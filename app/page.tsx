@@ -137,7 +137,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
  const [region,setRegion]=useState<RegionId>('whole-body'),[dissectionStage,setDissectionStage]=useState(0),[studySide,setStudySide]=useState<'both'|Side>('both');
  const [topRegion,setTopRegion]=useState<TopRegion>('whole'),[rightTool,setRightTool]=useState<'view'|'dissection'|'depth'|null>(null),[microAtlas,setMicroAtlas]=useState<MicroAtlasId|null>(null);
  const [regionSub,setRegionSub]=useState<string|undefined>(undefined),[regionPrev,setRegionPrev]=useState<null|{prev:SceneState;topRegion:TopRegion;studySide:'both'|Side;rightTool:typeof rightTool;motionEnabled:boolean}>(null);
- const [jointInfoOpen,setJointInfoOpen]=useState(false),[motionSide,setMotionSide]=useState<Side>('right'),[motionPose,setMotionPose]=useState<MotionPose>(NEUTRAL_POSE),[motionEdit,setMotionEdit]=useState(false),[motionBlock,setMotionBlock]=useState(''),[motionEnabled,setMotionEnabled]=useState(false),[organsOpen,setOrgansOpen]=useState(true),[organRowsOpen,setOrganRowsOpen]=useState<string[]>([]);
+ const [jointInfoOpen,setJointInfoOpen]=useState(false),[motionSide,setMotionSide]=useState<Side>('right'),[motionPose,setMotionPose]=useState<MotionPose>(NEUTRAL_POSE),[motionEdit,setMotionEdit]=useState(false),[motionBlock,setMotionBlock]=useState(''),[motionEnabled,setMotionEnabled]=useState(false),[organsOpen,setOrgansOpen]=useState(false),[organRowsOpen,setOrganRowsOpen]=useState<string[]>([]);
  const [mobileMotionOpen,setMobileMotionOpen]=useState(false);
  const [motionAction,setMotionAction]=useState<UpperMotionAction>('shoulderFlexion');
  const motionPoseRef=useRef<MotionPose>(NEUTRAL_POSE);motionPoseRef.current=motionPose;

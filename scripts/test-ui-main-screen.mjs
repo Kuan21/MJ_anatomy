@@ -24,7 +24,9 @@ const extra = bar.slice(bar.indexOf('const extra:Item[]'), bar.indexOf('const bt
 for (const id of ['context', 'cut']) assert.ok(extra.includes(`id:'${id}'`), `behind 更多: ${id}`);
 assert.ok(bar.includes("data-tool=\"showAll\"") && bar.indexOf('data-tool="showAll"') < bar.indexOf('sel-more-toggle'), '全部顯示 is in front');
 for (const id of ['undo', 'redo', 'clear']) assert.ok(bar.indexOf(`data-tool="${id}"`) > bar.indexOf('id="sel-more"'), `behind 更多: ${id}`);
-assert.match(css, /@media\(hover:none\),\(pointer:coarse\)\{\.sel-toolbar kbd\{display:none\}\}/, 'no key letters on a touch screen');
+assert.match(css, /\.sel-toolbar kbd\{display:none\}/, 'the key letters are hidden by default');
+assert.match(css, /@media\(hover:hover\) and \(pointer:fine\)\{\.sel-toolbar \.sel-btn:hover kbd/, 'a mouse resting on a button shows its letter; a touch screen never does');
+assert.match(page, /\[organsOpen,setOrgansOpen\]=useState\(false\)/, '「器官」 starts folded');
 // the load text says what is loading, and never sits at 99 %
 assert.match(fox, /progressNow>=99\?'載入中':`載入中 \$\{Math\.round\(progressNow\)\}%`/);
 console.log('UI main screen passed: header, four entrances, main systems, 更多顯示選項, one hidden chip, toolbar, load text.');
