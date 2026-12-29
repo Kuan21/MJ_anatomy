@@ -703,6 +703,40 @@
    ],
    "reasonZh": "界溝是舌背上分開舌前三分之二與後三分之一的 V 形淺溝，尖端是盲孔；站上沒有這條溝本身，改為列出舌與盲孔。",
    "reasonEn": "The terminal sulcus is the V-shaped groove on the back of the tongue that divides its front two thirds from the back third, with the foramen cecum at its tip; the site lists the tongue and the foramen cecum."
+  },
+  {
+   "en": "Splenic flexure",
+   "zh": "脾曲",
+   "more": [
+    "結腸脾曲",
+    "結腸左曲",
+    "脾彎"
+   ],
+   "targets": [
+    {
+     "id": "extra:organ:Left colic flexure",
+     "name": "Left colic flexure"
+    }
+   ],
+   "reasonZh": "脾曲就是左結腸彎曲：橫結腸轉成降結腸的彎處，貼著脾。",
+   "reasonEn": "The splenic flexure is the left colic flexure: the bend where the transverse colon turns into the descending colon, next to the spleen."
+  },
+  {
+   "en": "Hepatic flexure",
+   "zh": "肝曲",
+   "more": [
+    "結腸肝曲",
+    "結腸右曲",
+    "肝彎"
+   ],
+   "targets": [
+    {
+     "id": "extra:organ:Right colic flexure",
+     "name": "Right colic flexure"
+    }
+   ],
+   "reasonZh": "肝曲就是右結腸彎曲：升結腸轉成橫結腸的彎處，貼著肝。",
+   "reasonEn": "The hepatic flexure is the right colic flexure: the bend where the ascending colon turns into the transverse colon, under the liver."
   }
  ]
 }

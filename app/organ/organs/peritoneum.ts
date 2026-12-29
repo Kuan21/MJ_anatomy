@@ -58,7 +58,7 @@ const parts: OrganPartDef[] = [
 
   // ---- mesenteries
   part('Splenocolic ligament', 'Splenocolic ligament', '脾結腸韌帶', 'omenta', LIG, {
-    loc: b('A short fold of peritoneum from the lower pole of the spleen to the left colic (splenic) flexure, where the two lie almost in contact.', '由脾下極連到左結腸彎曲（脾彎）的一段短腹膜皺襞，兩者在此幾乎相貼。'),
+    loc: b('A short fold of peritoneum from the lower pole of the spleen to the left colic (splenic) flexure, where the two lie almost in contact.', '由脾下極連到左結腸彎曲（脾曲）的一段短腹膜皺襞，兩者在此幾乎相貼。'),
     rel: b('It is continuous with the left end of the greater omentum and with the phrenicocolic ligament, which supports the lower pole of the spleen from below.', '與大網膜左端及橫膈結腸韌帶相連；橫膈結腸韌帶由下方托住脾下極。'),
     note: b('Traction on the colon during an operation on the left colic flexure can tear the capsule of the spleen through this ligament.', '手術牽拉左結腸彎曲時，可能經由這條韌帶撕裂脾被膜。'),
   }, {schematic: true}),
