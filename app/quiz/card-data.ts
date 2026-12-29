@@ -1521,8 +1521,8 @@ Object.assign(CARD_EXTRAS, {
   'anterior division of renal artery': {
     來源: e('腎動脈在腎門附近的分叉，位置較靠前', 'The anterior of the two divisions of the renal artery near the hilum'),
     走向: e('越過腎盂前方進入腎竇，向腎的前部分布', 'Passes in front of the renal pelvis into the renal sinus and spreads to the front of the kidney'),
-    主要分支: e('尖段、上前段、中前段、下前段與下段動脈', 'Apical, upper anterior, middle anterior, lower anterior and inferior segmental arteries'),
-    供應範圍: e('腎的前部與上、下兩極，共五個腎段（尖段、上前段、中前段、下前段與下段）', 'The front of the kidney and its two poles, five renal segments (apical, upper anterior, middle anterior, lower anterior and inferior)'),
+    主要分支: e('尖段、上前段、下前段與下段動脈', 'Apical, upper anterior, lower anterior and inferior segmental arteries'),
+    供應範圍: e('腎的前部與上、下兩極，共四個前支段（尖段、上前段、下前段與下段）；加上後支的後段，全腎共五個腎段', 'The front of the kidney and its two poles, four anterior-division segments (apical, upper anterior, lower anterior and inferior); with the posterior segment supplied by the posterior division the kidney has five segments'),
   },
   'posterior division of renal artery': {
     來源: e('腎動脈在腎門附近的分叉，位置較靠後', 'The posterior of the two divisions of the renal artery near the hilum'),
