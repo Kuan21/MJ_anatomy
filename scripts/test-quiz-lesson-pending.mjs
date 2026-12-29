@@ -51,5 +51,5 @@ assert.ok(withText > 0, 'the real data has structures with card text');
   assert.ok(namingPool(catalogue, settings).some(s => s.id === fake.id), 'a structure without card text is still asked in level 3');
 }
 const src = fs.readFileSync('app/quiz/learn.tsx', 'utf8');
-assert.ok(/know \? <>[\s\S]*?<AnswerCard structure=\{target\} lesson\/>/.test(src), 'the get-to-know step shows the card in lesson mode (a structure without text shows the pending line)');
+assert.ok(/know \? <>[\s\S]*?<AnswerCard structure=\{target\} lesson( catalogue=\{catalogue\})?\/>/.test(src), 'the get-to-know step shows the card in lesson mode (a structure without text shows the pending line)');
 console.log(`quiz lesson pending line: ok (${blankCount} structures without card text, ${withText} with)`);

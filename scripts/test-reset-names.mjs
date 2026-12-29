@@ -15,7 +15,8 @@ const hints = files.filter(f => fs.readFileSync(f, 'utf8').includes('不在目�
 assert.ok(hints.length >= 6, 'out-of-view hints found');
 for (const f of hints) {
   const t = fs.readFileSync(f, 'utf8');
-  assert.ok(!t.includes('按 Focus 查看'), `${f}: the hint names the button 「Focus 放大」`);
-  assert.match(t, /按「Focus 放大」查看/, f);
+  assert.ok(!t.includes('按 Focus 查看'), `${f}: the hint names the button`);
+  // the main page has the toolbar button 「對準」; the detail modes have a card button 「Focus｜放大」
+  assert.match(t, f.endsWith('app/page.tsx') ? /按「對準」查看/ : /按「Focus 放大」查看/, f);
 }
 console.log(`reset names passed: ${resetNames} 重設全部, ${hints.length} files with the Focus 放大 hint`);

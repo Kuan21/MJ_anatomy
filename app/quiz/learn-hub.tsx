@@ -24,7 +24,7 @@ export default function LearnHub() {
     </header>
     <div className="quiz-hub-content">
       <section className="quiz-intro quiz-intro-wide quiz-hub-intro">
-        <div className="quiz-kicker"><GraduationCap size={15}/> LEARN</div>
+        <div className="quiz-kicker"><GraduationCap size={15}/> 學習</div>
         <h1 tabIndex={-1}>從哪個區域開始學？</h1>
         <p>每個區域分成多個小關卡，每關 4 至 12 個構造。每關三步：先「認識」，再「練習」，最後「過關測驗」，答對 80% 以上才解鎖下一關。在 Quiz 常答錯的構造會在地圖上標示，提醒你重溫。</p>
       </section>

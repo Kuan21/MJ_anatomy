@@ -1,6 +1,6 @@
 // Screenshots and GIF frames of the blood-flow animation. Production build + `vite preview`; software GL is slow, so the flow is paused and moved on by hand (?mjview=1) for even GIF frames.
 // usage: node blood-flow-shots.cjs <port> <outDir> <desktop|ipad|ipadp|phone|gif|off> <x,y,z> <dx,dy,dz> <distance> [dataDir]
-//   REGION: label of the region button (腹腔). The flow stands in the panel of a region; on a phone the controls are a sheet at the bottom.
+//   REGION: label of the region button (腹部). The flow stands in the panel of a region; on a phone the controls are a sheet at the bottom.
 //   dataDir: serve index.json and region files from this folder instead of the build (to try data that is not shipped). `off`: no data → no switch may be shown.
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
 const [port,out,mode,at,dir,dist,dataDir]=process.argv.slice(2);fs.mkdirSync(out,{recursive:true});
@@ -14,7 +14,7 @@ let failed=0;const ok=(name,pass,info='')=>{if(!pass)failed++;console.log((pass?
  if(process.env.SKIP)await p.route(new RegExp(process.env.SKIP),r=>r.abort());   // leave out packages that are not needed (a quick look only)
  const t0=Date.now();await p.goto(`http://127.0.0.1:${port.replace(/\/$/,'')}/?mjview=1`);await p.waitForFunction(()=>window.__mjView);
  await p.waitForFunction(()=>document.querySelector('.foxl-rail.foxl-done'),null,{timeout:+(process.env.LOAD_MAX||420000)});await p.waitForTimeout(3000);/* every package is in: a picture of a half loaded body lacks vessels */console.log('loaded s',(Date.now()-t0)/1000);
- const phone=mode==='phone',region=process.env.REGION||'腹腔',nav=[];p.on('framenavigated',f=>{if(f===p.mainFrame())nav.push(f.url());});
+ const phone=mode==='phone',region=process.env.REGION||'腹部',nav=[];p.on('framenavigated',f=>{if(f===p.mainFrame())nav.push(f.url());});
  const look=()=>p.evaluate(([a,d,l])=>window.__mjView.look(a,d,l),[num(at),num(dir),+dist]),stats=()=>p.evaluate(()=>window.__mjView.flow()),shot=async n=>{await p.waitForTimeout(1500);await p.screenshot({path:`${out}/${n}.png`});};
  const panel=async()=>{if(phone&&!await p.locator('.layers-panel').isVisible()){await p.locator('.mobile-system-trigger').click();await p.waitForTimeout(600);}},bar=p.locator('.flow-bar'),pick=async k=>{await panel();await bar.locator('button').nth(k).click();await p.waitForTimeout(phone?800:300);};
  await panel();ok('whole body: no blood-flow choice',await bar.count()===0);

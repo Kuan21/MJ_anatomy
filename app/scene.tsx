@@ -136,7 +136,7 @@ export default function AnatomyScene({atlas,state,onSelect,onClear,onLabelPick,o
     surfaceBindings.set(id,{side:null,indices:slots,weights,exact:true,lbs:true});
    }
    lastState=null;dirty=true;
-  },()=>onError('皮膚權重載入失敗，請重新整理。'),'皮膚權重');
+  },()=>onError('部分模型沒有載入，請重新整理頁面。'),'皮膚權重');
   // Special region range: boundaries and contents are highlighted only inside up to two spheres (one per side), fading out towards their edge.
   const rangeU={rangeA:{value:new T.Vector4()},rangeB:{value:new T.Vector4()},rangeN:{value:0}};
   const RANGE_FRAG='uniform vec4 rangeA; uniform vec4 rangeB; uniform float rangeN;\nfloat rangeMask(vec3 p){ float m=0.0; if(rangeN>0.5){ m=max(m,1.0-smoothstep(rangeA.w*0.55,rangeA.w,distance(p,rangeA.xyz))); } if(rangeN>1.5){ m=max(m,1.0-smoothstep(rangeB.w*0.55,rangeB.w,distance(p,rangeB.xyz))); } return m; }\n';
@@ -1428,17 +1428,21 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
      if((p as {kind?:string}).kind==='sheath'&&!selection.has(p.id))return false;
      if(hidden.has(p.id))return false;
      const cx=(p.bounds[0][0]+p.bounds[1][0])*.5,cy=(p.bounds[0][1]+p.bounds[1][1])*.5,cz=(p.bounds[0][2]+p.bounds[1][2])*.5;
-     const intracranialLegacy=p.system==='nervous'&&cy>1.38&&Math.abs(cx)<.36&&Math.abs(cz)<.34&&!/cranial.?nerve|\bnerve\b|tract|root|ganglion/i.test(p.name);
-     // The lung lobes are named "… lobe of … lung": the brain-name patterns below must never take them for cerebral lobes (once the brain model had loaded, they were hidden as legacy brain parenchyma and only the surface marks stayed on screen).
-     const lungLobe=/\blobe of (?:right |left )?lung$/i.test(p.name);
-     const replacedBrain=!lungLobe&&brainLoaded&&!flowing.has(p.id)/* an artery named after the brain is not the brain */&&(legacyBrainParenchyma.test(p.name)||intracranialLegacy);
+     // The brain-name patterns (brain, cerebral, lobe, ventricle, caudate, cortex …) also name parts far from the head: the heart ventricles and their papillary muscles, the caudate lobe of the liver, the lobes of the
+     // thymus, the lobe branches of the hepatic artery and the portal vein (and the lung lobes). A name alone never makes a part intracranial: its middle has to lie in the cranial cavity as well (the box below; the lowest
+     // brain part, the medulla, has its middle 18 cm above the bottom of the box, and no part named like the brain has its middle between the bottom of the box and the medulla).
+     const inCranium=cy>1.38&&Math.abs(cx)<.36&&Math.abs(cz)<.34;
+     const intracranialLegacy=p.system==='nervous'&&inCranium&&!/cranial.?nerve|\bnerve\b|tract|root|ganglion/i.test(p.name);
+     // Once the brain model has loaded it replaces the old brain parenchyma, never the vessels of the brain: the cerebral and cerebellar arteries (their names hold "cerebral", "sulcus", "gyrus" …) stay on screen.
+     const replacedBrain=brainLoaded&&inCranium&&((legacyBrainParenchyma.test(p.name)&&p.system!=='arterial'&&p.system!=='venous')||intracranialLegacy);
      // A selected structure overrides the region, depth and layer filters, never a system switch that is off: the switches of the left panel decide what is drawn in every mode.
      // ... nor the sex shown: a picked hip-bone landmark has a male and a female copy (one concept), and only the copy on the bone that is drawn may show.
-     if(selection.has(p.id)&&visible.has(p.system)&&(((p as {kind?:string}).kind!=='landmark'&&(p as {kind?:string}).kind!=='region')||matchesSex(p,s.sex))&&!replacedBrain&&(!cranialVaultVisible||!intracranial.test(p.name)||s.isolate))return true;
+     if(selection.has(p.id)&&visible.has(p.system)&&(((p as {kind?:string}).kind!=='landmark'&&(p as {kind?:string}).kind!=='region')||matchesSex(p,s.sex))&&!replacedBrain&&(!cranialVaultVisible||!inCranium||!intracranial.test(p.name)||s.isolate))return true;
      // the muscle of a selected tendon stays on screen (faded) as a reference, whatever the filters say, as long as Muscles is switched on
      if(refMuscles.has(p.id))return visible.has('muscular');
      if(!baseVisible(p))return false;
-     if(cranialVaultVisible&&!flowing.has(p.id)&&!lungLobe&&intracranial.test(p.name))return false;   // the blood flow shows the arteries of the brain through the see-through skull
+     if(!flowing.has(p.id))   // the blood flow shows the arteries of the brain through the see-through skull
+      if(cranialVaultVisible&&inCranium&&intracranial.test(p.name))return false;
      if(replacedBrain)return false;
      return true;
     };

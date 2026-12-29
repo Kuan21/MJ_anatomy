@@ -1,5 +1,5 @@
 // Screenshots and checks of the mode with vessels and nerves. Production build + `vite preview`.
-// usage: node nerve-flow-shots.cjs <port/base> <outDir> <desktop|ipad|phone>      REGION: label of the region button (腹腔)   VIEWS: JSON of two views
+// usage: node nerve-flow-shots.cjs <port/base> <outDir> <desktop|ipad|phone>      REGION: label of the region button (腹部)   VIEWS: JSON of two views
 const {chromium}=require('playwright');const [port,out,mode]=process.argv.slice(2);require('fs').mkdirSync(out,{recursive:true});
 const size={desktop:{width:1440,height:900},ipad:{width:1180,height:820},phone:{width:390,height:844}}[mode],phone=mode==='phone';let failed=0;const ok=(n,pass,info='')=>{if(!pass)failed++;console.log((pass?'PASS ':'FAIL ')+n+'  '+info);};
 (async()=>{
@@ -7,7 +7,7 @@ const size={desktop:{width:1440,height:900},ipad:{width:1180,height:820},phone:{
  const asked=[];p.on('request',r=>{if(/nerve-flow/.test(r.url()))asked.push(r.url());});p.on('pageerror',e=>{failed++;console.log('PAGEERR',e.message);});p.on('console',m=>{if(m.type()==='error')console.log('CONSOLE',m.text().slice(0,400));});
  await p.goto(`http://127.0.0.1:${port}/?mjview=1`);await p.waitForFunction(()=>document.querySelector('.foxl-rail.foxl-done'),null,{timeout:420000});await p.waitForTimeout(3000);
  const panel=async()=>{if(phone&&!await p.locator('.layers-panel').isVisible()){await p.locator('.mobile-system-trigger').click();await p.waitForTimeout(600);}},bar=p.locator('.flow-bar button'),shot=async n=>{await p.waitForTimeout(1500);await p.screenshot({path:`${out}/${mode}-n-${n}.png`});};
- await panel();await p.locator('.region-tabs-panel button',{hasText:process.env.REGION||'腹腔'}).first().click();await p.waitForTimeout(2500);await panel();
+ await panel();await p.locator('.region-tabs-panel button',{hasText:process.env.REGION||'腹部'}).first().click();await p.waitForTimeout(2500);await panel();
  ok('four choices',await bar.count()===4);ok('nothing of the nerves read before',asked.length===0);await bar.nth(3).click();
  await p.waitForFunction(()=>window.__mjView.nerveFlow()?.on&&window.__mjView.flow()?.on);await p.waitForTimeout(4000);if(await p.locator('.flow-play').getAttribute('aria-label')==='暫停')await p.locator('.flow-play').click();
  const s=await p.evaluate(()=>window.__mjView.nerveFlow());ok('nerves drawn',s.triangles>0,`${s.triangles} triangles`);await p.evaluate(()=>window.__mjView.flowSeek(9));await shot('1-opened');ok('names',(await p.evaluate(()=>window.__mjView.nerveFlow().names))>0||phone);
