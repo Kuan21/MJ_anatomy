@@ -43,7 +43,7 @@ for (const e of RELATED_ENTRIES) {
 }
 
 // behaviour: exact name (case / spaces / hyphens ignored), English or Chinese, shows the closest structures
-for (const [q, ids] of [['uvula', ['FMA46733']], ['Uvula', ['FMA46733']], ['懸雍垂', ['FMA46733']], ['懸壅垂', ['FMA46733']], ['aryepiglottic fold', ['FMA46604', 'FMA46605']], ['Lacrimal ducts', ['FMA59555', 'FMA59582']], ['neural layer of retina', ['FMA58607']], ['cranium', ['FMA52734', 'FMA52735']], ['opening of carotid canal', ['FMA52738']], ['cerebral peduncle', ['FMA62394']], ['大腦腳', ['FMA62394']], ['soft palate', ['FMA46728', 'FMA46733']], ['軟顎', ['FMA46731']], ['Occipitofrontalis', ['FMA46759', 'FMA46761']], ['額枕肌', ['FMA46760']]]) {
+for (const [q, ids] of [['uvula', ['FMA46733']], ['Uvula', ['FMA46733']], ['懸雍垂', ['FMA46733']], ['懸壅垂', ['FMA46733']], ['aryepiglottic fold', ['FMA46604', 'FMA46605']], ['Lacrimal ducts', ['FMA59555', 'FMA59582']], ['neural layer of retina', ['FMA58607']], ['cranium', ['FMA52734', 'FMA52735']], ['opening of carotid canal', ['FMA52738']], ['cerebral peduncle', ['FMA62394']], ['大腦腳', ['FMA62394']], ['soft palate', ['FMA46728', 'FMA46733']], ['軟顎', ['FMA46731']], ['Occipitofrontalis', ['FMA46759', 'FMA46761']], ['額枕肌', ['FMA46760']], ['枕額肌', ['FMA46760']], ['臟層腹膜', ['extra:organ:Peritoneal cavity']], ['生殖腺動脈', ['FMA14759', 'PK-884']], ['Gonadal vein', ['FMA14345', 'PK-883']], ['椎前神經節', ['PK-18', 'extra:organ:Inferior mesenteric ganglion']], ['輸尿管膀胱連接部', ['PK-1382', 'PK-1388']], ['枕內嵴', ['PK-1039']], ['胸內臟神經', ['PK-15', 'PK-27', 'PK-17']], ['深旋髂動脈', ['FMA18806', 'PK-985']]]) {
   const r = relatedResults(index, q);
   assert.ok(r, `related result for ${q}`);
   for (const id of ids) assert.ok(r.entries.some(e => e.concept.id === id), `${q} shows ${id}`);
