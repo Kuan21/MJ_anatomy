@@ -20,7 +20,7 @@ const SUGGESTIONS=['heart','brain','liver','stomach','spleen','pancreas','urinar
 const organLabel=(organ?:string)=>`在器官詳細模式：${organ==='eye'?'眼':organ==='ear'?'耳':ORGAN_TITLES[organ as keyof typeof ORGAN_TITLES]??'器官'}`;
 const KIND_ZH:Record<string,string>={nerve:'神經',joint:'關節組織',brain:'腦',vessel:'血管',space:'特殊區域',heart:'心臟'};
 
-interface Props{index:SearchEntry[]|null;onChoose:(concept:Concept)=>void;onClose:()=>void}
+interface Props{index:SearchEntry[]|null;onChoose:(concept:Concept)=>void;onClose:()=>void;/** a structure chosen before the model has loaded: it is selected as soon as the model is ready */waitingFor?:string}
 
 /**
  * Find-a-structure panel. It owns its own state, so typing re-renders only this panel (never the 3D scene, the layer list or the motion
@@ -28,7 +28,7 @@ interface Props{index:SearchEntry[]|null;onChoose:(concept:Concept)=>void;onClos
  * (compositionstart → compositionend), runs against a prebuilt index and shows at most 50 results. Nothing in the 3D view changes until
  * a result is chosen.
  */
-function SearchPanel({index,onChoose,onClose}:Props){
+function SearchPanel({index,onChoose,onClose,waitingFor}:Props){
  const [typed,setTyped]=useState(''),[query,setQuery]=useState(''),composing=useRef(false),timer=useRef<ReturnType<typeof setTimeout>>(undefined),keyAt=useRef(0),resultsAt=useRef(0);
  const deferred=useDeferredValue(query);
  const commit=(value:string)=>{clearTimeout(timer.current);timer.current=setTimeout(()=>{timer.current=undefined;setQuery(value);},SEARCH_DEBOUNCE_MS);};
@@ -54,7 +54,7 @@ function SearchPanel({index,onChoose,onClose}:Props){
   <Combobox<SearchEntry> items={rows} value={null} onValueChange={entry=>{if(entry)onChoose(entry.concept);}} inputValue={typed} onInputValueChange={change} itemToStringLabel={e=>e.english} filter={null} open onOpenChange={open=>{if(!open)onClose();}}>
    <ComboboxInput autoFocus placeholder="Heart, femur, median nerve, 正中神經…" aria-label="輸入構造的中文或英文名稱" showTrigger={false}
     onCompositionStart={()=>{composing.current=true;clearTimeout(timer.current);}} onCompositionEnd={e=>{composing.current=false;commit((e.target as HTMLInputElement).value);}}/>
-   <ComboboxContent className="anatomy-search-results"><ComboboxEmpty>{index?'找不到符合的構造，請換個寫法或輸入更少的字。':'正在建立搜尋索引…'}</ComboboxEmpty>
+   <ComboboxContent className="anatomy-search-results">{waitingFor&&<div className="search-related-note" role="status"><p>模型還在載入，載入完成後會自動選取「{waitingFor}」。</p></div>}<ComboboxEmpty>{index?'找不到符合的構造，請換個寫法或輸入更少的字。':'正在建立搜尋索引…'}</ComboboxEmpty>
     {smart&&smart.entries.length>0&&<div className="search-related-note" role="note"><p>{smart.corrected?`沒有完全符合的構造。你是不是要找「${smart.corrected}」？以下是它的結果。`:'沒有完全符合的構造；以下是名稱同時包含你輸入的每個字（順序不拘）的構造。'}</p></div>}
     {related&&<div className="search-related-note" role="note"><p>{RELATED_NOTE_ZH}<br/>{RELATED_NOTE_EN}</p><p className="search-related-reason">{related.related.reasonZh}<br/>{related.related.reasonEn}</p></div>}
     <ComboboxList>{(e:SearchEntry)=><ComboboxItem key={e.concept.id} value={e}><span className="search-result-name">{e.english}{e.chinese&&<small>{e.chinese}</small>}</span>{related&&isCerebellar(e)&&<span className="search-region-tag" title={CEREBELLAR_TAG_EN}>{CEREBELLAR_TAG_ZH} {CEREBELLAR_TAG_EN}</span>}{scopeOf(e.concept.name,e.concept.elements)==='summary'&&<span className="scope-tag" title="範圍：摘要">摘要</span>}<span className="small-number">{e.kind==='organ'?organLabel(e.organ):e.kind?KIND_ZH[e.kind]??e.kind:null}</span></ComboboxItem>}</ComboboxList>
