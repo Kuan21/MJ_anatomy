@@ -94,7 +94,7 @@ export default function ExamPage() {
     <header className="quiz-header">
       <a className="quiz-back" href="#/" aria-label="返回圖譜"><ArrowLeft size={18}/><span>返回圖譜</span></a>
       <ModeNav current="exam"/>
-      <span className="quiz-header-tag">最高難度</span>
+      <span className="quiz-header-tag">倒數計時</span>
     </header>
     <div className="quiz-setup-content quiz-setup-wide">
       <section className="quiz-intro quiz-intro-wide">

@@ -136,7 +136,7 @@ export default function AnatomyScene({atlas,state,onSelect,onClear,onLabelPick,o
     surfaceBindings.set(id,{side:null,indices:slots,weights,exact:true,lbs:true});
    }
    lastState=null;dirty=true;
-  },()=>onError('皮膚權重載入失敗，請重新整理。'),'皮膚權重');
+  },()=>onError('部分模型沒有載入，請重新整理頁面。'),'皮膚權重');
   // Special region range: boundaries and contents are highlighted only inside up to two spheres (one per side), fading out towards their edge.
   const rangeU={rangeA:{value:new T.Vector4()},rangeB:{value:new T.Vector4()},rangeN:{value:0}};
   const RANGE_FRAG='uniform vec4 rangeA; uniform vec4 rangeB; uniform float rangeN;\nfloat rangeMask(vec3 p){ float m=0.0; if(rangeN>0.5){ m=max(m,1.0-smoothstep(rangeA.w*0.55,rangeA.w,distance(p,rangeA.xyz))); } if(rangeN>1.5){ m=max(m,1.0-smoothstep(rangeB.w*0.55,rangeB.w,distance(p,rangeB.xyz))); } return m; }\n';
