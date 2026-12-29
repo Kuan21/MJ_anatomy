@@ -30,17 +30,20 @@ assert.ok(!names.some(x => x.includes('～')), 'no ranges in the names');
 // the bones and joints of the back are named by the part of the spine (never by a muscle layer); the occipital bone is with the cervical spine, the scapula has its own lesson, the spinal ligaments are 「脊柱韌帶」
 {
   const mkb = (i, name, sys = 'skeletal') => ({id: `b${i}`, name, chinese: name, system: sys, side: 'midline', sections: ['deep'], meshIds: [`b${i}`], bounds: [[0, 1 - i * .002, 0], [1, 1 - i * .002 + .01, 1]], source: 'x'});
-  const names = ['First thoracic vertebra', 'Second thoracic vertebra', 'Third thoracic vertebra', 'Fourth thoracic vertebra', 'Third cervical vertebra', 'Fourth cervical vertebra', 'Atlas', 'Axis', 'Occipital bone', 'First lumbar vertebra', 'Second lumbar vertebra', 'Third lumbar vertebra', 'Fourth lumbar vertebra', 'Sacrum', 'Coccyx', 'Sacral promontory', 'Sacral hiatus', 'Left scapula', 'Right scapula', 'Anterior longitudinal ligament', 'Posterior longitudinal ligament', 'Ligamentum flavum', 'Interspinous ligament', 'Supraspinous ligament', 'Nuchal ligament'];
+  const names = ['First thoracic vertebra', 'Second thoracic vertebra', 'Third thoracic vertebra', 'Fourth thoracic vertebra', 'Third cervical vertebra', 'Fourth cervical vertebra', 'Atlas', 'Axis', 'Occipital bone', 'First lumbar vertebra', 'Second lumbar vertebra', 'Third lumbar vertebra', 'Fourth lumbar vertebra', 'Sacrum', 'Coccyx', 'Sacral promontory', 'Sacral hiatus', 'Left scapula', 'Right scapula', 'Anterior longitudinal ligament', 'Posterior longitudinal ligament', 'Ligamenta flava', 'Interspinous ligaments', 'Supraspinous ligament', 'Nuchal ligament'];
   const bs = names.map((n, i) => mkb(i, n)), rep = new Map(bs.map(s => [s.id, {item: {key: s.id, id: s.id, ids: [s.id]}, rep: s}]));
   // the bones are the bone structures, the joints include the ligaments of the spine
-  const run = (cat, label, english) => { const list = cat === 'bone' ? bs.filter(s => !/ligament|flavum/i.test(s.name)) : bs.filter(s => !/scapula/i.test(s.name)); return L.sectionLessons({region: 'back', structures: list}, {id: cat, label, english}, list, rep); };
+  const run = (cat, label, english) => { const list = cat === 'bone' ? bs.filter(s => !/ligament|flava/i.test(s.name)) : bs.filter(s => !/scapula/i.test(s.name)); return L.sectionLessons({region: 'back', structures: list}, {id: cat, label, english}, list, rep); };
   const z = run('bone', '骨', 'Bones').map(l => l.zh);
   assert.ok(z.includes('骨・枕骨與頸椎') && z.includes('骨・胸椎') && z.includes('骨・腰椎') && z.includes('骨・薦骨與尾骨') && z.includes('骨・肩胛骨'), `spine parts and the scapula: ${z.join(' | ')}`);
   assert.ok(!z.some(n => /背肌|枕下|淺層|中層|深層|其他/.test(n)), 'no muscle layer and no 「其他」 in a bone lesson');
   const js = run('joint', '關節', 'Joints').map(l => l.zh);
   assert.ok(js.some(n => n.startsWith('關節・脊柱韌帶')) && js.every(n => /^關節・(枕骨與頸椎|胸椎|腰椎|薦骨與尾骨|脊柱韌帶|肩胛骨)/.test(n)) && !js.some(n => /其他/.test(n)), `joints too: ${js.join(' | ')}`);
   const ligamentLesson = run('joint', '關節', 'Joints').find(l => l.zh.startsWith('關節・脊柱韌帶'));
-  assert.equal(ligamentLesson.ids.length, 6, 'the six ligaments are together');
+  assert.equal(ligamentLesson.ids.length, 6, 'the six ligaments are together (the plural 「Ligamenta flava」 too)');
+  assert.ok(!js.some(n => /其他/.test(n)), 'no 「其他」 joint lesson');
+  const z2 = run('bone', '骨', 'Bones').map(l => l.zh);
+  assert.ok(!z2.some(n => n.includes('＋')), `small parts of the spine and the scapula are never joined into one lesson: ${z2.join(' | ')}`);
   assert.ok(run('muscle', '肌肉', 'Muscles').every(l => /^肌肉・深層固有背肌/.test(l.zh)), 'muscles keep the muscle layers');
 }
 // the abdominal vessels are named by the vessel they come from, not by numbers; every vessel goes to the right lesson

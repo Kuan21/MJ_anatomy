@@ -144,7 +144,7 @@ const SPINE: LessonPart[] = [{id: 'cervical', zh: '枕骨與頸椎', en: 'Occipi
 const SPINE_LIGAMENTS: LessonPart = {id: 'ligaments', zh: '脊柱韌帶', en: 'Spinal ligaments'}, SCAPULA: LessonPart = {id: 'scapula', zh: '肩胛骨', en: 'Scapula'};
 const spinePart = (name: string): LessonPart | null => {
   const n = name.toLowerCase();
-  if (/longitudinal ligament|ligamentum flavum|interspinous|supraspinous|nuchal|ligamentum nuchae/.test(n)) return SPINE_LIGAMENTS;
+  if (/longitudinal ligament|ligament(?:um|a) flav|interspinous|supraspinous|nuchal|ligament(?:um|a) nuch/.test(n)) return SPINE_LIGAMENTS;
   if (/\bscapula/.test(n)) return SCAPULA;
   if (/\b(sacr|coccy)|sacral|sacrum|coccyx/.test(n)) return SPINE[3];
   if (/cervical|\batlas\b|\baxis\b|atlanto|occipit/.test(n)) return SPINE[0];
@@ -196,7 +196,8 @@ export function sectionLessons(catalogue: QuizCatalogue, category: {id: QuizCate
   // two small neighbours (fewer than MIN_SIZE each) become one lesson, named 「A＋B」; never more than two names in one lesson
   for (let i = 0; i + 1 < list.length;) {
     const a = list[i], b = list[i + 1];
-    if (a.ids.length === 1 && b.ids.length === 1 && a.members.length < MIN_SIZE && b.members.length < MIN_SIZE && a.members.length + b.members.length <= MAX_SIZE && b.ids[0] !== 'other') {
+    // lessons cut by a refinement (the parts of the spine, the abdominal vessels) are never joined: a small part stays its own lesson rather than sharing it with an unrelated one
+    if (!ref && a.ids.length === 1 && b.ids.length === 1 && a.members.length < MIN_SIZE && b.members.length < MIN_SIZE && a.members.length + b.members.length <= MAX_SIZE && b.ids[0] !== 'other') {
       a.ids.push(...b.ids); a.zh.push(...b.zh); a.en.push(...b.en); a.members.push(...b.members); list.splice(i + 1, 1);
     } else i++;
   }
