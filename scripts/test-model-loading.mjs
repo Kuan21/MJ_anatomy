@@ -90,7 +90,7 @@ for(let i=0;i<atlas.parts.length;i++){
  }
  if(after.resweep){
   // a gluteal vein of the pelvis swept again along its own centre line (scripts/lib/vessel-resweep.mjs): a clean tube that spans the source mesh along its longest axis, inside the source box (4 mm, the radius of the tube), valid indices, outward normals
-  assert.ok(/^(?:Left|Right) (?:(?:superior|inferior) gluteal|internal pudendal) vein$|^(?:Left|Right) superficial epigastric artery$/.test(before.name)&&after.vertexCount>40,`${before.name}: resweep`);
+  assert.ok((/^(?:Left|Right) (?:(?:superior|inferior) gluteal|internal pudendal) vein$|^(?:Left|Right) superficial epigastric artery$/.test(before.name))&&after.vertexCount>40,`${before.name}: resweep`);
   const pos=positionsOf(delivered[after.chunk],after),idx=indicesOf(delivered[after.chunk],after),sb=sourceBuffers[before.chunk],src=new Float32Array(sb.buffer.slice(sb.byteOffset+before.positions,sb.byteOffset+before.positions+before.vertexCount*12));
   // the superficial epigastric arteries start at the femoral artery (scripts/vessel-tubes/epigastric-root.mjs): their first rings (12 vertices each) form the root, which reaches up to 16 mm beyond the free end of the source mesh. Only those rings are allowed that
   // distance; every other vertex of the vessel must stay inside the source box with the same 4 mm as the other swept vessels (the 4 mm is not relaxed for the vessel as a whole)
