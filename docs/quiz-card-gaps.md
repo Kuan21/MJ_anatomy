@@ -117,17 +117,17 @@
 - 足背靜脈弓（Dorsal venous arch of left foot）：缺 來源、走向、主要分支、引流範圍
 - 脛前靜脈（anterior tibial vein）：缺 來源、走向、主要分支、引流範圍
 - 股深靜脈（deep femoral vein）：缺 來源、走向、主要分支、引流範圍
-- 穿靜脈群（set of perforating veins）：缺 來源、走向、主要分支、引流範圍
+- 穿靜脈群（Set of left perforating veins）：缺 來源、走向、主要分支、引流範圍
 - 大隱靜脈（great saphenous vein）：缺 來源、走向、主要分支、引流範圍
 - 膝靜脈（genicular vein）：缺 來源、走向、主要分支、引流範圍
-- 足底靜脈弓屬支（tributary of plantar venous arch）：缺 來源、走向、主要分支、引流範圍
+- 足底靜脈弓屬支（Tributary of left plantar venous arch）：缺 來源、走向、主要分支、引流範圍
 - 膕靜脈（popliteal vein）：缺 來源、走向、主要分支、引流範圍
 - 脛後靜脈（posterior tibial vein）：缺 來源、走向、主要分支、引流範圍
-- 足底趾靜脈群（set of plantar digital veins）：缺 來源、走向、主要分支、引流範圍
+- 足底趾靜脈群（Set of left plantar digital veins）：缺 來源、走向、主要分支、引流範圍
 - 小隱靜脈（small saphenous vein）：缺 來源、走向、主要分支、引流範圍
 - 足底靜脈弓（Plantar venous arch of left foot）：缺 來源、走向、主要分支、引流範圍
 - 腓靜脈（fibular vein）：缺 來源、走向、主要分支、引流範圍
-- 背側趾靜脈群（set of dorsal digital veins）：缺 來源、走向、主要分支、引流範圍
+- 背側趾靜脈群（Set of left dorsal digital veins）：缺 來源、走向、主要分支、引流範圍
 - 背側蹠骨靜脈（dorsal metatarsal vein）：缺 來源、走向、主要分支、引流範圍
 - 旋股外側靜脈（lateral circumflex femoral vein）：缺 來源、走向、主要分支、引流範圍
 - 旋股內側靜脈（medial circumflex femoral vein）：缺 來源、走向、主要分支、引流範圍
@@ -346,7 +346,7 @@
 - 第一掌側總指動脈（first common palmar digital artery）：缺 來源、走向、主要分支、供應範圍
 - 第二掌側總指動脈（second common palmar digital artery）：缺 來源、走向、主要分支、供應範圍
 - 第三掌側總指動脈（third common palmar digital artery）：缺 來源、走向、主要分支、供應範圍
-- 背側指（趾）動脈群（set of dorsal digital arteries）：缺 來源、走向、主要分支、供應範圍
+- 背側指（趾）動脈群（Set of left dorsal digital arteries）：缺 來源、走向、主要分支、供應範圍
 - 胸肩峰動脈胸肌支（Pectoral branch of left thoraco-acromial artery）：缺 來源、走向、主要分支、供應範圍
 - 肱深動脈中副支（Middle collateral branch of left deep brachial artery）：缺 來源、走向、主要分支、供應範圍
 - 食指內側掌側固有指動脈（Medial proper palmar digital artery of left index finger）：缺 來源、走向、主要分支、供應範圍
@@ -355,7 +355,7 @@
 - 小指外側掌側固有指動脈（Lateral proper palmar digital artery of left little finger）：缺 來源、走向、主要分支、供應範圍
 - 第四掌側總指動脈（fourth common palmar digital artery）：缺 來源、走向、主要分支、供應範圍
 - 拇主要動脈（arteria princeps pollicis）：缺 來源、走向、主要分支、供應範圍
-- 背側掌骨動脈群（set of dorsal metacarpal arteries）：缺 來源、走向、主要分支、供應範圍
+- 背側掌骨動脈群（Set of right dorsal metacarpal arteries）：缺 來源、走向、主要分支、供應範圍
 - 中指內側掌側固有指動脈（Medial proper palmar digital artery of right middle finger）：缺 來源、走向、主要分支、供應範圍
 - 無名指內側掌側固有指動脈（Medial proper palmar digital artery of right ring finger）：缺 來源、走向、主要分支、供應範圍
 - 上尺側副動脈（superior ulnar collateral artery）：缺 來源、走向、主要分支、供應範圍
@@ -717,7 +717,7 @@
 
 （全部完整）
 
-### 動脈：3 / 3 項資料完整
+### 動脈：12 / 12 項資料完整
 
 （全部完整）
 
@@ -731,7 +731,7 @@
 
 ## 頭頸（Head and neck）
 
-### 骨骼：155 / 177 項資料完整
+### 骨骼：156 / 178 項資料完整
 
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
 - 第四頸椎（Fourth cervical vertebra）：缺 附著肌肉
@@ -789,7 +789,7 @@
 - 枕大神經（greater occipital nerve）：缺 主要分支
 - 第三枕神經（third occipital nerve）：缺 主要分支
 
-### 動脈：31 / 35 項資料完整
+### 動脈：40 / 44 項資料完整
 
 - 前脊髓動脈（Anterior spinal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
@@ -823,13 +823,13 @@
 
 - 環咽韌帶（cricopharyngeal ligament）：缺 所屬關節、附著與連結、功能
 
-### 特殊空間與孔：4 / 4 項資料完整
+### 特殊空間與孔：5 / 5 項資料完整
 
 （全部完整）
 
 ## 頭（Head）
 
-### 骨骼：155 / 177 項資料完整
+### 骨骼：156 / 178 項資料完整
 
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
 - 第四頸椎（Fourth cervical vertebra）：缺 附著肌肉
@@ -887,7 +887,7 @@
 - 枕大神經（greater occipital nerve）：缺 主要分支
 - 第三枕神經（third occipital nerve）：缺 主要分支
 
-### 動脈：31 / 35 項資料完整
+### 動脈：40 / 44 項資料完整
 
 - 前脊髓動脈（Anterior spinal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
@@ -921,13 +921,13 @@
 
 - 環咽韌帶（cricopharyngeal ligament）：缺 所屬關節、附著與連結、功能
 
-### 特殊空間與孔：4 / 4 項資料完整
+### 特殊空間與孔：5 / 5 項資料完整
 
 （全部完整）
 
 ## 頸（Neck）
 
-### 骨骼：155 / 177 項資料完整
+### 骨骼：156 / 178 項資料完整
 
 - 第三頸椎（Third cervical vertebra）：缺 附著肌肉
 - 第四頸椎（Fourth cervical vertebra）：缺 附著肌肉
@@ -985,7 +985,7 @@
 - 枕大神經（greater occipital nerve）：缺 主要分支
 - 第三枕神經（third occipital nerve）：缺 主要分支
 
-### 動脈：31 / 35 項資料完整
+### 動脈：40 / 44 項資料完整
 
 - 前脊髓動脈（Anterior spinal artery）：缺 來源、走向、主要分支、供應範圍
 - 頂前動脈（anterior parietal artery）：缺 來源、走向、主要分支、供應範圍
@@ -1019,7 +1019,7 @@
 
 - 環咽韌帶（cricopharyngeal ligament）：缺 所屬關節、附著與連結、功能
 
-### 特殊空間與孔：4 / 4 項資料完整
+### 特殊空間與孔：5 / 5 項資料完整
 
 （全部完整）
 
@@ -1061,7 +1061,7 @@
 
 ### 動脈：30 / 59 項資料完整
 
-- 腹腔動脈幹（Celiac artery）：缺 來源、走向、主要分支、供應範圍
+- 腹腔幹（Celiac artery）：缺 來源、走向、主要分支、供應範圍
 - 肋下動脈（subcostal artery）：缺 主要分支
 - 結腸邊緣動脈（Marginal artery of colon）：缺 來源、走向、主要分支、供應範圍
 - 左肝動脈（Left hepatic artery）：缺 主要分支
@@ -1136,7 +1136,7 @@
 - 髖骨（hip bone）：缺 主要標誌、相關關節、附著肌肉
 - 薦骨（Sacrum）：缺 附著肌肉
 - 髂脊（iliac crest）：缺 主要標誌、相關關節、附著肌肉
-- 恥骨粗隆（pubic tubercle）：缺 主要標誌、相關關節、附著肌肉
+- 恥骨結節（pubic tubercle）：缺 主要標誌、相關關節、附著肌肉
 - 坐骨粗隆（ischial tuberosity）：缺 主要標誌、相關關節、附著肌肉
 - 坐骨棘（spine of ischium）：缺 主要標誌、相關關節、附著肌肉
 - 閉孔管（obturator canal）：缺 主要標誌、相關關節、附著肌肉
@@ -1150,9 +1150,10 @@
 - 尿道外括約肌（External urethral sphincter）：缺 起點、止點、作用、神經支配、血液供應
 - 會陰深橫肌（deep transverse perineal muscle）：缺 起點、止點、作用、神經支配、血液供應
 
-### 神經：10 / 17 項資料完整
+### 神經：10 / 18 項資料完整
 
 - 薦神經叢（sacral plexus）：缺 來源、走向、主要分支、支配範圍
+- 陰莖背神經（dorsal nerve of penis）：缺 來源、走向、主要分支、支配範圍
 - 閉孔神經後支（posterior branch of obturator nerve）：缺 來源、走向、主要分支、支配範圍
 - 閉孔神經前支（anterior branch of obturator nerve）：缺 來源、走向、主要分支、支配範圍
 - 梨狀肌神經（nerve to piriformis muscle）：缺 來源、走向、主要分支、支配範圍
