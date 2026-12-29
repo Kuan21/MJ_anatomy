@@ -136,22 +136,62 @@ export function joinSmallLessons(lessons: Lesson[], legacy = false): Lesson[] {
  * follow the order of the sections (the limbs from the root to the end of the limb). Two small neighbouring sections of one kind are joined as 「A＋B」 (no more than MAX_SIZE together); a structure with no section goes to 「其他」 at the end. */
 export const SECTIONED_REGIONS: readonly QuizRegionId[] = ['lower-limb', 'upper-limb', 'thorax', 'back', 'abdomen', 'pelvis'];
 export const hasSectionLessons = (region: QuizRegionId | string | undefined) => SECTIONED_REGIONS.includes(region as QuizRegionId);
+interface LessonPart {id: string; zh: string; en: string}
+/** Where the region's own sections do not describe the kind: the bones and joints of the back are named by the part of the spine (the muscle layers are for the muscles), and the vessels of the abdomen by the vessel they come from (the single
+ * section 「腹部血管」 would only give numbered lessons). `section` limits the cut to one section; without it the cut replaces the sections. A structure that fits no part goes to the last row 「其他」. */
+interface Refinement {section?: string; parts: LessonPart[]; of: (name: string) => LessonPart | null}
+const SPINE: LessonPart[] = [{id: 'cervical', zh: '頸椎', en: 'Cervical spine'}, {id: 'thoracic', zh: '胸椎', en: 'Thoracic spine'}, {id: 'lumbar', zh: '腰椎', en: 'Lumbar spine'}, {id: 'sacrum', zh: '薦骨與尾骨', en: 'Sacrum and coccyx'}];
+const spinePart = (name: string): LessonPart | null => {
+  const n = name.toLowerCase();
+  if (/\b(sacr|coccy)|sacral|sacrum|coccyx/.test(n)) return SPINE[3];
+  if (/cervical|\batlas\b|\baxis\b|atlanto|occipit/.test(n)) return SPINE[0];
+  if (/thoracic|costovertebral|costotransverse|\brib\b/.test(n)) return SPINE[1];
+  if (/lumbar|lumbo/.test(n)) return SPINE[2];
+  return null;
+};
+const ABD_ARTERIES: LessonPart[] = [{id: 'celiac', zh: '腹腔幹與分支', en: 'Celiac trunk and branches'}, {id: 'sma', zh: '腸繫膜上動脈與分支', en: 'Superior mesenteric artery and branches'}, {id: 'imaa', zh: '腸繫膜下動脈與分支', en: 'Inferior mesenteric artery and branches'}, {id: 'renal', zh: '腎、腎上腺與生殖腺的動脈', en: 'Renal, suprarenal and gonadal arteries'}, {id: 'aorta', zh: '腹主動脈與其他分支', en: 'Abdominal aorta and other branches'}];
+const abdominalArtery = (name: string): LessonPart | null => {
+  const n = name.toLowerCase();
+  if (/celiac|hepatic|splenic|gastric|gastroduodenal|gastro-omental|gastroepiploic|cystic|pancreatic/.test(n)) return ABD_ARTERIES[0];
+  if (/superior mesenteric|jejunal|ileal|ileocolic|middle colic|right colic|inferior pancreaticoduodenal/.test(n)) return ABD_ARTERIES[1];
+  if (/inferior mesenteric|sigmoid|left colic|superior rectal/.test(n)) return ABD_ARTERIES[2];
+  if (/renal|suprarenal|adrenal|testicular|ovarian|gonadal/.test(n)) return ABD_ARTERIES[3];
+  return ABD_ARTERIES[4];
+};
+const ABD_VEINS: LessonPart[] = [{id: 'portal', zh: '肝門靜脈系統', en: 'Hepatic portal system'}, {id: 'ivc', zh: '下腔靜脈與屬支', en: 'Inferior vena cava and its tributaries'}];
+const abdominalVein = (name: string): LessonPart | null => /portal|splenic|mesenteric|gastric|gastro|cystic|pancreatic/.test(name.toLowerCase()) ? ABD_VEINS[0] : ABD_VEINS[1];
+function refinementOf(region: string, category: QuizCategory): Refinement | null {
+  if (region === 'back' && (category === 'bone' || category === 'joint')) return {parts: SPINE, of: spinePart};
+  if (region === 'abdomen' && category === 'artery') return {section: 'vessels', parts: ABD_ARTERIES, of: abdominalArtery};
+  if (region === 'abdomen' && category === 'vein') return {section: 'vessels', parts: ABD_VEINS, of: abdominalVein};
+  return null;
+}
 export function sectionLessons(catalogue: QuizCatalogue, category: {id: QuizCategory; label: string; english: string}, reps: QuizStructure[], repOf: Map<string, {item: LessonItem; rep: QuizStructure}>): Lesson[] {
-  const defs = (QUIZ_REGIONS[(catalogue.region ?? 'lower-limb') as QuizRegionId]?.sections ?? []).filter(d => d.id !== 'all');
-  const rows = defs.map(d => ({ids: [d.id], zh: [d.label], en: [d.english], members: [] as QuizStructure[]}));
-  const rest = {ids: ['other'], zh: ['其他'], en: ['Other'], members: [] as QuizStructure[]};
-  for (const r of reps) { const d = sectionOf(defs, r); (d ? rows[defs.indexOf(d)] : rest).members.push(r); }
+  const region = catalogue.region ?? 'lower-limb', defs = (QUIZ_REGIONS[region as QuizRegionId]?.sections ?? []).filter(d => d.id !== 'all'), ref = refinementOf(region, category.id);
+  type Row = {ids: string[]; zh: string[]; en: string[]; members: QuizStructure[]};
+  const make = (id: string, zh: string, en: string): Row => ({ids: [id], zh: [zh], en: [en], members: []});
+  const rows: Row[] = [], byKey = new Map<string, Row>(), rest = make('other', '其他', 'Other');
+  const rowOf = (id: string, zh: string, en: string) => {let r = byKey.get(id); if (!r) {r = make(id, zh, en); byKey.set(id, r); rows.push(r);} return r;};
+  // the rows in the order of the sections (root to end), or of the parts of the refinement
+  if (ref && !ref.section) for (const part of ref.parts) rowOf(part.id, part.zh, part.en);
+  else for (const d of defs) if (ref && d.id === ref.section) for (const part of ref.parts) rowOf(`${d.id}/${part.id}`, part.zh, part.en); else rowOf(d.id, d.label, d.english);
+  for (const r of reps) {
+    const d = sectionOf(defs, r);
+    if (ref && !ref.section) {const part = ref.of(r.name); (part ? byKey.get(part.id)! : rest).members.push(r);}
+    else if (d && ref && d.id === ref.section) {const part = ref.of(r.name) ?? ref.parts[ref.parts.length - 1]; byKey.get(`${d.id}/${part.id}`)!.members.push(r);}
+    else (d ? byKey.get(d.id)! : rest).members.push(r);
+  }
   const list = [...rows, rest].filter(r => r.members.length);
-  // two small neighbours (fewer than MIN_SIZE each) become one lesson, named 「A＋B」
+  // two small neighbours (fewer than MIN_SIZE each) become one lesson, named 「A＋B」; never more than two names in one lesson
   for (let i = 0; i + 1 < list.length;) {
     const a = list[i], b = list[i + 1];
-    if (a.members.length < MIN_SIZE && b.members.length < MIN_SIZE && a.members.length + b.members.length <= MAX_SIZE && b.ids[0] !== 'other') {
+    if (a.ids.length === 1 && b.ids.length === 1 && a.members.length < MIN_SIZE && b.members.length < MIN_SIZE && a.members.length + b.members.length <= MAX_SIZE && b.ids[0] !== 'other') {
       a.ids.push(...b.ids); a.zh.push(...b.zh); a.en.push(...b.en); a.members.push(...b.members); list.splice(i + 1, 1);
     } else i++;
   }
   const out: Lesson[] = [];
   for (const row of list) {
-    const members = [...row.members].sort(byPosition), id = row.ids.join('+'), zh = `${category.label}・${row.zh.join('＋')}`, en = `${category.english} · ${row.en.join(' + ')}`;
+    const members = [...row.members].sort(byPosition), id = row.ids.join('+').replace(/\//g, '-'), zh = `${category.label}・${row.zh.join('＋')}`, en = `${category.english} · ${row.en.join(' + ')}`;
     const sizes = members.length > MAX_SIZE ? chunkSizes(members.length, DEFAULT_TARGET) : [members.length];
     let from = 0;
     sizes.forEach((size, i) => {
