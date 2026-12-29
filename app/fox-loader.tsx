@@ -99,7 +99,7 @@ export default function FoxLoader({progress,trouble}:{progress:number;trouble:bo
    finishing=true;done=true;foxFinished=true;
    document.body.classList.remove('foxl-loading');
    if(!railEl||!fox){showDesk();return;}
-   if(pctEl)pctEl.textContent='100%';
+   if(pctEl)pctEl.textContent='載入完成';
    if(fillEl)fillEl.style.width='100%';
    railEl.classList.add('foxl-done');
    const cur=parseFloat(fox.style.left)||0,target=window.innerWidth+50,dist=Math.max(0,target-cur);   // same pace as walking: about 110 px/s
@@ -125,7 +125,7 @@ export default function FoxLoader({progress,trouble}:{progress:number;trouble:bo
     if(done)return;
     progressNow=Math.max(progressNow,Math.max(0,Math.min(100,p)));   // never walks backwards when the loader restarts
     if(fillEl)fillEl.style.width=progressNow+'%';
-    if(pctEl)pctEl.textContent=Math.round(progressNow)+'%';
+    if(pctEl)pctEl.textContent=progressNow>=99?'載入中':`載入中 ${Math.round(progressNow)}%`;
     if(progressNow>=100){finish();return;}
     placeFox();
    },
@@ -151,7 +151,7 @@ export default function FoxLoader({progress,trouble}:{progress:number;trouble:bo
  useEffect(()=>{ctl.current?.setTrouble(trouble);},[trouble]);
  return <>
   {walking&&<>
-   <div className="foxl-rail" ref={rail} aria-hidden="true"><div className="foxl-track"><div className="foxl-fill" ref={fill}/></div><div className="foxl-pct" ref={pct}>0%</div></div>
+   <div className="foxl-rail" ref={rail} aria-hidden="true"><div className="foxl-track"><div className="foxl-fill" ref={fill}/></div><div className="foxl-pct" ref={pct}>載入中</div></div>
    <div className="foxl-walker" ref={walker} aria-hidden="true"/>
   </>}
   <div className="foxl-corner" ref={corner} style={showCorner?undefined:{display:'none'}}>
