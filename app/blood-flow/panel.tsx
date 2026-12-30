@@ -5,6 +5,7 @@ import {structureProfile} from '../mj-structure-info';
 import {matchesSex} from '../mj-sex';
 import type {FlowIndex,FlowNetwork,KindFilter} from './types';
 import type {BloodFlowState} from './overlay';
+import {beforeOf,leaveFlow,sameView,type Before} from './leave';
 import {FLOW_COLOURS} from './colours';
 
 /** Settings of the blood-flow animation. Off by default: until one of the three buttons is pressed only the short list of regions has been read. */
@@ -24,8 +25,7 @@ export const flowVisible=(kind:KindFilter,organs:boolean):SystemId[]=>['skeletal
 
 /** what one of the four choices changes: the nerve view starts without organs, so that only vessels and nerves are left (the switch brings them back) */
 const settingsOf=(pick:FlowPick):Partial<BloodFlowUi>=>pick==='nerves'?{nerves:true,kind:'both',start:undefined,organs:false}:{nerves:false,kind:pick,organs:true};
-export interface BloodFlow {ui:BloodFlowUi|null;/** the region on screen has checked data */available:boolean;network:FlowNetwork|null;failed:boolean;/** goes into the scene state */scene:BloodFlowState|undefined;nerveScene:BloodFlowState|undefined;/** on in this region with this choice */turnOn:(kind:FlowPick)=>void;turnOff:()=>void;/** off without putting the earlier view back (the page sets its own) */stop:()=>void;/** the choices offered (default: all four) */kinds?:FlowPick[];/** what the see-through switch is about, when it is not the organs of a region */coverLabel?:{zh:string;en:string};/** why nothing is drawn right now, instead of the note on joints */pausedNote?:string;change:(next:Partial<BloodFlowUi>)=>void}
-type Before=Pick<SceneState,'visible'|'focusParts'|'fadedParts'|'flowVessels'|'flowOrgans'|'nerveFilter'>;
+export interface BloodFlow {ui:BloodFlowUi|null;/** the region on screen has checked data */available:boolean;network:FlowNetwork|null;failed:boolean;/** goes into the scene state */scene:BloodFlowState|undefined;nerveScene:BloodFlowState|undefined;/** on in this region with this choice */turnOn:(kind:FlowPick)=>void;turnOff:()=>void;/** off without putting the earlier view back (the page sets its own) */stop:()=>void;/** a state without what the flow put into it: for a view that remembers the state to come back to */without:(s:SceneState)=>SceneState;/** the choices offered (default: all four) */kinds?:FlowPick[];/** what the see-through switch is about, when it is not the organs of a region */coverLabel?:{zh:string;en:string};/** why nothing is drawn right now, instead of the note on joints */pausedNote?:string;change:(next:Partial<BloodFlowUi>)=>void}
 
 /**
  * Reads the region list once the body is there, the network of a region when it is first played, and keeps what the page showed before so that switching off puts it back.
@@ -35,7 +35,7 @@ export function useBloodFlow(parts:Part[]|undefined,state:SceneState,setState:(f
  const [regions,setRegions]=useState<FlowIndex['regions']>([]);
  const [ui,setUi]=useState<BloodFlowUi|null>(null);
  const [loaded,setLoaded]=useState<{region:string;network:FlowNetwork|null}|null>(null);
- const before=useRef<Before|null>(null),shown=useRef<string[]|undefined>(undefined),ready=!!parts,latest=useRef(state);latest.current=state;
+ const before=useRef<Before|null>(null),/* the last state in which the flow was still in place, with the switches the reader turned meanwhile */seen=useRef<SceneState>(state),shown=useRef<string[]|undefined>(undefined),ready=!!parts,latest=useRef(state);latest.current=state;
  useEffect(()=>{if(!ready)return;const stop=new AbortController();fetch(cleanBase('models/blood-flow/index.json'),{signal:stop.signal}).then(r=>r.ok?r.json() as Promise<FlowIndex>:null).then(i=>{if(i?.regions?.length)setRegions(i.regions);}).catch(()=>{});return()=>stop.abort();},[ready]);
  const playing=ui?.region;
  useEffect(()=>{
@@ -49,21 +49,27 @@ export function useBloodFlow(parts:Part[]|undefined,state:SceneState,setState:(f
  useEffect(()=>{if(!withNerves||nerveNet)return;const stop=new AbortController();setNerveFailed(false);fetch(cleanBase(NERVE_URL),{signal:stop.signal}).then(r=>{if(!r.ok)throw new Error(String(r.status));return r.json() as Promise<FlowNetwork>;}).then(setNerveNet).catch(()=>{if(!stop.signal.aborted)setNerveFailed(true);});return()=>stop.abort();},[withNerves,nerveNet]);
  // the vessels of this region, the bones of the view and the organs (see-through): a vessel outside the region would look as if its blood stood still
  useEffect(()=>{
-  if(!network||!parts||!before.current||!kind)return;const from=before.current.focusParts,near=from?new Set(from):null,vessels=network.vessels.flatMap(v=>v.parts),bones=parts.filter(p=>p.system==='skeletal'&&(!near||near.has(p.id))).map(p=>p.id);
+  // another region is on screen already: the flow ends below, and must not draw the old vessels once more
+  if(!network||!parts||!before.current||!kind||network.region!==region)return;const from=before.current.focusParts,near=from?new Set(from):null,vessels=network.vessels.flatMap(v=>v.parts),bones=parts.filter(p=>p.system==='skeletal'&&(!near||near.has(p.id))).map(p=>p.id);
   // the skull would hide the vessels inside it, so the bones of the head are always see-through; with the nerves on, the bones of every region step back too; the nerves are those of the region that have a direction
   const known=withNerves&&nerveNet?new Set(nerveNet.vessels.flatMap(v=>v.parts)):null,nerves=known?(regionNerves?.ids??[]).filter(id=>known.has(id)):[];
   const ids=[...bones,...vessels,...nerves,...(withOrgans?organs:[])],faded=[...(before.current.fadedParts??[]),...(withNerves||network.region==='head'?bones:[]),...(withOrgans?organs:[])];
   shown.current=ids;const nerveFilter=withNerves?regionNerves?.filter:before.current.nerveFilter;setState(s=>({...s,nerveFilter,focusParts:ids,flowVessels:vessels,flowOrgans:withOrgans?organs:undefined,fadedParts:faded.length?faded:undefined,visible:[...flowVisible(kind,!!withOrgans),...(withNerves?['nervous' as const]:[])]}));
- },[network,parts,organs,regionNerves,kind,withOrgans,withNerves,nerveNet]);
+ },[network,parts,region,organs,regionNerves,kind,withOrgans,withNerves,nerveNet]);
  const clear=()=>{before.current=null;shown.current=undefined;setUi(null);setLoaded(null);};
- const turnOff=()=>{if(!ui)return;const snap=before.current,mine=shown.current;clear();if(snap)setState(s=>mine===undefined||s.focusParts===mine?{...s,...snap}:{...s,flowVessels:undefined,flowOrgans:undefined});};
+ const turnOff=()=>{if(!ui)return;const snap=before.current,last=seen.current;clear();if(snap)setState(s=>leaveFlow(s,last,snap));};
  const turnOn=(next:FlowPick)=>{
   if(ui){change(settingsOf(next));return;}
-  if(!region||!regions.some(r=>r.id===region))return;const s=latest.current;before.current={visible:s.visible,focusParts:s.focusParts,fadedParts:s.fadedParts,nerveFilter:s.nerveFilter,flowVessels:undefined,flowOrgans:undefined};
+  if(!region||!regions.some(r=>r.id===region))return;seen.current=latest.current;before.current=beforeOf(latest.current);
   setState(v=>({...v,explode:0,isolate:false,selected:[]}));setUi({region,kind:'both',playing:true,speed:1,restart:0,organs:true,names:true,eased:false,nerves:false,...settingsOf(next)});
  };
- // another region or another depth of this one was picked: that view stays and the flow ends
- useEffect(()=>{if(ui&&(ui.region!==region||(shown.current!==undefined&&state.focusParts!==shown.current&&before.current))){clear();setState(s=>s.flowVessels?{...s,flowVessels:undefined,flowOrgans:undefined}:s);}},[region,state.focusParts]);
+ // another region, another depth of this one or another mode was picked: the flow ends. What that view set itself stays, everything else goes back to what it was before the flow
+ useEffect(()=>{
+  const snap=before.current;if(!ui||!snap)return;const last=seen.current;
+  if(ui.region!==region||!sameView(state,shown.current??snap.focusParts,last)){clear();setState(s=>leaveFlow(s,last,snap));return;}
+  seen.current=state;
+ },[region,state,ui]);
+ const without=(s:SceneState)=>ui&&before.current?{...s,...before.current}:s;
  const change=(next:Partial<BloodFlowUi>)=>setUi(u=>{
   if(!u)return u;const to={...u,...next};
   if((next.kind&&next.kind!==u.kind)||(next.nerves!==undefined&&next.nerves!==u.nerves)){to.restart=u.restart+1;const v=network?.vessels.find(x=>x.name===u.start);if(v&&next.kind!=='both'&&v.kind!==next.kind)to.start=undefined;}
@@ -76,7 +82,7 @@ export function useBloodFlow(parts:Part[]|undefined,state:SceneState,setState:(f
  const scene=useMemo<BloodFlowState|undefined>(()=>ui&&network?{network,start:ui.start,kind:ui.kind,playing:ui.playing,speed:ui.speed,restart:ui.restart,labels:ui.names&&!ui.nerves?labels:undefined,onSlow:settled&&!ui.eased?onSlow:undefined,eased:ui.eased}:undefined,[ui,network,labels,settled]);
  const nerveLabels=useMemo(()=>nerveNet?.vessels.map(v=>({en:v.name,zh:v.zh??''})),[nerveNet]);
  const nerveScene=useMemo<BloodFlowState|undefined>(()=>ui?.nerves&&nerveNet&&network?{network:nerveNet,kind:'both',playing:ui.playing,speed:ui.speed,restart:ui.restart,labels:ui.names?nerveLabels:undefined,eased:ui.eased}:undefined,[ui,nerveNet,network,nerveLabels]);
- return {ui,available:!!region&&regions.some(r=>r.id===region),network,failed:(!!loaded&&loaded.region===playing&&!loaded.network)||(withNerves&&nerveFailed),scene,nerveScene,turnOn,turnOff,stop:clear,change};
+ return {ui,available:!!region&&regions.some(r=>r.id===region),network,failed:(!!loaded&&loaded.region===playing&&!loaded.network)||(withNerves&&nerveFailed),scene,nerveScene,turnOn,turnOff,stop:clear,without,change};
 }
 
 const KINDS:{id:FlowPick;zh:string;en:string}[]=[{id:'both',zh:'總覽',en:'Overview'},{id:'artery',zh:'動脈',en:'Arteries'},{id:'vein',zh:'靜脈',en:'Veins'},{id:'nerves',zh:'血管＋神經',en:'With nerves'}];

@@ -227,7 +227,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
  // Bronchial tree / pulmonary vessel toggles; moving the opacity slider down switches both on once (unless the person already chose), because the inside is what the see-through lung is for.
  const setLungInnerParts=(next:{bronchi:boolean;vessels:boolean;touched:boolean})=>{setLungInner(next);setState(s=>({...s,...lungParts(lungSide,next,lungLabels,lungMedial,lungImpress,s.visible.includes('skeletal'))}));};
  // The 肺 button is 胸腔 → 肺與胸膜: the same view (and the same focus logic) as choosing it in the region bar. 返回 / ← restores what was shown before.
- const snapshot=()=>regionPrev??{prev:state,topRegion,studySide,rightTool,motionEnabled};
+ const snapshot=()=>regionPrev??{prev:flow.without(state),topRegion,studySide,rightTool,motionEnabled};
  const enterLungView=()=>{if(!atlas||lungView)return;const snap=snapshot();setRegionPrev(snap);setLungView(snap);setMicroAtlas(null);setMotionEdit(false);setMotionEnabled(false);setDetails(false);setPanel(null);setChosen(null);setExternalNerve(null);setSpaceId(null);setSpaceItem(null);setTopRegion('chest');setRegionSub('lung');setStudySide('both');setRightTool(null);setLungSide('both');const inner={bronchi:false,vessels:false,touched:false};setLungInner(inner);setLungLabels(false);setLungMedial(false);setLungImpress(false);aimLungView('both',true,inner,false,{impress:false});};
  const exitLungView=()=>{const v=lungView;if(!v)return;setLungView(null);setLungMedial(false);setLungImpress(false);setRegionPrev(null);setRegionSub(undefined);setTopRegion(v.topRegion);setStudySide(v.studySide);setRightTool(v.rightTool);setMotionEnabled(v.motionEnabled);setState(s=>({...v.prev,reset:v.prev.cameraFocusParts?s.reset:s.reset+1,cameraFocusNonce:v.prev.cameraFocusParts?(s.cameraFocusNonce??0)+1:v.prev.cameraFocusNonce}));};
  const toggleOrganRow=(id:SystemId)=>setState(v=>{const keys=(SEROUS_OF[id]??[]).map(l=>l.key) as string[],on=v.visible.includes(id);const base:SceneState={...v,isolate:false,selected:[],visible:on?v.visible.filter(x=>x!==id):[...v.visible,id]};return keys.length?setSerousGroup(base,keys,!on&&id!=='respiratory'):base;});
@@ -352,7 +352,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
  const teachCtx=useMemo(()=>teach?teachingContext(modeById(teach.mode),teachGroups,headParts):null,[teach?.mode,teachGroups,headParts]);
  useEffect(()=>{if(!teach||!teachCtx)return;const scene=teachingScene(teach,teachGroups,teachCtx);setState(s=>({...s,...scene,isolate:false,depthFilter:'all'}));},[teach,teachGroups,teachCtx]);
  const leaveTeaching=()=>{const snap=teachSnap.current;teachSnap.current=null;setTeach(null);if(snap)setState(s=>({...s,...snap}));};
- const pickTeaching=(id:TeachingModeId|null)=>{if(!id)return leaveTeaching();if(!teach){const s=stateRef.current;teachSnap.current={visible:s.visible,focusParts:s.focusParts,fadedParts:s.fadedParts,lungTint:s.lungTint,selected:s.selected};setChosen(null);setDetails(false);}setTeach(t=>({mode:id,off:[],left:t?.left??true,right:t?.right??true}));};
+ const pickTeaching=(id:TeachingModeId|null)=>{if(!id)return leaveTeaching();if(!teach){const s=flow.without(stateRef.current);teachSnap.current={visible:s.visible,focusParts:s.focusParts,fadedParts:s.fadedParts,lungTint:s.lungTint,selected:s.selected};setChosen(null);setDetails(false);}setTeach(t=>({mode:id,off:[],left:t?.left??true,right:t?.right??true}));};
  useEffect(()=>{if(teach&&topRegion!=='head'){teachSnap.current=null;setTeach(null);}},[topRegion,teach]);
  useEffect(()=>{const key=(e:KeyboardEvent)=>{const t=e.target;if(t instanceof HTMLInputElement||t instanceof HTMLTextAreaElement||t instanceof HTMLSelectElement||(t instanceof HTMLElement&&t.isContentEditable))return;const id=toolForKey(e);if(!id||id==='clear')return;if(escRef.current.panel)return;e.preventDefault();runToolRef.current(id);};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);},[]);
  const restoreHidden=()=>setState(s=>({...s,hiddenParts:[],hiddenNerves:[]}));
@@ -441,13 +441,15 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
  // the nerves of the whole region, whatever depth of it is on screen (as the vessels)
  const flowNerves=useMemo(()=>{if(!atlas||!regionIndex||topRegion==='whole'||topRegion==='organs')return undefined;const key=topRegion as RegionKey,subs=[undefined,...(regionDef(key).subs?.map(x=>x.id)??[])],ids=new Set(subs.flatMap(x=>regionMembers(regionIndex,atlas.parts,key,x,'both').focus)),filters=subs.map(x=>regionNerveFilter(key,x));return {ids:atlas.parts.filter(p=>p.system==='nervous'&&ids.has(p.id)).map(p=>p.id),filter:(name:string)=>filters.some(f=>!f||f(name))};},[atlas,regionIndex,topRegion]);
  const flow=useBloodFlow(atlas?.parts,state,setState,{region:teach||microAtlas||lungView?undefined:topRegion,organs:flowOrgans,nerves:flowNerves,settled:progress>=100&&!loadStatus?.busy});
+ // undo and redo keep the see-through parts of the moment: a step from before the flow must not undo the flow, nor one from the flow bring its bones back
+ useEffect(()=>{if(toolHist.current!==EMPTY_HISTORY){toolHist.current=EMPTY_HISTORY;setToolTick(n=>n+1);}},[!!flow.ui]);
  const [phone,setPhone]=useState(()=>typeof window!=='undefined'&&!!window.matchMedia?.('(max-width:767px)').matches);
  useEffect(()=>{const q=window.matchMedia?.('(max-width:767px)');if(!q)return;const f=()=>setPhone(q.matches);q.addEventListener('change',f);return()=>q.removeEventListener('change',f);},[]);
  const flowMoving=state.explode>0||!!state.bodyMotion||!!Object.keys(state.partTransforms??{}).length;
  const applyRegion=(key:RegionKey,sub:string|undefined,side:'both'|Side,changed=true)=>{
   if(!atlas||!regionIndex)return;
   stopMotionAnimation();requestedPose.current=null;
-  const wasLung=!!lungView,snap=regionPrev??{prev:state,topRegion,studySide,rightTool,motionEnabled};
+  const wasLung=!!lungView,snap=regionPrev??{prev:flow.without(state),topRegion,studySide,rightTool,motionEnabled};
   if(topRegion==='whole'&&!regionPrev)setRegionPrev(snap);
   setMicroAtlas(null);setMotionEdit(false);setMotionEnabled(false);setDetails(false);setPanel(null);setChosen(null);setExternalNerve(null);setSpaceId(null);setSpaceItem(null);
   setRegion('whole-body');setDissectionStage(0);setMotionPose(NEUTRAL_POSE);motionPoseRef.current=NEUTRAL_POSE;motionTargetRef.current=NEUTRAL_POSE;
