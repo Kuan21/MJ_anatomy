@@ -10,7 +10,7 @@ import rawShoulderAttachments from './shoulder-attachments.json';
 import rawSerratusAttachments from './serratus-attachments.json';
 import rawThoracicCables from './thoracic-cables.json';
 import rawScapularBranches from './scapular-branches.json';
-import rawClavicleBranches from './clavicle-branches.json';
+import rawBoneFollow from './bone-follow.json';
 import rawPectoralFollowers from './pectoral-followers.json';
 import {DIGIT_FRAMES,digitBoneIds,withDigitWeights,digitClearanceOf,posedChain,keepOnBone,type DigitClearance} from './digits';
 export type DeltoidFollowers=Record<string,{side:string;vertexCount:number;positionHash:number;progress:number[];hostWeights:number[][];nodes:number[];samples:[string,number][];patches:[number,number][][]}>;
@@ -42,7 +42,7 @@ export function followDeltoidSurface(name:string,base:Float32Array,out:Float32Ar
  }
 }
 const pectoralFollowers=rawPectoralFollowers.parts as Record<string,{side:string;vertexCount:number;positionHash:number;progress:number[];fan:{originFrame:number;insertionFrame:number;tip:number[];minX:number;spanX:number}}>;
-const clavicleBranches=rawClavicleBranches.parts as Record<string,{side:string;vertexCount:number;positionHash:number;distance:number[];fromTrunk:number[]}>;
+const boneFollow=rawBoneFollow.parts as Record<string,{side:string;vertexCount:number;positionHash:number;frame:number;distance:number[]|null;fromJoin:number[]}>;
 const scapularBranches=rawScapularBranches.parts as Record<string,{side:string;vertexCount:number;positionHash:number;progress:number[]}>;
 const shoulderAttachments={...rawShoulderAttachments.parts,...rawSerratusAttachments.parts} as Record<string,{name:string;vertexCount:number;positionHash:number;originFrame:number;insertionFrame?:number;weight:number[]}>;
 
@@ -462,16 +462,18 @@ export function bindTissue(rig:SoftRig,profile:Profile,positions:ArrayLike<numbe
    for(let k=0;k<4;k++){indices[i*4+k]=entries[k].j;weights[i*4+k]=entries[k].w/sum;}
   }
  }
- // The clavicular branch of the thoraco-acromial artery lies along the clavicle: the vertices that touch the bone (4 mm or less) take the clavicle's own frame, fading back to the
- // field of the position over the next 6 mm (the field gives them a share of the humerus, which carried them 4 cm away from the bone at the end of shoulder flexion and abduction).
- // The ends that join the trunk of the artery (1.5 mm or less from it) keep the field the trunk is carried by, and the clavicle's frame comes in over the next 28.5 mm (a quicker change stretched the branch's edges more than three times).
- const alongBone=effectiveProfile==='path'?clavicleBranches[name]:undefined;
- if(alongBone){
+ // A few vessels lie along a bone or a wall and must move with it (scripts/fit-bone-follow.mjs): the clavicular branch of the thoraco-acromial artery along the clavicle, its pectoral branch
+ // on the chest wall. The field of the position gives them a share of the humerus (the clavicular branch was carried 4 cm from the
+ // bone, the pectoral branch turned into a loop in front of the joint at the end of shoulder flexion and abduction). The vertices that touch the bone (4 mm or less; a vessel without a bone: all of
+ // them) take the frame the vessel follows, fading back to the field over the next 6 mm of distance from the bone. The ends that join the vessel carrying it (1.5 mm or less from it)
+ // keep the field that vessel is carried by, and the frame comes in over the next 28.5 mm (a quicker change stretched the edges more than three times).
+ const along=effectiveProfile==='path'?boneFollow[name]:undefined;
+ if(along){
   const hashed=sourcePositions??positions;let hash=2166136261;for(let i=0;i<hashed.length;i++)hash=Math.imul(hash^Math.round(hashed[i]*1e7),16777619);
-  if(alongBone.side!==rig.side||alongBone.vertexCount!==count||alongBone.distance.length!==count||alongBone.fromTrunk.length!==count||alongBone.positionHash!==(hash>>>0))throw new Error('Clavicle branch/source mismatch');
+  if(along.side!==rig.side||along.vertexCount!==count||along.fromJoin.length!==count||(along.distance&&along.distance.length!==count)||along.positionHash!==(hash>>>0))throw new Error('Bone-following vessel/source mismatch');
   for(let i=0;i<count;i++){
-   const t=(1-range(alongBone.distance[i],.004,.010))*range(alongBone.fromTrunk[i],.0015,.03);if(t<=0)continue;
-   const raw=new Array(FRAMES.length).fill(0);for(let k=0;k<4;k++)raw[indices[i*4+k]]+=weights[i*4+k]*(1-t);raw[1]+=t;
+   const t=(along.distance?1-range(along.distance[i],.004,.010):1)*range(along.fromJoin[i],.0015,.12);if(t<=0)continue;
+   const raw=new Array(FRAMES.length).fill(0);for(let k=0;k<4;k++)raw[indices[i*4+k]]+=weights[i*4+k]*(1-t);raw[along.frame]+=t;
    const entries=raw.map((w,j)=>({w,j})).filter(x=>x.w>0).sort((a,b)=>b.w-a.w).slice(0,4),sum=entries.reduce((a,e)=>a+e.w,0);
    for(let k=0;k<4;k++){indices[i*4+k]=entries[k]?.j??0;weights[i*4+k]=entries[k]?entries[k].w/sum:0;}
   }
