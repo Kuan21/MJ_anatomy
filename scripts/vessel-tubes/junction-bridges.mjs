@@ -114,7 +114,13 @@ export function bridgeFrom(down, soup, {hint, back, through, side = true, depthA
       // a side start is only taken near the vessel's own open end (a branch leaves its trunk at its root, not from the middle of its course)
       if (bh && (!ends.length || ends.some(e => len(sub(e.center, [m.pos[bi], m.pos[bi + 1], m.pos[bi + 2]])) < Math.max(.008, e.radius * 5)))) {
         const W = weldSurface(m.pos, m.idx), f = endFrame(W, [m.pos[bi], m.pos[bi + 1], m.pos[bi + 2]]);
-        if (f) { const c = f.centroid, dir = unit(sub(bh.q, c)); cands.push({kind: 'side', center: c, dir, radius: Math.min(f.radius, bd > 0 ? f.radius : f.radius) * .9, mesh: m.id, tip: [m.pos[bi], m.pos[bi + 1], m.pos[bi + 2]], hit: bh, align: 1, cost: (bh.d + 0.0015) * 1.15}); }
+        if (f) {
+          // the start of a side bridge lies on the vessel's own axis at that place: the middle between the wall point and the vertex of the opposite wall (within 2.6 radii), not the centroid of the 5 mm around it (which leaves the lumen of a thin or bent vessel and shows the start cap)
+          const pD = [m.pos[bi], m.pos[bi + 1], m.pos[bi + 2]]; let far = null, fd = 0;
+          for (let i = 0; i < m.pos.length; i += 3) { const d = Math.hypot(m.pos[i] - pD[0], m.pos[i + 1] - pD[1], m.pos[i + 2] - pD[2]); if (d > fd && d < 2.6 * f.radius) { fd = d; far = [m.pos[i], m.pos[i + 1], m.pos[i + 2]]; } }
+          const c = far ? [0, 1, 2].map(a => (pD[a] + far[a]) / 2) : f.centroid, local = far ? fd / 2 : f.radius, dir = unit(sub(bh.q, c));
+          cands.push({kind: 'side', center: c, dir, radius: Math.min(f.radius, local) * .85, mesh: m.id, tip: [m.pos[bi], m.pos[bi + 1], m.pos[bi + 2]], hit: bh, align: 1, cost: (bh.d + 0.0015) * 1.15});
+        }
       }
     }
   }
@@ -147,13 +153,18 @@ export function bridgeFrom(down, soup, {hint, back, through, side = true, depthA
     }
   }
   path = dedupe(path);
-  return {kind: best.kind, depth, rU, buried: !!buried, center, dir, radius, endScale, to, hit, align: best.align, gapMm: +(len(sub(hit.q, center)) * 1e3).toFixed(1), path, mesh: best.mesh, tip: best.tip};
+  // the start cap must not show either: the widest start (down to 0.4 of the radius) whose ring and centre lie inside the vessel the bridge leaves
+  let startScale = .9;
+  { const dsoup = new Soup(down), c0 = path[0], t0 = unit(sub(path[1], path[0])), sd = Math.abs(t0[0]) < .8 ? [1, 0, 0] : [0, 1, 0], a0 = unit([t0[1] * sd[2] - t0[2] * sd[1], t0[2] * sd[0] - t0[0] * sd[2], t0[0] * sd[1] - t0[1] * sd[0]]), b0 = [t0[1] * a0[2] - t0[2] * a0[1], t0[2] * a0[0] - t0[0] * a0[2], t0[0] * a0[1] - t0[1] * a0[0]];
+    startScale = .4;
+    for (const sc of [.9, .75, .6, .5]) { let ok = insideSoup(dsoup, c0); for (let k = 0; ok && k < 8; k++) { const th = k * Math.PI / 4, pt = [0, 1, 2].map(i => c0[i] + (a0[i] * Math.cos(th) + b0[i] * Math.sin(th)) * radius * sc); ok = insideSoup(dsoup, pt); } if (ok) { startScale = sc; break; } } }
+  return {kind: best.kind, startScale, depth, rU, buried: !!buried, center, dir, radius, endScale, to, hit, align: best.align, gapMm: +(len(sub(hit.q, center)) * 1e3).toFixed(1), path, mesh: best.mesh, tip: best.tip};
 }
 
 /** Round tube along a bridge path: the start radius at the vessel, 0.86 of it at the wall. */
 export function bridgeGeometry(b, samples) {
   const length = b.path.slice(1).reduce((a, q, k) => a + len(sub(q, b.path[k])), 0), s = samples ?? Math.max(2 * (b.path.length - 1), Math.ceil(length * 1e3 / (b.spacingMm ?? 1.2) / (b.path.length - 1)) * (b.path.length - 1));
-  return tube(b.path, b.radius * .9, b.radius * (b.endScale ?? .86), s, SIDES);
+  return tube(b.path, Math.max(.00035, b.radius * (b.startScale ?? .9)), b.radius * (b.endScale ?? .86), s, SIDES);
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
