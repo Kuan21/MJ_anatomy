@@ -13,6 +13,7 @@ import {sub, add, mul, unit, len, lerp} from '../lib/paokao-util.mjs';
 import {pointsOf, dot} from '../lib/bone-regions.mjs';
 import {surfaceMarks} from '../lib/surface-marks.mjs';
 import {clearTubes} from './lumbosacral-plexus.mjs';
+import {chainTubes, ownPts} from '../lib/tube-chain.mjs';
 
 const SIDES = [{w: 'Right', zh: '右', sx: -1, s: 'r'}, {w: 'Left', zh: '左', sx: 1, s: 'l'}];
 const NOTE = ['schematic model', '示意模型'];
@@ -68,10 +69,11 @@ export default function abdomenNerves(U, specs) {
     const on = (y, sx, deg, lift = .0016) => { const c = ring(y), a = sx * deg * Math.PI / 180, p = hit(c, a); return add(p, mul(P(Math.sin(a), 0, Math.cos(a)), lift)); };
     const N = 8, ys = Array.from({length: N + 1}, (_, i) => yTop + (yBot - yTop) * i / N);
     // the top corners of the superior hypogastric plexus: the first points of its right (tube 0) and left (tube 1) strands (scripts/paokao-structures/lumbosacral-plexus.mjs)
-    const shpT = spec('Superior hypogastric plexus').tubes, shpEnd = sx => shpT[sx < 0 ? 0 : 1].pts[0];
-    // a point 2.5 mm down the side strand of the superior hypogastric plexus: the front strand ends there, inside the strand (which is 1 mm or more across by then), so the
-    // thinner aortic plexus strand runs into the plexus instead of meeting its rounded top end to end
-    const shpIn = sx => { const S = shpT[sx < 0 ? 0 : 1].pts; let d = 0, i = 0; while (i < S.length - 1 && d < .0025) { d += len(sub(S[i + 1], S[i])); i++; } return S[i]; };
+    const shpT = spec('Superior hypogastric plexus').tubes, shpEnd = sx => ownPts(shpT[sx < 0 ? 0 : 1])[0];
+    // the front strand ends on the first point of the side strand of the superior hypogastric plexus, arriving in the side strand's own direction (its last control
+    // point 1.5 mm before that, on the strand's line); after the tubes are moved off the bones, the front strand, the side strand and the hypogastric nerve become
+    // one tube cut at shared rings (chainTubes, at the end of this function), so they meet without a gap and without overlapping
+    const shpPre = sx => { const S = ownPts(shpT[sx < 0 ? 0 : 1]); return sub(S[0], mul(unit(sub(S[3], S[0])), .0015)); };
     const tubes = [];
     for (const sx of [-1, 1]) {
       // two strands a side: one on the front of the aorta beside the midline (35° from the front) and one on its side (75°); below the aorta they run on to the
@@ -81,7 +83,7 @@ export default function abdomenNerves(U, specs) {
       // the plexus, NV-04, in world mm), and runs down onto the front of the aorta
       const smgLow = SMG_LOW[sx < 0 ? 'Right' : 'Left'];
       const join = lerp(front[N], shpEnd(sx), .5);   // a point of the front strand below the aorta: the side strand ends on it, so it has no free end
-      tubes.push({pts: [smgLow, lerp(smgLow, front[0], .5), ...front, join, shpEnd(sx), shpIn(sx)], r: [.0009, .0008], samples: 46});
+      tubes.push({pts: [smgLow, lerp(smgLow, front[0], .5), ...front, join, shpPre(sx), shpEnd(sx)], r: [.0009, .0008], samples: 46, toPlexus: sx});
       tubes.push({pts: [...side, lerp(side[N], join, .6), join], r: [.0008, .0007], samples: 36});
       // oblique links between the side and the front strand of each side
       for (const i of [1, 3, 5, 7]) tubes.push({pts: [side[i], on((ys[i] + ys[i + 1]) / 2, sx, 55, .0019), front[i + 1]], r: [.0006, .0006], samples: 8});
@@ -138,7 +140,20 @@ export default function abdomenNerves(U, specs) {
   }
 
   // the tubes keep clear of the vertebrae and ribs beside them, as the lumbosacral plexus does
+  // the aortic plexus is not simplified: a coarse copy collapses the thin lower ends of its strands, which run into the superior hypogastric plexus, into points
+  out.find(s => s.name === 'Aortic plexus').cap = 1e9;
   clearTubes(U, out.filter(s => s.tubes), ['Tenth thoracic vertebra', 'Eleventh thoracic vertebra', 'Right eleventh rib', 'Left eleventh rib']);
+  // each front strand, its side strand of the superior hypogastric plexus and the hypogastric nerve below: one tube cut at shared rings
+  for (const t of out.find(s => s.name === 'Aortic plexus').tubes) if (t.toPlexus) {
+    const sx = t.toPlexus; delete t.toPlexus;
+    const S = spec('Superior hypogastric plexus').tubes[sx < 0 ? 0 : 1], H = spec(`${sx < 0 ? 'Right' : 'Left'} hypogastric nerve`).tubes[0];
+    // moving off the bones resamples the strand, which can drop the point that sets its direction into the side strand: the last 4 mm are laid again on the side
+    // strand's line
+    const own = ownPts(t), sp = ownPts(S), s0 = sp[0], u = unit(sub(sp[3], s0)); let e = own.length - 1;
+    while (e > 0 && len(sub(own[e], s0)) < .004) e--;
+    t.pts = [...own.slice(0, e + 1), sub(s0, mul(u, .0015)), s0]; delete t.span;
+    chainTubes([t, S, H]);
+  }
 
   // the thoraco-abdominal nerves (thoracoAbdominal below) are not added yet: one structure coloured on five separate intercostal nerves is five lines, which the centreline
   // check does not accept as one structure; how to present them waits for a decision (使用者／總管)

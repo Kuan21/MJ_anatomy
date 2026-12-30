@@ -69,6 +69,29 @@ import {clearBones} from './nerve-bone-clearance.mjs';
 
 /** A tube's radius along its path (0 to 1) with a domed end where `round` asks for one ([start, end]): within one radius of that end the radius follows a quarter circle down
  *  to a tenth of it, so a free end reads as rounded rather than cut flat. The arc length is measured on the control points. */
+/** The geometry of one tube of a spec. A tube with `span` [a, b] is the piece from ring a to ring b of one tube along its whole `pts` (one ring a point): tubes made
+ *  by chainTubes share the end ring of one piece and the start ring of the next exactly, so they meet without a gap and without overlapping. */
+export function tubeGeometry(U, t) {
+  if (!t.span) return U.tube(t.pts, t.round || t.flare ? shapedRadius(t) : t.r[0], t.r[1] ?? t.r[0], t.samples ?? 24, t.sides ?? 12);
+  const [a, b] = t.span, n = t.pts.length, sides = t.sides ?? 12, own = {...t, pts: t.pts.slice(a, b + 1)};
+  const rOwn = own.round || own.flare ? shapedRadius(own) : u => t.r[0] + ((t.r[1] ?? t.r[0]) - t.r[0]) * u;
+  const g = U.tube(t.pts, v => rOwn(Math.min(1, Math.max(0, (v * (n - 1) - a) / (b - a)))), 0, n - 1, sides);
+  const pos = Array.from(g.positions.subarray(a * sides * 3, (b + 1) * sides * 3)), idx = [], rings = b - a + 1;
+  for (let i = 0; i < rings - 1; i++) for (let j = 0; j < sides; j++) {
+    const p = i * sides + j, q = i * sides + (j + 1) % sides, c = (i + 1) * sides + j, d = (i + 1) * sides + (j + 1) % sides;
+    idx.push(p, c, q, q, c, d);
+  }
+  // the end caps get their own copies of the end rings: a cap sharing the ring's vertices tilts their normals towards its own, and the wall then shows a light or
+  // dark band at the joint where the next piece goes on (its cap is hidden inside)
+  for (const [ring, flip] of [[0, false], [rings - 1, true]]) {
+    const first = pos.length / 3, c = [0, 1, 2].map(k => { let v = 0; for (let j = 0; j < sides; j++) v += pos[(ring * sides + j) * 3 + k]; return v / sides; });
+    for (let j = 0; j < sides; j++) pos.push(pos[(ring * sides + j) * 3], pos[(ring * sides + j) * 3 + 1], pos[(ring * sides + j) * 3 + 2]);
+    const centre = pos.length / 3; pos.push(...c);
+    for (let j = 0; j < sides; j++) { const p = first + j, q = first + (j + 1) % sides; idx.push(...(flip ? [centre, p, q] : [centre, q, p])); }
+  }
+  return {positions: new Float32Array(pos), indices: new Uint32Array(idx)};
+}
+
 function shapedRadius(t) {
   // the radius along a tube (u from 0 to 1) when its ends are shaped: `flare` [start, end] widens an end from flare.r to the tube's radius over flare.len metres (so a thinner
   // tube running into it disappears inside, or two tubes on the same path taper across each other instead of lying wall on wall), and `round` [start, end] closes an end
@@ -133,7 +156,7 @@ export function buildAll() {
   lateSpecs.push(...orbitalArteries(U, w));   // branches of the ophthalmic artery (its two terminal branches included), its terminal part and the infraorbital artery (schematic tubes, scripts/paokao-structures/orbital-arteries.mjs), last so earlier ids stay
   for (const s of [...specs, ...lateSpecs]) {
     const pieces = [];
-    for (const t of s.tubes ?? []) pieces.push(U.tube(t.pts, t.round || t.flare ? shapedRadius(t) : t.r[0], t.r[1] ?? t.r[0], t.samples ?? 24, t.sides ?? 12));
+    for (const t of s.tubes ?? []) pieces.push(tubeGeometry(U, t));
     for (const r of s.ribbons ?? []) pieces.push(U.ribbon(r.pts, r.width, r.thick, r.hint));
     for (const g of s.geometry ?? []) pieces.push(g);
     if (!pieces.length) throw new Error(`paokao: ${s.name} has no geometry`);
