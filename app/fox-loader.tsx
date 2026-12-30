@@ -9,9 +9,10 @@ const HOLD=[150,120,105,105,120,150];
 const SHEET_URL={right:`url(${import.meta.env.BASE_URL}assets/fox/turn-right.webp)`,left:`url(${import.meta.env.BASE_URL}assets/fox/turn-left.webp)`};
 let foxFinished=false;   // the walk is played once per page load; coming back to this screen from the Quiz shows the desk straight away
 
-export const readFoxCorner=()=>{try{return localStorage.getItem(PREF_KEY)!=='off';}catch{return true;}};
+// the desk corner is off unless the person turns it on in 更多顯示選項 → 關於與來源: the fox shows by default only while loading
+export const readFoxCorner=()=>{try{return localStorage.getItem(PREF_KEY)==='on';}catch{return false;}};
 export const writeFoxCorner=(on:boolean)=>{
- try{if(on)localStorage.removeItem(PREF_KEY);else localStorage.setItem(PREF_KEY,'off');}catch{/* storage unavailable: the choice lasts until reload */}
+ try{if(on)localStorage.setItem(PREF_KEY,'on');else localStorage.removeItem(PREF_KEY);}catch{/* storage unavailable: the choice lasts until reload */}
  window.dispatchEvent(new CustomEvent(PREF_EVENT,{detail:on}));
 };
 
