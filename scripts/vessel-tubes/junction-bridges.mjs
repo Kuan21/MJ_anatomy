@@ -38,6 +38,29 @@ export class Soup {
 const dedupe = P => P.filter((q, i) => i === 0 || len(sub(q, P[i - 1])) > 1e-5);
 const normalOf = t => { const u = sub(t[1], t[0]), v = sub(t[2], t[0]), n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; return unit(n); };
 
+/** Parity test: is the point inside the closed meshes of the soup (a ray along a fixed odd direction crosses their faces an odd number of times)? */
+function insideSoup(soup, p) {
+  const d = unit([.8231, .3217, .4673]); let hits = 0;
+  for (const t of soup.tris) {
+    const e1 = sub(t[1], t[0]), e2 = sub(t[2], t[0]), h = [d[1] * e2[2] - d[2] * e2[1], d[2] * e2[0] - d[0] * e2[2], d[0] * e2[1] - d[1] * e2[0]], a = dot(e1, h);
+    if (Math.abs(a) < 1e-14) continue;
+    const f = 1 / a, sv = sub(p, t[0]), u = f * dot(sv, h); if (u < 0 || u > 1) continue;
+    const q = [sv[1] * e1[2] - sv[2] * e1[1], sv[2] * e1[0] - sv[0] * e1[2], sv[0] * e1[1] - sv[1] * e1[0]], v = f * dot(d, q); if (v < 0 || u + v > 1) continue;
+    if (f * dot(e2, q) > 1e-9) hits++;
+  }
+  return hits % 2 === 1;
+}
+/** The far end of a bridge must lie wholly inside the vessel it joins, or its end cap shows as a bump on the wall: the deepest entry (down to 0.5 mm) and the widest end radius (down to 0.3 of the start) whose end ring and centre are all inside. */
+function buryEnd(soup, q, inward, radius, depth0) {
+  const side = Math.abs(inward[0]) < .8 ? [1, 0, 0] : [0, 1, 0], a = unit([inward[1] * side[2] - inward[2] * side[1], inward[2] * side[0] - inward[0] * side[2], inward[0] * side[1] - inward[1] * side[0]]), b = [inward[1] * a[2] - inward[2] * a[1], inward[2] * a[0] - inward[0] * a[2], inward[0] * a[1] - inward[1] * a[0]];
+  for (let depth = depth0; depth >= .0005; depth -= .00025) for (const scale of [.86, .7, .55, .42, .3]) {
+    const c = add(q, inward, depth), r = radius * scale; let ok = insideSoup(soup, c);
+    for (let k = 0; ok && k < 8; k++) { const th = k * Math.PI / 4, pt = [0, 1, 2].map(i => c[i] + (a[i] * Math.cos(th) + b[i] * Math.sin(th)) * r); ok = insideSoup(soup, pt); }
+    if (ok) return {depth, scale};
+  }
+  return null;
+}
+
 /** The open ends of one mesh: [{center, dir (out of the tube), radius}] from the skeleton tips; ends that are not tube ends (frame unclear) are left out. */
 export function openEnds(mesh) {
   const g = {pos: mesh.pos, idx: mesh.idx}, t = tubeTips(g), W = weldSurface(mesh.pos, mesh.idx), out = [];
@@ -89,7 +112,7 @@ export function bridgeFrom(down, soup, {hint, back, through, side = true, depthA
   const best = cands[0]; if (!best) return null;
   const {center, dir, radius, hit} = best, n = normalOf(soup.tris[hit.tri]);
   // join just inside the wall: from the side the bridge comes from (the normal that faces the start), by about half the radius
-  const sideSign = dot(n, sub(center, hit.q)) >= 0 ? 1 : -1, inward = n.map(v => -v * sideSign), depth = through ?? Math.min(.0015 + radius * .8, .004), to = add(hit.q, inward, depth);
+  const sideSign = dot(n, sub(center, hit.q)) >= 0 ? 1 : -1, inward = n.map(v => -v * sideSign), buried = through === undefined ? buryEnd(soup, hit.q, inward, radius, Math.min(.0015 + radius * .8, .004)) : null, depth = through ?? buried?.depth ?? Math.min(.0015 + radius * .8, .004, .0012 + radius * .3), endScale = through === undefined ? (buried?.scale ?? .35) : .86, to = add(hit.q, inward, depth);
   const backBy = back ?? (best.kind === 'side' ? 0 : Math.max(.0008, radius * .3)), arrive = unit(inward);
   let path = bridgePath(center, dir, to, arrive, {n: 9, back: backBy, over: 0});
   // a bridge that runs through a bone goes round it: the middle of the path is moved (forward, back, sideways, up, down; as little as possible) until the whole tube is clear
@@ -107,13 +130,13 @@ export function bridgeFrom(down, soup, {hint, back, through, side = true, depthA
     }
   }
   path = dedupe(path);
-  return {kind: best.kind, center, dir, radius, to, hit, align: best.align, gapMm: +(len(sub(hit.q, center)) * 1e3).toFixed(1), path, mesh: best.mesh, tip: best.tip};
+  return {kind: best.kind, buried: !!buried, center, dir, radius, endScale, to, hit, align: best.align, gapMm: +(len(sub(hit.q, center)) * 1e3).toFixed(1), path, mesh: best.mesh, tip: best.tip};
 }
 
 /** Round tube along a bridge path: the start radius at the vessel, 0.86 of it at the wall. */
 export function bridgeGeometry(b, samples) {
   const length = b.path.slice(1).reduce((a, q, k) => a + len(sub(q, b.path[k])), 0), s = samples ?? Math.max(2 * (b.path.length - 1), Math.ceil(length * 1e3 / 1.2 / (b.path.length - 1)) * (b.path.length - 1));
-  return tube(b.path, b.radius * .96, b.radius * .86, s, SIDES);
+  return tube(b.path, b.radius * .96, b.radius * (b.endScale ?? .86), s, SIDES);
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -133,7 +156,7 @@ const meshUnion = list => { const pos = [], idx = []; for (const m of list) { co
  */
 export function planJunctions({pairs, selfs, meshesOf, V, overrides = {}, chains = [], clear = path => path, depthAt, obstacleDepth}) {
   const out = [], notes = [];
-  const add1 = (name, b, label, owners) => { const path = dedupe(clear(b.path, b.radius)), geometry = bridgeGeometry({...b, path}); out.push({id: b.mesh, trunkId: owners?.length ? owners.reduce((best, m) => { let d = Infinity; for (let i = 0; i < m.pos.length; i += 3) d = Math.min(d, Math.hypot(m.pos[i] - b.to[0], m.pos[i + 1] - b.to[1], m.pos[i + 2] - b.to[2])); return !best || d < best.d ? {d, id: m.id} : best; }, null).id : b.hit.owner, name, geometry, path, tip: b.tip, kind: b.kind, gapMm: b.gapMm, label, radiusMm: +(b.radius * 1e3).toFixed(2), to: b.to}); return geometry; };
+  const add1 = (name, b, label, owners) => { const path = dedupe(clear(b.path, b.radius)), geometry = bridgeGeometry({...b, path}); out.push({buried: b.buried, id: b.mesh, trunkId: owners?.length ? owners.reduce((best, m) => { let d = Infinity; for (let i = 0; i < m.pos.length; i += 3) d = Math.min(d, Math.hypot(m.pos[i] - b.to[0], m.pos[i + 1] - b.to[1], m.pos[i + 2] - b.to[2])); return !best || d < best.d ? {d, id: m.id} : best; }, null).id : b.hit.owner, name, geometry, path, tip: b.tip, kind: b.kind, gapMm: b.gapMm, label, radiusMm: +(b.radius * 1e3).toFixed(2), to: b.to}); return geometry; };
   for (const {from, to} of pairs) {
     const {branch, trunk} = rolesOf(V, from, to), B = meshesOf(branch), T = meshesOf(trunk), label = `${from} > ${to}`;
     if (!B.length || !T.length) { notes.push(`${label}: no mesh`); continue; }

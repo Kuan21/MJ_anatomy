@@ -427,6 +427,7 @@ const obstacleDepth = (q, skip) => { const h = obstacleGrid.nearest(q[0], q[1], 
   }
   if (skipped.length) console.log('Vessel ends: junction bridges NOT built (the bridge would lie inside a bone): ' + skipped.join('; '));
   if (moved.length) console.log('Vessel ends: junction bridges given to the vessel they join (the own vessel has an end piece far away): ' + moved.join('; '));
+  console.log(`Vessel ends: junction bridge end caps: ${plan.pieces.filter(q => q.buried).length} buried whole in the vessel they join (the deepest entry and widest end that fit), ${plan.pieces.filter(q => !q.buried).length} on a vessel whose walls do not close (parity test fails): end narrowed to 0.35 and entry kept to about 1.2 mm${plan.pieces.filter(q => !q.buried).length ? ' [' + plan.pieces.filter(q => !q.buried).map(q => q.label + ' ' + q.id).join('; ') + ']' : ''}.`);
   console.log(`Vessel ends: ${plan.pieces.length} junction bridge(s) (${plan.pieces.filter(q => q.kind === 'side').length} from the side of a vessel); ${plan.notes.length} not built${plan.notes.length ? ': ' + plan.notes.join('; ') : ''}.`);
 }
 const byPart = new Map(); for (const q of pieces) { if (!byPart.has(q.id)) byPart.set(q.id, []); byPart.get(q.id).push(q.geometry); }
