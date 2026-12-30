@@ -1,111 +1,103 @@
 {
- "_note": "The open joints of scripts/blood-flow/data/abdomen.json (docs/vessel-junction-repairs.md): scripts/vessel-tubes/junction-bridges.mjs gives each a connector tube. `overrides` (label -> {hint:[x,y,z] mm, back, through}) steer one bridge. `chains`: vessels whose loose pieces may also join each other (the arches of the ascending lumbar vein run up from the common iliac vein level by level).",
- "region": "abdomen",
- "pairs": [
-  {
-   "from": "Ileocolic artery",
-   "to": "Anterior cecal artery"
-  },
-  {
-   "from": "Ileocolic artery",
-   "to": "Appendicular artery"
-  },
-  {
-   "from": "Splenic artery",
-   "to": "Caudal pancreatic artery"
-  },
-  {
-   "from": "Trunk of right hepatic artery",
-   "to": "Caudate lobe branch of right hepatic artery"
-  },
-  {
-   "from": "Ileocolic artery",
-   "to": "Posterior cecal artery"
-  },
-  {
-   "from": "Lumbar vein",
-   "to": "Inferior vena cava"
-  },
-  {
-   "from": "Left lobe branch of left hepatic artery",
-   "to": "Lateral inferior segmental hepatic artery"
-  },
-  {
-   "from": "Left lobe branch of left hepatic artery",
-   "to": "Lateral superior segmental hepatic artery"
-  },
-  {
-   "from": "Left ascending lumbar vein",
-   "to": "Left common iliac vein"
-  },
-  {
-   "from": "Left internal iliac artery",
-   "to": "Left uterine artery"
-  },
-  {
-   "from": "Left uterine vein",
-   "to": "Left internal iliac vein"
-  },
-  {
-   "from": "Trunk of left hepatic artery",
-   "to": "Left lobe branch of left hepatic artery"
-  },
-  {
-   "from": "Left lobe branch of left hepatic artery",
-   "to": "Medial inferior segmental hepatic artery"
-  },
-  {
-   "from": "Tributary of middle hepatic vein",
-   "to": "Middle hepatic vein"
-  },
-  {
-   "from": "Posterior division of left renal artery",
-   "to": "Posterior segmental branch of left renal artery"
-  },
-  {
-   "from": "Right lobe branch of right hepatic artery",
-   "to": "Posterior inferior segmental hepatic artery"
-  },
-  {
-   "from": "Trunk of gastroduodenal artery",
-   "to": "Posterior superior pancreaticoduodenal artery"
-  },
-  {
-   "from": "Splenic vein",
-   "to": "Pre-hepatic portal vein"
-  },
-  {
-   "from": "Right ascending lumbar vein",
-   "to": "Right common iliac vein"
-  },
-  {
-   "from": "Right internal iliac artery",
-   "to": "Right uterine artery"
-  },
-  {
-   "from": "Right uterine vein",
-   "to": "Right internal iliac vein"
-  },
-  {
-   "from": "Trunk of right hepatic artery",
-   "to": "Right lobe branch of right hepatic artery"
-  }
- ],
- "selfs": [
-  "Anterior inferior segmental hepatic artery",
-  "Anterior superior segmental tributary of right hepatic vein",
-  "Ascending lumbar vein",
-  "Lateral superior segmental hepatic artery",
-  "Left portal vein",
-  "Lumbar vein",
-  "Marginal colic artery",
-  "Posterior segmental branch of left renal artery",
-  "Posterior superior segmental hepatic artery",
-  "Right lobe branch of right hepatic artery",
-  "Right portal vein"
- ],
- "overrides": {},
- "chains": [
-  "Ascending lumbar vein"
- ]
+  "_note": "The open joints of scripts/blood-flow/data/abdomen.json (docs/vessel-junction-repairs.md): scripts/vessel-tubes/junction-bridges.mjs gives each a connector tube. `overrides` (label -> {hint:[x,y,z] mm, back, through}) steer one bridge. `chains`: vessels whose loose pieces may also join each other (the arches of the ascending lumbar vein run up from the common iliac vein level by level).",
+  "region": "abdomen",
+  "pairs": [
+    {
+      "from": "Ileocolic artery",
+      "to": "Anterior cecal artery"
+    },
+    {
+      "from": "Ileocolic artery",
+      "to": "Appendicular artery"
+    },
+    {
+      "from": "Splenic artery",
+      "to": "Caudal pancreatic artery"
+    },
+    {
+      "from": "Trunk of right hepatic artery",
+      "to": "Caudate lobe branch of right hepatic artery"
+    },
+    {
+      "from": "Ileocolic artery",
+      "to": "Posterior cecal artery"
+    },
+    {
+      "from": "Left lobe branch of left hepatic artery",
+      "to": "Lateral inferior segmental hepatic artery"
+    },
+    {
+      "from": "Left lobe branch of left hepatic artery",
+      "to": "Lateral superior segmental hepatic artery"
+    },
+    {
+      "from": "Left ascending lumbar vein",
+      "to": "Left common iliac vein"
+    },
+    {
+      "from": "Left internal iliac artery",
+      "to": "Left uterine artery"
+    },
+    {
+      "from": "Left uterine vein",
+      "to": "Left internal iliac vein"
+    },
+    {
+      "from": "Trunk of left hepatic artery",
+      "to": "Left lobe branch of left hepatic artery"
+    },
+    {
+      "from": "Left lobe branch of left hepatic artery",
+      "to": "Medial inferior segmental hepatic artery"
+    },
+    {
+      "from": "Tributary of middle hepatic vein",
+      "to": "Middle hepatic vein"
+    },
+    {
+      "from": "Posterior division of left renal artery",
+      "to": "Posterior segmental branch of left renal artery"
+    },
+    {
+      "from": "Right lobe branch of right hepatic artery",
+      "to": "Posterior inferior segmental hepatic artery"
+    },
+    {
+      "from": "Trunk of gastroduodenal artery",
+      "to": "Posterior superior pancreaticoduodenal artery"
+    },
+    {
+      "from": "Splenic vein",
+      "to": "Pre-hepatic portal vein"
+    },
+    {
+      "from": "Right ascending lumbar vein",
+      "to": "Right common iliac vein"
+    },
+    {
+      "from": "Right internal iliac artery",
+      "to": "Right uterine artery"
+    },
+    {
+      "from": "Right uterine vein",
+      "to": "Right internal iliac vein"
+    },
+    {
+      "from": "Trunk of right hepatic artery",
+      "to": "Right lobe branch of right hepatic artery"
+    }
+  ],
+  "selfs": [
+    "Anterior inferior segmental hepatic artery",
+    "Anterior superior segmental tributary of right hepatic vein",
+    "Lateral superior segmental hepatic artery",
+    "Left portal vein",
+    "Marginal colic artery",
+    "Posterior segmental branch of left renal artery",
+    "Posterior superior segmental hepatic artery",
+    "Right lobe branch of right hepatic artery",
+    "Right portal vein"
+  ],
+  "overrides": {},
+  "chains": []
 }
