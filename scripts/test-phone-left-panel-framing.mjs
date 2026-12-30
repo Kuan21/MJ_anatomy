@@ -1,5 +1,5 @@
-// On a phone the left panel is a drawer: a closed drawer must not count as part of the picture. It used to (its box is laid out behind the screen, right edge ~312 px),
-// so switching to a region (e.g. the upper limb) framed the structure in the right-hand part of the screen, small. Desktop keeps using the panel's box.
+// On a phone the left panel is a drawer, open only while a region is being chosen and shut right after: it must never count as part of the picture. It used to (right edge ~312 px, open or not),
+// so switching to a region (e.g. the upper limb) framed the structure in the right-hand 30 % of the screen, small, and nothing reframed it when the drawer closed. Desktop keeps using the panel's box.
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {quizModule} from './quiz-modules.mjs';
@@ -9,7 +9,9 @@ const box = {left: 24, right: 294, top: 175, bottom: 800, width: 270, height: 62
 const node = open => ({getBoundingClientRect: () => box, closest: sel => sel === '.left-workspace' ? {classList: {contains: c => c === 'mobile-open' && open}} : null});
 const withDoc = (open, fn) => {globalThis.document = {querySelector: () => node(open)}; try {return fn();} finally {delete globalThis.document;}};
 assert.equal(withDoc(false, () => F.leftPanelRect('.left-workspace', 390)), undefined, 'phone, drawer closed: not part of the picture');
-assert.equal(withDoc(true, () => F.leftPanelRect('.left-workspace', 390)), box, 'phone, drawer open: its box counts');
+assert.equal(withDoc(true, () => F.leftPanelRect('.left-workspace', 390)), undefined, 'phone, drawer open (the moment a region is picked): still not part of the picture');
+assert.equal(withDoc(true, () => F.leftPanelRect('.left-workspace', 767)), undefined, 'just under the desktop width');
+assert.equal(withDoc(false, () => F.leftPanelRect('.left-workspace', 768)), box, 'desktop width: its box');
 assert.equal(withDoc(false, () => F.leftPanelRect('.left-workspace', 1280)), box, 'desktop: always its box');
 globalThis.document = {querySelector: () => null};
 assert.equal(F.leftPanelRect('.left-workspace', 390), undefined, 'no panel');
