@@ -69,10 +69,21 @@ import {clearBones} from './nerve-bone-clearance.mjs';
 
 /** A tube's radius along its path (0 to 1) with a domed end where `round` asks for one ([start, end]): within one radius of that end the radius follows a quarter circle down
  *  to a tenth of it, so a free end reads as rounded rather than cut flat. The arc length is measured on the control points. */
-function roundedRadius(t) {
-  const r0 = t.r[0], r1 = t.r[1] ?? r0, P = t.pts; let L = 0; for (let i = 1; i < P.length; i++) L += Math.hypot(...P[i].map((v, a) => v - P[i - 1][a]));
+function shapedRadius(t) {
+  // the radius along a tube (u from 0 to 1) when its ends are shaped: `flare` [start, end] widens an end from flare.r to the tube's radius over flare.len metres (so a thinner
+  // tube running into it disappears inside, or two tubes on the same path taper across each other instead of lying wall on wall), and `round` [start, end] closes an end
+  // with a dome one radius long instead of a flat disc
+  const r0 = t.r[0], r1 = t.r[1] ?? r0, P = t.pts, round = t.round ?? [false, false], flare = t.flare ?? [null, null]; let L = 0;
+  for (let i = 1; i < P.length; i++) L += Math.hypot(...P[i].map((v, a) => v - P[i - 1][a]));
   const dome = (d, r) => d >= r ? 1 : Math.max(.1, Math.sqrt(1 - (1 - d / r) ** 2));
-  return u => { const r = r0 + (r1 - r0) * u; return r * Math.min(t.round[0] ? dome(u * L, r) : 1, t.round[1] ? dome((1 - u) * L, r) : 1); };
+  const ease = x => x >= 1 ? 1 : x * x * (3 - 2 * x);
+  const widen = (f, d, r) => f ? f.r + (r - f.r) * ease(d / f.len) : r;
+  return u => {
+    const d0 = u * L, d1 = (1 - u) * L;
+    let r = r0 + (r1 - r0) * u;
+    r = Math.min(widen(flare[0], d0, r), widen(flare[1], d1, r));
+    return r * Math.min(round[0] ? dome(d0, r) : 1, round[1] ? dome(d1, r) : 1);
+  };
 }
 
 export function buildAll() {
@@ -122,7 +133,7 @@ export function buildAll() {
   lateSpecs.push(...orbitalArteries(U, w));   // branches of the ophthalmic artery (its two terminal branches included), its terminal part and the infraorbital artery (schematic tubes, scripts/paokao-structures/orbital-arteries.mjs), last so earlier ids stay
   for (const s of [...specs, ...lateSpecs]) {
     const pieces = [];
-    for (const t of s.tubes ?? []) pieces.push(U.tube(t.pts, t.round ? roundedRadius(t) : t.r[0], t.r[1] ?? t.r[0], t.samples ?? 24, t.sides ?? 12));
+    for (const t of s.tubes ?? []) pieces.push(U.tube(t.pts, t.round || t.flare ? shapedRadius(t) : t.r[0], t.r[1] ?? t.r[0], t.samples ?? 24, t.sides ?? 12));
     for (const r of s.ribbons ?? []) pieces.push(U.ribbon(r.pts, r.width, r.thick, r.hint));
     for (const g of s.geometry ?? []) pieces.push(g);
     if (!pieces.length) throw new Error(`paokao: ${s.name} has no geometry`);

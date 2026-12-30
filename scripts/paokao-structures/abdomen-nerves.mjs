@@ -69,6 +69,9 @@ export default function abdomenNerves(U, specs) {
     const N = 8, ys = Array.from({length: N + 1}, (_, i) => yTop + (yBot - yTop) * i / N);
     // the top corners of the superior hypogastric plexus: the first points of its right (tube 0) and left (tube 1) strands (scripts/paokao-structures/lumbosacral-plexus.mjs)
     const shpT = spec('Superior hypogastric plexus').tubes, shpEnd = sx => shpT[sx < 0 ? 0 : 1].pts[0];
+    // a point 2.5 mm down the side strand of the superior hypogastric plexus: the front strand ends there, inside the strand (which is 1 mm or more across by then), so the
+    // thinner aortic plexus strand runs into the plexus instead of meeting its rounded top end to end
+    const shpIn = sx => { const S = shpT[sx < 0 ? 0 : 1].pts; let d = 0, i = 0; while (i < S.length - 1 && d < .0025) { d += len(sub(S[i + 1], S[i])); i++; } return S[i]; };
     const tubes = [];
     for (const sx of [-1, 1]) {
       // two strands a side: one on the front of the aorta beside the midline (35° from the front) and one on its side (75°); below the aorta they run on to the
@@ -78,7 +81,7 @@ export default function abdomenNerves(U, specs) {
       // the plexus, NV-04, in world mm), and runs down onto the front of the aorta
       const smgLow = SMG_LOW[sx < 0 ? 'Right' : 'Left'];
       const join = lerp(front[N], shpEnd(sx), .5);   // a point of the front strand below the aorta: the side strand ends on it, so it has no free end
-      tubes.push({pts: [smgLow, lerp(smgLow, front[0], .5), ...front, join, shpEnd(sx)], r: [.0009, .0008], samples: 44});
+      tubes.push({pts: [smgLow, lerp(smgLow, front[0], .5), ...front, join, shpEnd(sx), shpIn(sx)], r: [.0009, .0008], samples: 46});
       tubes.push({pts: [...side, lerp(side[N], join, .6), join], r: [.0008, .0007], samples: 36});
       // oblique links between the side and the front strand of each side
       for (const i of [1, 3, 5, 7]) tubes.push({pts: [side[i], on((ys[i] + ys[i + 1]) / 2, sx, 55, .0019), front[i + 1]], r: [.0006, .0006], samples: 8});
