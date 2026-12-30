@@ -27,7 +27,7 @@ let failed=0;const ok=(name,pass,info='')=>{if(!pass)failed++;console.log((pass?
   if(!subs.length)await check(lab,`${key}-0`);
   for(const [i,sub] of subs.entries()){await real(btn(sub));await p.waitForTimeout(2000);if(sub!=='肺與胸膜')await check(`${lab} → ${sub}`,`${key}-${i+1}-${i}`);else{await p.waitForTimeout(3000);await p.screenshot({path:`${out}/${label}-${key}-${i+1}-lung.png`});}}
   if(!['abdomen','pelvis'].includes(key)&&!process.env.NOSIDES){for(const side of ['右側']){const sb=btn(side);if(await sb.count()){await real(sb);await p.waitForTimeout(2000);await check(`${lab} ${side}`,`${key}-side-right`);}}}
-  await real(p.locator(+W<768?".title-reset":`${nav} .tab-back`));await p.waitForTimeout(3000);
+  await real(p.locator(`${nav} .tab-back`));await p.waitForTimeout(3000);
  }
  await b.close();console.log(failed?`${failed} check(s) failed`:'all region framings inside the free area');process.exit(failed?1:0);
 })();
