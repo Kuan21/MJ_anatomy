@@ -592,7 +592,17 @@ export function alignEndPiece(end:SkinBinding,endPositions:ArrayLike<number>,mai
     for(const i of vertices){const w=new Map<number,number>(),around=neighbours.get(i),share=around?.size?.5/around.size:0;for(const [f,x] of now.get(i)!)w.set(f,x*(around?.size?.5:1));if(around)for(const u of around)for(const [f,x] of now.get(u)??[])w.set(f,(w.get(f)??0)+x*share);next.set(i,w);}
     now=next;
    }
-   for(const i of vertices){const top=[...now.get(i)!].sort((p,q)=>q[1]-p[1]).slice(0,4),total=top.reduce((sum,x)=>sum+x[1],0)||1;for(let k=0;k<4;k++){end.indices[i*4+k]=top[k]?.[0]??0;end.weights[i*4+k]=top[k]?top[k][1]/total:0;}}
+   for(const i of vertices){
+    let mix=now.get(i)!;
+    // A tube that runs beside its vessel (the thoracodorsal vessels) can part from it further along than the base ring checked above. Where the field is steep (a raised
+    // arm turns a weight difference of a few hundredths between two points a millimetre apart into a centimetre), each vertex is compared with the vessel vertex nearest to it and takes
+    // up to all of that vertex's weights as the two part (0.03 to 0.08 apart, within 3 to 6 mm of the vessel). A vertex that agrees with its vessel keeps exactly what it had.
+    const [j,d]=closest(endPositions[i*3],endPositions[i*3+1],endPositions[i*3+2]),own=new Map<number,number>(),vessel=new Map<number,number>();dense(field,i,own,1);dense(main,j,vessel,1);
+    let apartHere=0;for(const f of new Set([...own.keys(),...vessel.keys()]))apartHere+=Math.abs((own.get(f)??0)-(vessel.get(f)??0));
+    const t=range(apartHere,.03,.08)*(1-range(d,.003,.006));
+    if(t>0){const blended=new Map<number,number>();for(const [f,x] of mix)blended.set(f,x*(1-t));for(const [f,x] of vessel)blended.set(f,(blended.get(f)??0)+x*t);mix=blended;}
+    const top=[...mix].sort((p,q)=>q[1]-p[1]).slice(0,4),total=top.reduce((sum,x)=>sum+x[1],0)||1;for(let k=0;k<4;k++){end.indices[i*4+k]=top[k]?.[0]??0;end.weights[i*4+k]=top[k]?top[k][1]/total:0;}
+   }
    continue;
   }
   // (A solved vessel's tube keeps the centreline field as its weights: they are only the coarse preview shown while a pose is dragged, where the vessel
