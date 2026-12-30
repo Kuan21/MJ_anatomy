@@ -3589,7 +3589,7 @@
    "section": "胸腔／後胸壁",
    "status": "have",
    "via": "exact",
-   "model": "Left ascending lumbar vein",
+   "model": "Right ascending lumbar vein",
    "source": "atlas",
    "kind": "exact",
    "findable": true
