@@ -464,13 +464,13 @@ export function bindTissue(rig:SoftRig,profile:Profile,positions:ArrayLike<numbe
  }
  // The clavicular branch of the thoraco-acromial artery lies along the clavicle: the vertices that touch the bone (4 mm or less) take the clavicle's own frame, fading back to the
  // field of the position over the next 6 mm (the field gives them a share of the humerus, which carried them 4 cm away from the bone at the end of shoulder flexion and abduction).
- // The ends that join the trunk of the artery (1.5 mm or less from it) keep the field the trunk is carried by, and the clavicle's frame comes in over the next 6.5 mm.
+ // The ends that join the trunk of the artery (1.5 mm or less from it) keep the field the trunk is carried by, and the clavicle's frame comes in over the next 28.5 mm (a quicker change stretched the branch's edges more than three times).
  const alongBone=effectiveProfile==='path'?clavicleBranches[name]:undefined;
  if(alongBone){
   const hashed=sourcePositions??positions;let hash=2166136261;for(let i=0;i<hashed.length;i++)hash=Math.imul(hash^Math.round(hashed[i]*1e7),16777619);
   if(alongBone.side!==rig.side||alongBone.vertexCount!==count||alongBone.distance.length!==count||alongBone.fromTrunk.length!==count||alongBone.positionHash!==(hash>>>0))throw new Error('Clavicle branch/source mismatch');
   for(let i=0;i<count;i++){
-   const t=(1-range(alongBone.distance[i],.004,.010))*range(alongBone.fromTrunk[i],.0015,.008);if(t<=0)continue;
+   const t=(1-range(alongBone.distance[i],.004,.010))*range(alongBone.fromTrunk[i],.0015,.03);if(t<=0)continue;
    const raw=new Array(FRAMES.length).fill(0);for(let k=0;k<4;k++)raw[indices[i*4+k]]+=weights[i*4+k]*(1-t);raw[1]+=t;
    const entries=raw.map((w,j)=>({w,j})).filter(x=>x.w>0).sort((a,b)=>b.w-a.w).slice(0,4),sum=entries.reduce((a,e)=>a+e.w,0);
    for(let k=0;k<4;k++){indices[i*4+k]=entries[k]?.j??0;weights[i*4+k]=entries[k]?entries[k].w/sum:0;}
