@@ -175,7 +175,7 @@ export default function lumbosacralPlexus(U) {
       // structures at shared rings, so there is no gap, step or overlap at either joint); it begins as thick as the aortic plexus strand (0.8 mm) and widens to
       // 1.3 mm over 4 mm, and the hypogastric nerve below begins at the same 1.3 mm and narrows to its own 1.15 mm over 6 mm (above the L5/S1 disc, which a 1.3 mm
       // nerve would touch)
-      ...[R, L].map(pts => ({pts, r: [.0013, .0013], samples: 60, sides: 24, flare: [{r: .0008, len: .004}, null]})),
+      ...[R, L].map(pts => ({pts, r: [.0013, .0013], samples: 60, flare: [{r: .0008, len: .004}, null]})),
       ...[-1, 1].map(sx => ({pts: cross(sx), r: [.001, .001], samples: 16, sides: 16, round: [true, true]}))],   // rounded ends and 16 sides: no flat cap or jagged seam where a strand runs into another at a shallow angle
       nerveCard(['Continuation of the aortic plexus below the aortic bifurcation, with the lumbar splanchnic nerves', '腹主動脈分叉以下主動脈叢的延續，並接受腰內臟神經'], ['Lies in front of L5 and the sacral promontory between the common iliac arteries and divides into the right and left hypogastric nerves (schematic model)', '位於 L5 與薦骨岬前方、兩側總髂動脈之間，分為左右下腹神經（示意模型）'], ['Presacral neurectomy for pelvic pain; injured in aortic and rectal surgery (retrograde ejaculation)', '盆腔痛可作薦前神經切除；主動脈與直腸手術損傷可致逆行射精']), {parent: LUMBAR[4], cap: 1e9});   // cap: not simplified (a coarse copy collapses the rounded and narrowed ends into points and steps)
   }
@@ -188,7 +188,12 @@ export default function lumbosacralPlexus(U) {
     const S = shpOut.tubes[k], strand = S.pts, nerve = out.find(s => s.name === `${w} hypogastric nerve`).tubes[0], end = strand[strand.length - 1];
     const u = unit(sub(end, strand[strand.length - 2]));
     const rest = nerve.pts.filter((p, n) => n > 0 && dot(sub(p, end), u) > .0015);
-    nerve.pts = [end, add(end, mul(u, .0008)), ...rest];
+    // a smooth curve (cubic Hermite) from the strand's end, in the strand's direction, to the second of those points, in the direction the path has there; after
+    // it the nerve is straight between its points, as it was built before (one ring a point), so its course past the joint stays as it was
+    const P1 = rest[1], L1 = len(sub(P1, end)), m0 = mul(u, L1), m1 = mul(unit(sub(rest[2], rest[0])), L1), steps = Math.max(4, Math.ceil(L1 / .0004));
+    const head = Array.from({length: steps}, (_, i) => { const t = i / steps, t2 = t * t, t3 = t2 * t;
+      return add(add(mul(end, 2 * t3 - 3 * t2 + 1), mul(m0, t3 - 2 * t2 + t)), add(mul(P1, -2 * t3 + 3 * t2), mul(m1, t3 - t2))); });
+    nerve.pts = [...head, ...rest.slice(1)]; nerve.linear = true;
     chainTubes([S, nerve]);
   }
   return out;

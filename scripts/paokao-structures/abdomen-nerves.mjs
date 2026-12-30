@@ -151,7 +151,8 @@ export default function abdomenNerves(U, specs) {
     // strand's line
     const own = ownPts(t), sp = ownPts(S), s0 = sp[0], u = unit(sub(sp[3], s0)); let e = own.length - 1;
     while (e > 0 && len(sub(own[e], s0)) < .004) e--;
-    t.pts = [...own.slice(0, e + 1), sub(s0, mul(u, .0015)), s0]; delete t.span;
+    t.pts = [...own.slice(0, e + 1), sub(s0, mul(u, .0015)), s0]; delete t.span; t.linear = true;   // it was built with one ring a point: straight between them keeps its course
+    H.linear = true;
     chainTubes([t, S, H]);
   }
 
