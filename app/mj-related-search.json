@@ -915,6 +915,40 @@
    ],
    "reasonZh": "深旋髂動脈由外髂動脈發出，沿髂嵴內側走行，站上沒有單獨繪出動脈，改列它的起源外髂動脈與伴行的深旋髂靜脈。",
    "reasonEn": "The deep circumflex iliac artery arises from the external iliac artery and runs along the inner side of the iliac crest; the site does not draw the artery alone, so its origin, the external iliac artery, and the accompanying deep circumflex iliac vein are listed."
+  },
+  {
+   "en": "Splenic flexure",
+   "zh": "脾曲",
+   "more": [
+    "結腸脾曲",
+    "結腸左曲",
+    "脾彎"
+   ],
+   "targets": [
+    {
+     "id": "extra:organ:Left colic flexure",
+     "name": "Left colic flexure"
+    }
+   ],
+   "reasonZh": "脾曲就是左結腸彎曲：橫結腸轉成降結腸的彎處，貼著脾。",
+   "reasonEn": "The splenic flexure is the left colic flexure: the bend where the transverse colon turns into the descending colon, next to the spleen."
+  },
+  {
+   "en": "Hepatic flexure",
+   "zh": "肝曲",
+   "more": [
+    "結腸肝曲",
+    "結腸右曲",
+    "肝彎"
+   ],
+   "targets": [
+    {
+     "id": "extra:organ:Right colic flexure",
+     "name": "Right colic flexure"
+    }
+   ],
+   "reasonZh": "肝曲就是右結腸彎曲：升結腸轉成橫結腸的彎處，貼著肝。",
+   "reasonEn": "The hepatic flexure is the right colic flexure: the bend where the ascending colon turns into the transverse colon, under the liver."
   }
  ],
  "unmodeled": [
