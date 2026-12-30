@@ -106,7 +106,7 @@ export function createEyeViewer(host: HTMLDivElement, cb: Callbacks) {
   let veil = 0, veilTarget = 0, veilFrom = 0, veilStart = 0;
   let veilIds = new Set<string>();
   const sizeCanvas = () => {
-    const w = host.clientWidth, h = Math.max(host.clientHeight, 1);
+    const w = Math.max(host.clientWidth, 1), h = Math.max(host.clientHeight, 1);
     camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h); invalidate();
   };
   sizeCanvas();
