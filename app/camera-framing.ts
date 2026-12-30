@@ -46,3 +46,10 @@ export function regionFrameBox(focus:Box3,drawn:Box3[],grow=.3,tall=1.8){
  }
  return out;
 }
+
+/** The left panel as a box on the picture, or undefined when it is not on the screen: on a phone it is a drawer and covers the picture only while it is open (class mobile-open), so a closed drawer must not push the framed structure to the right. */
+export const leftPanelRect=(selector:string,width:number):DOMRect|undefined=>{
+ const node=document.querySelector(selector);if(!node)return undefined;
+ if(width<768&&!node.closest('.left-workspace')?.classList.contains('mobile-open'))return undefined;
+ return node.getBoundingClientRect();
+};
