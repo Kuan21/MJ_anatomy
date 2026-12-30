@@ -51,9 +51,9 @@ function insideSoup(soup, p) {
   for (const c of hits.values()) if (c % 2 === 1) return true;
   return false;
 }
-/** Radius (m) of the vessel wall around a point: the faces within 6 mm give a principal axis, and the radius is the RMS distance of their vertices from it; null when too few. For walls that do not close, where the inside test fails. */
+/** Radius (m) of the vessel wall around a point: the vertices within 6 mm (12, then 20 mm for a coarse mesh) give a principal axis, and the radius is the RMS distance of their vertices from it; null when too few. For walls that do not close, where the inside test fails. */
 function localRadius(soup, q) {
-  const pts = []; for (const t of soup.tris) for (const v of t) if (len(sub(v, q)) < .006) pts.push(v);
+  let pts = []; for (const reach of [.006, .012, .02]) { pts = []; for (const t of soup.tris) for (const v of t) if (len(sub(v, q)) < reach) pts.push(v); if (pts.length >= 24) break; }
   if (pts.length < 12) return null;
   const c = pts.reduce((a, v) => add(a, v, 1 / pts.length), [0, 0, 0]), cov = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
   for (const v of pts) { const d = sub(v, c); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) cov[i][j] += d[i] * d[j] / pts.length; }
