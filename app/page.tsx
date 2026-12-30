@@ -638,7 +638,8 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
   <section className={`layers-panel glass ${panel==='layers'?'mobile-open':''}`} aria-label="Anatomical layers">
    <Button variant="ghost" className="mobile-only close-systems" onClick={()=>setPanel(null)} aria-label="Close systems"><X size={18}/></Button>
    <Button variant="ghost" className="mobile-only mobile-tour-again" onClick={()=>{setPanel(null);setWelcome(true);}}>新手導覽</Button>
-   {atlas&&flow.ui&&!phone&&<BloodFlowControls flow={flow} parts={atlas.parts} selected={state.selected} sex={state.sex} moving={flowMoving}/>}
+   {/* while the blood flow plays its choices stand at the top with the controls; otherwise they wait under 更多顯示選項 */}
+   {atlas&&flow.ui&&!phone&&<><BloodFlowPanel flow={flow}/><BloodFlowControls flow={flow} parts={atlas.parts} selected={state.selected} sex={state.sex} moving={flowMoving}/></>}
    {teach&&<TeachingLegend ui={teach} groups={teachGroups} onChange={setTeach} onExit={leaveTeaching}/>}
    {!teach&&<div className="system-list">
     {primarySystems.filter(s=>MAIN_SYSTEMS.includes(s.id)).map(renderSystem)}
@@ -673,7 +674,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
       <Button variant="ghost" className="detail-link" aria-haspopup="dialog" aria-expanded={hubOpen} onClick={()=>{setPanel(null);setHubOpen(true);}} aria-label="開啟詳細模式入口" title="詳細模式：心、腦、眼、耳等器官"><LayoutGrid size={16}/><span>詳細模式</span></Button>
       <Button variant="ghost" className="hover-toggle" aria-pressed={hoverLabels} onClick={toggleHoverLabels} aria-label="主動跟隨 Hover labels" title="主動跟隨 Hover labels：滑鼠移到構造上時顯示名稱"><Tag size={16}/><span>主動跟隨 Hover labels</span></Button>
      </div>
-   {atlas&&!teach&&<BloodFlowPanel flow={flow} onPick={()=>setPanel(null)}/>}
+   {atlas&&!teach&&(!flow.ui||phone)&&<BloodFlowPanel flow={flow} onPick={()=>setPanel(null)}/>}
    {topRegion==='head'&&atlas&&<TeachingBar active={teach?.mode??null} onPick={pickTeaching}/>}
      {!teach&&<div className="system-list system-list-more">{primarySystems.filter(s=>!MAIN_SYSTEMS.includes(s.id)).map(renderSystem)}</div>}
      {((state.hiddenParts?.length??0)+(state.hiddenNerves?.length??0))>0&&<details className="hidden-structures"><summary>Hidden structures｜已隱藏 <span>{state.hiddenParts?.length}</span></summary>{breastIds.some(id=>(state.hiddenParts??[]).includes(id))&&<p className="hidden-note">開啟時預設隱藏乳房構造；按「顯示已隱藏」即可顯示。</p>}<div>{(state.hiddenParts??[]).slice(0,24).map(id=>{const hp=profileForPart(id);return <Button variant="ghost" key={id} onClick={()=>restorePart(id)}><span>{hp?.english??parts.get(id)?.name??id}{hp?.chinese&&<small>{hp.chinese}</small>}</span><Undo2 size={13}/></Button>})}</div></details>}
