@@ -112,7 +112,7 @@ export function bridgeFrom(down, soup, {hint, back, through, side = true, depthA
 
 /** Round tube along a bridge path: the start radius at the vessel, 0.86 of it at the wall. */
 export function bridgeGeometry(b, samples) {
-  const length = b.path.slice(1).reduce((a, q, k) => a + len(sub(q, b.path[k])), 0), s = samples ?? Math.max(24, Math.ceil(length * 1e3 / 1.2 / (b.path.length - 1)) * (b.path.length - 1));
+  const length = b.path.slice(1).reduce((a, q, k) => a + len(sub(q, b.path[k])), 0), s = samples ?? Math.max(2 * (b.path.length - 1), Math.ceil(length * 1e3 / 1.2 / (b.path.length - 1)) * (b.path.length - 1));
   return tube(b.path, b.radius * .96, b.radius * .86, s, SIDES);
 }
 
