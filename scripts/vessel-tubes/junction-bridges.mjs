@@ -123,7 +123,7 @@ export function bridgeFrom(down, soup, {hint, back, through, side = true, depthA
   const best = cands[0]; if (!best) return null;
   const {center, dir, radius, hit} = best, n = normalOf(soup.tris[hit.tri]);
   // join just inside the wall: from the side the bridge comes from (the normal that faces the start), by about half the radius
-  const sideSign = dot(n, sub(center, hit.q)) >= 0 ? 1 : -1, inward = n.map(v => -v * sideSign), buried = through === undefined ? buryEnd(soup, hit.q, inward, radius, Math.min(.0015 + radius * .8, .004)) : null, rU = buried ? null : localRadius(soup, hit.q), depth = through ?? buried?.depth ?? (rU ? Math.max(.0006, Math.min(Math.min(.0015 + radius * .8, .004), .8 * rU)) : Math.min(.0015 + radius * .8, .004, .0012 + radius * .3)), endScale = through === undefined ? (buried?.scale ?? (rU ? Math.max(.3, Math.min(.86, .45 * rU / radius)) : .35)) : .86, to = add(hit.q, inward, depth);
+  const sideSign = dot(n, sub(center, hit.q)) >= 0 ? 1 : -1, inward = n.map(v => -v * sideSign), buried = through === undefined ? buryEnd(soup, hit.q, inward, radius, Math.min(.0025 + radius * .8, .004)) : null, rU = buried ? null : localRadius(soup, hit.q), depth = through ?? buried?.depth ?? (rU ? Math.max(.0006, Math.min(Math.min(.0015 + radius * .8, .004), .8 * rU)) : Math.min(.0015 + radius * .8, .004, .0012 + radius * .3)), endScale = through === undefined ? (buried?.scale ?? (rU ? Math.max(.3, Math.min(.86, .45 * rU / radius)) : .35)) : .86, to = add(hit.q, inward, depth);
   const backBy = back ?? (best.kind === 'side' ? 0 : Math.max(.003, radius * .8));
   // tangents that point away from the chord (the end faces away from the wall, or the wall normal points back) would make the curve loop: they are blended toward the chord
   const chord0 = unit(sub(to, center)), blend = v => dot(v, chord0) > .3 ? v : unit(v.map((x, i) => x * .3 + chord0[i] * .7)), arrive = blend(unit(inward)), dir0 = blend(dir);
@@ -152,8 +152,8 @@ export function bridgeFrom(down, soup, {hint, back, through, side = true, depthA
 
 /** Round tube along a bridge path: the start radius at the vessel, 0.86 of it at the wall. */
 export function bridgeGeometry(b, samples) {
-  const length = b.path.slice(1).reduce((a, q, k) => a + len(sub(q, b.path[k])), 0), s = samples ?? Math.max(2 * (b.path.length - 1), Math.ceil(length * 1e3 / 1.2 / (b.path.length - 1)) * (b.path.length - 1));
-  return tube(b.path, b.radius * .75, b.radius * (b.endScale ?? .86), s, SIDES);
+  const length = b.path.slice(1).reduce((a, q, k) => a + len(sub(q, b.path[k])), 0), s = samples ?? Math.max(2 * (b.path.length - 1), Math.ceil(length * 1e3 / (b.spacingMm ?? 1.2) / (b.path.length - 1)) * (b.path.length - 1));
+  return tube(b.path, b.radius * .9, b.radius * (b.endScale ?? .86), s, SIDES);
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -173,7 +173,8 @@ const meshUnion = list => { const pos = [], idx = []; for (const m of list) { co
  */
 export function planJunctions({pairs, selfs, meshesOf, V, overrides = {}, chains = [], clear = path => path, depthAt, obstacleDepth}) {
   const out = [], notes = [];
-  const add1 = (name, b, label, owners) => { const path = dedupe(clear(b.path, b.radius)), geometry = bridgeGeometry({...b, path}); out.push({dbg: {depthMm: +(b.depth * 1e3).toFixed(2), endScale: +b.endScale.toFixed(2), rUmm: b.rU ? +(b.rU * 1e3).toFixed(2) : null}, buried: b.buried, id: b.mesh, trunkId: owners?.length ? owners.reduce((best, m) => { let d = Infinity; for (let i = 0; i < m.pos.length; i += 3) d = Math.min(d, Math.hypot(m.pos[i] - b.to[0], m.pos[i + 1] - b.to[1], m.pos[i + 2] - b.to[2])); return !best || d < best.d ? {d, id: m.id} : best; }, null).id : b.hit.owner, name, geometry, path, tip: b.tip, kind: b.kind, gapMm: b.gapMm, label, radiusMm: +(b.radius * 1e3).toFixed(2), to: b.to}); return geometry; };
+  const ivcIds = new Set(meshesOf('Inferior vena cava').map(m => m.id));   // a bridge into the vena cava is sampled every 0.6 mm: its wall-crossing rings stay a small share of the vertices that touch the cava (scripts/test-ivc-shift.mjs lets 5 % of them be left behind when the cava's back wall moves forward)
+  const add1 = (name, b, label, owners) => { const path = dedupe(clear(b.path, b.radius)), geometry = bridgeGeometry({...b, path, spacingMm: ivcIds.has(b.hit.owner) ? .6 : 1.2}); out.push({dbg: {depthMm: +(b.depth * 1e3).toFixed(2), endScale: +b.endScale.toFixed(2), rUmm: b.rU ? +(b.rU * 1e3).toFixed(2) : null}, buried: b.buried, id: b.mesh, trunkId: owners?.length ? owners.reduce((best, m) => { let d = Infinity; for (let i = 0; i < m.pos.length; i += 3) d = Math.min(d, Math.hypot(m.pos[i] - b.to[0], m.pos[i + 1] - b.to[1], m.pos[i + 2] - b.to[2])); return !best || d < best.d ? {d, id: m.id} : best; }, null).id : b.hit.owner, name, geometry, path, tip: b.tip, kind: b.kind, gapMm: b.gapMm, label, radiusMm: +(b.radius * 1e3).toFixed(2), to: b.to}); return geometry; };
   for (const {from, to} of pairs) {
     const {branch, trunk} = rolesOf(V, from, to), B = meshesOf(branch), T = meshesOf(trunk), label = `${from} > ${to}`;
     if (!B.length || !T.length) { notes.push(`${label}: no mesh`); continue; }

@@ -17,15 +17,15 @@
 | Trunk of right hepatic artery→Caudate lobe branch of right hepatic artery | 5.7 | 腹部（肝） | 補接（縫隙 < 10 mm） | 已補接（腹部斷口，連接管） |
 | Tributary of middle hepatic vein→Middle hepatic vein | 7 | 腹部（肝） | 補接（縫隙 < 10 mm） | 已補接（腹部斷口，連接管） |
 | Lumbar vein→Inferior vena cava | 7.9 | 腹部（後腹壁） | 補接（縫隙 < 10 mm） | 已補接（腹部斷口，連接管） |
-| Left ascending lumbar vein→Left common iliac vein | 8.4 | 腹部／骨盆 | 補接（縫隙 < 10 mm） | 未補接：靜脈上的端點位在第四腰椎椎間盤內，連接管起點必定穿入骨頭（穩定度檢查會多一筆新穿骨），需先重建該靜脈 |
+| Left ascending lumbar vein→Left common iliac vein | 8.4 | 腹部／骨盆 | 補接（縫隙 < 10 mm） | 已補接（腹部斷口，連接管） |
 | Left lobe branch of left hepatic artery→Medial inferior segmental hepatic artery | 10.4 | 腹部（肝） | 重建中心線（縫隙 ≥ 10 mm） | 已補接（腹部斷口，連接管） |
 | Right lobe branch of right hepatic artery→Posterior inferior segmental hepatic artery | 12.7 | 腹部（肝） | 重建中心線（縫隙 ≥ 10 mm） | 已補接（腹部斷口，連接管） |
-| Right renal artery→Right inferior suprarenal artery | 19.5 | 腹部（腎、腎上腺） | 重建中心線（縫隙 ≥ 10 mm） | 已補接（腹部斷口，連接管） |
+| Right renal artery→Right inferior suprarenal artery | 19.5 | 腹部（腎、腎上腺） | 重建中心線（縫隙 ≥ 10 mm） | 已接上（腹部斷口：它其實貼著右腎動脈幹，血流走向資料改成接腎動脈幹，沒有加連接管） |
 | Left uterine vein→Left internal iliac vein | 21.7 | 骨盆 | 重建中心線（縫隙 ≥ 10 mm） | 已補接（腹部斷口，連接管） |
 | Trunk of left hepatic artery→Left lobe branch of left hepatic artery | 24.8 | 腹部（肝） | 重建中心線（縫隙 ≥ 10 mm） | 已補接（腹部斷口，連接管） |
 | Right uterine vein→Right internal iliac vein | 25.3 | 骨盆 | 重建中心線（縫隙 ≥ 10 mm） | 已補接（腹部斷口，連接管） |
 | Ileocolic artery→Appendicular artery | 26.7 | 腹部（腸） | 重建中心線（縫隙 ≥ 10 mm） | 已補接（腹部斷口，連接管） |
-| Right ascending lumbar vein→Right common iliac vein | 28.2 | 腹部／骨盆 | 重建中心線（縫隙 ≥ 10 mm） | 已補接（腹部斷口，連接管） |
+| Right ascending lumbar vein→Right common iliac vein | 28.2 | 腹部／骨盆 | 重建中心線（縫隙 ≥ 10 mm） | 未補接：連接管（約 29 mm）貼著腰椎，穿骨超過穩定度檢查容許的 2 mm，補了會多出新的穿骨項目；需先重建該靜脈 |
 | Left lobe branch of left hepatic artery→Lateral superior segmental hepatic artery | 28.9 | 腹部（肝） | 重建中心線（縫隙 ≥ 10 mm） | 已補接（腹部斷口，連接管） |
 | Left lobe branch of left hepatic artery→Lateral inferior segmental hepatic artery | 30.3 | 腹部（肝） | 重建中心線（縫隙 ≥ 10 mm） | 已補接（腹部斷口，連接管） |
 | Trunk of right hepatic artery→Right lobe branch of right hepatic artery | 30.2 | 腹部（肝） | 重建中心線（縫隙 ≥ 10 mm） | 已補接（腹部斷口，連接管） |
@@ -65,4 +65,4 @@
 
 未開始｜進行中（PR 編號）｜已補接（PR 編號）。每次補接 PR 合併後更新對應列。
 
-腹部斷口（2026-12-29，`scripts/vessel-tubes/junction-bridges.mjs`）：34 處中 32 處已補接，血流走向的開放接口由 34 降為 2；兩處未補接的原因寫在各列。補接用的是從血管自己的端點（或根部側面）出發、終點進入另一條血管管壁內的圓管（12 邊，管徑隨端點），歸屬於分支血管的 `<編號>-END`。清單來源是 `scripts/vessel-tubes/junction-pairs.json`。
+腹部斷口（2026-12-29，`scripts/vessel-tubes/junction-bridges.mjs`）：34 處中 32 處已補接（右腰升靜脈→右髂總靜脈與腰靜脈 3 段未補），血流走向的開放接口由 34 降為 2；兩處未補接的原因寫在各列。補接用的是從血管自己的端點（或根部側面）出發、終點進入另一條血管管壁內的圓管（12 邊，管徑隨端點），歸屬於分支血管的 `<編號>-END`。清單來源是 `scripts/vessel-tubes/junction-pairs.json`。

@@ -108,9 +108,9 @@
 
 ## 腹部 → 後腹壁（腎、大血管）
 
-225 個網格，79 個名稱；內部視圖中 24 個骨骼半透明。
+224 個網格，79 個名稱；內部視圖中 24 個骨骼半透明。
 
-- **動脈**（22）：Abdominal aorta；Anterior division of renal artery ×13；anterior segmental artery ×2；common iliac artery ×2；Descending aorta；Esophageal branch of inferior phrenic artery；iliolumbar artery ×2；inferior phrenic artery ×17；Inferior segmental branch of renal artery ×4；inferior suprarenal artery ×3；Lumbar artery ×2；Median sacral artery；middle suprarenal artery ×2；ovarian artery ×2；Posterior division of renal artery ×8；Posterior segmental branch of renal artery ×6；renal artery ×3；superior phrenic artery ×2；Superior segmental branch of renal artery ×3；testicular artery ×4；Trunk of renal artery ×2；Ureteric segment of renal artery ×4
+- **動脈**（22）：Abdominal aorta；Anterior division of renal artery ×13；anterior segmental artery ×2；common iliac artery ×2；Descending aorta；Esophageal branch of inferior phrenic artery；iliolumbar artery ×2；inferior phrenic artery ×17；Inferior segmental branch of renal artery ×4；inferior suprarenal artery ×3；Lumbar artery ×2；Median sacral artery；middle suprarenal artery ×2；ovarian artery ×2；Posterior division of renal artery ×8；Posterior segmental branch of renal artery ×6；renal artery ×2；superior phrenic artery ×2；Superior segmental branch of renal artery ×3；testicular artery ×4；Trunk of renal artery ×2；Ureteric segment of renal artery ×4
 - **結締組織**（1）：Aortic hiatus
 - **內分泌**（1）：adrenal gland ×2
 - **淋巴**（1）：Thoracic duct
@@ -120,7 +120,7 @@
 - **骨**（18）：eighth rib ×2；eleventh rib ×2；Fifth lumbar vertebra；First lumbar vertebra；Fourth lumbar vertebra；Intervertebral disk of fifth lumbar vertebra；Intervertebral disk of first lumbar vertebra；Intervertebral disk of fourth lumbar vertebra；Intervertebral disk of second lumbar vertebra；Intervertebral disk of third lumbar vertebra；Median sacral crest ×3；ninth rib ×2；Second lumbar vertebra；seventh costal cartilage ×2；seventh rib ×2；tenth rib ×2；Third lumbar vertebra；twelfth rib ×2
 - **肌腱**（1）：tendon of iliopsoas ×4
 - **泌尿**（5）：Interureteric crest ×2；kidney ×2；ureter ×4；ureteric orifice ×4；ureterovesical junction ×8
-- **靜脈**（12）：ascending lumbar vein ×6；common iliac vein ×2；iliolumbar vein ×4；Inferior phrenic vein ×6；Inferior vena cava ×3；Lumbar vein ×4；Median sacral vein ×2；ovarian vein ×2；renal vein ×6；Superior phrenic vein ×8；suprarenal vein ×2；testicular vein ×3
+- **靜脈**（12）：ascending lumbar vein ×5；common iliac vein ×3；iliolumbar vein ×4；Inferior phrenic vein ×6；Inferior vena cava ×3；Lumbar vein ×4；Median sacral vein ×2；ovarian vein ×2；renal vein ×6；Superior phrenic vein ×8；suprarenal vein ×2；testicular vein ×3
 
 ## 骨盆與會陰 → 骨盆器官
 
