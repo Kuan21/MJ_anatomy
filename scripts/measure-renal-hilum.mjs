@@ -38,7 +38,6 @@ export function bandZ(side, role, lo, hi, apply) {
       if (u < lo || u >= hi || Math.abs(y - s.y) > 20) continue;
       if (role === 'pelvis' && y < M.PELVIS_Y[1]) continue;
       if (role === 'artery' && /segmental|suprarenal|Ureteric/.test(byId.get(id.replace(/-END$/, '')).name)) continue;
-      if (role === 'artery' && id === 'FJ2038-END') continue;   // the connector that joins the right inferior suprarenal artery to the renal artery trunk (scripts/vessel-tubes/junction-bridges.mjs) is a piece of the suprarenal artery's joint, filed under the renal artery for the flow table; like the suprarenal vessels themselves it is not the main artery
       zs.push(pos[i + 2] * 1e3);
     }
   }

@@ -38,17 +38,28 @@ export class Soup {
 const dedupe = P => P.filter((q, i) => i === 0 || len(sub(q, P[i - 1])) > 1e-5);
 const normalOf = t => { const u = sub(t[1], t[0]), v = sub(t[2], t[0]), n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; return unit(n); };
 
-/** Parity test: is the point inside the closed meshes of the soup (a ray along a fixed odd direction crosses their faces an odd number of times)? */
+/** Is the point inside one of the closed meshes of the soup? Parity test per mesh (a ray along a fixed odd direction crosses the faces of a mesh an odd number of times from inside); the meshes of two vessels that overlap are tested one by one. */
 function insideSoup(soup, p) {
-  const d = unit([.8231, .3217, .4673]); let hits = 0;
-  for (const t of soup.tris) {
-    const e1 = sub(t[1], t[0]), e2 = sub(t[2], t[0]), h = [d[1] * e2[2] - d[2] * e2[1], d[2] * e2[0] - d[0] * e2[2], d[0] * e2[1] - d[1] * e2[0]], a = dot(e1, h);
+  const d = unit([.8231, .3217, .4673]), hits = new Map();
+  for (let n = 0; n < soup.tris.length; n++) {
+    const t = soup.tris[n], e1 = sub(t[1], t[0]), e2 = sub(t[2], t[0]), h = [d[1] * e2[2] - d[2] * e2[1], d[2] * e2[0] - d[0] * e2[2], d[0] * e2[1] - d[1] * e2[0]], a = dot(e1, h);
     if (Math.abs(a) < 1e-14) continue;
     const f = 1 / a, sv = sub(p, t[0]), u = f * dot(sv, h); if (u < 0 || u > 1) continue;
     const q = [sv[1] * e1[2] - sv[2] * e1[1], sv[2] * e1[0] - sv[0] * e1[2], sv[0] * e1[1] - sv[1] * e1[0]], v = f * dot(d, q); if (v < 0 || u + v > 1) continue;
-    if (f * dot(e2, q) > 1e-9) hits++;
+    if (f * dot(e2, q) > 1e-9) hits.set(soup.owner[n], (hits.get(soup.owner[n]) ?? 0) + 1);
   }
-  return hits % 2 === 1;
+  for (const c of hits.values()) if (c % 2 === 1) return true;
+  return false;
+}
+/** Radius (m) of the vessel wall around a point: the faces within 6 mm give a principal axis, and the radius is the RMS distance of their vertices from it; null when too few. For walls that do not close, where the inside test fails. */
+function localRadius(soup, q) {
+  const pts = []; for (const t of soup.tris) for (const v of t) if (len(sub(v, q)) < .006) pts.push(v);
+  if (pts.length < 12) return null;
+  const c = pts.reduce((a, v) => add(a, v, 1 / pts.length), [0, 0, 0]), cov = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+  for (const v of pts) { const d = sub(v, c); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) cov[i][j] += d[i] * d[j] / pts.length; }
+  let axis = unit([1, .37, .21]); for (let k = 0; k < 24; k++) axis = unit([0, 1, 2].map(i => cov[i][0] * axis[0] + cov[i][1] * axis[1] + cov[i][2] * axis[2]));
+  let r2 = 0; for (const v of pts) { const d = sub(v, c), along = dot(d, axis); r2 += (dot(d, d) - along * along) / pts.length; }
+  return Math.sqrt(r2);
 }
 /** The far end of a bridge must lie wholly inside the vessel it joins, or its end cap shows as a bump on the wall: the deepest entry (down to 0.5 mm) and the widest end radius (down to 0.3 of the start) whose end ring and centre are all inside. */
 function buryEnd(soup, q, inward, radius, depth0) {
@@ -112,31 +123,37 @@ export function bridgeFrom(down, soup, {hint, back, through, side = true, depthA
   const best = cands[0]; if (!best) return null;
   const {center, dir, radius, hit} = best, n = normalOf(soup.tris[hit.tri]);
   // join just inside the wall: from the side the bridge comes from (the normal that faces the start), by about half the radius
-  const sideSign = dot(n, sub(center, hit.q)) >= 0 ? 1 : -1, inward = n.map(v => -v * sideSign), buried = through === undefined ? buryEnd(soup, hit.q, inward, radius, Math.min(.0015 + radius * .8, .004)) : null, depth = through ?? buried?.depth ?? Math.min(.0015 + radius * .8, .004, .0012 + radius * .3), endScale = through === undefined ? (buried?.scale ?? .35) : .86, to = add(hit.q, inward, depth);
-  const backBy = back ?? (best.kind === 'side' ? 0 : Math.max(.0008, radius * .3)), arrive = unit(inward);
-  let path = bridgePath(center, dir, to, arrive, {n: 9, back: backBy, over: 0});
+  const sideSign = dot(n, sub(center, hit.q)) >= 0 ? 1 : -1, inward = n.map(v => -v * sideSign), buried = through === undefined ? buryEnd(soup, hit.q, inward, radius, Math.min(.0015 + radius * .8, .004)) : null, rU = buried ? null : localRadius(soup, hit.q), depth = through ?? buried?.depth ?? (rU ? Math.max(.0006, Math.min(Math.min(.0015 + radius * .8, .004), .8 * rU)) : Math.min(.0015 + radius * .8, .004, .0012 + radius * .3)), endScale = through === undefined ? (buried?.scale ?? (rU ? Math.max(.3, Math.min(.86, .45 * rU / radius)) : .35)) : .86, to = add(hit.q, inward, depth);
+  const backBy = back ?? (best.kind === 'side' ? 0 : Math.max(.003, radius * .8));
+  // tangents that point away from the chord (the end faces away from the wall, or the wall normal points back) would make the curve loop: they are blended toward the chord
+  const chord0 = unit(sub(to, center)), blend = v => dot(v, chord0) > .3 ? v : unit(v.map((x, i) => x * .3 + chord0[i] * .7)), arrive = blend(unit(inward)), dir0 = blend(dir);
+  let path = bridgePath(center, dir0, to, arrive, {n: 9, back: backBy, over: 0});
   // a bridge that runs through a bone goes round it: the middle of the path is moved (forward, back, sideways, up, down; as little as possible) until the whole tube is clear
   if (depthAt || obstacleDepth) {
-    const worst = P => { let w = Infinity; const free = Math.min(.004, len(sub(to, center)) / 4); for (const q of P) { if (len(sub(q, center)) < free || len(sub(q, to)) < free) continue; w = Math.min(w, depthAt ? depthAt(q) - radius : Infinity); if (obstacleDepth) w = Math.min(w, obstacleDepth(q, skip) + .0004); } return w; };
-    if (worst(path) < .0004) {
-      const mid = [0, 1, 2].map(a => (center[a] + to[a]) / 2), chord = unit(sub(to, center)); let found = null;
-      const axes = [[0, 0, 1], [0, 0, -1], [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0]];
-      for (let off = .002; off <= .04 && !found; off += .002) for (const ax of axes) {
+    // bone and big vessels apart: a path that only crosses big vessels (they overlap in the source meshes) may only bend a little, and never loop; one that runs through bone may go round it
+    const worst = (P, bone, obs) => { let w = Infinity; const free = Math.min(.004, len(sub(to, center)) / 4); for (const q of P) { if (len(sub(q, center)) < free || len(sub(q, to)) < free) continue; if (bone && depthAt) w = Math.min(w, depthAt(q) - radius); if (obs && obstacleDepth) w = Math.min(w, obstacleDepth(q, skip) + .0004); } return w; };
+    const lengthOf = P => P.slice(1).reduce((a, q, k) => a + len(sub(q, P[k])), 0), chordLen = len(sub(to, center));
+    const boneBad = worst(path, true, false) < .0004, anyBad = worst(path, true, true) < .0004;
+    if (anyBad) {
+      const mid = [0, 1, 2].map(a => (center[a] + to[a]) / 2); let found = null;
+      const axes = [[0, 0, 1], [0, 0, -1], [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0]], maxOff = boneBad ? .04 : .006, maxLen = boneBad ? 2.2 : 1.25;
+      for (let off = .002; off <= maxOff && !found; off += .002) for (const ax of axes) {
         const via = add(mid, ax, off), c1 = unit(sub(via, center)), c2 = unit(sub(to, via)), tang = unit(c1.map((v, i) => v + c2[i]));
-        const cand = [...bridgePath(center, dir, via, tang, {n: 13, back: backBy, over: 0}).slice(0, -1), ...bridgePath(via, tang, to, arrive, {n: 13, back: 0, over: 0}).slice(1)];
-        const w = worst(cand); if (w >= .0004 && (!found || off < found.off)) found = {off, cand};
+        const cand = [...bridgePath(center, dir0, via, tang, {n: 13, back: backBy, over: 0}).slice(0, -1), ...bridgePath(via, tang, to, arrive, {n: 13, back: 0, over: 0}).slice(1)];
+        if (lengthOf(cand) > maxLen * chordLen + .003) continue;
+        const w = worst(cand, true, boneBad || true); if (w >= .0004 && (!found || off < found.off)) found = {off, cand};
       }
       if (found) path = found.cand;
     }
   }
   path = dedupe(path);
-  return {kind: best.kind, buried: !!buried, center, dir, radius, endScale, to, hit, align: best.align, gapMm: +(len(sub(hit.q, center)) * 1e3).toFixed(1), path, mesh: best.mesh, tip: best.tip};
+  return {kind: best.kind, depth, rU, buried: !!buried, center, dir, radius, endScale, to, hit, align: best.align, gapMm: +(len(sub(hit.q, center)) * 1e3).toFixed(1), path, mesh: best.mesh, tip: best.tip};
 }
 
 /** Round tube along a bridge path: the start radius at the vessel, 0.86 of it at the wall. */
 export function bridgeGeometry(b, samples) {
   const length = b.path.slice(1).reduce((a, q, k) => a + len(sub(q, b.path[k])), 0), s = samples ?? Math.max(2 * (b.path.length - 1), Math.ceil(length * 1e3 / 1.2 / (b.path.length - 1)) * (b.path.length - 1));
-  return tube(b.path, b.radius * .96, b.radius * (b.endScale ?? .86), s, SIDES);
+  return tube(b.path, b.radius * .75, b.radius * (b.endScale ?? .86), s, SIDES);
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -156,7 +173,7 @@ const meshUnion = list => { const pos = [], idx = []; for (const m of list) { co
  */
 export function planJunctions({pairs, selfs, meshesOf, V, overrides = {}, chains = [], clear = path => path, depthAt, obstacleDepth}) {
   const out = [], notes = [];
-  const add1 = (name, b, label, owners) => { const path = dedupe(clear(b.path, b.radius)), geometry = bridgeGeometry({...b, path}); out.push({buried: b.buried, id: b.mesh, trunkId: owners?.length ? owners.reduce((best, m) => { let d = Infinity; for (let i = 0; i < m.pos.length; i += 3) d = Math.min(d, Math.hypot(m.pos[i] - b.to[0], m.pos[i + 1] - b.to[1], m.pos[i + 2] - b.to[2])); return !best || d < best.d ? {d, id: m.id} : best; }, null).id : b.hit.owner, name, geometry, path, tip: b.tip, kind: b.kind, gapMm: b.gapMm, label, radiusMm: +(b.radius * 1e3).toFixed(2), to: b.to}); return geometry; };
+  const add1 = (name, b, label, owners) => { const path = dedupe(clear(b.path, b.radius)), geometry = bridgeGeometry({...b, path}); out.push({dbg: {depthMm: +(b.depth * 1e3).toFixed(2), endScale: +b.endScale.toFixed(2), rUmm: b.rU ? +(b.rU * 1e3).toFixed(2) : null}, buried: b.buried, id: b.mesh, trunkId: owners?.length ? owners.reduce((best, m) => { let d = Infinity; for (let i = 0; i < m.pos.length; i += 3) d = Math.min(d, Math.hypot(m.pos[i] - b.to[0], m.pos[i + 1] - b.to[1], m.pos[i + 2] - b.to[2])); return !best || d < best.d ? {d, id: m.id} : best; }, null).id : b.hit.owner, name, geometry, path, tip: b.tip, kind: b.kind, gapMm: b.gapMm, label, radiusMm: +(b.radius * 1e3).toFixed(2), to: b.to}); return geometry; };
   for (const {from, to} of pairs) {
     const {branch, trunk} = rolesOf(V, from, to), B = meshesOf(branch), T = meshesOf(trunk), label = `${from} > ${to}`;
     if (!B.length || !T.length) { notes.push(`${label}: no mesh`); continue; }
