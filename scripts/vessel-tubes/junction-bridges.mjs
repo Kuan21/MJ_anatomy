@@ -65,7 +65,7 @@ const minDist = (a, soup, max = .05) => { let m = Infinity; for (let i = 0; i < 
  *   side  the vessel's wall point nearest to the wall: the bridge starts on the vessel's own axis there and leaves it sideways, like the root of a small branch
  * Returns {center, dir, radius, to, hit, kind, align, gapMm, path, mesh} or null. `hint` {at: [x,y,z] mm}: prefer the start nearest to that place.
  */
-export function bridgeFrom(down, soup, {hint, back, through, side = true, depthAt} = {}) {
+export function bridgeFrom(down, soup, {hint, back, through, side = true, depthAt, obstacleDepth, skip} = {}) {
   const cands = [];
   for (const m of down) {
     const ends = openEnds(m);
@@ -93,8 +93,8 @@ export function bridgeFrom(down, soup, {hint, back, through, side = true, depthA
   const backBy = back ?? (best.kind === 'side' ? 0 : Math.max(.0008, radius * .3)), arrive = unit(inward);
   let path = bridgePath(center, dir, to, arrive, {n: 9, back: backBy, over: 0});
   // a bridge that runs through a bone goes round it: the middle of the path is moved (forward, back, sideways, up, down; as little as possible) until the whole tube is clear
-  if (depthAt) {
-    const worst = P => { let w = Infinity; const free = Math.min(.004, len(sub(to, center)) / 4); for (const q of P) { if (len(sub(q, center)) < free || len(sub(q, to)) < free) continue; w = Math.min(w, depthAt(q) - radius); } return w; };
+  if (depthAt || obstacleDepth) {
+    const worst = P => { let w = Infinity; const free = Math.min(.004, len(sub(to, center)) / 4); for (const q of P) { if (len(sub(q, center)) < free || len(sub(q, to)) < free) continue; w = Math.min(w, depthAt ? depthAt(q) - radius : Infinity); if (obstacleDepth) w = Math.min(w, obstacleDepth(q, skip) + .0004); } return w; };
     if (worst(path) < .0004) {
       const mid = [0, 1, 2].map(a => (center[a] + to[a]) / 2), chord = unit(sub(to, center)); let found = null;
       const axes = [[0, 0, 1], [0, 0, -1], [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0]];
@@ -131,15 +131,15 @@ const meshUnion = list => { const pos = [], idx = []; for (const m of list) { co
  * pairs [{from, to}] (blood-flow gaps between two vessels) and selfs [name] (vessels with loose pieces); `meshesOf(name)` gives [{id, pos, idx}] in the space the blood-flow table measures (hilum / vena cava shifts applied);
  * V is the Map name -> vessel of scripts/blood-flow/data/*.json. Returns [{id, name, geometry, tip, kind, gapMm, from, to}] (geometry in measured space; the caller maps it back).
  */
-export function planJunctions({pairs, selfs, meshesOf, V, overrides = {}, chains = [], clear = path => path, depthAt}) {
+export function planJunctions({pairs, selfs, meshesOf, V, overrides = {}, chains = [], clear = path => path, depthAt, obstacleDepth}) {
   const out = [], notes = [];
-  const add1 = (name, b, label) => { const path = dedupe(clear(b.path, b.radius)), geometry = bridgeGeometry({...b, path}); out.push({id: b.mesh, trunkId: b.hit.owner, name, geometry, path, tip: b.tip, kind: b.kind, gapMm: b.gapMm, label, radiusMm: +(b.radius * 1e3).toFixed(2), to: b.to}); return geometry; };
+  const add1 = (name, b, label, owners) => { const path = dedupe(clear(b.path, b.radius)), geometry = bridgeGeometry({...b, path}); out.push({id: b.mesh, trunkId: owners?.length ? owners.reduce((best, m) => { let d = Infinity; for (let i = 0; i < m.pos.length; i += 3) d = Math.min(d, Math.hypot(m.pos[i] - b.to[0], m.pos[i + 1] - b.to[1], m.pos[i + 2] - b.to[2])); return !best || d < best.d ? {d, id: m.id} : best; }, null).id : b.hit.owner, name, geometry, path, tip: b.tip, kind: b.kind, gapMm: b.gapMm, label, radiusMm: +(b.radius * 1e3).toFixed(2), to: b.to}); return geometry; };
   for (const {from, to} of pairs) {
     const {branch, trunk} = rolesOf(V, from, to), B = meshesOf(branch), T = meshesOf(trunk), label = `${from} > ${to}`;
     if (!B.length || !T.length) { notes.push(`${label}: no mesh`); continue; }
-    const b = bridgeFrom(B, new Soup(T), {...overrides[label], depthAt});
+    const extra = (overrides[label]?.alsoTo ?? []).flatMap(meshesOf), b = bridgeFrom(B, new Soup([...T, ...extra]), {...overrides[label], depthAt, obstacleDepth, skip: new Set([...B, ...T, ...extra].map(m => m.id))});
     if (!b) { notes.push(`${label}: no bridge found`); continue; }
-    add1(branch, b, label);
+    add1(branch, b, label, T);
   }
   for (const name of selfs) {
     const chain = spreads(V.get(name)) || chains.includes(name), all = meshesOf(name), shs = all.flatMap(shells).filter(s => s.idx.length >= SHELL_MIN_TRIANGLES * 3), v = V.get(name), named = (spreads(v) ? v.upstream : v.downstream).filter(n => n !== name);   // the side the blood-flow table roots a vessel on: a branch on its upstream vessel, a tributary on the vessel it drains into
@@ -157,7 +157,7 @@ export function planJunctions({pairs, selfs, meshesOf, V, overrides = {}, chains
     while (loose.length) {
       let best = null;
       for (let i = 0; i < loose.length; i++) {
-        const targets = chain ? [...attached, ...neigh] : neigh, b = bridgeFrom(loose[i], new Soup(targets), {...overrides[label], depthAt});
+        const targets = chain ? [...attached, ...neigh] : neigh, b = bridgeFrom(loose[i], new Soup(targets), {...overrides[label], depthAt, obstacleDepth, skip: new Set([...loose[i], ...targets].map(m => m.id))});
         if (b && b.gapMm <= MAX_SELF_MM && (!best || b.gapMm < best.b.gapMm)) best = {i, b};
       }
       if (!best) { notes.push(`${label}: ${loose.length} piece(s) with no wall in reach`); break; }

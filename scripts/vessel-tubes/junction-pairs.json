@@ -1,5 +1,5 @@
 {
- "_note": "The open joints of scripts/blood-flow/data/abdomen.json (docs/vessel-junction-repairs.md): scripts/vessel-tubes/junction-bridges.mjs gives each a connector tube. `overrides` (label -> {hint:[x,y,z] mm, back, through}) steer one bridge. `chains`: vessels whose loose pieces may also join each other (the arches of the ascending lumbar vein run up from the common iliac vein level by level).",
+ "_note": "The open joints of scripts/blood-flow/data/abdomen.json (docs/vessel-junction-repairs.md): scripts/vessel-tubes/junction-bridges.mjs gives each a connector tube. `overrides` (label -> {hint:[x,y,z] mm, back, through}) steer one bridge. `chains`: vessels whose loose pieces may also join each other (the arches of the ascending lumbar vein run up from the common iliac vein level by level). `alsoTo`: extra vessels (names) whose wall the bridge may join (the right inferior suprarenal artery leaves the trunk of the renal artery, which lies between it and the stub named Right renal artery).",
  "region": "abdomen",
  "pairs": [
   {
@@ -108,7 +108,13 @@
   "Right lobe branch of right hepatic artery",
   "Right portal vein"
  ],
- "overrides": {},
+ "overrides": {
+  "Right renal artery > Right inferior suprarenal artery": {
+   "alsoTo": [
+    "Trunk of right renal artery"
+   ]
+  }
+ },
  "chains": [
   "Ascending lumbar vein"
  ]

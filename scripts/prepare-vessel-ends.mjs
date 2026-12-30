@@ -392,6 +392,10 @@ const pushOutOfBone = (path, radius, keepEnd = 3) => path.map((pt, i) => {
   for (let k = 0; k < 6; k++) { const h = stabilityBones.nearest(q[0], q[1], q[2], .03); if (!h) break; const n = [h.nx, h.ny, h.nz], sd = (q[0] - h.qx) * n[0] + (q[1] - h.qy) * n[1] + (q[2] - h.qz) * n[2], d = sd >= 0 ? h.d : -h.d; if (d >= radius + .0008) break; q = add(q, n, radius + .0008 - d + .0003); }
   return q;
 });
+// Big vessels a bridge must not run through (a long bridge in the liver went straight through a branch of the portal vein): signed distance to their walls, negative inside; the vessels the bridge belongs to are skipped.
+const BIG_VESSELS = /portal vein|hepatic vein|vena cava|aorta|superior mesenteric (?:artery|vein)|splenic vein|common iliac|renal vein/i, obstacleGrid = new TriGrid(.008);
+for (const p of source.atlas.parts) if ((p.system === 'arterial' || p.system === 'venous') && BIG_VESSELS.test(p.name) && !/hepatovenous/i.test(p.name)) { const g = source.geometry(p); obstacleGrid.add(p.id, g.positions, g.indices); }
+const obstacleDepth = (q, skip) => { const h = obstacleGrid.nearest(q[0], q[1], q[2], .02, id => skip?.has(id)); if (!h) return .02; return (q[0] - h.qx) * h.nx + (q[1] - h.qy) * h.ny + (q[2] - h.qz) * h.nz >= 0 ? h.d : -h.d; };
 // Junction bridges (腹部斷口; scripts/vessel-tubes/junction-bridges.mjs): the open joints of the blood-flow table and the loose pieces of a vessel get a round connector from the vessel's own open end to the wall it joins.
 // The table measures the meshes as the viewer shows them (renal hilum and vena cava shifts applied), so the bridges are planned there and mapped back: the viewer applies the same shift to the `-END` piece of those vessels.
 {
@@ -400,7 +404,7 @@ const pushOutOfBone = (path, radius, keepEnd = 3) => path.map((pt, i) => {
   const spec = JSON.parse(fs.readFileSync(file('scripts/vessel-tubes/junction-pairs.json'), 'utf8')), flow = JSON.parse(fs.readFileSync(file('scripts/blood-flow/data/' + spec.region + '.json'), 'utf8')), V = new Map(flow.vessels.map(v => [v.name, v]));
   const byName = new Map(); for (const p of source.atlas.parts) if (p.kind !== 'region' && p.kind !== 'landmark') (byName.get(p.name) ?? byName.set(p.name, []).get(p.name)).push(p);
   const meshesOf = name => (byName.get(name) ?? []).map(p => { const g = source.geometry(p); return {id: p.id, pos: shifted(p.id, g.positions), idx: g.indices}; });
-  const plan = planJunctions({pairs: spec.pairs, selfs: spec.selfs, meshesOf, V, overrides: spec.overrides, chains: spec.chains, depthAt: boneDepth, clear: (path, r) => { const smooth = P => P.map((p, i) => i < 2 || i >= P.length - 2 ? p : [0, 1, 2].map(a => (P[i - 1][a] + 2 * p[a] + P[i + 1][a]) / 4)); let P = path; for (let k = 0; k < 3; k++) P = pushOutOfBone(smooth(P), r); return pushOutOfBone(P, r); }});
+  const plan = planJunctions({pairs: spec.pairs, selfs: spec.selfs, meshesOf, V, overrides: spec.overrides, chains: spec.chains, depthAt: boneDepth, obstacleDepth, clear: (path, r) => { const smooth = P => P.map((p, i) => i < 2 || i >= P.length - 2 ? p : [0, 1, 2].map(a => (P[i - 1][a] + 2 * p[a] + P[i + 1][a]) / 4)); let P = path; for (let k = 0; k < 3; k++) P = pushOutOfBone(smooth(P), r); return pushOutOfBone(P, r); }});
   // back to the source space: the viewer shifts the piece by the same field as its vessel, so the piece is moved until it lands where it was planned
   const unshift = (id, positions) => { const want = Float32Array.from(positions), cur = Float32Array.from(positions); for (let k = 0; k < 6; k++) { const s = shifted(id + '-END', cur); let worst = 0; for (let i = 0; i < cur.length; i++) { const d = want[i] - s[i]; cur[i] += d; worst = Math.max(worst, Math.abs(d)); } if (worst < 1e-6) break; } return cur; };
   if (process.env.MJ_JUNCTION_LIST) for (const j of plan.pieces) console.log('JUNCTION', j.label, '|', j.id, j.kind, 'gap', j.gapMm, 'mm r', j.radiusMm, 'to', j.to.map(v => +(v * 1e3).toFixed(0)).join(','));
