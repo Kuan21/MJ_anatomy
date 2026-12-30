@@ -22,6 +22,10 @@ export const ABDOMINAL_VISCERAL_VESSELS = /hepatic|portal|splenic|gastric|gastro
 export const NO_ABDOMEN_STUB = ['FJ3468', 'FJ3576'];
 export const ABDOMEN_STUB_RADIUS = .0028;   // abdomen and pelvis: up to 2.8 mm (a taper moves a vertex by about one radius; the loading test allows 3 mm)
 export const STUB_RADIUS = .0032, LOST_GAP_RADIUS = .005;   // head and neck, neck root: an end of up to 3.2 mm radius is rounded too, down to half a radius long
+/** The lower end of an ascending lumbar vein already opens into the common iliac vein of its side (a joined end of the same mesh, 1–3 mm away): its other free tips there are edges of that same junction.
+ * A connector from them to the iliac wall is a second, crossing joint (a flat band with cut ends and a fin on the left, a round knob standing out of the wall on the right; check of #863, 2026-12-30),
+ * so none is built and the tips are rounded like any other end, as they were while the source names of the two veins were swapped (no related vessel was near them then). Both build steps read this. */
+export const sameJunctionTip = row => /^(?:Left|Right) ascending lumbar vein$/.test(row.name) && /^(?:Left|Right) common iliac vein$/.test(atlas.parts.find(p => p.id === String(row.nearestSame ?? '').replace(/-END$/, ''))?.name ?? '');
 export const FADE_RADIUS = .0018, FLARE_MAX_RADIUS = .0018, FLARE_END_CLEAR = .003, GAP_MM = 12;
 
 /** Two veins whose ends are held exactly as on main (owner's decision): the right lateral circumflex femoral vein (FJ2201) and the right deep femoral vein (FJ2135). A far branch end of the first lies 37 mm from the second
@@ -95,7 +99,7 @@ export async function planTips(rows = auditEnds()) {
       flares.push({id: row.id, row, center: frame.center, dir: toward, radius: frame.radius, reach});
     } else {
       const frame = endFrame(surface(row.id), row.at); if (!frame) continue;
-      if (row.kind === 'dangling' && row.toSameMm <= GAP_MM && row.closest) continue;   // a connector is built there
+      if (row.kind === 'dangling' && row.toSameMm <= GAP_MM && row.closest && !sameJunctionTip(row)) continue;   // a connector is built there
       const stubRadius = inStubScope(row.id), stub = stubRadius > 0 || row.lostGap;   // head and neck, neck root: any end of up to 3.2 mm radius is rounded, whatever the length of its branch (the suprascapular vein ends flat 28 mm out)
       // an end that used to be joined to an unrelated vessel (scripts/lib/vessel-relation.mjs) is rounded off instead, up to 5 mm radius, wherever it is
       if (frame.radius > (row.lostGap ? LOST_GAP_RADIUS : stub ? stubRadius || STUB_RADIUS : FADE_RADIUS)) continue;

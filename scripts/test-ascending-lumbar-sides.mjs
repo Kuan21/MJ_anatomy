@@ -20,4 +20,11 @@ for (const [p, side] of [[left, 'left'], [right, 'right']]) {
 // the left one rises to the lower end of the hemiazygos vein
 const hemi = part('Hemiazygos vein');
 assert.ok(Math.abs(top(left) - hemi.bounds[0][1]) < .01, 'the left ascending lumbar vein reaches the hemiazygos vein');
-console.log('Ascending lumbar veins: left and right named on their own side, concepts match, the left one reaches the hemiazygos vein.');
+// their lower ends already open into the common iliac vein of their side: no connector or end piece is added there (scripts/lib/vessel-tip-plan.mjs sameJunctionTip; the knob and the
+// crossing band of the check of #863), so the vessel-end pieces at the iliac level stay as they were before the names were corrected
+const {gunzipSync} = await import('node:zlib');
+const ends = JSON.parse(gunzipSync(fs.readFileSync('public/models/vessel-ends/vessel-ends-stream.json.gz')).toString()).parts;
+const LOW = 1.02;   // the common iliac junction lies below this height (metres); the joined lower ends sit at 0.99–1.02
+const low = ends.filter(e => (e.id === left.id + '-END' || e.id === right.id + '-END') && e.bounds[0][1] < LOW);
+assert.equal(low.length, 0, 'no vessel-end piece at the lower end of an ascending lumbar vein');
+console.log('Ascending lumbar veins: left and right named on their own side, concepts match, the left one reaches the hemiazygos vein, no added piece at the iliac junction.');
