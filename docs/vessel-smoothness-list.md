@@ -1,6 +1,6 @@
 # 全身血管平順清單
 
-**目前還剩 27 項**：新發現 20 項，已有負責人、進行中 7 項。清單清零，就是「血管全部平順」。核對工作階段每天巡查時更新這一行與下表的狀態。
+**目前還剩 30 項**：新發現 23 項，已有負責人、進行中 7 項。另有自動掃描的血管待目視項 215 項（見最後一節）。兩者都清零，才算「血管全部平順」。核對工作階段每天巡查時更新這一行與下表的狀態。
 
 - **最後更新：** 2026-12-30，main `5f1918f9` 的正式 build。
 - **方法：**
@@ -73,6 +73,37 @@
 | 25 | Left fibular vein 左腓靜脈 | 踝後方一段末端平切 | 斷口 | B | [點選](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/b70204d1f381bdf8884b0fd0fd0438e3c440c936/qa-vessels-20261230/pick-footLb.png) | 血管平順 | 新（右側待查） |
 | 26 | Left anterior tibial vein 左脛前靜脈 | 踝前方末端突然截斷，與下方足背靜脈粗細不連續 | 斷口、粗細台階 | B | [點選](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/b70204d1f381bdf8884b0fd0fd0438e3c440c936/qa-vessels-20261230/pick-footLf.png) | 血管平順 | 新 |
 | 27 | Right anterior lateral malleolar artery 右外踝前動脈（示意模型） | 一段直棒，末端沒有接回 | 懸空 | C | [點選](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/b70204d1f381bdf8884b0fd0fd0438e3c440c936/qa-vessels-20261230/pick-footRbRed.png) | 血管平順 | 新 |
+| 28 | Left inferior gluteal vein 左臀下靜脈 | 臀部一段由粗突然變細，末端呈尖錐（自動掃描：尖錐 7 個） | 粗細台階、尖刺 | B | [單獨顯示](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/f7ee1660ab6f887172cb21c243ffa651183b50fc/qa-vessels-20261230b/spot-infGlutV.png) | 血管平順 | 新 |
+| 29 | Left external iliac vein 左外髂靜脈 | 上端一段扁折成兩層（自動掃描：截面估計 4 邊） | 扁帶 | C | [單獨顯示](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/f7ee1660ab6f887172cb21c243ffa651183b50fc/qa-vessels-20261230b/spot-extIliacV.png) | 血管平順 | 新（待確認是否為屬支接口） |
+
+## 非血管結構（同類問題，另列）
+
+| # | 結構 | 位置與現象 | 類別 | 嚴重度 | 截圖 | 建議負責 | 狀態 |
+|---|---|---|---|---|---|---|---|
+| 30 | Right puborectalis 右恥骨直腸肌 | 主體旁邊一顆脫離的小點（自動掃描：孤立碎塊 38 片） | 小點 | B | [單獨顯示](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/f7ee1660ab6f887172cb21c243ffa651183b50fc/qa-vessels-20261230b/spot-puborectalis.png) | 其他（骨盆與會陰） | 新 |
+
+自動掃描在非血管結構還列出孤立碎塊 240 種、單獨三角面 162 種、尖點 191 種（名稱見 `docs/mesh-defect-scan.md`）。抽查發現其中很多是刻意的造型，不是錯誤：
+- 肌纖維條紋造型的肌肉，例如肩胛舌骨肌下腹的「單獨三角面」其實是纖維末端（[單獨顯示](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/f7ee1660ab6f887172cb21c243ffa651183b50fc/qa-vessels-20261230b/spot-omohyoid.png)）；
+- 腸繫膜、腹直肌鞘、舌骨等本來由多片組成。
+
+所以非血管結構只把逐一目視確認過的列進上表，不計入「剩幾項」。
+
+## 自動掃描（血管）
+
+`node scripts/scan-mesh-defects.mjs` 會重新產生 `docs/mesh-defect-scan.md`，只列名稱與數量，不會失敗。各類的血管名稱數：
+
+| 類別 | 名稱數 | 說明 |
+|---|---:|---|
+| 1 孤立碎塊 | 16 | 不屬於主體的小塊，例如肝第 IV 段靜脈、胼胝體周動脈、足底固有趾動脈 |
+| 4a 單獨浮出的三角面 | 9 | 最多 4 個三角面的小片 |
+| 4b 突出的尖點 | 11 | 角度很尖、明顯凸出的頂點 |
+| 2 截面 8 邊以下 | 112 | 看起來明顯有稜角；另有 9–11 邊 81 種、12–15 邊 474 種，細小血管看不出差別，暫不計 |
+| 3a 平切口 | 18 | 末端開口沒有收口，多數是骶、直腸、膀胱、子宮、椎內靜脈叢 |
+| 3b 尖錐或扇形收口 | 49 | 半徑 1.8 mm 以下的小血管原本就設計為漸細收尖，要逐一判斷 |
+| **合計** | **215** | 逐項目視後，確認是問題的移到上方各區表格，確認不是問題的在此註明並扣除 |
+
+- **建議負責：** 血管平順。截面邊數若要整批提高，可能要從生成管子的程式處理，建議由血管平順評估。
+- **抽查：** 外胸動脈（截面估計 4 邊）是很細的血管，畫面上看不出稜角（[單獨顯示](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/f7ee1660ab6f887172cb21c243ffa651183b50fc/qa-vessels-20261230b/spot-latThorA.png)）。所以邊數一項以 8 邊以下、而且管徑夠粗的優先。
 
 [所有點選位置一覽](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/b70204d1f381bdf8884b0fd0fd0438e3c440c936/qa-vessels-20261230/picks.png)
 
