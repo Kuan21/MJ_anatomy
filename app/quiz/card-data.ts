@@ -2392,7 +2392,7 @@ Object.assign(CARD_EXTRAS, {
     來源: e('由直腸上部的上直腸靜脈向上延續而成', 'Continues upward from the superior rectal vein at the upper rectum'),
     走向: e('在腹後壁左側、腰大肌前方、十二指腸空腸彎曲左側上行，經胰體後方，常注入脾靜脈，也可注入上腸繫膜靜脈或兩者匯合處', 'Ascends on the left side of the posterior abdominal wall in front of psoas major, to the left of the duodenojejunal flexure, passes behind the body of the pancreas and often enters the splenic vein, and may enter the superior mesenteric vein or their junction'),
     主要分支: e('上直腸靜脈、乙狀結腸靜脈、左結腸靜脈', 'The superior rectal, sigmoid and left colic veins'),
-    引流範圍: e('直腸上部、乙狀結腸、降結腸與左大腸彎', 'The upper rectum, sigmoid colon, descending colon and left colic flexure'),
+    引流範圍: e('直腸上部、乙狀結腸、降結腸與左結腸彎曲', 'The upper rectum, sigmoid colon, descending colon and left colic flexure'),
   },
   'left gastric vein': {
     來源: e('由胃小彎左側的胃壁靜脈匯成，與左胃動脈伴行', 'Formed from the veins of the lesser-curvature side of the stomach, accompanying the left gastric artery'),

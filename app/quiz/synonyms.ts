@@ -50,6 +50,11 @@ export const SYNONYMS: Record<string, Synonym> = {
   // the usual acronyms of the arteries, veins and muscle that the course handouts and the exam write short (RG-17); an acronym is only ever an answer for the structure it names
   'superior mesenteric artery': {en: ['sma']}, 'superior mesenteric vein': {en: ['smv']}, 'inferior mesenteric artery': {en: ['ima']}, 'inferior mesenteric vein': {en: ['imv']},
   'common carotid artery': {en: ['cca']}, 'external carotid artery': {en: ['eca']}, 'internal carotid artery': {en: ['ica']}, 'sternocleidomastoid': {en: ['scm']},
+  // the two colic flexures: the required list writes 「大腸彎」 (左大腸彎), the site writes 結腸彎曲; both are accepted for either side (a left or right in front is taken off by the judge)
+  'colic flexure': {zh: ['大腸彎']},
+  // in the organ mode the side is part of the name (no separate side), so the two flexures have their own rows: left = splenic flexure, right = hepatic flexure
+  'left colic flexure': {en: ['splenic flexure'], zh: ['左大腸彎', '大腸彎', '脾曲', '結腸脾曲']},
+  'right colic flexure': {en: ['hepatic flexure'], zh: ['右大腸彎', '大腸彎', '肝曲', '結腸肝曲']},
   'crista terminalis': {en: ['terminal crest'], zh: ['界嵴']},
   'pectinate muscles': {en: ['musculi pectinati', 'pectinate muscle'], zh: ['梳狀肌']},
   'interatrial septum': {en: ['atrial septum'], zh: ['心房中隔', '房中隔']},

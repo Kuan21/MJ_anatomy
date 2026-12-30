@@ -83,7 +83,7 @@ const KINDS:{id:FlowPick;zh:string;en:string}[]=[{id:'both',zh:'總覽',en:'Over
 const kindsOf=(flow:BloodFlow)=>flow.kinds?KINDS.filter(k=>flow.kinds!.includes(k.id)):KINDS;
 
 /** The blood-flow choices of a region (same place and form as the teaching modes of the head). Pressing the one that is on ends the flow. */
-export function BloodFlowBar({flow,onPick}:{flow:BloodFlow;onPick?:()=>void}){
+export function BloodFlowPanel({flow,onPick}:{flow:BloodFlow;onPick?:()=>void}){
  const {ui}=flow;if(!flow.available)return null;
  return <div className="flow-bar" role="group" aria-label="Blood flow and nerves｜血流與神經走向">
   <div className="teach-title"><span>Blood flow</span><b>血流</b></div>
