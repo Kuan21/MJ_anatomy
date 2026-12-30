@@ -1,6 +1,6 @@
 # 全身血管平順清單
 
-**目前還剩 30 項**：新發現 23 項，已有負責人、進行中 7 項。另有自動掃描的血管待目視項 215 項（見最後一節）。兩者都清零，才算「血管全部平順」。核對工作階段每天巡查時更新這一行與下表的狀態。
+**目前還剩 29 項**：新發現 21 項，已有負責人、進行中 8 項。另有自動掃描的血管待目視項 215 項（見最後一節）。兩者都清零，才算「血管全部平順」。核對工作階段每天巡查時更新這一行與下表的狀態。
 
 - **最後更新：** 2026-12-30，main `5f1918f9` 的正式 build。
 - **方法：**
@@ -30,9 +30,13 @@
 | # | 結構 | 位置與現象 | 類別 | 嚴重度 | 截圖 | 建議負責 | 狀態 |
 |---|---|---|---|---|---|---|---|
 | 6 | Axillary artery／vein 腋動脈／靜脈、Brachial artery 肱動脈（左右） | 肩屈曲 150、外展 120 時腋部折成尖角並離開骨骼 | 尖刺、懸空 | A | [屈曲側面](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/b70204d1f381bdf8884b0fd0fd0438e3c440c936/qa-vessels-20261230/shflex150--L-side.png)、[外展腋部](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/b70204d1f381bdf8884b0fd0fd0438e3c440c936/qa-vessels-20261230/shabd120--L-axilla.png) | 肩關節蒙皮 | 進行中 |
-| 7 | Subclavian artery／vein 鎖骨下動脈／靜脈、Left brachiocephalic vein 左頭臂靜脈、Clavicular branch of thoraco-acromial artery 胸肩峰動脈鎖骨支、Right supreme intercostal artery 右最上肋間動脈 | 肩屈曲 150、外展 120 時不跟骨骼走（穩定度基準：脫離） | 懸空 | B | 同上 | 肩關節蒙皮 | 新 |
-| 8 | Anterior circumflex humeral artery／vein 旋肱前動脈／靜脈、Circumflex scapular artery／vein 旋肩胛動脈／靜脈、Suprascapular vein 肩胛上靜脈、Thoracodorsal artery／vein 胸背動脈／靜脈、Lateral thoracic vein 胸外側靜脈（左右） | 肩屈曲 150 時拉長變形，外展 120 時部分脫離 | 扁帶、懸空 | B | 同上 | 肩關節蒙皮 | 新 |
-| 9 | Superior vena cava 上腔靜脈、Accessory hemiazygos vein 副半奇靜脈 | 肩屈曲 150 時局部不跟骨骼走 | 懸空 | C | — | 肩關節蒙皮 | 新 |
+| 7 | Clavicular branch of thoraco-acromial artery 胸肩峰動脈鎖骨支（左右） | 穩定度基準：肩外展 120、屈曲 150 時不跟鎖骨走。這條分支止於鎖骨，應跟鎖骨移動 | 懸空 | C | — | 肩關節蒙皮 | 新（待確認） |
+| 8 | Thoracodorsal artery／vein 胸背動脈／靜脈（左右） | 肩屈曲 180 時拉長約 14 mm | 扁帶 | B | [屈曲側面](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/b70204d1f381bdf8884b0fd0fd0438e3c440c936/qa-vessels-20261230/shflex150--L-side.png) | 肩關節蒙皮 | 進行中 |
+
+**更正（2026-12-30）：** 第一版第 7、8、9 列依穩定度基準的「脫離」把下列結構也列進來：鎖骨下動脈／靜脈、左頭臂靜脈、右最上肋間動脈、上腔靜脈、副半奇靜脈、旋肱前動脈／靜脈、旋肩胛動脈／靜脈、肩胛上靜脈、胸外側靜脈。
+- **測量結果：** 肩關節蒙皮實測，鎖骨下動脈、靜脈在肩的四個極限姿勢都完全不動（與靜止相同）。
+- **原因：** 「脫離」是以接觸的骨為準，鎖骨與肩胛骨動了、血管留在原位，就會被算成脫離。這些靠近中線的血管本來就不該跟著肩移動，所以不是缺陷，已刪除。
+- **肩部實際剩下：** 胸背動脈、胸背靜脈的拉伸（肩關節蒙皮處理，第 8 列）。胸肩峰動脈鎖骨支止於鎖骨，仍待確認（第 7 列）。
 
 ## 腹部
 
