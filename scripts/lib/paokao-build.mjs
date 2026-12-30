@@ -93,9 +93,8 @@ export function tubeGeometry(U, t) {
 }
 
 function shapedRadius(t) {
-  // the radius along a tube (u from 0 to 1) when its ends are shaped: `flare` [start, end] widens an end from flare.r to the tube's radius over flare.len metres (so a thinner
-  // tube running into it disappears inside, or two tubes on the same path taper across each other instead of lying wall on wall), and `round` [start, end] closes an end
-  // with a dome one radius long instead of a flat disc
+  // the radius along a tube (u from 0 to 1) when its ends are shaped: `flare` [start, end] takes an end from flare.r to the tube's radius over flare.len metres (narrower:
+  // the end matches a thinner tube it joins; wider: it matches a thicker one), and `round` [start, end] closes an end with a dome one radius long instead of a flat disc
   const r0 = t.r[0], r1 = t.r[1] ?? r0, P = t.pts, round = t.round ?? [false, false], flare = t.flare ?? [null, null]; let L = 0;
   for (let i = 1; i < P.length; i++) L += Math.hypot(...P[i].map((v, a) => v - P[i - 1][a]));
   const dome = (d, r) => d >= r ? 1 : Math.max(.1, Math.sqrt(1 - (1 - d / r) ** 2));
@@ -104,7 +103,7 @@ function shapedRadius(t) {
   return u => {
     const d0 = u * L, d1 = (1 - u) * L;
     let r = r0 + (r1 - r0) * u;
-    r = Math.min(widen(flare[0], d0, r), widen(flare[1], d1, r));
+    r = widen(flare[1], d1, widen(flare[0], d0, r));   // a flare may narrow or widen an end
     return r * Math.min(round[0] ? dome(d0, r) : 1, round[1] ? dome(d1, r) : 1);
   };
 }
