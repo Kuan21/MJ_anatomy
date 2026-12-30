@@ -493,4 +493,3 @@
 
 /* 介面整理第 2 步：右側工具列只留「體位」，其餘收進「更多」 */
 .rail-more-body{display:flex;flex-direction:column;gap:4px}
-.region-tab-grid .region-whole{font-weight:600}

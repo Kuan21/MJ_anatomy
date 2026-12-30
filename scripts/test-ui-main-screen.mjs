@@ -6,7 +6,7 @@ const header = page.slice(page.indexOf('<header className="identity">'), page.in
 for (const w of ['INTERACTIVE ANATOMY ATLAS', 'edition', 'structures', '可點選構造', 'title-reset']) assert.ok(!header.includes(w), `the header has no 「${w}」`);
 assert.ok(header.includes('MJ Anatomy') && !header.includes('info-button'), 'the title stays; the lone info button is gone from the header');
 assert.ok(page.includes('className="about-link"') && page.slice(page.indexOf('id="more-options-body"')).includes('about-link'), 'about and sources moved into 更多顯示選項');
-assert.ok(page.includes('className="region-whole"') && !page.includes('picked&&topRegion===r.key?backToWhole()'), 'regions are a single choice: 全身 returns to the whole body, choosing the same region again does not toggle it off');
+assert.ok(page.includes("r.key==='whole'") && !page.includes('picked&&topRegion===r.key?backToWhole()'), 'regions are a single choice (全身 is the first item of REGION_BAR, not a second button): 全身 returns to the whole body, choosing the same region again does not toggle it off');
 const rail = page.slice(page.indexOf('<nav className="right-tool-rail'), page.indexOf('</nav>', page.indexOf('<nav className="right-tool-rail')));
 assert.ok(rail.includes('rail-more') && rail.indexOf("['view','體位']") >= 0 && rail.indexOf("['dissection','分層解剖']") > rail.indexOf('rail-more-body'), '分層解剖、組織深度、走向動畫 sit under 更多; 體位 stays');
 const foxSrc = fs.readFileSync('app/fox-loader.tsx', 'utf8');
@@ -36,3 +36,7 @@ assert.match(page, /\[organsOpen,setOrgansOpen\]=useState\(false\)/, '「器官�
 // the load text says what is loading, and never sits at 99 %
 assert.match(fox, /progressNow>=99\?'載入中':`載入中 \$\{Math\.round\(progressNow\)\}%`/);
 console.log('UI main screen passed: header, four entrances, main systems, 更多顯示選項, one hidden chip, toolbar, load text.');
+
+assert.ok(!page.includes('region-whole'), 'the region row has only one 全身 (REGION_BAR already starts with it)');
+const bar2 = fs.readFileSync('app/mj-region-bar.ts', 'utf8');
+assert.equal((bar2.match(/label:'全身'/g) ?? []).length, 1, 'REGION_BAR lists 全身 once');
