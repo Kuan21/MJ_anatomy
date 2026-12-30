@@ -129,3 +129,10 @@
 3. **網站實況（none 欄）**：肩屈曲 180° 時，靜止相距 ≤1.5 mm 的肩部動靜脈配對，擺姿勢後相距 0.7–3.7 mm，外展 180° 為 1.1–3.0 mm，內外旋極限 ≤1.8 mm（相對靜止增加不到 2 mm），都不到 24 mm。
 4. 所以 24 mm 的撕開在**兩個真實網格的頂點之間**量不到；剩下沒量到的是「分支末端片段」（`-END` 網格，由 `alignEndPiece` 剛體釘在主幹頂點上移動）。本機沒有 `public/models/stream/vessel-ends-*.bin`（`prepare-vessel-ends.mjs` 在這個環境跑到一半失敗，原因待查），所以尚未量到。這是最後一個可疑點。
 5. 結論性建議：改權重場（第 2 節）與改邊長鬆弛（第 4 節）都不成立，**暫時不改任何程式**。下一步需要的是：(a) 血管平順提供失敗的新管與分支末端的識別碼，或 (b) 在能跑完 `prepare-vessel-ends.mjs` 的環境量 `-END` 與主幹的間距；若問題確實在 `alignEndPiece`，改法在 `-END` 的剛體釘點，與肩部權重場無關。
+
+## 6. `prepare-vessel-ends.mjs` 在這個容器失敗的原因（唯讀調查，2026-12-30）
+
+- 直接原因：`prepare-vessel-ends.mjs` 經 `scripts/lib/vessel-segments.mjs` 的 `loadVessels` 讀 `public/models/stream/paokao-*.bin`，這個檔不存在（`ENOENT`）。它是 `scripts/prepare-paokao.mjs` 的輸出，`scripts/checks/regen.txt` 裡 `prepare-paokao` 排在 `prepare-vessel-ends` 前面，我先前漏跑了。
+- 要做到 `prepare-vessel-ends`，容器需要依 `regen.txt` 次序先完成：`prepare-draco`、`prepare-nerve-stream`、`prepare-brain`、`prepare-joints`、`prepare-model-stream`、`prepare-facial`、`prepare-supplement`、`prepare-female`、`prepare-serous`（這些我已跑完，各約 1–10 分鐘）、`prepare-paokao`、`prepare-tendon-owners`，然後才是 `prepare-vessel-ends`。
+- `prepare-paokao.mjs` 在這個容器（單核心、約 2 GB 記憶體可用）跑了 31 分鐘仍沒有輸出任何訊息，也沒有產出 `paokao-*.bin`，超過 CLAUDE.md「30 分鐘沒有進展就停」的上限，我已停掉（只停我自己啟動的程序）。它的輸入很多（見該腳本第 20 行的 `inputs` 清單），本身就是 `regen` 裡最長的一步，並且有 `step-cache` 快取機制（`step-cache.mjs paokao`），在有快取的環境（CI 或其他工作階段的工作樹，`work/` 內有 paokao 階段快取）能很快跑完。
+- 因此第 3 項（量 `-END` 片段與主幹的間距）在這個容器暫時做不到；需要一個已有 `work/` 快取與 `public/models/stream/` 生成檔的工作樹（例如 `node scripts/clean.mjs --donor` 指出的），或總管同意我再給 `prepare-paokao` 一個更長的時間（預估超過 30 分鐘，不確定）。
