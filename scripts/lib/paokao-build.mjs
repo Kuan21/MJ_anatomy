@@ -75,7 +75,10 @@ export function tubeGeometry(U, t) {
   if (!t.span) return U.tube(t.pts, t.round || t.flare ? shapedRadius(t) : t.r[0], t.r[1] ?? t.r[0], t.samples ?? 24, t.sides ?? 12);
   const [a, b] = t.span, n = t.pts.length, sides = t.sides ?? 12, own = {...t, pts: t.pts.slice(a, b + 1)};
   const rOwn = own.round || own.flare ? shapedRadius(own) : u => t.r[0] + ((t.r[1] ?? t.r[0]) - t.r[0]) * u;
-  const g = U.tube(t.pts, v => rOwn(Math.min(1, Math.max(0, (v * (n - 1) - a) / (b - a)))), 0, n - 1, sides);
+  // the radius of a ring is looked up by its distance along the piece (its rings need not be evenly spaced)
+  const along = [0]; for (let i = a + 1; i <= b; i++) along.push(along[along.length - 1] + Math.hypot(...t.pts[i].map((v, k) => v - t.pts[i - 1][k])));
+  const total = along[along.length - 1] || 1;
+  const g = U.tube(t.pts, v => { const i = Math.round(v * (n - 1)); return rOwn(i <= a ? 0 : i >= b ? 1 : along[i - a] / total); }, 0, n - 1, sides);
   const pos = Array.from(g.positions.subarray(a * sides * 3, (b + 1) * sides * 3)), idx = [], rings = b - a + 1;
   for (let i = 0; i < rings - 1; i++) for (let j = 0; j < sides; j++) {
     const p = i * sides + j, q = i * sides + (j + 1) % sides, c = (i + 1) * sides + j, d = (i + 1) * sides + (j + 1) % sides;
