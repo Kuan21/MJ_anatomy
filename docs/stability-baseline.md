@@ -8,14 +8,14 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 
 | check | violations |
 |---|---|
-| Fragments | 28 |
-| Vessel, nerve and tendon walls inside bone | 363 |
-| Coincident faces (z-fighting) | 67 |
+| Fragments | 29 |
+| Vessel, nerve and tendon walls inside bone | 365 |
+| Coincident faces (z-fighting) | 64 |
 | Straight cuts in meshes | 36 |
 | Triangle stretch over 2x in the limit poses | 129 |
 | Structures that leave their bone in the limit poses | 145 |
 
-## Fragments (28)
+## Fragments (29)
 
 | structure | size | detail |
 |---|---|---|
@@ -26,6 +26,7 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Stria terminalis | 1 | mesh has pieces detached from its main body: source mesh or build leaves them behind; to be removed in the display-error fixes (stabilisation section 2) |
 | Marginal colic artery | 4 | mesh has pieces detached from its main body: source mesh or build leaves them behind; to be removed in the display-error fixes (stabilisation section 2) |
 | Acromial branch of right thoraco-acromial artery | 1 | mesh has pieces detached from its main body: source mesh or build leaves them behind; to be removed in the display-error fixes (stabilisation section 2) |
+| Right anterior interosseous artery | 1 | mesh has pieces detached from its main body: source mesh or build leaves them behind; to be removed in the display-error fixes (stabilisation section 2) |
 | Left palmar metacarpal vein | 1 | mesh has pieces detached from its main body: source mesh or build leaves them behind; to be removed in the display-error fixes (stabilisation section 2) |
 | Right puborectalis | 1 | mesh has pieces detached from its main body: source mesh or build leaves them behind; to be removed in the display-error fixes (stabilisation section 2) |
 | Anterior inferior segmental branch of right portal vein | 2 | mesh has pieces detached from its main body: source mesh or build leaves them behind; to be removed in the display-error fixes (stabilisation section 2) |
@@ -48,7 +49,7 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Muscular branches of ulnar nerve.r | 1 | mesh has pieces detached from its main body: source mesh or build leaves them behind; to be removed in the display-error fixes (stabilisation section 2) |
 | Acromial branch of left thoraco-acromial artery | 1 | 使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項 |
 
-## Vessel, nerve and tendon walls inside bone (363)
+## Vessel, nerve and tendon walls inside bone (365)
 
 | structure | size | detail |
 |---|---|---|
@@ -160,7 +161,7 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Left posterior intercostal veins | 2.8 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
 | Left posterior intercostal veins | 3.8 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
 | Left posterior intercostal veins | 2.2 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
-| Left posterior interosseous artery | 3.2 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
+| Left posterior interosseous artery | 6 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
 | Left posterior interosseous vein | 2.3 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
 | Left saphenous branch of descending genicular artery | 7.6 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
 | Left superior gluteal artery | 4.7 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
@@ -189,12 +190,13 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Right lesser splanchnic nerve | 2.3 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
 | Right medial circumflex femoral artery | 4 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
 | Right medial circumflex femoral artery | 4.4 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
+| Right posterior circumflex humeral vein | 7.9 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
 | Right posterior intercostal veins | 3 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
 | Right posterior intercostal veins | 3 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
 | Right posterior intercostal veins | 2.6 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
 | Right posterior intercostal veins | 2.6 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
 | Right posterior intercostal veins | 2.7 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
-| Right posterior interosseous artery | 4.4 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
+| Right posterior interosseous artery | 6.1 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
 | Right posterior interosseous vein | 2.8 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
 | Right saphenous branch of descending genicular artery | 3.3 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
 | Right superior phrenic artery | 3 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
@@ -403,6 +405,7 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Vestibulocochlear nerve (VIII).l | 4.5 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
 | Vestibulocochlear nerve (VIII).r | 4.4 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
 | Vestibulocochlear nerve (VIII).r | 4.7 | tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds |
+| Left posterior interosseous artery | 6.5 | 使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項 |
 | Left central artery of retina | 2.7 | opening: optic canal (its orbital opening). origin on the ophthalmic artery beside the optic canal, where the start of the branch lies against the sphenoid: the first ring of the tube is inside the coarse bone surface (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管) |
 | Left lacrimal artery | 2.9 | opening: optic canal (its orbital opening). origin on the ophthalmic artery beside the optic canal, where the start of the branch lies against the sphenoid: the first ring of the tube is inside the coarse bone surface (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管) |
 | Left posterior ciliary artery | 2.2 | opening: optic canal (its orbital opening). origin on the ophthalmic artery beside the optic canal, where the start of the branch lies against the sphenoid: the first ring of the tube is inside the coarse bone surface (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管) |
@@ -416,7 +419,7 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Right anterior ethmoidal artery | 3.9 | opening: anterior ethmoidal foramen. the ethmoidal foramina are closed in this bone mesh: the artery runs through its foramen with the ethmoidal nerve of the same name (which is listed here for the same bone) (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管) |
 | Right infraorbital artery | 3.6 | opening: infraorbital groove and infraorbital canal. the infraorbital canal is closed in this bone mesh: the artery runs in the canal with the infraorbital nerve (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管) |
 
-## Coincident faces (z-fighting) (67)
+## Coincident faces (z-fighting) (64)
 
 | structure | size | detail |
 |---|---|---|
@@ -458,8 +461,6 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Hypothalamus | 68 | faces coincide with Lamina terminalis: two layers share the same surface; to be offset or one of them removed |
 | Lamina terminalis | 66 | faces coincide with Lamina terminalis: two layers share the same surface; to be offset or one of them removed |
 | Hypothalamus | 63 | faces coincide with Lamina terminalis: two layers share the same surface; to be offset or one of them removed |
-| Celiac artery | 238 | faces coincide with Celiac artery: two layers share the same surface; to be offset or one of them removed |
-| Celiac artery | 238 | faces coincide with Celiac trunk: two layers share the same surface; to be offset or one of them removed |
 | Hepatic portal vein | 694 | faces coincide with Pre-hepatic portal vein: two layers share the same surface; to be offset or one of them removed |
 | Hepatovenous segment IX | 1373 | faces coincide with Hepatovenous segment VIII: two layers share the same surface; to be offset or one of them removed |
 | Caudate lobe tributary of left hepatic biliary tree | 334 | faces coincide with Left duct of caudate lobe of liver: two layers share the same surface; to be offset or one of them removed |
@@ -468,7 +469,6 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Right lobe branch of right hepatic artery | 450 | faces coincide with Right lobe branch of right hepatic artery: two layers share the same surface; to be offset or one of them removed |
 | Right lobe branch of right hepatic artery | 177 | faces coincide with Posterior superior segmental hepatic artery: two layers share the same surface; to be offset or one of them removed |
 | Superior mesenteric artery | 430 | faces coincide with Superior mesenteric artery: two layers share the same surface; to be offset or one of them removed |
-| Celiac artery | 238 | faces coincide with Celiac trunk: two layers share the same surface; to be offset or one of them removed |
 | Marginal colic artery | 718 | faces coincide with Marginal artery of colon: two layers share the same surface; to be offset or one of them removed |
 | Right lobe branch of right hepatic artery | 177 | faces coincide with Posterior superior segmental hepatic artery: two layers share the same surface; to be offset or one of them removed |
 | Hepatovenous segment VII | 557 | faces coincide with Hepatovenous segment VI: two layers share the same surface; to be offset or one of them removed |
