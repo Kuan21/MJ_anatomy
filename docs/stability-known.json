@@ -1906,7 +1906,7 @@
   },
   "penetration|PK:Left posterior interosseous artery|FJ3286": {
    "name": "Left posterior interosseous artery",
-   "measure": 6,
+   "measure": 3.2,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|PK:Left posterior interosseous vein|FJ3286": {
@@ -2049,11 +2049,6 @@
    "measure": 4.4,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
-  "penetration|PK:Right posterior circumflex humeral vein|FJ3368": {
-   "name": "Right posterior circumflex humeral vein",
-   "measure": 7.9,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
   "penetration|PK:Right posterior intercostal veins|FJ3330": {
    "name": "Right posterior intercostal veins",
    "measure": 3,
@@ -2081,7 +2076,7 @@
   },
   "penetration|PK:Right posterior interosseous artery|FJ3391": {
    "name": "Right posterior interosseous artery",
-   "measure": 6.1,
+   "measure": 4.4,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|PK:Right posterior interosseous vein|FJ3391": {
@@ -4339,11 +4334,6 @@
   "fragments|FJ2211-END": {
    "name": "Acromial branch of left thoraco-acromial artery",
    "measure": 1,
-   "reason": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項"
-  },
-  "penetration|PK:Left posterior interosseous artery-END|FJ3286": {
-   "name": "Left posterior interosseous artery",
-   "measure": 6.5,
    "reason": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項"
   },
   "zfight|FJ2216-END|FJ2246-END": {

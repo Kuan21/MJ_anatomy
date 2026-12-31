@@ -16,7 +16,7 @@
 
 #### 四邊孔（Quadrangular space）
 
-- 中心交會距離：0.0095 公尺
+- 中心交會距離：0.0096 公尺
 - 邊界（畫出）：Teres minor、Teres major、Triceps brachii, long head
 - 內容物（畫出）：Axillary nerve、Posterior circumflex humeral artery
 - 題庫沒有、因此不畫出：Surgical neck of humerus、Posterior circumflex humeral vein

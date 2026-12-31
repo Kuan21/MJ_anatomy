@@ -4,26 +4,26 @@
 
 | 姿勢 | 量測的血管對 | 例外 | 最大開口 (mm) |
 | --- | ---: | ---: | ---: |
-| shoulder abduction 90 | 288 | 11 | 9.5 |
-| shoulder flexion 90 | 288 | 8 | 5.6 |
-| elbow flexion 90 | 288 | 0 | 0.7 |
-| shoulder abduction 180 (limit) | 288 | 16 | 18.1 |
-| shoulder flexion 180 (limit) | 288 | 18 | 17.5 |
-| elbow flexion 140 (limit) | 288 | 0 | 1 |
-| wrist flexion 80 (limit) | 288 | 0 | 0.1 |
-| wrist flexion -70 (limit) | 288 | 0 | 0.8 |
-| hip flexion 90 | 204 | 1 | 29.3 |
-| knee flexion 90 | 204 | 0 | 0.5 |
-| hip flexion 120 + knee 130 (limit) | 204 | 1 | 38.4 |
-| hip extension -20 (limit) | 204 | 1 | 4.1 |
-| ankle dorsiflexion 20 (limit) | 204 | 0 | 0 |
-| ankle plantar flexion -30 (limit) | 204 | 0 | 0.2 |
-| hip abduction 35 (limit) | 204 | 1 | 2.9 |
-| hip rotation 20 (limit) | 204 | 1 | 6.6 |
+| shoulder abduction 90 | 289 | 10 | 9.5 |
+| shoulder flexion 90 | 289 | 8 | 5.6 |
+| elbow flexion 90 | 289 | 0 | 0.7 |
+| shoulder abduction 180 (limit) | 289 | 15 | 18.1 |
+| shoulder flexion 180 (limit) | 289 | 18 | 17.5 |
+| elbow flexion 140 (limit) | 289 | 0 | 1 |
+| wrist flexion 80 (limit) | 289 | 0 | 0.1 |
+| wrist flexion -70 (limit) | 289 | 0 | 0.8 |
+| hip flexion 90 | 201 | 1 | 29.3 |
+| knee flexion 90 | 201 | 0 | 0.5 |
+| hip flexion 120 + knee 130 (limit) | 201 | 1 | 38.4 |
+| hip extension -20 (limit) | 201 | 1 | 4.1 |
+| ankle dorsiflexion 20 (limit) | 201 | 0 | 0 |
+| ankle plantar flexion -30 (limit) | 201 | 0 | 0.2 |
+| hip abduction 35 (limit) | 201 | 1 | 2.9 |
+| hip rotation 20 (limit) | 201 | 1 | 6.6 |
 
 連接管背端與所屬血管分離超過 2 mm 的組合：8 個。
 
-## shoulder abduction 90（11 個例外）
+## shoulder abduction 90（10 個例外）
 
 | 血管對 | 側 | 靜止間隙 (mm) | 擺姿後 (mm) | 管徑 (mm) | 備註 |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -34,7 +34,6 @@
 | Right subscapular artery (FJ2298) → Right thoracodorsal artery (FJ2305) | right | 0 | 7.6 | 3.98 | 下一段在trunk |
 | Right dorsal scapular artery (FJ2284) → Right transverse cervical artery (FJ2309) | right | 0 | 6.1 | 1.57 | 未綁定：the next segment；下一段在trunk |
 | Left dorsal scapular artery (FJ2232) → Left transverse cervical artery (FJ2257) | left | 0 | 5.8 | 1.44 | 未綁定：the next segment；下一段在trunk |
-| Left posterior circumflex humeral vein (PK-52) → Left axillary vein (FJ2217) | left | 0 | 4.1 | 3.73 |  |
 | Left axillary vein (FJ2217) → Left subclavian vein (FJ3486) | left | 1.66 | 2.9 | 3.47 | 下一段在trunk |
 | Right lateral brachial vein (PK-56) → Right axillary vein (FJ2269) | right | 0 | 2.6 | 3.85 |  |
 | Right posterior circumflex humeral artery (FJ2291) → Right axillary artery (FJ2268) | right | 0 | 2.3 | 2.07 |  |
@@ -52,7 +51,7 @@
 | Right basilic vein (FJ2270) → Right axillary vein (FJ2269) | right | 0 | 2 | 3.89 |  |
 | Left posterior circumflex humeral artery (FJ2240) → Left posterior circumflex humeral artery (FJ2239) | left | 0 | 1.8 | 1.87 |  |
 
-## shoulder abduction 180 (limit)（16 個例外）
+## shoulder abduction 180 (limit)（15 個例外）
 
 | 血管對 | 側 | 靜止間隙 (mm) | 擺姿後 (mm) | 管徑 (mm) | 備註 |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -64,7 +63,6 @@
 | Right dorsal scapular artery (FJ2284) → Right transverse cervical artery (FJ2309) | right | 0 | 10.6 | 1.57 | 未綁定：the next segment；下一段在trunk |
 | Left dorsal scapular artery (FJ2232) → Left transverse cervical artery (FJ2257) | left | 0 | 10.1 | 1.44 | 未綁定：the next segment；下一段在trunk |
 | Right lateral brachial vein (PK-56) → Right axillary vein (FJ2269) | right | 0 | 7.4 | 3.85 |  |
-| Left posterior circumflex humeral vein (PK-52) → Left axillary vein (FJ2217) | left | 0 | 5.6 | 3.73 |  |
 | Left axillary vein (FJ2217) → Left subclavian vein (FJ3486) | left | 1.66 | 4.6 | 3.47 | 下一段在trunk |
 | Right posterior circumflex humeral artery (FJ2291) → Right axillary artery (FJ2268) | right | 0 | 3.7 | 2.07 |  |
 | Right basilic vein (FJ2270) → Right axillary vein (FJ2269) | right | 0 | 2.9 | 3.89 |  |
