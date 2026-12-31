@@ -1,14 +1,14 @@
 # 血管末端審核
 
-共檢查 7307 個血管末端（動脈與靜脈；每個血管網格的各分支尖端）。
+共檢查 7283 個血管末端（動脈與靜脈；每個血管網格的各分支尖端）。
 
 | 處理 | 數量 | 說明 |
 | --- | ---: | --- |
 | 原本已相連 | 2701 | 末端接到同類型的上游或分支血管，不處理 |
 | 補接（connector） | 424 | 12 mm 內有同類型血管，加一條細而彎的連接管，接回母血管 |
-| 樣條橋接（bridge） | 54 | 上肢與下肢：下一段血管距離大於本段管徑一半者，加一條口徑漸變的樣條連接管（半徑由本段漸變到下一段），取代簡單連接管 |
-| 漸細（fade） | 2030 | 半徑 1.8 mm 以下的小血管，真實解剖上止於肌肉、器官或筋膜；末端收成尖端，資料卡註明「末端逐漸變細，進入周圍組織」 |
-| 進入器官／其他（enters） | 2098 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
+| 樣條橋接（bridge） | 51 | 上肢與下肢：下一段血管距離大於本段管徑一半者，加一條口徑漸變的樣條連接管（半徑由本段漸變到下一段），取代簡單連接管 |
+| 漸細（fade） | 2022 | 半徑 1.8 mm 以下的小血管，真實解剖上止於肌肉、器官或筋膜；末端收成尖端，資料卡註明「末端逐漸變細，進入周圍組織」 |
+| 進入器官／其他（enters） | 2085 | 較大的血管進入器官或骨（如主動脈根部、肝靜脈進入肝），不改形狀，列在下方供人工複查 |
 
 ## 補接與未處理清單
 
@@ -142,7 +142,7 @@
 | Left anterior circumflex humeral artery (FJ2212) | enters × 5 | 2.6 | 3.6 | 1 |
 | Left anterior circumflex humeral vein (FJ2213) | enters × 6 | 2.4 | 2.5 | 0 |
 | Left anterior circumflex humeral vein (FJ2213) | gap × 1 | 2.5 | 3.2 | 5.3 |
-| Left anterior interosseous artery (FJ2214) | enters × 8 | 0 | 6.3 | 0.3 |
+| Left anterior interosseous artery (FJ2214) | enters × 1 | 0 | 12.8 | 0.3 |
 | Left inferior ulnar collateral artery (FJ2215) | gap × 2 | 1.1 | 10.7 | 4.2 |
 | Left axillary artery (FJ2216) | enters × 12 | 2.7 | 2.6 | 0.1 |
 | Left axillary artery (FJ2216) | gap × 4 | 3.1 | 2.8 | 5.5 |
@@ -167,7 +167,6 @@
 | Acromial branch of right thoraco-acromial artery (FJ2263) | gap × 1 | 1.6 | 6.1 | 4.5 |
 | Right anterior circumflex humeral artery (FJ2264) | enters × 3 | 0 | 13.9 | 1.5 |
 | Right anterior circumflex humeral vein (FJ2265) | enters × 3 | 2.5 | 12.1 | 0.3 |
-| Right anterior interosseous artery (FJ2266) | enters × 6 | 0 | 13.1 | 0 |
 | Right axillary artery (FJ2268) | enters × 10 | 2.8 | 3.5 | 0.6 |
 | Right axillary artery (FJ2268) | gap × 3 | 2.6 | 5.8 | 5.5 |
 | Right axillary vein (FJ2269) | enters × 24 | 2.4 | 2.7 | 0.5 |

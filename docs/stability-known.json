@@ -1231,11 +1231,6 @@
    "measure": 1,
    "reason": "mesh has pieces detached from its main body: source mesh or build leaves them behind; to be removed in the display-error fixes (stabilisation section 2)"
   },
-  "fragments|FJ2266-END": {
-   "name": "Right anterior interosseous artery",
-   "measure": 1,
-   "reason": "mesh has pieces detached from its main body: source mesh or build leaves them behind; to be removed in the display-error fixes (stabilisation section 2)"
-  },
   "fragments|FJ2320-END": {
    "name": "Left palmar metacarpal vein",
    "measure": 1,
