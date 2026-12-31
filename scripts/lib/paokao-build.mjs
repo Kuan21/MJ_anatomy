@@ -85,12 +85,33 @@ export function tubeGeometry(U, t) {
     idx.push(p, c, q, q, c, d);
   }
   // the end caps get their own copies of the end rings: a cap sharing the ring's vertices tilts their normals towards its own, and the wall then shows a light or
-  // dark band at the joint where the next piece goes on (its cap is hidden inside)
-  for (const [ring, flip] of [[0, false], [rings - 1, true]]) {
-    const first = pos.length / 3, c = [0, 1, 2].map(k => { let v = 0; for (let j = 0; j < sides; j++) v += pos[(ring * sides + j) * 3 + k]; return v / sides; });
-    for (let j = 0; j < sides; j++) pos.push(pos[(ring * sides + j) * 3], pos[(ring * sides + j) * 3 + 1], pos[(ring * sides + j) * 3 + 2]);
-    const centre = pos.length / 3; pos.push(...c);
-    for (let j = 0; j < sides; j++) { const p = first + j, q = first + (j + 1) % sides; idx.push(...(flip ? [centre, p, q] : [centre, q, p])); }
+  // dark band at the joint where the next piece goes on (its cap is hidden inside). An end at a joint (the path carries on into the next piece) is closed with a dome
+  // one radius long that lies inside that next piece, so it is hidden while the next piece is shown and reads as a rounded end when the next piece is hidden (a view
+  // that shows only one of the pieces, such as the pelvic-organ sub-region without the aortic plexus); the two true ends of the path keep their flat caps.
+  const LAT = 4;
+  for (const [ring, atEnd, joint] of [[0, false, a > 0], [rings - 1, true, b < n - 1]]) {
+    const first = pos.length / 3, rim = j => [0, 1, 2].map(k => pos[(ring * sides + j) * 3 + k]);
+    const c = [0, 1, 2].map(k => { let v = 0; for (let j = 0; j < sides; j++) v += rim(j)[k]; return v / sides; });
+    if (!joint) {
+      for (let j = 0; j < sides; j++) pos.push(...rim(j));
+      const centre = pos.length / 3; pos.push(...c);
+      for (let j = 0; j < sides; j++) { const p = first + j, q = first + (j + 1) % sides; idx.push(...(atEnd ? [centre, p, q] : [centre, q, p])); }
+      continue;
+    }
+    const nb = ring === 0 ? 1 : rings - 2, cn = [0, 1, 2].map(k => { let v = 0; for (let j = 0; j < sides; j++) v += pos[(nb * sides + j) * 3 + k]; return v / sides; });
+    const dir = (() => { const d = c.map((v, k) => v - cn[k]), l = Math.hypot(...d) || 1; return d.map(v => v / l); })();
+    let R = 0; for (let j = 0; j < sides; j++) R += Math.hypot(...rim(j).map((v, k) => v - c[k])); R /= sides;
+    for (let L = 0; L < LAT; L++) {
+      const th = L / LAT * Math.PI / 2, cs = Math.cos(th), sn = Math.sin(th);
+      for (let j = 0; j < sides; j++) { const v = rim(j); pos.push(...[0, 1, 2].map(k => c[k] + (v[k] - c[k]) * cs + dir[k] * R * sn)); }
+    }
+    const apex = pos.length / 3; pos.push(...c.map((v, k) => v + dir[k] * R));
+    // the dome goes on in the direction of the walls at the far end and against it at the near end, so its triangles are wound like the walls or the other way round
+    for (let L = 0; L < LAT; L++) for (let j = 0; j < sides; j++) {
+      const p = first + L * sides + j, q = first + L * sides + (j + 1) % sides;
+      if (L < LAT - 1) { const cc = p + sides, d = q + sides; idx.push(...(atEnd ? [p, cc, q, q, cc, d] : [p, q, cc, q, d, cc])); }
+      else idx.push(...(atEnd ? [p, apex, q] : [p, q, apex]));
+    }
   }
   return {positions: new Float32Array(pos), indices: new Uint32Array(idx)};
 }
