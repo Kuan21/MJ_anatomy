@@ -58,7 +58,7 @@ const RADIUS_SCALE = {FJ2294: 1.1, FJ2242: 1.1, FJ2296: 1.15, FJ2244: 1.15};
 const FINE = {FJ2294: {step: .0015, passes: 2}, FJ2242: {step: .0015, passes: 2}, FJ2296: {step: .0015, passes: 2}, FJ2244: {step: .0015, passes: 2}};
 // the ulnar artery goes on into the superficial palmar arch: its tube is carried on along the arch's own course up to the arch's end (the source meshes overlap over that stretch; leaving the tube short would open a gap at the arch's end)
 // the radial arteries end in a blunt tip at the first metacarpal: the rounded cap of the new tube would otherwise stop short of where the branch that meets it ends, so the tube is carried on by about the radius of the cap
-const DOME_EXTRA = {FJ2294: .0016, FJ2242: .0016, FJ2296: .0016, FJ2244: .0016};
+const DOME_EXTRA = {FJ2294: .0016, FJ2242: .0016, FJ2296: .0016, FJ2244: .0016, FJ2214: .0016, FJ2266: .0016};   // the anterior interosseous arteries end in a rounded tip that would otherwise stop 0.6 mm short of the end piece (a loose bead at close range)
 // run: how far the tube is carried on, in metres along the arch's stub: to about 2 mm past the arch mesh's first end ring (the two arch meshes have it at different distances from the ulnar end: 14 and 22 mm); further, the tube's end would face the arch's far end instead
 const CONTINUES_INTO = {FJ2310: {arch: 'Right superficial palmar arterial arch', run: .018}, FJ2258: {arch: 'Left superficial palmar arterial arch', run: .024}};
 const SINGLES = [];
