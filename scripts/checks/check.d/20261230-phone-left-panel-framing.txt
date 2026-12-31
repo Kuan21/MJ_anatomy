@@ -1,0 +1,1 @@
+node scripts/test-phone-left-panel-framing.mjs

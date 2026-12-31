@@ -25,6 +25,9 @@ import {TeachingBar,TeachingLegend} from './teaching-panel';
 import {BloodFlowPanel,BloodFlowControls,isFlowOrgan,useBloodFlow} from './blood-flow/panel';
 import './blood-flow/blood-flow.css';
 import {modeById,resolveGroups,teachingContext,teachingScene} from './teaching-modes';
+import paokaoCards from './mj-paokao.json';
+/** The bone or cartilage a landmark patch lies on (the `parent` of its data card), by name. */
+const landmarkHostName=(p:{id:string})=>(paokaoCards as Record<string,{parent?:string}>)[p.id]?.parent;
 import type {TeachingModeId,TeachingUi} from './teaching-modes';
 import {EMPTY_HISTORY,applyTool,contextTool,fadeTool,hideTool,isolateTool,pickTool,record,redoStep,showAllTool,toolForKey,undoStep} from './selection-tools';
 import type {ToolFields,ToolHistory,ToolId} from './selection-tools';
@@ -346,14 +349,14 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
   if(id==='context'&&atlas)return commitTool(f=>contextTool(f,ids,atlas.parts.map(p=>p.id)));};
  const runToolRef=useRef(runTool);runToolRef.current=runTool;
  // Teaching modes (head view): one button recolours the whole head-neck view by system; legend and 3D colours share one table. Leaving restores what was shown before.
- const [teach,setTeach]=useState<TeachingUi|null>(null);const teachSnap=useRef<Pick<SceneState,'visible'|'focusParts'|'fadedParts'|'lungTint'|'selected'>|null>(null);
+ const [teach,setTeach]=useState<TeachingUi|null>(null);const teachSnap=useRef<Pick<SceneState,'visible'|'focusParts'|'fadedParts'|'lungTint'|'selected'|'noJointExtras'>|null>(null);
  const headParts=useMemo(()=>{if(!atlas)return[];const ids=new Set(topRegionParts(atlas.parts,'head')??[]);return atlas.parts.filter(p=>ids.has(p.id));},[atlas]);
- const teachGroups=useMemo(()=>teach?resolveGroups(modeById(teach.mode),headParts,anatomicalSide):[],[teach?.mode,headParts]);
+ const teachGroups=useMemo(()=>teach?resolveGroups(modeById(teach.mode),headParts,anatomicalSide,landmarkHostName):[],[teach?.mode,headParts]);
  const teachCtx=useMemo(()=>teach?teachingContext(modeById(teach.mode),teachGroups,headParts):null,[teach?.mode,teachGroups,headParts]);
  useEffect(()=>{if(!teach||!teachCtx)return;const scene=teachingScene(teach,teachGroups,teachCtx);setState(s=>({...s,...scene,isolate:false,depthFilter:'all'}));},[teach,teachGroups,teachCtx]);
  const leaveTeaching=()=>{const snap=teachSnap.current;teachSnap.current=null;setTeach(null);if(snap)setState(s=>({...s,...snap}));};
- const pickTeaching=(id:TeachingModeId|null)=>{if(!id)return leaveTeaching();if(!teach){const s=flow.without(stateRef.current);teachSnap.current={visible:s.visible,focusParts:s.focusParts,fadedParts:s.fadedParts,lungTint:s.lungTint,selected:s.selected};setChosen(null);setDetails(false);}setTeach(t=>({mode:id,off:[],left:t?.left??true,right:t?.right??true}));};
- useEffect(()=>{if(teach&&topRegion!=='head'){teachSnap.current=null;setTeach(null);}},[topRegion,teach]);
+ const pickTeaching=(id:TeachingModeId|null)=>{if(!id)return leaveTeaching();if(!teach){const s=flow.without(stateRef.current);teachSnap.current={visible:s.visible,focusParts:s.focusParts,fadedParts:s.fadedParts,lungTint:s.lungTint,selected:s.selected,noJointExtras:s.noJointExtras};setChosen(null);setDetails(false);}setTeach(t=>({mode:id,off:[],left:t?.left??true,right:t?.right??true}));};
+ useEffect(()=>{if(teach&&topRegion!=='head'){teachSnap.current=null;setTeach(null);setState(s=>({...s,noJointExtras:undefined}));}},[topRegion,teach]);
  useEffect(()=>{const key=(e:KeyboardEvent)=>{const t=e.target;if(t instanceof HTMLInputElement||t instanceof HTMLTextAreaElement||t instanceof HTMLSelectElement||(t instanceof HTMLElement&&t.isContentEditable))return;const id=toolForKey(e);if(!id||id==='clear')return;if(escRef.current.panel)return;e.preventDefault();runToolRef.current(id);};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);},[]);
  const restoreHidden=()=>setState(s=>({...s,hiddenParts:[],hiddenNerves:[]}));
  const hideNerve=()=>{if(!externalNerve)return;const name=externalNerve;setState(s=>({...s,hiddenNerves:[...new Set([...(s.hiddenNerves??[]),name])],isolate:false}));setExternalNerve(null);setDetails(false);};
