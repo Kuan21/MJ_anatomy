@@ -415,7 +415,11 @@ const obstacleDepth = (q, skip) => { const h = obstacleGrid.nearest(q[0], q[1], 
   for (const j of plan.pieces) {
     const g = j.geometry, positions = unshift(j.id, g.positions);
     let owner = j.id;
-    if (!nearPiece(owner, positions) && j.trunkId && j.trunkId !== owner && source.atlas.parts.some(q => q.id === j.trunkId)) { const alt = unshift(j.trunkId, g.positions); if (nearPiece(j.trunkId, alt)) { owner = j.trunkId; moved.push(j.label + ' -> ' + owner); } }
+    if (!nearPiece(owner, positions)) {
+      // the vessel it joins, else another mesh of the same name (a vessel the source holds twice: the copies move alike)
+      const own = source.atlas.parts.find(q => q.id === j.id), cands = [j.trunkId, ...source.atlas.parts.filter(q => own && q.name === own.name && q.id !== j.id).map(q => q.id)].filter((id, k, a) => id && id !== owner && a.indexOf(id) === k && source.atlas.parts.some(q => q.id === id));
+      for (const id of cands) { const alt = unshift(id, g.positions); if (nearPiece(id, alt)) { owner = id; moved.push(j.label + ' -> ' + owner); break; } }
+    }
     const placed = owner === j.id ? positions : unshift(owner, g.positions);
     // the stability check (a wall deeper than 2 mm inside a bone, three vertices or more, per bone) must not get a new finding: a bridge whose start lies in a bone (the vessel's own end is inside the vertebra or the disk) is not built and stays listed
     const deep = new Map(); for (let i = 0; i < placed.length; i += 3) { const h = stabilityBones.nearest(placed[i], placed[i + 1], placed[i + 2], .008); if (!h || h.d <= .002) continue; if ((placed[i] - h.qx) * h.nx + (placed[i + 1] - h.qy) * h.ny + (placed[i + 2] - h.qz) * h.nz >= 0) continue; deep.set(h.owner, (deep.get(h.owner) ?? 0) + 1); }

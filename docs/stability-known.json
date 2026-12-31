@@ -4168,60 +4168,10 @@
    "measure": 63,
    "reason": "faces coincide with Lamina terminalis: two layers share the same surface; to be offset or one of them removed"
   },
-  "zfight|FJ1853|FJ3082": {
-   "name": "Hepatic portal vein",
-   "measure": 694,
-   "reason": "faces coincide with Pre-hepatic portal vein: two layers share the same surface; to be offset or one of them removed"
-  },
-  "zfight|FJ1858|FJ2823": {
-   "name": "Hepatovenous segment IX",
-   "measure": 1373,
-   "reason": "faces coincide with Hepatovenous segment VIII: two layers share the same surface; to be offset or one of them removed"
-  },
-  "zfight|FJ1883|FJ3094": {
-   "name": "Caudate lobe tributary of left hepatic biliary tree",
-   "measure": 334,
-   "reason": "faces coincide with Left duct of caudate lobe of liver: two layers share the same surface; to be offset or one of them removed"
-  },
   "zfight|FJ1895|FJ2629": {
    "name": "Pancreas",
    "measure": 2053,
    "reason": "faces coincide with Parenchyma of pancreas: two layers share the same surface; to be offset or one of them removed"
-  },
-  "zfight|FJ1916|FJ2386": {
-   "name": "Caudate lobe branch of right hepatic artery",
-   "measure": 352,
-   "reason": "faces coincide with Caudate lobe branch of right hepatic artery: two layers share the same surface; to be offset or one of them removed"
-  },
-  "zfight|FJ1924|FJ2394": {
-   "name": "Right lobe branch of right hepatic artery",
-   "measure": 450,
-   "reason": "faces coincide with Right lobe branch of right hepatic artery: two layers share the same surface; to be offset or one of them removed"
-  },
-  "zfight|FJ1924|FJ3116": {
-   "name": "Right lobe branch of right hepatic artery",
-   "measure": 177,
-   "reason": "faces coincide with Posterior superior segmental hepatic artery: two layers share the same surface; to be offset or one of them removed"
-  },
-  "zfight|FJ1928|FJ2011": {
-   "name": "Superior mesenteric artery",
-   "measure": 430,
-   "reason": "faces coincide with Superior mesenteric artery: two layers share the same surface; to be offset or one of them removed"
-  },
-  "zfight|FJ2025|FJ3534": {
-   "name": "Marginal colic artery",
-   "measure": 718,
-   "reason": "faces coincide with Marginal artery of colon: two layers share the same surface; to be offset or one of them removed"
-  },
-  "zfight|FJ2394|FJ3116": {
-   "name": "Right lobe branch of right hepatic artery",
-   "measure": 177,
-   "reason": "faces coincide with Posterior superior segmental hepatic artery: two layers share the same surface; to be offset or one of them removed"
-  },
-  "zfight|FJ2409|FJ2822": {
-   "name": "Hepatovenous segment VII",
-   "measure": 557,
-   "reason": "faces coincide with Hepatovenous segment VI: two layers share the same surface; to be offset or one of them removed"
   },
   "zfight|FJ2777|FJ2788": {
    "name": "Left conus elasticus",
@@ -4247,11 +4197,6 @@
    "name": "Right vocal ligament",
    "measure": 88,
    "reason": "faces coincide with Right vocalis: two layers share the same surface; to be offset or one of them removed"
-  },
-  "zfight|FJ3073|FJ3122": {
-   "name": "Anterior superior segmental branch of right portal vein",
-   "measure": 87,
-   "reason": "faces coincide with Trunk of right portal vein: two layers share the same surface; to be offset or one of them removed"
   },
   "zfight|HRAF-435|HRAF-436": {
    "name": "Right ampulla of uterine tube",

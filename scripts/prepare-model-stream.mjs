@@ -20,6 +20,7 @@ import {planTips} from './lib/vessel-tip-plan.mjs';
 import {shapeVesselTips,refreshNormals,boundsOf} from './lib/vessel-tip-shape.mjs';
 import {tipKey} from './lib/vessel-tip-plan.mjs';
 import {groinPlans,cutBeyondPlane} from './lib/groin-weld.mjs';
+import {COINCIDENT_PAIRS,offsetCoincident} from './lib/coincident-offset.mjs';
 const {anatomicalRegion}=await quizModule('app/mj-part-regions.ts');
 const {encodeOctNormals,quantisePositions}=await quizModule('app/stream-geometry.ts');
 let exactParts=0;
@@ -83,6 +84,13 @@ const flush=()=>{
  fs.writeFileSync(new URL(name,out),data);fs.writeFileSync(new URL(name+'.gz',out),gzip);
  chunks.push({url:'/models/stream/'+name,gzip:'/models/stream/'+name+'.gz',bytes:data.length,gzipBytes:gzip.length});slices=[];bytes=0;
 };
+// surfaces drawn twice by two source meshes (coincident faces, scripts/lib/coincident-offset.mjs): the vertices on them move a third of a millimetre inward, pair by pair in the listed order (against the other mesh as it is by then)
+const srcLoc=new Map(atlas.parts.filter(q=>COINCIDENT_PAIRS.some(([a,o])=>o===q.id||a===q.id)).map(q=>[q.id,{chunk:q.chunk,positions:q.positions,indices:q.indices,vertexCount:q.vertexCount,indexCount:q.indexCount,name:q.name}]));
+const offsetNow=new Map(),sourceMesh=id=>{if(offsetNow.has(id))return offsetNow.get(id);const op=srcLoc.get(id),os=originals[op.chunk];return{positions:new Float32Array(os.buffer.slice(os.byteOffset+op.positions,os.byteOffset+op.positions+op.vertexCount*12)),indices:new Uint32Array(os.buffer.slice(os.byteOffset+op.indices,os.byteOffset+op.indices+op.indexCount*4))};};
+for(const [mine,other] of COINCIDENT_PAIRS){
+ if(!srcLoc.has(mine)||!srcLoc.has(other)||hashBound.has(mine)||hashBound.has(srcLoc.get(mine).name)){console.log(`Coincident faces: ${mine} left as it is`);continue;}
+ const a=sourceMesh(mine),b=sourceMesh(other),r=offsetCoincident(a.positions,a.indices,b.positions,b.indices);offsetNow.set(mine,{positions:r.positions,indices:a.indices});console.log(`Coincident faces: ${mine} ${r.moved} vertices moved inward against ${other}`);
+}
 for(const part of atlas.parts){
  const source=originals[part.chunk];let positions=source.subarray(part.positions,part.positions+part.vertexCount*12),normals=source.subarray(part.normals,part.normals+part.vertexCount*6),indices=source.subarray(part.indices,part.indices+part.indexCount*4);
  const belly=bellies.get(part.id);
@@ -131,6 +139,7 @@ for(const part of atlas.parts){
    positions=Buffer.from(f32.buffer);normals=Buffer.from(n16.buffer);part.bounds=boundsOf(f32);part.tipsShaped=true;shapedTapers+=moved.applied.tapers;for(const t of moved.applied.done)roundedTips.push([t.id,t.row.at]);for(const t of moved.applied.missed)unshaped.push(tipKey(t.row));shapedFlares+=moved.applied.flares;
   }
  }
+ if(offsetNow.has(part.id)){const r=offsetNow.get(part.id);positions=Buffer.from(r.positions.buffer);part.bounds=boundsOf(r.positions);part.coincidentOffset=true;}
  triangles+=part.indexCount/3;
  // Bug Audit P2-01, compact encoding (decoded by app/stream-geometry.ts and scripts/lib/stream-geometry.mjs):
  // indices as Uint16 (every part has at most 65 535 vertices), normals as octahedral Int16 pairs, positions quantised to Uint16 on the part's box
