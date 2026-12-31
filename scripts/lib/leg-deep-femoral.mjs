@@ -36,9 +36,11 @@ export function deepFemoralPerforators({sx, dfaPts, veinVerts, femur}) {
     const o = last ? dfaPts[dfaPts.length - 1] : onRod(v(y)), t = onSurface([sx * .085, y, -.045], last ? .014 : .010);   // the fourth ends a little farther off the coarse shaft surface (the measured wall stays clear of the bone)
     // each perforating artery reaches the bone side and turns down along the shaft, hugging the femur at the same distance (the straight 8 mm run on in its own direction ended in a needle that stuck out into the thigh: the perforating arteries
     // anastomose in a chain along the linea aspera, so the end is bent into the chain's direction), and keeps its width
-    const d = sub(t, o), dl = len(d) || 1, dn = d.map(x => x / dl), R = .006, ctr = add(t, [0, -R, 0]);
-    // a bend of 6 mm radius through 75° (three steps) turns the vessel from its way in to the way down, then it runs 12 mm on down the shaft along the tangent of the bend (a bend of 3 mm radius through 90° read as a hook next to a 2 mm wide tube)
-    const arc = th => add(ctr, add(dn.map(x => x * R * Math.sin(th)), [0, R * Math.cos(th), 0])), A = th => arc(th * Math.PI / 180), T = unit(add(dn.map(x => x * Math.cos(75 * Math.PI / 180)), [0, -Math.sin(75 * Math.PI / 180), 0])), end = A(75);
-    return {pts: [o, lerp(o, t, .6), t, A(25), A(50), end, add(end, T.map(x => x * .006)), add(end, T.map(x => x * .012))], r: [last ? .0013 : .0011, last ? .0010 : .0009]};
+    const d = sub(t, o), dl = len(d) || 1, dn = d.map(x => x / dl), R = .012, TURN = 80, STEPS = 6, ctr = add(t, [0, -R, 0]);
+    // a bend of 12 mm radius through 80° (six steps of 13°, about 6 tube widths of radius) turns the vessel from its way in to the way down, then it runs 14 mm on down the shaft along the tangent of the bend
+    // (bends of 3 mm and 6 mm radius still read as an elbow next to a 2 mm wide tube)
+    const A = deg => { const th = deg * Math.PI / 180; return add(ctr, add(dn.map(x => x * R * Math.sin(th)), [0, R * Math.cos(th), 0])); }, tr = TURN * Math.PI / 180;
+    const T = unit(add(dn.map(x => x * Math.cos(tr)), [0, -Math.sin(tr), 0])), end = A(TURN), bend = Array.from({length: STEPS}, (_, k) => A(TURN * (k + 1) / STEPS));
+    return {pts: [o, lerp(o, t, .6), t, ...bend.slice(0, -1), end, add(end, T.map(x => x * .007)), add(end, T.map(x => x * .014))], r: [last ? .0013 : .0011, last ? .0010 : .0009]};
   });
 }
