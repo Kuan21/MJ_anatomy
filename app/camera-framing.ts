@@ -46,3 +46,10 @@ export function regionFrameBox(focus:Box3,drawn:Box3[],grow=.3,tall=1.8){
  }
  return out;
 }
+
+/** The left panel as a box on the picture, or undefined when it should not count: on a phone it is a drawer. It is open only while a region or system is being chosen and shuts as soon as the choice is made,
+ * so the picture must be framed for the screen without it (framing with the open drawer put the structure in the right-hand 30 % of the screen, small, and it was never reframed when the drawer closed). */
+export const leftPanelRect=(selector:string,width:number):DOMRect|undefined=>{
+ if(width<768)return undefined;
+ return document.querySelector(selector)?.getBoundingClientRect();
+};

@@ -13,7 +13,7 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Coincident faces (z-fighting) | 67 |
 | Straight cuts in meshes | 36 |
 | Triangle stretch over 2x in the limit poses | 129 |
-| Structures that leave their bone in the limit poses | 149 |
+| Structures that leave their bone in the limit poses | 145 |
 
 ## Fragments (29)
 
@@ -664,7 +664,7 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Right superior root of ansa cervicalis | 16 | triangles stretch beyond 2x at head extension 35: the superior root runs from the hypoglossal nerve (carried with the head) down the carotid sheath (neck skin weights), so it lengthens when the head extends; not a connection error (使用者 2026-12-05 批准，同 11/22 顏面動脈 stretch 例外); remove when the neck skin weights are smoothed and it stays under 2x |
 | Left facial artery | 3 | triangles stretch beyond 2x at head extension 35: the schematic facial artery follows the neck soft-tissue skin weights, which stretch the same way as the 15 neck stretch exceptions; not a vessel connection error. User approved 2026-11-22 (option A); to be removed when the neck skin weights are smoothed (option C). |
 
-## Structures that leave their bone in the limit poses (149)
+## Structures that leave their bone in the limit poses (145)
 
 | structure | size | detail |
 |---|---|---|
@@ -693,10 +693,6 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Right subclavian vein | 82 | does not follow its bone at shoulder abduction 120: binding or weights missing; to be bound to the bone in the motion fixes (stabilisation section 2 A) |
 | Right subclavian vein | 74 | does not follow its bone at shoulder flexion 150: binding or weights missing; to be bound to the bone in the motion fixes (stabilisation section 2 A) |
 | Superior vena cava | 4 | does not follow its bone at shoulder flexion 150: binding or weights missing; to be bound to the bone in the motion fixes (stabilisation section 2 A) |
-| Clavicular branch of left thoraco-acromial artery | 220 | does not follow its bone at shoulder abduction 120: binding or weights missing; to be bound to the bone in the motion fixes (stabilisation section 2 A) |
-| Clavicular branch of left thoraco-acromial artery | 220 | does not follow its bone at shoulder flexion 150: binding or weights missing; to be bound to the bone in the motion fixes (stabilisation section 2 A) |
-| Clavicular branch of right thoraco-acromial artery | 234 | does not follow its bone at shoulder abduction 120: binding or weights missing; to be bound to the bone in the motion fixes (stabilisation section 2 A) |
-| Clavicular branch of right thoraco-acromial artery | 223 | does not follow its bone at shoulder flexion 150: binding or weights missing; to be bound to the bone in the motion fixes (stabilisation section 2 A) |
 | Left axillary fossa | 4 | does not follow its bone at shoulder abduction 120: binding or weights missing; to be bound to the bone in the motion fixes (stabilisation section 2 A) |
 | Left axillary fossa | 4 | does not follow its bone at shoulder flexion 150: binding or weights missing; to be bound to the bone in the motion fixes (stabilisation section 2 A) |
 | Left clavipectoral triangle | 74 | does not follow its bone at shoulder abduction 120: binding or weights missing; to be bound to the bone in the motion fixes (stabilisation section 2 A) |

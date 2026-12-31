@@ -112,7 +112,7 @@ const parts: OrganPartDef[] = [
     rel: b('It lies in front of the lower part of the right kidney.', '位在右腎下部前方。'),
     blood: b('Right colic artery.', '右結腸動脈。'),
   }, {mark: line('Colon', 2, 6), schematic: true}),
-  part('Left colic flexure', 'Left colic flexure', '左大腸彎', 'marks', '#3d6e8f', {
+  part('Left colic flexure', 'Left colic flexure', '左結腸彎曲', 'marks', '#3d6e8f', {
     loc: b('The sharper, higher bend between the transverse and descending colon, against the spleen (splenic flexure). Marked here as the stretch of colon at the bend.', '橫結腸與降結腸之間、較高較急的轉彎處，靠著脾臟（脾曲）。這裡標示轉彎處的那一段結腸。'),
     rel: b('The phrenicocolic ligament holds it to the diaphragm; it lies on the left kidney.', '由膈結腸韌帶固定在橫膈上；位在左腎前方。'),
     blood: b('Left colic artery; the meeting point of the superior and inferior mesenteric territories is near here.', '左結腸動脈；上、下腸繫膜動脈供應範圍的交會處在這附近。'),
