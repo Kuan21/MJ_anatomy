@@ -11,11 +11,12 @@ export interface TeachingGroupDef{
  key:string;en:string;zh:string;/** flow or branching relation, one short line */flow:string;color:string;
  /** parts of this system and name pattern; the first group that matches wins, so order matters */system:string;match:RegExp;
  /** landmark kinds only: drawn by selecting them (the scene draws marks of the selection), not by tinting */marks?:boolean;
+ /** parts of a second system that belong to the group too (the laryngeal cartilages are filed under connective tissue, not bone) */also?:{system:string;match:RegExp};
 }
 
 export interface TeachingModeDef{id:TeachingModeId;en:string;zh:string;/** systems switched on besides the groups' own */context?:SystemId[];groups:TeachingGroupDef[]}
 
-const G=(key:string,en:string,zh:string,flow:string,color:string,system:string,match:RegExp,marks?:boolean):TeachingGroupDef=>({key,en,zh,flow,color,system,match,marks});
+const G=(key:string,en:string,zh:string,flow:string,color:string,system:string,match:RegExp,marks?:boolean,also?:TeachingGroupDef['also']):TeachingGroupDef=>({key,en,zh,flow,color,system,match,marks,also});
 
 const ARTERIES:TeachingGroupDef[]=[
  G('carotid-int','Common and internal carotid','頸總與頸內動脈','頸總動脈 → 頸內動脈 → 眼動脈、大腦前與中動脈','#c0392b','arterial',/common carotid|internal carotid|ophthalmic|anterior cerebral|middle cerebral|anterior communicating|posterior communicating|anterior choroidal|callosomarginal|pericallosal|frontobasal|central branch of (right|left) middle|artery of (right |left )?(central|precentral|postcentral)|anterior parietal|angular gyrus|insular|sphenoid part|lateral occipital artery|anterior temporal|polar temporal|posterior parietal|prefrontal|thalamoperforating|choroidal/i),
@@ -40,7 +41,7 @@ const NERVES:TeachingGroupDef[]=[
 const BONES:TeachingGroupDef[]=[
  G('neurocranium','Neurocranium','腦顱','額骨、頂骨、顳骨、枕骨、蝶骨、篩骨共同圍成顱腔','#d4ac0d','skeletal',/frontal bone|parietal bone|temporal bone|occipital bone|sphenoid|ethmoid/i),
  G('viscerocranium','Facial skeleton and mandible','顏面骨與下頜骨','上頜骨、顴骨、鼻骨、淚骨、顎骨、犁骨、下頜骨','#ca6f1e','skeletal',/maxilla|zygomatic|nasal bone|lacrimal bone|palatine bone|vomer|mandible/i),
- G('hyoid-larynx','Hyoid and laryngeal cartilage','舌骨與喉軟骨','舌骨 ↔ 甲狀軟骨 ↔ 環狀軟骨 ↔ 杓狀軟骨','#8e44ad','skeletal',/hyoid|thyroid cartilage|cricoid|arytenoid|corniculate|cuneiform|alar cartilage/i),
+ G('hyoid-larynx','Hyoid and laryngeal cartilage','舌骨與喉軟骨','舌骨 ↔ 甲狀軟骨 ↔ 環狀軟骨 ↔ 杓狀軟骨','#8e44ad','skeletal',/hyoid|thyroid cartilage|cricoid|arytenoid|corniculate|cuneiform|alar cartilage/i,false,{system:'connective',match:/^(thyroid|cricoid) cartilage$/i}),
  G('cervical-spine','Cervical spine and upper thorax','頸椎與上胸','寰椎 → 樞椎 → 第三至第七頸椎 → 第一胸椎；鎖骨與第一肋','#2e86c1','skeletal',/atlas|axis|vertebra|intervertebral|clavicle|first rib/i),
  G('teeth','Teeth','牙齒','上、下牙弓各十六顆，由中門齒向後排列','#bdc3c7','skeletal',/tooth|gingiva/i),
  G('foramina','Foramina, canals and fissures','孔、管與裂','顱底與顏面的孔、管、裂：以選取色標示於骨面','#c0392b','skeletal',/foramen|canal|fissure|meatus|notch/i,true),
@@ -77,25 +78,33 @@ export const modeById=(id:TeachingModeId)=>TEACHING_MODES.find(m=>m.id===id)!;
 
 export interface ResolvedGroup extends TeachingGroupDef{ids:string[];left:string[];right:string[];mid:string[]}
 
-/** Distribute the head parts over the groups of a mode (first matching group wins). `sideOf` tells the side of a part. */
-export function resolveGroups<P extends TeachingPart>(mode:TeachingModeDef,parts:P[],sideOf:(p:P)=>'left'|'right'|'midline'):ResolvedGroup[]{
+/** Does a group take this part (its own system and pattern, or the second system it also covers)? */
+const takes=(g:TeachingGroupDef,p:TeachingPart)=>(g.system===p.system&&g.match.test(p.name))||(!!g.also&&g.also.system===p.system&&g.also.match.test(p.name));
+
+/**
+ * Distribute the head parts over the groups of a mode (first matching group wins). `sideOf` tells the side of a part.
+ * `hostOf` names the bone or cartilage a landmark lies on: a mark is a patch on that structure, so it is listed only when the mode draws its host too;
+ * otherwise it would hang in the air (the jugular notch of the sternum, the suprascapular notch of the scapula: their bones lie below the head view).
+ */
+export function resolveGroups<P extends TeachingPart>(mode:TeachingModeDef,parts:P[],sideOf:(p:P)=>'left'|'right'|'midline',hostOf?:(p:P)=>string|undefined):ResolvedGroup[]{
  const out:ResolvedGroup[]=mode.groups.map(g=>({...g,ids:[],left:[],right:[],mid:[]}));
+ const isMark=(p:P)=>p.kind==='landmark'||p.kind==='region',drawn=new Set<string>(),marks:[P,ResolvedGroup][]=[];
+ const put=(g:ResolvedGroup,p:P)=>{g.ids.push(p.id);const s=sideOf(p);(s==='left'?g.left:s==='right'?g.right:g.mid).push(p.id);};
  for(const p of parts){
-  const isMark=p.kind==='landmark'||p.kind==='region';
   for(const g of out){
-   if(g.system!==p.system)continue;
-   if(!!g.marks!==isMark)continue;
-   if(!g.match.test(p.name))continue;
-   g.ids.push(p.id);const s=sideOf(p);(s==='left'?g.left:s==='right'?g.right:g.mid).push(p.id);break;
+   if(!!g.marks!==isMark(p)||!takes(g,p))continue;
+   if(isMark(p))marks.push([p,g]);else{put(g,p);drawn.add(p.name);}
+   break;
   }
  }
+ for(const [p,g] of marks){const host=hostOf?.(p);if(host===undefined||drawn.has(host))put(g,p);}
  return out.filter(g=>g.ids.length>0);
 }
 
 export interface TeachingUi{mode:TeachingModeId;/** group keys switched off */off:string[];left:boolean;right:boolean}
 
 /** The scene fields a teaching mode sets. `context` = skull etc. drawn see-through behind the coloured groups. */
-export type TeachingScene=Pick<SceneState,'visible'|'focusParts'|'fadedParts'|'lungTint'|'selected'>;
+export type TeachingScene=Pick<SceneState,'visible'|'focusParts'|'fadedParts'|'lungTint'|'selected'|'noJointExtras'>;
 
 export interface TeachingContext{ids:string[];systems:SystemId[];faded:boolean}
 
@@ -112,7 +121,7 @@ export function teachingScene(ui:TeachingUi,groups:ResolvedGroup[],ctx:TeachingC
  const pick=(g:ResolvedGroup)=>[...g.mid,...(ui.left?g.left:[]),...(ui.right?g.right:[])];
  const active=groups.filter(shown);
  const drawn=active.filter(g=>!g.marks),marks=active.filter(g=>g.marks);
- const systems=[...new Set([...drawn.map(g=>g.system),...(ctx.ids.length?ctx.systems:[])])] as SystemId[];
+ const systems=[...new Set([...drawn.flatMap(g=>g.also?[g.system,g.also.system]:[g.system]),...(ctx.ids.length?ctx.systems:[])])] as SystemId[];
  const colored=drawn.map(g=>({ids:pick(g),color:g.color})).filter(t=>t.ids.length>0);
  const coloredIds=new Set(colored.flatMap(t=>t.ids));
  const ctxIds=ctx.ids.filter(id=>!coloredIds.has(id));
@@ -122,5 +131,7 @@ export function teachingScene(ui:TeachingUi,groups:ResolvedGroup[],ctx:TeachingC
   fadedParts:ctx.faded?ctxIds:[],
   lungTint:colored,
   selected:marks.flatMap(pick),
+  // connective tissue is on only for the laryngeal cartilages a bone group also takes: the ligaments and capsules of the joint models stay off
+  noJointExtras:!drawn.some(g=>g.system==='connective')&&!(ctx.ids.length&&ctx.systems.includes('connective')),
  };
 }

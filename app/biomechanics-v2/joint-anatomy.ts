@@ -97,14 +97,14 @@ export function createJointAnatomy(atlas:Atlas,scene:T.Scene){
   const active=s.bodyMotion?buildBodyMotion(body[s.bodyMotion.region],s.bodyMotion.pose):null;
   const focus=s.focusParts?new Set(s.focusParts):null,hidden=new Set(s.hiddenParts??[]);
   for(const {mesh,parent} of surfaces){
-   mesh.visible=s.jointSurfaces!==false&&s.visible.includes('connective')&&!s.isolate&&explode<.01&&s.depthFilter!=='superficial'&&!hidden.has(parent.id)&&(!focus||focus.has(parent.id));
+   mesh.visible=s.jointSurfaces!==false&&!s.noJointExtras&&s.visible.includes('connective')&&!s.isolate&&explode<.01&&s.depthFilter!=='superficial'&&!hidden.has(parent.id)&&(!focus||focus.has(parent.id));
    const t=s.partTransforms?.[parent.id];mesh.position.set(...(t?.translation??[0,0,0]));mesh.quaternion.set(...(t?.quaternion??[0,0,0,1]));
   }
   // A drag preview moves the rigid surfaces only: stale ligaments and capsules would hang at the old pose, so hide them until the solve lands.
   if(surfacesOnly){for(const r of rows)r.mesh.visible=false;return;}
   for(const r of rows){
    const selected=!!selectedName&&r.mesh.name===selectedName,hiddenByName=(s.hiddenNerves??[]).includes(r.mesh.name);
-   r.mesh.visible=!hiddenByName&&explode<.01&&s.visible.includes('connective')&&(selected||(!s.isolate&&s.depthFilter!=='superficial'&&!hidden.has(r.anchor.id)&&(!focus||focus.has(r.anchor.id))));
+   r.mesh.visible=!hiddenByName&&!s.noJointExtras&&explode<.01&&s.visible.includes('connective')&&(selected||(!s.isolate&&s.depthFilter!=='superficial'&&!hidden.has(r.anchor.id)&&(!focus||focus.has(r.anchor.id))));
    {const m=r.mesh.material,base=r.baseColor??=m.color.getHex(),color=selected?SELECT_COLOR:base,emissive=selected?SELECT_COLOR:0;
     if(m.color.getHex()!==color||m.emissive.getHex()!==emissive){m.color.setHex(color);m.emissive.setHex(emissive);m.emissiveIntensity=selected?.35:0;}}
    // The deformation is a pure function of (mode, input). Skip it, and the normal rebuild, when neither changed:
