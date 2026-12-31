@@ -121,7 +121,7 @@
 {"name": "Posterior superior segmental tributary of right hepatic vein", "kind": "vein", "upstream": [], "downstream": ["Right hepatic vein"], "connected": true},
 {"name": "Pre-hepatic portal vein", "kind": "vein", "upstream": ["Left gastric vein", "Right gastric vein", "Splenic vein", "Superior mesenteric vein"], "downstream": ["Left portal vein", "Right portal vein"], "copies": ["Hepatic portal vein"], "connected": true},
 {"name": "Right anterior segmental artery", "kind": "artery", "upstream": ["Anterior division of right renal artery"], "downstream": [], "connected": true},
-{"name": "Right ascending lumbar vein", "kind": "vein", "upstream": [], "downstream": ["Right common iliac vein"], "anastomosis": ["Lumbar vein"], "connected": true},
+{"name": "Right ascending lumbar vein", "kind": "vein", "upstream": [], "downstream": ["Right common iliac vein"], "anastomosis": ["Lumbar vein"], "connected": false, "gap": [{"side": "downstream", "with": "Right common iliac vein", "reason": "相距 1.4 mm，下端貼在右總髂靜脈後壁；不另加連接管（連接管的起點會露在靜脈末端外）"}]},
 {"name": "Right colic artery", "kind": "artery", "upstream": ["Trunk of superior mesenteric artery"], "downstream": [], "anastomosis": ["Marginal colic artery", "Ascending branch of inferior branch of ileocolic artery"], "variation": {"en": "Often arises from the ileocolic or middle colic artery; may be absent", "zh": "常由迴結腸或中結腸動脈發出，也可缺如"}, "connected": true},
 {"name": "Right colic vein", "kind": "vein", "upstream": [], "downstream": ["Superior mesenteric vein"], "connected": true},
 {"name": "Right common iliac artery", "kind": "artery", "upstream": ["Abdominal aorta"], "downstream": ["Right external iliac artery", "Right internal iliac artery"], "connected": true},
