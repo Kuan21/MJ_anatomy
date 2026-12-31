@@ -1,9 +1,9 @@
 // Two source meshes that draw the same surface (a duplicate copy, or two names for one stretch of vessel) flicker where they overlap (stability check: coincident faces).
-// The vertices of the first mesh that carry such faces are moved a third of a millimetre inward along their own normals, so the other mesh is the one that shows there.
+// The vertices of the first mesh that carry such faces are moved two tenths of a millimetre inward along their own normals, so the other mesh is the one that shows there.
 // Nothing is removed and the shape changes by less than the width of a pixel at any zoom the site allows.
 import {THRESHOLDS} from './stability-static.mjs';
 
-export const OFFSET_M = .0003;   // more than twice zfightGap (0.15 mm)
+export const OFFSET_M = .0002;   // a third more than zfightGap (0.15 mm)
 
 /** [id moved inward, id it was coincident with]: the pairs the stability check listed (docs/stability-baseline.md, coincident faces, abdomen vessels). */
 export const COINCIDENT_PAIRS = [
@@ -14,7 +14,7 @@ export const COINCIDENT_PAIRS = [
 const tri = (P, I, t) => { const a = I[t * 3] * 3, b = I[t * 3 + 1] * 3, c = I[t * 3 + 2] * 3, ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], vx = P[c] - P[a], vy = P[c + 1] - P[a + 1], vz = P[c + 2] - P[a + 2], x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx, l = Math.hypot(x, y, z); return {c: [(P[a] + P[b] + P[c]) / 3, (P[a + 1] + P[b + 1] + P[c + 1]) / 3, (P[a + 2] + P[b + 2] + P[c + 2]) / 3], n: l < 1e-12 ? null : [x / l, y / l, z / l], area: l / 2}; };
 
 /**
- * Positions of mesh A with the vertices of every triangle that coincides with a triangle of mesh B (same test as the stability check) moved inward by OFFSET_M,
+ * Positions of mesh A with the vertices of every triangle that coincides with a triangle of mesh B (same test as the stability check) moved inward by OFFSET_M (0.2 mm),
  * again up to three times for the triangles that still coincide (a curved surface moves less than the offset across the surface). Vertices that lie on the same place
  * (the seams of the source mesh) move together, so no seam opens. `moved` is the number of vertices moved; the input arrays are not changed.
  */
