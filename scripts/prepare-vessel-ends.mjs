@@ -16,11 +16,14 @@ import {weldSurface, endFrame as endFrameOf, bridgePath, sub, add, len, unit} fr
 import {loadFullAtlas, STREAMS} from './lib/full-atlas.mjs';
 import {loadVessels, analyse, bridgeable, regionTools, pointInside} from './lib/vessel-segments.mjs';
 import {relationFor} from './lib/vessel-relation.mjs';
+import {TriGrid} from './lib/stability-geom.mjs';
+import {planJunctions, rolesOf} from './vessel-tubes/junction-bridges.mjs';
+import {quizModule} from './quiz-modules.mjs';
 import {planTips, tipKey, NECK_ROOT_ARM_RIG, PELVIC_VESSELS, sameJunctionTip} from './lib/vessel-tip-plan.mjs';
 
 const root = new URL('../', import.meta.url), file = f => fileURLToPath(new URL(f, root));
 const stamp = file('work/vessel-ends.stamp'), out = new URL('public/models/stream/', root), manifest = file('public/models/vessel-ends/vessel-ends-stream.json.gz');
-const inputs = ['work/resweep-ends.json', 'scripts/lib/full-atlas.mjs', 'scripts/prepare-vessel-ends.mjs', 'scripts/lib/groin-weld.mjs', 'scripts/lib/vessel-tip-plan.mjs', 'scripts/lib/vessel-relation.mjs', 'app/mj-vessel-parents.json', 'scripts/lib/vessel-tip-shape.mjs', 'scripts/audit-vessel-ends.mjs', 'scripts/lib/nerve-schematics.mjs', 'scripts/lib/vessel-frames.mjs', 'scripts/lib/vessel-segments.mjs', 'scripts/lib/tube-tips.mjs', 'scripts/lib/region-entry.ts', 'app/mj-part-regions.ts', 'public/models/atlas.json', 'public/models/atlas-stream.json', 'app/anatomy-source-overrides.json', ...STREAMS.filter(s => !s.startsWith('vessel-ends')).map(s => 'public/models/' + s)];
+const inputs = ['work/resweep-ends.json', 'scripts/lib/full-atlas.mjs', 'scripts/prepare-vessel-ends.mjs', 'scripts/lib/groin-weld.mjs', 'scripts/lib/vessel-tip-plan.mjs', 'scripts/lib/vessel-relation.mjs', 'app/mj-vessel-parents.json', 'scripts/lib/vessel-tip-shape.mjs', 'scripts/audit-vessel-ends.mjs', 'scripts/lib/nerve-schematics.mjs', 'scripts/lib/vessel-frames.mjs', 'scripts/lib/vessel-segments.mjs', 'scripts/lib/tube-tips.mjs', 'scripts/lib/region-entry.ts', 'app/mj-part-regions.ts', 'public/models/atlas.json', 'public/models/atlas-stream.json', 'app/anatomy-source-overrides.json', 'scripts/vessel-tubes/junction-bridges.mjs', 'scripts/vessel-tubes/junction-pairs.json', 'scripts/blood-flow/data/abdomen.json', 'app/biomechanics-v2/renal-hilum-shift.ts', 'app/biomechanics-v2/ivc-shift.ts', ...STREAMS.filter(s => !s.startsWith('vessel-ends')).map(s => 'public/models/' + s)];
 const hash = createHash('sha256').update(inputs.map(f => fs.readFileSync(file(f))).join('')).digest('hex');
 try { if (fs.readFileSync(stamp, 'utf8') === hash && fs.existsSync(manifest)) { console.log('Vessel ends: up to date.'); process.exit(0); } } catch {}
 
@@ -377,6 +380,57 @@ for (const p of atlas.parts.filter(q => LINK_FRAGMENTS.test(q.name))) {
   }
 }
 console.log(`Vessel ends: ${linked} link tube(s) between a vessel and a fragment of its own mesh.`);
+// The stability check (scripts/lib/stability-static.mjs) judges a wall inside a bone by the nearest bone face and its normal; the junction bridges are planned with the same measure.
+const stabilityBones = new TriGrid(.008);
+for (const p of source.atlas.parts) if (p.system === 'skeletal' && p.kind !== 'landmark' && p.kind !== 'region') { const g = source.geometry(p); stabilityBones.add(p.id, g.positions, g.indices); }
+/** Signed distance (m) from a point to the nearest bone face: negative inside the bone; 0.03 when no bone lies within 3 cm. */
+const boneDepth = q => { const h = stabilityBones.nearest(q[0], q[1], q[2], .03); if (!h) return .03; return (q[0] - h.qx) * h.nx + (q[1] - h.qy) * h.ny + (q[2] - h.qz) * h.nz >= 0 ? h.d : -h.d; };
+/** Path points that lie inside a bone, or closer to it than the tube is wide, are pushed out along the face normal; the two ends of the path stay. */
+const pushOutOfBone = (path, radius, keepEnd = 3) => path.map((pt, i) => {
+  if (i < 2 || i >= path.length - keepEnd) return pt;
+  let q = pt;
+  for (let k = 0; k < 6; k++) { const h = stabilityBones.nearest(q[0], q[1], q[2], .03); if (!h) break; const n = [h.nx, h.ny, h.nz], sd = (q[0] - h.qx) * n[0] + (q[1] - h.qy) * n[1] + (q[2] - h.qz) * n[2], d = sd >= 0 ? h.d : -h.d; if (d >= radius + .0008) break; q = add(q, n, radius + .0008 - d + .0003); }
+  return q;
+});
+// Big vessels a bridge must not run through (a long bridge in the liver went straight through a branch of the portal vein): signed distance to their walls, negative inside; the vessels the bridge belongs to are skipped.
+const BIG_VESSELS = /portal vein|hepatic vein|vena cava|aorta|superior mesenteric (?:artery|vein)|splenic vein|common iliac|renal vein/i, obstacleGrid = new TriGrid(.008);
+for (const p of source.atlas.parts) if ((p.system === 'arterial' || p.system === 'venous') && BIG_VESSELS.test(p.name) && !/hepatovenous/i.test(p.name)) { const g = source.geometry(p); obstacleGrid.add(p.id, g.positions, g.indices); }
+const obstacleDepth = (q, skip) => { const h = obstacleGrid.nearest(q[0], q[1], q[2], .02, id => skip?.has(id)); if (!h) return .02; return (q[0] - h.qx) * h.nx + (q[1] - h.qy) * h.ny + (q[2] - h.qz) * h.nz >= 0 ? h.d : -h.d; };
+// Junction bridges (腹部斷口; scripts/vessel-tubes/junction-bridges.mjs): the open joints of the blood-flow table and the loose pieces of a vessel get a round connector from the vessel's own open end to the wall it joins.
+// The table measures the meshes as the viewer shows them (renal hilum and vena cava shifts applied), so the bridges are planned there and mapped back: the viewer applies the same shift to the `-END` piece of those vessels.
+{
+  const [{shiftHilumPart}, {shiftIvcPart}, {shiftSubclavianPart}] = await Promise.all(['renal-hilum-shift', 'ivc-shift', 'subclavian-shift'].map(m => quizModule('app/biomechanics-v2/' + m + '.ts')));
+  const shifters = [shiftSubclavianPart, shiftHilumPart, shiftIvcPart], shifted = (id, pos) => { const p = Float32Array.from(pos); for (const s of shifters) s(id, p); return p; };
+  const spec = JSON.parse(fs.readFileSync(file('scripts/vessel-tubes/junction-pairs.json'), 'utf8')), flow = JSON.parse(fs.readFileSync(file('scripts/blood-flow/data/' + spec.region + '.json'), 'utf8')), V = new Map(flow.vessels.map(v => [v.name, v]));
+  const byName = new Map(); for (const p of source.atlas.parts) if (p.kind !== 'region' && p.kind !== 'landmark') (byName.get(p.name) ?? byName.set(p.name, []).get(p.name)).push(p);
+  const meshesOf = name => (byName.get(name) ?? []).map(p => { const g = source.geometry(p); return {id: p.id, pos: shifted(p.id, g.positions), idx: g.indices}; });
+  const plan = planJunctions({pairs: spec.pairs, selfs: spec.selfs, meshesOf, V, overrides: spec.overrides, chains: spec.chains, depthAt: boneDepth, obstacleDepth, clear: (path, r) => { if (path.every((p, i) => i < 2 || i >= path.length - 3 || boneDepth(p) >= r + .0006)) return path; const smooth = P => P.map((p, i) => i < 2 || i >= P.length - 2 ? p : [0, 1, 2].map(a => (P[i - 1][a] + 2 * p[a] + P[i + 1][a]) / 4)); let P = path; for (let k = 0; k < 3; k++) P = pushOutOfBone(smooth(P), r); return pushOutOfBone(P, r); }});
+  // back to the source space: the viewer shifts the piece by the same field as its vessel, so the piece is moved until it lands where it was planned
+  const unshift = (id, positions) => { const want = Float32Array.from(positions), cur = Float32Array.from(positions); for (let k = 0; k < 6; k++) { const s = shifted(id + '-END', cur); let worst = 0; for (let i = 0; i < cur.length; i++) { const d = want[i] - s[i]; cur[i] += d; worst = Math.max(worst, Math.abs(d)); } if (worst < 1e-6) break; } return cur; };
+  if (process.env.MJ_JUNCTION_LIST) for (const j of plan.pieces) console.log('JUNCTION', j.label, '|', j.id, j.kind, 'gap', j.gapMm, 'mm r', j.radiusMm, 'to', j.to.map(v => +(v * 1e3).toFixed(0)).join(','));
+  // The pieces of one vessel are one `-END` mesh; the stability check calls a small piece of a mesh that lies 8 mm or more from the rest a fragment. A bridge that would be that for its own vessel (a vessel that already has an end piece
+  // at its other end) goes to the vessel it joins instead, when that one has no end piece far from it; it moves with that vessel (the two meet at the wall).
+  const nearPiece = (id, positions) => pieces.filter(q => q.id === id).every(q => { const P = q.geometry.positions; let m = Infinity; for (let i = 0; i < positions.length; i += 3) for (let k = 0; k < P.length; k += 3) { const d = Math.hypot(positions[i] - P[k], positions[i + 1] - P[k + 1], positions[i + 2] - P[k + 2]); if (d < m) m = d; } return m < .008; });
+  const moved = [], skipped = [];
+  for (const j of plan.pieces) {
+    const g = j.geometry, positions = unshift(j.id, g.positions);
+    let owner = j.id;
+    if (!nearPiece(owner, positions) && j.trunkId && j.trunkId !== owner && source.atlas.parts.some(q => q.id === j.trunkId)) { const alt = unshift(j.trunkId, g.positions); if (nearPiece(j.trunkId, alt)) { owner = j.trunkId; moved.push(j.label + ' -> ' + owner); } }
+    const placed = owner === j.id ? positions : unshift(owner, g.positions);
+    // the stability check (a wall deeper than 2 mm inside a bone, three vertices or more, per bone) must not get a new finding: a bridge whose start lies in a bone (the vessel's own end is inside the vertebra or the disk) is not built and stays listed
+    const deep = new Map(); for (let i = 0; i < placed.length; i += 3) { const h = stabilityBones.nearest(placed[i], placed[i + 1], placed[i + 2], .008); if (!h || h.d <= .002) continue; if ((placed[i] - h.qx) * h.nx + (placed[i + 1] - h.qy) * h.ny + (placed[i + 2] - h.qz) * h.nz >= 0) continue; deep.set(h.owner, (deep.get(h.owner) ?? 0) + 1); }
+    if ([...deep.values()].some(n => n >= 3)) {
+      skipped.push(j.label + ' (' + owner + ')');
+      continue;
+    }
+    piece(owner, {positions: placed, indices: g.indices}, j.tip, 'junction');
+  }
+  if (skipped.length) console.log('Vessel ends: junction bridges NOT built (the bridge would lie inside a bone): ' + skipped.join('; '));
+  if (moved.length) console.log('Vessel ends: junction bridges given to the vessel they join (the own vessel has an end piece far away): ' + moved.join('; '));
+  fs.writeFileSync(file('work/junction-plan.json'), JSON.stringify(plan.pieces.map(j => ({label: j.label, id: j.id, kind: j.kind, buried: j.buried, radiusMm: j.radiusMm, gapMm: j.gapMm, path: j.path.map(p => p.map(v => +(v * 1e3).toFixed(2))), start: j.path[0], mid: j.path[j.path.length >> 1], to: j.to, dbg: j.dbg, lengthRatio: +(j.path.slice(1).reduce((a, p, k) => a + len(sub(p, j.path[k])), 0) / (len(sub(j.to, j.path[0])) || 1)).toFixed(2), turnDeg: Math.round(j.path.slice(2).reduce((a, p, k) => { const u = unit(sub(j.path[k + 1], j.path[k])), w = unit(sub(p, j.path[k + 1])); return a + Math.acos(Math.max(-1, Math.min(1, u[0] * w[0] + u[1] * w[1] + u[2] * w[2]))) * 180 / Math.PI; }, 0))}))));   // for the close-up screenshots (work/ is not committed)
+  console.log(`Vessel ends: junction bridge end caps: ${plan.pieces.filter(q => q.buried).length} buried whole in the vessel they join (the deepest entry and widest end that fit), ${plan.pieces.filter(q => !q.buried).length} on a vessel whose walls do not close (parity test fails): end narrowed to 0.35 and entry kept to about 1.2 mm${plan.pieces.filter(q => !q.buried).length ? ' [' + plan.pieces.filter(q => !q.buried).map(q => q.label + ' ' + q.id).join('; ') + ']' : ''}.`);
+  console.log(`Vessel ends: ${plan.pieces.length} junction bridge(s) (${plan.pieces.filter(q => q.kind === 'side').length} from the side of a vessel); ${plan.notes.length} not built${plan.notes.length ? ': ' + plan.notes.join('; ') : ''}.`);
+}
 const byPart = new Map(); for (const q of pieces) { if (!byPart.has(q.id)) byPart.set(q.id, []); byPart.get(q.id).push(q.geometry); }
 
 fs.mkdirSync(out, {recursive: true}); fs.mkdirSync(new URL('public/models/vessel-ends/', root), {recursive: true}); fs.mkdirSync(new URL('work/', root), {recursive: true});

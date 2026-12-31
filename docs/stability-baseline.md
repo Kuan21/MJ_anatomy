@@ -10,10 +10,10 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 |---|---|
 | Fragments | 29 |
 | Vessel, nerve and tendon walls inside bone | 365 |
-| Coincident faces (z-fighting) | 67 |
+| Coincident faces (z-fighting) | 64 |
 | Straight cuts in meshes | 36 |
 | Triangle stretch over 2x in the limit poses | 129 |
-| Structures that leave their bone in the limit poses | 149 |
+| Structures that leave their bone in the limit poses | 145 |
 
 ## Fragments (29)
 
@@ -419,7 +419,7 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Right anterior ethmoidal artery | 3.9 | opening: anterior ethmoidal foramen. the ethmoidal foramina are closed in this bone mesh: the artery runs through its foramen with the ethmoidal nerve of the same name (which is listed here for the same bone) (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管) |
 | Right infraorbital artery | 3.6 | opening: infraorbital groove and infraorbital canal. the infraorbital canal is closed in this bone mesh: the artery runs in the canal with the infraorbital nerve (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管) |
 
-## Coincident faces (z-fighting) (67)
+## Coincident faces (z-fighting) (64)
 
 | structure | size | detail |
 |---|---|---|
@@ -461,8 +461,6 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Hypothalamus | 68 | faces coincide with Lamina terminalis: two layers share the same surface; to be offset or one of them removed |
 | Lamina terminalis | 66 | faces coincide with Lamina terminalis: two layers share the same surface; to be offset or one of them removed |
 | Hypothalamus | 63 | faces coincide with Lamina terminalis: two layers share the same surface; to be offset or one of them removed |
-| Celiac artery | 238 | faces coincide with Celiac artery: two layers share the same surface; to be offset or one of them removed |
-| Celiac artery | 238 | faces coincide with Celiac trunk: two layers share the same surface; to be offset or one of them removed |
 | Hepatic portal vein | 694 | faces coincide with Pre-hepatic portal vein: two layers share the same surface; to be offset or one of them removed |
 | Hepatovenous segment IX | 1373 | faces coincide with Hepatovenous segment VIII: two layers share the same surface; to be offset or one of them removed |
 | Caudate lobe tributary of left hepatic biliary tree | 334 | faces coincide with Left duct of caudate lobe of liver: two layers share the same surface; to be offset or one of them removed |
@@ -471,7 +469,6 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Right lobe branch of right hepatic artery | 450 | faces coincide with Right lobe branch of right hepatic artery: two layers share the same surface; to be offset or one of them removed |
 | Right lobe branch of right hepatic artery | 177 | faces coincide with Posterior superior segmental hepatic artery: two layers share the same surface; to be offset or one of them removed |
 | Superior mesenteric artery | 430 | faces coincide with Superior mesenteric artery: two layers share the same surface; to be offset or one of them removed |
-| Celiac artery | 238 | faces coincide with Celiac trunk: two layers share the same surface; to be offset or one of them removed |
 | Marginal colic artery | 718 | faces coincide with Marginal artery of colon: two layers share the same surface; to be offset or one of them removed |
 | Right lobe branch of right hepatic artery | 177 | faces coincide with Posterior superior segmental hepatic artery: two layers share the same surface; to be offset or one of them removed |
 | Hepatovenous segment VII | 557 | faces coincide with Hepatovenous segment VI: two layers share the same surface; to be offset or one of them removed |
@@ -666,7 +663,7 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Right superior root of ansa cervicalis | 16 | triangles stretch beyond 2x at head extension 35: the superior root runs from the hypoglossal nerve (carried with the head) down the carotid sheath (neck skin weights), so it lengthens when the head extends; not a connection error (使用者 2026-12-05 批准，同 11/22 顏面動脈 stretch 例外); remove when the neck skin weights are smoothed and it stays under 2x |
 | Left facial artery | 3 | triangles stretch beyond 2x at head extension 35: the schematic facial artery follows the neck soft-tissue skin weights, which stretch the same way as the 15 neck stretch exceptions; not a vessel connection error. User approved 2026-11-22 (option A); to be removed when the neck skin weights are smoothed (option C). |
 
-## Structures that leave their bone in the limit poses (149)
+## Structures that leave their bone in the limit poses (145)
 
 | structure | size | detail |
 |---|---|---|
@@ -695,10 +692,6 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Right subclavian vein | 82 | does not follow its bone at shoulder abduction 120: binding or weights missing; to be bound to the bone in the motion fixes (stabilisation section 2 A) |
 | Right subclavian vein | 74 | does not follow its bone at shoulder flexion 150: binding or weights missing; to be bound to the bone in the motion fixes (stabilisation section 2 A) |
 | Superior vena cava | 4 | does not follow its bone at shoulder flexion 150: binding or weights missing; to be bound to the bone in the motion fixes (stabilisation section 2 A) |
-| Clavicular branch of left thoraco-acromial artery | 220 | does not follow its bone at shoulder abduction 120: binding or weights missing; to be bound to the bone in the motion fixes (stabilisation section 2 A) |
-| Clavicular branch of left thoraco-acromial artery | 220 | does not follow its bone at shoulder flexion 150: binding or weights missing; to be bound to the bone in the motion fixes (stabilisation section 2 A) |
-| Clavicular branch of right thoraco-acromial artery | 234 | does not follow its bone at shoulder abduction 120: binding or weights missing; to be bound to the bone in the motion fixes (stabilisation section 2 A) |
-| Clavicular branch of right thoraco-acromial artery | 223 | does not follow its bone at shoulder flexion 150: binding or weights missing; to be bound to the bone in the motion fixes (stabilisation section 2 A) |
 | Left axillary fossa | 4 | does not follow its bone at shoulder abduction 120: binding or weights missing; to be bound to the bone in the motion fixes (stabilisation section 2 A) |
 | Left axillary fossa | 4 | does not follow its bone at shoulder flexion 150: binding or weights missing; to be bound to the bone in the motion fixes (stabilisation section 2 A) |
 | Left clavipectoral triangle | 74 | does not follow its bone at shoulder abduction 120: binding or weights missing; to be bound to the bone in the motion fixes (stabilisation section 2 A) |

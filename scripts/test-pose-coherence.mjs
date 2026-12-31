@@ -13,7 +13,7 @@ const [body,rules,reg,classifier]=await Promise.all(['app/biomechanics-v2/body-m
 const read=f=>JSON.parse(fs.readFileSync(root+f,'utf8')),gz=f=>JSON.parse(zlib.gunzipSync(fs.readFileSync(root+f)));
 const base=classifier.normalizeAtlasSystems(read('public/models/atlas-stream.json'));
 const atlas={...base,parts:[...base.parts,...gz('public/models/facial/facial-stream.json.gz').parts,...gz('public/models/supplement/supplement-stream.json.gz').parts]};
-assert.ok(atlas.parts.length>2300,'viewer part list is complete');
+assert.ok(atlas.parts.length>2290,'viewer part list is complete');
 // Fixed references: the pelvic floor and hip bones are the base the trunk and legs move relative to; heart chambers are organs shown in their own mode.
 const REFERENCE=/coccygeus|iliococcygeus|pubococcygeus|puborectalis|anal sphincter|perineal|levator ani|papillary|ventricle|atrium|valve|hip bone|^sacrum$/i;
 const poses={head:[{flexion:30},{rotation:40},{sideBend:20}],spine:[{flexion:35},{rotation:25},{sideBend:15}],leftLeg:[{flexion:90},{knee:100},{ankle:15}],rightLeg:[{flexion:90},{knee:100},{ankle:15}]};

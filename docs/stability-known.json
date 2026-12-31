@@ -356,34 +356,6 @@
    "fraction": 1,
    "severity": 20
   },
-  "detached|PK:Clavicular branch of left thoraco-acromial artery|shoulder abduction 120": {
-   "name": "Clavicular branch of left thoraco-acromial artery",
-   "measure": 220,
-   "reason": "does not follow its bone at shoulder abduction 120: binding or weights missing; to be bound to the bone in the motion fixes (stabilisation section 2 A)",
-   "fraction": 1,
-   "severity": 26
-  },
-  "detached|PK:Clavicular branch of left thoraco-acromial artery|shoulder flexion 150": {
-   "name": "Clavicular branch of left thoraco-acromial artery",
-   "measure": 220,
-   "reason": "does not follow its bone at shoulder flexion 150: binding or weights missing; to be bound to the bone in the motion fixes (stabilisation section 2 A)",
-   "fraction": 1,
-   "severity": 20
-  },
-  "detached|PK:Clavicular branch of right thoraco-acromial artery|shoulder abduction 120": {
-   "name": "Clavicular branch of right thoraco-acromial artery",
-   "measure": 234,
-   "reason": "does not follow its bone at shoulder abduction 120: binding or weights missing; to be bound to the bone in the motion fixes (stabilisation section 2 A)",
-   "fraction": 1,
-   "severity": 26
-  },
-  "detached|PK:Clavicular branch of right thoraco-acromial artery|shoulder flexion 150": {
-   "name": "Clavicular branch of right thoraco-acromial artery",
-   "measure": 223,
-   "reason": "does not follow its bone at shoulder flexion 150: binding or weights missing; to be bound to the bone in the motion fixes (stabilisation section 2 A)",
-   "fraction": 0.9529914529914529,
-   "severity": 20
-  },
   "detached|PK:Left axillary fossa|shoulder abduction 120": {
    "name": "Left axillary fossa",
    "measure": 4,
@@ -4196,16 +4168,6 @@
    "measure": 63,
    "reason": "faces coincide with Lamina terminalis: two layers share the same surface; to be offset or one of them removed"
   },
-  "zfight|FJ1846|FJ2013": {
-   "name": "Celiac artery",
-   "measure": 238,
-   "reason": "faces coincide with Celiac artery: two layers share the same surface; to be offset or one of them removed"
-  },
-  "zfight|FJ1846|FJ3421": {
-   "name": "Celiac artery",
-   "measure": 238,
-   "reason": "faces coincide with Celiac trunk: two layers share the same surface; to be offset or one of them removed"
-  },
   "zfight|FJ1853|FJ3082": {
    "name": "Hepatic portal vein",
    "measure": 694,
@@ -4245,11 +4207,6 @@
    "name": "Superior mesenteric artery",
    "measure": 430,
    "reason": "faces coincide with Superior mesenteric artery: two layers share the same surface; to be offset or one of them removed"
-  },
-  "zfight|FJ2013|FJ3421": {
-   "name": "Celiac artery",
-   "measure": 238,
-   "reason": "faces coincide with Celiac trunk: two layers share the same surface; to be offset or one of them removed"
   },
   "zfight|FJ2025|FJ3534": {
    "name": "Marginal colic artery",

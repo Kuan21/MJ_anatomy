@@ -69,7 +69,7 @@ for (const p of vessels) {
   }
   const lost = touching.filter(i => ix1.distance([V0.pos[i], V0.pos[i + 1], V0.pos[i + 2]], .01) > .0025);
   if (/common iliac vein/.test(p.name)) { assert.equal(lost.length, 0, `${p.id} ${p.name}: ${lost.length} contact vertices with the vena cava left behind`); kept++; }
-  else if (lost.length > touching.length * .05 && !NOT_CONNECTED[p.id]) flagged.push(`${p.id} ${p.name} (${lost.length}/${touching.length})`);
+  else if (lost.length > touching.length * .05 && !NOT_CONNECTED[p.id.replace(/-END$/, '')]) flagged.push(`${p.id} ${p.name} (${lost.length}/${touching.length})`);
 }
 assert.deepEqual(flagged, [], 'these touch the vena cava where it moves; list one in NOT_CONNECTED only if it does not join it');
 assert.ok(kept >= 4, `expected the right renal and suprarenal veins and both common iliac veins at the vena cava, checked ${kept}`);
