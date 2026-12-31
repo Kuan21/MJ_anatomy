@@ -26,7 +26,9 @@ export default function lumbosacralPlexus(U) {
   const shpGeom = (() => {
     const y0 = vb(LUMBAR[4]).lo[1];   // heights are from the bottom of L5 (its body; the mesh's top is the articular processes)
     const on = (x, dy, r) => { const o = P(x, y0 + dy, .2), hit = U.rayHit(LUMBAR[4], o, [0, 0, -1]); return hit ? add(hit.point, mul(unit(hit.normal), r + .002)) : U.onSurface(LUMBAR[4], P(x, y0 + dy, .02), r + .002); };
-    const side = sx => [on(sx * .0052, .021, .0013), on(sx * .0050, .0165, .0013), on(sx * .0044, .012, .0013), on(sx * .0042, .0078, .0013), on(sx * .0046, .004, .0013)];
+    // the upper three points stand further off (1.8, 1.2 and 0.5 mm more): the anterior longitudinal ligament of the joint model covers the front of L5 there, and with 2 mm
+    // the upper right strand (where the bone slopes, so the standoff along its normal is less in front) and the end of the aortic plexus strand lay behind it in the viewer
+    const side = sx => [on(sx * .0052, .021, .0031), on(sx * .0050, .0165, .0025), on(sx * .0044, .012, .0018), on(sx * .0042, .0078, .0013), on(sx * .0046, .004, .0013)];
     return {side, on, lower: sx => side(sx)[4], aboveLower: sx => side(sx)[3]};
   })();
   // the level of the spinal ganglia of the atlas (L1–L3, in their intervertebral foramina), continued down at the same spacing for L4 and L5
