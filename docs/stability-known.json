@@ -4168,16 +4168,6 @@
    "measure": 63,
    "reason": "faces coincide with Lamina terminalis: two layers share the same surface; to be offset or one of them removed"
   },
-  "zfight|FJ1846|FJ2013": {
-   "name": "Celiac artery",
-   "measure": 238,
-   "reason": "faces coincide with Celiac artery: two layers share the same surface; to be offset or one of them removed"
-  },
-  "zfight|FJ1846|FJ3421": {
-   "name": "Celiac artery",
-   "measure": 238,
-   "reason": "faces coincide with Celiac trunk: two layers share the same surface; to be offset or one of them removed"
-  },
   "zfight|FJ1853|FJ3082": {
    "name": "Hepatic portal vein",
    "measure": 694,
@@ -4217,11 +4207,6 @@
    "name": "Superior mesenteric artery",
    "measure": 430,
    "reason": "faces coincide with Superior mesenteric artery: two layers share the same surface; to be offset or one of them removed"
-  },
-  "zfight|FJ2013|FJ3421": {
-   "name": "Celiac artery",
-   "measure": 238,
-   "reason": "faces coincide with Celiac trunk: two layers share the same surface; to be offset or one of them removed"
   },
   "zfight|FJ2025|FJ3534": {
    "name": "Marginal colic artery",

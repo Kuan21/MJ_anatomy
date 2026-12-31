@@ -7,7 +7,7 @@
 //   - points (bregma, lambda, pterion, asterion ...): the meeting place of those suture bands, or the extreme point of the bone, found from the mesh;
 //   - the rest from the textbook relation to those measured places; each is approximate to a few millimetres and checked on the 3D model.
 // scripts/check-schematic-models.mjs checks that each patch lies on its bone.
-import {sub, add, mul, len} from '../lib/paokao-util.mjs';
+import {sub, add, mul, len, cross} from '../lib/paokao-util.mjs';
 
 const SIDES = [{w: 'Right', zh: '右', sx: -1}, {w: 'Left', zh: '左', sx: 1}];
 const MM = .001, P = (x, y, z) => [x * MM, y * MM, z * MM], m = v => v * 1000;
@@ -229,9 +229,26 @@ export default function headBoneSurface(U, {only} = {}) {   // `only` (a RegExp 
   // transverse foramina of the atlas and of C3 to C7 (the holes in the transverse processes, found as the enclosed gaps of the meshes; the axis foramen runs obliquely and is not enclosed in the same view)
   const TF = {Atlas: [[27.3, -28.4, 4.2], [-28.8, -28.6, 4.2]], 'Third cervical vertebra': [[18.2, -24.9, 2.6], [-19.6, -24.8, 2.6]], 'Fourth cervical vertebra': [[15.8, -21.5, 2.9], [-17.1, -21.6, 2.9]],
     'Fifth cervical vertebra': [[16.7, -19.9, 3.1], [-18.0, -19.9, 3.1]], 'Sixth cervical vertebra': [[18.9, -19.9, 3.7], [-20.2, -19.8, 3.7]], 'Seventh cervical vertebra': [[18.7, -25.8, 2.9], [-19.9, -26.0, 2.9]]};
+  // The ring is limited to the height of the wall of the hole: an upright column of that width would also take thin strips of the process above and
+  // below the hole (they hung from the ring as loose stripes). The wall is the surface within 0.6 mm of the hole whose normal faces its axis;
+  // its height range (the middle 90 %, and at most 4 mm either side of its middle, so a stray triangle does not stretch it) bounds the ring, with 1.2 mm of rim above and below.
+  const foramenWall = (bone, cx, cz, r) => {
+    const mm = U.mesh(bone), pos = mm.positions, idx = mm.indices, ys = [];
+    for (let t = 0; t < idx.length; t += 3) {
+      const A = [0, 1, 2].map(q => pos[idx[t] * 3 + q] * 1000), B = [0, 1, 2].map(q => pos[idx[t + 1] * 3 + q] * 1000), C = [0, 1, 2].map(q => pos[idx[t + 2] * 3 + q] * 1000);
+      const mx = (A[0] + B[0] + C[0]) / 3, my = (A[1] + B[1] + C[1]) / 3, mz = (A[2] + B[2] + C[2]) / 3, d = Math.hypot(mx - cx, mz - cz);
+      if (d > r + .6 || d < 1e-6) continue;
+      const n = cross(sub(B, A), sub(C, A)), nl = Math.hypot(...n) || 1;
+      if ((n[0] * (cx - mx) + n[2] * (cz - mz)) / (nl * d) > .5) ys.push(my);
+    }
+    if (ys.length < 6) throw new Error(`transverse foramen of ${bone}: no wall found`);
+    ys.sort((a, b) => a - b);
+    const mid = ys[Math.floor(ys.length / 2)];   // a cervical transverse process is a few millimetres thick: the wall is kept within 4 mm of its middle height
+    return [Math.max(ys[Math.floor(ys.length * .05)], mid - 4), Math.min(ys[Math.ceil(ys.length * .95) - 1], mid + 4)];
+  };
   for (const S of SIDES) {
     const k = S.sx > 0 ? 0 : 1;
-    mark(...sided(S, 'transverse foramen', '橫突孔'), () => Object.entries(TF).map(([bone, hs]) => { const [cx, cz, r] = hs[k]; return {bone, geometry: where(bone, ([x, y, z]) => Math.hypot(x - cx, z - cz) < r + 1.6, ([x, y, z]) => Math.hypot(x - cx, z - cz) < r + 4.5)}; }), ['In the transverse processes of the cervical vertebrae', '頸椎橫突'],
+    mark(...sided(S, 'transverse foramen', '橫突孔'), () => Object.entries(TF).map(([bone, hs]) => { const [cx, cz, r] = hs[k], [y0, y1] = foramenWall(bone, cx, cz, r); return {bone, geometry: where(bone, ([x, y, z]) => Math.hypot(x - cx, z - cz) < r + 1.6 && y > y0 - 1.2 && y < y1 + 1.2, ([x, y, z]) => Math.hypot(x - cx, z - cz) < r + 4.5 && y > y0 - 3 && y < y1 + 3)}; }), ['In the transverse processes of the cervical vertebrae', '頸椎橫突'],
       ['The round hole in each transverse process of a cervical vertebra, found in C1 to C6 (and usually small in C7); the holes of successive vertebrae line up to form a canal on each side of the neck', '每個頸椎橫突上的圓孔，C1 至 C6 皆有（C7 通常較小）；各椎的孔上下對齊，在頸部兩側形成管道'],
       ['The vertebral artery and veins pass up through the foramina of C6 to C1; the artery bypasses the foramen of C7 and enters at C6', '椎動脈與椎靜脈由 C6 向上穿過各橫突孔直到 C1；椎動脈通常不經 C7 的橫突孔，而是在 C6 進入']);
   }

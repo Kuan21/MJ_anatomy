@@ -352,7 +352,7 @@ export default function MicroAtlasScene({atlasId,onExit}:Props){
    const top=Math.min(96,h*.15),right=Math.max(80,pr.left-er.left);return {cx:right/2,cy:(top+h)/2,w:right,h:h-top};
   };
   const resize=()=>{
-   const w=el.clientWidth,h=Math.max(el.clientHeight,1),free=freeRegion();
+   const w=Math.max(el.clientWidth,1),h=Math.max(el.clientHeight,1),free=freeRegion();
    camera.aspect=w/h;camera.setViewOffset(w,h,w/2-free.cx,h/2-free.cy,w,h);renderer.setSize(w,h);invalidate();
   };
   resize();

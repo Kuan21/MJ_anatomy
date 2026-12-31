@@ -493,3 +493,12 @@
 
 /* 介面整理第 2 步：右側工具列只留「體位」，其餘收進「更多」 */
 .rail-more-body{display:flex;flex-direction:column;gap:4px}
+
+/* 介面整理第 3 步：桌面「關節系統與動作」收進右側「更多」；手機工具抽屜的按鈕改成一般大小 */
+@media(min-width:768px){.right-workspace:not(.joint-shown):not(.mobile-motion-open) .joint-workspace{display:none}}
+@media(max-width:767px){
+ .rail-joint{display:none}
+ .right-workspace.mobile-motion-open .right-tool-rail{justify-content:flex-start;flex-wrap:wrap;gap:6px}
+ .right-workspace.mobile-motion-open .right-tool-rail button{flex:0 0 auto;min-width:72px;padding:8px 14px}
+ .right-workspace.mobile-motion-open .rail-more-body{flex-direction:row;flex-wrap:wrap}
+}

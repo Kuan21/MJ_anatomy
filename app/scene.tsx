@@ -16,7 +16,7 @@ import {createAssetQueue} from './asset-queue';
 import {structureProfile} from './mj-structure-info';
 import {prepareSurfaceNormals,updateSurfaceNormals} from './surface-normals';
 import {PointerTap} from './pointer-tap';
-import {focusFrame,freeAreaBesideRails,regionFrameBox} from './camera-framing';
+import {focusFrame,freeAreaBesideRails,regionFrameBox,leftPanelRect} from './camera-framing';
 import {hoverNameShown} from './hover-labels';
 import {indexArray,normalArray,positionArray} from './stream-geometry';
 import {CAMERA_TWEEN_MS,tweenProgress} from './camera-tween';
@@ -965,7 +965,8 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
    controls.target.set(extent>.1&&el.clientWidth>767?-packingWidth*.12:0,extent>.1||mobile?.85:.93,0);camera.position.copy(controls.target).addScaledVector(direction,distance);controls.update();dirty=true;
   };
   // A resize (device rotation, window, keyboard) keeps the view the user set up; only an untouched default view is framed again.
-  const resize=()=>{layoutKey='';lastState=null;dprNow=Math.min(dprNow,dprCeil(el.clientWidth,el.clientHeight));renderer.setPixelRatio(dprNow);camera.aspect=el.clientWidth/el.clientHeight;camera.updateProjectionMatrix();renderer.setSize(el.clientWidth,el.clientHeight);if(!userMoved&&!latest.current.selected.length&&!selectedNerve.current){lastCameraFocus=-1;camera.clearViewOffset();fit(latest.current.view,amount);}else dirty=true;};const observer=new ResizeObserver(resize);observer.observe(el);
+  // a picture that is hidden (the Quiz page covers it) is 0 x 0: 0/0 would make the aspect NaN, the camera NaN and every clipped nerve fail to draw (TypeError: toArray is not a function), so the size is never below 1 and a hidden picture is not refitted
+  const resize=()=>{const cw=Math.max(1,el.clientWidth),ch=Math.max(1,el.clientHeight);layoutKey='';lastState=null;dprNow=Math.min(dprNow,dprCeil(cw,ch));renderer.setPixelRatio(dprNow);camera.aspect=cw/ch;camera.updateProjectionMatrix();renderer.setSize(cw,ch);if(el.clientWidth<1||el.clientHeight<1)return;if(!userMoved&&!latest.current.selected.length&&!selectedNerve.current){lastCameraFocus=-1;camera.clearViewOffset();fit(latest.current.view,amount);}else dirty=true;};const observer=new ResizeObserver(resize);observer.observe(el);
   // Labels of a picked special region: one small label per boundary / content structure, joined by a thin line to the point of the structure nearest the middle of the region.
   // Labels start below the region bar and the top toolbar (they used to be laid out from 80 px down and the top label disappeared behind the bar): the lowest edge of those elements, measured in view coordinates, is the upper limit of every label column.
   const labelTopLimit=(rect:DOMRect,fallback:number)=>{let top=fallback;for(const q of ['.body-region-nav','.top-actions','.identity']){const r=document.querySelector(q)?.getBoundingClientRect();if(r&&r.width>0&&r.height>0)top=Math.max(top,r.bottom-rect.top+10);}return top;};
@@ -1009,7 +1010,7 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
    for(const it of labelItems){const live=it.color?spaceOutline.midpoint(it.color):null;if(live)it.anchor.copy(live);}
    const placed=labelItems.map(it=>({it,a:proj(it.anchor),c:proj(it.centre)}));
    // two columns, one at each edge of the free part of the view (between the side panels), stacked in the order of the structures' height on screen so labels never overlap
-   const rect=el.getBoundingClientRect(),panelRight=document.querySelector('.left-workspace')?.getBoundingClientRect(),rightEdges=['.right-tool-panel','.right-tool-rail','.detail-sheet','.lung-focus'].map(q=>document.querySelector(q)?.getBoundingClientRect()).filter((r):r is DOMRect=>!!r&&r.width>0);
+   const rect=el.getBoundingClientRect(),panelRight=leftPanelRect('.left-workspace',el.clientWidth),rightEdges=['.right-tool-panel','.right-tool-rail','.detail-sheet','.lung-focus'].map(q=>document.querySelector(q)?.getBoundingClientRect()).filter((r):r is DOMRect=>!!r&&r.width>0);
    const freeLeft=Math.max(12,panelRight&&panelRight.width>0?panelRight.right-rect.left+14:12),freeRight=Math.min(w-12,...rightEdges.map(r=>r.left-rect.left-14)),topLim=labelTopLimit(rect,80);
    const centreX=placed.length?placed.reduce((sum,p)=>sum+p.c.x,0)/placed.length:w/2;
    for(const right of [true,false]){
@@ -1078,7 +1079,7 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
    const shown=plItems.map(it=>{const q=it.anchor.clone().project(camera),ids=it.ids.map(id=>atlas.parts.findIndex(p=>p.id===id)),seen=ids.some(i=>i>=0&&data[i*4+3]>.5),front=it.vis;it.box.dataset.why=(seen?'':'hidden ')+(front?'':'faces-away ')+(q.z<1?'':'behind-camera');return{it,x:(q.x*.5+.5)*w,y:(-q.y*.5+.5)*h,ok:seen&&front&&q.z<1};});
    for(const s of shown){const d=s.ok?'':'none';s.it.box.dataset.shown=s.ok?'1':'0';s.it.box.style.display=d;s.it.line.style.display=d;}
    const list=shown.filter(s=>s.ok);if(!list.length)return;
-   const rect=el.getBoundingClientRect(),panelRight=document.querySelector('.left-workspace .layers-panel')?.getBoundingClientRect(),panels=['.right-tool-panel','.right-tool-rail','.detail-sheet','.lung-focus'].map(q=>document.querySelector(q)?.getBoundingClientRect()).filter((r):r is DOMRect=>!!r&&r.width>0);
+   const rect=el.getBoundingClientRect(),panelRight=leftPanelRect('.left-workspace .layers-panel',el.clientWidth),panels=['.right-tool-panel','.right-tool-rail','.detail-sheet','.lung-focus'].map(q=>document.querySelector(q)?.getBoundingClientRect()).filter((r):r is DOMRect=>!!r&&r.width>0);
    // A panel that spans most of the view (the bottom sheet of a phone) limits the labels from below; any other panel limits them from the side.
    const sheets=panels.filter(r=>r.width>w*.6),rightEdges=panels.filter(r=>r.width<=w*.6),hLim=Math.min(h,...sheets.map(r=>r.top-rect.top-8));
    const freeLeft=Math.max(12,panelRight&&panelRight.width>0?panelRight.right-rect.left+14:12),freeRight=Math.min(w-12,...rightEdges.map(r=>r.left-rect.left-14)),topLim=labelTopLimit(rect,Math.min(84,hLim/3));
@@ -1504,7 +1505,7 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
      lastFocusBox=box.clone();
      const center=box.getCenter(new T.Vector3()),dir=s.cameraFocusRange?new T.Vector3(...s.cameraFocusRange.dir).normalize():s.cameraFocusDir?new T.Vector3(...s.cameraFocusDir).normalize():camera.position.clone().sub(controls.target).normalize();
      const rect=el.getBoundingClientRect(),w=el.clientWidth,h=el.clientHeight;
-     const panel=document.querySelector('.left-workspace')?.getBoundingClientRect(),nav=document.querySelector('.body-region-nav')?.getBoundingClientRect(),rail0=[document.querySelector('.right-tool-rail'),document.querySelector('.lung-focus')].map(q=>q?.getBoundingClientRect()).find(r=>!!r&&r.width>0);
+     const panel=leftPanelRect('.left-workspace',w),nav=document.querySelector('.body-region-nav')?.getBoundingClientRect(),rail0=[document.querySelector('.right-tool-rail'),document.querySelector('.lung-focus')].map(q=>q?.getBoundingClientRect()).find(r=>!!r&&r.width>0);
      // the tool bar is only the row of tabs; an open tab panel (the region and special-region lists) hangs below it at the same width and covers the picture down to its own bottom: it counts as part of the bar
      const toolPanel=document.querySelector('.right-tool-panel')?.getBoundingClientRect(),rail=rail0&&toolPanel&&toolPanel.width>0&&toolPanel.height>0&&Math.abs(toolPanel.left-rail0.left)<24&&toolPanel.bottom>rail0.bottom?{left:Math.min(rail0.left,toolPanel.left),bottom:toolPanel.bottom,width:rail0.width}:rail0;
      const left=panel&&panel.width>0?Math.min(w*.48,panel.right-rect.left+18):20;
@@ -1536,7 +1537,7 @@ mats.set('connective:fascia-dense',materialFor('connective',.88));{const gm=mate
     if(tr!==motionFrameSeen){motionFrameSeen=tr;motionFrameDue=tr&&Object.keys(tr).length&&ctx.motionActive?performance.now()+380:0;}
     if(motionFrameDue&&performance.now()>=motionFrameDue&&!cameraTween&&!jointGesture&&ready){
      motionFrameDue=0;
-     const w=el.clientWidth,h=el.clientHeight,rect=el.getBoundingClientRect(),panel=document.querySelector('.left-workspace')?.getBoundingClientRect(),nav=document.querySelector('.body-region-nav')?.getBoundingClientRect(),rail=document.querySelector('.right-workspace')?.getBoundingClientRect();
+     const w=el.clientWidth,h=el.clientHeight,rect=el.getBoundingClientRect(),panel=leftPanelRect('.left-workspace',w),nav=document.querySelector('.body-region-nav')?.getBoundingClientRect(),rail=document.querySelector('.right-workspace')?.getBoundingClientRect();
      const mobile=w<768,free={left:panel&&panel.width>0&&!mobile?Math.min(w*.48,panel.right-rect.left+18):20,right:rail&&rail.width>0&&!mobile?rail.left-rect.left-16:w-20,top:nav?nav.bottom-rect.top+20:mobile?175:130,bottom:h-40};
      const points:T.Vector3[]=[];for(const side of ['left','right'] as const){if(ctx.focusSide!=='both'&&ctx.focusSide!==side)continue;const j=armJoints(atlas,side,tr!);if(j)points.push(j.shoulder,j.elbow,j.wrist,j.tip);}
      if(points.length){
