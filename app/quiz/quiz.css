@@ -1,4 +1,4 @@
-.quiz-app{--quiz-ink:#20242b;--quiz-muted:#68727d;--quiz-accent:#263b48;--quiz-line:#18253622;height:100dvh;background:#cbd2d6;color:var(--quiz-ink);font-family:Inter,"Noto Sans TC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;line-height:1.55;overflow:auto}
+.quiz-app{--quiz-ink:#20242b;--quiz-muted:#4f5a66;--quiz-accent:#263b48;--quiz-line:#18253622;height:100dvh;background:#cbd2d6;color:var(--quiz-ink);font-family:Inter,"Noto Sans TC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;line-height:1.55;overflow:auto}
 .quiz-app *{box-sizing:border-box}
 .quiz-app button,.quiz-app a,.quiz-app input{touch-action:manipulation}
 .quiz-app button{font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,color .15s,border-color .15s;border:1px solid transparent}
@@ -31,7 +31,7 @@
 .quiz-card-heading>span:last-child{font-size:11px;color:var(--quiz-muted)}
 .quiz-app fieldset{margin:0 0 25px;padding:0;border:0;min-width:0}
 .quiz-app legend{padding:0;margin-bottom:12px;font-weight:600;font-size:13px;display:flex;align-items:center;gap:7px}
-.quiz-app legend>b{font-size:10px;font-weight:500;color:#91a19a;letter-spacing:.7px;margin-right:3px}
+.quiz-app legend>b{font-size:11px;font-weight:500;color:#46604f;letter-spacing:.7px;margin-right:3px}
 .quiz-app legend>small{font-size:10px;font-weight:400;color:var(--quiz-muted);margin-left:6px}
 .quiz-region-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .quiz-region-grid>button{padding:11px 13px;border:1px solid var(--quiz-line);border-radius:11px;justify-content:space-between;background:#fff;text-align:left;min-height:66px;color:#405d60}
@@ -67,7 +67,7 @@
 .quiz-canvas{position:absolute;inset:0}
 .quiz-canvas canvas{display:block;width:100%;height:100%}
 .quiz-stage-caption{position:absolute;top:24px;left:28px;display:flex;flex-direction:column;gap:4px;pointer-events:none;color:#20242b;font-size:13px}
-.quiz-stage-caption>span:last-child{font-size:10px;color:#68727d;letter-spacing:1px}
+.quiz-stage-caption>span:last-child{font-size:10px;color:#4f5a66;letter-spacing:1px}
 .quiz-view-buttons{position:absolute;top:24px;right:24px;display:flex;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 32px);gap:3px;background:#ffffffd9;border:1px solid #18253622;padding:4px;border-radius:10px;backdrop-filter:blur(10px)}
 .quiz-view-buttons>button{background:transparent;color:#263b48;font-size:11px;border-radius:6px;min-height:44px;min-width:44px;padding:4px 8px}
 .quiz-view-buttons>button:hover{background:#263b4814}
@@ -137,7 +137,7 @@
 .quiz-hub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
 .quiz-hub-card{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:128px;padding:20px 22px;border-radius:18px;border:1px solid #18253618;background:#ffffffee;color:var(--quiz-ink);text-decoration:none;box-shadow:0 12px 36px #1825361a;transition:transform .15s,box-shadow .15s,border-color .15s}
 a.quiz-hub-card:hover{transform:translateY(-2px);border-color:#263b4866;box-shadow:0 16px 40px #18253626}
-.quiz-hub-card.is-soon{background:#ffffffa6;color:#68727d;box-shadow:none;border-style:dashed}
+.quiz-hub-card.is-soon{background:#ffffffa6;color:#4f5a66;box-shadow:none;border-style:dashed}
 .quiz-hub-text{display:flex;flex-direction:column;gap:3px}
 .quiz-hub-text b{font-size:20px;font-weight:600;letter-spacing:-.4px}
 .quiz-hub-text small{font-size:11px;letter-spacing:1px;color:var(--quiz-muted);text-transform:uppercase}
@@ -769,7 +769,7 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .quiz-info-companions{margin:10px 0 8px;padding-top:8px;border-top:1px solid #1825361a}
 .quiz-info-companions h3{margin:0 0 4px;font-size:13px;font-weight:620;color:#44515f}
 .quiz-info-companions p{margin:0 0 6px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:12.5px}
-.quiz-info-where{flex-basis:100%;font-size:11.5px;color:#66727f}
+.quiz-info-where{flex-basis:100%;font-size:11.5px;color:#4f5a66}
 .quiz-info-companion{display:inline-flex;flex-direction:column;line-height:1.25}
 .quiz-info-companion small{font-size:10.5px;color:#7c8793}
 /* 學習「地區徽章」：地圖上的徽章與入口卡片上的小標籤 */
@@ -783,7 +783,7 @@ button.quiz-review-item:hover{background:#f4f7f9}
 /* 模擬考試「計時挑戰」 */
 .exam-challenge-row{display:flex;flex-wrap:wrap;gap:8px}
 .exam-challenge{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:44px;padding:8px 12px;text-align:left}
-.exam-challenge small,.exam-challenge em{font-size:11.5px;font-style:normal;color:#66727f}
+.exam-challenge small,.exam-challenge em{font-size:11.5px;font-style:normal;color:#4f5a66}
 .exam-challenge[aria-pressed="true"]{border-color:#1d3340;background:#d6e4ec;box-shadow:inset 0 0 0 2px #1d3340}
 .exam-challenge[aria-pressed="true"] b::before{content:"✓ "}
 .exam-challenge-result{margin:6px 0 10px;font-size:14px}
