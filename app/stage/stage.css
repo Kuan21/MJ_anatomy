@@ -10,6 +10,7 @@
 .stage-modes>button,.stage-mode-link,.stage-search,.stage-tools-btn,.stage-dock button{min-height:44px;padding:4px 16px;border:0;border-radius:22px;background:transparent;color:#1f3a46;text-align:center;text-decoration:none;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;white-space:nowrap}
 .stage-modes>button[aria-pressed=true],.stage-mode-link[aria-pressed=true],.stage-dock button[aria-pressed=true],.stage-tools-btn[aria-pressed=true],.stage-search[aria-pressed=true]{background:#1f3a46;color:#fff}
 .stage-search,.stage-tools-btn{background:#ffffffeb;box-shadow:0 1px 6px #1f3a4626}
+.stage .stage-search[aria-pressed=true],.stage .stage-tools-btn[aria-pressed=true]{background:#1f3a46;color:#fff}
 .stage-search{margin-left:auto;flex-direction:row;gap:8px;padding:4px 16px}
 .stage-search .en,.stage-search .zh{display:inline!important}
 .stage-search kbd{font-size:11px;padding:1px 6px;border:1px solid #1f3a4640;border-radius:5px;background:#fff;color:#1f3a46}
@@ -22,7 +23,7 @@
 .stage-dock-sub .stage-side{margin-left:6px;border-left:1px solid #1f3a4626;border-radius:22px}
 .stage-dock-sub button:not(.stage-side){font-size:14px;font-weight:700}
 /* Tools: the layer list (left) and the view, dissection and joint tools (right) open from the one button */
-.stage:not(.stage-tools) .left-workspace,.stage:not(.stage-tools) .right-workspace{display:none}
+.stage:not(.stage-tools) .left-workspace,.stage:not(.stage-tools) .right-workspace{display:none!important}
 .stage.stage-tools .left-workspace{top:76px;bottom:96px}
 .stage.stage-tools .right-workspace{top:76px;bottom:96px}
 .stage-goto{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
@@ -39,8 +40,13 @@
  .stage-dock button{padding:4px 12px}
  .stage .mobile-system-trigger,.stage .mobile-motion-trigger{display:none!important}
  .stage.stage-tools .left-workspace{display:flex;top:120px;left:8px;bottom:100px;width:min(285px,calc(100vw - 16px));z-index:25}
- .stage:not(.stage-tools) .left-workspace{display:none}
+ .stage:not(.stage-tools) .left-workspace{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){.stage *{transition:none!important;animation:none!important}}
 /* info card: bottom right, above the body-part buttons (the sheet is drawn outside the page element, so it is found through :has) */
 @media(min-width:768px){body:has(.studio.stage) .detail-sheet{top:auto;bottom:112px;right:16px;max-height:calc(100dvh - 200px)}}
+/* status notes (model still loading …) stand above the body-part buttons, not on them */
+.stage .loading.notice,.stage .loading.background-loading,body:has(.studio.stage) .load-fail{top:auto;bottom:calc(214px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:calc(100vw - 24px);z-index:62}
+/* the selection tools stand above the body-part buttons (and their depth/side row) */
+.stage .sel-toolbar{bottom:calc(150px + env(safe-area-inset-bottom))}
+.stage.stage-whatif .left-workspace{display:none!important}
