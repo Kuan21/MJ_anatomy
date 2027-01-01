@@ -1,0 +1,46 @@
+/* 3D home: the model fills the screen; a mode bar on top, body-part buttons at the bottom, everything else folded into Tools. */
+.stage .identity,.stage .top-actions,.stage .region-tabs-panel{display:none!important}
+.stage-top{position:absolute;z-index:30;left:0;right:0;top:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:max(12px,env(safe-area-inset-top)) 16px 8px;pointer-events:none}
+.stage-top>*{pointer-events:auto}
+.stage-logo{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:#1b2b33;text-decoration:none;font-size:20px;letter-spacing:-.02em}
+.stage-logo:focus-visible,.stage-top button:focus-visible,.stage-mode-link:focus-visible,.stage-dock button:focus-visible{outline:3px solid #d9583f;outline-offset:2px}
+.stage-modes{display:flex;gap:4px;padding:4px;border-radius:26px;background:#ffffffeb;box-shadow:0 1px 6px #1f3a4626}
+.stage button .en,.stage .stage-mode-link .en{display:block;font-size:14px;font-weight:700;line-height:1.15}
+.stage button .zh,.stage .stage-mode-link .zh{display:block;font-size:12px;line-height:1.15;font-weight:500;opacity:.85}
+.stage-modes>button,.stage-mode-link,.stage-search,.stage-tools-btn,.stage-dock button{min-height:44px;padding:4px 16px;border:0;border-radius:22px;background:transparent;color:#1f3a46;text-align:center;text-decoration:none;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;white-space:nowrap}
+.stage-modes>button[aria-pressed=true],.stage-mode-link[aria-pressed=true],.stage-dock button[aria-pressed=true],.stage-tools-btn[aria-pressed=true],.stage-search[aria-pressed=true]{background:#1f3a46;color:#fff}
+.stage-search,.stage-tools-btn{background:#ffffffeb;box-shadow:0 1px 6px #1f3a4626}
+.stage-search{margin-left:auto;flex-direction:row;gap:8px;padding:4px 16px}
+.stage-search .en,.stage-search .zh{display:inline!important}
+.stage-search kbd{font-size:11px;padding:1px 6px;border:1px solid #1f3a4640;border-radius:5px;background:#fff;color:#1f3a46}
+.stage-search[aria-pressed=true] kbd{color:#1f3a46}
+.stage-tools-btn{flex-direction:row;gap:8px}
+.stage-tools-btn .en,.stage-tools-btn .zh{display:inline!important}
+.stage-dock{position:absolute;z-index:30;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 12px max(14px,env(safe-area-inset-bottom));pointer-events:none}
+.stage-dock-main,.stage-dock-sub{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:5px;border-radius:30px;background:#ffffffeb;box-shadow:0 1px 6px #1f3a4626;pointer-events:auto;max-width:100%}
+.stage-dock-sub{border-radius:24px}
+.stage-dock-sub .stage-side{margin-left:6px;border-left:1px solid #1f3a4626;border-radius:22px}
+.stage-dock-sub button:not(.stage-side){font-size:14px;font-weight:700}
+/* Tools: the layer list (left) and the view, dissection and joint tools (right) open from the one button */
+.stage:not(.stage-tools) .left-workspace,.stage:not(.stage-tools) .right-workspace{display:none}
+.stage.stage-tools .left-workspace{top:76px;bottom:96px}
+.stage.stage-tools .right-workspace{top:76px;bottom:96px}
+.stage-goto{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.stage-goto a{flex:1 1 90px;min-height:44px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;background:#e7f3eb;color:#236e60;text-decoration:none;font-weight:600;padding:2px 8px}
+.stage-goto a .en{font-size:13px}.stage-goto a .zh{font-size:12px;font-weight:500}
+@media(max-width:767px){
+ .stage-top{gap:6px 8px;padding-left:10px;padding-right:10px}
+ .stage-logo{font-size:17px}
+ .stage-search .en,.stage-search kbd{display:none!important}
+ .stage-search{margin-left:0;padding:4px 12px}
+ .stage-tools-btn{margin-left:auto}
+ .stage-dock-main{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;border-radius:24px;scrollbar-width:none}
+ .stage-dock-main::-webkit-scrollbar{display:none}
+ .stage-dock button{padding:4px 12px}
+ .stage .mobile-system-trigger,.stage .mobile-motion-trigger{display:none!important}
+ .stage.stage-tools .left-workspace{display:flex;top:120px;left:8px;bottom:100px;width:min(285px,calc(100vw - 16px));z-index:25}
+ .stage:not(.stage-tools) .left-workspace{display:none}
+}
+@media(prefers-reduced-motion:reduce){.stage *{transition:none!important;animation:none!important}}
+/* info card: bottom right, above the body-part buttons (the sheet is drawn outside the page element, so it is found through :has) */
+@media(min-width:768px){body:has(.studio.stage) .detail-sheet{top:auto;bottom:112px;right:16px;max-height:calc(100dvh - 200px)}}

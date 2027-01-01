@@ -45,6 +45,7 @@ import WelcomeTour from './welcome-tour';
 import {tourForced,tourSeen} from './welcome-tour-steps';
 import {normalizeAtlasSystems} from './mj-system-classifier';
 import {anatomicalRegion,anatomicalSide,partsInRegion,topRegionParts} from './mj-part-regions';
+import {StageChrome,type StageMode} from './stage/stage-chrome';
 import {REGION_BAR,regionDef,buildRegionIndex,regionMembers,regionVisible,regionDirection,regionZoom,regionNerveFilter,quizHrefFor,type RegionKey} from './mj-region-bar';
 import {resolveArmCollision} from './mj-arm-collision';
 import {HAND_PRESETS} from './mj-hand-presets';
@@ -632,16 +633,22 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
      // Tendons are a child of Muscles: shown under it, greyed out and locked (and never drawn) while Muscles is off
      const child=s.id==='tendon',musclesOn=state.visible.includes('muscular'),on=state.visible.includes(s.id)&&(!child||musclesOn);
      return <div className={`system-row ${on?'enabled':''} ${child?'system-child':''} ${child&&!musclesOn?'locked':''}`} key={s.id}><Button variant="ghost" className={`system-name${s.name.length>16?' two-line':''}`} title={`${on?'隱藏':'顯示'}${s.zh}｜${on?'Hide':'Show'} ${s.name.toLowerCase()}${s.id==='connective'?'（腱鞘、腕背伸肌間隔與掌腱膜跟著肌肉，肌肉關閉時不顯示｜Tendon sheaths and the palmar aponeurosis follow their muscle)':''}`}  onClick={()=>{if(!(child&&!musclesOn))toggle(s.id);}}><span className="system-dot" style={{background:s.color}}/><span className="system-en">{s.name}</span><small className="system-zh">{s.zh}</small></Button><Button variant="ghost" className="system-solo" disabled={child&&!musclesOn} title={`只顯示${child?'肌肉與肌腱':s.zh}｜Show only ${child?'muscles with tendons':s.name.toLowerCase()}`} aria-label={`只顯示${child?'肌肉與肌腱':s.zh}`} onClick={()=>setState(v=>({...v,visible:child?['muscular','tendon']:[s.id],depthFilter:'all',isolate:false,selected:[]}))}><Target size={13} aria-hidden="true"/></Button><Switch checked={on} disabled={child&&!musclesOn} onCheckedChange={()=>toggle(s.id)} aria-label={`Show ${s.name.toLowerCase()}`} /></div>;};
+ const [stageMode,setStageMode]=useState<StageMode>('explore'),[stageTools,setStageTools]=useState(false);
+ // Tools folds the layer list, the camera view, the dissection and the joint workspace away; they open from one button (a phone also gets the layer list as its sheet).
+ useEffect(()=>{if(rightTool)setStageTools(true);},[rightTool]);
+ const toggleStageTools=()=>{if(window.matchMedia?.('(max-width:767px)').matches)setPanel(p=>stageTools?null:'layers');setStageTools(v=>!v);setDetails(false);setPanel(p=>p==='search'?null:p);};
+ // What if opens the joint movement tools (the movement of a region with the muscles and nerves that work it).
+ const openWhatIf=()=>{setStageMode('whatif');setStageTools(true);setDetails(false);setPanel(null);setMobileMotionOpen(true);};
  const [moreOpen,setMoreOpen]=useState(false),[railMore,setRailMore]=useState(false),[jointShown,setJointShown]=useState(false);
- return <main className="studio">
+ return <main className={`studio stage${stageTools?' stage-tools':''}`}>
   {microAtlas?<MicroAtlasScene atlasId={microAtlas} onExit={()=>setMicroAtlas(null)}/>:atlas&&<AnatomyScene atlas={atlas} state={{...sceneState,bloodFlow:teach||microAtlas?undefined:flow.scene,nerveFlow:teach||microAtlas?undefined:flow.nerveScene,inspectorOpen:details&&(selectedParts.length>0||!!externalNerve)}} onSelect={choosePart} onClear={clearSelection} onLabelPick={pickLabel} onSelectNerve={chooseNerve} onSelectionView={setSelView} hoverNames={hoverLabels} onProgress={setProgress} onLoadStatus={setLoadStatus} retryNonce={retryNonce} onError={setError} onJointDrag={nudgeJoint} region={region} focusSide={state.focusParts?studySide:'both'} motionActive={motionEdit&&!!state.focusParts} jointMotionEnabled={motionEnabled} selectedExternalNerve={externalNerve} bodyArea={topRegion} selectionPath/>}
   <div className="vignette"/>
-  <header className="identity"><h1><span className="title-text">MJ Anatomy</span></h1></header>
-   <nav className="top-actions" aria-label="工具列"><a className="top-link quiz-link learn-link" href="#/learn" aria-label="開啟學習：關卡地圖" title="學習"><BookOpen size={18}/><span>學習</span></a><a className="top-link quiz-link review-link" href="#/review" aria-label="開啟我要溫：只溫不會的構造" title="我要溫：只溫答錯、用過提示或需要重溫的構造"><RotateCcw size={18}/><span>我要溫</span></a><a className="top-link quiz-link" href={quizHref} aria-label="開啟 Quiz，先選擇部位" title="Quiz"><GraduationCap size={18}/><span>Quiz</span></a><a className="top-link quiz-link exam-link" href="#/exam" aria-label="開啟模擬考試" title="模擬考試：倒數計時、順序打散"><ClipboardCheck size={18}/><span>模擬考試</span></a><Button variant="ghost" className={panel==='search'?'active':''} onClick={()=>openPanel('search')} aria-label="搜尋構造"><Search size={18}/><span>Find a structure｜搜尋</span><kbd>/</kbd></Button></nav>
+  <StageChrome mode={stageMode} quizHref={quizHref} searchOpen={panel==='search'} onSearch={()=>openPanel('search')} toolsOpen={stageTools} onTools={toggleStageTools} onExplore={()=>{setStageMode('explore');setStageTools(false);}} onWhatIf={openWhatIf} topRegion={topRegion} picked={topRegion!=='whole'&&topRegion!=='organs'&&!microAtlas} regionSub={regionSub} side={studySide} onRegion={r=>{if(r==='whole'){if(topRegion!=='whole'||microAtlas)backToWhole();}else if(!(topRegion===r&&!microAtlas))chooseRegion(r);}} onSub={(k,id)=>applyRegion(k,id,studySide)} onSide={applySide}/>
   {hubOpen&&<DetailHub onClose={()=>setHubOpen(false)} onLung={()=>{setHubOpen(false);enterLungView();}}/>}
   <aside className={`left-workspace ${panel==='layers'?'mobile-open':''}`}>
   <section className={`layers-panel glass ${panel==='layers'?'mobile-open':''}`} aria-label="Anatomical layers">
    <Button variant="ghost" className="mobile-only close-systems" onClick={()=>setPanel(null)} aria-label="Close systems"><X size={18}/></Button>
+   <nav className="stage-goto" aria-label="前往 Go to"><a href="#/learn"><span className="en">Learn</span><small className="zh">學習</small></a><a href="#/review"><span className="en">Review</span><small className="zh">複習</small></a><a href="#/exam"><span className="en">Mock exam</span><small className="zh">模擬考試</small></a></nav>
    {/* while the blood flow plays its choices stand at the top with the controls; otherwise they wait under 更多顯示選項 */}
    {atlas&&flow.ui&&!phone&&<><BloodFlowPanel flow={flow}/><BloodFlowControls flow={flow} parts={atlas.parts} selected={state.selected} sex={state.sex} moving={flowMoving}/></>}
    {teach&&<TeachingLegend ui={teach} groups={teachGroups} onChange={setTeach} onExit={leaveTeaching}/>}

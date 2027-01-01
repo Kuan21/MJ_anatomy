@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const page = fs.readFileSync('app/page.tsx', 'utf8'), bar = fs.readFileSync('app/selection-toolbar.tsx', 'utf8'), css = fs.readFileSync('app/globals.css', 'utf8'), fox = fs.readFileSync('app/fox-loader.tsx', 'utf8');
-const header = page.slice(page.indexOf('<header className="identity">'), page.indexOf('</header>'));
+const stageSrc = fs.readFileSync('app/stage/stage-chrome.tsx', 'utf8');
+const header = stageSrc.slice(stageSrc.indexOf('<header className="stage-top">'), stageSrc.indexOf('</header>'));
 for (const w of ['INTERACTIVE ANATOMY ATLAS', 'edition', 'structures', '可點選構造', 'title-reset']) assert.ok(!header.includes(w), `the header has no 「${w}」`);
 assert.ok(header.includes('MJ Anatomy') && !header.includes('info-button'), 'the title stays; the lone info button is gone from the header');
 assert.ok(page.includes('className="about-link"') && page.slice(page.indexOf('id="more-options-body"')).includes('about-link'), 'about and sources moved into 更多顯示選項');
@@ -11,8 +12,8 @@ const rail = page.slice(page.indexOf('<nav className="right-tool-rail'), page.in
 assert.ok(rail.includes('rail-more') && rail.indexOf("['view','體位']") >= 0 && rail.indexOf("['dissection','分層解剖']") > rail.indexOf('rail-more-body'), '分層解剖、組織深度、走向動畫 sit under 更多; 體位 stays');
 const foxSrc = fs.readFileSync('app/fox-loader.tsx', 'utf8');
 assert.match(foxSrc, /getItem\(PREF_KEY\)==='on'/, 'the desk fox is off by default; it shows by default only while loading');
-const top = page.slice(page.indexOf('<nav className="top-actions"'), page.indexOf('</nav>', page.indexOf('<nav className="top-actions"')));
-assert.equal((top.match(/className="top-link/g) ?? []).length, 4, 'four entrances: 學習, 我要溫, Quiz, 模擬考試');
+const top = header;
+assert.equal((top.match(/stage-modes/g) ?? []).length, 1, 'one mode bar: 探索, 測驗, 動作');
 assert.ok(top.includes('搜尋構造'), 'and the search');
 // left panel: six main switches in front, no counts; the rest under 更多顯示選項
 assert.match(page, /MAIN_SYSTEMS:string\[\]=\['skeletal','muscular','arterial','venous','nervous'\]/, 'the main systems: 骨骼、肌肉、動脈、靜脈、神經 (+ 器官)');
@@ -35,7 +36,7 @@ assert.match(css, /@media\(hover:hover\) and \(pointer:fine\)\{\.sel-toolbar \.s
 assert.match(page, /\[organsOpen,setOrgansOpen\]=useState\(false\)/, '「器官」 starts folded');
 // the load text says what is loading, and never sits at 99 %
 assert.match(fox, /progressNow>=99\?'載入中':`載入中 \$\{Math\.round\(progressNow\)\}%`/);
-console.log('UI main screen passed: header, four entrances, main systems, 更多顯示選項, one hidden chip, toolbar, load text.');
+console.log('UI main screen passed: header, mode bar, main systems, 更多顯示選項, one hidden chip, toolbar, load text.');
 
 assert.ok(!page.includes('region-whole'), 'the region row has only one 全身 (REGION_BAR already starts with it)');
 const bar2 = fs.readFileSync('app/mj-region-bar.ts', 'utf8');
