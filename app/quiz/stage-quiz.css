@@ -1,0 +1,21 @@
+/* Typed-name quiz in the 3D home style: the model fills the screen, counters on top, the question card floats at the bottom. */
+.quiz-app.stage-quiz{position:relative;overflow:hidden}
+.stage-quiz>.quiz-header{position:absolute;z-index:30;top:0;left:0;right:0;height:auto;min-height:0;padding:10px 16px;border:0;background:transparent;backdrop-filter:none;pointer-events:none;flex-wrap:wrap;justify-content:flex-start;gap:8px 14px}
+.stage-quiz>.quiz-header>*{pointer-events:auto}
+.stage-quiz .quiz-back,.stage-quiz .quiz-quiet{background:#ffffffeb;border-radius:22px;padding:0 14px;color:#1f3a46;box-shadow:0 1px 6px #1f3a4626}
+.stage-quiz .quiz-quiet{margin-left:auto}
+.stage-quiz-count{display:flex;gap:20px;align-items:baseline;padding:6px 18px;min-height:44px;border-radius:22px;background:#ffffffeb;box-shadow:0 1px 6px #1f3a4626;font-size:14px;color:#1f3a46}
+.stage-quiz-count b{font-size:24px;font-variant-numeric:tabular-nums}
+.stage-quiz .quiz-play-layout{display:block;position:absolute;inset:0}
+.stage-quiz .quiz-stage{position:absolute;inset:0}
+.stage-quiz .quiz-stage-caption{top:72px}
+.stage-quiz .quiz-stage-hint{bottom:auto;top:56px}
+.stage-quiz .quiz-question-card{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 24px));max-height:52%;padding:18px 20px;border:0;border-radius:24px;background:#fffffff2;box-shadow:0 2px 14px #1f3a4633;z-index:20}
+.stage-quiz .quiz-progress-label,.stage-quiz .quiz-progress{display:none}
+.stage-quiz .quiz-name-input{min-height:56px;font-size:20px}
+.stage-quiz .quiz-name-actions{flex-wrap:wrap}
+.stage-quiz .quiz-name-actions button{min-height:44px}
+.stage-quiz .quiz-view-buttons{top:72px}
+.stage-hint-text{margin:8px 0 0;font-size:14px;color:#2f4650}
+@media(max-width:700px){.stage-quiz-count{gap:12px;font-size:12px}.stage-quiz-count b{font-size:20px}.stage-quiz .quiz-question-card{max-height:58%}}
+@media(prefers-reduced-motion:reduce){.stage-quiz *{transition:none!important;animation:none!important}}

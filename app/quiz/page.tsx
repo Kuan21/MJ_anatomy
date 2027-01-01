@@ -21,6 +21,7 @@ import {ExtendedToggle} from './setup-parts';
 export interface BlockResult {region: QuizRegionId; total: number; answered: number; correct: number; wrongIds: string[]; names: Record<string, {name: string; chinese?: string}>; /** 逐字練習: names answered that way, their wrong letters and hints. */ letters?: {questions: number; wrong: number; hints: number}}
 import {neighbourShade, type QuizView} from './viewer';
 import './quiz.css';
+import './stage-quiz.css';
 
 const ALL_CATEGORIES = QUIZ_CATEGORIES.map(c => c.id);
 const defaults: QuizSettings = {section: 'all', systems: ['skeletal', 'muscular', 'nervous', 'arterial', 'venous'], categories: ALL_CATEGORIES, side: 'right', scope: 'all', count: 10};
@@ -39,7 +40,7 @@ export default function RegionQuiz({region: regionId = 'lower-limb', block}: {re
   const [error, setError] = useState(''), [message, setMessage] = useState(''), [sceneRetry, setSceneRetry] = useState(0);
   // Level 1: given a name, find the structure. Level 3: given a structure, write its name (level 2, the guided lessons, now lives in 學習; the storage keys keep their L1/L3 names).
   const [level, setLevel] = useState<1 | 3>(block?.plan.level ?? 1), [language, setLanguage] = useState<AnswerLanguage>(block?.plan.language ?? 'any'), [needSide, setNeedSide] = useState(block?.plan.needSide ?? false);
-  const [typed, setTyped] = useState(''), [clarity, setClarity] = useState(.45), [only, setOnly] = useState(false), [highlightIds, setHighlightIds] = useState<string[]>([]);
+  const [typed, setTyped] = useState(''), [hinted, setHinted] = useState(false), [clarity, setClarity] = useState(.45), [only, setOnly] = useState(false), [highlightIds, setHighlightIds] = useState<string[]>([]);
   const [saved, setSaved] = useState<string[]>([]), [sessionLevel, setSessionLevel] = useState<1 | 3>(1);
   const naming = sessionLevel === 3;
   /** The side choice is offered only when a structure of the chosen kinds is paired (the stomach's organ and vessels are all midline; only its nerves are left and right). Unknown until the catalogue is here. */
@@ -100,7 +101,7 @@ export default function RegionQuiz({region: regionId = 'lower-limb', block}: {re
   const openingHidden = (t?: QuizStructure) => regionId === 'heart' && t && (t.sections.includes('papillary') || t.sections.includes('valves') || t.sections.includes('interior')) ? (catalogue?.structures ?? []).filter(x => x.sections.includes('chambers')).map(x => x.id) : [];
   // The schematic interior and the pericardium would crowd every other question: they are drawn only when the question is about them.
   const autoHidden = useMemo(() => regionId === 'heart' && target ? (catalogue?.structures ?? []).filter(x => (x.sections.includes('interior') && !target.sections.includes('interior')) || (x.sections.includes('pericardium') && !target.sections.includes('pericardium'))).map(x => x.id) : [], [regionId, target, catalogue]);
-  const clearQuestion = (t?: QuizStructure) => {setHidden(openingHidden(t)); setPeeling(false); setMessage(''); setError(''); setTyped(''); setHighlightIds([]); setOnly(false); setHandView(null); setHasInk(false);};
+  const clearQuestion = (t?: QuizStructure) => {setHidden(openingHidden(t)); setPeeling(false); setMessage(''); setError(''); setTyped(''); setHinted(false); setHighlightIds([]); setOnly(false); setHandView(null); setHasInk(false);};
   const begin = (next: QuizSession) => {
     if (!next.queue.length) return;
     setSession(next); setSessionLevel(level === 3 ? 3 : 1); setIndex(0); setRound(n => n + 1); clearQuestion(structures.get(next.queue[0])); setPhase('playing'); setStartedAt(Date.now());
@@ -111,7 +112,7 @@ export default function RegionQuiz({region: regionId = 'lower-limb', block}: {re
     if (!target || answer || !ready || phase !== 'playing' || !typed.trim()) return;
     const related = [...structures.values()].filter(s => s.id !== target.id && s.system === target.system && relationOf(s, target));
     const verdict = judgeName(typed, target, {language, needSide}, related);
-    setSession(sn => recordTyped(sn, index, typed.trim(), verdict.result, verdict.relation, verdict.relatedName)); remember(target.id, verdict.result === 'correct');
+    setSession(sn => recordTyped(sn, index, typed.trim(), verdict.result, verdict.relation, verdict.relatedName)); remember(target.id, verdict.result === 'correct' && !hinted);
   };
   const giveUp = () => {if (!target || answer || !ready) return; setSession(sn => recordTyped(sn, index, null, 'skipped')); remember(target.id, false);};
   // Handwriting: 「對答案」 shows my writing next to the correct answer and waits for the self-grade (keys 1, 2, 3); 「不知道，看答案」 counts as wrong at once.
@@ -159,6 +160,20 @@ export default function RegionQuiz({region: regionId = 'lower-limb', block}: {re
   };
   const lettersAuto = lettersOn && phase === 'playing' && !!answer?.letters && answer.result !== 'skipped';
   const advance = useRef(nextQuestion); advance.current = nextQuestion;
+  /** 3D 主頁 style (typed names): the name is judged while it is typed and a right answer moves on by itself after a short pause; a wrong or skipped one stays until 下一題 is pressed. */
+  const typedStage = naming && !lettersOn && writing !== 'handwriting' && (phase === 'playing' || phase === 'review');
+  const submitRef = useRef(submit); submitRef.current = submit;
+  useEffect(() => {
+    if (!typedStage || phase !== 'playing' || !target || answer || !ready || !typed.trim()) return;
+    const related = [...structures.values()].filter(s => s.id !== target.id && s.system === target.system && relationOf(s, target));
+    if (judgeName(typed, target, {language, needSide}, related).result === 'correct') submitRef.current();
+  }, [typed]);
+  const autoNext = typedStage && phase === 'playing' && answer?.result === 'correct';
+  useEffect(() => {
+    if (!autoNext) return;
+    const t = setTimeout(() => advance.current(), 900);
+    return () => clearTimeout(t);
+  }, [autoNext, questionKey]);
   useEffect(() => {
     if (!lettersAuto) return;
     const t = setTimeout(() => advance.current(), 600);
@@ -179,10 +194,11 @@ export default function RegionQuiz({region: regionId = 'lower-limb', block}: {re
     letters: {questions: session.answers.filter(a => a.letters).length, wrong: session.answers.reduce((n, a) => n + (a.letters?.wrong ?? 0), 0), hints: session.answers.reduce((n, a) => n + (a.letters?.hints ?? 0), 0)}});
   const reviewItem = (i: number) => {setIndex(i); clearQuestion(structures.get(session.queue[i])); setPhase('review');};
 
-  return <main className={`quiz-app quiz-phase-${phase}${lettersOn && playing ? ' is-letters' : ''}${keyboard ? ' is-keyboard' : ''}`} lang="zh-Hant">
+  return <main className={`quiz-app quiz-phase-${phase}${lettersOn && playing ? ' is-letters' : ''}${keyboard ? ' is-keyboard' : ''}${typedStage ? ' stage-quiz' : ''}`} lang="zh-Hant">
     <header className="quiz-header">
       <a className="quiz-back" href="#/quiz" aria-label="返回 Quiz 設定"><ArrowLeft size={18}/><span>Quiz 設定</span></a>
       <ModeNav current="quiz"/>
+      {typedStage && <div className="stage-quiz-count" role="status" aria-live="polite"><span><b>{Math.min(index + 1, session.queue.length)}</b> / {session.queue.length} 題</span><span>答對 <b>{session.answers.filter(a => a.correct).length}</b></span><span>連對 <b>{(() => {let n = 0; for (let i = session.answers.length - 1; i >= 0 && session.answers[i].correct; i--) n++; return n;})()}</b></span></div>}
       {phase === 'playing' ? <button data-slot="quiz-button" className="quiz-quiet" onClick={() => setPhase('summary')}>結束測驗 <X size={16}/></button> : phase === 'review' ? <button data-slot="quiz-button" className="quiz-quiet" onClick={() => setPhase('summary')}>返回成績 <ArrowLeft size={16}/></button> : <span className="quiz-header-tag">{region.tag}</span>}
     </header>
 
@@ -278,7 +294,8 @@ export default function RegionQuiz({region: regionId = 'lower-limb', block}: {re
             <h1 className="quiz-target quiz-target-hidden" ref={title} tabIndex={-1}>紫色標示的是什麼構造？</h1>
             <label htmlFor="quiz-typed">請輸入名稱<small>{language === 'en' ? '用英文作答' : language === 'zh' ? '用中文作答' : '英文或中文皆可'}{needSide ? '，並寫出左右側' : ''}</small></label>
             <input id="quiz-typed" ref={input} className="quiz-name-input" value={typed} onChange={e => setTyped(e.target.value)} autoComplete="off" autoCapitalize="off" spellCheck={false} lang={language === 'zh' ? 'zh-Hant' : 'en'} placeholder={namePlaceholder(regionId, language)} disabled={!ready}/>
-            <div className="quiz-name-actions"><button type="submit" data-slot="quiz-button" className="quiz-primary" disabled={!ready || !typed.trim()}><Pencil size={16}/>送出<small>Enter</small></button><button type="button" data-slot="quiz-button" className="quiz-secondary" disabled={!ready} onClick={giveUp}><Eye size={17}/>我不知道</button></div>
+            <div className="quiz-name-actions"><button type="submit" data-slot="quiz-button" className="quiz-primary" disabled={!ready || !typed.trim()}><Pencil size={16}/>送出<small>Enter</small></button><button type="button" data-slot="quiz-button" className="quiz-secondary stage-hint-btn" disabled={!ready || !target} onClick={() => setHinted(true)}>提示 Hint</button><button type="button" data-slot="quiz-button" className="quiz-secondary" disabled={!ready} onClick={giveUp}><Eye size={17}/>跳過 Skip<small>我不知道</small></button></div>
+            {hinted && target && <p className="stage-hint-text" role="status">{language === 'zh' ? `中文名稱共 ${(target.chinese ?? target.name).length} 個字，開頭是「${(target.chinese ?? target.name).slice(0, 1)}」` : `英文開頭是 ${target.name.slice(0, 2).toUpperCase()}，共 ${target.name.replace(/[^A-Za-z]/g, '').length} 個字母`}（用過提示的題目會放進複習）</p>}
             <div className="quiz-answer-tools quiz-naming-tools">
               <div className="quiz-tool-row"><button type="button" data-slot="quiz-button" className="quiz-tool-button" disabled={!ready} onClick={() => changeView('random')}><Shuffle size={16}/><span>隨機角度<small>換一個看得到目標的視角</small></span></button><button type="button" data-slot="quiz-button" className="quiz-tool-button" disabled={!ready} onClick={() => changeView('answer')}><Maximize2 size={16}/><span>放大至目標</span></button></div>
               <label className="quiz-slider">周圍構造清晰度<input type="range" min={0} max={1} step={.05} value={clarity} onChange={e => setClarity(+e.target.value)} aria-label="周圍構造清晰度"/></label>
