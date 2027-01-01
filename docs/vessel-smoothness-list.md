@@ -1,8 +1,8 @@
 # 全身血管平順清單
 
-**目前還剩 30 項**：新發現 22 項，已有負責人、進行中 8 項。**已知限制 4 項**（第 6a、8、8b、8f 列）；**暫不處理（可部分修）1 項**（第 8e 列）。這兩類都不計入剩幾項，每日報告另列。另有自動掃描的血管待目視項 215 項（見最後一節）。兩者都清零，才算「血管全部平順」。核對工作階段每天巡查時更新這一行與下表的狀態。
+**目前還剩 30 項**：新發現 23 項，已有負責人、進行中 7 項。**已知限制 4 項**（第 6a、8、8b、8f 列）；**暫不處理（可部分修）1 項**（第 8e 列）。這兩類都不計入剩幾項，每日報告另列。另有自動掃描的血管待目視項 215 項（見最後一節）。兩者都清零，才算「血管全部平順」。核對工作階段每天巡查時更新這一行與下表的狀態。
 
-- **最後更新：** 2026-12-30，main `5f1918f9` 的正式 build。
+- **最後更新：** 2026-12-31，main `6c8d173a`（#861 已合併）。上一次全區巡查：2026-12-30，main `5f1918f9` 的正式 build。
 - **方法：**
   - 只顯示動脈與靜脈，在桌面 1500×950 逐區近距離看正面、背面與兩側。
   - 姿勢：靜止一次，再加關節極限姿勢：肩屈曲 150、肩外展 120、肘屈曲 140、前臂旋前與旋後到底、髖屈曲 120 加膝屈曲 130、頭頸屈曲 40 與伸展 35、脊柱前屈 50。
@@ -88,11 +88,13 @@
 
 | # | 結構 | 位置與現象 | 類別 | 嚴重度 | 截圖 | 建議負責 | 狀態 |
 |---|---|---|---|---|---|---|---|
-| 10 | 血流走向開放接口 32 處（肝、胰、腎、腸、子宮血管等） | 分支與主幹之間有縫隙 | 斷口 | B | — | 血管平順 | 進行中（#861） |
-| 11 | Celiac trunk 腹腔幹（兩層重疊） | 同一面兩層，畫面閃爍 | 色差 | B | — | 血管平順 | 進行中（#861） |
-| 12 | Left／Right ascending lumbar vein 左／右腰升靜脈→髂總靜脈、Lumbar vein 腰靜脈 3 段 | 未補接，路徑會穿過骨 | 斷口 | C | — | 血管平順 | 進行中（未補，穿骨） |
+| 12 | Lumbar vein 腰靜脈 3 段；Left／Right ascending lumbar vein 左／右腰升靜脈→髂總靜脈；Ascending lumbar vein 腰升靜脈（無左右）的零碎段 | #861 合併後仍未接的 4 處，與 main 原本相同：接管會穿進椎體、椎間盤或腰椎（超過 2 mm），所以不補；原圖譜管段的切端是斜平面 | 斷口 | C | [#861 第 5 輪](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/351f4fe1b2bf1ee73b532a154b1b03270adc5c9e/qa-861-r5/desktop-5spots.png) | 血管碎片項目 | 進行中（歸入血管碎片：切端圓頂封口，或重建這兩條靜脈） |
 | 13 | Marginal artery of colon 結腸邊緣動脈（兩個名稱各 4 片）、Anterior inferior segmental branch of right portal vein 右門靜脈前下段支、Anterior inferior／Posterior superior segmental hepatic artery 肝前下／後上段動脈、Inferior／Superior phrenic vein 下／上膈靜脈、Posterior division of left renal artery 左腎動脈後支 | 網格有脫離主體的小碎片 | 斷口 | B | — | 血管平順 | 新（#861 合併後重查左腎動脈後支） |
 | 14 | Hepatic portal vein 肝門靜脈與 Pre-hepatic portal vein；Hepatovenous segment VIII／IX、VI／VII；Right hepatic artery 右肝動脈的尾狀葉支、右葉支；Superior mesenteric artery 上腸繫膜動脈；兩個結腸邊緣動脈；Right portal vein 右門靜脈前上段支與主幹 | 兩層網格重疊，畫面閃爍 | 色差 | B | — | 血管平順 | 新 |
+| 31 | Right ascending lumbar vein 右腰升靜脈 | 中段有一圈半環狀的領口，像套在管外（#863 驗收時看到，main 也有） | 粗細台階 | C | [左右對照，右欄 Rclose](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3980f7c982546c9aac09728bdfde18a96aecbf45/qa-863/sides.png) | 血管平順 | 新 |
+
+- **#861 已解決（2026-12-31 合併）：** 第 10 列「血流走向開放接口」補接完成，第 11 列腹腔幹重疊已去掉兩個複本，兩列已刪除。覆驗過程中出現又修好的：右腎動脈小圓點、主動脈端小圓蓋、脾靜脈接管髮夾圈、腰靜脈斜插接管與三角小翼（[第 5 輪覆驗](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/351f4fe1b2bf1ee73b532a154b1b03270adc5c9e/qa-861-r5/desktop-5spots.png)）。
+
 
 ## 骨盆與會陰
 
@@ -110,7 +112,7 @@
 | 17 | 四肢新發現 4 處 | 見血管平順工作項 | — | — | — | 血管平順 | 進行中 |
 | 18 | Left／Right radial recurrent artery 左／右橈側返動脈 | 肘後方一段折成尖角，不是圓滑彎曲 | 尖刺 | B | [肘後](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/b70204d1f381bdf8884b0fd0fd0438e3c440c936/qa-vessels-20261230/rest--elbow-L-back.png)、[點選](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/b70204d1f381bdf8884b0fd0fd0438e3c440c936/qa-vessels-20261230/pick-elbowLb.png) | 血管平順 | 新 |
 | 19 | Right arteria princeps pollicis 右拇主要動脈 | 拇指端平切，沒有收細 | 斷口 | C | [點選](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/b70204d1f381bdf8884b0fd0fd0438e3c440c936/qa-vessels-20261230/pick-handRf.png) | 血管平順 | 新 |
-| 20 | Right anterior interosseous artery 右前骨間動脈、Left palmar metacarpal vein 左掌心靜脈 | 網格有脫離主體的小碎片 | 斷口 | C | — | 血管平順 | 新 |
+| 20 | Right anterior interosseous artery 右前骨間動脈、Left palmar metacarpal vein 左掌心靜脈 | 網格有脫離主體的小碎片；右前骨間動脈在右前臂背側是一條與主幹平行的扁平細條，上端楔形（點選「已選 2 件」） | 斷口 | C | [點選](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d5a9729eae1967ccfbbc7b222a0483fa5e3d858/qa-vessels-20261231/groin-forearm-picks.png) | 血管平順 | 新 |
 | 21 | 前臂一條細動脈（未點到名稱） | 前臂旋後到底時，左前臂前面一段變成扁平細帶 | 扁帶 | C | [旋後](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/b70204d1f381bdf8884b0fd0fd0438e3c440c936/qa-vessels-20261230/sup80--L-front.png) | 血管平順 | 新（待點名） |
 | 22 | 上肢與下肢的淺、深靜脈（大量） | 管壁上有許多小三角形突起，像倒刺 | 尖刺 | C | [前臂前面](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/b70204d1f381bdf8884b0fd0fd0438e3c440c936/qa-vessels-20261230/rest--forearm-L-front.png) | 血管平順 | 新（數量多，未逐一點名） |
 
@@ -125,6 +127,7 @@
 | 27 | Right anterior lateral malleolar artery 右外踝前動脈（示意模型） | 一段直棒，末端沒有接回 | 懸空 | C | [點選](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/b70204d1f381bdf8884b0fd0fd0438e3c440c936/qa-vessels-20261230/pick-footRbRed.png) | 血管平順 | 新 |
 | 28 | Left inferior gluteal vein 左臀下靜脈 | 臀部一段由粗突然變細，末端呈尖錐（自動掃描：尖錐 7 個） | 粗細台階、尖刺 | B | [單獨顯示](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/f7ee1660ab6f887172cb21c243ffa651183b50fc/qa-vessels-20261230b/spot-infGlutV.png) | 血管平順 | 新 |
 | 29 | Left external iliac vein 左外髂靜脈 | 上端一段扁折成兩層（自動掃描：截面估計 4 邊） | 扁帶 | C | [單獨顯示](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/f7ee1660ab6f887172cb21c243ffa651183b50fc/qa-vessels-20261230b/spot-extIliacV.png) | 血管平順 | 新（待確認是否為屬支接口） |
+| 32 | Left ascending and transverse branches of lateral circumflex femoral artery 左旋股外側動脈升支與橫支、Left medial circumflex femoral artery 左旋股內側動脈（示意模型） | 腹股溝數段細動脈是直棒加尖端，像被截斷；右側預期對稱，待查 | 尖刺 | B | [畫面](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d5a9729eae1967ccfbbc7b222a0483fa5e3d858/qa-vessels-20261231/groin-forearm-views.png)、[點選](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/3d5a9729eae1967ccfbbc7b222a0483fa5e3d858/qa-vessels-20261231/groin-forearm-picks.png) | 血管平順 | 進行中（原記於 `docs/bugfix-verify-2026-12-29.md`「鼠蹊部小分支」） |
 
 ## 非血管結構（同類問題，另列）
 
