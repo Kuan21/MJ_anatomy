@@ -1,4 +1,5 @@
 import {useEffect, useState} from 'react';
+import {useSiteNames} from './site-names';
 
 /**
  * 「拼字容錯」 (spelling tolerance) of the typed answer: on by default, a person can switch it off. The Quiz writing level and 拉近猜 show the switch under the answer box;
@@ -11,6 +12,7 @@ export const writeTypoTolerance = (on: boolean) => {
   window.dispatchEvent(new CustomEvent(EVENT, {detail: on}));
 };
 export function useTypoTolerance(): boolean {
+  useSiteNames();
   const [on, setOn] = useState(readTypoTolerance);
   useEffect(() => {const f = (e: Event) => setOn(!!(e as CustomEvent<boolean>).detail); window.addEventListener(EVENT, f); return () => window.removeEventListener(EVENT, f);}, []);
   return on;

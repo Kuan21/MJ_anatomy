@@ -156,11 +156,11 @@ function closeLimit(expected: string) {
   return isChinese(expected) ? (expected.length >= 4 ? 1 : 0) : expected.length > 8 ? 2 : expected.length >= 4 ? 1 : 0;
 }
 /**
- * Spelling tolerance of an English name (總管 2027-01-01): one wrong, missing or extra letter from 6 letters on, two from 12 on. The one place to change it.
- * Counted on the name without spaces and punctuation. Chinese names are not tolerated this way (they stay `close` as before).
+ * Spelling tolerance of an English name (使用者 2027-01-02 「錯一個字母可接受，錯兩個或以上算錯」): one wrong, missing or extra letter is right in a name of 6 letters or more (counted
+ * without spaces and punctuation); a shorter name stays strict, and two or more slips are wrong. The one place to change it. Chinese names are not tolerated this way (they stay `close`).
  */
-export const TYPO_TOLERANCE = {oneLetterFrom: 6, twoLettersFrom: 12};
-export const typoLimit = (expected: string) => isChinese(expected) ? 0 : expected.length >= TYPO_TOLERANCE.twoLettersFrom ? 2 : expected.length >= TYPO_TOLERANCE.oneLetterFrom ? 1 : 0;
+export const TYPO_TOLERANCE = {fromLength: 6, letters: 1};
+export const typoLimit = (expected: string) => isChinese(expected) ? 0 : expected.length >= TYPO_TOLERANCE.fromLength ? TYPO_TOLERANCE.letters : 0;
 const ORDINAL_WORDS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'];
 /** Pairs of words that name different structures (rhomboid major / minor, 腓骨長肌 / 腓骨短肌): swapping one for the other is a different answer, never a slip of the pen. */
 export const OPPOSITES: Array<[string, string]> = [['major', 'minor'], ['longus', 'brevis'], ['medial', 'lateral'], ['anterior', 'posterior'], ['superior', 'inferior'], ['superficial', 'deep'], ['internal', 'external'], ['proximal', 'distal'], ['ascending', 'descending'], ['maximus', 'minimus'], ['大', '小'], ['長', '短'], ['內', '外'], ['前', '後'], ['上', '下'], ['淺', '深'], ['升', '降'], ['近', '遠']];
@@ -202,18 +202,37 @@ function isSlip(typed: string, name: string, input: string, expected: string): b
   const isOrdinal = (w: string) => ORDINAL_WORDS.includes(w), a = wordsOf(typed).filter(isOrdinal), b = wordsOf(name).filter(isOrdinal);
   return !a.length || a.join() === b.join();
 }
-/** The slip would also fit another structure of the bank (typed name equal to, or one slip from, a name of a different structure): then the answer is not credited. */
-function slipIsAmbiguous(typed: string, input: string, target: Named, pool: Named[], keepSide: boolean): boolean {
+/** Every English name of the site (atlas concepts, organ-detail and nerve extras, registered from the names files the page already loads) beside the names of the synonym tables; the answer of a slip is checked against all of them. */
+let siteRaw: string[] = [];
+const staticNames = (): string[] => [...Object.keys(SYNONYMS), ...Object.values(SYNONYMS).flatMap(r => r.en ?? []), ...Object.keys(HEAD_NECK_ROWS), ...Object.values(HEAD_NECK_ROWS).flatMap(r => r.en ?? []), ...Object.keys(EYE_NAME_ROWS), ...Object.values(EYE_NAME_ROWS).flatMap(r => r.en ?? [])];
+const siteBuckets = new Map<boolean, Map<number, {raw: string; norm: string}[]>>();
+export function registerSiteNames(names: string[]) {siteRaw = names; siteBuckets.clear();}
+/** Names of the site grouped by their length once (one index per side setting), so an answer is compared only with names within one letter of its length. */
+function siteBucket(keepSide: boolean, length: number) {
+  let buckets = siteBuckets.get(keepSide);
+  if (!buckets) {
+    buckets = new Map();
+    const seen = new Set<string>();
+    for (const raw of [...staticNames(), ...siteRaw]) {
+      const norm = normalize(raw, keepSide);
+      if (!norm || seen.has(norm)) continue;
+      seen.add(norm);
+      const list = buckets.get(norm.length) ?? []; list.push({raw, norm}); buckets.set(norm.length, list);
+    }
+    siteBuckets.set(keepSide, buckets);
+  }
+  return buckets.get(length) ?? [];
+}
+/**
+ * The slip is not credited when another real name (any structure of the site, any accepted wording, any region) is the same as the answer or at least as close to it as the correct name is:
+ * pectoralis minor for pectoralis major, a name one letter from two different structures. `own` are the accepted names of the target, which never count against it.
+ */
+function slipIsAmbiguous(input: string, own: Set<string>, slipDistance: number, target: Named, pool: Named[], keepSide: boolean): boolean {
+  const near = (norm: string) => norm !== '' && !own.has(norm) && distance(input, norm) <= slipDistance;
+  for (const length of [input.length - 1, input.length, input.length + 1]) for (const {norm} of siteBucket(keepSide, length)) if (near(norm)) return true;
   for (const other of pool) {
     if (other === target || (other.name === target.name && other.chinese === target.chinese)) continue;
-    const length = normalize(other.name, keepSide).length;
-    if (Math.abs(length - input.length) > 6) continue;
-    for (const name of acceptedNames(other).en) {
-      const expected = normalize(name, keepSide);
-      if (!expected) continue;
-      if (expected === input) return true;
-      if (distance(input, expected) <= typoLimit(expected) && isSlip(typed, name, input, expected) && !opposed(input, expected)) return true;
-    }
+    for (const name of acceptedNames(other).en) {const norm = normalize(name, keepSide); if (Math.abs(norm.length - input.length) <= slipDistance && near(norm)) return true;}
   }
   return false;
 }
@@ -240,7 +259,7 @@ export function judgeName(typed: string, structure: Named, options: NameOptions,
     if (d <= closeLimit(expected) && d < bestDistance) {best = name; bestDistance = d;}
   }
   // A slip of one or two letters is right (spelling tolerance, TYPO_TOLERANCE) unless it would fit another structure too; the answer then shows the correct spelling.
-  if (slip) return slipIsAmbiguous(typed, input, structure, pool, keepSide) ? {result: 'wrong'} : {result: 'correct', best: slip, typo: true};
+  if (slip) return slipIsAmbiguous(input, new Set(names.map(n => normalize(n, keepSide))), slipDistance, structure, pool, keepSide) ? {result: 'wrong'} : {result: 'correct', best: slip, typo: true};
   if (best) return {result: 'close', best};
   // The whole muscle for a head that has to be named (biceps, triceps, biceps femoris) is close, never right.
   const whole = wholeMuscleOf(structure);
