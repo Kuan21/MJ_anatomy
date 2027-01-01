@@ -2,7 +2,9 @@
 //   scripts/blood-flow/data/<region>.json   FlowRegionData  what joins what (names only; checked by a person), one file per region
 //   public/models/blood-flow/<region>.json  FlowNetwork     built from it and the meshes by scripts/build-blood-flow.mjs (centrelines, directions, gaps)
 //   app/blood-flow/plan.ts                  FlowPlan        what plays for the vessel or region picked, worked out in the browser
-export type VesselKind = 'artery' | 'vein';
+export type VesselKind = 'artery' | 'vein' | 'nerve';
+/** How the signal of a nerve runs along lines that all lead outwards from the brain and spinal cord: out (motor), in (sensory), both (mixed). */
+export type NerveSense = 'out' | 'in' | 'both';
 export type KindFilter = 'both' | VesselKind;
 export interface Text2 {en: string; zh: string}
 
@@ -20,6 +22,10 @@ export interface FlowVessel {
   variation?: Text2;
   /** Other structure names of the site drawn with the same mesh: one flow for all of them. */
   copies?: string[];
+  /** a structure that runs where the vessel leaves for one the model does not have (cavernous sinus): only tells its two ends apart */
+  beside?: string[];
+  /** Chinese name, for a vessel that is no part of the body model of its own (external carotid arteries) */
+  zh?: string;
   /** false: the joint is known to be open in the model. The builder measures every joint as well; it never closes one. */
   connected: boolean;
   gap?: {side: 'upstream' | 'downstream'; with: string; reason: string}[];
@@ -28,7 +34,7 @@ export interface FlowVessel {
   /** The blood goes on into these vessels through the tissue of an organ, without a joint in the model (liver: portal branches to hepatic veins). */
   through?: {organ: Text2; to: string[]};
 }
-export interface FlowRegionData {version: 1; region: string; label: Text2; /** checked data only: false keeps the region out of the site */ready: boolean; vessels: FlowVessel[]}
+export interface FlowRegionData {version: 1; region: string; label: Text2; /** checked data only: false keeps the region out of the site */ready: boolean;/** 'brain': the vessels of the brain detail mode, a model of its own */model?: 'brain'; vessels: FlowVessel[]}
 
 export interface NetworkVessel {
   name: string;
@@ -38,6 +44,11 @@ export interface NetworkVessel {
   /** its flow starts (artery) or ends (vein) at the edge of the region */
   border?: boolean;
   portal?: boolean;
+  /** nerves only (scripts/build-nerve-flow.mjs) */
+  sense?: NerveSense;
+  /** nerves only: the motor fibres go to organs, vessels and glands */
+  visceral?: boolean;
+  zh?: string;
   variation?: Text2;
   through?: {organ: Text2; to: number[]};
 }

@@ -497,8 +497,8 @@
 | Left internal jugular vein (FJ3485) | enters × 6 | 2.5 | 10 | 0.2 |
 | Left subclavian vein (FJ3486) | enters × 9 | 2.5 | 2.8 | 0.9 |
 | Left subclavian vein (FJ3486) | gap × 2 | 2.7 | 4.4 | 8.1 |
-| Left ascending lumbar vein (FJ3493) | enters × 14 | 2.5 | 2.8 | 0.2 |
-| Left ascending lumbar vein (FJ3493) | gap × 1 | 2 | 3.9 | 6.8 |
+| Right ascending lumbar vein (FJ3493) | enters × 14 | 2.5 | 2.8 | 0.2 |
+| Right ascending lumbar vein (FJ3493) | gap × 1 | 2 | 3.9 | 6.8 |
 | Left dorsal artery of penis (FJ3496) | enters × 5 | 0 | 6.5 | 0.5 |
 | Left gastric artery (FJ3499) | gap × 2 | 2.2 | 2.8 | Infinity |
 | Left gastric artery (FJ3499) | enters × 1 | 0 | 21.2 | 1.1 |

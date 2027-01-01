@@ -74,7 +74,7 @@ for (const [t, groups] of Object.entries(BR)) for (const g of groups) {
 // closure: an arterial or venous part (not moved) touching a moved part of the same system, at a point where the moved part moves by more than 1 mm, would be left behind
 // Not connected to the moved vessel, only lying against it in the source meshes (they separate, nothing is left hanging):
 const NOT_CONNECTED = {
-  FJ3493: 'source label "Left ascending lumbar vein" but lies right of the midline: the right ascending lumbar vein ends in the azygos system, not in the right renal vein',
+  FJ3493: 'right ascending lumbar vein (the source labels it left; renamed in app/anatomy-source-overrides.json): ends in the azygos system, not in the right renal vein',
 };
 const moved = all.filter(p => !p.stream || p.stream === 'vessel-ends');
 const vessels = atlas.parts.filter(p => (p.system === 'arterial' || p.system === 'venous') && !M.isHilumPart(p.id) && !NOT_CONNECTED[p.id] && p.bounds && Math.abs(p.bounds[0][1] - 1.11) < .12);

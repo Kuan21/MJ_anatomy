@@ -35,7 +35,7 @@ const nearest = (nodes, p, ids) => { let best = -1, d = Infinity; for (const i o
 export function buildNetwork(data, meshesOf) {
   const nodes = [], adj = [], owner = [], partOf = [], V = data.vessels, index = new Map(V.map((v, i) => [v.name, i]));
   const report = {vessels: V.length, joined: 0, gaps: [], disagree: [], turns: [], moved: [], unsure: [], missing: [], unreached: [], copies: [], thin: [], flank: []};
-  const skeletons = new Map(), load = name => { if (!skeletons.has(name)) skeletons.set(name, meshesOf(name).flatMap(m => shellsOf(skeletonOf(m)).map(s => ({id: m.id, ...s}))).filter(s => s.nodes.length)); return skeletons.get(name); };
+  const skeletons = new Map(), load = name => { if (!skeletons.has(name)) skeletons.set(name, meshesOf(name).flatMap(m => shellsOf(skeletonOf(m)).map(s => ({id: m.id, ...(m.alias ? {alias: m.alias} : {}), ...s}))).filter(s => s.nodes.length)); return skeletons.get(name); };
   const add = (a, b) => { const w = dist(nodes[a].p, nodes[b].p); adj[a].push([b, w]); adj[b].push([a, w]); };
   const parts = V.map((v, vi) => {
     const list = load(v.name).slice().sort((a, b) => b.nodes.length - a.nodes.length), kept = [];
@@ -114,7 +114,7 @@ export function buildNetwork(data, meshesOf) {
     // a loose piece that lies right beside the vessel one step higher belongs there
     if (spreads(v) && inside.length) { const high = ancestors(vi).filter(n => !inside.includes(V[n].name)).flatMap(n => parts[n].flatMap(idsOf)), ends = loose.flatMap(g => g.flatMap(leavesOf)); near.push(...high.filter(t => ends.some(e => dist(nodes[t].p, nodes[e].p) - nodes[t].r < .006))); }
     // the neighbour of a vessel that leaves the region is only looked at; without a mesh of it, its partner of the other side is, mirrored
-    const beyond = inside.length ? [] : outside.flatMap(n => { const own = load(n); if (own.length) return own.flatMap(s => s.pts); const other = n.replace(/\b(Left|Right|left|right)\b/, w => ({Left: 'Right', Right: 'Left', left: 'right', right: 'left'})[w]); return other === n ? [] : load(other).flatMap(s => s.pts.map(([x, y, z]) => [-x, y, z])); }).filter((_, k) => k % 3 === 0);
+    const beyond = inside.length ? [] : outside.flatMap(n => { const own = load(n); if (own.length) return own.flatMap(s => s.pts); const other = n.replace(/\b(Left|Right|left|right)\b/, w => ({Left: 'Right', Right: 'Left', left: 'right', right: 'left'})[w]); return other === n ? [] : load(other).flatMap(s => s.pts.map(([x, y, z]) => [-x, y, z])); }).concat(/* `beside`: a structure that runs where the vessel leaves for one the model does not have; looked at only to tell the ends apart */ inside.length ? [] : (v.beside ?? []).flatMap(n => load(n).flatMap(s => s.pts))).filter((_, k) => k % 3 === 0);
     while (loose.length) {
       let best = null;
       for (const g of loose) {
@@ -132,6 +132,8 @@ export function buildNetwork(data, meshesOf) {
         if (a && b && a.e !== b.e) report.unsure.push(`${v.name} ${Math.round(lengthOf(best.g) * 1000)} mm long: by the neighbour ${q(a.e)} (${Math.round(a.d * 1000)}), by its own piece ${q(b.e)} (${Math.round(b.d * 1000)}), used ${q(best.e)}`); }
       roots[vi].push(best.e); home.push(...best.g.flatMap(idsOf));
       if (best.t === undefined) border[vi] = true; else { links.push(spreads(v) ? [best.t, best.e] : [best.e, best.t]); }
+      // a vessel between two neighbours that touches neither (anterior communicating artery) is entered, or left, at both its ends
+      if (!more && inside.length > 1) { const ends = best.g.flatMap(leavesOf), used = new Set([best.e]); for (const n of inside) { let m = null; for (const t of parts[index.get(n)].flatMap(idsOf)) for (const e of ends) { const d = dist(nodes[t].p, nodes[e].p); if (!m || d < m.d) m = {d, e, t}; } if (m && !used.has(m.e)) { used.add(m.e); roots[vi].push(m.e); links.push(spreads(v) ? [m.t, m.e] : [m.e, m.t]); } } }
       if (more) { const others = groups[vi].filter(g => g !== best.g).flat(), mm = Math.round(Math.min(...best.g.flatMap(a => others.map(b => Math.min(contact(a, b).gap, roughGap(a, b))))) * 10000) / 10, was = report.gaps.find(x => x.from === v.name && x.to === v.name); if (was) was.mm = Math.min(was.mm, mm); else report.gaps.push({from: v.name, to: v.name, mm}); }
     }
   });
@@ -166,7 +168,7 @@ export function buildNetwork(data, meshesOf) {
   for (const c of cross) edges.push(...c);
   for (const l of links) edges.push(...l);
   const network = {version: 1, region: data.region, label: data.label,
-    vessels: V.map((v, i) => ({name: v.name, kind: v.kind, parts: [...new Set([...parts[i].flatMap(p => [p.id, ...(p.also ?? [])]), ...(v.copies ?? []).flatMap(n => meshesOf(n).map(m => m.id))])], ...(border[i] ? {border: true} : {}), ...(v.kind === 'vein' && v.distributes ? {portal: true} : {}), ...(v.variation ? {variation: v.variation} : {}), ...(v.through ? {through: {organ: v.through.organ, to: v.through.to.map(n => index.get(n)).filter(n => n !== undefined)}} : {})})),
+    vessels: V.map((v, i) => ({name: v.name, kind: v.kind, parts: [...new Set([...parts[i].flatMap(p => [p.id, ...(p.also ?? [])]), ...load(v.name).flatMap(s => s.alias ?? []), ...(v.copies ?? []).flatMap(n => meshesOf(n).map(m => m.id))])], ...(border[i] ? {border: true} : {}), ...(v.kind === 'vein' && v.distributes ? {portal: true} : {}), ...(v.variation ? {variation: v.variation} : {}), ...(v.zh ? {zh: v.zh} : {}), ...(v.through ? {through: {organ: v.through.organ, to: v.through.to.map(n => index.get(n)).filter(n => n !== undefined)}} : {})})),
     nodes: nodes.flatMap(x => [...x.p, x.r].map(n => Math.round(n * 1e4))), owner, edges, open: links.length, gaps: report.gaps};
   return {network, report};
 }
@@ -192,6 +194,6 @@ export function dataProblems(data) {
 /** Notes on varying origins for the information cards: {structure name: {en, zh}} (app/mj-vessel-variation.json). */
 export function variationNotes(regions) {
   const out = {};
-  for (const data of regions) for (const v of data.vessels) if (v.variation) for (const n of [v.name, ...(v.copies ?? [])]) out[n] = v.variation;
+  for (const data of regions) if (data.model !== 'brain') /* a model of its own: its notes stand in its own panel */ for (const v of data.vessels) if (v.variation) for (const n of [v.name, ...(v.copies ?? [])]) out[n] = v.variation;
   return Object.fromEntries(Object.entries(out).sort(([a], [b]) => (a < b ? -1 : 1)));
 }

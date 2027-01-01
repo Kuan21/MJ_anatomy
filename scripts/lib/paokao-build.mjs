@@ -67,6 +67,71 @@ import lumbarSplanchnic from '../paokao-structures/lumbar-splanchnic.mjs';
 import penileDorsalNerve from '../paokao-structures/penile-dorsal-nerve.mjs';
 import {clearBones} from './nerve-bone-clearance.mjs';
 
+/** A tube's radius along its path (0 to 1) with a domed end where `round` asks for one ([start, end]): within one radius of that end the radius follows a quarter circle down
+ *  to a tenth of it, so a free end reads as rounded rather than cut flat. The arc length is measured on the control points. */
+/** The geometry of one tube of a spec. A tube with `span` [a, b] is the piece from ring a to ring b of one tube along its whole `pts` (one ring a point): tubes made
+ *  by chainTubes share the end ring of one piece and the start ring of the next exactly, so they meet without a gap and without overlapping. */
+export function tubeGeometry(U, t) {
+  if (!t.span) return U.tube(t.pts, t.round || t.flare ? shapedRadius(t) : t.r[0], t.r[1] ?? t.r[0], t.samples ?? 24, t.sides ?? 12);
+  const [a, b] = t.span, n = t.pts.length, sides = t.sides ?? 12, own = {...t, pts: t.pts.slice(a, b + 1)};
+  const rOwn = own.round || own.flare ? shapedRadius(own) : u => t.r[0] + ((t.r[1] ?? t.r[0]) - t.r[0]) * u;
+  // the radius of a ring is looked up by its distance along the piece (its rings need not be evenly spaced)
+  const along = [0]; for (let i = a + 1; i <= b; i++) along.push(along[along.length - 1] + Math.hypot(...t.pts[i].map((v, k) => v - t.pts[i - 1][k])));
+  const total = along[along.length - 1] || 1;
+  const g = U.tube(t.pts, v => { const i = Math.round(v * (n - 1)); return rOwn(i <= a ? 0 : i >= b ? 1 : along[i - a] / total); }, 0, n - 1, sides);
+  const pos = Array.from(g.positions.subarray(a * sides * 3, (b + 1) * sides * 3)), idx = [], rings = b - a + 1;
+  for (let i = 0; i < rings - 1; i++) for (let j = 0; j < sides; j++) {
+    const p = i * sides + j, q = i * sides + (j + 1) % sides, c = (i + 1) * sides + j, d = (i + 1) * sides + (j + 1) % sides;
+    idx.push(p, c, q, q, c, d);
+  }
+  // the end caps get their own copies of the end rings: a cap sharing the ring's vertices tilts their normals towards its own, and the wall then shows a light or
+  // dark band at the joint where the next piece goes on (its cap is hidden inside). An end at a joint (the path carries on into the next piece) is closed with a dome
+  // one radius long that lies inside that next piece, so it is hidden while the next piece is shown and reads as a rounded end when the next piece is hidden (a view
+  // that shows only one of the pieces, such as the pelvic-organ sub-region without the aortic plexus); the two true ends of the path keep their flat caps.
+  const LAT = 4;
+  for (const [ring, atEnd, joint] of [[0, false, a > 0], [rings - 1, true, b < n - 1]]) {
+    const first = pos.length / 3, rim = j => [0, 1, 2].map(k => pos[(ring * sides + j) * 3 + k]);
+    const c = [0, 1, 2].map(k => { let v = 0; for (let j = 0; j < sides; j++) v += rim(j)[k]; return v / sides; });
+    if (!joint) {
+      for (let j = 0; j < sides; j++) pos.push(...rim(j));
+      const centre = pos.length / 3; pos.push(...c);
+      for (let j = 0; j < sides; j++) { const p = first + j, q = first + (j + 1) % sides; idx.push(...(atEnd ? [centre, p, q] : [centre, q, p])); }
+      continue;
+    }
+    const nb = ring === 0 ? 1 : rings - 2, cn = [0, 1, 2].map(k => { let v = 0; for (let j = 0; j < sides; j++) v += pos[(nb * sides + j) * 3 + k]; return v / sides; });
+    const dir = (() => { const d = c.map((v, k) => v - cn[k]), l = Math.hypot(...d) || 1; return d.map(v => v / l); })();
+    let R = 0; for (let j = 0; j < sides; j++) R += Math.hypot(...rim(j).map((v, k) => v - c[k])); R /= sides;
+    for (let L = 0; L < LAT; L++) {
+      const th = L / LAT * Math.PI / 2, cs = Math.cos(th), sn = Math.sin(th);
+      for (let j = 0; j < sides; j++) { const v = rim(j); pos.push(...[0, 1, 2].map(k => c[k] + (v[k] - c[k]) * cs + dir[k] * R * sn)); }
+    }
+    const apex = pos.length / 3; pos.push(...c.map((v, k) => v + dir[k] * R));
+    // the dome goes on in the direction of the walls at the far end and against it at the near end, so its triangles are wound like the walls or the other way round
+    for (let L = 0; L < LAT; L++) for (let j = 0; j < sides; j++) {
+      const p = first + L * sides + j, q = first + L * sides + (j + 1) % sides;
+      if (L < LAT - 1) { const cc = p + sides, d = q + sides; idx.push(...(atEnd ? [p, cc, q, q, cc, d] : [p, q, cc, q, d, cc])); }
+      else idx.push(...(atEnd ? [p, apex, q] : [p, q, apex]));
+    }
+  }
+  return {positions: new Float32Array(pos), indices: new Uint32Array(idx)};
+}
+
+function shapedRadius(t) {
+  // the radius along a tube (u from 0 to 1) when its ends are shaped: `flare` [start, end] takes an end from flare.r to the tube's radius over flare.len metres (narrower:
+  // the end matches a thinner tube it joins; wider: it matches a thicker one), and `round` [start, end] closes an end with a dome one radius long instead of a flat disc
+  const r0 = t.r[0], r1 = t.r[1] ?? r0, P = t.pts, round = t.round ?? [false, false], flare = t.flare ?? [null, null]; let L = 0;
+  for (let i = 1; i < P.length; i++) L += Math.hypot(...P[i].map((v, a) => v - P[i - 1][a]));
+  const dome = (d, r) => d >= r ? 1 : Math.max(.1, Math.sqrt(1 - (1 - d / r) ** 2));
+  const ease = x => x >= 1 ? 1 : x * x * (3 - 2 * x);
+  const widen = (f, d, r) => f ? f.r + (r - f.r) * ease(d / f.len) : r;
+  return u => {
+    const d0 = u * L, d1 = (1 - u) * L;
+    let r = r0 + (r1 - r0) * u;
+    r = widen(flare[1], d1, widen(flare[0], d0, r));   // a flare may narrow or widen an end
+    return r * Math.min(round[0] ? dome(d0, r) : 1, round[1] ? dome(d1, r) : 1);
+  };
+}
+
 export function buildAll() {
   const w = loadWorld(), U = makeUtil(w), specs = [...thorax(U), ...thoraxNerves(U), ...upperLimb(U), ...limbVeins(U), ...lowerLimb(U), ...thoraxExtra(U), ...landmarks(U), ...membranes(U), ...knee(U), ...spacesMuscles(U), ...lungs(U), ...neckBreastVulva(U)], built = [];
   const lateSpecs = [...lungs(U, 'late'), ...tendonsUpperLimb(U, w), ...zanatomyUpperLimb(), ...ligamentsUpperLimb(U), ...tendonsLowerLimb(), ...zanatomyLowerLimb(U), ...ligamentsLowerLimb(U), ...occipitalAponeurosis(U, w), ...neckLymphatics(U), ...headBoneLandmarks(U), ...retropharyngealSpace(U)], late = [];
@@ -114,7 +179,7 @@ export function buildAll() {
   lateSpecs.push(...orbitalArteries(U, w));   // branches of the ophthalmic artery (its two terminal branches included), its terminal part and the infraorbital artery (schematic tubes, scripts/paokao-structures/orbital-arteries.mjs), last so earlier ids stay
   for (const s of [...specs, ...lateSpecs]) {
     const pieces = [];
-    for (const t of s.tubes ?? []) pieces.push(U.tube(t.pts, t.r[0], t.r[1] ?? t.r[0], t.samples ?? 24, t.sides ?? 12));
+    for (const t of s.tubes ?? []) pieces.push(tubeGeometry(U, t));
     for (const r of s.ribbons ?? []) pieces.push(U.ribbon(r.pts, r.width, r.thick, r.hint));
     for (const g of s.geometry ?? []) pieces.push(g);
     if (!pieces.length) throw new Error(`paokao: ${s.name} has no geometry`);
