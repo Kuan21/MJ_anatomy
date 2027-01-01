@@ -62,14 +62,29 @@ const DOME_EXTRA = {FJ2294: .0016, FJ2242: .0016, FJ2296: .0016, FJ2244: .0016};
 // run: how far the tube is carried on, in metres along the arch's stub: to about 2 mm past the arch mesh's first end ring (the two arch meshes have it at different distances from the ulnar end: 14 and 22 mm); further, the tube's end would face the arch's far end instead
 const CONTINUES_INTO = {FJ2310: {arch: 'Right superficial palmar arterial arch', run: .018}, FJ2258: {arch: 'Left superficial palmar arterial arch', run: .024}};
 const SINGLES = [];
+// The axillary and brachial arteries are plain tubes (21 to 25 end-to-end rings) the one-vessel re-sweep covers only partly: their tube follows the ring centre line of their own mesh.
+const FROM_RINGS = new Set(['FJ2216', 'FJ2219', 'FJ2268', 'FJ2271']);
+const TRIM_AT = {FJ2216: 'FJ2219', FJ2268: 'FJ2271'};
+const REACH_MM = .8, REACH_MAX = 2, REACH_CAP = 1.3;
+const NO_LIFT = new Set(process.env.UPPER_NO_LIFT ? process.env.UPPER_NO_LIFT.split(',') : []);
+const NO_REACH = !!process.env.UPPER_NO_REACH, NO_TRIM = !!process.env.UPPER_NO_TRIM;
 
 /** @returns Map partId -> {positions, indices, path, name, side, leg: false} */
 export function buildUpperSingleTubes() {
-  const w = leanWorld(), bones = limbBoneGrid(w), out = new Map(), pending = new Map(), ids = [...JSON.parse(fs.readFileSync(new URL('./upper-artery-ids.json', import.meta.url), 'utf8')), ...JSON.parse(fs.readFileSync(new URL('./upper-vein-ids.json', import.meta.url), 'utf8'))];
+  const w = leanWorld(), bones = limbBoneGrid(w), out = new Map(), pending = new Map(), ids = [...JSON.parse(fs.readFileSync(new URL('./upper-artery-ids.json', import.meta.url), 'utf8')), ...JSON.parse(fs.readFileSync(new URL('./upper-vein-ids.json', import.meta.url), 'utf8')), ...FROM_RINGS];
   // the vessels the one-vessel re-sweep covers completely: its course and radius, swept again as one continuous 16-sided tube that ends in a rounded tip (the same way as the leg arteries)
   for (const id of ids) {
     const e = w.entries.find(x => x.id === id && (x.system === 'arterial' || x.system === 'venous')); if (!e) continue;
-    const g = e.load(), geo = {positions: Float32Array.from(g.positions), indices: Uint32Array.from(g.indices)}, sw = resweepTube(geo.positions, geo.indices, {sides: 16});
+    const g = e.load(), geo = {positions: Float32Array.from(g.positions), indices: Uint32Array.from(g.indices)};
+    if (FROM_RINGS.has(id)) {
+      let rings; try { rings = centrelineOf(geo); } catch { continue; }
+      if (rings.length < 10) continue;
+      if (rings[0].c[1] < rings.at(-1).c[1]) rings = rings.slice().reverse();   // proximal end first
+      const rp = smoothPoints(rings.map(r => r.c), 3);
+      pending.set(id, {path: rp, rad: smoothSeries(medianFilter(radiiFromMesh(rp, geo.positions, .2), 2), 4), e});
+      continue;
+    }
+    const sw = resweepTube(geo.positions, geo.indices, {sides: 16});
     if (!sw) continue;
     // the one-vessel re-sweep must follow the whole mesh: nearly every vertex within 4 mm of its centre line (a vessel with a long stub or a branch fan is left as it is)
     { let farN = 0; const P = geo.positions; for (let q = 0; q < P.length; q += 3) { let m = Infinity; for (const l of sw.line) { const d = Math.hypot(P[q] - l.c[0], P[q + 1] - l.c[1], P[q + 2] - l.c[2]); if (d < m) m = d; if (m < .004) break; } if (m >= .004) farN++; } if (farN > .02 * (P.length / 3)) continue; }
@@ -117,8 +132,38 @@ export function buildUpperSingleTubes() {
     join(A, ia, mid); join(B, ib, mid);
     for (const X of [A, B]) { const n = X.rad.length, i0 = X.path[0] === mid || dist(X.path[0], mid) < 1e-9 ? 0 : n - 1; for (let k = 0; k < 4; k++) { const i = i0 === 0 ? k : n - 1 - k; X.rad[i] = Math.max(X.rad[i], MEET_RADIUS * (1 - k * .2)); } }
   }
+  // the axillary tube stops where its brachial tube starts
+  if (!NO_TRIM) for (const [a, b] of Object.entries(TRIM_AT)) {
+    const A = pending.get(a), B = pending.get(b); if (!A || !B) continue;
+    const start = B.path[0]; let k = 0, best = Infinity; A.path.forEach((p, i) => { const d = dist(p, start); if (d < best) { best = d; k = i; } });
+    A.path = A.path.slice(0, k + 1); A.rad = A.rad.slice(0, k + 1);
+  }
+  if (!NO_TRIM) for (const [a, b] of Object.entries(TRIM_AT)) {
+    const A = pending.get(a), B = pending.get(b); if (!A || !B) continue;
+    const pa = A.path.at(-1).slice(), pb = B.path[0].slice(), mid = [0, 1, 2].map(q => (pa[q] + pb[q]) / 2), r = Math.max(A.rad.at(-1), B.rad[0]);
+    A.path = [...A.path, mid]; A.rad = [...A.rad, r]; B.path = [mid.slice(), ...B.path]; B.rad = [r, ...B.rad];
+  }
+  // a branch ends on the wall of its trunk's source mesh: the radius is raised to reach branch end vertices within REACH_MM of the source wall
+  if (!NO_REACH) for (const id of FROM_RINGS) {
+    const T = pending.get(id); if (!T) continue;
+    const src = T.e.load().positions;
+    const grid = new TriGrid(.006); grid.add('src', Float32Array.from(src), Uint32Array.from(T.e.load().indices));
+    const need = T.rad.map(() => 0);
+    for (const o of w.entries) {
+      if (o.system !== 'arterial' || !/^(?:Left|Right) /.test(o.name) || o.name.split(' ')[0] !== T.e.name.split(' ')[0] || /subclavian|brachial artery$|axillary/.test(o.name)) continue;
+      const P = o.load().positions;
+      for (let q = 0; q < P.length; q += 3) {
+        const h = grid.nearest(P[q], P[q + 1], P[q + 2], REACH_MM / 1000); if (!h) continue;
+        let k = 0, bd = Infinity; T.path.forEach((c, i) => { const d = Math.hypot(c[0] - P[q], c[1] - P[q + 1], c[2] - P[q + 2]); if (d < bd) { bd = d; k = i; } });
+        if (bd > T.rad[k] + .0002 && bd < T.rad[k] * REACH_MAX) for (let j = Math.max(0, k - 1); j <= Math.min(need.length - 1, k + 1); j++) need[j] = Math.max(need[j], Math.min(bd - .0002, T.rad[k] * REACH_CAP));
+      }
+    }
+    const raised = T.rad.map((r, i) => Math.max(r, need[i]));
+    let sm = raised; for (let pass = 0; pass < 2; pass++) sm = sm.map((x, i) => (sm[Math.max(0, i - 1)] + 2 * x + sm[Math.min(sm.length - 1, i + 1)]) / 4);
+    T.rad = raised.map((r, i) => Math.max(r, sm[i]));
+  }
   for (const [id, { path: p0, rad, e }] of pending) {
-    const path = liftOffBone(p0, rad, bones);
+    const path = NO_LIFT.has(id) ? p0 : liftOffBone(p0, rad, bones);
     const [one] = sweepChain([{path, rad}], {sides: UPPER_TUBE_SIDES, per: 2});
     out.set(id, {positions: one.positions, indices: one.indices, path: one.path, name: e.name, side: e.name.split(' ')[0], leg: false});
   }
