@@ -9,7 +9,7 @@ import {registerSiteNames} from './naming';
  */
 let started = false;
 export function loadSiteNames() {
-  if (started) return;
+  if (started || typeof window === 'undefined') return;
   started = true;
   const base = import.meta.env.BASE_URL, signal = new AbortController().signal, read = async (file: string) => JSON.parse(new TextDecoder().decode(await fetchModelBuffer(`${base}models/${file}`, 0, true, signal))) as {e?: string; n?: string}[];
   void Promise.allSettled([read('search-names.json.gz'), read('search-extras.json.gz')]).then(results => {

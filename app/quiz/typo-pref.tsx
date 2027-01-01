@@ -9,12 +9,12 @@ const KEY = 'mj.quiz.typo', EVENT = 'mj-typo-pref';
 export const readTypoTolerance = () => {try {return localStorage.getItem(KEY) !== 'off';} catch {return true;}};
 export const writeTypoTolerance = (on: boolean) => {
   try {if (on) localStorage.removeItem(KEY); else localStorage.setItem(KEY, 'off');} catch {/* storage unavailable: the choice lasts until reload */}
-  window.dispatchEvent(new CustomEvent(EVENT, {detail: on}));
+  if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent(EVENT, {detail: on}));
 };
 export function useTypoTolerance(): boolean {
   useSiteNames();
   const [on, setOn] = useState(readTypoTolerance);
-  useEffect(() => {const f = (e: Event) => setOn(!!(e as CustomEvent<boolean>).detail); window.addEventListener(EVENT, f); return () => window.removeEventListener(EVENT, f);}, []);
+  useEffect(() => {if (typeof window === 'undefined') return; const f = (e: Event) => setOn(!!(e as CustomEvent<boolean>).detail); window.addEventListener(EVENT, f); return () => window.removeEventListener(EVENT, f);}, []);
   return on;
 }
 export function TypoToggle() {
