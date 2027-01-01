@@ -309,7 +309,7 @@ export function buildLegArteryTubes({ids = PILOT, fragments = true} = {}) {
       perf.forEach((t, k) => {
         if (!parts.length) return;
         const best = parts.map(f => ({f, d: meanNearest(t.pts, f.V)})).sort((a, c) => a.d - c.d)[0]; if (process.env.LEG_TUBE_LOG) console.log(`perforating ${S.w} ${k + 1} -> ${best.f.id}: ${(best.d * 1000).toFixed(1)} mm; dfa ${parts.map(f => f.id + ' ' + (meanNearest(pts, f.V) * 1000).toFixed(1)).join(', ')}`); 
-        info.set(`perforating-artery-${k + 1}|${S.w}`, {id: `perforating-artery-${k + 1}`, side: S.w, name: `${S.w} perforating artery ${k + 1}`, path: t.pts, r0: t.r[0] * .8, r1: t.r[1] * .7, frag: best.f.id, noExtend: true, fixed: true});
+        info.set(`perforating-artery-${k + 1}|${S.w}`, {id: `perforating-artery-${k + 1}`, side: S.w, name: `${S.w} perforating artery ${k + 1}`, path: clipToMesh(t.pts, best.f.V), r0: t.r[0] * .8, r1: t.r[1] * .7, frag: best.f.id, noExtend: true, fixed: true});
       });
     }
     const deep = buildTree(tree, {world: w, only: [...DEEP_IDS, ...thighIds], quiet: true});
