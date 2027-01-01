@@ -1,0 +1,3462 @@
+{
+ "Abdominal aorta": {
+  "parts": 1,
+  "triangles": 498
+ },
+ "Accessory hemiazygos vein": {
+  "parts": 1,
+  "triangles": 996
+ },
+ "Accessory subsuperior branch of right posterior basal segmental artery": {
+  "parts": 4,
+  "triangles": 346
+ },
+ "Acromial branch of left thoraco-acromial artery": {
+  "parts": 2,
+  "triangles": 1468
+ },
+ "Acromial branch of right thoraco-acromial artery": {
+  "parts": 2,
+  "triangles": 1348
+ },
+ "Anterior branch of lateral segmental artery": {
+  "parts": 3,
+  "triangles": 522
+ },
+ "Anterior branch of right anterior segmental artery": {
+  "parts": 5,
+  "triangles": 666
+ },
+ "Anterior cardiac vein": {
+  "parts": 2,
+  "triangles": 662
+ },
+ "Anterior cecal artery": {
+  "parts": 2,
+  "triangles": 1222
+ },
+ "Anterior communicating artery": {
+  "parts": 1,
+  "triangles": 80
+ },
+ "Anterior division of left renal artery": {
+  "parts": 6,
+  "triangles": 3774
+ },
+ "Anterior division of right renal artery": {
+  "parts": 7,
+  "triangles": 3822
+ },
+ "Anterior inferior pancreaticoduodenal artery": {
+  "parts": 1,
+  "triangles": 342
+ },
+ "Anterior inferior segmental branch of right portal vein": {
+  "parts": 1,
+  "triangles": 800
+ },
+ "Anterior inferior segmental hepatic artery": {
+  "parts": 2,
+  "triangles": 1678
+ },
+ "Anterior inferior segmental tributary of middle hepatic vein": {
+  "parts": 4,
+  "triangles": 1464
+ },
+ "Anterior interventricular vein": {
+  "parts": 9,
+  "triangles": 2918
+ },
+ "Anterior part of lateral segmental vein": {
+  "parts": 4,
+  "triangles": 1098
+ },
+ "Anterior part of right apical segmental artery": {
+  "parts": 5,
+  "triangles": 1286
+ },
+ "Anterior part of right apical segmental vein": {
+  "parts": 4,
+  "triangles": 1302
+ },
+ "Anterior spinal artery": {
+  "parts": 2,
+  "triangles": 588
+ },
+ "Anterior superior pancreaticoduodenal artery": {
+  "parts": 1,
+  "triangles": 422
+ },
+ "Anterior superior segmental branch of right portal vein": {
+  "parts": 1,
+  "triangles": 492
+ },
+ "Anterior superior segmental hepatic artery": {
+  "parts": 1,
+  "triangles": 476
+ },
+ "Anterior superior segmental tributary of right hepatic vein": {
+  "parts": 2,
+  "triangles": 3454
+ },
+ "Anterior temporal branch of left lateral occipital artery": {
+  "parts": 1,
+  "triangles": 852
+ },
+ "Anterior temporal branch of right lateral occipital artery": {
+  "parts": 1,
+  "triangles": 846
+ },
+ "Anterolateral central branch of left middle cerebral artery": {
+  "parts": 2,
+  "triangles": 1274
+ },
+ "Anterolateral central branch of right middle cerebral artery": {
+  "parts": 3,
+  "triangles": 1584
+ },
+ "Apical part of right apical segmental artery": {
+  "parts": 5,
+  "triangles": 1096
+ },
+ "Apical part of right apical segmental vein": {
+  "parts": 6,
+  "triangles": 1468
+ },
+ "Apical part of right posterior segmental artery": {
+  "parts": 3,
+  "triangles": 1014
+ },
+ "Appendicular artery": {
+  "parts": 2,
+  "triangles": 1846
+ },
+ "Arch of aorta": {
+  "parts": 1,
+  "triangles": 596
+ },
+ "Artery of left central sulcus": {
+  "parts": 2,
+  "triangles": 1626
+ },
+ "Artery of left postcentral sulcus": {
+  "parts": 1,
+  "triangles": 636
+ },
+ "Artery of left precentral sulcus": {
+  "parts": 3,
+  "triangles": 1864
+ },
+ "Artery of right central sulcus": {
+  "parts": 2,
+  "triangles": 1626
+ },
+ "Artery of right postcentral sulcus": {
+  "parts": 2,
+  "triangles": 1268
+ },
+ "Artery of right precentral sulcus": {
+  "parts": 3,
+  "triangles": 1848
+ },
+ "Ascending aorta": {
+  "parts": 1,
+  "triangles": 388
+ },
+ "Ascending branch of inferior branch of ileocolic artery": {
+  "parts": 1,
+  "triangles": 348
+ },
+ "Ascending branch of left colic artery": {
+  "parts": 1,
+  "triangles": 320
+ },
+ "Ascending lumbar vein": {
+  "parts": 1,
+  "triangles": 1304
+ },
+ "Atrioventricular nodal artery": {
+  "parts": 1,
+  "triangles": 312
+ },
+ "Azygos vein": {
+  "parts": 2,
+  "triangles": 4506
+ },
+ "Basal branch of right anterior basal segmental artery": {
+  "parts": 2,
+  "triangles": 384
+ },
+ "Basilar artery": {
+  "parts": 2,
+  "triangles": 498
+ },
+ "Brachiocephalic artery": {
+  "parts": 1,
+  "triangles": 258
+ },
+ "Branch of left anterior choroidal artery to posterior limb of left internal capsule": {
+  "parts": 1,
+  "triangles": 282
+ },
+ "Branch of left middle cerebral artery to left angular gyrus": {
+  "parts": 2,
+  "triangles": 1376
+ },
+ "Branch of right anterior choroidal artery to posterior limb of right internal capsule": {
+  "parts": 1,
+  "triangles": 282
+ },
+ "Branch of right middle cerebral artery to right angular gyrus": {
+  "parts": 2,
+  "triangles": 1402
+ },
+ "Bronchial artery": {
+  "parts": 1,
+  "triangles": 548
+ },
+ "Bronchial branch of arch of aorta": {
+  "parts": 1,
+  "triangles": 624
+ },
+ "Caudal pancreatic artery": {
+  "parts": 2,
+  "triangles": 1642
+ },
+ "Caudate lobe branch of left hepatic artery": {
+  "parts": 1,
+  "triangles": 344
+ },
+ "Caudate lobe branch of left portal vein": {
+  "parts": 1,
+  "triangles": 384
+ },
+ "Caudate lobe branch of right hepatic artery": {
+  "parts": 3,
+  "triangles": 1160
+ },
+ "Caudate lobe branch of right portal vein": {
+  "parts": 1,
+  "triangles": 310
+ },
+ "Celiac trunk": {
+  "parts": 2,
+  "triangles": 378
+ },
+ "Circumflex branch of left coronary artery": {
+  "parts": 6,
+  "triangles": 2180
+ },
+ "Clavicular branch of left thoraco-acromial artery": {
+  "parts": 1,
+  "triangles": 600
+ },
+ "Clavicular branch of right thoraco-acromial artery": {
+  "parts": 1,
+  "triangles": 600
+ },
+ "Common hepatic artery": {
+  "parts": 2,
+  "triangles": 418
+ },
+ "Conus branch of anterior interventricular branch of left coronary artery": {
+  "parts": 2,
+  "triangles": 716
+ },
+ "Coronary sinus": {
+  "parts": 1,
+  "triangles": 602
+ },
+ "Deep dorsal vein of penis": {
+  "parts": 1,
+  "triangles": 518
+ },
+ "Deltoid branch of left thoraco-acromial artery": {
+  "parts": 3,
+  "triangles": 1154
+ },
+ "Deltoid branch of right thoraco-acromial artery": {
+  "parts": 3,
+  "triangles": 1026
+ },
+ "Descending aorta": {
+  "parts": 1,
+  "triangles": 1002
+ },
+ "Descending branch of left colic artery": {
+  "parts": 1,
+  "triangles": 464
+ },
+ "Descending branch of left lateral circumflex femoral artery": {
+  "parts": 1,
+  "triangles": 1150
+ },
+ "Descending branch of right lateral circumflex femoral artery": {
+  "parts": 1,
+  "triangles": 1150
+ },
+ "Descending thoracic aorta": {
+  "parts": 2,
+  "triangles": 814
+ },
+ "Diagonal branch of anterior descending branch of left coronary artery": {
+  "parts": 10,
+  "triangles": 3264
+ },
+ "Distal perforating artery": {
+  "parts": 2,
+  "triangles": 818
+ },
+ "Dorsal carpal branch of left radial artery": {
+  "parts": 1,
+  "triangles": 298
+ },
+ "Dorsal carpal branch of right radial artery": {
+  "parts": 1,
+  "triangles": 294
+ },
+ "Dorsal digital artery of foot": {
+  "parts": 2,
+  "triangles": 2298
+ },
+ "Dorsal pancreatic artery": {
+  "parts": 1,
+  "triangles": 456
+ },
+ "Dorsal venous arch of left foot": {
+  "parts": 2,
+  "triangles": 962
+ },
+ "Dorsal venous arch of right foot": {
+  "parts": 2,
+  "triangles": 960
+ },
+ "Dorsal venous network of left hand": {
+  "parts": 1,
+  "triangles": 946
+ },
+ "Dorsal venous network of right hand": {
+  "parts": 2,
+  "triangles": 2872
+ },
+ "Esophageal artery": {
+  "parts": 1,
+  "triangles": 438
+ },
+ "Esophageal branch of left gastric artery": {
+  "parts": 1,
+  "triangles": 600
+ },
+ "Esophageal branch of left inferior phrenic artery": {
+  "parts": 1,
+  "triangles": 600
+ },
+ "Esophageal vein": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "First anterior ventricular branch of right coronary artery": {
+  "parts": 3,
+  "triangles": 1008
+ },
+ "First posterior ventricular branch of right coronary artery": {
+  "parts": 9,
+  "triangles": 2712
+ },
+ "First right anterior branch of anterior interventricular branch of left coronary artery": {
+  "parts": 2,
+  "triangles": 422
+ },
+ "First septal branch of right posterior interventricular artery": {
+  "parts": 1,
+  "triangles": 324
+ },
+ "Great cardiac vein": {
+  "parts": 1,
+  "triangles": 608
+ },
+ "Great pancreatic artery": {
+  "parts": 1,
+  "triangles": 264
+ },
+ "Hemiazygos vein": {
+  "parts": 1,
+  "triangles": 938
+ },
+ "Hepatic artery proper": {
+  "parts": 2,
+  "triangles": 488
+ },
+ "Hepatic portal vein": {
+  "parts": 1,
+  "triangles": 788
+ },
+ "Hepatovenous segment II": {
+  "parts": 1,
+  "triangles": 3150
+ },
+ "Hepatovenous segment III": {
+  "parts": 1,
+  "triangles": 2270
+ },
+ "Hepatovenous segment IV": {
+  "parts": 1,
+  "triangles": 3946
+ },
+ "Hepatovenous segment IX": {
+  "parts": 1,
+  "triangles": 2100
+ },
+ "Hepatovenous segment V": {
+  "parts": 1,
+  "triangles": 2516
+ },
+ "Hepatovenous segment VI": {
+  "parts": 1,
+  "triangles": 4278
+ },
+ "Hepatovenous segment VII": {
+  "parts": 1,
+  "triangles": 1876
+ },
+ "Hepatovenous segment VIII": {
+  "parts": 2,
+  "triangles": 8964
+ },
+ "Hypothalamic branch of left posterior communicating artery": {
+  "parts": 1,
+  "triangles": 156
+ },
+ "Hypothalamic branch of right posterior communicating artery": {
+  "parts": 1,
+  "triangles": 156
+ },
+ "Ileal artery": {
+  "parts": 1,
+  "triangles": 168
+ },
+ "Ileal branch of inferior branch of ileocolic artery": {
+  "parts": 1,
+  "triangles": 100
+ },
+ "Ileal vein": {
+  "parts": 1,
+  "triangles": 184
+ },
+ "Ileocolic artery": {
+  "parts": 2,
+  "triangles": 304
+ },
+ "Ileocolic vein": {
+  "parts": 4,
+  "triangles": 790
+ },
+ "Inferior branch of medial segmental artery": {
+  "parts": 4,
+  "triangles": 480
+ },
+ "Inferior lingular artery": {
+  "parts": 4,
+  "triangles": 1372
+ },
+ "Inferior lingular vein": {
+  "parts": 4,
+  "triangles": 736
+ },
+ "Inferior mesenteric artery": {
+  "parts": 2,
+  "triangles": 438
+ },
+ "Inferior mesenteric vein": {
+  "parts": 1,
+  "triangles": 242
+ },
+ "Inferior pancreatic artery": {
+  "parts": 1,
+  "triangles": 400
+ },
+ "Inferior pancreaticoduodenal artery": {
+  "parts": 1,
+  "triangles": 260
+ },
+ "Inferior part of medial segmental vein": {
+  "parts": 3,
+  "triangles": 618
+ },
+ "Inferior part of right anterior segmental vein": {
+  "parts": 1,
+  "triangles": 252
+ },
+ "Inferior phrenic vein": {
+  "parts": 6,
+  "triangles": 1920
+ },
+ "Inferior segmental branch of left renal artery": {
+  "parts": 2,
+  "triangles": 440
+ },
+ "Inferior segmental branch of right renal artery": {
+  "parts": 2,
+  "triangles": 330
+ },
+ "Inferior vena cava": {
+  "parts": 3,
+  "triangles": 816
+ },
+ "Insular part of left middle cerebral artery": {
+  "parts": 2,
+  "triangles": 1904
+ },
+ "Insular part of right middle cerebral artery": {
+  "parts": 2,
+  "triangles": 1898
+ },
+ "Intermediomedial branch of left callosomarginal artery": {
+  "parts": 1,
+  "triangles": 552
+ },
+ "Intermediomedial branch of right callosomarginal artery": {
+  "parts": 1,
+  "triangles": 562
+ },
+ "Lateral branch of left pontine artery": {
+  "parts": 1,
+  "triangles": 500
+ },
+ "Lateral branch of left superior cerebellar artery": {
+  "parts": 1,
+  "triangles": 550
+ },
+ "Lateral branch of right anterior basal segmental artery": {
+  "parts": 2,
+  "triangles": 662
+ },
+ "Lateral branch of right lateral basal segmental artery": {
+  "parts": 7,
+  "triangles": 1518
+ },
+ "Lateral branch of right pontine artery": {
+  "parts": 1,
+  "triangles": 498
+ },
+ "Lateral branch of right superior cerebellar artery": {
+  "parts": 1,
+  "triangles": 544
+ },
+ "Lateral branch of right superior segmental artery": {
+  "parts": 3,
+  "triangles": 520
+ },
+ "Lateral inferior segmental branch of left portal vein": {
+  "parts": 1,
+  "triangles": 850
+ },
+ "Lateral inferior segmental hepatic artery": {
+  "parts": 2,
+  "triangles": 1618
+ },
+ "Lateral inferior segmental tributary of left hepatic vein": {
+  "parts": 5,
+  "triangles": 1578
+ },
+ "Lateral proper palmar digital artery of left little finger": {
+  "parts": 1,
+  "triangles": 132
+ },
+ "Lateral proper palmar digital artery of left middle finger": {
+  "parts": 2,
+  "triangles": 296
+ },
+ "Lateral proper palmar digital artery of left ring finger": {
+  "parts": 2,
+  "triangles": 282
+ },
+ "Lateral proper palmar digital artery of right little finger": {
+  "parts": 1,
+  "triangles": 134
+ },
+ "Lateral proper palmar digital artery of right middle finger": {
+  "parts": 2,
+  "triangles": 296
+ },
+ "Lateral proper palmar digital artery of right ring finger": {
+  "parts": 2,
+  "triangles": 278
+ },
+ "Lateral superior segmental branch of left portal vein": {
+  "parts": 1,
+  "triangles": 716
+ },
+ "Lateral superior segmental hepatic artery": {
+  "parts": 4,
+  "triangles": 2754
+ },
+ "Lateral superior segmental tributary of left hepatic vein": {
+  "parts": 1,
+  "triangles": 566
+ },
+ "Laterobasal branch of right posterior basal segmental artery": {
+  "parts": 4,
+  "triangles": 954
+ },
+ "Left angular artery": {
+  "parts": 1,
+  "triangles": 1032
+ },
+ "Left angular vein": {
+  "parts": 1,
+  "triangles": 960
+ },
+ "Left anterior basal segmental artery": {
+  "parts": 5,
+  "triangles": 892
+ },
+ "Left anterior basal segmental vein": {
+  "parts": 5,
+  "triangles": 952
+ },
+ "Left anterior branch of retromandibular vein": {
+  "parts": 1,
+  "triangles": 1584
+ },
+ "Left anterior cerebral artery": {
+  "parts": 1,
+  "triangles": 400
+ },
+ "Left anterior choroidal artery": {
+  "parts": 1,
+  "triangles": 296
+ },
+ "Left anterior circumflex humeral artery": {
+  "parts": 2,
+  "triangles": 1558
+ },
+ "Left anterior circumflex humeral vein": {
+  "parts": 2,
+  "triangles": 1874
+ },
+ "Left anterior ethmoidal artery": {
+  "parts": 1,
+  "triangles": 384
+ },
+ "Left anterior inferior cerebellar artery": {
+  "parts": 1,
+  "triangles": 604
+ },
+ "Left anterior intercostal arteries": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Left anterior interosseous artery": {
+  "parts": 2,
+  "triangles": 1200
+ },
+ "Left anterior interosseous vein": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Left anterior jugular vein": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Left anterior lateral malleolar artery": {
+  "parts": 1,
+  "triangles": 408
+ },
+ "Left anterior medial malleolar artery": {
+  "parts": 1,
+  "triangles": 408
+ },
+ "Left anterior parietal artery": {
+  "parts": 1,
+  "triangles": 468
+ },
+ "Left anterior segmental artery": {
+  "parts": 10,
+  "triangles": 2750
+ },
+ "Left anterior segmental vein": {
+  "parts": 6,
+  "triangles": 1288
+ },
+ "Left anterior temporal artery": {
+  "parts": 1,
+  "triangles": 1000
+ },
+ "Left anterior tibial artery": {
+  "parts": 1,
+  "triangles": 3830
+ },
+ "Left anterior tibial recurrent artery": {
+  "parts": 1,
+  "triangles": 1328
+ },
+ "Left anterior tibial vein": {
+  "parts": 2,
+  "triangles": 3438
+ },
+ "Left anterior ulnar recurrent artery": {
+  "parts": 1,
+  "triangles": 180
+ },
+ "Left apical segmental artery": {
+  "parts": 6,
+  "triangles": 1982
+ },
+ "Left apical segmental vein": {
+  "parts": 11,
+  "triangles": 2592
+ },
+ "Left arcuate artery": {
+  "parts": 1,
+  "triangles": 494
+ },
+ "Left arteria princeps pollicis": {
+  "parts": 3,
+  "triangles": 854
+ },
+ "Left arteria radialis indicis": {
+  "parts": 4,
+  "triangles": 800
+ },
+ "Left articular branch of descending genicular artery": {
+  "parts": 1,
+  "triangles": 456
+ },
+ "Left ascending and transverse branches of lateral circumflex femoral artery": {
+  "parts": 1,
+  "triangles": 810
+ },
+ "Left ascending cervical artery": {
+  "parts": 1,
+  "triangles": 1752
+ },
+ "Left ascending lumbar vein": {
+  "parts": 1,
+  "triangles": 1734
+ },
+ "Left ascending palatine artery": {
+  "parts": 1,
+  "triangles": 1536
+ },
+ "Left ascending pharyngeal artery": {
+  "parts": 1,
+  "triangles": 1872
+ },
+ "Left axillary artery": {
+  "parts": 2,
+  "triangles": 3902
+ },
+ "Left axillary vein": {
+  "parts": 2,
+  "triangles": 1280
+ },
+ "Left basilic vein": {
+  "parts": 2,
+  "triangles": 6290
+ },
+ "Left brachial artery": {
+  "parts": 2,
+  "triangles": 1818
+ },
+ "Left brachiocephalic vein": {
+  "parts": 2,
+  "triangles": 1680
+ },
+ "Left callosomarginal artery": {
+  "parts": 1,
+  "triangles": 520
+ },
+ "Left central artery of retina": {
+  "parts": 1,
+  "triangles": 1320
+ },
+ "Left cephalic vein": {
+  "parts": 2,
+  "triangles": 7816
+ },
+ "Left circumflex fibular artery": {
+  "parts": 1,
+  "triangles": 408
+ },
+ "Left circumflex scapular artery": {
+  "parts": 2,
+  "triangles": 1364
+ },
+ "Left circumflex scapular vein": {
+  "parts": 2,
+  "triangles": 570
+ },
+ "Left colic artery": {
+  "parts": 1,
+  "triangles": 180
+ },
+ "Left colic vein": {
+  "parts": 3,
+  "triangles": 844
+ },
+ "Left common carotid artery": {
+  "parts": 2,
+  "triangles": 476
+ },
+ "Left common facial vein": {
+  "parts": 1,
+  "triangles": 480
+ },
+ "Left common iliac artery": {
+  "parts": 1,
+  "triangles": 246
+ },
+ "Left common iliac vein": {
+  "parts": 1,
+  "triangles": 398
+ },
+ "Left common interosseous artery": {
+  "parts": 1,
+  "triangles": 436
+ },
+ "Left common palmar digital vein": {
+  "parts": 1,
+  "triangles": 274
+ },
+ "Left costocervical trunk": {
+  "parts": 1,
+  "triangles": 232
+ },
+ "Left cricothyroid artery": {
+  "parts": 1,
+  "triangles": 1128
+ },
+ "Left deep artery of clitoris": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Left deep brachial artery": {
+  "parts": 3,
+  "triangles": 3086
+ },
+ "Left deep branch of superior gluteal artery": {
+  "parts": 1,
+  "triangles": 456
+ },
+ "Left deep cervical artery": {
+  "parts": 1,
+  "triangles": 330
+ },
+ "Left deep circumflex iliac vein": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Left deep external pudendal artery": {
+  "parts": 1,
+  "triangles": 456
+ },
+ "Left deep facial vein": {
+  "parts": 1,
+  "triangles": 2256
+ },
+ "Left deep femoral artery": {
+  "parts": 1,
+  "triangles": 744
+ },
+ "Left deep femoral vein": {
+  "parts": 1,
+  "triangles": 1394
+ },
+ "Left deep lingual artery": {
+  "parts": 1,
+  "triangles": 744
+ },
+ "Left deep palmar arch": {
+  "parts": 2,
+  "triangles": 1002
+ },
+ "Left deep palmar branch of ulnar artery": {
+  "parts": 1,
+  "triangles": 456
+ },
+ "Left deep palmar venous arch": {
+  "parts": 3,
+  "triangles": 1712
+ },
+ "Left deep plantar artery": {
+  "parts": 1,
+  "triangles": 442
+ },
+ "Left descending genicular artery": {
+  "parts": 1,
+  "triangles": 1436
+ },
+ "Left dorsal artery of penis": {
+  "parts": 2,
+  "triangles": 1436
+ },
+ "Left dorsal carpal branch of ulnar artery": {
+  "parts": 1,
+  "triangles": 542
+ },
+ "Left dorsal lingual artery": {
+  "parts": 1,
+  "triangles": 864
+ },
+ "Left dorsal metatarsal vein": {
+  "parts": 1,
+  "triangles": 944
+ },
+ "Left dorsal nasal artery": {
+  "parts": 1,
+  "triangles": 1176
+ },
+ "Left dorsal scapular artery": {
+  "parts": 2,
+  "triangles": 2676
+ },
+ "Left dorsalis pedis artery": {
+  "parts": 1,
+  "triangles": 374
+ },
+ "Left external iliac artery": {
+  "parts": 1,
+  "triangles": 442
+ },
+ "Left external iliac vein": {
+  "parts": 5,
+  "triangles": 1074
+ },
+ "Left external jugular vein": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Left facial artery": {
+  "parts": 1,
+  "triangles": 7176
+ },
+ "Left facial vein": {
+  "parts": 1,
+  "triangles": 4080
+ },
+ "Left femoral artery": {
+  "parts": 1,
+  "triangles": 208
+ },
+ "Left femoral vein": {
+  "parts": 1,
+  "triangles": 228
+ },
+ "Left fibular artery": {
+  "parts": 1,
+  "triangles": 2662
+ },
+ "Left fibular vein": {
+  "parts": 3,
+  "triangles": 2920
+ },
+ "Left first common palmar digital artery": {
+  "parts": 2,
+  "triangles": 364
+ },
+ "Left first posterior intercostal artery": {
+  "parts": 1,
+  "triangles": 502
+ },
+ "Left fourth common palmar digital artery": {
+  "parts": 2,
+  "triangles": 322
+ },
+ "Left frontal branch of superficial temporal artery": {
+  "parts": 1,
+  "triangles": 1776
+ },
+ "Left gastric artery": {
+  "parts": 2,
+  "triangles": 1044
+ },
+ "Left gastric vein": {
+  "parts": 2,
+  "triangles": 1056
+ },
+ "Left gastro-epiploic artery": {
+  "parts": 1,
+  "triangles": 532
+ },
+ "Left gastroepiploic vein": {
+  "parts": 1,
+  "triangles": 300
+ },
+ "Left genicular vein": {
+  "parts": 4,
+  "triangles": 2110
+ },
+ "Left great saphenous vein": {
+  "parts": 1,
+  "triangles": 6608
+ },
+ "Left hepatic vein": {
+  "parts": 2,
+  "triangles": 1094
+ },
+ "Left iliolumbar artery": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Left iliolumbar vein": {
+  "parts": 2,
+  "triangles": 2976
+ },
+ "Left inferior epigastric artery": {
+  "parts": 2,
+  "triangles": 1710
+ },
+ "Left inferior epigastric vein": {
+  "parts": 2,
+  "triangles": 1782
+ },
+ "Left inferior gluteal artery": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Left inferior gluteal vein": {
+  "parts": 2,
+  "triangles": 2904
+ },
+ "Left inferior labial artery": {
+  "parts": 1,
+  "triangles": 1632
+ },
+ "Left inferior labial vein": {
+  "parts": 1,
+  "triangles": 1968
+ },
+ "Left inferior lateral genicular artery": {
+  "parts": 1,
+  "triangles": 770
+ },
+ "Left inferior medial genicular artery": {
+  "parts": 1,
+  "triangles": 810
+ },
+ "Left inferior phrenic artery": {
+  "parts": 8,
+  "triangles": 2482
+ },
+ "Left inferior pulmonary vein": {
+  "parts": 6,
+  "triangles": 1436
+ },
+ "Left inferior suprarenal artery": {
+  "parts": 1,
+  "triangles": 742
+ },
+ "Left inferior thyroid artery": {
+  "parts": 1,
+  "triangles": 286
+ },
+ "Left inferior ulnar collateral artery": {
+  "parts": 2,
+  "triangles": 1532
+ },
+ "Left inferior vesical artery": {
+  "parts": 1,
+  "triangles": 600
+ },
+ "Left infraorbital artery": {
+  "parts": 1,
+  "triangles": 1992
+ },
+ "Left internal carotid artery": {
+  "parts": 1,
+  "triangles": 422
+ },
+ "Left internal iliac artery": {
+  "parts": 1,
+  "triangles": 262
+ },
+ "Left internal iliac vein": {
+  "parts": 4,
+  "triangles": 954
+ },
+ "Left internal jugular vein": {
+  "parts": 1,
+  "triangles": 272
+ },
+ "Left internal pudendal artery": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Left internal pudendal vein": {
+  "parts": 1,
+  "triangles": 1638
+ },
+ "Left internal thoracic artery": {
+  "parts": 2,
+  "triangles": 1494
+ },
+ "Left lacrimal artery": {
+  "parts": 1,
+  "triangles": 1704
+ },
+ "Left lateral basal segmental artery": {
+  "parts": 5,
+  "triangles": 930
+ },
+ "Left lateral basal segmental vein": {
+  "parts": 7,
+  "triangles": 1092
+ },
+ "Left lateral brachial vein": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Left lateral circumflex femoral artery": {
+  "parts": 2,
+  "triangles": 784
+ },
+ "Left lateral circumflex femoral vein": {
+  "parts": 1,
+  "triangles": 794
+ },
+ "Left lateral frontobasal artery": {
+  "parts": 2,
+  "triangles": 1088
+ },
+ "Left lateral mammary artery": {
+  "parts": 1,
+  "triangles": 600
+ },
+ "Left lateral nasal artery": {
+  "parts": 1,
+  "triangles": 840
+ },
+ "Left lateral occipital artery": {
+  "parts": 1,
+  "triangles": 484
+ },
+ "Left lateral plantar artery": {
+  "parts": 1,
+  "triangles": 278
+ },
+ "Left lateral plantar vein": {
+  "parts": 1,
+  "triangles": 672
+ },
+ "Left lateral sacral vein": {
+  "parts": 1,
+  "triangles": 670
+ },
+ "Left lateral superior genicular artery": {
+  "parts": 1,
+  "triangles": 566
+ },
+ "Left lateral tarsal artery": {
+  "parts": 1,
+  "triangles": 428
+ },
+ "Left lateral thoracic artery": {
+  "parts": 2,
+  "triangles": 756
+ },
+ "Left lateral thoracic vein": {
+  "parts": 2,
+  "triangles": 1310
+ },
+ "Left lingual artery": {
+  "parts": 1,
+  "triangles": 2208
+ },
+ "Left lingual vein": {
+  "parts": 1,
+  "triangles": 1992
+ },
+ "Left lobe branch of left hepatic artery": {
+  "parts": 2,
+  "triangles": 1154
+ },
+ "Left marginal vein": {
+  "parts": 3,
+  "triangles": 926
+ },
+ "Left maxillary artery": {
+  "parts": 1,
+  "triangles": 1752
+ },
+ "Left maxillary vein": {
+  "parts": 1,
+  "triangles": 984
+ },
+ "Left medial basal segmental artery": {
+  "parts": 3,
+  "triangles": 720
+ },
+ "Left medial brachial vein": {
+  "parts": 1,
+  "triangles": 626
+ },
+ "Left medial circumflex femoral artery": {
+  "parts": 1,
+  "triangles": 792
+ },
+ "Left medial circumflex femoral vein": {
+  "parts": 1,
+  "triangles": 292
+ },
+ "Left medial frontobasal artery": {
+  "parts": 1,
+  "triangles": 484
+ },
+ "Left medial mammary branch of internal thoracic artery": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Left medial occipital artery": {
+  "parts": 1,
+  "triangles": 660
+ },
+ "Left medial plantar artery": {
+  "parts": 1,
+  "triangles": 376
+ },
+ "Left medial superior genicular artery": {
+  "parts": 1,
+  "triangles": 504
+ },
+ "Left median antebrachial vein": {
+  "parts": 2,
+  "triangles": 3928
+ },
+ "Left median cubital vein": {
+  "parts": 1,
+  "triangles": 550
+ },
+ "Left middle genicular artery": {
+  "parts": 1,
+  "triangles": 762
+ },
+ "Left middle suprarenal artery": {
+  "parts": 1,
+  "triangles": 490
+ },
+ "Left musculophrenic artery": {
+  "parts": 1,
+  "triangles": 564
+ },
+ "Left musculophrenic vein": {
+  "parts": 1,
+  "triangles": 710
+ },
+ "Left obturator vein": {
+  "parts": 2,
+  "triangles": 2312
+ },
+ "Left occipital artery": {
+  "parts": 1,
+  "triangles": 6648
+ },
+ "Left ophthalmic artery": {
+  "parts": 2,
+  "triangles": 1706
+ },
+ "Left ovarian artery": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Left ovarian vein": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Left palmar metacarpal artery": {
+  "parts": 2,
+  "triangles": 1078
+ },
+ "Left palmar metacarpal vein": {
+  "parts": 6,
+  "triangles": 1752
+ },
+ "Left paraumbilical veins": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Left parietal branch of superficial temporal artery": {
+  "parts": 1,
+  "triangles": 1848
+ },
+ "Left patent part of umbilical artery": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Left perforating branch of deep femoral artery": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Left pericallosal artery": {
+  "parts": 2,
+  "triangles": 1202
+ },
+ "Left pericardiophrenic artery": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Left pericardiophrenic vein": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Left plantar arch": {
+  "parts": 1,
+  "triangles": 408
+ },
+ "Left plantar metatarsal vein": {
+  "parts": 1,
+  "triangles": 814
+ },
+ "Left polar temporal artery": {
+  "parts": 1,
+  "triangles": 346
+ },
+ "Left popliteal artery": {
+  "parts": 1,
+  "triangles": 3680
+ },
+ "Left popliteal vein": {
+  "parts": 1,
+  "triangles": 3650
+ },
+ "Left portal vein": {
+  "parts": 4,
+  "triangles": 4696
+ },
+ "Left posterior auricular artery": {
+  "parts": 1,
+  "triangles": 1536
+ },
+ "Left posterior auricular vein": {
+  "parts": 1,
+  "triangles": 2928
+ },
+ "Left posterior basal segmental artery": {
+  "parts": 8,
+  "triangles": 2010
+ },
+ "Left posterior basal segmental vein": {
+  "parts": 8,
+  "triangles": 1196
+ },
+ "Left posterior branch of retromandibular vein": {
+  "parts": 1,
+  "triangles": 792
+ },
+ "Left posterior ciliary artery": {
+  "parts": 1,
+  "triangles": 2808
+ },
+ "Left posterior circumflex humeral artery": {
+  "parts": 4,
+  "triangles": 2670
+ },
+ "Left posterior circumflex humeral vein": {
+  "parts": 1,
+  "triangles": 600
+ },
+ "Left posterior communicating artery": {
+  "parts": 1,
+  "triangles": 204
+ },
+ "Left posterior ethmoidal artery": {
+  "parts": 1,
+  "triangles": 336
+ },
+ "Left posterior inferior cerebellar artery": {
+  "parts": 20,
+  "triangles": 5880
+ },
+ "Left posterior intercostal veins": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Left posterior interosseous artery": {
+  "parts": 2,
+  "triangles": 1108
+ },
+ "Left posterior interosseous vein": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Left posterior labial artery": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Left posterior medial choroidal artery": {
+  "parts": 1,
+  "triangles": 266
+ },
+ "Left posterior parietal artery": {
+  "parts": 2,
+  "triangles": 1810
+ },
+ "Left posterior segmental artery": {
+  "parts": 4,
+  "triangles": 848
+ },
+ "Left posterior segmental vein": {
+  "parts": 16,
+  "triangles": 3838
+ },
+ "Left posterior tibial artery": {
+  "parts": 1,
+  "triangles": 2906
+ },
+ "Left posterior tibial vein": {
+  "parts": 1,
+  "triangles": 3040
+ },
+ "Left posterior ulnar recurrent artery": {
+  "parts": 3,
+  "triangles": 1236
+ },
+ "Left prefrontal artery": {
+  "parts": 1,
+  "triangles": 1192
+ },
+ "Left pulmonary artery": {
+  "parts": 2,
+  "triangles": 1408
+ },
+ "Left radial artery": {
+  "parts": 1,
+  "triangles": 1708
+ },
+ "Left radial recurrent artery": {
+  "parts": 1,
+  "triangles": 572
+ },
+ "Left radial vein": {
+  "parts": 1,
+  "triangles": 1084
+ },
+ "Left recurrent interosseous artery": {
+  "parts": 2,
+  "triangles": 886
+ },
+ "Left renal artery": {
+  "parts": 1,
+  "triangles": 150
+ },
+ "Left renal vein": {
+  "parts": 3,
+  "triangles": 3268
+ },
+ "Left retromandibular vein": {
+  "parts": 1,
+  "triangles": 840
+ },
+ "Left saphenous branch of descending genicular artery": {
+  "parts": 1,
+  "triangles": 600
+ },
+ "Left second common palmar digital artery": {
+  "parts": 1,
+  "triangles": 302
+ },
+ "Left second posterior intercostal artery": {
+  "parts": 1,
+  "triangles": 598
+ },
+ "Left small saphenous vein": {
+  "parts": 1,
+  "triangles": 3592
+ },
+ "Left sphenoparietal sinus": {
+  "parts": 1,
+  "triangles": 1512
+ },
+ "Left splenial artery": {
+  "parts": 2,
+  "triangles": 852
+ },
+ "Left subclavian artery": {
+  "parts": 2,
+  "triangles": 2430
+ },
+ "Left subclavian vein": {
+  "parts": 2,
+  "triangles": 1026
+ },
+ "Left subcostal artery": {
+  "parts": 1,
+  "triangles": 416
+ },
+ "Left subcostal vein": {
+  "parts": 1,
+  "triangles": 322
+ },
+ "Left sublingual artery": {
+  "parts": 1,
+  "triangles": 768
+ },
+ "Left submental artery": {
+  "parts": 1,
+  "triangles": 1608
+ },
+ "Left subscapular artery": {
+  "parts": 2,
+  "triangles": 1180
+ },
+ "Left subscapular vein": {
+  "parts": 2,
+  "triangles": 1372
+ },
+ "Left superficial branch of superior gluteal artery": {
+  "parts": 1,
+  "triangles": 456
+ },
+ "Left superficial cervical artery": {
+  "parts": 1,
+  "triangles": 368
+ },
+ "Left superficial circumflex iliac artery": {
+  "parts": 1,
+  "triangles": 456
+ },
+ "Left superficial circumflex iliac vein": {
+  "parts": 1,
+  "triangles": 600
+ },
+ "Left superficial dorsal vein of penis": {
+  "parts": 1,
+  "triangles": 1072
+ },
+ "Left superficial epigastric artery": {
+  "parts": 1,
+  "triangles": 576
+ },
+ "Left superficial epigastric vein": {
+  "parts": 1,
+  "triangles": 466
+ },
+ "Left superficial external pudendal artery": {
+  "parts": 1,
+  "triangles": 456
+ },
+ "Left superficial medial plantar artery": {
+  "parts": 1,
+  "triangles": 220
+ },
+ "Left superficial palmar arterial arch": {
+  "parts": 2,
+  "triangles": 1490
+ },
+ "Left superficial palmar branch of radial artery": {
+  "parts": 1,
+  "triangles": 456
+ },
+ "Left superficial palmar venous arch": {
+  "parts": 2,
+  "triangles": 940
+ },
+ "Left superficial temporal artery": {
+  "parts": 1,
+  "triangles": 1704
+ },
+ "Left superficial temporal vein": {
+  "parts": 1,
+  "triangles": 2016
+ },
+ "Left superior cerebellar artery": {
+  "parts": 1,
+  "triangles": 398
+ },
+ "Left superior epigastric artery": {
+  "parts": 2,
+  "triangles": 810
+ },
+ "Left superior epigastric vein": {
+  "parts": 1,
+  "triangles": 646
+ },
+ "Left superior gluteal artery": {
+  "parts": 1,
+  "triangles": 600
+ },
+ "Left superior gluteal vein": {
+  "parts": 1,
+  "triangles": 310
+ },
+ "Left superior intercostal artery": {
+  "parts": 1,
+  "triangles": 206
+ },
+ "Left superior intercostal vein": {
+  "parts": 2,
+  "triangles": 604
+ },
+ "Left superior labial artery": {
+  "parts": 1,
+  "triangles": 1536
+ },
+ "Left superior labial vein": {
+  "parts": 1,
+  "triangles": 1704
+ },
+ "Left superior laryngeal artery": {
+  "parts": 1,
+  "triangles": 792
+ },
+ "Left superior phrenic artery": {
+  "parts": 1,
+  "triangles": 408
+ },
+ "Left superior pulmonary vein": {
+  "parts": 4,
+  "triangles": 1002
+ },
+ "Left superior segmental artery": {
+  "parts": 8,
+  "triangles": 1954
+ },
+ "Left superior thoracic artery": {
+  "parts": 1,
+  "triangles": 600
+ },
+ "Left superior thyroid artery": {
+  "parts": 1,
+  "triangles": 1536
+ },
+ "Left superior ulnar collateral artery": {
+  "parts": 1,
+  "triangles": 324
+ },
+ "Left superior vesical artery": {
+  "parts": 1,
+  "triangles": 504
+ },
+ "Left suprahyoid artery": {
+  "parts": 1,
+  "triangles": 1128
+ },
+ "Left supraorbital artery": {
+  "parts": 1,
+  "triangles": 2472
+ },
+ "Left supraorbital vein": {
+  "parts": 1,
+  "triangles": 1656
+ },
+ "Left suprarenal vein": {
+  "parts": 1,
+  "triangles": 374
+ },
+ "Left suprascapular artery": {
+  "parts": 1,
+  "triangles": 424
+ },
+ "Left suprascapular vein": {
+  "parts": 1,
+  "triangles": 434
+ },
+ "Left supratrochlear artery": {
+  "parts": 1,
+  "triangles": 1200
+ },
+ "Left supratrochlear vein": {
+  "parts": 1,
+  "triangles": 1488
+ },
+ "Left supreme intercostal artery": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Left testicular artery": {
+  "parts": 2,
+  "triangles": 3222
+ },
+ "Left testicular vein": {
+  "parts": 1,
+  "triangles": 3186
+ },
+ "Left thalamogeniculate artery": {
+  "parts": 1,
+  "triangles": 672
+ },
+ "Left thalamoperforating artery": {
+  "parts": 1,
+  "triangles": 436
+ },
+ "Left third common palmar digital artery": {
+  "parts": 1,
+  "triangles": 306
+ },
+ "Left thoracodorsal artery": {
+  "parts": 2,
+  "triangles": 772
+ },
+ "Left thoracodorsal vein": {
+  "parts": 2,
+  "triangles": 650
+ },
+ "Left thoracoepigastric vein": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Left thyrocervical trunk": {
+  "parts": 1,
+  "triangles": 122
+ },
+ "Left tonsillar branch of facial artery": {
+  "parts": 1,
+  "triangles": 864
+ },
+ "Left transverse cervical artery": {
+  "parts": 1,
+  "triangles": 348
+ },
+ "Left ulnar artery": {
+  "parts": 1,
+  "triangles": 1564
+ },
+ "Left ulnar vein": {
+  "parts": 1,
+  "triangles": 1300
+ },
+ "Left uterine artery": {
+  "parts": 2,
+  "triangles": 2366
+ },
+ "Left uterine vein": {
+  "parts": 2,
+  "triangles": 3146
+ },
+ "Left vertebral artery": {
+  "parts": 2,
+  "triangles": 994
+ },
+ "Lumbar artery": {
+  "parts": 2,
+  "triangles": 5400
+ },
+ "Lumbar azygos vein": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Lumbar vein": {
+  "parts": 2,
+  "triangles": 3904
+ },
+ "Marginal artery of colon": {
+  "parts": 1,
+  "triangles": 786
+ },
+ "Marginal branch of right coronary artery": {
+  "parts": 5,
+  "triangles": 1592
+ },
+ "Marginal colic artery": {
+  "parts": 2,
+  "triangles": 2060
+ },
+ "Medial branch of left pontine artery": {
+  "parts": 1,
+  "triangles": 292
+ },
+ "Medial branch of left superior cerebellar artery": {
+  "parts": 1,
+  "triangles": 292
+ },
+ "Medial branch of right pontine artery": {
+  "parts": 1,
+  "triangles": 292
+ },
+ "Medial branch of right superior cerebellar artery": {
+  "parts": 1,
+  "triangles": 290
+ },
+ "Medial branch of right superior segmental artery": {
+  "parts": 3,
+  "triangles": 914
+ },
+ "Medial inferior segmental branch of left portal vein": {
+  "parts": 1,
+  "triangles": 844
+ },
+ "Medial inferior segmental hepatic artery": {
+  "parts": 2,
+  "triangles": 1846
+ },
+ "Medial inferior segmental tributary of middle hepatic vein": {
+  "parts": 4,
+  "triangles": 1320
+ },
+ "Medial proper palmar digital artery of left index finger": {
+  "parts": 1,
+  "triangles": 176
+ },
+ "Medial proper palmar digital artery of right index finger": {
+  "parts": 1,
+  "triangles": 176
+ },
+ "Medial proper palmar digital artery of right middle finger": {
+  "parts": 2,
+  "triangles": 300
+ },
+ "Medial proper palmar digital artery of right ring finger": {
+  "parts": 1,
+  "triangles": 158
+ },
+ "Medial superior segmental branch of left portal vein": {
+  "parts": 1,
+  "triangles": 950
+ },
+ "Medial superior segmental hepatic artery": {
+  "parts": 1,
+  "triangles": 530
+ },
+ "Medial superior segmental tributary of left hepatic vein": {
+  "parts": 1,
+  "triangles": 554
+ },
+ "Median sacral artery": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Median sacral vein": {
+  "parts": 2,
+  "triangles": 1166
+ },
+ "Mediobasal branch of right posterior basal segmental artery": {
+  "parts": 3,
+  "triangles": 392
+ },
+ "Middle cardiac vein": {
+  "parts": 14,
+  "triangles": 4188
+ },
+ "Middle colic artery": {
+  "parts": 2,
+  "triangles": 1686
+ },
+ "Middle colic vein": {
+  "parts": 1,
+  "triangles": 716
+ },
+ "Middle collateral branch of left deep brachial artery": {
+  "parts": 2,
+  "triangles": 536
+ },
+ "Middle collateral branch of right deep brachial artery": {
+  "parts": 1,
+  "triangles": 370
+ },
+ "Middle hepatic vein": {
+  "parts": 2,
+  "triangles": 2158
+ },
+ "Middle temporal branch of left lateral occipital artery": {
+  "parts": 2,
+  "triangles": 840
+ },
+ "Middle temporal branch of left middle cerebral artery": {
+  "parts": 1,
+  "triangles": 618
+ },
+ "Middle temporal branch of right lateral occipital artery": {
+  "parts": 2,
+  "triangles": 828
+ },
+ "Middle temporal branch of right middle cerebral artery": {
+  "parts": 1,
+  "triangles": 608
+ },
+ "Pancreaticoduodenal vein": {
+  "parts": 3,
+  "triangles": 1270
+ },
+ "Paracentral branch of left callosomarginal artery": {
+  "parts": 3,
+  "triangles": 1198
+ },
+ "Paracentral branch of right callosomarginal artery": {
+  "parts": 3,
+  "triangles": 1166
+ },
+ "Pectoral branch of left thoraco-acromial artery": {
+  "parts": 2,
+  "triangles": 3790
+ },
+ "Pectoral branch of right thoraco-acromial artery": {
+  "parts": 2,
+  "triangles": 3124
+ },
+ "Plantar metatarsal artery": {
+  "parts": 2,
+  "triangles": 1194
+ },
+ "Plantar venous arch of left foot": {
+  "parts": 1,
+  "triangles": 406
+ },
+ "Plantar venous arch of right foot": {
+  "parts": 1,
+  "triangles": 428
+ },
+ "Postcommunicating part of left posterior cerebral artery": {
+  "parts": 1,
+  "triangles": 446
+ },
+ "Postcommunicating part of right posterior cerebral artery": {
+  "parts": 1,
+  "triangles": 450
+ },
+ "Posterior branch of lateral segmental artery": {
+  "parts": 3,
+  "triangles": 318
+ },
+ "Posterior branch of right anterior segmental artery": {
+  "parts": 5,
+  "triangles": 926
+ },
+ "Posterior cecal artery": {
+  "parts": 2,
+  "triangles": 1058
+ },
+ "Posterior division of left renal artery": {
+  "parts": 4,
+  "triangles": 1254
+ },
+ "Posterior division of right renal artery": {
+  "parts": 4,
+  "triangles": 1366
+ },
+ "Posterior inferior pancreaticoduodenal artery": {
+  "parts": 1,
+  "triangles": 372
+ },
+ "Posterior inferior segmental branch of right portal vein": {
+  "parts": 1,
+  "triangles": 646
+ },
+ "Posterior inferior segmental hepatic artery": {
+  "parts": 2,
+  "triangles": 976
+ },
+ "Posterior inferior segmental tributary of right hepatic vein": {
+  "parts": 4,
+  "triangles": 1444
+ },
+ "Posterior intercostal arteries": {
+  "parts": 3,
+  "triangles": 16374
+ },
+ "Posterior interventricular branch of right coronary artery": {
+  "parts": 9,
+  "triangles": 2628
+ },
+ "Posterior part of lateral segmental vein": {
+  "parts": 5,
+  "triangles": 1052
+ },
+ "Posterior part of right posterior segmental artery": {
+  "parts": 3,
+  "triangles": 758
+ },
+ "Posterior segmental branch of left renal artery": {
+  "parts": 4,
+  "triangles": 1700
+ },
+ "Posterior segmental branch of right renal artery": {
+  "parts": 2,
+  "triangles": 614
+ },
+ "Posterior superior pancreaticoduodenal artery": {
+  "parts": 2,
+  "triangles": 788
+ },
+ "Posterior superior segmental branch of right portal vein": {
+  "parts": 2,
+  "triangles": 822
+ },
+ "Posterior superior segmental hepatic artery": {
+  "parts": 3,
+  "triangles": 3220
+ },
+ "Posterior superior segmental tributary of right hepatic vein": {
+  "parts": 2,
+  "triangles": 698
+ },
+ "Posterior temporal branch of left middle cerebral artery": {
+  "parts": 2,
+  "triangles": 1044
+ },
+ "Posterior temporal branch of right middle cerebral artery": {
+  "parts": 2,
+  "triangles": 1044
+ },
+ "Posterior vein of left ventricle": {
+  "parts": 10,
+  "triangles": 3270
+ },
+ "Posteromedial branch of left callosomarginal artery": {
+  "parts": 1,
+  "triangles": 476
+ },
+ "Posteromedial branch of right callosomarginal artery": {
+  "parts": 1,
+  "triangles": 476
+ },
+ "Posteromedial central branch of left posterior cerebral artery": {
+  "parts": 1,
+  "triangles": 238
+ },
+ "Posteromedial central branch of right posterior cerebral artery": {
+  "parts": 1,
+  "triangles": 240
+ },
+ "Pre-hepatic portal vein": {
+  "parts": 1,
+  "triangles": 788
+ },
+ "Precommunicating part of left posterior cerebral artery": {
+  "parts": 1,
+  "triangles": 282
+ },
+ "Precommunicating part of right posterior cerebral artery": {
+  "parts": 1,
+  "triangles": 282
+ },
+ "Precuneal branch of left pericallosal artery": {
+  "parts": 2,
+  "triangles": 958
+ },
+ "Precuneal branch of right pericallosal artery": {
+  "parts": 2,
+  "triangles": 962
+ },
+ "Proper palmar digital vein of left index finger": {
+  "parts": 4,
+  "triangles": 924
+ },
+ "Proper palmar digital vein of left little finger": {
+  "parts": 6,
+  "triangles": 1750
+ },
+ "Proper palmar digital vein of left middle finger": {
+  "parts": 4,
+  "triangles": 1198
+ },
+ "Proper palmar digital vein of left ring finger": {
+  "parts": 4,
+  "triangles": 1514
+ },
+ "Proper palmar digital vein of right index finger": {
+  "parts": 4,
+  "triangles": 1064
+ },
+ "Proper palmar digital vein of right little finger": {
+  "parts": 5,
+  "triangles": 1408
+ },
+ "Proper palmar digital vein of right middle finger": {
+  "parts": 3,
+  "triangles": 1078
+ },
+ "Proper palmar digital vein of right ring finger": {
+  "parts": 4,
+  "triangles": 1138
+ },
+ "Pulmonary trunk": {
+  "parts": 1,
+  "triangles": 958
+ },
+ "Radial collateral branch of left deep brachial artery": {
+  "parts": 1,
+  "triangles": 318
+ },
+ "Radial collateral branch of right deep brachial artery": {
+  "parts": 1,
+  "triangles": 294
+ },
+ "Right angular artery": {
+  "parts": 1,
+  "triangles": 1008
+ },
+ "Right angular vein": {
+  "parts": 1,
+  "triangles": 936
+ },
+ "Right anterior basal segmental vein": {
+  "parts": 4,
+  "triangles": 764
+ },
+ "Right anterior branch of retromandibular vein": {
+  "parts": 1,
+  "triangles": 1584
+ },
+ "Right anterior cerebral artery": {
+  "parts": 1,
+  "triangles": 400
+ },
+ "Right anterior choroidal artery": {
+  "parts": 1,
+  "triangles": 288
+ },
+ "Right anterior circumflex humeral artery": {
+  "parts": 2,
+  "triangles": 1960
+ },
+ "Right anterior circumflex humeral vein": {
+  "parts": 2,
+  "triangles": 2530
+ },
+ "Right anterior ethmoidal artery": {
+  "parts": 1,
+  "triangles": 384
+ },
+ "Right anterior inferior cerebellar artery": {
+  "parts": 1,
+  "triangles": 610
+ },
+ "Right anterior intercostal arteries": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Right anterior interosseous artery": {
+  "parts": 2,
+  "triangles": 1974
+ },
+ "Right anterior interosseous vein": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Right anterior jugular vein": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Right anterior lateral malleolar artery": {
+  "parts": 1,
+  "triangles": 408
+ },
+ "Right anterior medial malleolar artery": {
+  "parts": 1,
+  "triangles": 408
+ },
+ "Right anterior parietal artery": {
+  "parts": 1,
+  "triangles": 472
+ },
+ "Right anterior segmental artery": {
+  "parts": 2,
+  "triangles": 564
+ },
+ "Right anterior segmental vein": {
+  "parts": 3,
+  "triangles": 458
+ },
+ "Right anterior temporal artery": {
+  "parts": 1,
+  "triangles": 990
+ },
+ "Right anterior tibial artery": {
+  "parts": 1,
+  "triangles": 3812
+ },
+ "Right anterior tibial recurrent artery": {
+  "parts": 1,
+  "triangles": 1332
+ },
+ "Right anterior tibial vein": {
+  "parts": 2,
+  "triangles": 3430
+ },
+ "Right anterior ulnar recurrent artery": {
+  "parts": 1,
+  "triangles": 186
+ },
+ "Right arcuate artery": {
+  "parts": 1,
+  "triangles": 516
+ },
+ "Right arteria princeps pollicis": {
+  "parts": 3,
+  "triangles": 548
+ },
+ "Right arteria radialis indicis": {
+  "parts": 3,
+  "triangles": 686
+ },
+ "Right articular branch of descending genicular artery": {
+  "parts": 1,
+  "triangles": 456
+ },
+ "Right ascending and transverse branches of lateral circumflex femoral artery": {
+  "parts": 1,
+  "triangles": 856
+ },
+ "Right ascending cervical artery": {
+  "parts": 1,
+  "triangles": 1752
+ },
+ "Right ascending lumbar vein": {
+  "parts": 2,
+  "triangles": 700
+ },
+ "Right ascending palatine artery": {
+  "parts": 1,
+  "triangles": 1536
+ },
+ "Right ascending pharyngeal artery": {
+  "parts": 1,
+  "triangles": 1800
+ },
+ "Right axillary artery": {
+  "parts": 2,
+  "triangles": 2934
+ },
+ "Right axillary vein": {
+  "parts": 2,
+  "triangles": 2008
+ },
+ "Right basilic vein": {
+  "parts": 2,
+  "triangles": 5792
+ },
+ "Right brachial artery": {
+  "parts": 2,
+  "triangles": 924
+ },
+ "Right brachiocephalic vein": {
+  "parts": 2,
+  "triangles": 856
+ },
+ "Right callosomarginal artery": {
+  "parts": 1,
+  "triangles": 522
+ },
+ "Right central artery of retina": {
+  "parts": 1,
+  "triangles": 1320
+ },
+ "Right cephalic vein": {
+  "parts": 2,
+  "triangles": 6944
+ },
+ "Right circumflex fibular artery": {
+  "parts": 1,
+  "triangles": 408
+ },
+ "Right circumflex scapular artery": {
+  "parts": 2,
+  "triangles": 958
+ },
+ "Right circumflex scapular vein": {
+  "parts": 2,
+  "triangles": 576
+ },
+ "Right colic artery": {
+  "parts": 1,
+  "triangles": 854
+ },
+ "Right colic vein": {
+  "parts": 1,
+  "triangles": 992
+ },
+ "Right common carotid artery": {
+  "parts": 1,
+  "triangles": 688
+ },
+ "Right common facial vein": {
+  "parts": 1,
+  "triangles": 504
+ },
+ "Right common iliac artery": {
+  "parts": 1,
+  "triangles": 218
+ },
+ "Right common iliac vein": {
+  "parts": 1,
+  "triangles": 344
+ },
+ "Right common interosseous artery": {
+  "parts": 1,
+  "triangles": 430
+ },
+ "Right common palmar digital vein": {
+  "parts": 1,
+  "triangles": 260
+ },
+ "Right conus artery": {
+  "parts": 2,
+  "triangles": 718
+ },
+ "Right costocervical trunk": {
+  "parts": 1,
+  "triangles": 240
+ },
+ "Right cricothyroid artery": {
+  "parts": 1,
+  "triangles": 1104
+ },
+ "Right deep artery of clitoris": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Right deep brachial artery": {
+  "parts": 3,
+  "triangles": 1156
+ },
+ "Right deep branch of superior gluteal artery": {
+  "parts": 1,
+  "triangles": 456
+ },
+ "Right deep cervical artery": {
+  "parts": 1,
+  "triangles": 348
+ },
+ "Right deep circumflex iliac vein": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Right deep external pudendal artery": {
+  "parts": 1,
+  "triangles": 456
+ },
+ "Right deep facial vein": {
+  "parts": 1,
+  "triangles": 2280
+ },
+ "Right deep femoral artery": {
+  "parts": 1,
+  "triangles": 744
+ },
+ "Right deep femoral vein": {
+  "parts": 1,
+  "triangles": 1396
+ },
+ "Right deep lingual artery": {
+  "parts": 1,
+  "triangles": 744
+ },
+ "Right deep palmar arch": {
+  "parts": 2,
+  "triangles": 1000
+ },
+ "Right deep palmar branch of ulnar artery": {
+  "parts": 1,
+  "triangles": 456
+ },
+ "Right deep palmar venous arch": {
+  "parts": 2,
+  "triangles": 1466
+ },
+ "Right deep plantar artery": {
+  "parts": 1,
+  "triangles": 440
+ },
+ "Right descending genicular artery": {
+  "parts": 1,
+  "triangles": 1436
+ },
+ "Right dorsal artery of penis": {
+  "parts": 2,
+  "triangles": 1460
+ },
+ "Right dorsal carpal branch of ulnar artery": {
+  "parts": 1,
+  "triangles": 562
+ },
+ "Right dorsal lingual artery": {
+  "parts": 1,
+  "triangles": 864
+ },
+ "Right dorsal metatarsal vein": {
+  "parts": 1,
+  "triangles": 942
+ },
+ "Right dorsal nasal artery": {
+  "parts": 1,
+  "triangles": 1176
+ },
+ "Right dorsal scapular artery": {
+  "parts": 2,
+  "triangles": 2658
+ },
+ "Right dorsalis pedis artery": {
+  "parts": 1,
+  "triangles": 374
+ },
+ "Right external iliac artery": {
+  "parts": 1,
+  "triangles": 376
+ },
+ "Right external iliac vein": {
+  "parts": 2,
+  "triangles": 804
+ },
+ "Right external jugular vein": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Right facial artery": {
+  "parts": 1,
+  "triangles": 5640
+ },
+ "Right facial vein": {
+  "parts": 1,
+  "triangles": 4152
+ },
+ "Right femoral artery": {
+  "parts": 1,
+  "triangles": 230
+ },
+ "Right femoral vein": {
+  "parts": 1,
+  "triangles": 212
+ },
+ "Right fibular artery": {
+  "parts": 1,
+  "triangles": 2658
+ },
+ "Right fibular vein": {
+  "parts": 2,
+  "triangles": 2688
+ },
+ "Right first common palmar digital artery": {
+  "parts": 2,
+  "triangles": 374
+ },
+ "Right first posterior intercostal artery": {
+  "parts": 2,
+  "triangles": 832
+ },
+ "Right fourth common palmar digital artery": {
+  "parts": 2,
+  "triangles": 564
+ },
+ "Right frontal branch of superficial temporal artery": {
+  "parts": 1,
+  "triangles": 1776
+ },
+ "Right gastric artery": {
+  "parts": 2,
+  "triangles": 518
+ },
+ "Right gastric vein": {
+  "parts": 1,
+  "triangles": 456
+ },
+ "Right gastro-epiploic artery": {
+  "parts": 1,
+  "triangles": 812
+ },
+ "Right gastroepiploic vein": {
+  "parts": 1,
+  "triangles": 452
+ },
+ "Right genicular vein": {
+  "parts": 4,
+  "triangles": 2194
+ },
+ "Right great saphenous vein": {
+  "parts": 1,
+  "triangles": 6606
+ },
+ "Right hepatic vein": {
+  "parts": 2,
+  "triangles": 2706
+ },
+ "Right iliolumbar artery": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Right iliolumbar vein": {
+  "parts": 2,
+  "triangles": 3270
+ },
+ "Right inferior epigastric artery": {
+  "parts": 2,
+  "triangles": 1724
+ },
+ "Right inferior epigastric vein": {
+  "parts": 2,
+  "triangles": 1782
+ },
+ "Right inferior gluteal artery": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Right inferior gluteal vein": {
+  "parts": 1,
+  "triangles": 2530
+ },
+ "Right inferior labial artery": {
+  "parts": 1,
+  "triangles": 1632
+ },
+ "Right inferior labial vein": {
+  "parts": 1,
+  "triangles": 1920
+ },
+ "Right inferior lateral genicular artery": {
+  "parts": 1,
+  "triangles": 776
+ },
+ "Right inferior medial genicular artery": {
+  "parts": 1,
+  "triangles": 784
+ },
+ "Right inferior phrenic artery": {
+  "parts": 9,
+  "triangles": 2694
+ },
+ "Right inferior pulmonary vein": {
+  "parts": 1,
+  "triangles": 196
+ },
+ "Right inferior suprarenal artery": {
+  "parts": 2,
+  "triangles": 704
+ },
+ "Right inferior thyroid artery": {
+  "parts": 1,
+  "triangles": 296
+ },
+ "Right inferior ulnar collateral artery": {
+  "parts": 1,
+  "triangles": 264
+ },
+ "Right inferior vesical artery": {
+  "parts": 1,
+  "triangles": 600
+ },
+ "Right infraorbital artery": {
+  "parts": 1,
+  "triangles": 1992
+ },
+ "Right internal carotid artery": {
+  "parts": 1,
+  "triangles": 418
+ },
+ "Right internal iliac artery": {
+  "parts": 1,
+  "triangles": 240
+ },
+ "Right internal iliac vein": {
+  "parts": 9,
+  "triangles": 2244
+ },
+ "Right internal jugular vein": {
+  "parts": 1,
+  "triangles": 226
+ },
+ "Right internal pudendal artery": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Right internal pudendal vein": {
+  "parts": 1,
+  "triangles": 1618
+ },
+ "Right internal thoracic artery": {
+  "parts": 2,
+  "triangles": 850
+ },
+ "Right internal thoracic vein": {
+  "parts": 2,
+  "triangles": 738
+ },
+ "Right lacrimal artery": {
+  "parts": 1,
+  "triangles": 1704
+ },
+ "Right lateral basal segmental vein": {
+  "parts": 7,
+  "triangles": 1170
+ },
+ "Right lateral brachial vein": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Right lateral circumflex femoral artery": {
+  "parts": 2,
+  "triangles": 792
+ },
+ "Right lateral circumflex femoral vein": {
+  "parts": 1,
+  "triangles": 810
+ },
+ "Right lateral frontobasal artery": {
+  "parts": 2,
+  "triangles": 1088
+ },
+ "Right lateral mammary artery": {
+  "parts": 1,
+  "triangles": 600
+ },
+ "Right lateral nasal artery": {
+  "parts": 1,
+  "triangles": 840
+ },
+ "Right lateral occipital artery": {
+  "parts": 1,
+  "triangles": 484
+ },
+ "Right lateral plantar artery": {
+  "parts": 1,
+  "triangles": 282
+ },
+ "Right lateral plantar vein": {
+  "parts": 1,
+  "triangles": 672
+ },
+ "Right lateral sacral vein": {
+  "parts": 2,
+  "triangles": 752
+ },
+ "Right lateral superior genicular artery": {
+  "parts": 1,
+  "triangles": 554
+ },
+ "Right lateral tarsal artery": {
+  "parts": 1,
+  "triangles": 424
+ },
+ "Right lateral thoracic artery": {
+  "parts": 2,
+  "triangles": 786
+ },
+ "Right lateral thoracic vein": {
+  "parts": 2,
+  "triangles": 1072
+ },
+ "Right lingual artery": {
+  "parts": 1,
+  "triangles": 2184
+ },
+ "Right lingual vein": {
+  "parts": 1,
+  "triangles": 2040
+ },
+ "Right lobe branch of right hepatic artery": {
+  "parts": 3,
+  "triangles": 4572
+ },
+ "Right marginal vein": {
+  "parts": 3,
+  "triangles": 1008
+ },
+ "Right maxillary artery": {
+  "parts": 1,
+  "triangles": 1752
+ },
+ "Right maxillary vein": {
+  "parts": 1,
+  "triangles": 984
+ },
+ "Right medial basal segmental vein": {
+  "parts": 3,
+  "triangles": 356
+ },
+ "Right medial brachial vein": {
+  "parts": 1,
+  "triangles": 564
+ },
+ "Right medial circumflex femoral artery": {
+  "parts": 1,
+  "triangles": 792
+ },
+ "Right medial circumflex femoral vein": {
+  "parts": 1,
+  "triangles": 298
+ },
+ "Right medial frontobasal artery": {
+  "parts": 1,
+  "triangles": 486
+ },
+ "Right medial mammary branch of internal thoracic artery": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Right medial occipital artery": {
+  "parts": 1,
+  "triangles": 662
+ },
+ "Right medial plantar artery": {
+  "parts": 1,
+  "triangles": 376
+ },
+ "Right medial superior genicular artery": {
+  "parts": 1,
+  "triangles": 506
+ },
+ "Right median antebrachial vein": {
+  "parts": 2,
+  "triangles": 3944
+ },
+ "Right median cubital vein": {
+  "parts": 1,
+  "triangles": 550
+ },
+ "Right middle genicular artery": {
+  "parts": 1,
+  "triangles": 754
+ },
+ "Right middle suprarenal artery": {
+  "parts": 1,
+  "triangles": 514
+ },
+ "Right musculophrenic artery": {
+  "parts": 1,
+  "triangles": 556
+ },
+ "Right musculophrenic vein": {
+  "parts": 1,
+  "triangles": 712
+ },
+ "Right obturator vein": {
+  "parts": 2,
+  "triangles": 1872
+ },
+ "Right occipital artery": {
+  "parts": 1,
+  "triangles": 6672
+ },
+ "Right ophthalmic artery": {
+  "parts": 2,
+  "triangles": 1706
+ },
+ "Right ovarian artery": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Right ovarian vein": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Right palmar metacarpal artery": {
+  "parts": 1,
+  "triangles": 936
+ },
+ "Right palmar metacarpal vein": {
+  "parts": 4,
+  "triangles": 1178
+ },
+ "Right paraumbilical veins": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Right parietal branch of superficial temporal artery": {
+  "parts": 1,
+  "triangles": 1848
+ },
+ "Right patent part of umbilical artery": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Right perforating branch of deep femoral artery": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Right pericallosal artery": {
+  "parts": 2,
+  "triangles": 1200
+ },
+ "Right pericardiophrenic artery": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Right pericardiophrenic vein": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Right plantar arch": {
+  "parts": 1,
+  "triangles": 412
+ },
+ "Right plantar metatarsal vein": {
+  "parts": 1,
+  "triangles": 792
+ },
+ "Right polar temporal artery": {
+  "parts": 1,
+  "triangles": 348
+ },
+ "Right popliteal artery": {
+  "parts": 1,
+  "triangles": 3690
+ },
+ "Right popliteal vein": {
+  "parts": 1,
+  "triangles": 3664
+ },
+ "Right portal vein": {
+  "parts": 4,
+  "triangles": 6622
+ },
+ "Right posterior auricular artery": {
+  "parts": 1,
+  "triangles": 1560
+ },
+ "Right posterior auricular vein": {
+  "parts": 1,
+  "triangles": 2832
+ },
+ "Right posterior basal segmental vein": {
+  "parts": 14,
+  "triangles": 2202
+ },
+ "Right posterior branch of retromandibular vein": {
+  "parts": 1,
+  "triangles": 768
+ },
+ "Right posterior ciliary artery": {
+  "parts": 1,
+  "triangles": 2808
+ },
+ "Right posterior circumflex humeral artery": {
+  "parts": 3,
+  "triangles": 1242
+ },
+ "Right posterior circumflex humeral vein": {
+  "parts": 1,
+  "triangles": 600
+ },
+ "Right posterior communicating artery": {
+  "parts": 1,
+  "triangles": 204
+ },
+ "Right posterior ethmoidal artery": {
+  "parts": 1,
+  "triangles": 336
+ },
+ "Right posterior inferior cerebellar artery": {
+  "parts": 21,
+  "triangles": 6184
+ },
+ "Right posterior intercostal veins": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Right posterior interosseous artery": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Right posterior interosseous vein": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Right posterior labial artery": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Right posterior medial choroidal artery": {
+  "parts": 1,
+  "triangles": 260
+ },
+ "Right posterior parietal artery": {
+  "parts": 2,
+  "triangles": 2122
+ },
+ "Right posterior segmental vein": {
+  "parts": 12,
+  "triangles": 3016
+ },
+ "Right posterior tibial artery": {
+  "parts": 1,
+  "triangles": 2888
+ },
+ "Right posterior tibial vein": {
+  "parts": 1,
+  "triangles": 3032
+ },
+ "Right posterior ulnar recurrent artery": {
+  "parts": 3,
+  "triangles": 1228
+ },
+ "Right prefrontal artery": {
+  "parts": 1,
+  "triangles": 1192
+ },
+ "Right pulmonary artery": {
+  "parts": 2,
+  "triangles": 738
+ },
+ "Right radial artery": {
+  "parts": 1,
+  "triangles": 1642
+ },
+ "Right radial recurrent artery": {
+  "parts": 1,
+  "triangles": 572
+ },
+ "Right radial vein": {
+  "parts": 1,
+  "triangles": 1162
+ },
+ "Right recurrent interosseous artery": {
+  "parts": 2,
+  "triangles": 758
+ },
+ "Right renal artery": {
+  "parts": 1,
+  "triangles": 190
+ },
+ "Right renal vein": {
+  "parts": 3,
+  "triangles": 2784
+ },
+ "Right retromandibular vein": {
+  "parts": 1,
+  "triangles": 840
+ },
+ "Right saphenous branch of descending genicular artery": {
+  "parts": 1,
+  "triangles": 600
+ },
+ "Right second common palmar digital artery": {
+  "parts": 1,
+  "triangles": 304
+ },
+ "Right second posterior intercostal artery": {
+  "parts": 1,
+  "triangles": 584
+ },
+ "Right small saphenous vein": {
+  "parts": 1,
+  "triangles": 3592
+ },
+ "Right sphenoparietal sinus": {
+  "parts": 1,
+  "triangles": 1512
+ },
+ "Right splenial artery": {
+  "parts": 2,
+  "triangles": 832
+ },
+ "Right subclavian artery": {
+  "parts": 1,
+  "triangles": 398
+ },
+ "Right subclavian vein": {
+  "parts": 2,
+  "triangles": 662
+ },
+ "Right subcostal artery": {
+  "parts": 1,
+  "triangles": 430
+ },
+ "Right subcostal vein": {
+  "parts": 1,
+  "triangles": 366
+ },
+ "Right sublingual artery": {
+  "parts": 1,
+  "triangles": 768
+ },
+ "Right submental artery": {
+  "parts": 1,
+  "triangles": 1656
+ },
+ "Right subscapular artery": {
+  "parts": 2,
+  "triangles": 1164
+ },
+ "Right subscapular vein": {
+  "parts": 2,
+  "triangles": 1274
+ },
+ "Right superficial branch of superior gluteal artery": {
+  "parts": 1,
+  "triangles": 456
+ },
+ "Right superficial cervical artery": {
+  "parts": 1,
+  "triangles": 376
+ },
+ "Right superficial circumflex iliac artery": {
+  "parts": 1,
+  "triangles": 456
+ },
+ "Right superficial circumflex iliac vein": {
+  "parts": 1,
+  "triangles": 600
+ },
+ "Right superficial dorsal vein of penis": {
+  "parts": 1,
+  "triangles": 612
+ },
+ "Right superficial epigastric artery": {
+  "parts": 1,
+  "triangles": 642
+ },
+ "Right superficial epigastric vein": {
+  "parts": 1,
+  "triangles": 426
+ },
+ "Right superficial external pudendal artery": {
+  "parts": 1,
+  "triangles": 456
+ },
+ "Right superficial medial plantar artery": {
+  "parts": 1,
+  "triangles": 204
+ },
+ "Right superficial palmar arterial arch": {
+  "parts": 2,
+  "triangles": 1140
+ },
+ "Right superficial palmar branch of radial artery": {
+  "parts": 1,
+  "triangles": 456
+ },
+ "Right superficial palmar venous arch": {
+  "parts": 2,
+  "triangles": 1092
+ },
+ "Right superficial temporal artery": {
+  "parts": 1,
+  "triangles": 1728
+ },
+ "Right superficial temporal vein": {
+  "parts": 1,
+  "triangles": 2040
+ },
+ "Right superior cerebellar artery": {
+  "parts": 1,
+  "triangles": 394
+ },
+ "Right superior epigastric artery": {
+  "parts": 2,
+  "triangles": 806
+ },
+ "Right superior epigastric vein": {
+  "parts": 1,
+  "triangles": 690
+ },
+ "Right superior gluteal artery": {
+  "parts": 1,
+  "triangles": 600
+ },
+ "Right superior gluteal vein": {
+  "parts": 1,
+  "triangles": 328
+ },
+ "Right superior intercostal artery": {
+  "parts": 1,
+  "triangles": 184
+ },
+ "Right superior intercostal vein": {
+  "parts": 2,
+  "triangles": 344
+ },
+ "Right superior labial artery": {
+  "parts": 1,
+  "triangles": 1536
+ },
+ "Right superior labial vein": {
+  "parts": 1,
+  "triangles": 1680
+ },
+ "Right superior laryngeal artery": {
+  "parts": 1,
+  "triangles": 768
+ },
+ "Right superior phrenic artery": {
+  "parts": 1,
+  "triangles": 408
+ },
+ "Right superior pulmonary vein": {
+  "parts": 1,
+  "triangles": 324
+ },
+ "Right superior segmental vein": {
+  "parts": 9,
+  "triangles": 1654
+ },
+ "Right superior thoracic artery": {
+  "parts": 1,
+  "triangles": 600
+ },
+ "Right superior thyroid artery": {
+  "parts": 1,
+  "triangles": 1632
+ },
+ "Right superior ulnar collateral artery": {
+  "parts": 1,
+  "triangles": 324
+ },
+ "Right superior vesical artery": {
+  "parts": 1,
+  "triangles": 504
+ },
+ "Right suprahyoid artery": {
+  "parts": 1,
+  "triangles": 1128
+ },
+ "Right supraorbital artery": {
+  "parts": 1,
+  "triangles": 2472
+ },
+ "Right supraorbital vein": {
+  "parts": 1,
+  "triangles": 1704
+ },
+ "Right suprarenal vein": {
+  "parts": 1,
+  "triangles": 452
+ },
+ "Right suprascapular artery": {
+  "parts": 1,
+  "triangles": 420
+ },
+ "Right suprascapular vein": {
+  "parts": 1,
+  "triangles": 436
+ },
+ "Right supratrochlear artery": {
+  "parts": 1,
+  "triangles": 1200
+ },
+ "Right supratrochlear vein": {
+  "parts": 1,
+  "triangles": 1440
+ },
+ "Right supreme intercostal artery": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Right testicular artery": {
+  "parts": 2,
+  "triangles": 3056
+ },
+ "Right testicular vein": {
+  "parts": 2,
+  "triangles": 3140
+ },
+ "Right thalamogeniculate artery": {
+  "parts": 1,
+  "triangles": 678
+ },
+ "Right thalamoperforating artery": {
+  "parts": 1,
+  "triangles": 420
+ },
+ "Right third common palmar digital artery": {
+  "parts": 1,
+  "triangles": 318
+ },
+ "Right thoracodorsal artery": {
+  "parts": 2,
+  "triangles": 742
+ },
+ "Right thoracodorsal vein": {
+  "parts": 2,
+  "triangles": 582
+ },
+ "Right thoracoepigastric vein": {
+  "parts": 1,
+  "triangles": 700
+ },
+ "Right thyrocervical trunk": {
+  "parts": 1,
+  "triangles": 106
+ },
+ "Right tonsillar branch of facial artery": {
+  "parts": 1,
+  "triangles": 864
+ },
+ "Right transverse cervical artery": {
+  "parts": 1,
+  "triangles": 324
+ },
+ "Right ulnar artery": {
+  "parts": 1,
+  "triangles": 1512
+ },
+ "Right ulnar vein": {
+  "parts": 1,
+  "triangles": 1336
+ },
+ "Right upper lobar artery": {
+  "parts": 2,
+  "triangles": 540
+ },
+ "Right uterine artery": {
+  "parts": 2,
+  "triangles": 2496
+ },
+ "Right uterine vein": {
+  "parts": 2,
+  "triangles": 3220
+ },
+ "Right vertebral artery": {
+  "parts": 3,
+  "triangles": 1304
+ },
+ "Second right anterior branch of anterior interventricular branch of left coronary artery": {
+  "parts": 1,
+  "triangles": 446
+ },
+ "Second septal branch of right posterior interventricular artery": {
+  "parts": 1,
+  "triangles": 318
+ },
+ "Septal branch of anterior interventricular artery": {
+  "parts": 3,
+  "triangles": 1126
+ },
+ "Set of anterior intercostal veins": {
+  "parts": 2,
+  "triangles": 16870
+ },
+ "Set of common plantar digital arteries": {
+  "parts": 2,
+  "triangles": 1340
+ },
+ "Set of left dorsal digital arteries": {
+  "parts": 2,
+  "triangles": 1928
+ },
+ "Set of left dorsal digital veins": {
+  "parts": 1,
+  "triangles": 1100
+ },
+ "Set of left dorsal metacarpal arteries": {
+  "parts": 2,
+  "triangles": 1428
+ },
+ "Set of left perforating veins": {
+  "parts": 2,
+  "triangles": 1308
+ },
+ "Set of left plantar digital veins": {
+  "parts": 1,
+  "triangles": 1696
+ },
+ "Set of oesophageal branches of thoracic aorta": {
+  "parts": 1,
+  "triangles": 686
+ },
+ "Set of perforating arteries": {
+  "parts": 4,
+  "triangles": 3240
+ },
+ "Set of plantar digital arteries proper": {
+  "parts": 3,
+  "triangles": 2272
+ },
+ "Set of posterior temporal branches of left lateral occipital artery": {
+  "parts": 1,
+  "triangles": 436
+ },
+ "Set of posterior temporal branches of right lateral occipital artery": {
+  "parts": 1,
+  "triangles": 458
+ },
+ "Set of right dorsal digital arteries": {
+  "parts": 2,
+  "triangles": 1938
+ },
+ "Set of right dorsal digital veins": {
+  "parts": 1,
+  "triangles": 1108
+ },
+ "Set of right dorsal metacarpal arteries": {
+  "parts": 2,
+  "triangles": 1380
+ },
+ "Set of right perforating veins": {
+  "parts": 3,
+  "triangles": 1616
+ },
+ "Set of right plantar digital veins": {
+  "parts": 1,
+  "triangles": 1632
+ },
+ "Sigmoid artery": {
+  "parts": 2,
+  "triangles": 1138
+ },
+ "Sigmoid vein": {
+  "parts": 1,
+  "triangles": 962
+ },
+ "Small cardiac vein": {
+  "parts": 2,
+  "triangles": 1152
+ },
+ "Sphenoid part of left middle cerebral artery": {
+  "parts": 1,
+  "triangles": 682
+ },
+ "Sphenoid part of right middle cerebral artery": {
+  "parts": 1,
+  "triangles": 686
+ },
+ "Splenic artery": {
+  "parts": 6,
+  "triangles": 4406
+ },
+ "Splenic vein": {
+  "parts": 2,
+  "triangles": 1132
+ },
+ "Superficial dorsal vein of penis": {
+  "parts": 1,
+  "triangles": 324
+ },
+ "Superior branch of medial segmental artery": {
+  "parts": 3,
+  "triangles": 582
+ },
+ "Superior branch of right superior segmental artery": {
+  "parts": 3,
+  "triangles": 976
+ },
+ "Superior lingular artery": {
+  "parts": 5,
+  "triangles": 1092
+ },
+ "Superior lingular vein": {
+  "parts": 3,
+  "triangles": 696
+ },
+ "Superior mesenteric artery": {
+  "parts": 2,
+  "triangles": 1144
+ },
+ "Superior mesenteric vein": {
+  "parts": 1,
+  "triangles": 478
+ },
+ "Superior part of medial segmental vein": {
+  "parts": 2,
+  "triangles": 490
+ },
+ "Superior part of right anterior segmental vein": {
+  "parts": 2,
+  "triangles": 368
+ },
+ "Superior phrenic vein": {
+  "parts": 8,
+  "triangles": 2194
+ },
+ "Superior rectal artery": {
+  "parts": 1,
+  "triangles": 242
+ },
+ "Superior rectal vein": {
+  "parts": 1,
+  "triangles": 262
+ },
+ "Superior segmental branch of left renal artery": {
+  "parts": 1,
+  "triangles": 262
+ },
+ "Superior segmental branch of right renal artery": {
+  "parts": 2,
+  "triangles": 358
+ },
+ "Superior vena cava": {
+  "parts": 1,
+  "triangles": 554
+ },
+ "Superior vermian branch of medial branch of left superior cerebellar artery": {
+  "parts": 2,
+  "triangles": 634
+ },
+ "Superior vermian branch of medial branch of right superior cerebellar artery": {
+  "parts": 2,
+  "triangles": 632
+ },
+ "Temporo-occipital branch of left middle cerebral artery": {
+  "parts": 2,
+  "triangles": 1240
+ },
+ "Temporo-occipital branch of right middle cerebral artery": {
+  "parts": 2,
+  "triangles": 1552
+ },
+ "Third right anterior branch of anterior interventricular branch of left coronary artery": {
+  "parts": 2,
+  "triangles": 710
+ },
+ "Tributary of left plantar venous arch": {
+  "parts": 2,
+  "triangles": 644
+ },
+ "Tributary of middle hepatic vein": {
+  "parts": 2,
+  "triangles": 1144
+ },
+ "Tributary of right plantar venous arch": {
+  "parts": 2,
+  "triangles": 648
+ },
+ "Trunk of anterior interventricular branch of left coronary artery": {
+  "parts": 1,
+  "triangles": 666
+ },
+ "Trunk of gastroduodenal artery": {
+  "parts": 1,
+  "triangles": 200
+ },
+ "Trunk of inferior terminal branch of left middle cerebral artery": {
+  "parts": 1,
+  "triangles": 368
+ },
+ "Trunk of inferior terminal branch of right middle cerebral artery": {
+  "parts": 1,
+  "triangles": 368
+ },
+ "Trunk of left coronary artery": {
+  "parts": 1,
+  "triangles": 204
+ },
+ "Trunk of left hepatic artery": {
+  "parts": 1,
+  "triangles": 698
+ },
+ "Trunk of left portal vein": {
+  "parts": 1,
+  "triangles": 704
+ },
+ "Trunk of left renal artery": {
+  "parts": 1,
+  "triangles": 130
+ },
+ "Trunk of left thoraco-acromial artery": {
+  "parts": 1,
+  "triangles": 466
+ },
+ "Trunk of right apical segmental vein": {
+  "parts": 2,
+  "triangles": 334
+ },
+ "Trunk of right coronary artery": {
+  "parts": 1,
+  "triangles": 990
+ },
+ "Trunk of right hepatic artery": {
+  "parts": 2,
+  "triangles": 1666
+ },
+ "Trunk of right portal vein": {
+  "parts": 1,
+  "triangles": 206
+ },
+ "Trunk of right renal artery": {
+  "parts": 1,
+  "triangles": 230
+ },
+ "Trunk of right thoraco-acromial artery": {
+  "parts": 1,
+  "triangles": 472
+ },
+ "Trunk of superior mesenteric artery": {
+  "parts": 1,
+  "triangles": 516
+ },
+ "Ureteric segment of left renal artery": {
+  "parts": 2,
+  "triangles": 584
+ },
+ "Ureteric segment of right renal artery": {
+  "parts": 2,
+  "triangles": 582
+ }
+}

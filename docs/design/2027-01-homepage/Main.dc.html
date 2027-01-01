@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>MJ Anatomy 首頁</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+body{margin:0;background:#FAFAF7}
+a{color:#1F3A46}a:hover{color:#B23A2E}
+button{font-family:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid #D9583F;outline-offset:3px}
+@keyframes beat{0%,60%,100%{transform:scale(1)}20%{transform:scale(1.09)}}
+.heart{transform-box:fill-box;transform-origin:center;animation:beat 1.1s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.heart{animation:none}}
+</style>
+</helmet>
+<div style="background: #FAFAF7; color: #1B2B33; font-family: Inter, 'Noto Sans TC', 'PingFang TC', sans-serif; font-size: 16px; line-height: 1.6">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; max-width: 1200px; margin: 0 auto; padding: 16px 24px; box-sizing: border-box">
+<a href="#top" style="font-size: 22px; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; margin-right: auto">MJ Anatomy</a>
+<nav aria-label="主選單" style="display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; font-weight: 500">
+<a href="#top" style="text-decoration: none; padding: 10px 0">圖譜 Atlas</a>
+<a href="#ways" style="text-decoration: none; padding: 10px 0">學習 Learn</a>
+<a href="#ways" style="text-decoration: none; padding: 10px 0">測驗 Quiz</a>
+<a href="#ways" style="text-decoration: none; padding: 10px 0">模擬考試 Mock exam</a>
+<a href="#continue" style="text-decoration: none; padding: 10px 0">複習 Review</a>
+</nav>
+</header>
+
+<section id="top" style="background: #CFE4E3">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; max-width: 1200px; margin: 0 auto; padding: 32px 24px 0; box-sizing: border-box">
+
+<div style="flex: 1 1 330px; min-width: 0; padding-bottom: 32px">
+<h1 style="margin: 0; font-size: 52px; line-height: 1.16; font-weight: 900; letter-spacing: -0.02em">點一下身體，<br>從那裡學起。</h1>
+<p style="margin: 20px 0 28px; font-size: 18px; max-width: 24em; color: #2F4650">轉動 3D 模型，看清楚每個構造，再考考自己。</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#top" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 12px; background: #1F3A46; color: #FFFFFF; font-weight: 700; text-decoration: none">開始探索 Explore</a>
+<a href="#continue" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 12px; background: #FFFFFF; color: #1F3A46; font-weight: 700; text-decoration: none">繼續上次 Continue</a>
+</div>
+</div>
+
+<div style="flex: 1 1 320px; min-width: 0; display: flex; justify-content: center">
+<svg viewBox="20 0 320 716" role="img" aria-label="人體正面圖，可點選頭、頸、胸腔、腹部、骨盆、上肢與下肢" style="display: block; width: 100%; max-width: 330px; height: auto; cursor: pointer">
+<g opacity="{{ o.arm }}" onClick="{{ pick.arm }}">
+<g id="armR">
+<path d="M106 174C86 178 78 196 76 220L64 312C60 340 50 376 44 404C39 424 37 446 46 451C57 455 62 434 66 410C74 380 86 344 90 316L110 232Z" fill="#F3D3C2"></path>
+<path d="M106 174C86 178 78 196 76 220L68 284C82 268 98 226 106 174Z" fill="#C9624E"></path>
+<path d="M66 300C60 340 54 366 50 384C64 366 82 338 84 306Z" fill="#D67A63"></path>
+<path d="M96 198L82 304M77 314L58 400M84 314L64 402" stroke="#FFF8EA" stroke-width="6" stroke-linecap="round" fill="none"></path>
+<path d="M108 200C98 240 90 280 84 310C76 346 64 376 54 420" stroke="#B3202C" stroke-width="2.6" fill="none"></path>
+<path d="M104 222C94 260 88 290 79 316C70 350 58 386 49 424" stroke="#2F6DA8" stroke-width="2.2" fill="none"></path>
+</g>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M106 174C86 178 78 196 76 220L64 312C60 340 50 376 44 404C39 424 37 446 46 451C57 455 62 434 66 410C74 380 86 344 90 316L110 232Z" fill="#EBC4B1"></path>
+<path d="M106 174C86 178 78 196 76 220L68 284C82 268 98 226 106 174Z" fill="#B95441"></path>
+<path d="M66 300C60 340 54 366 50 384C64 366 82 338 84 306Z" fill="#C86B55"></path>
+<path d="M96 198L82 304M77 314L58 400M84 314L64 402" stroke="#FFF8EA" stroke-width="6" stroke-linecap="round" fill="none"></path>
+<path d="M108 200C98 240 90 280 84 310C76 346 64 376 54 420" stroke="#E0A92E" stroke-width="2.6" fill="none"></path>
+</g>
+</g>
+<g opacity="{{ o.leg }}" onClick="{{ pick.leg }}">
+<g>
+<path d="M102 428C100 480 108 530 116 566C112 600 118 650 126 684C124 696 112 704 110 716L151 716C153 698 150 690 150 682C156 650 160 600 156 566C166 530 176 490 179 454Z" fill="#F3D3C2"></path>
+<path d="M104 440C104 486 112 526 122 556L132 556C124 520 120 476 124 436Z" fill="#C9624E"></path>
+<path d="M172 462C168 500 160 532 150 556L142 556C146 520 150 486 152 448Z" fill="#D67A63"></path>
+<path d="M118 590C114 618 120 648 128 672L132 590Z" fill="#C9624E"></path>
+<path d="M137 444L139 556M140 578L139 684M130 584L131 680" stroke="#FFF8EA" stroke-width="7" stroke-linecap="round" fill="none"></path>
+<circle cx="139" cy="567" r="8" fill="#FFF8EA"></circle>
+<path d="M160 452C156 500 150 540 147 570C148 610 146 650 143 700" stroke="#B3202C" stroke-width="2.8" fill="none"></path>
+<path d="M166 456C162 504 155 544 152 576C153 616 150 654 147 698" stroke="#2F6DA8" stroke-width="2.4" fill="none"></path>
+</g>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M102 428C100 480 108 530 116 566C112 600 118 650 126 684C124 696 112 704 110 716L151 716C153 698 150 690 150 682C156 650 160 600 156 566C166 530 176 490 179 454Z" fill="#EBC4B1"></path>
+<path d="M104 440C104 486 112 526 122 556L132 556C124 520 120 476 124 436Z" fill="#B95441"></path>
+<path d="M172 462C168 500 160 532 150 556L142 556C146 520 150 486 152 448Z" fill="#C86B55"></path>
+<path d="M118 590C114 618 120 648 128 672L132 590Z" fill="#B95441"></path>
+<path d="M137 444L139 556M140 578L139 684M130 584L131 680" stroke="#FFF8EA" stroke-width="7" stroke-linecap="round" fill="none"></path>
+<circle cx="139" cy="567" r="8" fill="#FFF8EA"></circle>
+<path d="M150 450C148 500 146 540 145 570C146 610 145 650 143 700" stroke="#E0A92E" stroke-width="2.8" fill="none"></path>
+</g>
+</g>
+<g opacity="{{ o.pelvis }}" onClick="{{ pick.pelvis }}">
+<path d="M112 370C106 392 102 412 102 430C130 446 160 454 180 457C200 454 230 446 258 430C258 412 254 392 248 370C220 384 140 384 112 370Z" fill="#F3D3C2"></path>
+<path d="M120 386C110 412 128 434 156 436L168 410C150 406 134 398 120 386ZM240 386C250 412 232 434 204 436L192 410C210 406 226 398 240 386Z" fill="#FFF8EA"></path>
+<path d="M164 388L196 388L180 420Z" fill="#EADFC6"></path>
+<ellipse cx="180" cy="428" rx="16" ry="12" fill="#E3A04F"></ellipse>
+</g>
+<g opacity="{{ o.abdomen }}" onClick="{{ pick.abdomen }}">
+<path d="M112 288C115 320 117 342 112 372C140 385 220 385 248 372C243 342 245 320 248 288C220 300 140 300 112 288Z" fill="#F3D3C2"></path>
+<path d="M134 340C130 372 142 374 148 374M134 342C160 334 200 336 226 342C230 360 226 372 216 374" stroke="#C98267" stroke-width="10" stroke-linecap="round" fill="none"></path>
+<path d="M150 352C162 344 172 360 184 352C196 344 204 358 212 352M152 366C164 358 174 374 186 366C196 360 202 370 208 366" stroke="#E9A58C" stroke-width="8" stroke-linecap="round" fill="none"></path>
+<path d="M206 302C222 298 238 310 233 326C226 342 204 342 192 335C203 330 209 318 206 302Z" fill="#E58B76"></path>
+<path d="M124 303C142 293 190 295 206 303C197 318 160 330 132 332C124 326 121 312 124 303Z" fill="#8E3A32"></path>
+<path d="M124 303C142 293 190 295 206 303C180 302 148 306 126 318Z" fill="#A94B40"></path>
+</g>
+<g opacity="{{ o.thorax }}" onClick="{{ pick.thorax }}">
+<path d="M138 161C118 167 104 173 102 190L112 290C140 301 220 301 248 290L258 190C256 173 242 167 222 161Z" fill="#F3D3C2"></path>
+<path d="M170 186C150 184 130 206 126 236C123 258 125 273 132 277C148 275 164 269 170 258Z" fill="#E79A94"></path>
+<path d="M190 186C210 184 230 206 234 236C237 258 235 273 228 277C212 275 200 269 192 260Z" fill="#DB8781"></path>
+<path d="M127 234C142 236 158 228 170 218M233 234C224 242 214 246 206 246" stroke="#B9605B" stroke-width="2" fill="none"></path>
+<path d="M180 156L180 190L164 206M180 190L196 206" stroke="#FFF8EA" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+<g class="heart">
+<path d="M182 224C172 214 158 225 165 242C172 257 190 267 203 271C212 254 213 234 203 225C195 218 187 219 182 224Z" fill="#B3202C"></path>
+<path d="M182 224C186 206 204 206 202 224" stroke="#D8434A" stroke-width="7" fill="none"></path>
+<path d="M174 228L174 210" stroke="#2F6DA8" stroke-width="7" stroke-linecap="round"></path>
+<path d="M186 228C184 242 190 256 200 266" stroke="#F2B6A8" stroke-width="2" fill="none"></path>
+</g>
+</g>
+<g opacity="{{ o.neck }}" onClick="{{ pick.neck }}">
+<path d="M161 112L161 146C161 156 150 159 136 163L224 163C210 159 199 156 199 146L199 112Z" fill="#EBC4B1"></path>
+<path d="M163 120C164 138 170 150 176 162L166 162C160 152 161 136 163 120ZM197 120C196 138 190 150 184 162L194 162C200 152 199 136 197 120Z" fill="#C9624E"></path>
+<path d="M170 118L171 158" stroke="#2F6DA8" stroke-width="3"></path><path d="M190 118L189 158" stroke="#B3202C" stroke-width="3"></path>
+</g>
+<g opacity="{{ o.head }}" onClick="{{ pick.head }}">
+<path d="M180 12C146 12 131 42 133 72C135 99 153 124 180 126C207 124 225 99 227 72C229 42 214 12 180 12Z" fill="#F3D3C2"></path>
+<path d="M179 24C155 22 142 42 145 60C147 73 164 77 179 74ZM181 24C205 22 218 42 215 60C213 73 196 77 181 74Z" fill="#E7A3A0"></path>
+<path d="M152 42C160 36 164 48 172 40M150 56C158 50 164 64 174 54M166 30C164 34 170 36 174 32M208 42C200 36 196 48 188 40M210 56C202 50 196 64 186 54M194 30C196 34 190 36 186 32" stroke="#BE6E6C" stroke-width="2.4" stroke-linecap="round" fill="none"></path>
+<ellipse cx="163" cy="86" rx="7" ry="5" fill="#FFFFFF"></ellipse><circle cx="163" cy="86" r="3" fill="#1F3A46"></circle>
+<ellipse cx="197" cy="86" rx="7" ry="5" fill="#FFFFFF"></ellipse><circle cx="197" cy="86" r="3" fill="#1F3A46"></circle>
+<path d="M180 88L177 99L183 99M170 110C176 114 184 114 190 110" stroke="#A9654F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+</g>
+</svg>
+</div>
+
+<div style="flex: 1 1 300px; min-width: 0; padding-bottom: 32px">
+<div aria-live="polite" style="background: #FFFFFF; border-radius: 20px; padding: 26px">
+<h2 style="margin: 0; font-size: 32px; line-height: 1.2; font-weight: 900">{{ cur.zh }}</h2>
+<p style="margin: 2px 0 14px; font-size: 17px; color: #4A606A">{{ cur.en }}</p>
+<p style="margin: 0 0 20px">{{ cur.text }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" style="min-height: 48px; padding: 0 20px; border: 0; border-radius: 10px; background: #B23A2E; color: #FFFFFF; font-size: 16px; font-weight: 700; cursor: pointer">學這一區 Learn</button>
+<button type="button" style="min-height: 48px; padding: 0 20px; border: 0; border-radius: 10px; background: #E9EFEF; color: #1F3A46; font-size: 16px; font-weight: 700; cursor: pointer">考 10 題 Quiz</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px">
+<sc-for list="{{ regions }}" as="r" hint-placeholder-count="7">
+<button type="button" onClick="{{ r.pick }}" aria-pressed="{{ r.on }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; font-size: 15px; font-weight: 700; cursor: pointer; background: {{ r.bg }}; color: {{ r.fg }}">{{ r.zh }}</button>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section id="continue" style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 24px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; background: #1F3A46; color: #FFFFFF; border-radius: 24px; padding: 28px 32px">
+<div data-picture-slot="contain" style="width: 120px; height: 120px; border-radius: 16px; background: #35545F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px">小狐狸圖</div>
+<div style="flex: 1 1 320px; min-width: 0">
+<h2 style="margin: 0 0 4px; font-size: 28px; line-height: 1.25; font-weight: 900">繼續上次：冠狀動脈</h2>
+<p style="margin: 0 0 14px; color: #D5E3E5">心臟 Heart，第 2 關（範例進度）</p>
+<div style="height: 10px; max-width: 460px; border-radius: 5px; background: #47656F"><div style="width: 40%; height: 10px; border-radius: 5px; background: #F2B84B"></div></div>
+</div>
+<button type="button" style="min-height: 52px; padding: 0 28px; border: 0; border-radius: 12px; background: #F2B84B; color: #1B2B33; font-size: 17px; font-weight: 700; cursor: pointer">下一步 Next</button>
+</div>
+</section>
+
+<section id="ways" style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 56px; box-sizing: border-box">
+<h2 style="margin: 0 0 24px; font-size: 36px; line-height: 1.2; font-weight: 900">先學，再考，最後計時。</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px">
+<a href="#ways" style="display: block; border-radius: 20px; overflow: hidden; background: #F7D9D2; color: #1B2B33; text-decoration: none">
+<svg viewBox="0 0 360 170" aria-hidden="true" style="display: block; width: 100%; height: auto"><path d="M30 130C90 130 80 60 140 60C200 60 190 120 250 120C300 120 300 60 336 50" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" fill="none"></path><circle cx="30" cy="130" r="20" fill="#B23A2E"></circle><path d="M21 130L28 137L40 123" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="140" cy="60" r="26" fill="#B23A2E"></circle><path d="M133 48L151 60L133 72Z" fill="#FFFFFF"></path><circle cx="250" cy="120" r="18" fill="#E5A99D"></circle><circle cx="330" cy="52" r="18" fill="#E5A99D"></circle></svg>
+<div style="padding: 4px 24px 26px"><h3 style="margin: 0 0 4px; font-size: 24px; font-weight: 900">學習 Learn</h3><p style="margin: 0">沿著關卡走，一次只認識幾個構造。</p></div>
+</a>
+<a href="#ways" style="display: block; border-radius: 20px; overflow: hidden; background: #D3E4F2; color: #1B2B33; text-decoration: none">
+<svg viewBox="0 0 360 170" aria-hidden="true" style="display: block; width: 100%; height: auto"><path d="M70 50C50 30 30 60 50 76L240 126C226 150 262 158 268 138C292 136 282 104 260 112L82 62C96 40 78 30 70 50Z" fill="#FFFBF0"></path><path d="M56 78L240 126C226 150 262 158 268 138C274 138 279 135 281 130C262 130 250 120 240 118L60 70Z" fill="#E6DCC4"></path><path d="M172 84L214 40" stroke="#1F3A46" stroke-width="3"></path><circle cx="170" cy="88" r="6" fill="#B23A2E"></circle><rect x="206" y="18" width="116" height="40" rx="12" fill="#1F3A46"></rect><path d="M226 38L286 38" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14"></path></svg>
+<div style="padding: 4px 24px 26px"><h3 style="margin: 0 0 4px; font-size: 24px; font-weight: 900">測驗 Quiz</h3><p style="margin: 0">自己選範圍，馬上知道哪裡不熟。</p></div>
+</a>
+<a href="#ways" style="display: block; border-radius: 20px; overflow: hidden; background: #F8E6B8; color: #1B2B33; text-decoration: none">
+<svg viewBox="0 0 360 170" aria-hidden="true" style="display: block; width: 100%; height: auto"><rect x="168" y="14" width="24" height="18" rx="4" fill="#1F3A46"></rect><circle cx="180" cy="94" r="64" fill="#1F3A46"></circle><circle cx="180" cy="94" r="52" fill="#FFFFFF"></circle><path d="M180 94L180 42A52 52 0 0 1 225 120Z" fill="#F2B84B"></path><path d="M180 94L180 54M180 94L210 111" stroke="#1F3A46" stroke-width="5" stroke-linecap="round"></path><circle cx="180" cy="94" r="6" fill="#B23A2E"></circle></svg>
+<div style="padding: 4px 24px 26px"><h3 style="margin: 0 0 4px; font-size: 24px; font-weight: 900">模擬考試 Mock exam</h3><p style="margin: 0">一站一根針，時間到就換下一站。</p></div>
+</a>
+</div>
+</section>
+
+<section style="background: #F0EEE6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 52px 24px 56px; box-sizing: border-box">
+<h2 style="margin: 0 0 6px; font-size: 36px; line-height: 1.2; font-weight: 900">這時候，身體裡發生什麼事？</h2>
+<p style="margin: 0 0 24px; font-size: 17px; color: #43565F">選一個日常動作，看模型動起來。</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px">
+<sc-for list="{{ moments }}" as="m" hint-placeholder-count="8">
+<button type="button" style="text-align: left; min-height: 84px; padding: 16px 20px; border: 0; border-radius: 16px; background: #FFFFFF; color: #1B2B33; cursor: pointer"><span style="display: block; font-size: 18px; font-weight: 700">{{ m.q }}</span><span style="display: block; font-size: 14px; color: #4A606A">{{ m.a }}</span></button>
+</sc-for>
+</div>
+</div>
+</section>
+
+<footer style="background: #1F3A46; color: #D5E3E5">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 28px; max-width: 1200px; margin: 0 auto; padding: 28px 24px; box-sizing: border-box; font-size: 15px"><span style="margin-right: auto; color: #FFFFFF; font-weight: 700">MJ Anatomy</span><span>來源與授權 Source and credits</span><span>回報錯誤 Report an error</span></div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2010}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { id: 'thorax' }; }
+  renderVals() {
+    const data = [
+      ['head', '頭', 'Head', '從腦、眼睛到顏面肌肉，看十二對腦神經往哪裡走。'],
+      ['neck', '頸', 'Neck', '分清楚頸部三角，找到頸動脈、內頸靜脈和迷走神經。'],
+      ['thorax', '胸腔', 'Thorax', '心臟和肺怎麼排列？從大血管開始，一層一層看進去。'],
+      ['abdomen', '腹部', 'Abdomen', '認識肝、胃、腸的位置，再追蹤供應它們的血管。'],
+      ['pelvis', '骨盆與會陰', 'Pelvis and perineum', '把骨盆底肌肉和器官放在一起看，位置更好記。'],
+      ['arm', '上肢', 'Upper limb', '從臂神經叢到指尖，看每條神經控制哪些肌肉。'],
+      ['leg', '下肢', 'Lower limb', '沿著股動脈往下走，認識大腿、小腿和足部。']
+    ];
+    const o = {}, pick = {};
+    const regions = data.map(([id, zh, en, text]) => {
+      const on = id === this.state.id;
+      o[id] = on ? 1 : 0.5;
+      pick[id] = () => this.setState({ id });
+      return { id, zh, en, text, on, pick: pick[id], bg: on ? '#1F3A46' : '#FFFFFF', fg: on ? '#FFFFFF' : '#1F3A46' };
+    });
+    const moments = [
+      ['深吸一口氣', '橫膈與肋間肌'], ['吞下一口水', '咽部肌肉與食道'],
+      ['膝蓋被敲一下', '股四頭肌與股神經'], ['聽到一個聲音', '聽小骨與耳蝸'],
+      ['眼睛往旁邊看', '外直肌與內直肌'], ['握緊拳頭', '前臂屈肌與正中神經'],
+      ['心臟跳一下', '竇房結到心室'], ['踮起腳尖', '腓腸肌與比目魚肌']
+    ].map(([q, a]) => ({ q, a }));
+    return { o, pick, regions, moments, cur: regions.find((r) => r.on) };
+  }
+}
+</script>
+</body>
+</html>

@@ -168,7 +168,8 @@ for(let i=0;i<atlas.parts.length;i++){
   const srcPos=new Float32Array(s.buffer.slice(s.byteOffset+before.positions,s.byteOffset+before.positions+before.vertexCount*12)),srcNrm=new Int16Array(s.buffer.slice(s.byteOffset+before.normals,s.byteOffset+before.normals+before.vertexCount*6)),srcIdx=new Uint32Array(s.buffer.slice(s.byteOffset+before.indices,s.byteOffset+before.indices+before.indexCount*4));
   const pos=positionsOf(d,after),nrm=normalsOf(d,after),idx=indicesOf(d,after);
   assert.deepEqual(Array.from(idx),Array.from(srcIdx),`${before.name}: unchanged indices`);
-  const tol=after.pq?Math.max(after.pq[3],after.pq[4],after.pq[5])*.5000001+3e-7:0;
+  // a part whose coincident faces were moved apart (scripts/lib/coincident-offset.mjs) may differ from its source by the offsets: at most three steps of 0.2 mm for each of two partners, 1.3 mm in all
+  const tol=(after.pq?Math.max(after.pq[3],after.pq[4],after.pq[5])*.5000001+3e-7:0)+(after.coincidentOffset?.0013:0);
   for(let v=0;v<pos.length;v++)if(Math.abs(pos[v]-srcPos[v])>tol)assert.fail(`${before.name}: position ${v} off by ${Math.abs(pos[v]-srcPos[v])} m`);
   for(let v=0;v<nrm.length;v+=3){const la=Math.hypot(srcNrm[v],srcNrm[v+1],srcNrm[v+2]);if(la<1)continue;const lb=Math.hypot(nrm[v],nrm[v+1],nrm[v+2])||1,ang=Math.acos(Math.min(1,(srcNrm[v]*nrm[v]+srcNrm[v+1]*nrm[v+1]+srcNrm[v+2]*nrm[v+2])/(la*lb)))*180/Math.PI;if(ang>.01)assert.fail(`${before.name}: normal ${v/3} off by ${ang.toFixed(4)}°`);}
  }
