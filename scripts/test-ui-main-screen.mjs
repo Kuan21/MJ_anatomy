@@ -12,7 +12,7 @@ assert.ok(rail.includes('rail-more') && rail.indexOf("['view','體位']") >= 0 &
 const foxSrc = fs.readFileSync('app/fox-loader.tsx', 'utf8');
 assert.match(foxSrc, /getItem\(PREF_KEY\)==='on'/, 'the desk fox is off by default; it shows by default only while loading');
 const top = page.slice(page.indexOf('<nav className="top-actions"'), page.indexOf('</nav>', page.indexOf('<nav className="top-actions"')));
-assert.equal((top.match(/className="top-link/g) ?? []).length, 4, 'four entrances: 學習, 我要溫, Quiz, 模擬考試');
+assert.equal((top.match(/className="top-link/g) ?? []).length, 4, 'four entrances: 學習, 複習, Quiz, 模擬考試');
 assert.ok(top.includes('搜尋構造'), 'and the search');
 // left panel: six main switches in front, no counts; the rest under 更多顯示選項
 assert.match(page, /MAIN_SYSTEMS:string\[\]=\['skeletal','muscular','arterial','venous','nervous'\]/, 'the main systems: 骨骼、肌肉、動脈、靜脈、神經 (+ 器官)');

@@ -1,4 +1,4 @@
-// 我要溫: the review list is the union of the mistake lists the Quiz, the lessons and the mock exam keep; reading it never changes them, a group's round is exactly the structures of that group,
+// 複習: the review list is the union of the mistake lists the Quiz, the lessons and the mock exam keep; reading it never changes them, a group's round is exactly the structures of that group,
 // and a structure answered correctly leaves only its own list entry (no answer record is lost).
 import assert from 'node:assert/strict';
 import {quizModule} from './quiz-modules.mjs';
@@ -49,7 +49,7 @@ assert.deepEqual(byLesson.map(g => [g.id, g.label, g.structures.map(x => x.id)])
 assert.deepEqual(R.reviewRound(structures, sections, ['a', 'c'], 'bone-1', [lesson('bone-1', '顱骨', ['a'])]).map(x => x.id), ['a']);
 // a structure that is only drawn in a part (viewOnly) is not listed there
 assert.deepEqual(R.groupReview([{id: 'v', name: 'v', sections: ['gut'], viewOnly: true}, s('a', ['gut'])], sections, ['v', 'a']).flatMap(g => g.structures.map(x => x.id)), ['a']);
-// the address of 「只溫這組」
+// the address of 「只複習這組」
 assert.equal(R.reviewStartHash('abdomen', 'gut'), '#/learn/abdomen?review=gut'); assert.equal(R.reviewGroupOf('#/learn/abdomen?review=gut'), 'gut'); assert.equal(R.reviewGroupOf('#/learn/abdomen'), null);
 assert.equal(R.REVIEW_HASH, '#/review');
 console.log('review hub passed: union of every level, read-only, group rounds, solved structures leave only their own entry');

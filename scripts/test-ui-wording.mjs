@@ -6,9 +6,9 @@ const page = read('app/page.tsx'), nav = read('app/quiz/mode-nav.tsx'), review =
 // the main page hint names the toolbar button that really exists
 assert.match(page, /不在目前視野，按「對準」查看/); assert.ok(!page.includes('按「Focus 放大」'), 'the main page has no button called Focus 放大');
 assert.match(read('app/selection-toolbar.tsx'), /zh:'對準'/);
-// 我要溫 / 學習記錄: one name each
-assert.match(nav, />我要溫</); assert.match(nav, />學習記錄</); assert.ok(!/>記錄</.test(nav), 'the records tab is 學習記錄');
-assert.match(review, /quiz-header-tag">我要溫</); assert.ok(!review.includes('只溫不會的') && !review.includes('REVIEW'), 'one name: 我要溫');
+// 複習 / 學習記錄: one name each
+assert.match(nav, />複習</); assert.match(nav, />學習記錄</); assert.ok(!/>記錄</.test(nav), 'the records tab is 學習記錄');
+assert.match(review, /quiz-header-tag">複習</); assert.ok(!review.includes('只複習不會的') && !review.includes('REVIEW'), 'one name: 複習');
 assert.match(records, /quiz-header-tag">學習記錄</); assert.ok(!records.includes('YOUR RECORDS'));
 // the mock exam says what it does, not 最高難度
 assert.ok(!exam.includes('最高難度') && !nav.includes('最高難度'), 'no 最高難度'); assert.match(exam, /quiz-header-tag">倒數計時</);
