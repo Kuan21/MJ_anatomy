@@ -7,7 +7,7 @@ export type DetailGroup = {id: string; zh: string; en: string; cards: DetailCard
 /** The detail modes grouped by body part. A new detail mode is added to the group it belongs to (the test `test-detail-hub` fails when an organ page has no card). */
 export const DETAIL_GROUPS: DetailGroup[] = [
   {id: 'head-neck', zh: '頭頸', en: 'Head and neck', cards: [
-    {id: 'brain', organ: 'brain', zh: '腦', en: 'Brain', note: '腦各部與腦神經'},
+    {id: 'brain', organ: 'brain', zh: '腦', en: 'Brain', note: '腦各部、CSF 流向、Willis 環血流、十二對腦神經動畫'},
     {id: 'eye', organ: 'eye', zh: '眼', en: 'Eye', note: '眼球、眼眶與眼外肌'},
     {id: 'ear', organ: 'ear', zh: '耳', en: 'Ear', note: '外耳、中耳與內耳'},
     {id: 'swallow', href: '#/animation/swallow', zh: '吞嚥', en: 'Swallowing', note: '吞嚥的動作順序'},

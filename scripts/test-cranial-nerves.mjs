@@ -104,7 +104,7 @@ const main = fs.readFileSync(path.join(root, 'web/main.tsx'), 'utf8'), page = fs
 const brain = fs.readFileSync(path.join(root, 'app/organ/brain.tsx'), 'utf8');
 assert.ok(/lazy\(\(\) => import\('\.\.\/cranial-nerves\/cn-animation'\)\)/.test(brain) && main.includes("'#/animation/cranial-nerves'"), 'the animation is loaded only when opened; the old address stays');
 assert.ok(!page.includes('>腦神經</Button>'), 'no cranial nerves button among the organ buttons of the atlas');
-assert.ok(brain.includes('cranial-nerves/cn-animation') && brain.includes('腦神經｜Cranial nerves') && /cranialView/.test(brain), 'the brain mode has the cranial nerves entry next to CSF and Willis');
+assert.ok(brain.includes('cranial-nerves/cn-animation') && brain.includes('腦神經動畫｜Cranial nerves animation') && /cranialView/.test(brain), 'the brain mode has the cranial nerves entry next to CSF and Willis');
 assert.ok(/page === '#\/animation\/cranial-nerves' \? <BrainDetail initialCranial\/>/.test(main), 'the old address opens the brain mode on the cranial nerves');
 
 console.log(`cranial nerves animation: ${NERVE_COUNT} nerves, ${texts.length} texts, every nerve on both sides, ${nerveChunks.size} nerve packages (${(nerveBytes / 1e6).toFixed(1)} MB), ${sources.length} source files checked`);
