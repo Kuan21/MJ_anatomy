@@ -67,3 +67,10 @@
 @keyframes home-fade{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.home-heart,.home-transit>img{animation:none}.home-transit{animation-duration:.01s}}
 @media (max-width:640px){.home-head nav{gap:0 14px}.home-card h2{font-size:28px}.home-fox{margin-right:-50px}}
+
+/* 小狐狸：書桌只給 ≥768 px；手機只露出耳朵（fox-ears.webp，三格各 256 px：原位、左耳、右耳） */
+.home-ears{display:none}
+@media (max-width:767px){
+ .home-cont .home-fox,.home-transit-load .home-fox{display:none}
+ .home-ears{display:block;position:fixed;right:14px;bottom:0;width:99.7px;height:44px;border:0;padding:0;background-color:transparent;background-repeat:no-repeat;background-size:299px 44px;z-index:5}
+}
