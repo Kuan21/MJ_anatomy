@@ -788,3 +788,18 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .exam-challenge[aria-pressed="true"] b::before{content:"✓ "}
 .exam-challenge-result{margin:6px 0 10px;font-size:14px}
 .exam-challenge-result[data-record="true"]{color:#1d6b4a;font-weight:600}
+
+/* Quiz 設定頁：快速開始 10 題，其餘設定收進「進階設定」 */
+.quiz-app .quiz-quick-start{width:min(100%,560px);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;margin:0 0 14px;border-color:#8fb7dd;background:#f3f8fd}
+.quiz-quick-start>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.quiz-quick-start b{font-size:17px}
+.quiz-quick-start small{font-size:11px;color:var(--quiz-muted);letter-spacing:.5px}
+.quiz-quick-start em{font-style:normal;font-size:12px;color:var(--quiz-muted);margin-top:4px}
+.quiz-quick-start .quiz-primary{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none}
+.quiz-advanced>summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 4px;cursor:pointer;list-style:none;color:var(--quiz-ink)}
+.quiz-advanced>summary::-webkit-details-marker{display:none}
+.quiz-advanced>summary svg{transition:transform .15s}
+.quiz-advanced[open]>summary svg{transform:rotate(90deg)}
+.quiz-advanced>summary small{font-size:11px;color:var(--quiz-muted)}
+.quiz-advanced>summary em{font-style:normal;font-size:12px;color:var(--quiz-muted);margin-left:6px}
+@media(max-width:700px){.quiz-app .quiz-quick-start{flex-direction:column;align-items:stretch}.quiz-quick-start .quiz-primary{justify-content:center}}

@@ -1,5 +1,5 @@
 import {useEffect, useMemo, useState} from 'react';
-import {AlertCircle, ArrowLeft, ArrowRight, Check, Target} from 'lucide-react';
+import {AlertCircle, ArrowLeft, ArrowRight, Check, ChevronRight, Target, Zap} from 'lucide-react';
 import {EXTENDED_NOTE, QUIZ_CATEGORIES, QUIZ_REGIONS, categoryOf, orderedRegions, questionPool, type QuizCategory, type QuizRegionId, type QuizSide} from './catalogue';
 import {COUNT_CHOICES, MAX_COUNT, loadSetup, planOf, poolFor, saveSetup, savePlan, settingsFor, type QuizSetup} from './setup';
 import {ModeNav} from './mode-nav';
@@ -15,6 +15,7 @@ import './quiz.css';
 export default function QuizSetupPage() {
   const [setup, setSetup] = useState<QuizSetup>(() => loadSetup()), [open, setOpen] = useState<string[]>([]), [custom, setCustom] = useState('');
   const [letters, setLetters] = useLetterSettings();
+  const [quick, setQuick] = useState(false), [advanced, setAdvanced] = useState(false);
   useEffect(() => {document.title = 'Quiz · MJ Anatomy';}, []);
   useEffect(() => {saveSetup(setup);}, [setup]);
   const regions = orderedRegions(), chosen = regions.map(r => r.id).filter(id => setup.regions[id]);
@@ -36,6 +37,17 @@ export default function QuizSetupPage() {
     if (!plan.blocks.length) return;
     savePlan(plan); location.hash = '#/quiz/run';
   };
+  // 快速開始 10 題: the remembered setup with 10 questions (the first region when none is remembered, 看名稱找結構 when none was chosen); the quiz starts as soon as the question bank is ready
+  const quickStart = () => {
+    setSetup(s => ({...s, count: 10, categories: s.categories.length ? s.categories : QUIZ_CATEGORIES.map(c => c.id), regions: Object.keys(s.regions).length ? s.regions : {[regions[0].id]: ['all']}}));
+    setCustom(''); setQuick(true);
+  };
+  useEffect(() => {
+    if (!quick || waiting) return;
+    setQuick(false);
+    if (total && setup.categories.length) start();
+    else setAdvanced(true);   // nothing to ask with these settings: show them instead of doing nothing
+  }, [quick, waiting, total]); // eslint-disable-line react-hooks/exhaustive-deps
   const setCount = (v: number | 'all') => {update({count: v}); setCustom('');};
   /** Side choices only matter when a chosen region has paired structures; only the chosen kinds of structure count (a stomach's organ and vessels are midline). Shown while the data is still loading. */
   const sided = waiting || !chosen.length || chosen.some(id => !loaded[id] || loaded[id]!.structures.some(s => s.side !== 'midline' && setup.categories.includes(categoryOf(s))));
@@ -53,6 +65,13 @@ export default function QuizSetupPage() {
         <p>左邊選怎樣考，右邊選考哪裡：可以同時選多個區域、區段與多種構造，題目由選好的範圍隨機抽出、不重複。作答沒有提示，隨時可以提早結束，做過的題目照樣計分。</p>
         <p className="quiz-scope">還沒學過這個區域？先到<a href="#/learn">學習</a>走一遍關卡，再回來檢測。</p>
       </section>
+      <section className="quiz-quick-start quiz-setup-card" aria-label="快速開始">
+        <span><b lang="zh-Hant">快速開始 10 題</b><small lang="en">Quick start: 10 questions</small>
+          <em>{Object.keys(setup.regions).length ? `用上次的範圍：${chosen.map(id => QUIZ_REGIONS[id].label).join('、')}` : `從「${regions[0]?.label ?? ''}」開始`} · {setup.level === 3 ? '看結構寫名稱' : '看名稱找結構'}</em></span>
+        <button type="button" data-slot="quiz-button" className="quiz-primary" data-action="quick-start" disabled={quick || !regions.length} onClick={quickStart}><Zap size={16}/>{quick ? '準備題庫…' : '開始'}</button>
+      </section>
+      <details className="quiz-advanced" open={advanced} onToggle={e => setAdvanced((e.currentTarget as HTMLDetailsElement).open)}>
+      <summary><ChevronRight size={15}/><b lang="zh-Hant">進階設定</b><small lang="en">Advanced settings</small><em>作答方式、範圍、內容類型、題數</em></summary>
       <div className="quiz-setup-split">
         <div className="quiz-setup-options" aria-label="作答設定">
         <fieldset><legend><b>01</b> 作答方式</legend>
@@ -95,6 +114,7 @@ export default function QuizSetupPage() {
           <button data-slot="quiz-button" className="quiz-primary" disabled={!total || waiting || !setup.categories.length} onClick={start}>開始測驗 <ArrowRight size={18}/></button></div>
       </section>
       </div>
+      </details>
     </div>
   </main>;
 }
