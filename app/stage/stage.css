@@ -50,3 +50,12 @@
 /* the selection tools stand above the body-part buttons (and their depth/side row) */
 .stage .sel-toolbar{bottom:calc(150px + env(safe-area-inset-bottom))}
 .stage.stage-whatif .left-workspace{display:none!important}
+/* What if: the explanation card (same place as the info card) */
+.stage-card{position:absolute;z-index:31;right:16px;bottom:96px;width:min(340px,calc(100vw - 32px));max-height:calc(100dvh - 190px);overflow:auto;padding:20px;border-radius:20px;background:#fffffff2;box-shadow:0 2px 14px #1f3a4633;color:#1b2b33;line-height:1.55}
+.stage-card h1{margin:0;font-size:26px;line-height:1.2;font-weight:900}
+.stage-card p{margin:0 0 10px}.stage-card .stage-card-sub{margin:2px 0 10px;color:#4a606a}
+.stage-card dl{margin:0 0 12px}.stage-card dt{font-size:13px;font-weight:700;color:#1f3a46;margin-top:8px}.stage-card dd{margin:2px 0 0}
+.stage-card-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:8px;border:0;border-radius:12px;background:#b23a2e;color:#fff;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
+.stage-card-btn small{font-size:12px;font-weight:500;opacity:.9}
+.stage-card-btn.quiet{background:#e4ecec;color:#1f3a46}
+@media(max-width:767px){.stage-card{left:12px;right:12px;width:auto;bottom:96px;max-height:42dvh}}
