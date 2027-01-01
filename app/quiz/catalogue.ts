@@ -78,7 +78,7 @@ export interface QuizRegionDef {
 }
 const LOWER_SECTIONS: QuizSectionDef[] = [
   {id: 'all', label: '全部下肢', english: 'Lower limb', range: [0, 1.13]},
-  {id: 'hip', label: '臀部・髖', english: 'Gluteal & hip', range: [.75, 1.13]},
+  {id: 'hip', label: '臀區・髖', english: 'Gluteal region & hip', range: [.75, 1.13]},
   {id: 'thigh', label: '大腿', english: 'Thigh', range: [.43, .96]},
   {id: 'knee', label: '膝', english: 'Knee', range: [.34, .58]},
   {id: 'leg', label: '小腿', english: 'Leg', range: [.08, .54]},
@@ -295,12 +295,12 @@ QUIZ_REGIONS['head-neck'] = {
 QUIZ_REGIONS['head-neck'].hidden = true;
 const HEAD_SECTION_IDS = ['all', 'skull', 'face', 'orbit', 'oral', 'nerves', 'vessels'], NECK_SECTION_IDS = ['all', 'cervical', 'neck', 'oral', 'nerves', 'vessels'];
 QUIZ_REGIONS.head = {
-  ...QUIZ_REGIONS['head-neck'], id: 'head', hidden: false, view: {of: 'head-neck', part: 'head'}, label: '頭', english: 'Head', tag: '頭篇', hash: '#/quiz/head',
+  ...QUIZ_REGIONS['head-neck'], id: 'head', hidden: false, view: {of: 'head-neck', part: 'head'}, label: '頭頸・頭', english: 'Head', tag: '頭篇', hash: '#/quiz/head',
   description: ['由顱骨、面部肌肉、眼與眼眶，到口、鼻與頭部的腦神經與血管，在 3D 模型上練習辨認。', '每答一題，立即顯示正確位置與資料卡。'],
   sections: HEAD_NECK_SECTIONS.filter(x => HEAD_SECTION_IDS.includes(x.id)).map(x => x.id === 'all' ? {...x, label: '全部頭', english: 'Head'} : x.id === 'oral' ? {...x, label: '口與鼻', english: 'Mouth and nose'} : x.id === 'nerves' ? {...x, label: '腦神經', english: 'Cranial nerves'} : x.id === 'vessels' ? {...x, label: '頭部血管', english: 'Vessels of the head'} : x),
 };
 QUIZ_REGIONS.neck = {
-  ...QUIZ_REGIONS['head-neck'], id: 'neck', hidden: false, view: {of: 'head-neck', part: 'neck'}, label: '頸', english: 'Neck', tag: '頸篇', hash: '#/quiz/neck',
+  ...QUIZ_REGIONS['head-neck'], id: 'neck', hidden: false, view: {of: 'head-neck', part: 'neck'}, label: '頭頸・頸', english: 'Neck', tag: '頸篇', hash: '#/quiz/neck',
   description: ['由頸椎與舌骨、頸部肌肉、咽與喉，到頸神經與頸部血管，在 3D 模型上練習辨認。', '每答一題，立即顯示正確位置與資料卡。'],
   sections: HEAD_NECK_SECTIONS.filter(x => NECK_SECTION_IDS.includes(x.id)).map(x => x.id === 'all' ? {...x, label: '全部頸', english: 'Neck'} : x.id === 'oral' ? {...x, label: '咽與喉', english: 'Pharynx and larynx'} : x.id === 'nerves' ? {...x, label: '頸部神經', english: 'Nerves of the neck'} : x.id === 'vessels' ? {...x, label: '頸部血管', english: 'Vessels of the neck'} : x),
 };
