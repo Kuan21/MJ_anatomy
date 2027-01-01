@@ -1,6 +1,6 @@
 # 全身血管平順清單
 
-**目前還剩 30 項**：新發現 23 項，已有負責人、進行中 7 項。**已知限制 4 項**（第 6a、8、8b、8f 列）；**暫不處理（可部分修）1 項**（第 8e 列）。這兩類都不計入剩幾項，每日報告另列。另有自動掃描的血管待目視項 215 項（見最後一節）。兩者都清零，才算「血管全部平順」。核對工作階段每天巡查時更新這一行與下表的狀態。
+**目前還剩 31 項**：新發現 23 項，已有負責人、進行中 8 項。**已知限制 3 項**（第 8、8b、8f 列）；**之後再決定做不做 1 項**（第 8e 列，C 級）。這兩類都不計入剩幾項，每日報告另列。另有自動掃描的血管待目視項 215 項（見最後一節）。兩者都清零，才算「血管全部平順」。核對工作階段每天巡查時更新這一行與下表的狀態。
 
 - **最後更新：** 2026-12-31，main `6c8d173a`（#861 已合併）。上一次全區巡查：2026-12-30，main `5f1918f9` 的正式 build。
 - **方法：**
@@ -30,13 +30,13 @@
 | # | 結構 | 位置與現象 | 類別 | 嚴重度 | 截圖 | 建議負責 | 狀態 |
 |---|---|---|---|---|---|---|---|
 | 6 | Axillary artery／vein 腋動脈／靜脈、Brachial artery 肱動脈（左右） | 肩屈曲 150、外展 120 時腋部折成尖角並離開骨骼 | 尖刺、懸空 | A | [屈曲側面](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/b70204d1f381bdf8884b0fd0fd0438e3c440c936/qa-vessels-20261230/shflex150--L-side.png)、[外展腋部](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/b70204d1f381bdf8884b0fd0fd0438e3c440c936/qa-vessels-20261230/shabd120--L-axilla.png) | 肩關節蒙皮 | 進行中 |
-| 6a | Axillary artery 腋動脈（左右），肩外展 180 | 關節盂前方折成 S 形急彎（近端跟鎖骨、遠端跟手臂） | 急彎 | B | 見下方「肩部外展 180° 動脈清單」 | 肩關節蒙皮 | 已知限制（不計入剩幾項） |
+| 6a | Axillary artery 腋動脈（左右），肩外展 180 | 關節盂前方折成 S 形急彎（近端跟鎖骨、遠端跟手臂） | 急彎 | B | 見下方「肩部外展 180° 動脈清單」 | 血管平順 | 進行中（2027-01-01 由已知限制改回：依肩關節蒙皮診斷第 14 節的做法重建，遠端收口與分支收口保持距離、腋／肱重疊至少 13 mm；`check:motion` 不可有新開口；不加例外） |
 | 7 | Clavicular branch of thoraco-acromial artery 胸肩峰動脈鎖骨支（左右） | 貼著鎖骨的部分在擺姿勢後離開鎖骨：肩屈曲 180 約 39 mm、外展 180 約 45 mm（整條跟著肱骨走） | 懸空 | B | — | 肩關節蒙皮 | 進行中（方案待交） |
 | 8 | Thoracodorsal artery／vein 胸背動脈／靜脈（左右） | 肩屈曲 180 時拉長約 14 mm | 扁帶 | B | [屈曲側面](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/b70204d1f381bdf8884b0fd0fd0438e3c440c936/qa-vessels-20261230/shflex150--L-side.png) | 肩關節蒙皮 | 已知限制（不計入剩幾項） |
 | 8b | Pectoral branch of thoraco-acromial artery 胸肩峰動脈胸肌支（左右） | 肩屈曲／外展 180 時在關節盂前方翻成一個大圈，懸在空中（不在肩關節蒙皮第 10 節的名單內） | 懸空 | B | [外展 180 點選](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/86b9934011150273da3870e370919d2361ec5134/qa-shoulder-20261230/pick-pectoral-abd.png)、[外展 180 正面](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/86b9934011150273da3870e370919d2361ec5134/qa-shoulder-20261230/abd180-L-front-sweep.png) | 肩關節蒙皮 | 已知限制（不計入剩幾項） |
 | 8c | Left brachial artery 左肱動脈 | 手放下（靜止）時主幹上有凸起的小圓點，下段有一段疊成兩層 | 小點、粗細台階 | B | [放大第 1、2 格](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cdcf46f10ea4ff411c8ae4e93d66e12f40bc3b70/qa-shoulder-abd180/rest-zoom.png)、[點選](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cdcf46f10ea4ff411c8ae4e93d66e12f40bc3b70/qa-shoulder-abd180/rest-pick-knobLf.png) | 血管平順 | 新 |
 | 8d | Pectoral branch of thoraco-acromial artery 胸肩峰動脈胸肌支（左右），靜止時 | 手放下時沿途有一排三角形鋸齒（與第 8b 列姿勢問題不同，這是靜止就有的） | 三角形 | B | [放大第 3、4 格](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cdcf46f10ea4ff411c8ae4e93d66e12f40bc3b70/qa-shoulder-abd180/rest-zoom.png)、[點選右](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cdcf46f10ea4ff411c8ae4e93d66e12f40bc3b70/qa-shoulder-abd180/rest-pick-barbRb.png)、[點選左](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cdcf46f10ea4ff411c8ae4e93d66e12f40bc3b70/qa-shoulder-abd180/rest-pick-barbLs.png) | 血管平順 | 新 |
-| 8e | Suprascapular artery 肩胛上動脈（我看到左側；肩關節蒙皮分析左右都有） | 肩外展 180 時一段向外伸到空中 | 懸空 | C | [外展 180 標亮第 4 欄](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cdcf46f10ea4ff411c8ae4e93d66e12f40bc3b70/qa-shoulder-abd180/arteries-1.png) | 肩關節蒙皮 | 暫不處理（可部分修，不計入剩幾項） |
+| 8e | Suprascapular artery 肩胛上動脈（我看到左側；肩關節蒙皮分析左右都有） | 肩外展 180 時一段向外伸到空中 | 懸空 | C | [外展 180 標亮第 4 欄](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cdcf46f10ea4ff411c8ae4e93d66e12f40bc3b70/qa-shoulder-abd180/arteries-1.png) | 肩關節蒙皮 | C 級，之後再決定做不做（不計入剩幾項；跟隨骨骼的試作在 `archive/shoulder-suprascapular-trial`） |
 | 8f | Left superior thoracic artery 左胸上動脈 | 肩外展 180 時從腋部斜拉成一條長直線，懸在空中 | 懸空、拉長 | C | [外展 180 標亮第 3 欄](https://raw.githubusercontent.com/Kuan21/MJ_anatomy/cdcf46f10ea4ff411c8ae4e93d66e12f40bc3b70/qa-shoulder-abd180/arteries-2.png) | 肩關節蒙皮 | 已知限制（不計入剩幾項） |
 
 **更正（2026-12-30）：** 第一版第 7、8、9 列依穩定度基準的「脫離」把下列結構也列進來：鎖骨下動脈／靜脈、左頭臂靜脈、右最上肋間動脈、上腔靜脈、副半奇靜脈、旋肱前動脈／靜脈、旋肩胛動脈／靜脈、肩胛上靜脈、胸外側靜脈。
@@ -58,8 +58,8 @@
 | 動脈 | 現象 | 程度 | 清單 |
 |---|---|---|---|
 | 胸肩峰動脈胸肌支（左右） | 關節盂前方一個大圈；上方看是 M 形鋸齒，跨過肋骨 | 重 | 第 8b 列，已知限制 |
-| 腋動脈（左右） | 繞過關節盂前方，折成 S 形急彎；右側是繞肱骨頭的大弧 | 中 | 第 6a 列，已知限制 |
-| 肩胛上動脈（左） | 一段向外伸到空中 | 中 | 第 8e 列，暫不處理（可部分修） |
+| 腋動脈（左右） | 繞過關節盂前方，折成 S 形急彎；右側是繞肱骨頭的大弧 | 中 | 第 6a 列，進行中（2027-01-01 改回） |
+| 肩胛上動脈（左） | 一段向外伸到空中 | 中 | 第 8e 列，C 級，之後再決定做不做 |
 | 胸上動脈（左） | 從腋部斜拉成一條長直線，懸空 | 中 | 第 8f 列，已知限制 |
 | 外胸動脈（左） | 拉直往下，沒有圈或鋸齒 | 輕 | 不列（胸壁血管，舉手時被拉直合理） |
 | 胸肩峰動脈三角肌支、肩峰支、主幹；旋肱前、旋肱後動脈；肩胛下動脈；肱動脈 | 沒有圈或鋸齒 | — | 不需處理 |
@@ -75,9 +75,9 @@
 - **結論：** 因為肱動脈靜止就有小點與台階，這兩條不排到清單最後，第 6 列照舊（姿勢問題，肩關節蒙皮），另加第 8c 列（靜止問題，血管平順）。
 
 **肩關節蒙皮分析結論（總管 2026-12-30 轉達，診斷第 13 節，#878）**
-- **腋動脈 S 形（第 6a 列）：** 已知限制。它的權重近端跟鎖骨、遠端跟手臂，外展 180 時中間一定會折彎。第 6 列（腋動靜脈、肱動脈在屈曲 150、外展 120 的尖角與離骨）照舊進行中。
+- **腋動脈 S 形（第 6a 列）：** 原為已知限制，2027-01-01 總管改回進行中，由血管平順依診斷第 14 節重建。以下是當時的判斷：它的權重近端跟鎖骨、遠端跟手臂，外展 180 時中間一定會折彎。第 6 列（腋動靜脈、肱動脈在屈曲 150、外展 120 的尖角與離骨）照舊進行中。
 - **左胸上動脈（第 8f 列）：** 已知限制。肩關節蒙皮試改過，改了反而更糟。
-- **左右肩胛上動脈（第 8e 列）：** 暫不處理（可部分修）。可以改善約 35%，但價值有限；試作保留在 `archive/shoulder-suprascapular-trial` 分支。不計入剩幾項，每日報告另列。
+- **左右肩胛上動脈（第 8e 列）：** 2027-01-01 改為 C 級，之後再決定做不做（原為暫不處理，可部分修）。可以改善約 35%，但價值有限；試作保留在 `archive/shoulder-suprascapular-trial` 分支。不計入剩幾項，每日報告另列。
 
 **已知限制（總管 2026-12-30 決定）：** 有兩列：第 8 列胸背動脈、胸背靜脈（左右共 4 條），肩屈曲 180 時末端離主幹約 14 mm；第 8b 列胸肩峰動脈胸肌支（左右），外展 180 時翻成大圈。胸肌支全長約 135 mm，屈曲 180 時兩端直線距離只剩約 25 mm，整條被擠成一團。
 - **原因：** 這兩類血管近端跟著肱骨、遠端留在胸壁，所以舉手時一定會被拉長或擠壓（胸背血管在解剖上本來就會被拉長約 1.7 倍）。肩關節蒙皮試過改主幹權重，量起來都更差（邊長變成原來的 4.5 至 35 倍），也會破壞頂點與穩定度檢查。
