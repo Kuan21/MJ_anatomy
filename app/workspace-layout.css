@@ -502,3 +502,17 @@
  .right-workspace.mobile-motion-open .right-tool-rail button{flex:0 0 auto;min-width:72px;padding:8px 14px}
  .right-workspace.mobile-motion-open .rail-more-body{flex-direction:row;flex-wrap:wrap}
 }
+
+/* 上方入口（學習、複習、Quiz、模擬考試）的中英雙語標籤：英文在上、中文在下。前面幾段規則把連結裡的 span 設成 inline 或 none，這裡用更高的選擇器把它們改回堆疊。 */
+nav.top-actions>a.top-link.quiz-link{width:auto;min-width:44px;padding:0 12px;gap:8px}
+nav.top-actions>a.top-link.quiz-link .nav-stack{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;line-height:1.15;text-align:left}
+nav.top-actions>a.top-link.quiz-link .nav-stack .nav-en{display:block;font-size:13px;font-weight:650}
+nav.top-actions>a.top-link.quiz-link .nav-stack .nav-zh{display:block;font-size:11px;font-weight:500}
+@media(max-width:767px){
+ nav.top-actions{max-width:calc(100vw - 24px);flex-wrap:nowrap}
+ nav.top-actions>a.top-link.quiz-link,nav.top-actions>a.top-link.quiz-link.exam-link{flex:1 1 0;width:auto;min-width:0;padding:0 4px}
+ nav.top-actions>a.top-link.quiz-link>svg{display:none}
+ nav.top-actions>a.top-link.quiz-link .nav-stack{align-items:center;text-align:center}
+ nav.top-actions>a.top-link.quiz-link .nav-stack .nav-en{font-size:11.5px}
+ nav.top-actions>a.top-link.quiz-link .nav-stack .nav-zh{font-size:10px}
+}
