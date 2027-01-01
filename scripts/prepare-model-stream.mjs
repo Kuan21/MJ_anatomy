@@ -13,6 +13,7 @@ import {buildSuperiorEpigastricVeins} from './vessel-tubes/epigastric-vein-tubes
 import {addEpigastricRoot} from './vessel-tubes/epigastric-root.mjs';
 import {buildUpperSingleTubes} from './vessel-tubes/upper-single-tubes.mjs';
 import {TriGrid} from './lib/stability-geom.mjs';
+import {dropSpecks} from './mesh-cleanup/mesh-cleanup.mjs';
 import {LARYNX_REPAIR,repairSheet,repairPasses} from './lib/larynx-repair.mjs';
 import {quizModule} from './quiz-modules.mjs';
 import {planCuts} from './lib/tendon-set.mjs';
@@ -47,6 +48,7 @@ const legVeinTubes=buildLegVeinTubes();
 const upperTrunkTubes=buildUpperSingleTubes();   // upper-limb arteries (ids in scripts/vessel-tubes/upper-artery-ids.json) and the palmar arches: one continuous tube each (see scripts/vessel-tubes/upper-single-tubes.mjs)
 const epiVeinTubes=buildSuperiorEpigastricVeins();   // kept apart from legTubes: work/leg-artery-paths.json (an input of the paokao step) lists only the leg tubes
 const RESWEEP_VESSELS=/^(?:Left|Right) (?:(?:superior|inferior) gluteal|internal pudendal) vein$|^(?:Left|Right) superficial epigastric artery$/;let resweptParts=0;const resweepEnds={},resweepTapers={};
+const SPECK_SYSTEMS=new Set(['digestive','respiratory','urinary','reproductive','endocrine','lymphatic','integumentary','cardiac','sensory']);let speckPieces=0,speckTriangles=0;
 const unshaped=[],roundedTips=[];let repairedLarynx=0,smoothedParts=0,triangles=0,shapedTapers=0,shapedFlares=0;const skippedParts=[];
 const dir=new URL('../public/models/',import.meta.url),out=new URL('stream/',dir);
 fs.mkdirSync(out,{recursive:true});
@@ -131,6 +133,12 @@ for(const part of atlas.parts){
    positions=Buffer.from(f32.buffer);normals=Buffer.from(n16.buffer);part.bounds=boundsOf(f32);part.tipsShaped=true;shapedTapers+=moved.applied.tapers;for(const t of moved.applied.done)roundedTips.push([t.id,t.row.at]);for(const t of moved.applied.missed)unshaped.push(tipKey(t.row));shapedFlares+=moved.applied.flares;
   }
  }
+ // stray specks of the organs (2026-12: mesh cleanup, scripts/mesh-cleanup/mesh-cleanup.mjs): tiny loose pieces and floating triangles are dropped, every other vertex and triangle stays as it is
+ if(SPECK_SYSTEMS.has(part.system)&&part.kind!=='landmark'&&!/eyebrow|hair|eyelash/i.test(part.name)){
+  const v32=new Float32Array(positions.buffer.slice(positions.byteOffset,positions.byteOffset+positions.length)),i32=new Uint32Array(indices.buffer.slice(indices.byteOffset,indices.byteOffset+indices.length));
+  const d=dropSpecks(v32,i32);
+  if(d.dropped.pieces){indices=Buffer.from(d.indices.buffer);part.indexCount=d.indices.length;part.specksDropped=d.dropped.pieces;speckPieces+=d.dropped.pieces;speckTriangles+=d.dropped.tris;}
+ }
  triangles+=part.indexCount/3;
  // Bug Audit P2-01, compact encoding (decoded by app/stream-geometry.ts and scripts/lib/stream-geometry.mjs):
  // indices as Uint16 (every part has at most 65 535 vertices), normals as octahedral Int16 pairs, positions quantised to Uint16 on the part's box
@@ -146,6 +154,7 @@ const manifest=Buffer.from(JSON.stringify(atlas));
 fs.writeFileSync(new URL('atlas-stream.json',dir),manifest);fs.writeFileSync(new URL('atlas-stream.json.gz',dir),gzipSync(manifest,{level:9}));
 if(skippedParts.length)console.log(`Left unsmoothed (surface would move more than 1.5 mm): ${skippedParts.join(', ')}`);
 console.log(`${cutMuscles} muscle parts end at their musculotendinous junction (tendon parts are added by prepare-paokao); ${reshapedMuscles} muscle parts have a repaired shape (scripts/lib/muscle-reshape.mjs).`);
+console.log(`${speckPieces} stray specks (${speckTriangles} triangles) dropped from organs (scripts/mesh-cleanup/mesh-cleanup.mjs).`);
 console.log(`${repairedLarynx} laryngeal sheets repaired (scripts/lib/larynx-repair.mjs).`);
 console.log(`${exactParts} parts keep exact Float32 positions (motion data fitted to the source mesh).`);
 { // ends that are rounded in their own mesh, and candidates that are no end at all: the adjacent-segment analysis (scripts/lib/vessel-segments.mjs) leaves them out like the tapered cones it used to skip
