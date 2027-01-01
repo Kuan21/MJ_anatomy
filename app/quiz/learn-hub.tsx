@@ -1,7 +1,7 @@
 import {useEffect, useMemo} from 'react';
-import {ArrowLeft, ChevronRight, GraduationCap} from 'lucide-react';
+import {ArrowLeft, ArrowRight, ChevronRight, GraduationCap} from 'lucide-react';
 import {learnHashOf, orderedRegions} from './catalogue';
-import {loadProgress} from './learn-progress';
+import {loadProgress, loadVisit} from './learn-progress';
 import {badgeName, loadBadgeSummary} from './badges';
 import {ModeNav} from './mode-nav';
 import {RegionGroups} from './setup-parts';
@@ -13,6 +13,8 @@ export default function LearnHub() {
   const regions = orderedRegions();
   const cleared = useMemo(() => Object.fromEntries(regions.map(r => [r.id, Object.values(loadProgress(r.id)).filter(p => p.passed).length])), []); // eslint-disable-line react-hooks/exhaustive-deps
   const badges = useMemo(() => Object.fromEntries(regions.map(r => [r.id, loadBadgeSummary(r.id)])), []); // eslint-disable-line react-hooks/exhaustive-deps
+  // 「繼續上次」: back into the lesson opened last; with no record, 「從這裡開始」: the first open lesson of the first region
+  const visit = useMemo(() => loadVisit(), []), visited = visit ? regions.find(r => r.id === visit.region) : undefined, first = regions[0];
   const card = (r: typeof regions[number]) => <a key={r.id} className="quiz-hub-card" href={learnHashOf(r.id)} data-part={r.id}>
     <span className="quiz-hub-text"><b>{r.label}</b><small>{r.english}</small><em>{cleared[r.id] ? `已過關 ${cleared[r.id]} 關` : '尚未開始'}{badges[r.id] && badges[r.id]!.tier !== 'none' ? <span className="learn-badge-chip" data-badge={badges[r.id]!.tier}>{badgeName(badges[r.id]!.tier)}</span> : null}</em></span><ChevronRight size={18}/>
   </a>;
@@ -23,6 +25,11 @@ export default function LearnHub() {
       <span className="quiz-header-tag">選擇區域</span>
     </header>
     <div className="quiz-hub-content">
+      {(visited || first) && <section className="lesson-card lesson-resume learn-continue" data-continue={visited ? 'resume' : 'start'} aria-label={visited ? '繼續上次' : '從這裡開始'}>
+        <span><b lang="zh-Hant">{visited ? '繼續上次' : '從這裡開始'}</b><small lang="en">{visited ? 'Continue where you left off' : 'Start here'}</small>
+          <em>{visited ? `${visited.label} · ${visit!.zh}` : `${first!.label}：從第一關學起`}</em></span>
+        <a className="quiz-primary" data-slot="quiz-button" data-action={visited ? 'resume' : 'start'} href={`${learnHashOf((visited ?? first!).id)}?continue=1`}>{visited ? '繼續' : '開始'} <ArrowRight size={16}/></a>
+      </section>}
       <section className="quiz-intro quiz-intro-wide quiz-hub-intro">
         <div className="quiz-kicker"><GraduationCap size={15}/> 學習</div>
         <h1 tabIndex={-1}>從哪個區域開始學？</h1>

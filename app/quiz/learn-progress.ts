@@ -77,6 +77,18 @@ export function loadLast(region: string, mode: string, store: Pick<Storage, 'get
 export function saveLast(region: string, mode: string, key: string, store: Pick<Storage, 'setItem'> | null = defaultStoreOf()) {
   try {store?.setItem(LAST(region, mode), key);} catch {/* not remembered */}
 }
+/** 「繼續上次」 on the 學習 entrance: the last lesson opened anywhere (region, map kind, key and its name), so the entrance can lead back to it without loading any region. */
+export interface LearnVisit {region: string; mode: string; key: string; zh: string; en: string; at: number}
+const VISIT = 'mj-learn-visit';
+export function saveVisit(visit: LearnVisit, store: Pick<Storage, 'setItem'> | null = defaultStoreOf()) {
+  try {store?.setItem(VISIT, JSON.stringify(visit));} catch {/* not remembered */}
+}
+export function loadVisit(store: Pick<Storage, 'getItem'> | null = defaultStoreOf()): LearnVisit | null {
+  try {
+    const v = JSON.parse(store?.getItem(VISIT) ?? 'null') as Partial<LearnVisit> | null;
+    return v && typeof v.region === 'string' && typeof v.key === 'string' && typeof v.zh === 'string' ? {region: v.region, mode: String(v.mode ?? ''), key: v.key, zh: v.zh, en: String(v.en ?? ''), at: Number(v.at) || 0} : null;
+  } catch {return null;}
+}
 export function continueLesson<L extends {key: string}>(map: {items: {lesson: L; state: LessonState}[]}[], last: string | null): {lesson: L; state: LessonState} | undefined {
   if (!last) return undefined;
   const flat = map.flatMap(g => g.items), at = flat.findIndex(i => i.lesson.key === last);

@@ -788,3 +788,5 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .exam-challenge[aria-pressed="true"] b::before{content:"✓ "}
 .exam-challenge-result{margin:6px 0 10px;font-size:14px}
 .exam-challenge-result[data-record="true"]{color:#1d6b4a;font-weight:600}
+.quiz-app .learn-continue{margin:0 0 18px}
+.quiz-app .learn-continue .quiz-primary{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none}
