@@ -91,7 +91,7 @@ const srcLoc=new Map(atlas.parts.filter(q=>LINK_FRAGMENTS.has(q.id)||COINCIDENT_
 const meshNow=new Map(),rawMesh=id=>{const op=srcLoc.get(id),os=originals[op.chunk];return{positions:new Float32Array(os.buffer.slice(os.byteOffset+op.positions,os.byteOffset+op.positions+op.vertexCount*12)),indices:new Uint32Array(os.buffer.slice(os.byteOffset+op.indices,os.byteOffset+op.indices+op.indexCount*4)),normals:new Int16Array(os.buffer.slice(os.byteOffset+op.normals,os.byteOffset+op.normals+op.vertexCount*6))};},sourceMesh=id=>meshNow.get(id)??rawMesh(id);
 for(const id of LINK_FRAGMENTS){
  if(!srcLoc.has(id)||hashBound.has(id)||hashBound.has(srcLoc.get(id).name)){console.log(`Fragment links: ${id} left as it is`);continue;}
- const m=rawMesh(id),l=linkFragments(m.positions,m.indices);if(!l)continue;
+ const m=rawMesh(id),l=linkFragments(m.positions,m.indices);if(!l)continue;if(l.skipped){console.log(`Fragment links: ${id} left as it is (gaps ${l.skipped.join(', ')} mm: a straight tube over more than 30 mm would cross tissue)`);continue;}
  const positions=new Float32Array(m.positions.length+l.positions.length),indices=new Uint32Array(m.indices.length+l.indices.length),normals=new Int16Array(m.normals.length+l.positions.length);
  positions.set(m.positions);positions.set(l.positions,m.positions.length);indices.set(m.indices);const base=m.positions.length/3;for(let i=0;i<l.indices.length;i++)indices[m.indices.length+i]=l.indices[i]+base;
  normals.set(m.normals);normals.set(packedNormals(l.positions,l.indices),m.normals.length);

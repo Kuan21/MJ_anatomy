@@ -8,6 +8,7 @@ import {tube} from './nerve-schematics.mjs';
 
 export const LINK_FRAGMENTS = new Set(['FJ2025', 'FJ3534', 'FJ3074', 'FJ3075', 'FJ3116', 'FJ3451', 'FJ3473', 'FJ3653']);
 const MIN_GAP = .006;   // pieces closer than this are not loose (the check starts at 8 mm)
+const MAX_GAP = .03;    // a straight tube over a longer stretch would cross tissue the source never had: a vessel with such a gap is left as it is (all or none)
 
 const unit = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); };
 
@@ -19,6 +20,8 @@ export function linkFragments(positions, indices) {
   const pts = verts.map(s => [...s].map(v => [positions[v * 3], positions[v * 3 + 1], positions[v * 3 + 2]]));
   const centre = list => [0, 1, 2].map(a => list.reduce((s, p) => s + p[a], 0) / list.length);
   const tree = new Set([0]), links = []; let W = null;
+  const plan = []; { const t2 = new Set([0]); while (t2.size < pc.pieces.length) { let best = {d: Infinity}; for (let i = 0; i < pc.pieces.length; i++) if (!t2.has(i)) for (const j of t2) for (const a of pts[i]) for (const b of pts[j]) { const d = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]); if (d < best.d) best = {d, i, j}; } t2.add(best.i); plan.push(best.d); } }
+  if (plan.some(d => d > MAX_GAP)) return {skipped: plan.map(d => Math.round(d * 1e3))};
   while (tree.size < pc.pieces.length) {
     let best = {d: Infinity};
     for (let i = 0; i < pc.pieces.length; i++) if (!tree.has(i)) for (const j of tree) for (const a of pts[i]) for (const b of pts[j]) { const d = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]); if (d < best.d) best = {d, i, j, a, b}; }
