@@ -108,9 +108,9 @@
 
 ## 腹部 → 後腹壁（腎、大血管）
 
-220 個網格，79 個名稱；內部視圖中 24 個骨骼半透明。
+219 個網格，79 個名稱；內部視圖中 24 個骨骼半透明。
 
-- **動脈**（22）：Abdominal aorta；Anterior division of renal artery ×13；anterior segmental artery ×2；common iliac artery ×2；Descending aorta；Esophageal branch of inferior phrenic artery；iliolumbar artery ×2；inferior phrenic artery ×17；Inferior segmental branch of renal artery ×4；inferior suprarenal artery ×3；Lumbar artery ×2；Median sacral artery；middle suprarenal artery ×2；ovarian artery ×2；Posterior division of renal artery ×8；Posterior segmental branch of renal artery ×6；renal artery ×2；superior phrenic artery ×2；Superior segmental branch of renal artery ×3；testicular artery ×4；Trunk of renal artery ×2；Ureteric segment of renal artery ×4
+- **動脈**（22）：Abdominal aorta；Anterior division of renal artery ×13；anterior segmental artery ×2；common iliac artery ×2；Descending aorta；Esophageal branch of inferior phrenic artery；iliolumbar artery ×2；inferior phrenic artery ×17；Inferior segmental branch of renal artery ×4；inferior suprarenal artery ×3；Lumbar artery ×2；Median sacral artery；middle suprarenal artery ×2；ovarian artery ×2；Posterior division of renal artery ×7；Posterior segmental branch of renal artery ×6；renal artery ×2；superior phrenic artery ×2；Superior segmental branch of renal artery ×3；testicular artery ×4；Trunk of renal artery ×2；Ureteric segment of renal artery ×4
 - **結締組織**（1）：Aortic hiatus
 - **內分泌**（1）：adrenal gland ×2
 - **淋巴**（1）：Thoracic duct
