@@ -8,6 +8,7 @@ const {correctedPartName} = await quizModule('app/mj-part-regions.ts');
 const atlas = normalizeAtlasSystems(JSON.parse(fs.readFileSync(new URL('../public/models/atlas.json', import.meta.url), 'utf8')));
 const FAMILY = {Muscle: ['muscular', 'cardiac'], Nerve: ['nervous'], Bone: ['skeletal'], Vein: ['venous']};
 const bad = [];
+const VARIATION = JSON.parse(fs.readFileSync(new URL('../app/mj-vessel-variation.json', import.meta.url), 'utf8'));
 for (const p of atlas.parts) {
   const name = correctedPartName(p), card = structureProfile(name, p.system, {...p, name}), family = card.category.match(/^[A-Za-z]+/)?.[0], n = name.toLowerCase();
   const kind = /\b(artery|arteries)\b/.test(n) ? 'arterial' : /\bvein\b/.test(n) ? 'venous' : /\bnerve\b/.test(n) ? 'nervous' : /\bmuscle\b/.test(n) ? 'muscular' : null;
@@ -24,7 +25,9 @@ for (const p of atlas.parts) {
     // a field of the structure's own quiz card text (app/quiz/card-data.ts, the text the main card and the quiz share) is its own, not borrowed: the lumbar plexus card
     // there lists 來源 and 主要分支 (a surface mark never takes that text: app/mj-structure-info.ts isSurfaceMark)
     const own = cardExtraFor(card.name) ?? {};
-    const extra = got.filter(l => !LABELS[card.kind].includes(l) && l !== '模型末端' && !(l in own)), empty = profile.facts.filter(f => !f.valueEn || !f.valueZh).map(f => f.labelZh);
+    // 變異 belongs only on a vessel with a note of its own in app/mj-vessel-variation.json (written by scripts/build-blood-flow.mjs), and must show exactly that note
+    const varies = VARIATION[part.name], shown = profile.facts.find(f => f.labelZh === '變異')?.valueZh, noted = l => l === '變異' && !!varies && shown === varies.zh;
+    const extra = got.filter(l => !LABELS[card.kind].includes(l) && l !== '模型末端' && !(l in own) && !noted(l)), empty = profile.facts.filter(f => !f.valueEn || !f.valueZh).map(f => f.labelZh);
     if (extra.length || empty.length) bad.push(`${part.id} ${card.name} (${card.kind}) has fields ${got.join('／')}${empty.length ? '; empty: ' + empty.join('／') : ''}`);
     if (card.kind === 'landmark' && !(got.includes('所在骨骼') && got.includes('描述'))) bad.push(`${part.id} ${card.name} must show its bone and a description`);
     // a muscle shows all four fields; the 血液供應 field of its own quiz card text may be added (user 2026-12-09), the way `own` fields are accepted above

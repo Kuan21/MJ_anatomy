@@ -22,7 +22,7 @@ import ActiveFilters,{type FilterChip} from './active-filters';
 import {selectOnly,withCameraFocus} from './selection-state';
 import {SelectionToolbar} from './selection-toolbar';
 import {TeachingBar,TeachingLegend} from './teaching-panel';
-import {BloodFlowPanel,useBloodFlow} from './blood-flow/panel';
+import {BloodFlowPanel,BloodFlowControls,isFlowOrgan,useBloodFlow} from './blood-flow/panel';
 import './blood-flow/blood-flow.css';
 import {modeById,resolveGroups,teachingContext,teachingScene} from './teaching-modes';
 import paokaoCards from './mj-paokao.json';
@@ -230,7 +230,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
  // Bronchial tree / pulmonary vessel toggles; moving the opacity slider down switches both on once (unless the person already chose), because the inside is what the see-through lung is for.
  const setLungInnerParts=(next:{bronchi:boolean;vessels:boolean;touched:boolean})=>{setLungInner(next);setState(s=>({...s,...lungParts(lungSide,next,lungLabels,lungMedial,lungImpress,s.visible.includes('skeletal'))}));};
  // The 肺 button is 胸腔 → 肺與胸膜: the same view (and the same focus logic) as choosing it in the region bar. 返回 / ← restores what was shown before.
- const snapshot=()=>regionPrev??{prev:state,topRegion,studySide,rightTool,motionEnabled};
+ const snapshot=()=>regionPrev??{prev:flow.without(state),topRegion,studySide,rightTool,motionEnabled};
  const enterLungView=()=>{if(!atlas||lungView)return;const snap=snapshot();setRegionPrev(snap);setLungView(snap);setMicroAtlas(null);setMotionEdit(false);setMotionEnabled(false);setDetails(false);setPanel(null);setChosen(null);setExternalNerve(null);setSpaceId(null);setSpaceItem(null);setTopRegion('chest');setRegionSub('lung');setStudySide('both');setRightTool(null);setLungSide('both');const inner={bronchi:false,vessels:false,touched:false};setLungInner(inner);setLungLabels(false);setLungMedial(false);setLungImpress(false);aimLungView('both',true,inner,false,{impress:false});};
  const exitLungView=()=>{const v=lungView;if(!v)return;setLungView(null);setLungMedial(false);setLungImpress(false);setRegionPrev(null);setRegionSub(undefined);setTopRegion(v.topRegion);setStudySide(v.studySide);setRightTool(v.rightTool);setMotionEnabled(v.motionEnabled);setState(s=>({...v.prev,reset:v.prev.cameraFocusParts?s.reset:s.reset+1,cameraFocusNonce:v.prev.cameraFocusParts?(s.cameraFocusNonce??0)+1:v.prev.cameraFocusNonce}));};
  const toggleOrganRow=(id:SystemId)=>setState(v=>{const keys=(SEROUS_OF[id]??[]).map(l=>l.key) as string[],on=v.visible.includes(id);const base:SceneState={...v,isolate:false,selected:[],visible:on?v.visible.filter(x=>x!==id):[...v.visible,id]};return keys.length?setSerousGroup(base,keys,!on&&id!=='respiratory'):base;});
@@ -348,8 +348,6 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
   if(id==='isolate')return commitTool(isolateTool,{explode:0});
   if(id==='context'&&atlas)return commitTool(f=>contextTool(f,ids,atlas.parts.map(p=>p.id)));};
  const runToolRef=useRef(runTool);runToolRef.current=runTool;
- // Blood-flow animation: off by default; the switch appears once a region has checked data (public/models/blood-flow/index.json).
- const flow=useBloodFlow(atlas?.parts,state,setState);
  // Teaching modes (head view): one button recolours the whole head-neck view by system; legend and 3D colours share one table. Leaving restores what was shown before.
  const [teach,setTeach]=useState<TeachingUi|null>(null);const teachSnap=useRef<Pick<SceneState,'visible'|'focusParts'|'fadedParts'|'lungTint'|'selected'|'noJointExtras'>|null>(null);
  const headParts=useMemo(()=>{if(!atlas)return[];const ids=new Set(topRegionParts(atlas.parts,'head')??[]);return atlas.parts.filter(p=>ids.has(p.id));},[atlas]);
@@ -357,7 +355,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
  const teachCtx=useMemo(()=>teach?teachingContext(modeById(teach.mode),teachGroups,headParts):null,[teach?.mode,teachGroups,headParts]);
  useEffect(()=>{if(!teach||!teachCtx)return;const scene=teachingScene(teach,teachGroups,teachCtx);setState(s=>({...s,...scene,isolate:false,depthFilter:'all'}));},[teach,teachGroups,teachCtx]);
  const leaveTeaching=()=>{const snap=teachSnap.current;teachSnap.current=null;setTeach(null);if(snap)setState(s=>({...s,...snap}));};
- const pickTeaching=(id:TeachingModeId|null)=>{if(!id)return leaveTeaching();if(!teach){const s=stateRef.current;teachSnap.current={visible:s.visible,focusParts:s.focusParts,fadedParts:s.fadedParts,lungTint:s.lungTint,selected:s.selected,noJointExtras:s.noJointExtras};setChosen(null);setDetails(false);}setTeach(t=>({mode:id,off:[],left:t?.left??true,right:t?.right??true}));};
+ const pickTeaching=(id:TeachingModeId|null)=>{if(!id)return leaveTeaching();if(!teach){const s=flow.without(stateRef.current);teachSnap.current={visible:s.visible,focusParts:s.focusParts,fadedParts:s.fadedParts,lungTint:s.lungTint,selected:s.selected,noJointExtras:s.noJointExtras};setChosen(null);setDetails(false);}setTeach(t=>({mode:id,off:[],left:t?.left??true,right:t?.right??true}));};
  useEffect(()=>{if(teach&&topRegion!=='head'){teachSnap.current=null;setTeach(null);setState(s=>({...s,noJointExtras:undefined}));}},[topRegion,teach]);
  useEffect(()=>{const key=(e:KeyboardEvent)=>{const t=e.target;if(t instanceof HTMLInputElement||t instanceof HTMLTextAreaElement||t instanceof HTMLSelectElement||(t instanceof HTMLElement&&t.isContentEditable))return;const id=toolForKey(e);if(!id||id==='clear')return;if(escRef.current.panel)return;e.preventDefault();runToolRef.current(id);};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);},[]);
  const restoreHidden=()=>setState(s=>({...s,hiddenParts:[],hiddenNerves:[]}));
@@ -441,10 +439,20 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
  // only on this region's structures. ← restores what was shown before the first region was chosen.
  const regionIndex=useMemo(()=>atlas?buildRegionIndex(atlas.parts):null,[atlas]);
  const regionSets=useMemo(()=>atlas&&regionIndex&&GENERIC_REGIONS.includes(topRegion)&&studySide!=='both'?regionMembers(regionIndex,atlas.parts,topRegion as RegionKey,regionSub,studySide):null,[atlas,regionIndex,topRegion,regionSub,studySide]);
+ // Blood-flow animation: off by default; the choice stands in the panel of a region that has checked data (public/models/blood-flow/index.json), never in the whole-body view.
+ const flowOrgans=useMemo(()=>{if(!atlas||!regionIndex||topRegion==='whole'||topRegion==='organs')return [];const key=topRegion as RegionKey,subs=regionDef(key).subs?.filter(x=>x.id!=='wall')??[undefined],ids=new Set(subs.flatMap(x=>regionMembers(regionIndex,atlas.parts,key,x?.id,'both').focus));return atlas.parts.filter(p=>ids.has(p.id)&&isFlowOrgan(p)).map(p=>p.id);},[atlas,regionIndex,topRegion]);
+ // the nerves of the whole region, whatever depth of it is on screen (as the vessels)
+ const flowNerves=useMemo(()=>{if(!atlas||!regionIndex||topRegion==='whole'||topRegion==='organs')return undefined;const key=topRegion as RegionKey,subs=[undefined,...(regionDef(key).subs?.map(x=>x.id)??[])],ids=new Set(subs.flatMap(x=>regionMembers(regionIndex,atlas.parts,key,x,'both').focus)),filters=subs.map(x=>regionNerveFilter(key,x));return {ids:atlas.parts.filter(p=>p.system==='nervous'&&ids.has(p.id)).map(p=>p.id),filter:(name:string)=>filters.some(f=>!f||f(name))};},[atlas,regionIndex,topRegion]);
+ const flow=useBloodFlow(atlas?.parts,state,setState,{region:teach||microAtlas||lungView?undefined:topRegion,organs:flowOrgans,nerves:flowNerves,settled:progress>=100&&!loadStatus?.busy});
+ // undo and redo keep the see-through parts of the moment: a step from before the flow must not undo the flow, nor one from the flow bring its bones back
+ useEffect(()=>{if(toolHist.current!==EMPTY_HISTORY){toolHist.current=EMPTY_HISTORY;setToolTick(n=>n+1);}},[!!flow.ui]);
+ const [phone,setPhone]=useState(()=>typeof window!=='undefined'&&!!window.matchMedia?.('(max-width:767px)').matches);
+ useEffect(()=>{const q=window.matchMedia?.('(max-width:767px)');if(!q)return;const f=()=>setPhone(q.matches);q.addEventListener('change',f);return()=>q.removeEventListener('change',f);},[]);
+ const flowMoving=state.explode>0||!!state.bodyMotion||!!Object.keys(state.partTransforms??{}).length;
  const applyRegion=(key:RegionKey,sub:string|undefined,side:'both'|Side,changed=true)=>{
   if(!atlas||!regionIndex)return;
   stopMotionAnimation();requestedPose.current=null;
-  const wasLung=!!lungView,snap=regionPrev??{prev:state,topRegion,studySide,rightTool,motionEnabled};
+  const wasLung=!!lungView,snap=regionPrev??{prev:flow.without(state),topRegion,studySide,rightTool,motionEnabled};
   if(topRegion==='whole'&&!regionPrev)setRegionPrev(snap);
   setMicroAtlas(null);setMotionEdit(false);setMotionEnabled(false);setDetails(false);setPanel(null);setChosen(null);setExternalNerve(null);setSpaceId(null);setSpaceItem(null);
   setRegion('whole-body');setDissectionStage(0);setMotionPose(NEUTRAL_POSE);motionPoseRef.current=NEUTRAL_POSE;motionTargetRef.current=NEUTRAL_POSE;
@@ -626,7 +634,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
      return <div className={`system-row ${on?'enabled':''} ${child?'system-child':''} ${child&&!musclesOn?'locked':''}`} key={s.id}><Button variant="ghost" className={`system-name${s.name.length>16?' two-line':''}`} title={`${on?'隱藏':'顯示'}${s.zh}｜${on?'Hide':'Show'} ${s.name.toLowerCase()}${s.id==='connective'?'（腱鞘、腕背伸肌間隔與掌腱膜跟著肌肉，肌肉關閉時不顯示｜Tendon sheaths and the palmar aponeurosis follow their muscle)':''}`}  onClick={()=>{if(!(child&&!musclesOn))toggle(s.id);}}><span className="system-dot" style={{background:s.color}}/><span className="system-en">{s.name}</span><small className="system-zh">{s.zh}</small></Button><Button variant="ghost" className="system-solo" disabled={child&&!musclesOn} title={`只顯示${child?'肌肉與肌腱':s.zh}｜Show only ${child?'muscles with tendons':s.name.toLowerCase()}`} aria-label={`只顯示${child?'肌肉與肌腱':s.zh}`} onClick={()=>setState(v=>({...v,visible:child?['muscular','tendon']:[s.id],depthFilter:'all',isolate:false,selected:[]}))}><Target size={13} aria-hidden="true"/></Button><Switch checked={on} disabled={child&&!musclesOn} onCheckedChange={()=>toggle(s.id)} aria-label={`Show ${s.name.toLowerCase()}`} /></div>;};
  const [moreOpen,setMoreOpen]=useState(false),[railMore,setRailMore]=useState(false),[jointShown,setJointShown]=useState(false);
  return <main className="studio">
-  {microAtlas?<MicroAtlasScene atlasId={microAtlas} onExit={()=>setMicroAtlas(null)}/>:atlas&&<AnatomyScene atlas={atlas} state={{...sceneState,bloodFlow:teach||microAtlas?undefined:flow.scene,inspectorOpen:details&&(selectedParts.length>0||!!externalNerve)}} onSelect={choosePart} onClear={clearSelection} onLabelPick={pickLabel} onSelectNerve={chooseNerve} onSelectionView={setSelView} hoverNames={hoverLabels} onProgress={setProgress} onLoadStatus={setLoadStatus} retryNonce={retryNonce} onError={setError} onJointDrag={nudgeJoint} region={region} focusSide={state.focusParts?studySide:'both'} motionActive={motionEdit&&!!state.focusParts} jointMotionEnabled={motionEnabled} selectedExternalNerve={externalNerve} bodyArea={topRegion} selectionPath/>}
+  {microAtlas?<MicroAtlasScene atlasId={microAtlas} onExit={()=>setMicroAtlas(null)}/>:atlas&&<AnatomyScene atlas={atlas} state={{...sceneState,bloodFlow:teach||microAtlas?undefined:flow.scene,nerveFlow:teach||microAtlas?undefined:flow.nerveScene,inspectorOpen:details&&(selectedParts.length>0||!!externalNerve)}} onSelect={choosePart} onClear={clearSelection} onLabelPick={pickLabel} onSelectNerve={chooseNerve} onSelectionView={setSelView} hoverNames={hoverLabels} onProgress={setProgress} onLoadStatus={setLoadStatus} retryNonce={retryNonce} onError={setError} onJointDrag={nudgeJoint} region={region} focusSide={state.focusParts?studySide:'both'} motionActive={motionEdit&&!!state.focusParts} jointMotionEnabled={motionEnabled} selectedExternalNerve={externalNerve} bodyArea={topRegion} selectionPath/>}
   <div className="vignette"/>
   <header className="identity"><h1><span className="title-text">MJ Anatomy</span></h1></header>
    <nav className="top-actions" aria-label="工具列"><a className="top-link quiz-link learn-link" href="#/learn" aria-label="開啟學習：關卡地圖" title="學習"><BookOpen size={18}/><span>學習</span></a><a className="top-link quiz-link review-link" href="#/review" aria-label="開啟我要溫：只溫不會的構造" title="我要溫：只溫答錯、用過提示或需要重溫的構造"><RotateCcw size={18}/><span>我要溫</span></a><a className="top-link quiz-link" href={quizHref} aria-label="開啟 Quiz，先選擇部位" title="Quiz"><GraduationCap size={18}/><span>Quiz</span></a><a className="top-link quiz-link exam-link" href="#/exam" aria-label="開啟模擬考試" title="模擬考試：倒數計時、順序打散"><ClipboardCheck size={18}/><span>模擬考試</span></a><Button variant="ghost" className={panel==='search'?'active':''} onClick={()=>openPanel('search')} aria-label="搜尋構造"><Search size={18}/><span>Find a structure｜搜尋</span><kbd>/</kbd></Button></nav>
@@ -634,6 +642,8 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
   <aside className={`left-workspace ${panel==='layers'?'mobile-open':''}`}>
   <section className={`layers-panel glass ${panel==='layers'?'mobile-open':''}`} aria-label="Anatomical layers">
    <Button variant="ghost" className="mobile-only close-systems" onClick={()=>setPanel(null)} aria-label="Close systems"><X size={18}/></Button>
+   {/* while the blood flow plays its choices stand at the top with the controls; otherwise they wait under 更多顯示選項 */}
+   {atlas&&flow.ui&&!phone&&<><BloodFlowPanel flow={flow}/><BloodFlowControls flow={flow} parts={atlas.parts} selected={state.selected} sex={state.sex} moving={flowMoving}/></>}
    {teach&&<TeachingLegend ui={teach} groups={teachGroups} onChange={setTeach} onExit={leaveTeaching}/>}
    {!teach&&<div className="system-list">
     {primarySystems.filter(s=>MAIN_SYSTEMS.includes(s.id)).map(renderSystem)}
@@ -670,7 +680,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
       <Button variant="ghost" className="about-link" aria-haspopup="dialog" onClick={()=>{setDetails(false);setPanel(null);setAbout(true);}} aria-label="開啟關於本圖譜與來源" title="關於本圖譜與來源（Source & credits）"><Info size={16}/><span>關於與來源</span></Button>
       <Button variant="ghost" className="mobile-only mobile-tour-again" onClick={()=>{setPanel(null);setWelcome(true);}}>新手導覽</Button>
      </div>
-   {atlas&&!teach&&<BloodFlowPanel flow={flow} parts={atlas.parts} selected={state.selected} sex={state.sex} moving={state.explode>0||!!state.bodyMotion||!!Object.keys(state.partTransforms??{}).length}/>}
+   {atlas&&!teach&&(!flow.ui||phone)&&<BloodFlowPanel flow={flow} onPick={()=>setPanel(null)}/>}
    {topRegion==='head'&&atlas&&<TeachingBar active={teach?.mode??null} onPick={pickTeaching}/>}
      {!teach&&<div className="system-list system-list-more">{primarySystems.filter(s=>!MAIN_SYSTEMS.includes(s.id)).map(renderSystem)}</div>}
      {((state.hiddenParts?.length??0)+(state.hiddenNerves?.length??0))>0&&<details className="hidden-structures"><summary>Hidden structures｜已隱藏 <span>{state.hiddenParts?.length}</span></summary>{breastIds.some(id=>(state.hiddenParts??[]).includes(id))&&<p className="hidden-note">開啟時預設隱藏乳房構造；按「顯示已隱藏」即可顯示。</p>}<div>{(state.hiddenParts??[]).slice(0,24).map(id=>{const hp=profileForPart(id);return <Button variant="ghost" key={id} onClick={()=>restorePart(id)}><span>{hp?.english??parts.get(id)?.name??id}{hp?.chinese&&<small>{hp.chinese}</small>}</span><Undo2 size={13}/></Button>})}</div></details>}
@@ -741,6 +751,7 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
   </aside>
   <Button variant="ghost" className="mobile-only mobile-system-trigger glass" onClick={()=>{setMobileMotionOpen(false);openPanel('layers');}} aria-label="開啟系統面板"><Layers3 size={18}/> Systems｜系統</Button>
   {!microAtlas&&<Button variant="ghost" className="mobile-only mobile-motion-trigger glass" aria-expanded={mobileMotionOpen} aria-controls="motion-workspace" onClick={()=>{setMobileMotionOpen(v=>!v);setPanel(null);setDetails(false);}}>Tools｜工具 <Activity size={18}/></Button>}
+  {atlas&&flow.ui&&phone&&!microAtlas&&panel===null&&!details&&<BloodFlowControls sheet flow={flow} parts={atlas.parts} selected={state.selected} sex={state.sex} moving={flowMoving}/>}
   {!microAtlas&&!error&&<FoxLoader progress={progress} trouble={(loadStatus?.failed.length??0)>0||(atlas?.unavailable?.length??0)>0}/>}
   {!microAtlas&&!error&&<LoadBar progress={progress} failed={loadStatus?.failed??[]} unavailable={atlas?.unavailable??[]} busy={!!loadStatus?.busy} onRetry={()=>setRetryNonce(n=>n+1)}/>}
   {!microAtlas&&error&&<div className="loading glass error" role="alert"><p>{error}</p><Button variant="ghost" onClick={()=>location.reload()}>重新載入檢視器</Button></div>}
