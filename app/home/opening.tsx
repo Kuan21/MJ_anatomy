@@ -57,13 +57,17 @@ export default function Opening({onHome, onSkip}: {onHome: () => void; onSkip: (
     if (img.complete && img.naturalWidth) draw(); else img.addEventListener('load', draw, {once: true});
   }, [egg]);
   const atEnd = t >= 1;
-  const e = t * t * (3 - 2 * t); // 緩入緩出
+  const seg = (a: number, b: number) => {const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x);}; // 緩入緩出
+  const toSection = seg(0, .5), toBone = seg(.5, 1);
+  const muscle = 1 - toSection, section = toSection - toBone, e = toBone;
   return <section className="home-open" ref={box} aria-label="開場">
     <div className="home-open-text"><h1>MJ Anatomy</h1><p>從肌肉到骨骼，<br/>一層一層看人體。</p></div>
     <div className={`home-open-fig${visible ? '' : ' paused'}`}>
       {/* 隱藏彩蛋：停在骨骼後再點一下；沒有任何提示 */}
       <div className="home-open-click" onClick={() => atEnd && setEgg(v => (v === 2 ? 0 : ((v + 1) as 1 | 2)))}>
-        <img className="layer" src={`${BASE}assets/home/open-muscle.webp`} alt="" style={{opacity: egg ? 0 : 1 - e}} decoding="async"/>
+        <img className="layer" src={`${BASE}assets/home/open-muscle.webp`} alt="" style={{opacity: egg ? 0 : muscle}} decoding="async"/>
+        <img className="layer" src={`${BASE}assets/home/open-section.webp`} alt="" style={{opacity: egg ? 0 : section}} decoding="async"/>
+        <img className="layer heart-sec" src={`${BASE}assets/home/open-section-heart.webp`} alt="" style={{opacity: egg ? 0 : section}} decoding="async"/>
         <img className="layer" ref={bone} src={`${BASE}assets/home/open-bone.webp`} alt="人體骨骼與心臟" style={{opacity: egg ? 0 : e}} decoding="async"/>
         <img className="heart-in" src={`${BASE}assets/home/heart.webp`} alt="" style={{opacity: egg ? 0 : Math.max(0, (e - .35) / .65)}} decoding="async"/>
         <canvas ref={canvas} className="layer" aria-hidden="true" style={{opacity: egg ? 1 : 0}}/>
@@ -71,8 +75,9 @@ export default function Opening({onHome, onSkip}: {onHome: () => void; onSkip: (
     </div>
     <div className="home-open-ctl">
       <div className="home-open-slider"><span>肌肉 Muscles</span>
-        <input type="range" min={0} max={100} value={Math.round(t * 100)} aria-label="開場層次：肌肉到骨骼" onChange={ev => {playing.current = false; setEgg(0); setT(Number(ev.target.value) / 100);}}/>
+        <input type="range" min={0} max={100} value={Math.round(t * 100)} aria-label="開場層次：肌肉、半側剖面、骨骼" onChange={ev => {playing.current = false; setEgg(0); setT(Number(ev.target.value) / 100);}}/>
         <span>骨骼 Skeleton</span></div>
+      <p className="home-open-mid">中間：半側剖面 Half section</p>
       <div className="home-row">
         <button type="button" className="home-btn light" onClick={onHome}><b>Home</b><span>往下看首頁</span></button>
         <button type="button" className="home-btn dark" onClick={onSkip}><b>Skip</b><span>直接進入 3D 模型</span></button>

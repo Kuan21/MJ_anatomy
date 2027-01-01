@@ -82,3 +82,7 @@
 .home-open-slider{display:flex;align-items:center;gap:12px;font-size:14px;color:#2f4650;width:min(100%,520px)}
 .home-open-slider input{flex:1;min-height:44px;accent-color:#1f3a46}
 @media (prefers-reduced-motion:reduce){.home-open-click .heart-in{animation:none}}
+.home-open-click .heart-sec{transform-origin:52% 23%;animation:home-beat 1.1s ease-in-out infinite;pointer-events:none}
+.home-open-fig.paused .heart-sec{animation-play-state:paused}
+.home-open-mid{margin:-8px 0 0;font-size:13px;color:#4a606a}
+@media (prefers-reduced-motion:reduce){.home-open-click .heart-sec{animation:none}}
