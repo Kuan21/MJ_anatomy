@@ -4,6 +4,7 @@
 // the lumbar and sacral parts of the sympathetic trunk and the hypogastric plexuses are missing). Every tube starts and ends on the surface of a real structure.
 import {sub, add, mul, unit, len, lerp} from '../lib/paokao-util.mjs';
 import {projection, pointsOf, extremeOf, surfaceSamples, dot} from '../lib/bone-regions.mjs';
+import {chainTubes} from '../lib/tube-chain.mjs';
 
 const SIDES = [{w: 'Right', zh: '右', sx: -1, s: 'r'}, {w: 'Left', zh: '左', sx: 1, s: 'l'}];
 const LUMBAR = ['First', 'Second', 'Third', 'Fourth', 'Fifth'].map(n => `${n} lumbar vertebra`);
@@ -18,6 +19,18 @@ export default function lumbosacralPlexus(U) {
   // the canal (vertebral foramen) of each lumbar vertebra seen from above, and the level of each intervertebral foramen (below the pedicle of vertebra n)
   const canal = LUMBAR.map(v => { const Pj = projection([vb(v)], [0, 1, 0], [0, 0, -1], .0005), h = Pj.holes[0]; return h ? Pj.holeCenter(h, 0) : [0, 0, -.035]; });
   const sacrum = 'Sacrum @male', sTop = vb(sacrum).hi[1];
+  // superior hypogastric plexus (built below), used by the hypogastric nerves too: a flat network on the front of L5, between its two top corners (where the left and
+  // right aortic plexus strands end, scripts/paokao-structures/abdomen-nerves.mjs) and its two lower corners (where it divides into the right and left hypogastric nerves).
+  // Each point lies on the front of the body (the first hit of a ray from in front, so the strands keep their side of the midline) and stands off the bone by its radius
+  // plus 2 mm, which the bone clearance at the end leaves alone, so the strands keep meeting where they are placed.
+  const shpGeom = (() => {
+    const y0 = vb(LUMBAR[4]).lo[1];   // heights are from the bottom of L5 (its body; the mesh's top is the articular processes)
+    const on = (x, dy, r) => { const o = P(x, y0 + dy, .2), hit = U.rayHit(LUMBAR[4], o, [0, 0, -1]); return hit ? add(hit.point, mul(unit(hit.normal), r + .002)) : U.onSurface(LUMBAR[4], P(x, y0 + dy, .02), r + .002); };
+    // the upper three points stand further off (1.8, 1.2 and 0.5 mm more): the anterior longitudinal ligament of the joint model covers the front of L5 there, and with 2 mm
+    // the upper right strand (where the bone slopes, so the standoff along its normal is less in front) and the end of the aortic plexus strand lay behind it in the viewer
+    const side = sx => [on(sx * .0052, .021, .0031), on(sx * .0050, .0165, .0025), on(sx * .0044, .012, .0018), on(sx * .0042, .0078, .0013), on(sx * .0046, .004, .0013)];
+    return {side, on, lower: sx => side(sx)[4], aboveLower: sx => side(sx)[3]};
+  })();
   // the level of the spinal ganglia of the atlas (L1–L3, in their intervertebral foramina), continued down at the same spacing for L4 and L5
   const gang = pointsOf(U.mesh('Spinal ganglion.l')).filter(p => p[1] < 1.15 && p[1] > 1.05), levels = [];
   for (const p of gang.sort((a, b) => b[1] - a[1])) { const l = levels.find(l => Math.abs(l.y - p[1]) < .012); if (l) { l.n++; l.y += (p[1] - l.y) / l.n; } else levels.push({y: p[1], n: 1}); }
@@ -138,9 +151,10 @@ export default function lumbosacralPlexus(U) {
     // ---------- hypogastric nerve and inferior hypogastric (pelvic) plexus, pelvic splanchnic nerves
     const re = 'Rectum', R = U.mesh(re), rc = mul(add(R.lo, R.hi), .5);
     const ihpC = U.onSurface(re, P(sx * .03, rc[1] - .005, rc[2]), .004);
-    const shpC = U.onSurface(LUMBAR[4], P(sx * .004, vb(LUMBAR[4]).lo[1] + .006, .02), .003);
-    const hyp = [shpC, U.onSurface(sacrum, P(sx * .016, sTop - .03, -.02), .006), lerp(U.onSurface(sacrum, P(sx * .018, sTop - .055, -.03), .008), ihpC, .5), ihpC];
-    tubeSpec(`${S.w} hypogastric nerve`, `${S.zh}下腹神經`, [{pts: hyp, r: [.0013, .0012], samples: 30}], nerveCard(['From the superior hypogastric plexus in front of L5', '由 L5 前方的上腹下神經叢發出'], ['Descends into the pelvis in front of the sacrum, medial to the internal iliac vessels, to the inferior hypogastric plexus beside the rectum (schematic model)', '在薦骨前方、髂內血管內側下行入骨盆，至直腸旁的下腹下神經叢（示意模型）'], ['Sympathetic fibres to the pelvic viscera: ejaculation, the internal urethral sphincter, vasoconstriction', '至盆腔臟器的交感纖維：射精、尿道內括約肌、血管收縮']));
+    // starts inside the lower corner of its side of the superior hypogastric plexus (the plexus strand runs on into it), so the two tubes join without a seam
+    const shpC = shpGeom.lower(sx);
+    const hyp = [lerp(shpGeom.aboveLower(sx), shpC, .4), shpC, add(shpC, P(sx * .0025, -.006, -.002)), U.onSurface(sacrum, P(sx * .016, sTop - .03, -.02), .006), lerp(U.onSurface(sacrum, P(sx * .018, sTop - .055, -.03), .008), ihpC, .5), ihpC];
+    tubeSpec(`${S.w} hypogastric nerve`, `${S.zh}下腹神經`, [{pts: hyp, r: [.00115, .00115], samples: 30, flare: [{r: .0013, len: .006}, null]}], nerveCard(['From the superior hypogastric plexus in front of L5', '由 L5 前方的上腹下神經叢發出'], ['Descends into the pelvis in front of the sacrum, medial to the internal iliac vessels, to the inferior hypogastric plexus beside the rectum (schematic model)', '在薦骨前方、髂內血管內側下行入骨盆，至直腸旁的下腹下神經叢（示意模型）'], ['Sympathetic fibres to the pelvic viscera: ejaculation, the internal urethral sphincter, vasoconstriction', '至盆腔臟器的交感纖維：射精、尿道內括約肌、血管收縮']), {cap: 1e9});   // cap: not simplified (a coarse copy turns the rounded start and the join with the plexus into steps)
     const ihpPts = [-1, 0, 1].map(k => U.onSurface(re, P(sx * .028, rc[1] - .005 + k * .012, rc[2] + k * .006), .004));
     const plexTubes = [{pts: ihpPts, r: [.0016, .0016], samples: 20}, {pts: [ihpPts[0], add(ihpPts[1], P(sx * .004, 0, .008)), ihpPts[2]], r: [.0011, .0011], samples: 16}];
     tubeSpec(`${S.w} inferior hypogastric plexus`, `${S.zh}下腹下神經叢`, plexTubes, nerveCard(['Hypogastric nerve (sympathetic), pelvic splanchnic nerves S2–S4 (parasympathetic) and sacral splanchnic nerves', '下腹神經（交感）、骨盆內臟神經 S2–S4（副交感）與薦內臟神經'],
@@ -149,14 +163,41 @@ export default function lumbosacralPlexus(U) {
     if (psn.length) tubeSpec(`${S.w} pelvic splanchnic nerves`, `${S.zh}骨盆內臟神經`, psn, nerveCard(['Anterior rami of S2–S4 (preganglionic parasympathetic)', '第二至第四薦神經前支（節前副交感）'], ['Run forwards from the sacral rami to the inferior hypogastric plexus (schematic model)', '由薦神經前支向前至下腹下神經叢（示意模型）'], ['Parasympathetic supply of the pelvic viscera and the descending and sigmoid colon: micturition, defaecation, erection', '盆腔臟器與降結腸、乙狀結腸的副交感支配：排尿、排便、勃起']));
   }
   // ---------- superior hypogastric plexus, in front of L5 and the promontory, below the aortic bifurcation
+  // A flat network (schematic): a right and a left strand from the top corners (the aortic plexus strands end there; abdomen-nerves.mjs and lumbar-splanchnic.mjs read the
+  // corners as the first point of tubes 0 and 1) down and slightly inwards to the lower corners, where the hypogastric nerves begin; two oblique cross strands make
+  // the net. Every end of a strand lies inside a wider strand or nerve; the top corners are also rounded (`round`), since the aortic plexus above is not shown in
+  // every view (the pelvic-organ sub-region).
   {
-    const l5 = vb(LUMBAR[4]), y = (l5.lo[1] + l5.hi[1]) / 2;
-    const pts = [-1, 0, 1].map(k => U.onSurface(LUMBAR[4], P(k * .008, y + .006 - Math.abs(k) * .004, .02), .003));
-    const down = [-1, 1].map(k => U.onSurface(LUMBAR[4], P(k * .006, l5.lo[1] + .004, .02), .003));
-    tubeSpec('Superior hypogastric plexus', '上腹下神經叢', [{pts, r: [.0015, .0015], samples: 16}, {pts: [pts[0], pts[1], pts[2]].map((p, k) => add(p, P(0, -.006, 0))), r: [.0011, .0011], samples: 14}, {pts: [pts[1], down[0]], r: [.0011, .001], samples: 8}, {pts: [pts[1], down[1]], r: [.0011, .001], samples: 8}],
-      nerveCard(['Continuation of the aortic plexus below the aortic bifurcation, with the lumbar splanchnic nerves', '腹主動脈分叉以下主動脈叢的延續，並接受腰內臟神經'], ['Lies in front of L5 and the sacral promontory between the common iliac arteries and divides into the right and left hypogastric nerves (schematic model)', '位於 L5 與薦骨岬前方、兩側總髂動脈之間，分為左右下腹神經（示意模型）'], ['Presacral neurectomy for pelvic pain; injured in aortic and rectal surgery (retrograde ejaculation)', '盆腔痛可作薦前神經切除；主動脈與直腸手術損傷可致逆行射精']), {parent: LUMBAR[4]});
+    const R = shpGeom.side(-1), L = shpGeom.side(1), on = shpGeom.on;
+    // the two cross strands run obliquely from the upper part of one side strand to the lower part of the other and cross in front of the middle of L5 (an X, which reads
+    // as a network rather than the rungs of a ladder)
+    const cross = sx => { const a = sx < 0 ? R : L, b = sx < 0 ? L : R; return [a[1], on(sx * .0012, .0105, .001), on(-sx * .0012, .0093, .001), b[3]]; };
+    tubeSpec('Superior hypogastric plexus', '上腹下神經叢', [
+      // a side strand is one tube with the aortic plexus strand above it and the hypogastric nerve below it (chainTubes: one common path, cut into the three
+      // structures at shared rings, so there is no gap, step or overlap at either joint); it begins as thick as the aortic plexus strand (0.8 mm) and widens to
+      // 1.3 mm over 4 mm, and the hypogastric nerve below begins at the same 1.3 mm and narrows to its own 1.15 mm over 6 mm (above the L5/S1 disc, which a 1.3 mm
+      // nerve would touch)
+      ...[R, L].map(pts => ({pts, r: [.0013, .0013], samples: 60, flare: [{r: .0008, len: .004}, null]})),
+      ...[-1, 1].map(sx => ({pts: cross(sx), r: [.001, .001], samples: 16, sides: 16, round: [true, true]}))],   // rounded ends and 16 sides: no flat cap or jagged seam where a strand runs into another at a shallow angle
+      nerveCard(['Continuation of the aortic plexus below the aortic bifurcation, with the lumbar splanchnic nerves', '腹主動脈分叉以下主動脈叢的延續，並接受腰內臟神經'], ['Lies in front of L5 and the sacral promontory between the common iliac arteries and divides into the right and left hypogastric nerves (schematic model)', '位於 L5 與薦骨岬前方、兩側總髂動脈之間，分為左右下腹神經（示意模型）'], ['Presacral neurectomy for pelvic pain; injured in aortic and rectal surgery (retrograde ejaculation)', '盆腔痛可作薦前神經切除；主動脈與直腸手術損傷可致逆行射精']), {parent: LUMBAR[4], cap: 1e9});   // cap: not simplified (a coarse copy collapses the rounded and narrowed ends into points and steps)
   }
   clearTubes(U, out);
+  // each hypogastric nerve continues its side strand of the superior hypogastric plexus: it starts on the strand's (moved) last point, leaves it in the strand's own
+  // direction, and goes on along its own path from its first point 1.5 mm or more past that end (moving it off the bones can leave a loop back up behind the strand
+  // near its start, which showed as a ring); the two are then one tube cut at a shared ring (chainTubes; abdomen-nerves.mjs adds the aortic plexus strand above)
+  const shpOut = out.find(s => s.name === 'Superior hypogastric plexus');
+  for (const [k, w] of [[0, 'Right'], [1, 'Left']]) {
+    const S = shpOut.tubes[k], strand = S.pts, nerve = out.find(s => s.name === `${w} hypogastric nerve`).tubes[0], end = strand[strand.length - 1];
+    const u = unit(sub(end, strand[strand.length - 2]));
+    const rest = nerve.pts.filter((p, n) => n > 0 && dot(sub(p, end), u) > .0015);
+    // a smooth curve (cubic Hermite) from the strand's end, in the strand's direction, to the second of those points, in the direction the path has there; after
+    // it the nerve is straight between its points, as it was built before (one ring a point), so its course past the joint stays as it was
+    const P1 = rest[1], L1 = len(sub(P1, end)), m0 = mul(u, L1), m1 = mul(unit(sub(rest[2], rest[0])), L1), steps = Math.max(4, Math.ceil(L1 / .0004));
+    const head = Array.from({length: steps}, (_, i) => { const t = i / steps, t2 = t * t, t3 = t2 * t;
+      return add(add(mul(end, 2 * t3 - 3 * t2 + 1), mul(m0, t3 - 2 * t2 + t)), add(mul(P1, -2 * t3 + 3 * t2), mul(m1, t3 - t2))); });
+    nerve.pts = [...head, ...rest.slice(1)]; nerve.linear = true;
+    chainTubes([S, nerve]);
+  }
   return out;
 }
 
