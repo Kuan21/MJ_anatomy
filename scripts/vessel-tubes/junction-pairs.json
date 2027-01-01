@@ -31,10 +31,6 @@
       "to": "Lateral superior segmental hepatic artery"
     },
     {
-      "from": "Left ascending lumbar vein",
-      "to": "Left common iliac vein"
-    },
-    {
       "from": "Left internal iliac artery",
       "to": "Left uterine artery"
     },
@@ -69,10 +65,6 @@
     {
       "from": "Splenic vein",
       "to": "Pre-hepatic portal vein"
-    },
-    {
-      "from": "Right ascending lumbar vein",
-      "to": "Right common iliac vein"
     },
     {
       "from": "Right internal iliac artery",

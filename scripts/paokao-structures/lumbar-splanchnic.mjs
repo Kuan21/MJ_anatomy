@@ -11,6 +11,7 @@
 // Appended last in scripts/lib/paokao-build.mjs so no earlier structure changes its id.
 import {sub, add, mul, unit, len, lerp} from '../lib/paokao-util.mjs';
 import {dot} from '../lib/bone-regions.mjs';
+import {ownPts} from '../lib/tube-chain.mjs';
 import {clearTubes} from './lumbosacral-plexus.mjs';
 import {meshOf, closest} from '../lib/heart-geom.mjs';
 import {quizModule} from '../quiz-modules.mjs';
@@ -37,7 +38,7 @@ const mean = ps => mul(ps.reduce(add, [0, 0, 0]), 1 / ps.length);
 
 export default function lumbarSplanchnic(U, specs) {
   const out = [], byName = n => { const s = specs.find(x => x.name === n); if (!s) throw new Error(`lumbar-splanchnic: ${n} not built`); return s; };
-  const ap = byName('Aortic plexus').tubes, shp = byName('Superior hypogastric plexus').tubes[0].pts;
+  const ap = byName('Aortic plexus').tubes, shpT = byName('Superior hypogastric plexus').tubes, shp = [ownPts(shpT[0])[0], ownPts(shpT[1])[0]];   // its right and left top corners (lumbosacral-plexus.mjs)
   // the great vessels the branches pass beside (those the world has)
   const vessels = ['Abdominal aorta', 'Inferior vena cava', 'Right common iliac artery', 'Left common iliac artery', 'Right common iliac vein', 'Left common iliac vein'].filter(n => U.has(n));
   // as the viewer shows them: the renal vessels after their hilum shift (app/biomechanics-v2/renal-hilum-shift.ts), then the vena cava and its moved tributaries after
@@ -45,7 +46,7 @@ export default function lumbarSplanchnic(U, specs) {
   const shown = n => { let pos = [], idx = []; for (const e of U.find(n)) { const g = e.load(), q = Float32Array.from(g.positions), base = pos.length / 3; shiftHilumPart(e.id, q); shiftIvcPart(e.id, q); pos = pos.concat(Array.from(q)); for (const i of g.indices) idx.push(i + base); } return meshOf(Float32Array.from(pos), Uint32Array.from(idx)); };
   // on the right, behind the vena cava, the branches also pass the right renal vessels and the right suprarenal vessels (in front of them or below them) and the lumbar and
   // ascending lumbar vessels on the vertebral bodies
-  const BEHIND = ['Right renal vein', 'Right suprarenal vein', 'Right renal artery', 'Trunk of right renal artery', 'Right middle suprarenal artery', 'Left ascending lumbar vein', 'Ascending lumbar vein', 'Lumbar artery', 'Lumbar vein'].filter(n => U.has(n));
+  const BEHIND = ['Right renal vein', 'Right suprarenal vein', 'Right renal artery', 'Trunk of right renal artery', 'Right middle suprarenal artery', 'Right ascending lumbar vein', 'Ascending lumbar vein', 'Lumbar artery', 'Lumbar vein'].filter(n => U.has(n));
   const SHOWN = new Map([IVC, ...BEHIND].map(n => [n, shown(n)]));
   const ivcMoved = SHOWN.get(IVC);
   // nearest surface point and outward normal (of the meshes as shown)
@@ -84,9 +85,9 @@ export default function lumbarSplanchnic(U, specs) {
     const sx = S.sx, trunk = byName(`${S.w} lumbar part of sympathetic trunk`).tubes[0].pts;
     // the four long strands of the aortic plexus, from right to left: right side, right front, left front, left side (the aorta lies left of the midline, so the
     // side is told by their order, not by the sign of x)
-    const long = ap.filter(t => t.pts.length > 30).sort((a, b) => mean(a.pts)[0] - mean(b.pts)[0]);
+    const long = ap.map(ownPts).filter(p => p.length > 30).sort((a, b) => mean(a)[0] - mean(b)[0]);
     if (long.length !== 4) throw new Error(`lumbar-splanchnic: expected 4 long strands of the aortic plexus, found ${long.length}`);
-    const [side, front] = (sx < 0 ? [long[0], long[1]] : [long[3], long[2]]).map(t => t.pts);
+    const [side, front] = sx < 0 ? [long[0], long[1]] : [long[3], long[2]];
     // the lower link across the front of the aorta (the level of the inferior mesenteric artery): the lower of the two short tubes that reach from one front strand to the other
     const links = ap.filter(t => t.pts.length <= 30 && Math.max(...t.pts.map(p => p[0])) - Math.min(...t.pts.map(p => p[0])) > .012);
     const yIma = links.length ? Math.min(...links.map(t => mean(t.pts)[1])) : front[Math.round(front.length * .6)][1];
@@ -122,7 +123,7 @@ export default function lumbarSplanchnic(U, specs) {
         pts.push(end);
         return {pts, r: R, samples: 24, from: trunk, to: k < 2 ? side : front, behind: true};
       }
-      return {pts: curve(a, b, k === 3 ? [0, 0, -.002] : [0, -.002, .006], 8), r: R, samples: 24, from: trunk, to: k < 2 ? side : k === 2 || sx > 0 ? front : shp};
+      return {pts: curve(a, b, k === 3 ? [0, 0, -.002] : [0, -.002, .006], 8), r: R, samples: 24, from: trunk, to: k < 2 ? side : k === 2 || sx > 0 ? front : ownPts(shpT[0])};
     });
     out.push({name: `${S.w} lumbar splanchnic nerves`, zh: `${S.zh}腰內臟神經`, system: 'nervous', kind: 'nerve', tubes, card: CARD, refs: []});
   }

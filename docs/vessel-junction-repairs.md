@@ -17,7 +17,7 @@
 | Trunk of right hepatic artery→Caudate lobe branch of right hepatic artery | 5.7 | 腹部（肝） | 補接（縫隙 < 10 mm） | 已補接（腹部斷口，連接管） |
 | Tributary of middle hepatic vein→Middle hepatic vein | 7 | 腹部（肝） | 補接（縫隙 < 10 mm） | 已補接（腹部斷口，連接管） |
 | Lumbar vein→Inferior vena cava | 7.9 | 腹部（後腹壁） | 補接（縫隙 < 10 mm） | 已補接（腹部斷口，連接管） |
-| Left ascending lumbar vein→Left common iliac vein | 8.4 | 腹部／骨盆 | 補接（縫隙 < 10 mm） | 已補接（腹部斷口，連接管） |
+| Left ascending lumbar vein→Left common iliac vein | 0.9 | 腹部／骨盆 | 不接 | 不接（#863）：外觀與 main 相同，下端本來就貼在左總髂靜脈上（0.9 mm，在 1 mm 接觸標準內），血流走向記為相接。原列的 8.4 mm 與連接管是在兩條名稱寫反時量的（量到的是右側那條）；改名後的連接管會在下端多一小段露在外面，所以不加 |
 | Left lobe branch of left hepatic artery→Medial inferior segmental hepatic artery | 10.4 | 腹部（肝） | 重建中心線（縫隙 ≥ 10 mm） | 已補接（腹部斷口，連接管） |
 | Right lobe branch of right hepatic artery→Posterior inferior segmental hepatic artery | 12.7 | 腹部（肝） | 重建中心線（縫隙 ≥ 10 mm） | 已補接（腹部斷口，連接管） |
 | Right renal artery→Right inferior suprarenal artery | 19.5 | 腹部（腎、腎上腺） | 重建中心線（縫隙 ≥ 10 mm） | 已接上（腹部斷口：它其實貼著右腎動脈幹，血流走向資料改成接腎動脈幹，沒有加連接管） |
@@ -25,7 +25,7 @@
 | Trunk of left hepatic artery→Left lobe branch of left hepatic artery | 24.8 | 腹部（肝） | 重建中心線（縫隙 ≥ 10 mm） | 已補接（腹部斷口，連接管） |
 | Right uterine vein→Right internal iliac vein | 25.3 | 骨盆 | 重建中心線（縫隙 ≥ 10 mm） | 已補接（腹部斷口，連接管） |
 | Ileocolic artery→Appendicular artery | 26.7 | 腹部（腸） | 重建中心線（縫隙 ≥ 10 mm） | 已補接（腹部斷口，連接管） |
-| Right ascending lumbar vein→Right common iliac vein | 28.2 | 腹部／骨盆 | 重建中心線（縫隙 ≥ 10 mm） | 未補接：連接管（約 29 mm）貼著腰椎，穿骨超過穩定度檢查容許的 2 mm，補了會多出新的穿骨項目；需先重建該靜脈 |
+| Right ascending lumbar vein→Right common iliac vein | 1.4 | 腹部／骨盆 | 不接 | 不接（#863）：外觀與 main 相同，下端貼在右總髂靜脈後壁，血流走向照實記未相接、相距 1.4 mm。原列的 28.2 mm 是在兩條名稱寫反時量的（量到的是左側那條）；改名後的連接管起點平切口會露在靜脈末端外，所以不加 |
 | Left lobe branch of left hepatic artery→Lateral superior segmental hepatic artery | 28.9 | 腹部（肝） | 重建中心線（縫隙 ≥ 10 mm） | 已補接（腹部斷口，連接管） |
 | Left lobe branch of left hepatic artery→Lateral inferior segmental hepatic artery | 30.3 | 腹部（肝） | 重建中心線（縫隙 ≥ 10 mm） | 已補接（腹部斷口，連接管） |
 | Trunk of right hepatic artery→Right lobe branch of right hepatic artery | 30.2 | 腹部（肝） | 重建中心線（縫隙 ≥ 10 mm） | 已補接（腹部斷口，連接管） |

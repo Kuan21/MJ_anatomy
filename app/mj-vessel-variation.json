@@ -27,6 +27,18 @@
   "en": "The left one often drains into the left suprarenal or left renal vein",
   "zh": "左側常注入左腎上腺靜脈或左腎靜脈"
  },
+ "Left ascending palatine artery": {
+  "en": "May arise from the external carotid or the ascending pharyngeal artery",
+  "zh": "也可由頸外動脈或咽升動脈發出"
+ },
+ "Left ascending pharyngeal artery": {
+  "en": "May arise at the carotid bifurcation or from the occipital artery",
+  "zh": "也可由頸總動脈分叉處或枕動脈發出"
+ },
+ "Left facial artery": {
+  "en": "May share a trunk with the lingual artery",
+  "zh": "可與舌動脈共幹"
+ },
  "Left gastric artery": {
   "en": "Occasionally arises directly from the abdominal aorta",
   "zh": "偶見直接由腹主動脈發出"
@@ -47,13 +59,53 @@
   "en": "Arises from the abdominal aorta or the celiac trunk (both common), occasionally from the renal artery",
   "zh": "由腹主動脈或腹腔幹發出（兩者都常見），偶由腎動脈發出"
  },
+ "Left lacrimal artery": {
+  "en": "Occasionally arises from the middle meningeal artery",
+  "zh": "偶由中腦膜動脈發出"
+ },
+ "Left lingual artery": {
+  "en": "Shares a trunk with the facial artery in about one in five (linguofacial trunk)",
+  "zh": "約二成與顏面動脈共幹（舌顏面幹）"
+ },
+ "Left lingual vein": {
+  "en": "May empty into the common facial vein",
+  "zh": "也可注入顏面總靜脈"
+ },
+ "Left ophthalmic artery": {
+  "en": "Rarely arises from the middle meningeal artery",
+  "zh": "少數由中腦膜動脈發出"
+ },
+ "Left posterior communicating artery": {
+  "en": "Fetal type of posterior cerebral artery in about one in five",
+  "zh": "約兩成為胎兒型後大腦動脈"
+ },
+ "Left posterior inferior cerebellar artery": {
+  "en": "Occasionally arises from the basilar artery or with the anterior inferior cerebellar artery",
+  "zh": "偶由基底動脈發出或與前下小腦動脈共幹"
+ },
  "Left renal artery": {
   "en": "Accessory renal arteries are common",
   "zh": "常有副腎動脈"
  },
+ "Left superficial cervical artery": {
+  "en": "May arise straight from the thyrocervical trunk",
+  "zh": "可直接由甲狀頸幹發出"
+ },
+ "Left superior thyroid artery": {
+  "en": "Often arises at the carotid bifurcation",
+  "zh": "常由頸總動脈分叉處發出"
+ },
  "Left testicular artery": {
   "en": "Occasionally arises from the renal artery",
   "zh": "偶由腎動脈發出"
+ },
+ "Left thalamoperforating artery": {
+  "en": "Usually arises from the precommunicating part of the posterior cerebral artery",
+  "zh": "通常由後大腦動脈的交通前段發出"
+ },
+ "Left vertebral artery": {
+  "en": "On the left, about 5% arise straight from the arch of the aorta",
+  "zh": "左側約 5% 直接由主動脈弓發出"
  },
  "Medial inferior segmental hepatic artery": {
   "en": "The segment IV (middle hepatic) artery often arises from the right hepatic artery",
@@ -71,9 +123,37 @@
   "en": "The superior posterior vein drains into the portal vein",
   "zh": "上後支注入門靜脈"
  },
+ "Paracentral branch of left callosomarginal artery": {
+  "en": "Usually arises from the callosomarginal artery, but may also arise from the pericallosal artery, as in this model",
+  "zh": "通常由胼胝體緣動脈發出，也可由胼周動脈發出；模型接在胼周動脈"
+ },
+ "Paracentral branch of right callosomarginal artery": {
+  "en": "Usually arises from the callosomarginal artery, but may also arise from the pericallosal artery, as in this model",
+  "zh": "通常由胼胝體緣動脈發出，也可由胼周動脈發出；模型接在胼周動脈"
+ },
+ "Posteromedial central branch of left posterior cerebral artery": {
+  "en": "Usually arises from the precommunicating part of the posterior cerebral artery",
+  "zh": "通常由後大腦動脈的交通前段發出"
+ },
+ "Posteromedial central branch of right posterior cerebral artery": {
+  "en": "Usually arises from the precommunicating part of the posterior cerebral artery",
+  "zh": "通常由後大腦動脈的交通前段發出"
+ },
+ "Right ascending palatine artery": {
+  "en": "May arise from the external carotid or the ascending pharyngeal artery",
+  "zh": "也可由頸外動脈或咽升動脈發出"
+ },
+ "Right ascending pharyngeal artery": {
+  "en": "May arise at the carotid bifurcation or from the occipital artery",
+  "zh": "也可由頸總動脈分叉處或枕動脈發出"
+ },
  "Right colic artery": {
   "en": "Often arises from the ileocolic or middle colic artery; may be absent",
   "zh": "常由迴結腸或中結腸動脈發出，也可缺如"
+ },
+ "Right facial artery": {
+  "en": "May share a trunk with the lingual artery",
+  "zh": "可與舌動脈共幹"
  },
  "Right gastric artery": {
   "en": "May also arise from the common hepatic, gastroduodenal or left hepatic artery",
@@ -91,13 +171,53 @@
   "en": "Arises from the abdominal aorta or the celiac trunk (both common), occasionally from the renal artery",
   "zh": "由腹主動脈或腹腔幹發出（兩者都常見），偶由腎動脈發出"
  },
+ "Right lacrimal artery": {
+  "en": "Occasionally arises from the middle meningeal artery",
+  "zh": "偶由中腦膜動脈發出"
+ },
+ "Right lingual artery": {
+  "en": "Shares a trunk with the facial artery in about one in five (linguofacial trunk)",
+  "zh": "約二成與顏面動脈共幹（舌顏面幹）"
+ },
+ "Right lingual vein": {
+  "en": "May empty into the common facial vein",
+  "zh": "也可注入顏面總靜脈"
+ },
+ "Right ophthalmic artery": {
+  "en": "Rarely arises from the middle meningeal artery",
+  "zh": "少數由中腦膜動脈發出"
+ },
+ "Right posterior communicating artery": {
+  "en": "Fetal type of posterior cerebral artery in about one in five",
+  "zh": "約兩成為胎兒型後大腦動脈"
+ },
+ "Right posterior inferior cerebellar artery": {
+  "en": "Occasionally arises from the basilar artery or with the anterior inferior cerebellar artery",
+  "zh": "偶由基底動脈發出或與前下小腦動脈共幹"
+ },
  "Right renal artery": {
   "en": "Accessory renal arteries are common",
   "zh": "常有副腎動脈"
  },
+ "Right superficial cervical artery": {
+  "en": "May arise straight from the thyrocervical trunk",
+  "zh": "可直接由甲狀頸幹發出"
+ },
+ "Right superior thyroid artery": {
+  "en": "Often arises at the carotid bifurcation",
+  "zh": "常由頸總動脈分叉處發出"
+ },
  "Right testicular artery": {
   "en": "Occasionally arises from the renal artery",
   "zh": "偶由腎動脈發出"
+ },
+ "Right thalamoperforating artery": {
+  "en": "Usually arises from the precommunicating part of the posterior cerebral artery",
+  "zh": "通常由後大腦動脈的交通前段發出"
+ },
+ "Right vertebral artery": {
+  "en": "Rarely arises from the right common carotid or the brachiocephalic artery",
+  "zh": "少數由右頸總動脈或頭臂動脈發出"
  },
  "Trunk of left hepatic artery": {
   "en": "In about 10% a replaced left hepatic artery arises from the left gastric artery",
