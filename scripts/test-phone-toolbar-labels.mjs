@@ -1,11 +1,10 @@
-// ZD-08: on a phone the three study entrances keep their words (學習, Quiz, 模擬考試) instead of icon-only buttons.
+// ZD-08: on a phone the top bar and the body-part buttons keep their words (English above, Chinese below) instead of icon-only buttons.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-const css = fs.readFileSync('app/workspace-layout.css', 'utf8');
-const phone = /\/\* ZD-08[^*]*\*\/\s*@media\(max-width:767px\)\{([\s\S]*?)\n\}/.exec(css)?.[1] ?? '';
-assert.ok(phone, 'ZD-08 phone block exists');
-assert.match(phone, /a\.top-link\.quiz-link\.quiz-link span\{display:inline\}/, 'the words show on a phone');
-assert.match(phone, /a\.top-link\.quiz-link\.quiz-link svg\{display:none\}/, 'icon makes room for the words');
-const page = fs.readFileSync('app/page.tsx', 'utf8');
-for (const w of ['<span>學習</span>', '<span>Quiz</span>', '<span>模擬考試</span>']) assert.ok(page.includes(w), `${w} is a real label`);
-console.log('phone toolbar labels passed: 學習, Quiz, 模擬考試 show words on a phone');
+const css = fs.readFileSync('app/stage/stage.css', 'utf8');
+const phone = /@media\(max-width:767px\)\{([\s\S]*?)\n\}/.exec(css)?.[1] ?? '';
+assert.ok(phone, 'the phone block exists');
+assert.ok(!/\.stage-dock button \.zh\{display:none/.test(phone) && !/\.stage-modes[^}]*\.zh\{display:none/.test(phone), 'the Chinese words of the modes and body parts stay on a phone');
+const src = fs.readFileSync('app/stage/stage-chrome.tsx', 'utf8');
+for (const w of ['>探索<', '>測驗<', '>動作<', '>工具<', '>搜尋構造<']) assert.ok(src.includes(w), `${w} is a real label`);
+console.log('phone toolbar labels passed: 探索, 測驗, 動作, 工具 keep their words on a phone');
