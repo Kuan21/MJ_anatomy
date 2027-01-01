@@ -79,7 +79,7 @@ try {
   assert.ok(lessonsOf.length > 0, 'the new region has lessons');
   // the three pages are rendered with a tiny element harness
   const jsx = (type, props) => ({type, props: props ?? {}});
-  const external = {react: {useEffect() {}, useMemo: f => f()}, 'react/jsx-runtime': {jsx, jsxs: jsx, Fragment: 'fragment'}, 'lucide-react': Object.fromEntries(['ArrowLeft', 'ArrowRight', 'ChevronRight', 'Lock', 'Target', 'GraduationCap', 'Check', 'ChevronDown'].map(n => [n, n]))};
+  const external = {react: {useEffect() {}, useMemo: f => f()}, 'react/jsx-runtime': {jsx, jsxs: jsx, Fragment: 'fragment'}, 'lucide-react': Object.fromEntries(['ArrowLeft', 'ArrowRight', 'ChevronRight', 'Lock', 'Target', 'GraduationCap', 'Check', 'ChevronDown', 'Brain', 'Dna', 'Droplets', 'Ear', 'Eye', 'Heart', 'Layers', 'Utensils', 'Wind', 'Waves', 'Activity'].map(n => [n, n]))};
   const cache = new Map();
   const moduleFor = async key => {
     if (cache.has(key)) return cache.get(key);
