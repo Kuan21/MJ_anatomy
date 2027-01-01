@@ -11,6 +11,27 @@ const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-r
 /** 小狐狸：和載入畫面同一張圖，只取第一格（坐姿）。 */
 const Fox = () => <div className="home-fox" role="img" aria-label="小狐狸" style={{backgroundImage: `url(${BASE}assets/fox/turn-right.webp)`}}/>;
 
+/** 手機（寬 < 768 px）右下角只露出狐狸背面的兩隻耳朵。換格動畫：左耳 400 ms → 原位 250 ms → 右耳 400 ms → 原位；閒置 20–30 秒抖一次，點一下也抖一次（未完不重複）；「減少動態效果」時固定原位。 */
+function FoxEars() {
+  const [cell, setCell] = useState(0), busy = useRef(false);
+  const shake = () => {
+    if (busy.current || reduced()) return;
+    busy.current = true;
+    const steps: [number, number][] = [[1, 400], [0, 250], [2, 400], [0, 0]];
+    let i = 0;
+    const next = () => {const [c, ms] = steps[i++]; setCell(c); if (i < steps.length) setTimeout(next, ms); else busy.current = false;};
+    next();
+  };
+  useEffect(() => {
+    if (reduced()) return;
+    let timer = 0;
+    const later = () => {timer = window.setTimeout(() => {shake(); later();}, 20000 + Math.random() * 10000);};
+    later(); return () => clearTimeout(timer);
+  }, []);
+  return <button type="button" className="home-ears" aria-label="小狐狸" onClick={shake} tabIndex={-1}
+    style={{backgroundImage: `url(${BASE}assets/fox/fox-ears.webp)`, backgroundPosition: `${-cell * 99.7}px 0`}}/>;
+}
+
 /** 首頁（#/home）：人體地圖、繼續上次、學習／測驗／模擬考試入口、日常動作、走進 3D 人體。只用輕量圖片，不載入任何 3D 模型；按「進入 3D 模型」才開始下載。 */
 export default function HomePage() {
   const root = useRef<HTMLDivElement>(null), windowRef = useRef<HTMLButtonElement>(null);
@@ -128,6 +149,7 @@ export default function HomePage() {
       <button type="button" className="home-btn dark big" onClick={enter}><b>Enter 3D model</b><span>進入 3D 模型</span></button>
     </section>
 
+    <FoxEars/>
     <footer className="home-foot"><span>MJ Anatomy</span><a href={`${BASE}ATTRIBUTION.md`}>Source and credits 來源與授權</a></footer>
 
     {entering && <div className="home-transit" role="status" aria-live="polite" style={{['--x' as string]: `${entering.x}px`, ['--y' as string]: `${entering.y}px`, ['--r' as string]: `${entering.r}px`}}>

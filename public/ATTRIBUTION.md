@@ -224,3 +224,6 @@ The abdominal wall package (`models/organ/abdominal-wall/`, built by `scripts/or
 ## Fox loading animation images
 
 The fox sprite sheets in `public/assets/fox/` (`walk.webp`, `turn-right.webp`, `turn-left.webp`, `sweep7.webp`) are used for the loading animation and the desk picture in the bottom-right corner. Images: provided by the project owner (使用者提供); used as supplied.
+
+
+`public/assets/fox/fox-ears.webp` (three frames of the mascot's ears, used at the bottom-right of the landing page on phones): made for this site by the project owner; used as supplied.
