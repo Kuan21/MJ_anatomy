@@ -107,6 +107,15 @@ for(let i=0;i<atlas.parts.length;i++){
   const longest=[0,1,2].reduce((m,k)=>ext(src,k)>ext(src,m)?k:m,0);
   assert.ok(ext(pos,longest)>.85*ext(src,longest),`${before.name}: the swept vessel spans only ${(ext(pos,longest)/ext(src,longest)*100).toFixed(0)} % of the source along its longest axis`);continue;
  }
+ if(after.fragmentLinks){
+  // a vessel that is several loose pieces got thin tubes through its missing stretches (scripts/lib/fragment-links.mjs): the source vertices and triangles come first and are unchanged (positions within the offsets of coincident faces), the tubes follow
+  const d=delivered[after.chunk],s2=sourceBuffers[before.chunk],srcPos=new Float32Array(s2.buffer.slice(s2.byteOffset+before.positions,s2.byteOffset+before.positions+before.vertexCount*12)),srcIdx=new Uint32Array(s2.buffer.slice(s2.byteOffset+before.indices,s2.byteOffset+before.indices+before.indexCount*4));
+  const pos=positionsOf(d,after),idx=indicesOf(d,after),tol=(after.pq?Math.max(after.pq[3],after.pq[4],after.pq[5])*.5000001+3e-7:0)+(after.coincidentOffset?.0013:0);
+  assert.ok(after.vertexCount>before.vertexCount&&after.indexCount>before.indexCount,`${before.name}: the links add vertices and triangles`);
+  assert.deepEqual(Array.from(idx.slice(0,srcIdx.length)),Array.from(srcIdx),`${before.name}: source indices first and unchanged`);
+  for(let v=0;v<srcPos.length;v++)if(Math.abs(pos[v]-srcPos[v])>tol)assert.fail(`${before.name}: source position ${v} moved by ${Math.abs(pos[v]-srcPos[v])} m`);
+  assert.ok(idx.every(v=>v<after.vertexCount),`${before.name}: index out of range`);continue;
+ }
  if(after.smoothed){
   // a limb vessel with one smoothing step: more vertices and triangles, same place (bounding box within 1.5 mm), every index valid
   assert.ok(['arterial','venous'].includes(before.system)&&after.vertexCount>before.vertexCount&&after.indexCount>before.indexCount,`${before.name}: smoothing`);

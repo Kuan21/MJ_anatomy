@@ -21,6 +21,7 @@ import {shapeVesselTips,refreshNormals,boundsOf} from './lib/vessel-tip-shape.mj
 import {tipKey} from './lib/vessel-tip-plan.mjs';
 import {groinPlans,cutBeyondPlane} from './lib/groin-weld.mjs';
 import {COINCIDENT_PAIRS,offsetCoincident} from './lib/coincident-offset.mjs';
+import {LINK_FRAGMENTS,linkFragments} from './lib/fragment-links.mjs';
 const {anatomicalRegion}=await quizModule('app/mj-part-regions.ts');
 const {encodeOctNormals,quantisePositions}=await quizModule('app/stream-geometry.ts');
 let exactParts=0;
@@ -84,12 +85,21 @@ const flush=()=>{
  fs.writeFileSync(new URL(name,out),data);fs.writeFileSync(new URL(name+'.gz',out),gzip);
  chunks.push({url:'/models/stream/'+name,gzip:'/models/stream/'+name+'.gz',bytes:data.length,gzipBytes:gzip.length});slices=[];bytes=0;
 };
-// surfaces drawn twice by two source meshes (coincident faces, scripts/lib/coincident-offset.mjs): the vertices on them move a third of a millimetre inward, pair by pair in the listed order (against the other mesh as it is by then)
-const srcLoc=new Map(atlas.parts.filter(q=>COINCIDENT_PAIRS.some(([a,o])=>o===q.id||a===q.id)).map(q=>[q.id,{chunk:q.chunk,positions:q.positions,indices:q.indices,vertexCount:q.vertexCount,indexCount:q.indexCount,name:q.name}]));
-const offsetNow=new Map(),sourceMesh=id=>{if(offsetNow.has(id))return offsetNow.get(id);const op=srcLoc.get(id),os=originals[op.chunk];return{positions:new Float32Array(os.buffer.slice(os.byteOffset+op.positions,os.byteOffset+op.positions+op.vertexCount*12)),indices:new Uint32Array(os.buffer.slice(os.byteOffset+op.indices,os.byteOffset+op.indices+op.indexCount*4))};};
+// surfaces drawn twice by two source meshes (coincident faces, scripts/lib/coincident-offset.mjs): the vertices on them move a fifth of a millimetre inward, pair by pair in the listed order (against the other mesh as it is by then)
+// and vessels that are several loose pieces get a thin tube through each missing stretch (scripts/lib/fragment-links.mjs), before the surfaces are compared
+const srcLoc=new Map(atlas.parts.filter(q=>LINK_FRAGMENTS.has(q.id)||COINCIDENT_PAIRS.some(([a,o])=>o===q.id||a===q.id)).map(q=>[q.id,{chunk:q.chunk,positions:q.positions,indices:q.indices,normals:q.normals,vertexCount:q.vertexCount,indexCount:q.indexCount,name:q.name}]));
+const meshNow=new Map(),rawMesh=id=>{const op=srcLoc.get(id),os=originals[op.chunk];return{positions:new Float32Array(os.buffer.slice(os.byteOffset+op.positions,os.byteOffset+op.positions+op.vertexCount*12)),indices:new Uint32Array(os.buffer.slice(os.byteOffset+op.indices,os.byteOffset+op.indices+op.indexCount*4)),normals:new Int16Array(os.buffer.slice(os.byteOffset+op.normals,os.byteOffset+op.normals+op.vertexCount*6))};},sourceMesh=id=>meshNow.get(id)??rawMesh(id);
+for(const id of LINK_FRAGMENTS){
+ if(!srcLoc.has(id)||hashBound.has(id)||hashBound.has(srcLoc.get(id).name)){console.log(`Fragment links: ${id} left as it is`);continue;}
+ const m=rawMesh(id),l=linkFragments(m.positions,m.indices);if(!l)continue;
+ const positions=new Float32Array(m.positions.length+l.positions.length),indices=new Uint32Array(m.indices.length+l.indices.length),normals=new Int16Array(m.normals.length+l.positions.length);
+ positions.set(m.positions);positions.set(l.positions,m.positions.length);indices.set(m.indices);const base=m.positions.length/3;for(let i=0;i<l.indices.length;i++)indices[m.indices.length+i]=l.indices[i]+base;
+ normals.set(m.normals);normals.set(packedNormals(l.positions,l.indices),m.normals.length);
+ meshNow.set(id,{positions,indices,normals});console.log(`Fragment links: ${id} ${l.links} tube(s), ${l.indices.length/3} triangles`);
+}
 for(const [mine,other] of COINCIDENT_PAIRS){
  if(!srcLoc.has(mine)||!srcLoc.has(other)||hashBound.has(mine)||hashBound.has(srcLoc.get(mine).name)){console.log(`Coincident faces: ${mine} left as it is`);continue;}
- const a=sourceMesh(mine),b=sourceMesh(other),r=offsetCoincident(a.positions,a.indices,b.positions,b.indices);offsetNow.set(mine,{positions:r.positions,indices:a.indices});console.log(`Coincident faces: ${mine} ${r.moved} vertices moved inward against ${other}`);
+ const a=sourceMesh(mine),b=sourceMesh(other),r=offsetCoincident(a.positions,a.indices,b.positions,b.indices);meshNow.set(mine,{...a,positions:r.positions,offset:true});console.log(`Coincident faces: ${mine} ${r.moved} vertices moved inward against ${other}`);
 }
 for(const part of atlas.parts){
  const source=originals[part.chunk];let positions=source.subarray(part.positions,part.positions+part.vertexCount*12),normals=source.subarray(part.normals,part.normals+part.vertexCount*6),indices=source.subarray(part.indices,part.indices+part.indexCount*4);
@@ -139,7 +149,7 @@ for(const part of atlas.parts){
    positions=Buffer.from(f32.buffer);normals=Buffer.from(n16.buffer);part.bounds=boundsOf(f32);part.tipsShaped=true;shapedTapers+=moved.applied.tapers;for(const t of moved.applied.done)roundedTips.push([t.id,t.row.at]);for(const t of moved.applied.missed)unshaped.push(tipKey(t.row));shapedFlares+=moved.applied.flares;
   }
  }
- if(offsetNow.has(part.id)){const r=offsetNow.get(part.id);positions=Buffer.from(r.positions.buffer);part.bounds=boundsOf(r.positions);part.coincidentOffset=true;}
+ if(meshNow.has(part.id)){const r=meshNow.get(part.id);positions=Buffer.from(r.positions.buffer);indices=Buffer.from(r.indices.buffer);normals=Buffer.from(r.normals.buffer);part.vertexCount=r.positions.length/3;part.indexCount=r.indices.length;part.bounds=boundsOf(r.positions);if(r.offset)part.coincidentOffset=true;if(r.indices.length>srcLoc.get(part.id).indexCount)part.fragmentLinks=true;}
  triangles+=part.indexCount/3;
  // Bug Audit P2-01, compact encoding (decoded by app/stream-geometry.ts and scripts/lib/stream-geometry.mjs):
  // indices as Uint16 (every part has at most 65 535 vertices), normals as octahedral Int16 pairs, positions quantised to Uint16 on the part's box

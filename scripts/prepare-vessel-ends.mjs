@@ -365,7 +365,8 @@ const CHAIN_VEINS = /^(?:Left|Right) internal iliac vein$/, chainReport = [];
 }
 // A vessel whose mesh lost a stretch in the segmentation and kept a small fragment of it, floating a few millimetres away from the rest (check VS-06: the posterior division of the left renal artery, a 22-triangle piece 11 mm
 // from the rest of the artery): a thin link tube from the fragment to the nearest point of the main piece makes it one vessel again. Only the vessels listed here; two separate vessels in one mesh (the lumbar veins) are not linked.
-const LINK_FRAGMENTS = /^Posterior division of left renal artery$/;
+// the link tubes of loose pieces are now part of the vessel's own mesh (scripts/lib/fragment-links.mjs, applied in prepare-model-stream.mjs), so none is built here
+const LINK_FRAGMENTS = /^$^/;
 let linked = 0;
 for (const p of atlas.parts.filter(q => LINK_FRAGMENTS.test(q.name))) {
   const pcs = surfacePieces(geom(p), 8).sort((a, b) => b.idx.length - a.idx.length), main = pcs[0], centre = pc => { const c = [0, 0, 0]; for (let i = 0; i < pc.pos.length; i += 3) for (let k = 0; k < 3; k++) c[k] += pc.pos[i + k] / (pc.pos.length / 3); return c; };
