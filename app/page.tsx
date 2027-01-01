@@ -46,6 +46,7 @@ import {tourForced,tourSeen} from './welcome-tour-steps';
 import {normalizeAtlasSystems} from './mj-system-classifier';
 import {anatomicalRegion,anatomicalSide,partsInRegion,topRegionParts} from './mj-part-regions';
 import {StageChrome,type StageMode} from './stage/stage-chrome';
+import type {WhatIfAction} from './stage/whatif-actions';
 import {REGION_BAR,regionDef,buildRegionIndex,regionMembers,regionVisible,regionDirection,regionZoom,regionNerveFilter,quizHrefFor,type RegionKey} from './mj-region-bar';
 import {resolveArmCollision} from './mj-arm-collision';
 import {HAND_PRESETS} from './mj-hand-presets';
@@ -638,12 +639,15 @@ export default function Home({initialRegion='whole'}:{initialRegion?:'whole'|'up
  useEffect(()=>{if(rightTool)setStageTools(true);},[rightTool]);
  const toggleStageTools=()=>{if(window.matchMedia?.('(max-width:767px)').matches)setPanel(p=>stageTools?null:'layers');setStageMode('explore');setStageTools(v=>!v);setDetails(false);setPanel(p=>p==='search'?null:p);};
  // What if opens the joint movement tools (the movement of a region with the muscles and nerves that work it).
- const openWhatIf=()=>{setStageMode('whatif');setStageTools(true);setDetails(false);setPanel(null);setMobileMotionOpen(true);};
+ const openWhatIf=()=>{setStageMode('whatif');setStageTools(false);setDetails(false);setPanel(null);};
+ const [whatIfId,setWhatIfId]=useState<string|undefined>(undefined);
+ const pickAction=(a:WhatIfAction)=>{setStageMode('whatif');setWhatIfId(a.id);setStageTools(false);setDetails(false);setPanel(null);if(topRegion!==a.region||microAtlas)chooseRegion(a.region);};
+ const openJointTools=()=>{setStageTools(true);setMobileMotionOpen(true);};
  const [moreOpen,setMoreOpen]=useState(false),[railMore,setRailMore]=useState(false),[jointShown,setJointShown]=useState(false);
  return <main className={`studio stage${stageTools?' stage-tools':''}${stageMode==='whatif'?' stage-whatif':''}`}>
   {microAtlas?<MicroAtlasScene atlasId={microAtlas} onExit={()=>setMicroAtlas(null)}/>:atlas&&<AnatomyScene atlas={atlas} state={{...sceneState,bloodFlow:teach||microAtlas?undefined:flow.scene,nerveFlow:teach||microAtlas?undefined:flow.nerveScene,inspectorOpen:details&&(selectedParts.length>0||!!externalNerve)}} onSelect={choosePart} onClear={clearSelection} onLabelPick={pickLabel} onSelectNerve={chooseNerve} onSelectionView={setSelView} hoverNames={hoverLabels} onProgress={setProgress} onLoadStatus={setLoadStatus} retryNonce={retryNonce} onError={setError} onJointDrag={nudgeJoint} region={region} focusSide={state.focusParts?studySide:'both'} motionActive={motionEdit&&!!state.focusParts} jointMotionEnabled={motionEnabled} selectedExternalNerve={externalNerve} bodyArea={topRegion} selectionPath/>}
   <div className="vignette"/>
-  <StageChrome mode={stageMode} quizHref={quizHref} searchOpen={panel==='search'} onSearch={()=>openPanel('search')} toolsOpen={stageTools} onTools={toggleStageTools} onExplore={()=>{setStageMode('explore');setStageTools(false);}} onWhatIf={openWhatIf} topRegion={topRegion} picked={topRegion!=='whole'&&topRegion!=='organs'&&!microAtlas} regionSub={regionSub} side={studySide} onRegion={r=>{if(r==='whole'){if(topRegion!=='whole'||microAtlas)backToWhole();}else if(!(topRegion===r&&!microAtlas))chooseRegion(r);}} onSub={(k,id)=>applyRegion(k,id,studySide)} onSide={applySide}/>
+  <StageChrome mode={stageMode} quizHref={quizHref} searchOpen={panel==='search'} onSearch={()=>openPanel('search')} toolsOpen={stageTools} onTools={toggleStageTools} onExplore={()=>{setStageMode('explore');setStageTools(false);}} onWhatIf={openWhatIf} actionId={whatIfId} onAction={pickAction} onJointTools={openJointTools} topRegion={topRegion} picked={topRegion!=='whole'&&topRegion!=='organs'&&!microAtlas} regionSub={regionSub} side={studySide} onRegion={r=>{if(r==='whole'){if(topRegion!=='whole'||microAtlas)backToWhole();}else if(!(topRegion===r&&!microAtlas))chooseRegion(r);}} onSub={(k,id)=>applyRegion(k,id,studySide)} onSide={applySide}/>
   {hubOpen&&<DetailHub onClose={()=>setHubOpen(false)} onLung={()=>{setHubOpen(false);enterLungView();}}/>}
   <aside className={`left-workspace ${panel==='layers'?'mobile-open':''}`}>
   <section className={`layers-panel glass ${panel==='layers'?'mobile-open':''}`} aria-label="Anatomical layers">
