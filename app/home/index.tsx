@@ -2,10 +2,10 @@ import {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {QUIZ_REGIONS, learnHashOf} from '../quiz/catalogue';
 import {loadSetup, saveSetup} from '../quiz/setup';
 import {MAP_REGIONS, MOMENTS, lastLearned, regionLabel} from './home-data';
+import {HOME_HASH, saveHomeScroll, savedHomeScroll} from './route';
 import './home.css';
 
 const BASE = import.meta.env.BASE_URL;
-const SCROLL_KEY = 'mj-home-scroll';
 const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 /** 小狐狸：和載入畫面同一張圖，只取第一格（坐姿）。 */
 const Fox = () => <div className="home-fox" role="img" aria-label="小狐狸" style={{backgroundImage: `url(${BASE}assets/fox/turn-right.webp)`}}/>;
@@ -20,8 +20,8 @@ export default function HomePage() {
   // 從 3D 主頁的標誌回到首頁時，回到離開前的捲動位置
   useLayoutEffect(() => {
     const el = root.current; if (!el) return;
-    try {const y = Number(sessionStorage.getItem(SCROLL_KEY)); if (y > 0) el.scrollTop = y;} catch { /* 沒有儲存空間就從頂端開始 */ }
-    const save = () => {try {sessionStorage.setItem(SCROLL_KEY, String(el.scrollTop));} catch { /* 略過 */}};
+    const y = savedHomeScroll(); if (y > 0) el.scrollTop = y;
+    const save = () => saveHomeScroll(el.scrollTop);
     el.addEventListener('scroll', save, {passive: true});
     return () => el.removeEventListener('scroll', save);
   }, []);
@@ -42,7 +42,7 @@ export default function HomePage() {
   };
   return <div className="home-page" ref={root} lang="zh-Hant">
     <header className="home-head">
-      <a className="home-logo" href="#/home" onClick={e => {e.preventDefault(); root.current?.scrollTo({top: 0, behavior: reduced() ? 'auto' : 'smooth'});}}>MJ Anatomy</a>
+      <a className="home-logo" href={HOME_HASH} onClick={e => {e.preventDefault(); root.current?.scrollTo({top: 0, behavior: reduced() ? 'auto' : 'smooth'});}}>MJ Anatomy</a>
       <nav aria-label="主選單">
         <a href="#/learn"><b>Learn</b><span>學習</span></a>
         <a href="#/quiz"><b>Quiz</b><span>測驗</span></a>
