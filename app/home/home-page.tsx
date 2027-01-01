@@ -2,6 +2,7 @@ import {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {QUIZ_REGIONS, learnHashOf} from '../quiz/catalogue';
 import {loadSetup, saveSetup} from '../quiz/setup';
 import {MAP_REGIONS, MOMENTS, lastLearned, regionLabel} from './home-data';
+import Opening from './opening';
 import './home.css';
 
 const BASE = import.meta.env.BASE_URL;
@@ -51,10 +52,12 @@ export default function HomePage() {
       </nav>
     </header>
 
+    <Opening onHome={() => root.current?.querySelector('.home-hero')?.scrollIntoView({behavior: reduced() ? 'auto' : 'smooth'})} onSkip={() => {location.hash = '';}}/>
+
     <section className="home-hero" id="top">
       <div className="home-hero-in">
         <div className="home-lead">
-          <h1>點一下身體，<br/>從那裡學起。</h1>
+          <h2 className="home-h1">點一下身體，<br/>從那裡學起。</h2>
           <p>轉動 3D 模型，看清楚每個構造，再考考自己。</p>
           <div className="home-row">
             <button type="button" className="home-btn dark" onClick={enter}><b>Explore</b><span>開始探索</span></button>
