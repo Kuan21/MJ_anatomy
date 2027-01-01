@@ -37,7 +37,7 @@ export default function lowerLimb(U) {
       art(S, `${S.w} deep femoral artery`, 'perforating branch of deep femoral artery', '股深動脈穿通支',
         ['Deep femoral artery (the upper three arise from its trunk, the fourth is its own end)', '股深動脈（上三條由主幹發出，第四條為其終末）'],
         ['Pierce adductor brevis/magnus close to the linea aspera and reach the posterior compartment', '貼近股骨粗線穿過內收短肌與內收大肌，到達大腿後區'],
-        ['Hamstrings, adductor magnus and the femoral shaft (they anastomose with each other and with the gluteal and popliteal arteries)', '膕繩肌、內收大肌與股骨幹（彼此及與臀動脈、膕動脈吻合）'], tubes, tubes, {cap: 2500});
+        ['Hamstrings, adductor magnus and the femoral shaft (they anastomose with each other and with the gluteal and popliteal arteries)', '膕繩肌、內收大肌與股骨幹（彼此及與臀動脈、膕動脈吻合）'], tubes, {cap: 2500});   // the cap used to sit in the 10th slot of art() and was never read: the four tubes were simplified to 700 triangles and their tails pinched into spikes
     }
     // Medial circumflex femoral artery: from the deep femoral artery, backwards between pectineus and iliopsoas to the trochanteric fossa.
     {

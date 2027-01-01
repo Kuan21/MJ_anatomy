@@ -185,7 +185,7 @@
    "guide": null,
    "calibreMm": [
     2.8,
-    1.6
+    2.2
    ],
    "terminal": true,
    "origin": {
@@ -247,7 +247,7 @@
    "guide": null,
    "calibreMm": [
     1.8,
-    1.0
+    1.4
    ],
    "terminal": true,
    "origin": {
@@ -278,7 +278,7 @@
    "guide": null,
    "calibreMm": [
     1.6,
-    0.9
+    1.3
    ],
    "terminal": true,
    "origin": {

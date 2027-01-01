@@ -3,7 +3,7 @@
 // so the branches start exactly on the tube that is drawn.
 import {closest, meshOf} from './heart-geom.mjs';
 const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], len = a => Math.hypot(a[0], a[1], a[2]);
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], len = a => Math.hypot(a[0], a[1], a[2]), unit = a => { const l = len(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
 
 /** Centre of a tube-like mesh in the horizontal slab at height y (several branches: the one nearest to `near`); same rule as the util used by the schematic step. */
 function axisAt(verts, y, near, half = .002) {
@@ -34,8 +34,13 @@ export function deepFemoralPerforators({sx, dfaPts, veinVerts, femur}) {
   const onSurface = (p, off) => { const c = closest(femur, p); return add(c.point, c.normal.map(x => x * off)); };
   return [[.790, 0], [.735, 0], [.680, 0], [.628, 1]].map(([y, last]) => {
     const o = last ? dfaPts[dfaPts.length - 1] : onRod(v(y)), t = onSurface([sx * .085, y, -.045], last ? .014 : .010);   // the fourth ends a little farther off the coarse shaft surface (the measured wall stays clear of the bone)
-    // each perforating artery runs on 8 mm beyond the bone-side point, in its own direction, into the hamstrings, and keeps its width (a vessel that ends in a short thin taper read as a spike)
-    const d = sub(t, o), dl = len(d) || 1, e = add(t, d.map(x => x / dl * .008));
-    return {pts: [o, lerp(o, t, .6), t, e], r: [last ? .0013 : .0011, last ? .0010 : .0009]};
+    // each perforating artery reaches the bone side and turns down along the shaft, hugging the femur at the same distance (the straight 8 mm run on in its own direction ended in a needle that stuck out into the thigh: the perforating arteries
+    // anastomose in a chain along the linea aspera, so the end is bent into the chain's direction), and keeps its width
+    const d = sub(t, o), dl = len(d) || 1, dn = d.map(x => x / dl), R = .012, TURN = 80, STEPS = 6, ctr = add(t, [0, -R, 0]);
+    // a bend of 12 mm radius through 80° (six steps of 13°, about 6 tube widths of radius) turns the vessel from its way in to the way down, then it runs 14 mm on down the shaft along the tangent of the bend
+    // (bends of 3 mm and 6 mm radius still read as an elbow next to a 2 mm wide tube)
+    const A = deg => { const th = deg * Math.PI / 180; return add(ctr, add(dn.map(x => x * R * Math.sin(th)), [0, R * Math.cos(th), 0])); }, tr = TURN * Math.PI / 180;
+    const T = unit(add(dn.map(x => x * Math.cos(tr)), [0, -Math.sin(tr), 0])), end = A(TURN), bend = Array.from({length: STEPS}, (_, k) => A(TURN * (k + 1) / STEPS));
+    return {pts: [o, lerp(o, t, .6), t, ...bend.slice(0, -1), end, add(end, T.map(x => x * .007)), add(end, T.map(x => x * .014))], r: [last ? .0013 : .0011, last ? .0010 : .0009]};
   });
 }

@@ -123,11 +123,15 @@ function ownCourse(w, U, v, S, built) {
   }
   if (v.id === 'ascending-branch-of-lateral-circumflex-femoral-artery') {
     const o = parentPath[Math.min(parentPath.length - 1, 4)], asis = U.extreme(hip, P(0, 0, 1), {y: [.95, 1.05]}), t = add(asis, P(sx * .008, -.014, -.016));
-    return [o, add(lerp(o, t, .5), P(sx * .006, 0, -.004)), t];
+    // a quadratic bow (8 mm forward of the straight line, 4 mm out) in five points: the branch follows the thigh as a smooth arc, not a straight rod
+    const c = add(lerp(o, t, .5), P(sx * .004, 0, .016)), bz = u => add(add(o.map(x => x * (1 - u) * (1 - u)), c.map(x => x * 2 * u * (1 - u))), t.map(x => x * u * u));
+    return [o, bz(.25), bz(.5), bz(.75), t];
   }
   if (v.id === 'transverse-branch-of-lateral-circumflex-femoral-artery') {
     const o = parentPath[Math.min(parentPath.length - 1, 4)], t = U.onSurface(`${S.w} vastus lateralis`, P(sx * .125, .835, 0), -.003);
-    return [o, add(lerp(o, t, .5), P(0, -.004, -.004)), t];
+    // the same kind of bow (it runs through vastus lateralis and winds back round the femur): five points on a quadratic arc, 5 mm below and 8 mm behind the straight line at the middle
+    const c = add(lerp(o, t, .5), P(sx * .004, -.010, -.016)), bz = u => add(add(o.map(x => x * (1 - u) * (1 - u)), c.map(x => x * 2 * u * (1 - u))), t.map(x => x * u * u));
+    return [o, bz(.25), bz(.5), bz(.75), t];
   }
   if (v.id === 'deep-circumflex-iliac-artery') {
     const o = atHeight(parentPath, .975), asis = U.extreme(hip, P(0, 0, 1), {y: [.95, 1.05]});
