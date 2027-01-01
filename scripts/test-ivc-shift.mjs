@@ -46,7 +46,7 @@ const ix0 = surfaceIndex(ivc0.pos, ivc0.idx), ix1 = surfaceIndex(ivc1.pos, ivc1.
 const shown = (p, apply) => { const g = geometry(p), pos = Float32Array.from(g.positions); H.shiftHilumPart(p.id, pos); if (apply) M.shiftIvcPart(p.id, pos); return {pos, idx: g.indices}; };
 const NOT_CONNECTED = {
   FJ3658: 'ascending lumbar vein: runs up behind the vena cava on the vertebral bodies and ends in the azygos system, it does not join the vena cava here',
-  FJ3493: 'source label "Left ascending lumbar vein" but lies right of the midline, behind the vena cava: ends in the azygos system',
+  FJ3493: 'right ascending lumbar vein (the source labels it left; renamed in app/anatomy-source-overrides.json), behind the vena cava: ends in the azygos system',
   FJ3636: 'lumbar artery: passes behind the vena cava from the aorta to the body wall',
   FJ3632: 'lumbar artery: passes behind the vena cava from the aorta to the body wall',
   FJ2038: 'right renal artery: passes behind the vena cava from the aorta to the right kidney',

@@ -19,7 +19,7 @@ import {relationFor} from './lib/vessel-relation.mjs';
 import {TriGrid} from './lib/stability-geom.mjs';
 import {planJunctions, rolesOf} from './vessel-tubes/junction-bridges.mjs';
 import {quizModule} from './quiz-modules.mjs';
-import {planTips, tipKey, NECK_ROOT_ARM_RIG, PELVIC_VESSELS} from './lib/vessel-tip-plan.mjs';
+import {planTips, tipKey, NECK_ROOT_ARM_RIG, PELVIC_VESSELS, sameJunctionTip} from './lib/vessel-tip-plan.mjs';
 
 const root = new URL('../', import.meta.url), file = f => fileURLToPath(new URL(f, root));
 const stamp = file('work/vessel-ends.stamp'), out = new URL('public/models/stream/', root), manifest = file('public/models/vessel-ends/vessel-ends-stream.json.gz');
@@ -197,7 +197,7 @@ for (const row of rows) {
   if (frame) {
     const gap = row.toSameMm <= GAP_MM && row.closest, inTissue = row.toTissueMm <= 4;
     let built = false;
-    if (row.kind === 'dangling' && gap) {
+    if (row.kind === 'dangling' && gap && !sameJunctionTip(row)) {   // scripts/lib/vessel-tip-plan.mjs
       let d = row.toSameMm / 1000, target = row.closest, groinPlan = groinPlanAt(row);
       if (groinPlan) target = nearestOnPath(weldOf(groinPlan).path.slice(1, -1), row.at), d = len(sub(target, row.at));   // the target was on the tail that is cut off, or at the flat femoral top: join the groin weld instead
       let chord = unit(sub(target, row.at)), through = add(target, chord, RENAL_VESSELS.test(row.name) ? .004 : .001);   // the right renal vein is shifted at the hilum while the vena cava stays (scripts/test-renal-hilum-shift.mjs): its connector to the cava ends 4 mm inside it, so the joint stays closed after the shift
