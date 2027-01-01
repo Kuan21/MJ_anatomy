@@ -110,8 +110,8 @@ export default function RegionQuiz({region: regionId = 'lower-limb', block}: {re
   const submit = () => {
     if (!target || answer || !ready || phase !== 'playing' || !typed.trim()) return;
     const related = [...structures.values()].filter(s => s.id !== target.id && s.system === target.system && relationOf(s, target));
-    const verdict = judgeName(typed, target, {language, needSide}, related);
-    setSession(sn => recordTyped(sn, index, typed.trim(), verdict.result, verdict.relation, verdict.relatedName)); remember(target.id, verdict.result === 'correct');
+    const verdict = judgeName(typed, target, {language, needSide, typo: true}, related, [...structures.values()]);
+    setSession(sn => recordTyped(sn, index, typed.trim(), verdict.result, verdict.relation, verdict.relatedName, verdict.typo)); remember(target.id, verdict.result === 'correct');
   };
   const giveUp = () => {if (!target || answer || !ready) return; setSession(sn => recordTyped(sn, index, null, 'skipped')); remember(target.id, false);};
   // Handwriting: 「對答案」 shows my writing next to the correct answer and waits for the self-grade (keys 1, 2, 3); 「不知道，看答案」 counts as wrong at once.
@@ -288,7 +288,7 @@ export default function RegionQuiz({region: regionId = 'lower-limb', block}: {re
             <WritingSwitch mode={writing} onChange={setWriting} disabled={!ready}/>
             <LettersSwitch on={false} onChange={on => setLetters({on})}/>
             <p className="quiz-message" role="status" aria-live="polite">{message}</p>
-          </form> : answer.hand ? <HandAnswered target={target} answer={answer} fallback={handView?.mine ?? null} last={handView?.last ?? null} onZoom={() => changeView('answer')}/> : <NameFeedback result={result ?? 'wrong'} typed={answer.typed} relation={answer.relation} target={target} language={language} onZoom={() => changeView('answer')}/>}
+          </form> : answer.hand ? <HandAnswered target={target} answer={answer} fallback={handView?.mine ?? null} last={handView?.last ?? null} onZoom={() => changeView('answer')}/> : <NameFeedback result={result ?? 'wrong'} typed={answer.typed} relation={answer.relation} typo={answer.typo} target={target} language={language} onZoom={() => changeView('answer')}/>}
         </> : <>
         <h1 className="quiz-target" ref={title} tabIndex={-1}><Name structure={target}/></h1>
 

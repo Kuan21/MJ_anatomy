@@ -10,7 +10,7 @@ import paokaoAliases from '../../docs/paokao-aliases.json';
 /** How a typed name is judged for the level-3 quiz (看結構寫名稱). Pure functions: the page, the tests and the REVIEW_LOG table all use these. */
 export type AnswerLanguage = 'en' | 'zh' | 'any';
 export type NameResult = 'correct' | 'close' | 'wrong';
-export interface NameOptions {language: AnswerLanguage; needSide: boolean}
+export interface NameOptions {language: AnswerLanguage; needSide: boolean; /** Spelling tolerance (Quiz writing and 拉近猜 switch it on; the mock exam stays strict): a slip of one or two letters in an English name is right, and the correct spelling is shown. */ typo?: boolean}
 export interface Accepted {en: string[]; zh: string[]}
 type Named = Pick<QuizStructure, 'name' | 'chinese'> & {side?: string; system?: string; source?: string; exactNames?: boolean; aliases?: {en?: string[]; zh?: string[]}};
 
@@ -155,6 +155,13 @@ const isChinese = (s: string) => /[㐀-鿿]/.test(s);
 function closeLimit(expected: string) {
   return isChinese(expected) ? (expected.length >= 4 ? 1 : 0) : expected.length > 8 ? 2 : expected.length >= 4 ? 1 : 0;
 }
+/**
+ * Spelling tolerance of an English name (總管 2027-01-01): one wrong, missing or extra letter from 6 letters on, two from 12 on. The one place to change it.
+ * Counted on the name without spaces and punctuation. Chinese names are not tolerated this way (they stay `close` as before).
+ */
+export const TYPO_TOLERANCE = {oneLetterFrom: 6, twoLettersFrom: 12};
+export const typoLimit = (expected: string) => isChinese(expected) ? 0 : expected.length >= TYPO_TOLERANCE.twoLettersFrom ? 2 : expected.length >= TYPO_TOLERANCE.oneLetterFrom ? 1 : 0;
+const ORDINAL_WORDS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'];
 /** Pairs of words that name different structures (rhomboid major / minor, 腓骨長肌 / 腓骨短肌): swapping one for the other is a different answer, never a slip of the pen. */
 export const OPPOSITES: Array<[string, string]> = [['major', 'minor'], ['longus', 'brevis'], ['medial', 'lateral'], ['anterior', 'posterior'], ['superior', 'inferior'], ['superficial', 'deep'], ['internal', 'external'], ['proximal', 'distal'], ['ascending', 'descending'], ['maximus', 'minimus'], ['大', '小'], ['長', '短'], ['內', '外'], ['前', '後'], ['上', '下'], ['淺', '深'], ['升', '降'], ['近', '遠']];
 export function opposed(input: string, expected: string): boolean {
@@ -185,7 +192,33 @@ export function sideConflict(typed: string, structure: Pick<Named, 'side'>): {wr
 }
 
 /** `correct`: equals an accepted name. `close`: within the limit of one. Anything else is `wrong`. */
-export function judgeName(typed: string, structure: Named, options: NameOptions, related: Named[] = []): {result: NameResult; best?: string; relation?: NameRelation; relatedName?: string} {
+const digitsOf = (t: string) => (t.match(/\d+/g) ?? []).join(',');
+const wordsOf = (t: string) => t.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+const sideWord = (t: string) => /\bleft\b|左/i.test(t) ? 'left' : /\bright\b|右/i.test(t) ? 'right' : '';
+/** A slip of the pen only: never a different number or code (C5 / C6, L3 / L4), a different side, a different ordinal (first / second), or a word swapped for its opposite (opposed() is checked by the caller). */
+function isSlip(typed: string, name: string, input: string, expected: string): boolean {
+  if (digitsOf(input) !== digitsOf(expected)) return false;
+  if (sideWord(typed) !== sideWord(name)) return false;
+  const isOrdinal = (w: string) => ORDINAL_WORDS.includes(w), a = wordsOf(typed).filter(isOrdinal), b = wordsOf(name).filter(isOrdinal);
+  return !a.length || a.join() === b.join();
+}
+/** The slip would also fit another structure of the bank (typed name equal to, or one slip from, a name of a different structure): then the answer is not credited. */
+function slipIsAmbiguous(typed: string, input: string, target: Named, pool: Named[], keepSide: boolean): boolean {
+  for (const other of pool) {
+    if (other === target || (other.name === target.name && other.chinese === target.chinese)) continue;
+    const length = normalize(other.name, keepSide).length;
+    if (Math.abs(length - input.length) > 6) continue;
+    for (const name of acceptedNames(other).en) {
+      const expected = normalize(name, keepSide);
+      if (!expected) continue;
+      if (expected === input) return true;
+      if (distance(input, expected) <= typoLimit(expected) && isSlip(typed, name, input, expected) && !opposed(input, expected)) return true;
+    }
+  }
+  return false;
+}
+
+export function judgeName(typed: string, structure: Named, options: NameOptions, related: Named[] = [], pool: Named[] = []): {result: NameResult; best?: string; relation?: NameRelation; relatedName?: string; typo?: boolean} {
   // Only a laterality word of a paired structure may be left out; "left atrium" is a different structure from "right atrium".
   const keepSide = options.needSide || !isPaired(structure);
   const input = normalize(typed, keepSide);
@@ -195,7 +228,7 @@ export function judgeName(typed: string, structure: Named, options: NameOptions,
   const sideOf = (t: string) => /\bleft\b|左/i.test(t) ? 'left' : /\bright\b|右/i.test(t) ? 'right' : '';
   const accepted = acceptedNames(structure);
   const names = options.language === 'en' ? accepted.en : options.language === 'zh' ? accepted.zh : [...accepted.en, ...accepted.zh];
-  let best: string | undefined, bestDistance = Infinity;
+  let best: string | undefined, bestDistance = Infinity, slip: string | undefined, slipDistance = Infinity;
   for (const name of names) {
     const expected = normalize(name, keepSide);
     if (!expected) continue;
@@ -203,8 +236,11 @@ export function judgeName(typed: string, structure: Named, options: NameOptions,
     if (requireSide && sideOf(typed) !== sideOf(name)) continue;
     if (opposed(input, expected)) continue;
     const d = distance(input, expected);
+    if (options.typo && d <= typoLimit(expected) && d < slipDistance && isSlip(typed, name, input, expected)) {slip = name; slipDistance = d;}
     if (d <= closeLimit(expected) && d < bestDistance) {best = name; bestDistance = d;}
   }
+  // A slip of one or two letters is right (spelling tolerance, TYPO_TOLERANCE) unless it would fit another structure too; the answer then shows the correct spelling.
+  if (slip) return slipIsAmbiguous(typed, input, structure, pool, keepSide) ? {result: 'wrong'} : {result: 'correct', best: slip, typo: true};
   if (best) return {result: 'close', best};
   // The whole muscle for a head that has to be named (biceps, triceps, biceps femoris) is close, never right.
   const whole = wholeMuscleOf(structure);

@@ -61,10 +61,10 @@ function ZoomRegion({regionId, onBack}: {regionId: QuizRegionId; onBack: () => v
   const catalogueOf: QuizCatalogue = catalogue;
   const submit = () => {
     if (!target || state.done || !typed.trim()) return;
-    const verdict = judgeName(typed.trim(), target, {language: 'any', needSide: false}, related);
+    const verdict = judgeName(typed.trim(), target, {language: 'any', needSide: false, typo: true}, related, catalogue.structures);
     if (verdict.result === 'close') {setNote('接近了，但寫法不對，這題算錯。'); return;}
     const next = guess(state, verdict.result === 'correct');
-    setNote(verdict.result === 'correct' ? '' : next.done ? '' : '不對，鏡頭拉遠一階，再看一次。'); back(next); setTyped('');
+    setNote(verdict.result === 'correct' ? (verdict.typo ? `答對了，正確拼法是 ${verdict.best}。` : '') : next.done ? '' : '不對，鏡頭拉遠一階，再看一次。'); back(next); setTyped('');
   };
   const finish = (r: ZoomRound) => {setScores(s => [...s, {name: target!.chinese ? `${target!.name}（${target!.chinese}）` : target!.name, points: r.points}]);};
   const nextQuestion = () => {finish(state); setIndex(i => i + 1); setState(startRound()); setTyped(''); setNote(''); setCommand(c => ({id: c.id + 1, view: 'front'}));};
