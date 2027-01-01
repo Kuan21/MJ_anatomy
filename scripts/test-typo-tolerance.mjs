@@ -49,3 +49,11 @@ assert.equal(ok('Radus', s('Radius'), [], strict).result, 'close');
 // Chinese: a slip is not credited as correct
 assert.notEqual(judgeName('肱二頭肌肌', {name: 'Biceps brachii', chinese: '肱二頭肌'}, {language: 'zh', needSide: false, typo: true}).result, 'correct');
 console.log('Typo tolerance passed: 1 letter from 6, 2 from 12; sides, numbers, ordinals and opposites never; ambiguous slips and the exam stay strict.');
+
+// the switch: on by default, a person can turn it off; the mock exam never shows it and never reads it
+import fs from 'node:fs';
+const pref = fs.readFileSync('app/quiz/typo-pref.tsx', 'utf8'), quiz = fs.readFileSync('app/quiz/page.tsx', 'utf8'), zoom = fs.readFileSync('app/quiz/zoom-guess-page.tsx', 'utf8'), exam = fs.readFileSync('app/quiz/exam.tsx', 'utf8');
+assert.match(pref, /getItem\(KEY\) !== 'off'/, 'on unless the person turned it off');
+assert.match(pref, /拼字容錯：\{on \? '開' : '關'\}/, 'the switch is named 拼字容錯：開／關');
+for (const [n, src] of [['quiz', quiz], ['zoom', zoom]]) assert.ok(src.includes('<TypoToggle/>') && /typo\b/.test(src), `${n}: the switch is under the answer box and feeds judgeName`);
+assert.ok(!/typo-pref|TypoToggle|typo:/.test(exam), 'the mock exam stays strict: no switch, no tolerance');

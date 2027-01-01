@@ -9,6 +9,7 @@ import {seededShuffle} from './seeded';
 import {useCatalogue} from './use-catalogue';
 import type {QuizView} from './viewer';
 import {MAX_ZOOM_POINTS, ZOOM_QUESTIONS, ZOOM_STAGES, canZoomOut, giveUp, guess, scaleOf, startRound, zoomOut, type ZoomRound} from './zoom-guess';
+import {TypoToggle, useTypoTolerance} from './typo-pref';
 import './quiz.css';
 
 const FOCUS = {count: FOCUS_COUNT_LEARN};
@@ -31,6 +32,7 @@ export default function ZoomGuess() {
 }
 
 function ZoomRegion({regionId, onBack}: {regionId: QuizRegionId; onBack: () => void}) {
+  const typo = useTypoTolerance();
   const region = QUIZ_REGIONS[regionId], {catalogue, error: catalogueError, reload} = useCatalogue(regionId);
   const settings = useMemo<QuizSettings>(() => ({section: 'all', side: region.defaultSide ?? 'right', systems: [], categories: QUIZ_CATEGORIES.map(c => c.id), scope: 'all', count: 9999}), [region]);
   const seed = useRef(`zoom:${regionId}:${Date.now()}`);
@@ -61,7 +63,7 @@ function ZoomRegion({regionId, onBack}: {regionId: QuizRegionId; onBack: () => v
   const catalogueOf: QuizCatalogue = catalogue;
   const submit = () => {
     if (!target || state.done || !typed.trim()) return;
-    const verdict = judgeName(typed.trim(), target, {language: 'any', needSide: false, typo: true}, related, catalogue.structures);
+    const verdict = judgeName(typed.trim(), target, {language: 'any', needSide: false, typo}, related, catalogue.structures);
     if (verdict.result === 'close') {setNote('接近了，但寫法不對，這題算錯。'); return;}
     const next = guess(state, verdict.result === 'correct');
     setNote(verdict.result === 'correct' ? (verdict.typo ? `答對了，正確拼法是 ${verdict.best}。` : '') : next.done ? '' : '不對，鏡頭拉遠一階，再看一次。'); back(next); setTyped('');
@@ -82,6 +84,7 @@ function ZoomRegion({regionId, onBack}: {regionId: QuizRegionId; onBack: () => v
       {!state.done ? <>
         <h1 className="quiz-question-title">這是哪一個構造？</h1>
         <form onSubmit={e => {e.preventDefault(); submit();}}><input ref={input} className="quiz-answer-input" value={typed} onChange={e => setTyped(e.target.value)} placeholder="寫出名稱（中文或英文）" aria-label="答案" disabled={!ready}/>
+          <TypoToggle/>
           <div className="quiz-summary-actions"><button type="submit" data-slot="quiz-button" className="quiz-primary" disabled={!ready || !typed.trim()}>送出答案 <Check size={16}/></button>
             <button type="button" data-slot="quiz-button" className="quiz-secondary" disabled={!ready || !canZoomOut(state)} data-action="zoom-out" onClick={() => back(zoomOut(state))}>再拉遠 <Maximize2 size={16}/></button>
             <button type="button" data-slot="quiz-button" className="quiz-quiet" disabled={!ready} onClick={() => {back(giveUp(state));}}>放棄這題 <X size={16}/></button></div></form>
