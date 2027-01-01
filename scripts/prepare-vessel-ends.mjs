@@ -16,6 +16,8 @@ import {weldSurface, endFrame as endFrameOf, bridgePath, sub, add, len, unit} fr
 import {loadFullAtlas, STREAMS} from './lib/full-atlas.mjs';
 import {loadVessels, analyse, bridgeable, regionTools, pointInside} from './lib/vessel-segments.mjs';
 import {relationFor} from './lib/vessel-relation.mjs';
+import {COINCIDENT_PAIRS} from './lib/coincident-offset.mjs';
+const COINCIDENT_IDS = new Set(COINCIDENT_PAIRS.flat());   // the junction planning reads these meshes as the source holds them: moving the surfaces apart must not change which of two copies a bridge belongs to
 import {TriGrid} from './lib/stability-geom.mjs';
 import {planJunctions, rolesOf} from './vessel-tubes/junction-bridges.mjs';
 import {quizModule} from './quiz-modules.mjs';
@@ -403,7 +405,7 @@ const obstacleDepth = (q, skip) => { const h = obstacleGrid.nearest(q[0], q[1], 
   const shifters = [shiftSubclavianPart, shiftHilumPart, shiftIvcPart], shifted = (id, pos) => { const p = Float32Array.from(pos); for (const s of shifters) s(id, p); return p; };
   const spec = JSON.parse(fs.readFileSync(file('scripts/vessel-tubes/junction-pairs.json'), 'utf8')), flow = JSON.parse(fs.readFileSync(file('scripts/blood-flow/data/' + spec.region + '.json'), 'utf8')), V = new Map(flow.vessels.map(v => [v.name, v]));
   const byName = new Map(); for (const p of source.atlas.parts) if (p.kind !== 'region' && p.kind !== 'landmark') (byName.get(p.name) ?? byName.set(p.name, []).get(p.name)).push(p);
-  const meshesOf = name => (byName.get(name) ?? []).map(p => { const g = source.geometry(p); return {id: p.id, pos: shifted(p.id, g.positions), idx: g.indices}; });
+  const meshesOf = name => (byName.get(name) ?? []).map(p => { const g = COINCIDENT_IDS.has(p.id) ? source.rawGeometry(p) : source.geometry(p); return {id: p.id, pos: shifted(p.id, g.positions), idx: g.indices}; });
   const plan = planJunctions({pairs: spec.pairs, selfs: spec.selfs, meshesOf, V, overrides: spec.overrides, chains: spec.chains, depthAt: boneDepth, obstacleDepth, clear: (path, r) => { if (path.every((p, i) => i < 2 || i >= path.length - 3 || boneDepth(p) >= r + .0006)) return path; const smooth = P => P.map((p, i) => i < 2 || i >= P.length - 2 ? p : [0, 1, 2].map(a => (P[i - 1][a] + 2 * p[a] + P[i + 1][a]) / 4)); let P = path; for (let k = 0; k < 3; k++) P = pushOutOfBone(smooth(P), r); return pushOutOfBone(P, r); }});
   // back to the source space: the viewer shifts the piece by the same field as its vessel, so the piece is moved until it lands where it was planned
   const unshift = (id, positions) => { const want = Float32Array.from(positions), cur = Float32Array.from(positions); for (let k = 0; k < 6; k++) { const s = shifted(id + '-END', cur); let worst = 0; for (let i = 0; i < cur.length; i++) { const d = want[i] - s[i]; cur[i] += d; worst = Math.max(worst, Math.abs(d)); } if (worst < 1e-6) break; } return cur; };
@@ -415,11 +417,7 @@ const obstacleDepth = (q, skip) => { const h = obstacleGrid.nearest(q[0], q[1], 
   for (const j of plan.pieces) {
     const g = j.geometry, positions = unshift(j.id, g.positions);
     let owner = j.id;
-    if (!nearPiece(owner, positions)) {
-      // the vessel it joins, else another mesh of the same name (a vessel the source holds twice: the copies move alike)
-      const own = source.atlas.parts.find(q => q.id === j.id), cands = [j.trunkId, ...source.atlas.parts.filter(q => own && q.name === own.name && q.id !== j.id).map(q => q.id)].filter((id, k, a) => id && id !== owner && a.indexOf(id) === k && source.atlas.parts.some(q => q.id === id));
-      for (const id of cands) { const alt = unshift(id, g.positions); if (nearPiece(id, alt)) { owner = id; moved.push(j.label + ' -> ' + owner); break; } }
-    }
+    if (!nearPiece(owner, positions) && j.trunkId && j.trunkId !== owner && source.atlas.parts.some(q => q.id === j.trunkId)) { const alt = unshift(j.trunkId, g.positions); if (nearPiece(j.trunkId, alt)) { owner = j.trunkId; moved.push(j.label + ' -> ' + owner); } }
     const placed = owner === j.id ? positions : unshift(owner, g.positions);
     // the stability check (a wall deeper than 2 mm inside a bone, three vertices or more, per bone) must not get a new finding: a bridge whose start lies in a bone (the vessel's own end is inside the vertebra or the disk) is not built and stays listed
     const deep = new Map(); for (let i = 0; i < placed.length; i += 3) { const h = stabilityBones.nearest(placed[i], placed[i + 1], placed[i + 2], .008); if (!h || h.d <= .002) continue; if ((placed[i] - h.qx) * h.nx + (placed[i + 1] - h.qy) * h.ny + (placed[i + 2] - h.qz) * h.nz >= 0) continue; deep.set(h.owner, (deep.get(h.owner) ?? 0) + 1); }
