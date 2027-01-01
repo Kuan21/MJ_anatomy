@@ -732,8 +732,8 @@
   "triangles": 1752
  },
  "Left ascending lumbar vein": {
-  "parts": 2,
-  "triangles": 700
+  "parts": 1,
+  "triangles": 1734
  },
  "Left ascending palatine artery": {
   "parts": 1,
@@ -2193,7 +2193,7 @@
  },
  "Right ascending lumbar vein": {
   "parts": 2,
-  "triangles": 2910
+  "triangles": 700
  },
  "Right ascending palatine artery": {
   "parts": 1,
