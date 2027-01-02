@@ -49,7 +49,7 @@ const legVeinTubes=buildLegVeinTubes();
 const upperTrunkTubes=buildUpperSingleTubes();   // upper-limb arteries (ids in scripts/vessel-tubes/upper-artery-ids.json) and the palmar arches: one continuous tube each (see scripts/vessel-tubes/upper-single-tubes.mjs)
 const epiVeinTubes=buildSuperiorEpigastricVeins();   // kept apart from legTubes: work/leg-artery-paths.json (an input of the paokao step) lists only the leg tubes
 const RESWEEP_VESSELS=/^(?:Left|Right) (?:(?:superior|inferior) gluteal|internal pudendal) vein$|^(?:Left|Right) superficial epigastric artery$/;let resweptParts=0;const resweepEnds={},resweepTapers={};
-const SPECK_SYSTEMS=new Set(['digestive','respiratory','urinary','reproductive','endocrine','lymphatic','integumentary','cardiac','sensory']);let speckPieces=0,speckTriangles=0;
+const SPECK_SYSTEMS=new Set(['muscular','skeletal','connective','digestive','respiratory','urinary','reproductive','endocrine','lymphatic','integumentary','cardiac','sensory']);let speckPieces=0,speckTriangles=0;
 const unshaped=[],roundedTips=[];let repairedLarynx=0,smoothedParts=0,triangles=0,shapedTapers=0,shapedFlares=0;const skippedParts=[];
 const dir=new URL('../public/models/',import.meta.url),out=new URL('stream/',dir);
 fs.mkdirSync(out,{recursive:true});
@@ -163,7 +163,7 @@ const manifest=Buffer.from(JSON.stringify(atlas));
 fs.writeFileSync(new URL('atlas-stream.json',dir),manifest);fs.writeFileSync(new URL('atlas-stream.json.gz',dir),gzipSync(manifest,{level:9}));
 if(skippedParts.length)console.log(`Left unsmoothed (surface would move more than 1.5 mm): ${skippedParts.join(', ')}`);
 console.log(`${cutMuscles} muscle parts end at their musculotendinous junction (tendon parts are added by prepare-paokao); ${reshapedMuscles} muscle parts have a repaired shape (scripts/lib/muscle-reshape.mjs).`);
-console.log(`${speckPieces} stray specks (${speckTriangles} triangles) dropped from organs (scripts/mesh-cleanup/mesh-cleanup.mjs).`);
+console.log(`${speckPieces} stray specks (${speckTriangles} triangles) dropped from organs, muscles, bones and ligaments (scripts/mesh-cleanup/mesh-cleanup.mjs).`);
 console.log(`${repairedLarynx} laryngeal sheets repaired (scripts/lib/larynx-repair.mjs).`);
 console.log(`${exactParts} parts keep exact Float32 positions (motion data fitted to the source mesh).`);
 { // ends that are rounded in their own mesh, and candidates that are no end at all: the adjacent-segment analysis (scripts/lib/vessel-segments.mjs) leaves them out like the tapered cones it used to skip
