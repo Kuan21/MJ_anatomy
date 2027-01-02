@@ -12,6 +12,6 @@ assert.equal(conn[3], quiz[1], 'home panel and Quiz share the Chinese name');
 assert.equal(conn[2], quiz[2], 'home panel and Quiz share the English name');
 const page = fs.readFileSync('app/page.tsx', 'utf8');
 assert.match(page, /<span className="system-en">Organs<\/span><small className="system-zh">器官<\/small>/, 'Organs has its Chinese name');
-assert.match(page, />選性別</, 'an empty reproductive group tells the user to choose a sex');
+assert.match(page, /'選性別'/, 'an empty reproductive group tells the user to choose a sex');
 assert.match(fs.readFileSync('app/quiz/learn.tsx', 'utf8'), /<span>返回區域選擇<\/span>/, 'back link names its destination like 返回圖譜');
 console.log(`system names passed: ${rows.length} systems with Chinese names, Quiz and home panel agree`);
