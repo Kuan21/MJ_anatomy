@@ -34,10 +34,6 @@ body.foxl-loading .load-bar{opacity:0!important}
 .foxl-corner .foxl-close,.foxl-corner .foxl-close:hover,.foxl-corner .foxl-close:active,.foxl-corner .foxl-close:focus-visible{background:#ffffffe6}
 .foxl-close:hover,.foxl-close:focus-visible{opacity:1;border-color:var(--foxl-accent);color:var(--foxl-accent)}
 body.foxl-corner-on .right-workspace{pointer-events:none}body.foxl-corner-on .right-workspace>*{pointer-events:auto}
-@media(max-width:600px){.foxl-corner{display:none}body.foxl-corner-on .right-workspace{pointer-events:auto}}
+@media(max-width:767px){.foxl-corner{display:none}body.foxl-corner-on .right-workspace{pointer-events:auto}}
 @media(min-width:601px) and (max-width:1024px){.foxl-corner{transform:scale(.7)}}
 @media(prefers-reduced-motion:reduce){.foxl-walker{animation:none}.foxl-walker,.foxl-walker.foxl-running{transition:left .2s linear,opacity .3s}}
-
-/* 介面整理：載入字樣有文字說明，不限定字寬；載入完成後坐在角落的狐狸縮小，不擋右下角的按鈕 */
-.foxl-rail .foxl-pct{min-width:0;white-space:nowrap}
-.foxl-corner{transform:scale(.55);transform-origin:bottom right}

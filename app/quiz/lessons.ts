@@ -76,12 +76,21 @@ function sectionOf(defs: QuizSectionDef[], s: QuizStructure): QuizSectionDef | n
   const y = centre(s, 1), inside = own.filter(d => y >= d.range[0] && y <= d.range[1]);
   return [...(inside.length ? inside : own)].sort((a, b) => (a.range[1] - a.range[0]) - (b.range[1] - b.range[0]) || (a.id < b.id ? -1 : 1))[0];
 }
-/** Where a lesson lies: its first and last structure's section ("Thigh", or "Thigh – Leg"). */
+/**
+ * What a lesson is about, as the section most of its structures lie in ("Thigh"), or the two main sections in the order of the region ("Thigh + Leg", 「大腿＋小腿」; 「等」 when more are in it).
+ * It never says "first – last": that wording named the same content 「A～B」 in one lesson and 「B～A」 in the next and did not tell what the lesson teaches.
+ */
 function rangeLabel(catalogue: QuizCatalogue, members: QuizStructure[]): {en: string; zh: string} | null {
   const defs = QUIZ_REGIONS[(catalogue.region ?? 'lower-limb') as QuizRegionId]?.sections ?? [];
-  const first = sectionOf(defs, members[0]), last = sectionOf(defs, members[members.length - 1]);
-  if (!first || !last) return null;
-  return first.id === last.id ? {en: first.english, zh: first.label} : {en: `${first.english} – ${last.english}`, zh: `${first.label}～${last.label}`};
+  const counts = new Map<string, {def: QuizSectionDef; count: number}>();
+  for (const m of members) {const def = sectionOf(defs, m); if (def) {const c = counts.get(def.id); if (c) c.count++; else counts.set(def.id, {def, count: 1});}}
+  const ranked = [...counts.values()].sort((a, b) => b.count - a.count || defs.indexOf(a.def) - defs.indexOf(b.def));
+  if (!ranked.length) return null;
+  const total = ranked.reduce((n, c) => n + c.count, 0), top = ranked[0];
+  if (ranked.length === 1 || top.count / total >= .6) return {en: top.def.english, zh: top.def.label};
+  // the two main sections in the order of the region, joined like the other joined lessons (「A＋B」); 「等」 when more sections are in it
+  const main = ranked.slice(0, 2).map(c => c.def).sort((a, b) => defs.indexOf(a) - defs.indexOf(b)), more = ranked.length > 2;
+  return {en: `${main.map(d => d.english).join(' + ')}${more ? ' and more' : ''}`, zh: `${main.map(d => d.label).join('＋')}${more ? '等' : ''}`};
 }
 
 /** The lessons of one category of a region with a table of groups: the structures go to the first group whose test matches their plain name (the last group takes the rest); a group with fewer than MIN_SIZE structures joins
@@ -236,9 +245,12 @@ export function buildLessons(catalogue: QuizCatalogue, settings: QuizSettings, r
       return (ia < 0 ? 1e6 : ia) - (ib < 0 ? 1e6 : ib);
     });
     let from = 0;
-    chunkSizes(members.length, target).forEach((size, i) => {
-      const part = members.slice(from, from + size); from += size;
-      const number = i + 1, key = `${category.id}-${number}`, named = rules.names?.[`${region}/${key}`], section = rangeLabel(catalogue, part);
+    const parts = chunkSizes(members.length, target).map(size => {const part = members.slice(from, from + size); from += size; return part;}), sections = parts.map(part => rangeLabel(catalogue, part));
+    // lessons about the same section are told apart by their place in the row ("額葉（2/3）"), never by a bare number only
+    const sameZh = new Map<string, number[]>(); sections.forEach((sec, i) => {if (sec) sameZh.set(sec.zh, [...(sameZh.get(sec.zh) ?? []), i]);});
+    const tag = (sec: {en: string; zh: string} | null, i: number) => {const group = sec ? sameZh.get(sec.zh)! : []; return sec && group.length > 1 ? {en: `${sec.en} (${group.indexOf(i) + 1}/${group.length})`, zh: `${sec.zh}（${group.indexOf(i) + 1}/${group.length}）`} : sec;};
+    parts.forEach((part, i) => {
+      const number = i + 1, key = `${category.id}-${number}`, named = rules.names?.[`${region}/${key}`], section = tag(sections[i], i);
       lessons.push({key, category: category.id, number, ids: part.map(s => s.id), items: part.map(s => merge ? repOf.get(s.id)!.item : {key: s.id, id: s.id, ids: [s.id]}),
         en: named?.en ?? `${category.english} ${number}${section ? ` · ${section.en}` : ''}`, zh: named?.zh ?? `${category.label} ${number}${section ? `・${section.zh}` : ''}`});
     });
