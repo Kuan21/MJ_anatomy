@@ -25,6 +25,14 @@ const defaultStore = (): Store | null => {try {return typeof localStorage === 'u
 export function saveBadgeSummary(region: string, passed: number, total: number, store: Pick<Storage, 'setItem'> | null = defaultStore()) {
   try {store?.setItem(KEY(region), JSON.stringify({passed, total}));} catch {/* not remembered */}
 }
+/** The last counts the map saved (lessons passed and lessons in all), for a progress bar on the entrance; null when the map was never opened. */
+export function loadSavedCounts(region: string, store: Pick<Storage, 'getItem'> | null = defaultStore()): {passed: number; total: number} | null {
+  try {
+    const raw = store?.getItem(KEY(region)); if (!raw) return null;
+    const v = JSON.parse(raw) as {passed?: unknown; total?: unknown};
+    return Number.isFinite(v.passed) && Number.isFinite(v.total) && Number(v.total) > 0 ? {passed: Math.max(0, Math.min(Number(v.passed), Number(v.total))), total: Number(v.total)} : null;
+  } catch {return null;}
+}
 export function loadBadgeSummary(region: string, store: Pick<Storage, 'getItem'> | null = defaultStore()): BadgeState | null {
   try {
     const raw = store?.getItem(KEY(region)); if (!raw) return null;

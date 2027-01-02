@@ -791,6 +791,15 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .quiz-app .learn-continue{margin:0 0 18px}
 .quiz-app .learn-continue .quiz-primary{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none}
 
+/* 學習首頁：器官按系統分組、卡片小圖與進度條 */
+.quiz-organ-system{margin-top:12px}
+.quiz-organ-system-title{display:flex;align-items:center;gap:7px;margin:0 0 8px;font-size:13px;font-weight:650;color:var(--quiz-ink)}
+.quiz-organ-system-title svg{color:var(--quiz-accent)}
+.quiz-organ-system-title small{font-size:11px;font-weight:500;color:var(--quiz-muted)}
+.quiz-hub-card .quiz-hub-pic{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:11px;background:#e6edf1;color:var(--quiz-accent)}
+.quiz-hub-card .quiz-hub-bar{display:block;flex:none;width:100%;height:5px;margin-top:7px;border-radius:999px;background:#dfe6ea;overflow:hidden}
+.quiz-hub-card .quiz-hub-bar>i{display:block;height:100%;border-radius:inherit;background:#3f7f6a}
+.quiz-hub-card .quiz-hub-text{flex:1;min-width:0}
 /* 手機（767 px 以下）：分頁列在自己的範圍內橫向捲動，整頁不橫向捲動；「返回圖譜」只留箭頭（文字仍是可讀的名稱，給讀屏軟體） */
 @media(max-width:767px){
   .quiz-app .quiz-header{min-width:0;gap:8px;padding-inline:12px}

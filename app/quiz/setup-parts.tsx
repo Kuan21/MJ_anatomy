@@ -1,14 +1,18 @@
 import {Check, ChevronDown, ChevronRight} from 'lucide-react';
 import type {ReactNode} from 'react';
 import {EXT_GROUPS, cleanGroups, isGroupedRegion, type ExtGroupId} from './extended-groups';
+import {organGroups} from './organ-systems';
 import {EXTENDED_NOTE, QUIZ_CATEGORIES, QUIZ_REGIONS, regionGroups, type QuizCategory, type QuizRegionDef, type QuizRegionId} from './catalogue';
 
 /** The region/section picker and the kind-of-structure picker, shared by the Quiz setup and the mock exam setup. The lists come from the question data. */
 /** The grouped, two-column layout of every region chooser (Quiz setup, mock exam, learn): 區域 then 器官, one tile per region, drawn by `tile`. The groups come from the question data. */
-export function RegionGroups({tile}: {tile: (r: QuizRegionDef) => ReactNode}) {
+export function RegionGroups({tile, organSystems, systemIcon}: {tile: (r: QuizRegionDef) => ReactNode; /** the organs are listed by body system (學習 entrance) */ organSystems?: boolean; systemIcon?: (icon: string) => ReactNode}) {
   return <div className="quiz-region-groups">{regionGroups().map(g => <section key={g.id} className="quiz-region-group" data-group={g.id} aria-label={g.label}>
     <h3 className="quiz-region-group-title">{g.label}<small lang="en">{g.english}</small></h3>
-    <div className="quiz-setup-regions">{g.regions.map(tile)}</div>
+    {organSystems && g.id === 'organ' ? organGroups(g.regions).map(o => <div key={o.system.id} className="quiz-organ-system" data-system={o.system.id}>
+      <h4 className="quiz-organ-system-title">{systemIcon?.(o.system.icon)}{o.system.zh}<small lang="en">{o.system.en}</small></h4>
+      <div className="quiz-setup-regions">{o.regions.map(tile)}</div>
+    </div>) : <div className="quiz-setup-regions">{g.regions.map(tile)}</div>}
   </section>)}</div>;
 }
 export function RegionPicker({regions: picked, open, setOpen, onRegion, onSection}: {regions: Record<string, string[]>; open: string[]; setOpen: (f: (o: string[]) => string[]) => void; onRegion: (id: QuizRegionId) => void; onSection: (id: QuizRegionId, section: string) => void}) {
