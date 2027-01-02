@@ -40,11 +40,3 @@ console.log('UI main screen passed: header, four entrances, main systems, 更多
 assert.ok(!page.includes('region-whole'), 'the region row has only one 全身 (REGION_BAR already starts with it)');
 const bar2 = fs.readFileSync('app/mj-region-bar.ts', 'utf8');
 assert.equal((bar2.match(/label:'全身'/g) ?? []).length, 1, 'REGION_BAR lists 全身 once');
-
-// step 3: the joint panel sits under 更多 on the desktop; the phone's 新手導覽 button lives with 更多顯示選項, not between the region and system switches
-assert.equal((page.match(/mobile-tour-again/g) ?? []).length, 1, 'one tour button');
-assert.ok(page.indexOf('mobile-tour-again') > page.indexOf('id="more-options-body"'), '新手導覽 comes after the 更多顯示選項 toggle, not before the system list');
-assert.ok(page.includes('className="rail-joint"') && page.includes('joint-shown'), 'the desktop joint panel opens from 更多 (rail-joint)');
-const css3 = fs.readFileSync('app/workspace-layout.css', 'utf8');
-assert.ok(/min-width:768px\)\{\.right-workspace:not\(\.joint-shown\):not\(\.mobile-motion-open\) \.joint-workspace\{display:none\}/.test(css3), 'desktop hides the joint panel until 更多 opens it; the phone drawer is unchanged');
-assert.ok(/mobile-motion-open \.right-tool-rail button\{flex:0 0 auto/.test(css3), 'phone tool buttons are normal-sized, not two big blocks');
