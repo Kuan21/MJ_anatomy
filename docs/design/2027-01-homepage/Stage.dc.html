@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>MJ Anatomy 全螢幕模型</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+body{margin:0;background:#D8E8E7}
+button,input{font-family:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid #D9583F;outline-offset:2px}
+@keyframes beat{0%,60%,100%{transform:scale(1)}20%{transform:scale(1.09)}}
+.heart{transform-box:fill-box;transform-origin:center;animation:beat 1.1s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.heart{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; height: 100vh; min-height: 640px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; background: #D8E8E7; color: #1B2B33; font-family: Inter, 'Noto Sans TC', 'PingFang TC', sans-serif; font-size: 16px; line-height: 1.55">
+<svg viewBox="{{ vb }}" role="img" aria-label="人體正面圖" style="position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer">
+<circle cx="180" cy="340" r="330" fill="#E9F3F2"></circle>
+
+<g opacity="{{ o.arm }}" onClick="{{ pick.arm }}">
+<g id="armR">
+<path d="M106 174C86 178 78 196 76 220L64 312C60 340 50 376 44 404C39 424 37 446 46 451C57 455 62 434 66 410C74 380 86 344 90 316L110 232Z" fill="#F3D3C2"></path>
+<path d="M106 174C86 178 78 196 76 220L68 284C82 268 98 226 106 174Z" fill="#C9624E"></path>
+<path d="M66 300C60 340 54 366 50 384C64 366 82 338 84 306Z" fill="#D67A63"></path>
+<path d="M96 198L82 304M77 314L58 400M84 314L64 402" stroke="#FFF8EA" stroke-width="6" stroke-linecap="round" fill="none"></path>
+<path d="M108 200C98 240 90 280 84 310C76 346 64 376 54 420" stroke="#B3202C" stroke-width="2.6" fill="none"></path>
+<path d="M104 222C94 260 88 290 79 316C70 350 58 386 49 424" stroke="#2F6DA8" stroke-width="2.2" fill="none"></path>
+</g>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M106 174C86 178 78 196 76 220L64 312C60 340 50 376 44 404C39 424 37 446 46 451C57 455 62 434 66 410C74 380 86 344 90 316L110 232Z" fill="#EBC4B1"></path>
+<path d="M106 174C86 178 78 196 76 220L68 284C82 268 98 226 106 174Z" fill="#B95441"></path>
+<path d="M66 300C60 340 54 366 50 384C64 366 82 338 84 306Z" fill="#C86B55"></path>
+<path d="M96 198L82 304M77 314L58 400M84 314L64 402" stroke="#FFF8EA" stroke-width="6" stroke-linecap="round" fill="none"></path>
+<path d="M108 200C98 240 90 280 84 310C76 346 64 376 54 420" stroke="#E0A92E" stroke-width="2.6" fill="none"></path>
+</g>
+</g>
+<g opacity="{{ o.leg }}" onClick="{{ pick.leg }}">
+<g>
+<path d="M102 428C100 480 108 530 116 566C112 600 118 650 126 684C124 696 112 704 110 716L151 716C153 698 150 690 150 682C156 650 160 600 156 566C166 530 176 490 179 454Z" fill="#F3D3C2"></path>
+<path d="M104 440C104 486 112 526 122 556L132 556C124 520 120 476 124 436Z" fill="#C9624E"></path>
+<path d="M172 462C168 500 160 532 150 556L142 556C146 520 150 486 152 448Z" fill="#D67A63"></path>
+<path d="M118 590C114 618 120 648 128 672L132 590Z" fill="#C9624E"></path>
+<path d="M137 444L139 556M140 578L139 684M130 584L131 680" stroke="#FFF8EA" stroke-width="7" stroke-linecap="round" fill="none"></path>
+<circle cx="139" cy="567" r="8" fill="#FFF8EA"></circle>
+<path d="M160 452C156 500 150 540 147 570C148 610 146 650 143 700" stroke="#B3202C" stroke-width="2.8" fill="none"></path>
+<path d="M166 456C162 504 155 544 152 576C153 616 150 654 147 698" stroke="#2F6DA8" stroke-width="2.4" fill="none"></path>
+</g>
+<g transform="translate(360 0) scale(-1 1)">
+<path d="M102 428C100 480 108 530 116 566C112 600 118 650 126 684C124 696 112 704 110 716L151 716C153 698 150 690 150 682C156 650 160 600 156 566C166 530 176 490 179 454Z" fill="#EBC4B1"></path>
+<path d="M104 440C104 486 112 526 122 556L132 556C124 520 120 476 124 436Z" fill="#B95441"></path>
+<path d="M172 462C168 500 160 532 150 556L142 556C146 520 150 486 152 448Z" fill="#C86B55"></path>
+<path d="M118 590C114 618 120 648 128 672L132 590Z" fill="#B95441"></path>
+<path d="M137 444L139 556M140 578L139 684M130 584L131 680" stroke="#FFF8EA" stroke-width="7" stroke-linecap="round" fill="none"></path>
+<circle cx="139" cy="567" r="8" fill="#FFF8EA"></circle>
+<path d="M150 450C148 500 146 540 145 570C146 610 145 650 143 700" stroke="#E0A92E" stroke-width="2.8" fill="none"></path>
+</g>
+</g>
+<g opacity="{{ o.pelvis }}" onClick="{{ pick.pelvis }}">
+<path d="M112 370C106 392 102 412 102 430C130 446 160 454 180 457C200 454 230 446 258 430C258 412 254 392 248 370C220 384 140 384 112 370Z" fill="#F3D3C2"></path>
+<path d="M120 386C110 412 128 434 156 436L168 410C150 406 134 398 120 386ZM240 386C250 412 232 434 204 436L192 410C210 406 226 398 240 386Z" fill="#FFF8EA"></path>
+<path d="M164 388L196 388L180 420Z" fill="#EADFC6"></path>
+<ellipse cx="180" cy="428" rx="16" ry="12" fill="#E3A04F"></ellipse>
+</g>
+<g opacity="{{ o.abdomen }}" onClick="{{ pick.abdomen }}">
+<path d="M112 288C115 320 117 342 112 372C140 385 220 385 248 372C243 342 245 320 248 288C220 300 140 300 112 288Z" fill="#F3D3C2"></path>
+<path d="M134 340C130 372 142 374 148 374M134 342C160 334 200 336 226 342C230 360 226 372 216 374" stroke="#C98267" stroke-width="10" stroke-linecap="round" fill="none"></path>
+<path d="M150 352C162 344 172 360 184 352C196 344 204 358 212 352M152 366C164 358 174 374 186 366C196 360 202 370 208 366" stroke="#E9A58C" stroke-width="8" stroke-linecap="round" fill="none"></path>
+<path d="M206 302C222 298 238 310 233 326C226 342 204 342 192 335C203 330 209 318 206 302Z" fill="#E58B76"></path>
+<path d="M124 303C142 293 190 295 206 303C197 318 160 330 132 332C124 326 121 312 124 303Z" fill="#8E3A32"></path>
+<path d="M124 303C142 293 190 295 206 303C180 302 148 306 126 318Z" fill="#A94B40"></path>
+</g>
+<g opacity="{{ o.thorax }}" onClick="{{ pick.thorax }}">
+<path d="M138 161C118 167 104 173 102 190L112 290C140 301 220 301 248 290L258 190C256 173 242 167 222 161Z" fill="#F3D3C2"></path>
+<path d="M170 186C150 184 130 206 126 236C123 258 125 273 132 277C148 275 164 269 170 258Z" fill="#E79A94"></path>
+<path d="M190 186C210 184 230 206 234 236C237 258 235 273 228 277C212 275 200 269 192 260Z" fill="#DB8781"></path>
+<path d="M127 234C142 236 158 228 170 218M233 234C224 242 214 246 206 246" stroke="#B9605B" stroke-width="2" fill="none"></path>
+<path d="M180 156L180 190L164 206M180 190L196 206" stroke="#FFF8EA" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+<g class="heart">
+<path d="M182 224C172 214 158 225 165 242C172 257 190 267 203 271C212 254 213 234 203 225C195 218 187 219 182 224Z" fill="#B3202C"></path>
+<path d="M182 224C186 206 204 206 202 224" stroke="#D8434A" stroke-width="7" fill="none"></path>
+<path d="M174 228L174 210" stroke="#2F6DA8" stroke-width="7" stroke-linecap="round"></path>
+<path d="M186 228C184 242 190 256 200 266" stroke="#F2B6A8" stroke-width="2" fill="none"></path>
+</g>
+</g>
+<g opacity="{{ o.neck }}" onClick="{{ pick.neck }}">
+<path d="M161 112L161 146C161 156 150 159 136 163L224 163C210 159 199 156 199 146L199 112Z" fill="#EBC4B1"></path>
+<path d="M163 120C164 138 170 150 176 162L166 162C160 152 161 136 163 120ZM197 120C196 138 190 150 184 162L194 162C200 152 199 136 197 120Z" fill="#C9624E"></path>
+<path d="M170 118L171 158" stroke="#2F6DA8" stroke-width="3"></path><path d="M190 118L189 158" stroke="#B3202C" stroke-width="3"></path>
+</g>
+<g opacity="{{ o.head }}" onClick="{{ pick.head }}">
+<path d="M180 12C146 12 131 42 133 72C135 99 153 124 180 126C207 124 225 99 227 72C229 42 214 12 180 12Z" fill="#F3D3C2"></path>
+<path d="M179 24C155 22 142 42 145 60C147 73 164 77 179 74ZM181 24C205 22 218 42 215 60C213 73 196 77 181 74Z" fill="#E7A3A0"></path>
+<path d="M152 42C160 36 164 48 172 40M150 56C158 50 164 64 174 54M166 30C164 34 170 36 174 32M208 42C200 36 196 48 188 40M210 56C202 50 196 64 186 54M194 30C196 34 190 36 186 32" stroke="#BE6E6C" stroke-width="2.4" stroke-linecap="round" fill="none"></path>
+<ellipse cx="163" cy="86" rx="7" ry="5" fill="#FFFFFF"></ellipse><circle cx="163" cy="86" r="3" fill="#1F3A46"></circle>
+<ellipse cx="197" cy="86" rx="7" ry="5" fill="#FFFFFF"></ellipse><circle cx="197" cy="86" r="3" fill="#1F3A46"></circle>
+<path d="M180 88L177 99L183 99M170 110C176 114 184 114 190 110" stroke="#A9654F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+</g>
+
+<sc-if value="{{ quiz }}" hint-placeholder-val="{{ false }}">
+<g><path d="{{ pinLine }}" stroke="#1B2B33" stroke-width="2"></path><circle cx="{{ px }}" cy="{{ py }}" r="4" fill="#1B2B33"></circle><circle cx="{{ hx }}" cy="{{ hy }}" r="8" fill="#F2B84B" stroke="#1B2B33" stroke-width="2"></circle></g>
+</sc-if>
+</svg>
+
+<div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 16px 20px; pointer-events: none">
+<strong style="font-size: 20px; letter-spacing: -0.02em">MJ Anatomy</strong>
+<div style="display: flex; gap: 4px; padding: 4px; border-radius: 26px; background: #FFFFFF; pointer-events: auto">
+<sc-for list="{{ modes }}" as="m" hint-placeholder-count="3"><button type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; font-size: 15px; font-weight: 700; cursor: pointer; white-space: nowrap; background: {{ m.bg }}; color: {{ m.fg }}">{{ m.label }}</button></sc-for>
+</div>
+<sc-if value="{{ quiz }}" hint-placeholder-val="{{ false }}">
+<div aria-live="polite" style="display: flex; gap: 20px; margin-left: auto; align-items: baseline; font-size: 15px"><span><b style="font-size: 26px">{{ num }}</b> / 8 題</span><span>答對 <b style="font-size: 26px">{{ right }}</b></span><span>連對 <b style="font-size: 26px">{{ streak }}</b></span></div>
+</sc-if>
+<sc-if value="{{ explore }}" hint-placeholder-val="{{ true }}">
+<label style="display: flex; align-items: center; gap: 8px; margin-left: auto; flex: 0 1 280px; min-width: 200px; min-height: 48px; padding: 0 16px; box-sizing: border-box; border-radius: 24px; background: #FFFFFF; pointer-events: auto">
+<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex: none"><circle cx="8.5" cy="8.5" r="5.5" stroke="#1F3A46" stroke-width="2" fill="none"></circle><path d="M13 13L18 18" stroke="#1F3A46" stroke-width="2" stroke-linecap="round"></path></svg>
+<input type="text" aria-label="搜尋部位" placeholder="搜尋部位 Search" value="{{ search }}" onChange="{{ onSearch }}" style="width: 100%; min-width: 0; border: 0; background: transparent; font-size: 16px; color: #1B2B33">
+</label>
+</sc-if>
+</div>
+
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0 16px 18px; pointer-events: none">
+<sc-if value="{{ info }}" hint-placeholder-val="{{ true }}">
+<div aria-live="polite" style="align-self: flex-end; box-sizing: border-box; width: 320px; max-width: 100%; padding: 22px; border-radius: 20px; background: #FFFFFF; pointer-events: auto">
+<h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 900">{{ title }}</h1>
+<p style="margin: 2px 0 10px; color: #4A606A">{{ sub }}</p>
+<p style="margin: 0">{{ text }}</p>
+<sc-if value="{{ explore }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ startQuiz }}" style="margin-top: 16px; min-height: 48px; width: 100%; border: 0; border-radius: 12px; background: #B23A2E; color: #FFFFFF; font-size: 16px; font-weight: 700; cursor: pointer">考考自己 Quiz</button></sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 6px; border-radius: 28px; background: #FFFFFF; pointer-events: auto">
+<sc-for list="{{ dock }}" as="d" hint-placeholder-count="8"><button type="button" onClick="{{ d.pick }}" aria-pressed="{{ d.on }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; font-size: 15px; font-weight: 700; cursor: pointer; white-space: nowrap; background: {{ d.bg }}; color: {{ d.fg }}">{{ d.label }}</button></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ asking }}" hint-placeholder-val="{{ false }}">
+<div style="box-sizing: border-box; width: 560px; max-width: 100%; padding: 18px 20px; border-radius: 24px; background: #FFFFFF; pointer-events: auto">
+<label for="answer" style="display: block; margin-bottom: 8px; font-size: 20px; font-weight: 900">針指的是什麼構造？</label>
+<input id="answer" type="text" autocomplete="off" placeholder="輸入中文或英文，答對自動下一題" value="{{ typed }}" onChange="{{ onType }}" style="box-sizing: border-box; width: 100%; min-height: 56px; padding: 0 16px; border: 2px solid #1F3A46; border-radius: 12px; background: #FFFFFF; color: #1B2B33; font-size: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px"><span aria-live="polite" style="flex: 1 1 200px; color: #2F4650">{{ msg }}</span><button type="button" onClick="{{ hint }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; font-size: 15px; font-weight: 700; cursor: pointer; white-space: nowrap; background: #E4ECEC; color: #1F3A46">提示 Hint</button><button type="button" onClick="{{ skip }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; font-size: 15px; font-weight: 700; cursor: pointer; white-space: nowrap; background: #E4ECEC; color: #1F3A46">跳過 Skip</button></div>
+</div>
+</sc-if>
+<sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+<div style="box-sizing: border-box; width: 480px; max-width: 100%; padding: 24px; border-radius: 24px; background: #FFFFFF; pointer-events: auto">
+<h2 style="margin: 0 0 6px; font-size: 30px; line-height: 1.2; font-weight: 900">答對 {{ right }} / 8</h2>
+<p style="margin: 0 0 16px">{{ missed }}</p>
+<button type="button" onClick="{{ startQuiz }}" style="min-height: 48px; width: 100%; border: 0; border-radius: 12px; background: #B23A2E; color: #FFFFFF; font-size: 16px; font-weight: 700; cursor: pointer">再來一次 Again</button>
+</div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1180,"height":820}}'>
+const VIEW = { all: [180, 385, 900], head: [180, 110, 330], neck: [180, 165, 260], thorax: [180, 262, 400], abdomen: [180, 365, 380], pelvis: [180, 445, 400], arm: [100, 350, 500], leg: [180, 620, 560] };
+const REG = [
+  ['all', '全身', 'Whole body', '點一下身體，或從下方選一個部位。'],
+  ['head', '頭', 'Head', '從腦、眼睛到顏面肌肉，看十二對腦神經往哪裡走。'],
+  ['neck', '頸', 'Neck', '找到頸動脈、內頸靜脈和迷走神經。'],
+  ['thorax', '胸腔', 'Thorax', '從大血管開始，一層一層看進心臟和肺。'],
+  ['abdomen', '腹部', 'Abdomen', '認識肝、胃、腸的位置，再追蹤血管。'],
+  ['pelvis', '骨盆與會陰', 'Pelvis and perineum', '骨盆底肌肉和器官放在一起看，更好記。'],
+  ['arm', '上肢', 'Upper limb', '從臂神經叢到指尖，看神經控制哪些肌肉。'],
+  ['leg', '下肢', 'Lower limb', '沿著股動脈往下，認識大腿、小腿和足部。']
+];
+const ACT = [
+  ['深吸一口氣', 'thorax', '橫膈 Diaphragm', '橫膈收縮並下降，胸腔變大，空氣流進肺。'],
+  ['心臟跳一下', 'thorax', '竇房結 SA node', '竇房結發出訊號，心房先收縮；訊號在房室結稍微延遲，心室再收縮。'],
+  ['吞下一口水', 'neck', '咽 Pharynx', '軟腭上提封住鼻咽，會厭蓋住喉口，水進入食道。'],
+  ['握緊拳頭', 'arm', '前臂屈肌 Forearm flexors', '前臂屈肌收縮，主要由正中神經支配，部分由尺神經支配。'],
+  ['敲一下膝蓋', 'leg', '股四頭肌 Quadriceps', '肌肉被拉長，訊號經股神經傳到脊髓再傳回來，小腿就踢出去。'],
+  ['踮起腳尖', 'leg', '小腿三頭肌 Triceps surae', '腓腸肌和比目魚肌收縮，由脛神經支配。']
+];
+const Q = [
+  ['心臟', ['heart', '心'], 'thorax', 188, 246, 1],
+  ['肝', ['liver', '肝臟'], 'abdomen', 148, 315, -1],
+  ['腦', ['brain', '大腦', 'cerebrum'], 'head', 196, 48, 1],
+  ['股骨', ['femur'], 'leg', 138, 500, -1],
+  ['氣管', ['trachea'], 'thorax', 180, 172, 1],
+  ['胃', ['stomach'], 'abdomen', 222, 320, 1],
+  ['肱骨', ['humerus'], 'arm', 89, 250, -1],
+  ['膀胱', ['bladder', 'urinary bladder'], 'pelvis', 180, 428, 1]
+];
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: 'explore', id: 'all', act: 0, search: '', i: 0, right: 0, streak: 0, typed: '', msg: '', missed: [], cam: VIEW.all };
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); }
+  fly(id) {
+    cancelAnimationFrame(this.raf);
+    const from = this.state.cam, to = VIEW[id];
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { this.setState({ cam: to }); return; }
+    const t0 = performance.now();
+    const step = (t) => {
+      const k = Math.min(1, Math.max(0, (t - t0) / 450)), e = 1 - Math.pow(1 - k, 3);
+      this.setState({ cam: from.map((v, n) => v + (to[n] - v) * e) });
+      if (k < 1) this.raf = requestAnimationFrame(step);
+    };
+    this.raf = requestAnimationFrame(step);
+  }
+  go(id) { this.setState({ mode: 'explore', id }); this.fly(id); }
+  doAct(n) { this.setState({ mode: 'act', act: n }); this.fly(ACT[n][1]); }
+  start() { this.setState({ mode: 'quiz', i: 0, right: 0, streak: 0, typed: '', msg: '', missed: [] }); this.fly(Q[0][2]); }
+  next(ok) {
+    const s = this.state, q = Q[s.i], i = s.i + 1;
+    this.setState({ i, typed: '', right: s.right + (ok ? 1 : 0), streak: ok ? s.streak + 1 : 0, missed: ok ? s.missed : s.missed.concat(q[0]), msg: (ok ? '答對了：' : '上一題是：') + q[0] + ' ' + q[1][0] });
+    this.fly(i < Q.length ? Q[i][2] : 'all');
+  }
+  renderVals() {
+    const s = this.state, quiz = s.mode === 'quiz', done = quiz && s.i >= Q.length, asking = quiz && !done;
+    const q = Q[Math.min(s.i, Q.length - 1)];
+    const focus = s.mode === 'explore' ? s.id : s.mode === 'act' ? ACT[s.act][1] : 'all';
+    const o = {}, pick = {};
+    REG.slice(1).forEach(([id]) => { o[id] = focus === 'all' || focus === id ? 1 : 0.4; pick[id] = () => { if (!quiz) this.go(id); }; });
+    const look = (on) => ({ on, bg: on ? '#1F3A46' : '#FFFFFF', fg: on ? '#FFFFFF' : '#1F3A46' });
+    const modes = [['explore', '探索 Explore', () => this.go(s.id)], ['quiz', '測驗 Quiz', () => this.start()], ['act', '動作 What if', () => this.doAct(s.act)]]
+      .map(([id, label, pick]) => ({ label, pick, ...look(s.mode === id) }));
+    const dock = s.mode === 'act'
+      ? ACT.map((a, n) => ({ label: a[0], pick: () => this.doAct(n), ...look(n === s.act) }))
+      : REG.map(([id, zh]) => ({ label: zh, pick: () => this.go(id), ...look(id === s.id) }));
+    const r = REG.find((x) => x[0] === s.id), a = ACT[s.act];
+    const [cx, cy, h] = s.cam, w = h * 0.8;
+    const hx = q[3] + q[5] * 46, hy = q[4] - 30;
+    return {
+      o, pick, modes, dock, quiz: asking, asking, done, explore: s.mode === 'explore', info: !quiz,
+      vb: [cx - w / 2, cy - h / 2, w, h].map((v) => v.toFixed(1)).join(' '),
+      title: s.mode === 'act' ? a[0] : r[1], sub: s.mode === 'act' ? a[2] : r[2], text: s.mode === 'act' ? a[3] : r[3],
+      px: q[3], py: q[4], hx, hy, pinLine: 'M' + q[3] + ' ' + q[4] + 'L' + hx + ' ' + hy,
+      num: Math.min(s.i + 1, 8), right: s.right, streak: s.streak, typed: s.typed, msg: s.msg,
+      missed: s.missed.length ? '要複習：' + s.missed.join('、') : '全部答對！',
+      search: s.search,
+      onSearch: (e) => {
+        const v = e.target.value, k = v.trim().toLowerCase();
+        this.setState({ search: v });
+        const hit = k && REG.find((x) => x[1].includes(k) || (k.length > 2 && x[2].toLowerCase().includes(k)));
+        if (hit && hit[0] !== s.id) this.go(hit[0]);
+      },
+      onType: (e) => {
+        const v = e.target.value, k = v.trim().toLowerCase();
+        if (k === q[0] || q[1].includes(k)) this.next(true); else this.setState({ typed: v });
+      },
+      hint: () => this.setState({ msg: '英文開頭是 ' + q[1][0].slice(0, 2).toUpperCase() + '，共 ' + q[1][0].length + ' 個字母' }),
+      skip: () => this.next(false), startQuiz: () => this.start()
+    };
+  }
+}
+</script>
+</body>
+</html>
