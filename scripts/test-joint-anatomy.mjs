@@ -79,4 +79,16 @@ for(const side of ['left','right']){
  const out=r.mesh.geometry.attributes.position;
  for(let i=0;i<out.count;i++)assert.ok(new T.Vector3().fromArray(r.base,i*3).applyQuaternion(q).add(v).distanceTo(new T.Vector3().fromBufferAttribute(out,i))<3e-7,'Reported white fragment detached from wrist');
 }
+// Conoid and trapezoid ligaments (the two parts of the coracoclavicular ligament, clavicle to coracoid): they were blended scapula-to-humerus by the generic rule and were drawn out to five times their length
+// (2.2 to 11.8 cm) at shoulder abduction 180 degrees, a big flat plate. They must stay within twice their resting length at the extremes of the shoulder range.
+{
+ const ext=pos=>{const lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];for(let i=0;i<pos.length;i+=3)for(let k=0;k<3;k++){lo[k]=Math.min(lo[k],pos[i+k]);hi[k]=Math.max(hi[k],pos[i+k]);}return Math.max(...hi.map((h,k)=>h-lo[k]));};
+ const cc=controller.rows.filter(r=>/^(conoid|trapezoid) ligament\./i.test(r.mesh.name)),resting=new Map(cc.map(r=>[r.mesh.name,ext(r.base)]));
+ assert.equal(cc.length,4,'conoid and trapezoid ligaments of both sides');
+ for(const side of ['left','right'])for(const pose of [{shoulderAbduction:180},{shoulderAbduction:90},{shoulderFlexion:180},{shoulderAbduction:180,shoulderRotation:-90,elbowFlexion:140}]){
+  controller.update({...neutral,partTransforms:motion.buildUpperLimbMotion(atlas,side,{...motion.NEUTRAL_POSE,...pose}).transforms,tissueMotion:true},0);
+  for(const r of cc.filter(r=>r.side===side))assert.ok(ext(r.mesh.geometry.attributes.position.array)<=2*resting.get(r.mesh.name),`${r.mesh.name} stretched beyond twice its length at ${JSON.stringify(pose)}`);
+ }
+ controller.update(neutral,0);
+}
 controller.dispose();
