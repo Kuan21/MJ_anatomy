@@ -183,7 +183,7 @@ export default function RegionQuiz({region: regionId = 'lower-limb', block}: {re
     <header className="quiz-header">
       <a className="quiz-back" href="#/quiz" aria-label="返回 Quiz 設定"><ArrowLeft size={18}/><span>Quiz 設定</span></a>
       <ModeNav current="quiz"/>
-      {phase === 'playing' ? <button data-slot="quiz-button" className="quiz-quiet" onClick={() => setPhase('summary')}>結束測驗 <X size={16}/></button> : phase === 'review' ? <button data-slot="quiz-button" className="quiz-quiet" onClick={() => setPhase('summary')}>返回成績 <ArrowLeft size={16}/></button> : <span className="quiz-header-tag">{region.tag}</span>}
+      {phase === 'playing' ? <button data-slot="quiz-button" className="quiz-quiet" onClick={() => setPhase('summary')}>結束測驗 <X size={16}/></button> : phase === 'review' ? <button data-slot="quiz-button" className="quiz-quiet" onClick={() => setPhase('summary')}>返回成績 <ArrowLeft size={16}/></button> : <span className="quiz-header-tag">{region.label}</span>}
     </header>
 
     {phase === 'setup' && block && <div className="quiz-pool-note" role="status" style={{padding: 32}}>{catalogueError || '正在準備題目…'}{catalogueError && <button data-slot="quiz-button" onClick={() => setCatalogueRetry(n => n + 1)}>重新載入</button>}</div>}
