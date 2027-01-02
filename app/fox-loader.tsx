@@ -36,7 +36,7 @@ export default function FoxLoader({progress,trouble}:{progress:number;trouble:bo
   const railEl=rail.current,fillEl=fill.current,pctEl=pct.current,fox=walker.current,cornerEl=corner.current,deskEl=desk.current,sweepEl=sweep.current,hitEl=hit.current;
   if(!cornerEl||!deskEl||!sweepEl||!hitEl)return;
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const phone=()=>window.matchMedia('(max-width: 600px)').matches;
+  const phone=()=>window.matchMedia('(max-width: 767px)').matches;
   let progressNow=0,done=foxFinished,finishing=false,awake=false,sweeping=false,wagAfter=false,disposed=false;
   let seq:number|undefined,altTimer:number|undefined,dozeTimer:number|undefined,wagTimer:number|undefined,sweepSeq:number|undefined,sitTimer:number|undefined,wagAfterTimer:number|undefined;
   const clear=(t:number|undefined)=>{if(t!==undefined)window.clearTimeout(t);};
