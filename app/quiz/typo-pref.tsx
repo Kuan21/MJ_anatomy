@@ -19,5 +19,5 @@ export function useTypoTolerance(): boolean {
 }
 export function TypoToggle() {
   const on = useTypoTolerance();
-  return <label className="quiz-context-toggle quiz-typo-toggle"><input type="checkbox" checked={on} onChange={e => writeTypoTolerance(e.target.checked)}/><span className="quiz-typo-text">拼字容錯：{on ? '開' : '關'}</span><small>錯一兩個字母仍算對，並顯示正確拼法</small></label>;
+  return <label className="quiz-context-toggle quiz-typo-toggle"><input type="checkbox" checked={on} onChange={e => writeTypoTolerance(e.target.checked)}/><span className="quiz-typo-text">拼字容錯：{on ? '開' : '關'}</span><small>錯一個字母仍算對，並顯示正確拼法</small></label>;
 }
