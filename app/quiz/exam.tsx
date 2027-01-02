@@ -1,3 +1,4 @@
+import {useSiteNames} from './site-names';
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {AlertCircle, ArrowLeft, ArrowRight, Bell, BellOff, Check, Target, X} from 'lucide-react';
 import {FOCUS_COUNT_EXAM, QUIZ_CATEGORIES, QUIZ_REGIONS, categoryOf, learnHashOf, type QuizCatalogue, type QuizRegionId, type QuizStructure} from './catalogue';
@@ -22,7 +23,7 @@ import {isGroupedRegion} from './extended-groups';
 import {preloadQuestions, type QuizView} from './viewer';
 import './quiz.css';
 
-interface Station {/** Handwritten: `ink` is the picture, `grade` the student's own grade given after the exam. */ hand?: boolean; ink?: Blob | null; grade?: HandGrade; question: ExamQuestion; typed: string; side: 'left' | 'right' | null; result: 'correct' | 'close' | 'wrong' | 'blank'; seconds: number; /** The direction the station was asked from (from the model towards the camera, after any 換角度): the result page shows the station again from it. */ angle?: [number, number, number]}
+interface Station {/** Handwritten: `ink` is the picture, `grade` the student's own grade given after the exam. */ hand?: boolean; ink?: Blob | null; grade?: HandGrade; question: ExamQuestion; typed: string; side: 'left' | 'right' | null; result: 'correct' | 'close' | 'wrong' | 'blank'; /** a slip of one letter credited as correct: the correct spelling shown in the review */ spelling?: string; seconds: number; /** The direction the station was asked from (from the model towards the camera, after any 換角度): the result page shows the station again from it. */ angle?: [number, number, number]}
 const TIER: Record<Difficulty, string> = {easy: '簡單', medium: '中等', hard: '困難'};
 type Phase = 'setup' | 'loading' | 'running' | 'grading' | 'result';
 /** Score of a station: a handwritten partly-right one is half a point. */
@@ -141,6 +142,7 @@ export default function ExamPage() {
 }
 
 function ExamRun({catalogues, questions: planned, reserve, seconds, sound: soundOn, onFinish, onQuit}: {sound: boolean; catalogues: Partial<Record<QuizRegionId, QuizCatalogue>>; questions: ExamQuestion[]; reserve: ExamQuestion[]; seconds: number; onFinish: (s: Station[], spent: number) => void; onQuit: () => void}) {
+  useSiteNames();
   const [index, setIndex] = useState(0), [typed, setTyped] = useState(''), [side, setSide] = useState<'left' | 'right' | null>(null), [left, setLeft] = useState(seconds), [sound, setSound] = useState(soundOn);
   const soundNow = useRef(sound); soundNow.current = sound;
   const lastStation = useRef(false);
@@ -171,8 +173,8 @@ function ExamRun({catalogues, questions: planned, reserve, seconds, sound: sound
     const ink = handwriting ? await pad.current?.toBlob() ?? null : null;
     const {typed: text0, side: chosenSide} = latest.current, text = handwriting ? '' : text0, answer = withSide(text, paired ? chosenSide : null);
     const spent = startedAt.current ? (performance.now() - startedAt.current) / 1000 : 0;
-    const verdict = answer && !handwriting ? judgeName(answer, target, {language: 'any', needSide: paired}, related) : {result: 'wrong' as const};
-    const station: Station = {question, typed: text.trim(), side: paired ? chosenSide : null, ...(handwriting ? {hand: true, ink} : {}), result: handwriting ? (ink ? 'wrong' : 'blank') : !text.trim() ? 'blank' : verdict.result, seconds: Math.min(seconds, Math.round(spent)), angle: angle.current?.key === questionKey ? angle.current.direction : undefined};
+    const verdict: {result: 'correct' | 'close' | 'wrong'; typo?: boolean; best?: string} = answer && !handwriting ? judgeName(answer, target, {language: 'any', needSide: paired, typo: true}, related, Object.values(catalogue.structures)) : {result: 'wrong'};
+    const station: Station = {question, typed: text.trim(), side: paired ? chosenSide : null, ...(handwriting ? {hand: true, ink} : {}), result: handwriting ? (ink ? 'wrong' : 'blank') : !text.trim() ? 'blank' : verdict.result, ...(verdict.typo ? {spelling: verdict.best} : {}), seconds: Math.min(seconds, Math.round(spent)), angle: angle.current?.key === questionKey ? angle.current.direction : undefined};
     done.current = [...done.current, station];
     if (index + 1 >= questions.length) {if (soundNow.current) bell(3); onFinish(done.current, (performance.now() - runStart.current) / 1000);}
     else {setIndex(index + 1); setTyped(''); setSide(null); setLeft(seconds); setMessage(''); setError(''); startedAt.current = 0;}
@@ -264,7 +266,7 @@ function ExamResult({catalogues, stations, planned, elapsed, seconds, challenge,
             <div className={`quiz-review-item exam-station-row is-${st.result === 'correct' ? 'correct' : st.result === 'close' ? 'close' : 'wrong'}`}>
               <span className="quiz-review-dot"/>
               <div><b>{i + 1}. <span className="bn-en" lang="en">{s.name}</span> {s.chinese && <small className="bn-zh" lang="zh-Hant">{s.chinese}</small>} <em>{label}</em></b>
-                <p>你的答案：{mine} · {QUIZ_REGIONS[st.question.region].label} · {TIER[st.question.difficulty]} · {st.seconds} 秒</p>{st.hand && <InkThumb blob={st.ink}/>}
+                <p>你的答案：{mine}{st.spelling && <> · <b>正確拼法：{st.spelling}</b></>} · {QUIZ_REGIONS[st.question.region].label} · {TIER[st.question.difficulty]} · {st.seconds} 秒</p>{st.hand && <InkThumb blob={st.ink}/>}
                 {st.angle && catalogue && <button data-slot="quiz-button" className="quiz-quiet exam-review-angle" aria-expanded={showing} onClick={() => {setOpen(showing ? null : i); setReviewReady({key: '', ready: false}); setReviewError('');}}>{showing ? '收起角度' : '重看出題角度'}</button>}</div>
               {st.result === 'correct' ? <Check size={16}/> : <AlertCircle size={16}/>}
             </div>
