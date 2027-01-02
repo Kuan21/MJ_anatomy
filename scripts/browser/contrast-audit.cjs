@@ -4,11 +4,14 @@ const routes=(process.argv[3]||'#/learn,#/quiz,#/exam,#/zoom,#/review,#/records,
 (async()=>{
  const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
  const all=new Map();
- for(const r of routes){
+ for(const spec of routes){const [r,state]=spec.split('@');
   const ctx=await b.newContext({viewport:{width:1280,height:800}});const p=await ctx.newPage();
   const dataBase=process.argv[4]; // optional: read the model and data files of a built site from here (the home page needs them for the system list)
   await p.route('**/models/**',async route=>{if(!dataBase)return route.fulfill({status:404,body:''});const u=new URL(route.request().url());const resp=await fetch(dataBase+'models/'+u.pathname.split('/models/')[1]);route.fulfill({status:resp.status,headers:{'content-type':resp.headers.get('content-type')||'application/octet-stream','content-encoding':resp.headers.get('content-encoding')||''},body:Buffer.from(await resp.arrayBuffer())});}).catch(()=>{});
   await p.goto(base+r,{waitUntil:'domcontentloaded'});await p.waitForTimeout(r===''?9000:5000);
+  // states of the main screen (route@state): 'select' = a structure picked from the search (inspector card, selection toolbar), 'organs' = the Organs row opened in the left panel
+  if(state==='select'){await p.locator('button[aria-label="搜尋構造"]').first().click();await p.waitForTimeout(800);await p.locator('input[placeholder*=femur]').first().fill('Femur');await p.waitForTimeout(1500);await p.locator('.search-result-name').first().click();await p.waitForTimeout(3000);}
+  if(state==='organs'){await p.locator('.organ-parent button').first().click().catch(()=>{});await p.waitForTimeout(1200);}
   const res=await p.evaluate(()=>{
    const parse=c=>{const m=c.match(/rgba?\(([^)]+)\)/);if(!m)return null;const v=m[1].split(/[ ,\/]+/).map(Number);return {r:v[0],g:v[1],b:v[2],a:v[3]===undefined?1:v[3]};};
    const lum=({r,g,b})=>{const f=x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)};return .2126*f(r)+.7152*f(g)+.0722*f(b)};
@@ -21,7 +24,7 @@ const routes=(process.argv[3]||'#/learn,#/quiz,#/exam,#/zoom,#/review,#/records,
     const size=parseFloat(cs.fontSize),weight=parseInt(cs.fontWeight);const large=size>=24||(size>=18.66&&weight>=700);
     if(ratio<(large?3:4.5))out.push({ratio:+ratio.toFixed(2),size,fg:`rgb(${f.r|0},${f.g|0},${f.b|0})`,bg:`rgb(${bg.r|0},${bg.g|0},${bg.b|0})`,cls:(el.className&&el.className.toString?el.className.toString():'')+'|'+el.tagName,text:t.slice(0,24)});}
    return out;});
-  for(const x of res){const k=[x.fg,x.bg,x.size,x.cls].join('|');const o=all.get(k)||{...x,n:0,routes:new Set()};o.n++;o.routes.add(r||'home');all.set(k,o);}
+  for(const x of res){const k=[x.fg,x.bg,x.size,x.cls].join('|');const o=all.get(k)||{...x,n:0,routes:new Set()};o.n++;o.routes.add((r||'home')+(state?'@'+state:''));all.set(k,o);}
   await ctx.close();
  }
  await b.close();

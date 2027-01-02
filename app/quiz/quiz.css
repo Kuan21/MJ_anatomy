@@ -771,10 +771,10 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .quiz-info-companions p{margin:0 0 6px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:12.5px}
 .quiz-info-where{flex-basis:100%;font-size:11.5px;color:#4f5a66}
 .quiz-info-companion{display:inline-flex;flex-direction:column;line-height:1.25}
-.quiz-info-companion small{font-size:10.5px;color:#7c8793}
+.quiz-info-companion small{font-size:10.5px;color:var(--quiz-muted)}
 /* 學習「地區徽章」：地圖上的徽章與入口卡片上的小標籤 */
 .learn-badge{margin:6px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px}
-.learn-badge small{flex-basis:100%;font-size:11.5px;color:#7c8793}
+.learn-badge small{flex-basis:100%;font-size:11.5px;color:var(--quiz-muted)}
 .learn-badge-chip{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:600;border:1px solid #1825362e;background:#fff;color:#44515f}
 .learn-badge .learn-badge-chip{margin-left:0}
 [data-badge="bronze"].learn-badge-chip,.learn-badge[data-badge="bronze"] .learn-badge-chip{background:#f6e7d8;border-color:#d7a679;color:#7a4a1f}

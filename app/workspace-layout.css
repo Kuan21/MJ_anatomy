@@ -514,3 +514,8 @@ nav.top-actions>a.top-link.quiz-link .nav-stack .nav-zh{display:block;font-size:
  nav.top-actions>a.top-link.quiz-link .nav-stack .nav-en{font-size:11.5px}
  nav.top-actions>a.top-link.quiz-link .nav-stack .nav-zh{font-size:10px}
 }
+/* 選取構造後：工具列與資訊卡的小字同樣用 --ui-muted、不小於 11 px（快捷鍵字母、Deselect、取消選取、資訊卡小標） */
+.sel-btn .sel-label,.sel-btn .sel-label *,.sel-btn kbd,.fact-label{font-size:11px;color:var(--ui-muted)}
+.sel-btn:disabled .sel-label,.sel-btn:disabled kbd{color:inherit}
+.secondary-action,.secondary-action span,.secondary-action small{font-size:11px;color:var(--ui-muted)}
+.teach-mode small,.teach-name small,.teach-legend-head small,.teach-title{font-size:11px}

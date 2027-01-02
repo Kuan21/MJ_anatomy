@@ -13,7 +13,7 @@ const muted = /--quiz-muted:(#[0-9a-f]{6})/i.exec(quiz)?.[1];
 assert.ok(muted, '--quiz-muted is defined');
 for (const [name, bg] of Object.entries(SURFACES)) assert.ok(contrast(muted, bg) >= 4.5, `--quiz-muted ${muted} on ${name} ${bg}: ${contrast(muted, bg).toFixed(2)}:1 (needs 4.5:1)`);
 // pale greys that measured below 4.5:1 on the grey page; none may be used as a text colour again
-const PALE = ['#68727d', '#66727f', '#91a19a', '#73808c', '#74818d', '#67737f', '#9aa3ab', '#8a949e', '#7b8793', '#7a8791', '#75818d', '#6d7984', '#87929d', '#737d89', '#697782', '#87929c', '#7b8791', '#7b8790', '#64717c', '#6b7280', '#5a6672', '#74818a', '#66727d', '#a05c52'];
+const PALE = ['#68727d', '#66727f', '#91a19a', '#73808c', '#74818d', '#67737f', '#9aa3ab', '#8a949e', '#7b8793', '#7a8791', '#75818d', '#6d7984', '#87929d', '#737d89', '#697782', '#87929c', '#7b8791', '#7b8790', '#64717c', '#6b7280', '#5a6672', '#74818a', '#66727d', '#a05c52', '#788694', '#7d8994', '#7c8793', '#8a95a0'];
 const files = ['app/quiz/quiz.css', 'app/globals.css', 'app/workspace-layout.css', 'app/fox-loader.css', 'app/quiz/learn-map.css'].filter(f => fs.existsSync(f));
 for (const f of files) {
   const text = fs.readFileSync(f, 'utf8');
@@ -24,8 +24,10 @@ assert.ok(/panel-foot-actions button,\.left-workspace \.workspace-credit button\
 // the main screen (使用者 2027-01-02 審核): the small text of the left panel, the title and the joint panel use one colour, --ui-muted, and are never below 11 px
 const uiMuted = /--ui-muted:(#[0-9a-f]{6})/i.exec(globals)?.[1];
 assert.ok(uiMuted, '--ui-muted is defined');
-for (const [name, bg] of Object.entries(SURFACES)) assert.ok(contrast(uiMuted, bg) >= 4.5, `--ui-muted ${uiMuted} on ${name}: ${contrast(uiMuted, bg).toFixed(2)}:1 (needs 4.5:1)`);
+for (const [name, bg] of Object.entries({...SURFACES, 'opened row of the left panel': '#c6cdd2'})) assert.ok(contrast(uiMuted, bg) >= 4.5, `--ui-muted ${uiMuted} on ${name}: ${contrast(uiMuted, bg).toFixed(2)}:1 (needs 4.5:1)`);
 const layout = fs.readFileSync('app/workspace-layout.css', 'utf8');
 assert.ok(/\.system-count,\.panel-foot,[^{]*\{font-size:11px\}/.test(layout) || /\.system-count[^{]*\{font-size:11px\}/.test(layout), 'small text of the main screen is at least 11 px');
 assert.ok(!/\.system-row\{[^}]*opacity:\.54/.test(layout), 'a switched-off system row is not faded (fading costs contrast)');
+// a font-size under 11 px with !important would win over every 11 px rule above (it did: the left panel numbers stayed 9 px), so none may exist
+for (const f of ['app/globals.css', 'app/workspace-layout.css']) for (const m of fs.readFileSync(f, 'utf8').matchAll(/font-size:\s*(\d+(?:\.\d+)?)px\s*!important/g)) assert.ok(+m[1] >= 11, `${f}: font-size:${m[1]}px!important is below 11 px and overrides the text size rules`);
 console.log(`Contrast passed: --quiz-muted ${muted} reaches 4.5:1 on ${Object.keys(SURFACES).join(', ')}; the known pale greys are not used as text colours.`);
