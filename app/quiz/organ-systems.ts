@@ -7,11 +7,11 @@ import type {QuizRegionDef} from './catalogue';
 export interface OrganSystem {id: string; zh: string; en: string; icon: 'nervous' | 'circulation' | 'digestive' | 'urinary' | 'reproductive' | 'wall' | 'other'; regions: string[]}
 export const ORGAN_SYSTEMS: OrganSystem[] = [
   {id: 'nervous', zh: '神經與感覺', en: 'Nervous system and senses', icon: 'nervous', regions: ['brain', 'eye', 'ear']},
-  {id: 'circulation', zh: '循環與呼吸', en: 'Circulation and breathing', icon: 'circulation', regions: ['heart', 'lung', 'diaphragm']},
+  {id: 'circulation', zh: '循環、淋巴與呼吸', en: 'Circulation, lymph and breathing', icon: 'circulation', regions: ['heart', 'lung', 'diaphragm', 'abdominal-lymph']},
   {id: 'digestive', zh: '消化', en: 'Digestive system', icon: 'digestive', regions: ['esophagus', 'stomach', 'duodenum-pancreas-spleen', 'liver-gallbladder', 'intestines']},
   {id: 'urinary', zh: '泌尿與內分泌', en: 'Urinary system and endocrine', icon: 'urinary', regions: ['kidney', 'adrenal', 'bladder']},
   {id: 'reproductive', zh: '生殖', en: 'Reproductive system', icon: 'reproductive', regions: ['uterus', 'prostate', 'testis']},
-  {id: 'wall', zh: '腹壁與腹膜', en: 'Abdominal wall and peritoneum', icon: 'wall', regions: ['abdominal-wall', 'inguinal', 'peritoneum', 'abdominal-regions', 'abdominal-lymph']},
+  {id: 'wall', zh: '腹壁與腹膜', en: 'Abdominal wall and peritoneum', icon: 'wall', regions: ['abdominal-wall', 'inguinal', 'peritoneum', 'abdominal-regions']},
 ];
 /** The organ regions in groups (the listed order inside a group); regions nobody listed come last in 「其他器官」. Empty groups are left out. */
 export function organGroups<R extends Pick<QuizRegionDef, 'id'>>(regions: R[]): {system: OrganSystem; regions: R[]}[] {
