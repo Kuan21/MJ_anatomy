@@ -13,12 +13,19 @@ const muted = /--quiz-muted:(#[0-9a-f]{6})/i.exec(quiz)?.[1];
 assert.ok(muted, '--quiz-muted is defined');
 for (const [name, bg] of Object.entries(SURFACES)) assert.ok(contrast(muted, bg) >= 4.5, `--quiz-muted ${muted} on ${name} ${bg}: ${contrast(muted, bg).toFixed(2)}:1 (needs 4.5:1)`);
 // pale greys that measured below 4.5:1 on the grey page; none may be used as a text colour again
-const PALE = ['#68727d', '#66727f', '#91a19a', '#73808c', '#74818d', '#67737f'];
-const files = ['app/quiz/quiz.css', 'app/globals.css', 'app/workspace-layout.css', 'app/quiz/learn-map.css'].filter(f => fs.existsSync(f));
+const PALE = ['#68727d', '#66727f', '#91a19a', '#73808c', '#74818d', '#67737f', '#9aa3ab', '#8a949e', '#7b8793', '#7a8791', '#75818d', '#6d7984', '#87929d', '#737d89', '#697782', '#87929c', '#7b8791', '#7b8790', '#64717c', '#6b7280', '#5a6672', '#74818a', '#66727d', '#a05c52'];
+const files = ['app/quiz/quiz.css', 'app/globals.css', 'app/workspace-layout.css', 'app/fox-loader.css', 'app/quiz/learn-map.css'].filter(f => fs.existsSync(f));
 for (const f of files) {
   const text = fs.readFileSync(f, 'utf8');
   for (const pale of PALE) assert.ok(!new RegExp(`(?<![-a-z])color:${pale}\\b`, 'i').test(text), `${f}: text colour ${pale} is below 4.5:1 on the page grey; use --quiz-muted (${muted})`);
 }
 assert.ok(/panel-foot-actions button,\.left-workspace \.workspace-credit button\{color:#4f5a66!important\}/.test(globals), 'the small buttons of the left panel foot use the darker text');
 assert.ok(/panel-foot-actions button,\.left-workspace \.workspace-credit button\{font-size:11px!important\}/.test(globals), '…and are at least 11 px');
+// the main screen (使用者 2027-01-02 審核): the small text of the left panel, the title and the joint panel use one colour, --ui-muted, and are never below 11 px
+const uiMuted = /--ui-muted:(#[0-9a-f]{6})/i.exec(globals)?.[1];
+assert.ok(uiMuted, '--ui-muted is defined');
+for (const [name, bg] of Object.entries(SURFACES)) assert.ok(contrast(uiMuted, bg) >= 4.5, `--ui-muted ${uiMuted} on ${name}: ${contrast(uiMuted, bg).toFixed(2)}:1 (needs 4.5:1)`);
+const layout = fs.readFileSync('app/workspace-layout.css', 'utf8');
+assert.ok(/\.system-count,\.panel-foot,[^{]*\{font-size:11px\}/.test(layout) || /\.system-count[^{]*\{font-size:11px\}/.test(layout), 'small text of the main screen is at least 11 px');
+assert.ok(!/\.system-row\{[^}]*opacity:\.54/.test(layout), 'a switched-off system row is not faded (fading costs contrast)');
 console.log(`Contrast passed: --quiz-muted ${muted} reaches 4.5:1 on ${Object.keys(SURFACES).join(', ')}; the known pale greys are not used as text colours.`);

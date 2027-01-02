@@ -6,7 +6,8 @@ const routes=(process.argv[3]||'#/learn,#/quiz,#/exam,#/zoom,#/review,#/records,
  const all=new Map();
  for(const r of routes){
   const ctx=await b.newContext({viewport:{width:1280,height:800}});const p=await ctx.newPage();
-  await p.route('**/models/**',route=>route.fulfill({status:404,body:''})).catch(()=>{});
+  const dataBase=process.argv[4]; // optional: read the model and data files of a built site from here (the home page needs them for the system list)
+  await p.route('**/models/**',async route=>{if(!dataBase)return route.fulfill({status:404,body:''});const u=new URL(route.request().url());const resp=await fetch(dataBase+'models/'+u.pathname.split('/models/')[1]);route.fulfill({status:resp.status,headers:{'content-type':resp.headers.get('content-type')||'application/octet-stream','content-encoding':resp.headers.get('content-encoding')||''},body:Buffer.from(await resp.arrayBuffer())});}).catch(()=>{});
   await p.goto(base+r,{waitUntil:'domcontentloaded'});await p.waitForTimeout(r===''?9000:5000);
   const res=await p.evaluate(()=>{
    const parse=c=>{const m=c.match(/rgba?\(([^)]+)\)/);if(!m)return null;const v=m[1].split(/[ ,\/]+/).map(Number);return {r:v[0],g:v[1],b:v[2],a:v[3]===undefined?1:v[3]};};

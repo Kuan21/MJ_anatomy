@@ -5,7 +5,7 @@ body.foxl-loading .load-bar{opacity:0!important}
 .foxl-rail{position:fixed;left:0;right:0;bottom:0;height:34px;padding-bottom:env(safe-area-inset-bottom,0px);pointer-events:none;user-select:none;-webkit-user-select:none;z-index:50;transition:opacity .6s ease .4s}
 .foxl-rail .foxl-track{position:absolute;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);height:6px;background:var(--foxl-rail)}
 .foxl-rail .foxl-fill{position:absolute;left:0;bottom:0;top:0;width:0;background:var(--foxl-accent);transition:width .12s linear}
-.foxl-rail .foxl-pct{position:absolute;min-width:3.2em;text-align:right;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 10px);font-size:12px;color:#6b7280;font-variant-numeric:tabular-nums}
+.foxl-rail .foxl-pct{position:absolute;min-width:3.2em;text-align:right;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 10px);font-size:12px;color:var(--ui-muted);font-variant-numeric:tabular-nums}
 .foxl-rail.foxl-done{opacity:0}
 .foxl-walker{position:fixed;left:0;bottom:calc(env(safe-area-inset-bottom,0px) + 4px);width:var(--foxl-walk-w);height:var(--foxl-walk-h);transform:translateX(-50%);z-index:7;pointer-events:none;user-select:none;-webkit-user-select:none;
   background:url(/assets/fox/walk.webp) 0 0 / calc(var(--foxl-walk-w) * var(--foxl-walk-n)) var(--foxl-walk-h) no-repeat;
