@@ -9,7 +9,7 @@ import {applyReview, dayKey, dueIds, loadReview, resultKey, saveReview} from './
 import {addMistakes, loadMistakes, scopeOf} from './mistakes';
 import {groupReview, reviewGroupOf, reviewLessons, reviewRound, scanReview, solveEverywhere} from './review-hub';
 import {autoHidden, judgePick, openingHidden} from './find-round';
-import {PASS_RATE, loadMapMode, saveMapMode, loadLast, saveLast, continueLesson, loadProgress, migrateOnce, migrateGroupsOnce, migrateGroupsV2Once, migrateProgress, loadUnlockAll, mapOf, markStarted, needReview, percentOf, passes, recordTest, saveProgress, saveUnlockAll, type LessonStep} from './learn-progress';
+import {PASS_RATE, loadMapMode, saveMapMode, loadLast, saveLast, saveVisit, continueLesson, loadProgress, migrateOnce, migrateGroupsOnce, migrateGroupsV2Once, migrateProgress, loadUnlockAll, mapOf, markStarted, needReview, percentOf, passes, recordTest, saveProgress, saveUnlockAll, type LessonStep} from './learn-progress';
 import {neighbours} from './level2';
 import {ModeNav} from './mode-nav';
 import {ExtendedToggle} from './setup-parts';
@@ -148,14 +148,14 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
   /** Which side of every pair a round asks is drawn from this seed: the same round gives the same sides, the next round (another try of the pass test) draws again. */
   const roundSeed = (lesson: Lesson) => `${regionId}:${lesson.key}:round${progress[keyOf(lesson)]?.tries ?? 0}`;
   const startLesson = (lesson: Lesson) => {
-    saveLast(regionId, mapMode, lesson.key);
+    saveLast(regionId, mapMode, lesson.key); saveVisit({region: regionId, mode: mapMode, key: lesson.key, zh: lesson.zh, en: lesson.en, at: Date.now()});
     setProgress(p => {const next = markStarted(p, keyOf(lesson), today); saveProgress(regionId, next); return next;});
     const picked = pickSides(lesson.items, roundSeed(lesson));
     begin({kind: 'lesson', lesson, title: {en: lesson.en, zh: lesson.zh}, step: 'know', queue: picked, picked, pos: 0, firsts: [], requeued: false, ...(tourOn && hasTour(lesson) ? {tour: {playing: true}} : {})});
   };
   /** Skip the two learning steps: straight to the pass test (same 80 % bar, spaced review and weak marks). A retest uses a new seed so the order differs. */
   const startTest = (lesson: Lesson, retest = false) => {
-    saveLast(regionId, mapMode, lesson.key);
+    saveLast(regionId, mapMode, lesson.key); saveVisit({region: regionId, mode: mapMode, key: lesson.key, zh: lesson.zh, en: lesson.en, at: Date.now()});
     setProgress(p => {const next = markStarted(p, keyOf(lesson), today); saveProgress(regionId, next); return next;});
     const again = retest ? `:again${runs.current + 1}` : '', picked = pickSides(lesson.items, roundSeed(lesson) + again);
     const queue = seededShuffle(picked, `${regionId}:${lesson.key}:test${again}`);
@@ -184,6 +184,15 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
       .map(id => pickSides([{key: id, id, ids: siblings.get(id) ?? [id]}], `${regionId}:${today}:myreview`)[0]);
     const label = group === 'all' ? null : groupReview(catalogue.structures, region.sections, ids, reviewBy).find(g => g.id === group);
     if (queue.length) begin({kind: 'review', title: {en: `Review${label ? ': ' + label.english : ''}`, zh: `複習${label ? '：' + label.label : ''}`}, step: 'test', queue: seededShuffle(queue, `${regionId}:${today}:myreview`), pos: 0, firsts: [], requeued: false});
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /** 學習 entrance → 「繼續上次」 / 「從這裡開始」 (#/learn/<region>?continue=1): opens the lesson opened last on this map (or the next open one), or the first open lesson of the map when nothing was opened yet. The address is cleaned at once, so a reload does not start it again. */
+  const continued = useRef(false);
+  useEffect(() => {
+    if (continued.current || !/[?&]continue=1/.test(location.hash)) return;
+    continued.current = true; history.replaceState(null, '', location.pathname + location.search + learnHashOf(regionId));
+    const target = continueLesson(map, loadLast(regionId, mapMode)) ?? map.flatMap(g => g.items).find(i => i.state === 'current');
+    if (target) startLesson(target.lesson);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   /** A first attempt of the pass test or of a review: it feeds the spaced review and the list of structures that need another look. */
