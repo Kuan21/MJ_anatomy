@@ -38,7 +38,7 @@ assert.match(page, /setCommand\(c => \(\{id: c\.id \+ 1, view: 'know'\}\)\)/, 'a
 assert.match(page, /data-action="zoom-out"/); assert.match(page, /再拉遠/); assert.match(page, /放棄這題/);
 const main = fs.readFileSync('web/main.tsx', 'utf8');
 assert.match(main, /lazy\(\(\) => import\('\.\.\/app\/quiz\/zoom-guess-page'\)\)/); assert.match(main, /page === '#\/zoom' \? <ZoomGuess\/>/, 'the route');
-assert.match(fs.readFileSync('app/quiz/mode-nav.tsx', 'utf8'), /mode-zoom[\s\S]*拉近猜/, 'the entrance in the mode bar');// the play screen fills the window like the other play screens, and the stage text stays on one line
+assert.match(fs.readFileSync('app/quiz/mode-nav.tsx', 'utf8'), /(?:mode-zoom[\s\S]*拉近猜|拉近猜[\s\S]*mode-zoom)/, 'the entrance in the mode bar');// the play screen fills the window like the other play screens, and the stage text stays on one line
 const css = fs.readFileSync('app/quiz/quiz.css', 'utf8');
 assert.match(css, /\.zoom-guess:has\(> \.quiz-play-layout\)/, 'the zoom play screen is full height like the other play screens');
 assert.match(css, /\.zoom-stage\{white-space:nowrap\}/, 'the stage text does not wrap');
