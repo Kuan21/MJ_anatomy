@@ -1221,6 +1221,11 @@
    "measure": 1,
    "reason": "mesh has pieces detached from its main body: source mesh or build leaves them behind; to be removed in the display-error fixes (stabilisation section 2)"
   },
+  "fragments|FJ2025": {
+   "name": "Marginal colic artery",
+   "measure": 4,
+   "reason": "mesh has pieces detached from its main body: source mesh or build leaves them behind; to be removed in the display-error fixes (stabilisation section 2)"
+  },
   "fragments|FJ2263-END": {
    "name": "Acromial branch of right thoraco-acromial artery",
    "measure": 1,
@@ -1238,6 +1243,21 @@
   },
   "fragments|FJ2551": {
    "name": "Right puborectalis",
+   "measure": 1,
+   "reason": "mesh has pieces detached from its main body: source mesh or build leaves them behind; to be removed in the display-error fixes (stabilisation section 2)"
+  },
+  "fragments|FJ3074": {
+   "name": "Anterior inferior segmental branch of right portal vein",
+   "measure": 2,
+   "reason": "mesh has pieces detached from its main body: source mesh or build leaves them behind; to be removed in the display-error fixes (stabilisation section 2)"
+  },
+  "fragments|FJ3534": {
+   "name": "Marginal artery of colon",
+   "measure": 4,
+   "reason": "mesh has pieces detached from its main body: source mesh or build leaves them behind; to be removed in the display-error fixes (stabilisation section 2)"
+  },
+  "fragments|FJ3653": {
+   "name": "Superior phrenic vein",
    "measure": 1,
    "reason": "mesh has pieces detached from its main body: source mesh or build leaves them behind; to be removed in the display-error fixes (stabilisation section 2)"
   },
