@@ -5,6 +5,7 @@ import ts from 'typescript';
 import {indicesOf, normalsOf, positionsOf} from './lib/stream-geometry.mjs';
 import {GROIN_PAIRS} from './lib/groin-weld.mjs';
 import {pointInside} from './lib/leg-centreline.mjs';
+import {dropSpecks} from './mesh-cleanup/mesh-cleanup.mjs';
 const source=fs.readFileSync(new URL('../app/model-download.ts',import.meta.url),'utf8');
 const code=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText;
 const {decodeModelResponse,fetchModelBuffer,loadMissingChunks}=await import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`);
@@ -162,10 +163,13 @@ for(let i=0;i<atlas.parts.length;i++){
   for(let k=0;k<3;k++){let lo=Infinity,hi=-Infinity;for(let v=k;v<pos.length;v+=3){lo=Math.min(lo,pos[v]);hi=Math.max(hi,pos[v]);}assert.ok(lo>=before.bounds[0][k]-1e-4&&hi<=before.bounds[1][k]+1e-4,`${before.name}: cut vessel left its source bounds`);}
   continue;
  }
- assert.equal(after.vertexCount,before.vertexCount);assert.equal(after.indexCount,before.indexCount);
+ // stray specks of an organ (scripts/mesh-cleanup/mesh-cleanup.mjs): the vertices stay, the triangle list is the source's without its tiny loose pieces (recomputed here from the source)
+ const cleaned=after.specksDropped?(()=>{const s0=sourceBuffers[before.chunk],sp=new Float32Array(s0.buffer.slice(s0.byteOffset+before.positions,s0.byteOffset+before.positions+before.vertexCount*12)),si=new Uint32Array(s0.buffer.slice(s0.byteOffset+before.indices,s0.byteOffset+before.indices+before.indexCount*4)),r=dropSpecks(sp,si);assert.equal(r.dropped.pieces,after.specksDropped,`${before.name}: dropped pieces`);assert.ok(r.indices.length<si.length,`${before.name}: something was dropped`);return r.indices;})():null;
+ assert.equal(after.vertexCount,before.vertexCount);assert.equal(after.indexCount,cleaned?cleaned.length:before.indexCount);
  // compact encoding (P2-01): the decoded geometry is the source geometry — indices identical, positions within the quantisation step (exact when the part keeps Float32), normals within 0.01°
  {const d=delivered[after.chunk],s=sourceBuffers[before.chunk];
-  const srcPos=new Float32Array(s.buffer.slice(s.byteOffset+before.positions,s.byteOffset+before.positions+before.vertexCount*12)),srcNrm=new Int16Array(s.buffer.slice(s.byteOffset+before.normals,s.byteOffset+before.normals+before.vertexCount*6)),srcIdx=new Uint32Array(s.buffer.slice(s.byteOffset+before.indices,s.byteOffset+before.indices+before.indexCount*4));
+  const srcPos=new Float32Array(s.buffer.slice(s.byteOffset+before.positions,s.byteOffset+before.positions+before.vertexCount*12)),srcNrm=new Int16Array(s.buffer.slice(s.byteOffset+before.normals,s.byteOffset+before.normals+before.vertexCount*6)),rawIdx=new Uint32Array(s.buffer.slice(s.byteOffset+before.indices,s.byteOffset+before.indices+before.indexCount*4));
+  const srcIdx=cleaned??rawIdx;
   const pos=positionsOf(d,after),nrm=normalsOf(d,after),idx=indicesOf(d,after);
   assert.deepEqual(Array.from(idx),Array.from(srcIdx),`${before.name}: unchanged indices`);
   // a part whose coincident faces were moved apart (scripts/lib/coincident-offset.mjs) may differ from its source by the offsets: at most three steps of 0.2 mm for each of two partners, 1.3 mm in all

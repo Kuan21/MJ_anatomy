@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {quizModule} from './quiz-modules.mjs';
 import {indicesOf, positionsOf} from './lib/stream-geometry.mjs';
+import {dropSpecks} from './mesh-cleanup/mesh-cleanup.mjs';
 const {positionArray, normalArray, indexArray} = await quizModule('app/stream-geometry.ts');
 const models = new URL('../public/models/', import.meta.url);
 const original = JSON.parse(fs.readFileSync(new URL('atlas.json', models))), stream = JSON.parse(fs.readFileSync(new URL('atlas-stream.json', models)));
@@ -16,7 +17,8 @@ for (const part of stream.parts) {
   const src = byId.get(part.id); if (!src || part.tendonCut || part.reshaped || part.smoothed || part.resweep || part.repaired || part.tipsShaped || part.groinCut || part.coincidentOffset) continue; // cut, repaired, smoothed, tip-rounded or groin-cut parts differ from the source on purpose (the groin-cut external iliac vessels are held to a part of the source mesh by test-model-loading.mjs) (the tip-rounded ones are held to the same vertices and triangles, 3 mm at most, by test-model-loading.mjs)
   const sb = originals[src.chunk], pb = pkg(part.chunk), ab = pb.buffer.slice(pb.byteOffset, pb.byteOffset + pb.length);
   const srcPos = new Float32Array(sb.buffer.slice(sb.byteOffset + src.positions, sb.byteOffset + src.positions + src.vertexCount * 12));
-  const srcIdx = new Uint32Array(sb.buffer.slice(sb.byteOffset + src.indices, sb.byteOffset + src.indices + src.indexCount * 4));
+  let srcIdx = new Uint32Array(sb.buffer.slice(sb.byteOffset + src.indices, sb.byteOffset + src.indices + src.indexCount * 4));
+  if (part.specksDropped) { const r = dropSpecks(srcPos, srcIdx); assert.equal(r.dropped.pieces, part.specksDropped, part.name); srcIdx = r.indices; } // stray specks of an organ are dropped (scripts/mesh-cleanup/mesh-cleanup.mjs); the test recomputes them from the source and holds the rest to the same exactness
   const srcNrm = new Int16Array(sb.buffer.slice(sb.byteOffset + src.normals, sb.byteOffset + src.normals + src.vertexCount * 6));
   const pos = positionArray(ab, part), idx = indexArray(ab, part), nrm = normalArray(ab, part);
   assert.equal(idx.length, srcIdx.length, part.name); for (let i = 0; i < idx.length; i++) if (idx[i] !== srcIdx[i]) assert.fail(`index differs: ${part.name}`);
