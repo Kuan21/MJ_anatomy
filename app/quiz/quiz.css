@@ -793,3 +793,6 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .quiz-typo-toggle{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
 .quiz-typo-toggle .quiz-typo-text{white-space:nowrap;font-weight:600}
 .quiz-typo-toggle small{flex-basis:100%;padding-left:26px;color:#61717d;font-size:12px;font-weight:400}
+
+/* 拉近猜答對但拼字有小錯：「你的答案」不用答錯的紅框 */
+.zoom-spelling>div:first-child{border-color:var(--quiz-line,#d5dbe1)}
