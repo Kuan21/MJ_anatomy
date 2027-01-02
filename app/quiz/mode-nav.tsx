@@ -17,7 +17,7 @@ export function ModeNav({current}: {current: StudyMode}) {
   return <nav className="mode-nav" aria-label="學習模式">
     {STUDY_MODES.map(m => <a key={m.id} className={`mode-nav-link mode-${m.id}`} href={m.hash} aria-current={m.id === current ? 'page' : undefined} title={m.note}>{m.label}</a>)}
     <a className="mode-nav-link mode-zoom" href={ZOOM_HASH} aria-current={current === 'zoom' ? 'page' : undefined} title="鏡頭從特寫開始，越早答對分數越高">拉近猜</a>
-    <a className="mode-nav-link mode-review" href={REVIEW_HASH} aria-current={current === 'review' ? 'page' : undefined} title="只溫答錯、用過提示或需要重溫的構造">我要溫</a>
+    <a className="mode-nav-link mode-review" href={REVIEW_HASH} aria-current={current === 'review' ? 'page' : undefined} title="只複習答錯、用過提示或需要複習的構造">複習</a>
     <a className="mode-nav-link mode-records" href={RECORDS_HASH} aria-current={current === 'records' ? 'page' : undefined} title="做過的 Quiz 與模擬考試、匯出與匯入記錄">學習記錄</a>
   </nav>;
 }
