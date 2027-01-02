@@ -788,3 +788,11 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .exam-challenge[aria-pressed="true"] b::before{content:"✓ "}
 .exam-challenge-result{margin:6px 0 10px;font-size:14px}
 .exam-challenge-result[data-record="true"]{color:#1d6b4a;font-weight:600}
+
+/* 拼字容錯開關：名稱一行，說明換行 */
+.quiz-typo-toggle{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+.quiz-typo-toggle .quiz-typo-text{white-space:nowrap;font-weight:600}
+.quiz-typo-toggle small{flex-basis:100%;padding-left:26px;color:#61717d;font-size:12px;font-weight:400}
+
+/* 拉近猜答對但拼字有小錯：「你的答案」不用答錯的紅框 */
+.zoom-spelling>div:first-child{border-color:var(--quiz-line,#d5dbe1)}
