@@ -10,7 +10,7 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 |---|---|
 | Fragments | 29 |
 | Vessel, nerve and tendon walls inside bone | 365 |
-| Coincident faces (z-fighting) | 64 |
+| Coincident faces (z-fighting) | 53 |
 | Straight cuts in meshes | 36 |
 | Triangle stretch over 2x in the limit poses | 129 |
 | Structures that leave their bone in the limit poses | 145 |
@@ -419,7 +419,7 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Right anterior ethmoidal artery | 3.9 | opening: anterior ethmoidal foramen. the ethmoidal foramina are closed in this bone mesh: the artery runs through its foramen with the ethmoidal nerve of the same name (which is listed here for the same bone) (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管) |
 | Right infraorbital artery | 3.6 | opening: infraorbital groove and infraorbital canal. the infraorbital canal is closed in this bone mesh: the artery runs in the canal with the infraorbital nerve (orbital arteries, schematic, PR #752; 使用者 2026-12-23 批准：每項對應真實的孔或管) |
 
-## Coincident faces (z-fighting) (64)
+## Coincident faces (z-fighting) (53)
 
 | structure | size | detail |
 |---|---|---|
@@ -461,23 +461,12 @@ Poses: shoulder flexion 150, shoulder abduction 120, elbow flexion 140, forearm 
 | Hypothalamus | 68 | faces coincide with Lamina terminalis: two layers share the same surface; to be offset or one of them removed |
 | Lamina terminalis | 66 | faces coincide with Lamina terminalis: two layers share the same surface; to be offset or one of them removed |
 | Hypothalamus | 63 | faces coincide with Lamina terminalis: two layers share the same surface; to be offset or one of them removed |
-| Hepatic portal vein | 694 | faces coincide with Pre-hepatic portal vein: two layers share the same surface; to be offset or one of them removed |
-| Hepatovenous segment IX | 1373 | faces coincide with Hepatovenous segment VIII: two layers share the same surface; to be offset or one of them removed |
-| Caudate lobe tributary of left hepatic biliary tree | 334 | faces coincide with Left duct of caudate lobe of liver: two layers share the same surface; to be offset or one of them removed |
 | Pancreas | 2053 | faces coincide with Parenchyma of pancreas: two layers share the same surface; to be offset or one of them removed |
-| Caudate lobe branch of right hepatic artery | 352 | faces coincide with Caudate lobe branch of right hepatic artery: two layers share the same surface; to be offset or one of them removed |
-| Right lobe branch of right hepatic artery | 450 | faces coincide with Right lobe branch of right hepatic artery: two layers share the same surface; to be offset or one of them removed |
-| Right lobe branch of right hepatic artery | 177 | faces coincide with Posterior superior segmental hepatic artery: two layers share the same surface; to be offset or one of them removed |
-| Superior mesenteric artery | 430 | faces coincide with Superior mesenteric artery: two layers share the same surface; to be offset or one of them removed |
-| Marginal colic artery | 718 | faces coincide with Marginal artery of colon: two layers share the same surface; to be offset or one of them removed |
-| Right lobe branch of right hepatic artery | 177 | faces coincide with Posterior superior segmental hepatic artery: two layers share the same surface; to be offset or one of them removed |
-| Hepatovenous segment VII | 557 | faces coincide with Hepatovenous segment VI: two layers share the same surface; to be offset or one of them removed |
 | Left conus elasticus | 77 | faces coincide with Left vocalis: two layers share the same surface; to be offset or one of them removed |
 | Left vocal ligament | 132 | faces coincide with Left vocalis: two layers share the same surface; to be offset or one of them removed |
 | Right conus elasticus | 157 | faces coincide with Right vocal ligament: two layers share the same surface; to be offset or one of them removed |
 | Right conus elasticus | 66 | faces coincide with Right vocalis: two layers share the same surface; to be offset or one of them removed |
 | Right vocal ligament | 88 | faces coincide with Right vocalis: two layers share the same surface; to be offset or one of them removed |
-| Anterior superior segmental branch of right portal vein | 87 | faces coincide with Trunk of right portal vein: two layers share the same surface; to be offset or one of them removed |
 | Right ampulla of uterine tube | 513 | faces coincide with Right isthmus of uterine tube: two layers share the same surface; to be offset or one of them removed |
 | Right isthmus of uterine tube | 178 | faces coincide with Uterine cornua: two layers share the same surface; to be offset or one of them removed |
 | Left isthmus of uterine tube | 1055 | faces coincide with Left ampulla of uterine tube: two layers share the same surface; to be offset or one of them removed |
