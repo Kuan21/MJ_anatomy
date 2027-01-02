@@ -800,6 +800,15 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .quiz-hub-card .quiz-hub-bar{display:block;flex:none;width:100%;height:5px;margin-top:7px;border-radius:999px;background:#dfe6ea;overflow:hidden}
 .quiz-hub-card .quiz-hub-bar>i{display:block;height:100%;border-radius:inherit;background:#3f7f6a}
 .quiz-hub-card .quiz-hub-text{flex:1;min-width:0}
+/* 手機（767 px 以下）：分頁列在自己的範圍內橫向捲動，整頁不橫向捲動；「返回圖譜」只留箭頭（文字仍是可讀的名稱，給讀屏軟體） */
+@media(max-width:767px){
+  .quiz-app .quiz-header{min-width:0;gap:8px;padding-inline:12px}
+  .quiz-app .mode-nav{flex:1 1 0;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .quiz-app .mode-nav::-webkit-scrollbar{display:none}
+  .quiz-app .mode-nav-link{flex:0 0 auto;white-space:nowrap}
+  .quiz-app .quiz-back>span{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .quiz-app .quiz-back{min-width:44px;justify-content:center}
+}
 /* 拼字容錯開關：名稱一行，說明換行 */
 .quiz-typo-toggle{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
 .quiz-typo-toggle .quiz-typo-text{white-space:nowrap;font-weight:600}

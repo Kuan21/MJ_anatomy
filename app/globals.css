@@ -1476,3 +1476,13 @@ h1 .edition{font-family:inherit;font-weight:500;font-size:10px;letter-spacing:.0
 
 /* 搜尋選了結果但模型還沒載完：面板已關閉，提示放在畫面上方，載完自動選取後消失 */
 .search-wait-note{position:fixed;top:max(76px,calc(env(safe-area-inset-top) + 56px));left:50%;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:8px;max-width:min(92vw,520px);padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.4;color:#1d3340;box-shadow:0 8px 24px #1825362e}
+
+/* 導覽標籤：英文在上、較大，中文在下、較小（與資訊卡相同），顏色承襲連結，不額外變淡 */
+.nav-stack{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.15;text-align:center}
+.nav-stack .nav-en{font-size:13px;font-weight:650}
+.nav-stack .nav-zh{font-size:11px;font-weight:500}
+@media(max-width:700px){.nav-stack .nav-en{font-size:12px}.nav-stack .nav-zh{font-size:10.5px}}
+
+/* 主畫面上方入口：同樣英文在上、中文在下 */
+.top-actions a.top-link .nav-stack{align-items:flex-start;text-align:left}
+@media(max-width:767px){.top-actions a.top-link .nav-stack{align-items:center;text-align:center}}
