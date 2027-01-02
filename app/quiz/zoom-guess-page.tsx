@@ -22,11 +22,11 @@ export default function ZoomGuess() {
       <ModeNav current="zoom"/>
       <span className="quiz-header-tag">拉近猜</span>
     </header>
-    {regionId ? <ZoomRegion key={regionId} regionId={regionId} onBack={() => setRegionId(null)}/> : <section className="quiz-intro quiz-intro-wide zoom-intro">
+    {regionId ? <ZoomRegion key={regionId} regionId={regionId} onBack={() => setRegionId(null)}/> : <div className="quiz-hub-content"><section className="quiz-intro quiz-intro-wide zoom-intro">
       <h1 tabIndex={-1}>拉近猜</h1>
       <p>鏡頭一開始貼得很近，只看到構造的一小部分：認得就直接寫名稱，越早答對分數越高（特寫 {ZOOM_STAGES[0].points} 分，每拉遠一階少 1 分）。不確定就按「再拉遠」，鏡頭會退一階；答錯也會退一階，讓你再看一次。每次 {ZOOM_QUESTIONS} 題。</p>
       <div className="quiz-system-grid zoom-regions" role="group" aria-label="選擇區域">{orderedRegions().map(r => <button key={r.id} type="button" data-slot="quiz-button" className="quiz-secondary" data-region={r.id} onClick={() => setRegionId(r.id as QuizRegionId)}>{r.label}<small>{r.english}</small></button>)}</div>
-    </section>}
+    </section></div>}
   </main>;
 }
 
@@ -46,9 +46,9 @@ function ZoomRegion({regionId, onBack}: {regionId: QuizRegionId; onBack: () => v
   useEffect(() => {if (ready) input.current?.focus();}, [ready, questionKey]);
   const back = (next: ZoomRound) => {setState(next); if (next.stage !== state.stage) setCommand(c => ({id: c.id + 1, view: 'know'}));};
 
-  if (catalogueError) return <section className="quiz-intro quiz-intro-wide" role="alert"><p>{catalogueError}</p><button data-slot="quiz-button" className="quiz-primary" onClick={reload}>重試</button> <button data-slot="quiz-button" className="quiz-secondary" onClick={onBack}>換區域</button></section>;
-  if (!catalogue) return <section className="quiz-intro quiz-intro-wide" role="status"><span className="quiz-spinner"/> 載入題庫…</section>;
-  if (!questions.length) return <section className="quiz-intro quiz-intro-wide" role="status"><p>這個區域目前沒有可出的題目。</p><button data-slot="quiz-button" className="quiz-secondary" onClick={onBack}>換區域</button></section>;
+  if (catalogueError) return <div className="quiz-hub-content"><section className="quiz-intro quiz-intro-wide" role="alert"><p>{catalogueError}</p><button data-slot="quiz-button" className="quiz-primary" onClick={reload}>重試</button> <button data-slot="quiz-button" className="quiz-secondary" onClick={onBack}>換區域</button></section></div>;
+  if (!catalogue) return <div className="quiz-hub-content"><section className="quiz-intro quiz-intro-wide" role="status"><span className="quiz-spinner"/> 載入題庫…</section></div>;
+  if (!questions.length) return <div className="quiz-hub-content"><section className="quiz-intro quiz-intro-wide" role="status"><p>這個區域目前沒有可出的題目。</p><button data-slot="quiz-button" className="quiz-secondary" onClick={onBack}>換區域</button></section></div>;
   if (index >= questions.length) {
     const total = scores.reduce((n, s) => n + s.points, 0);
     return <section className="quiz-summary zoom-result" aria-label="拉近猜成績">
