@@ -54,7 +54,7 @@ const results=[];const ok=(name,pass,info='')=>{results.push({name,pass,info});c
  await real(p.locator('.detail-atlas-shortcuts button',{hasText:'肺'}));await p.waitForTimeout(4000);
  ok('肺 button opens 胸腔 → 肺與胸膜',(await btn('胸腔').getAttribute('aria-pressed'))==='true'&&(await btn('肺與胸膜').getAttribute('aria-pressed'))==='true'&&await p.locator('.lung-focus').count()===1);
  await shot('lung-button');
- await real(p.getByRole('button',{name:/重設全部/}).first());await p.waitForTimeout(3000);
+ await real(p.locator('.title-reset'));await p.waitForTimeout(3000);
  ok('title click resets to 全身',(await btn('全身').getAttribute('aria-pressed'))==='true'&&await p.locator('.lung-focus').count()===0);
  const quiz=await p.locator('.quiz-link').getAttribute('href');
  await real(btn('胸腔'));await p.waitForTimeout(1500);

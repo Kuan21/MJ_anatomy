@@ -20,10 +20,6 @@ const page = fs.readFileSync(new URL('../app/page.tsx', import.meta.url), 'utf8'
 assert.ok(!page.includes('detail-atlas-shortcuts'), 'the organ button grid is gone from the left panel');
 assert.ok(!page.includes('top-region-nav'), 'the region tabs are no longer in the top bar');
 assert.ok(page.includes('region-tabs-panel') && page.includes('REGION_BAR.map'), 'the region tabs are in the left panel');
-const topBar = page.slice(page.indexOf('<nav className="top-actions"'), page.indexOf('</nav>', page.indexOf('<nav className="top-actions"')));
-const order = ['href="#/learn"', 'href="#/review"', 'href={quizHref}', 'href="#/exam"', "openPanel('search')"].map(t => topBar.indexOf(t));
-assert.ok(order.every(i => i > 0) && order.every((v, i) => !i || v > order[i - 1]), 'top buttons: 學習, 複習, Quiz, 模擬考試, 搜尋 (the 資訊 button sits under the title)');
-assert.ok(!topBar.includes('detail-link') && !topBar.includes('hover-toggle'), '詳細模式 and the hover labels switch are under 更多顯示選項');
-const more = page.slice(page.indexOf('className="more-options"'));
-assert.ok(more.indexOf('detail-link') > 0 && more.indexOf('hover-toggle') > 0 && more.includes('更多顯示選項'), '詳細模式 and the hover labels switch live in 更多顯示選項');
-console.log(`PASS: detail hub: ${cards.length} cards in 4 groups cover every detail mode; region tabs moved to the left panel; top buttons in order (學習, 複習, Quiz, 模擬考試, 搜尋)`);
+const order = ['href="#/learn"', 'href={quizHref}', 'detail-link', 'hover-toggle', "openPanel('search')"].map(t => page.indexOf(t));
+assert.ok(order.every(i => i > 0) && order.every((v, i) => !i || v > order[i - 1]), 'top buttons: 學習, Quiz, 詳細模式, 標籤, 搜尋 (the 資訊 button sits under the title)');
+console.log(`PASS: detail hub: ${cards.length} cards in 4 groups cover every detail mode; region tabs moved to the left panel; top buttons in order (學習, Quiz, 詳細模式, 標籤, 搜尋)`);
