@@ -21,9 +21,14 @@ export const NAV_LABELS: Record<StudyMode, {en: string; zh: string}> = {
   learn: {en: 'Learn', zh: '學習'}, quiz: {en: 'Quiz', zh: '測驗'}, exam: {en: 'Mock exam', zh: '模擬考試'},
   zoom: {en: 'Zoom guess', zh: '拉近猜'}, review: {en: 'Review', zh: '複習'}, records: {en: 'Records', zh: '學習記錄'},
 };
+/** On a narrow screen the tabs scroll sideways inside their own bar; the tab of the page being shown is brought to the middle when the bar appears (no page scroll is involved). */
+function scrollToCurrentTab(bar: HTMLElement | null) {
+  const tab = bar?.querySelector<HTMLElement>('[aria-current=page]');
+  if (bar && tab && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = Math.max(0, tab.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2);
+}
 /** The mode tabs of every study page. */
 export function ModeNav({current}: {current: StudyMode}) {
-  return <nav className="mode-nav" aria-label="學習模式">
+  return <nav className="mode-nav" aria-label="學習模式" ref={scrollToCurrentTab}>
     {STUDY_MODES.map(m => <a key={m.id} className={`mode-nav-link mode-${m.id}`} href={m.hash} aria-current={m.id === current ? 'page' : undefined} title={m.note}><NavLabel {...NAV_LABELS[m.id]}/></a>)}
     <a className="mode-nav-link mode-zoom" href={ZOOM_HASH} aria-current={current === 'zoom' ? 'page' : undefined} title="鏡頭從特寫開始，越早答對分數越高"><NavLabel {...NAV_LABELS.zoom}/></a>
     <a className="mode-nav-link mode-review" href={REVIEW_HASH} aria-current={current === 'review' ? 'page' : undefined} title="只複習答錯、用過提示或需要複習的構造"><NavLabel {...NAV_LABELS.review}/></a>

@@ -788,3 +788,13 @@ button.quiz-review-item:hover{background:#f4f7f9}
 .exam-challenge[aria-pressed="true"] b::before{content:"✓ "}
 .exam-challenge-result{margin:6px 0 10px;font-size:14px}
 .exam-challenge-result[data-record="true"]{color:#1d6b4a;font-weight:600}
+
+/* 手機（767 px 以下）：分頁列在自己的範圍內橫向捲動，整頁不橫向捲動；「返回圖譜」只留箭頭（文字仍是可讀的名稱，給讀屏軟體） */
+@media(max-width:767px){
+  .quiz-app .quiz-header{min-width:0;gap:8px;padding-inline:12px}
+  .quiz-app .mode-nav{flex:1 1 0;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .quiz-app .mode-nav::-webkit-scrollbar{display:none}
+  .quiz-app .mode-nav-link{flex:0 0 auto;white-space:nowrap}
+  .quiz-app .quiz-back>span{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .quiz-app .quiz-back{min-width:44px;justify-content:center}
+}
