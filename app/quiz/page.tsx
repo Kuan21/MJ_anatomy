@@ -15,6 +15,7 @@ import {extGroupCounts} from './ext-group-counts';
 import {useAutoZoom} from './auto-zoom';
 import {addMistakes, clearMistakes, loadMistakes, migrateMistakes, scopeOf} from './mistakes';
 import {QuizScene, Name, AnswerCard, NameFeedback} from './parts';
+import {TypoToggle, useTypoTolerance} from './typo-pref';
 import {ModeNav} from './mode-nav';
 import {settingsFor, type QuizPlan} from './setup';
 import {ExtendedToggle} from './setup-parts';
@@ -106,12 +107,13 @@ export default function RegionQuiz({region: regionId = 'lower-limb', block}: {re
     setSession(next); setSessionLevel(level === 3 ? 3 : 1); setIndex(0); setRound(n => n + 1); clearQuestion(structures.get(next.queue[0])); setPhase('playing'); setStartedAt(Date.now());
   };
   const remember = (id: string, ok: boolean) => setSaved(addMistakes(scope, ok ? [] : [id], ok ? [id] : []));
+  const typo = useTypoTolerance();
   /** Level 3: judge the typed name; a close answer is shown with its correct spelling and goes to the mistakes. */
   const submit = () => {
     if (!target || answer || !ready || phase !== 'playing' || !typed.trim()) return;
     const related = [...structures.values()].filter(s => s.id !== target.id && s.system === target.system && relationOf(s, target));
-    const verdict = judgeName(typed, target, {language, needSide}, related);
-    setSession(sn => recordTyped(sn, index, typed.trim(), verdict.result, verdict.relation, verdict.relatedName)); remember(target.id, verdict.result === 'correct');
+    const verdict = judgeName(typed, target, {language, needSide, typo}, related, [...structures.values()]);
+    setSession(sn => recordTyped(sn, index, typed.trim(), verdict.result, verdict.relation, verdict.relatedName, verdict.typo)); remember(target.id, verdict.result === 'correct');
   };
   const giveUp = () => {if (!target || answer || !ready) return; setSession(sn => recordTyped(sn, index, null, 'skipped')); remember(target.id, false);};
   // Handwriting: 「對答案」 shows my writing next to the correct answer and waits for the self-grade (keys 1, 2, 3); 「不知道，看答案」 counts as wrong at once.
@@ -183,7 +185,7 @@ export default function RegionQuiz({region: regionId = 'lower-limb', block}: {re
     <header className="quiz-header">
       <a className="quiz-back" href="#/quiz" aria-label="返回 Quiz 設定"><ArrowLeft size={18}/><span>Quiz 設定</span></a>
       <ModeNav current="quiz"/>
-      {phase === 'playing' ? <button data-slot="quiz-button" className="quiz-quiet" onClick={() => setPhase('summary')}>結束測驗 <X size={16}/></button> : phase === 'review' ? <button data-slot="quiz-button" className="quiz-quiet" onClick={() => setPhase('summary')}>返回成績 <ArrowLeft size={16}/></button> : <span className="quiz-header-tag">{region.tag}</span>}
+      {phase === 'playing' ? <button data-slot="quiz-button" className="quiz-quiet" onClick={() => setPhase('summary')}>結束測驗 <X size={16}/></button> : phase === 'review' ? <button data-slot="quiz-button" className="quiz-quiet" onClick={() => setPhase('summary')}>返回成績 <ArrowLeft size={16}/></button> : <span className="quiz-header-tag">{region.label}</span>}
     </header>
 
     {phase === 'setup' && block && <div className="quiz-pool-note" role="status" style={{padding: 32}}>{catalogueError || '正在準備題目…'}{catalogueError && <button data-slot="quiz-button" onClick={() => setCatalogueRetry(n => n + 1)}>重新載入</button>}</div>}
@@ -278,6 +280,7 @@ export default function RegionQuiz({region: regionId = 'lower-limb', block}: {re
             <h1 className="quiz-target quiz-target-hidden" ref={title} tabIndex={-1}>紫色標示的是什麼構造？</h1>
             <label htmlFor="quiz-typed">請輸入名稱<small>{language === 'en' ? '用英文作答' : language === 'zh' ? '用中文作答' : '英文或中文皆可'}{needSide ? '，並寫出左右側' : ''}</small></label>
             <input id="quiz-typed" ref={input} className="quiz-name-input" value={typed} onChange={e => setTyped(e.target.value)} autoComplete="off" autoCapitalize="off" spellCheck={false} lang={language === 'zh' ? 'zh-Hant' : 'en'} placeholder={namePlaceholder(regionId, language)} disabled={!ready}/>
+            <TypoToggle/>
             <div className="quiz-name-actions"><button type="submit" data-slot="quiz-button" className="quiz-primary" disabled={!ready || !typed.trim()}><Pencil size={16}/>送出<small>Enter</small></button><button type="button" data-slot="quiz-button" className="quiz-secondary" disabled={!ready} onClick={giveUp}><Eye size={17}/>我不知道</button></div>
             <div className="quiz-answer-tools quiz-naming-tools">
               <div className="quiz-tool-row"><button type="button" data-slot="quiz-button" className="quiz-tool-button" disabled={!ready} onClick={() => changeView('random')}><Shuffle size={16}/><span>隨機角度<small>換一個看得到目標的視角</small></span></button><button type="button" data-slot="quiz-button" className="quiz-tool-button" disabled={!ready} onClick={() => changeView('answer')}><Maximize2 size={16}/><span>放大至目標</span></button></div>
@@ -288,7 +291,7 @@ export default function RegionQuiz({region: regionId = 'lower-limb', block}: {re
             <WritingSwitch mode={writing} onChange={setWriting} disabled={!ready}/>
             <LettersSwitch on={false} onChange={on => setLetters({on})}/>
             <p className="quiz-message" role="status" aria-live="polite">{message}</p>
-          </form> : answer.hand ? <HandAnswered target={target} answer={answer} fallback={handView?.mine ?? null} last={handView?.last ?? null} onZoom={() => changeView('answer')}/> : <NameFeedback result={result ?? 'wrong'} typed={answer.typed} relation={answer.relation} target={target} language={language} onZoom={() => changeView('answer')}/>}
+          </form> : answer.hand ? <HandAnswered target={target} answer={answer} fallback={handView?.mine ?? null} last={handView?.last ?? null} onZoom={() => changeView('answer')}/> : <NameFeedback result={result ?? 'wrong'} typed={answer.typed} relation={answer.relation} typo={answer.typo} target={target} language={language} onZoom={() => changeView('answer')}/>}
         </> : <>
         <h1 className="quiz-target" ref={title} tabIndex={-1}><Name structure={target}/></h1>
 

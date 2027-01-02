@@ -50,7 +50,7 @@ interface Run {
 }
 interface Answer {pickedId: string | null; ok: boolean; relation?: 'typed-part' | 'typed-whole'}
 
-/** The structure ids the learner got wrong in the Quiz (levels 1 and 3), the pass tests and the mock exam, and has not answered correctly since: shown as 需重溫 on the map. */
+/** The structure ids the learner got wrong in the Quiz (levels 1 and 3), the pass tests and the mock exam, and has not answered correctly since: shown as 需複習 on the map. */
 const flaggedOf = (regionId: QuizRegionId) => new Set([...loadMistakes(scopeOf(regionId, 1)), ...loadMistakes(scopeOf(regionId, 2)), ...loadMistakes(scopeOf(regionId, 3))]);
 
 /** 學習: the level map of one region and the three-step lesson (認識 → 練習 → 過關測驗, 80% unlocks the next lesson). */
@@ -81,7 +81,7 @@ function LearnHeader({regionId, right}: {regionId: QuizRegionId; right?: React.R
   return <header className="quiz-header">
     <a className="quiz-back" href="#/learn" aria-label="返回區域選擇"><ArrowLeft size={18}/><span>返回區域選擇</span></a>
     <ModeNav current="learn"/>
-    {right ?? <span className="quiz-header-tag">{QUIZ_REGIONS[regionId].tag}</span>}
+    {right ?? <span className="quiz-header-tag">{QUIZ_REGIONS[regionId].label}</span>}
   </header>;
 }
 
@@ -174,7 +174,7 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
   };
   const startReview = () => begin({kind: 'review', title: {en: 'Review due today', zh: '今日複習'}, step: 'test', queue: seededShuffle(dueHere, `${regionId}:${today}:review`), pos: 0, firsts: [], requeued: false});
   const leave = () => {setRun(null); setAnswer(null); setFlagged(flaggedOf(regionId));};
-  /** 我要溫 → 「只溫這組」 (#/learn/<region>?review=<group>): a review round of the structures of that group that are still on the review list of this region. The address is cleaned at once, so a reload does not start it again. */
+  /** 複習 → 「只複習這組」 (#/learn/<region>?review=<group>): a review round of the structures of that group that are still on the review list of this region. The address is cleaned at once, so a reload does not start it again. */
   const reviewStarted = useRef(false);
   useEffect(() => {
     const group = reviewGroupOf(location.hash); if (group === null || reviewStarted.current) return;
@@ -183,7 +183,7 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
     const queue = round.map(x => x.id).filter(id => structures.has(id)).filter(id => {const k = (siblings.get(id) ?? [id])[0]; if (seen.has(k)) return false; seen.add(k); return true;})
       .map(id => pickSides([{key: id, id, ids: siblings.get(id) ?? [id]}], `${regionId}:${today}:myreview`)[0]);
     const label = group === 'all' ? null : groupReview(catalogue.structures, region.sections, ids, reviewBy).find(g => g.id === group);
-    if (queue.length) begin({kind: 'review', title: {en: `Review${label ? ': ' + label.english : ''}`, zh: `重溫${label ? '：' + label.label : ''}`}, step: 'test', queue: seededShuffle(queue, `${regionId}:${today}:myreview`), pos: 0, firsts: [], requeued: false});
+    if (queue.length) begin({kind: 'review', title: {en: `Review${label ? ': ' + label.english : ''}`, zh: `複習${label ? '：' + label.label : ''}`}, step: 'test', queue: seededShuffle(queue, `${regionId}:${today}:myreview`), pos: 0, firsts: [], requeued: false});
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   /** A first attempt of the pass test or of a review: it feeds the spaced review and the list of structures that need another look. */
@@ -192,7 +192,7 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
     const ids = sidesOf(id);
     setReview(rv => {let next = rv; for (const x of ids) next = applyReview(next, x, ok, today); saveReview(regionId, next); return next;});
     addMistakes(mistakeScope, ok ? [] : ids, ok ? ids : []);
-    // a structure answered right in a review round (我要溫) leaves the review list of every level, not only of the lessons
+    // a structure answered right in a review round (複習) leaves the review list of every level, not only of the lessons
     if (ok && run?.kind === 'review') solveEverywhere(regionId, ids);
   };
   const settle = (picked: QuizStructure | null, ok: boolean, relation?: Answer['relation']) => {
@@ -277,13 +277,13 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
       <LearnHeader regionId={regionId}/>
       <section className="quiz-summary lesson-result" aria-label="測驗成績" data-passed={d.passed}>
         <span className="quiz-kicker">{run.kind === 'lesson' ? 'PASS TEST' : run.daily ? 'DAILY 10' : 'REVIEW'}</span>
-        <h1 ref={title} tabIndex={-1}>{run.kind === 'lesson' ? (d.passed ? '過關了！' : '還差一點，再重溫一下。') : run.daily ? '今日 10 題完成。' : '複習完成。'}</h1>
+        <h1 ref={title} tabIndex={-1}>{run.kind === 'lesson' ? (d.passed ? '過關了！' : '還差一點，再複習一下。') : run.daily ? '今日 10 題完成。' : '複習完成。'}</h1>
         <p className="lesson-result-name"><b lang="en">{run.title.en}</b><small lang="zh-Hant">{run.title.zh}</small></p>
         <div className="quiz-result-score"><strong>{d.correct}</strong><span>/ {d.total}<small>答對題數（{percentOf(d.correct, d.total)}%）{run.kind === 'lesson' ? `，需達 ${Math.round(PASS_RATE * 100)}% 才過關` : ''}</small></span></div>
-        {run.kind === 'lesson' && <p className="learn-unlock" role="status">{d.passed ? (nextLesson ? '已解鎖下一關。' : '這個類別的關卡已全部過關。') : '未達 80%：先重溫答錯的構造，再測一次。'}</p>}
+        {run.kind === 'lesson' && <p className="learn-unlock" role="status">{d.passed ? (nextLesson ? '已解鎖下一關。' : '這個類別的關卡已全部過關。') : '未達 80%：先複習答錯的構造，再測一次。'}</p>}
         {wrong.length > 0 && <p className="quiz-result-description">需要再看的構造：{wrong.map(s => s.name).join('、')}。已列入錯題與明日複習。</p>}
         <div className="quiz-summary-actions">
-          {run.kind === 'lesson' && wrong.length > 0 && <button data-slot="quiz-button" className="quiz-primary" onClick={() => reviseWrong(d.wrongIds)}><RotateCcw size={16}/>重溫答錯的 {wrong.length} 個</button>}
+          {run.kind === 'lesson' && wrong.length > 0 && <button data-slot="quiz-button" className="quiz-primary" onClick={() => reviseWrong(d.wrongIds)}><RotateCcw size={16}/>複習答錯的 {wrong.length} 個</button>}
           {nextLesson && <button data-slot="quiz-button" className="quiz-primary" onClick={() => startLesson(nextLesson)}>下一關 <ArrowRight size={17}/></button>}
           {run.kind === 'lesson' && <button data-slot="quiz-button" className="quiz-secondary" onClick={() => startLesson(run.lesson!)}>從頭再學這一關</button>}
           {run.kind === 'lesson' && <button data-slot="quiz-button" className="quiz-secondary" data-action="retest" onClick={() => startTest(run.lesson!, true)}>重考過關測驗</button>}
@@ -397,7 +397,7 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
           <button data-slot="quiz-button" className="quiz-primary" data-action="resume" onClick={() => startLesson(resume.lesson)}>繼續 <ArrowRight size={16}/></button>
         </div>}
         <div className="lesson-card lesson-daily" data-done={dailyState.doneToday ? 'true' : 'false'}>
-          <span><b lang="zh-Hant">每日 10 題</b><small lang="en">Daily 10</small><em>{dailyState.doneToday ? `今天已完成：答對 ${daily!.correct} / ${daily!.total}` : `今天的 ${Math.min(DAILY_COUNT, dailyPool)} 題：先考到期複習與需重溫的構造，再補已過關的關卡`}{dailyState.streak > 0 ? ` · 已連續 ${dailyState.streak} 天` : ''}</em></span>
+          <span><b lang="zh-Hant">每日 10 題</b><small lang="en">Daily 10</small><em>{dailyState.doneToday ? `今天已完成：答對 ${daily!.correct} / ${daily!.total}` : `今天的 ${Math.min(DAILY_COUNT, dailyPool)} 題：先考到期複習與需複習的構造，再補已過關的關卡`}{dailyState.streak > 0 ? ` · 已連續 ${dailyState.streak} 天` : ''}</em></span>
           <button data-slot="quiz-button" className="quiz-primary" data-action="daily" disabled={!dailyPool} onClick={startDaily}>{dailyState.doneToday ? '再做一次' : '開始'} <ArrowRight size={16}/></button>
         </div>
         <div className="lesson-card lesson-review" data-due={dueHere.length}>
@@ -416,7 +416,7 @@ function LearnBody({catalogue, regionId, settings, onExtended, onGroups}: {catal
             const p = progress[keyOf(lesson)], weak = needReview(lesson.items.filter(i => i.ids.some(id => flagged.has(id))).map(i => i.id), new Set(lesson.items.filter(i => i.ids.some(id => flagged.has(id))).map(i => i.id))), started = state === 'current' && !!p?.started;
             return <li key={lesson.key}><button data-slot="quiz-button" className={`lesson-card lesson-item is-${state} ${started ? 'is-started' : ''}`} data-lesson={lesson.key} data-state={state} disabled={state === 'locked'} aria-label={`${lesson.zh}，${state === 'passed' ? '已過關' : state === 'locked' ? '未解鎖' : started ? '進行中' : '可開始'}`} onClick={() => startLesson(lesson)}>
               <span className="lesson-item-text"><b lang="en">{lesson.en}</b><small lang="zh-Hant">{lesson.zh}</small><em>{lesson.ids.length} 個構造{p?.best ? ` · 最佳 ${p.best}%` : ''}</em>
-                {weak.length > 0 && <span className="learn-weak" title={weak.map(id => structures.get(id)?.name).filter(Boolean).join('、')}><AlertCircle size={12}/>需重溫 {weak.length} 個</span>}</span>
+                {weak.length > 0 && <span className="learn-weak" title={weak.map(id => structures.get(id)?.name).filter(Boolean).join('、')}><AlertCircle size={12}/>需複習 {weak.length} 個</span>}</span>
               <span className="lesson-item-side learn-state">{state === 'passed' ? <><Check size={18}/><small>已過關</small></> : state === 'locked' ? <><Lock size={16}/><small>未解鎖</small></> : <><Play size={16}/><small>{started ? '進行中' : '開始'}</small></>}</span>
             </button>{state !== 'locked' && <button data-slot="quiz-button" className="lesson-direct" data-action="direct-test" aria-label={`${lesson.zh}：直接考過關測驗`} onClick={() => startTest(lesson)}>直接考過關測驗<small>跳過認識與練習</small></button>}</li>;
           })}</ol>

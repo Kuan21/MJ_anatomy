@@ -1,4 +1,4 @@
-// 我要溫 with the real 頭 and 頸 catalogues: every structure of a review list lands in a group named like a lesson of the 按類型 map (no group is made up), and the old 頭頸 list is found.
+// 複習 with the real 頭 and 頸 catalogues: every structure of a review list lands in a group named like a lesson of the 按類型 map (no group is made up), and the old 頭頸 list is found.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {quizModule} from './quiz-modules.mjs';
