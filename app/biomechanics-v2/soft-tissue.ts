@@ -195,7 +195,8 @@ function armWeightsAt(rig:SoftRig,profile:Profile,p:Vector3,box:Box3,name=''):nu
   // First rib and costal cartilage below, clavicle above, 2 cm from the sternoclavicular joint: nothing of it belongs to the scapula or the humerus. A blend
   // of thorax and clavicle draws this short band out to three to five times its length at the end of the range (stability check: shoulder abduction 120 and flexion 150), so it stays on the first rib as one piece.
   if(/costoclavicular|clavipectoral/.test(n))return pair(0,0,1);
-  if(/acromio-?clavicular|coraco-?clavicular/.test(n))return pair(1,2,range(lateral,.10,.90));
+  // The conoid and trapezoid ligaments are the two parts of the coracoclavicular ligament (clavicle to coracoid): they are named by part, so the name rule has to list them too; without it they fell to the generic glenohumeral blend below (scapula to humerus) and were drawn out to five times their length at shoulder abduction 180 degrees.
+  if(/acromio-?clavicular|coraco-?clavicular|\bconoid ligament\b|\btrapezoid ligament\b/.test(n))return pair(1,2,range(lateral,.10,.90));
   return pair(2,3,range(lateral,.18,.92));
  }
  if(profile==='elbowJoint'){
