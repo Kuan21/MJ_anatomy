@@ -1474,19 +1474,5 @@ h1 .edition{font-family:inherit;font-weight:500;font-size:10px;letter-spacing:.0
 /* the phone has its two buttons (Systems, Tools) at the bottom: the card stands above them */
 @media(max-width:767px){.welcome-tour{right:12px;left:12px;width:auto;bottom:calc(148px + env(safe-area-inset-bottom))}.mobile-tour-again{align-self:flex-start;min-height:44px;padding:0 12px;font-size:13px}}
 
-/* 介面整理：主畫面標題、更多顯示選項、選取工具列的「更多」、觸控裝置不顯示快捷鍵字母 */
-.identity h1 .title-text{font:inherit;color:inherit}
-.more-options{display:flex;flex-direction:column;gap:6px;margin:6px 0 2px}
-.more-toggle{display:flex;align-items:center;justify-content:flex-start;gap:6px;width:100%;min-height:36px;padding:0 6px;font-size:12px}
-.more-toggle[aria-expanded="true"]>svg{transform:rotate(90deg)}
-.more-body{display:flex;flex-direction:column;gap:8px;padding:4px 2px 2px}
-.more-buttons{display:flex;flex-wrap:wrap;gap:6px}
-.more-buttons button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border:1px solid var(--border);border-radius:8px;background:#fff;font-size:12px}
-.more-buttons button[aria-pressed="true"]{border-color:#1d3340;background:#d6e4ec}
-.system-list-more{margin-top:2px}
-.sel-more{margin-top:4px}
-/* the key letter shows only while a mouse rests on the button (or the keyboard focuses it), never on a touch screen */
-.sel-toolbar kbd{display:none}
-@media(hover:hover) and (pointer:fine){.sel-toolbar .sel-btn:hover kbd,.sel-toolbar .sel-btn:focus-visible kbd{display:block}}
 /* 搜尋選了結果但模型還沒載完：面板已關閉，提示放在畫面上方，載完自動選取後消失 */
 .search-wait-note{position:fixed;top:max(76px,calc(env(safe-area-inset-top) + 56px));left:50%;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:8px;max-width:min(92vw,520px);padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.4;color:#1d3340;box-shadow:0 8px 24px #1825362e}
