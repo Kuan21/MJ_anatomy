@@ -2,42 +2,42 @@
  "note": "Vessel pairs that open more than half a diameter (and more than 1 mm beyond their rest gap) at a joint pose. Known; a new one fails `npm run check:motion`. Only vessels that are not anatomically joined may be listed; `reasons` holds the reason of each pair added since 2026-11-13 (older entries have none).",
  "summary": {
   "shoulder abduction 90": {
-   "pairs": 291,
+   "pairs": 286,
    "exceptions": 10,
    "worstOpeningMm": 9.5
   },
   "shoulder flexion 90": {
-   "pairs": 291,
+   "pairs": 286,
    "exceptions": 8,
    "worstOpeningMm": 5.6
   },
   "elbow flexion 90": {
-   "pairs": 291,
+   "pairs": 286,
    "exceptions": 0,
    "worstOpeningMm": 0.7
   },
   "shoulder abduction 180 (limit)": {
-   "pairs": 291,
+   "pairs": 286,
    "exceptions": 15,
    "worstOpeningMm": 18.1
   },
   "shoulder flexion 180 (limit)": {
-   "pairs": 291,
-   "exceptions": 18,
+   "pairs": 286,
+   "exceptions": 17,
    "worstOpeningMm": 17.5
   },
   "elbow flexion 140 (limit)": {
-   "pairs": 291,
+   "pairs": 286,
    "exceptions": 0,
    "worstOpeningMm": 1
   },
   "wrist flexion 80 (limit)": {
-   "pairs": 291,
+   "pairs": 286,
    "exceptions": 0,
    "worstOpeningMm": 0.1
   },
   "wrist flexion -70 (limit)": {
-   "pairs": 291,
+   "pairs": 286,
    "exceptions": 0,
    "worstOpeningMm": 0.8
   },
@@ -102,7 +102,6 @@
   "shoulder abduction 180 (limit)|right|FJ2341|FJ2269|junction": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項",
   "shoulder abduction 180 (limit)|right|FJ2361|FJ2304|junction": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項",
   "shoulder flexion 180 (limit)|right|FJ2263|FJ2304|junction": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項",
-  "shoulder flexion 180 (limit)|right|FJ2265|FJ2269|junction": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項",
   "shoulder flexion 180 (limit)|right|FJ2341|FJ2269|junction": "使用者 2026-11-18 批准；解剖上相連，原本被誤接的連接管遮住；考試後第一優先修好，修好後刪除此項"
  },
  "exceptions": {
@@ -147,7 +146,6 @@
   "shoulder flexion 180 (limit)|left|PKC:Left deep brachial artery|FJ2219|end-to-end": 2.3,
   "shoulder flexion 180 (limit)|right|FJ2263|FJ2304|junction": 29.2,
   "shoulder flexion 180 (limit)|right|FJ2264|FJ2268|junction": 2.8,
-  "shoulder flexion 180 (limit)|right|FJ2265|FJ2269|junction": 16.9,
   "shoulder flexion 180 (limit)|right|FJ2268|FJ2264|end-to-end": 17.5,
   "shoulder flexion 180 (limit)|right|FJ2270|FJ2269|junction": 3.2,
   "shoulder flexion 180 (limit)|right|FJ2284|FJ2309|junction": 8.6,

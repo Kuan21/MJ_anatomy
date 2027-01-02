@@ -1876,11 +1876,6 @@
    "measure": 3.2,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
-  "penetration|PK:Left posterior interosseous vein|FJ3286": {
-   "name": "Left posterior interosseous vein",
-   "measure": 2.3,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
   "penetration|PK:Left saphenous branch of descending genicular artery|FJ3259": {
    "name": "Left saphenous branch of descending genicular artery",
    "measure": 7.6,
@@ -2044,11 +2039,6 @@
   "penetration|PK:Right posterior interosseous artery|FJ3391": {
    "name": "Right posterior interosseous artery",
    "measure": 4.4,
-   "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
-  },
-  "penetration|PK:Right posterior interosseous vein|FJ3391": {
-   "name": "Right posterior interosseous vein",
-   "measure": 2.8,
    "reason": "tube wall overlaps the bone mesh: path is closer to the bone than the coarse bone surface allows; to be moved off the bone in the vessel and nerve rebuilds"
   },
   "penetration|PK:Right saphenous branch of descending genicular artery|FJ3365": {
@@ -3555,13 +3545,6 @@
    "fraction": 0.04178272980501393,
    "severity": 2.4
   },
-  "stretch|FJ2213|shoulder flexion 150": {
-   "name": "Left anterior circumflex humeral vein",
-   "measure": 8,
-   "reason": "triangles stretch beyond 2x at shoulder flexion 150: skin weights jump across the joint; to be smoothed in the motion fixes (stabilisation section 2 A)",
-   "fraction": 0.0110803324099723,
-   "severity": 2.1
-  },
   "stretch|FJ2216|shoulder flexion 150": {
    "name": "Left axillary artery",
    "measure": 74,
@@ -3638,13 +3621,6 @@
    "reason": "triangles stretch beyond 2x at shoulder flexion 150: skin weights jump across the joint; to be smoothed in the motion fixes (stabilisation section 2 A)",
    "fraction": 0.03651685393258427,
    "severity": 2.4
-  },
-  "stretch|FJ2265|shoulder flexion 150": {
-   "name": "Right anterior circumflex humeral vein",
-   "measure": 2,
-   "reason": "triangles stretch beyond 2x at shoulder flexion 150: skin weights jump across the joint; to be smoothed in the motion fixes (stabilisation section 2 A)",
-   "fraction": 0.002652519893899204,
-   "severity": 2.1
   },
   "stretch|FJ2268|shoulder flexion 150": {
    "name": "Right axillary artery",

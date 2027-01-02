@@ -4,14 +4,14 @@
 
 | 姿勢 | 量測的血管對 | 例外 | 最大開口 (mm) |
 | --- | ---: | ---: | ---: |
-| shoulder abduction 90 | 291 | 10 | 9.5 |
-| shoulder flexion 90 | 291 | 8 | 5.6 |
-| elbow flexion 90 | 291 | 0 | 0.7 |
-| shoulder abduction 180 (limit) | 291 | 15 | 18.1 |
-| shoulder flexion 180 (limit) | 291 | 18 | 17.5 |
-| elbow flexion 140 (limit) | 291 | 0 | 1 |
-| wrist flexion 80 (limit) | 291 | 0 | 0.1 |
-| wrist flexion -70 (limit) | 291 | 0 | 0.8 |
+| shoulder abduction 90 | 286 | 10 | 9.5 |
+| shoulder flexion 90 | 286 | 8 | 5.6 |
+| elbow flexion 90 | 286 | 0 | 0.7 |
+| shoulder abduction 180 (limit) | 286 | 15 | 18.1 |
+| shoulder flexion 180 (limit) | 286 | 17 | 17.5 |
+| elbow flexion 140 (limit) | 286 | 0 | 1 |
+| wrist flexion 80 (limit) | 286 | 0 | 0.1 |
+| wrist flexion -70 (limit) | 286 | 0 | 0.8 |
 | hip flexion 90 | 203 | 1 | 29.3 |
 | knee flexion 90 | 203 | 0 | 0.5 |
 | hip flexion 120 + knee 130 (limit) | 203 | 1 | 38.4 |
@@ -71,13 +71,12 @@
 | Left axillary vein (FJ2217) → Left basilic vein (FJ2218) | left | 0 | 1.7 | 2.59 |  |
 | Deltoid branch of left thoraco-acromial artery (PKC-310) → Trunk of left thoraco-acromial artery (FJ2252) | left | 0.67 | 1.7 | 1.93 |  |
 
-## shoulder flexion 180 (limit)（18 個例外）
+## shoulder flexion 180 (limit)（17 個例外）
 
 | 血管對 | 側 | 靜止間隙 (mm) | 擺姿後 (mm) | 管徑 (mm) | 備註 |
 | --- | --- | ---: | ---: | ---: | --- |
 | Acromial branch of right thoraco-acromial artery (FJ2263) → Trunk of right thoraco-acromial artery (FJ2304) | right | 17.94 | 29.2 | 2.53 |  |
 | Right axillary artery (FJ2268) → Right anterior circumflex humeral artery (FJ2264) | right | 0 | 17.5 | 4.71 |  |
-| Right anterior circumflex humeral vein (FJ2265) → Right axillary vein (FJ2269) | right | 15.04 | 16.9 | 3.81 |  |
 | Right subscapular artery (FJ2298) → Right thoracodorsal artery (FJ2305) | right | 0 | 16.7 | 3.98 | 下一段在trunk |
 | Right lateral brachial vein (PK-56) → Right axillary vein (FJ2269) | right | 0 | 13.8 | 3.85 |  |
 | Right subscapular vein (FJ2299) → Right thoracodorsal vein (FJ2306) | right | 0 | 12.5 | 3.01 | 下一段在trunk |

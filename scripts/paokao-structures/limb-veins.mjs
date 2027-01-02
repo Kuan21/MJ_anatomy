@@ -39,7 +39,17 @@ export default function limbVeins(U) {
         ['posterior', '後', [.895, .925, .96, 1.0, 1.04, 1.066].map(y => add(back(y), P(-S.sx * .003, 0, -.003))), P(S.sx * -.218, 1.075, -.026)],
       ];
       for (const [which, zh, ptsRaw, top] of sets) {
-        const join = U.cen(ulnar, P(top[0], 1.098, top[2]), .004), pts = [...ptsRaw, join].sort((a, b) => a[1] - b[1]);
+        const join = U.cen(ulnar, P(top[0], 1.098, top[2]), .004);
+        // the veins keep at least 5.2 mm from the centre line of both interosseous arteries (a fixed sideways offset from one artery cut across the other artery's bend at the top of the forearm, and the vein then lay on
+        // the artery there): the course is cut into 6 mm steps, every step nearer than that is pushed away along the line between the two, and the course is smoothed with its ends kept
+        const dense = poly => { const o = []; for (let k = 1; k < poly.length; k++) { const n = Math.max(1, Math.ceil(len(sub(poly[k], poly[k - 1])) / .0015)); for (let i = 0; i < n; i++) o.push(lerp(poly[k - 1], poly[k], i / n)); } o.push(poly[poly.length - 1]); return o; };
+        const oA = U.cen(`${S.w} common interosseous artery`, P(S.sx * .218, 1.074, -.024), .004), b1 = back(1.040);
+        const refs = dense([oA, add(lerp(oA, b1, .5), P(0, 0, -.004)), b1, back(1.0), back(.96), back(.925), back(.895)]).concat(dense([0, .2, .4, .6, .8, 1].map(t => { const y = aBottom[1] + (aTop[1] - aBottom[1]) * t; return U.axisAt(aia, y, P(aTop[0], y, aTop[2]), .004); })));
+        let pts = dense([...ptsRaw, join].sort((a, b) => a[1] - b[1])).filter((_, i, a) => i % 4 === 0 || i === a.length - 1);
+        for (let pass = 0; pass < 6; pass++) {
+          pts = pts.map((q, i) => { if (i === 0 || i === pts.length - 1) return q; let best = refs[0], bd = Infinity; for (const r of refs) { const d = len(sub(q, r)); if (d < bd) { bd = d; best = r; } } return bd < .0052 ? add(best, mul(unit(sub(q, best)), .0052)) : q; });
+          pts = pts.map((q, i) => i === 0 || i === pts.length - 1 ? q : [0, 1, 2].map(a => (pts[i - 1][a] + 2 * q[a] + pts[i + 1][a]) / 4));
+        }
         out.push({
           name: `${S.w} ${which} interosseous vein`, zh: `${S.zh}${zh}骨間靜脈`, system: 'venous', kind: 'vein', parent: ulnar,
           tubes: [{pts, r: [.0008, .0012], samples: 32}],

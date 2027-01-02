@@ -931,19 +931,19 @@
  {
   "child": "Right anterior interosseous vein",
   "parent": "Right ulnar vein",
-  "gapMm": 0,
+  "gapMm": 0.1,
   "status": "ok"
  },
  {
   "child": "Left anterior interosseous vein",
   "parent": "Left ulnar vein",
-  "gapMm": 0,
+  "gapMm": 0.1,
   "status": "ok"
  },
  {
   "child": "Right posterior interosseous vein",
   "parent": "Right ulnar vein",
-  "gapMm": 0.4,
+  "gapMm": 0.1,
   "status": "ok"
  },
  {

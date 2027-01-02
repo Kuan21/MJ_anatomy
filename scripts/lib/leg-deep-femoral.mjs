@@ -26,21 +26,50 @@ export function deepFemoralPath({sx, femoralVerts, femoralPath, veinVerts}) {
 }
 export const DEEP_FEMORAL_RADIUS = [.0019, .0013];
 
-/** The four perforating arteries: from the rod of the deep femoral artery (the fourth is the rod's own end) back through adductor magnus to the hamstrings, each ending a little off the femoral shaft.
+/** The four perforating arteries: from the rod of the deep femoral artery (the fourth is the rod's own end) back through adductor magnus to the linea aspera, the ridge down the back of the femoral shaft, where each one runs
+ *  on along the bone towards the next one below it (the perforating arteries anastomose in a chain along the linea aspera). Each one has its own length and its own slope, so the four do not look alike.
  *  `femur`: the bone as a mesh (heart-geom meshOf). Returns [{pts, r: [start, end]}] — the schematic step draws them, the stream step builds the atlas's set of perforating arteries along the same courses. */
 export function deepFemoralPerforators({sx, dfaPts, veinVerts, femur}) {
   const v = y => { const q = axisAt(veinVerts, y, [sx * .065, y, .026]); return [q[0] + sx * -.005, q[1], q[2] - .005]; };
   const onRod = p => { let best = dfaPts[0], bd = Infinity; for (let i = 0; i < dfaPts.length - 1; i++) for (let k = 0; k <= 24; k++) { const q = lerp(dfaPts[i], dfaPts[i + 1], k / 24), d = len(sub(q, p)); if (d < bd) { bd = d; best = q; } } return best; };
-  const onSurface = (p, off) => { const c = closest(femur, p); return add(c.point, c.normal.map(x => x * off)); };
-  return [[.790, 0], [.735, 0], [.680, 0], [.628, 1]].map(([y, last]) => {
-    const o = last ? dfaPts[dfaPts.length - 1] : onRod(v(y)), t = onSurface([sx * .085, y, -.045], last ? .014 : .010);   // the fourth ends a little farther off the coarse shaft surface (the measured wall stays clear of the bone)
-    // each perforating artery reaches the bone side and turns down along the shaft, hugging the femur at the same distance (the straight 8 mm run on in its own direction ended in a needle that stuck out into the thigh: the perforating arteries
-    // anastomose in a chain along the linea aspera, so the end is bent into the chain's direction), and keeps its width
-    const d = sub(t, o), dl = len(d) || 1, dn = d.map(x => x / dl), R = .012, TURN = 80, STEPS = 6, ctr = add(t, [0, -R, 0]);
-    // a bend of 12 mm radius through 80° (six steps of 13°, about 6 tube widths of radius) turns the vessel from its way in to the way down, then it runs 14 mm on down the shaft along the tangent of the bend
-    // (bends of 3 mm and 6 mm radius still read as an elbow next to a 2 mm wide tube)
-    const A = deg => { const th = deg * Math.PI / 180; return add(ctr, add(dn.map(x => x * R * Math.sin(th)), [0, R * Math.cos(th), 0])); }, tr = TURN * Math.PI / 180;
-    const T = unit(add(dn.map(x => x * Math.cos(tr)), [0, -Math.sin(tr), 0])), end = A(TURN), bend = Array.from({length: STEPS}, (_, k) => A(TURN * (k + 1) / STEPS));
-    return {pts: [o, lerp(o, t, .6), t, ...bend.slice(0, -1), end, add(end, T.map(x => x * .007)), add(end, T.map(x => x * .014))], r: [last ? .0013 : .0011, last ? .0010 : .0009]};
+  // the linea aspera: in every 4 mm slab of the shaft the vertices farthest back (the mean of those within 3 mm of the most posterior one), smoothed along the shaft, on the side of the bone this thigh is on
+  const P = femur.positions, ridgeRaw = [];
+  for (let y = .56; y <= .86; y += .004) {
+    let zmin = Infinity; const slab = [];
+    for (let i = 0; i < P.length; i += 3) if (Math.abs(P[i + 1] - y) < .004 && sx * P[i] > 0) { slab.push([P[i], P[i + 1], P[i + 2]]); zmin = Math.min(zmin, P[i + 2]); }
+    const near = slab.filter(q => q[2] < zmin + .003); if (!near.length) continue;
+    ridgeRaw.push([0, 1, 2].map(a => near.reduce((s, q) => s + q[a], 0) / near.length));
+  }
+  // the shaft is nearly straight: the ridge is smoothed hard along the shaft so that the noise of the coarse surface does not make the arteries wander
+  let ridge = ridgeRaw; for (let k = 0; k < 30; k++) ridge = ridge.map((q, i) => i === 0 || i === ridge.length - 1 ? q : [0, 1, 2].map(a => (ridge[i - 1][a] + 2 * q[a] + ridge[i + 1][a]) / 4));
+  const ridgeAt = y => { let i = 1; while (i < ridge.length - 1 && ridge[i][1] < y) i++; const a = ridge[i - 1], b = ridge[i], t = Math.min(1, Math.max(0, (y - a[1]) / ((b[1] - a[1]) || 1e-9))); return lerp(a, b, t); };
+  const hug = (y, off) => { const c = closest(femur, ridgeAt(y)); return add(c.point, c.normal.map(x => x * off)); };
+  const chaikin = (pts, passes) => { let q = pts; for (let k = 0; k < passes; k++) { const n = [q[0]]; for (let i = 0; i < q.length - 1; i++) { n.push(lerp(q[i], q[i + 1], .25), lerp(q[i], q[i + 1], .75)); } n.push(q[q.length - 1]); q = n; } return q; };
+  // the turn from the way in to the way down the bone is a quadratic bend with 18 mm legs (no elbow): P1 -> (corner t) -> P2
+  const bend = (P1, T, P2, n = 9) => Array.from({length: n}, (_, i) => { const u = (i + 1) / (n + 1), a = (1 - u) * (1 - u), b = 2 * u * (1 - u), c = u * u; return [0, 1, 2].map(k => a * P1[k] + b * T[k] + c * P2[k]); });
+  // level on the rod, how far below it the artery meets the bone, how far it runs on down the bone, clearance from the bone surface
+  const SPEC = [{y: .790, drop: .026, run: .030, off: .0065}, {y: .735, drop: .034, run: .040, off: .0070}, {y: .680, drop: .030, run: .034, off: .0065}, {y: .628, drop: .022, run: .024, off: .0075}];
+  return SPEC.map(({y, drop, run, off}, k) => {
+    const last = k === 3, o = last ? dfaPts[dfaPts.length - 1] : onRod(v(y)), yb = y - drop, t = hug(yb, off);
+    const dIn = unit(sub(t, o)), lIn = Math.min(.022, .5 * len(sub(t, o))), lOut = .014;
+    const P1 = sub(t, dIn.map(x => x * lIn)), P2 = hug(yb - lOut, off);
+    const along = [.4, .7, 1].map(f => hug(yb - lOut - (run - lOut) * f, off));
+    let pts = chaikin([o, lerp(o, P1, .5), P1, ...bend(P1, t, P2), P2, ...along], 1);
+    // the straight runs between the control points can cut through the bone (the way in comes round the shaft from the front, the coarse surface has long facets): the course is cut into 3 mm steps and every step that is nearer
+    // the surface than the tube's wall plus 2 mm (or inside) is put back to that distance along the facet normal, then the course is smoothed with its ends kept
+    let need = (last ? .0013 : .0011) + .0034; const dense = [];
+    for (let i = 0; i < pts.length - 1; i++) { const n = Math.max(1, Math.ceil(len(sub(pts[i + 1], pts[i])) / .003)); for (let j = 0; j < n; j++) dense.push(lerp(pts[i], pts[i + 1], j / n)); }
+    dense.push(pts[pts.length - 1]); pts = dense;
+    // the facet normals of the coarse surface jump from facet to facet: the push is worked out per point, smoothed along the course, and then applied, so the course bends instead of kinking
+    const push = (want, sharp) => {
+      let dl = pts.map((q, i) => { if (i < 3 || i === pts.length - 1) return [0, 0, 0]; const c = closest(femur, q), d = sub(q, c.point), sd = d[0] * c.normal[0] + d[1] * c.normal[1] + d[2] * c.normal[2]; return sd < want ? c.normal.map(x => x * (want - sd)) : [0, 0, 0]; });
+      for (let k = 0; k < sharp; k++) dl = dl.map((q, i) => i === 0 || i === dl.length - 1 ? q : [0, 1, 2].map(a => (dl[i - 1][a] + 2 * q[a] + dl[i + 1][a]) / 4));
+      pts = pts.map((q, i) => add(q, dl[i]));
+    };
+    const sm = n => { for (let pass = 0; pass < n; pass++) pts = pts.map((q, i) => i < 3 || i === pts.length - 1 ? q : [0, 1, 2].map(a => (pts[i - 1][a] + 2 * q[a] + pts[i + 1][a]) / 4)); };
+    for (let round = 0; round < 10; round++) { push(need, 6); sm(2); }
+    need = (last ? .0013 : .0011) + .0016;
+    for (let round = 0; round < 6; round++) { push(need, 6); sm(2); }
+    return {pts, r: [last ? .0013 : .0011, last ? .0008 : .0006]};
   });
 }

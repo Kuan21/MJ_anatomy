@@ -103,8 +103,8 @@ export default function upperLimb(U) {
       let off = T.map(t => .004 * Math.min(1, t / .33)), tail = on;
       for (let it = 0; it < 12; it++) {
         tail = on.map((p, k) => add(p, mul(aw[k], off[k])));
-        const need = tail.map(p => Math.max(0, .0055 - closest(bone, p).d)); if (Math.max(...need) < .0002) break;
-        off = off.map((d, k) => Math.min(.009, d + need[k] * .8));
+        const need = tail.map(p => Math.max(0, .0048 - closest(bone, p).d)); if (Math.max(...need) < .0002) break;
+        off = off.map((d, k) => Math.min(.0075, d + need[k] * .8));
         for (let pass = 0; pass < 2; pass++) off = smooth(off.map(d => [d, 0, 0])).map((v, k) => Math.max(v[0], off[k]));
       }
       const pts = lead ? [o, lead, ...tail.slice(1)] : [o, ...tail];

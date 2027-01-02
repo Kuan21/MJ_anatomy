@@ -62,6 +62,34 @@ const DOME_EXTRA = {FJ2294: .0016, FJ2242: .0016, FJ2296: .0016, FJ2244: .0016, 
 // run: how far the tube is carried on, in metres along the arch's stub: to about 2 mm past the arch mesh's first end ring (the two arch meshes have it at different distances from the ulnar end: 14 and 22 mm); further, the tube's end would face the arch's far end instead
 const CONTINUES_INTO = {FJ2310: {arch: 'Right superficial palmar arterial arch', run: .018}, FJ2258: {arch: 'Left superficial palmar arterial arch', run: .024}};
 const SINGLES = [];
+// The anterior circumflex humeral veins: the source mesh doubles back on itself (its centre line is 89 mm long in a 50 mm box, with a stub that ends in the air), so no single sweep follows it. The vein is the artery's companion:
+// it is drawn along the centre line of the anterior circumflex humeral artery, 3.5 mm off it on the side away from the humerus, and starts on the wall of the axillary vein (the way the posterior circumflex humeral vein is drawn).
+const FOLLOW = {FJ2213: 'FJ2212', FJ2265: 'FJ2264'};
+// The cephalic veins carry the stumps of their tributaries (a fifth of their vertices lie more than 4 mm from the main stem); the tube follows the main stem and the tributaries keep their own meshes.
+// The median antebrachial veins (FJ2234, FJ2286) carry short tributary stumps that stand out of the wall next to the posterior interosseous artery (8 % of their vertices): they were on the list but skipped by the 2 % rule, and the stumps read as blue spikes on the forearm.
+const FAR_LIMIT = {FJ2220: .25, FJ2272: .25, FJ2234: .12, FJ2286: .12};
+function followTube(w, e, artId, bones) {
+  const art = w.entries.find(x => x.id === artId && x.system === 'arterial'); if (!art) return null;
+  const ag = art.load(), vg = e.load(), side = e.name.split(' ')[0];
+  let rings; try { rings = centrelineOf({positions: Float32Array.from(ag.positions), indices: Uint32Array.from(ag.indices)}); } catch { return null; }
+  if (rings.length < 6) return null;
+  let path = smoothPoints(rings.map(r => r.c), 4);
+  // start at the end nearer the axillary vein, on its wall
+  const wall = []; for (const x of w.entries) if (x.system === 'venous' && x.name === `${side} axillary vein`) { const g = x.load(); for (let i = 0; i < g.positions.length; i += 3) wall.push([g.positions[i], g.positions[i + 1], g.positions[i + 2]]); }
+  if (!wall.length) return null;
+  const near = p => wall.reduce((a, q) => dist(q, p) < dist(a, p) ? q : a, wall[0]);
+  if (dist(near(path[0]), path[0]) > dist(near(path.at(-1)), path.at(-1))) path = path.slice().reverse();
+  // away from the humerus: the outward normal of the nearest bone surface, smoothed along the course
+  let nrm = path.map(p => { const h = bones.nearest(p[0], p[1], p[2], .03); return h ? [h.nx, h.ny, h.nz] : null; });
+  let last = nrm.find(Boolean) ?? [0, 0, 1]; nrm = nrm.map(n => (last = n ?? last));
+  for (let k = 0; k < 4; k++) nrm = nrm.map((n, i) => { const a = nrm[Math.max(0, i - 1)], b = nrm[Math.min(nrm.length - 1, i + 1)], v = [0, 1, 2].map(c => (a[c] + 2 * n[c] + b[c]) / 4), l = Math.hypot(...v) || 1; return v.map(x => x / l); });
+  // the offset grows from nothing over the first 20 % of the course: the tube starts where the artery does, in the armpit, where the skin weights change quickly
+  path = path.map((p, i) => { const f = Math.min(1, i / Math.max(1, .2 * (path.length - 1))); return [0, 1, 2].map(c => p[c] + nrm[i][c] * .0035 * f); });
+  let vr; try { vr = centrelineOf({positions: Float32Array.from(vg.positions), indices: Uint32Array.from(vg.indices)}).map(r => r.r).filter(r => r > .0006).sort((a, b) => a - b); } catch { vr = []; }
+  const r0 = Math.min(.0017, Math.max(.0010, vr.length ? vr[vr.length >> 1] : .0013));
+  const rad = path.map((_, i) => r0 * (1 - .4 * Math.max(0, (i / (path.length - 1) - .7) / .3)));
+  return {path, rad};
+}
 
 /** @returns Map partId -> {positions, indices, path, name, side, leg: false} */
 export function buildUpperSingleTubes() {
@@ -69,10 +97,11 @@ export function buildUpperSingleTubes() {
   // the vessels the one-vessel re-sweep covers completely: its course and radius, swept again as one continuous 16-sided tube that ends in a rounded tip (the same way as the leg arteries)
   for (const id of ids) {
     const e = w.entries.find(x => x.id === id && (x.system === 'arterial' || x.system === 'venous')); if (!e) continue;
+    if (FOLLOW[id]) { const f = followTube(w, e, FOLLOW[id], bones); if (f) pending.set(id, {...f, e}); continue; }
     const g = e.load(), geo = {positions: Float32Array.from(g.positions), indices: Uint32Array.from(g.indices)}, sw = resweepTube(geo.positions, geo.indices, {sides: 16});
     if (!sw) continue;
     // the one-vessel re-sweep must follow the whole mesh: nearly every vertex within 4 mm of its centre line (a vessel with a long stub or a branch fan is left as it is)
-    { let farN = 0; const P = geo.positions; for (let q = 0; q < P.length; q += 3) { let m = Infinity; for (const l of sw.line) { const d = Math.hypot(P[q] - l.c[0], P[q + 1] - l.c[1], P[q + 2] - l.c[2]); if (d < m) m = d; if (m < .004) break; } if (m >= .004) farN++; } if (farN > .02 * (P.length / 3)) continue; }
+    { let farN = 0; const P = geo.positions; for (let q = 0; q < P.length; q += 3) { let m = Infinity; for (const l of sw.line) { const d = Math.hypot(P[q] - l.c[0], P[q + 1] - l.c[1], P[q + 2] - l.c[2]); if (d < m) m = d; if (m < .004) break; } if (m >= .004) farN++; } if (farN > (FAR_LIMIT[id] ?? .02) * (P.length / 3)) continue; }
     const fine = FINE[id] ?? {step: .003, passes: 4}, keep = [0]; let acc = 0; for (let i = 1; i < sw.line.length; i++) { acc += dist(sw.line[i].c, sw.line[i - 1].c); if (acc >= fine.step || i === sw.line.length - 1) { keep.push(i); acc = 0; } }
     let path = smoothPoints(keep.map(i => sw.line[i].c), fine.passes), rad = smoothSeries(medianFilter(keep.map(i => sw.line[i].r * (RADIUS_SCALE[id] ?? 1)), 2), 6);
     if (DOME_EXTRA[id]) {
