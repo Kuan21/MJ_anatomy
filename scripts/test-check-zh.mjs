@@ -12,9 +12,9 @@ const ok = (cond, msg) => {if (!cond) {failed++; console.error('FAIL: ' + msg);}
 const flagged = text => scanLine(text).length > 0;
 
 // 1. the rules themselves
-for (const bad of ['返去學', '答錯的「返去學」', '返嚟', '返學', '返轉頭', '撳掣', '搵結構', '攞答案', '一嚿', '畀你', '郁動', '噉樣', '嘥時間'])
+for (const bad of ['返去學', '答錯的「返去學」', '返嚟', '返學', '返轉頭', '撳掣', '搵結構', '攞答案', '一嚿', '畀你', '郁動', '噉樣', '嘥時間', '我要溫', '我要複習', '只溫這組', '待溫 7', '溫對的', '重溫', '溫習', '溫書'])
   ok(flagged(bad), `should be flagged: ${bad}`);
-for (const good of ['返回', '返回上一頁', '返還', '回去學習', '回來', '關係', '係數', '邊緣', '左邊', '搜尋', '尋找', '給你', '移動'])
+for (const good of ['返回', '返回上一頁', '返還', '回去學習', '回來', '關係', '係數', '邊緣', '左邊', '搜尋', '尋找', '給你', '移動', '複習', '只複習這組', '待複習 7', '答對的', '體溫', '溫度', '加溫'])
   ok(!flagged(good), `should pass: ${good}`);
 
 // 2. the scanner: every scanned place must fail on a bad string, and a clean tree must pass

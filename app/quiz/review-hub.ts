@@ -1,4 +1,4 @@
-/** 我要溫: every structure the learner got wrong, answered with a hint or marked 需重溫, from learning (the pass tests), the Quiz and the mock exam, gathered in one place and cut by region and group.
+/** 複習: every structure the learner got wrong, answered with a hint or marked 需複習, from learning (the pass tests), the Quiz and the mock exam, gathered in one place and cut by region and group.
  * Nothing is stored here: the source is the mistake lists the three modes already keep (app/quiz/mistakes.ts, one list for each region and level), so no answer record can get lost by this page. */
 import {QUIZ_CATEGORIES, QUIZ_REGIONS, type QuizCatalogue, type QuizRegionId, type QuizSectionDef, type QuizSettings, type QuizStructure} from './catalogue';
 import {hasLessonGroups} from './lesson-groups';
@@ -74,7 +74,7 @@ export function reviewRound(structures: QuizStructure[], sections: QuizSectionDe
   const groups = groupReview(structures, sections, ids, lessons);
   return group === 'all' ? groups.flatMap(g => g.structures) : groups.find(g => g.id === group)?.structures ?? [];
 }
-/** The address of 「只溫這組」: the lesson page of the region, started as a review of that group. */
+/** The address of 「只複習這組」: the lesson page of the region, started as a review of that group. */
 export const reviewStartHash = (region: string, group: string) => `#/learn/${region}?review=${encodeURIComponent(group)}`;
 export const reviewGroupOf = (hash: string): string | null => {const m = /[?&]review=([^&]+)/.exec(hash); return m ? decodeURIComponent(m[1]) : null;};
 
