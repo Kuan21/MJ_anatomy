@@ -48,6 +48,14 @@ assert.equal(ok('Tensor veli palatini', target).result, 'correct', 'the exact na
 registerSiteNames(['Lateral plantar nerves']);
 assert.equal(ok('Lateral plantar nerves', s('Lateral plantar nerve')).result, 'wrong', 'typed exactly the name of another structure');
 assert.equal(ok('Lateral plantar nerves', s('Lateral plantar nerve'), [s('Lateral plantar nerves')]).result, 'wrong', 'also when the other is in the open bank');
+// names of paired structures are listed with a side word (Right mental foramen): an answer that is the same as such a name without its side, or nearer to it than to the target, is wrong for a midline target
+for (const [target, typed, sided] of [['Omental foramen', 'Mental foramen', ['Right mental foramen', 'Left mental foramen']], ['Mesenteric window', 'Esenteric window', ['Right esenteric window']], ['Hilar vessel', 'Ilar vessel', ['Left ilar vessel']]]) {
+  registerSiteNames([]);
+  assert.equal(ok(typed, s(target)).result, 'correct', `${typed}: alone it is a slip of ${target}`);
+  registerSiteNames(sided);
+  assert.equal(ok(typed, s(target)).result, 'wrong', `${typed} is the name of another structure (${sided[0]}) without its side: not credited to ${target}`);
+}
+registerSiteNames([]);
 // the synonym tables count as names of the site too
 const alias = Object.values(SYNONYMS).flatMap(row => row.en ?? []).find(n => n.replace(/[^a-z]/gi, '').length >= 8 && /^[a-z ]+$/i.test(n));
 assert.ok(alias, 'a synonym of the tables to test with');
@@ -66,5 +74,6 @@ assert.match(pref, /拼字容錯：\{on \? '開' : '關'\}/, 'the switch is name
 for (const [n, text] of [['quiz', quiz], ['zoom', zoom]]) assert.ok(text.includes('<TypoToggle/>') && /typo\b/.test(text), `${n}: the switch is under the answer box and feeds judgeName`);
 assert.ok(/needSide: paired, typo: true\}/.test(exam) && !/TypoToggle|useTypoTolerance/.test(exam), 'the mock exam always uses the rule, without a switch');
 assert.ok(exam.includes('正確拼法：{st.spelling}') && exam.includes('spelling?: string'), 'the exam review shows 你的答案 and 正確拼法 of a slip');
+assert.ok(zoom.includes('setSlip(verdict.result === \'correct\' && verdict.typo') && zoom.includes('正確拼法</span><b>{slip.spelling}') && zoom.includes('你的答案</span><b>{slip.mine}'), 'zoom guess: the result area (after a correct answer the screen moves there) shows 你的答案 and 正確拼法 of a slip');
 assert.ok(quiz.includes('judgeName(typed, target, {language, needSide, typo}, related, [...structures.values()])'), 'the open bank is also compared');
 console.log('Typo tolerance passed: one letter from 6 letters, two never; sides, numbers, ordinals, opposites and names of other structures never; the mock exam uses the same rule.');

@@ -39,7 +39,7 @@ function ZoomRegion({regionId, onBack}: {regionId: QuizRegionId; onBack: () => v
   const [round, setRound] = useState(0);   // another set of ten starts a new seed
   const questions = useMemo(() => catalogue ? seededShuffle(namingPool(catalogue, settings).filter(s => !(s as {viewOnly?: true}).viewOnly), `${seed.current}:${round}`).slice(0, ZOOM_QUESTIONS) : [], [catalogue, settings, round]);
   const [index, setIndex] = useState(0), [state, setState] = useState<ZoomRound>(startRound()), [scores, setScores] = useState<{name: string; points: number}[]>([]);
-  const [typed, setTyped] = useState(''), [note, setNote] = useState(''), [command, setCommand] = useState<{id: number; view: QuizView}>({id: 0, view: 'front'});
+  const [typed, setTyped] = useState(''), [note, setNote] = useState(''), [slip, setSlip] = useState<{mine: string; spelling: string} | null>(null), [command, setCommand] = useState<{id: number; view: QuizView}>({id: 0, view: 'front'});
   const [readiness, setReadiness] = useState({key: '', ready: false}), [error, setError] = useState(''), [sceneRetry, setSceneRetry] = useState(0), [load, setLoad] = useState({loaded: 0, total: 0});
   const input = useRef<HTMLInputElement>(null);
   const target: QuizStructure | undefined = questions[index];
@@ -57,7 +57,7 @@ function ZoomRegion({regionId, onBack}: {regionId: QuizRegionId; onBack: () => v
       <span className="quiz-kicker">ZOOM GUESS</span><h1 tabIndex={-1}>拉近猜完成。</h1>
       <div className="quiz-result-score"><strong>{total}</strong><span>/ {questions.length * ZOOM_STAGES[0].points}<small>分（每題最高 {ZOOM_STAGES[0].points} 分）</small></span></div>
       <ol className="zoom-scores">{scores.map((s, i) => <li key={i}>{s.name}<b>{s.points} 分</b></li>)}</ol>
-      <div className="quiz-summary-actions"><button data-slot="quiz-button" className="quiz-primary" onClick={() => {setRound(r => r + 1); setIndex(0); setState(startRound()); setScores([]); setTyped(''); setNote('');}}>再玩一組</button><button data-slot="quiz-button" className="quiz-secondary" onClick={onBack}>換區域</button></div>
+      <div className="quiz-summary-actions"><button data-slot="quiz-button" className="quiz-primary" onClick={() => {setRound(r => r + 1); setIndex(0); setState(startRound()); setScores([]); setTyped(''); setNote(''); setSlip(null);}}>再玩一組</button><button data-slot="quiz-button" className="quiz-secondary" onClick={onBack}>換區域</button></div>
     </section>;
   }
   const catalogueOf: QuizCatalogue = catalogue;
@@ -66,10 +66,11 @@ function ZoomRegion({regionId, onBack}: {regionId: QuizRegionId; onBack: () => v
     const verdict = judgeName(typed.trim(), target, {language: 'any', needSide: false, typo}, related, catalogue.structures);
     if (verdict.result === 'close') {setNote('接近了，但寫法不對，這題算錯。'); return;}
     const next = guess(state, verdict.result === 'correct');
+    setSlip(verdict.result === 'correct' && verdict.typo && verdict.best ? {mine: typed.trim(), spelling: verdict.best} : null);
     setNote(verdict.result === 'correct' ? (verdict.typo ? `答對了，正確拼法是 ${verdict.best}。` : '') : next.done ? '' : '不對，鏡頭拉遠一階，再看一次。'); back(next); setTyped('');
   };
   const finish = (r: ZoomRound) => {setScores(s => [...s, {name: target!.chinese ? `${target!.name}（${target!.chinese}）` : target!.name, points: r.points}]);};
-  const nextQuestion = () => {finish(state); setIndex(i => i + 1); setState(startRound()); setTyped(''); setNote(''); setCommand(c => ({id: c.id + 1, view: 'front'}));};
+  const nextQuestion = () => {finish(state); setIndex(i => i + 1); setState(startRound()); setTyped(''); setNote(''); setSlip(null); setCommand(c => ({id: c.id + 1, view: 'front'}));};
   const stage = ZOOM_STAGES[state.stage];
   return <div className="quiz-play-layout is-naming zoom-layout">
     <section className="quiz-stage" aria-label="3D 模型，鏡頭貼近要猜的構造">
@@ -91,6 +92,7 @@ function ZoomRegion({regionId, onBack}: {regionId: QuizRegionId; onBack: () => v
         {note && <p className="quiz-note" role="status">{note}</p>}
       </> : <>
         <h1 className="quiz-question-title">{state.points > 0 ? `答對了！${state.points} 分` : '這題 0 分'}</h1>
+        {slip && <div className="quiz-compare zoom-spelling"><div><span>你的答案</span><b>{slip.mine}</b></div><div><span>正確拼法</span><b>{slip.spelling}</b></div></div>}
         <AnswerCard structure={target!}/>
         <button data-slot="quiz-button" className="quiz-primary" data-action="next" onClick={nextQuestion}>{index + 1 >= questions.length ? '看成績' : '下一題'} <ArrowRight size={16}/></button>
       </>}

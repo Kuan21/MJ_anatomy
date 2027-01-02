@@ -229,7 +229,11 @@ function siteBucket(keepSide: boolean, length: number) {
  */
 function slipIsAmbiguous(input: string, own: Set<string>, slipDistance: number, target: Named, pool: Named[], keepSide: boolean): boolean {
   const near = (norm: string) => norm !== '' && !own.has(norm) && distance(input, norm) <= slipDistance;
-  for (const length of [input.length - 1, input.length, input.length + 1]) for (const {norm} of siteBucket(keepSide, length)) if (near(norm)) return true;
+  // A name of a paired structure is listed with its side (Right mental foramen), so the answer of a midline structure (omental foramen) is also compared with the names without their side word.
+  for (const keep of keepSide ? [true, false] : [false]) {
+    const nearSide = (norm: string) => norm !== '' && !own.has(norm) && distance(input, norm) <= slipDistance;
+    for (const length of [input.length - 1, input.length, input.length + 1]) for (const {norm} of siteBucket(keep, length)) if (nearSide(norm)) return true;
+  }
   for (const other of pool) {
     if (other === target || (other.name === target.name && other.chinese === target.chinese)) continue;
     for (const name of acceptedNames(other).en) {const norm = normalize(name, keepSide); if (Math.abs(norm.length - input.length) <= slipDistance && near(norm)) return true;}
