@@ -7,7 +7,11 @@ const page = read('app/page.tsx'), nav = read('app/quiz/mode-nav.tsx'), review =
 assert.match(page, /不在目前視野，按「對準」查看/); assert.ok(!page.includes('按「Focus 放大」'), 'the main page has no button called Focus 放大');
 assert.match(read('app/selection-toolbar.tsx'), /zh:'對準'/);
 // 複習 / 學習記錄: one name each
-assert.match(nav, />複習</); assert.match(nav, />學習記錄</); assert.ok(!/>記錄</.test(nav), 'the records tab is 學習記錄');
+assert.match(nav, /review: \{en: 'Review', zh: '複習'\}/); assert.match(nav, /records: \{en: 'Records', zh: '學習記錄'\}/); assert.ok(!/zh: '記錄'/.test(nav), 'the records tab is 學習記錄');
+// the top navigation is bilingual, English above and Chinese below (the homepage design: Learn 學習 / Quiz 測驗 / Mock exam 模擬考試 / Review 複習)
+assert.match(nav, /learn: \{en: 'Learn', zh: '學習'\}/); assert.match(nav, /quiz: \{en: 'Quiz', zh: '測驗'\}/); assert.match(nav, /exam: \{en: 'Mock exam', zh: '模擬考試'\}/); assert.match(nav, /zoom: \{en: 'Zoom guess', zh: '拉近猜'\}/);
+assert.ok(nav.includes('nav-en') && nav.includes('nav-zh'), 'English line above, Chinese line below');
+assert.ok(['learn', 'review', 'quiz', 'exam'].every(k => page.includes(`NAV_LABELS.${k}`)), 'the homepage entrances use the same labels');
 assert.match(review, /quiz-header-tag">複習</); assert.ok(!review.includes('只複習不會的') && !review.includes('REVIEW'), 'one name: 複習');
 assert.match(records, /quiz-header-tag">學習記錄</); assert.ok(!records.includes('YOUR RECORDS'));
 // the mock exam says what it does, not 最高難度
